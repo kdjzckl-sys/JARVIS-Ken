@@ -1,0 +1,309 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────────
+   Theme variables — values change with [data-mode]. Components read
+   var(--…); they never branch on mode. Adding a third theme = one
+   more [data-mode="…"] block here.
+   ─────────────────────────────────────────────────────────────── */
+
+:root,
+[data-mode="operator"] {
+  /* surfaces */
+  --bg: #050608;
+  --bg-1: #0b0d11;
+  --bg-2: #11141a;
+  --bg-3: #181c24;
+  /* lines */
+  --line: #1c212b;
+  --line-strong: #2a3140;
+  /* text */
+  --fg: #e6ecf1;
+  --fg-muted: #8a94a3;
+  --fg-faint: #5c6573;
+  --fg-dim: #3b424e;
+  /* accent */
+  --accent: #58c4d6;
+  --accent-soft: rgba(88, 196, 214, 0.14);
+  --accent-edge: rgba(88, 196, 214, 0.45);
+  /* tones */
+  --ok: #4ec9a8;
+  --warn: #e0a44a;
+  --bad: #d8615b;
+  /* effects */
+  --panel-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.02) inset;
+  --panel-radius: 8px;
+  --panel-border: 1px solid var(--line);
+  --hud-glow: none;
+  --hud-bracket: none;
+  --hud-scan: none;
+  --hud-ring: none;
+  /* motion */
+  --motion-decoration: 0; /* 0 = off (operator), 1 = on (theater) */
+}
+
+[data-mode="theater"] {
+  /* surfaces */
+  --bg: #02060b;
+  --bg-1: rgba(8, 24, 38, 0.55);
+  --bg-2: rgba(12, 36, 56, 0.55);
+  --bg-3: rgba(18, 50, 76, 0.55);
+  /* lines */
+  --line: rgba(120, 215, 235, 0.18);
+  --line-strong: rgba(120, 215, 235, 0.55);
+  /* text */
+  --fg: #d8f3fb;
+  --fg-muted: #7fb3c8;
+  --fg-faint: #5489a2;
+  --fg-dim: #335b75;
+  /* accent */
+  --accent: #74e6fb;
+  --accent-soft: rgba(116, 230, 251, 0.18);
+  --accent-edge: rgba(116, 230, 251, 0.75);
+  /* tones */
+  --ok: #6df0c7;
+  --warn: #ffce72;
+  --bad: #ff8a82;
+  /* effects */
+  --panel-shadow:
+    0 0 0 1px rgba(116, 230, 251, 0.18) inset,
+    0 0 28px rgba(116, 230, 251, 0.07),
+    0 0 80px rgba(116, 230, 251, 0.04);
+  --panel-radius: 4px;
+  --panel-border: 1px solid rgba(116, 230, 251, 0.22);
+  --hud-glow: 0 0 12px rgba(116, 230, 251, 0.45);
+  --hud-bracket: rgba(116, 230, 251, 0.7);
+  --hud-scan: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(116, 230, 251, 0.04) 50%,
+    transparent 100%
+  );
+  --hud-ring: rgba(116, 230, 251, 0.35);
+  --motion-decoration: 1;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   Base
+   ─────────────────────────────────────────────────────────────── */
+
+html,
+body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  color-scheme: dark;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--fg);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--line-strong);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   Panel — the structural primitive. Same shape in both modes; only
+   the variables differ.
+   ─────────────────────────────────────────────────────────────── */
+
+.panel {
+  position: relative;
+  background: var(--bg-1);
+  border: var(--panel-border);
+  border-radius: var(--panel-radius);
+  box-shadow: var(--panel-shadow);
+  overflow: hidden;
+}
+
+.panel--theater::before {
+  /* HUD corner brackets, only visible in theater */
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--hud-bracket), var(--hud-bracket)) top left/14px 1px no-repeat,
+    linear-gradient(var(--hud-bracket), var(--hud-bracket)) top left/1px 14px no-repeat,
+    linear-gradient(var(--hud-bracket), var(--hud-bracket)) top right/14px 1px no-repeat,
+    linear-gradient(var(--hud-bracket), var(--hud-bracket)) top right/1px 14px no-repeat,
+    linear-gradient(var(--hud-bracket), var(--hud-bracket)) bottom left/14px 1px no-repeat,
+    linear-gradient(var(--hud-bracket), var(--hud-bracket)) bottom left/1px 14px no-repeat,
+    linear-gradient(var(--hud-bracket), var(--hud-bracket)) bottom right/14px 1px no-repeat,
+    linear-gradient(var(--hud-bracket), var(--hud-bracket)) bottom right/1px 14px no-repeat;
+  z-index: 2;
+}
+
+.panel--theater::after {
+  /* faint scan-line wash, only in theater */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--hud-scan);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.5;
+  z-index: 1;
+}
+
+[data-mode="operator"] .panel--theater::before,
+[data-mode="operator"] .panel--theater::after {
+  display: none;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   Theater-only decoration: ring motif. Rendered as separate elements,
+   so they vanish in operator mode without touching layout.
+   ─────────────────────────────────────────────────────────────── */
+
+.ring {
+  position: absolute;
+  border: 1px solid var(--hud-ring);
+  border-radius: 999px;
+  pointer-events: none;
+  display: none;
+}
+[data-mode="theater"] .ring {
+  display: block;
+}
+.ring--dashed {
+  border-style: dashed;
+}
+.ring--thin {
+  border-width: 0.5px;
+}
+
+.reactor {
+  display: none;
+}
+[data-mode="theater"] .reactor {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    rgba(220, 250, 255, 0.95) 0%,
+    rgba(116, 230, 251, 0.65) 45%,
+    rgba(116, 230, 251, 0.0) 75%
+  );
+  box-shadow: 0 0 12px rgba(116, 230, 251, 0.8);
+  animation: core-pulse 3.2s ease-in-out infinite;
+}
+
+/* Type accents */
+.eyebrow {
+  font-family:
+    JetBrains Mono,
+    ui-monospace,
+    monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  color: var(--fg-muted);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family:
+    JetBrains Mono,
+    ui-monospace,
+    monospace;
+  font-size: 11px;
+  line-height: 1;
+}
+
+/* Markdown body for area expand / area state */
+.md {
+  color: var(--fg);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.md h1,
+.md h2,
+.md h3 {
+  color: var(--fg);
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+.md h2 {
+  font-size: 14px;
+  margin: 16px 0 6px;
+}
+.md h3 {
+  font-size: 12.5px;
+  margin: 12px 0 4px;
+  color: var(--fg-muted);
+}
+.md p {
+  color: var(--fg);
+  margin: 0 0 8px;
+}
+.md ul,
+.md ol {
+  color: var(--fg);
+  margin: 0 0 8px;
+  padding-left: 18px;
+}
+.md li {
+  margin: 2px 0;
+}
+.md code {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  color: var(--fg);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 12px;
+}
+.md blockquote {
+  border-left: 2px solid var(--line-strong);
+  color: var(--fg-muted);
+  margin: 6px 0;
+  padding-left: 10px;
+}
+
+/* Reduce motion: kill all decorative animation */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+  }
+}

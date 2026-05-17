@@ -1,0 +1,169 @@
+"""Piper neural TTS backend. Offline, free, ~50–60 MB per voice model.
+
+Why Piper instead of SAPI:
+  - George Desktop (the British male SAPI voice) was removed from Windows 11.
+  - Piper has multiple British male voices that sound like real humans.
+  - Still fully offline once the model is downloaded.
+
+Models are cached under  %USERPROFILE%/.jarvis-voice/piper-models/
+First use of a voice downloads the .onnx + .onnx.json files (~60 MB total).
+"""
+from __future__ import annotations
+
+import logging
+import os
+import threading
+import urllib.request
+from pathlib import Path
+from typing import Callable, Optional
+
+import numpy as np
+import sounddevice as sd
+
+from .config import TtsConfig
+
+log = logging.getLogger("jarvis_voice.tts_piper")
+
+
+# British voice catalog. Add more by appending to this dict — pick the
+# folder from https://huggingface.co/rhasspy/piper-voices/tree/v1.0.0/en
+PIPER_VOICES: dict[str, dict[str, str]] = {
+    "alan": {
+        "url_base": "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_GB/alan/medium/",
+        "model": "en_GB-alan-medium.onnx",
+        "config": "en_GB-alan-medium.onnx.json",
+        "label": "British male — Alan",
+    },
+    "northern": {
+        "url_base": "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_GB/northern_english_male/medium/",
+        "model": "en_GB-northern_english_male-medium.onnx",
+        "config": "en_GB-northern_english_male-medium.onnx.json",
+        "label": "British male — Northern English",
+    },
+    "southern-female": {
+        "url_base": "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_GB/southern_english_female/low/",
+        "model": "en_GB-southern_english_female-low.onnx",
+        "config": "en_GB-southern_english_female-low.onnx.json",
+        "label": "British female — Southern English",
+    },
+}
+
+
+def _models_dir() -> Path:
+    home = Path(os.environ.get("USERPROFILE") or os.path.expanduser("~"))
+    d = home / ".jarvis-voice" / "piper-models"
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def _download_file(url: str, dest: Path) -> None:
+    """Fetch URL to dest, with a tiny progress logger."""
+    log.info("Downloading %s ...", url)
+    tmp = dest.with_suffix(dest.suffix + ".part")
+    with urllib.request.urlopen(url) as r, open(tmp, "wb") as f:
+        total = int(r.headers.get("content-length", "0"))
+        read = 0
+        chunk_size = 1024 * 64
+        next_log = total // 4 if total else 5_000_000
+        while True:
+            chunk = r.read(chunk_size)
+            if not chunk:
+                break
+            f.write(chunk)
+            read += len(chunk)
+            if total and read >= next_log:
+                pct = int(100 * read / total)
+                log.info("  %d%% (%.1f / %.1f MB)", pct, read / 1e6, total / 1e6)
+                next_log += total // 4
+    tmp.replace(dest)
+    log.info("Saved to %s (%.1f MB)", dest, dest.stat().st_size / 1e6)
+
+
+def _ensure_voice_files(voice_key: str) -> tuple[Path, Path]:
+    """Return (model_path, config_path), downloading on demand."""
+    if voice_key not in PIPER_VOICES:
+        raise ValueError(
+            f"Unknown Piper voice '{voice_key}'. "
+            f"Options: {sorted(PIPER_VOICES)}"
+        )
+    meta = PIPER_VOICES[voice_key]
+    dest_dir = _models_dir()
+    model_path = dest_dir / meta["model"]
+    config_path = dest_dir / meta["config"]
+    if not model_path.exists():
+        _download_file(meta["url_base"] + meta["model"], model_path)
+    if not config_path.exists():
+        _download_file(meta["url_base"] + meta["config"], config_path)
+    return model_path, config_path
+
+
+class PiperTTS:
+    """Piper neural TTS. API matches the SAPI TTS class."""
+
+    def __init__(self, cfg: TtsConfig) -> None:
+        self._cfg = cfg
+        voice_key = cfg.piper_voice
+        log.info(
+            "Loading Piper voice: %s (%s)",
+            voice_key,
+            PIPER_VOICES.get(voice_key, {}).get("label", "?"),
+        )
+        model_path, config_path = _ensure_voice_files(voice_key)
+
+        # lazy import — piper-tts is only required when this backend is used
+        from piper import PiperVoice
+        from piper.config import SynthesisConfig
+        self._voice = PiperVoice.load(model_path, config_path=config_path)
+        self._syn_cfg = SynthesisConfig(
+            length_scale=cfg.piper_length_scale,
+            volume=cfg.volume,
+        )
+        self._lock = threading.Lock()
+        log.info(
+            "Piper ready. Sample rate: %d Hz, length_scale: %.2f",
+            self._voice.config.sample_rate,
+            cfg.piper_length_scale,
+        )
+
+    def say(self, text: str, on_done: Optional[Callable[[], None]] = None) -> None:
+        if not text.strip():
+            return
+        with self._lock:
+            log.info(
+                "Speaking: %s",
+                text[:120] + ("…" if len(text) > 120 else ""),
+            )
+            try:
+                self._synth_and_play(text)
+            except Exception:
+                log.exception("Piper synthesis failed.")
+            finally:
+                if on_done:
+                    try:
+                        on_done()
+                    except Exception:
+                        log.exception("on_done handler raised")
+
+    def _synth_and_play(self, text: str) -> None:
+        # synthesize() yields AudioChunk with audio_float_array (float32 numpy).
+        # SynthesisConfig handles length_scale (speed) + volume — no manual
+        # post-processing needed.
+        chunks: list[np.ndarray] = []
+        sample_rate: int = self._voice.config.sample_rate
+        for chunk in self._voice.synthesize(text, syn_config=self._syn_cfg):
+            arr = np.asarray(chunk.audio_float_array, dtype=np.float32)
+            if arr.size > 0:
+                chunks.append(arr)
+            if getattr(chunk, "sample_rate", None):
+                sample_rate = chunk.sample_rate
+
+        if not chunks:
+            log.warning("Piper produced no audio for input.")
+            return
+        audio = np.concatenate(chunks)
+        sd.play(audio, samplerate=sample_rate)
+        sd.wait()
+
+    def shutdown(self) -> None:
+        # nothing to clean up — sounddevice manages its own stream lifecycle
+        pass

@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html,
+  body {
+    height: 100%;
+    background-color: #08080a;
+    color: #f4f4f5;
+  }
+  body {
+    font-feature-settings: "cv11", "ss01";
+    font-family:
+      Inter,
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background-color: rgba(94, 106, 210, 0.4);
+    color: #ffffff;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1f1f25;
+    border-radius: 999px;
+    border: 2px solid #08080a;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2a2a32;
+  }
+}
+
+@layer components {
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #2a2a32;
+    background: #15151a;
+    color: #a1a1aa;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-family:
+      JetBrains Mono,
+      ui-monospace,
+      monospace;
+    font-size: 11px;
+    line-height: 1;
+  }
+  .prose-jarvis {
+    color: #f4f4f5;
+  }
+  .prose-jarvis h1,
+  .prose-jarvis h2,
+  .prose-jarvis h3 {
+    color: #f4f4f5;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  .prose-jarvis h1 {
+    font-size: 1.5rem;
+    margin: 0 0 1rem;
+  }
+  .prose-jarvis h2 {
+    font-size: 1.125rem;
+    margin: 1.5rem 0 0.5rem;
+  }
+  .prose-jarvis h3 {
+    font-size: 0.9375rem;
+    margin: 1.25rem 0 0.375rem;
+    color: #d4d4d8;
+  }
+  .prose-jarvis p {
+    color: #d4d4d8;
+    line-height: 1.65;
+    margin: 0 0 0.75rem;
+  }
+  .prose-jarvis ul,
+  .prose-jarvis ol {
+    color: #d4d4d8;
+    margin: 0 0 0.75rem;
+    padding-left: 1.25rem;
+  }
+  .prose-jarvis li {
+    margin: 0.125rem 0;
+  }
+  .prose-jarvis code {
+    background: #15151a;
+    border: 1px solid #1f1f25;
+    color: #f4f4f5;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 0.8125rem;
+  }
+  .prose-jarvis pre {
+    background: #0f0f12;
+    border: 1px solid #1f1f25;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    overflow-x: auto;
+  }
+  .prose-jarvis pre code {
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+  .prose-jarvis blockquote {
+    border-left: 2px solid #2a2a32;
+    color: #a1a1aa;
+    margin: 0.5rem 0;
+    padding-left: 0.75rem;
+  }
+  .prose-jarvis a {
+    color: #7179e0;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .prose-jarvis hr {
+    border: 0;
+    border-top: 1px solid #1f1f25;
+    margin: 1.5rem 0;
+  }
+}

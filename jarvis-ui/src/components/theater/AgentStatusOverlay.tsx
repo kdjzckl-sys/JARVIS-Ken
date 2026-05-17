@@ -1,0 +1,105 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useMode } from "../ModeProvider";
+import { AgentStatusRing, type AgentCodename, type AgentState } from "./AgentStatusRing";
+
+interface AgentSnapshot {
+  state: AgentState;
+  last_run: string | null;
+  last_brief: string | null;
+}
+
+interface Snapshot {
+  online: boolean;
+  main: string;
+  last_wake: string | null;
+  last_utterance: string | null;
+  last_response: string | null;
+  agents: Record<AgentCodename, AgentSnapshot>;
+}
+
+const AGENTS: AgentCodename[] = ["mercedes", "aston", "bugatti", "ferrari"];
+const POLL_MS = 1500;
+
+const FALLBACK: Snapshot = {
+  online: false,
+  main: "offline",
+  last_wake: null,
+  last_utterance: null,
+  last_response: null,
+  agents: {
+    mercedes: { state: "idle", last_run: null, last_brief: null },
+    aston:    { state: "idle", last_run: null, last_brief: null },
+    bugatti:  { state: "idle", last_run: null, last_brief: null },
+    ferrari:  { state: "idle", last_run: null, last_brief: null },
+  },
+};
+
+/**
+ * Fetches /api/status every 1.5s and renders four quadrant rings + a
+ * small "active agent" / main-state indicator. Theater-only.
+ */
+export function AgentStatusOverlay() {
+  const { mode } = useMode();
+  const [snap, setSnap] = useState<Snapshot>(FALLBACK);
+
+  useEffect(() => {
+    if (mode !== "theater") return;
+    let cancelled = false;
+
+    async function tick() {
+      try {
+        const res = await fetch("/api/status", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = (await res.json()) as Snapshot;
+        if (!cancelled) setSnap(data);
+      } catch {
+        /* swallow — keep last state */
+      }
+    }
+
+    tick();
+    const id = window.setInterval(tick, POLL_MS);
+    return () => {
+      cancelled = true;
+      window.clearInterval(id);
+    };
+  }, [mode]);
+
+  if (mode !== "theater") return null;
+
+  const activeAgent = AGENTS.find((a) => snap.agents[a]?.state === "thinking");
+
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none fixed inset-0 z-0 grid place-items-center overflow-hidden"
+    >
+      {AGENTS.map((code) => (
+        <AgentStatusRing
+          key={code}
+          codename={code}
+          state={snap.agents[code]?.state ?? "idle"}
+          active={activeAgent === code}
+        />
+      ))}
+
+      {/* Main-state label below the reactor */}
+      <div
+        className="absolute bottom-[14vmin] flex flex-col items-center gap-1 text-[10.5px] tracking-[0.22em] uppercase"
+        style={{ color: "rgba(116, 230, 251, 0.78)" }}
+      >
+        <span>{snap.online ? snap.main : "offline"}</span>
+        {snap.last_utterance ? (
+          <span
+            className="max-w-[60vmin] truncate font-normal normal-case tracking-normal"
+            style={{ color: "rgba(116, 230, 251, 0.5)" }}
+          >
+            &ldquo;{snap.last_utterance}&rdquo;
+          </span>
+        ) : null}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,70 @@
+"""Single source of truth for runtime/status.json.
+
+The Next.js UI polls this file at /api/status. Everything that wants to surface
+its state to the cockpit goes through StatusBus.update().
+
+Atomic write (tmp + os.replace) so partial reads can't corrupt the JSON.
+"""
+from __future__ import annotations
+
+import json
+import logging
+import os
+import threading
+import time
+from pathlib import Path
+from typing import Any, Optional
+
+log = logging.getLogger("jarvis_voice.status_bus")
+
+_RUNTIME_DIR = Path(__file__).resolve().parents[1] / "runtime"
+_STATUS_FILE = _RUNTIME_DIR / "status.json"
+_AGENTS = ("mercedes", "aston", "bugatti", "ferrari")
+
+
+class StatusBus:
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._state: dict[str, Any] = {
+            "online": True,
+            "started_at": time.time(),
+            "main": "idle",
+            "last_wake": None,
+            "last_utterance": None,
+            "last_response": None,
+            "agents": {a: {"state": "idle", "last_run": None, "last_brief": None} for a in _AGENTS},
+        }
+        _RUNTIME_DIR.mkdir(parents=True, exist_ok=True)
+        self._flush()
+
+    def update(self, **fields: Any) -> None:
+        with self._lock:
+            self._state.update(fields)
+            self._flush()
+
+    def set_agent(self, codename: str, **fields: Any) -> None:
+        if codename not in _AGENTS:
+            log.warning("Unknown agent codename: %s", codename)
+            return
+        with self._lock:
+            self._state["agents"][codename].update(fields)
+            self._flush()
+
+    def snapshot(self) -> dict[str, Any]:
+        with self._lock:
+            return json.loads(json.dumps(self._state))
+
+    def _flush(self) -> None:
+        tmp = _STATUS_FILE.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(self._state, indent=2), encoding="utf-8")
+        os.replace(tmp, _STATUS_FILE)
+
+
+_singleton: Optional[StatusBus] = None
+
+
+def get_bus() -> StatusBus:
+    global _singleton
+    if _singleton is None:
+        _singleton = StatusBus()
+    return _singleton

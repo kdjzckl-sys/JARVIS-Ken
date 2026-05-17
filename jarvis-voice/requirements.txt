@@ -1,0 +1,25 @@
+# Core
+PyYAML>=6.0.1
+numpy>=1.26
+sounddevice>=0.4.7        # mic monitoring (wake-word + hotkey capture)
+pystray>=0.19.5
+Pillow>=10.4.0
+
+# Wake-word detection — listens continuously for "Hey Jarvis"
+openwakeword>=0.6.0
+
+# TTS — offline, local.
+# Two backends supported (pick in config.yaml → tts.backend):
+#   - "piper"  (default; neural quality, British male, ~60 MB model download)
+#   - "sapi"   (Windows-only; ships with the OS; British female "Hazel")
+piper-tts>=1.2.0
+pyttsx3>=2.98
+
+# Hotkey capture path
+pynput>=1.7.7             # global hotkeys
+faster-whisper>=1.0.3     # local STT
+
+# v2: per-agent LLM clients (Groq, Gemini, Mistral, Cerebras — all OpenAI-compatible)
+openai>=1.55.0
+python-dotenv>=1.0.1
+apscheduler>=3.10.4
