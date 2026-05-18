@@ -1,5 +1,12 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(streamlit run app.py --server.headless true --server.port 8501 --browser.gatherUsageStats false)",
+      "Bash(curl -s http://localhost:*)",
+      "Bash(curl -sL http://localhost:*)"
+    ]
+  },
   "hooks": {
     "PreToolUse": [
       {

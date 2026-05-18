@@ -12,7 +12,7 @@ Format: `- [[page-slug]] — one-line description (N sources)` where N is the co
 
 _Per-source summary pages. One row per ingested source. Newest first._
 
-_(none yet — first ingest will land here)_
+- [[2026-05-18-waiting-for-motivation-rethink]] — Topor (Harvard Health, 2022). Motivation follows structure; meaning + SMART. Scaffolding source, not load-bearing.
 
 ---
 
@@ -20,8 +20,8 @@ _(none yet — first ingest will land here)_
 
 _Companies, products, organizations, ventures, books, software, datasets._
 
-- [[auctus-systems-and-ops]] — Kenneth's AI consulting business (stub)
-- [[alt-ego]] — Kenneth's gamified persona-development app, beta target summer/fall 2026 (stub)
+- [[auctus-systems-and-ops]] — Kenneth's AI consulting business (stub) (1 source)
+- [[alt-ego]] — Kenneth's gamified persona-development app, beta target summer/fall 2026 (stub) (1 source)
 
 ---
 
@@ -37,11 +37,12 @@ _Humans referenced across two or more sources, or referenced once but central to
 
 _Ideas, frameworks, theories, methods, mental models._
 
+- [[goal-setting]] — meaning-first + SMART hub; how JARVIS already implements it (draft) (1 source)
 - [[gtm]] — go-to-market patterns hub (stub)
-- [[sales-and-trading]] — career target, S&T at IB or asset management (stub)
-- [[strength-training]] — programming, progression, recovery (stub)
 - [[philosophy]] — long-term reading thread (stub)
 - [[psychology]] — long-term reading thread (stub)
+- [[sales-and-trading]] — career target, S&T at IB or asset management (stub)
+- [[strength-training]] — programming, progression, recovery (stub) (1 source)
 
 ---
 

@@ -39,6 +39,18 @@ Subagent briefs (`/dispatch` → Mercedes / Aston / Bugatti / Ferrari, `/deep` �
 
 Hand-saved notes, transcripts, podcast notes, screenshots — write or paste them into `wiki/raw/manual/YYYY-MM-DD-<slug>.md` directly, then ingest.
 
+## 4b. ChatGPT / LLM chats
+
+ChatGPT chats land in `wiki/raw/chats/YYYY-MM-DD-<slug>.md`. They are **low-trust by default** — see `CLAUDE.md` §10 for the full rules. Short version: chats are good for generating questions and brainstorming; bad for citable facts. Every claim from a chat is `speculative` and never load-bearing.
+
+**Recommended tool:** [pionxzh/chatgpt-exporter](https://github.com/pionxzh/chatgpt-exporter) — open-source userscript (install via Tampermonkey or Violentmonkey). Adds an Export button to ChatGPT's UI; one click gives you clean Markdown for the current chat. Works on chat.openai.com and chatgpt.com. Maintained, widely used, no API key needed.
+
+Filename convention: `YYYY-MM-DD-<short-topic>.md` where the topic is what you'd remember the chat by (e.g. `2026-05-18-alt-ego-persona-naming.md`).
+
+**Verify before you install** — extension/userscript ecosystems shift fast. If pionxzh's exporter looks abandoned when you check, fallback to plain copy-paste into a markdown file. The wiki doesn't care how the chat got into `raw/chats/`, only that it's there.
+
+**Triage rule** — most chats don't belong in the wiki. Only export and ingest the ones where the conversation produced a durable framework, decision, or question worth revisiting. Everything else lives in ChatGPT's history.
+
 ## 5. Optional: search
 
 At small scale (~100 sources, ~hundreds of pages) `index.md` is enough — I read it first on every query. If/when the wiki grows past that, add `qmd` (local BM25 + vector search over markdown) or a vibe-coded search script. Update the query workflow in `CLAUDE.md` when that happens.

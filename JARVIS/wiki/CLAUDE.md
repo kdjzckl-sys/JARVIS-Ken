@@ -11,6 +11,7 @@ The wiki is a persistent, compounding artifact. You compile knowledge once and k
 1. **`raw/`** — immutable sources. You read from here; you never modify anything in here. This is the source of truth.
    - `raw/web/` — Obsidian Web Clipper drops here (articles, blog posts, etc.)
    - `raw/agents/<agent>/` — research output from JARVIS subagents (Mercedes, Aston, Bugatti, Ferrari, deep). Each agent gets its own folder.
+   - `raw/chats/` — exported ChatGPT (and other LLM) conversations. One file per chat. Low-trust by default — see §10.
    - `raw/manual/` — hand-saved notes, transcripts, podcast notes, screenshots described in text
    - `raw/assets/` — images and binary files referenced from raw markdown
 
@@ -59,6 +60,13 @@ Pages of type `synthesis` add:
 ```yaml
 question: "What is Kenneth's real moat with Auctus?"
 filed_from: query                         # query | ingest | lint
+```
+
+Source pages from `raw/chats/` add:
+```yaml
+llm: gpt-5                                # or claude-opus-4-7, gemini-2.5-pro, etc.
+participants: [kenneth, gpt-5]
+verified: false                           # flip to true ONLY after a primary source confirms the claims
 ```
 
 ---
@@ -153,10 +161,40 @@ If a piece of information is short-lived (today's blocker, an open loop, a parke
 
 ---
 
-## 9. Failure modes to avoid
+## 10. LLM-sourced material (ChatGPT, Claude, etc.)
+
+Chats with an LLM are a distinct genre. Treat them differently from articles, papers, or transcripts.
+
+**Default trust = speculative.** Every claim drawn from an LLM chat is `status: speculative` and is **never tagged load-bearing**, no matter how confidently the model stated it. LLMs confabulate; the wiki must not propagate that with citation polish.
+
+**What chats are good for:**
+- Generating the *question* worth investigating (the answer is the prompt, not the source).
+- Brainstorm trees — option enumeration, framework comparisons, naming, scoping.
+- First-pass synthesis when no primary source has been read yet.
+
+**What chats are not good for:**
+- Citable facts (dates, names, statistics, quotes from real authors).
+- Settling contradictions between primary sources.
+- Anchoring an entity or concept page that doesn't already have a non-LLM source.
+
+**Ingest rules for `raw/chats/`:**
+
+1. Only ingest a chat if it produced a durable framework, decision, or question worth revisiting. Ad-hoc Q&A, debugging, throwaway brainstorms stay in ChatGPT's history — they don't belong here.
+2. Source page goes at `pages/sources/<source-id>.md` like any other source, with the chat-specific frontmatter from §2 (`llm`, `participants`, `verified: false`).
+3. In the source page body, every claim is followed by `(LLM-only — needs primary source)` unless Kenneth explicitly verified it during the chat from a known reference.
+4. When updating a touched page (entity, concept), do **not** add chat-only claims as bullet points. Instead, write them under a `## LLM-sourced (unverified)` heading and link back to the chat source page. This keeps the chat material visible without contaminating the trusted body.
+5. If a later non-LLM source confirms an LLM claim, move the claim out of `## LLM-sourced (unverified)` into the main body, update `verified: true` on the chat source page, and cite both sources.
+6. If a later non-LLM source contradicts an LLM claim, delete the LLM claim from the touched page and note the deletion in the chat source page.
+
+**The test:** if you removed every LLM-sourced claim from the wiki tomorrow, would any load-bearing conclusion change? Answer must be no.
+
+---
+
+## 11. Failure modes to avoid
 
 - **Re-deriving on every query.** If you find yourself reading 5+ raw sources to answer something the wiki should already cover, that's a signal to file the answer back as a synthesis page.
 - **Updating in silence.** When ingest touches 10+ pages, summarize the diff for Kenneth before he has to ask.
 - **Letting stubs rot.** Every stub should have either a creation reason in the body or a `# TODO: source needed` line.
 - **Duplicating JARVIS state.** No daily logs, no top-3, no compass in the wiki.
 - **Drift.** When a convention here stops working, update this file. Don't quietly work around it.
+- **Laundering LLM claims as facts.** A confident ChatGPT answer is not a source. If a wiki claim only traces back to a chat, it must be marked unverified. Failing this rule rots the entire wiki's trust.

@@ -6,7 +6,8 @@
       "Bash(grep -aoE '\"text\":\"[^\"]{20,800}\"' /c/Users/lionelke/.claude/projects/c--Users-lionelke-Downloads-JARVIS/8c64359b-ded4-4334-97db-ed10591b94f3.jsonl)",
       "Bash(curl -s -o /dev/null -w \"Cockpit status: %{http_code}\\\\nTime: %{time_total}s\\\\n\" http://localhost:3001/)",
       "Bash(curl -s -o /dev/null -w \"Status API: %{http_code}\\\\n\" http://localhost:3001/api/status)",
-      "Bash(curl -s -m 3 http://localhost:3001/api/status)"
+      "Bash(curl -s -m 3 http://localhost:3001/api/status)",
+      "Bash(python3 \"C:/Users/lionelke/Downloads/JARVIS/scripts/scan_curl_python.py\" /tmp/recent_transcripts.txt)"
     ]
   }
 }
