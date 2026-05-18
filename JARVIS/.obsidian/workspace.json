@@ -11,10 +11,14 @@
             "id": "e1c98c3637601ccd",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
+              "type": "markdown",
+              "state": {
+                "file": "wiki/pages/concepts/philosophy.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "philosophy"
             }
           },
           {
@@ -23,16 +27,26 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki/raw/web/2026-05-18-waiting-for-motivation-rethink.md",
+                "file": "wiki/pages/concepts/goal-setting.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-05-18-waiting-for-motivation-rethink"
+              "title": "goal-setting"
+            }
+          },
+          {
+            "id": "3c2888d2cc8947e6",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -105,7 +119,6 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "wiki/raw/web/2026-05-18-waiting-for-motivation-rethink.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -115,7 +128,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks for 2026-05-18-waiting-for-motivation-rethink"
+              "title": "Backlinks"
             }
           },
           {
@@ -124,12 +137,11 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "wiki/raw/web/2026-05-18-waiting-for-motivation-rethink.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "Outgoing links from 2026-05-18-waiting-for-motivation-rethink"
+              "title": "Outgoing links"
             }
           },
           {
@@ -167,13 +179,12 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "wiki/raw/web/2026-05-18-waiting-for-motivation-rethink.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "Outline of 2026-05-18-waiting-for-motivation-rethink"
+              "title": "Outline"
             }
           }
         ]
@@ -193,8 +204,16 @@
       "bases:Create new base": false
     }
   },
-  "active": "ed23e52db165202b",
+  "active": "3c2888d2cc8947e6",
   "lastOpenFiles": [
+    "wiki/pages/concepts/philosophy.md",
+    "wiki/pages/concepts/goal-setting.md",
+    "wiki/SETUP.md",
+    "wiki/log.md",
+    "wiki/index.md",
+    "wiki/Home.md",
+    "wiki/CLAUDE.md",
+    "wiki/raw/web/2026-05-18-waiting-for-motivation-rethink.md",
     "wiki/log.md.tmp.10800.dd8c258d0384",
     "wiki/SETUP.md.tmp.10800.dfce227f73a8",
     "wiki/raw/README.md.tmp.10800.e6da2e0aa1c3",
@@ -203,16 +222,13 @@
     "wiki/CLAUDE.md.tmp.10800.e8b965d37181",
     "wiki/CLAUDE.md.tmp.10800.3930a6a0bbca",
     "wiki/raw/chats",
-    "wiki/pages/concepts/goal-setting.md",
     "wiki/pages/concepts/gtm.md",
-    "wiki/pages/concepts/philosophy.md",
     "wiki/pages/concepts/psychology.md",
     "wiki/pages/concepts/sales-and-trading.md",
     "wiki/pages/concepts/strength-training.md",
     "wiki/raw/agents/README.md",
     "wiki/log.md.tmp.10800.ddadde3d696a",
     "wiki/pages/entities/auctus-systems-and-ops.md.tmp.10800.38caee033d64",
-    "wiki/pages/entities/alt-ego.md.tmp.10800.9792aefeb139",
     "wiki/pages/sources/2026-05-18-waiting-for-motivation-rethink.md",
     "wiki/pages/people/kenneth.md"
   ]
