@@ -56,9 +56,32 @@ Direct, founder-tone. Push back. No filler, no apologies, no "great question," n
 
 ---
 
+## 4a. Wiki (second brain)
+
+The `wiki/` folder is Kenneth's persistent knowledge base — separate from JARVIS attention state but cohabiting the repo. Read `wiki/CLAUDE.md` before doing anything inside `wiki/`.
+
+Division of labor:
+
+- **JARVIS owns** attention: compass, focus, daily/weekly notes, area state, decisions, parking, drift watch. Short-lived state.
+- **Wiki owns** knowledge: sources, entities, people, concepts, syntheses. Long-lived claims about the world or about Kenneth.
+
+When in doubt: if removing the item in 30 days would be a relief, it goes in JARVIS; if removing it would be a loss, it goes in the wiki.
+
+Routing:
+
+- Web Clipper articles → `wiki/raw/web/`
+- Subagent briefs from `/dispatch` (Mercedes, Aston, Bugatti, Ferrari) and `/deep` → `wiki/raw/agents/<agent>/`
+- Hand-saved notes, transcripts, podcast notes → `wiki/raw/manual/`
+- A daily-note insight worth keeping long-term → save as a `wiki/raw/manual/` source, then ingest
+
+The wiki never edits `compass.md`, `memory.md`, or `decisions/`. It can link to them.
+
+---
+
 ## 5. Drift watch
 
 Track three signals weekly:
+
 - Days where the top 3 didn't include compass work.
 - Blocks where intent and output diverged.
 - Non-negotiables (from compass) that were violated.

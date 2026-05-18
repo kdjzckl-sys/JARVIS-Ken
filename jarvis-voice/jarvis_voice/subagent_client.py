@@ -31,6 +31,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
+from .obsidian_client import ObsidianClient
 from .status_bus import get_bus
 
 log = logging.getLogger("jarvis_voice.subagent_client")
@@ -112,17 +113,30 @@ class SubagentClient:
     Each dispatch shells out to Hermes:
       hermes --profile <codename> --ignore-rules -z "<task>"
 
+    Before the dispatch, the task is enriched with top-K snippets from the
+    inner Obsidian vault (obsidian-mind + obsidian-second-brain + Kenneth's
+    notes). This grounds Hermes's response in actual project context.
+
     Hermes loads ~/.hermes/profiles/<codename>/{config.yaml,.env,SOUL.md}
     and returns the agent's final response on stdout. We treat that response
     as the agent's brief and write it to the vault using the same layout as
     the previous direct-HTTP dispatch.
     """
 
+    # Number of vault snippets prepended to each dispatch. Higher = better
+    # grounding but a longer prompt. 5 is a sane default; raise if Hermes
+    # is missing relevant context, lower if its responses get diluted.
+    _CONTEXT_TOP_K = 5
+
     def __init__(self, repo_root: Path, agents: dict[str, AgentConfig]) -> None:
         self.repo_root = repo_root
         self.agents = agents
         self._bus = get_bus()
         self._hermes_exe: Optional[str] = None  # resolved lazily on first dispatch
+        # Inner JARVIS vault — where obsidian-mind + obsidian-second-brain live.
+        # If absent, ObsidianClient soft-fails to no-op (dispatch still runs,
+        # just without vault grounding).
+        self._obsidian = ObsidianClient(repo_root / "JARVIS")
 
     def dispatch(
         self,
@@ -153,6 +167,17 @@ class SubagentClient:
         t0 = _dt.datetime.now()
         log.info("dispatch %s -> hermes: %s", codename, task[:80])
 
+        # Enrich the task with vault context before handing off to Hermes.
+        # The agent stays free to ignore the context; including it costs a
+        # small prompt tax and gives a big lift when the answer lives in the
+        # vault already (past briefs, decisions, area state, ICP docs).
+        context_block = self._obsidian.context_block(task, top_k=self._CONTEXT_TOP_K)
+        if context_block:
+            enriched_task = f"{context_block}\n\n---\n\nUser task:\n{task}"
+            log.info("vault context: %d chars", len(context_block))
+        else:
+            enriched_task = task
+
         # cwd matters: Hermes auto-injects CLAUDE.md/AGENTS.md from cwd unless
         # --ignore-rules is passed. We pass it AND launch from a neutral dir
         # so even if the flag is forgotten in a future change, no leak.
@@ -163,7 +188,7 @@ class SubagentClient:
         sub_env["HERMES_HOME"] = _resolve_hermes_home()
         try:
             proc = subprocess.run(
-                [self._hermes_exe, "--profile", codename, "--ignore-rules", "-z", task],
+                [self._hermes_exe, "--profile", codename, "--ignore-rules", "-z", enriched_task],
                 capture_output=True,
                 text=True,
                 encoding="utf-8",

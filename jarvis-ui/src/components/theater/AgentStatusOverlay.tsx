@@ -21,7 +21,7 @@ interface Snapshot {
 }
 
 const AGENTS: AgentCodename[] = ["mercedes", "aston", "bugatti", "ferrari", "bmw"];
-const POLL_MS = 1500;
+const RECONNECT_MS = 1500;
 
 const FALLBACK: Snapshot = {
   online: false,
@@ -49,23 +49,43 @@ export function AgentStatusOverlay() {
   useEffect(() => {
     if (mode !== "theater") return;
     let cancelled = false;
+    let source: EventSource | null = null;
+    let reconnectTimer: number | null = null;
 
-    async function tick() {
-      try {
-        const res = await fetch("/api/status", { cache: "no-store" });
-        if (!res.ok) return;
-        const data = (await res.json()) as Snapshot;
-        if (!cancelled) setSnap(data);
-      } catch {
-        /* swallow — keep last state */
-      }
+    // Initial state pull — gives us something to render before the first
+    // SSE event arrives. After this we rely on the stream.
+    fetch("/api/status", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((data) => { if (!cancelled) setSnap(data as Snapshot); })
+      .catch(() => { /* swallow */ });
+
+    function connect() {
+      if (cancelled) return;
+      source = new EventSource("/api/status/events");
+      source.addEventListener("status", (e: MessageEvent) => {
+        try {
+          const data = JSON.parse(e.data) as Snapshot;
+          if (!cancelled) setSnap(data);
+        } catch {
+          /* ignore malformed payload */
+        }
+      });
+      source.addEventListener("error", () => {
+        // EventSource auto-reconnects but Next.js dev server restarts kill
+        // the stream silently — fall back to manual reconnect-after-delay.
+        try { source?.close(); } catch { /* ignore */ }
+        source = null;
+        if (!cancelled) {
+          reconnectTimer = window.setTimeout(connect, RECONNECT_MS);
+        }
+      });
     }
+    connect();
 
-    tick();
-    const id = window.setInterval(tick, POLL_MS);
     return () => {
       cancelled = true;
-      window.clearInterval(id);
+      if (reconnectTimer !== null) window.clearTimeout(reconnectTimer);
+      try { source?.close(); } catch { /* ignore */ }
     };
   }, [mode]);
 

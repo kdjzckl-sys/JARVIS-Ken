@@ -4,15 +4,16 @@ import { QuickCapture } from "@/components/QuickCapture";
 import { AgentStatusOverlay } from "@/components/theater/AgentStatusOverlay";
 import { Boot } from "@/components/theater/Boot";
 import { HudRings } from "@/components/theater/HudRings";
-import { AreasPanel } from "@/components/panels/AreasPanel";
-import { BlocksPanel } from "@/components/panels/BlocksPanel";
-import { CompassPanel } from "@/components/panels/CompassPanel";
-import { DriftPanel } from "@/components/panels/DriftPanel";
-import { TodayPanel } from "@/components/panels/TodayPanel";
 import { getVaultSnapshot } from "@/lib/vault/snapshot";
 
 export const dynamic = "force-dynamic";
 
+/**
+ * Orb-first dashboard. All vault panels (compass, today's contract, blocks,
+ * areas, drift) intentionally stripped — the page is now an immersive
+ * visualization of JARVIS's live state. Panels live under /operator if you
+ * still need the cockpit dashboard (toggle via backtick).
+ */
 export default async function Dashboard() {
   const snap = await getVaultSnapshot();
 
@@ -32,23 +33,8 @@ export default async function Dashboard() {
         <SetupBanner path={snap.syncStatus.vaultPath} />
       ) : null}
 
-      <main className="relative z-10 grid flex-1 min-h-0 grid-cols-12 grid-rows-[1fr_1fr_auto] gap-3 overflow-hidden p-3">
-        <div className="col-span-12 lg:col-span-5">
-          <CompassPanel compass={snap.compass} />
-        </div>
-        <div className="col-span-12 lg:col-span-7">
-          <TodayPanel contract={snap.today} />
-        </div>
-        <div className="col-span-12 lg:col-span-5">
-          <BlocksPanel blocks={snap.todayBlocks} />
-        </div>
-        <div className="col-span-12 lg:col-span-7">
-          <AreasPanel areas={snap.areas} contract={snap.today} />
-        </div>
-        <div className="col-span-12 row-start-3">
-          <DriftPanel drift={snap.drift} />
-        </div>
-      </main>
+      {/* No <main> panel grid — orb owns the viewport. */}
+      <div className="relative z-10 flex-1 min-h-0" />
 
       <QuickCapture inboxCount={snap.inboxCount} />
     </div>

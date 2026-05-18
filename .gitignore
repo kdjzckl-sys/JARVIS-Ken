@@ -1,0 +1,11 @@
+# Obsidian per-machine state — config is tracked, ephemeral state is not
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache/
+.obsidian/plugins/*/data.json
+
+# OS / IDE noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

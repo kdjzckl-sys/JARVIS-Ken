@@ -4,17 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "704575f4664d39cd",
+        "id": "57757de9f9a0109c",
         "type": "tabs",
         "children": [
           {
-            "id": "ede0d1c4bb94bc68",
+            "id": "1eb8955dca02ef78",
             "type": "leaf",
             "state": {
-              "type": "graph",
+              "type": "empty",
               "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
+              "icon": "lucide-file",
+              "title": "New tab"
             }
           }
         ]
@@ -74,8 +74,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "right": {
     "id": "31117ec83d06dc8d",
@@ -177,11 +176,43 @@
       "bases:Create new base": false
     }
   },
-  "active": "ede0d1c4bb94bc68",
+  "active": "1eb8955dca02ef78",
   "lastOpenFiles": [
-    "Untitled.base",
-    "Untitled 1.base",
+    "obsidian-second-brain/media/banner.png",
+    "Clippings/Waiting for motivation to strike Try rethinking that.md",
+    "Clippings",
+    "Welcome.md",
     "create a link.md",
-    "Welcome.md"
+    "obsidian-second-brain/CHANGELOG.md",
+    "obsidian-second-brain/hooks/validate-ai-first.hook.yaml",
+    "obsidian-second-brain/hooks/validate-ai-first.sh",
+    "obsidian-second-brain/hooks/obsidian-bg-agent.sh",
+    "obsidian-second-brain/hooks",
+    "obsidian-second-brain/media",
+    "obsidian-second-brain/examples/sample-vault/wiki/logs/2026-04-27 — Tide retention rebuild.md",
+    "obsidian-second-brain/examples/sample-vault/Projects/Tide.md",
+    "obsidian-second-brain/examples/sample-vault/wiki/logs",
+    "obsidian-second-brain/examples/sample-vault/people/Sam Patel.md",
+    "obsidian-second-brain/examples/sample-vault/people/Alex Rivera.md",
+    "obsidian-second-brain/examples/sample-vault/Ideas/2026-04-27 — Streak insurance feature.md",
+    "obsidian-second-brain/examples/sample-vault/Daily/2026-04-27.md",
+    "obsidian-second-brain/examples/sample-vault/_CLAUDE.md",
+    "obsidian-second-brain/examples/sample-vault/Projects",
+    "obsidian-second-brain/examples/sample-vault/wiki",
+    "obsidian-second-brain/examples/sample-vault/people",
+    "obsidian-second-brain/examples/README.md",
+    "obsidian-second-brain/references/claude-md-template.md",
+    "obsidian-second-brain/references/write-rules.md",
+    "obsidian-second-brain/references/vault-schema.md",
+    "obsidian-second-brain/references/claude-md-assistant-template.md",
+    "obsidian-second-brain/references/ai-first-rules.md",
+    "obsidian-second-brain/commands/youtube.md",
+    "obsidian-second-brain/commands/x-read.md",
+    "obsidian-second-brain/commands/x-pulse.md",
+    "obsidian-second-brain/commands/research.md",
+    "obsidian-second-brain/commands/obsidian-world.md",
+    "obsidian-second-brain/commands/research-deep.md",
+    "obsidian-second-brain/commands/obsidian-visualize.md",
+    "obsidian-second-brain/commands/obsidian-task.md"
   ]
 }

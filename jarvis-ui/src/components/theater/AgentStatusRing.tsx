@@ -21,12 +21,17 @@ interface BrandStyle {
   label: string;
 }
 
-const BRAND: Record<AgentCodename, BrandStyle> = {
-  mercedes: { hex: "#3a3a3a", outline: "#cfcfd4", label: "Mercedes" },
-  aston:    { hex: "#0a7a3f", label: "Aston" },        // brightened from #005c2e for HUD legibility
-  bugatti:  { hex: "#2a5cd1", label: "Bugatti" },      // brightened from #1a3a8a for HUD legibility
-  ferrari:  { hex: "#ff2a2a", label: "Ferrari" },      // brightened from #d40000 for HUD legibility
-  bmw:      { hex: "#4a6cff", outline: "#1a1a1a", label: "BMW" },  // two-tone — gradient handled in fill
+/**
+ * `hex` is the body color. `glow` is the halo color (defaults to hex
+ * itself for bright agents). For dark-bodied agents (Mercedes, BMW) we use
+ * a brighter glow so they still register on the dark HUD.
+ */
+const BRAND: Record<AgentCodename, BrandStyle & { glow?: string }> = {
+  mercedes: { hex: "#1a1a1a", outline: "#d4d4d8", glow: "#d4d4d8", label: "Mercedes" },
+  aston:    { hex: "#0a7a3f", label: "Aston" },
+  bugatti:  { hex: "#2a5cd1", label: "Bugatti" },
+  ferrari:  { hex: "#ff2a2a", label: "Ferrari" },
+  bmw:      { hex: "#1a3a8a", outline: "#1a1a1a", glow: "#4a8cff", label: "BMW" },
 };
 
 /**
@@ -63,7 +68,8 @@ export function AgentStatusRing({
   radius = 32,
   size = 9,
 }: Props) {
-  const { hex, outline, label } = BRAND[codename];
+  const { hex, outline, glow, label } = BRAND[codename];
+  const glowColor = glow ?? hex;
   const angleRad = (POSITIONS[codename] * Math.PI) / 180;
   const x = Math.cos(angleRad) * radius;
   const y = Math.sin(angleRad) * radius;
@@ -76,10 +82,11 @@ export function AgentStatusRing({
                            0.32;
 
   // BMW gets a black-to-blue conic gradient; everyone else gets a soft radial
-  // with the brand hex at the core.
+  // with the brand hex at the core. A faint glow-tinted ring sits behind
+  // every orb so dark-bodied agents (Mercedes, BMW) still register.
   const orbBackground =
     codename === "bmw"
-      ? `conic-gradient(from 220deg, #0a0a14 0deg, #1a1a2a 90deg, #2c4cb0 200deg, #1a1a2a 320deg, #0a0a14 360deg)`
+      ? `conic-gradient(from 220deg, #0a0a14 0deg, #16213a 90deg, #2c4cb0 180deg, #1a3a8a 270deg, #0a0a14 360deg)`
       : `radial-gradient(circle at 35% 30%, ${hex}ee 0%, ${hex}66 45%, ${hex}11 75%, transparent 100%)`;
 
   return (
@@ -95,7 +102,8 @@ export function AgentStatusRing({
           width: `${size}vmin`,
         }}
       >
-        {/* Outer halo — grows + glows when active */}
+        {/* Outer halo — grows + glows when active. Glow color decouples
+            from body color so dark agents still register on the dark HUD. */}
         <div
           className={isActive ? "animate-pulse-soft" : undefined}
           style={{
@@ -105,9 +113,19 @@ export function AgentStatusRing({
             background: orbBackground,
             opacity: intensity,
             filter: isActive
-              ? `drop-shadow(0 0 ${size * 1.5}px ${hex})`
-              : `drop-shadow(0 0 ${size * 0.4}px ${hex}55)`,
+              ? `drop-shadow(0 0 ${size * 1.5}px ${glowColor}) drop-shadow(0 0 ${size * 0.5}px ${glowColor})`
+              : `drop-shadow(0 0 ${size * 0.6}px ${glowColor}88)`,
             transition: "filter 240ms ease-out, opacity 240ms ease-out",
+          }}
+        />
+        {/* Thin ring outline — gives dark bodies a visible silhouette. */}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            borderRadius: "50%",
+            border: `1px solid ${glowColor}66`,
+            opacity: isActive ? 0.9 : 0.5,
           }}
         />
         {/* Inner highlight for body */}
@@ -139,16 +157,17 @@ export function AgentStatusRing({
             }}
           />
         )}
-        {/* Codename label */}
+        {/* Codename label — uses the glow color so it stays visible
+            against the dark background regardless of body color. */}
         <div
           className="absolute text-[10.5px] font-medium tracking-[0.22em] uppercase"
           style={{
             top: "calc(100% + 6px)",
             left: "50%",
             transform: "translateX(-50%)",
-            color: outline ?? hex,
-            opacity: isActive ? 1 : 0.6,
-            textShadow: isActive ? `0 0 8px ${hex}` : undefined,
+            color: glowColor,
+            opacity: isActive ? 1 : 0.75,
+            textShadow: isActive ? `0 0 8px ${glowColor}` : undefined,
             whiteSpace: "nowrap",
           }}
         >
