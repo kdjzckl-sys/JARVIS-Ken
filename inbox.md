@@ -7,3 +7,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-05-16 18:29] Can you hear me?
 - [2026-05-16 18:29] [UNROUTED] I'm just working on the lead track.
 - [2026-05-16 18:30] Octas working on lead trackers.
+- [2026-05-17 20:19] I'm going to go ahead and get the
+- [2026-05-17 20:20] We will see you in June.

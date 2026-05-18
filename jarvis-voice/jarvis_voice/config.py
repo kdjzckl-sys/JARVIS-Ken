@@ -25,12 +25,29 @@ class AudioConfig:
 
 @dataclass(frozen=True)
 class TtsConfig:
-    backend: str            # "piper" (default) or "sapi"
+    backend: str            # "piper" | "sapi"
+    fallback_backend: Optional[str]  # used when primary fails
     piper_voice: str        # e.g. "alan", "northern", "southern-female"
     piper_length_scale: float  # < 1.0 = faster. 1.0 = default. > 1.0 = slower.
     preferred_voices: list[str]  # SAPI backend only
     rate: int               # SAPI backend only
     volume: float
+
+
+@dataclass(frozen=True)
+class ConverseConfig:
+    """Dialogue mode (decide / coach). Mic stays open between JARVIS turns."""
+    enabled: bool
+    silence_ms: int           # end-of-turn silence trigger
+    max_turns: int            # hard cap to prevent runaway
+    turn_capture_seconds: float  # max seconds per user turn
+    barge_in_enabled: bool    # voice interrupt mid-speech
+    barge_in_threshold: float # 0.0–1.0 RMS energy; raise if JARVIS interrupts itself
+    barge_in_sustain_ms: int  # energy must sustain this long to count as barge-in
+    composer_provider: str    # LLM provider for question composition
+    composer_model: str
+    composer_api_key_env: str
+    composer_base_url: str
 
 
 @dataclass(frozen=True)
@@ -106,6 +123,7 @@ class Config:
     whisper: WhisperConfig
     hotkeys: HotkeyConfig
     on_wake: OnWakeConfig
+    converse: ConverseConfig
     agents: dict[str, AgentEntry]
     orchestrator: OrchestratorSettings
     shell: ShellSettings
@@ -129,6 +147,7 @@ def load_config(path: Path | str) -> Config:
     w = raw.get("whisper", {})
     h = raw.get("hotkeys", {})
     ow = raw.get("on_wake", {})
+    cv = raw.get("converse", {})
 
     return Config(
         vault_path=vault,
@@ -145,8 +164,9 @@ def load_config(path: Path | str) -> Config:
         ),
         tts=TtsConfig(
             backend=str(t.get("backend", "piper")),
-            piper_voice=str(t.get("piper_voice", "alan")),
-            piper_length_scale=float(t.get("piper_length_scale", 0.88)),
+            fallback_backend=(t.get("fallback_backend") or None) or None,
+            piper_voice=str(t.get("piper_voice", "northern")),
+            piper_length_scale=float(t.get("piper_length_scale", 1.0)),
             preferred_voices=list(t.get("preferred_voices", ["en-GB"])),
             rate=int(t.get("rate", 175)),
             volume=float(t.get("volume", 0.95)),
@@ -169,7 +189,7 @@ def load_config(path: Path | str) -> Config:
             vad_filter=bool(w.get("vad_filter", True)),
         ),
         hotkeys=HotkeyConfig(
-            enabled=bool(h.get("enabled", True)),
+            enabled=bool(h.get("enabled", False)),
             quick_capture=str(h.get("quick_capture", "<ctrl>+<alt>+j")),
             directed_capture=str(h.get("directed_capture", "<ctrl>+<alt>+k")),
         ),
@@ -178,6 +198,22 @@ def load_config(path: Path | str) -> Config:
             open_url=(ow.get("open_url") or None),
             browser=str(ow.get("browser", "chrome")),
             capture_seconds=float(ow.get("capture_seconds", 4.0)),
+        ),
+        converse=ConverseConfig(
+            enabled=bool(cv.get("enabled", True)),
+            silence_ms=int(cv.get("silence_ms", 1200)),
+            max_turns=int(cv.get("max_turns", 12)),
+            turn_capture_seconds=float(cv.get("turn_capture_seconds", 30.0)),
+            barge_in_enabled=bool(cv.get("barge_in_enabled", True)),
+            barge_in_threshold=float(cv.get("barge_in_threshold", 0.08)),
+            barge_in_sustain_ms=int(cv.get("barge_in_sustain_ms", 350)),
+            composer_provider=str(cv.get("composer_provider", "groq")),
+            composer_model=str(cv.get("composer_model", "llama-3.3-70b-versatile")),
+            composer_api_key_env=str(cv.get("composer_api_key_env", "GROQ_API_KEY")),
+            composer_base_url=str(
+                cv.get("composer_base_url")
+                or _PROVIDER_DEFAULTS.get(str(cv.get("composer_provider", "groq")), "")
+            ),
         ),
         agents=_parse_agents(raw.get("agents", {})),
         orchestrator=_parse_orchestrator(raw.get("orchestrator", {})),

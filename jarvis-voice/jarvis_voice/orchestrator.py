@@ -23,7 +23,16 @@ from typing import Callable, Optional
 
 from openai import OpenAI
 
+from . import voice_commands as vc
+from .briefs import (
+    build_morning_brief,
+    build_resume_brief,
+    compose_question,
+    finalize_converse,
+)
+from .config import BriefingConfig, ConverseConfig
 from .router import RoutingResult, route as vault_route
+from .speaker import Speaker
 from .status_bus import get_bus
 from .subagent_client import SubagentClient, dispatch_async
 from .shell_exec import execute as shell_execute
@@ -31,14 +40,33 @@ from .vault import VaultWriteError, append, list_area_slugs
 
 log = logging.getLogger("jarvis_voice.orchestrator")
 
-_AGENT_CODENAMES = ("mercedes", "aston", "bugatti", "ferrari")
+_AGENT_CODENAMES = ("mercedes", "aston", "bugatti", "ferrari", "bmw")
+
+# Natural-language wrappers around an agent codename, e.g.
+#   "ask mercedes to research X"     -> dispatch(mercedes, "research X")
+#   "have aston draft a LinkedIn ..." -> dispatch(aston, "draft a LinkedIn ...")
+#   "get bugatti on funding rounds"  -> dispatch(bugatti, "funding rounds")
+#   "tell ferrari to critique ..."   -> dispatch(ferrari, "critique ...")
+#   "mercedes, can you research X"   -> dispatch(mercedes, "research X")
+_AGENT_WRAPPER_RE = re.compile(
+    r"^\s*"
+    r"(?:(?:can\s+you\s+)?(?:please\s+)?"
+    r"(?:ask|have|tell|get|let)\s+)?"
+    r"(?P<code>mercedes|aston|bugatti|ferrari|bmw)"
+    r"\s*[,:]?\s*"
+    r"(?:can\s+you\s+|please\s+|(?:to|on|about|with|for)\s+)?"
+    r"(?P<task>.+?)\s*[.!?]*\s*$",
+    re.IGNORECASE,
+)
 
 # Verbs that strongly suggest the user wants us to do something rather than
 # just write a note. These bypass the keyword vault-write fast-path.
 _ACTION_VERBS = (
     "open", "launch", "start", "run", "close", "kill",
     "research", "draft", "find", "post", "scan", "analyze", "summarize",
-    "what's", "what is", "who is", "tell me", "explain",
+    "search", "look", "check", "compose", "write", "review",
+    "what's", "what is", "who is", "tell me", "explain", "show",
+    "where's", "where is", "how", "list",
 )
 
 
@@ -61,9 +89,20 @@ class ShellSettings:
 
 @dataclass
 class OrchestratorResult:
-    action: str               # "self_answer" | "vault_write" | "shell" | "dispatch" | "noop"
+    action: str               # "self_answer" | "vault_write" | "shell" | "dispatch" | "noop" |
+                              # "speak_brief" | "speak_resume" | "converse_start" |
+                              # "converse_continue" | "converse_end" | "interrupt"
     spoken: str               # what TTS should say (may be empty for fire-and-forget)
     detail: dict              # action-specific payload
+
+
+@dataclass
+class _ConverseSession:
+    mode: str                       # "decide" | "coach"
+    topic: Optional[str]
+    history: list[dict]             # [{"role": "jarvis"|"user", "text": str}, ...]
+    title: Optional[str] = None
+    summary: Optional[str] = None
 
 
 class Orchestrator:
@@ -71,19 +110,36 @@ class Orchestrator:
         self,
         *,
         repo_root: Path,
+        vault_path: Path,
         cfg: OrchestratorConfig,
         shell_cfg: ShellSettings,
+        briefing_cfg: BriefingConfig,
+        converse_cfg: ConverseConfig,
         subagent_client: SubagentClient,
-        on_speak: Callable[[str], None],
+        speaker: Speaker,
         on_confirm: Optional[Callable[[str], bool]] = None,
     ) -> None:
         self.repo_root = repo_root
+        self.vault_path = vault_path
         self.cfg = cfg
         self.shell_cfg = shell_cfg
+        self.briefing_cfg = briefing_cfg
+        self.converse_cfg = converse_cfg
         self.subagent = subagent_client
-        self.on_speak = on_speak
+        self.speaker = speaker
+        # Back-compat shim — _dispatch's on_done speaks subagent completion summaries.
+        self.on_speak = lambda text: speaker.say(text)
         self.on_confirm = on_confirm
         self._bus = get_bus()
+        self._converse: Optional[_ConverseSession] = None
+
+    @property
+    def in_converse(self) -> bool:
+        return self._converse is not None
+
+    @property
+    def converse_mode(self) -> Optional[str]:
+        return self._converse.mode if self._converse else None
 
     # ────────────────────────────────────────────────────────────────────
     # Entry
@@ -93,6 +149,16 @@ class Orchestrator:
         utterance = utterance.strip()
         self._bus.update(main="thinking", last_utterance=utterance)
         log.info("orchestrator <- %r", utterance[:120])
+
+        # In converse mode every utterance is a turn answer, not a fresh intent.
+        if self._converse is not None:
+            return self._finalize(self._handle_converse_turn(utterance))
+
+        # Voice-out intents (morning brief / resume / decide / coach / stop)
+        # win over any other classification.
+        vo = self._voice_out_path(utterance)
+        if vo is not None:
+            return self._finalize(vo)
 
         # Stage 1 — keyword fast-path
         fast = self._keyword_path(utterance)
@@ -112,6 +178,128 @@ class Orchestrator:
         return self._finalize(self._vault_write(utterance, mode="quick"))
 
     # ────────────────────────────────────────────────────────────────────
+    # Voice-out path
+    # ────────────────────────────────────────────────────────────────────
+
+    def _voice_out_path(self, utterance: str) -> Optional[OrchestratorResult]:
+        slugs = list_area_slugs(self.vault_path)
+        intent = vc.match(utterance, area_slugs=slugs)
+
+        if intent.kind == vc.KIND_STOP:
+            self.speaker.interrupt()
+            return OrchestratorResult("interrupt", "", {})
+
+        if intent.kind == vc.KIND_MORNING_BRIEF:
+            try:
+                script = build_morning_brief(self.vault_path, self.briefing_cfg)
+            except Exception:
+                log.exception("Morning brief composition failed.")
+                return OrchestratorResult("noop", "Couldn't read the vault, sir.", {})
+            self.speaker.say_with_barge_in(script)
+            return OrchestratorResult("speak_brief", "", {"script": script})
+
+        if intent.kind == vc.KIND_RESUME:
+            slug = intent.area_slug
+            if not slug:
+                # Soft-fail per the operating rule: don't fabricate an area.
+                return OrchestratorResult(
+                    "noop", "Which area, sir?", {"requested": intent.topic},
+                )
+            script = build_resume_brief(self.vault_path, slug)
+            if not script:
+                return OrchestratorResult(
+                    "noop", f"No notes for {slug.replace('-', ' ')}.", {},
+                )
+            self.speaker.say_with_barge_in(script)
+            return OrchestratorResult("speak_resume", "", {"area": slug, "script": script})
+
+        if intent.kind in (vc.KIND_DECIDE, vc.KIND_COACH):
+            mode = "decide" if intent.kind == vc.KIND_DECIDE else "coach"
+            return self._start_converse(mode, topic=intent.topic)
+
+        return None
+
+    # ────────────────────────────────────────────────────────────────────
+    # Converse mode
+    # ────────────────────────────────────────────────────────────────────
+
+    def _start_converse(self, mode: str, *, topic: Optional[str]) -> OrchestratorResult:
+        if not self.converse_cfg.enabled:
+            return OrchestratorResult("noop", "Converse mode is disabled.", {})
+        session = _ConverseSession(mode=mode, topic=topic, history=[])
+        result = compose_question([], mode, self.converse_cfg, initial_topic=topic)
+        if result["kind"] != "question":
+            log.warning("Converse composer didn't return a question: %r", result)
+            return OrchestratorResult("noop", "Composer offline. Try again later.", {})
+        question = result["text"]
+        session.history.append({"role": "jarvis", "text": question})
+        self._converse = session
+        self.speaker.say_with_barge_in(question)
+        return OrchestratorResult(
+            "converse_start", "", {"mode": mode, "topic": topic},
+        )
+
+    def _handle_converse_turn(self, utterance: str) -> OrchestratorResult:
+        sess = self._converse
+        if sess is None:
+            return OrchestratorResult("noop", "", {})
+
+        # Treat stop-words as session end before sending to composer.
+        if vc.match(utterance).kind == vc.KIND_STOP:
+            return self._end_converse(reason="user_stop")
+
+        sess.history.append({"role": "user", "text": utterance})
+
+        if _user_turns(sess.history) >= self.converse_cfg.max_turns:
+            return self._end_converse(reason="max_turns")
+
+        result = compose_question(
+            sess.history, sess.mode, self.converse_cfg, initial_topic=sess.topic,
+        )
+        if result["kind"] == "question":
+            sess.history.append({"role": "jarvis", "text": result["text"]})
+            self.speaker.say_with_barge_in(result["text"])
+            return OrchestratorResult("converse_continue", "", {})
+        if result["kind"] == "done":
+            sess.title = result.get("title")
+            sess.summary = result.get("summary")
+            return self._end_converse(reason="composer_done")
+        return self._end_converse(reason="composer_error")
+
+    def end_converse(self, reason: str = "external") -> Optional[OrchestratorResult]:
+        """External signal (e.g. silence timeout from caller). Idempotent."""
+        if self._converse is None:
+            return None
+        return self._end_converse(reason=reason)
+
+    def _end_converse(self, *, reason: str) -> OrchestratorResult:
+        sess = self._converse
+        self._converse = None
+        if sess is None:
+            return OrchestratorResult("converse_end", "", {"reason": reason})
+        title = (sess.title or sess.topic or sess.mode).strip()[:60] or sess.mode
+        summary = sess.summary or _stitch_summary(sess.history)
+        path_str = ""
+        try:
+            written = finalize_converse(
+                self.vault_path,
+                mode=sess.mode,
+                title=title,
+                summary=summary,
+                history=sess.history,
+            )
+            path_str = str(written)
+            log.info("Converse saved → %s (reason=%s)", written, reason)
+        except Exception:
+            log.exception("Failed to write converse outcome.")
+        close = "Logged." if sess.mode == "decide" else "Closed."
+        self.speaker.say(close)
+        return OrchestratorResult(
+            "converse_end", close,
+            {"mode": sess.mode, "reason": reason, "path": path_str, "title": title},
+        )
+
+    # ────────────────────────────────────────────────────────────────────
     # Stage 1 — keyword
     # ────────────────────────────────────────────────────────────────────
 
@@ -119,10 +307,17 @@ class Orchestrator:
         lower = utterance.lower()
         first = lower.split(" ", 1)[0] if lower else ""
 
-        # Agent codename as first word: "mercedes, find me..."
-        for code in _AGENT_CODENAMES:
-            if re.match(rf"^{code}[,:\s]", lower):
-                task = re.sub(rf"^{code}[,:\s]+", "", utterance, count=1).strip()
+        # Natural-language agent dispatch — handles "ask mercedes to ...",
+        # "have aston draft ...", "tell ferrari to critique ...", as well as
+        # the original "mercedes, <task>" form. The unified regex extracts
+        # the trailing task and strips the wrapper preamble.
+        m = _AGENT_WRAPPER_RE.match(utterance)
+        if m:
+            code = m.group("code").lower()
+            # Strip leading/trailing whitespace AND punctuation so "mercedes."
+            # captures as task='.', then '' after this strip, and falls through.
+            task = m.group("task").strip().strip(" .,!?:;")
+            if task and task.lower() != code:
                 return self._dispatch(code, task)
 
         # Explicit vault verbs route to inbox/area state.
@@ -143,19 +338,24 @@ class Orchestrator:
 
 Return ONLY a JSON object, no prose, with these fields:
   "action":  one of "self_answer" | "vault_write" | "shell" | "dispatch"
-  "agent":   when action=dispatch, one of "mercedes" | "aston" | "bugatti" | "ferrari"; else null
-  "task":    when action=dispatch, the cleaned task for the agent; else null
+  "agent":   when action=dispatch, one of "mercedes" | "aston" | "bugatti" | "ferrari" | "bmw"; else null
+  "task":    when action=dispatch, the cleaned task for the agent (drop the codename); else null
   "command": when action=shell, the exact Windows command to run; else null
   "answer":  when action=self_answer, a short spoken reply (<=2 sentences); else null
 
-Routing rules:
-- mercedes = Auctus research (Real Estate, Investment Banking, Construction, Energy).
-- aston    = Auctus marketing (LinkedIn, social, B2B persuasion).
-- bugatti  = Alt. Ego research (startups, VCs, funding).
-- ferrari  = Alt. Ego marketing (Instagram, consumer GTM, multimodal).
-- shell    = launching apps, opening URLs/files, simple Windows commands.
+Agent routing — pick dispatch even when the user did NOT name a codename:
+- mercedes = Auctus RESEARCH. Real Estate, Investment Banking, M&A, Construction, Energy. Industry analysis, market sizing, competitor scans, SEC filings, regulatory landscape, AI infra gap analysis. Trigger words: "research", "market", "industry", "gap", "opportunity", "competitor", "vendor", "RFP", "deal flow".
+- aston    = Auctus MARKETING. LinkedIn posts, X/Twitter, cold email, B2B sales copy, persuasion psychology, founder content for ops-buyer audience. Trigger words: "draft", "post", "tweet", "email", "pitch", "subject line", "hook", "caption", "LinkedIn", "outreach".
+- bugatti  = Alt. Ego RESEARCH. Consumer AI apps, persona/character platforms, VC funds, funding rounds, cap tables, App Store charts, retention benchmarks. Trigger words: "round", "valuation", "VC", "startup", "App Store", "DAU", "MAU", "Character.ai", "Replika", "consumer AI".
+- ferrari  = Alt. Ego MARKETING. Instagram/Reels, multimodal (can see images), founder content for consumer AI audience, hook taxonomy, growth loops, GTM theory. Trigger words: "reel", "instagram", "IG", "TikTok", "caption", "hook", "thumbnail", "video", "go-to-market", "GTM", "PLG".
+- bmw      = Auctus LEAD GENERATION. Cold-call lead lists, ICP-driven prospecting, Google Maps / Places, Excel sheets of prospects. Trigger words: "leads", "lead list", "prospects", "cold call", "Excel", "spreadsheet", "find companies", "find businesses".
+
+Other actions:
+- shell       = launching apps, opening URLs/files, simple Windows commands.
 - vault_write = the user wants to capture a thought, log a status, park work.
 - self_answer = a short factual question JARVIS can answer in one line.
+
+If the task obviously belongs to an agent above, return dispatch even when the user said "find me ..." or "draft a ...". Do NOT default to vault_write when an agent is the natural owner.
 
 Return JSON only."""
 
@@ -270,11 +470,34 @@ Return JSON only."""
     # ────────────────────────────────────────────────────────────────────
 
     def _finalize(self, result: OrchestratorResult) -> OrchestratorResult:
+        bus_state = "listening" if self._converse is not None else "idle"
         self._bus.update(
-            main="idle",
+            main=bus_state,
             last_response=result.spoken,
         )
+        # Voice-out actions speak directly through self.speaker so .spoken is
+        # left empty — finalize only speaks the short text-only acks (noop,
+        # vault_write, dispatch, shell).
         if result.spoken:
             self.on_speak(result.spoken)
         log.info("orchestrator -> %s | spoken=%r", result.action, result.spoken[:80])
         return result
+
+
+# ─────────────────────────────────────────────────────────────────────────
+# Module helpers
+# ─────────────────────────────────────────────────────────────────────────
+
+
+def _user_turns(history: list[dict]) -> int:
+    return sum(1 for h in history if h.get("role") == "user")
+
+
+def _stitch_summary(history: list[dict]) -> str:
+    """Fallback summary when the composer didn't return one."""
+    user_turns = [h["text"] for h in history if h.get("role") == "user"]
+    if not user_turns:
+        return "(no answers recorded)"
+    if len(user_turns) == 1:
+        return user_turns[0]
+    return user_turns[0] + " … " + user_turns[-1]

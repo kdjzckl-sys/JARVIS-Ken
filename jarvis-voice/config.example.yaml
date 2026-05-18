@@ -1,104 +1,165 @@
 # jarvis-voice — config. Copy to config.yaml and edit.
 #
-# Two paths running in parallel:
-#   1. Clap → JARVIS wakes, reads vault, speaks daily overview, returns to idle.
-#   2. Hotkey (held) → records, transcribes (local Whisper), routes to vault.
+# Voice-only by default. Wake word ("Hey Jarvis") triggers every flow:
+# briefing, resume, decide, coach, capture. No hotkeys, no GUI clicks.
 #
-# Disable either by editing the relevant section (hotkeys.enabled: false to
-# skip the capture path entirely — saves the Whisper model load).
+# Hotkeys can be re-enabled below if you want a keyboard escape hatch.
 
-# Absolute path to the JARVIS vault (Syncthing-synced from the Mac Mini).
+# Absolute path to the JARVIS vault.
 vault_path: "C:/Users/lionelke/Downloads/JARVIS"
 
 # ─────────────────────────────────────────────────────────────────────────
-# Wake word — say this to fire the briefing
+# Wake word
 # ─────────────────────────────────────────────────────────────────────────
 wake_word:
-  # openwakeword pretrained models. Pick one:
-  #   "hey_jarvis"   say "Hey Jarvis"   (default)
-  #   "alexa"        say "Alexa"
-  #   "hey_mycroft"  say "Hey Mycroft"
-  #   "hey_rhasspy"  say "Hey Rhasspy"
-  #   "ok_nabu"      say "OK Nabu"
-  model: "hey_jarvis"
-  threshold: 0.50           # 0–1. Raise to 0.60+ if false-firing, lower to 0.40 if missed.
-  cooldown_s: 6.0           # silence after wake; prevents own-speech retrigger
+  model: "hey_jarvis"       # see openwakeword pretrained models for alternatives
+  threshold: 0.50           # 0–1. Raise to 0.60+ if false-firing, lower if missed.
+  cooldown_s: 6.0
 
 # ─────────────────────────────────────────────────────────────────────────
-# Audio input
+# Audio
 # ─────────────────────────────────────────────────────────────────────────
 audio:
   sample_rate: 16000
   device: null              # default mic if null; integer from `python -m sounddevice`
-  chunk_ms: 50              # listener granularity
-  max_seconds: 120          # hard cap per capture (hotkey path)
+  chunk_ms: 50
+  max_seconds: 120
 
 # ─────────────────────────────────────────────────────────────────────────
-# Text-to-speech — offline, two backends
+# Text-to-speech — offline neural via Piper.
 #
-#   backend: "piper"  → neural, ~60 MB model, multiple British voices
-#                       (recommended; George Desktop was removed from Win11)
-#   backend: "sapi"   → Windows SAPI5 via pyttsx3. Hazel (UK female) only on
-#                       most Win11 builds. Free, instant, no download.
+# Two backends:
+#   - "piper" — primary; neural, offline, British voices. Auto-downloads
+#               voice model (~60 MB) on first use.
+#   - "sapi"  — Windows-only fallback. Hazel female on most Win11 builds.
 # ─────────────────────────────────────────────────────────────────────────
 tts:
   backend: "piper"
-  # Piper voice keys defined in jarvis_voice/tts_piper.py:PIPER_VOICES.
-  # Models auto-download to %USERPROFILE%/.jarvis-voice/piper-models/ on first use.
-  #   "alan"            → British male (London-ish, calm)
-  #   "northern"        → British male, Northern English accent
-  #   "southern-female" → British female, Southern English accent
-  piper_voice: "alan"
-  # Speech speed. 1.00 = Piper default (a bit slow for briefings).
-  # 0.85–0.95 = faster, still natural. Below 0.75 starts to sound rushed.
-  piper_length_scale: 0.88
+  fallback_backend: null    # set to "sapi" to fall back to Windows TTS
 
-  # SAPI fallback config — used only if backend == "sapi".
-  preferred_voices:
-    - "Hazel"       # British female; survived the Win11 cull
+  piper_voice: "northern"   # "alan" | "northern" | "southern-female"
+  piper_length_scale: 1.00
+
+  preferred_voices:         # SAPI only
+    - "Hazel"
     - "Susan"
-    - "en-GB"       # any voice tagged with British English
-  rate: 175         # words per minute. SAPI only.
-  volume: 0.95      # 0–1, both backends
+    - "en-GB"
+  rate: 175
+  volume: 0.95
 
 # ─────────────────────────────────────────────────────────────────────────
 # Briefing content
 # ─────────────────────────────────────────────────────────────────────────
 briefing:
-  greeting: "Good morning, sir."  # change to "Good morning, Kenneth." or whatever fits
+  greeting: "Good morning, sir."
   include_compass_bet: true
   include_top3: true
   include_inbox_count: true
   include_compass_refresh_due: true
-  # If today's focus contract doesn't exist, fall back to top-3 from the last
-  # daily note. If that's also missing, briefing ends with "Today is unset."
 
 # ─────────────────────────────────────────────────────────────────────────
-# Side actions fired on every clap-wake
-#   open_url: any URL — set to "" to disable
-#   browser: "chrome" (preferred) | "default"
+# Converse mode — decide / coach dialogues
+# ─────────────────────────────────────────────────────────────────────────
+converse:
+  enabled: true
+  silence_ms: 1200
+  max_turns: 12
+  turn_capture_seconds: 30.0
+
+  barge_in_enabled: true
+  barge_in_threshold: 0.08
+  barge_in_sustain_ms: 350
+
+  composer_provider: "groq"
+  composer_model: "llama-3.3-70b-versatile"
+  composer_api_key_env: "GROQ_API_KEY"
+
+# ─────────────────────────────────────────────────────────────────────────
+# On every wake
 # ─────────────────────────────────────────────────────────────────────────
 on_wake:
   speak: true
-  open_url: "http://localhost:3001"
+  open_url: "http://localhost:3001"      # cockpit; set "" to disable
   browser: "chrome"
+  capture_seconds: 4.0                   # post-wake intent window
 
 # ─────────────────────────────────────────────────────────────────────────
-# Hotkey capture — press and hold to record, release to transcribe + route
+# Hotkeys — disabled by default. Voice handles everything.
 # ─────────────────────────────────────────────────────────────────────────
 hotkeys:
-  enabled: true             # false skips loading Whisper entirely
-  # pynput key combo format: <ctrl>+<alt>+j
-  quick_capture: "<ctrl>+<alt>+j"     # → inbox.md
-  directed_capture: "<ctrl>+<alt>+k"  # → routed by first word
+  enabled: false
+  quick_capture: "<ctrl>+<alt>+j"
+  directed_capture: "<ctrl>+<alt>+k"
 
 # ─────────────────────────────────────────────────────────────────────────
-# Local Whisper (only used when hotkeys.enabled = true)
+# Local Whisper — used for all post-wake STT (capture, converse, intents)
 # ─────────────────────────────────────────────────────────────────────────
 whisper:
   backend: "faster-whisper"
-  model: "base.en"          # base.en = fast; medium.en = more accurate
-  device: "cpu"             # "cuda" if you have NVIDIA + CUDA installed
-  compute_type: "int8"      # int8 on CPU; float16 on GPU
+  model: "base.en"
+  device: "cpu"
+  compute_type: "int8"
   language: "en"
   vad_filter: true
+
+# ─────────────────────────────────────────────────────────────────────────
+# Per-agent LLMs (subagent dispatch — Mercedes/Aston/Bugatti/Ferrari)
+# Set the API keys in jarvis-voice/.env.
+# ─────────────────────────────────────────────────────────────────────────
+agents:
+  mercedes:
+    provider: google
+    model: gemini-2.0-flash-exp
+    api_key_env: GOOGLE_API_KEY_MERCEDES
+    refresh_cron: "0 7 * * MON,THU"
+    multimodal: false
+  aston:
+    provider: mistral
+    model: mistral-large-latest
+    api_key_env: MISTRAL_API_KEY
+    refresh_cron: "0 8 * * TUE,FRI"
+    multimodal: false
+  bugatti:
+    provider: cerebras
+    model: gpt-oss-120b
+    api_key_env: CEREBRAS_API_KEY
+    refresh_cron: "0 7 * * WED,SAT"
+    multimodal: false
+  ferrari:
+    provider: google
+    model: gemini-2.0-flash-lite
+    api_key_env: GOOGLE_API_KEY_FERRARI
+    refresh_cron: "0 9 * * MON,THU"
+    multimodal: true
+
+# ─────────────────────────────────────────────────────────────────────────
+# Orchestrator — intent classifier for post-wake utterances
+# ─────────────────────────────────────────────────────────────────────────
+orchestrator:
+  intent_mode: hybrid
+  intent_provider: groq
+  intent_model: llama-3.3-70b-versatile
+  intent_api_key_env: GROQ_API_KEY
+  confirm_destructive: true
+
+# ─────────────────────────────────────────────────────────────────────────
+# Shell — voice-gated command pipe, allowlist + hard deny-list
+# ─────────────────────────────────────────────────────────────────────────
+shell:
+  enabled: true
+  confirm_before_run: true
+  timeout_s: 30
+  allowlist:
+    - "start chrome*"
+    - "start msedge*"
+    - "start explorer*"
+    - "code *"
+    - "code"
+    - "git status"
+    - "git log*"
+    - "git diff*"
+    - "git pull*"
+    - "git fetch*"
+    - "dir*"
+    - "ipconfig*"
+    - "tasklist*"

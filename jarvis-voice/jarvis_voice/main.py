@@ -1,16 +1,15 @@
-"""Entry point. Two parallel paths:
+"""Entry point. Voice-only — wake word triggers every flow.
 
-  1. Clap path  → wakes JARVIS, who reads the vault and speaks a briefing.
-  2. Hotkey path → quick or directed capture: record while held, transcribe
-     via local Whisper, route to the right vault file, write append-only.
+Default operation (hotkeys.enabled == False, the new default):
+  Wake word ("Hey Jarvis") → post-wake capture → orchestrator. Voice-out
+  intents (morning brief, resume, decide, coach, stop) are recognized in
+  the orchestrator's voice-out path before its existing classifier runs.
+  Decide and coach enter a dialogue loop — mic stays open between JARVIS
+  turns, no further wake words needed inside the session.
 
-These run concurrently. The clap path's mic is its own InputStream (continuous,
-low-rate amplitude monitoring). The hotkey path opens a separate InputStream
-only while the hotkey is physically held. On Windows, sounddevice handles
-two streams against the same device fine.
-
-Both paths share TTS (only the clap path actually speaks) and the same
-append-only vault writer.
+Legacy hotkey path (hotkeys.enabled == True):
+  Kept as an opt-in escape hatch. Quick/directed capture via ctrl+alt+j/k.
+  Off by default; everything routes through voice instead.
 """
 from __future__ import annotations
 
@@ -23,7 +22,6 @@ import threading
 from pathlib import Path
 from typing import Optional
 
-from pynput import keyboard
 import pystray
 from PIL import Image, ImageDraw
 
@@ -35,10 +33,10 @@ from .orchestrator import Orchestrator, OrchestratorConfig as _OrchCfg, ShellSet
 from .recorder import Recorder
 from .router import route
 from .scheduler import AgentScheduler
+from .speaker import Speaker
 from .status_bus import get_bus
 from .subagent_client import AgentConfig as _AgentCfg, SubagentClient
 from .transcriber import Transcriber, make_transcriber
-from .tts import TTS
 from .vault import VaultWriteError, append, list_area_slugs
 
 
@@ -54,14 +52,14 @@ class BriefingDaemon:
     def __init__(
         self,
         cfg: Config,
-        tts: TTS,
+        speaker: Speaker,
         pill: Pill,
         *,
         transcriber: Optional[Transcriber] = None,
         orchestrator: Optional[Orchestrator] = None,
     ) -> None:
         self.cfg = cfg
-        self.tts = tts
+        self.speaker = speaker
         self.pill = pill
         self.transcriber = transcriber
         self.orchestrator = orchestrator
@@ -70,6 +68,17 @@ class BriefingDaemon:
                 sample_rate=cfg.audio.sample_rate,
                 device=cfg.audio.device,
                 max_seconds=max(2, int(cfg.on_wake.capture_seconds) + 1),
+            )
+            if transcriber is not None and orchestrator is not None
+            else None
+        )
+        # Separate recorder for converse turns — longer max to fit a full
+        # spoken answer without truncation.
+        self._turn_recorder = (
+            Recorder(
+                sample_rate=cfg.audio.sample_rate,
+                device=cfg.audio.device,
+                max_seconds=max(10, int(cfg.converse.turn_capture_seconds) + 2),
             )
             if transcriber is not None and orchestrator is not None
             else None
@@ -104,6 +113,58 @@ class BriefingDaemon:
             return ""
         return (text or "").strip()
 
+    def _capture_turn(self) -> str:
+        """Capture a converse-mode turn. Longer window than _capture_followup."""
+        if self._turn_recorder is None or self.transcriber is None:
+            return ""
+        import time
+        try:
+            self._turn_recorder.start()
+            time.sleep(self.cfg.converse.turn_capture_seconds)
+            audio = self._turn_recorder.stop()
+        except Exception:
+            log.exception("Turn capture failed.")
+            return ""
+        try:
+            text = self.transcriber.transcribe(audio, self.cfg.audio.sample_rate)
+        except Exception:
+            log.exception("Turn transcription failed.")
+            return ""
+        return (text or "").strip()
+
+    def _run_converse_loop(self) -> None:
+        """Stay in capture mode while the orchestrator is in converse.
+
+        No additional wake words needed inside a session. Each loop iteration
+        listens for one user turn, hands it to the orchestrator, which either
+        speaks the next question (loop continues) or wraps up the session.
+        """
+        orch = self.orchestrator
+        if orch is None:
+            return
+        while orch.in_converse:
+            self.pill.show("● listening")
+            turn = self._capture_turn()
+            if not turn:
+                # Silence → end the session cleanly so we don't loop forever.
+                log.info("converse: silence, ending session.")
+                try:
+                    orch.end_converse(reason="silence")
+                except Exception:
+                    log.exception("Failed to end converse on silence.")
+                break
+            log.info("converse <- %r", turn[:120])
+            self.pill.show("● thinking")
+            try:
+                orch.handle(turn)
+            except Exception:
+                log.exception("Converse turn handler failed.")
+                try:
+                    orch.end_converse(reason="error")
+                except Exception:
+                    pass
+                break
+
     def _run(self) -> None:
         if not self._busy.acquire(blocking=False):
             log.info("Already speaking — ignoring wake.")
@@ -129,9 +190,10 @@ class BriefingDaemon:
                     self.pill.show("● thinking")
                     try:
                         self.orchestrator.handle(follow_up)
+                        self._run_converse_loop()
                     except Exception:
                         log.exception("Orchestrator failed.")
-                        self.tts.say("I tripped on that one, sir.")
+                        self.speaker.say("I tripped on that one, sir.")
                     self.pill.show("standing by")
                     threading.Timer(2.5, self.pill.hide).start()
                     return
@@ -151,7 +213,7 @@ class BriefingDaemon:
                     "vault. Standing by."
                 )
             self.pill.show("● speaking")
-            self.tts.say(text)
+            self.speaker.say_with_barge_in(text)
             self.pill.show("standing by")
             threading.Timer(2.5, self.pill.hide).start()
         finally:
@@ -248,14 +310,15 @@ class CaptureDaemon:
 # ─────────────────────────────────────────────────────────────────────────
 
 
-def make_hotkey_listener(cfg: Config, capture: CaptureDaemon) -> keyboard.Listener:
+def make_hotkey_listener(cfg: Config, capture: CaptureDaemon):
+    from pynput import keyboard  # lazy: only loaded if hotkeys are enabled
     quick_set = set(keyboard.HotKey.parse(cfg.hotkeys.quick_capture))
     directed_set = set(keyboard.HotKey.parse(cfg.hotkeys.directed_capture))
     currently_down: set = set()
     active_mode: dict[str, Optional[str]] = {"mode": None}
     lock = threading.Lock()
 
-    listener: Optional[keyboard.Listener] = None
+    listener = None  # type: Optional["keyboard.Listener"]  # noqa: F821
 
     def canonical(k):
         if k is None or listener is None:
@@ -425,13 +488,19 @@ def main() -> int:
             cfg.vault_path,
         )
 
-    tts = TTS(cfg.tts)
+    speaker = Speaker(
+        cfg.tts,
+        converse_cfg=cfg.converse,
+        audio_device=cfg.audio.device,
+    )
     pill = Pill()
 
     # Repo root sits one level above jarvis-voice/.
     repo_root = Path(__file__).resolve().parents[2]
 
-    # Transcriber is needed for either path — hotkey capture OR post-wake capture.
+    # Transcriber is needed for hotkey capture, post-wake capture, OR the
+    # converse loop. With voice-only as the default, agents == orchestrator
+    # wiring is the trigger.
     need_transcriber = cfg.hotkeys.enabled or bool(cfg.agents)
     transcriber: Optional[Transcriber] = None
     if need_transcriber:
@@ -461,6 +530,7 @@ def main() -> int:
         subagent_client = SubagentClient(repo_root, agent_cfgs)
         orchestrator = Orchestrator(
             repo_root=repo_root,
+            vault_path=cfg.vault_path,
             cfg=_OrchCfg(
                 intent_mode=cfg.orchestrator.intent_mode,
                 intent_model=cfg.orchestrator.intent_model,
@@ -474,21 +544,23 @@ def main() -> int:
                 confirm_before_run=cfg.shell.confirm_before_run,
                 timeout_s=cfg.shell.timeout_s,
             ),
+            briefing_cfg=cfg.briefing,
+            converse_cfg=cfg.converse,
             subagent_client=subagent_client,
-            on_speak=lambda text: tts.say(text),
+            speaker=speaker,
         )
         log.info("Orchestrator wired with agents: %s", sorted(cfg.agents.keys()))
 
         agent_scheduler = AgentScheduler(subagent_client, cfg.agents)
 
     briefing_daemon = BriefingDaemon(
-        cfg, tts, pill,
+        cfg, speaker, pill,
         transcriber=transcriber if orchestrator else None,
         orchestrator=orchestrator,
     )
 
     capture_daemon: Optional[CaptureDaemon] = None
-    hotkey_listener: Optional[keyboard.Listener] = None
+    hotkey_listener = None  # pynput.keyboard.Listener when enabled
     if cfg.hotkeys.enabled and transcriber is not None:
         capture_daemon = CaptureDaemon(cfg, transcriber, pill)
         hotkey_listener = make_hotkey_listener(cfg, capture_daemon)
@@ -497,8 +569,8 @@ def main() -> int:
         log.info("--once mode: speaking a single briefing then exiting.")
         text = build_briefing(cfg.vault_path, cfg.briefing)
         log.info("Script: %s", text)
-        tts.say(text)
-        tts.shutdown()
+        speaker.say(text)
+        speaker.shutdown()
         pill.shutdown()
         return 0
 
@@ -510,11 +582,17 @@ def main() -> int:
             cfg.hotkeys.quick_capture,
             cfg.hotkeys.directed_capture,
         )
+    else:
+        log.info("Hotkeys disabled — voice-only mode.")
     if agent_scheduler is not None:
         scheduled = agent_scheduler.start()
         if scheduled:
             log.info("Scheduled refreshes: %s", [(s.codename, s.cron) for s in scheduled])
-    log.info("All daemons running. Say 'Hey Jarvis', or use hotkeys to capture.")
+    log.info(
+        "All daemons running. Say '%s' to wake. Voice commands: morning brief, "
+        "resume <area>, decide <topic>, coach me, stop.",
+        cfg.wake_word.model.replace("_", " ").title(),
+    )
 
     icon: Optional[pystray.Icon] = None
 
@@ -525,7 +603,7 @@ def main() -> int:
             hotkey_listener.stop()
         if agent_scheduler is not None:
             agent_scheduler.stop()
-        tts.shutdown()
+        speaker.shutdown()
         pill.shutdown()
         try:
             pid_path.unlink(missing_ok=True)

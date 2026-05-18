@@ -1,11 +1,21 @@
-"""Calls a free-tier LLM per agent.
+"""Dispatch a task to an agent via the Hermes runtime.
 
-Loads the agent's .claude/agents/<codename>.md as the system prompt, strips
-YAML frontmatter, and calls the provider via openai-compatible client.
+Each agent (Mercedes/Aston/Bugatti/Ferrari/BMW) is a Hermes profile with
+its own .env, config.yaml, and SOUL.md under ~/.hermes/profiles/<code>/.
+This module shells out to `hermes --profile <code> --ignore-rules -z <task>`
+and returns the response text.
 
-Each agent has its own provider/key — see config.agents.
+Why Hermes instead of direct LLM HTTP:
+  - Per-profile config (model, provider, API key) lives in one place.
+  - Hermes gives every agent tool access (terminal, browser, file ops, MCP)
+    that the old HTTP-only dispatch couldn't provide.
+  - BMW (lead-gen) needs real tools — and uniformity across agents matters.
 
-Output convention: write to areas/<biz>/<codename>/YYYY-MM-DD-<slug>/brief.md
+The `--ignore-rules` flag is important: it stops Hermes from auto-injecting
+the project's CLAUDE.md / AGENTS.md into the context. Without it, every
+agent would think it was JARVIS instead of its own persona.
+
+Output convention is unchanged: write to areas/<biz>/<codename>/YYYY-MM-DD-<slug>/brief.md
 plus sources.md when applicable. State.md gets an append-only one-liner.
 """
 from __future__ import annotations
@@ -14,12 +24,12 @@ import datetime as _dt
 import logging
 import os
 import re
+import shutil
+import subprocess
 import threading
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
-
-from openai import OpenAI
 
 from .status_bus import get_bus
 
@@ -30,18 +40,40 @@ log = logging.getLogger("jarvis_voice.subagent_client")
 _BUSINESS_FOR = {
     "mercedes": "auctus",
     "aston": "auctus",
+    "bmw": "auctus",
     "bugatti": "alt-ego",
     "ferrari": "alt-ego",
 }
 
 
+# Where Hermes installs on Windows. Used to find the launcher if it's not
+# on PATH (PATH inheritance is unreliable from a venv started before
+# install) and to set HERMES_HOME for the dispatch subprocess so profiles
+# resolve to ~/.hermes/profiles/<name>/ on Win.
+_HERMES_DEFAULT_HOME = Path(os.environ.get("LOCALAPPDATA", "")) / "hermes"
+_HERMES_DEFAULT_EXE = _HERMES_DEFAULT_HOME / "hermes-agent" / "venv" / "Scripts" / "hermes.exe"
+
+
+def _resolve_hermes_home() -> str:
+    """HERMES_HOME from env if set; otherwise the Windows default."""
+    return os.environ.get("HERMES_HOME") or str(_HERMES_DEFAULT_HOME)
+
+
+# Hard cap per dispatch. Hermes may take a few seconds to boot per call,
+# plus the LLM call itself. Subagent tasks generally complete in well under
+# 2 minutes; longer than that and something's stuck.
+_DISPATCH_TIMEOUT_S = 240
+
+
 @dataclass(frozen=True)
 class AgentConfig:
-    codename: str          # mercedes / aston / bugatti / ferrari
-    provider: str          # groq / google / mistral / cerebras
-    model: str             # provider-specific model id
-    api_key_env: str       # env var name holding the API key
-    base_url: str          # OpenAI-compatible base URL
+    """Kept for back-compat with main.py's wiring; only `codename` and
+    `multimodal` are still meaningful (Hermes owns model/provider/keys now)."""
+    codename: str
+    provider: str
+    model: str
+    api_key_env: str
+    base_url: str
     multimodal: bool = False
 
 
@@ -54,41 +86,43 @@ class AgentResult:
     elapsed_s: float
 
 
-_FRONTMATTER_RE = re.compile(r"^---\s*\n.*?\n---\s*\n", re.DOTALL)
-
-
-def _load_system_prompt(repo_root: Path, codename: str) -> str:
-    """Read .claude/agents/<codename>.md and strip the YAML frontmatter."""
-    agent_md = repo_root / ".claude" / "agents" / f"{codename}.md"
-    if not agent_md.exists():
-        raise FileNotFoundError(f"Agent definition missing: {agent_md}")
-    text = agent_md.read_text(encoding="utf-8")
-    return _FRONTMATTER_RE.sub("", text, count=1).strip()
-
-
 def _slug(s: str, max_len: int = 48) -> str:
     s = re.sub(r"[^\w\s-]", "", s.lower()).strip()
     s = re.sub(r"[\s_-]+", "-", s)
     return s[:max_len].rstrip("-") or "untitled"
 
 
-def _client_for(agent_cfg: AgentConfig) -> OpenAI:
-    api_key = os.environ.get(agent_cfg.api_key_env)
-    if not api_key:
-        raise RuntimeError(
-            f"Missing API key for {agent_cfg.codename}: env var {agent_cfg.api_key_env} unset. "
-            f"Set it in jarvis-voice/.env."
-        )
-    return OpenAI(api_key=api_key, base_url=agent_cfg.base_url)
+def _resolve_hermes_exe() -> str:
+    """Find the Hermes launcher. Prefer PATH, fall back to default install dir."""
+    on_path = shutil.which("hermes")
+    if on_path:
+        return on_path
+    if _HERMES_DEFAULT_EXE.exists():
+        return str(_HERMES_DEFAULT_EXE)
+    raise RuntimeError(
+        "hermes CLI not found. Install Hermes via "
+        "`irm https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.ps1 | iex` "
+        "(see README)."
+    )
 
 
 class SubagentClient:
-    """Synchronous facade. Call .dispatch() to run one agent end-to-end."""
+    """Synchronous facade. Call .dispatch() to run one agent end-to-end.
+
+    Each dispatch shells out to Hermes:
+      hermes --profile <codename> --ignore-rules -z "<task>"
+
+    Hermes loads ~/.hermes/profiles/<codename>/{config.yaml,.env,SOUL.md}
+    and returns the agent's final response on stdout. We treat that response
+    as the agent's brief and write it to the vault using the same layout as
+    the previous direct-HTTP dispatch.
+    """
 
     def __init__(self, repo_root: Path, agents: dict[str, AgentConfig]) -> None:
         self.repo_root = repo_root
         self.agents = agents
         self._bus = get_bus()
+        self._hermes_exe: Optional[str] = None  # resolved lazily on first dispatch
 
     def dispatch(
         self,
@@ -102,37 +136,60 @@ class SubagentClient:
         cfg = self.agents[codename]
         if image_b64 and not cfg.multimodal:
             raise ValueError(f"{codename} does not accept images.")
+        if image_b64:
+            # Hermes -z is text-in/text-out. Image piping needs `--image <path>`
+            # which we'd need to stage to a tempfile. Skip for now — ferrari's
+            # multimodal use is for /dispatch ferrari workflows, not voice.
+            log.warning(
+                "Image input to %s not yet supported via Hermes dispatch; "
+                "ignoring image.", codename,
+            )
 
-        system = _load_system_prompt(self.repo_root, codename)
-        client = _client_for(cfg)
+        if self._hermes_exe is None:
+            self._hermes_exe = _resolve_hermes_exe()
+
         bus = self._bus
-
         bus.set_agent(codename, state="thinking", last_run=_dt.datetime.now().isoformat())
         t0 = _dt.datetime.now()
-        log.info("dispatch %s: %s", codename, task[:80])
+        log.info("dispatch %s -> hermes: %s", codename, task[:80])
 
-        user_content: list[dict] | str = task
-        if image_b64:
-            user_content = [
-                {"type": "text", "text": task},
-                {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{image_b64}"}},
-            ]
-
+        # cwd matters: Hermes auto-injects CLAUDE.md/AGENTS.md from cwd unless
+        # --ignore-rules is passed. We pass it AND launch from a neutral dir
+        # so even if the flag is forgotten in a future change, no leak.
+        # HERMES_HOME must be passed explicitly — the user-level env var
+        # the installer set isn't inherited by this Python process if the
+        # venv shell started before the installer ran.
+        sub_env = dict(os.environ)
+        sub_env["HERMES_HOME"] = _resolve_hermes_home()
         try:
-            resp = client.chat.completions.create(
-                model=cfg.model,
-                messages=[
-                    {"role": "system", "content": system},
-                    {"role": "user", "content": user_content},
-                ],
-                temperature=0.7,
-                max_tokens=4000,
+            proc = subprocess.run(
+                [self._hermes_exe, "--profile", codename, "--ignore-rules", "-z", task],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=_DISPATCH_TIMEOUT_S,
+                cwd=str(Path(os.environ.get("TEMP", "."))),
+                env=sub_env,
+                check=False,
             )
-            text = resp.choices[0].message.content or ""
-        except Exception:
+        except subprocess.TimeoutExpired:
             bus.set_agent(codename, state="error")
-            log.exception("Subagent %s call failed", codename)
-            raise
+            log.error("Subagent %s timed out after %ds", codename, _DISPATCH_TIMEOUT_S)
+            raise RuntimeError(f"{codename} timed out after {_DISPATCH_TIMEOUT_S}s")
+
+        if proc.returncode != 0:
+            bus.set_agent(codename, state="error")
+            # Hermes -z prints errors to stderr and exits non-zero.
+            err = (proc.stderr or "").strip()[:500]
+            log.error("Subagent %s exit %d: %s", codename, proc.returncode, err)
+            raise RuntimeError(f"{codename} dispatch failed: {err or 'unknown error'}")
+
+        text = (proc.stdout or "").strip()
+        if not text:
+            bus.set_agent(codename, state="error")
+            err = (proc.stderr or "").strip()[:500]
+            raise RuntimeError(f"{codename} returned empty response. stderr: {err}")
 
         elapsed = (_dt.datetime.now() - t0).total_seconds()
         slug = _slug(task)

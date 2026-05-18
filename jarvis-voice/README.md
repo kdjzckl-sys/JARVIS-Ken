@@ -1,11 +1,34 @@
 # jarvis-voice
 
-Two parallel paths into the JARVIS vault, running from one tray daemon:
+Voice-only Iron-Man-style assistant for the JARVIS vault. Wake-word + spoken intent drives every flow: briefing, resume, decide, coach, capture, subagent dispatch. No hotkeys by default.
 
-1. **Say "Hey Jarvis"** → JARVIS wakes, opens the cockpit UI in Chrome, and reads a brief overview of your day in a British voice. Returns to idle.
-2. **Hold a hotkey** → records while held, transcribes locally with Whisper, routes the text to the right vault file. Releases → written.
+Say **"Hey Jarvis"** → JARVIS opens the cockpit, listens for an intent, and acts. Some intents speak back (morning brief, resume, decide, coach). Most stay silent — capture is a microphone, not a chatterbox.
 
-Everything local. Wake-word detection via openWakeWord (offline ML), STT via local Whisper, TTS via local Piper. No cloud anywhere.
+Everything except per-agent LLM calls runs locally: wake-word via openWakeWord, STT via faster-whisper, TTS via Piper (offline neural). No cloud audio dependencies.
+
+---
+
+## What you can say
+
+Wake word first ("Hey Jarvis"), then any of:
+
+| You say | What happens |
+| --- | --- |
+| *(silence after wake)* | JARVIS speaks the morning brief (compass + top 3 + inbox + drift). |
+| `morning brief` / `brief me` / `what's today` | Same. Spoken focus contract. |
+| `resume <area>` / `back to <area>` | Sub-20s spoken context for that area (parked.md + state.md). |
+| `decide <topic>` / `let's decide …` | Enters decide mode. JARVIS asks questions, you answer, mic stays open until you say "done". Transcript saved to `decisions/`. |
+| `coach me` / `push me on <topic>` | Socratic mode. Hard questions. Saved to today's daily journal. |
+| `stop` / `quiet` / `shut up` | Cuts current speech instantly. |
+| `<area>: <thought>` | Logs to `areas/<area>/state.md`. |
+| `park <area> <thought>` | Logs to `areas/<area>/parked.md`. |
+| `mercedes/aston/bugatti/ferrari <task>` | Dispatches the subagent. |
+| `open <url>` / `start <app>` | Voice-gated shell (allowlist + hard deny-list). |
+| *(anything else)* | Falls through to LLM intent classifier or `inbox.md`. |
+
+**Voice barge-in is on.** Speak over JARVIS mid-sentence and he stops. If he interrupts himself (his own audio leaks into the mic), raise `converse.barge_in_threshold` in `config.yaml`.
+
+---
 
 ## Install (Windows)
 
@@ -15,66 +38,30 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 copy config.example.yaml config.yaml
-notepad config.yaml
+notepad config.yaml      # edit vault_path if it isn't C:\Users\<you>\Downloads\JARVIS
 ```
 
-The faster-whisper / CUDA situation:
+API keys go in `jarvis-voice/.env` (voice is fully offline; keys only power LLM features):
 
-- **CPU (default)**: nothing extra. `base.en` + `int8` runs near real-time. Keep `device: "cpu"`.
-- **GPU (NVIDIA)**: install CUDA 12.x + cuDNN 9.x, then set `device: "cuda"` and `compute_type: "float16"`. `medium.en` becomes practical.
-
-## TTS backend
-
-Two backends, picked in `config.yaml` → `tts.backend`:
-
-### `piper` (default) — neural, offline, British male
-
-Recommended. Microsoft removed George Desktop from Windows 11, so SAPI gives you Hazel (female) only. Piper has multiple British male voices that sound like real humans, fully offline.
-
-On first run the chosen voice's model is auto-downloaded (~60 MB) to:
-
-```text
-%USERPROFILE%\.jarvis-voice\piper-models\
+```env
+GROQ_API_KEY=...              # intent classifier + converse composer
+GOOGLE_API_KEY_MERCEDES=...   # subagents (optional)
+MISTRAL_API_KEY=...
+CEREBRAS_API_KEY=...
+GOOGLE_API_KEY_FERRARI=...
 ```
 
-Available voices (see `tts_piper.py:PIPER_VOICES` to add more):
+Without `GROQ_API_KEY`, the intent classifier is bypassed (ambiguous utterances land in `inbox.md`) and converse mode short-circuits with "Composer offline."
 
-| `piper_voice` | What it sounds like |
-| --- | --- |
-| `alan` | British male, calm, London-ish — closest fit to movie JARVIS in spirit |
-| `northern` | British male, Northern English accent |
-| `southern-female` | British female, Southern English accent |
+---
 
-### `sapi` — Windows SAPI5 via pyttsx3
-
-Free, instant, no download. On Windows 11 you get **Microsoft Hazel Desktop (en-GB)** after installing the English (UK) language pack via PowerShell:
-
-```powershell
-# in an Administrator PowerShell
-Install-Language en-GB
-```
-
-If `Install-Language` errors with code `0x80070774` ("partially installed"), it usually still got Hazel through — verify with:
-
-```powershell
-Add-Type -AssemblyName System.Speech
-(New-Object System.Speech.Synthesis.SpeechSynthesizer).GetInstalledVoices() | ForEach-Object { $_.VoiceInfo } | Format-Table Name, Culture
-```
-
-You want `Microsoft Hazel Desktop` listed. Then set in config:
-
-```yaml
-tts:
-  backend: "sapi"
-```
-
-### Verify
+## Verify
 
 ```powershell
 python -m jarvis_voice.main --once
 ```
 
-The log shows which backend booted and which voice was selected. The briefing plays once and exits.
+Boots, reads the vault, speaks one briefing, exits. The log prints which TTS backend booted and any fallback events.
 
 ## Run
 
@@ -82,91 +69,82 @@ The log shows which backend booted and which voice was selected. The briefing pl
 python -m jarvis_voice.main
 ```
 
-A tray icon appears. Both paths are now active.
+A tray icon appears. Say "Hey Jarvis". For background auto-start at logon:
 
-### Wake-word path
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install\jarvis-autostart.ps1
+```
 
-Say **"Hey Jarvis"**. JARVIS:
+---
 
-1. Pauses listening (so its own audio doesn't re-trigger)
-2. Opens the cockpit (`http://localhost:3001`) in Chrome
-3. Reads compass + today + inbox count
-4. Speaks the briefing through Northern (Piper)
-5. Resumes listening after a 6-second cooldown
+## TTS — offline Piper, one facade
 
-The wake-word model is `hey_jarvis` from openWakeWord — a small (~5 MB) pretrained neural classifier. First run downloads the model automatically.
+`Speaker` (in `speaker.py`) wraps a primary backend (Piper) and an optional fallback (SAPI). All voice-out flows route through it so `interrupt()` and barge-in work uniformly.
 
-Tray menu → **Test briefing** fires a briefing without saying the wake word. Use it while tuning the script.
+| Backend | Why | Notes |
+| --- | --- | --- |
+| `piper` (primary) | Offline neural, British voices, free, no key | Auto-downloads ~60 MB on first use. Streams PCM into AudioOut for mid-utterance barge-in. |
+| `sapi` (fallback) | Windows-only, no install | Hazel female on most Win11 builds. Set `tts.fallback_backend: "sapi"` to wire it in. |
 
-### Hotkey path
+### Voice options
 
-Two hotkeys, two routing modes:
+Set `tts.piper_voice` in `config.yaml`:
+
+| Key | Sounds like |
+| --- | --- |
+| `alan` | British male, calm, London-ish |
+| `northern` (default) | British male, Northern English |
+| `southern-female` | British female, Southern English |
+
+Speed via `tts.piper_length_scale` (1.00 = default, 0.88 = brisker, 0.95 = measured).
+
+---
+
+## Converse mode (decide / coach)
+
+`decide` and `coach` enter a dialogue loop:
+
+1. You say "Hey Jarvis, decide hiring an AE."
+2. JARVIS asks the first question via Groq Llama 3.3 (composer).
+3. You answer. Mic stays open — no wake word needed inside the session.
+4. JARVIS asks the next question. Loop.
+5. When the composer detects the decision is reached (or you say "done"), JARVIS speaks a one-word close and writes the transcript:
+   - `decide` → `decisions/YYYY-MM-DD-slug.md`
+   - `coach`  → appended to today's daily journal under `## Coach`
+
+Cap: `converse.max_turns` (default 12). Silence ends the session cleanly.
+
+The composer prompt enforces the script discipline — no filler, no greetings, one question per turn, push back on weak answers. See `briefs.py` for the exact rules.
+
+---
+
+## Hotkeys
+
+Off by default. Set `hotkeys.enabled: true` in `config.yaml` to bring back:
 
 | Hotkey (hold) | Routing |
 | --- | --- |
-| **Ctrl+Alt+J** (quick) | Everything → `inbox.md` with timestamp |
-| **Ctrl+Alt+K** (directed) | First word(s) decide: see table below |
+| **Ctrl+Alt+J** | quick capture → `inbox.md` |
+| **Ctrl+Alt+K** | directed capture → routed by first word |
 
-Directed routing:
+If voice-out + wake-word capture is doing its job, you won't need these.
 
-| You say… | Lands in… |
-| --- | --- |
-| `park <area> <anything>` | `areas/<area>/parked.md` under `## Voice notes` |
-| `<area>: <thing>` | `areas/<area>/state.md` under `## Recent context` |
-| `<area> note <thing>` | `areas/<area>/state.md` under `## Recent context` |
-| `decide <thing>` / `decision <thing>` | `inbox.md` tagged `[DECISION]` |
-| `<area> <thing>` (bare) | best-effort match: `state.md` |
-| anything else | `inbox.md` tagged `[UNROUTED]` |
-
-Area names are read from `<vault>/areas/` at runtime — not hardcoded. The matcher is tolerant (handles "alt ego" / "alt-ego" / "altego").
-
-If you don't want the capture path at all, set `hotkeys.enabled: false` in `config.yaml`. The daemon will skip loading Whisper (saves ~250 MB of memory + 2s of startup).
-
-## What this trades off vs the original v1 spec
-
-Your day-1 spec for this layer said: no always-listening mic, no talk-back, no briefings. This combined build reverses all three on your explicit request. Both paths now coexist:
-
-| Day-1 rule | This build |
-| --- | --- |
-| Mic only hot while hotkey held | Mic always on for wake-word detection |
-| Vault is write-only target | Both paths — briefing reads vault, capture writes |
-| No personality, no wake word | "Hey Jarvis" → talks back |
-| Scope: capture only | Scope: capture + briefing + browser open |
-
-If you ever want to revert any of these (disable the wake-word path at night, etc.), the daemons are independent — `hotkeys.enabled: false` kills capture; deleting the `BriefingDaemon.start()` call in `main.py` kills the listener.
-
-## Tuning the wake word
-
-```yaml
-wake_word:
-  model: "hey_jarvis"      # try "alexa" if "Hey Jarvis" doesn't match your accent
-  threshold: 0.50          # 0.40 = sensitive (more false fires); 0.60 = strict
-  cooldown_s: 6.0          # post-wake silence so own audio doesn't re-trigger
-```
-
-The terminal log prints `[wake] 5s top score for 'hey_jarvis'=X.XXX threshold=0.50` every 5 seconds. Watch the score climb when you say "Hey Jarvis" — if your peak hits e.g. 0.42, drop threshold to 0.35 or speak louder/closer.
-
-## Tuning the voice
-
-```yaml
-tts:
-  preferred_voices: ["George", "Hazel", "Susan", "en-GB"]
-  rate: 175    # 165 = unhurried JARVIS pace; 190 = brisker
-  volume: 0.95
-```
+---
 
 ## Architecture (one paragraph)
 
-`main.py` boots a tray icon, a `BriefingDaemon` (which owns the continuous-listening `ClapListener` and the `TTS`), and — if `hotkeys.enabled` — a `CaptureDaemon` (which owns a separate one-shot `Recorder` and the lazy-loaded `Transcriber`) plus a `pynput.keyboard.Listener` for hotkey events. The two daemons share the `Pill` indicator and the `vault.append(...)` writer. Clap events → `BriefingDaemon._on_wake()` → pause listener → build briefing → TTS → resume. Hotkey press → spawn worker → start recorder. Hotkey release → spawn worker → stop recorder → transcribe → route → append. Both audio paths use independent `sounddevice` streams; sounddevice handles multiplexing the same device.
+`main.py` boots a tray icon, a `Speaker` (Piper primary), and a `BriefingDaemon`. The daemon owns a `WakeWordListener` (continuous mic for "Hey Jarvis"), a post-wake `Recorder` (4s intent capture), and a longer `Recorder` for converse turns. On wake, audio is captured, transcribed by `faster-whisper`, and handed to `Orchestrator.handle()`. The orchestrator runs three classifiers in order: (1) voice-out matcher in `voice_commands.py` for morning-brief/resume/decide/coach/stop; (2) keyword fast-path for agent codenames and vault verbs; (3) Groq Llama 3.3 intent classifier for ambiguous utterances. Voice-out flows speak via `Speaker.say_with_barge_in()` — `PiperTTS._stream_pcm()` yields int16 chunks into `audio_out.AudioOut.play_stream()` while `BargeInDetector` watches mic RMS and stops playback if the user speaks over JARVIS. Decide/coach enter converse mode (`_ConverseSession`); `BriefingDaemon._run_converse_loop()` keeps capturing turns until the session ends. Scripts come from `briefs.py` (resume) and `briefing.py` (morning brief); decide/coach questions are composed turn-by-turn by the configured LLM.
 
 ## Run on startup
 
-Task Scheduler → Create Basic Task → At log on → `pythonw.exe -m jarvis_voice.main --config <full-path>` with "Start in" the project folder.
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install\jarvis-autostart.ps1
+```
 
-## Three things to know
+Registers the `JarvisVoice` scheduled task (runs at logon, no console window, restarts on failure).
 
-1. **Default model + voice + latency.** `base.en` on CPU with `int8` for STT; SAPI `George` (or `Hazel` if you didn't install George) for TTS. STT post-release latency: ~1–2s for 10s of audio on a modern CPU desktop. Briefing TTS: depends on length, usually 4–12 seconds of speech for the standard sections. Tell me your GPU and I'll sharpen the STT number.
-2. **Most likely failure modes.**
-   - **Wake-word path**: false-wake on speech that sounds like "Hey Jarvis" — TV dialogue, podcasts, people on calls. Mitigation: raise `wake_word.threshold` to 0.60 or 0.65.
-   - **Hotkey path**: a Syncthing `.sync-conflict-…` file when a vault append collides with a remote write applying at the same instant. The retry-on-lock handles transient locks; this is the rare race where both wrote different bytes. Mitigation: a `/morning` step that greps for sync-conflict files.
-3. **One thing deliberately NOT in this build.** Voice-triggered slash commands ("Hey Jarvis, run /morning"). The wake word currently fires a fixed sequence — open Chrome + speak briefing. Letting "Hey Jarvis" be followed by an arbitrary command would require: a post-wake STT step, intent parsing, conversation state, slot-filling for ambiguity, and a dispatcher into the vault's slash commands. That's a third app. The current behavior is sharp on purpose: "Hey Jarvis" = morning briefing, hotkey = capture, type `/foo` in Claude Code = everything else.
+## Known limits
+
+- **Echo cancellation is not implemented.** Voice barge-in uses an RMS energy threshold with a warmup window — JARVIS's own audio still bleeds into the mic. If self-interrupt happens, raise `converse.barge_in_threshold` (default 0.08) and/or `barge_in_sustain_ms` (default 350).
+- **Composer needs a key.** Without `GROQ_API_KEY`, converse mode falls back to silence-driven end-of-session and the composer step short-circuits with "Composer offline."
+- **No real-time VAD turn-taking yet.** Each converse turn uses a fixed `turn_capture_seconds` window (default 30s). End-of-utterance VAD is a v2 item.

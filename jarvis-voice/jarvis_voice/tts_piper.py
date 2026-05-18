@@ -15,12 +15,13 @@ import os
 import threading
 import urllib.request
 from pathlib import Path
-from typing import Callable, Optional
+from typing import Callable, Iterator, Optional
 
 import numpy as np
 import sounddevice as sd
 
-from .config import TtsConfig
+from .audio_out import AudioOut, BargeInDetector, PLAY_BARGED_IN, PLAY_DONE, PLAY_INTERRUPTED
+from .config import ConverseConfig, TtsConfig
 
 log = logging.getLogger("jarvis_voice.tts_piper")
 
@@ -98,10 +99,25 @@ def _ensure_voice_files(voice_key: str) -> tuple[Path, Path]:
 
 
 class PiperTTS:
-    """Piper neural TTS. API matches the SAPI TTS class."""
+    """Piper neural TTS. API matches the SAPI TTS class.
 
-    def __init__(self, cfg: TtsConfig) -> None:
+    Two playback paths:
+      - `say(text)` — blocking, uninterruptible. For short acks where
+        latency matters more than barge-in.
+      - `say_with_barge_in(text, ...)` — streams chunks through AudioOut
+        so the user can speak over JARVIS and cut him off. Used by all
+        voice-out flows (morning brief, resume, converse questions).
+    """
+
+    def __init__(
+        self,
+        cfg: TtsConfig,
+        *,
+        audio_device: Optional[int] = None,
+        converse_cfg: Optional[ConverseConfig] = None,
+    ) -> None:
         self._cfg = cfg
+        self._converse = converse_cfg
         voice_key = cfg.piper_voice
         log.info(
             "Loading Piper voice: %s (%s)",
@@ -119,11 +135,16 @@ class PiperTTS:
             volume=cfg.volume,
         )
         self._lock = threading.Lock()
+        self._audio_out = AudioOut(device=audio_device)
         log.info(
             "Piper ready. Sample rate: %d Hz, length_scale: %.2f",
             self._voice.config.sample_rate,
             cfg.piper_length_scale,
         )
+
+    # ------------------------------------------------------------------
+    # Standard TTS protocol
+    # ------------------------------------------------------------------
 
     def say(self, text: str, on_done: Optional[Callable[[], None]] = None) -> None:
         if not text.strip():
@@ -143,6 +164,63 @@ class PiperTTS:
                         on_done()
                     except Exception:
                         log.exception("on_done handler raised")
+
+    def shutdown(self) -> None:
+        # nothing to clean up — sounddevice manages its own stream lifecycle
+        pass
+
+    # ------------------------------------------------------------------
+    # Extensions — interrupt + barge-in
+    # ------------------------------------------------------------------
+
+    def interrupt(self) -> None:
+        """Stop the current barge-in playback mid-stream."""
+        self._audio_out.interrupt()
+
+    @property
+    def is_speaking(self) -> bool:
+        return self._audio_out.is_playing
+
+    def say_with_barge_in(
+        self,
+        text: str,
+        *,
+        on_barge_in: Optional[Callable[[], None]] = None,
+    ) -> str:
+        """Speak with voice barge-in armed. Returns PLAY_DONE / PLAY_INTERRUPTED / PLAY_BARGED_IN."""
+        if not text.strip():
+            return PLAY_DONE
+        with self._lock:
+            log.info(
+                "Speaking (barge-in armed): %s",
+                text[:120] + ("…" if len(text) > 120 else ""),
+            )
+            sample_rate = self._voice.config.sample_rate
+            pcm_iter = self._stream_pcm(text)
+            barge = self._build_barge_in()
+            if barge is not None and on_barge_in is not None:
+                user_hook = on_barge_in
+                original_start = barge.start
+                def _wrapped_start(cb: Callable[[], None]) -> None:
+                    def _chained() -> None:
+                        try:
+                            user_hook()
+                        finally:
+                            cb()
+                    original_start(_chained)
+                barge.start = _wrapped_start  # type: ignore[assignment]
+            status = self._audio_out.play_stream(
+                pcm_iter, sample_rate, barge_in=barge,
+            )
+            if status == PLAY_BARGED_IN:
+                log.info("Playback barged in by user.")
+            elif status == PLAY_INTERRUPTED:
+                log.info("Playback interrupted.")
+            return status
+
+    # ------------------------------------------------------------------
+    # Internals
+    # ------------------------------------------------------------------
 
     def _synth_and_play(self, text: str) -> None:
         # synthesize() yields AudioChunk with audio_float_array (float32 numpy).
@@ -164,6 +242,27 @@ class PiperTTS:
         sd.play(audio, samplerate=sample_rate)
         sd.wait()
 
-    def shutdown(self) -> None:
-        # nothing to clean up — sounddevice manages its own stream lifecycle
-        pass
+    def _stream_pcm(self, text: str) -> Iterator[bytes]:
+        """Yield int16 PCM byte chunks as Piper synthesizes them.
+
+        AudioOut expects little-endian int16 mono. Piper yields float32 in
+        [-1, 1]; we clip and scale per chunk to keep memory flat and let
+        AudioOut start playing while later chunks are still being made.
+        """
+        for chunk in self._voice.synthesize(text, syn_config=self._syn_cfg):
+            arr = np.asarray(chunk.audio_float_array, dtype=np.float32)
+            if arr.size == 0:
+                continue
+            pcm = (np.clip(arr, -1.0, 1.0) * 32767.0).astype(np.int16)
+            yield pcm.tobytes()
+
+    def _build_barge_in(self) -> Optional[BargeInDetector]:
+        cv = self._converse
+        if cv is None or not cv.barge_in_enabled:
+            return None
+        return BargeInDetector(
+            device=None,
+            sample_rate=16000,
+            threshold=cv.barge_in_threshold,
+            sustain_ms=cv.barge_in_sustain_ms,
+        )

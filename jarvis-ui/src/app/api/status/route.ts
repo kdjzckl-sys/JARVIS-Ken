@@ -18,6 +18,7 @@ const EMPTY = {
     aston:    { state: "idle", last_run: null, last_brief: null },
     bugatti:  { state: "idle", last_run: null, last_brief: null },
     ferrari:  { state: "idle", last_run: null, last_brief: null },
+    bmw:      { state: "idle", last_run: null, last_brief: null },
   },
 };
 
