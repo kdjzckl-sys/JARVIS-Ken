@@ -11,11 +11,11 @@ One-time configuration so sources land in the right place automatically. Keep th
 
 ## 1. Obsidian vault root
 
-Open Obsidian on the **outer** folder: `C:\Users\lionelke\Downloads\JARVIS`. Not the inner `JARVIS\JARVIS\` — that's a leftover starter vault and should be either deleted or ignored.
+Open Obsidian on `C:\Users\lionelke\Downloads\JARVIS\JARVIS`. The wiki lives at `wiki/` inside that vault. The outer `C:\Users\lionelke\Downloads\JARVIS` is the git repo root but is **not** the Obsidian vault.
 
-Already configured in `.obsidian/app.json`:
+Already configured in `JARVIS\.obsidian\app.json`:
 
-- `attachmentFolderPath: wiki/raw/assets` — downloaded images land here.
+- `attachmentFolderPath: wiki/raw/assets` — downloaded images land here (path is vault-relative, so it resolves to `JARVIS/wiki/raw/assets` on disk).
 - Hotkey `Ctrl+Shift+D` runs "Download attachments for current file" — hit it after clipping a web article and all referenced images get pulled local.
 
 ## 2. Obsidian Web Clipper (browser extension)
@@ -24,8 +24,8 @@ This is browser-side config — has to be done manually in the extension, not in
 
 In the Web Clipper settings:
 
-- **Vault:** the outer JARVIS folder (whatever Obsidian shows as the vault name when opened on `C:\Users\lionelke\Downloads\JARVIS`).
-- **Note location / folder:** `wiki/raw/web`
+- **Vault:** whatever Obsidian shows as the vault name when opened on `C:\Users\lionelke\Downloads\JARVIS\JARVIS`.
+- **Note location / folder:** `wiki/raw/web` (vault-relative).
 - **Filename template:** `{{date}}-{{title|slug}}` — produces files like `2026-05-18-some-article.md`. Matches the convention in `raw/README.md`.
 - **Tags:** at minimum `clippings`. Optional: per-template tags by domain.
 

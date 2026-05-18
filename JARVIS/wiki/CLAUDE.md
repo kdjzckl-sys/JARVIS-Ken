@@ -135,7 +135,7 @@ The wiki sits beside the JARVIS chief-of-staff system; it does not replace it.
 - **JARVIS owns**: attention state (compass, focus contracts, daily notes, parking), area state, decisions, drift watch.
 - **Wiki owns**: external knowledge (articles, papers, research), domain models (entities, concepts), and saved syntheses.
 - **Overlap**: subagent research outputs. When Kenneth runs `/dispatch` and Mercedes/Aston/Bugatti/Ferrari/deep return a brief, save the brief to `wiki/raw/agents/<agent>/<YYYY-MM-DD>-<slug>.md`, then run the standard ingest workflow on it.
-- **Decisions** (`decisions/`) stay in JARVIS root. The wiki can link to them — `[[../decisions/2026-05-18-pick-x.md]]` — but never modifies them.
+- **Decisions** (`decisions/`) stay in the JARVIS repo root (two levels above the wiki — `../../decisions/` from `wiki/`, or `../../../../decisions/` from a `pages/<category>/<page>.md`). The wiki can link to them but never modifies them.
 - **Daily notes** stay in JARVIS root. If a daily-note insight is worth keeping long-term, ingest it as a `raw/manual/` source and process normally.
 - **Compass and memory** live in JARVIS root. The wiki references them; it never edits them. The compass is sacred.
 

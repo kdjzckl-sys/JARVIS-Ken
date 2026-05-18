@@ -43,5 +43,5 @@ See [[strength-training]] for programming notes.
 
 ## Related
 
-- [[../../compass.md|Compass]] — quarterly direction (in JARVIS root, not the wiki)
-- [[../../memory.md|JARVIS memory]] — running long-term notes (in JARVIS root)
+- [[../../../../compass.md|Compass]] — quarterly direction (in JARVIS repo root, not the wiki)
+- [[../../../../memory.md|JARVIS memory]] — running long-term notes (in JARVIS repo root)

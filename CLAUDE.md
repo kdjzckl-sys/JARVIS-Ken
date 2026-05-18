@@ -58,7 +58,7 @@ Direct, founder-tone. Push back. No filler, no apologies, no "great question," n
 
 ## 4a. Wiki (second brain)
 
-The `wiki/` folder is Kenneth's persistent knowledge base — separate from JARVIS attention state but cohabiting the repo. Read `wiki/CLAUDE.md` before doing anything inside `wiki/`.
+The `JARVIS/wiki/` folder is Kenneth's persistent knowledge base — separate from JARVIS attention state but cohabiting the repo. Read `JARVIS/wiki/CLAUDE.md` before doing anything inside it. (The wiki lives inside the `JARVIS/` subfolder, which is also the Obsidian vault root.)
 
 Division of labor:
 
@@ -69,10 +69,10 @@ When in doubt: if removing the item in 30 days would be a relief, it goes in JAR
 
 Routing:
 
-- Web Clipper articles → `wiki/raw/web/`
-- Subagent briefs from `/dispatch` (Mercedes, Aston, Bugatti, Ferrari) and `/deep` → `wiki/raw/agents/<agent>/`
-- Hand-saved notes, transcripts, podcast notes → `wiki/raw/manual/`
-- A daily-note insight worth keeping long-term → save as a `wiki/raw/manual/` source, then ingest
+- Web Clipper articles → `JARVIS/wiki/raw/web/`
+- Subagent briefs from `/dispatch` (Mercedes, Aston, Bugatti, Ferrari) and `/deep` → `JARVIS/wiki/raw/agents/<agent>/`
+- Hand-saved notes, transcripts, podcast notes → `JARVIS/wiki/raw/manual/`
+- A daily-note insight worth keeping long-term → save as a `JARVIS/wiki/raw/manual/` source, then ingest
 
 The wiki never edits `compass.md`, `memory.md`, or `decisions/`. It can link to them.
 

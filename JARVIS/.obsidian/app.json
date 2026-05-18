@@ -1,1 +1,9 @@
-{}
+{
+  "attachmentFolderPath": "wiki/raw/assets",
+  "newFileLocation": "current",
+  "useMarkdownLinks": false,
+  "newLinkFormat": "shortest",
+  "alwaysUpdateLinks": true,
+  "showUnsupportedFiles": false,
+  "promptDelete": true
+}

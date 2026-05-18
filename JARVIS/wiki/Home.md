@@ -30,6 +30,7 @@ How sources get in: Obsidian Web Clipper to `raw/web/`, subagent briefs to `raw/
 ### Browse
 - [[index]] — content-oriented catalog of every page
 - [[log]] — chronological record of what was ingested, when
+- [[SETUP]] — one-time Obsidian + Web Clipper config
 
 ## How to use this with me
 

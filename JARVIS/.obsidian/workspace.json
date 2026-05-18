@@ -1,20 +1,20 @@
 {
   "main": {
-    "id": "a405e12ca002f70a",
+    "id": "56062ba1d5485bfe",
     "type": "split",
     "children": [
       {
-        "id": "57757de9f9a0109c",
+        "id": "2daca28257770683",
         "type": "tabs",
         "children": [
           {
-            "id": "1eb8955dca02ef78",
+            "id": "e1c98c3637601ccd",
             "type": "leaf",
             "state": {
-              "type": "empty",
+              "type": "graph",
               "state": {},
-              "icon": "lucide-file",
-              "title": "New tab"
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
             }
           }
         ]
@@ -23,15 +23,15 @@
     "direction": "vertical"
   },
   "left": {
-    "id": "ef2076f2386082c4",
+    "id": "5736f2e9129ff324",
     "type": "split",
     "children": [
       {
-        "id": "c6dac2a252589684",
+        "id": "60faccfe996f5b7e",
         "type": "tabs",
         "children": [
           {
-            "id": "ccf417a18eda8c0c",
+            "id": "4ca32c78318b6119",
             "type": "leaf",
             "state": {
               "type": "file-explorer",
@@ -44,7 +44,7 @@
             }
           },
           {
-            "id": "a3c5f2c96178da09",
+            "id": "7b5ca2be0dd4b623",
             "type": "leaf",
             "state": {
               "type": "search",
@@ -61,7 +61,7 @@
             }
           },
           {
-            "id": "1baca7a113a4b574",
+            "id": "b347963c714904c1",
             "type": "leaf",
             "state": {
               "type": "bookmarks",
@@ -77,15 +77,15 @@
     "width": 300
   },
   "right": {
-    "id": "31117ec83d06dc8d",
+    "id": "7a0c9c35355ce8d5",
     "type": "split",
     "children": [
       {
-        "id": "f0d94c61212fda1d",
+        "id": "ecae6bd95b993359",
         "type": "tabs",
         "children": [
           {
-            "id": "70918985ff784049",
+            "id": "0f126fde27d7b9e6",
             "type": "leaf",
             "state": {
               "type": "backlink",
@@ -103,7 +103,7 @@
             }
           },
           {
-            "id": "3f342c9d45145a0d",
+            "id": "199cfd2ba5a47114",
             "type": "leaf",
             "state": {
               "type": "outgoing-link",
@@ -116,7 +116,7 @@
             }
           },
           {
-            "id": "fce0f1a29cde13f9",
+            "id": "391ac22924352e58",
             "type": "leaf",
             "state": {
               "type": "tag",
@@ -131,7 +131,7 @@
             }
           },
           {
-            "id": "91a0b6755cbefa42",
+            "id": "d5c2bea20609c811",
             "type": "leaf",
             "state": {
               "type": "all-properties",
@@ -145,7 +145,7 @@
             }
           },
           {
-            "id": "412ddf7a29ce83ad",
+            "id": "1e37eaa3b574c411",
             "type": "leaf",
             "state": {
               "type": "outline",
@@ -170,49 +170,16 @@
       "switcher:Open quick switcher": false,
       "graph:Open graph view": false,
       "canvas:Create new canvas": false,
-      "daily-notes:Open today's daily note": false,
       "templates:Insert template": false,
       "command-palette:Open command palette": false,
       "bases:Create new base": false
     }
   },
-  "active": "1eb8955dca02ef78",
+  "active": "e1c98c3637601ccd",
   "lastOpenFiles": [
-    "obsidian-second-brain/media/banner.png",
-    "Clippings/Waiting for motivation to strike Try rethinking that.md",
-    "Clippings",
-    "Welcome.md",
-    "create a link.md",
-    "obsidian-second-brain/CHANGELOG.md",
-    "obsidian-second-brain/hooks/validate-ai-first.hook.yaml",
-    "obsidian-second-brain/hooks/validate-ai-first.sh",
-    "obsidian-second-brain/hooks/obsidian-bg-agent.sh",
-    "obsidian-second-brain/hooks",
-    "obsidian-second-brain/media",
-    "obsidian-second-brain/examples/sample-vault/wiki/logs/2026-04-27 — Tide retention rebuild.md",
-    "obsidian-second-brain/examples/sample-vault/Projects/Tide.md",
-    "obsidian-second-brain/examples/sample-vault/wiki/logs",
-    "obsidian-second-brain/examples/sample-vault/people/Sam Patel.md",
-    "obsidian-second-brain/examples/sample-vault/people/Alex Rivera.md",
-    "obsidian-second-brain/examples/sample-vault/Ideas/2026-04-27 — Streak insurance feature.md",
-    "obsidian-second-brain/examples/sample-vault/Daily/2026-04-27.md",
-    "obsidian-second-brain/examples/sample-vault/_CLAUDE.md",
-    "obsidian-second-brain/examples/sample-vault/Projects",
-    "obsidian-second-brain/examples/sample-vault/wiki",
-    "obsidian-second-brain/examples/sample-vault/people",
-    "obsidian-second-brain/examples/README.md",
-    "obsidian-second-brain/references/claude-md-template.md",
-    "obsidian-second-brain/references/write-rules.md",
-    "obsidian-second-brain/references/vault-schema.md",
-    "obsidian-second-brain/references/claude-md-assistant-template.md",
-    "obsidian-second-brain/references/ai-first-rules.md",
-    "obsidian-second-brain/commands/youtube.md",
-    "obsidian-second-brain/commands/x-read.md",
-    "obsidian-second-brain/commands/x-pulse.md",
-    "obsidian-second-brain/commands/research.md",
-    "obsidian-second-brain/commands/obsidian-world.md",
-    "obsidian-second-brain/commands/research-deep.md",
-    "obsidian-second-brain/commands/obsidian-visualize.md",
-    "obsidian-second-brain/commands/obsidian-task.md"
+    "wiki/pages/concepts/strength-training.md.tmp.10800.3a990ca6cc15",
+    "wiki/pages/concepts/goal-setting.md",
+    "wiki/pages/sources/2026-05-18-waiting-for-motivation-rethink.md",
+    "wiki/pages/people/kenneth.md"
   ]
 }
