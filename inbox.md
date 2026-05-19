@@ -11,3 +11,9 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-05-17 20:20] We will see you in June.
 - [2026-05-18 16:03] I miss him so badly. I just want to help him make his son like a... Me neither.
 - [2026-05-19 00:10] dispatch bugatti agent
+- [2026-05-19 00:33] age harvest age harvest age
+- [2026-05-19 00:34] H-R-Vist, H-R-Vist, H-R-Vist, H-R-Vist.
+- [2026-05-19 07:45] Can I be careful?
+- [2026-05-19 10:17] [SHELL-DENIED] `explorer.exe shell:inbox` — not on allowlist
+- [2026-05-19 10:17] inbox.
+- [2026-05-19 10:19] for our agent to do some work.

@@ -140,6 +140,7 @@ export function AgentStatusOverlay() {
       {/* No bottom-center main-state label. The orb's motion encodes state —
           color/distort/speed for the mode, amplitude for live audio. Adding
           a text label would re-introduce the seam this rewrite removed. */}
+
     </div>
   );
 }
