@@ -111,9 +111,15 @@ const FRAGMENT_SHADER = /* glsl */ `
 function ParticleOrb({ mode, amplitude }: { mode: OrbMode; amplitude: number }) {
   const cfg = MODES[mode];
 
-  // Build geometry imperatively — R3F's <bufferAttribute> JSX form is
-  // version-sensitive; constructing the BufferGeometry in code dodges the
-  // JSX attach quirks entirely.
+  // Mirror cfg + amplitude into refs so useFrame always reads the freshest
+  // values regardless of R3F's callback-registration semantics. Without this,
+  // mode changes propagate the prop but the useFrame closure can fire on
+  // stale `cfg` for a beat, which manifests as "orb never updates."
+  const cfgRef = useRef(cfg);
+  cfgRef.current = cfg;
+  const ampTarget = useRef(amplitude);
+  ampTarget.current = amplitude;
+
   const geometry = useMemo(() => {
     const g = new THREE.BufferGeometry();
     const positions = generateSpherePositions(PARTICLE_COUNT, SPHERE_RADIUS);
@@ -121,8 +127,6 @@ function ParticleOrb({ mode, amplitude }: { mode: OrbMode; amplitude: number }) 
     return g;
   }, []);
 
-  // Build material imperatively so we can hold uniform refs without going
-  // through JSX gymnastics. ShaderMaterial uniforms get mutated each frame.
   const material = useMemo(() => {
     return new THREE.ShaderMaterial({
       vertexShader: VERTEX_SHADER,
@@ -140,30 +144,29 @@ function ParticleOrb({ mode, amplitude }: { mode: OrbMode; amplitude: number }) 
         uAmplitude: { value: 0 },
       },
     });
-    // Re-create only when shader sources change — never (mode changes mutate uniforms).
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Build Points ONCE. The previous version called `new THREE.Points(...)`
+  // inline on every render, which forces R3F to unmount + remount the
+  // primitive — eating the first frames after each mode change.
+  const points = useMemo(
+    () => new THREE.Points(geometry, material),
+    [geometry, material],
+  );
+
   const groupRef = useRef<THREE.Group>(null);
-  // Low-pass filter on amplitude. Raw RMS at 15 Hz looks twitchy; a fast-
-  // attack / slower-decay envelope reads as breath rather than static.
   const smoothedAmp = useRef(0);
-  // Ref keeps the freshest amplitude visible inside useFrame without forcing
-  // a re-render or a re-bound closure each tick.
-  const ampTarget = useRef(amplitude);
-  ampTarget.current = amplitude;
 
   useFrame(({ clock }, delta) => {
+    const cfg = cfgRef.current;
     const t = clock.getElapsedTime();
     const u = material.uniforms;
 
-    // Envelope: fast attack (rise to a louder signal in ~80 ms), slower
-    // decay (settle back over ~250 ms). Without this the orb visibly
-    // judders on every audio block.
     const target = ampTarget.current;
     const k = smoothedAmp.current < target
-      ? 1 - Math.exp(-delta / 0.08)   // attack
-      : 1 - Math.exp(-delta / 0.25);  // release
+      ? 1 - Math.exp(-delta / 0.08)
+      : 1 - Math.exp(-delta / 0.25);
     smoothedAmp.current += (target - smoothedAmp.current) * k;
     const a = smoothedAmp.current;
 
@@ -183,8 +186,7 @@ function ParticleOrb({ mode, amplitude }: { mode: OrbMode; amplitude: number }) 
 
   return (
     <group ref={groupRef}>
-      {/* primitive lets us pass a manually-built three.js Object3D directly */}
-      <primitive object={new THREE.Points(geometry, material)} />
+      <primitive object={points} />
     </group>
   );
 }
@@ -211,6 +213,7 @@ interface Props {
  * viewport at z-0 alongside the satellite agent orbs.
  */
 export function CentralOrb({ mode, size = 38, amplitude = 0 }: Props) {
+  const cfg = MODES[mode];
   return (
     <div
       aria-hidden
@@ -224,6 +227,27 @@ export function CentralOrb({ mode, size = 38, amplitude = 0 }: Props) {
         zIndex: 0,
       }}
     >
+      {/* TEMP DEBUG — visible color swatch + mode text proves prop drilling.
+          If this changes color but the particles stay the same, the bug is
+          in the WebGL render path, not the data flow. Remove after debugging. */}
+      <div
+        style={{
+          position: "absolute",
+          top: -40,
+          left: "50%",
+          transform: "translateX(-50%)",
+          padding: "4px 10px",
+          background: "rgba(0,0,0,0.85)",
+          color: cfg.color,
+          font: "12px monospace",
+          border: `2px solid ${cfg.color}`,
+          borderRadius: 4,
+          whiteSpace: "nowrap",
+          zIndex: 100,
+        }}
+      >
+        ORB sees: {mode} · {cfg.color} · amp={amplitude.toFixed(3)}
+      </div>
       <Canvas
         camera={{ position: [0, 0, 3], fov: 45 }}
         dpr={[1, 2]}
@@ -235,7 +259,14 @@ export function CentralOrb({ mode, size = 38, amplitude = 0 }: Props) {
         }}
         style={{ background: "transparent" }}
       >
-        <ParticleOrb mode={mode} amplitude={amplitude} />
+        {/* TEMP DEBUG — basic mesh to verify R3F + WebGL are alive at all.
+            If this red cube shows up, particles failing is a shader bug. */}
+        <ambientLight intensity={1} />
+        <mesh position={[0, 0, 0]}>
+          <boxGeometry args={[1, 1, 1]} />
+          <meshBasicMaterial color="red" />
+        </mesh>
+        <ParticleOrb key={mode} mode={mode} amplitude={amplitude} />
       </Canvas>
     </div>
   );

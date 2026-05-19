@@ -1,4 +1,5 @@
 import { AutoRefresh } from "@/components/AutoRefresh";
+import { DebugHud } from "@/components/DebugHud";
 import { Header } from "@/components/Header";
 import { QuickCapture } from "@/components/QuickCapture";
 import { AgentStatusOverlay } from "@/components/theater/AgentStatusOverlay";
@@ -21,6 +22,7 @@ export default async function Dashboard() {
     <div className="relative flex h-screen flex-col">
       <HudRings />
       <AgentStatusOverlay />
+      <DebugHud />
       <AutoRefresh />
       <Boot />
       <Header

@@ -17,3 +17,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-05-19 10:17] [SHELL-DENIED] `explorer.exe shell:inbox` — not on allowlist
 - [2026-05-19 10:17] inbox.
 - [2026-05-19 10:19] for our agent to do some work.
+- [2026-05-19 11:05] [SHELL-DENIED] `power on` — not on allowlist
+- [2026-05-19 11:05] on.
+- [2026-05-19 11:12] Where is he?
