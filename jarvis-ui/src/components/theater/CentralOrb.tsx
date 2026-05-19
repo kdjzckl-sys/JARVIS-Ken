@@ -76,6 +76,7 @@ const VERTEX_SHADER = /* glsl */ `
   uniform float uSpeed;
   uniform float uScale;
   uniform float uPointSize;
+  uniform float uAmplitude;   // smoothed live audio amplitude in [0, 1]
   varying float vAlpha;
 
   ${NOISE_GLSL}
@@ -83,7 +84,10 @@ const VERTEX_SHADER = /* glsl */ `
   void main() {
     vec3 dir = normalize(position);
     float n = vnoise(position * 2.4 + uTime * uSpeed);
-    vec3 displaced = position + dir * (n - 0.5) * 2.0 * uDistort;
+    // Audio-reactive radial kick: louder voice => particles push outward.
+    // 0 amp = the base noise displacement; high amp = ~+30% radial throw.
+    float ampPush = 1.0 + uAmplitude * 0.30;
+    vec3 displaced = position + dir * (n - 0.5) * 2.0 * uDistort * ampPush;
     displaced *= uScale;
     vec4 mvPos = modelViewMatrix * vec4(displaced, 1.0);
     gl_Position = projectionMatrix * mvPos;
@@ -104,7 +108,7 @@ const FRAGMENT_SHADER = /* glsl */ `
   }
 `;
 
-function ParticleOrb({ mode }: { mode: OrbMode }) {
+function ParticleOrb({ mode, amplitude }: { mode: OrbMode; amplitude: number }) {
   const cfg = MODES[mode];
 
   // Build geometry imperatively — R3F's <bufferAttribute> JSX form is
@@ -133,6 +137,7 @@ function ParticleOrb({ mode }: { mode: OrbMode }) {
         uScale: { value: 1.0 },
         uPointSize: { value: 5.0 },
         uColor: { value: new THREE.Color(cfg.color) },
+        uAmplitude: { value: 0 },
       },
     });
     // Re-create only when shader sources change — never (mode changes mutate uniforms).
@@ -140,14 +145,35 @@ function ParticleOrb({ mode }: { mode: OrbMode }) {
   }, []);
 
   const groupRef = useRef<THREE.Group>(null);
+  // Low-pass filter on amplitude. Raw RMS at 15 Hz looks twitchy; a fast-
+  // attack / slower-decay envelope reads as breath rather than static.
+  const smoothedAmp = useRef(0);
+  // Ref keeps the freshest amplitude visible inside useFrame without forcing
+  // a re-render or a re-bound closure each tick.
+  const ampTarget = useRef(amplitude);
+  ampTarget.current = amplitude;
 
-  useFrame(({ clock }) => {
+  useFrame(({ clock }, delta) => {
     const t = clock.getElapsedTime();
     const u = material.uniforms;
+
+    // Envelope: fast attack (rise to a louder signal in ~80 ms), slower
+    // decay (settle back over ~250 ms). Without this the orb visibly
+    // judders on every audio block.
+    const target = ampTarget.current;
+    const k = smoothedAmp.current < target
+      ? 1 - Math.exp(-delta / 0.08)   // attack
+      : 1 - Math.exp(-delta / 0.25);  // release
+    smoothedAmp.current += (target - smoothedAmp.current) * k;
+    const a = smoothedAmp.current;
+
     u.uTime.value = t;
-    u.uDistort.value = cfg.distort + Math.sin(t * cfg.pulseHz * 0.6) * 0.04;
-    u.uSpeed.value = cfg.speed;
-    u.uScale.value = 1.0 + Math.sin(t * cfg.pulseHz * 2.0 * Math.PI) * cfg.pulse;
+    u.uDistort.value = cfg.distort + Math.sin(t * cfg.pulseHz * 0.6) * 0.04 + a * 0.18;
+    u.uSpeed.value = cfg.speed * (1 + a * 0.35);
+    u.uScale.value = 1.0
+      + Math.sin(t * cfg.pulseHz * 2.0 * Math.PI) * cfg.pulse
+      + a * 0.18;
+    u.uAmplitude.value = a;
     (u.uColor.value as THREE.Color).set(cfg.color);
     if (groupRef.current) {
       groupRef.current.rotation.y = t * 0.07;
@@ -167,6 +193,16 @@ interface Props {
   mode: OrbMode;
   /** Diameter in vmin. Default 38vmin. */
   size?: number;
+  /**
+   * Live audio amplitude in [0, 1]. Drives radial particle displacement and
+   * speed-up in `listening` and `speaking` states. Pass 0 (or omit) to keep
+   * the orb on its base motion only — useful for `thinking` / `idle` where
+   * there is no audio to react to.
+   *
+   * The orb internally low-pass filters this value, so it's safe to pass raw
+   * 15 Hz RMS samples without visible juddering.
+   */
+  amplitude?: number;
 }
 
 /**
@@ -174,7 +210,7 @@ interface Props {
  * canvas via gl.alpha=true + explicit clear color. Sits dead-center of the
  * viewport at z-0 alongside the satellite agent orbs.
  */
-export function CentralOrb({ mode, size = 38 }: Props) {
+export function CentralOrb({ mode, size = 38, amplitude = 0 }: Props) {
   return (
     <div
       aria-hidden
@@ -199,7 +235,7 @@ export function CentralOrb({ mode, size = 38 }: Props) {
         }}
         style={{ background: "transparent" }}
       >
-        <ParticleOrb mode={mode} />
+        <ParticleOrb mode={mode} amplitude={amplitude} />
       </Canvas>
     </div>
   );

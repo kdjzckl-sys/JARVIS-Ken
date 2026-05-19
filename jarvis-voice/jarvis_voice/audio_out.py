@@ -43,12 +43,18 @@ PLAY_BARGED_IN = "barged_in"       # voice barge-in fired
 class AudioOut:
     """Plays PCM int16 chunks. Interruptible. Re-usable across utterances."""
 
-    def __init__(self, device: Optional[int] = None) -> None:
+    def __init__(
+        self,
+        device: Optional[int] = None,
+        amp_callback: Optional[Callable[[float], None]] = None,
+    ) -> None:
         self._device = device
         self._stop = threading.Event()
         self._barged = threading.Event()
         self._lock = threading.Lock()
         self._is_playing = threading.Event()
+        # Receives RMS in [0, 1] per played chunk. Caller throttles/smooths.
+        self._amp_callback = amp_callback
 
     @property
     def is_playing(self) -> bool:
@@ -102,6 +108,16 @@ class AudioOut:
                     arr = np.frombuffer(chunk, dtype=np.int16)
                     if arr.size == 0:
                         continue
+                    if self._amp_callback is not None:
+                        try:
+                            # RMS of int16 normalized to [0, 1]. Compress as
+                            # with the mic path so normal TTS volume reads
+                            # somewhere in the upper-mid range, not flat.
+                            f = arr.astype(np.float32) / 32768.0
+                            rms = float(np.sqrt(np.mean(np.square(f))))
+                            self._amp_callback(min(1.0, rms * 3.0))
+                        except Exception:
+                            pass
                     # sd.OutputStream.write blocks until the device drains; the
                     # stop check between writes is what gives us sub-chunk
                     # interrupt latency.
@@ -117,6 +133,13 @@ class AudioOut:
                     pass
                 if barge_in is not None:
                     barge_in.stop()
+                # Decay tts_amp to zero so the orb visually returns to
+                # idle/listening immediately after the last chunk plays.
+                if self._amp_callback is not None:
+                    try:
+                        self._amp_callback(0.0)
+                    except Exception:
+                        pass
                 self._is_playing.clear()
             return status
 

@@ -13,12 +13,14 @@ const EMPTY = {
   last_wake: null,
   last_utterance: null,
   last_response: null,
+  mic_amp: 0,
+  tts_amp: 0,
   agents: {
-    mercedes: { state: "idle", last_run: null, last_brief: null },
-    aston:    { state: "idle", last_run: null, last_brief: null },
-    bugatti:  { state: "idle", last_run: null, last_brief: null },
-    ferrari:  { state: "idle", last_run: null, last_brief: null },
-    bmw:      { state: "idle", last_run: null, last_brief: null },
+    mercedes: { state: "idle", last_run: null, last_brief: null, last_error: null },
+    aston:    { state: "idle", last_run: null, last_brief: null, last_error: null },
+    bugatti:  { state: "idle", last_run: null, last_brief: null, last_error: null },
+    ferrari:  { state: "idle", last_run: null, last_brief: null, last_error: null },
+    bmw:      { state: "idle", last_run: null, last_brief: null, last_error: null },
   },
 };
 

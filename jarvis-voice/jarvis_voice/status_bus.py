@@ -32,7 +32,15 @@ class StatusBus:
             "last_wake": None,
             "last_utterance": None,
             "last_response": None,
-            "agents": {a: {"state": "idle", "last_run": None, "last_brief": None} for a in _AGENTS},
+            # mic_amp/tts_amp: normalized RMS in [0, 1] for live audio reactivity
+            # on the UI side. Updated at ~15 Hz during recording / playback;
+            # decay-to-zero handled by the audio path, not the bus.
+            "mic_amp": 0.0,
+            "tts_amp": 0.0,
+            "agents": {
+                a: {"state": "idle", "last_run": None, "last_brief": None, "last_error": None}
+                for a in _AGENTS
+            },
         }
         _RUNTIME_DIR.mkdir(parents=True, exist_ok=True)
         self._flush()
@@ -48,6 +56,36 @@ class StatusBus:
             return
         with self._lock:
             self._state["agents"][codename].update(fields)
+            self._flush()
+
+    def set_amp(self, channel: str, value: float) -> None:
+        """Hot-path amplitude write. Called at ~15 Hz from the audio threads.
+
+        `channel` is "mic" or "tts". The bus rounds + clamps and skips the
+        flush if the value is unchanged at three decimal places — keeps the
+        SSE delta dedupe and disk I/O honest under bursty input.
+        """
+        key = "mic_amp" if channel == "mic" else "tts_amp" if channel == "tts" else None
+        if key is None:
+            return
+        v = 0.0 if value < 0 else 1.0 if value > 1 else float(value)
+        v = round(v, 3)
+        with self._lock:
+            if self._state.get(key) == v:
+                return
+            self._state[key] = v
+            self._flush()
+
+    def set_agent_error(self, codename: str, error: str | None) -> None:
+        """Set last_error + state='error' atomically (or clear on None)."""
+        if codename not in _AGENTS:
+            return
+        with self._lock:
+            if error is None:
+                self._state["agents"][codename]["last_error"] = None
+            else:
+                self._state["agents"][codename]["last_error"] = error[:240]
+                self._state["agents"][codename]["state"] = "error"
             self._flush()
 
     def snapshot(self) -> dict[str, Any]:

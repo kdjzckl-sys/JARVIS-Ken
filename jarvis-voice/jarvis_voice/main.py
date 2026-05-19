@@ -25,6 +25,9 @@ from typing import Optional
 import pystray
 from PIL import Image, ImageDraw
 
+import time as _time
+from typing import Callable as _Callable
+
 from .briefing import build_briefing
 from .config import AgentEntry, Config, load_config
 from .indicator import Pill
@@ -41,6 +44,29 @@ from .vault import VaultWriteError, append, list_area_slugs
 
 
 log = logging.getLogger("jarvis_voice")
+
+
+def _throttled_amp_callback(channel: str, min_interval_s: float = 0.066) -> _Callable[[float], None]:
+    """Return a callable that writes status_bus.set_amp(channel, v) at most
+    every ~15Hz. Hot-path safe: sounddevice callbacks fire at the audio block
+    rate (~10–100 Hz depending on sample/block size); we cap writes so the
+    JSON flush + SSE pipeline don't get hammered.
+
+    The 0.0 value always writes immediately so the orb settles back to idle
+    visually the moment audio stops.
+    """
+    bus = get_bus()
+    last = [0.0]
+    def cb(v: float) -> None:
+        now = _time.monotonic()
+        if v == 0.0 or (now - last[0]) >= min_interval_s:
+            last[0] = now
+            try:
+                bus.set_amp(channel, v)
+            except Exception:
+                # never let a status-bus failure kill the audio path
+                pass
+    return cb
 
 
 # ─────────────────────────────────────────────────────────────────────────
@@ -63,11 +89,13 @@ class BriefingDaemon:
         self.pill = pill
         self.transcriber = transcriber
         self.orchestrator = orchestrator
+        mic_amp = _throttled_amp_callback("mic")
         self._wake_recorder = (
             Recorder(
                 sample_rate=cfg.audio.sample_rate,
                 device=cfg.audio.device,
                 max_seconds=max(2, int(cfg.on_wake.capture_seconds) + 1),
+                amp_callback=mic_amp,
             )
             if transcriber is not None and orchestrator is not None
             else None
@@ -79,6 +107,7 @@ class BriefingDaemon:
                 sample_rate=cfg.audio.sample_rate,
                 device=cfg.audio.device,
                 max_seconds=max(10, int(cfg.converse.turn_capture_seconds) + 2),
+                amp_callback=mic_amp,
             )
             if transcriber is not None and orchestrator is not None
             else None
@@ -256,6 +285,7 @@ class CaptureDaemon:
             sample_rate=cfg.audio.sample_rate,
             device=cfg.audio.device,
             max_seconds=cfg.audio.max_seconds,
+            amp_callback=_throttled_amp_callback("mic"),
         )
         self._lock = threading.Lock()
         self._active_mode: Optional[str] = None
@@ -492,6 +522,7 @@ def main() -> int:
         cfg.tts,
         converse_cfg=cfg.converse,
         audio_device=cfg.audio.device,
+        tts_amp_callback=_throttled_amp_callback("tts"),
     )
     pill = Pill()
 

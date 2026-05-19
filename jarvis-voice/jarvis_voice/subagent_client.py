@@ -163,7 +163,14 @@ class SubagentClient:
             self._hermes_exe = _resolve_hermes_exe()
 
         bus = self._bus
-        bus.set_agent(codename, state="thinking", last_run=_dt.datetime.now().isoformat())
+        # Clear any stale error from a previous dispatch so the UI banner
+        # doesn't stick across runs.
+        bus.set_agent(
+            codename,
+            state="thinking",
+            last_run=_dt.datetime.now().isoformat(),
+            last_error=None,
+        )
         t0 = _dt.datetime.now()
         log.info("dispatch %s -> hermes: %s", codename, task[:80])
 
@@ -199,21 +206,22 @@ class SubagentClient:
                 check=False,
             )
         except subprocess.TimeoutExpired:
-            bus.set_agent(codename, state="error")
-            log.error("Subagent %s timed out after %ds", codename, _DISPATCH_TIMEOUT_S)
-            raise RuntimeError(f"{codename} timed out after {_DISPATCH_TIMEOUT_S}s")
+            msg = f"timed out after {_DISPATCH_TIMEOUT_S}s"
+            bus.set_agent_error(codename, msg)
+            log.error("Subagent %s %s", codename, msg)
+            raise RuntimeError(f"{codename} {msg}")
 
         if proc.returncode != 0:
-            bus.set_agent(codename, state="error")
             # Hermes -z prints errors to stderr and exits non-zero.
             err = (proc.stderr or "").strip()[:500]
+            bus.set_agent_error(codename, err or f"exit {proc.returncode}")
             log.error("Subagent %s exit %d: %s", codename, proc.returncode, err)
             raise RuntimeError(f"{codename} dispatch failed: {err or 'unknown error'}")
 
         text = (proc.stdout or "").strip()
         if not text:
-            bus.set_agent(codename, state="error")
             err = (proc.stderr or "").strip()[:500]
+            bus.set_agent_error(codename, "empty response")
             raise RuntimeError(f"{codename} returned empty response. stderr: {err}")
 
         elapsed = (_dt.datetime.now() - t0).total_seconds()

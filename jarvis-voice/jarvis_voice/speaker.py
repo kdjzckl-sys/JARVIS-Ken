@@ -38,10 +38,15 @@ class Speaker:
         *,
         converse_cfg: Optional[ConverseConfig] = None,
         audio_device: Optional[int] = None,
+        tts_amp_callback: Optional[Callable[[float], None]] = None,
     ) -> None:
         self._cfg = cfg
         self._converse = converse_cfg
         self._audio_device = audio_device
+        # Tap target for live TTS amplitude in [0, 1]. Only the Piper +
+        # barge-in path reports values today — SAPI / sd.play paths stay
+        # silent. Caller is expected to throttle.
+        self._tts_amp_callback = tts_amp_callback
         self._lock = threading.Lock()
         self._primary = self._build_backend(cfg.backend)
         self._fallback = None
@@ -74,6 +79,7 @@ class Speaker:
                     self._cfg,
                     audio_device=self._audio_device,
                     converse_cfg=self._converse,
+                    amp_callback=self._tts_amp_callback,
                 )
             if name == "sapi":
                 from .tts import SapiTTS

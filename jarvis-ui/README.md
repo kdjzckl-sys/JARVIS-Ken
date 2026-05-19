@@ -97,6 +97,59 @@ cloudflared tunnel route dns <tunnel> jarvis.<your-domain>
 
 Cloudflare Access in front means the app assumes the requester is you — no auth in the app itself.
 
+## v2 visual upgrade — particle storms + agent streams
+
+The theater-mode orb-first layout was extended with audio-reactive motion and inter-agent particle flows. The old `SPEAKING / IDLE` text label is gone — state is now encoded entirely through motion.
+
+### What changed
+
+- **Central orb is audio-reactive.** `CentralOrb` takes an `amplitude` prop (0–1). The vertex shader uses it to push particles outward (`uAmplitude`), and the speed/distort/scale uniforms accept it. A two-rate envelope (80ms attack / 250ms release) inside `useFrame` keeps the motion from juddering on 15Hz samples.
+- **No SPEAKING/IDLE label.** Removed from `AgentStatusOverlay`. Identifying agent codenames (under each orbital sphere) stay.
+- **Inter-agent streams.** New `AgentStreams` component: a single 2D canvas overlaying the viewport. While an agent's `state === "thinking"`, particles flow center→agent in the agent's brand color (~35 Hz spawn). On `thinking → !thinking` transition, an ~800ms reverse-flow burst of ~28 particles flows agent→center. Single rAF loop, paused on `document.hidden`, capped at 1200 particles total.
+- **Agent error label.** When an agent enters `error` state with a `last_error` message, a brief readable label appears under the orb for 3 seconds (then the persistent red pip remains until the next dispatch). This is the one explicit exception to the no-state-labels rule — errors must be legible.
+- **Agent registry extracted.** `src/config/agents.ts` is the single source of truth for codename, business, role, brand color, glow override, position (clock-face angle in degrees), and `voiceCapable`. `AgentStatusRing` and `AgentStreams` both consume it.
+
+### How audio reactivity works (and why the browser doesn't touch the mic)
+
+The Python `jarvis-voice` process owns the entire audio stack — `Recorder` for input, `Speaker` + `AudioOut` for output. Running an `AnalyserNode` in the browser at the same time would cause OS-level mic contention. Instead, amplitude is tapped where the audio already exists:
+
+- `recorder.py` computes RMS in its sounddevice callback and forwards it via an `amp_callback` parameter.
+- `audio_out.py` (the streaming barge-in path) computes RMS per chunk and forwards likewise.
+- `main.py` wires both callbacks through a `_throttled_amp_callback("mic" | "tts")` factory that writes to `status_bus.set_amp()` at ≤15 Hz.
+- `status_bus.py` exposes new fields `mic_amp`, `tts_amp` (both `0..1`) in `status.json`, dedupes writes at 3-decimal precision.
+- The existing SSE channel at `/api/status/events` delivers fresh values to the UI in ~50 ms.
+
+The SAPI fallback TTS path doesn't tap amplitude — it goes through `pyttsx3` which doesn't expose the audio buffer. Piper (the default) does, and that's the main voice path.
+
+### How agent dispatch wires up
+
+The honest answer to "can Kenneth wire a new agent without me?": **yes for any of the existing five — `subagent_client.SubagentClient.dispatch` already writes `state="thinking"` on start, `state="idle"` or `state="error"` + `last_error` on finish.** Both visuals (orbital glow + return-stream burst + error label) work out-of-box.
+
+To add a brand-new agent codename:
+
+1. `jarvis-voice/jarvis_voice/status_bus.py`: append to the `_AGENTS` tuple.
+2. `jarvis-ui/src/config/agents.ts`: add an entry with codename, business, role, color, position, voiceCapable.
+3. `jarvis-ui/src/components/theater/AgentStatusOverlay.tsx` FALLBACK: extend the agents object (the new codename needs a default snapshot or `mergeWithFallback` will skip it).
+4. `jarvis-ui/src/components/theater/AgentStreams.tsx`: extend `emptyStates()` and `emptySpawnAcc()`.
+5. Add a Hermes profile under `~/.hermes/profiles/<codename>/` with its own `.env`, `config.yaml`, `SOUL.md`.
+6. Add an entry under `agents:` in `jarvis-voice/config.yaml`.
+
+The tri-point requirement (status_bus + agents.ts + Hermes profile) is the friction. A future improvement is to generate the agents.ts registry from a shared YAML at build time, but it's not built today.
+
+### The four visual states (central orb)
+
+State is mapped from `status.json#main`:
+
+| `main`     | Orb visual                                                        | Audio source |
+| ---------- | ----------------------------------------------------------------- | ------------ |
+| `idle`     | Slow drift, low pulse, baseline cyan.                             | None.        |
+| `listening`| Faster motion, slightly brighter cyan, particles push outward with **mic amplitude**. | `mic_amp` |
+| `thinking` | Purple shift, higher distort, faster speed.                       | None.        |
+| `speaking` | Brighter cyan, particles push outward with **TTS amplitude**.     | `tts_amp` |
+| `offline`  | Flat, desaturated, near-still.                                    | None.        |
+
+State transitions are smooth because every shader uniform is mutated frame-by-frame against the current `MODES[mode]` config — there are no hard cuts.
+
 ## When you're done reading
 
 Three things to know, per spec:

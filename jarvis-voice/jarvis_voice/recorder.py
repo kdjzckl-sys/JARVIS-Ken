@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import threading
 from collections import deque
-from typing import Optional
+from typing import Callable, Optional
 
 import numpy as np
 import sounddevice as sd
@@ -22,6 +22,7 @@ class Recorder:
         sample_rate: int = 16000,
         device: Optional[int] = None,
         max_seconds: int = 120,
+        amp_callback: Optional[Callable[[float], None]] = None,
     ) -> None:
         self.sample_rate = sample_rate
         self.device = device
@@ -30,6 +31,9 @@ class Recorder:
         self._chunks: deque[np.ndarray] = deque()
         self._lock = threading.Lock()
         self._frames = 0
+        # Receives RMS in [0, 1] per audio block. Caller is responsible for
+        # throttling / smoothing — sounddevice fires this on each block.
+        self._amp_callback = amp_callback
 
     def _callback(self, indata, frames, _t, status) -> None:  # noqa: ANN001
         if status:
@@ -37,8 +41,19 @@ class Recorder:
         with self._lock:
             self._chunks.append(indata.copy())
             self._frames += frames
-            if self._frames >= self.sample_rate * self.max_seconds:
-                raise sd.CallbackStop
+            stop_now = self._frames >= self.sample_rate * self.max_seconds
+        if self._amp_callback is not None:
+            try:
+                mono = indata[:, 0] if indata.ndim == 2 else indata
+                if mono.size:
+                    rms = float(np.sqrt(np.mean(np.square(mono.astype(np.float32)))))
+                    # Soft compress: typical speech sits around 0.05–0.20 RMS;
+                    # scale so a normal voice fills the bar without clipping at peaks.
+                    self._amp_callback(min(1.0, rms * 4.0))
+            except Exception:
+                pass
+        if stop_now:
+            raise sd.CallbackStop
 
     def start(self) -> None:
         if self._stream is not None:
@@ -63,6 +78,13 @@ class Recorder:
             self._stream.close()
         finally:
             self._stream = None
+        # Decay mic_amp to zero so the orb doesn't visually keep listening
+        # after the mic closes.
+        if self._amp_callback is not None:
+            try:
+                self._amp_callback(0.0)
+            except Exception:
+                pass
         with self._lock:
             if not self._chunks:
                 return np.zeros(0, dtype=np.float32)
