@@ -186,7 +186,12 @@ function ParticleOrb({ mode, amplitude }: { mode: OrbMode; amplitude: number }) 
 
   return (
     <group ref={groupRef}>
-      <points geometry={geometry} material={material} />
+      {/* R3F 9.6.1 + React 19 has broken JSX child-material attachment, so
+          we route the Points through <primitive object> with a pre-built
+          THREE.Points instance. Verified via DebugCubes: imperative material
+          via the `material` prop renders; JSX <meshBasicMaterial> child
+          does not. Stick with imperative throughout this Canvas. */}
+      <primitive object={points} />
     </group>
   );
 }
@@ -270,17 +275,7 @@ export function CentralOrb({ mode, size = 38, amplitude = 0 }: Props) {
       >
         ORB sees: {mode} · {cfg.color} · amp={amplitude.toFixed(3)}
       </div>
-      <Canvas
-        camera={{ position: [0, 0, 3], fov: 45 }}
-        dpr={[1, 2]}
-        gl={{ antialias: true, alpha: true, premultipliedAlpha: false }}
-        onCreated={({ gl }) => {
-          // Belt + suspenders: make absolutely sure the WebGL clear color
-          // is transparent, regardless of any css/body styles around us.
-          gl.setClearColor(0x000000, 0);
-        }}
-        style={{ background: "transparent" }}
-      >
+      <Canvas camera={{ position: [0, 0, 3], fov: 45 }}>
         {/* TEMP DEBUG — basic mesh with imperative material so R3F's prop
             attachment isn't in the path. If this cube is RED, R3F's
             JSX prop attachment is broken. If GREEN, JSX attachment works

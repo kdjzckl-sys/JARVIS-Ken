@@ -1,7 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Canvas } from "@react-three/fiber";
+import { useEffect, useMemo, useState } from "react";
+import * as THREE from "three";
 import { useMode } from "./ModeProvider";
+
+function TestCanvas() {
+  const mat = useMemo(() => new THREE.MeshBasicMaterial({ color: 0xff0000 }), []);
+  return (
+    <div style={{ width: 120, height: 120, marginTop: 8, border: "1px solid #74e6fb" }}>
+      <Canvas camera={{ position: [0, 0, 3], fov: 45 }}>
+        <mesh material={mat}>
+          <boxGeometry args={[1, 1, 1]} />
+        </mesh>
+      </Canvas>
+    </div>
+  );
+}
 
 interface Snap {
   main?: string;
@@ -95,7 +110,9 @@ online    : ${String(snap.online ?? "—")}
 mic_amp   : ${(snap.mic_amp ?? 0).toFixed(3)}  (peak ${maxMicAmp.toFixed(3)})
 tts_amp   : ${(snap.tts_amp ?? 0).toFixed(3)}  (peak ${maxTtsAmp.toFixed(3)})
 history   : ${mainHistory.join(" → ") || "—"}
-utterance : ${(snap.last_utterance ?? "—").slice(0, 30)}`}
+utterance : ${(snap.last_utterance ?? "—").slice(0, 30)}
+`}
+      <TestCanvas />
     </div>
   );
 }
