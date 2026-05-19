@@ -186,7 +186,7 @@ function ParticleOrb({ mode, amplitude }: { mode: OrbMode; amplitude: number }) 
 
   return (
     <group ref={groupRef}>
-      <primitive object={points} />
+      <points geometry={geometry} material={material} />
     </group>
   );
 }
@@ -259,13 +259,11 @@ export function CentralOrb({ mode, size = 38, amplitude = 0 }: Props) {
         }}
         style={{ background: "transparent" }}
       >
-        {/* TEMP DEBUG — basic mesh to verify R3F + WebGL are alive at all.
-            If this red cube shows up, particles failing is a shader bug. */}
-        <ambientLight intensity={1} />
-        <mesh position={[0, 0, 0]}>
-          <boxGeometry args={[1, 1, 1]} />
-          <meshBasicMaterial color="red" />
-        </mesh>
+        {/* TEMP DEBUG — basic mesh with imperative material so R3F's prop
+            attachment isn't in the path. If this cube is RED, R3F's
+            JSX prop attachment is broken. If GREEN, JSX attachment works
+            and the earlier white was a different bug. */}
+        <DebugCubes />
         <ParticleOrb key={mode} mode={mode} amplitude={amplitude} />
       </Canvas>
     </div>

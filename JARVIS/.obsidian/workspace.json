@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki/log.md",
+                "file": "Clippings/Biomechanics In Sport.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "log"
+              "title": "Biomechanics In Sport"
             }
           }
         ],
@@ -109,7 +109,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "wiki/log.md",
+                "file": "Clippings/Biomechanics In Sport.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -119,7 +119,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks for log"
+              "title": "Backlinks for Biomechanics In Sport"
             }
           },
           {
@@ -186,10 +186,10 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "wiki/log.md"
+                "file": "Clippings/Biomechanics In Sport.md"
               },
               "icon": "lucide-info",
-              "title": "File properties for log"
+              "title": "File properties for Biomechanics In Sport"
             }
           }
         ],
@@ -212,6 +212,10 @@
   },
   "active": "6425a148db4e8505",
   "lastOpenFiles": [
+    "Clippings/The biomechanics of going really, really fast.md",
+    "Clippings/Biomechanics In Sport.md",
+    "Clippings/pliability  How Biomechanics in Sports Helps Athletes Train Smarter, Not Harder.md",
+    "wiki/log.md",
     "wiki/SETUP.md",
     "wiki/pages/sources/2026-05-18-waiting-for-motivation-rethink.md",
     "wiki/raw/README.md",
@@ -243,10 +247,6 @@
     "wiki/pages/sources/2026-05-19-cook-greuter-edt-summary.md",
     "wiki/raw/web/2026-05-19-daniels-2018-enneagram-ego-development.md",
     "wiki/raw/web/2026-05-19-loevinger-ego-development-wiki.md",
-    "wiki/raw/web/2026-05-19-cook-greuter-edt-summary.md",
-    "wiki/log.md",
-    "Clippings/Advancing Ego Development in Adulthood Through Study of the Enneagram System of Personality.md",
-    "Clippings/An Intro to Ego Development Theory by Susanne Cook-Greuter (EDT Summary).md",
-    "wiki/pages/entities/alt-ego.md"
+    "wiki/raw/web/2026-05-19-cook-greuter-edt-summary.md"
   ]
 }
