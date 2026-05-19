@@ -12,6 +12,9 @@ Format: `- [[page-slug]] — one-line description (N sources)` where N is the co
 
 _Per-source summary pages. One row per ingested source. Newest first._
 
+- [[2026-05-19-bryant-melbourne-biomechanics-fast]] — Bryant & Starkey (U. Melbourne, 2024). Somatotype + muscle fiber type as determinants of Olympic-sport success.
+- [[2026-05-19-pliability-biomechanics-train-smarter]] — Pliability content marketing wrapped around real cited studies. Three load-bearing numbers on strength/mechanics/mobility-injury links.
+- [[2026-05-19-physio-pedia-biomechanics-in-sport]] — Multi-contributor reference article on sports biomechanics. Kinematics/kinetics split, principles, sport-injury table.
 - [[2026-05-19-daniels-2018-enneagram-ego-development]] — Daniels et al. (J. Adult Dev., 2018). First quasi-experimental study showing Enneagram Narrative Tradition training (45-50h) advances measured ego stage. **Load-bearing for Alt. Ego.**
 - [[2026-05-19-cook-greuter-edt-summary]] — Kowalski summary of Cook-Greuter EDT. The 10-stage extended map, all quoted verbatim from Cook-Greuter. Load-bearing for Alt. Ego and EDT hub.
 - [[2026-05-19-loevinger-ego-development-wiki]] — Wikipedia on Loevinger's original 9-stage model; WUSCT empirical foundation; Westen's critique.
@@ -44,18 +47,23 @@ _Humans referenced across two or more sources, or referenced once but central to
 
 _Ideas, frameworks, theories, methods, mental models._
 
+- [[biomechanics]] — hub: kinematics/kinetics, principles, sport-injury pairs, three load-bearing numbers (draft) (3 sources)
 - [[cook-greuter-stages]] — extended 10-stage EDT model with crosswalk to Loevinger (draft) (2 sources)
 - [[ego-development-theory]] — hub: Loevinger-Cook-Greuter tradition, stages, intervention research (draft) (3 sources)
 - [[enneagram]] — 9-type personality system; Narrative Tradition; Daniels 2018 study (draft) (1 source)
 - [[goal-setting]] — meaning-first + SMART; horizontal vs vertical distinction (draft) (2 sources)
 - [[gtm]] — go-to-market patterns hub (stub)
+- [[kinetic-chain]] — force transfer through body segments; sport-specific applications (draft) (3 sources)
 - [[loevinger-stages]] — original E1–E10 codes and stage table (draft) (2 sources)
 - [[meaning-making]] — what the ego does per EDT (draft) (3 sources)
+- [[mobility]] — mechanical capacity to move correctly under load; foundational not recovery (draft) (2 sources)
+- [[muscle-fiber-types]] — slow-twitch vs fast-twitch; largely genetic; sport-fit implications (stub) (1 source)
 - [[philosophy]] — long-term reading thread (stub)
 - [[postconventional-development]] — the 10-15% upper band; markers, failure modes, correlates (draft) (3 sources)
 - [[psychology]] — long-term reading thread, currently centered on ego development (draft) (3 sources)
 - [[sales-and-trading]] — career target, S&T at IB or asset management (stub)
-- [[strength-training]] — programming, progression, recovery (stub) (1 source)
+- [[somatotype]] — ectomorph/mesomorph/endomorph; sport-success correlations (stub) (1 source)
+- [[strength-training]] — programming, biomechanics lens, sport-fit lens, diagnostic gaps (draft) (4 sources)
 - [[vertical-development]] — umbrella for stage-based growth models; horizontal vs vertical (stub) (2 sources)
 
 ---

@@ -5,7 +5,7 @@
   "showAttachments": false,
   "hideUnresolved": false,
   "showOrphans": true,
-  "collapse-color-groups": false,
+  "collapse-color-groups": true,
   "colorGroups": [
     {
       "query": "path:wiki/pages/sources",
@@ -53,6 +53,6 @@
   "repelStrength": 10.1384083044983,
   "linkStrength": 1,
   "linkDistance": 276,
-  "scale": 0.3628873693012079,
-  "close": false
+  "scale": 0.11660891579457303,
+  "close": true
 }

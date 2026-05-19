@@ -83,3 +83,33 @@ Per Kenneth's batch greenlight ("Just add 3 more articles ingest them"). All thr
 **Totals:** 17 pages touched (3 new sources + 7 new concepts + 4 new people + 3 updates). This is past the 10-page failure-mode threshold from `CLAUDE.md` §11, hence the explicit diff summary in this log entry.
 
 **Outstanding TODO sources** (now visible across multiple pages): Hy & Loevinger (1996), Cook-Greuter (1999, 2018, 2021), Kegan, Manners et al. (2004), Chandler et al. (2005), Daniels & Price (2009), Riso & Hudson (1999), Bland (2010). Most direct upgrade path: Cook-Greuter's primary papers (replace the Kowalski summary as load-bearing).
+
+## [2026-05-19] ingest | three sources on biomechanics in sport (batched) — Physio-pedia, Pliability, Bryant & Starkey
+
+Per Kenneth's batch greenlight ("Ingest 3 clippings"). All three Web Clipper drops; moved from `JARVIS/Clippings/` to `raw/web/`.
+
+**Sources written:**
+
+- `pages/sources/2026-05-19-physio-pedia-biomechanics-in-sport.md` — multi-contributor reference. Kinematics/kinetics split, Newton's laws, momentum, COG/balance, lower-limb (foot/ankle, Q angle, gait), upper-limb (scapulohumeral rhythm), sport-specific notes. Mature source page.
+- `pages/sources/2026-05-19-pliability-biomechanics-train-smarter.md` — content marketing piece for the Pliability mobility app. Status: draft. Vendor-pitched recommendations flagged separately from cited-study load-bearing claims (three numbers on strength/foot-strike/dorsiflexion → performance and injury).
+- `pages/sources/2026-05-19-bryant-melbourne-biomechanics-fast.md` — U. Melbourne academic-press article. Somatotype + muscle fiber types as Olympic-success determinants. Mature.
+
+**New concept pages (5):**
+
+- `biomechanics` — hub. Two subdivisions (kinematics, kinetics), Newton's laws, momentum/COG/balance, sport-injury pair table, three load-bearing numbers.
+- `kinetic-chain` — force transfer through body segments. Sport-specific applications (pitching, tennis serve, Olympic throws, sprint, lacrosse, basketball).
+- `mobility` — reframed as foundational input capacity, not post-training recovery. Ankle dorsiflexion as the canonical example.
+- `somatotype` — Sheldon three-type framework with sport-success correlations. Critique noted.
+- `muscle-fiber-types` — Type I vs Type II, IIa/IIb subdivisions, genetic-ceiling claim with caveat.
+
+**Updated existing pages (1):**
+
+- `[[strength-training]]` — **major update**. Moves from stub → draft. Adds the biomechanics lens (three load-bearing numbers from the literature; mobility-as-input frame), the sport-fit lens (fast-twitch / mesomorph implications), and four concrete **diagnostic gaps worth filling** (ankle dorsiflexion test, hip extension ROM, foot strike video, body composition baseline). The body-composition gap hooks back into [[goal-setting]] §M — the BF target is currently unmeasurable.
+
+**Index:** sources sorted newest-first; concepts re-sorted alphabetically; source counts updated.
+
+**Totals:** 9 pages touched (3 new sources + 5 new concepts + 1 update). Just under the 10-page threshold, but worth a summary anyway because the most actionable item — the four diagnostic gaps on strength-training — is what Kenneth should see at a glance.
+
+**Most actionable item from this ingest:** [[strength-training]] now lists four concrete diagnostic gaps: ankle dorsiflexion (sub-36° is 2.3x injury risk), hip extension ROM during sprint push-off, foot strike video on the track (18ms can move a 400m time by >1s), and body composition baseline (DEXA or calipers — without it the 10-15% BF goal is unmeasurable). These are the operational handles the literature hands the training program.
+
+**Outstanding TODO sources** for this domain: Knudson (2007) *Fundamentals of Biomechanics*; Hall (2019) *Basic Biomechanics 8e*; Brukner (2012) *Clinical Sports Medicine*; Seroyer et al. (2010) on overhand-pitching kinetic chain (transfers to lacrosse). Plus the primary references behind Pliability's three cited numbers (AJSM 2017, J. Applied Biomechanics 2019, U. Colorado 2020).

@@ -191,6 +191,28 @@ function ParticleOrb({ mode, amplitude }: { mode: OrbMode; amplitude: number }) 
   );
 }
 
+/**
+ * TEMP DEBUG — isolates R3F prop-attachment vs imperative material.
+ *   - LEFT cube: pre-built material via `material` prop (imperative path).
+ *     Should always be RED.
+ *   - RIGHT cube: JSX child `<meshBasicMaterial color="lime" />`.
+ *     If R3F prop attachment works → GREEN. If broken → WHITE.
+ */
+function DebugCubes() {
+  const redMat = useMemo(() => new THREE.MeshBasicMaterial({ color: 0xff0000 }), []);
+  return (
+    <>
+      <mesh position={[-0.8, 0, 0]} material={redMat}>
+        <boxGeometry args={[0.5, 0.5, 0.5]} />
+      </mesh>
+      <mesh position={[0.8, 0, 0]}>
+        <boxGeometry args={[0.5, 0.5, 0.5]} />
+        <meshBasicMaterial color="lime" />
+      </mesh>
+    </>
+  );
+}
+
 interface Props {
   mode: OrbMode;
   /** Diameter in vmin. Default 38vmin. */
