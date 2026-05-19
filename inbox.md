@@ -10,3 +10,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-05-17 20:19] I'm going to go ahead and get the
 - [2026-05-17 20:20] We will see you in June.
 - [2026-05-18 16:03] I miss him so badly. I just want to help him make his son like a... Me neither.
+- [2026-05-19 00:10] dispatch bugatti agent

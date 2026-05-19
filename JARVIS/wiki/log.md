@@ -49,3 +49,37 @@ Decision: leave the alt-ego SMART gap as a wiki-only flag. No promotion to `deci
 - Added a "laundering LLM claims as facts" entry to §11 failure modes.
 - Updated `raw/README.md` to document the chats bucket.
 - Added §4b to `SETUP.md` — extension recommendation (pionxzh/chatgpt-exporter via Tampermonkey), filename convention, triage rule, verify-before-install caveat.
+
+## [2026-05-19] ingest | three sources on ego development (batched) — Cook-Greuter, Loevinger, Daniels 2018
+
+Per Kenneth's batch greenlight ("Just add 3 more articles ingest them"). All three sources were Obsidian Web Clipper drops in `JARVIS/Clippings/` — moved to `raw/web/` with date-prefixed slugs.
+
+**Sources written:**
+
+- `pages/sources/2026-05-19-cook-greuter-edt-summary.md` — Kowalski/Sloww blog summary, every claim quoted from Cook-Greuter. Mature source page; load-bearing for Alt. Ego and EDT hub.
+- `pages/sources/2026-05-19-loevinger-ego-development-wiki.md` — Wikipedia. 9 stages + Westen critique. Tertiary but well-vetted.
+- `pages/sources/2026-05-19-daniels-2018-enneagram-ego-development.md` — peer-reviewed quasi-experimental study (J. Adult Dev. 25(4)). **Load-bearing.** Read in three chunks due to 38K-token length.
+
+**New concept pages (7):**
+
+- `ego-development-theory` — hub, with the four-component intervention spec and dose-response data
+- `loevinger-stages` — E1–E10 codes
+- `cook-greuter-stages` — extended 10-stage model + crosswalk to Loevinger
+- `meaning-making` — what ego does (operative/affective/cognitive)
+- `enneagram` — 9 types, Narrative Tradition, type-vs-stage distinction
+- `postconventional-development` — upper-band markers, failure modes, correlates
+- `vertical-development` — umbrella; vertical vs horizontal distinction
+
+**New people pages (4):** `jane-loevinger`, `susanne-cook-greuter`, `david-daniels`, `terry-saracino`. All stubs with key publications and roles.
+
+**Updated existing pages (3):**
+
+- `[[alt-ego]]` — **major update**. Stops being just-a-stub; now anchored on EDT with four design constraints (disequilibrating / salient / interpersonal / emotional), the ≥40h dose constraint, the type-vs-stage distinction from Enneagram, and a WUSCT measurement option. Five new open product questions surfaced.
+- `[[psychology]]` — current center of gravity is now ego development; reading threads not yet sourced explicitly listed.
+- `[[goal-setting]]` — **contradiction with new sources logged.** Added `## Horizontal vs vertical` section: Topor's SMART is horizontal, EDT is vertical, hitting all your SMART goals as an Achiever does not make you a Strategist. Both matter, but they're not the same thing.
+
+**Index:** sources sorted newest-first; entities/people/concepts re-sorted alphabetically; source counts updated.
+
+**Totals:** 17 pages touched (3 new sources + 7 new concepts + 4 new people + 3 updates). This is past the 10-page failure-mode threshold from `CLAUDE.md` §11, hence the explicit diff summary in this log entry.
+
+**Outstanding TODO sources** (now visible across multiple pages): Hy & Loevinger (1996), Cook-Greuter (1999, 2018, 2021), Kegan, Manners et al. (2004), Chandler et al. (2005), Daniels & Price (2009), Riso & Hudson (1999), Bland (2010). Most direct upgrade path: Cook-Greuter's primary papers (replace the Kowalski summary as load-bearing).

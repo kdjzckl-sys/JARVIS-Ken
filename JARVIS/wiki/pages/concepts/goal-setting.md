@@ -2,15 +2,33 @@
 title: Goal-setting
 type: concept
 created: 2026-05-18
-last_updated: 2026-05-18
-sources: [2026-05-18-waiting-for-motivation-rethink]
+last_updated: 2026-05-19
+sources: [2026-05-18-waiting-for-motivation-rethink, 2026-05-19-daniels-2018-enneagram-ego-development]
 tags: [goal-setting, smart-framework, motivation, psychology, productivity]
 status: draft
 ---
 
 # Goal-setting
 
-Hub page for goal-setting frameworks. Currently single-sourced (Topor 2022). Will fill out as Locke & Latham, Duckworth, Wood/Neal land.
+Hub page for goal-setting frameworks. Topor (2022) is the primary source. Will fill out as Locke & Latham, Duckworth, Wood/Neal land.
+
+## Horizontal vs vertical (important contradiction to hold)
+
+Topor's SMART framework is **horizontal** development — getting better at the stage you're already at, accomplishing more goals within your existing meaning-making frame. The [[ego-development-theory]] literature (2026-05-19-daniels-2018-enneagram-ego-development) describes **vertical** development — moving to a qualitatively different stage of meaning-making.
+
+These are not the same. Hitting all your SMART goals as an Achiever does not make you a Strategist. Conversely, advancing one ego stage does not improve your bench press.
+
+| | Horizontal (SMART) | Vertical (EDT) |
+|---|---|---|
+| What changes | output, skills, achievements | the meaning-maker itself |
+| Time scale | weeks to months | months to years |
+| Engineering | will, structure, accountability | disequilibration, salience, interpersonal, emotional engagement |
+| Measurement | did you hit the goal | WUSCT sentence completion |
+| Dose | minimal — small consistent actions | substantial — Daniels found ≥40h needed for stage advancement |
+
+Both matter. The wiki keeps them in separate concept pages so claims don't get confused.
+
+See [[vertical-development]] for the broader frame.
 
 ## Core frame
 

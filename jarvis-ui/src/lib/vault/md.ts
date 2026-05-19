@@ -1,25 +1,24 @@
 import "server-only";
 import fs from "node:fs/promises";
+import { existsSync, statSync } from "node:fs";
 
 /**
  * Read file with a friendly "doesn't exist" return shape.
  * Vault files may not exist yet — that's a normal state, not an error.
+ *
+ * We gate on sync existsSync first so no rejection is ever emitted for
+ * missing files. Next.js 15 / React 19 dev mode otherwise captures every
+ * server-side rejection — even ones swallowed by `.catch` — via async-hooks
+ * and surfaces them on the dev error overlay, drowning the UI in red boxes
+ * for normal missing daily notes.
  */
 export async function readMd(
   filepath: string,
 ): Promise<{ raw: string; exists: boolean; mtime: Date | null }> {
-  try {
-    const [raw, stat] = await Promise.all([
-      fs.readFile(filepath, "utf8"),
-      fs.stat(filepath),
-    ]);
-    return { raw, exists: true, mtime: stat.mtime };
-  } catch (err) {
-    if ((err as NodeJS.ErrnoException).code === "ENOENT") {
-      return { raw: "", exists: false, mtime: null };
-    }
-    throw err;
-  }
+  if (!existsSync(filepath)) return { raw: "", exists: false, mtime: null };
+  const stat = statSync(filepath);
+  const raw = await fs.readFile(filepath, "utf8");
+  return { raw, exists: true, mtime: stat.mtime };
 }
 
 /**

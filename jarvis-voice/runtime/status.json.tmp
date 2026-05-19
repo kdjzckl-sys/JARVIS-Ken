@@ -1,0 +1,42 @@
+{
+  "online": true,
+  "started_at": 1779157846.4861543,
+  "main": "speaking",
+  "last_wake": "2026-05-19T00:10:44",
+  "last_utterance": "dispatch bugatti agent",
+  "last_response": "Got it.",
+  "mic_amp": 0.0,
+  "tts_amp": 0.0,
+  "agents": {
+    "mercedes": {
+      "state": "idle",
+      "last_run": null,
+      "last_brief": null,
+      "last_error": null
+    },
+    "aston": {
+      "state": "idle",
+      "last_run": null,
+      "last_brief": null,
+      "last_error": null
+    },
+    "bugatti": {
+      "state": "error",
+      "last_run": "2026-05-19T00:10:56.015177",
+      "last_brief": null,
+      "last_error": "empty response"
+    },
+    "ferrari": {
+      "state": "idle",
+      "last_run": null,
+      "last_brief": null,
+      "last_error": null
+    },
+    "bmw": {
+      "state": "idle",
+      "last_run": null,
+      "last_brief": null,
+      "last_error": null
+    }
+  }
+}
