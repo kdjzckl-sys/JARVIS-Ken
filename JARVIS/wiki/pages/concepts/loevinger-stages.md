@@ -40,6 +40,7 @@ Westen: model "confuses content and structure"; verbal-response weighting may pr
 
 ## Related
 
+- [[alt-ego]] — venture entity; operating theory of the product
 - [[ego-development-theory]] — hub
 - [[cook-greuter-stages]] — extended/renumbered version
 - [[jane-loevinger]]

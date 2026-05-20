@@ -66,6 +66,7 @@ The breathing emphasis (slow, long-exhale belly breathing) explicitly hooks mobi
 
 ## Related
 
+- [[athletic-development]] — domain entity hub
 - [[biomechanics]] — hub
 - [[kinetic-chain]] — mobility deficits break the chain
 - [[strength-training]] — mobility is the input requirement

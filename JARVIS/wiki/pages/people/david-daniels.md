@@ -19,6 +19,7 @@ His co-founding of the Narrative Tradition is the source of one of the empirical
 
 ## Related
 
+- [[alt-ego]] — venture entity; the 2018 study's type-panel mechanism is a candidate product feature
 - [[enneagram]]
 - [[terry-saracino]] — successor at the Narrative Tradition, corresponding author of the 2018 study
 - [[ego-development-theory]]

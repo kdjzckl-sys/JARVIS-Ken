@@ -21,5 +21,6 @@ Long-term reading and study thread. Goal per JARVIS brief: be deeply educated in
 
 ## Related
 
+- [[philosophy-domain]] — domain entity hub
 - [[kenneth]]
 - [[psychology]]

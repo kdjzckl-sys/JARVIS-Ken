@@ -91,7 +91,7 @@ When Kenneth says "ingest this" or drops something in `raw/`:
    - 1-paragraph summary
    - Key claims (bulleted, with the strongest ones tagged `**load-bearing**`)
    - Quotes worth preserving (with page/section anchors)
-   - Connections — `[[entity]]`, `[[concept]]`, `[[other-source]]`
+   - Connections — `[[entity]]`, `[[concept]]`, `[[other-source]]` (see §4a — at least one entity link is required)
    - Kenneth's reaction if he gave one — verbatim, marked `> Kenneth:`
 4. **Update or create touched pages.** A typical source touches 5–15 pages — entities mentioned, concepts referenced, syntheses it strengthens or contradicts. For each:
    - If contradiction with an existing claim: don't overwrite. Add a "Contradictions" section noting both claims and which source said what.
@@ -100,6 +100,48 @@ When Kenneth says "ingest this" or drops something in `raw/`:
    - Update `last_updated`.
 5. **Update `index.md`.** New pages → add line under the right category. Updated pages → no change to index unless title/category changed.
 6. **Append to `log.md`** with the standard prefix: `## [YYYY-MM-DD] ingest | <source title>` followed by 2-4 bullets on what changed.
+7. **Connection check (hard gate, see §4a).** Before declaring ingest complete, walk every page touched this run and confirm each links to at least one entity. If any page is an orphan, the ingest is not done — find the entity hub or create the stub.
+
+---
+
+## 4a. No orphan sources (hard rule)
+
+**Every page in `pages/` must connect to at least one entity page in one hop.** Zero disconnected data.
+
+This is the universal extension of §7a's "two webs" rule. §7a covers agent briefs only; §4a covers every source type — agent briefs, web clippings, manual notes, chat exports, deep-research briefs.
+
+### What "connect to an entity" means
+
+A source page satisfies the rule if its `## Connections` section contains at least one `[[link]]` whose target page has `type: entity`. Linking only to concepts, people, or other source pages does **not** satisfy the rule — concepts and people are themselves expected to link to entities (a person works at a company; a concept is practiced inside a domain).
+
+### The two routing inputs
+
+For every ingest, derive entity links from both:
+
+1. **Agent-of-origin** (if applicable — hardcoded in §7a):
+   - `mercedes` / `bmw` / `aston` → `[[auctus-systems-and-ops]]`
+   - `bugatti` / `ferrari` → `[[alt-ego]]`
+   - `deep` / web clippings / manual notes / chats — no automatic venture hub. Derive entirely from content.
+
+2. **Content**: read the source and list every named company, product, organization, book, software, dataset, or venture it discusses. Those are entities. If no entity page exists yet, create a stub before completing the ingest — never leave a dangling link, but also never drop the link because the target doesn't exist.
+
+The agent-of-origin link goes first in `## Connections` when applicable; content entities follow.
+
+### Reverse link is also required
+
+For each entity linked in a source page, the **entity page must** add the source-id to its `sources:` frontmatter and add a line to its `## Agent research feeds` (for agent briefs) or `## Sources` (for other source types). One-way links don't count — the graph is undirected at this scale.
+
+### Stubs spun out of a brief
+
+Concepts and sub-entities created during ingest (e.g. a Mercedes brief spawning `[[hudson-county-multifamily-ops]]`) must themselves link to at least one upstream entity. Stubs without entity links are also orphans.
+
+### The completion test
+
+After every ingest, pick three pages touched this run at random and walk: can you reach a venture or domain entity in one `[[link]]` hop? If any answer is no, the ingest is incomplete. Surface this to Kenneth before logging the ingest as done.
+
+### Why
+
+Kenneth uses the wiki by walking from entity hubs (`[[auctus-systems-and-ops]]`, `[[alt-ego]]`, etc.) outward to see what research and notes attach. A source that doesn't link to an entity is invisible to that walk — it can only be found by full-text search, which defeats the second-brain. Orphan sources are wiki rot.
 
 **Default to ingesting one source at a time with Kenneth in the loop.** Batch ingest only when he says to.
 

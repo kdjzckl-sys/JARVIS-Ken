@@ -16,6 +16,7 @@ Articulated the hypothesis that **type panels** — live interviews with represe
 
 ## Related
 
+- [[alt-ego]] — venture entity; her type-panel mechanism hypothesis is a candidate product mechanism
 - [[enneagram]]
 - [[david-daniels]]
 - [[ego-development-theory]]

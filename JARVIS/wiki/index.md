@@ -31,7 +31,10 @@ _Per-source summary pages. One row per ingested source. Newest first._
 _Companies, products, organizations, ventures, books, software, datasets._
 
 - [[alt-ego]] — Kenneth's gamified persona-development app; now anchored on [[ego-development-theory]] with 4 design constraints (draft) (4 sources)
+- [[athletic-development]] — domain entity for training, biomechanics, strength, lacrosse; Kenneth's body-keeping-up-with-athletics rail (stub) (4 sources)
 - [[auctus-systems-and-ops]] — Kenneth's AI consulting business; first wedge = healthcare front-office bundle (draft) (4 sources)
+- [[finance-career]] — domain entity for Kenneth's S&T / asset-management career path (stub)
+- [[philosophy-domain]] — domain entity for philosophy reading and frameworks; long-term knowledge rail (stub)
 
 ---
 

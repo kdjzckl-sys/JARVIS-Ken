@@ -27,6 +27,7 @@ If Alt. Ego positions as a vertical-development product, it needs to follow the 
 
 ## Related
 
+- [[alt-ego]] — venture entity; the strategic position decision (vertical vs horizontal product) hinges on this concept
 - [[ego-development-theory]]
 - [[postconventional-development]]
 - [[goal-setting]] §Horizontal vs vertical

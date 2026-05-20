@@ -48,6 +48,7 @@ Stage 5 (Strategist) is **not** the top. Strategists embody systems thinking, bu
 
 ## Related
 
+- [[alt-ego]] — venture entity; operating theory of the product
 - [[ego-development-theory]] — hub
 - [[loevinger-stages]] — original 9-stage scheme
 - [[postconventional-development]]

@@ -39,6 +39,7 @@ If any link is mechanically deficient (mobility-limited or weak), all three spor
 
 ## Related
 
+- [[athletic-development]] — domain entity hub
 - [[biomechanics]] — hub
 - [[mobility]] — mobility deficits *break* chains; restoring them re-enables transfer
 - [[strength-training]]

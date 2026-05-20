@@ -30,6 +30,7 @@ Affiliated with the Vertical Development Academy (VeDA).
 
 ## Related
 
+- [[alt-ego]] — venture entity; her extended stage map is a candidate persona-development framework
 - [[ego-development-theory]]
 - [[cook-greuter-stages]]
 - [[postconventional-development]]

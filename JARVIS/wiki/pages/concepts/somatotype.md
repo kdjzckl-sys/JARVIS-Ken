@@ -38,6 +38,7 @@ Sheldon's original framework was tied to discredited psychological-typing claims
 
 ## Related
 
+- [[athletic-development]] — domain entity hub
 - [[biomechanics]]
 - [[muscle-fiber-types]] — paired physiological constraint
 - [[strength-training]]

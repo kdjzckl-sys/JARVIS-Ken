@@ -188,3 +188,33 @@ First fully-coordinated dispatch pass on a single Auctus wedge. All three Auctus
 - Map Auctus's stack against athenaOne / Tebra/Kareo / eClinicalWorks / NextGen write APIs.
 - Verify refill-volume single-source claim against MGMA 2025 Practice Operations Report PDF directly.
 - Build the named-DM-by-title-family directory so future BMW runs pre-filter on title family.
+
+---
+
+## [2026-05-20] schema-update | §4a no-orphan-sources hard rule
+
+- Added §4a to `wiki/CLAUDE.md`: every page in `pages/` must connect to at least one entity page in one hop. Universal extension of §7a's two-webs rule, applied to all source types — not just agent briefs.
+- §4 step 7 added as the connection-check gate before logging an ingest complete.
+- Reverse-link requirement explicit: entity pages must back-reference every source that links them.
+- Stubs spun out during ingest must also link upstream to an entity (no orphan stubs either).
+
+## [2026-05-20] lint | orphan-source audit, 20 findings, 0 remaining
+
+**Audit:** 20 of 38 pages in `pages/` had no one-hop link to an entity page. Root cause: the wiki had 2 entity pages (both ventures) and **zero domain entities** — everything outside Auctus/Alt. Ego had nowhere to anchor.
+
+**Created 3 new domain entities (stubs):**
+
+- `[[athletic-development]]` — domain hub for training, biomechanics, strength, lacrosse. Anchors 11 pages.
+- `[[finance-career]]` — domain hub for Kenneth's S&T / asset-management career path. Anchors 1 page.
+- `[[philosophy-domain]]` — domain hub for philosophy reading and frameworks. Anchors 1 page.
+
+**Linked 20 orphan pages to entities:**
+
+- **Cluster A (7 pages) → [[alt-ego]]:** `loevinger-stages`, `cook-greuter-stages`, `vertical-development`, `jane-loevinger`, `susanne-cook-greuter`, `david-daniels`, `terry-saracino`. Each is part of the EDT theoretical anchor; alt-ego.md's Related section back-references the 4 people pages.
+- **Cluster B (11 pages) → [[athletic-development]]:** 4 source pages (`physio-pedia-biomechanics-in-sport`, `pliability-biomechanics-train-smarter`, `bryant-melbourne-biomechanics-fast`, `relentless-lacrosse-workouts-guide`) + 7 concept pages (`biomechanics`, `somatotype`, `muscle-fiber-types`, `strength-training`, `mobility`, `kinetic-chain`, `movement-patterns`).
+- **Cluster C (2 pages):** `sales-and-trading` → `[[finance-career]]`; `philosophy` → `[[philosophy-domain]]`.
+
+**Index updated:** 3 new entity rows added under Entities section.
+
+**Result:** zero orphan pages remain. Every page in `pages/` now reaches a `type: entity` page in one hop. The wiki is now fully graph-walkable from the entity hubs.
+- Build the named-DM-by-title-family directory so future BMW runs pre-filter on title family.

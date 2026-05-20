@@ -90,6 +90,7 @@ Same source argues full-body movement-pattern splits beat upper/lower or body-pa
 
 ## Related
 
+- [[athletic-development]] — domain entity hub
 - [[kenneth]]
 - [[goal-setting]] — SMART framing of training goals
 - [[biomechanics]] — mechanical foundation

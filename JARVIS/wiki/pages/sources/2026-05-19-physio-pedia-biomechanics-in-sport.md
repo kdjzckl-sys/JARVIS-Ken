@@ -50,6 +50,7 @@ The article walks through: forces/torques, Newton's three laws, momentum (linear
 
 ## Connections
 
+- [[athletic-development]] — domain entity (required per wiki §4a)
 - [[biomechanics]] — hub
 - [[kinetic-chain]] — central concept
 - [[mobility]] — related but distinct (Pliability source covers this)

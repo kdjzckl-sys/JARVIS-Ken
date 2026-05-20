@@ -49,6 +49,7 @@ This is the bridge between biomechanics and strength training as a *single* prog
 
 ## Connections
 
+- [[athletic-development]] — domain entity (required per wiki §4a)
 - [[biomechanics]] — hub
 - [[mobility]] — defined here as foundational mechanical capacity, not post-training stretching
 - [[kinetic-chain]]

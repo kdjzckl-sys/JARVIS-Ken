@@ -35,6 +35,7 @@ Without a muscle biopsy (the only direct way to measure), you can infer roughly 
 
 ## Related
 
+- [[athletic-development]] — domain entity hub
 - [[biomechanics]]
 - [[somatotype]] — paired constraint
 - [[strength-training]]

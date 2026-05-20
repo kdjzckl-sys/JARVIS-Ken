@@ -22,31 +22,21 @@
             }
           },
           {
-            "id": "0fee2928b3c5696d",
+            "id": "7cb7129b28f7f50b",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki/raw/agents/ferrari/2026-05-20-cluely-cross-platform.md",
+                "file": "wiki/raw/agents/mercedes/2026-05-20-real-estate.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-05-20-cluely-cross-platform"
-            }
-          },
-          {
-            "id": "7cb7129b28f7f50b",
-            "type": "leaf",
-            "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
+              "title": "2026-05-20-real-estate"
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -119,6 +109,7 @@
             "state": {
               "type": "backlink",
               "state": {
+                "file": "wiki/raw/agents/mercedes/2026-05-20-real-estate.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -128,7 +119,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks"
+              "title": "Backlinks for 2026-05-20-real-estate"
             }
           },
           {
@@ -194,9 +185,11 @@
             "type": "leaf",
             "state": {
               "type": "file-properties",
-              "state": {},
+              "state": {
+                "file": "wiki/raw/agents/mercedes/2026-05-20-real-estate.md"
+              },
               "icon": "lucide-info",
-              "title": "File properties"
+              "title": "File properties for 2026-05-20-real-estate"
             }
           }
         ],
@@ -219,6 +212,22 @@
   },
   "active": "7cb7129b28f7f50b",
   "lastOpenFiles": [
+    "wiki/log.md.tmp.44536.250c6342ed22",
+    "wiki/index.md.tmp.44536.b914ed1e6f4a",
+    "wiki/pages/concepts/philosophy.md.tmp.44536.8f9cf78531fc",
+    "wiki/pages/sources/2026-05-20-relentless-lacrosse-workouts-guide.md.tmp.44536.99f22aded770",
+    "wiki/pages/sources/2026-05-19-physio-pedia-biomechanics-in-sport.md.tmp.44536.da40a12ecd4f",
+    "wiki/pages/concepts/somatotype.md.tmp.44536.fcaa0d38876c",
+    "wiki/pages/concepts/muscle-fiber-types.md.tmp.44536.e0fae8aa5d75",
+    "wiki/pages/concepts/biomechanics.md.tmp.44536.9dcd64f1c502",
+    "wiki/pages/people/susanne-cook-greuter.md.tmp.44536.a60021410e74",
+    "wiki/pages/people/jane-loevinger.md.tmp.44536.25ca2b338b91",
+    "wiki/pages/concepts/vertical-development.md.tmp.44536.305a579c9f42",
+    "wiki/pages/entities/philosophy-domain.md",
+    "wiki/pages/entities/finance-career.md",
+    "wiki/pages/entities/athletic-development.md",
+    "wiki/raw/agents/bugatti/2026-05-20-ai-companion-category-map.md",
+    "wiki/raw/agents/bmw/2026-05-20-hudson-county-real-estate.md",
     "wiki/raw/agents/mercedes/2026-05-20-real-estate.md",
     "wiki/raw/agents/extro/2026-05-20-weekly-empty-state.md",
     "wiki/raw/agents/ferrari/2026-05-20-cluely-cross-platform.md",
@@ -228,32 +237,16 @@
     "wiki/pages/entities/auctus-systems-and-ops.md",
     "wiki/raw/agents/bugatti/2026-05-20-alt-ego-landscape-map.md",
     "wiki/raw/agents/ultron/2026-05-20-claude-config-hygiene.md",
-    "wiki/raw/agents/extro",
-    "wiki/raw/agents/ultron",
     "wiki/index.md",
-    "wiki/raw/agents/ford",
     "wiki/log.md",
-    "wiki/index.md.tmp.30596.e6eea15a544c",
-    "wiki/index.md.tmp.30596.eb858d66cfa8",
-    "wiki/index.md.tmp.30596.0d802fddcac5",
-    "wiki/index.md.tmp.30596.37f53d80f28b",
-    "wiki/pages/concepts/gtm.md.tmp.30596.153575ddacd1",
-    "wiki/pages/entities/auctus-systems-and-ops.md.tmp.30596.b9aa68727c5d",
-    "wiki/pages/entities/auctus-systems-and-ops.md.tmp.30596.3fba40208b54",
     "wiki/pages/concepts/auctus-marketing-rules.md",
     "wiki/pages/concepts/healthcare-front-office.md",
     "wiki/pages/sources/2026-05-19-aston-healthcare-front-office-linkedin.md",
     "wiki/pages/sources/2026-05-19-bmw-healthcare-front-office-leads.md",
     "wiki/pages/sources/2026-05-19-mercedes-healthcare-front-office-wedge.md",
     "wiki/raw/agents/bugatti/2026-05-20-ai-companion-category-map.sources.md",
-    "wiki/raw/agents/bugatti/2026-05-20-ai-companion-category-map.md",
     "wiki/raw/agents/bmw/2026-05-19-healthcare-front-office.md",
     "wiki/pages/concepts/movement-patterns.md",
-    "wiki/pages/sources/2026-05-20-relentless-lacrosse-workouts-guide.md",
-    "Clippings/Workouts for Lacrosse Players A Complete Guide.md",
-    "wiki/raw/agents/aston/2026-05-19-healthcare-front-office.md",
-    "wiki/raw/web/2026-05-20-relentless-lacrosse-workouts-guide.md",
-    "wiki/raw/agents/mercedes/2026-05-19-healthcare.md",
-    "wiki/raw/web/2026-05-19-smoke-test-watcher.md"
+    "wiki/pages/sources/2026-05-20-relentless-lacrosse-workouts-guide.md"
   ]
 }

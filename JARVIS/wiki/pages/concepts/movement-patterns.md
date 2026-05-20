@@ -49,6 +49,7 @@ The 5-pattern framework is the operational consensus across NCAA and pro field-s
 
 ## Related
 
+- [[athletic-development]] — domain entity hub
 - [[kinetic-chain]] — *why* patterns
 - [[strength-training]] — *where* patterns live in programming
 - [[biomechanics]] — mechanical foundation

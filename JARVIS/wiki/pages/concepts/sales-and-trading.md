@@ -18,5 +18,6 @@ Stub. Fill as sources land: desk types (rates, FX, equities, credit, commodities
 
 ## Related
 
+- [[finance-career]] — domain entity hub
 - [[kenneth]]
 - [[philosophy]] / [[psychology]] — long-term reading threads that feed into market reasoning

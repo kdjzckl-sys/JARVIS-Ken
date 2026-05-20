@@ -44,6 +44,7 @@ Closes on what makes elite movement look "fluid" — synchronized muscle activat
 
 ## Connections
 
+- [[athletic-development]] — domain entity (required per wiki §4a)
 - [[biomechanics]] — hub
 - [[somatotype]] — new concept page
 - [[muscle-fiber-types]] — new concept page

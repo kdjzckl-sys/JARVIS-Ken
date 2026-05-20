@@ -97,3 +97,4 @@ When the first Bugatti/Ferrari briefs land, they get ingested as source pages wi
 - [[enneagram]] — content model
 - [[postconventional-development]] [[vertical-development]]
 - [[meaning-making]]
+- [[jane-loevinger]] [[susanne-cook-greuter]] [[david-daniels]] [[terry-saracino]] — researchers behind the theoretical anchor

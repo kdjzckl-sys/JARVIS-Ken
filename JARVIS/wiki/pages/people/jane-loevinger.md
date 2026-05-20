@@ -21,6 +21,7 @@ Her ego concept: "the frame of reference (or lens) one uses to construct and int
 
 ## Related
 
+- [[alt-ego]] — venture entity; her WUSCT instrument is a candidate measurement layer
 - [[ego-development-theory]]
 - [[loevinger-stages]]
 - [[susanne-cook-greuter]] — her principal heir; extended the upper stages after Loevinger's lumped E9 "Integrated"

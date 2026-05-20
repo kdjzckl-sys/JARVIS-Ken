@@ -62,6 +62,7 @@ From 2026-05-19-physio-pedia-biomechanics-in-sport:
 
 ## Related
 
+- [[athletic-development]] — domain entity hub
 - [[kinetic-chain]] — how force transfers through body segments
 - [[mobility]] — mechanical capacity for proper movement under load
 - [[somatotype]] — body-composition framework

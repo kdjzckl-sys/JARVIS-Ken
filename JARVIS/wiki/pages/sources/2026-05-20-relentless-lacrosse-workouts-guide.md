@@ -43,6 +43,7 @@ The article argues that lacrosse-specific training has converged on a coherent m
 
 ## Connections
 
+- [[athletic-development]] — domain entity (required per wiki §4a)
 - [[strength-training]] — direct conflict over weekly volume; reinforces full-body / movement-pattern framing.
 - [[movement-patterns]] — new page; this source is its anchor citation.
 - [[mobility]] — adds prehab-as-discipline + 3-category breakdown.
