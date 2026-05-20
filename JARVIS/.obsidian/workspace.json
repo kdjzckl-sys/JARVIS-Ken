@@ -34,9 +34,19 @@
               "icon": "lucide-file",
               "title": "2026-05-20-cluely-cross-platform"
             }
+          },
+          {
+            "id": "7cb7129b28f7f50b",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -109,7 +119,6 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "wiki/raw/agents/ferrari/2026-05-20-cluely-cross-platform.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -119,7 +128,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks for 2026-05-20-cluely-cross-platform"
+              "title": "Backlinks"
             }
           },
           {
@@ -185,11 +194,9 @@
             "type": "leaf",
             "state": {
               "type": "file-properties",
-              "state": {
-                "file": "wiki/raw/agents/ferrari/2026-05-20-cluely-cross-platform.md"
-              },
+              "state": {},
               "icon": "lucide-info",
-              "title": "File properties for 2026-05-20-cluely-cross-platform"
+              "title": "File properties"
             }
           }
         ],
@@ -210,14 +217,15 @@
       "bases:Create new base": false
     }
   },
-  "active": "0fee2928b3c5696d",
+  "active": "7cb7129b28f7f50b",
   "lastOpenFiles": [
+    "wiki/raw/agents/extro/2026-05-20-weekly-empty-state.md",
+    "wiki/raw/agents/ferrari/2026-05-20-cluely-cross-platform.md",
     "wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md",
     "wiki/pages/entities/alt-ego.md",
     "wiki/raw/agents/bugatti/2026-05-20-angel-vc-founder-primer.md",
     "wiki/pages/entities/auctus-systems-and-ops.md",
     "wiki/raw/agents/bugatti/2026-05-20-alt-ego-landscape-map.md",
-    "wiki/raw/agents/extro/2026-05-20-weekly-empty-state.md",
     "wiki/raw/agents/ultron/2026-05-20-claude-config-hygiene.md",
     "wiki/raw/agents/extro",
     "wiki/raw/agents/ultron",
@@ -238,7 +246,6 @@
     "wiki/pages/sources/2026-05-19-mercedes-healthcare-front-office-wedge.md",
     "wiki/raw/agents/bugatti/2026-05-20-ai-companion-category-map.sources.md",
     "wiki/raw/agents/bugatti/2026-05-20-ai-companion-category-map.md",
-    "wiki/raw/agents/ferrari/2026-05-20-cluely-cross-platform.md",
     "wiki/raw/agents/bmw/2026-05-19-healthcare-front-office.md",
     "wiki/pages/concepts/movement-patterns.md",
     "wiki/pages/sources/2026-05-20-relentless-lacrosse-workouts-guide.md",
