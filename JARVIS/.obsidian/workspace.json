@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki/raw/agents/mercedes/2026-05-20-real-estate.md",
+                "file": "wiki/pages/entities/auctus-systems-and-ops.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-05-20-real-estate"
+              "title": "auctus-systems-and-ops"
             }
           }
         ],
@@ -109,7 +109,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "wiki/raw/agents/mercedes/2026-05-20-real-estate.md",
+                "file": "wiki/pages/entities/auctus-systems-and-ops.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -119,7 +119,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks for 2026-05-20-real-estate"
+              "title": "Backlinks for auctus-systems-and-ops"
             }
           },
           {
@@ -186,10 +186,10 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "wiki/raw/agents/mercedes/2026-05-20-real-estate.md"
+                "file": "wiki/pages/entities/auctus-systems-and-ops.md"
               },
               "icon": "lucide-info",
-              "title": "File properties for 2026-05-20-real-estate"
+              "title": "File properties for auctus-systems-and-ops"
             }
           }
         ],
@@ -212,6 +212,9 @@
   },
   "active": "7cb7129b28f7f50b",
   "lastOpenFiles": [
+    "wiki/pages/entities/alt-ego.md",
+    "wiki/pages/entities/auctus-systems-and-ops.md",
+    "wiki/raw/agents/mercedes/2026-05-20-real-estate.md",
     "wiki/log.md.tmp.44536.250c6342ed22",
     "wiki/index.md.tmp.44536.b914ed1e6f4a",
     "wiki/pages/concepts/philosophy.md.tmp.44536.8f9cf78531fc",
@@ -222,19 +225,15 @@
     "wiki/pages/concepts/biomechanics.md.tmp.44536.9dcd64f1c502",
     "wiki/pages/people/susanne-cook-greuter.md.tmp.44536.a60021410e74",
     "wiki/pages/people/jane-loevinger.md.tmp.44536.25ca2b338b91",
-    "wiki/pages/concepts/vertical-development.md.tmp.44536.305a579c9f42",
     "wiki/pages/entities/philosophy-domain.md",
     "wiki/pages/entities/finance-career.md",
     "wiki/pages/entities/athletic-development.md",
     "wiki/raw/agents/bugatti/2026-05-20-ai-companion-category-map.md",
     "wiki/raw/agents/bmw/2026-05-20-hudson-county-real-estate.md",
-    "wiki/raw/agents/mercedes/2026-05-20-real-estate.md",
     "wiki/raw/agents/extro/2026-05-20-weekly-empty-state.md",
     "wiki/raw/agents/ferrari/2026-05-20-cluely-cross-platform.md",
     "wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md",
-    "wiki/pages/entities/alt-ego.md",
     "wiki/raw/agents/bugatti/2026-05-20-angel-vc-founder-primer.md",
-    "wiki/pages/entities/auctus-systems-and-ops.md",
     "wiki/raw/agents/bugatti/2026-05-20-alt-ego-landscape-map.md",
     "wiki/raw/agents/ultron/2026-05-20-claude-config-hygiene.md",
     "wiki/index.md",
