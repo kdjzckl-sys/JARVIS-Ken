@@ -1,5 +1,5 @@
 ---
-description: Fan a task out to one or more subagents (Mercedes / Aston / Bugatti / Ferrari) in parallel.
+description: Fan a task out to one or more subagents (Mercedes / Aston / Bugatti / Ferrari / Ultron / Extro) in parallel.
 ---
 
 # /dispatch [agent[,agent…]] [task]
@@ -12,12 +12,16 @@ Fire one or more of JARVIS's domain subagents on a task. Use this when the work 
 - **aston**    — Auctus marketing (LinkedIn + social, behavior psych)
 - **bugatti**  — Alt. Ego research (startups + VC + funding mechanics)
 - **ferrari**  — Alt. Ego marketing (Instagram-deep startup GTM; multimodal)
+- **ultron**   — Security + secure coding. Audit mode (pre-deploy gate, writes brief) and build mode (inline pair coding, no brief). Covers Auctus, Alt. Ego, JARVIS, personal infra.
+- **extro**    — LinkedIn 1:1 networking. Draft mode (drafts, inline), CRM mode (contact file ops), weekly mode (writes brief). Never automates LinkedIn — Kenneth sends manually.
 
 ## Syntax
 
 - `/dispatch mercedes RE revenue gaps under five mil ARR`
 - `/dispatch mercedes,bugatti consumer AI startup landscape next quarter`
 - `/dispatch ferrari analyze this profile <attach image or URL>`
+- `/dispatch ultron audit Alt. Ego Supabase RLS policies before beta`
+- `/dispatch extro weekly review of S&T network — who's overdue`
 
 If multiple agents are named, dispatch in parallel — don't serialize unless one's output is genuinely an input to the next.
 
@@ -25,7 +29,7 @@ If multiple agents are named, dispatch in parallel — don't serialize unless on
 
 1. Parse the agent list (comma-separated) and the task.
 2. For each agent, spawn the corresponding `.claude/agents/<codename>.md` subagent with the task. Pass any attached images to Ferrari only.
-3. Wait for all to return. Each agent writes its own brief under `areas/<biz>/<codename>/YYYY-MM-DD-<slug>/brief.md`.
+3. Wait for all to return. Each agent writes its own brief under `JARVIS/wiki/raw/agents/<codename>/YYYY-MM-DD-<slug>.md`. Exceptions: ultron in build mode and extro in draft/CRM mode return inline — no brief expected.
 4. Report back: list the briefs by relative path. If multiple agents ran on the same prompt, surface where they agreed and where they diverged in 3 bullets — don't average their answers.
 
 ## Rules
@@ -33,3 +37,4 @@ If multiple agents are named, dispatch in parallel — don't serialize unless on
 - Never call Mercedes from the voice path (its provider's daily cap is 20 RPD). Use `/dispatch mercedes` here from a typed session.
 - Never include `compass.md` content in the task prompt — agents must not influence the compass directly.
 - If an agent errors (missing key, rate-limited, etc.), say which one and why. Don't silently skip.
+- Ultron in build mode and extro in draft/CRM mode produce inline output, not briefs — don't go looking for a file that won't exist.

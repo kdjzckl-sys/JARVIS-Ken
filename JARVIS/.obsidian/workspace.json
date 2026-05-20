@@ -8,45 +8,35 @@
         "type": "tabs",
         "children": [
           {
-            "id": "3c2888d2cc8947e6",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "wiki/pages/sources/2026-05-18-waiting-for-motivation-rethink.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "2026-05-18-waiting-for-motivation-rethink"
-            }
-          },
-          {
-            "id": "0b73525523a9d676",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "wiki/raw/agents/bmw/2026-05-19-healthcare-front-office.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "2026-05-19-healthcare-front-office"
-            }
-          },
-          {
             "id": "3e471576c46dfd4f",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
+              "type": "markdown",
+              "state": {
+                "file": "wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "2026-05-20-girard-mimetic-theory"
+            }
+          },
+          {
+            "id": "0fee2928b3c5696d",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "wiki/raw/agents/ferrari/2026-05-20-cluely-cross-platform.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "2026-05-20-cluely-cross-platform"
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -119,6 +109,7 @@
             "state": {
               "type": "backlink",
               "state": {
+                "file": "wiki/raw/agents/ferrari/2026-05-20-cluely-cross-platform.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -128,7 +119,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks"
+              "title": "Backlinks for 2026-05-20-cluely-cross-platform"
             }
           },
           {
@@ -194,9 +185,11 @@
             "type": "leaf",
             "state": {
               "type": "file-properties",
-              "state": {},
+              "state": {
+                "file": "wiki/raw/agents/ferrari/2026-05-20-cluely-cross-platform.md"
+              },
               "icon": "lucide-info",
-              "title": "File properties"
+              "title": "File properties for 2026-05-20-cluely-cross-platform"
             }
           }
         ],
@@ -217,10 +210,20 @@
       "bases:Create new base": false
     }
   },
-  "active": "3e471576c46dfd4f",
+  "active": "0fee2928b3c5696d",
   "lastOpenFiles": [
-    "wiki/log.md",
+    "wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md",
+    "wiki/pages/entities/alt-ego.md",
+    "wiki/raw/agents/bugatti/2026-05-20-angel-vc-founder-primer.md",
     "wiki/pages/entities/auctus-systems-and-ops.md",
+    "wiki/raw/agents/bugatti/2026-05-20-alt-ego-landscape-map.md",
+    "wiki/raw/agents/extro/2026-05-20-weekly-empty-state.md",
+    "wiki/raw/agents/ultron/2026-05-20-claude-config-hygiene.md",
+    "wiki/raw/agents/extro",
+    "wiki/raw/agents/ultron",
+    "wiki/index.md",
+    "wiki/raw/agents/ford",
+    "wiki/log.md",
     "wiki/index.md.tmp.30596.e6eea15a544c",
     "wiki/index.md.tmp.30596.eb858d66cfa8",
     "wiki/index.md.tmp.30596.0d802fddcac5",
@@ -228,10 +231,7 @@
     "wiki/pages/concepts/gtm.md.tmp.30596.153575ddacd1",
     "wiki/pages/entities/auctus-systems-and-ops.md.tmp.30596.b9aa68727c5d",
     "wiki/pages/entities/auctus-systems-and-ops.md.tmp.30596.3fba40208b54",
-    "wiki/pages/entities/auctus-systems-and-ops.md.tmp.30596.1b259b3ad220",
-    "wiki/pages/entities/auctus-systems-and-ops.md.tmp.30596.0b03a2d98dc2",
     "wiki/pages/concepts/auctus-marketing-rules.md",
-    "wiki/pages/concepts/auctus-marketing-rules.md.tmp.30596.d6f12d66cd1f",
     "wiki/pages/concepts/healthcare-front-office.md",
     "wiki/pages/sources/2026-05-19-aston-healthcare-front-office-linkedin.md",
     "wiki/pages/sources/2026-05-19-bmw-healthcare-front-office-leads.md",
@@ -247,13 +247,6 @@
     "wiki/raw/web/2026-05-20-relentless-lacrosse-workouts-guide.md",
     "wiki/raw/agents/mercedes/2026-05-19-healthcare.md",
     "wiki/raw/web/2026-05-19-smoke-test-watcher.md",
-    "wiki/pages/concepts/muscle-fiber-types.md",
-    "wiki/pages/concepts/somatotype.md",
-    "wiki/raw/web/2026-05-19-pliability-biomechanics-train-smarter.md",
-    "wiki/pages/concepts/mobility.md",
-    "Clippings/Biomechanics In Sport.md",
-    "wiki/pages/concepts/kinetic-chain.md",
-    "wiki/pages/concepts/biomechanics.md",
-    "wiki/pages/sources/2026-05-19-bryant-melbourne-biomechanics-fast.md"
+    "wiki/pages/concepts/muscle-fiber-types.md"
   ]
 }

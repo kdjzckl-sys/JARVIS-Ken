@@ -10,7 +10,13 @@
       "Bash(python3 \"C:/Users/lionelke/Downloads/JARVIS/scripts/scan_curl_python.py\" /tmp/recent_transcripts.txt)",
       "mcp__ide__getDiagnostics",
       "WebSearch",
-      "Bash(npm run *)"
+      "Bash(npm run dev)",
+      "Bash(npm run build)",
+      "Bash(npm run start)",
+      "Bash(npm run lint)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run bootstrap:gcal)",
+      "Bash(xargs -I {} grep -lE \"\\(sk-|sk_live|sk_test|SUPABASE_SERVICE_ROLE|service_role|API_KEY=|SECRET=|PASSWORD=|TOKEN=|ANTHROPIC_API_KEY\\)\" {})"
     ]
   }
 }

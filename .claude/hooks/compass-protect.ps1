@@ -29,12 +29,19 @@ try {
 
     # Allow if the user invoked /compass refresh — Claude Code sets this in env when
     # a slash command is active. If unset, deny.
+    #
+    # Trust assumption: CLAUDE_SLASH_COMMAND is set by the Claude Code harness, not by
+    # arbitrary local processes. On a single-user laptop this holds; if you ever grant
+    # any local agent or MCP server write access to env vars before Claude is invoked,
+    # this check becomes bypassable. Replace with a harness-signed token at that point.
     if ($env:CLAUDE_SLASH_COMMAND -eq "compass") { exit 0 }
 
     Write-Error "compass.md is sacred. Run /compass refresh to update it."
     exit 2
 } catch {
-    # Fail open — don't block legitimate edits if the hook itself crashes.
-    Write-Warning "compass-protect hook crashed: $($_.Exception.Message)"
-    exit 0
+    # Fail closed — compass.md is sacred, so a crashing hook must not silently
+    # become a bypass. To unblock an emergency edit, comment out the PreToolUse
+    # entry in .claude/settings.json (the hooks.PreToolUse block matching Write|Edit).
+    Write-Error "compass-protect hook crashed: $($_.Exception.Message). To bypass intentionally, comment out the PreToolUse hook in .claude/settings.json."
+    exit 2
 }

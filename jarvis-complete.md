@@ -252,11 +252,23 @@ Dispatch to the specialist whose lane fits the work. Use general-purpose for cat
 | "Process inbox.md" | inbox-processor |
 | "Brief this new clipping" | clipper (via watcher) |
 
+### Operational constraints
+
+- **Agent registry is cached at session start.** Adding a new agent file or renaming an existing one (`researcher` → `ford`, `financial-analyst` → `kenny`, etc.) does NOT make the new name invokable in the current Claude Code session. The session must be restarted before the new name shows up in the available-agents list. Confirmed empirically on 2026-05-20 during the `researcher`/`writer`/`financial-analyst` → `ford`/`nissan`/`kenny` rename: deleted files still appeared in the registry; new files didn't.
+- **Agent-rename workflow checklist** (so a future rename doesn't leak references):
+  1. Write the new `.md` file at `.claude/agents/<new-name>.md`.
+  2. Delete the old `.md` file.
+  3. Update every command file in `.claude/commands/` that invokes the old name (e.g., `deep.md` calls `ford`).
+  4. Update `jarvis-complete.md` §6 (agent list) and §7 (frontmatter table).
+  5. Update `JARVIS/wiki/raw/agents/README.md` (folder list).
+  6. **Restart the Claude Code session** before testing.
+- Slash commands and skills appear to be hot-reloaded each turn (the harness re-scans `.claude/commands/` and the skills list on every prompt). Only the agent registry needs a session restart. If a slash-command change doesn't take effect, that's worth verifying — but in practice, command edits land immediately.
+
 ---
 
 ## 7. Agent output conventions
 
-Every venture agent (mercedes/bmw/aston/bugatti/ferrari) follows the same contract. researcher follows most of it. writer is exempt (output is transient). financial-analyst follows on request.
+Every venture agent (mercedes/bmw/aston/bugatti/ferrari) follows the same contract — they write the file directly. ford follows the same path/frontmatter spec but returns the brief as text in its final message; the parent agent (JARVIS) saves it (the harness denies subagent writes into the wiki). nissan is exempt (output is transient). kenny follows on request.
 
 ### Path
 

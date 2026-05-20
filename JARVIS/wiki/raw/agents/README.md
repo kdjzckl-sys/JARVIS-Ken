@@ -10,6 +10,8 @@ Subagent research output lands here. One subfolder per agent.
 - `ford/` — Kenneth's personal researcher (four modes: pulse / litreview / dossier / concept; wiki-first lookup; designed to build the knowledge graph). Called by `/deep`.
 - `kenny/` — Kenneth's quantitative finance agent (inline by default; saves durable models — DCF, comps, LBO, credit, etc. Stays current via live news for market-sensitive questions). Folder populates conditionally.
 - `nissan/` — writer (inline by default; folder populates conditionally only for load-bearing pieces — founder essays, reusable pitch sections).
+- `ultron/` — security + secure-coding agent (two modes: audit / build). Audit mode saves pre-deploy security reviews of Auctus, Alt. Ego, JARVIS, and personal infra; build mode is inline pair coding. Folder populates only in audit mode.
+- `extro/` — LinkedIn networking agent (1:1 layer between aston's posts and bmw's lists). Maintains a relationship CRM in `areas/network/contacts/`. Folder here populates only for campaigns and weekly review recaps.
 
 ## Two webs — hard ingest rule (see `../../CLAUDE.md` §7a)
 
