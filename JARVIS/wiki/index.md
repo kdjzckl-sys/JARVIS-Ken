@@ -13,6 +13,9 @@ Format: `- [[page-slug]] — one-line description (N sources)` where N is the co
 _Per-source summary pages. One row per ingested source. Newest first._
 
 - [[2026-05-20-relentless-lacrosse-workouts-guide]] — Coach Kyle (Relentless Lacrosse). Lacrosse-specific S&C framework: 3 lifts/week, full-body movement-pattern splits, prehab-as-discipline. Coaching authority, no research backing. Contradicts Kenneth's 4–5x/week plan.
+- [[2026-05-19-mercedes-healthcare-front-office-wedge]] — Mercedes (Auctus research). 12-gap ranked healthcare admin pain map; recommends front-office bundle ($800–1,200/mo) as Auctus's first named wedge. **Load-bearing for Auctus GTM.**
+- [[2026-05-19-bmw-healthcare-front-office-leads]] — BMW (Auctus lead-gen). 15-lead list against the Mercedes wedge + 4 durable patterns (FQHC density, rollup pressure, EHR-cohort sorting, title-family heuristic).
+- [[2026-05-19-aston-healthcare-front-office-linkedin]] — Aston (Auctus marketing). 3 LinkedIn angles for the wedge; the 4 marketing rules that emerge are the durable output.
 - [[2026-05-19-bryant-melbourne-biomechanics-fast]] — Bryant & Starkey (U. Melbourne, 2024). Somatotype + muscle fiber type as determinants of Olympic-sport success.
 - [[2026-05-19-pliability-biomechanics-train-smarter]] — Pliability content marketing wrapped around real cited studies. Three load-bearing numbers on strength/mechanics/mobility-injury links.
 - [[2026-05-19-physio-pedia-biomechanics-in-sport]] — Multi-contributor reference article on sports biomechanics. Kinematics/kinetics split, principles, sport-injury table.
@@ -28,7 +31,7 @@ _Per-source summary pages. One row per ingested source. Newest first._
 _Companies, products, organizations, ventures, books, software, datasets._
 
 - [[alt-ego]] — Kenneth's gamified persona-development app; now anchored on [[ego-development-theory]] with 4 design constraints (draft) (4 sources)
-- [[auctus-systems-and-ops]] — Kenneth's AI consulting business (stub) (1 source)
+- [[auctus-systems-and-ops]] — Kenneth's AI consulting business; first wedge = healthcare front-office bundle (draft) (4 sources)
 
 ---
 
@@ -48,12 +51,14 @@ _Humans referenced across two or more sources, or referenced once but central to
 
 _Ideas, frameworks, theories, methods, mental models._
 
+- [[auctus-marketing-rules]] — Auctus content style sheet: don't-say-AI, price-as-qualifier, scene>stat, no fabricated stats (draft) (1 source)
 - [[biomechanics]] — hub: kinematics/kinetics, principles, sport-injury pairs, three load-bearing numbers (draft) (3 sources)
 - [[cook-greuter-stages]] — extended 10-stage EDT model with crosswalk to Loevinger (draft) (2 sources)
 - [[ego-development-theory]] — hub: Loevinger-Cook-Greuter tradition, stages, intervention research (draft) (3 sources)
 - [[enneagram]] — 9-type personality system; Narrative Tradition; Daniels 2018 study (draft) (1 source)
 - [[goal-setting]] — meaning-first + SMART; horizontal vs vertical distinction (draft) (2 sources)
-- [[gtm]] — go-to-market patterns hub (stub)
+- [[gtm]] — go-to-market patterns hub; Auctus sales-led/founder-led stack documented (draft) (3 sources)
+- [[healthcare-front-office]] — Auctus's first named sub-vertical: independent practices 5–25 providers + FQHCs; buyer/EHR/title patterns (draft) (3 sources)
 - [[kinetic-chain]] — force transfer through body segments; sport-specific applications (draft) (4 sources)
 - [[loevinger-stages]] — original E1–E10 codes and stage table (draft) (2 sources)
 - [[meaning-making]] — what the ego does per EDT (draft) (3 sources)

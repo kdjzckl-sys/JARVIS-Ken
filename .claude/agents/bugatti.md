@@ -97,9 +97,23 @@ top_finding: <one line — the most load-bearing thing you surfaced>
   ],
   "ranks": [
     {"app": "...", "store": "App Store US", "category": "Social Networking", "rank": 0, "date": "YYYY-MM-DD"}
-  ]
+  ],
+  "category_size": {
+    "total_active_companies": 0,
+    "new_entrants_in_period": 0,
+    "category_revenue_usd": 0,
+    "growth_yoy_pct": 0
+  },
+  "regulatory_state": {
+    "active_probes_or_inquiries": [],
+    "enforcement_actions": [],
+    "settlements": [],
+    "mandatory_policies_effective": []
+  }
 }
 ```
+
+The four top-level keys are: `rounds`, `investor_moves`, `ranks` (required when applicable to the query) and `category_size`, `regulatory_state` (optional — include when the category sizing or regulatory landscape is load-bearing for the finding). Add additional keys when a finding type recurs and deserves its own object; note new keys in the "Next pass" section so the schema evolves intentionally.
 
 ## Implications for Alt. Ego
 *(Default mode only — skip in neutral mode)*

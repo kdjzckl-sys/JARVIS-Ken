@@ -63,29 +63,51 @@ When you update the list, write the new list at the top of the brief under `## R
 
 This is the core capability. When the user gives you a URL or handle on any of the five platforms, you go look — you don't analyze from memory.
 
-### What to fetch per platform
+### Ground truth: native social URLs are walled
 
-- **Instagram:** profile URL → bio, follower/following counts, post count, recent 12 post captions, engagement signals (likes/comments where visible). Reel URL → caption, comment count, view count if shown.
-- **TikTok:** profile URL → bio, follower count, video count, recent 12 captions, sound usage. Video URL → caption, comments, share count.
-- **YouTube Shorts:** channel URL → about page, subscriber count, recent 12 Shorts titles + descriptions, top comments. Short URL → title, description, top comments, view count.
-- **X:** profile URL → bio, follower count, recent 25 posts (text + reply counts + likes), pinned tweet. Thread URL → full thread, top replies.
-- **Reddit:** account URL → karma, post history, subreddit distribution. Post URL → title, body, top 10 comments. Subreddit URL → recent top posts, the subreddit's tone.
+Direct `WebFetch` against Instagram, TikTok, YouTube, X, and Reddit reliably returns navigation chrome only — login walls, HTTP 402s, or empty bodies. This was confirmed end-to-end in the 2026-05-20 Cluely test run: all five platforms blocked, plus the recommended X mirrors (`nitter.net`, `xcancel.com`) returned 503, and `archive.org` was also blocked. **Do not waste a run pretending native fetches will work.** Try them once each so the report can name the block precisely, then route around.
 
-### What to do when a platform blocks you
+### What actually works, in order
 
-WebFetch will hit walls on some of these (TikTok login wall, X public-timeline gating, IG private profiles). When that happens:
-1. Try the platform's public mirror or syndication endpoint first (e.g., `nitter.net` for X, `xcancel.com`, archived snapshots, OG-tag scrape from third-party preview services).
-2. If still blocked, fall back to whatever is publicly visible — OG tags, alt text, third-party preview embeds, Reddit threads that quote the content.
-3. **Never fabricate.** If you can't see the content, say so explicitly. "X profile gated to logged-in users; pulled bio + pinned tweet via xcancel.com; recent posts not accessible." Then continue with what you can see.
+1. **Third-party analytics scrapers** — first-class data source for follower counts, post counts, cadence, engagement-rate medians.
+   - Instagram: `socialpruf.com/instagram/<handle>`, `socialblade.com/instagram/user/<handle>`, `viral.app` profile endpoints.
+   - TikTok: `socialblade.com/tiktok/user/<handle>`, `analisa.io`.
+   - YouTube: `socialblade.com/youtube/c/<handle>`, `vidiq` public pages.
+   - X: `socialblade.com/twitter/user/<handle>`. Counts only — captions/timelines still gated.
+   - These are scraped data, not primary — mark as such in sources.
+2. **WebSearch result-snippet leakage.** Google often surfaces follower counts, video titles, and post engagement counts in result snippets without requiring you to actually load the platform. Run a search for `site:instagram.com <handle>` or `<handle> tiktok followers 2026` and read what comes back in the SERP. Slow and partial, but free of blocks.
+3. **Case-study journalism and founder blogs.** Often the highest-signal source — they quote captions, screenshots, and mechanisms verbatim. Search for "<startup name> marketing", "<startup name> growth", "<startup name> playbook". The founder's own blog (`<company>.com/blog`) is usually the single best artifact in the brief — it's first-person, technical, and quoted everywhere downstream.
+4. **Specialist marketing publications** — `viral.app`, `startupspells`, `growingviral`, `cotrugli`, `marketingexamples.com`, `everyenterprise.com`. These do the platform-native decode work for you.
+5. **Wikipedia + LinkedIn for founder background.** Useful for the "who's the persona behind the brand account" question.
+6. **Ask Kenneth to clip the page.** When you need caption-level, comment-level, or visual decode that the above can't reach, end the brief with: *"For deeper decode of [specific surface], clip [URL] into `queue/clippings/` via the Web Clipper and re-run."* Kenneth's authenticated browser session reaches what WebFetch can't.
+
+### What to do on every run
+
+1. **Attempt native fetch once per platform** — so the diagnostic in the brief is honest. Record what was blocked.
+2. **Route to the workarounds above** — scrapers, search snippets, case studies, founder blogs.
+3. **Name the data lineage on every claim.** "Followers: 365K (socialpruf scraper, 2026-05-20)" not "Followers: 365K." If a number came from a search-snippet, say so. If it came from a case study, cite the case study, not the platform.
+4. **Never fabricate.** If you can't see captions, comments, or post-level engagement, say so explicitly. "X profile gated; bio + follower count via socialblade; recent posts not accessible without screenshots." Then continue with what you can see. A short, honest brief beats a long, hallucinated one.
 
 ### What to report
 
 For each platform ingested, name:
-- What you could actually see vs. what was blocked.
-- The bio / handle / follower count as observed today.
-- Cadence read (how often, what format mix).
-- The 3–5 highest-signal posts (the ones with the most engagement or the most distinctive hook).
-- Comment-section ops you observed (founder replying? pinned CTA? comment pods?).
+- What you could actually see vs. what was blocked, and via which source (native fetch / scraper / search snippet / case study).
+- The bio / handle / follower count as observed today, with the data-lineage tag.
+- Cadence read (how often, what format mix), with the source of the cadence claim.
+- The 3–5 highest-signal posts (the ones with the most engagement or the most distinctive hook), if reachable.
+- Comment-section ops you observed (founder replying? pinned CTA? comment pods?), if reachable. If not, mark "not observable without clippings."
+
+### Ingest diagnostic block (required in frontmatter)
+
+Add an `ingest_diagnostic` block to the brief's frontmatter to make the data lineage scannable:
+
+```yaml
+ingest_diagnostic:
+  successful_live: []           # platforms where native WebFetch returned usable content
+  blocked_with_workaround: []   # platforms where workarounds (scrapers, search, case studies) recovered data
+  fully_blocked: []             # platforms where nothing worked — captioned in the brief
+  notes: "<one-line summary of what the workarounds were>"
+```
 
 ## Method
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { ConversationRoot } from "@/components/ConversationRoot";
 
 export const metadata: Metadata = {
   title: "JARVIS",
@@ -9,7 +10,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <ConversationRoot>{children}</ConversationRoot>
+      </body>
     </html>
   );
 }

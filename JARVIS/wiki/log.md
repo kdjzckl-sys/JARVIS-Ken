@@ -153,3 +153,38 @@ Codified the hard rule that subagent briefs split into two wiki webs by which ve
 **Pending ingest backlog (3):** Mercedes / BMW / Aston each have a healthcare-front-office brief in `raw/agents/` from 2026-05-19, never ingested. Each is substantive (Mercedes alone is a ranked gap table with ~25 sources cited). Ingesting all three would likely spin out `[[healthcare-front-office]]`, `[[healthcare-rcm]]`, sub-vertical concept pages, and tighten the [[gtm]] hub.
 
 **Why this rule:** Kenneth runs two ventures in parallel with overlapping concept space (GTM, S&T, psychology). Without venture-first linking, an Auctus prospecting list ends up cross-linked with Alt. Ego user research and the entity pages stop being useful navigation hubs.
+
+## [2026-05-20] ingest | Auctus agents coordinated dispatch — healthcare front-office (Mercedes + BMW + Aston, batched)
+
+First fully-coordinated dispatch pass on a single Auctus wedge. All three Auctus agents (Mercedes/BMW/Aston) produced complementary outputs on 2026-05-19; ingested as a set today because the briefs only make sense together — Mercedes named the wedge, BMW built the list against it, Aston wrote the content for it.
+
+**New source pages (3):**
+
+- `2026-05-19-mercedes-healthcare-front-office-wedge` — 12-gap ranked map + recommended wedge (Waitlist Filler + Intake Pre-Fill, $800–1,200/mo) + Appeal Engine expansion path. ~20 cited sources, mostly primary (MGMA, AMA, CAQH). Load-bearing for Auctus GTM.
+- `2026-05-19-bmw-healthcare-front-office-leads` — 15-lead snapshot + 4 durable patterns (FQHC density, rollup pressure, EHR cohorts via portal names, title-family heuristic) + live signal (Henry J. Austin Health Center).
+- `2026-05-19-aston-healthcare-front-office-linkedin` — 3 LinkedIn angles + the 4 marketing rules that emerge.
+
+**New concept pages (2):**
+
+- `healthcare-front-office` — the sub-vertical. Anchors the buyer/EHR/title patterns and is where future Mercedes/BMW briefs on this segment will hang.
+- `auctus-marketing-rules` — Auctus content style sheet (don't say AI; disclose price as qualifier; concrete scene > stat for tired audiences; no fabricated stats). Aston now writes against this page.
+
+**Updated existing pages (3):**
+
+- `[[auctus-systems-and-ops]]` — **major update**, stub → draft. Added "The first wedge" section, "Live signals" subsection (Henry J. Austin time-bounded), Agent feeds table now shows linked ingested briefs instead of pending ones, source count 1 → 4.
+- `[[gtm]]` — stub → draft. Auctus sales-led/founder-led pattern fleshed out with the three-layer operating model (content → outbound → pilot). 0 → 3 sources.
+- `index.md` — 3 new source rows; new entries for `auctus-marketing-rules` and `healthcare-front-office`; counts bumped on `auctus-systems-and-ops`, `gtm`.
+
+**Total:** 8 pages touched (3 new sources + 2 new concepts + 3 updates).
+
+**Web shape after ingest:** the Auctus web is now substantive — `auctus-systems-and-ops` → `healthcare-front-office` (sub-vertical) + `auctus-marketing-rules` (style) + `gtm` (motion) + the 3 sibling source pages, all connecting through the venture entity per §7a. The Alt. Ego web is still anchored on `ego-development-theory` from the prior ingest cycle, untouched here.
+
+**Most actionable item:** Kenneth has a same-week outreach plan. **Step 1**: post Aston Angle 2 (Monday morning open) on LinkedIn. **Step 2**: same-day DM to Nora Brown (Henry J. Austin) referencing the open Call Center Patient Service Rep posting before the signal stales. **Step 3**: work the rest of the BMW list this week starting with the fit-5/signal-5 accounts (Zufall Health, Newark Community Health Centers).
+
+**Outstanding TODO across the Auctus web:**
+
+- Scope Gap 1 Appeal Engine deeper (10 real denial letters by CARC code).
+- Sweep TX (71 FQHCs), FL, CA state DOH FQHC PDFs for the next BMW run.
+- Map Auctus's stack against athenaOne / Tebra/Kareo / eClinicalWorks / NextGen write APIs.
+- Verify refill-volume single-source claim against MGMA 2025 Practice Operations Report PDF directly.
+- Build the named-DM-by-title-family directory so future BMW runs pre-filter on title family.

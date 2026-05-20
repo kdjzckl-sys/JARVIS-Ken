@@ -1,0 +1,62 @@
+---
+title: Healthcare front-office (independent practice segment)
+type: concept
+created: 2026-05-20
+last_updated: 2026-05-20
+sources: [2026-05-19-mercedes-healthcare-front-office-wedge, 2026-05-19-bmw-healthcare-front-office-leads, 2026-05-19-aston-healthcare-front-office-linkedin]
+tags: [auctus, healthcare, gtm, sub-vertical]
+status: draft
+---
+
+# Healthcare front-office (independent practice segment)
+
+The sub-vertical [[auctus-systems-and-ops]] is wedging into. **Independent physician practices (5–25 providers + FQHCs), US, NJ/NY/PA/TX/FL weighted.** This page is the shared context anchor for the three sibling Mercedes / BMW / Aston briefs.
+
+## The buyer
+
+| Practice type | Title family | Budget authority | Notes |
+|---|---|---|---|
+| FQHC | CEO + COO + Director of Operations | <$10k directly | Highest-fit slice. UDS+ regulatory pressure keeps them shopping. |
+| Independent PCP | Director of PCP Ops / COO | <$10k usually | PCP-specific title. |
+| Multi-specialty group | Executive Administrator / Practice Administrator | <$10k usually | Closest to Mercedes's literal DM hypothesis. |
+| Specialty group | Managing partner (no titled admin) | physician-owner decision | Longer first call — medical objections, not ops objections. |
+
+Mercedes's original DM hypothesis ("Practice Administrator or Office Manager controls the <$10k/year buy") is directionally right but title-blind. **Sort by title family, not literal title.** (Sharpened by [[2026-05-19-bmw-healthcare-front-office-leads]].)
+
+## The segment dynamics
+
+- **Pool is shrinking.** The independent-practice base is being rolled up by PE / hospital systems / VillageMD-style platforms. Below ~50 providers, named-DM density drops sharply because surviving small practices run lean with the lead physician doubling as administrator. **This is a moat (incumbents won't touch this size) and a friction (more phone work to find named DMs).**
+- **FQHCs are the high-density slice.** State DOH publishes 25-FQHC rosters with named CEOs as primary-source PDFs (verified for NJ). Equivalent PDFs exist for TX (71 FQHCs), CA, FL — these are the highest-quality lead sources for this segment.
+- **Margin pressure is structural.** Payer-pressed margins, denial rates rising (11.8% in 2024 → projected 12–15% in 2025), 95% of practices report rising regulatory burden over 3 yrs (MGMA 2026). Front-office tooling sells against burnout, not against a budget line.
+
+## EHR cohorts (the integration axis)
+
+Practice websites rarely disclose EHR vendor. The **patient-portal name leaks it**:
+
+| Portal name | EHR underneath |
+|---|---|
+| Healow | eClinicalWorks |
+| MyChart | Epic |
+| athenaCommunicator | athenaOne |
+| FollowMyHealth | variable (Allscripts / Veradigm typically) |
+
+**Sort outbound lists by EHR cohort, not geography.** Auctus pre-builds the integration once per EHR vendor and sells it 10x. Start with eClinicalWorks (Healow) — confirmed integration target in [[2026-05-19-mercedes-healthcare-front-office-wedge]] Gap 6.
+
+## The Auctus wedge
+
+[[2026-05-19-mercedes-healthcare-front-office-wedge]] names the bundle: **Waitlist Filler + Intake Pre-Fill at $800–1,200/mo**, expansion to **Appeal Engine** for the billing side. In-envelope plays today: gaps #1, #5, #6, #8, #11 from Mercedes's ranked table. Plays to skip: ambient scribe (taken — Abridge/Freed/HealOS/DAX); phone/voice scheduling AI (crowded — Hyro/Notable/Retell/Synthflow). Plays to verify: credentialing (regulatory friction).
+
+The Auctus marketing rules for this segment are in [[auctus-marketing-rules]].
+
+## Live signals worth same-day touches
+
+- **Henry J. Austin Health Center (Trenton, NJ FQHC).** Open Call Center Patient Service Rep posting whose JD explicitly says "utilizes automated computer software to schedule appointments." Named DM: Nora Brown (Dir. Patient Access). Source: [[2026-05-19-bmw-healthcare-front-office-leads]]. *(Time-bounded — verify still live before outreach.)*
+
+## Related
+
+- [[auctus-systems-and-ops]] — the venture this sub-vertical serves
+- [[gtm]] — outbound / sales-led / founder-led patterns at the wedge scale
+- [[auctus-marketing-rules]] — how to write to this audience
+- [[2026-05-19-mercedes-healthcare-front-office-wedge]] — the wedge thesis
+- [[2026-05-19-bmw-healthcare-front-office-leads]] — the named-account list
+- [[2026-05-19-aston-healthcare-front-office-linkedin]] — the LinkedIn content
