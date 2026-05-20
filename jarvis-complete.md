@@ -221,9 +221,9 @@ Dispatch to the specialist whose lane fits the work. Use general-purpose for cat
 ### General-purpose
 
 - **`inbox-processor`** — reads `inbox.md`, classifies each item (task / idea / person / decision / link), proposes a destination. Waits for confirm before moving.
-- **`researcher`** — three modes (pulse ≤5 sources / litreview 8–15 / dossier deep file). Web search → primary sources → triangulate → structured brief. Output: `JARVIS/wiki/raw/agents/researcher/<slug>.md`.
-- **`writer`** — turns rough notes into Kenneth-voiced output (emails, docs, pitch sections). Three discipline rules: AI-tell blacklist, length discipline (cold outreach <100 words), strategic-variants-when-stakes-are-high (variant A conservative, variant B assertive — not stylistic variants). **Output is inline by default, NOT wiki** — writer output is usually transient and shipped externally.
-- **`financial-analyst`** — finance math step-by-step. Setup → assumptions (given/estimated/free-parameter) → math → answer → sensitivity → what this doesn't capture. Coverage: DCF/NPV/IRR, WACC, comps, CAPM, portfolio theory, options. **Inline output by default**; on request, writes to `JARVIS/wiki/raw/agents/financial-analyst/<slug>.md` for durable analyses (e.g., a maintained DCF model).
+- **`ford`** — Kenneth's personal researcher. Four modes (pulse ≤5 sources / litreview 8–15 / dossier deep file / concept for learning-shaped output). Wiki-first lookup, then web. Designed to build the knowledge graph — every brief connects to or proposes wiki pages. Output: `JARVIS/wiki/raw/agents/ford/<slug>.md`. Called by `/deep`.
+- **`nissan`** — turns rough notes into Kenneth-voiced output (emails, docs, pitch sections). Three discipline rules: AI-tell blacklist, length discipline (cold outreach <100 words), strategic-variants-when-stakes-are-high (variant A conservative, variant B assertive — not stylistic variants). **Output is inline by default, NOT wiki** — writing output is usually transient and shipped externally.
+- **`kenny`** — Kenneth's quantitative finance agent. Walks finance math step-by-step. **Stays current via live news pulls** (Bloomberg, WSJ, Yahoo Finance, Reuters, FT, CNBC, Fed/Treasury/BLS) for any market-sensitive question — does not answer rate-sensitive or earnings-sensitive questions from training data. Coverage: DCF/NPV/IRR, WACC, comps, CAPM, portfolio theory, options, credit analysis, FX, fixed income, real-estate cap rates, M&A accretion-dilution, LBO modeling. **Inline output by default**; on request, writes to `JARVIS/wiki/raw/agents/kenny/<slug>.md` for durable analyses.
 - **`clipper`** — drafts 2–5 bullet briefs from new clippings in `queue/clippings/`. Triggered by the clipping-watcher pipeline.
 
 ### Auctus (consulting business)
@@ -246,9 +246,9 @@ Dispatch to the specialist whose lane fits the work. Use general-purpose for cat
 | "Draft LinkedIn content for this offer" | aston |
 | "What's the AI companion VC landscape look like?" | bugatti |
 | "How is competitor X doing across social?" | ferrari |
-| "Research this general question with citations" | researcher (or `/deep`) |
-| "Walk me through this DCF / portfolio question" | financial-analyst |
-| "Turn these rough notes into a clean email" | writer |
+| "Research this general question / build my knowledge of X" | ford (or `/deep`) |
+| "Walk me through this DCF / portfolio / LBO question" | kenny |
+| "Turn these rough notes into a clean email" | nissan |
 | "Process inbox.md" | inbox-processor |
 | "Brief this new clipping" | clipper (via watcher) |
 
@@ -285,8 +285,8 @@ Agent-specific frontmatter fields (current):
 | aston | `platform`, `audience`, `offer`, `cta`, `angle_picked`, `angle_alternates` |
 | bugatti | `mode` (default\|neutral), `scope`, `top_finding` |
 | ferrari | `mode` (analyze\|create), `platforms`, `subject`, `top_finding`, `ingest_diagnostic` |
-| researcher | `mode` (pulse\|litreview\|dossier), `top_finding` |
-| financial-analyst (on request) | `subject`, `output_type` (dcf\|comps\|portfolio\|...) |
+| ford | `mode` (pulse\|litreview\|dossier\|concept), `top_finding`, `connects_to` |
+| kenny (on request) | `subject`, `output_type` (dcf\|comps\|wacc\|capm\|portfolio\|options\|credit\|fx\|fixed-income\|real-estate\|accretion-dilution\|lbo\|other), `top_number`, `sensitivity_driver`, `data_freshness` |
 
 ### State log split
 

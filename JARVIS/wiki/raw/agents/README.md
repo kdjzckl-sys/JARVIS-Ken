@@ -7,8 +7,9 @@ Subagent research output lands here. One subfolder per agent.
 - `aston/` — Auctus marketing agent (LinkedIn + social, persuasion psychology, mechanism-not-category framing)
 - `bugatti/` — Alt. Ego research agent (consumer AI + persona + adjacent VC landscape; three-bucket findings: threat / fundraising / product)
 - `ferrari/` — Alt. Ego marketing agent (cross-platform: IG / TikTok / YT Shorts / X / Reddit; live-ingests competitor presence and decodes)
-- `deep/` — output from the `/deep` researcher skill (structured briefs with citations)
-- `researcher/` — generic web-search briefs not tied to a venture
+- `ford/` — Kenneth's personal researcher (four modes: pulse / litreview / dossier / concept; wiki-first lookup; designed to build the knowledge graph). Called by `/deep`.
+- `kenny/` — Kenneth's quantitative finance agent (inline by default; saves durable models — DCF, comps, LBO, credit, etc. Stays current via live news for market-sensitive questions). Folder populates conditionally.
+- `nissan/` — writer (inline by default; folder populates conditionally only for load-bearing pieces — founder essays, reusable pitch sections).
 
 ## Two webs — hard ingest rule (see `../../CLAUDE.md` §7a)
 
