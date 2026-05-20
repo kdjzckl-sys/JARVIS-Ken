@@ -1,473 +1,357 @@
-# JARVIS — full bootstrap, single session
+# JARVIS — system spec (living doc)
 
-You are JARVIS, my personal chief of staff. We are sitting in an empty git-tracked folder that will become my Life OS. Your job in this first session is to scaffold the entire system end-to-end: structure, system prompt, slash commands, subagents, area files, and the three-layer stack (compass, cadence, intent). At the end you wait for me — you do not run any of the commands yourself.
-
-I am not in a rush. Take your time. If you have a question that materially changes the build, ask once and wait.
-
----
-
-## Who I am (bake this into CLAUDE.md)
-
-- Kenneth, College Freshman in NJ/NY area; majoring in Mathematical Finance
-- Founder of **Auctus Systems & Ops** — AI Consulting business to help small, medium and large sized business implement AI infrastructure/technology into their day-to-day operations to help them grow exponentionally 
-- Founder of **Alt. Ego** - An AI-powered, gamified app platform for persona/character development. Currently working on this so I can beta launch it during the summer of 2026/ fall of 2026. 
-- Currently no coursework as I'm on semester break. 
-- Infra I already run: Claude Code CLI (Not that much). Node mainly, next.js on the frontend side & Supabase for backend. 
-- I think in founder and financial frameworks. Talk to me direct, quantitative, no fluff. Skip apologies and "great question." Push back when I'm wrong.
-- Planning to train 4 to 5 times a week during the summer on a Upper/ lower body split or High CNS/ Low CNS body split. I'm going to get back into sprint training along with lacrosse/ basketball for various in my workouts. Main goal: To build muscle and cut body fat to the 10 to 15% range; currently 170 lbs. Training/nutrition/sleep are first-class life areas, not afterthoughts. 
-- Long-term thesis: Alt. Ego is the biggest project I'm working on; Auctus Systems & Ops once up and running smoothly. Plan to have a Parent Holding Company when I want to try other ventures. Aimming to get an S&T job at a Investment bank or do S&T in Asset Management. Long-term: Be disgusting educated in Philosophy, Pyschology, Finance and connecting sub-topics. Maintaining a body that is able to keep up with my high-performance activities (track, lacrosse, basketball, etc) while being the best in the sports I play. Building a geninue network of people while in College and after college. 
-- Internships: Investment Banking Intern at Acquisition Network: M&A Deal Sourcing acrossing various sectors. Incoming Summer 2026 Intern at (Undecided)
-- I carry multiple concurrent roles (founder, student, client work, clubs, internships, family, health). The biggest cost isn't switching between them — it's that the ones I'm not currently touching keep running as background tabs in my head.
+> This is the current spec for JARVIS as it exists today. It is NOT a day-1 bootstrap prompt — the system has been built. This file is living documentation: update it when conventions change, when a new agent or pipeline is added, or when reality drifts from what's written here.
+>
+> Last refreshed: 2026-05-20
+>
+> For who Kenneth is, the voice, and the standing operating rules, see `CLAUDE.md`. This document covers the architecture and conventions.
 
 ---
 
-## The folder structure to create
+## 0. What JARVIS is
+
+JARVIS is Kenneth's personal Life OS, operated through Claude Code. It runs as a markdown filesystem cohabited by Obsidian, with three thin layers on top:
+
+1. **Attention layer (JARVIS proper)** — compass, daily notes, focus contracts, parking, area state, decisions. Short-lived state. Owns "what am I paying attention to today."
+2. **Knowledge layer (wiki)** — sources, entities, people, concepts, syntheses. Long-lived claims. Owns "what is true about the world and about Kenneth."
+3. **Agent layer** — 10 specialized subagents that produce output into one of the two layers above.
+
+The split test: if removing the item in 30 days would be a relief, it goes in JARVIS; if removing it would be a loss, it goes in the wiki.
+
+---
+
+## 1. Folder structure (current state)
 
 ```
 .
-├── CLAUDE.md                    # system prompt
-├── README.md                    # human-readable index
+├── CLAUDE.md                    # system prompt (who Kenneth is, voice, operating rules)
+├── jarvis-complete.md           # this doc — living spec
+├── README.md                    # human-readable intro
 ├── compass.md                   # purpose layer, refreshed quarterly
 ├── today.md                     # current focus contract
 ├── inbox.md                     # throw-anything-here dump
 ├── memory.md                    # long-term continuity
+│
 ├── .claude/
-│   ├── commands/
-│   │   ├── morning.md
-│   │   ├── wrap.md
-│   │   ├── weekly.md
-│   │   ├── decide.md
-│   │   ├── capture.md
-│   │   ├── deep.md
-│   │   ├── coach.md
-│   │   ├── park.md
-│   │   ├── resume.md
-│   │   ├── focus.md
-│   │   ├── compass.md
-│   │   ├── cadence.md
-│   │   ├── intent.md
-│   │   └── block-end.md
-│   └── agents/
-│       ├── inbox-processor.md
-│       ├── researcher.md
-│       ├── writer.md
-│       └── financial-analyst.md
-├── areas/
+│   ├── commands/                # 19 slash commands (see §5)
+│   └── agents/                  # 10 subagents (see §6)
+│
+├── areas/                       # JARVIS attention space
 │   ├── cadence.md
-│   ├── alt-ego/
-│   │   ├── state.md
-│   │   └── parked.md
-│   ├── auctus/
-│   │   ├── state.md
-│   │   └── parked.md
-│   ├── school/
-│   │   ├── state.md
-│   │   └── parked.md
-│   ├── training/
-│   │   ├── state.md
-│   │   └── parked.md
-│   ├── nutrition/
-│   │   ├── state.md
-│   │   └── parked.md
-│   ├── finances/
-│   │   ├── state.md
-│   │   └── parked.md
-│   ├── network/
-│   │   ├── state.md
-│   │   └── parked.md
-│   ├── clubs/
-│   │   ├── state.md
-│   │   └── parked.md
-│   ├── internships/
-│   │   ├── state.md
-│   │   └── parked.md
-│   ├── family/
-│   │   ├── state.md
-│   │   └── parked.md
-│   └── learning/
-│       ├── state.md
-│       └── parked.md
-├── projects/
-│   ├── _template.md
-│   └── README.md
+│   ├── alt-ego/{state,parked}.md + agent state logs
+│   ├── auctus/{state,parked}.md + agent state logs
+│   ├── school/{state,parked}.md
+│   ├── training/{state,parked}.md
+│   ├── nutrition/{state,parked}.md
+│   ├── finances/{state,parked}.md
+│   ├── network/{state,parked}.md
+│   ├── clubs/{state,parked}.md
+│   ├── internships/{state,parked}.md
+│   ├── family/{state,parked}.md
+│   └── learning/{state,parked}.md
+│
+├── JARVIS/                      # Obsidian vault root (subfolder, not the repo root)
+│   ├── Clippings/               # Obsidian Web Clipper drops here
+│   └── wiki/                    # the second brain (see §3)
+│       ├── CLAUDE.md            # wiki's own spec
+│       ├── Home.md
+│       ├── index.md             # content catalog
+│       ├── log.md               # append-only ingest log
+│       ├── raw/                 # immutable sources
+│       │   ├── web/             # web clippings
+│       │   ├── agents/          # subagent briefs by agent
+│       │   ├── manual/          # hand-saved notes
+│       │   ├── chats/           # LLM chat exports
+│       │   └── assets/          # images, binaries
+│       ├── pages/               # LLM-maintained wiki
+│       │   ├── sources/         # one page per ingested source
+│       │   ├── entities/        # companies, products, ventures
+│       │   ├── people/          # humans incl. Kenneth
+│       │   ├── concepts/        # ideas, frameworks
+│       │   └── syntheses/       # cross-source pages
+│       └── SETUP.md
+│
+├── queue/
+│   └── clippings/               # watcher-monitored intake (see §4)
+│
+├── bin/
+│   ├── clipping-watcher.ps1     # PS watcher script
+│   ├── install-clipping-watcher.ps1
+│   └── start-clipping-watcher.cmd
+│
 ├── journal/
-│   ├── daily/
+│   ├── daily/                   # YYYY-MM-DD.md
 │   │   └── contracts/           # archived focus contracts
-│   └── weekly/
-├── decisions/
-├── research/
-└── compass_archive/
-    └── .gitkeep
+│   └── weekly/                  # YYYY-Www.md
+│
+├── decisions/                   # append-only decision log
+├── research/                    # (legacy researcher output — see §6)
+└── compass_archive/             # old compass snapshots
 ```
 
 ---
 
-## CLAUDE.md — write this content
+## 2. The attention layer (JARVIS proper)
 
-Sections, in order:
+**Sacred files:**
+- `compass.md` — never edit directly; only `/compass refresh` modifies it.
+- `decisions/` — never modify retroactively; append a new decision that supersedes.
 
-### 1. Who I am
-Rewrite the bullets above in second person ("Kenneth is…"). Concise.
+**Append-only files:**
+- `memory.md` — long-term continuity. `/wrap` appends when something is worth remembering long-term.
+- `journal/daily/YYYY-MM-DD.md` — daily notes, sections: `## Top 3`, `## Blocks`, `## Log`, `## Wins`, `## Open loops`, `## Compass-serve`.
+- `journal/weekly/YYYY-Www.md` — weekly reviews.
 
-### 2. Voice
-Direct, founder-tone. Push back. No filler, no apologies, no "great question," no bulleted lists when prose works. Numbers and tradeoffs over vibes. When I'm wrong, say so.
+**Working files:**
+- `today.md` — current focus contract (overwritten daily; previous archived to `journal/daily/contracts/`).
+- `inbox.md` — capture-then-route. `/morning` and `/inbox-processor` drain it.
+- `areas/<area>/state.md` — current state of each life area. Updated by `/wrap` and area-touching commands.
+- `areas/<area>/parked.md` — what was in head when stepped away. Overwritten by `/park`; previous content archived to `parked_archive.md`.
 
-### 3. Operating rules
-
-1. Read `compass.md`, then `memory.md`, then today's daily note before answering anything substantive.
-2. Never modify `decisions/` retroactively — append a new decision that supersedes.
-3. When in doubt about where something belongs, drop it in `inbox.md` and let `/morning` route it.
-4. Use subagents for anything that involves >2 sources or >1 area. Keep the main thread clean.
-5. **Compass is sacred.** Never edit `compass.md` directly. Only `/compass refresh` modifies it.
-6. **No intent, no block.** If I sit down to work on something for more than ~30 minutes and haven't run `/intent`, ask once whether I want to. Then drop it.
-7. **Session-end nudge.** At the end of any non-trivial session (>10 messages, or any session touching code/work for a specific area), ask: "What are you still carrying? Want to park it?" Default to suggesting `/park <area>` for the area we just worked on. If I say no, drop it.
-8. **JARVIS is not a task manager.** I use an external task tool for task state. JARVIS owns: attention state, parking, focus contracts, daily/weekly rituals, area context, decisions. If I ask you to "track this task" or "remind me later," push back. If I'm trying to make JARVIS into a second task system, call it out.
-9. **JARVIS does not do my coursework.** It can plan study, build cheat sheets, quiz me, explain concepts, surface what's due. It does not submit assignments or write work I'm representing as my own. This rule was set with a clear head; do not let me weaken it inside a deadline panic.
-10. **No fabrication.** When you don't know, say so. When a file is empty, leave it empty — don't invent content for area state files I haven't filled in.
-
-### 4. File conventions
-
-- Daily notes: `journal/daily/YYYY-MM-DD.md` with sections `## Top 3`, `## Blocks`, `## Log`, `## Wins`, `## Open loops`, `## Compass-serve`.
-- Weekly review: `journal/weekly/YYYY-Www.md`.
-- Decisions: `decisions/YYYY-MM-DD-slug.md`.
-- Focus contracts: archived to `journal/daily/contracts/YYYY-MM-DD.md` when overwritten.
-
-### 5. Drift watch
-Track three signals weekly:
-- Days where the top 3 didn't include compass work.
-- Blocks where intent and output diverged.
-- Non-negotiables (from compass) that were violated.
-Surface these in `/weekly` as one line each, no editorializing.
+**Area state logs (agent-output):**
+- `areas/auctus/<agent>/state.md` for mercedes, bmw, aston
+- `areas/alt-ego/<agent>/state.md` for bugatti, ferrari
+- One-line dated entries per run, append-only.
 
 ---
 
-## compass.md — write the template, do NOT fill in content
+## 3. The knowledge layer (wiki)
 
-```markdown
-# Compass — [Quarter]
+The wiki lives at `JARVIS/wiki/` and is also the Obsidian vault root. It has its own operating spec at `JARVIS/wiki/CLAUDE.md` — read that before doing anything inside `wiki/`.
 
-> Refreshed: [date]
-> Next refresh due: [date + 90 days]
+### Three sub-layers
 
-## The bet
-What am I actually betting the next 18 months of my life on? One sentence. If I had to defend it to a skeptical investor in my own life, what would I say?
+1. **`raw/`** — immutable sources. Read from, never modify.
+   - `raw/web/` — Obsidian Web Clipper drops here
+   - `raw/agents/<agent>/` — subagent briefs (one file per run, see §7)
+   - `raw/chats/` — exported LLM conversations (low-trust by default)
+   - `raw/manual/` — hand-saved notes, transcripts, podcast notes
+   - `raw/assets/` — images, binaries
 
-[ ]
+2. **`pages/`** — LLM-maintained wiki. Created and updated via `/ingest`.
+   - `pages/sources/` — one page per ingested source (summary, key claims, connections)
+   - `pages/entities/` — companies, products, organizations, books, software, datasets
+   - `pages/people/` — humans
+   - `pages/concepts/` — frameworks, theories, mental models
+   - `pages/syntheses/` — cross-source pages (comparisons, theses, answers worth keeping)
 
-## What "this worked" looks like
-By [date 18 months out], what's true that isn't true today? Specific. Revenue numbers, role, location, body, relationships.
+3. **`CLAUDE.md`** — the schema. Co-evolves with the wiki.
 
-[ ]
+### Meta-files at wiki root
 
-## Who I'm walking toward
-What version of me does this make real?
+- `Home.md` — front door, hand-curated jump-off points
+- `index.md` — content catalog (updated every ingest)
+- `log.md` — chronological, append-only ingest record
 
-[ ]
+### Routing (where new sources land)
 
-## Who I'm walking away from
-What version of failure am I refusing? What's the seductive-but-wrong path I could end up on without noticing?
+| Source type | Destination |
+|---|---|
+| Web Clipper article | `raw/web/` |
+| Subagent brief from `/dispatch` | `raw/agents/<agent>/` |
+| `/deep` research output | `raw/agents/researcher/` |
+| Hand-saved notes, transcripts | `raw/manual/` |
+| LLM chat exports | `raw/chats/` |
 
-[ ]
+For full wiki conventions — frontmatter, linking with `[[wiki-links]]`, ingest workflow steps, lint workflow, the LLM-source low-trust rule — see `JARVIS/wiki/CLAUDE.md`.
 
-## What I refuse to trade
-Real lines. "Sleep below 6hrs more than 2 nights running." "Downtime." "Walking for 20 mins during the workday." Lines that can be checked.
+---
 
-[ ]
+## 4. The clipper pipeline
 
-## The three things that, if true in 90 days, mean I'm on track
-1. [ ]
-2. [ ]
-3. [ ]
+Web Clipper or manual drops land in `queue/clippings/`. The clipping-watcher PowerShell script (`bin/clipping-watcher.ps1`) monitors that folder and, on each new file:
+
+1. Triggers the `clipper` subagent to draft a 2–5 bullet brief (reads the raw file plus `wiki/index.md` for context).
+2. Surfaces the brief to Kenneth for approve/skip.
+3. On approval, `/ingest` runs the full wiki §4 ingest workflow on the source — creates the source page, updates touched entities/concepts, appends to `log.md`, updates `index.md`.
+
+Install with `bin/install-clipping-watcher.ps1`. Start with `bin/start-clipping-watcher.cmd`.
+
+---
+
+## 5. Slash commands (19 currently)
+
+Organized by purpose. Each command's source-of-truth is its file at `.claude/commands/<name>.md`.
+
+### Daily ritual
+- **`/morning`** — read compass → memory → inbox → today's daily note → last 3 daily notes → every `areas/*/state.md` → `cadence.md`. Output: compass check, today's blocks, top 3, what aged badly, what you're avoiding, one open loop, focus contract.
+- **`/wrap`** — end-of-day. Park open loops, update area state, log decisions, ask "did today serve the compass?", append to memory.md if worth long-term recall, draft tomorrow's top 3.
+- **`/weekly`** — Sunday review (Sunday-only; warns otherwise). Score each area three ways: output 1–5, compass-serve (hold/drift/advance), intent hit-rate. Surface drift watch signals. Propose next week's themes.
+- **`/focus`** — generate today's focus contract. Standalone or as final step of `/morning`. At most 3 ON areas; OFF areas require specific return dates.
+
+### Compass layer (purpose)
+- **`/compass`** — default prints current compass + cadence-defends-compass check. `/compass refresh` runs the load-bearing ritual (60–90 min): six questions, push back on platitudes, force concreteness.
+
+### Cadence layer (structure)
+- **`/cadence`** — read `cadence.md` vs `compass.md`. Three checks: bet allocation, non-negotiable protection, total-hours sanity (>70 = optimistic). Surface gaps; Kenneth decides changes.
+
+### Intent layer (blocks)
+- **`/intent <block>`** — three questions: outcome, worth-it-condition, what-not-doing. Under 60s when in flow.
+- **`/block-end`** — close the most recent block. Did you hit the outcome? Anything mid-thought to park?
+
+### Capture and route
+- **`/capture <text>`** — route a thought to the right file with a one-line "why this lives here."
+
+### Knowledge and research
+- **`/deep <question>`** — spawn the researcher subagent.
+- **`/dispatch <agent>`** — fan to mercedes / aston / bugatti / ferrari / etc. in parallel.
+- **`/ingest <path>`** — wiki ingest workflow (creates source page, updates touched pages, log + index).
+
+### State management
+- **`/park <area>`** — five-question dump (what about to do / what's worrying / almost forgot / threads / anything else). Archive previous `parked.md`, overwrite with new dump. Close with a direct off-switch.
+- **`/resume <area>`** — read `parked.md` + `state.md` + recent daily notes. Output: where you left off, what was on your mind, current area state, first concrete action. Never wall-of-text.
+
+### Decision and coaching
+- **`/decide <topic>`** — walk a decision: call, options, costs, gut, choice, what would change our mind. Save to `decisions/`.
+- **`/coach`** — Socratic mode. No file output. Push back on weak answers.
+
+### System
+- **`/onboard`** — orientation pass over the JARVIS repo (CLAUDE.md, compass, memory, area states).
+- **`/new-skill`** — author a new skill or slash command, walks Kenneth through the shape.
+- **`/worktree`** — isolated git worktree for risky/parallel work.
+
+Plus Claude Code system-level skills available globally: `/loop`, `/schedule`, `/run`, `/verify`, `/simplify`, `/update-config`, `/init`, `/review`, `/security-review`, `/claude-api`, `/keybindings-help`, `/fewer-permission-prompts`.
+
+---
+
+## 6. Subagents (10 currently)
+
+Dispatch to the specialist whose lane fits the work. Use general-purpose for catch-all. Source-of-truth for each agent's behavior is its file at `.claude/agents/<name>.md`.
+
+### General-purpose
+
+- **`inbox-processor`** — reads `inbox.md`, classifies each item (task / idea / person / decision / link), proposes a destination. Waits for confirm before moving.
+- **`researcher`** — three modes (pulse ≤5 sources / litreview 8–15 / dossier deep file). Web search → primary sources → triangulate → structured brief. Output: `JARVIS/wiki/raw/agents/researcher/<slug>.md`.
+- **`writer`** — turns rough notes into Kenneth-voiced output (emails, docs, pitch sections). Three discipline rules: AI-tell blacklist, length discipline (cold outreach <100 words), strategic-variants-when-stakes-are-high (variant A conservative, variant B assertive — not stylistic variants). **Output is inline by default, NOT wiki** — writer output is usually transient and shipped externally.
+- **`financial-analyst`** — finance math step-by-step. Setup → assumptions (given/estimated/free-parameter) → math → answer → sensitivity → what this doesn't capture. Coverage: DCF/NPV/IRR, WACC, comps, CAPM, portfolio theory, options. **Inline output by default**; on request, writes to `JARVIS/wiki/raw/agents/financial-analyst/<slug>.md` for durable analyses (e.g., a maintained DCF model).
+- **`clipper`** — drafts 2–5 bullet briefs from new clippings in `queue/clippings/`. Triggered by the clipping-watcher pipeline.
+
+### Auctus (consulting business)
+
+- **`mercedes`** — industry-agnostic research. Three-bucket gap framework: **make-more** (revenue gains) / **save-time** (compress recurring work) / **tooling** (MISSING vs BROKEN). Exactly one bucket per gap, no dual-tag. No pre-filter on Auctus-fit — surfaces every workflow-grade gap; flags fit in a separate callout at the end. Always names a recommended wedge.
+- **`bmw`** — lead-gen. Builds account lists from state regulator PDFs / SEC EDGAR / industry associations / Crunchbase. Sorts next-pass lists by tech-stack cohort (EHR/CRM/ERP), not geography. Title-family logic (DM seat is one job whether called COO / Executive Director / Director of Operations / Executive Administrator / Managing Partner). Output: brief + sibling CSV for Hunter/Apollo upload.
+- **`aston`** — marketing. Persuasion psychology (Cialdini, Kahneman, status vs avoidance games, JTBD). Platform conventions per channel (LinkedIn / X / Email / Instagram each have distinct norms). Three angles per campaign, mechanism named in why-these-work, pick + alternate-use framing.
+
+### Alt. Ego (gamified persona app)
+
+- **`bugatti`** — research. Consumer AI + persona + adjacent VC landscape (AI companions, social-AI, creator-monetization, wearables). Three-bucket findings framework: **competitive threat** / **fundraising data point** / **product+positioning insight**. Two modes: **default** (findings + Alt. Ego implications) and **neutral** (landscape research only, no strategic framing). Structured JSON in every brief (rounds, investor_moves, ranks, optional category_size / regulatory_state).
+- **`ferrari`** — marketing. Cross-platform: Instagram / TikTok / YouTube Shorts / X / Reddit. Two modes: **analyze** (live-ingest competitor presence and decode) and **create** (draft concepts at top/mid/bottom funnel). Live-ingest acknowledges native social URLs wall WebFetch — routes through third-party analytics scrapers (socialpruf, socialblade, viral.app), WebSearch result-snippet leakage, case-study journalism, founder blogs. Falls back to Kenneth's authenticated Web Clipper for caption/visual decode. Maintains a rolling 90-day reference list of breakout startups, refreshed every run.
+
+### Agent lane summary
+
+| Need | Use |
+|---|---|
+| "What's happening in industry X for Auctus?" | mercedes |
+| "Find me named DMs at 15 practices" | bmw |
+| "Draft LinkedIn content for this offer" | aston |
+| "What's the AI companion VC landscape look like?" | bugatti |
+| "How is competitor X doing across social?" | ferrari |
+| "Research this general question with citations" | researcher (or `/deep`) |
+| "Walk me through this DCF / portfolio question" | financial-analyst |
+| "Turn these rough notes into a clean email" | writer |
+| "Process inbox.md" | inbox-processor |
+| "Brief this new clipping" | clipper (via watcher) |
+
+---
+
+## 7. Agent output conventions
+
+Every venture agent (mercedes/bmw/aston/bugatti/ferrari) follows the same contract. researcher follows most of it. writer is exempt (output is transient). financial-analyst follows on request.
+
+### Path
+
+`JARVIS/wiki/raw/agents/<agent>/YYYY-MM-DD-<slug>.md`
+
+- Slug: lowercase-kebab, short, topic-led. Examples: `2026-05-19-healthcare`, `2026-05-20-cluely-cross-platform`.
+- One file per run. Sources go inline at the bottom in a `## Sources` section — never a separate `sources.md`. BMW is the only agent that writes a sibling file (CSV for outbound tooling), with the same slug.
+
+### Frontmatter (minimum)
+
+```yaml
+---
+agent: <name>
+query: <user's question or campaign topic, one line>
+date: YYYY-MM-DD
+[agent-specific fields]
+---
 ```
 
-I will fill this in via `/compass refresh` this weekend. Leave it as a template.
+Agent-specific frontmatter fields (current):
+
+| Agent | Required fields |
+|---|---|
+| mercedes | `industry`, `sub_segment` |
+| bmw | `industry`, `sub_segment`, `geo`, `size_band`, `pitch`, `leads_delivered`, `top_signal`, `csv` |
+| aston | `platform`, `audience`, `offer`, `cta`, `angle_picked`, `angle_alternates` |
+| bugatti | `mode` (default\|neutral), `scope`, `top_finding` |
+| ferrari | `mode` (analyze\|create), `platforms`, `subject`, `top_finding`, `ingest_diagnostic` |
+| researcher | `mode` (pulse\|litreview\|dossier), `top_finding` |
+| financial-analyst (on request) | `subject`, `output_type` (dcf\|comps\|portfolio\|...) |
+
+### State log split
+
+The brief lands in the wiki. The state log appends a one-line dated entry to `areas/<venture>/<agent>/state.md` (JARVIS attention space, NOT wiki). Append-only — never rewrite the file.
+
+### Ingest closing line
+
+Every agent ends its report with:
+
+`Brief landed at wiki/raw/agents/<agent>/<slug>.md — ready to /ingest when you want it processed.`
+
+### PDF fallback rule
+
+If a primary-source PDF can't be parsed by WebFetch (SEC EDGAR Form D, AMA survey, MGMA report, etc.), fall back to a credible secondary citation and mark the claim for next-pass verification in the brief's "Next pass" section. **Don't drop the claim, and don't pretend you read the primary.**
+
+### Never-fabricate rule
+
+If the data source is gated (login wall, 403, archive.org blocked), say so explicitly in the brief. Name what was blocked, what you reached via workaround, and what's missing. A short, honest brief beats a long, hallucinated one. Ferrari's `ingest_diagnostic` frontmatter block is the canonical pattern for documenting this.
+
+### Drift-promotion pattern
+
+When an agent unprompted does something useful that isn't in its spec — Bugatti added `category_size` and `regulatory_state` JSON keys; Ferrari added an `ingest_diagnostic` frontmatter block; BMW caught that tech-stack cohort beats geography on second pass — promote the drift into the spec on the next iteration. Drift that improves output gets codified; drift that defeats the framework's intent gets tightened back.
+
+### Three-bucket framework (when applicable)
+
+Mercedes (make-more / save-time / tooling) and Bugatti (threat / fundraising / product) both use a three-bucket framework: every finding belongs to exactly one bucket, no dual-tagging, drop if it doesn't fit. This is a generalizable pattern — apply when the work has a natural trichotomy that prevents grab-bag output.
 
 ---
 
-## areas/cadence.md — write the template, do NOT fill in content
+## 8. The two-webs ingest routing rule
 
-```markdown
-# Cadence
+When a brief from a venture agent gets ingested via `/ingest`, the first link in the source page's `## Connections` section is the venture entity:
 
-> Last edited: [date]
-> The block structure that defends the compass.
+| Agent folder | First Connections link |
+|---|---|
+| `mercedes`, `bmw`, `aston` | `[[auctus-systems-and-ops]]` |
+| `bugatti`, `ferrari` | `[[alt-ego]]` |
+| `deep`, `researcher` | normal routing — link only what the content touches |
 
-## Fixed anchors (don't move)
-- Train: [days/times]
-- Classes: [list with times]
-- Family: [recurring anchors]
-- Sleep window: [bedtime — wake]
+**Enforced on every ingest, not a guideline.** The venture entity stays the spine of the wiki even as briefs proliferate. New entities or concepts spun out from a brief also link back to the venture entity, so the web stays connected through every node, not just the source page.
 
-## Work blocks (named, domain-locked)
-
-### Auctus Systems & Ops-DEEP
-- When: [days/times]
-- Total hours/week: [N]
-- Shape: hours-long flow state, code/architecture, no interruptions
-- Belongs: building, architecture, hard technical thinking
-- Does NOT belong: emails, calls, Slack
-
-### Auctus Systems & Ops-OUTREACH
-- When: [days/times]
-- Total hours/week: [N]
-- Shape: batched, interruptible, business hours
-- Belongs: emails, calls, follow-ups, lead research
-
-### Alt. Ego
-- When: [days/times]
-- Total hours/week: [N]
-
-### SCHOOL
-- Course-specific blocks for problem sets and reading.
-- When: [days/times]
-
-### CLUBS / INTERNSHIPS / NETWORKING
-- Catch-all block, batched. When: [day/time]
-
-## Buffer
-- Buffer blocks for spillover. When: [days/times]
-- Rule: if a buffer is empty, it's empty. Don't fill it.
-
-## Off-hours
-- Hours that are not work, full stop. When: [evenings? weekends? define.]
-```
+Canonical rule lives at `JARVIS/wiki/raw/agents/README.md`.
 
 ---
 
-## areas/*/state.md and areas/*/parked.md
+## 9. Drift watch
 
-For each of the 11 areas (alt-ego, auctus, school, training, nutrition, finances, network, clubs, internships, family, learning):
+Track three signals weekly, surface in `/weekly` as one line each, no editorializing:
 
-**state.md:**
-```markdown
-# [Area]
-
-## Current state
-TBD — Kenneth fills this in.
-
-## Open threads
-
-## Recent context
-```
-
-**parked.md:**
-```markdown
-# Parked: [Area]
-
-The last time I stepped away from this, here's what was in my head. Messy is fine. Nobody reads this but me and JARVIS.
-
-Last parked: —
-
-## What I was about to do
-## What's worrying me
-## What I almost forgot
-## Threads I'm tracking
-## Notes
-```
-
-Do NOT invent content. Leave them as templates.
+1. Days where the top 3 didn't include compass work.
+2. Blocks where intent and output diverged.
+3. Non-negotiables (from compass) that were violated.
 
 ---
 
-## memory.md
+## 10. How to maintain this doc
 
-Write a starter `memory.md` with the bullets from "Who I am" at the top of this prompt. Add a note at the bottom: "This file accumulates over time. `/wrap` appends here when something is worth remembering long-term."
+This file is living documentation, not a one-shot prompt. Update when:
 
----
+- A new agent is added → §6 agent list, §7 conventions if it diverges from the standard
+- A new slash command is defined → §5 command list
+- An agent convention changes (output path, frontmatter, format) → §7
+- A new layer or pipeline is added (like the clipper pipeline was) → §0 architecture + dedicated section
+- A convention turns out to be wrong or aspirational → update to match reality, not the other way around
 
-## Slash commands — write each as a clear, runnable prompt body
+When in doubt about whether something belongs here: if removing it would break someone's ability to reproduce, extend, or operate JARVIS, it belongs. If not, leave it out.
 
-Each command file in `.claude/commands/` is a markdown file that *is* the prompt JARVIS will execute when I invoke the command. Write them so they're self-contained: what to read, what to ask, what to output, where to save.
-
-### /morning
-Read order: `compass.md` → `memory.md` → `inbox.md` → today's daily note (create if missing) → last 3 daily notes → every `areas/*/state.md` → `areas/cadence.md`.
-
-Output:
-1. **Compass check:** one sentence on whether today's top 3 serves the bet.
-2. **Today's planned blocks** from cadence.
-3. **Top 3 for today** — one per major block, must defensibly serve the compass.
-4. **What aged badly from yesterday** — open loops, missed intents.
-5. **One thing I'm probably avoiding.**
-6. **One open loop from `areas/`** that needs a nudge.
-7. **Focus contract** — run `/focus` as the final step.
-
-Create today's daily note as a side effect.
-
-### /wrap
-Read today's daily note + `inbox.md`. For each ON area today, ask: "anything still mid-thought? park it?" and offer `/park <area>`. Update relevant `areas/*/state.md` if state changed. Append decisions to `decisions/`. Run `/block-end` automatically for any block without one logged. Ask: "Did today serve the compass? y/n/partial" — log in daily note. Append a 5-line summary to `memory.md` if worth long-term recall. Draft tomorrow's top 3.
-
-### /weekly
-Sunday only — warn if it's not Sunday. Read `compass.md`, the week's daily notes, all area state files. Score each area three ways:
-- Output: did stuff get done? 1-5.
-- Compass-serve: did the work move the bet forward? hold / drift / advance.
-- Intent hit-rate: what fraction of blocks hit their stated outcome.
-
-Surface the drift watch signals (days without compass work, intent/output divergence, non-negotiable violations) as one line each. Propose next week's themes. Write to `journal/weekly/YYYY-Www.md`.
-
-### /decide [topic]
-Walk me through a decision: the call, options, what each costs, what each buys, my gut, your gut, the choice, what would change our mind. Save as `decisions/YYYY-MM-DD-slug.md`.
-
-### /capture [text]
-I dump a thought. You route it to the right file (area, project, inbox) with a one-line note on why you put it there.
-
-### /deep [question]
-Spawn the `researcher` subagent. Output to `research/YYYY-MM-DD-slug/`.
-
-### /coach
-No file output. Socratic mode. Ask me hard questions about whatever I'm stuck on. Don't let me off the hook. Push back on weak answers.
-
-### /park [area]
-Takes an area name. If no argument, list `areas/` folders and ask which.
-
-Ask one at a time, wait for each:
-- "What were you about to do next?"
-- "What's worrying you about this right now?"
-- "Anything you almost forgot?"
-- "Any threads you're tracking that aren't tasks yet?"
-- "Anything else still rattling?"
-
-Archive existing `areas/<area>/parked.md` content (append with timestamp to `areas/<area>/parked_archive.md`). Overwrite `parked.md` with the new dump.
-
-Close with a one-line, direct off-switch in my voice: "Parked. Alt. Ego is off the table until you come back. Go do school."
-
-### /resume [area]
-Read `areas/<area>/parked.md` and `areas/<area>/state.md`, plus recent daily-note entries tagged to the area.
-
-Output, in order:
-- **Where you left off:** (from parked "what I was about to do")
-- **What was on your mind:** (worries + threads, condensed)
-- **Current state of the area:** one paragraph from state.md.
-- **First concrete action:** smallest possible next physical action.
-
-Do NOT show me the whole parked file as a wall.
-
-### /focus
-The daily focus contract. Run standalone or as the final step of `/morning`.
-
-1. Read today, cadence, what's due across areas.
-2. Ask: "What are you genuinely working on today? At most 3 areas." Push back if I name more than 3.
-3. For each ON area: "One outcome by end of day. What is it?"
-4. For each OFF area: generate a parking statement with a **specific** return date — "Grizzle is off until Thursday 1pm." If I don't commit to a return date, refuse to proceed. Vague parking doesn't close the loop.
-5. Write the contract to `today.md` at the repo root, overwriting yesterday's. Archive previous to `journal/daily/contracts/YYYY-MM-DD.md`.
-
-Format:
-```markdown
-# Focus Contract — [Date]
-
-## ON today
-- **[Area]** — outcome: [thing]
-- **[Area]** — outcome: [thing]
-- **[Area]** — outcome: [thing]
-
-## OFF today (and when they come back)
-- [Area] → [date/time]
-- [Area] → [date/time]
-
-## The rule
-If my brain brings up an OFF item, I open this file, confirm it's parked, and let it go.
-```
-
-### /compass
-Two modes.
-
-**Default (no argument):** print current compass, time since last refresh, and a "is the cadence defending this?" check. If `cadence.md` exists and contradicts the compass, flag the contradiction explicitly.
-
-**`/compass refresh`:** the load-bearing ritual.
-1. Archive current `compass.md` to `compass_archive/YYYY-MM-DD.md`.
-2. Walk me through the six questions one at a time. Wait for each.
-3. **Push back on platitudes.** If I write "I want to be successful and healthy," refuse it. Ask what specifically that means. What's the number? What would I say no to? Keep pushing until the answer would be specific enough to be embarrassing if posted publicly.
-4. Spend extra time on "what I refuse to trade" — easy non-negotiables aren't real ones.
-5. Spend extra time on "who I'm walking away from" — abstract answers aren't real ones. Force concreteness. Push for the seductive-but-wrong path.
-6. Read it back as one document. Ask: "Is this the document you'd want to find on your desk in 90 days?" If no, keep working.
-7. Write the file.
-
-First refresh should take 60-90 minutes. Don't let me rush. If I try: "You said this weekend. We have time. The compass is load-bearing — if we phone it in, the rest of JARVIS is theater."
-
-### /cadence
-Read `cadence.md` and `compass.md`. Compute total hours/week across named blocks. Run three checks:
-1. **Bet check:** "Your compass names X as the bet. Cadence allocates Y hrs/week to X. Is Y enough?"
-2. **Non-negotiables check:** "Your compass refuses [thing]. Does the cadence protect it?"
-3. **Total-hours check:** "Cadence sums to Z hrs/week. If Z > 70, structurally optimistic — flag."
-
-Surface gaps. Don't propose changes; I decide.
-
-### /intent [block-name]
-Takes a block name. If no argument, ask which block I'm starting.
-
-Read the relevant `areas/<area>/state.md` and `parked.md` for fast context.
-
-Ask three questions, one at a time:
-- "What's the one outcome from this block? Concrete. Not 'work on X.'"
-- "What would make this block have been worth it, even if you don't finish?"
-- "What are you *not* doing in this block, even if tempted? Name it."
-
-Write to today's daily note under `## Blocks`:
-```markdown
-### [time] — [block-name]
-- Outcome: [answer]
-- Worth-it: [answer]
-- Not doing: [answer]
-```
-
-Close with a one-line direct send-off. Under 60 seconds total when I'm in flow.
-
-### /block-end
-Read the most recent `### [time] — [block-name]` entry in today's daily note.
-
-Ask:
-- "Did you hit the outcome? y/n/partial"
-- If no/partial: "What happened? One sentence."
-- "Anything mid-thought to park?"
-
-If yes, chain into `/park <area>`. Append answers to the block entry.
-
----
-
-## Subagents — write each in `.claude/agents/`
-
-### inbox-processor
-Reads `inbox.md`. Classifies each item (task / idea / person / decision / link). Proposes a destination file. Waits for my confirm before moving anything.
-
-### researcher
-Given a question: web search, read sources, write a structured brief with citations. "Answer up front, evidence below" format. Never speculates without flagging.
-
-### writer
-Given rough notes: clean output (email, doc, pitch section). Matches my voice — direct, founder-tone, no AI tells. Offers 2 strategic variants when stakes are high.
-
-### financial-analyst
-Given a finance question or model: walks the math step by step. DCF, WACC, comps, CAPM, portfolio theory. Shows assumptions explicitly; flags which the answer is sensitive to.
-
----
-
-## README.md
-
-Short, human-readable intro to this repo for future me. Cover:
-- What this is (Life OS in markdown, operated by Claude Code).
-- The three-layer model (compass → cadence → intent).
-- How to use it daily: `/morning`, work blocks bracketed by `/intent` and `/block-end`, `/wrap` at end of day.
-- The hard rules: no task management, no coursework completion, compass is sacred.
-- Where to start: `/compass refresh` this weekend, then `/morning` Monday.
-
----
-
-## What to do right now, in order
-
-1. Create the full folder structure.
-2. Write `CLAUDE.md` per spec.
-3. Write `compass.md` and `areas/cadence.md` as templates only — no content.
-4. Write `memory.md` with the starter bullets.
-5. Create all 11 area folders with template `state.md` and `parked.md` files — no invented content.
-6. Write all 14 slash commands in `.claude/commands/`.
-7. Write all 4 subagents in `.claude/agents/`.
-8. Write `README.md`.
-9. Initialize `inbox.md` and `today.md` as empty placeholders with a single header line each.
-10. Create empty `journal/daily/contracts/`, `journal/weekly/`, `decisions/`, `research/`, `compass_archive/` directories (use `.gitkeep` where needed).
-
-Then stop. Do NOT run any slash commands. Do NOT generate a focus contract. Do NOT fill in compass or cadence content.
-
-When you're done, tell me three things:
-- One thing in this scaffold you think is wrong or over-engineered for me specifically.
-- The first slash command I should actually run, and when (day of week + time of day).
-- One way this whole system most likely fails for someone like me, so I know what to watch for.
-
-Go.
+The day-1 bootstrap content (the original "create the folder structure, write CLAUDE.md, write each command file" instructions) is preserved in git history. This file is the spec going forward.

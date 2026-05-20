@@ -3,6 +3,7 @@ import { OrbStage } from "@/components/OrbStage";
 import { Transcript } from "@/components/Transcript";
 import { BetCard } from "@/components/BetCard";
 import { CalendarCard } from "@/components/CalendarCard";
+import { ClientTools } from "@/components/ClientTools";
 import { parseBet, readCompass } from "@/lib/vault";
 import { listTodayEvents, type CalendarEvent } from "@/lib/calendar";
 
@@ -22,6 +23,10 @@ export default async function Page() {
 
   return (
     <main className="relative h-screen w-screen overflow-hidden">
+      {/* Registers client tools (vault reads, dispatch) with the ElevenLabs
+          conversation. Renders nothing. */}
+      <ClientTools />
+
       {/* Decorative dotted orbital ring grid — behind everything, never interactive */}
       <div className="orbital-ring" aria-hidden />
 
