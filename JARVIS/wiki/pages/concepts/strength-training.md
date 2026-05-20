@@ -2,8 +2,8 @@
 title: Strength training
 type: concept
 created: 2026-05-18
-last_updated: 2026-05-19
-sources: [2026-05-18-waiting-for-motivation-rethink, 2026-05-19-physio-pedia-biomechanics-in-sport, 2026-05-19-pliability-biomechanics-train-smarter, 2026-05-19-bryant-melbourne-biomechanics-fast]
+last_updated: 2026-05-20
+sources: [2026-05-18-waiting-for-motivation-rethink, 2026-05-19-physio-pedia-biomechanics-in-sport, 2026-05-19-pliability-biomechanics-train-smarter, 2026-05-19-bryant-melbourne-biomechanics-fast, 2026-05-20-relentless-lacrosse-workouts-guide]
 tags: [training, body, health, biomechanics]
 status: draft
 ---
@@ -55,6 +55,31 @@ Status against SMART (2026-05-18-waiting-for-motivation-rethink):
 
 Meaning layer (Topor's "why"): implicit — athletic performance for returning sprint/lacrosse/basketball. If shortfalls recur, write the *why* explicitly here. Topor's claim: procrastination signals the meaning layer needs revisiting before the plan.
 
+## Contradictions / open questions
+
+### Lift frequency: 3x vs 4–5x per week (added 2026-05-20)
+
+Kenneth's plan: **4–5x/week**, upper/lower or high-CNS/low-CNS split (per CLAUDE.md §1).
+
+Relentless Lacrosse (2026-05-20-relentless-lacrosse-workouts-guide) argues lacrosse players make more progress with **just 3 strength workouts/week** plus 2 speed sessions, 2–3 mobility sessions, and an optional conditioning session. Stated reasoning: better CNS recovery → higher intensity per session → more capacity for skill learning on the field.
+
+> "If structured properly, three workouts per week can be more effective than most player's 4–5 basic workouts."
+
+**The contradiction is not "fewer is better" in general** — it's specifically that for a field-sport athlete also doing sprint/skill work, the marginal 4th–5th lift may cost more in recovery than it returns in adaptation. Author cites no research.
+
+Open questions:
+
+- Is Kenneth's 4–5x split actually upper/lower (so each muscle group still hits twice/week, just split), in which case the Relentless framing comparing to "4–5 *basic* workouts" may not apply?
+- What is the *total* weekly load? 4–5 short upper/lower sessions can be less systemic load than 3 long full-body sessions.
+- Is sprint training currently counted as a "session" or as something separate?
+- Find: Schoenfeld et al. on frequency; team-sport periodization reviews for in-season vs off-season volume.
+
+**Status:** open. Don't change Kenneth's program off one coach's say-so. Park until either (a) a research source lands or (b) Kenneth notices recovery/CNS issues.
+
+### Full-body vs upper/lower split (added 2026-05-20)
+
+Same source argues full-body movement-pattern splits beat upper/lower or body-part splits for lacrosse, because every session should challenge the [[kinetic-chain]] integratively (see [[movement-patterns]] for the 5-pattern framework). Kenneth's current split is upper/lower or high-CNS/low-CNS. Same open-questions caveats apply.
+
 ## To document as sources land
 
 - Programming choices and rationale (current upper/lower split)
@@ -70,5 +95,6 @@ Meaning layer (Topor's "why"): implicit — athletic performance for returning s
 - [[biomechanics]] — mechanical foundation
 - [[kinetic-chain]] — sport-specific force transfer
 - [[mobility]] — input requirement before strength training is safe or productive
+- [[movement-patterns]] — 5-pattern integrative framework
 - [[somatotype]] — body-type/sport-fit framing
 - [[muscle-fiber-types]] — fast-twitch ceiling

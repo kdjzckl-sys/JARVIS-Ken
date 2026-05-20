@@ -1,5 +1,5 @@
 # BMW — run log
 
-One line per run. Format: `YYYY-MM-DD HH:MM | <scope> | leads delivered: <n> | top signal: <one line>`
+One line per run. Format: `YYYY-MM-DD | <industry / sub-segment> | leads delivered: N | top signal: <one line> | slug: <slug>`
 
-2026-05-19 | Healthcare front-office bundle ($800-1,200/mo) — independent practices + FQHCs, NJ/NY/PA/TX/FL, 5-25 (up to 50) providers | leads delivered: 15 | top signal: Henry J Austin FQHC has 16 open jobs incl. Call Center Patient Service Rep with explicit "automated appointment scheduling" duty — exact Mercedes wedge fit, named Director of Patient Access on file
+- 2026-05-19 | healthcare (small-mid independent practices + FQHCs, NJ/NY/PA/TX/FL) | leads delivered: 15 | top signal: Henry J. Austin FQHC posting Call Center Patient Service Rep with explicit "automated appointment scheduling" duty, named Director of Patient Access on file | slug: healthcare-front-office

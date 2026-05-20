@@ -4,12 +4,21 @@ import { Transcript } from "@/components/Transcript";
 import { BetCard } from "@/components/BetCard";
 import { CalendarCard } from "@/components/CalendarCard";
 import { parseBet, readCompass } from "@/lib/vault";
+import { listTodayEvents, type CalendarEvent } from "@/lib/calendar";
 
 export const dynamic = "force-dynamic";
 
 export default async function Page() {
   const compass = await readCompass();
   const bet = parseBet(compass);
+
+  let events: CalendarEvent[] = [];
+  try {
+    events = await listTodayEvents(3);
+  } catch {
+    // Calendar not configured yet — empty list renders "clear." which is the
+    // honest signal until the OAuth bootstrap is done.
+  }
 
   return (
     <main className="relative h-screen w-screen overflow-hidden">
@@ -28,7 +37,7 @@ export default async function Page() {
         {/* Bottom rail: the bet (left) + today's calendar (right) */}
         <footer className="relative z-10 flex items-end justify-between gap-8 px-10 py-6">
           <BetCard bet={bet} />
-          <CalendarCard events={[]} />
+          <CalendarCard events={events} />
         </footer>
       </div>
     </main>

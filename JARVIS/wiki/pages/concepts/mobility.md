@@ -2,8 +2,8 @@
 title: Mobility
 type: concept
 created: 2026-05-19
-last_updated: 2026-05-19
-sources: [2026-05-19-pliability-biomechanics-train-smarter, 2026-05-19-physio-pedia-biomechanics-in-sport]
+last_updated: 2026-05-20
+sources: [2026-05-19-pliability-biomechanics-train-smarter, 2026-05-19-physio-pedia-biomechanics-in-sport, 2026-05-20-relentless-lacrosse-workouts-guide]
 tags: [mobility, biomechanics, recovery, injury-prevention]
 status: draft
 ---
@@ -34,6 +34,24 @@ Not static stretching. The functional approaches:
 - **End-range loaded work** — controlled articular rotations, weighted ROM
 - **Sport-specific positions** — train mobility in the postures the sport actually demands
 - **Daily small doses** — the Pliability vendor pitch happens to be supported by the literature on micro-dosing
+
+## Prehab as a separate discipline (added 2026-05-20)
+
+A coaching source (2026-05-20-relentless-lacrosse-workouts-guide) draws a useful operational line: **prehab ≠ warm-up**. Warm-up first (~10 minutes of dynamic work to get the body warm and primed), *then* prehab — activation, mobility, and corrective work targeting sport-specific imbalances, done with the same intensity and intention as the main lift.
+
+For field-sport athletes, the shared restriction profile is consistent: hip extension, thoracic rotation, ankle dorsiflexion (the last of which has the strongest injury-risk evidence — see §"What insufficient mobility does").
+
+## Three categories of mobility work (added 2026-05-20)
+
+Same source frames mobility programming as three distinct categories, all weekly, none substituting for the others:
+
+1. **Intentional mobility training** — sessions whose *entire purpose* is to increase range of motion and flexibility. Yoga, flow series, dedicated mobility workouts.
+2. **Active recovery workouts** — short sessions combining activation, bodyweight, and mobility exercises to increase blood flow. Light sweat, recovery benefit. Easy to drop into mornings or off days.
+3. **Release & realign** — foam roller + active mobility + static stretching. Done post-training or pre-bed to drop into parasympathetic and release chronic tension. Long holds (30–120s), deep belly breathing with long exhales.
+
+Quote worth holding (post-workout mobility): *"Sinking into range — because we're using longer holds we really want players to 'let go' and sink into the stretch to reclaim flexibility and mobility."*
+
+The breathing emphasis (slow, long-exhale belly breathing) explicitly hooks mobility into nervous-system regulation — mobility work isn't just mechanical, it's a parasympathetic shift.
 
 ## Open questions
 

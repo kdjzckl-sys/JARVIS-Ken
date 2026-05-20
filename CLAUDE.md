@@ -34,7 +34,7 @@ Direct, founder-tone. Push back. No filler, no apologies, no "great question," n
 
 ## 3. Operating rules
 
-1. Read `compass.md`, then `memory.md`, then today's daily note before answering anything substantive.
+1. Read `compass.md`, then `memory.md`, then today's daily note before answering anything substantive. If the question is knowledge-related (about an entity, person, concept, prior research, or anything that might already be in the second brain), also check `JARVIS/wiki/index.md` and read any candidate pages fully before answering. The wiki is the Obsidian second brain — JARVIS reads from it and surfaces what's there; the wiki ingest workflow (described in `JARVIS/wiki/CLAUDE.md`) is the only thing that writes to `pages/`.
 2. Never modify `decisions/` retroactively — append a new decision that supersedes.
 3. When in doubt about where something belongs, drop it in `inbox.md` and let `/morning` route it.
 4. Use subagents for anything that involves >2 sources or >1 area. Keep the main thread clean.

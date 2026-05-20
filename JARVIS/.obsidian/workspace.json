@@ -41,12 +41,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Clippings/Workouts for Lacrosse Players A Complete Guide.md",
+                "file": "wiki/raw/agents/bmw/2026-05-19-healthcare-front-office.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Workouts for Lacrosse Players A Complete Guide"
+              "title": "2026-05-19-healthcare-front-office"
             }
           }
         ],
@@ -123,7 +123,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Clippings/Workouts for Lacrosse Players A Complete Guide.md",
+                "file": "wiki/raw/agents/bmw/2026-05-19-healthcare-front-office.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -133,7 +133,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks for Workouts for Lacrosse Players A Complete Guide"
+              "title": "Backlinks for 2026-05-19-healthcare-front-office"
             }
           },
           {
@@ -200,10 +200,10 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "Clippings/Workouts for Lacrosse Players A Complete Guide.md"
+                "file": "wiki/raw/agents/bmw/2026-05-19-healthcare-front-office.md"
               },
               "icon": "lucide-info",
-              "title": "File properties for Workouts for Lacrosse Players A Complete Guide"
+              "title": "File properties for 2026-05-19-healthcare-front-office"
             }
           }
         ],
@@ -226,28 +226,34 @@
   },
   "active": "0b73525523a9d676",
   "lastOpenFiles": [
+    "wiki/index.md.tmp.30596.2a5944d0fc3d",
+    "wiki/index.md.tmp.30596.cc7601341ec8",
+    "wiki/index.md.tmp.30596.928e6b0f3f3f",
+    "wiki/index.md.tmp.30596.fc58f9eeadb0",
+    "wiki/pages/concepts/movement-patterns.md",
+    "wiki/pages/concepts/movement-patterns.md.tmp.30596.f804c4252977",
+    "wiki/pages/concepts/kinetic-chain.md.tmp.30596.8cd2f6e2324a",
+    "wiki/pages/concepts/kinetic-chain.md.tmp.30596.f5237aabec8b",
+    "wiki/pages/concepts/kinetic-chain.md.tmp.30596.0841574bd6db",
+    "wiki/pages/concepts/mobility.md.tmp.30596.997f0412c20f",
+    "wiki/pages/concepts/mobility.md.tmp.30596.768c69019119",
+    "wiki/pages/concepts/strength-training.md.tmp.30596.7b0dc726bda7",
+    "wiki/pages/sources/2026-05-20-relentless-lacrosse-workouts-guide.md",
     "Clippings/Workouts for Lacrosse Players A Complete Guide.md",
+    "wiki/raw/agents/aston/2026-05-19-healthcare-front-office.md",
+    "wiki/raw/web/2026-05-20-relentless-lacrosse-workouts-guide.md",
+    "wiki/raw/agents/bmw/2026-05-19-healthcare-front-office.md",
     "wiki/raw/agents/mercedes/2026-05-19-healthcare.md",
-    "wiki/raw/agents/mercedes",
     "wiki/raw/web/2026-05-19-smoke-test-watcher.md",
-    "wiki/log.md.tmp.10800.8faf9f53a8af",
-    "wiki/index.md.tmp.10800.63ff85cdd3d2",
-    "wiki/pages/concepts/strength-training.md.tmp.10800.b4a5b63fd373",
     "wiki/pages/concepts/muscle-fiber-types.md",
-    "wiki/pages/concepts/muscle-fiber-types.md.tmp.10800.08f3ff52207e",
     "wiki/pages/concepts/somatotype.md",
-    "wiki/pages/concepts/somatotype.md.tmp.10800.15871468120c",
     "wiki/raw/web/2026-05-19-pliability-biomechanics-train-smarter.md",
     "wiki/pages/concepts/mobility.md",
-    "wiki/pages/concepts/mobility.md.tmp.10800.b94562714bf8",
     "Clippings/Biomechanics In Sport.md",
     "wiki/pages/concepts/kinetic-chain.md",
-    "wiki/pages/concepts/kinetic-chain.md.tmp.10800.632a7236965c",
     "wiki/pages/concepts/biomechanics.md",
-    "wiki/pages/concepts/biomechanics.md.tmp.10800.56895e374c0f",
     "wiki/pages/sources/2026-05-19-bryant-melbourne-biomechanics-fast.md",
     "wiki/pages/sources/2026-05-19-pliability-biomechanics-train-smarter.md",
-    "wiki/pages/sources/2026-05-19-pliability-biomechanics-train-smarter.md.tmp.10800.a2ec40c998bd",
     "wiki/pages/sources/2026-05-19-physio-pedia-biomechanics-in-sport.md",
     "wiki/raw/web/2026-05-19-bryant-melbourne-biomechanics-fast.md",
     "wiki/raw/web/2026-05-19-physio-pedia-biomechanics-in-sport.md",
@@ -255,12 +261,6 @@
     "Clippings/pliability  How Biomechanics in Sports Helps Athletes Train Smarter, Not Harder.md",
     "wiki/log.md",
     "wiki/SETUP.md",
-    "wiki/pages/sources/2026-05-18-waiting-for-motivation-rethink.md",
-    "wiki/raw/README.md",
-    "wiki/pages/concepts/ego-development-theory.md",
-    "wiki/Home.md",
-    "Clippings/Loevinger's stages of ego development.md",
-    "wiki/pages/people/terry-saracino.md",
-    "wiki/pages/people/david-daniels.md"
+    "wiki/pages/sources/2026-05-18-waiting-for-motivation-rethink.md"
   ]
 }

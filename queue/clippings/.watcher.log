@@ -24,3 +24,9 @@
 [2026-05-19 21:16:32]   wrote brief: C:\Users\lionelke\Downloads\JARVIS\queue\clippings\2026-05-19-smoke-test-watcher.md
 [2026-05-20 00:23:18] watcher starting on C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web
 [2026-05-20 00:23:18] polling every 3s
+[2026-05-20 00:33:47] new clipping: 2026-05-20-relentless-lacrosse-workouts-guide.md
+[2026-05-20 00:33:49]   invoking claude (claude-haiku-4-5-20251001)...
+[2026-05-20 00:34:22]   wrote brief: C:\Users\lionelke\Downloads\JARVIS\queue\clippings\2026-05-20-relentless-lacrosse-workouts-guide.md
+[2026-05-20 00:44:51] watcher starting on C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web
+[2026-05-20 00:44:51] shuttling from C:\Users\lionelke\Downloads\JARVIS\JARVIS\Clippings
+[2026-05-20 00:44:51] polling every 3s

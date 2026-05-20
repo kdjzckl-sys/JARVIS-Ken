@@ -2,8 +2,8 @@
 title: Kinetic chain
 type: concept
 created: 2026-05-19
-last_updated: 2026-05-19
-sources: [2026-05-19-physio-pedia-biomechanics-in-sport, 2026-05-19-pliability-biomechanics-train-smarter, 2026-05-19-bryant-melbourne-biomechanics-fast]
+last_updated: 2026-05-20
+sources: [2026-05-19-physio-pedia-biomechanics-in-sport, 2026-05-19-pliability-biomechanics-train-smarter, 2026-05-19-bryant-melbourne-biomechanics-fast, 2026-05-20-relentless-lacrosse-workouts-guide]
 tags: [biomechanics, kinetic-chain, force-transfer]
 status: draft
 ---
@@ -32,7 +32,7 @@ When one link is weak or mistimed, the chain breaks:
 All three of [[strength-training]]'s sport components are kinetic-chain-heavy:
 
 - **Sprint training** — chain runs ankle → knee → hip → torso → arm swing. Push-off power lives in hip extension.
-- **Lacrosse** — shooting and passing use a baseball-pitching-analog kinetic chain. Power from legs/trunk through arms to stick.
+- **Lacrosse** — shooting and passing use a baseball-pitching-analog kinetic chain. Power from legs/trunk through arms to stick. Coaching framing (2026-05-20-relentless-lacrosse-workouts-guide) treats kinetic-chain training as *the* reason field-sport programs converge on full-body movement-pattern splits — isolated body-part work doesn't rehearse the chain.
 - **Basketball** — jump and landing both kinetic-chain events; vertical leap is hip extension + ankle plantar flexion timed against arm swing.
 
 If any link is mechanically deficient (mobility-limited or weak), all three sports lose efficiency.
@@ -42,3 +42,4 @@ If any link is mechanically deficient (mobility-limited or weak), all three spor
 - [[biomechanics]] — hub
 - [[mobility]] — mobility deficits *break* chains; restoring them re-enables transfer
 - [[strength-training]]
+- [[movement-patterns]] — the operational unit coaches use to train kinetic chains in the weight room

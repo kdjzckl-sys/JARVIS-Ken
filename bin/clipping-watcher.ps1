@@ -13,16 +13,17 @@
 
 $ErrorActionPreference = "Stop"
 
-$RepoRoot   = (Resolve-Path "$PSScriptRoot\..").Path.TrimEnd('\')
-$WatchDir   = Join-Path $RepoRoot "JARVIS\wiki\raw\web"
-$QueueDir   = Join-Path $RepoRoot "queue\clippings"
-$InboxFile  = Join-Path $RepoRoot "inbox.md"
-$AgentFile  = Join-Path $RepoRoot ".claude\agents\clipper.md"
-$IndexFile  = Join-Path $RepoRoot "JARVIS\wiki\index.md"
-$LogFile    = Join-Path $QueueDir ".watcher.log"
-$ClaudeExe  = if ($env:CLAUDE_EXE) { $env:CLAUDE_EXE } else { "claude.exe" }
-$Model      = "claude-haiku-4-5-20251001"
-$DebounceMs = 3000
+$RepoRoot     = (Resolve-Path "$PSScriptRoot\..").Path.TrimEnd('\')
+$WatchDir     = Join-Path $RepoRoot "JARVIS\wiki\raw\web"
+$ClippingsDir = Join-Path $RepoRoot "JARVIS\Clippings"
+$QueueDir     = Join-Path $RepoRoot "queue\clippings"
+$InboxFile    = Join-Path $RepoRoot "inbox.md"
+$AgentFile    = Join-Path $RepoRoot ".claude\agents\clipper.md"
+$IndexFile    = Join-Path $RepoRoot "JARVIS\wiki\index.md"
+$LogFile      = Join-Path $QueueDir ".watcher.log"
+$ClaudeExe    = if ($env:CLAUDE_EXE) { $env:CLAUDE_EXE } else { "claude.exe" }
+$Model        = "claude-haiku-4-5-20251001"
+$DebounceMs   = 3000
 
 if (-not (Test-Path $WatchDir))  { throw "Watch dir missing: $WatchDir" }
 if (-not (Test-Path $QueueDir))  { New-Item -ItemType Directory -Path $QueueDir | Out-Null }
@@ -148,6 +149,60 @@ function Build-QueueHeader {
     return $sb.ToString()
 }
 
+function ConvertTo-Slug {
+    param([string]$text, [int]$maxLen = 60)
+    if ([string]::IsNullOrWhiteSpace($text)) { return "untitled" }
+    $s = $text.ToLowerInvariant()
+    $s = [regex]::Replace($s, "['""``]", "")
+    $s = [regex]::Replace($s, "[^a-z0-9]+", "-")
+    $s = $s.Trim('-')
+    if ($s.Length -gt $maxLen) { $s = $s.Substring(0, $maxLen).TrimEnd('-') }
+    if ([string]::IsNullOrWhiteSpace($s)) { return "untitled" }
+    return $s
+}
+
+function Get-FrontmatterField {
+    param([string]$text, [string]$key)
+    foreach ($ln in ($text -split "`r?`n")) {
+        if ($ln -match "^---\s*$") { continue }
+        if ($ln -match ("^" + [regex]::Escape($key) + ':\s*"?([^"\r\n]+?)"?\s*$')) {
+            return $Matches[1].Trim()
+        }
+    }
+    return $null
+}
+
+function Shuttle-Clippings {
+    # Obsidian Web Clipper drops files with human-readable filenames into
+    # JARVIS/Clippings/. Normalize each to YYYY-MM-DD-slug.md and move into
+    # wiki/raw/web/ so the main poll picks it up. Skip dotfiles. Skip files
+    # already in the wiki/raw/web/ tree (collision -> rename with -2 suffix).
+    if (-not (Test-Path $ClippingsDir)) { return }
+    Get-ChildItem $ClippingsDir -Filter "*.md" -File -ErrorAction SilentlyContinue | ForEach-Object {
+        if ($_.Name.StartsWith(".")) { return }
+        try {
+            $head = Read-Utf8 $_.FullName 2000
+            $title = Get-FrontmatterField $head "title"
+            $created = Get-FrontmatterField $head "created"
+            if (-not $title)   { $title   = $_.BaseName }
+            if (-not $created) { $created = Get-Date -Format "yyyy-MM-dd" }
+            $datePart = if ($created -match "^(\d{4}-\d{2}-\d{2})") { $Matches[1] } else { Get-Date -Format "yyyy-MM-dd" }
+            $slug = ConvertTo-Slug $title
+            $target = Join-Path $WatchDir "$datePart-$slug.md"
+            $n = 2
+            while (Test-Path $target) {
+                $target = Join-Path $WatchDir "$datePart-$slug-$n.md"
+                $n++
+                if ($n -gt 99) { Write-Log "shuttle: too many collisions for $($_.Name) -- skipping"; return }
+            }
+            Move-Item -LiteralPath $_.FullName -Destination $target -ErrorAction Stop
+            Write-Log "shuttled: $($_.Name) -> $(Split-Path -Leaf $target)"
+        } catch {
+            Write-Log "shuttle error on $($_.Name): $($_.Exception.Message)"
+        }
+    }
+}
+
 function Process-Clipping {
     param([string]$path)
 
@@ -225,9 +280,11 @@ function Process-Clipping {
 # plenty responsive for human-pace clipping drops and is much harder to break.
 
 Write-Log "watcher starting on $WatchDir"
+Write-Log "shuttling from $ClippingsDir"
 Write-Log "polling every 3s"
 
 while ($true) {
+    try { Shuttle-Clippings } catch { Write-Log "shuttle pass error: $($_.Exception.Message)" }
     try {
         Get-ChildItem $WatchDir -Filter "*.md" -File -ErrorAction Stop | ForEach-Object {
             $sourceId  = [IO.Path]::GetFileNameWithoutExtension($_.Name)

@@ -113,3 +113,27 @@ Per Kenneth's batch greenlight ("Ingest 3 clippings"). All three Web Clipper dro
 **Most actionable item from this ingest:** [[strength-training]] now lists four concrete diagnostic gaps: ankle dorsiflexion (sub-36° is 2.3x injury risk), hip extension ROM during sprint push-off, foot strike video on the track (18ms can move a 400m time by >1s), and body composition baseline (DEXA or calipers — without it the 10-15% BF goal is unmeasurable). These are the operational handles the literature hands the training program.
 
 **Outstanding TODO sources** for this domain: Knudson (2007) *Fundamentals of Biomechanics*; Hall (2019) *Basic Biomechanics 8e*; Brukner (2012) *Clinical Sports Medicine*; Seroyer et al. (2010) on overhand-pitching kinetic chain (transfers to lacrosse). Plus the primary references behind Pliability's three cited numbers (AJSM 2017, J. Applied Biomechanics 2019, U. Colorado 2020).
+
+## [2026-05-20] ingest | Relentless Lacrosse — Workouts for Lacrosse Players: A Complete Guide
+
+**Source:** [[2026-05-20-relentless-lacrosse-workouts-guide]] — Coach Kyle (Relentless Lacrosse). Coaching authority document, not research. Brief flagged SKIP (no durable framework). Kenneth overrode → INGEST, specifically to capture the 3x/week vs 4–5x/week contradiction with his current plan.
+
+**New pages (1):**
+
+- `movement-patterns` — the 5-pattern framework (squat, hinge, lunge, push, pull) coaches use to organize integrative training. Anchored on this source; will hold more authoritative references when Cook / McGill / NSCA land.
+
+**Updated existing pages (3):**
+
+- `[[strength-training]]` — **new "Contradictions / open questions" section.** 3x/week vs Kenneth's 4–5x/week is now an open question on the page, with the specific framing question (is the comparison fair given upper/lower splits hit each group 2x?). Same for full-body vs upper/lower split.
+- `[[mobility]]` — new sections on (a) prehab as a separate discipline from warm-up, (b) three categories of weekly mobility work (intentional / active recovery / release & realign), (c) breathing as parasympathetic shift.
+- `[[kinetic-chain]]` — added one line to the existing lacrosse bullet noting that the coaching world treats kinetic-chain training as the *reason* field-sport programs converge on full-body movement-pattern splits. Added [[movement-patterns]] to related.
+
+**Index:** source added at top of Sources; `movement-patterns` added to Concepts (alphabetical); source counts bumped on `strength-training` (4 → 5), `mobility` (2 → 3), `kinetic-chain` (3 → 4). `strength-training`'s one-liner now flags the open question.
+
+**Totals:** 5 pages touched (1 new source + 1 new concept + 3 updates).
+
+**Most actionable item:** the open question on [[strength-training]] now reads as a real decision: is Kenneth's 4–5x/week upper/lower split actually better or worse than 3x/week full-body for his sport mix? The source is one coach's view with no research. Don't change the program off this. Park until either (a) primary literature lands or (b) recovery markers show CNS overload.
+
+**Pipeline note:** during this ingest, extended the clipping watcher to shuttle from `JARVIS/Clippings/` → `wiki/raw/web/` (with filename normalization) so future Web Clipper drops land in the right place automatically. The Web Clipper itself still targets `Clippings/`; the shuttle handles the routing.
+
+**Outstanding TODO sources** for this domain: Schoenfeld et al. on training frequency; team-sport in-season vs off-season periodization reviews; Gray Cook / FMS on movement patterns; NSCA *Essentials of Strength Training and Conditioning*; Stuart McGill on lifting patterns and spine; any peer-reviewed lacrosse-specific S&C work.

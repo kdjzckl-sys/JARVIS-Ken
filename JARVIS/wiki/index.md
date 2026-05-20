@@ -12,6 +12,7 @@ Format: `- [[page-slug]] — one-line description (N sources)` where N is the co
 
 _Per-source summary pages. One row per ingested source. Newest first._
 
+- [[2026-05-20-relentless-lacrosse-workouts-guide]] — Coach Kyle (Relentless Lacrosse). Lacrosse-specific S&C framework: 3 lifts/week, full-body movement-pattern splits, prehab-as-discipline. Coaching authority, no research backing. Contradicts Kenneth's 4–5x/week plan.
 - [[2026-05-19-bryant-melbourne-biomechanics-fast]] — Bryant & Starkey (U. Melbourne, 2024). Somatotype + muscle fiber type as determinants of Olympic-sport success.
 - [[2026-05-19-pliability-biomechanics-train-smarter]] — Pliability content marketing wrapped around real cited studies. Three load-bearing numbers on strength/mechanics/mobility-injury links.
 - [[2026-05-19-physio-pedia-biomechanics-in-sport]] — Multi-contributor reference article on sports biomechanics. Kinematics/kinetics split, principles, sport-injury table.
@@ -53,17 +54,18 @@ _Ideas, frameworks, theories, methods, mental models._
 - [[enneagram]] — 9-type personality system; Narrative Tradition; Daniels 2018 study (draft) (1 source)
 - [[goal-setting]] — meaning-first + SMART; horizontal vs vertical distinction (draft) (2 sources)
 - [[gtm]] — go-to-market patterns hub (stub)
-- [[kinetic-chain]] — force transfer through body segments; sport-specific applications (draft) (3 sources)
+- [[kinetic-chain]] — force transfer through body segments; sport-specific applications (draft) (4 sources)
 - [[loevinger-stages]] — original E1–E10 codes and stage table (draft) (2 sources)
 - [[meaning-making]] — what the ego does per EDT (draft) (3 sources)
-- [[mobility]] — mechanical capacity to move correctly under load; foundational not recovery (draft) (2 sources)
+- [[mobility]] — mechanical capacity to move correctly under load; foundational not recovery (draft) (3 sources)
+- [[movement-patterns]] — 5-pattern integrative framework (squat/hinge/lunge/push/pull) as the unit of programming (draft) (1 source)
 - [[muscle-fiber-types]] — slow-twitch vs fast-twitch; largely genetic; sport-fit implications (stub) (1 source)
 - [[philosophy]] — long-term reading thread (stub)
 - [[postconventional-development]] — the 10-15% upper band; markers, failure modes, correlates (draft) (3 sources)
 - [[psychology]] — long-term reading thread, currently centered on ego development (draft) (3 sources)
 - [[sales-and-trading]] — career target, S&T at IB or asset management (stub)
 - [[somatotype]] — ectomorph/mesomorph/endomorph; sport-success correlations (stub) (1 source)
-- [[strength-training]] — programming, biomechanics lens, sport-fit lens, diagnostic gaps (draft) (4 sources)
+- [[strength-training]] — programming, biomechanics lens, sport-fit lens, diagnostic gaps; **open question: 3x vs 4–5x/week** (draft) (5 sources)
 - [[vertical-development]] — umbrella for stage-based growth models; horizontal vs vertical (stub) (2 sources)
 
 ---

@@ -1,3 +1,15 @@
+---
+agent: aston
+query: LinkedIn content for Mercedes healthcare front-office bundle wedge
+date: 2026-05-19
+platform: LinkedIn
+audience: Practice Administrator / Office Manager at US independent physician practice (5–25 providers, PCP / specialty / FQHC)
+offer: front-office bundle (Waitlist Filler + Intake Pre-Fill), $800–1,200/mo
+cta: book a 20-min call to claw back 8+ front-desk hours per week
+angle_picked: Angle 2 (Monday morning open)
+angle_alternates: Angle 1 for sponsored slots; Angle 3 as follow-up or pinned reply
+---
+
 # Healthcare front-office bundle — Waitlist Filler + Intake Pre-Fill
 
 Platform: LinkedIn
@@ -69,6 +81,14 @@ If you're a Practice Administrator or Office Manager at a 5–25 provider group,
 
 ## Recommended pick
 
-**Angle 2.** The audience is exhausted, not curious. A concrete Monday-morning scene short-circuits the "is this another AI vendor" filter faster than a stat. Angle 1 is close — pick it instead if the post will sit in a sponsored slot where the dollar figure has to carry the click.
+**Lead: Angle 2** (Monday morning open). The audience is exhausted, not curious. A concrete Monday-morning scene short-circuits the "is this another AI vendor" filter faster than a stat.
 
-Angle 3 is the keeper, not the lead. Repurpose it as the second post in the series, or as the pinned reply when Angle 2 gets traction in the comments.
+**Alternate-use:**
+- Angle 1 for a sponsored slot where the dollar figure has to carry the click.
+- Angle 3 as the second post in the series, or as the pinned reply when Angle 2 gets traction in the comments.
+
+## Constraints that shaped the draft
+
+- **The "don't say AI" rule.** Practice admins have heard "AI for healthcare" so many times the phrase now reads as suspicion. Described the mechanism (text cascade, photo → form) without naming the category. Cost some shorthand, bought trust.
+- **Price disclosure on LinkedIn.** Naming $800–1,200/mo upfront is unusual for LinkedIn ops content. Kept it in because the buyer's first filter is "can I afford this without going to the physician-owner," and qualifying out the wrong reader on line 8 is worth more than the broader funnel.
+- **No fabricated stats.** Anchored everything to Mercedes's cited numbers (no-show 20–30%, intake abandonment 25–30%, 53 calls/MD/day). The Angle 1 $50k floor is a math-traceable claim, not a stat.

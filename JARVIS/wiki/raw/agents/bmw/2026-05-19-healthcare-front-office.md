@@ -1,3 +1,16 @@
+---
+agent: bmw
+query: Build a 15-lead list against the Mercedes healthcare front-office bundle wedge
+date: 2026-05-19
+industry: healthcare
+sub_segment: small-to-mid US independent physician practices + FQHCs (5–25 providers, up to 50 when clearly independent)
+geo: US, weighted to NJ/NY/PA/TX/FL
+pitch: Waitlist Filler + Intake Pre-Fill bundle, $800–1,200/mo (Mercedes wedge); expansion = Appeal Engine
+leads_delivered: 15
+top_signal: Henry J. Austin Health Center — open posting for Call Center Patient Service Rep with explicit "automated appointment scheduling" duty; named Director of Patient Access on file
+csv: 2026-05-19-healthcare-front-office.csv
+---
+
 # Healthcare lead list: front-office bundle ($800–1,200/mo) for independent practices
 
 ## Scope
@@ -52,3 +65,67 @@
 - **AssociatesMD CEO Felipe Lafratta** is the CEO of a 40+ clinician group; he is technically out of the "Office Manager controls <$10k/year buy" Mercedes hypothesis. Pitch needs to be reframed for him as a multi-site cost-per-recaptured-visit play, not as an ops-tool buy.
 - **No CA practices in this list.** The CA independent multi-specialty pool surfaced thin in the time I had — and the CA Corporate Practice of Medicine doctrine creates different ownership patterns than NJ/TX/FL. Next run should target CA separately with state Medical Board licensee lists.
 - **No same-day-verified phone calls.** Every name above is from public records (state DOH directories, LinkedIn aggregators, practice websites, job boards). Numbers and emails marked `verified` here mean a real phone/email exists in public; they do not mean someone picked up.
+
+## Sources
+
+Accessed 2026-05-19. Tiers: **primary** (state DOH directory, official org leadership page, SEC filing), **trade** (industry press, conference release), **scraped** (third-party aggregator).
+
+### Primary directories and registries
+
+1. **NJ Department of Health — Federally Qualified Health Centers August 2025 (PDF).** https://www.nj.gov/health/fhs/primarycare/documents/FederallyQualifiedHealthCentersList.pdf — Authoritative roster of all 25 NJ FQHCs with named CEO/Executive Director, address, phone, website. The single most valuable source in this run. Tier: **primary**.
+2. **NJ DOH FQHC search portal.** https://healthapps.nj.gov/fhs/cphc/cphcSearch.aspx — Searchable database by county/city/health center. Tier: **primary**.
+3. **NJ Primary Care Association (NJPCA).** https://www.njpca.org/what-is-an-fqhc-community-health-center/ — Confirms 23 community health centers + 130 satellite sites across NJ. Tier: **primary** (state trade association).
+
+### Practice leadership pages (primary)
+
+4. **Henry J. Austin Health Center leadership.** https://henryjaustin.org/our-teams/leadership-team/ — Full named C-suite incl. CEO Charles L. Davis II, COO Merkle Cherry, CFO Raza Gilani, Director of Patient Access Nora Brown, Director of Operations Jennifer Valentin. Tier: **primary**.
+5. **Metropolitan Family Health Network leadership.** https://www.metropolitanfhn.com/leadership/ — Named CEO Joan Dublin RN MPA ACHE, COO Scott Carey MSW MS. Tier: **primary**.
+6. **Vanguard Medical Group leadership.** https://vanguardmedgroup.com/explore-vanguard/leadership/ — Director Primary Care Operations Vanessa Marrero. Tier: **primary**.
+7. **Vanguard Medical Group — Vanessa Marrero bio.** https://vanguardmedgroup.com/leadership/vanessa-marrero/ — 22-year tenure, 8 sites + telehealth. Tier: **primary**.
+8. **Zufall Health — Annette Gonzalez COO announcement.** https://www.zufallhealth.org/new-chief-operating-officer-annette-gonzalez-dha-mpa/ — Prior role 47 practices / 17 locations / 304k visits at NYC H+H Lincoln. Tier: **primary**.
+9. **Saint James Health About.** https://saintjameshealth.com/ — 3 ward locations, FQHC status. Tier: **primary**.
+10. **Saint James Health Employment.** https://saintjameshealth.com/employment/ — Open positions. Tier: **primary**.
+11. **Bergen Medical Associates practitioners.** https://www.bergenmed.com/practitioners/ — 48 practitioners, 5 offices. Tier: **primary**.
+12. **Medical Clinic of Houston About.** https://www.mchllp.com/about/ — Independent physician-owned since 1968. Tier: **primary**.
+13. **Medical Clinic of Houston — DocbookMD adoption.** https://www.mchllp.com/medical-clinic-of-houston-adopts-secure-communication-solution-from-docbookmd/ — Karen Rainey as public tech-vendor procurement contact. Tier: **primary**.
+14. **Physicians' Primary Care SW Florida.** https://www.ppcswfl.com/ — 4 locations, eClinicalWorks (Healow portal). Tier: **primary**.
+15. **AssociatesMD About.** https://www.associatesmd.com/about — 40+ clinicians, 18 Broward locations, 120k+ patients. Tier: **primary**.
+16. **Genesis Medical Associates About.** https://www.genesismedical.org/about — Independent primary care since 1995, North Pittsburgh. Tier: **primary**.
+17. **Alliance Community Healthcare CEO page.** https://alliancech.org/letter-from-the-ceo/marilyn-cintron-ceo/ — 30-year CEO tenure. Tier: **primary**.
+
+### Trade press / industry confirmations
+
+18. **Western PA Healthcare News — Genesis names new CFO.** https://www.wphealthcarenews.com/genesis-medical-associates-names-new-cfo/ — Rich Stevenson CFO. Tier: trade.
+19. **Definitive Healthcare — Top 20 Texas physician groups by Medicare charges.** https://www.definitivehc.com/resources/healthcare-insights/top-texas-physician-groups-medicare-charges — Used to verify Medical Clinic of Houston independence. Tier: trade.
+20. **NJBIZ 2026 Health Care Power List.** https://njbiz.com/?p=547983 — Landscape confirmation. Tier: trade.
+
+### Job-board signal sources (scraped)
+
+21. **Indeed — Henry J Austin Health Center careers.** https://www.indeed.com/cmp/Henry-J-Austin-Health-Center-2 — 2026 hiring volume. Tier: scraped.
+22. **ZipRecruiter — Henry J Austin Call Center Patient Service Representative posting.** https://www.ziprecruiter.com/c/Henry-J-Austin-Health-Center/Job/Call-Center-Patient-Service-Representative/-in-Trenton,NJ?jid=c5e4fa3552458118 — Explicit "automated computer software to schedule appointments" in JD. Tier: scraped.
+23. **Workable — Henry J Austin current openings.** https://apply.workable.com/henry-j-austin/ — 16 open jobs. Tier: scraped.
+24. **Glassdoor — Zufall Health Center jobs.** https://www.glassdoor.com/Jobs/Zufall-Health-Center-Jobs-E1612088.htm — 44 open positions. Tier: scraped.
+25. **ZipRecruiter — Zufall Health jobs.** https://www.ziprecruiter.com/co/zufall-health/Jobs — 61 open positions. Tier: scraped.
+26. **Indeed — Newark Community Health Centers.** https://www.indeed.com/cmp/Newark-Community-Health-Centers,-Inc. — 407+ open jobs. Tier: scraped.
+
+### Email pattern verification (scraped)
+
+27. **RocketReach — Vanguard Medical Group email format.** https://rocketreach.co/vanguard-medical-group-primary-care-email-format_b5498bfbf667368a — first.last@vanguardmedgroup.com 88%. Tier: scraped.
+28. **SignalHire — CHEMED Health email format.** https://www.signalhire.com/overview/chemed-health/email-format — first-initial+last@chemedhealth.org 72.7%. Tier: scraped.
+29. **ZoomInfo — Vanessa Marrero contact.** https://www.zoominfo.com/p/Vanessa-Marrero/11424386948 — v***@vanguardmedgroup.com. Tier: scraped.
+30. **ZoomInfo — Karen Rainey contact.** https://www.zoominfo.com/p/Karen-Rainey/1177598596 — k***@mchllp.com. Tier: scraped.
+31. **ZoomInfo — Dovid Friedman contact.** https://www.zoominfo.com/p/Dovid-Friedman/1731376897 — d***@chemedhealth.org. Tier: scraped.
+32. **RocketReach — Donna D. Spring contact.** https://rocketreach.co/donna-d-email_376467311 — COO across 3 practices. Tier: scraped.
+
+### LinkedIn (scraped, profile-level)
+
+33. **Vanessa Marrero LinkedIn.** https://www.linkedin.com/in/vanessa-marrero-87916032 — Tier: scraped.
+34. **Annette Gonzalez DHA MPA LinkedIn.** https://www.linkedin.com/in/annette-gonzalez-dha-mpa-62372415/ — Tier: scraped.
+35. **Donna D. Spring LinkedIn.** https://www.linkedin.com/in/donnaspring/ — Tier: scraped.
+36. **Leroy Boone LinkedIn.** https://www.linkedin.com/in/leroy-boone-341bb17/ — Tier: scraped.
+
+### Notes on data hygiene
+
+- WebFetch returned the wrong page once: hechealth.com (intended Ironbound Community Health Center) resolved to Hope & Esperanza Community Health Center. Ironbound dropped; phone-verify before re-introducing.
+- Zufall leadership page returned truncated content on fetch — names came from press releases and aggregators instead.
+- Monmouth Family Health Center administration page returned 403 Forbidden — Paul McCloud name confirmed from theorg.com and nonprofit-explorer cross-references, not from primary source.
