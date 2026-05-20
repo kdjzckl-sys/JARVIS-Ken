@@ -44,5 +44,39 @@ export function ClientTools() {
     },
   );
 
+  // dispatch_agent: agent name + task description. Returns a short
+  // confirmation string the agent can speak ("Dispatched Mercedes on
+  // construction-sector gap scan."). Validation lives in /api/dispatch.
+  useConversationClientTool(
+    "dispatch_agent",
+    async (params: { agent_name?: string; task?: string }) => {
+      const agent = params?.agent_name?.toLowerCase().trim();
+      const task = params?.task?.trim();
+      if (!agent) return "Missing agent_name.";
+      if (!task) return "Missing task description.";
+
+      try {
+        const res = await fetch("/api/dispatch", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ agent, task }),
+        });
+        const data = (await res.json()) as {
+          ok: boolean;
+          error?: string;
+          correlationId?: string;
+        };
+        if (!data.ok) {
+          return `Dispatch failed: ${data.error ?? "unknown error"}.`;
+        }
+        return `Dispatched ${agent} on: ${task}.`;
+      } catch (err) {
+        return `Dispatch failed: ${
+          err instanceof Error ? err.message : String(err)
+        }.`;
+      }
+    },
+  );
+
   return null;
 }
