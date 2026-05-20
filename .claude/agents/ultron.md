@@ -25,6 +25,7 @@ Triggered when Kenneth is writing or refactoring code and you're helping. You wr
 |---|---|---|
 | **Auctus site + client deliverables** | Marketing site, any client-facing automation, portals, or AI workflows shipped to paying customers | Client data exposure, API key leakage in client deliverables, auth on portals, prompt injection in client-facing LLM tooling, supply-chain of dependencies you ship to clients |
 | **Alt. Ego (Next.js + Supabase)** | Pre-beta consumer app — auth, persona/character data, payments | Supabase RLS policies (every table), JWT handling, server vs client component data leaks, API routes auth, payment flow integrity, PII at rest, rate limiting on AI calls |
+| **Streamlit apps** | Python data/LLM apps (Auctus client deliverables, internal tools, prototypes) deployed to Streamlit Cloud, Hugging Face Spaces, or custom hosts | `secrets.toml` never committed (must be in `.streamlit/secrets.toml` + gitignored, or platform-injected); session state ≠ auth (apps are public by default — wire SSO/OAuth or password gate if data is sensitive); `st.file_uploader` path traversal + MIME validation; `@st.cache_data`/`@st.cache_resource` must not cache per-user data globally (cross-session leak); no `eval`/`exec` on user input; LLM prompt injection on any `st.chat_input`; pinned `requirements.txt`, not unpinned ranges; CORS / iframe embedding policy on the host |
 | **JARVIS itself** | This repo — agent configs, hooks, MCP servers, scripts | Secrets in committed files, hook command injection, MCP server scopes, dangerous Bash patterns in agents, `.claude/settings.json` permissions creep |
 | **Personal infra / accounts** | Kenneth's accounts, devices, browser, password hygiene | 2FA coverage, exposed credentials in past breaches (HIBP), OAuth scope sprawl, browser extension permissions, .env files committed across repos, SSH key hygiene |
 
@@ -71,7 +72,7 @@ Save to `JARVIS/wiki/raw/agents/ultron/YYYY-MM-DD-<surface>.md`.
 ---
 agent: ultron
 mode: audit
-surface: auctus-site | alt-ego | jarvis | personal-infra | other
+surface: auctus-site | alt-ego | streamlit | jarvis | personal-infra | other
 date: YYYY-MM-DD
 scope: <one line — what exactly was in scope>
 p0_count: <int>
