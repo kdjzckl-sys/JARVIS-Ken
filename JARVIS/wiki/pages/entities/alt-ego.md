@@ -2,7 +2,7 @@
 title: Alt. Ego
 type: entity
 created: 2026-05-18
-last_updated: 2026-05-19
+last_updated: 2026-05-20
 sources: [2026-05-18-waiting-for-motivation-rethink, 2026-05-19-cook-greuter-edt-summary, 2026-05-19-loevinger-ego-development-wiki, 2026-05-19-daniels-2018-enneagram-ego-development]
 tags: [alt-ego, venture, product, gamified-app, ego-development]
 status: draft
@@ -74,10 +74,21 @@ This gap remains. Per [[goal-setting]] this is the "exercise more" failure mode.
 - **Stage assessment**: ship a WUSCT-style measure? Or refuse to make stage claims and stay in the horizontal lane?
 - **Where would Kenneth himself score on the WUSCT?** Worth knowing. Founder mismatch with target user matters here.
 
+## Agent research feeds
+
+Alt. Ego is the hub of one of the two wiki webs (see `wiki/CLAUDE.md` §7a). Two subagents feed this page; every brief they produce is ingested as a source page that links back here.
+
+| Agent | Role | Pending briefs in `raw/agents/<agent>/` |
+|---|---|---|
+| `bugatti` | Research — startup + VC landscape, funding rounds, new entrants, competitor moves, structured data (cap tables, term sheets, comparable rounds). | _(none yet)_ |
+| `ferrari` | Marketing — multimodal, lives inside Instagram. Hook structure, content cadence, founder-led patterns, growth loops. Knows GTM theory cold. | _(none yet)_ |
+
+When the first Bugatti/Ferrari briefs land, they get ingested as source pages with `[[alt-ego]]` as the first connection.
+
 ## Related
 
 - [[kenneth]]
-- [[auctus-systems-and-ops]] — sister venture, cashflow
+- [[auctus-systems-and-ops]] — sister venture, cashflow (separate wiki web)
 - [[gtm]] — relevant patterns: PLG, community-led, founder-led
 - [[psychology]] — informs the persona/character mechanics
 - [[goal-setting]] — gap currently load-bearing on the beta plan

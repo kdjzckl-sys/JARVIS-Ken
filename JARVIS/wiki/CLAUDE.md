@@ -149,6 +149,29 @@ The wiki sits beside the JARVIS chief-of-staff system; it does not replace it.
 
 If a piece of information is short-lived (today's blocker, an open loop, a parked area), it belongs in JARVIS, not the wiki. If it's a durable claim about the world or about Kenneth, it belongs in the wiki.
 
+### 7a. Two webs: agent → venture routing (hard rule)
+
+Subagent briefs split into two webs by which venture they serve. **This is enforced on every ingest, not a guideline.**
+
+| Agent | Role | Venture | Source page MUST link |
+|---|---|---|---|
+| `mercedes` | Auctus research (real estate, IB, construction, energy, healthcare) | Auctus | `[[auctus-systems-and-ops]]` |
+| `bmw` | Auctus lead-gen (target lists, decision-makers, signals) | Auctus | `[[auctus-systems-and-ops]]` |
+| `aston` | Auctus marketing (LinkedIn + social) | Auctus | `[[auctus-systems-and-ops]]` |
+| `bugatti` | Alt. Ego research (startup + VC landscape, competitor moves) | Alt. Ego | `[[alt-ego]]` |
+| `ferrari` | Alt. Ego marketing (Instagram, GTM theory) | Alt. Ego | `[[alt-ego]]` |
+| `deep` / `researcher` | Generic web research, no venture tie | — | Link only what the content actually touches. |
+
+What "MUST link" means in practice:
+
+1. **Source page**: when you write `pages/sources/<source-id>.md` for a brief from `raw/agents/mercedes/`, `bmw/`, or `aston/`, its `## Connections` section MUST include `[[auctus-systems-and-ops]]` as the first link. Same for `bugatti/` and `ferrari/` → `[[alt-ego]]`.
+2. **Entity page**: add the source-id to the venture entity's `sources` frontmatter and to the `## Agent research feeds` section on the entity page. This keeps the entity navigable as the hub of its web.
+3. **Concept/entity stubs spun out from a brief** (e.g. a vertical-specific concept like `[[healthcare-front-office]]` from a Mercedes brief) MUST also link back to the venture entity. The web stays connected through every node, not just the source page.
+
+Why: Kenneth runs two ventures in parallel and the briefs touch overlapping concepts (GTM, S&T, psychology) but live in separate strategic contexts. Without this rule the two webs blur — an Auctus prospecting list ends up linked next to Alt. Ego user-research, and the entity pages stop being usable navigation hubs.
+
+When in doubt: if the brief came from `raw/agents/<agent>/`, look up the agent in the table above and link the venture entity, period. Don't reason about whether the *content* "really" belongs — the agent already decided that by being the one Kenneth ran.
+
 ---
 
 ## 8. Voice inside wiki pages

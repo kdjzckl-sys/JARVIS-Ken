@@ -1,3 +1,5 @@
 # Ferrari — run log
 
 One line per run. Format: `YYYY-MM-DD HH:MM | <topic / competitor> | funnel stage | concept or analysis`
+
+2026-05-20 | Cluely cross-platform | top | analyze — live-ingest diagnostic; all 5 platforms walled to WebFetch, recovered via third-party scrapers + case studies; key finding: flagship IG ~2/wk, swarm 200/day, founder-as-character is the steal, controversy is the don't-copy

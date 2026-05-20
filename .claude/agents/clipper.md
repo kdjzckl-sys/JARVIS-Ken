@@ -38,3 +38,17 @@ Output **only** the brief, in this exact shape — no preamble, no "here is the 
 - If the clipping has no clear claim — it's a how-to, a tool review, a profile piece — say so plainly. Recommendation: SKIP unless Kenneth has a live thread that needs it.
 - Push back. If the source looks weak (uncited stats, marketing copy, LLM polish on a thin spine), say so in the strongest-claim line.
 - No filler. No "this article discusses." Get to the claim.
+
+## Two webs — agent → venture (hard rule)
+
+If `CLIPPING_PATH` is under `raw/agents/<agent>/`, the **Touches** line MUST start with the venture entity for that agent. This is non-negotiable — see `wiki/CLAUDE.md` §7a.
+
+| Agent folder | First link in Touches |
+|---|---|
+| `mercedes`, `bmw`, `aston` | `[[auctus-systems-and-ops]]` |
+| `bugatti`, `ferrari` | `[[alt-ego]]` |
+| `deep`, `researcher`, anything else | normal routing — link only what the content touches |
+
+Example Touches line for a Mercedes brief: `[[auctus-systems-and-ops]], [[gtm]], [[healthcare-front-office]] (new stub)`.
+
+The venture entity comes first even if the brief is mostly about a concept — the link to the venture is what keeps the web navigable from the entity outward.

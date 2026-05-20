@@ -1,5 +1,5 @@
 import { Header } from "@/components/Header";
-import { Orb } from "@/components/Orb";
+import { OrbStage } from "@/components/OrbStage";
 import { Transcript } from "@/components/Transcript";
 import { BetCard } from "@/components/BetCard";
 import { CalendarCard } from "@/components/CalendarCard";
@@ -30,7 +30,7 @@ export default async function Page() {
 
         {/* Center stage: orb + transcript */}
         <section className="relative flex flex-1 flex-col items-center justify-center">
-          <Orb />
+          <OrbStage />
           <Transcript />
         </section>
 

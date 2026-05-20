@@ -137,3 +137,19 @@ Per Kenneth's batch greenlight ("Ingest 3 clippings"). All three Web Clipper dro
 **Pipeline note:** during this ingest, extended the clipping watcher to shuttle from `JARVIS/Clippings/` → `wiki/raw/web/` (with filename normalization) so future Web Clipper drops land in the right place automatically. The Web Clipper itself still targets `Clippings/`; the shuttle handles the routing.
 
 **Outstanding TODO sources** for this domain: Schoenfeld et al. on training frequency; team-sport in-season vs off-season periodization reviews; Gray Cook / FMS on movement patterns; NSCA *Essentials of Strength Training and Conditioning*; Stuart McGill on lifting patterns and spine; any peer-reviewed lacrosse-specific S&C work.
+
+## [2026-05-20] schema-update | two webs — agent → venture routing rule
+
+Codified the hard rule that subagent briefs split into two wiki webs by which venture they serve. Auctus agents (Mercedes, BMW, Aston) → `[[auctus-systems-and-ops]]`; Alt. Ego agents (Bugatti, Ferrari) → `[[alt-ego]]`. Researcher/deep/manual route freely.
+
+**Files touched:**
+
+- `wiki/CLAUDE.md` — new §7a with the rule table, what "MUST link" means at source/entity/spinout level, and the rationale.
+- `wiki/raw/agents/README.md` — table added; preserves Kenneth's per-agent one-liners.
+- `wiki/pages/entities/auctus-systems-and-ops.md` — new `## Agent research feeds` section listing Mercedes/BMW/Aston with the 3 pending healthcare-front-office briefs flagged.
+- `wiki/pages/entities/alt-ego.md` — same with Bugatti/Ferrari (no briefs yet).
+- `.claude/agents/clipper.md` — added the venture-first Touches rule so headless drafts auto-tag the correct entity when extended to `raw/agents/`.
+
+**Pending ingest backlog (3):** Mercedes / BMW / Aston each have a healthcare-front-office brief in `raw/agents/` from 2026-05-19, never ingested. Each is substantive (Mercedes alone is a ranked gap table with ~25 sources cited). Ingesting all three would likely spin out `[[healthcare-front-office]]`, `[[healthcare-rcm]]`, sub-vertical concept pages, and tighten the [[gtm]] hub.
+
+**Why this rule:** Kenneth runs two ventures in parallel with overlapping concept space (GTM, S&T, psychology). Without venture-first linking, an Auctus prospecting list ends up cross-linked with Alt. Ego user research and the entity pages stop being useful navigation hubs.

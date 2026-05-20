@@ -22,20 +22,6 @@
             }
           },
           {
-            "id": "3216e98edd9fe10b",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "wiki/raw/agents/mercedes/2026-05-19-healthcare.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "2026-05-19-healthcare"
-            }
-          },
-          {
             "id": "0b73525523a9d676",
             "type": "leaf",
             "state": {
@@ -47,6 +33,20 @@
               },
               "icon": "lucide-file",
               "title": "2026-05-19-healthcare-front-office"
+            }
+          },
+          {
+            "id": "69d714390bc5bf9c",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "wiki/pages/entities/auctus-systems-and-ops.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "auctus-systems-and-ops"
             }
           }
         ],
@@ -123,7 +123,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "wiki/raw/agents/bmw/2026-05-19-healthcare-front-office.md",
+                "file": "wiki/pages/entities/auctus-systems-and-ops.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -133,7 +133,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks for 2026-05-19-healthcare-front-office"
+              "title": "Backlinks for auctus-systems-and-ops"
             }
           },
           {
@@ -200,10 +200,10 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "wiki/raw/agents/bmw/2026-05-19-healthcare-front-office.md"
+                "file": "wiki/pages/entities/auctus-systems-and-ops.md"
               },
               "icon": "lucide-info",
-              "title": "File properties for 2026-05-19-healthcare-front-office"
+              "title": "File properties for auctus-systems-and-ops"
             }
           }
         ],
@@ -224,25 +224,27 @@
       "bases:Create new base": false
     }
   },
-  "active": "0b73525523a9d676",
+  "active": "4ca32c78318b6119",
   "lastOpenFiles": [
-    "wiki/index.md.tmp.30596.2a5944d0fc3d",
-    "wiki/index.md.tmp.30596.cc7601341ec8",
-    "wiki/index.md.tmp.30596.928e6b0f3f3f",
-    "wiki/index.md.tmp.30596.fc58f9eeadb0",
+    "wiki/raw/agents/bugatti/2026-05-20-ai-companion-category-map.sources.md",
+    "wiki/raw/agents/bugatti/2026-05-20-ai-companion-category-map.md",
+    "wiki/raw/agents/ferrari/2026-05-20-cluely-cross-platform.md",
+    "wiki/raw/agents/ferrari/2026-05-20-cluely-cross-platform.md.tmp.26268.abd110c7b6c1",
+    "wiki/raw/agents/bugatti",
+    "wiki/raw/agents/ferrari",
+    "wiki/raw/agents/README.md.tmp.30596.b44f59b7e621",
+    "wiki/pages/entities/alt-ego.md.tmp.30596.364d3ce08bfa",
+    "wiki/pages/entities/alt-ego.md.tmp.30596.b03690dd1f9a",
+    "wiki/pages/entities/auctus-systems-and-ops.md.tmp.30596.e211f76a0ca6",
+    "wiki/pages/entities/auctus-systems-and-ops.md.tmp.30596.cfac2a4eed1a",
+    "wiki/CLAUDE.md.tmp.30596.5ee6f6b331bb",
+    "wiki/raw/agents/README.md.tmp.26268.48fbcc6f6fb7",
+    "wiki/raw/agents/bmw/2026-05-19-healthcare-front-office.md",
     "wiki/pages/concepts/movement-patterns.md",
-    "wiki/pages/concepts/movement-patterns.md.tmp.30596.f804c4252977",
-    "wiki/pages/concepts/kinetic-chain.md.tmp.30596.8cd2f6e2324a",
-    "wiki/pages/concepts/kinetic-chain.md.tmp.30596.f5237aabec8b",
-    "wiki/pages/concepts/kinetic-chain.md.tmp.30596.0841574bd6db",
-    "wiki/pages/concepts/mobility.md.tmp.30596.997f0412c20f",
-    "wiki/pages/concepts/mobility.md.tmp.30596.768c69019119",
-    "wiki/pages/concepts/strength-training.md.tmp.30596.7b0dc726bda7",
     "wiki/pages/sources/2026-05-20-relentless-lacrosse-workouts-guide.md",
     "Clippings/Workouts for Lacrosse Players A Complete Guide.md",
     "wiki/raw/agents/aston/2026-05-19-healthcare-front-office.md",
     "wiki/raw/web/2026-05-20-relentless-lacrosse-workouts-guide.md",
-    "wiki/raw/agents/bmw/2026-05-19-healthcare-front-office.md",
     "wiki/raw/agents/mercedes/2026-05-19-healthcare.md",
     "wiki/raw/web/2026-05-19-smoke-test-watcher.md",
     "wiki/pages/concepts/muscle-fiber-types.md",
@@ -259,8 +261,6 @@
     "wiki/raw/web/2026-05-19-physio-pedia-biomechanics-in-sport.md",
     "Clippings/The biomechanics of going really, really fast.md",
     "Clippings/pliability  How Biomechanics in Sports Helps Athletes Train Smarter, Not Harder.md",
-    "wiki/log.md",
-    "wiki/SETUP.md",
-    "wiki/pages/sources/2026-05-18-waiting-for-motivation-rethink.md"
+    "wiki/log.md"
   ]
 }
