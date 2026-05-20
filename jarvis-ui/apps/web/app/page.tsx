@@ -3,8 +3,14 @@ import { Orb } from "@/components/Orb";
 import { Transcript } from "@/components/Transcript";
 import { BetCard } from "@/components/BetCard";
 import { CalendarCard } from "@/components/CalendarCard";
+import { parseBet, readCompass } from "@/lib/vault";
 
-export default function Page() {
+export const dynamic = "force-dynamic";
+
+export default async function Page() {
+  const compass = await readCompass();
+  const bet = parseBet(compass);
+
   return (
     <main className="relative h-screen w-screen overflow-hidden">
       {/* Decorative dotted orbital ring grid — behind everything, never interactive */}
@@ -21,7 +27,7 @@ export default function Page() {
 
         {/* Bottom rail: the bet (left) + today's calendar (right) */}
         <footer className="relative z-10 flex items-end justify-between gap-8 px-10 py-6">
-          <BetCard bet={null} />
+          <BetCard bet={bet} />
           <CalendarCard events={[]} />
         </footer>
       </div>

@@ -25,8 +25,15 @@ $settings = New-ScheduledTaskSettingsSet `
     -DontStopIfGoingOnBatteries `
     -StartWhenAvailable `
     -RestartCount 3 `
-    -RestartInterval (New-TimeSpan -Minutes 1) `
-    -ExecutionTimeLimit ([TimeSpan]::Zero)
+    -RestartInterval (New-TimeSpan -Minutes 1)
+
+# Task Scheduler's UnifiedSchedulingEngine enforces ExecutionTimeLimit=PT0S as
+# a literal 0-second limit (killing the task with STATUS_CONTROL_C_EXIT on
+# start) instead of "no limit." Set the XML value directly to PT0S only after
+# also setting the no-stop semantics, OR just leave the default (72h) and
+# rely on the logon trigger to restart it. We use 999 hours -- effectively
+# unbounded for any normal uptime, and dodges the PT0S bug.
+$settings.ExecutionTimeLimit = "PT999H"
 
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive -RunLevel Limited
 
