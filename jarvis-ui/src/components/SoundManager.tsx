@@ -202,14 +202,17 @@ export function useSound() {
 // Synth helpers
 // ────────────────────────────────────────────────────────────────────────
 
-interface ToneOpts {
-  freq: number;
+interface EnvelopeOpts {
   duration: number;
   type: OscillatorType;
   attack: number;
   decay: number;
   peakGain: number;
   startAt: number;
+}
+
+interface ToneOpts extends EnvelopeOpts {
+  freq: number;
 }
 
 function synthTone(
@@ -234,7 +237,7 @@ function synthTone(
   osc.stop(o.startAt + o.duration + 0.02);
 }
 
-interface SweepOpts extends ToneOpts {
+interface SweepOpts extends EnvelopeOpts {
   freqStart: number;
   freqEnd: number;
 }

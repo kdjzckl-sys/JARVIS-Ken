@@ -1,22 +1,7 @@
 "use client";
 
-import { Canvas } from "@react-three/fiber";
-import { useEffect, useMemo, useState } from "react";
-import * as THREE from "three";
+import { useEffect, useState } from "react";
 import { useMode } from "./ModeProvider";
-
-function TestCanvas() {
-  const mat = useMemo(() => new THREE.MeshBasicMaterial({ color: 0xff0000 }), []);
-  return (
-    <div style={{ width: 120, height: 120, marginTop: 8, border: "1px solid #74e6fb" }}>
-      <Canvas camera={{ position: [0, 0, 3], fov: 45 }}>
-        <mesh material={mat}>
-          <boxGeometry args={[1, 1, 1]} />
-        </mesh>
-      </Canvas>
-    </div>
-  );
-}
 
 interface Snap {
   main?: string;
@@ -28,6 +13,16 @@ interface Snap {
 }
 
 export function DebugHud() {
+  // Debug overlay — leaks SSE state + audio amplitudes + last utterance. Never
+  // ship to a real user. Dev-only by default; flip on in any build by setting
+  // ?debug=1 in the URL (read once on mount).
+  const [enabled, setEnabled] = useState(process.env.NODE_ENV !== "production");
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("debug") === "1") setEnabled(true);
+  }, []);
+
   const { mode } = useMode();
   const [sse, setSse] = useState("init");
   const [events, setEvents] = useState(0);
@@ -40,6 +35,7 @@ export function DebugHud() {
   const [maxTtsAmp, setMaxTtsAmp] = useState(0);
 
   useEffect(() => {
+    if (!enabled) return;
     let cancelled = false;
     let source: EventSource | null = null;
 
@@ -81,23 +77,26 @@ export function DebugHud() {
       cancelled = true;
       try { source?.close(); } catch {}
     };
-  }, []);
+  }, [enabled]);
+
+  if (!enabled) return null;
 
   return (
     <div
+      aria-hidden
       style={{
         position: "fixed",
         top: 8,
         right: 8,
         padding: "10px 14px",
         background: "rgba(0,0,0,0.85)",
-        color: "#74e6fb",
+        color: "var(--accent)",
         font: "13px/1.5 monospace",
-        border: "2px solid #74e6fb",
-        borderRadius: 6,
+        border: "1px solid var(--accent-edge)",
+        borderRadius: "var(--panel-radius)",
         zIndex: 99999,
         whiteSpace: "pre",
-        pointerEvents: "auto",
+        pointerEvents: "none",
       }}
     >
       {`── DEBUG HUD ──
@@ -110,9 +109,7 @@ online    : ${String(snap.online ?? "—")}
 mic_amp   : ${(snap.mic_amp ?? 0).toFixed(3)}  (peak ${maxMicAmp.toFixed(3)})
 tts_amp   : ${(snap.tts_amp ?? 0).toFixed(3)}  (peak ${maxTtsAmp.toFixed(3)})
 history   : ${mainHistory.join(" → ") || "—"}
-utterance : ${(snap.last_utterance ?? "—").slice(0, 30)}
-`}
-      <TestCanvas />
+utterance : ${(snap.last_utterance ?? "—").slice(0, 30)}`}
     </div>
   );
 }
