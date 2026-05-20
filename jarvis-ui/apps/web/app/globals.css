@@ -188,8 +188,127 @@ body {
   .orb-ring,
   [data-orb-state] .orb-core,
   [data-orb-state] .orb-halo,
-  [data-orb-state] .orb-ring {
+  [data-orb-state] .orb-ring,
+  .agent-sat,
+  .agent-sat-body {
     animation: none !important;
   }
+}
+
+/* ── Orbital agent satellites ──────────────────────────────────────────── */
+
+@keyframes agent-pulse-soft {
+  0%, 100% { transform: scale(1);    filter: brightness(1);    }
+  50%      { transform: scale(1.06); filter: brightness(1.15); }
+}
+
+.agent-sat {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 600ms ease-out, transform 600ms ease-out;
+}
+
+.agent-sat-body {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--agent-body, var(--agent-color)) 95%, white 5%) 0%,
+    color-mix(in srgb, var(--agent-body, var(--agent-color)) 60%, transparent) 55%,
+    transparent 100%
+  );
+  filter: drop-shadow(0 0 12px var(--agent-color));
+}
+
+.agent-sat-outline {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--agent-outline) 60%, transparent);
+}
+
+.agent-sat-label {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--agent-color);
+  text-shadow: 0 0 8px var(--agent-color);
+  white-space: nowrap;
+  opacity: 0; /* tied to satellite state below */
+  transition: opacity 280ms ease-out;
+}
+
+.agent-sat-error {
+  position: absolute;
+  top: calc(100% + 22px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: #ff8888;
+  background: rgba(60, 10, 10, 0.7);
+  border: 1px solid rgba(255, 100, 100, 0.4);
+  padding: 3px 8px;
+  border-radius: 3px;
+  max-width: 32vmin;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  backdrop-filter: blur(4px);
+}
+
+/* visible while dispatched, pulsing */
+[data-state="dispatched"].agent-sat {
+  opacity: 0.95;
+  transform: scale(1);
+}
+[data-state="dispatched"] .agent-sat-body {
+  animation: agent-pulse-soft 1.4s ease-in-out infinite;
+}
+[data-state="dispatched"] .agent-sat-label {
+  opacity: 1;
+}
+
+/* brief brighter flash on completion */
+[data-state="flash"].agent-sat {
+  opacity: 1;
+  transform: scale(1.04);
+  transition: opacity 200ms ease-out, transform 200ms ease-out;
+}
+[data-state="flash"] .agent-sat-body {
+  filter: drop-shadow(0 0 24px var(--agent-color))
+          drop-shadow(0 0 12px var(--agent-color));
+}
+[data-state="flash"] .agent-sat-label {
+  opacity: 1;
+}
+
+/* error: desaturated red wash */
+[data-state="error"].agent-sat {
+  opacity: 0.95;
+  transform: scale(1);
+}
+[data-state="error"] .agent-sat-body {
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(255, 80, 80, 0.9) 0%,
+    rgba(180, 40, 40, 0.5) 50%,
+    transparent 100%
+  );
+  filter: drop-shadow(0 0 16px rgba(255, 80, 80, 0.6));
+}
+[data-state="error"] .agent-sat-label {
+  opacity: 1;
+  color: #ff8888;
+  text-shadow: 0 0 8px #ff5050;
 }
 

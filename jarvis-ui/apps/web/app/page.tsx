@@ -4,6 +4,7 @@ import { Transcript } from "@/components/Transcript";
 import { BetCard } from "@/components/BetCard";
 import { CalendarCard } from "@/components/CalendarCard";
 import { ClientTools } from "@/components/ClientTools";
+import { OrbitalAgents } from "@/components/OrbitalAgents";
 import { parseBet, readCompass } from "@/lib/vault";
 import { listTodayEvents, type CalendarEvent } from "@/lib/calendar";
 
@@ -35,6 +36,7 @@ export default async function Page() {
 
         {/* Center stage: orb + transcript */}
         <section className="relative flex flex-1 flex-col items-center justify-center">
+          <OrbitalAgents />
           <OrbStage />
           <Transcript />
         </section>
