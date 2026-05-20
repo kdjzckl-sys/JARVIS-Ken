@@ -1,6 +1,5 @@
 # Mercedes — run log
 
-One line per run. Format: `YYYY-MM-DD HH:MM | <scope> | top gap: <one line> | tokens: <n>`
-- 2026-05-18 00:51 | In one sentence, what is your role? | slug: in-one-sentence-what-is-your-role
-- 2026-05-18 10:16 | How does your skill system handle persistent memory across sessions? | slug: how-does-your-skill-system-handle-persistent-mem
-- 2026-05-19 10:19 | some work | slug: some-work
+One line per run. Format: `YYYY-MM-DD | <industry / sub-segment> | top in-envelope gap: <gap name> | gap counts: make-more N / save-time N / tooling N | slug: <slug>`
+
+- 2026-05-19 | healthcare (small-mid independent practices) | top in-envelope gap: denial-appeals letter generation (Appeal Engine) | gap counts: make-more 2 / save-time 8 / tooling 2 | slug: healthcare

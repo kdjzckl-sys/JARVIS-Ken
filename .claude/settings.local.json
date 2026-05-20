@@ -8,7 +8,8 @@
       "Bash(curl -s -o /dev/null -w \"Status API: %{http_code}\\\\n\" http://localhost:3001/api/status)",
       "Bash(curl -s -m 3 http://localhost:3001/api/status)",
       "Bash(python3 \"C:/Users/lionelke/Downloads/JARVIS/scripts/scan_curl_python.py\" /tmp/recent_transcripts.txt)",
-      "mcp__ide__getDiagnostics"
+      "mcp__ide__getDiagnostics",
+      "WebSearch"
     ]
   }
 }
