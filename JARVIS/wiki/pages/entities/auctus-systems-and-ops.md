@@ -2,8 +2,8 @@
 title: Auctus Systems & Ops
 type: entity
 created: 2026-05-18
-last_updated: 2026-05-20
-sources: [2026-05-18-waiting-for-motivation-rethink, 2026-05-19-mercedes-healthcare-front-office-wedge, 2026-05-19-bmw-healthcare-front-office-leads, 2026-05-19-aston-healthcare-front-office-linkedin]
+last_updated: 2026-05-21
+sources: [2026-05-18-waiting-for-motivation-rethink, 2026-05-19-mercedes-healthcare-front-office-wedge, 2026-05-19-bmw-healthcare-front-office-leads, 2026-05-19-aston-healthcare-front-office-linkedin, 2026-05-20-mercedes-real-estate, 2026-05-21-bmw-hudson-county-real-estate-call-ready]
 tags: [auctus, venture, cashflow-business]
 status: draft
 ---
@@ -16,9 +16,13 @@ Role in Kenneth's thesis: cashflow business that funds [[alt-ego]] and the paren
 
 ## Status
 
-Draft. First named wedge identified: **healthcare front-office bundle** ($800–1,200/mo) for independent physician practices (5–25 providers + FQHCs). Sales-led / outbound + founder-led LinkedIn. See [[healthcare-front-office]] for the sub-vertical detail and [[auctus-marketing-rules]] for the marketing style sheet.
+Draft. Two named sub-verticals as of 2026-05-20:
+- **Healthcare front-office** ($800–1,200/mo) for independent physician practices (5–25 providers + FQHCs). See [[healthcare-front-office]].
+- **Hudson County real estate** ($600–1,200/mo W1 [[hudson-county-landlord-ops-bundle]] + $2–4k/mo W2 [[broker-back-office-bundle]]). See [[hudson-county-real-estate]].
 
-## The first wedge (added 2026-05-20)
+Sales-led / outbound + founder-led LinkedIn. See [[gtm]] for operating model. Marketing style sheet at [[auctus-marketing-rules]].
+
+## The first wedge — healthcare (added 2026-05-20)
 
 After the first coordinated dispatch pass on healthcare, three Auctus agents converged on a named wedge:
 
@@ -28,6 +32,17 @@ After the first coordinated dispatch pass on healthcare, three Auctus agents con
 - **Content**: three LinkedIn posts, recommended lead = Angle 2 (Monday morning open). ([[2026-05-19-aston-healthcare-front-office-linkedin]])
 
 **Strategic move:** lead with Angle 2 to the BMW list this week. Same-day touch on Henry J. Austin Health Center (live signal — see below).
+
+## The second wedge — Hudson County real estate (added 2026-05-20)
+
+Same Mercedes shape, different vertical. [[2026-05-20-mercedes-real-estate]] surfaces 18 ranked gaps and recommends **two parallel bundles**, not one:
+
+- **W1 — [[hudson-county-landlord-ops-bundle]]**: $600–1,200/mo per portfolio. Gap 5 (JC/Hoboken Tyler-portal filer) + Gap 14 (rent-setter) + Gap 18 (NJ eviction drafter). Buyer = multifamily owner / property manager, 4–500 units. Moat = hyper-local (no national vendor competes on JC-specific rules).
+- **W2 — [[broker-back-office-bundle]]**: $2–4k/mo per brokerage. Gap 2 (Deal Desk) + Gap 4 (NAR Compliance Co-Pilot). Buyer = broker-of-record at 10–30-agent independent brokerage. Higher ACV.
+
+Three regulatory anchors make these bundles defensible: [[jc-rent-control]] (W1), [[nar-settlement]] (W2), [[fincen-rre-rule]] (title-shop expansion, on hold pending appeal).
+
+**Wedge-by-vertical thesis confirmed.** The fact that a second sub-vertical fell out cleanly from the same Mercedes process is itself the load-bearing claim — Auctus's GTM is wedge-by-vertical, not horizontal AI-consulting. See [[gtm]] for the pattern.
 
 ## Live signals (time-bounded — verify before acting)
 
@@ -49,17 +64,19 @@ Auctus is the hub of one of the two wiki webs (see `wiki/CLAUDE.md` §7a). Three
 
 | Agent | Role | Latest ingested brief |
 |---|---|---|
-| `mercedes` | Research — verticals (real estate, IB, construction, energy, healthcare). Surfaces revenue gaps and product opportunities. | [[2026-05-19-mercedes-healthcare-front-office-wedge]] |
-| `bmw` | Lead-gen — target lists, decision-makers, buying signals, enrichment. | [[2026-05-19-bmw-healthcare-front-office-leads]] |
+| `mercedes` | Research — verticals (real estate, IB, construction, energy, healthcare). Surfaces revenue gaps and product opportunities. | [[2026-05-20-mercedes-real-estate]] |
+| `bmw` | Lead-gen — target lists, decision-makers, buying signals, enrichment. | [[2026-05-21-bmw-hudson-county-real-estate-call-ready]] (166-row phone-verified Hudson list); prior: [[2026-05-19-bmw-healthcare-front-office-leads]] |
 | `aston` | Marketing — LinkedIn and social content drafts grounded in behavior + persuasion psychology. | [[2026-05-19-aston-healthcare-front-office-linkedin]] |
 
-All three healthcare-front-office briefs ingested 2026-05-20 as a coordinated set. New concepts spun out: [[healthcare-front-office]] (the sub-vertical), [[auctus-marketing-rules]] (the style sheet).
+Healthcare-front-office briefs ingested 2026-05-20 as a coordinated set (concepts spun out: [[healthcare-front-office]], [[auctus-marketing-rules]]). Mercedes RE brief ingested 2026-05-20 (concepts spun out: [[hudson-county-real-estate]], [[hudson-county-landlord-ops-bundle]], [[broker-back-office-bundle]], [[jc-rent-control]], [[nar-settlement]], [[fincen-rre-rule]]). BMW Hudson RE call-ready list ingested 2026-05-21 — 166 rows phone-verified, every row dialable; superseded the 2026-05-20 BMW run (never ingested).
 
 ## Related
 
 - [[kenneth]]
+- [[jarvis]] — the operating system that hosts agent workflow + wiki
 - [[alt-ego]] — sister venture, bigger bet (separate wiki web)
 - [[gtm]] — concept hub
 - [[goal-setting]] — SMART check above
 - [[healthcare-front-office]] — first named sub-vertical
+- [[hudson-county-real-estate]] — second named sub-vertical
 - [[auctus-marketing-rules]] — content style sheet

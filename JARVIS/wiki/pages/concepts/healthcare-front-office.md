@@ -10,7 +10,9 @@ status: draft
 
 # Healthcare front-office (independent practice segment)
 
-The sub-vertical [[auctus-systems-and-ops]] is wedging into. **Independent physician practices (5–25 providers + FQHCs), US, NJ/NY/PA/TX/FL weighted.** This page is the shared context anchor for the three sibling Mercedes / BMW / Aston briefs.
+The **first** sub-vertical [[auctus-systems-and-ops]] is wedging into. **Independent physician practices (5–25 providers + FQHCs), US, NJ/NY/PA/TX/FL weighted.** This page is the shared context anchor for the three sibling Mercedes / BMW / Aston briefs.
+
+Sister sub-vertical: [[hudson-county-real-estate]] (second wedge, ingested 2026-05-20). Same Mercedes-shape, different vertical — the pair confirms the wedge-by-vertical GTM thesis (see [[gtm]]).
 
 ## The buyer
 
@@ -57,6 +59,7 @@ The Auctus marketing rules for this segment are in [[auctus-marketing-rules]].
 - [[auctus-systems-and-ops]] — the venture this sub-vertical serves
 - [[gtm]] — outbound / sales-led / founder-led patterns at the wedge scale
 - [[auctus-marketing-rules]] — how to write to this audience
+- [[hudson-county-real-estate]] — sister sub-vertical (second wedge)
 - [[2026-05-19-mercedes-healthcare-front-office-wedge]] — the wedge thesis
 - [[2026-05-19-bmw-healthcare-front-office-leads]] — the named-account list
 - [[2026-05-19-aston-healthcare-front-office-linkedin]] — the LinkedIn content

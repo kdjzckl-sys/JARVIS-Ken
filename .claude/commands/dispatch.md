@@ -1,5 +1,5 @@
 ---
-description: Fan a task out to one or more subagents (Mercedes / Aston / Bugatti / Ferrari / Ultron / Extro) in parallel.
+description: Fan a task out to one or more subagents (Mercedes / Aston / Bugatti / Ferrari / Midas / Ultron / Extro) in parallel.
 ---
 
 # /dispatch [agent[,agent…]] [task]
@@ -11,7 +11,8 @@ Fire one or more of JARVIS's domain subagents on a task. Use this when the work 
 - **mercedes** — Auctus research (RE, IB, Construction, Energy → revenue gaps + product hypotheses)
 - **aston**    — Auctus marketing (LinkedIn + social, behavior psych)
 - **bugatti**  — Alt. Ego research (startups + VC + funding mechanics)
-- **ferrari**  — Alt. Ego marketing (Instagram-deep startup GTM; multimodal)
+- **ferrari**  — Alt. Ego marketing (Instagram-deep startup GTM; multimodal). Strategy + concept generation.
+- **midas**    — Alt. Ego marketing execution (subagent to ferrari). Five modes: variant, calendar, launch, community, postmortem. Takes a Ferrari concept and ships it as posting-ready content across IG/TikTok/YT/X/Reddit. Never automates — Kenneth posts manually.
 - **ultron**   — Security + secure coding. Audit mode (pre-deploy gate, writes brief) and build mode (inline pair coding, no brief). Covers Auctus, Alt. Ego, JARVIS, personal infra.
 - **extro**    — LinkedIn 1:1 networking. Draft mode (drafts, inline), CRM mode (contact file ops), weekly mode (writes brief). Never automates LinkedIn — Kenneth sends manually.
 
@@ -20,6 +21,8 @@ Fire one or more of JARVIS's domain subagents on a task. Use this when the work 
 - `/dispatch mercedes RE revenue gaps under five mil ARR`
 - `/dispatch mercedes,bugatti consumer AI startup landscape next quarter`
 - `/dispatch ferrari analyze this profile <attach image or URL>`
+- `/dispatch ferrari,midas decode cluely cross-platform and ship the variant pack`
+- `/dispatch midas ship the variant pack from ferrari/2026-05-20-cluely-cross-platform`
 - `/dispatch ultron audit Alt. Ego Supabase RLS policies before beta`
 - `/dispatch extro weekly review of S&T network — who's overdue`
 

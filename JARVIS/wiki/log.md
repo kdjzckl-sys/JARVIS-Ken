@@ -218,3 +218,106 @@ First fully-coordinated dispatch pass on a single Auctus wedge. All three Auctus
 
 **Result:** zero orphan pages remain. Every page in `pages/` now reaches a `type: entity` page in one hop. The wiki is now fully graph-walkable from the entity hubs.
 - Build the named-DM-by-title-family directory so future BMW runs pre-filter on title family.
+
+## [2026-05-20] ingest | Mercedes Real Estate (NJ/NY-metro small/mid, Hudson County-weighted)
+
+- Wrote source page `pages/sources/2026-05-20-mercedes-real-estate.md` — 18-gap RE pain map; recommends two parallel bundles (Hudson County Landlord Ops $600–1,200/mo + Broker Back Office $2–4k/mo). Load-bearing for Auctus GTM. Sister to 2026-05-19 healthcare brief.
+- Created concept hub `pages/concepts/hudson-county-real-estate.md` — second named Auctus sub-vertical, paralleling `[[healthcare-front-office]]`. Buyer matrix, segment dynamics, two-bundle wedge, live signals.
+- Created product-hypothesis stubs: `pages/concepts/hudson-county-landlord-ops-bundle.md` (W1, Gap 5+14+18) and `pages/concepts/broker-back-office-bundle.md` (W2, Gap 2+4).
+- Created regulatory-anchor stubs: `pages/concepts/jc-rent-control.md` (W1 anchor — Chapter 260, Tyler portal, Ord. 25-125, Min Penalty Ord.), `pages/concepts/nar-settlement.md` (W2 anchor — BRA + MLS comp prohibition), `pages/concepts/fincen-rre-rule.md` (title-shop anchor, vacated Mar 2026 on appeal — wedge on hold).
+- Updated `[[auctus-systems-and-ops]]` — added second sub-vertical section, advanced Mercedes "latest ingested brief" to the RE brief, added the 6 spun-out concept stubs to the Agent research feeds footer.
+- Updated `[[gtm]]` — added wedge-by-vertical-thesis paragraph: same Mercedes shape produced a second named sub-vertical from a second industry; GTM thesis is now wedge-by-vertical, not horizontal AI-consulting.
+- Updated `[[healthcare-front-office]]` — cross-linked sister sub-vertical `[[hudson-county-real-estate]]`; reframed as the *first* of two wedges.
+- Index updated: new source row, 6 new concept rows, source counts bumped on auctus / gtm / healthcare-front-office.
+- **§4a connection check passed.** Source page links `[[auctus-systems-and-ops]]` (entity, hard-required per §7a — mercedes → Auctus). Every new stub links back to `[[auctus-systems-and-ops]]` via at minimum `[[hudson-county-real-estate]] → [[auctus-systems-and-ops]]`. Spot-check on `jc-rent-control` and `broker-back-office-bundle`: both reach `auctus-systems-and-ops` in one hop. No orphans.
+- **Ordering note.** Ingested ahead of the sibling `bmw/2026-05-20-hudson-county-real-estate.md` brief so BMW's "Mercedes Gap N" references resolve to canonical wedge concepts on first ingest pass.
+
+## [2026-05-21] ingest | BMW — Hudson County real estate call-ready list (166 rows phone-verified)
+
+**Source:** [[2026-05-21-bmw-hudson-county-real-estate-call-ready]] — phone-verified rebuild of the 2026-05-20 BMW Hudson list. 166 rows, every row with a public-source-verified phone, `phone_source` column for audit. Held the quality bar: refused to fake the 34-row gap between target (200) and delivered (166); the JC rent registry (Tyler portal) remains the OPRA-unlocked bottleneck.
+
+Supersedes the 2026-05-20 BMW raw brief (never ingested) — same scope, today's brief carries the same content plus every callable phone.
+
+**New source page (1):** `2026-05-21-bmw-hudson-county-real-estate-call-ready`.
+
+**Updated existing pages (6):**
+
+- `[[auctus-systems-and-ops]]` — added source to frontmatter (4 → 5 sources); Agent feeds table now points BMW row at this brief; Mercedes/BMW coordination note appended.
+- `[[hudson-county-real-estate]]` — added source (1 → 2); BoR-only buyer claim now cites this brief and adds the Compass exception; live-signals section gained verified callable numbers; new "Operator-hub geography" section (50 Harrison St + Bayonne Broadway corridor).
+- `[[hudson-county-landlord-ops-bundle]]` — added source (1 → 2); stub → draft; new "Day 1 hot dial-list" table with 10 owner-operators + phones; opener anchor links [[jc-rent-control]].
+- `[[broker-back-office-bundle]]` — added source (1 → 2); stub → draft; BoR-only buyer claim expanded to franchise offices (Howard Hanna, Corcoran SS, C21, KW, Weichert, CBR) with Compass exception called out; live merger signals now carry phone numbers; new "Day 2 hot dial-list" table.
+- `[[jc-rent-control]]` — added source (1 → 2); new "OPRA unlock (open TODO)" section calling out the rent-registry filing as the gap between 166 and 270+ callable W1 rows.
+- `[[nar-settlement]]` — added source (1 → 2); new "Live consolidation signal" section for Corcoran SS / Liberty merger with verified phones.
+- `[[fincen-rre-rule]]` — added source (1 → 2); new "Standby buyers (callable today)" list of 5 title shops with verified phones.
+
+**Dangling links repaired:** the 2026-05-20 Mercedes ingest left `[[2026-05-20-bmw-hudson-county-real-estate]]` references in 4 concept pages pointing at a never-ingested raw brief. All four now point at this ingested source instead — the 2026-05-21 phone-verified rebuild is canonical Hudson-RE BMW lead-gen output.
+
+**Index:** new source row at top of Sources (newest first); 5 concept rows bumped source counts and statuses (stub → draft on landlord-ops and broker-back-office bundles); auctus-systems-and-ops description bumped to "two named wedges."
+
+**Total:** 8 pages touched (1 new source + 6 updates + index + log).
+
+**§4a connection check passed.** Source page links `[[auctus-systems-and-ops]]` first per §7a (bmw → Auctus). Every touched page reaches `[[auctus-systems-and-ops]]` in one hop (concept pages link the venture directly; the source page does too). No orphans introduced; no dangling links remain.
+
+**Most actionable item:** Day 1 dial list — 10 W1 owner-operators ready for the JC rent-control opener with verified numbers (Cervelli, Quality Urban, JP Management, GN Management, Hudson PM, Viza, 6th Borough, ARC, Historic Downtown, Urban Property Managers). Cold-call frame: "Ord. 25-125 + Min Penalty Ord. — every JC landlord with 4+ units has an open file."
+
+**Outstanding TODO across the Hudson web:**
+
+- **File OPRA with JC Office of Landlord/Tenant Relations** for the Tyler-portal rent-registry CSV. This is the unlock for ~100 more W1 named owners. Highest-leverage next-pass.
+- Sweep Hoboken Rent Leveling Office + Union City / WNY / North Bergen rent-leveling rolls.
+- NMLS Consumer Access NJ-broker filter on Hudson zips for 10–15 more mortgage broker shops.
+- LinkedIn-mine 50 Harrison St tenants (5+ Auctus targets at one building).
+- Hunter/Apollo verifier pass on email column before any outbound send.
+- Verify Trompeter SERHANT + Corcoran SS / Liberty / Boundary / EPIRE signals are still live before Day 1/2/5 dialing — these decay fast.
+- Second-pass BoR-name enrichment on franchise office mains where published main reaches front desk only.
+
+
+## [2026-05-20] ingest | Bugatti — Alt. Ego market landscape (direct, adjacent, funding, white space)
+
+- Wrote source page `pages/sources/2026-05-20-bugatti-alt-ego-landscape-map.md` — wide-aperture landscape: companion lane regulated/exiting, self-development lane open. Names [[finch]] as the biggest threat (not Character.ai), [[rosebud]] as closest fundraising comp, [[reverse-acquihire-pattern]] as new modal exit. Load-bearing for Alt. Ego positioning + raise path.
+- Created 6 entity stubs (lean fan-out — competitors/comps the brief calls out as load-bearing): `pages/entities/finch.md` (biggest threat, watchlist), `pages/entities/rosebud.md` (Bessemer Seed comp), `pages/entities/latitude-voyage.md` (closest structural shape — single highest-value hands-on test), `pages/entities/character-ai.md` (regulated incumbent, positioning anti-pattern), `pages/entities/replika.md` (companion benchmark + monetization floor), `pages/entities/whoop.md` (ceiling comp + 18-24 demographic-gap argument).
+- Created 3 concept stubs: `pages/concepts/gamified-self-development.md` (Finch + Duolingo retention shape; the product blueprint Alt. Ego should adopt), `pages/concepts/reverse-acquihire-pattern.md` (Inflection→MSFT, Character→Google, Limitless→Meta — new modal exit; bifurcates Alt. Ego raise path), `pages/concepts/ai-chatbot-regulation.md` (CA SB 243 + Utah HB 452 + NY law + FTC 6(b) — positioning constraint).
+- Updated `[[alt-ego]]` — added "Market positioning" section with positioning anchors (18+, self-dev lane, not companion), product blueprint (Finch shape, Duolingo social-streak layer, Whop/Skool creator economy), competitive web table, and exit-path planning. Advanced Bugatti row in Agent research feeds. Added 9 cross-links to Related.
+- Other lean-fan-out competitors mentioned in source body without dedicated pages: Inflection, Limitless, Grok Companions, Friend.com, Talkie/MiniMax, Soul Machines, Persona AI Houston, Praktika, Duolingo (treated as a referenced product within `[[gamified-self-development]]`). Add pages if/when they get a second source.
+- Index updated: new source row, 6 new entity rows, 3 new concept rows, alt-ego source count 4→5.
+- **§4a connection check passed.** Source page links `[[alt-ego]]` (entity, hard-required per §7a — bugatti → Alt. Ego). All 6 entity stubs link `[[alt-ego]]` directly. All 3 concept stubs link `[[alt-ego]]` directly (gamified-self-development, reverse-acquihire-pattern, ai-chatbot-regulation). No orphans.
+- **Sister doc not yet ingested.** Source references `2026-05-20-ai-companion-category-map.md` (deeper companion-only map) — not in `pages/sources/` yet. Flagged for separate ingest if/when found in raw/agents/bugatti/.
+
+
+## [2026-05-20] ingest | Ultron — JARVIS .claude config + secrets hygiene audit
+
+- Wrote source page `pages/sources/2026-05-20-ultron-jarvis-config-hygiene.md` — first Ultron pass. 0 P0 / 1 P1 / 3 P2 / 1 P3, no committed secrets. P1-1 (`npm run *` wildcard), P2-1 (curl localhost wildcards), P2-2 (compass-protect fails open), P2-3 (env-var bypass, awareness only), P3-1 (root `.gitignore` `**/.env` belt-and-suspenders).
+- Created `pages/entities/jarvis.md` — new top-level entity for the chief-of-staff system itself. Sister to [[auctus-systems-and-ops]] and [[alt-ego]]. Captures architecture surfaces, security baseline + threat model + permission-pattern principle, findings table, scheduled follow-up audits (jarvis-ui WebSocket bus 8300, Supabase RLS for web/, user-global `~/.claude/`, Google OAuth bootstrap).
+- Decided NOT to spin out separate `[[security-threat-model]]` or `[[permission-pattern-principle]]` concept stubs. Both currently live on [[jarvis]]. Promote to their own pages if a second audit reinforces them as multi-source patterns.
+- Index updated: new source row, new entity row for [[jarvis]].
+- **§4a connection check passed.** Source page links [[jarvis]] (entity, hard-required). [[jarvis]] entity itself links back to [[auctus-systems-and-ops]] and [[alt-ego]] (both ventures served by the infra), [[kenneth]] (the operator). Routed via option (a) — new [[jarvis]] entity — rather than option (b) (cross-link to both ventures), per Kenneth's recommendation default.
+- **Open follow-up (not ingest scope).** Ultron flagged 5 fixes. P1-1 + P2-2 are highest-leverage XS-effort. Apply as separate task; flip the per-ID status on `[[jarvis]]` findings table from `open` → `closed` once shipped.
+
+
+## [2026-05-21] ingest | BMW 2026-05-20 Hudson County (retroactive, audit-trail record)
+
+- Wrote source page `pages/sources/2026-05-20-bmw-hudson-county-real-estate.md` with `status: superseded` and explicit `superseded_by: 2026-05-21-bmw-hudson-county-real-estate-call-ready` in frontmatter + a prominent block-quote at the top routing operational pulls to the successor.
+- Body captures: what the 200-row first pass got right (named-entity universe, seven durable patterns, same-day signal calls), what got fixed in the rebuild (only ~25% of rows had a working phone, padding dropped, dead-line traps caught only on phone-verify), and the load-bearing claims that survived to the successor.
+- Updated `[[2026-05-21-bmw-hudson-county-real-estate-call-ready]]` — replaced "superseded the 2026-05-20 BMW run (never ingested)" with proper `[[2026-05-20-bmw-hudson-county-real-estate]]` cross-link.
+- Updated `[[hudson-county-real-estate]]` — added `2026-05-20-bmw-hudson-county-real-estate` to sources frontmatter (now 3 sources, in chronological order).
+- Index updated: new source row.
+- **§4a check passed.** Source page links `[[auctus-systems-and-ops]]` (entity, hard-required per §7a — bmw → Auctus).
+- **Decision rationale.** Original SKIP recommendation overridden by Kenneth (2026-05-21). Two-page audit trail (200-row historical + 166-row call-ready) is more useful than one-page call-ready alone for tracking first-pass vs phone-verified quality across future BMW runs.
+
+## [2026-05-21] ingest | Extro weekly empty-state (retroactive, zero-state baseline)
+
+- Wrote source page `pages/sources/2026-05-20-extro-weekly-empty-state.md` — captures `people_count: 0` baseline; the four networks Extro tracks (S&T/AM recruiting, Auctus prospects + referrers, Alt. Ego advisors + peers, college + IB/M&A); the cadence ceiling table per network; the seeding path; and the shape of a real weekly once seeded.
+- Updated `[[jarvis]]` — added the source to frontmatter, added a "Subagent baselines" section listing Ultron + Extro as the first ingested baselines.
+- Index updated: new source row, `[[jarvis]]` source count 1→2.
+- **§4a check passed.** Source page links `[[jarvis]]` (entity, satisfies §4a — Extro is a JARVIS subagent) and `[[kenneth]]` (person, the operator the network serves).
+- **Decision rationale.** Original SKIP recommendation overridden by Kenneth (2026-05-21). Zero-state baseline lets the 2026-05-27 weekly diff against something concrete rather than starting from a stub. The cadence-ceiling table is durable across all future weeklies regardless of contact count.
+
+
+## [2026-05-21] schema-update | Ultron audit findings closed (P1-1 / P2-1 / P2-2 / P2-3 / P3-1)
+
+- Verified P1-1 already applied: `.claude/settings.local.json` has `Bash(npm run dev|build|start|lint|typecheck|bootstrap:gcal)` — no wildcard.
+- Verified P2-1 already applied: `.claude/settings.json:6-13` enumerates curl localhost for 8501/3001/3030/8300 (both `-s` and `-sL`) — no `*` port wildcard.
+- Verified P2-2 already applied: `.claude/hooks/compass-protect.ps1` catch block at line 41+ fails closed (`exit 2`) with bypass instructions pointing to the PreToolUse hook entry.
+- Verified P2-3 already applied: inline trust-assumption comment at lines 33-36 of `compass-protect.ps1`.
+- Applied P3-1 in this session: added `**/.env`, `**/.env.local`, `**/.env.*.local` to root `.gitignore` after the OS/IDE noise block.
+- Updated `[[jarvis]]` findings table — all 5 IDs flipped open → closed (P1-1 / P2-1 / P2-2 / P2-3 / P3-1) with the specific fix described per row. Next-pass audit queue unchanged (jarvis-ui WS 8300, web/ RLS, user-global `~/.claude/`, OAuth bootstrap).
+- **Net state**: 2026-05-20 audit fully remediated as of 2026-05-21. Ultron's next pass should re-baseline against the closed state and pick a fresh surface from the queue.

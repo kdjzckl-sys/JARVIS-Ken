@@ -12,6 +12,12 @@ Format: `- [[page-slug]] — one-line description (N sources)` where N is the co
 
 _Per-source summary pages. One row per ingested source. Newest first._
 
+- [[2026-05-21-bmw-hudson-county-real-estate-call-ready]] — BMW (Auctus lead-gen). 166-row phone-verified Hudson County RE call list against the Mercedes wedge; every row dialable today. Eight durable patterns (W2:W1 phone-discovery cost 5x, 50 Harrison St as densest operator hub, Bayonne Broadway W2 corridor, BoR-only W2 buyer with Compass exception) + dead-line traps (Hudson Place closed, The Agency winding down, TCJ excluded).
+- [[2026-05-20-bugatti-alt-ego-landscape-map]] — Bugatti (Alt. Ego research). Wide-aperture landscape: companion lane regulated/exiting, self-development lane open. Names Finch as biggest threat (not Character.ai), Rosebud as closest fundraising comp, reverse-acquihire as new modal exit. **Load-bearing for Alt. Ego positioning + raise path.**
+- [[2026-05-20-mercedes-real-estate]] — Mercedes (Auctus research). 18-gap RE pain map for NJ/NY-metro small/mid operators, Hudson-weighted; recommends two parallel bundles (Hudson Landlord Ops $600–1,200/mo + Broker Back Office $2–4k/mo). **Load-bearing for Auctus GTM — second named sub-vertical.**
+- [[2026-05-20-bmw-hudson-county-real-estate]] — BMW (Auctus lead-gen). 200-row Hudson County outbound list; **superseded** by 2026-05-21 call-ready rebuild. Ingested as historical audit-trail record — do not pull dial lists from here.
+- [[2026-05-20-extro-weekly-empty-state]] — Extro (network CRM). Zero-state baseline: 0 contacts tracked. Captures the 4-network model + cadence ceilings + seeding path; first weekly diff target is 2026-05-27.
+- [[2026-05-20-ultron-jarvis-config-hygiene]] — Ultron (security audit). JARVIS .claude config + secrets-hygiene baseline. 0 P0 / 1 P1 / 3 P2 / 1 P3, no committed secrets. Durable threat model + permission-pattern principle (wildcards collapse intent).
 - [[2026-05-20-relentless-lacrosse-workouts-guide]] — Coach Kyle (Relentless Lacrosse). Lacrosse-specific S&C framework: 3 lifts/week, full-body movement-pattern splits, prehab-as-discipline. Coaching authority, no research backing. Contradicts Kenneth's 4–5x/week plan.
 - [[2026-05-19-mercedes-healthcare-front-office-wedge]] — Mercedes (Auctus research). 12-gap ranked healthcare admin pain map; recommends front-office bundle ($800–1,200/mo) as Auctus's first named wedge. **Load-bearing for Auctus GTM.**
 - [[2026-05-19-bmw-healthcare-front-office-leads]] — BMW (Auctus lead-gen). 15-lead list against the Mercedes wedge + 4 durable patterns (FQHC density, rollup pressure, EHR-cohort sorting, title-family heuristic).
@@ -30,11 +36,18 @@ _Per-source summary pages. One row per ingested source. Newest first._
 
 _Companies, products, organizations, ventures, books, software, datasets._
 
-- [[alt-ego]] — Kenneth's gamified persona-development app; now anchored on [[ego-development-theory]] with 4 design constraints (draft) (4 sources)
+- [[alt-ego]] — Kenneth's gamified persona-development app; EDT theoretical anchor + Bugatti market positioning (self-dev lane, not companion lane) (draft) (5 sources)
 - [[athletic-development]] — domain entity for training, biomechanics, strength, lacrosse; Kenneth's body-keeping-up-with-athletics rail (stub) (4 sources)
-- [[auctus-systems-and-ops]] — Kenneth's AI consulting business; first wedge = healthcare front-office bundle (draft) (4 sources)
+- [[auctus-systems-and-ops]] — Kenneth's AI consulting business; two named wedges (healthcare front-office; Hudson County real estate) (draft) (5 sources)
+- [[character-ai]] — incumbent AI character chat, reverse-acquihired by Google; positioning anti-pattern for [[alt-ego]] (stub) (1 source)
 - [[finance-career]] — domain entity for Kenneth's S&T / asset-management career path (stub)
+- [[finch]] — gamified-virtual-pet self-care app, $30M ARR bootstrapped; biggest adjacent threat to [[alt-ego]] (stub) (1 source)
+- [[jarvis]] — Kenneth's chief-of-staff system; hosts wiki + agents + workflow; first security baseline 2026-05-20 + network-CRM zero-state baseline (draft) (2 sources)
+- [[latitude-voyage]] — Latitude's April 2026 release; closest structural-shape competitor to [[alt-ego]] (stub) (1 source)
 - [[philosophy-domain]] — domain entity for philosophy reading and frameworks; long-term knowledge rail (stub)
+- [[replika]] — companion-AI cash machine; regulatory bullseye; monetization floor benchmark (stub) (1 source)
+- [[rosebud]] — AI journaling app; $6M Seed Bessemer-led; closest fundraising comp for [[alt-ego]] (stub) (1 source)
+- [[whoop]] — wearable + AI coach; $10.1B Series G; ceiling comp + demographic-gap argument for [[alt-ego]] (stub) (1 source)
 
 ---
 
@@ -54,14 +67,23 @@ _Humans referenced across two or more sources, or referenced once but central to
 
 _Ideas, frameworks, theories, methods, mental models._
 
+- [[ai-chatbot-regulation]] — CA SB 243 + Utah HB 452 + NY suicide-protocol law + FTC 6(b); positioning constraint for [[alt-ego]] (stub) (1 source)
 - [[auctus-marketing-rules]] — Auctus content style sheet: don't-say-AI, price-as-qualifier, scene>stat, no fabricated stats (draft) (1 source)
 - [[biomechanics]] — hub: kinematics/kinetics, principles, sport-injury pairs, three load-bearing numbers (draft) (3 sources)
+- [[broker-back-office-bundle]] — Auctus W2 product hypothesis for Hudson RE: Deal Desk + Compliance Co-Pilot, $2–4k/mo; Day 2 hot dial list of 10 BoRs (draft) (2 sources)
 - [[cook-greuter-stages]] — extended 10-stage EDT model with crosswalk to Loevinger (draft) (2 sources)
 - [[ego-development-theory]] — hub: Loevinger-Cook-Greuter tradition, stages, intervention research (draft) (3 sources)
 - [[enneagram]] — 9-type personality system; Narrative Tradition; Daniels 2018 study (draft) (1 source)
+- [[fincen-rre-rule]] — title-shop regulatory anchor; vacated Mar 2026, on appeal; Auctus wedge on hold; 5 standby-buyer phones logged (stub) (2 sources)
+- [[gamified-self-development]] — Finch + Duolingo retention shape; the product blueprint [[alt-ego]] should adopt (stub) (1 source)
 - [[goal-setting]] — meaning-first + SMART; horizontal vs vertical distinction (draft) (2 sources)
-- [[gtm]] — go-to-market patterns hub; Auctus sales-led/founder-led stack documented (draft) (3 sources)
+- [[gtm]] — go-to-market patterns hub; wedge-by-vertical thesis (Auctus sales-led/founder-led stack) (draft) (4 sources)
 - [[healthcare-front-office]] — Auctus's first named sub-vertical: independent practices 5–25 providers + FQHCs; buyer/EHR/title patterns (draft) (3 sources)
+- [[hudson-county-landlord-ops-bundle]] — Auctus W1 product hypothesis: Tyler-portal filer + rent-setter + NJ eviction drafter, $600–1,200/mo; Day 1 hot dial list of 10 owner-operators (draft) (2 sources)
+- [[hudson-county-real-estate]] — Auctus's second named sub-vertical: NJ/NY-metro small/mid operators, Hudson-weighted; two-bundle wedge (draft) (3 sources)
+- [[jc-rent-control]] — JC/Hoboken Chapter 260 + Tyler portal + Ord. 25-125 + Oct 2025 Min Penalty Ord. — W1 regulatory anchor; OPRA unlock open TODO (stub) (2 sources)
+- [[nar-settlement]] — buyer-rep + commission-disclosure regime; W2 regulatory anchor; Corcoran SS/Liberty live consolidation signal (stub) (2 sources)
+- [[reverse-acquihire-pattern]] — Inflection→MSFT, Character→Google, Limitless→Meta; new modal consumer-AI exit; bifurcates [[alt-ego]] raise path (stub) (1 source)
 - [[kinetic-chain]] — force transfer through body segments; sport-specific applications (draft) (4 sources)
 - [[loevinger-stages]] — original E1–E10 codes and stage table (draft) (2 sources)
 - [[meaning-making]] — what the ego does per EDT (draft) (3 sources)

@@ -3,7 +3,7 @@ title: Alt. Ego
 type: entity
 created: 2026-05-18
 last_updated: 2026-05-20
-sources: [2026-05-18-waiting-for-motivation-rethink, 2026-05-19-cook-greuter-edt-summary, 2026-05-19-loevinger-ego-development-wiki, 2026-05-19-daniels-2018-enneagram-ego-development]
+sources: [2026-05-18-waiting-for-motivation-rethink, 2026-05-19-cook-greuter-edt-summary, 2026-05-19-loevinger-ego-development-wiki, 2026-05-19-daniels-2018-enneagram-ego-development, 2026-05-20-bugatti-alt-ego-landscape-map]
 tags: [alt-ego, venture, product, gamified-app, ego-development]
 status: draft
 ---
@@ -66,6 +66,41 @@ Beta plan against SMART (2026-05-18-waiting-for-motivation-rethink):
 
 This gap remains. Per [[goal-setting]] this is the "exercise more" failure mode.
 
+## Market positioning (added 2026-05-20 from Bugatti landscape map)
+
+Bugatti's first landscape brief ([[2026-05-20-bugatti-alt-ego-landscape-map]]) gives Alt. Ego an explicit positioning + competitive map. The brief's load-bearing claim: **sit in the AI-for-self-development lane (open + proven), not the companion / character-chat lane (regulated + consolidating + exiting)**.
+
+### Positioning anchors
+
+- **Lane**: self-development-as-game, not companion / character chat.
+- **Audience**: 18+ only. Ambitious 18–24 self-development is the unowned demographic (Whoop owns 25–45 fitness/performance — see [[whoop]]).
+- **Frame**: identity-development / aspirational. Not friend, not therapist, not romantic partner.
+- **Regulatory discipline**: stay outside the [[ai-chatbot-regulation]] target zone (CA SB 243, Utah HB 452, NY suicide-protocol law, FTC 6(b)).
+
+### Product blueprint
+
+Borrow [[finch]]'s gamified-virtual-pet shape and Duolingo's social-streak layer, not Character.ai's chat shape. See [[gamified-self-development]]:
+- **Loop**: persistent virtual character/pet that depends on user behavior.
+- **Monetization**: cosmetic / gachapon ($1.5–3% paid conversion target — Replika floor / Finch ceiling).
+- **D30 retention target**: 8–12% conservative, >15% category-leading.
+- **Creator economy** (later): integrate with Whop or Skool, not Patreon.
+
+### Competitive web
+
+| Page | Role | Why it matters |
+|---|---|---|
+| [[finch]] | **biggest threat** | gamified-self-care leader, $30M ARR, best-in-class D30. If it adds a persona layer, Alt. Ego's wedge shrinks. Watch roadmap weekly. |
+| [[latitude-voyage]] | closest structural shape | persistent-character-with-progression loop (April 2026 release). Lower-resourced ($4M total). Single highest-value hands-on test. |
+| [[character-ai]] | regulated incumbent, exiting | positioning anti-pattern; reverse-acquihired by Google; valuation cut. |
+| [[replika]] | companion benchmark + monetization floor | $69.99/yr Pro at ~1.7% conversion; regulatory bullseye. |
+| [[rosebud]] | **closest fundraising comp** | $6M Seed June 2025, Bessemer-led; same buyer profile; warm doors at Bessemer / 776 / Initialized. |
+| [[whoop]] | ceiling comp | $10.1B post-Series-G; proves the addressable market exists; demographic-gap argument. |
+| Big-AI (ChatGPT/Claude/Grok) | existential feature risk | "personas mode" is a Tuesday update. Defensibility ≠ "we have AI personas." |
+
+### Exit-path planning
+
+Per [[reverse-acquihire-pattern]]: consumer-AI exit market has bifurcated. Plan for either (a) breakout retention → Series B/C/IPO, or (b) reverse-acquihire at Series A (Character→Google, Inflection→Microsoft, Limitless→Meta). **No clean middle path.**
+
 ## Open product questions the ingest opened
 
 - **Position**: vertical-development product (high bar, ≥40h, measurable on WUSCT, real-human layer required) vs. horizontal product (persona content, self-knowledge, lower bar)? The middle position — marketing vertical, delivering horizontal — is the dangerous one (see [[vertical-development]]).
@@ -80,14 +115,15 @@ Alt. Ego is the hub of one of the two wiki webs (see `wiki/CLAUDE.md` §7a). Two
 
 | Agent | Role | Pending briefs in `raw/agents/<agent>/` |
 |---|---|---|
-| `bugatti` | Research — startup + VC landscape, funding rounds, new entrants, competitor moves, structured data (cap tables, term sheets, comparable rounds). | _(none yet)_ |
+| `bugatti` | Research — startup + VC landscape, funding rounds, new entrants, competitor moves, structured data (cap tables, term sheets, comparable rounds). | [[2026-05-20-bugatti-alt-ego-landscape-map]] |
 | `ferrari` | Marketing — multimodal, lives inside Instagram. Hook structure, content cadence, founder-led patterns, growth loops. Knows GTM theory cold. | _(none yet)_ |
 
-When the first Bugatti/Ferrari briefs land, they get ingested as source pages with `[[alt-ego]]` as the first connection.
+Bugatti's first landscape map ingested 2026-05-20. Six entity stubs spun out ([[finch]], [[rosebud]], [[latitude-voyage]], [[character-ai]], [[replika]], [[whoop]]) plus three concept stubs ([[gamified-self-development]], [[reverse-acquihire-pattern]], [[ai-chatbot-regulation]]). When Ferrari's first brief lands it gets the same treatment.
 
 ## Related
 
 - [[kenneth]]
+- [[jarvis]] — the operating system that hosts agent workflow + wiki; `web/` audit pending
 - [[auctus-systems-and-ops]] — sister venture, cashflow (separate wiki web)
 - [[gtm]] — relevant patterns: PLG, community-led, founder-led
 - [[psychology]] — informs the persona/character mechanics
@@ -98,3 +134,5 @@ When the first Bugatti/Ferrari briefs land, they get ingested as source pages wi
 - [[postconventional-development]] [[vertical-development]]
 - [[meaning-making]]
 - [[jane-loevinger]] [[susanne-cook-greuter]] [[david-daniels]] [[terry-saracino]] — researchers behind the theoretical anchor
+- [[finch]] [[latitude-voyage]] [[rosebud]] [[character-ai]] [[replika]] [[whoop]] — competitive + comp web
+- [[gamified-self-development]] [[reverse-acquihire-pattern]] [[ai-chatbot-regulation]] — product shape, exit path, regulatory anchor

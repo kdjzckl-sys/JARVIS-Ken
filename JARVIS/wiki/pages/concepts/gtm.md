@@ -3,7 +3,7 @@ title: Go-to-market (GTM)
 type: concept
 created: 2026-05-18
 last_updated: 2026-05-20
-sources: [2026-05-19-mercedes-healthcare-front-office-wedge, 2026-05-19-bmw-healthcare-front-office-leads, 2026-05-19-aston-healthcare-front-office-linkedin]
+sources: [2026-05-19-mercedes-healthcare-front-office-wedge, 2026-05-19-bmw-healthcare-front-office-leads, 2026-05-19-aston-healthcare-front-office-linkedin, 2026-05-20-mercedes-real-estate]
 tags: [gtm, growth, marketing]
 status: draft
 ---
@@ -16,7 +16,9 @@ Hub page for GTM patterns. Each venture in Kenneth's portfolio uses a different 
 
 ### Sales-led / outbound — primary pattern for [[auctus-systems-and-ops]]
 
-Named-account outbound to budget-authority titles inside a defined sub-vertical. ACV in the $800–4,000/mo band at the small-business end; >$10k/mo decisions escalate to physician-owners or PE platform sponsors. **Pre-build the integration per EHR/system, then sell it 10x across that cohort** (see EHR-cohort observation in [[healthcare-front-office]]).
+Named-account outbound to budget-authority titles inside a defined sub-vertical. ACV in the $600–4,000/mo band at the small-business end; >$10k/mo decisions escalate to physician-owners, broker-of-record principals, or PE platform sponsors. **Pre-build the integration per EHR/system or per regulatory regime, then sell it 10x across that cohort** (see EHR-cohort observation in [[healthcare-front-office]]; analogue is the Tyler-portal / NJ-DOBI cohort in [[hudson-county-real-estate]]).
+
+**Wedge-by-vertical, not horizontal.** As of 2026-05-20 the Mercedes process has produced two named sub-verticals from two different industries by the same shape (regulatory load + fragmented small-operator buyers + no national vendor at small-shop tier). [[2026-05-20-mercedes-real-estate]] is the second proof. The thesis is now: Auctus's GTM scales by sub-vertical count, not by horizontal AI-consulting top-of-funnel.
 
 Operational motion in the [[healthcare-front-office]] wedge:
 
@@ -66,7 +68,9 @@ The loop closes when a pilot becomes a case-study post that becomes the next wed
 - [[auctus-systems-and-ops]] — sales-led / outbound + founder-led venture
 - [[alt-ego]] — likely PLG + community-led + founder-led
 - [[auctus-marketing-rules]] — style sheet for the founder-led content layer
-- [[healthcare-front-office]] — the first named sub-vertical for the sales-led motion
-- [[2026-05-19-mercedes-healthcare-front-office-wedge]] — the wedge thesis
-- [[2026-05-19-bmw-healthcare-front-office-leads]] — the named-account list
-- [[2026-05-19-aston-healthcare-front-office-linkedin]] — the LinkedIn content
+- [[healthcare-front-office]] — first named sub-vertical for the sales-led motion
+- [[hudson-county-real-estate]] — second named sub-vertical (wedge-by-vertical proof)
+- [[2026-05-19-mercedes-healthcare-front-office-wedge]] — healthcare wedge thesis
+- [[2026-05-19-bmw-healthcare-front-office-leads]] — healthcare named-account list
+- [[2026-05-19-aston-healthcare-front-office-linkedin]] — healthcare LinkedIn content
+- [[2026-05-20-mercedes-real-estate]] — Hudson County RE wedge thesis

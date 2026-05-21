@@ -9,3 +9,8 @@
 Thumbs.db
 *.swp
 *.swo
+
+# Env files anywhere in the tree — belt-and-suspenders to subproject ignores
+**/.env
+**/.env.local
+**/.env.*.local
