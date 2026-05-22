@@ -1,0 +1,9 @@
+﻿[Autoresearch overnight loop — iteration 1 of 5]
+
+The current brief at JARVIS/wiki/raw/agents/extro/2026-05-20-weekly-empty-state.md scored 8/20.
+Weakest dimension: specificity.
+Reason: Zero named contacts surfaced ΓÇö the brief is entirely structural with placeholder '[Name]' references, scoring the rubric floor for specificity and actionability.
+
+Your job is to produce a NEW brief on the same topic that scores higher than 8. Strengthen the specificity dimension specifically. Be concrete. Name actual companies, workflows, numbers, sources — anything the previous brief was vague about.
+
+This is not a casual improvement pass. The brief replaces the prior one if (and only if) the new score beats 8. If you can't beat that score, the prior brief stays.
