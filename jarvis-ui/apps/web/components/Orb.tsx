@@ -1,6 +1,7 @@
 "use client";
 
 import { Canvas, useFrame } from "@react-three/fiber";
+import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import {
@@ -63,112 +64,10 @@ const STATE_COLOR: Record<OrbState, string> = {
   error: "#ff7070",      // red — failure
 };
 
-const PARTICLE_COUNT = 7000;
-const SPHERE_RADIUS = 1.0;
-const MAX_PULSES = 3;
-
-function generateSpherePositions(count: number, radius: number): Float32Array {
-  const positions = new Float32Array(count * 3);
-  const phi = Math.PI * (3 - Math.sqrt(5));
-  for (let i = 0; i < count; i++) {
-    const y = 1 - (i / (count - 1)) * 2;
-    const r = Math.sqrt(Math.max(0, 1 - y * y));
-    const theta = phi * i;
-    positions[i * 3] = Math.cos(theta) * r * radius;
-    positions[i * 3 + 1] = y * radius;
-    positions[i * 3 + 2] = Math.sin(theta) * r * radius;
-  }
-  return positions;
-}
-
-/** Per-vertex tone attribute — 0 or 1, alternating. Two-tone agents key off this. */
-function generateToneAttribute(count: number): Float32Array {
-  const tones = new Float32Array(count);
-  for (let i = 0; i < count; i++) tones[i] = i % 2;
-  return tones;
-}
-
-const NOISE_GLSL = /* glsl */ `
-  vec4 _perm(vec4 x) { return mod(((x*34.0)+1.0)*x, 289.0); }
-  float vnoise(vec3 p) {
-    vec3 a = floor(p);
-    vec3 d = p - a;
-    d = d * d * (3.0 - 2.0 * d);
-    vec4 b = a.xxyy + vec4(0.0, 1.0, 0.0, 1.0);
-    vec4 k1 = _perm(b.xyxy);
-    vec4 k2 = _perm(k1.xyxy + b.zzww);
-    vec4 c = k2 + a.zzzz;
-    vec4 k3 = _perm(c);
-    vec4 k4 = _perm(c + 1.0);
-    vec4 o1 = fract(k3 * (1.0 / 41.0));
-    vec4 o2 = fract(k4 * (1.0 / 41.0));
-    vec4 o3 = o2 * d.z + o1 * (1.0 - d.z);
-    vec2 o4 = o3.yw * d.x + o3.xz * (1.0 - d.x);
-    return o4.y * d.y + o4.x * (1.0 - d.y);
-  }
-`;
-
-const VERTEX_SHADER = /* glsl */ `
-  uniform float uTime;
-  uniform float uDistort;
-  uniform float uSpeed;
-  uniform float uScale;
-  uniform float uPointSize;
-  uniform float uAmplitude;
-  uniform vec4  uPulses[3];   // xyz = axis, w = phase (radians)
-  uniform float uTwoTone;     // 0.0 = single tone (use uColorPrimary only), 1.0 = two tone
-  attribute float aTone;      // 0 or 1, alternating
-  varying float vAlpha;
-  varying float vTone;
-  varying float vPulse;
-
-  ${NOISE_GLSL}
-
-  void main() {
-    vec3 dir = normalize(position);
-    float n = vnoise(position * 2.4 + uTime * uSpeed);
-    float ampPush = 1.0 + uAmplitude * 0.30;
-
-    // Great-circle pulse bands: brighten + push points whose normal lies
-    // along each pulse axis at the current phase.
-    float pulseSum = 0.0;
-    for (int i = 0; i < 3; i++) {
-      float d = dot(dir, uPulses[i].xyz);
-      float band = exp(-pow((d - cos(uPulses[i].w)) * 8.0, 2.0));
-      pulseSum += band;
-    }
-    vPulse = clamp(pulseSum, 0.0, 1.5);
-
-    vec3 displaced = position
-      + dir * (n - 0.5) * 2.0 * uDistort * ampPush
-      + dir * vPulse * 0.06;
-    displaced *= uScale;
-
-    vec4 mvPos = modelViewMatrix * vec4(displaced, 1.0);
-    gl_Position = projectionMatrix * mvPos;
-    gl_PointSize = uPointSize * (1.0 + n * 0.8 + vPulse * 0.6)
-                   * (200.0 / max(-mvPos.z, 0.0001));
-    vAlpha = 0.45 + n * 0.55;
-    vTone = aTone * uTwoTone;
-  }
-`;
-
-const FRAGMENT_SHADER = /* glsl */ `
-  uniform vec3 uColorPrimary;
-  uniform vec3 uColorSecondary;
-  varying float vAlpha;
-  varying float vTone;
-  varying float vPulse;
-  void main() {
-    vec2 uv = gl_PointCoord - 0.5;
-    float dist = length(uv);
-    if (dist > 0.5) discard;
-    float falloff = 1.0 - smoothstep(0.0, 0.5, dist);
-    vec3 base = mix(uColorPrimary, uColorSecondary, vTone);
-    vec3 lit = base * (1.0 + falloff * 0.6 + vPulse * 0.8);
-    gl_FragColor = vec4(lit, vAlpha * falloff);
-  }
-`;
+const PARTICLE_COUNT = 6000;
+const SPHERE_RADIUS = 0.9;
+const TET_RADIUS = 0.006;
+const PHI = 2.39996322972865332; // golden-angle radians
 
 interface ParticleOrbProps {
   state: OrbState;
@@ -177,104 +76,147 @@ interface ParticleOrbProps {
   reducedMotion: boolean;
 }
 
+/**
+ * Instanced-mesh particle swarm. Each particle is a tiny tetrahedron placed
+ * on a Fibonacci sphere; each frame the JS loop drives its position via:
+ *   - curl-style organic drift (sin/cos of base position + time)
+ *   - traveling great-circle band (gaussian on a rotating axis)
+ *   - mode-driven breath (state's pulseHz × pulse depth)
+ *   - audio amplitude swell
+ * Color tracks the palette (agent override > state color), brightened on
+ * the band crest and with the live audio amp. Bloom downstream of the
+ * Canvas adds the glow.
+ */
 function ParticleOrb({ state, amplitude, palette, reducedMotion }: ParticleOrbProps) {
+  const meshRef = useRef<THREE.InstancedMesh>(null);
+  const groupRef = useRef<THREE.Group>(null);
+
   const modeRef = useRef(MODES[state]);
   modeRef.current = MODES[state];
-  const ampTarget = useRef(amplitude);
-  ampTarget.current = amplitude;
-  const stateColorRef = useRef(STATE_COLOR[state]);
-  stateColorRef.current = STATE_COLOR[state];
+  const ampRef = useRef(amplitude);
+  ampRef.current = amplitude;
   const paletteRef = useRef(palette);
   paletteRef.current = palette;
 
-  const geometry = useMemo(() => {
-    const g = new THREE.BufferGeometry();
-    const positions = generateSpherePositions(PARTICLE_COUNT, SPHERE_RADIUS);
-    const tones = generateToneAttribute(PARTICLE_COUNT);
-    g.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    g.setAttribute("aTone", new THREE.BufferAttribute(tones, 1));
-    return g;
-  }, []);
-
-  const material = useMemo(() => {
-    const pulses = new Array(MAX_PULSES)
-      .fill(0)
-      .map(
-        (_, i) =>
-          new THREE.Vector4(
-            Math.cos((i / MAX_PULSES) * Math.PI * 2),
-            Math.sin((i / MAX_PULSES) * Math.PI * 2),
-            (i % 2 === 0 ? 1 : -1) * 0.4,
-            (i / MAX_PULSES) * Math.PI * 2,
-          ),
-      );
-    return new THREE.ShaderMaterial({
-      vertexShader: VERTEX_SHADER,
-      fragmentShader: FRAGMENT_SHADER,
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      uniforms: {
-        uTime: { value: 0 },
-        uDistort: { value: 0 },
-        uSpeed: { value: 0 },
-        uScale: { value: 1.0 },
-        uPointSize: { value: 0.05 },
-        uAmplitude: { value: 0 },
-        uPulses: { value: pulses },
-        uTwoTone: { value: 0 },
-        uColorPrimary: { value: new THREE.Color("#7ec4ff") },
-        uColorSecondary: { value: new THREE.Color("#7ec4ff") },
-      },
-    });
-  }, []);
-
-  const groupRef = useRef<THREE.Group>(null);
+  // Reusable scratch — never allocated inside the per-particle loop.
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+  const colorScratch = useMemo(() => new THREE.Color(), []);
+  const colorPrimary = useMemo(() => new THREE.Color(), []);
+  const colorSecondary = useMemo(() => new THREE.Color(), []);
   const smoothedAmp = useRef(0);
-  const pulsePhases = useRef<number[]>(
-    new Array(MAX_PULSES).fill(0).map((_, i) => (i / MAX_PULSES) * Math.PI * 2),
+
+  const geometry = useMemo(() => new THREE.TetrahedronGeometry(TET_RADIUS), []);
+  const material = useMemo(
+    () =>
+      new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        depthWrite: false,
+      }),
+    [],
   );
 
-  useFrame(({ clock }, delta) => {
-    if (reducedMotion) return;
-    const cfg = modeRef.current;
-    const t = clock.getElapsedTime();
-    const u = material.uniforms;
+  // Seed each particle at its rest position (also the path the static
+  // reduced-motion render uses).
+  useEffect(() => {
+    if (!meshRef.current) return;
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      const y = 1 - (i / (PARTICLE_COUNT - 1)) * 2;
+      const ring = Math.sqrt(Math.max(0, 1 - y * y));
+      const ang = PHI * i;
+      dummy.position.set(
+        Math.cos(ang) * ring * SPHERE_RADIUS,
+        y * SPHERE_RADIUS,
+        Math.sin(ang) * ring * SPHERE_RADIUS,
+      );
+      dummy.updateMatrix();
+      meshRef.current.setMatrixAt(i, dummy.matrix);
+      colorScratch.set("#7ec4ff");
+      meshRef.current.setColorAt(i, colorScratch);
+    }
+    meshRef.current.instanceMatrix.needsUpdate = true;
+    if (meshRef.current.instanceColor) {
+      meshRef.current.instanceColor.needsUpdate = true;
+    }
+  }, [dummy, colorScratch]);
 
-    const target = ampTarget.current;
+  useFrame(({ clock }, delta) => {
+    if (reducedMotion || !meshRef.current) return;
+    const t = clock.getElapsedTime();
+    const cfg = modeRef.current;
+
+    // Amplitude easing — fast attack, slow release. Same shape as the prior
+    // shader's smoothing so audio reactivity feels identical.
+    const ampTarget = ampRef.current;
     const k =
-      smoothedAmp.current < target
+      smoothedAmp.current < ampTarget
         ? 1 - Math.exp(-delta / 0.08)
         : 1 - Math.exp(-delta / 0.25);
-    smoothedAmp.current += (target - smoothedAmp.current) * k;
+    smoothedAmp.current += (ampTarget - smoothedAmp.current) * k;
     const a = smoothedAmp.current;
 
-    u.uTime.value = t;
-    u.uDistort.value =
-      cfg.distort + Math.sin(t * cfg.pulseHz * 0.6) * 0.04 + a * 0.18;
-    u.uSpeed.value = cfg.speed * (1 + a * 0.35);
-    u.uScale.value =
-      1.0 +
-      Math.sin(t * cfg.pulseHz * 2.0 * Math.PI) * cfg.pulse +
-      a * 0.18;
-    u.uAmplitude.value = a;
+    // Resolve palette once per frame.
+    const p = paletteRef.current;
+    colorPrimary.set(p.primary || "#7ec4ff");
+    colorSecondary.set(p.secondary || p.primary || "#7ec4ff");
+    const twoTone = !!p.secondary;
 
-    // Advance pulse phases; each loops 0..2π at its own rate.
-    const pulses = u.uPulses.value as THREE.Vector4[];
-    for (let i = 0; i < MAX_PULSES; i++) {
-      pulsePhases.current[i] += delta * (0.6 + i * 0.25);
-      if (pulsePhases.current[i] > Math.PI * 2)
-        pulsePhases.current[i] -= Math.PI * 2;
-      pulses[i].w = pulsePhases.current[i];
+    // Rotating band axis (shared across all particles).
+    const axRawX = Math.sin(t * 0.55);
+    const axRawY = Math.cos(t * 0.42);
+    const axRawZ = Math.sin(t * 0.31 + 1.2);
+    const axLen = Math.sqrt(axRawX * axRawX + axRawY * axRawY + axRawZ * axRawZ) + 1e-5;
+    const axNX = axRawX / axLen;
+    const axNY = axRawY / axLen;
+    const axNZ = axRawZ / axLen;
+    const bandPhase = Math.cos(t * cfg.pulseHz);
+    const breathBase = cfg.pulse * Math.sin(t * cfg.pulseHz * 2 * Math.PI);
+    const ampSwell = a * 0.18;
+
+    const mesh = meshRef.current;
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      // Fibonacci-sphere unit position.
+      const y = 1 - (i / (PARTICLE_COUNT - 1)) * 2;
+      const ring = Math.sqrt(Math.max(0, 1 - y * y));
+      const ang = PHI * i;
+      const bx = Math.cos(ang) * ring;
+      const by = y;
+      const bz = Math.sin(ang) * ring;
+
+      // Curl-style organic drift; state.speed drives how fast it churns.
+      const drift =
+        Math.sin(bx * 3.1 + t * cfg.speed * 0.9) *
+        Math.cos(by * 2.7 - t * cfg.speed * 0.7) *
+        Math.sin(bz * 3.3 + t * cfg.speed * 1.1);
+
+      // Distance from the traveling band crest along the rotating axis.
+      const axDot = bx * axNX + by * axNY + bz * axNZ;
+      const bandArg = (axDot - bandPhase) * 5;
+      const band = Math.exp(-bandArg * bandArg);
+
+      const swell =
+        1 + breathBase + cfg.distort * drift * 0.22 + band * 0.18 + ampSwell;
+      const finalR = SPHERE_RADIUS * swell;
+
+      dummy.position.set(bx * finalR, by * finalR, bz * finalR);
+      dummy.updateMatrix();
+      mesh.setMatrixAt(i, dummy.matrix);
+
+      // Color: palette base; alternate to secondary when two-tone agent;
+      // brighten on band crest + audio amp. Multiplying past 1.0 is fine —
+      // the bloom pass will glow on the overshoot.
+      if (twoTone && i % 2) {
+        colorScratch.copy(colorSecondary);
+      } else {
+        colorScratch.copy(colorPrimary);
+      }
+      const lift = 0.7 + band * 0.9 + a * 0.4;
+      colorScratch.multiplyScalar(lift);
+      mesh.setColorAt(i, colorScratch);
     }
 
-    // Palette: agent palette wins when present; otherwise state color.
-    const p = paletteRef.current;
-    const primary = p.primary || stateColorRef.current;
-    const secondary = p.secondary || primary;
-    (u.uColorPrimary.value as THREE.Color).set(primary);
-    (u.uColorSecondary.value as THREE.Color).set(secondary);
-    u.uTwoTone.value = p.secondary ? 1 : 0;
+    mesh.instanceMatrix.needsUpdate = true;
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
 
     if (groupRef.current) {
       groupRef.current.rotation.y = t * 0.07;
@@ -284,7 +226,11 @@ function ParticleOrb({ state, amplitude, palette, reducedMotion }: ParticleOrbPr
 
   return (
     <group ref={groupRef}>
-      <points geometry={geometry} material={material} />
+      <instancedMesh
+        ref={meshRef}
+        args={[geometry, material, PARTICLE_COUNT]}
+        frustumCulled={false}
+      />
     </group>
   );
 }
@@ -445,6 +391,14 @@ export function Orb({
             palette={palette}
             reducedMotion={reducedMotion}
           />
+          <EffectComposer>
+            <Bloom
+              intensity={1.1}
+              luminanceThreshold={0}
+              luminanceSmoothing={0.4}
+              mipmapBlur
+            />
+          </EffectComposer>
         </Canvas>
       </button>
       {errorMessage ? (
