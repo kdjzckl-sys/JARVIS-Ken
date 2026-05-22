@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md",
+                "file": "wiki/raw/agents/bmw/2026-05-20-hudson-county-real-estate.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-05-20-girard-mimetic-theory"
+              "title": "2026-05-20-hudson-county-real-estate"
             }
           },
           {
@@ -27,16 +27,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki/raw/agents/midas/2026-05-21-cluely-variant-pack-founder-character.md",
+                "file": "wiki/raw/agents/mercedes/2026-05-20-real-estate.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-05-21-cluely-variant-pack-founder-character"
+              "title": "2026-05-20-real-estate"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -109,7 +108,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "wiki/raw/agents/midas/2026-05-21-cluely-variant-pack-founder-character.md",
+                "file": "wiki/raw/agents/bmw/2026-05-20-hudson-county-real-estate.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -119,7 +118,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks for 2026-05-21-cluely-variant-pack-founder-character"
+              "title": "Backlinks for 2026-05-20-hudson-county-real-estate"
             }
           },
           {
@@ -186,10 +185,10 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "wiki/raw/agents/midas/2026-05-21-cluely-variant-pack-founder-character.md"
+                "file": "wiki/raw/agents/bmw/2026-05-20-hudson-county-real-estate.md"
               },
               "icon": "lucide-info",
-              "title": "File properties for 2026-05-21-cluely-variant-pack-founder-character"
+              "title": "File properties for 2026-05-20-hudson-county-real-estate"
             }
           }
         ],
@@ -210,8 +209,21 @@
       "bases:Create new base": false
     }
   },
-  "active": "7cb7129b28f7f50b",
+  "active": "3e471576c46dfd4f",
   "lastOpenFiles": [
+    "wiki/raw/agents/aston/2026-05-22-real-estate-nj-metro.md",
+    "wiki/raw/agents/mercedes/2026-05-20-real-estate.md",
+    "wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md",
+    "wiki/raw/agents/extro/2026-05-20-weekly-empty-state.md",
+    "wiki/raw/agents/bmw/2026-05-20-hudson-county-real-estate.md",
+    "wiki/raw/agents/bmw/2026-05-19-healthcare-front-office.md",
+    "wiki/raw/agents/aston/2026-05-19-healthcare-front-office.md",
+    "wiki/raw/manual/2026-05-21-jc-rent-registry-opra-draft.md",
+    "wiki/pages/entities/latitude-voyage.md",
+    "wiki/pages/entities/finch.md",
+    "wiki/pages/entities/whoop.md",
+    "wiki/pages/entities/rosebud.md",
+    "wiki/pages/entities/replika.md",
     "wiki/raw/agents/midas/2026-05-21-cluely-variant-pack-founder-character.md",
     "wiki/raw/agents/midas/2026-05-21-cluely-variant-pack-founder-character.md.tmp.5976.d86a9b62eb52",
     "wiki/raw/agents/midas",
@@ -227,26 +239,13 @@
     "wiki/pages/sources/2026-05-20-bmw-hudson-county-real-estate.md.tmp.11776.76468ce96f14",
     "wiki/pages/sources/2026-05-20-ultron-jarvis-config-hygiene.md",
     "wiki/pages/entities/jarvis.md",
-    "wiki/raw/manual/2026-05-21-jc-rent-registry-opra-draft.md",
     "wiki/pages/concepts/ai-chatbot-regulation.md",
     "wiki/pages/concepts/reverse-acquihire-pattern.md",
     "wiki/pages/concepts/gamified-self-development.md",
-    "wiki/pages/entities/whoop.md",
-    "wiki/pages/entities/replika.md",
     "wiki/pages/entities/character-ai.md",
-    "wiki/pages/entities/latitude-voyage.md",
-    "wiki/pages/entities/rosebud.md",
-    "wiki/pages/entities/finch.md",
     "wiki/pages/sources/2026-05-20-bugatti-alt-ego-landscape-map.md",
     "wiki/pages/sources/2026-05-21-bmw-hudson-county-real-estate-call-ready.md",
     "wiki/raw/agents/bmw/2026-05-21-hudson-county-real-estate-call-ready.md",
-    "wiki/pages/concepts/fincen-rre-rule.md",
-    "wiki/pages/concepts/nar-settlement.md",
-    "wiki/pages/concepts/jc-rent-control.md",
-    "wiki/pages/concepts/broker-back-office-bundle.md",
-    "wiki/pages/concepts/hudson-county-landlord-ops-bundle.md",
-    "wiki/pages/concepts/hudson-county-real-estate.md",
-    "wiki/pages/sources/2026-05-20-mercedes-real-estate.md",
-    "wiki/raw/agents/bmw/2026-05-20-hudson-county-real-estate.md"
+    "wiki/pages/concepts/fincen-rre-rule.md"
   ]
 }
