@@ -20,13 +20,13 @@ Send `utterance` through `jarvis-voice`'s orchestrator with `channel="text"`. Sa
 
 ## Method
 
-1. Run the orchestrator. From the repo root:
+1. Run the orchestrator. The `jarvis_voice` package only resolves from inside `jarvis-voice/`:
 
    ```powershell
-   python -m jarvis_voice.main --handle "<utterance>" --config jarvis-voice\config.yaml
+   cd jarvis-voice && python -m jarvis_voice.main --handle "<utterance>"
    ```
 
-   (If on macOS/Linux, swap backslashes for forward slashes.)
+   On Bash: `cd jarvis-voice && python -m jarvis_voice.main --handle "<utterance>"`. Do NOT try to run from the repo root — module discovery fails.
 
 2. Parse the JSON on stdout. Shape:
 

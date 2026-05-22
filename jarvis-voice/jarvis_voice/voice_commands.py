@@ -207,9 +207,13 @@ def match(utterance: str, *, area_slugs: Sequence[str] = ()) -> Intent:
     if _is_stop(text):
         return Intent(KIND_STOP)
 
-    # Morning brief — exact-ish phrases.
+    # Morning brief — apostrophe-loose substring check. Whisper renders
+    # "what's today" with the curly apostrophe; CLI/typed input often drops
+    # it entirely ("whats today"). Normalize both sides so any of those
+    # variants hit the same matcher.
+    text_n = _strip_apostrophes(text)
     for phrase in _MORNING_PHRASES:
-        if phrase in text:
+        if _strip_apostrophes(phrase) in text_n:
             return Intent(KIND_MORNING_BRIEF)
 
     # Resume.
@@ -236,6 +240,11 @@ def match(utterance: str, *, area_slugs: Sequence[str] = ()) -> Intent:
         return Intent(KIND_COACH, topic=topic)
 
     return Intent(KIND_NONE)
+
+
+def _strip_apostrophes(s: str) -> str:
+    """Remove straight and curly apostrophes for punctuation-tolerant matching."""
+    return s.replace("'", "").replace("’", "").replace("ʼ", "")
 
 
 def _is_stop(text: str) -> bool:
