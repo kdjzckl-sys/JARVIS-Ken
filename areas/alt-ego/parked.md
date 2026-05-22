@@ -9,3 +9,5 @@ Last parked: —
 ## What I almost forgot
 ## Threads I'm tracking
 ## Notes
+
+## Voice notes

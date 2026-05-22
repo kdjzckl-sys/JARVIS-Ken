@@ -34,6 +34,12 @@ import sounddevice as sd
 log = logging.getLogger("jarvis_voice.audio_out")
 
 
+# Forward type only — concrete import deferred so this module stays
+# usable on machines without speexdsp installed.
+if False:  # pragma: no cover — type hinting only
+    from .aec import AcousticEchoCanceller
+
+
 # Status returned by play_stream so the caller knows whether to capture next.
 PLAY_DONE = "done"
 PLAY_INTERRUPTED = "interrupted"   # caller-driven interrupt() call
@@ -47,6 +53,7 @@ class AudioOut:
         self,
         device: Optional[int] = None,
         amp_callback: Optional[Callable[[float], None]] = None,
+        aec: Optional["AcousticEchoCanceller"] = None,
     ) -> None:
         self._device = device
         self._stop = threading.Event()
@@ -55,6 +62,10 @@ class AudioOut:
         self._is_playing = threading.Event()
         # Receives RMS in [0, 1] per played chunk. Caller throttles/smooths.
         self._amp_callback = amp_callback
+        # Optional AEC reference sink. Every played chunk is forked here so
+        # the mic side can subtract our own audio from the captured signal.
+        # When None, playback is unchanged — no perf hit.
+        self._aec = aec
 
     @property
     def is_playing(self) -> bool:
@@ -97,6 +108,13 @@ class AudioOut:
             )
             stream.start()
             status = PLAY_DONE
+            # Drop stale reference frames left over from a previous playback —
+            # we don't want them paired against the start of this utterance.
+            if self._aec is not None:
+                try:
+                    self._aec.reset()
+                except Exception:
+                    log.exception("AEC reset failed at play_stream start.")
             try:
                 for chunk in pcm_iter:
                     if self._stop.is_set():
@@ -108,6 +126,16 @@ class AudioOut:
                     arr = np.frombuffer(chunk, dtype=np.int16)
                     if arr.size == 0:
                         continue
+                    # Fork the playback chunk to the AEC reference queue. We
+                    # do this BEFORE writing to the speaker so the canceller
+                    # has the far-end audio queued by the time it reaches
+                    # the mic. The real propagation delay (driver+room) is
+                    # short compared to the ref buffer (~800ms by default).
+                    if self._aec is not None:
+                        try:
+                            self._aec.feed_reference(chunk, sample_rate)
+                        except Exception:
+                            log.exception("AEC feed_reference failed; continuing without it.")
                     if self._amp_callback is not None:
                         try:
                             # RMS of int16 normalized to [0, 1]. Compress as
@@ -161,6 +189,7 @@ class BargeInDetector:
         threshold: float,
         sustain_ms: int,
         warmup_ms: int = 250,
+        aec: Optional["AcousticEchoCanceller"] = None,
     ) -> None:
         self._device = device
         self._sample_rate = sample_rate
@@ -172,6 +201,10 @@ class BargeInDetector:
         self._fired = False
         self._above_since: Optional[float] = None
         self._started_at: float = 0.0
+        # When AEC is wired AND enabled, mic frames are echo-cancelled
+        # before energy is measured. The threshold semantics in config stay
+        # the same — the gate just becomes dramatically more selective.
+        self._aec = aec
 
     def start(self, on_fire: Callable[[], None]) -> None:
         if self._stream is not None:
@@ -219,6 +252,14 @@ class BargeInDetector:
         mono = indata[:, 0] if indata.ndim == 2 else indata
         if mono.size == 0:
             return
+        # Echo-cancel the mic frame first — if AEC isn't enabled or the
+        # frame size doesn't match the canceller's window, this is a
+        # zero-cost pass-through.
+        if self._aec is not None:
+            try:
+                mono = self._aec.process_near_float(mono.astype(np.float32))
+            except Exception:
+                log.exception("AEC process_near_float raised — using raw mic.")
         rms = float(np.sqrt(np.mean(np.square(mono.astype(np.float32)))))
         if rms >= self._threshold:
             if self._above_since is None:

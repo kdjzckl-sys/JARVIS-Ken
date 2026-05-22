@@ -2,8 +2,8 @@
 title: Hudson County real estate (small/mid operator sub-vertical)
 type: concept
 created: 2026-05-20
-last_updated: 2026-05-21
-sources: [2026-05-20-mercedes-real-estate, 2026-05-20-bmw-hudson-county-real-estate, 2026-05-21-bmw-hudson-county-real-estate-call-ready]
+last_updated: 2026-05-22
+sources: [2026-05-20-mercedes-real-estate, 2026-05-20-bmw-hudson-county-real-estate, 2026-05-21-bmw-hudson-county-real-estate-call-ready, 2026-05-22-ultron-prop-signal-client-readiness]
 tags: [auctus, real-estate, hudson-county, gtm, sub-vertical]
 status: draft
 ---
@@ -31,6 +31,10 @@ The second sub-vertical [[auctus-systems-and-ops]] is wedging into. **NJ/NY-metr
 - **Hoboken is operator HQ; JC is the asset.** ≥4 named operators HQ'd at 50 Harrison St Hoboken alone.
 - **Regulatory load grew sharply 2024–2026.** NAR settlement (buyer-rep agreements, MLS comp prohibition); FinCEN RRE rule (effective Mar 1 2026, vacated Mar 19, on appeal); NJ Sept 2025 mandatory eviction forms; JC 2025 rent-control audit + Ord. 25-125 + Oct 2025 Minimum Penalty Ord.
 - **Market fundamentals favorable for W1.** Hudson County multifamily: 95% occupancy, 10 renters per unit, 77.9% renewal rate, +20.5% YoY transaction volume Q2 2025 to $1.7B (Lument 2025).
+
+## Product-shaped candidate — PropSignal AI (added 2026-05-22)
+
+In parallel with the two bundles below, [[propsignal-ai]] is the candidate **product** for this same buyer — a pre-MLS lead-gen tool surfacing distressed-seller signals (Pre-Foreclosure, Probate, Absentee Owner, etc.) for the multifamily owner / broker-of-record cohort. As of the 2026-05-22 Ultron audit it is design-partner-stage only — single-tenant, no auth in front of the URL — and not multi-tenant ready until the 1–2-week Supabase Auth rebuild ships. **Implication for this wedge**: the Hudson dial list ([[2026-05-21-bmw-hudson-county-real-estate-call-ready]]) is operationally ahead of PropSignal. Outbound should lead with the bundles, not the product, until Phase 2 of P0-1 ships. PropSignal can run hand-held as a side dish for whichever bundle customer becomes the design partner. See [[2026-05-22-ultron-prop-signal-client-readiness]].
 
 ## The Auctus wedge — two bundles
 

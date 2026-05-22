@@ -35,10 +35,17 @@ export default async function Page() {
         <Header />
 
         {/* Center stage: orb + transcript */}
-        <section className="relative flex flex-1 flex-col items-center justify-center">
+        <section className="relative flex-1">
           <OrbitalAgents />
-          <OrbStage />
-          <Transcript />
+          <div className="absolute inset-0 grid place-items-center">
+            <OrbStage />
+          </div>
+          <div
+            className="absolute left-1/2 -translate-x-1/2"
+            style={{ top: "calc(50% + 22vmin)" }}
+          >
+            <Transcript />
+          </div>
         </section>
 
         {/* Bottom rail: the bet (left) + today's calendar (right) */}

@@ -1,0 +1,71 @@
+---
+title: PropSignal AI
+type: entity
+created: 2026-05-22
+last_updated: 2026-05-22
+sources: [2026-05-22-ultron-prop-signal-client-readiness]
+tags: [auctus, product, real-estate, prop-tech, pre-mls, supabase, streamlit]
+status: stub
+---
+
+# PropSignal AI
+
+Kenneth's in-development pre-MLS lead-gen product for real-estate operators. Pulls signals from PropertyRadar / BatchData / RentCast (paid) plus county-CSV imports, scores leads via a deterministic scoring engine + LLM enrichment, surfaces them as a Kanban + map UI in Streamlit on a Supabase backend. Targets the small/mid Hudson County operator segment surfaced in [[hudson-county-real-estate]] — buyer is the multifamily owner-operator / broker-of-record / property manager who needs a daily "who to call first" list.
+
+Role in Kenneth's thesis: candidate productized deliverable for [[auctus-systems-and-ops]]. If it ships safely it becomes a sellable wedge alongside the bundled service work; if it doesn't, the RE wedge stays purely services-led.
+
+## Status
+
+**Stub — design-partner stage.** Repo at `C:\Users\lionelke\Downloads\Prop-Signal-AI` (commit 78956c7 as of 2026-05-22). Functionally **single-tenant**: the migrations describe a multi-tenant SaaS but the runtime bypasses RLS via service_role and has no auth in front of the Streamlit URL. See [[2026-05-22-ultron-prop-signal-client-readiness]] for the full audit.
+
+**Gate to external customer link**: P0-1 Phase 1 + P0-2 interim auth — both flagged by Ultron, until then no link can leave Kenneth's hands.
+
+**Gate to customer #2**: P0-1 Phase 2 (real Supabase Auth, anon key + per-user JWT). Estimated 1–2 weeks app-side, zero schema changes.
+
+## Architecture (as audited)
+
+- **Backend**: Supabase. Schema in `migrations/001`–`006` — org-scoped tables (`leads`, `lead_signals`, `signal_types`, `score_computations`, `scoring_configs`, `discovery_jobs`, `integrations`, `audit_events`), RLS policies on each, SECURITY DEFINER scoring function, audit trigger taxonomy.
+- **Frontend**: Streamlit (`app.py` + `views/*` + `components/*`). Reads/writes via `db.py` raw httpx calls.
+- **Connectors**: `connectors/propertyradar.py`, `batchdata.py`, `rentcast.py`, `zillow_check.py`, plus `csv_import.py`. Registry pattern in `connectors/registry.py`.
+- **Agents**: 5 background workers in `agents/` — discovery, score refresh, signal invalidation, MLS sweep, research enrichment.
+- **LLM use**: Anthropic Claude for the agent chat / search filter (`agent.py`); Google Gemini for the research planner (`research_agent.py`).
+
+## Key risks (Ultron 2026-05-22)
+
+7 P0 findings — top 3 are gate-to-ship:
+
+1. Every UI request runs as Supabase service_role, bypassing RLS. (P0-1)
+2. No application-level auth — Streamlit URL is the entire access boundary. (P0-2)
+3. Connectors call `st.error(...)` without importing `streamlit` — every partner API failure raises `NameError` and leaks the response body. (P0-3)
+
+Plus: cache leak risk once multi-tenancy goes live (P0-6), Zillow/Realtor scrape underpinning the "pre-MLS" headline (P0-4), secrets bleed in error toasts (P0-7), prompt-injection through ingested owner names (P0-5).
+
+Full P0/P1/P2/P3 in [[2026-05-22-ultron-prop-signal-client-readiness]].
+
+## Productization sequence (the path to first paid customer)
+
+Per Ultron's Section 4, week-by-week (verbatim):
+
+1. **Day 0**: Auth gate (interim).
+2. **Today**: Connector error-handling fix.
+3. **Day 1–2**: One-page onboarding doc; RentCast (free tier) as default.
+4. **Week 1**: MLS exclusion that doesn't depend on scrape; per-tenant connector key flow; real first-run experience; pricing page.
+5. **Week 2–3**: Real Supabase Auth (P0-1 Phase 2); invite flow; billing.
+6. **Month 2**: Replace Zillow scrape with real MLS feed; APN dedup; org switcher.
+
+## Relation to Auctus
+
+PropSignal AI is **product-shaped** where the other Auctus wedges ([[healthcare-front-office]], [[hudson-county-landlord-ops-bundle]], [[broker-back-office-bundle]]) are **bundle-shaped** (recurring service + light tooling). If the auth + tenant rebuild ships clean, PropSignal becomes a third pattern in the Auctus catalog: licensed software with per-tenant deployment. If it doesn't, the audit's Section 4 punch-list is the cost-to-shipping that determines whether the product line is worth the maintenance vs going pure-services.
+
+## Agent research feeds
+
+| Agent | Role | Latest ingested brief |
+|---|---|---|
+| `ultron` | Security + client-readiness audit | [[2026-05-22-ultron-prop-signal-client-readiness]] |
+
+## Related
+
+- [[auctus-systems-and-ops]] — parent venture
+- [[hudson-county-real-estate]] — target market sub-vertical
+- [[kenneth]] — builder
+- [[jarvis]] — sibling system (also Supabase-aware, also founder-built)

@@ -1,6 +1,6 @@
 # jarvis-voice
 
-Voice-only Iron-Man-style assistant for the JARVIS vault. Wake-word + spoken intent drives every flow: briefing, resume, decide, coach, capture, subagent dispatch. No hotkeys by default.
+Multi-channel JARVIS assistant for the vault. Voice is primary (wake word + spoken intent), Telegram is the mobile/off-desk text channel, and a CLI `--handle` flag lets Claude Code (or any shell) route through the same orchestrator. All three doorways share one orchestrator and one set of subagents.
 
 Say **"Hey Jarvis"** → JARVIS opens the cockpit, listens for an intent, and acts. Some intents speak back (morning brief, resume, decide, coach). Most stay silent — capture is a microphone, not a chatterbox.
 
@@ -131,9 +131,47 @@ If voice-out + wake-word capture is doing its job, you won't need these.
 
 ---
 
+## Channels
+
+Three doorways, one orchestrator. Each call to `Orchestrator.handle()` carries a `channel` (`"voice"` or `"text"`) that controls whether the local speaker fires and which side-effects run.
+
+| Channel | How it enters | When to use |
+| --- | --- | --- |
+| Voice (default) | "Hey Jarvis" → VAD-driven capture → orchestrator | At desk, hands free |
+| Telegram | Bot poll → orchestrator (channel=`text`) | Phone, off-desk, async |
+| CLI | `python -m jarvis_voice.main --handle "<utterance>"` | Shell, Claude Code skill, scripts |
+
+The voice path drives the speaker directly. Text channels (Telegram + CLI) get all output through `result.spoken` and `result.detail.script` and ship it themselves. Subagent dispatch completions ride a per-channel `text_responder` so the right destination gets the readback even after this orchestrator call has returned.
+
+### Telegram
+
+Off by default. Setup in three steps:
+
+1. Create a bot via @BotFather → grab the token
+2. Get your chat ID from @userinfobot
+3. Drop the token in `.env` (`TELEGRAM_BOT_TOKEN=...`), set `telegram.enabled: true`, add your chat ID to `allowed_chat_ids`
+
+Polling is long-poll over stdlib HTTPS — no `python-telegram-bot` dep. Converse mode (decide/coach) refuses cleanly over text for now (voice-only); everything else (vault writes, subagent dispatch, intent routing) works the same way.
+
+### CLI handle
+
+```powershell
+python -m jarvis_voice.main --handle "mercedes research office REIT vacancies"
+# → stdout: JSON {"action": "dispatch", "spoken": "...", "detail": {...}}
+# → stderr: agent completion readback when the dispatch returns
+```
+
+Dispatched agents complete async — the CLI process exits before they finish. For the full reply, keep the long-running daemon up (so completions can route through Telegram or the speaker) instead of one-shotting via CLI.
+
+## Outbound notifications
+
+Off by default. When enabled (`notifier.enabled: true`), one cron job fires daily (default 09:00) and runs a set of vault checks — missing focus contract past a cutoff hour, compass refresh overdue, stale parked areas (>14 days), inbox piling up. If any check trips, the consolidated nudge ships out through `notifier.channels` (Telegram by default; `voice` for at-desk speech).
+
+If nothing trips, nothing is sent. No heartbeats.
+
 ## Architecture (one paragraph)
 
-`main.py` boots a tray icon, a `Speaker` (Piper primary), and a `BriefingDaemon`. The daemon owns a `WakeWordListener` (continuous mic for "Hey Jarvis"), a post-wake `Recorder` (4s intent capture), and a longer `Recorder` for converse turns. On wake, audio is captured, transcribed by `faster-whisper`, and handed to `Orchestrator.handle()`. The orchestrator runs three classifiers in order: (1) voice-out matcher in `voice_commands.py` for morning-brief/resume/decide/coach/stop; (2) keyword fast-path for agent codenames and vault verbs; (3) Groq Llama 3.3 intent classifier for ambiguous utterances. Voice-out flows speak via `Speaker.say_with_barge_in()` — `PiperTTS._stream_pcm()` yields int16 chunks into `audio_out.AudioOut.play_stream()` while `BargeInDetector` watches mic RMS and stops playback if the user speaks over JARVIS. Decide/coach enter converse mode (`_ConverseSession`); `BriefingDaemon._run_converse_loop()` keeps capturing turns until the session ends. Scripts come from `briefs.py` (resume) and `briefing.py` (morning brief); decide/coach questions are composed turn-by-turn by the configured LLM.
+`main.py` boots a tray icon, a `Speaker` (Piper primary), a `BriefingDaemon`, and optionally a `TelegramChannel` and a `Notifier`. The briefing daemon owns a `WakeWordListener` (continuous mic for "Hey Jarvis") and two `VadCapture` streams — one for post-wake intent capture and one for converse turns. Both end on trailing silence rather than a fixed timeout. On wake, audio is captured, transcribed by `faster-whisper`, and handed to `Orchestrator.handle(channel="voice")`. The Telegram poller runs in a background thread; inbound messages are allowlist-checked, then handed to the same orchestrator with `channel="text"`. The CLI `--handle` mode skips the audio stack entirely and instantiates only the orchestrator + subagent client. The orchestrator runs three classifiers in order: (1) voice-out matcher in `voice_commands.py` for morning-brief/resume/decide/coach/stop; (2) keyword fast-path for agent codenames and vault verbs; (3) Groq Llama 3.3 intent classifier for ambiguous utterances. Voice-out flows speak via `Speaker.say_with_barge_in()` — `PiperTTS._stream_pcm()` yields int16 chunks into `audio_out.AudioOut.play_stream()` while `BargeInDetector` watches mic RMS and stops playback if the user speaks over JARVIS. Decide/coach enter converse mode (`_ConverseSession`); `BriefingDaemon._run_converse_loop()` keeps capturing turns until the session ends. Scripts come from `briefs.py` (resume) and `briefing.py` (morning brief); decide/coach questions are composed turn-by-turn by the configured LLM.
 
 ## Run on startup
 
@@ -143,8 +181,37 @@ powershell -ExecutionPolicy Bypass -File .\install\jarvis-autostart.ps1
 
 Registers the `JarvisVoice` scheduled task (runs at logon, no console window, restarts on failure).
 
+## Acoustic echo cancellation
+
+Off by default. When enabled, real echo cancellation runs every mic frame through `libspeexdsp` before the barge-in detector measures energy — JARVIS's own audio is subtracted out, so the gate becomes dramatically more selective and self-interrupt effectively disappears.
+
+`aec.py` loads `libspeexdsp` via ctypes — works around the missing `speexdsp-python` Python 3.13+ wheels by going straight to the C library.
+
+**Setup (Windows):** drop `libspeexdsp-1.dll` into `jarvis-voice/vendor/`. The fastest path is `vcpkg install speexdsp:x64-windows` and copy the DLL out of `%VCPKG_ROOT%\installed\x64-windows\bin\`. See `vendor/README.md` for details.
+
+**Setup (Linux/macOS):** install the system package (`apt install libspeexdsp1`, `brew install speex`); ctypes finds it automatically.
+
+Then in `config.yaml`:
+
+```yaml
+aec:
+  enabled: true
+  frame_ms: 20           # match barge-in detector's 20 ms frames
+  filter_ms: 200         # tail length — 100–300 typical for desktop rooms
+```
+
+If the DLL isn't found, AEC stays disabled and the existing RMS-threshold barge-in path runs as before. Look for `AEC online — frame=...` in the log to confirm it loaded.
+
 ## Known limits
 
-- **Echo cancellation is not implemented.** Voice barge-in uses an RMS energy threshold with a warmup window — JARVIS's own audio still bleeds into the mic. If self-interrupt happens, raise `converse.barge_in_threshold` (default 0.08) and/or `barge_in_sustain_ms` (default 350).
-- **Composer needs a key.** Without `GROQ_API_KEY`, converse mode falls back to silence-driven end-of-session and the composer step short-circuits with "Composer offline."
-- **No real-time VAD turn-taking yet.** Each converse turn uses a fixed `turn_capture_seconds` window (default 30s). End-of-utterance VAD is a v2 item.
+- **Without AEC enabled**, voice barge-in is RMS-threshold-only and JARVIS's own audio still bleeds into the mic. If self-interrupt happens, raise `converse.barge_in_threshold` (default 0.08) and/or `barge_in_sustain_ms` (default 350) — or enable AEC.
+
+## Turn-taking
+
+Both the post-wake intent capture and each converse turn run through `VadCapture` (energy-based VAD with a per-call noise-floor estimate). Capture ends as soon as the user stops talking for `end_silence_ms` (post-wake: 800 ms, converse: 1200 ms) — short answers no longer wait out the hard cap. `turn_capture_seconds` and `capture_seconds` now act as safety caps, not the primary timeout.
+
+If the gate is too eager (cutting you off mid-thought), raise `converse.silence_ms` or `on_wake.end_silence_ms`. If it's too patient (waiting forever after you're done), lower them.
+
+## Composer fallback
+
+If `GROQ_API_KEY` is missing or the composer call fails, decide/coach drop into a scripted question track (canonical decision/coach prompts in order) instead of short-circuiting with "Composer offline." The session still produces a usable transcript and writes to `decisions/` or the daily note as normal — just without LLM-driven follow-ups.

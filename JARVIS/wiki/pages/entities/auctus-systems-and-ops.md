@@ -2,8 +2,8 @@
 title: Auctus Systems & Ops
 type: entity
 created: 2026-05-18
-last_updated: 2026-05-21
-sources: [2026-05-18-waiting-for-motivation-rethink, 2026-05-19-mercedes-healthcare-front-office-wedge, 2026-05-19-bmw-healthcare-front-office-leads, 2026-05-19-aston-healthcare-front-office-linkedin, 2026-05-20-mercedes-real-estate, 2026-05-21-bmw-hudson-county-real-estate-call-ready]
+last_updated: 2026-05-22
+sources: [2026-05-18-waiting-for-motivation-rethink, 2026-05-19-mercedes-healthcare-front-office-wedge, 2026-05-19-bmw-healthcare-front-office-leads, 2026-05-19-aston-healthcare-front-office-linkedin, 2026-05-20-mercedes-real-estate, 2026-05-21-bmw-hudson-county-real-estate-call-ready, 2026-05-22-ultron-prop-signal-client-readiness]
 tags: [auctus, venture, cashflow-business]
 status: draft
 ---
@@ -44,6 +44,16 @@ Three regulatory anchors make these bundles defensible: [[jc-rent-control]] (W1)
 
 **Wedge-by-vertical thesis confirmed.** The fact that a second sub-vertical fell out cleanly from the same Mercedes process is itself the load-bearing claim — Auctus's GTM is wedge-by-vertical, not horizontal AI-consulting. See [[gtm]] for the pattern.
 
+## Product-shaped wedge candidate — PropSignal AI (added 2026-05-22)
+
+[[propsignal-ai]] is the first **product-shaped** (vs bundle-shaped) wedge under Auctus — a pre-MLS lead-gen tool for RE operators, Supabase + Streamlit + Python, targeting the same Hudson-County small/mid operator the [[hudson-county-real-estate]] bundles target. Audited end-to-end 2026-05-22 by Ultron: ship-ready for ONE hand-held design partner only, **not** multi-tenant as-is.
+
+**Gate to external customer link**: Phase 1 auth interim (S effort). Until then no link leaves Kenneth's hands.
+
+**Gate to customer #2**: Phase 2 — real Supabase Auth (anon key + per-user JWT). 1–2 weeks app-side, zero schema changes.
+
+**Strategic implication**: the RE wedge GTM timeline is now gated on a 2-week auth rebuild, not on signal quality or connector breadth. The Hudson dial list ([[2026-05-21-bmw-hudson-county-real-estate-call-ready]]) is operationally ahead of the product it would feed. Path forward: either lead with the services-bundle wedges ([[hudson-county-landlord-ops-bundle]] / [[broker-back-office-bundle]]) using PropSignal as a single-deployment hand-held side dish for the design partner, or pause outbound until Phase 2 ships. Full punch-list in [[2026-05-22-ultron-prop-signal-client-readiness]].
+
 ## Live signals (time-bounded — verify before acting)
 
 - **Henry J. Austin Health Center (Trenton, NJ FQHC)** — open Call Center Patient Service Rep posting whose JD explicitly says "utilizes automated computer software to schedule appointments." Named DM: **Nora Brown** (Director of Patient Access). They're paying humans, today, to do exactly what Waitlist Filler automates. Source: [[2026-05-19-bmw-healthcare-front-office-leads]]. *Stale after ~2 weeks — verify still live before outreach.*
@@ -67,6 +77,7 @@ Auctus is the hub of one of the two wiki webs (see `wiki/CLAUDE.md` §7a). Three
 | `mercedes` | Research — verticals (real estate, IB, construction, energy, healthcare). Surfaces revenue gaps and product opportunities. | [[2026-05-20-mercedes-real-estate]] |
 | `bmw` | Lead-gen — target lists, decision-makers, buying signals, enrichment. | [[2026-05-21-bmw-hudson-county-real-estate-call-ready]] (166-row phone-verified Hudson list); prior: [[2026-05-19-bmw-healthcare-front-office-leads]] |
 | `aston` | Marketing — LinkedIn and social content drafts grounded in behavior + persuasion psychology. | [[2026-05-19-aston-healthcare-front-office-linkedin]] |
+| `ultron` | Security + client-readiness audit — Auctus-owned products and deliverables. | [[2026-05-22-ultron-prop-signal-client-readiness]] |
 
 Healthcare-front-office briefs ingested 2026-05-20 as a coordinated set (concepts spun out: [[healthcare-front-office]], [[auctus-marketing-rules]]). Mercedes RE brief ingested 2026-05-20 (concepts spun out: [[hudson-county-real-estate]], [[hudson-county-landlord-ops-bundle]], [[broker-back-office-bundle]], [[jc-rent-control]], [[nar-settlement]], [[fincen-rre-rule]]). BMW Hudson RE call-ready list ingested 2026-05-21 — 166 rows phone-verified, every row dialable; superseded the 2026-05-20 BMW run (never ingested).
 
@@ -79,4 +90,5 @@ Healthcare-front-office briefs ingested 2026-05-20 as a coordinated set (concept
 - [[goal-setting]] — SMART check above
 - [[healthcare-front-office]] — first named sub-vertical
 - [[hudson-county-real-estate]] — second named sub-vertical
+- [[propsignal-ai]] — first product-shaped wedge candidate, in design-partner stage
 - [[auctus-marketing-rules]] — content style sheet

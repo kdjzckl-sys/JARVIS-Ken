@@ -12,6 +12,7 @@ Format: `- [[page-slug]] — one-line description (N sources)` where N is the co
 
 _Per-source summary pages. One row per ingested source. Newest first._
 
+- [[2026-05-22-ultron-prop-signal-client-readiness]] — Ultron (security audit). PropSignal AI client-readiness sweep at commit 78956c7. 7 P0 / 9 P1 / 8 P2 / 5 P3. **Load-bearing**: app is functionally single-tenant (service_role bypasses RLS, no auth in front of Streamlit URL); the "pre-MLS" promise depends on a Zillow scrape destined to break. Gate to external customer link = Phase 1 auth interim; gate to customer #2 = real Supabase Auth (1–2 weeks app-side).
 - [[2026-05-21-bmw-hudson-county-real-estate-call-ready]] — BMW (Auctus lead-gen). 166-row phone-verified Hudson County RE call list against the Mercedes wedge; every row dialable today. Eight durable patterns (W2:W1 phone-discovery cost 5x, 50 Harrison St as densest operator hub, Bayonne Broadway W2 corridor, BoR-only W2 buyer with Compass exception) + dead-line traps (Hudson Place closed, The Agency winding down, TCJ excluded).
 - [[2026-05-20-bugatti-alt-ego-landscape-map]] — Bugatti (Alt. Ego research). Wide-aperture landscape: companion lane regulated/exiting, self-development lane open. Names Finch as biggest threat (not Character.ai), Rosebud as closest fundraising comp, reverse-acquihire as new modal exit. **Load-bearing for Alt. Ego positioning + raise path.**
 - [[2026-05-20-mercedes-real-estate]] — Mercedes (Auctus research). 18-gap RE pain map for NJ/NY-metro small/mid operators, Hudson-weighted; recommends two parallel bundles (Hudson Landlord Ops $600–1,200/mo + Broker Back Office $2–4k/mo). **Load-bearing for Auctus GTM — second named sub-vertical.**
@@ -45,6 +46,7 @@ _Companies, products, organizations, ventures, books, software, datasets._
 - [[jarvis]] — Kenneth's chief-of-staff system; hosts wiki + agents + workflow; first security baseline 2026-05-20 + network-CRM zero-state baseline (draft) (2 sources)
 - [[latitude-voyage]] — Latitude's April 2026 release; closest structural-shape competitor to [[alt-ego]] (stub) (1 source)
 - [[philosophy-domain]] — domain entity for philosophy reading and frameworks; long-term knowledge rail (stub)
+- [[propsignal-ai]] — Kenneth's in-development pre-MLS lead-gen product for RE operators; Supabase + Streamlit; design-partner stage; auth + multi-tenancy rebuild is the gate to customer #2 (stub) (1 source)
 - [[replika]] — companion-AI cash machine; regulatory bullseye; monetization floor benchmark (stub) (1 source)
 - [[rosebud]] — AI journaling app; $6M Seed Bessemer-led; closest fundraising comp for [[alt-ego]] (stub) (1 source)
 - [[whoop]] — wearable + AI coach; $10.1B Series G; ceiling comp + demographic-gap argument for [[alt-ego]] (stub) (1 source)

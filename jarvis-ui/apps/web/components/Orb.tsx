@@ -7,7 +7,6 @@ import {
   AGENTS,
   AGENT_CODENAMES,
   IDLE_ORB_PALETTE,
-  ORB_TASK_PHRASES,
   type AgentCodename,
   type OrbPalette,
 } from "@/config/agents";
@@ -215,7 +214,7 @@ function ParticleOrb({ state, amplitude, palette, reducedMotion }: ParticleOrbPr
         uDistort: { value: 0 },
         uSpeed: { value: 0 },
         uScale: { value: 1.0 },
-        uPointSize: { value: 5.0 },
+        uPointSize: { value: 0.05 },
         uAmplitude: { value: 0 },
         uPulses: { value: pulses },
         uTwoTone: { value: 0 },
@@ -305,44 +304,6 @@ function pickDispatchedAgent(
   return winner;
 }
 
-/** Cycling task-text carousel: 5 phrases × 2.4s with 320ms crossfade. */
-function TaskCarousel({ phrases }: { phrases: string[] }) {
-  const [idx, setIdx] = useState(0);
-  const [visible, setVisible] = useState(true);
-
-  useEffect(() => {
-    setIdx(0);
-  }, [phrases]);
-
-  useEffect(() => {
-    const cycleMs = 2400;
-    const fadeMs = 320;
-    const fadeOut = window.setTimeout(() => setVisible(false), cycleMs - fadeMs);
-    const advance = window.setTimeout(() => {
-      setIdx((i) => (i + 1) % phrases.length);
-      setVisible(true);
-    }, cycleMs);
-    return () => {
-      window.clearTimeout(fadeOut);
-      window.clearTimeout(advance);
-    };
-  }, [idx, phrases.length]);
-
-  return (
-    <div
-      className="mt-4 text-[11px] uppercase tracking-[0.32em] text-text-dim"
-      style={{
-        opacity: visible ? 0.85 : 0,
-        transition: "opacity 320ms ease-in-out",
-        textAlign: "center",
-        whiteSpace: "nowrap",
-      }}
-    >
-      {phrases[idx]}
-    </div>
-  );
-}
-
 export function Orb({ state = "idle", amplitude = 0, onActivate }: Props) {
   const amp = Math.max(0, Math.min(1, amplitude));
   const interactive = !!onActivate;
@@ -352,7 +313,6 @@ export function Orb({ state = "idle", amplitude = 0, onActivate }: Props) {
   const palette: OrbPalette = dispatched
     ? AGENTS[dispatched].orbPalette
     : IDLE_ORB_PALETTE;
-  const phrases = ORB_TASK_PHRASES[dispatched ?? "idle"];
 
   const [reducedMotion, setReducedMotion] = useState(false);
   useEffect(() => {
@@ -381,7 +341,18 @@ export function Orb({ state = "idle", amplitude = 0, onActivate }: Props) {
   const wrapperScale = dispatched ? 1.18 : 1;
 
   return (
-    <div className="flex flex-col items-center">
+    <div className="relative grid place-items-center">
+      <div
+        aria-hidden
+        className="absolute pointer-events-none rounded-full"
+        style={{
+          height: "40vmin",
+          width: "40vmin",
+          border: "1px dotted rgba(94, 234, 212, 0.8)",
+          transform: `scale(${wrapperScale})`,
+          transition: "transform 600ms cubic-bezier(0.4, 0, 0.2, 1)",
+        }}
+      />
       <button
         type="button"
         onClick={onActivate}
@@ -416,7 +387,6 @@ export function Orb({ state = "idle", amplitude = 0, onActivate }: Props) {
           />
         </Canvas>
       </button>
-      <TaskCarousel phrases={phrases} />
     </div>
   );
 }

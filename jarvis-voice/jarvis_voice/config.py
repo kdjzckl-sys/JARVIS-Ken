@@ -38,9 +38,10 @@ class TtsConfig:
 class ConverseConfig:
     """Dialogue mode (decide / coach). Mic stays open between JARVIS turns."""
     enabled: bool
-    silence_ms: int           # end-of-turn silence trigger
+    silence_ms: int           # end-of-turn silence trigger (drives VadCapture)
+    min_speech_ms: int        # min voiced audio before silence can end the turn
     max_turns: int            # hard cap to prevent runaway
-    turn_capture_seconds: float  # max seconds per user turn
+    turn_capture_seconds: float  # hard cap on a single turn's capture
     barge_in_enabled: bool    # voice interrupt mid-speech
     barge_in_threshold: float # 0.0–1.0 RMS energy; raise if JARVIS interrupts itself
     barge_in_sustain_ms: int  # energy must sustain this long to count as barge-in
@@ -81,7 +82,9 @@ class OnWakeConfig:
     speak: bool             # if False, only fire side actions (no briefing)
     open_url: Optional[str] # if set, open this URL on every wake
     browser: str            # "chrome" | "default"
-    capture_seconds: float  # post-wake capture window for follow-up commands
+    capture_seconds: float  # hard cap on post-wake capture (was: fixed window)
+    end_silence_ms: int     # trailing silence that ends the post-wake capture
+    min_speech_ms: int      # minimum voiced audio before end_silence is allowed
 
 
 @dataclass(frozen=True)
@@ -114,6 +117,50 @@ class ShellSettings:
 
 
 @dataclass(frozen=True)
+class AecSettings:
+    """Acoustic echo cancellation via libspeexdsp (loaded via ctypes).
+
+    Off by default — needs `libspeexdsp-1.dll` (Windows) or equivalent
+    on disk. See aec.py for acquisition. With AEC disabled or DLL
+    missing, the existing RMS-threshold barge-in path is unchanged.
+    """
+    enabled: bool
+    frame_ms: int       # 10 or 20 typical; 20 matches the existing 20ms mic frames
+    filter_ms: int      # Tail length in ms — 100–300 typical for desktop rooms
+    ref_buffer_ms: int  # Max amount of reference audio buffered
+    dll_path: str       # Explicit override; "" = search standard locations
+
+
+@dataclass(frozen=True)
+class NotifierSettingsCfg:
+    """Outbound nudge schedule + check thresholds.
+
+    Mirrors NotifierSettings in notifier.py — kept here so config.py owns
+    parsing without importing apscheduler.
+    """
+    enabled: bool
+    cron: str                        # e.g. "0 9 * * *"
+    channels: list[str]              # subset of {"telegram", "voice"}
+    stale_park_days: int             # 0 disables
+    inbox_threshold: int             # 0 disables
+    contract_required_by_hour: int   # 0–23; 0 disables the contract check
+
+
+@dataclass(frozen=True)
+class TelegramSettings:
+    """Mobile text channel via Telegram Bot API.
+
+    Disabled by default. To enable: create a bot with @BotFather, drop the
+    token into .env as TELEGRAM_BOT_TOKEN, get your chat ID from
+    @userinfobot, and add it to allowed_chat_ids.
+    """
+    enabled: bool
+    token_env: str            # env var name holding the bot token
+    allowed_chat_ids: list[int]  # whitelist of Telegram chat IDs
+    poll_timeout_s: int
+
+
+@dataclass(frozen=True)
 class Config:
     vault_path: Path
     wake_word: WakeWordConfig
@@ -127,6 +174,9 @@ class Config:
     agents: dict[str, AgentEntry]
     orchestrator: OrchestratorSettings
     shell: ShellSettings
+    telegram: TelegramSettings
+    notifier: NotifierSettingsCfg
+    aec: AecSettings
 
 
 def load_config(path: Path | str) -> Config:
@@ -197,11 +247,14 @@ def load_config(path: Path | str) -> Config:
             speak=bool(ow.get("speak", True)),
             open_url=(ow.get("open_url") or None),
             browser=str(ow.get("browser", "chrome")),
-            capture_seconds=float(ow.get("capture_seconds", 4.0)),
+            capture_seconds=float(ow.get("capture_seconds", 15.0)),
+            end_silence_ms=int(ow.get("end_silence_ms", 800)),
+            min_speech_ms=int(ow.get("min_speech_ms", 200)),
         ),
         converse=ConverseConfig(
             enabled=bool(cv.get("enabled", True)),
             silence_ms=int(cv.get("silence_ms", 1200)),
+            min_speech_ms=int(cv.get("min_speech_ms", 250)),
             max_turns=int(cv.get("max_turns", 12)),
             turn_capture_seconds=float(cv.get("turn_capture_seconds", 30.0)),
             barge_in_enabled=bool(cv.get("barge_in_enabled", True)),
@@ -218,6 +271,9 @@ def load_config(path: Path | str) -> Config:
         agents=_parse_agents(raw.get("agents", {})),
         orchestrator=_parse_orchestrator(raw.get("orchestrator", {})),
         shell=_parse_shell(raw.get("shell", {})),
+        telegram=_parse_telegram(raw.get("telegram", {})),
+        notifier=_parse_notifier(raw.get("notifier", {})),
+        aec=_parse_aec(raw.get("aec", {})),
     )
 
 
@@ -266,4 +322,48 @@ def _parse_shell(raw: dict) -> ShellSettings:
         allowlist=list(raw.get("allowlist", [])),
         confirm_before_run=bool(raw.get("confirm_before_run", True)),
         timeout_s=int(raw.get("timeout_s", 30)),
+    )
+
+
+def _parse_aec(raw: dict) -> AecSettings:
+    raw = raw or {}
+    return AecSettings(
+        enabled=bool(raw.get("enabled", False)),
+        frame_ms=int(raw.get("frame_ms", 20)),
+        filter_ms=int(raw.get("filter_ms", 200)),
+        ref_buffer_ms=int(raw.get("ref_buffer_ms", 800)),
+        dll_path=str(raw.get("dll_path", "") or ""),
+    )
+
+
+def _parse_notifier(raw: dict) -> NotifierSettingsCfg:
+    raw = raw or {}
+    channels_raw = raw.get("channels", ["telegram"]) or []
+    channels = [str(c).lower() for c in channels_raw if c]
+    return NotifierSettingsCfg(
+        enabled=bool(raw.get("enabled", False)),
+        cron=str(raw.get("cron", "0 9 * * *")),
+        channels=channels,
+        stale_park_days=int(raw.get("stale_park_days", 14)),
+        inbox_threshold=int(raw.get("inbox_threshold", 10)),
+        contract_required_by_hour=int(raw.get("contract_required_by_hour", 10)),
+    )
+
+
+def _parse_telegram(raw: dict) -> TelegramSettings:
+    raw = raw or {}
+    ids_raw = raw.get("allowed_chat_ids", []) or []
+    # Coerce strings/floats to int; skip blanks so a stray "" in YAML doesn't
+    # poison the allowlist with a 0 that matches nobody (or worse, matches).
+    ids: list[int] = []
+    for x in ids_raw:
+        try:
+            ids.append(int(x))
+        except (TypeError, ValueError):
+            continue
+    return TelegramSettings(
+        enabled=bool(raw.get("enabled", False)),
+        token_env=str(raw.get("token_env", "TELEGRAM_BOT_TOKEN")),
+        allowed_chat_ids=ids,
+        poll_timeout_s=int(raw.get("poll_timeout_s", 25)),
     )

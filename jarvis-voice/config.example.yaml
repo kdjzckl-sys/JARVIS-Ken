@@ -62,9 +62,10 @@ briefing:
 # ─────────────────────────────────────────────────────────────────────────
 converse:
   enabled: true
-  silence_ms: 1200
+  silence_ms: 1200            # trailing silence (ms) that ends a turn
+  min_speech_ms: 250          # min voiced audio before silence can end the turn
   max_turns: 12
-  turn_capture_seconds: 30.0
+  turn_capture_seconds: 30.0  # hard cap per turn (VAD usually ends sooner)
 
   barge_in_enabled: true
   barge_in_threshold: 0.08
@@ -81,7 +82,9 @@ on_wake:
   speak: true
   open_url: "http://localhost:3001"      # cockpit; set "" to disable
   browser: "chrome"
-  capture_seconds: 4.0                   # post-wake intent window
+  capture_seconds: 15.0                  # hard cap on post-wake capture (VAD ends sooner)
+  end_silence_ms: 800                    # silence (ms) that ends post-wake capture
+  min_speech_ms: 200                     # min voiced audio before silence can end it
 
 # ─────────────────────────────────────────────────────────────────────────
 # Hotkeys — disabled by default. Voice handles everything.
@@ -141,6 +144,58 @@ orchestrator:
   intent_model: llama-3.3-70b-versatile
   intent_api_key_env: GROQ_API_KEY
   confirm_destructive: true
+
+# ─────────────────────────────────────────────────────────────────────────
+# Telegram — mobile text channel. Off-desk reach for JARVIS.
+#
+# Setup:
+#   1. Create a bot with @BotFather → grab the token
+#   2. Put TELEGRAM_BOT_TOKEN=<token> in jarvis-voice/.env
+#   3. Get your chat ID from @userinfobot → add it to allowed_chat_ids
+#   4. Set enabled: true below
+# ─────────────────────────────────────────────────────────────────────────
+telegram:
+  enabled: false
+  token_env: TELEGRAM_BOT_TOKEN
+  allowed_chat_ids: []           # list of integer chat IDs you authorize
+  poll_timeout_s: 25             # long-poll window; 25 is the sweet spot
+
+# ─────────────────────────────────────────────────────────────────────────
+# Outbound notifier — proactive nudges (drift, stale parks, missing contract).
+#
+# Stay-quiet rule: if no check trips, nothing is sent. No heartbeats.
+# Sends via Telegram by default — enable telegram above first.
+# ─────────────────────────────────────────────────────────────────────────
+notifier:
+  enabled: false
+  cron: "0 9 * * *"              # daily 09:00 local
+  channels: ["telegram"]         # subset of ["telegram", "voice"]
+  contract_required_by_hour: 10  # nudge if no focus contract by this hour (0 disables)
+  stale_park_days: 14            # nudge if any parked area is older than this (0 disables)
+  inbox_threshold: 10            # nudge if inbox has >= this many items (0 disables)
+
+# ─────────────────────────────────────────────────────────────────────────
+# Acoustic echo cancellation via libspeexdsp (loaded via ctypes).
+#
+# Setup (Windows):
+#   1. Get libspeexdsp-1.dll. Easiest:
+#        vcpkg install speexdsp:x64-windows
+#        copy %VCPKG_ROOT%\installed\x64-windows\bin\libspeexdsp-1.dll
+#             jarvis-voice\vendor\
+#      Or build from https://gitlab.xiph.org/xiph/speexdsp.
+#   2. Set enabled: true below.
+#
+# Setup (Linux/macOS): libspeexdsp ships on most systems already; just
+# enable the block. dll_path is auto-resolved via ctypes.util.find_library.
+#
+# Off → falls back to the existing RMS-threshold barge-in.
+# ─────────────────────────────────────────────────────────────────────────
+aec:
+  enabled: false
+  frame_ms: 20            # 10 or 20; 20 matches existing 20ms barge-in frames
+  filter_ms: 200          # tail length — 100–300 typical for desktop rooms
+  ref_buffer_ms: 800      # how much reference audio to keep buffered
+  dll_path: ""            # explicit override; empty = search standard locations
 
 # ─────────────────────────────────────────────────────────────────────────
 # Shell — voice-gated command pipe, allowlist + hard deny-list

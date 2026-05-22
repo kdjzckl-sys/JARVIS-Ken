@@ -28,10 +28,12 @@ from PIL import Image, ImageDraw
 import time as _time
 from typing import Callable as _Callable
 
+from .aec import build_if_enabled as _build_aec
 from .briefing import build_briefing
 from .config import AgentEntry, Config, load_config
 from .indicator import Pill
 from .listener import WakeWordListener
+from .notifier import Notifier, NotifierSettings
 from .orchestrator import Orchestrator, OrchestratorConfig as _OrchCfg, ShellSettings as _ShellSettings
 from .recorder import Recorder
 from .router import route
@@ -39,7 +41,9 @@ from .scheduler import AgentScheduler
 from .speaker import Speaker
 from .status_bus import get_bus
 from .subagent_client import AgentConfig as _AgentCfg, SubagentClient
+from .text_channel import build_from_env as _build_telegram
 from .transcriber import Transcriber, make_transcriber
+from .vad_capture import VadCapture
 from .vault import VaultWriteError, append, list_area_slugs
 
 
@@ -90,23 +94,29 @@ class BriefingDaemon:
         self.transcriber = transcriber
         self.orchestrator = orchestrator
         mic_amp = _throttled_amp_callback("mic")
-        self._wake_recorder = (
-            Recorder(
+        # Post-wake follow-up — VAD-driven so short commands end fast and long
+        # ones don't get truncated by a fixed sleep window.
+        self._wake_vad = (
+            VadCapture(
                 sample_rate=cfg.audio.sample_rate,
                 device=cfg.audio.device,
-                max_seconds=max(2, int(cfg.on_wake.capture_seconds) + 1),
+                max_seconds=max(4.0, float(cfg.on_wake.capture_seconds)),
+                end_silence_ms=cfg.on_wake.end_silence_ms,
+                min_speech_ms=cfg.on_wake.min_speech_ms,
                 amp_callback=mic_amp,
             )
             if transcriber is not None and orchestrator is not None
             else None
         )
-        # Separate recorder for converse turns — longer max to fit a full
-        # spoken answer without truncation.
-        self._turn_recorder = (
-            Recorder(
+        # Converse turn — longer hard cap; the same VAD logic ends each turn
+        # the moment the user pauses long enough.
+        self._turn_vad = (
+            VadCapture(
                 sample_rate=cfg.audio.sample_rate,
                 device=cfg.audio.device,
-                max_seconds=max(10, int(cfg.converse.turn_capture_seconds) + 2),
+                max_seconds=max(10.0, float(cfg.converse.turn_capture_seconds)),
+                end_silence_ms=cfg.converse.silence_ms,
+                min_speech_ms=cfg.converse.min_speech_ms,
                 amp_callback=mic_amp,
             )
             if transcriber is not None and orchestrator is not None
@@ -124,16 +134,19 @@ class BriefingDaemon:
         threading.Thread(target=self._run, daemon=True).start()
 
     def _capture_followup(self) -> str:
-        """Record post-wake audio, transcribe. Returns '' if empty/failed."""
-        if self._wake_recorder is None or self.transcriber is None:
+        """Record post-wake audio, transcribe. Returns '' if empty/failed.
+
+        VAD-driven: ends as soon as the user stops talking. Short commands
+        return in ~1s instead of waiting for a fixed window to elapse.
+        """
+        if self._wake_vad is None or self.transcriber is None:
             return ""
-        import time
         try:
-            self._wake_recorder.start()
-            time.sleep(self.cfg.on_wake.capture_seconds)
-            audio = self._wake_recorder.stop()
+            audio = self._wake_vad.capture()
         except Exception:
             log.exception("Post-wake capture failed.")
+            return ""
+        if audio.size == 0:
             return ""
         try:
             text = self.transcriber.transcribe(audio, self.cfg.audio.sample_rate)
@@ -143,16 +156,17 @@ class BriefingDaemon:
         return (text or "").strip()
 
     def _capture_turn(self) -> str:
-        """Capture a converse-mode turn. Longer window than _capture_followup."""
-        if self._turn_recorder is None or self.transcriber is None:
+        """Capture a converse-mode turn. Same VAD logic, longer hard cap."""
+        if self._turn_vad is None or self.transcriber is None:
             return ""
-        import time
         try:
-            self._turn_recorder.start()
-            time.sleep(self.cfg.converse.turn_capture_seconds)
-            audio = self._turn_recorder.stop()
+            audio = self._turn_vad.capture()
         except Exception:
             log.exception("Turn capture failed.")
+            return ""
+        if audio.size == 0:
+            # No speech detected within the hard cap → caller treats this
+            # as silence and closes the session cleanly.
             return ""
         try:
             text = self.transcriber.transcribe(audio, self.cfg.audio.sample_rate)
@@ -447,6 +461,105 @@ def _make_tray_icon(cfg: Config, briefing: BriefingDaemon, on_quit) -> pystray.I
 _RUNTIME_DIR = Path(__file__).resolve().parents[1] / "runtime"
 
 
+class _NullSpeaker:
+    """Stub Speaker for the CLI handle path.
+
+    The Orchestrator constructor takes a Speaker; for text-only invocations
+    we never want it to spin up Piper or SAPI. Duck-typed against Speaker —
+    every method that channel="text" might still reach is a no-op.
+    """
+
+    def say(self, text: str, on_done=None) -> None:  # noqa: ANN001
+        return None
+
+    def say_with_barge_in(self, text: str, *, on_barge_in=None) -> str:  # noqa: ANN001
+        return "done"
+
+    def interrupt(self) -> None:
+        return None
+
+    @property
+    def is_speaking(self) -> bool:
+        return False
+
+    def shutdown(self) -> None:
+        return None
+
+
+def _run_handle_once(utterance: str, cfg: Config) -> int:
+    """CLI mode — route one utterance through the orchestrator and print result.
+
+    No audio stack, no daemons. Text channel only. The orchestrator does its
+    work (vault writes, agent dispatch kickoff) and prints a JSON result.
+    Dispatched agents complete asynchronously after this process exits —
+    callers that need the agent's full reply should keep the long-running
+    daemon up and use Telegram instead.
+    """
+    import json as _json
+    import sys as _sys
+    repo_root = Path(__file__).resolve().parents[2]
+
+    if not cfg.agents:
+        # No agents = no orchestrator at all in this codebase. Surface clearly.
+        _sys.stderr.write(
+            "No agents configured. --handle requires at least one agent "
+            "in config.yaml so the orchestrator can be built.\n"
+        )
+        return 2
+
+    agent_cfgs = {
+        code: _AgentCfg(
+            codename=code,
+            provider=e.provider,
+            model=e.model,
+            api_key_env=e.api_key_env,
+            base_url=e.base_url,
+            multimodal=e.multimodal,
+        )
+        for code, e in cfg.agents.items()
+    }
+    subagent_client = SubagentClient(repo_root, agent_cfgs)
+    orchestrator = Orchestrator(
+        repo_root=repo_root,
+        vault_path=cfg.vault_path,
+        cfg=_OrchCfg(
+            intent_mode=cfg.orchestrator.intent_mode,
+            intent_model=cfg.orchestrator.intent_model,
+            intent_api_key_env=cfg.orchestrator.intent_api_key_env,
+            intent_base_url=cfg.orchestrator.intent_base_url,
+            confirm_destructive=cfg.orchestrator.confirm_destructive,
+        ),
+        shell_cfg=_ShellSettings(
+            enabled=cfg.shell.enabled,
+            allowlist=list(cfg.shell.allowlist),
+            confirm_before_run=cfg.shell.confirm_before_run,
+            timeout_s=cfg.shell.timeout_s,
+        ),
+        briefing_cfg=cfg.briefing,
+        converse_cfg=cfg.converse,
+        subagent_client=subagent_client,
+        speaker=_NullSpeaker(),
+    )
+
+    # Async dispatch completions land on stderr so callers piping stdout
+    # to a JSON consumer don't see the readback corrupt their stream.
+    def _stderr_responder(text: str) -> None:
+        _sys.stderr.write(text + "\n")
+        _sys.stderr.flush()
+
+    result = orchestrator.handle(
+        utterance, channel="text", text_responder=_stderr_responder,
+    )
+    payload = {
+        "action": result.action,
+        "spoken": result.spoken,
+        "detail": result.detail,
+    }
+    _sys.stdout.write(_json.dumps(payload, default=str) + "\n")
+    _sys.stdout.flush()
+    return 0
+
+
 def _configure_logging(hidden: bool) -> None:
     handlers: list[logging.Handler] = []
     _RUNTIME_DIR.mkdir(parents=True, exist_ok=True)
@@ -495,6 +608,14 @@ def main() -> int:
         help="Background mode: log to runtime/jarvis.log only, no console output. "
              "Used by the Windows scheduled-task auto-start.",
     )
+    ap.add_argument(
+        "--handle",
+        metavar="UTTERANCE",
+        default=None,
+        help="Route one utterance through the orchestrator and exit. "
+             "Text channel (no audio). Prints JSON result to stdout. "
+             "Use this to call JARVIS from the shell or from Claude Code.",
+    )
     args = ap.parse_args()
 
     _configure_logging(hidden=args.hidden)
@@ -518,11 +639,30 @@ def main() -> int:
             cfg.vault_path,
         )
 
+    # CLI handle path — short-circuits all audio/daemon setup. Loads only
+    # the orchestrator + subagent client, runs one text-channel utterance,
+    # prints JSON, exits. The intended caller is Claude Code (or any shell).
+    if args.handle is not None:
+        return _run_handle_once(args.handle, cfg)
+
+    # AEC: speexdsp via ctypes. Disabled if config off OR the DLL isn't
+    # findable. Build_if_enabled handles both — returns None for graceful
+    # degradation (existing RMS-threshold barge-in stays in charge).
+    aec = _build_aec(
+        enabled=cfg.aec.enabled,
+        mic_sample_rate=cfg.audio.sample_rate,
+        frame_ms=cfg.aec.frame_ms,
+        filter_ms=cfg.aec.filter_ms,
+        ref_buffer_ms=cfg.aec.ref_buffer_ms,
+        dll_path=cfg.aec.dll_path or None,
+    )
+
     speaker = Speaker(
         cfg.tts,
         converse_cfg=cfg.converse,
         audio_device=cfg.audio.device,
         tts_amp_callback=_throttled_amp_callback("tts"),
+        aec=aec,
     )
     pill = Pill()
 
@@ -590,6 +730,35 @@ def main() -> int:
         orchestrator=orchestrator,
     )
 
+    # Mobile text channel — off-desk reach. Only spawned if explicitly
+    # enabled in config AND the bot token env var is set.
+    telegram_channel = None
+    if cfg.telegram.enabled and orchestrator is not None:
+        telegram_channel = _build_telegram(
+            cfg.telegram.token_env,
+            cfg.telegram.allowed_chat_ids,
+            orchestrator,
+            poll_timeout_s=cfg.telegram.poll_timeout_s,
+        )
+
+    # Outbound notifier — proactive nudges on a cron. Channels are wired
+    # only if their target is live (Telegram present, speaker always is).
+    notifier: Optional[Notifier] = None
+    if cfg.notifier.enabled:
+        notifier = Notifier(
+            vault_path=cfg.vault_path,
+            settings=NotifierSettings(
+                enabled=cfg.notifier.enabled,
+                cron=cfg.notifier.cron,
+                channels=list(cfg.notifier.channels),
+                stale_park_days=cfg.notifier.stale_park_days,
+                inbox_threshold=cfg.notifier.inbox_threshold,
+                contract_required_by_hour=cfg.notifier.contract_required_by_hour,
+            ),
+            send_telegram=telegram_channel.broadcast if telegram_channel is not None else None,
+            send_voice=speaker.say,
+        )
+
     capture_daemon: Optional[CaptureDaemon] = None
     hotkey_listener = None  # pynput.keyboard.Listener when enabled
     if cfg.hotkeys.enabled and transcriber is not None:
@@ -619,6 +788,10 @@ def main() -> int:
         scheduled = agent_scheduler.start()
         if scheduled:
             log.info("Scheduled refreshes: %s", [(s.codename, s.cron) for s in scheduled])
+    if telegram_channel is not None:
+        telegram_channel.start()
+    if notifier is not None:
+        notifier.start()
     log.info(
         "All daemons running. Say '%s' to wake. Voice commands: morning brief, "
         "resume <area>, decide <topic>, coach me, stop.",
@@ -634,7 +807,13 @@ def main() -> int:
             hotkey_listener.stop()
         if agent_scheduler is not None:
             agent_scheduler.stop()
+        if telegram_channel is not None:
+            telegram_channel.stop()
+        if notifier is not None:
+            notifier.stop()
         speaker.shutdown()
+        if aec is not None:
+            aec.close()
         pill.shutdown()
         try:
             pid_path.unlink(missing_ok=True)

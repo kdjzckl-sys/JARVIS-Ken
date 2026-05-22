@@ -116,9 +116,11 @@ class PiperTTS:
         audio_device: Optional[int] = None,
         converse_cfg: Optional[ConverseConfig] = None,
         amp_callback: Optional[Callable[[float], None]] = None,
+        aec=None,
     ) -> None:
         self._cfg = cfg
         self._converse = converse_cfg
+        self._aec = aec
         voice_key = cfg.piper_voice
         log.info(
             "Loading Piper voice: %s (%s)",
@@ -139,7 +141,9 @@ class PiperTTS:
         # AudioOut handles barge-in streaming + amplitude tap. The non-barge-in
         # sd.play path in _synth_and_play stays silent on amplitude — short
         # acks only, so the trade is fine.
-        self._audio_out = AudioOut(device=audio_device, amp_callback=amp_callback)
+        self._audio_out = AudioOut(
+            device=audio_device, amp_callback=amp_callback, aec=aec,
+        )
         log.info(
             "Piper ready. Sample rate: %d Hz, length_scale: %.2f",
             self._voice.config.sample_rate,
@@ -269,4 +273,5 @@ class PiperTTS:
             sample_rate=16000,
             threshold=cv.barge_in_threshold,
             sustain_ms=cv.barge_in_sustain_ms,
+            aec=self._aec,
         )

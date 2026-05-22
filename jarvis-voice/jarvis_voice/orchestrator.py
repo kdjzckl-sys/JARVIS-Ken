@@ -132,6 +132,14 @@ class Orchestrator:
         self.on_confirm = on_confirm
         self._bus = get_bus()
         self._converse: Optional[_ConverseSession] = None
+        # Transient: which channel is the in-flight handle() call from.
+        # Set at handle() entry, reset in _finalize. Lets internal helpers
+        # decide whether to drive the local speaker or stay quiet.
+        self._current_channel: str = "voice"
+        # When a text channel dispatches an agent, completion comes back
+        # async — store the channel's responder keyed by dispatch task so
+        # the on_done callback can route back to Telegram instead of TTS.
+        self._text_responders: dict[str, Callable[[str], None]] = {}
 
     @property
     def in_converse(self) -> bool:
@@ -145,37 +153,54 @@ class Orchestrator:
     # Entry
     # ────────────────────────────────────────────────────────────────────
 
-    def handle(self, utterance: str) -> OrchestratorResult:
+    def handle(
+        self,
+        utterance: str,
+        *,
+        channel: str = "voice",
+        text_responder: Optional[Callable[[str], None]] = None,
+    ) -> OrchestratorResult:
+        """Process one utterance. `channel` selects voice vs text behavior.
+
+        For `channel="text"` the orchestrator does not drive the local
+        speaker; all output is returned in `result.spoken` and `result.detail`
+        for the caller to ship out-of-band. `text_responder`, if given, is
+        called with any async follow-up text (dispatch completions).
+        """
         utterance = utterance.strip()
+        self._current_channel = channel
         self._bus.update(main="thinking", last_utterance=utterance)
-        log.info("orchestrator <- %r", utterance[:120])
+        log.info("orchestrator <- %r (channel=%s)", utterance[:120], channel)
 
-        # In converse mode every utterance is a turn answer, not a fresh intent.
-        if self._converse is not None:
-            return self._finalize(self._handle_converse_turn(utterance))
+        try:
+            # In converse mode every utterance is a turn answer, not a fresh intent.
+            if self._converse is not None:
+                return self._finalize(self._handle_converse_turn(utterance))
 
-        # Voice-out intents (morning brief / resume / decide / coach / stop)
-        # win over any other classification.
-        vo = self._voice_out_path(utterance)
-        if vo is not None:
-            return self._finalize(vo)
+            # Voice-out intents (morning brief / resume / decide / coach / stop)
+            # win over any other classification.
+            vo = self._voice_out_path(utterance)
+            if vo is not None:
+                return self._finalize(vo)
 
-        # Stage 1 — keyword fast-path
-        fast = self._keyword_path(utterance)
-        if fast is not None:
-            return self._finalize(fast)
+            # Stage 1 — keyword fast-path
+            fast = self._keyword_path(utterance, text_responder=text_responder)
+            if fast is not None:
+                return self._finalize(fast)
 
-        # Stage 2 — LLM intent classifier
-        if self.cfg.intent_mode in ("llm", "hybrid"):
-            try:
-                slow = self._llm_path(utterance)
-                if slow is not None:
-                    return self._finalize(slow)
-            except Exception:
-                log.exception("LLM intent classification failed; falling back to vault write.")
+            # Stage 2 — LLM intent classifier
+            if self.cfg.intent_mode in ("llm", "hybrid"):
+                try:
+                    slow = self._llm_path(utterance, text_responder=text_responder)
+                    if slow is not None:
+                        return self._finalize(slow)
+                except Exception:
+                    log.exception("LLM intent classification failed; falling back to vault write.")
 
-        # Fallback — write to inbox.
-        return self._finalize(self._vault_write(utterance, mode="quick"))
+            # Fallback — write to inbox.
+            return self._finalize(self._vault_write(utterance, mode="quick"))
+        finally:
+            self._current_channel = "voice"
 
     # ────────────────────────────────────────────────────────────────────
     # Voice-out path
@@ -184,9 +209,11 @@ class Orchestrator:
     def _voice_out_path(self, utterance: str) -> Optional[OrchestratorResult]:
         slugs = list_area_slugs(self.vault_path)
         intent = vc.match(utterance, area_slugs=slugs)
+        is_voice = self._current_channel == "voice"
 
         if intent.kind == vc.KIND_STOP:
-            self.speaker.interrupt()
+            if is_voice:
+                self.speaker.interrupt()
             return OrchestratorResult("interrupt", "", {})
 
         if intent.kind == vc.KIND_MORNING_BRIEF:
@@ -195,8 +222,12 @@ class Orchestrator:
             except Exception:
                 log.exception("Morning brief composition failed.")
                 return OrchestratorResult("noop", "Couldn't read the vault, sir.", {})
-            self.speaker.say_with_barge_in(script)
-            return OrchestratorResult("speak_brief", "", {"script": script})
+            if is_voice:
+                self.speaker.say_with_barge_in(script)
+            # Text channel reads the script from result.detail and ships it.
+            return OrchestratorResult(
+                "speak_brief", "" if is_voice else script, {"script": script},
+            )
 
         if intent.kind == vc.KIND_RESUME:
             slug = intent.area_slug
@@ -210,11 +241,26 @@ class Orchestrator:
                 return OrchestratorResult(
                     "noop", f"No notes for {slug.replace('-', ' ')}.", {},
                 )
-            self.speaker.say_with_barge_in(script)
-            return OrchestratorResult("speak_resume", "", {"area": slug, "script": script})
+            if is_voice:
+                self.speaker.say_with_barge_in(script)
+            return OrchestratorResult(
+                "speak_resume",
+                "" if is_voice else script,
+                {"area": slug, "script": script},
+            )
 
         if intent.kind in (vc.KIND_DECIDE, vc.KIND_COACH):
             mode = "decide" if intent.kind == vc.KIND_DECIDE else "coach"
+            if not is_voice:
+                # Converse is a voice-loop primitive (mic stays open between
+                # turns). Phase 3 will give it a text equivalent; for now,
+                # refuse cleanly so the caller can suggest the voice channel.
+                return OrchestratorResult(
+                    "noop",
+                    "Converse mode (decide / coach) is voice-only for now. "
+                    "Open jarvis-voice on your desktop and say it there.",
+                    {"mode": mode, "topic": intent.topic},
+                )
             return self._start_converse(mode, topic=intent.topic)
 
         return None
@@ -303,7 +349,12 @@ class Orchestrator:
     # Stage 1 — keyword
     # ────────────────────────────────────────────────────────────────────
 
-    def _keyword_path(self, utterance: str) -> Optional[OrchestratorResult]:
+    def _keyword_path(
+        self,
+        utterance: str,
+        *,
+        text_responder: Optional[Callable[[str], None]] = None,
+    ) -> Optional[OrchestratorResult]:
         lower = utterance.lower()
         first = lower.split(" ", 1)[0] if lower else ""
 
@@ -318,7 +369,7 @@ class Orchestrator:
             # captures as task='.', then '' after this strip, and falls through.
             task = m.group("task").strip().strip(" .,!?:;")
             if task and task.lower() != code:
-                return self._dispatch(code, task)
+                return self._dispatch(code, task, text_responder=text_responder)
 
         # Explicit vault verbs route to inbox/area state.
         if first in ("park", "decide", "decision", "capture") or ":" in utterance.split(" ", 1)[0]:
@@ -359,7 +410,12 @@ If the task obviously belongs to an agent above, return dispatch even when the u
 
 Return JSON only."""
 
-    def _llm_path(self, utterance: str) -> Optional[OrchestratorResult]:
+    def _llm_path(
+        self,
+        utterance: str,
+        *,
+        text_responder: Optional[Callable[[str], None]] = None,
+    ) -> Optional[OrchestratorResult]:
         key = os.environ.get(self.cfg.intent_api_key_env)
         if not key:
             log.warning("No %s; skipping LLM intent classifier.", self.cfg.intent_api_key_env)
@@ -387,7 +443,7 @@ Return JSON only."""
             code = data.get("agent")
             task = (data.get("task") or utterance).strip()
             if code in _AGENT_CODENAMES:
-                return self._dispatch(code, task)
+                return self._dispatch(code, task, text_responder=text_responder)
 
         if action == "shell":
             cmd = (data.get("command") or "").strip()
@@ -441,22 +497,39 @@ Return JSON only."""
         )
         return OrchestratorResult("shell", result.summary, {"result": result})
 
-    def _dispatch(self, codename: str, task: str) -> OrchestratorResult:
+    def _dispatch(
+        self,
+        codename: str,
+        task: str,
+        *,
+        text_responder: Optional[Callable[[str], None]] = None,
+    ) -> OrchestratorResult:
         if not task:
             return OrchestratorResult(
                 "noop", f"{codename.title()} is standing by — give me a task.", {}
             )
-        # Ack immediately; run async; the on_done callback can speak on completion.
+        # Capture how to respond when the agent finishes. Voice channel speaks;
+        # text channel routes to whatever responder the channel handed us.
+        # Capture matters because dispatch_async fires on_done from a worker
+        # thread later — by then self._current_channel may have moved on.
+        responder = text_responder if text_responder is not None else self.on_speak
+
         def on_done(result, err):
             if err is not None:
-                self.on_speak(f"{codename.title()} hit an error.")
+                try:
+                    responder(f"{codename.title()} hit an error.")
+                except Exception:
+                    log.exception("Dispatch error responder failed.")
                 self._bus.set_agent(codename, state="error")
                 return
-            # Speak a short readback. The first ~2 sentences of the response.
+            # Short readback — first ~2 sentences of the response.
             text = (result.response_text or "").strip()
             head = re.split(r"(?<=[.!?])\s+", text, maxsplit=2)
             readback = " ".join(head[:2])[:400] if head else "Done."
-            self.on_speak(f"{codename.title()} is done. {readback}")
+            try:
+                responder(f"{codename.title()} is done. {readback}")
+            except Exception:
+                log.exception("Dispatch completion responder failed.")
 
         dispatch_async(self.subagent, codename, task, on_done=on_done)
         return OrchestratorResult(
@@ -477,10 +550,14 @@ Return JSON only."""
         )
         # Voice-out actions speak directly through self.speaker so .spoken is
         # left empty — finalize only speaks the short text-only acks (noop,
-        # vault_write, dispatch, shell).
-        if result.spoken:
+        # vault_write, dispatch, shell). Text channels get the spoken field
+        # in the returned result and ship it themselves.
+        if result.spoken and self._current_channel == "voice":
             self.on_speak(result.spoken)
-        log.info("orchestrator -> %s | spoken=%r", result.action, result.spoken[:80])
+        log.info(
+            "orchestrator -> %s | channel=%s | spoken=%r",
+            result.action, self._current_channel, result.spoken[:80],
+        )
         return result
 
 
