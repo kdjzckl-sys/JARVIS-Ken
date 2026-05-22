@@ -1,0 +1,160 @@
+﻿# Generic agent runner.
+#
+# Invokes `claude -p` headlessly with an agent-specific prompt template,
+# captures the JSON response, logs token usage + cost, appends a one-line
+# notification to inbox.md.
+#
+# Usage:
+#   powershell -NoProfile -ExecutionPolicy Bypass `
+#     -File bin/agents/_runner.ps1 -Agent mercedes
+#
+# Pre-flight:
+#   - registry.ps1 must be loaded (dot-sourced first by install-cron.ps1, or
+#     loaded here for ad-hoc invocations).
+#   - claude CLI on PATH.
+#   - $env:ANTHROPIC_API_KEY set (or claude logged in).
+
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory = $true)]
+    [string]$Agent,
+
+    # When set, skip the daily-budget check. Used by manual `Start-ScheduledTask`
+    # invocations where Kenneth wants the run regardless of spend.
+    [switch]$IgnoreBudget,
+
+    # When set, do not invoke the autoresearch scoring loop even if a rubric
+    # exists. Used by callers that already wrap their own scoring.
+    [switch]$SkipScoring
+)
+
+$ErrorActionPreference = "Stop"
+. "$PSScriptRoot\registry.ps1"
+
+$entry = $global:JarvisAgentRegistry | Where-Object { $_.Agent -eq $Agent }
+if (-not $entry) {
+    Write-Error "Unknown agent: $Agent. Check bin/agents/registry.ps1."
+}
+
+$RepoRoot     = $global:JarvisRepoRoot
+$PromptPath   = Join-Path $RepoRoot "bin\agents\prompts\$($entry.PromptTemplate)"
+$LogDir       = Join-Path $RepoRoot "runtime\agents\$Agent"
+$UsageLog     = Join-Path $RepoRoot "runtime\agent-usage.log"
+$AutoresearchLog = Join-Path $RepoRoot "runtime\autoresearch.log"
+$InboxPath    = Join-Path $RepoRoot "inbox.md"
+$Timestamp    = Get-Date -Format "yyyy-MM-ddTHH-mm-ss"
+$RunLog       = Join-Path $LogDir "$Timestamp.log"
+$RunJson      = Join-Path $LogDir "$Timestamp.json"
+
+if (-not (Test-Path $LogDir)) { New-Item -ItemType Directory -Path $LogDir -Force | Out-Null }
+if (-not (Test-Path $PromptPath)) {
+    Write-Error "Prompt template missing: $PromptPath"
+}
+
+# ─── Budget check ──────────────────────────────────────────────────────────
+if (-not $IgnoreBudget -and (Test-Path $UsageLog)) {
+    $todayPrefix = Get-Date -Format "yyyy-MM-dd"
+    $todaySpend = 0.0
+    Get-Content $UsageLog | ForEach-Object {
+        if ($_ -match "^$todayPrefix.*cost_usd=([0-9.]+)") {
+            $todaySpend += [double]$Matches[1]
+        }
+    }
+    if ($todaySpend -ge $global:JarvisDailyBudgetUsd) {
+        $skipMsg = "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] $Agent SKIPPED — daily budget `$$($global:JarvisDailyBudgetUsd) hit (today: `$$todaySpend)"
+        Add-Content -Path $InboxPath -Value $skipMsg -Encoding utf8
+        Add-Content -Path $UsageLog  -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=skipped reason=budget today_spend=$todaySpend" -Encoding utf8
+        Write-Host $skipMsg
+        return
+    }
+}
+
+# ─── Compose prompt ───────────────────────────────────────────────────────
+$prompt = Get-Content $PromptPath -Raw
+
+# If the previous run produced a retry hint, prepend it so the agent knows
+# which dimension to strengthen. _score.ps1 writes this file; either _score.ps1
+# itself cleans it up on success/exhaustion, or this run consumes and deletes it.
+$RetryHintPath = Join-Path $RepoRoot "runtime\agents\$Agent\retry-hint.txt"
+if (Test-Path $RetryHintPath) {
+    $hint = Get-Content $RetryHintPath -Raw
+    $prompt = @"
+## Retry hint from prior scoring
+
+$hint
+
+---
+
+$prompt
+"@
+    Remove-Item $RetryHintPath -Force
+}
+
+# ─── Invoke claude headlessly ─────────────────────────────────────────────
+# --output-format json so we can parse token usage; --max-turns bounded by registry.
+# --dangerously-skip-permissions because the agent needs to write to JARVIS/wiki/
+# without interactive prompts.
+$claudeArgs = @(
+    "-p", $prompt,
+    "--output-format", "json",
+    "--max-turns", $entry.MaxTurns.ToString(),
+    "--dangerously-skip-permissions"
+)
+
+Push-Location $RepoRoot
+try {
+    $started = Get-Date
+    $rawOutput = & claude @claudeArgs 2>&1 | Out-String
+    $finished = Get-Date
+} finally {
+    Pop-Location
+}
+
+# Save raw output for debugging.
+Set-Content -Path $RunLog -Value $rawOutput -Encoding utf8
+
+# ─── Parse JSON response ──────────────────────────────────────────────────
+$json = $null
+try {
+    $json = $rawOutput | ConvertFrom-Json
+    $json | ConvertTo-Json -Depth 20 | Set-Content -Path $RunJson -Encoding utf8
+} catch {
+    $errMsg = "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] $Agent FAILED — non-JSON output (see $RunLog)"
+    Add-Content -Path $InboxPath -Value $errMsg -Encoding utf8
+    Add-Content -Path $UsageLog  -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=error reason=parse_failure cost_usd=0" -Encoding utf8
+    Write-Error "JSON parse failed for $Agent. Raw output saved to $RunLog."
+}
+
+# Field names — claude CLI JSON shape:
+#   result, total_cost_usd, num_turns, duration_ms, session_id, usage{...}
+$cost = if ($json.total_cost_usd) { [double]$json.total_cost_usd } else { 0.0 }
+$turns = if ($json.num_turns) { [int]$json.num_turns } else { 0 }
+$durationMs = ($finished - $started).TotalMilliseconds
+$briefPath = $null
+
+# Try to extract the wiki path the agent claimed to write. Agents end with
+# the line "Brief landed at wiki/raw/agents/<agent>/<slug>.md — ..."
+if ($json.result -match "Brief landed at (\S+\.md)") {
+    $briefPath = $Matches[1]
+}
+
+# ─── Notify ────────────────────────────────────────────────────────────────
+$briefLabel = if ($briefPath) { $briefPath } else { "(no wiki brief — see $RunLog)" }
+$inboxLine = "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] $Agent ran — $briefLabel (turns=$turns, cost=`$$([math]::Round($cost, 4)))"
+Add-Content -Path $InboxPath -Value $inboxLine -Encoding utf8
+
+$usageLine = "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=ok cost_usd=$cost turns=$turns duration_ms=$([int]$durationMs) brief=$briefLabel"
+Add-Content -Path $UsageLog -Value $usageLine -Encoding utf8
+
+Write-Host $inboxLine
+
+# ─── Autoresearch scoring loop ────────────────────────────────────────────
+# Layered here so a manual run gets scored too. The retry loop lives in
+# bin/agents/_score.ps1 — this is just the trigger.
+$ScoringRubric = Join-Path $RepoRoot ".claude\scoring\$Agent.md"
+$ScorerScript  = Join-Path $RepoRoot "bin\agents\_score.ps1"
+
+if (-not $SkipScoring -and (Test-Path $ScoringRubric) -and (Test-Path $ScorerScript) -and $briefPath) {
+    Write-Host "Scoring $Agent brief…"
+    & $ScorerScript -Agent $Agent -BriefRelativePath $briefPath -RunJsonPath $RunJson
+}

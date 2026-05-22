@@ -1,0 +1,8 @@
+﻿2026-05-21T23:53:24 night=2026-05-21T23-53 autoresearch_start
+2026-05-21T23:53:24 night=2026-05-21T23-53 skip agent=kenny reason=no_briefs_yet
+2026-05-21T23:53:24 night=2026-05-21T23-53 candidates=7 agents=mercedes,aston,bmw,bugatti,ferrari,ford,extro
+2026-05-21T23:54:58 night=2026-05-21T23-54 autoresearch_start
+2026-05-21T23:54:58 night=2026-05-21T23-54 candidates=1 agents=mercedes
+2026-05-21T23:55:11 night=2026-05-21T23-54 agent=mercedes start initial_score=20 brief=JARVIS/wiki/raw/agents/mercedes/2026-05-20-real-estate.md
+2026-05-21T23:55:11 night=2026-05-21T23-54 agent=mercedes skip reason=already_at_ceiling total=20
+2026-05-21T23:55:11 night=2026-05-21T23-54 autoresearch_end total_spend=0 candidates_processed=1

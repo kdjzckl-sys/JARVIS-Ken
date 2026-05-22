@@ -1,21 +1,45 @@
 /**
- * Agent registry — single source of truth for orbital agents.
+ * Agent registry — single source of truth for the orbital agents.
  *
  * Positions are clock-face angles encoded as standard math degrees with the
  * screen y-axis flipped: 12 o'clock = -90, 3 = 0, 6 = 90, 9 = 180.
  *
- * Utility agents (researcher / writer / financial-analyst / inbox-processor)
- * are NOT on the orbit — they run inside the central orb. When one is active
- * the center reacts but no orbital sphere lights up.
+ * Two-tone agents define both `orbPalette.primary` and `orbPalette.secondary`;
+ * the central canvas orb alternates dots between the two via `mod(gl_VertexID, 2)`
+ * when the agent is dispatched. Single-tone agents leave `secondary` undefined.
+ *
+ * `color` / `glow` / `outline` are used by the satellite ring rendering
+ * (`OrbitalAgents.tsx`). `orbPalette` is used by the central canvas orb's
+ * shader uniforms when an agent is dispatched. They're kept aligned but not
+ * collapsed — the satellite CSS pipeline expects single hex strings, and the
+ * shader pipeline expects an explicit two-tone signal.
  */
-export type AgentCodename = "mercedes" | "aston" | "bugatti" | "ferrari" | "bmw";
-export type Business = "auctus" | "altego";
+export type AgentCodename =
+  | "mercedes"
+  | "aston"
+  | "bugatti"
+  | "ferrari"
+  | "bmw"
+  | "extro"
+  | "ford"
+  | "kenny"
+  | "midas"
+  | "nissan"
+  | "ultron"
+  | "pagani";
+
+export type Business = "auctus" | "altego" | "personal" | "network";
+
+export interface OrbPalette {
+  primary: string;
+  secondary?: string;
+}
 
 export interface AgentDef {
   codename: AgentCodename;
   business: Business;
   role: string;
-  /** Body / glow color. Dark-bodied agents (Mercedes, BMW) override with glow. */
+  /** Body / glow color for satellite render. Dark-bodied agents override with `glow`. */
   color: string;
   glow?: string;
   outline?: string;
@@ -23,57 +47,152 @@ export interface AgentDef {
   positionDeg: number;
   voiceCapable: boolean;
   label: string;
+  /** Central-orb shader palette when this agent is dispatched. */
+  orbPalette: OrbPalette;
 }
 
 export const AGENTS: Record<AgentCodename, AgentDef> = {
+  // ── Auctus ────────────────────────────────────────────────────────────
   mercedes: {
     codename: "mercedes",
     business: "auctus",
     role: "research / gap-finder",
-    color: "#1a1a1a",
+    color: "#0a0a0a",
     outline: "#d4d4d8",
     glow: "#d4d4d8",
     positionDeg: -90, // 12 o'clock
     voiceCapable: false,
     label: "Mercedes",
+    orbPalette: { primary: "#0a0a0a" },
   },
   bmw: {
     codename: "bmw",
     business: "auctus",
     role: "lead-gen",
-    color: "#1a3a8a",
-    outline: "#1a1a1a",
+    color: "#0047ab",
+    outline: "#0a0a0a",
     glow: "#4a8cff",
     positionDeg: 180, // 9 o'clock
     voiceCapable: false,
     label: "BMW",
+    orbPalette: { primary: "#0047ab", secondary: "#000000" },
   },
   aston: {
     codename: "aston",
     business: "auctus",
     role: "marketing / outreach copy",
-    color: "#0a7a3f",
+    color: "#0a4d2e",
     positionDeg: 0, // 3 o'clock
     voiceCapable: true,
     label: "Aston",
+    orbPalette: { primary: "#0a4d2e" },
   },
+  // ── Alt. Ego ─────────────────────────────────────────────────────────
   bugatti: {
     codename: "bugatti",
     business: "altego",
     role: "research / market intel",
-    color: "#2a5cd1",
+    color: "#ff6a00",
+    outline: "#0a0a0a",
+    glow: "#ff8a33",
     positionDeg: 60, // 5 o'clock
     voiceCapable: true,
     label: "Bugatti",
+    orbPalette: { primary: "#0a0a0a", secondary: "#ff6a00" },
   },
   ferrari: {
     codename: "ferrari",
     business: "altego",
     role: "marketing / multimodal",
-    color: "#ff2a2a",
+    color: "#d40000",
     positionDeg: 120, // 7 o'clock
     voiceCapable: true,
     label: "Ferrari",
+    orbPalette: { primary: "#d40000" },
+  },
+  midas: {
+    codename: "midas",
+    business: "altego",
+    role: "marketing execution",
+    color: "#d4af37",
+    positionDeg: 90, // 6 o'clock
+    voiceCapable: true,
+    label: "Midas",
+    orbPalette: { primary: "#d4af37" },
+  },
+  pagani: {
+    codename: "pagani",
+    business: "altego",
+    role: "video editing / production",
+    color: "#b88c0c",
+    outline: "#1a1a1a",
+    glow: "#d4a72c",
+    positionDeg: 150, // 8 o'clock
+    voiceCapable: true,
+    label: "Pagani",
+    orbPalette: { primary: "#1a1a1a", secondary: "#b88c0c" },
+  },
+  // ── Network ──────────────────────────────────────────────────────────
+  extro: {
+    codename: "extro",
+    business: "network",
+    role: "linkedin / 1:1 outreach",
+    color: "#1e90ff",
+    outline: "#f7f9ff",
+    glow: "#aed6ff",
+    positionDeg: -120, // 11 o'clock
+    voiceCapable: true,
+    label: "Extro",
+    orbPalette: { primary: "#1e90ff", secondary: "#f7f9ff" },
+  },
+  // ── Personal ─────────────────────────────────────────────────────────
+  ford: {
+    codename: "ford",
+    business: "personal",
+    role: "researcher",
+    color: "#b87333",
+    outline: "#8b0000",
+    glow: "#d29462",
+    positionDeg: -150, // 10 o'clock
+    voiceCapable: true,
+    label: "Ford",
+    orbPalette: { primary: "#b87333", secondary: "#8b0000" },
+  },
+  kenny: {
+    codename: "kenny",
+    business: "personal",
+    role: "quant finance",
+    color: "#0d8a3e",
+    outline: "#a02020",
+    glow: "#3cb371",
+    positionDeg: -30, // 2 o'clock
+    voiceCapable: true,
+    label: "Kenny",
+    orbPalette: { primary: "#0d8a3e", secondary: "#a02020" },
+  },
+  nissan: {
+    codename: "nissan",
+    business: "personal",
+    role: "writer",
+    color: "#c0c0c0",
+    outline: "#111111",
+    glow: "#e5e5e5",
+    positionDeg: -60, // 1 o'clock
+    voiceCapable: true,
+    label: "Nissan",
+    orbPalette: { primary: "#c0c0c0", secondary: "#111111" },
+  },
+  ultron: {
+    codename: "ultron",
+    business: "personal",
+    role: "security + coding",
+    color: "#bfbfbf",
+    outline: "#c91414",
+    glow: "#e74c4c",
+    positionDeg: 30, // 4 o'clock
+    voiceCapable: false,
+    label: "Ultron",
+    orbPalette: { primary: "#bfbfbf", secondary: "#c91414" },
   },
 };
 
@@ -83,8 +202,22 @@ export const AGENT_CODENAMES: AgentCodename[] = [
   "aston",
   "bugatti",
   "ferrari",
+  "midas",
+  "pagani",
+  "extro",
+  "ford",
+  "kenny",
+  "nissan",
+  "ultron",
 ];
 
+/** Idle palette for the central orb (Jarvis at rest — no agent dispatched). */
+export const IDLE_ORB_PALETTE: OrbPalette = { primary: "#7ec4ff" };
+
+/**
+ * Convert polar (deg, vmin radius) → cartesian vmin offsets from viewport
+ * center. Used by both AgentStatusRing and OrbitalAgents.
+ */
 export function agentOffsetVmin(
   codename: AgentCodename,
   radiusVmin: number,
@@ -92,3 +225,101 @@ export function agentOffsetVmin(
   const a = (AGENTS[codename].positionDeg * Math.PI) / 180;
   return { x: Math.cos(a) * radiusVmin, y: Math.sin(a) * radiusVmin };
 }
+
+/**
+ * Cycling task text by agent (and the idle/Jarvis-default set).
+ * Each list is rendered as a 5-phrase × 2.4s crossfade carousel beneath the orb.
+ */
+export const ORB_TASK_PHRASES: Record<AgentCodename | "idle", string[]> = {
+  idle: [
+    "awaiting input",
+    "watching the wiki",
+    "compass holds",
+    "agents idle",
+    "system green",
+  ],
+  mercedes: [
+    "scanning industry verticals",
+    "surfacing AI gaps",
+    "tagging make-more / save-time",
+    "flagging Auctus fits",
+    "drafting the brief",
+  ],
+  bmw: [
+    "building target lists",
+    "enriching accounts",
+    "finding decision-makers",
+    "surfacing buying signals",
+    "writing the CSV",
+  ],
+  aston: [
+    "loading buyer persona",
+    "drafting LinkedIn copy",
+    "tuning for ops execs",
+    "stripping AI tells",
+    "checking the hook",
+  ],
+  bugatti: [
+    "mapping consumer AI",
+    "sorting threat / data point / insight",
+    "scanning the VC layer",
+    "flagging breakouts",
+    "drafting the brief",
+  ],
+  ferrari: [
+    "live-ingesting competitor",
+    "decoding the hook",
+    "naming the growth loop",
+    "refreshing reference list",
+    "drafting concepts",
+  ],
+  midas: [
+    "reading Ferrari brief",
+    "drafting five platform cuts",
+    "running voice gate",
+    "marking placeholders",
+    "shipping the artifact",
+  ],
+  pagani: [
+    "reading Midas shot list",
+    "uploading assets to Canva",
+    "retargeting aspect ratio",
+    "laying captions and audio cues",
+    "exporting per platform",
+  ],
+  extro: [
+    "scanning relationship CRM",
+    "surfacing who's gone quiet",
+    "drafting connection requests",
+    "tuning for Kenneth's voice",
+    "queuing for manual send",
+  ],
+  ford: [
+    "pulling primary sources",
+    "triangulating claims",
+    "structuring the brief",
+    "flagging speculation",
+    "linking the wiki graph",
+  ],
+  kenny: [
+    "pulling live market data",
+    "running the model",
+    "naming assumptions",
+    "flagging sensitivities",
+    "writing the analysis",
+  ],
+  nissan: [
+    "loading rough notes",
+    "rewriting in founder voice",
+    "removing AI tells",
+    "drafting two variants",
+    "shipping inline",
+  ],
+  ultron: [
+    "scanning the surface",
+    "checking RLS and middleware",
+    "auditing secrets hygiene",
+    "ranking findings by severity",
+    "writing the report",
+  ],
+};

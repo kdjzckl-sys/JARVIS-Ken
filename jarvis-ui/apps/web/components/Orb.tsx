@@ -1,11 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { useEffect, useMemo, useRef, useState } from "react";
+import * as THREE from "three";
+import {
+  AGENTS,
+  AGENT_CODENAMES,
+  IDLE_ORB_PALETTE,
+  ORB_TASK_PHRASES,
+  type AgentCodename,
+  type OrbPalette,
+} from "@/config/agents";
+import { useAgentEvents } from "@/hooks/useAgentEvents";
 
 /**
- * Derived agent state. We map the four useConversation() observables
- * (status + mode + isSpeaking) into a single visual state at step 6.
- * For step 5 the Orb takes a state prop and can be cycled manually for QA.
+ * Public surface — unchanged from the prior CSS implementation so OrbStage
+ * doesn't need to know we swapped renderers.
  */
 export type OrbState =
   | "idle"
@@ -17,73 +27,403 @@ export type OrbState =
 
 interface Props {
   state?: OrbState;
-  /** 0..1, animates amplitude pulse for listening/talking. Wired in step 6. */
   amplitude?: number;
-  /** Single deliberate click to start/end the conversation. Wired in step 6. */
   onActivate?: () => void;
 }
 
 /**
- * Central orb. Pure CSS: layered radial gradients + keyframe animations.
- * No canvas, no Three.js. Audio reactivity comes from a CSS variable
- * driven by the conversation hook at step 6.
- *
- * Sizing: 32vmin. Sits at the visual center of the page.
+ * Mode table — distort + speed + pulse rate are JARVIS-mode driven (idle vs
+ * listening vs talking). Color is overridden when an agent is dispatched.
+ * Light-blue family by default; violet drift on thinking; desaturated red
+ * on error.
  */
-export function Orb({ state = "idle", amplitude = 0, onActivate }: Props) {
-  // amplitude is mapped to a CSS var so the keyframe animations layer on top
-  // of the audio-driven scale. Clamp to [0, 1].
-  const amp = Math.max(0, Math.min(1, amplitude));
+const MODES: Record<
+  OrbState,
+  { distort: number; speed: number; pulse: number; pulseHz: number }
+> = {
+  idle: { distort: 0.16, speed: 0.3, pulse: 0.03, pulseHz: 0.4 },
+  connecting: { distort: 0.2, speed: 0.6, pulse: 0.05, pulseHz: 1.0 },
+  listening: { distort: 0.3, speed: 1.2, pulse: 0.1, pulseHz: 2.0 },
+  thinking: { distort: 0.42, speed: 1.6, pulse: 0.06, pulseHz: 1.4 },
+  talking: { distort: 0.38, speed: 1.0, pulse: 0.12, pulseHz: 2.4 },
+  error: { distort: 0.05, speed: 0.1, pulse: 0.01, pulseHz: 0.2 },
+};
 
-  const interactive = !!onActivate;
+/** Distinct color override per state. Overridden again by agent palette. */
+const STATE_COLOR: Record<OrbState, string> = {
+  idle: "#7ec4ff",
+  connecting: "#9ad3ff",
+  listening: "#aee0ff",
+  thinking: "#b8aeff",
+  talking: "#c4ecff",
+  error: "#ff7070",
+};
+
+const PARTICLE_COUNT = 7000;
+const SPHERE_RADIUS = 1.0;
+const MAX_PULSES = 3;
+
+function generateSpherePositions(count: number, radius: number): Float32Array {
+  const positions = new Float32Array(count * 3);
+  const phi = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < count; i++) {
+    const y = 1 - (i / (count - 1)) * 2;
+    const r = Math.sqrt(Math.max(0, 1 - y * y));
+    const theta = phi * i;
+    positions[i * 3] = Math.cos(theta) * r * radius;
+    positions[i * 3 + 1] = y * radius;
+    positions[i * 3 + 2] = Math.sin(theta) * r * radius;
+  }
+  return positions;
+}
+
+/** Per-vertex tone attribute — 0 or 1, alternating. Two-tone agents key off this. */
+function generateToneAttribute(count: number): Float32Array {
+  const tones = new Float32Array(count);
+  for (let i = 0; i < count; i++) tones[i] = i % 2;
+  return tones;
+}
+
+const NOISE_GLSL = /* glsl */ `
+  vec4 _perm(vec4 x) { return mod(((x*34.0)+1.0)*x, 289.0); }
+  float vnoise(vec3 p) {
+    vec3 a = floor(p);
+    vec3 d = p - a;
+    d = d * d * (3.0 - 2.0 * d);
+    vec4 b = a.xxyy + vec4(0.0, 1.0, 0.0, 1.0);
+    vec4 k1 = _perm(b.xyxy);
+    vec4 k2 = _perm(k1.xyxy + b.zzww);
+    vec4 c = k2 + a.zzzz;
+    vec4 k3 = _perm(c);
+    vec4 k4 = _perm(c + 1.0);
+    vec4 o1 = fract(k3 * (1.0 / 41.0));
+    vec4 o2 = fract(k4 * (1.0 / 41.0));
+    vec4 o3 = o2 * d.z + o1 * (1.0 - d.z);
+    vec2 o4 = o3.yw * d.x + o3.xz * (1.0 - d.x);
+    return o4.y * d.y + o4.x * (1.0 - d.y);
+  }
+`;
+
+const VERTEX_SHADER = /* glsl */ `
+  uniform float uTime;
+  uniform float uDistort;
+  uniform float uSpeed;
+  uniform float uScale;
+  uniform float uPointSize;
+  uniform float uAmplitude;
+  uniform vec4  uPulses[3];   // xyz = axis, w = phase (radians)
+  uniform float uTwoTone;     // 0.0 = single tone (use uColorPrimary only), 1.0 = two tone
+  attribute float aTone;      // 0 or 1, alternating
+  varying float vAlpha;
+  varying float vTone;
+  varying float vPulse;
+
+  ${NOISE_GLSL}
+
+  void main() {
+    vec3 dir = normalize(position);
+    float n = vnoise(position * 2.4 + uTime * uSpeed);
+    float ampPush = 1.0 + uAmplitude * 0.30;
+
+    // Great-circle pulse bands: brighten + push points whose normal lies
+    // along each pulse axis at the current phase.
+    float pulseSum = 0.0;
+    for (int i = 0; i < 3; i++) {
+      float d = dot(dir, uPulses[i].xyz);
+      float band = exp(-pow((d - cos(uPulses[i].w)) * 8.0, 2.0));
+      pulseSum += band;
+    }
+    vPulse = clamp(pulseSum, 0.0, 1.5);
+
+    vec3 displaced = position
+      + dir * (n - 0.5) * 2.0 * uDistort * ampPush
+      + dir * vPulse * 0.06;
+    displaced *= uScale;
+
+    vec4 mvPos = modelViewMatrix * vec4(displaced, 1.0);
+    gl_Position = projectionMatrix * mvPos;
+    gl_PointSize = uPointSize * (1.0 + n * 0.8 + vPulse * 0.6)
+                   * (200.0 / max(-mvPos.z, 0.0001));
+    vAlpha = 0.45 + n * 0.55;
+    vTone = aTone * uTwoTone;
+  }
+`;
+
+const FRAGMENT_SHADER = /* glsl */ `
+  uniform vec3 uColorPrimary;
+  uniform vec3 uColorSecondary;
+  varying float vAlpha;
+  varying float vTone;
+  varying float vPulse;
+  void main() {
+    vec2 uv = gl_PointCoord - 0.5;
+    float dist = length(uv);
+    if (dist > 0.5) discard;
+    float falloff = 1.0 - smoothstep(0.0, 0.5, dist);
+    vec3 base = mix(uColorPrimary, uColorSecondary, vTone);
+    vec3 lit = base * (1.0 + falloff * 0.6 + vPulse * 0.8);
+    gl_FragColor = vec4(lit, vAlpha * falloff);
+  }
+`;
+
+interface ParticleOrbProps {
+  state: OrbState;
+  amplitude: number;
+  palette: OrbPalette;
+  reducedMotion: boolean;
+}
+
+function ParticleOrb({ state, amplitude, palette, reducedMotion }: ParticleOrbProps) {
+  const modeRef = useRef(MODES[state]);
+  modeRef.current = MODES[state];
+  const ampTarget = useRef(amplitude);
+  ampTarget.current = amplitude;
+  const stateColorRef = useRef(STATE_COLOR[state]);
+  stateColorRef.current = STATE_COLOR[state];
+  const paletteRef = useRef(palette);
+  paletteRef.current = palette;
+
+  const geometry = useMemo(() => {
+    const g = new THREE.BufferGeometry();
+    const positions = generateSpherePositions(PARTICLE_COUNT, SPHERE_RADIUS);
+    const tones = generateToneAttribute(PARTICLE_COUNT);
+    g.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    g.setAttribute("aTone", new THREE.BufferAttribute(tones, 1));
+    return g;
+  }, []);
+
+  const material = useMemo(() => {
+    const pulses = new Array(MAX_PULSES)
+      .fill(0)
+      .map(
+        (_, i) =>
+          new THREE.Vector4(
+            Math.cos((i / MAX_PULSES) * Math.PI * 2),
+            Math.sin((i / MAX_PULSES) * Math.PI * 2),
+            (i % 2 === 0 ? 1 : -1) * 0.4,
+            (i / MAX_PULSES) * Math.PI * 2,
+          ),
+      );
+    return new THREE.ShaderMaterial({
+      vertexShader: VERTEX_SHADER,
+      fragmentShader: FRAGMENT_SHADER,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: {
+        uTime: { value: 0 },
+        uDistort: { value: 0 },
+        uSpeed: { value: 0 },
+        uScale: { value: 1.0 },
+        uPointSize: { value: 5.0 },
+        uAmplitude: { value: 0 },
+        uPulses: { value: pulses },
+        uTwoTone: { value: 0 },
+        uColorPrimary: { value: new THREE.Color("#7ec4ff") },
+        uColorSecondary: { value: new THREE.Color("#7ec4ff") },
+      },
+    });
+  }, []);
+
+  const groupRef = useRef<THREE.Group>(null);
+  const smoothedAmp = useRef(0);
+  const pulsePhases = useRef<number[]>(
+    new Array(MAX_PULSES).fill(0).map((_, i) => (i / MAX_PULSES) * Math.PI * 2),
+  );
+
+  useFrame(({ clock }, delta) => {
+    if (reducedMotion) return;
+    const cfg = modeRef.current;
+    const t = clock.getElapsedTime();
+    const u = material.uniforms;
+
+    const target = ampTarget.current;
+    const k =
+      smoothedAmp.current < target
+        ? 1 - Math.exp(-delta / 0.08)
+        : 1 - Math.exp(-delta / 0.25);
+    smoothedAmp.current += (target - smoothedAmp.current) * k;
+    const a = smoothedAmp.current;
+
+    u.uTime.value = t;
+    u.uDistort.value =
+      cfg.distort + Math.sin(t * cfg.pulseHz * 0.6) * 0.04 + a * 0.18;
+    u.uSpeed.value = cfg.speed * (1 + a * 0.35);
+    u.uScale.value =
+      1.0 +
+      Math.sin(t * cfg.pulseHz * 2.0 * Math.PI) * cfg.pulse +
+      a * 0.18;
+    u.uAmplitude.value = a;
+
+    // Advance pulse phases; each loops 0..2π at its own rate.
+    const pulses = u.uPulses.value as THREE.Vector4[];
+    for (let i = 0; i < MAX_PULSES; i++) {
+      pulsePhases.current[i] += delta * (0.6 + i * 0.25);
+      if (pulsePhases.current[i] > Math.PI * 2)
+        pulsePhases.current[i] -= Math.PI * 2;
+      pulses[i].w = pulsePhases.current[i];
+    }
+
+    // Palette: agent palette wins when present; otherwise state color.
+    const p = paletteRef.current;
+    const primary = p.primary || stateColorRef.current;
+    const secondary = p.secondary || primary;
+    (u.uColorPrimary.value as THREE.Color).set(primary);
+    (u.uColorSecondary.value as THREE.Color).set(secondary);
+    u.uTwoTone.value = p.secondary ? 1 : 0;
+
+    if (groupRef.current) {
+      groupRef.current.rotation.y = t * 0.07;
+      groupRef.current.rotation.x = Math.sin(t * 0.13) * 0.08;
+    }
+  });
 
   return (
-    <button
-      type="button"
-      onClick={onActivate}
-      disabled={!interactive}
-      aria-label={
-        state === "idle"
-          ? "Start conversation with JARVIS"
-          : state === "connecting"
-            ? "Connecting"
-            : state === "talking"
-              ? "JARVIS is speaking"
-              : state === "listening"
-                ? "Listening"
-                : state === "thinking"
-                  ? "Thinking"
-                  : "Conversation error"
-      }
-      data-orb-state={state}
-      className="group relative grid place-items-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-      style={{
-        height: "32vmin",
-        width: "32vmin",
-        // CSS var available to all nested layers.
-        ["--amp" as unknown as string]: amp.toFixed(3),
-        cursor: interactive ? "pointer" : "default",
-      }}
-    >
-      {/* outermost halo — biggest, faintest, pulses on listening/talking */}
-      <span className="orb-halo absolute inset-[-16%] rounded-full" aria-hidden />
-
-      {/* mid ring — visible during connecting/thinking, rotates slowly */}
-      <span className="orb-ring absolute inset-0 rounded-full" aria-hidden />
-
-      {/* core sphere — always visible, brightness tracks state */}
-      <span className="orb-core absolute inset-[12%] rounded-full" aria-hidden />
-
-      {/* inner highlight — gives the sphere depth */}
-      <span className="orb-highlight absolute inset-[22%] rounded-full" aria-hidden />
-    </button>
+    <group ref={groupRef}>
+      <points geometry={geometry} material={material} />
+    </group>
   );
 }
 
 /**
- * Dev-only state cycler. Mounts a tiny corner control to manually flip
- * the Orb through every state — useful for QA before wiring to the
- * actual conversation hook. Render only in dev.
+ * Pick the agent whose palette should drive the central orb. Most-recently-
+ * dispatched wins; ties resolved by AGENT_CODENAMES order. Returns null when
+ * all agents are idle.
+ */
+function pickDispatchedAgent(
+  agents: ReturnType<typeof useAgentEvents>["agents"],
+): AgentCodename | null {
+  let winner: AgentCodename | null = null;
+  let winnerSince = -1;
+  for (const code of AGENT_CODENAMES) {
+    const s = agents[code];
+    if (s.kind === "dispatched" && s.since > winnerSince) {
+      winner = code;
+      winnerSince = s.since;
+    }
+  }
+  return winner;
+}
+
+/** Cycling task-text carousel: 5 phrases × 2.4s with 320ms crossfade. */
+function TaskCarousel({ phrases }: { phrases: string[] }) {
+  const [idx, setIdx] = useState(0);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    setIdx(0);
+  }, [phrases]);
+
+  useEffect(() => {
+    const cycleMs = 2400;
+    const fadeMs = 320;
+    const fadeOut = window.setTimeout(() => setVisible(false), cycleMs - fadeMs);
+    const advance = window.setTimeout(() => {
+      setIdx((i) => (i + 1) % phrases.length);
+      setVisible(true);
+    }, cycleMs);
+    return () => {
+      window.clearTimeout(fadeOut);
+      window.clearTimeout(advance);
+    };
+  }, [idx, phrases.length]);
+
+  return (
+    <div
+      className="mt-4 text-[11px] uppercase tracking-[0.32em] text-text-dim"
+      style={{
+        opacity: visible ? 0.85 : 0,
+        transition: "opacity 320ms ease-in-out",
+        textAlign: "center",
+        whiteSpace: "nowrap",
+      }}
+    >
+      {phrases[idx]}
+    </div>
+  );
+}
+
+export function Orb({ state = "idle", amplitude = 0, onActivate }: Props) {
+  const amp = Math.max(0, Math.min(1, amplitude));
+  const interactive = !!onActivate;
+
+  const { agents } = useAgentEvents();
+  const dispatched = pickDispatchedAgent(agents);
+  const palette: OrbPalette = dispatched
+    ? AGENTS[dispatched].orbPalette
+    : IDLE_ORB_PALETTE;
+  const phrases = ORB_TASK_PHRASES[dispatched ?? "idle"];
+
+  const [reducedMotion, setReducedMotion] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(m.matches);
+    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    m.addEventListener("change", onChange);
+    return () => m.removeEventListener("change", onChange);
+  }, []);
+
+  const ariaLabel =
+    state === "idle"
+      ? "Start conversation with JARVIS"
+      : state === "connecting"
+        ? "Connecting"
+        : state === "talking"
+          ? "JARVIS is speaking"
+          : state === "listening"
+            ? "Listening"
+            : state === "thinking"
+              ? "Thinking"
+              : "Conversation error";
+
+  // Wrapper scales +18% when an agent is dispatched — the "zoom in to the
+  // agent's orb" beat from Kenneth's spec.
+  const wrapperScale = dispatched ? 1.18 : 1;
+
+  return (
+    <div className="flex flex-col items-center">
+      <button
+        type="button"
+        onClick={onActivate}
+        disabled={!interactive}
+        aria-label={ariaLabel}
+        data-orb-state={state}
+        data-orb-agent={dispatched ?? "idle"}
+        className="group relative grid place-items-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        style={{
+          height: "32vmin",
+          width: "32vmin",
+          ["--amp" as unknown as string]: amp.toFixed(3),
+          cursor: interactive ? "pointer" : "default",
+          transform: `scale(${wrapperScale})`,
+          transition: "transform 600ms cubic-bezier(0.4, 0, 0.2, 1)",
+        }}
+      >
+        <Canvas
+          camera={{ position: [0, 0, 3], fov: 45 }}
+          dpr={[1, 2]}
+          gl={{ antialias: true, alpha: true, premultipliedAlpha: false }}
+          onCreated={({ gl }) => {
+            gl.setClearColor(0x000000, 0);
+          }}
+          style={{ background: "transparent", width: "100%", height: "100%" }}
+        >
+          <ParticleOrb
+            state={state}
+            amplitude={amp}
+            palette={palette}
+            reducedMotion={reducedMotion}
+          />
+        </Canvas>
+      </button>
+      <TaskCarousel phrases={phrases} />
+    </div>
+  );
+}
+
+/**
+ * Dev-only state cycler. Unchanged from the prior implementation —
+ * OrbStage's flag mounts it under NODE_ENV !== 'production'.
  */
 export function OrbStateCycler({
   state,

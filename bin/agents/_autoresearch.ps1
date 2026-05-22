@@ -1,0 +1,352 @@
+﻿# Autoresearch overnight loop.
+#
+# Fires nightly (02:00 ET via Task Scheduler — see install-cron.ps1).
+# For each agent with a scoring rubric, finds the most recent brief and tries
+# to push its score higher. Karpathy-pattern: generate → score → keep if
+# better → iterate.
+#
+# Differs from _score.ps1 (per-run scoring loop):
+#   _score.ps1     — stops at FLOOR (12/20). "Hit quality bar, ship, done."
+#                    Wraps each scheduled daytime run.
+#   _autoresearch  — stops at CEILING (18/20). "Push beyond the bar overnight."
+#                    Stands alone as an overnight job. Picks up where daytime
+#                    runs left off.
+#
+# Stop conditions per agent (whichever fires first):
+#   - Score >= $ScoreCeiling
+#   - $MaxConsecutiveFlat consecutive non-improvements
+#   - Per-agent spend >= $PerAgentBudgetUsd
+#   - Per-agent wall clock >= $PerAgentWallMinutes
+#   - Global nightly spend >= $NightlyBudgetUsd (hard stop, exits the run)
+#
+# All numbers come from $global:JarvisAutoresearchConfig in registry.ps1.
+
+[CmdletBinding()]
+param(
+    # If specified, only iterate this one agent. Otherwise iterates all
+    # agents in the registry that have a scoring rubric and a recent brief.
+    [string]$Agent,
+
+    # Dry-run mode — score everything but never invoke the runner.
+    # Useful for inspecting where each agent currently sits.
+    [switch]$DryRun
+)
+
+$ErrorActionPreference = "Stop"
+. "$PSScriptRoot\registry.ps1"
+
+$RepoRoot       = $global:JarvisRepoRoot
+$Cfg            = $global:JarvisAutoresearchConfig
+$Runner         = Join-Path $RepoRoot "bin\agents\_runner.ps1"
+$NightlyLog     = Join-Path $RepoRoot "runtime\autoresearch-overnight.log"
+$InboxPath      = Join-Path $RepoRoot "inbox.md"
+$RunDir         = Join-Path $RepoRoot "runtime\autoresearch-overnight"
+if (-not (Test-Path $RunDir)) { New-Item -ItemType Directory -Path $RunDir -Force | Out-Null }
+
+# ─── Helpers (defined before main loop — PS parses top-to-bottom) ─────────
+
+function Write-NightLog {
+    param([string]$line, [string]$nightId)
+    $stamped = "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') night=$nightId $line"
+    Add-Content -Path $script:NightlyLog -Value $stamped -Encoding utf8
+    Write-Host $stamped
+}
+
+function Get-BriefScore {
+    param(
+        [Parameter(Mandatory)][string]$BriefPath,
+        [Parameter(Mandatory)][string]$RubricPath
+    )
+
+    $rubric = Get-Content $RubricPath -Raw
+    $brief  = Get-Content $BriefPath  -Raw
+
+    $scorePrompt = @"
+You are a strict, impartial brief evaluator. You are NOT the agent that wrote this brief.
+
+Score the brief below using the rubric. Score each of the four dimensions 1-5 (integer). Total is the sum.
+
+## Rubric
+$rubric
+
+## Brief to score
+$brief
+
+## Output format — exactly this JSON, no prose around it
+{
+  "specificity": <int 1-5>,
+  "novelty": <int 1-5>,
+  "actionability": <int 1-5>,
+  "voice_fit": <int 1-5>,
+  "total": <int 4-20>,
+  "weakest_dimension": "<specificity|novelty|actionability|voice_fit>",
+  "weakest_reason": "<one sentence why this dimension scored lowest>"
+}
+"@
+
+    # Pipe via stdin — scoring prompts embed the full rubric + brief and
+    # easily exceed Windows' 32KB command-line cap when passed as -p argument.
+    $tempFile = [System.IO.Path]::GetTempFileName()
+    Push-Location $script:RepoRoot
+    try {
+        Set-Content -Path $tempFile -Value $scorePrompt -Encoding utf8
+        $raw = Get-Content -Raw $tempFile | & claude -p --output-format json --max-turns 5 --dangerously-skip-permissions 2>&1 | Out-String
+    } finally {
+        Pop-Location
+        Remove-Item $tempFile -Force -ErrorAction SilentlyContinue
+    }
+
+    try {
+        $envelope = $raw | ConvertFrom-Json
+        $resultText = $envelope.result
+        if ($resultText -match '\{[^{}]*"total"[^{}]*\}') {
+            return $Matches[0] | ConvertFrom-Json
+        }
+    } catch {
+        return $null
+    }
+    return $null
+}
+
+function Read-LatestSpendForAgent {
+    param([string]$Agent, [string]$UsageLog)
+    if (-not (Test-Path $UsageLog)) { return 0.0 }
+    $todayPrefix = Get-Date -Format "yyyy-MM-dd"
+    $sum = 0.0
+    Get-Content $UsageLog | ForEach-Object {
+        if ($_ -match "^$todayPrefix.*agent=$Agent.*cost_usd=([0-9.]+)") {
+            $sum += [double]$Matches[1]
+        }
+    }
+    return $sum
+}
+
+function Add-RevisionToFrontmatter {
+    param(
+        [string]$Content,
+        [int]$PriorScore,
+        [int]$NewScore,
+        [int]$Iter
+    )
+    $ts = Get-Date -Format 'yyyy-MM-ddTHH:mm:ss'
+    $newRevisionLine = "  - { iter: $Iter, prior_score: $PriorScore, new_score: $NewScore, ts: $ts, source: autoresearch_overnight }"
+
+    if ($Content -match "(?ms)^---\s*\n(.*?)^---\s*\n") {
+        $fmBody = $Matches[1]
+        if ($fmBody -match "(?m)^revisions:") {
+            $updatedFm = $fmBody -replace "(?ms)(^revisions:\s*\n(?:^\s+-.*\n)*)", "`$1$newRevisionLine`n"
+        } else {
+            $updatedFm = $fmBody.TrimEnd() + "`nrevisions:`n$newRevisionLine`n"
+        }
+        return $Content -replace "(?ms)^---\s*\n.*?^---\s*\n", "---`n$updatedFm---`n"
+    }
+    return $Content
+}
+
+# ─── Main loop ────────────────────────────────────────────────────────────
+
+$nightStart = Get-Date
+$nightId    = $nightStart.ToString("yyyy-MM-ddTHH-mm")
+$nightlySpend = 0.0
+
+Write-NightLog "autoresearch_start" $nightId
+
+# Pick agents to iterate.
+$candidates = @()
+foreach ($entry in $global:JarvisAgentRegistry) {
+    if ($Agent -and $entry.Agent -ne $Agent) { continue }
+    $rubricPath = Join-Path $RepoRoot ".claude\scoring\$($entry.Agent).md"
+    if (-not (Test-Path $rubricPath)) {
+        Write-NightLog "skip agent=$($entry.Agent) reason=no_rubric" $nightId
+        continue
+    }
+
+    $agentWikiDir = Join-Path $RepoRoot "JARVIS\wiki\raw\agents\$($entry.Agent)"
+    if (-not (Test-Path $agentWikiDir)) {
+        Write-NightLog "skip agent=$($entry.Agent) reason=no_briefs_yet" $nightId
+        continue
+    }
+    $latest = Get-ChildItem -Path $agentWikiDir -Filter "*.md" -File |
+        Sort-Object LastWriteTime -Descending |
+        Select-Object -First 1
+    if (-not $latest) {
+        Write-NightLog "skip agent=$($entry.Agent) reason=no_briefs_in_dir" $nightId
+        continue
+    }
+    $ageHours = ((Get-Date) - $latest.LastWriteTime).TotalHours
+    if ($ageHours -gt $Cfg.MaxBriefAgeHours) {
+        Write-NightLog "skip agent=$($entry.Agent) reason=brief_too_old hours=$([math]::Round($ageHours,1))" $nightId
+        continue
+    }
+
+    $candidates += @{
+        Agent          = $entry.Agent
+        BriefPath      = $latest.FullName
+        BriefRelative  = "JARVIS/wiki/raw/agents/$($entry.Agent)/" + $latest.Name
+        AgeHours       = $ageHours
+        RubricPath     = $rubricPath
+    }
+}
+
+if ($candidates.Count -eq 0) {
+    Write-NightLog "autoresearch_end no_candidates" $nightId
+    return
+}
+
+Write-NightLog "candidates=$($candidates.Count) agents=$(($candidates | ForEach-Object { $_.Agent }) -join ',')" $nightId
+
+# Per-agent loop.
+foreach ($c in $candidates) {
+    $agentName = $c.Agent
+    $agentStart = Get-Date
+    $agentSpend = 0.0
+    $iter = 0
+    $consecutiveFlat = 0
+
+    $currentScore = Get-BriefScore -BriefPath $c.BriefPath -RubricPath $c.RubricPath
+    if (-not $currentScore) {
+        Write-NightLog "skip agent=$agentName reason=initial_score_failed" $nightId
+        continue
+    }
+
+    Write-NightLog "agent=$agentName start initial_score=$($currentScore.total) brief=$($c.BriefRelative)" $nightId
+
+    if ($currentScore.total -ge $Cfg.ScoreCeiling) {
+        Write-NightLog "agent=$agentName skip reason=already_at_ceiling total=$($currentScore.total)" $nightId
+        continue
+    }
+
+    $bestScore = $currentScore
+    $bestBriefBackup = $c.BriefPath + ".best.bak"
+    Copy-Item -Path $c.BriefPath -Destination $bestBriefBackup -Force
+
+    while ($iter -lt $Cfg.PerAgentMaxIter) {
+        $iter++
+
+        # Stop guards.
+        if ($nightlySpend -ge $Cfg.NightlyBudgetUsd) {
+            Write-NightLog "agent=$agentName stop reason=nightly_budget spend=$nightlySpend" $nightId
+            break
+        }
+        if ($agentSpend -ge $Cfg.PerAgentBudgetUsd) {
+            Write-NightLog "agent=$agentName stop reason=agent_budget spend=$agentSpend" $nightId
+            break
+        }
+        $elapsedMin = ((Get-Date) - $agentStart).TotalMinutes
+        if ($elapsedMin -ge $Cfg.PerAgentWallMinutes) {
+            Write-NightLog "agent=$agentName stop reason=wall_clock minutes=$([math]::Round($elapsedMin,1))" $nightId
+            break
+        }
+        if ($consecutiveFlat -ge $Cfg.MaxConsecutiveFlat) {
+            Write-NightLog "agent=$agentName stop reason=converged flat_streak=$consecutiveFlat" $nightId
+            break
+        }
+
+        # Improvement hint for the runner.
+        $hintPath = Join-Path $RepoRoot "runtime\agents\$agentName\retry-hint.txt"
+        $hintDir = Split-Path $hintPath -Parent
+        if (-not (Test-Path $hintDir)) { New-Item -ItemType Directory -Path $hintDir -Force | Out-Null }
+        $hint = @"
+[Autoresearch overnight loop — iteration $iter of $($Cfg.PerAgentMaxIter)]
+
+The current brief at $($c.BriefRelative) scored $($bestScore.total)/20.
+Weakest dimension: $($bestScore.weakest_dimension).
+Reason: $($bestScore.weakest_reason)
+
+Your job is to produce a NEW brief on the same topic that scores higher than $($bestScore.total). Strengthen the $($bestScore.weakest_dimension) dimension specifically. Be concrete. Name actual companies, workflows, numbers, sources — anything the previous brief was vague about.
+
+This is not a casual improvement pass. The brief replaces the prior one if (and only if) the new score beats $($bestScore.total). If you can't beat that score, the prior brief stays.
+"@
+        Set-Content -Path $hintPath -Value $hint -Encoding utf8
+
+        if ($DryRun) {
+            Write-NightLog "agent=$agentName iter=$iter dry_run_would_invoke_runner" $nightId
+            break
+        }
+
+        $usageLog = Join-Path $RepoRoot "runtime\agent-usage.log"
+        $spendBefore = Read-LatestSpendForAgent -Agent $agentName -UsageLog $usageLog
+
+        # Re-invoke the runner. IgnoreBudget — we manage budget here.
+        # SkipScoring — we do our own scoring loop.
+        & $Runner -Agent $agentName -IgnoreBudget -SkipScoring
+
+        $spendAfter = Read-LatestSpendForAgent -Agent $agentName -UsageLog $usageLog
+        $iterSpend = if ($spendAfter -gt $spendBefore) { $spendAfter - $spendBefore } else { 0 }
+        $agentSpend += $iterSpend
+        $nightlySpend += $iterSpend
+
+        # Find the brief the runner wrote.
+        $agentWikiDir = Join-Path $RepoRoot "JARVIS\wiki\raw\agents\$agentName"
+        $newest = Get-ChildItem -Path $agentWikiDir -Filter "*.md" -File |
+            Sort-Object LastWriteTime -Descending |
+            Select-Object -First 1
+        if (-not $newest -or $newest.FullName -eq $c.BriefPath) {
+            Write-NightLog "agent=$agentName iter=$iter result=no_new_brief" $nightId
+            $consecutiveFlat++
+            continue
+        }
+
+        $candidateScore = Get-BriefScore -BriefPath $newest.FullName -RubricPath $c.RubricPath
+        if (-not $candidateScore) {
+            Write-NightLog "agent=$agentName iter=$iter result=score_failed" $nightId
+            Remove-Item $newest.FullName -Force
+            $consecutiveFlat++
+            continue
+        }
+
+        $delta = $candidateScore.total - $bestScore.total
+        Write-NightLog "agent=$agentName iter=$iter candidate_score=$($candidateScore.total) prior=$($bestScore.total) delta=$delta spend=$([math]::Round($iterSpend,4))" $nightId
+
+        if ($candidateScore.total -gt $bestScore.total) {
+            # Improvement. Fold into the canonical brief at the original slug
+            # (keeps any external references stable), append a revisions entry.
+            $newContent = Get-Content $newest.FullName -Raw
+            $newContent = Add-RevisionToFrontmatter `
+                -Content $newContent `
+                -PriorScore $bestScore.total `
+                -NewScore $candidateScore.total `
+                -Iter $iter
+            Set-Content -Path $c.BriefPath -Value $newContent -Encoding utf8
+            Remove-Item $newest.FullName -Force
+
+            $bestScore = $candidateScore
+            $consecutiveFlat = 0
+            Copy-Item -Path $c.BriefPath -Destination $bestBriefBackup -Force
+
+            $lastScorePath = Join-Path $RepoRoot "runtime\agents\$agentName\last-score.json"
+            @{
+                total = $bestScore.total
+                specificity = $bestScore.specificity
+                novelty = $bestScore.novelty
+                actionability = $bestScore.actionability
+                voice_fit = $bestScore.voice_fit
+                scored_at = (Get-Date -Format 'yyyy-MM-ddTHH:mm:ss')
+                brief = $c.BriefRelative
+                source = "autoresearch_overnight"
+                iteration = $iter
+            } | ConvertTo-Json | Set-Content -Path $lastScorePath -Encoding utf8
+
+            if ($bestScore.total -ge $Cfg.ScoreCeiling) {
+                Write-NightLog "agent=$agentName stop reason=ceiling total=$($bestScore.total)" $nightId
+                break
+            }
+        } else {
+            Remove-Item $newest.FullName -Force
+            $consecutiveFlat++
+        }
+    }
+
+    if (Test-Path $bestBriefBackup) { Remove-Item $bestBriefBackup -Force }
+
+    $totalMin = ((Get-Date) - $agentStart).TotalMinutes
+    Write-NightLog "agent=$agentName done iters=$iter final_score=$($bestScore.total) spend=$([math]::Round($agentSpend,4)) minutes=$([math]::Round($totalMin,1))" $nightId
+
+    $deltaFromInitial = $bestScore.total - $currentScore.total
+    if ($deltaFromInitial -gt 0) {
+        $inboxLine = "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] autoresearch improved ${agentName}: $($currentScore.total)/20 -> $($bestScore.total)/20 ($iter iters, `$$([math]::Round($agentSpend,2)))"
+        Add-Content -Path $InboxPath -Value $inboxLine -Encoding utf8
+    }
+}
+
+Write-NightLog "autoresearch_end total_spend=$([math]::Round($nightlySpend,4)) candidates_processed=$($candidates.Count)" $nightId

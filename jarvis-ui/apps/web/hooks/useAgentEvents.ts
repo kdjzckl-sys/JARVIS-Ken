@@ -16,6 +16,13 @@ const INITIAL: AgentLiveMap = {
   aston: { kind: "idle" },
   bugatti: { kind: "idle" },
   ferrari: { kind: "idle" },
+  midas: { kind: "idle" },
+  pagani: { kind: "idle" },
+  extro: { kind: "idle" },
+  ford: { kind: "idle" },
+  kenny: { kind: "idle" },
+  nissan: { kind: "idle" },
+  ultron: { kind: "idle" },
 };
 
 interface RawEvent {
