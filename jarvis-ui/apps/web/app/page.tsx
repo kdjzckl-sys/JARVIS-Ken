@@ -5,6 +5,7 @@ import { BetCard } from "@/components/BetCard";
 import { CalendarCard } from "@/components/CalendarCard";
 import { ClientTools } from "@/components/ClientTools";
 import { OrbitalAgents } from "@/components/OrbitalAgents";
+import { Heartbeat } from "@/components/Heartbeat";
 import { parseBet, readCompass } from "@/lib/vault";
 import { listTodayEvents, type CalendarEvent } from "@/lib/calendar";
 
@@ -27,6 +28,10 @@ export default async function Page() {
       {/* Registers client tools (vault reads, dispatch) with the ElevenLabs
           conversation. Renders nothing. */}
       <ClientTools />
+
+      {/* Silently re-fetches the server-rendered route every 5 min so a
+          long-open tab doesn't drift away from today's calendar / compass. */}
+      <Heartbeat />
 
       {/* Decorative dotted orbital ring grid — behind everything, never interactive */}
       <div className="orbital-ring" aria-hidden />

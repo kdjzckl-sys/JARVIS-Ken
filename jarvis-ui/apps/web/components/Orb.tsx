@@ -6,7 +6,6 @@ import * as THREE from "three";
 import {
   AGENTS,
   AGENT_CODENAMES,
-  IDLE_ORB_PALETTE,
   type AgentCodename,
   type OrbPalette,
 } from "@/config/agents";
@@ -28,6 +27,7 @@ interface Props {
   state?: OrbState;
   amplitude?: number;
   onActivate?: () => void;
+  errorMessage?: string | null;
 }
 
 /**
@@ -48,14 +48,19 @@ const MODES: Record<
   error: { distort: 0.05, speed: 0.1, pulse: 0.01, pulseHz: 0.2 },
 };
 
-/** Distinct color override per state. Overridden again by agent palette. */
+/**
+ * Distinct color override per state. The sphere reads this when no agent is
+ * dispatched; an agent palette wins when present. Hues chosen for visible
+ * separation between states — listening (teal) ≠ thinking (violet) ≠
+ * talking (mint).
+ */
 const STATE_COLOR: Record<OrbState, string> = {
-  idle: "#7ec4ff",
-  connecting: "#9ad3ff",
-  listening: "#aee0ff",
-  thinking: "#b8aeff",
-  talking: "#c4ecff",
-  error: "#ff7070",
+  idle: "#7ec4ff",       // light blue — at rest
+  connecting: "#9ad3ff", // slightly warmer blue — handshake
+  listening: "#5eead4",  // teal — receptive (matches app accent)
+  thinking: "#a78bfa",   // violet — processing
+  talking: "#86efac",    // mint — speaking back
+  error: "#ff7070",      // red — failure
 };
 
 const PARTICLE_COUNT = 7000;
@@ -304,15 +309,22 @@ function pickDispatchedAgent(
   return winner;
 }
 
-export function Orb({ state = "idle", amplitude = 0, onActivate }: Props) {
+export function Orb({
+  state = "idle",
+  amplitude = 0,
+  onActivate,
+  errorMessage = null,
+}: Props) {
   const amp = Math.max(0, Math.min(1, amplitude));
   const interactive = !!onActivate;
 
   const { agents } = useAgentEvents();
   const dispatched = pickDispatchedAgent(agents);
+  // Agent palette wins; otherwise the sphere takes on the current state's
+  // color so listening / thinking / talking are visually distinct.
   const palette: OrbPalette = dispatched
     ? AGENTS[dispatched].orbPalette
-    : IDLE_ORB_PALETTE;
+    : { primary: STATE_COLOR[state] };
 
   const [reducedMotion, setReducedMotion] = useState(false);
   useEffect(() => {
@@ -322,6 +334,45 @@ export function Orb({ state = "idle", amplitude = 0, onActivate }: Props) {
     m.addEventListener("change", onChange);
     return () => m.removeEventListener("change", onChange);
   }, []);
+
+  // Ring follows the sphere — breathing scale + slow rotation driven by the
+  // same per-state MODES table as the shader. Phase and rotation are
+  // accumulators so changes to pulseHz/speed (on state transitions) don't
+  // jerk the sine wave or snap the rotation.
+  const ringRef = useRef<HTMLDivElement>(null);
+  const stateRef = useRef(state);
+  stateRef.current = state;
+  const ampRef = useRef(amp);
+  ampRef.current = amp;
+  useEffect(() => {
+    if (reducedMotion) {
+      if (ringRef.current) ringRef.current.style.transform = "";
+      return;
+    }
+    let raf = 0;
+    let phase = 0;
+    let rotation = 0;
+    let lastT = performance.now() / 1000;
+    const tick = () => {
+      const now = performance.now() / 1000;
+      const dt = Math.min(now - lastT, 0.1);
+      lastT = now;
+      const cfg = MODES[stateRef.current];
+      const a = ampRef.current;
+      // Match the shader's uScale breath, slightly amplified so a 1px
+      // dotted ring reads at all. Audio amp adds extra push when live.
+      phase += dt * cfg.pulseHz * 2 * Math.PI;
+      rotation += dt * cfg.speed * 6;
+      const breath = Math.sin(phase) * cfg.pulse * 1.8 + a * 0.18;
+      const scale = 1 + breath;
+      if (ringRef.current) {
+        ringRef.current.style.transform = `rotate(${rotation}deg) scale(${scale})`;
+      }
+      raf = window.requestAnimationFrame(tick);
+    };
+    raf = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(raf);
+  }, [reducedMotion]);
 
   const ariaLabel =
     state === "idle"
@@ -344,15 +395,24 @@ export function Orb({ state = "idle", amplitude = 0, onActivate }: Props) {
     <div className="relative grid place-items-center">
       <div
         aria-hidden
-        className="absolute pointer-events-none rounded-full"
+        className="absolute pointer-events-none"
         style={{
-          height: "40vmin",
-          width: "40vmin",
-          border: "1px dotted rgba(94, 234, 212, 0.8)",
           transform: `scale(${wrapperScale})`,
           transition: "transform 600ms cubic-bezier(0.4, 0, 0.2, 1)",
         }}
-      />
+      >
+        <div
+          ref={ringRef}
+          className="rounded-full"
+          style={{
+            height: "40vmin",
+            width: "40vmin",
+            border: `1px dotted ${STATE_COLOR[state]}`,
+            opacity: 0.8,
+            transition: "border-color 600ms ease",
+          }}
+        />
+      </div>
       <button
         type="button"
         onClick={onActivate}
@@ -387,6 +447,23 @@ export function Orb({ state = "idle", amplitude = 0, onActivate }: Props) {
           />
         </Canvas>
       </button>
+      {errorMessage ? (
+        <div
+          role="status"
+          aria-live="polite"
+          className="absolute pointer-events-none text-[11px] uppercase tracking-[0.32em]"
+          style={{
+            top: "calc(50% + 22vmin)",
+            left: "50%",
+            transform: "translateX(-50%)",
+            color: "#ff8888",
+            textShadow: "0 0 8px rgba(255, 80, 80, 0.4)",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {errorMessage}
+        </div>
+      ) : null}
     </div>
   );
 }

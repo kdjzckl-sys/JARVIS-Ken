@@ -16,7 +16,28 @@ export function OrbStage() {
   const conv = useConversation();
   const [override, setOverride] = useState<OrbState | null>(null);
   const [amp, setAmp] = useState(0);
+  const [localError, setLocalError] = useState<string | null>(null);
+  const errorTimerRef = useRef<number | null>(null);
   const isDev = process.env.NODE_ENV !== "production";
+
+  useEffect(() => {
+    return () => {
+      if (errorTimerRef.current !== null) {
+        window.clearTimeout(errorTimerRef.current);
+      }
+    };
+  }, []);
+
+  const flashError = (msg: string) => {
+    setLocalError(msg);
+    if (errorTimerRef.current !== null) {
+      window.clearTimeout(errorTimerRef.current);
+    }
+    errorTimerRef.current = window.setTimeout(() => {
+      setLocalError(null);
+      errorTimerRef.current = null;
+    }, 4000);
+  };
 
   // Derive orb state from the conversation observables.
   const derived: OrbState =
@@ -30,7 +51,7 @@ export function OrbStage() {
             ? "talking"
             : "listening";
 
-  const state: OrbState = override ?? derived;
+  const state: OrbState = override ?? (localError ? "error" : derived);
 
   // Poll amplitude from whichever side is active.
   const rafRef = useRef<number | null>(null);
@@ -73,18 +94,29 @@ export function OrbStage() {
       console.warn(
         "[JARVIS] NEXT_PUBLIC_ELEVENLABS_AGENT_ID is not set. Add it to apps/web/.env.local and restart.",
       );
+      flashError("agent id not configured");
       return;
     }
     try {
-      conv.startSession();
+      await conv.startSession();
     } catch (err) {
       console.error("[JARVIS] startSession failed:", err);
+      const e = err as { name?: string; message?: string };
+      const denied =
+        e?.name === "NotAllowedError" ||
+        /permission|denied|notallowed/i.test(e?.message ?? "");
+      flashError(denied ? "mic permission denied" : "session failed to start");
     }
   };
 
   return (
     <>
-      <Orb state={state} amplitude={amp} onActivate={activate} />
+      <Orb
+        state={state}
+        amplitude={amp}
+        onActivate={activate}
+        errorMessage={localError}
+      />
       {isDev ? (
         <OrbStateCycler
           state={state}
