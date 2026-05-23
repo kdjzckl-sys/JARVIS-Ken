@@ -2,8 +2,8 @@
 title: Broker Back Office bundle (Auctus product hypothesis)
 type: concept
 created: 2026-05-20
-last_updated: 2026-05-21
-sources: [2026-05-20-mercedes-real-estate, 2026-05-21-bmw-hudson-county-real-estate-call-ready]
+last_updated: 2026-05-22
+sources: [2026-05-20-mercedes-real-estate, 2026-05-21-bmw-hudson-county-real-estate-call-ready, 2026-05-22-bmw-hudson-county-re-brokers-full]
 tags: [auctus, real-estate, hudson-county, product, wedge]
 status: draft
 ---
@@ -21,16 +21,26 @@ Two Mercedes gaps shipped as one product:
 
 ## Pitch
 
-- **Buyer**: broker-of-record at 10–30-agent independent NJ brokerage. **Independents only** — franchise affiliates (Compass, Sotheby's, BHS, Corcoran) push compliance to franchisor and don't buy.
+- **Buyer**: broker-of-record at 10–30-agent independent NJ brokerage, **plus franchise-affiliated team leaders who run their own production stack outside the franchisor's back-office** (see Compass revision below).
 - **ACV**: $2–4k/mo per brokerage.
 - **Why now**: NAR settlement forms layered on top of NJ attorney-review state law → compliance complexity ramped sharply 2024–25. Plaintiff-driven enforcement starting. See [[nar-settlement]].
 - **Replaces**: outsourced TC ($300–800/file or $40–80k/yr FTE) + broker manually spot-checking files.
 
-## Why the broker-of-record is the only buyer
+## Compass revision (2026-05-22) — addressable universe is materially larger
 
-Confirmed across Trompeter (Mark + Enrique), Corcoran SS (Sawyer Smith + Joseph Covello), Century 21 Viewpoint (Carla Von Byrden), Story Residential (Padraic Gallagher), Howard Hanna JC (Anthony Armagno), KW (Hoboken + JC), Weichert (Hoboken + Bayonne), Coldwell Banker (Hoboken + JC) in [[2026-05-21-bmw-hudson-county-real-estate-call-ready]]. Team leaders, office managers, and listing agents do not have compliance-tool authority.
+The earlier "franchise affiliates don't buy" rule was framed against Compass specifically — back-office assumed centralized at franchisor; "sell Gap 13 not Gap 2/4." [[2026-05-22-bmw-hudson-county-re-brokers-full]] proved this was an assumption: Compass publishes its full Hudson agent roster (174 Hoboken + 130 JC) on public pages with verified `firstname.lastname@compass.com` emails. Compass team leaders (Joelle Chilazi Group, Eddie Perez Group, Mumoli Collective, Sutherlin Group, Gerard Mattera Group, Pinto Group, etc.) own their own CRM / ISA / transaction coordination stack outside the Compass platform.
 
-**Compass is the exception** — back-office is centralized at franchisor; sell Gap 13 not Gap 2/4 to Compass teams.
+**Revised rule**: target franchise team leaders directly when the franchise publishes a public agent directory. Compass is confirmed. KW, Sotheby's, BHS, Christie's need spot-checks — Christie's already confirmed independent at [[team-francesco]].
+
+See [[compass-realty]] for the publicly-enumerable claim and the directory URLs.
+
+## Why the broker-of-record is the buyer at independent brokerages
+
+Confirmed across Trompeter (Mark + Enrique), Corcoran SS (Sawyer Smith + Joseph Covello), Century 21 Viewpoint (Carla Von Byrden), Story Residential (Padraic Gallagher), Howard Hanna JC (Anthony Armagno), KW (Hoboken + JC), Weichert (Hoboken + Bayonne), Coldwell Banker (Hoboken + JC) in [[2026-05-21-bmw-hudson-county-real-estate-call-ready]]. Team leaders, office managers, and listing agents do not have compliance-tool authority at the office level.
+
+**At franchise-affiliated brokerages where the team leader runs their own production stack, the team leader is the buyer** (Compass team leaders confirmed; see Compass revision above). The 2026-05-22 run also surfaced [[named-ops-manager-tell]] — when a top-producer team publishes a named Operations Manager on the team page, that ops person is the warmest call (warmer than the BoR or team leader).
+
+**Per-office BoRs are separately addressable at multi-office franchises** — Frank DeMaria (Secaucus) and Oscar Alban (Kearny) under Fernando Semiao's Century 21 umbrella are independent BoRs with their own discretion. Same multi-office-BoR pattern likely at Howard Hanna Rand Hoboken vs JSQ, Weichert Hoboken vs Bayonne, KW Hoboken vs JC. Per-office BoR sweep is in the 2026-05-22 TODO list.
 
 When public site doesn't name a BoR, NJ DOBI public licensee search returns it.
 
@@ -63,6 +73,12 @@ All 10 independents (or franchisee-owned with local BoR discretion) below are di
 - [[auctus-systems-and-ops]] — the venture
 - [[hudson-county-real-estate]] — the sub-vertical hub
 - [[hudson-county-landlord-ops-bundle]] — parallel W1 bundle
+- [[commercial-deal-desk-variant]] — sibling pitch for commercial multifamily IS brokers ($4–8k/mo)
+- [[named-ops-manager-tell]] — new prospecting filter pattern (2026-05-22)
+- [[compass-realty]] — publicly-enumerable directory; revises addressable universe upward
+- [[team-francesco]] — Christie's-branded team running its own stack; canonical example of franchise-affiliated independent
+- [[engel-volkers-hoboken-jc]] — top same-day W2 target (brand relaunch + new JC office)
 - [[nar-settlement]] — the regulatory anchor that justifies the bundle
 - [[2026-05-20-mercedes-real-estate]] — wedge thesis source
 - [[2026-05-21-bmw-hudson-county-real-estate-call-ready]] — phone-verified call list against the bundle
+- [[2026-05-22-bmw-hudson-county-re-brokers-full]] — residential + commercial expansion list; Compass revision; commercial variant + ops-manager-tell spun out

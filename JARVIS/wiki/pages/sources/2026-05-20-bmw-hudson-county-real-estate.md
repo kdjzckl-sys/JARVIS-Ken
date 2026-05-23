@@ -17,7 +17,7 @@ superseded_by: 2026-05-21-bmw-hudson-county-real-estate-call-ready
 
 # BMW — Hudson County real estate: 200-row outbound list (superseded)
 
-> **Superseded** by [[2026-05-21-bmw-hudson-county-real-estate-call-ready]] (166-row phone-verified rebuild). This page exists for audit + drift comparison only. Do not pull dial lists from here — use the call-ready successor.
+> **Superseded** by [[2026-05-21-bmw-hudson-county-real-estate-call-ready]] (166-row phone-verified rebuild) and further expanded by [[2026-05-22-bmw-hudson-county-re-brokers-full]] (92 new residential + commercial broker DMs). This page exists for audit + drift comparison only. Do not pull dial lists from here — use the call-ready and expansion successors.
 
 ## Summary
 

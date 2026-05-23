@@ -67,6 +67,7 @@ The durable wiki value here is not the 166 accounts (they're operational; if a l
 - [[nar-settlement]] — W2 compliance backdrop; Corcoran SS / Liberty merger signal anchored here
 - [[fincen-rre-rule]] — title-shop standby segment (Two Rivers Cohen et al.); on hold pending appeal
 - [[2026-05-20-mercedes-real-estate]] — upstream Mercedes wedge thesis this list operationalizes
+- [[2026-05-22-bmw-hudson-county-re-brokers-full]] — third run (residential + commercial expansion); revises the Compass exception below + adds commercial broker pyramid + ops-manager-tell pattern
 - [[gtm]] — outbound / sales-led / named-account motion at the wedge scale
 
 ## Kenneth's reaction

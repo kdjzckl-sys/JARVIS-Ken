@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki/raw/agents/bmw/2026-05-20-hudson-county-real-estate.md",
+                "file": "wiki/raw/agents/mercedes/2026-05-20-real-estate.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-05-20-hudson-county-real-estate"
+              "title": "2026-05-20-real-estate"
             }
           },
           {
@@ -35,8 +35,7 @@
               "title": "2026-05-20-hudson-county-real-estate"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -93,7 +92,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "right": {
     "id": "7a0c9c35355ce8d5",
@@ -109,7 +109,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "wiki/raw/agents/bmw/2026-05-20-hudson-county-real-estate.md",
+                "file": "wiki/raw/agents/mercedes/2026-05-20-real-estate.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -119,7 +119,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks for 2026-05-20-hudson-county-real-estate"
+              "title": "Backlinks for 2026-05-20-real-estate"
             }
           },
           {
@@ -186,10 +186,10 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "wiki/raw/agents/bmw/2026-05-20-hudson-county-real-estate.md"
+                "file": "wiki/raw/agents/mercedes/2026-05-20-real-estate.md"
               },
               "icon": "lucide-info",
-              "title": "File properties for 2026-05-20-hudson-county-real-estate"
+              "title": "File properties for 2026-05-20-real-estate"
             }
           }
         ],
@@ -210,8 +210,29 @@
       "bases:Create new base": false
     }
   },
-  "active": "7cb7129b28f7f50b",
+  "active": "3e471576c46dfd4f",
   "lastOpenFiles": [
+    "wiki/log.md.tmp.22372.f11189f5db3a",
+    "wiki/index.md.tmp.22372.f74157fad5d3",
+    "wiki/index.md.tmp.22372.1247c07fe983",
+    "wiki/index.md.tmp.22372.9a7dfafbf5e8",
+    "wiki/index.md.tmp.22372.03837196a018",
+    "wiki/index.md.tmp.22372.8153249dcb2d",
+    "wiki/index.md.tmp.22372.080c00862c60",
+    "wiki/index.md.tmp.22372.d235382bea4f",
+    "wiki/pages/sources/2026-05-20-bmw-hudson-county-real-estate.md.tmp.22372.31437e78f695",
+    "wiki/pages/sources/2026-05-21-bmw-hudson-county-real-estate-call-ready.md.tmp.22372.22f5a53247e9",
+    "wiki/pages/concepts/broker-back-office-bundle.md.tmp.22372.6b8e4283cf1e",
+    "wiki/pages/concepts/named-ops-manager-tell.md",
+    "wiki/pages/concepts/commercial-deal-desk-variant.md",
+    "wiki/pages/entities/team-francesco.md",
+    "wiki/pages/entities/engel-volkers-hoboken-jc.md",
+    "wiki/pages/entities/kislak-company.md",
+    "wiki/pages/entities/compass-realty.md",
+    "wiki/pages/sources/2026-05-22-bmw-hudson-county-re-brokers-full.md",
+    "wiki/raw/agents/bmw/2026-05-20-hudson-county-real-estate.md",
+    "wiki/raw/agents/bmw/2026-05-22-hudson-county-re-brokers-full.md",
+    "wiki/raw/agents/mercedes/2026-05-20-real-estate.md",
     "wiki/pages/people/kenneth.md",
     "wiki/pages/concepts/vertical-development.md",
     "wiki/pages/concepts/somatotype.md",
@@ -220,33 +241,12 @@
     "wiki/pages/concepts/hudson-county-real-estate.md",
     "wiki/pages/concepts/hudson-county-landlord-ops-bundle.md",
     "wiki/pages/concepts/ai-chatbot-regulation.md",
-    "wiki/raw/agents/mercedes/2026-05-20-real-estate.md",
-    "wiki/raw/agents/bmw/2026-05-20-hudson-county-real-estate.md",
-    "wiki/index.md.tmp.23768.0eb40e8322fd",
-    "wiki/pages/entities/auctus-systems-and-ops.md.tmp.23768.b9f69fe7170e",
     "wiki/pages/entities/propsignal-ai.md",
-    "wiki/pages/entities/propsignal-ai.md.tmp.23768.b16c0380cdca",
     "wiki/pages/sources/2026-05-22-ultron-prop-signal-client-readiness.md",
-    "wiki/pages/sources/2026-05-22-ultron-prop-signal-client-readiness.md.tmp.23768.83a7995a0fa4",
     "wiki/raw/agents/ultron/2026-05-22-prop-signal-client-readiness.md",
     "wiki/raw/agents/aston/2026-05-22-real-estate-nj-metro.md",
     "wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md",
     "wiki/raw/agents/extro/2026-05-20-weekly-empty-state.md",
-    "wiki/raw/agents/bmw/2026-05-19-healthcare-front-office.md",
-    "wiki/raw/agents/aston/2026-05-19-healthcare-front-office.md",
-    "wiki/raw/manual/2026-05-21-jc-rent-registry-opra-draft.md",
-    "wiki/pages/entities/latitude-voyage.md",
-    "wiki/pages/entities/finch.md",
-    "wiki/pages/entities/whoop.md",
-    "wiki/pages/entities/rosebud.md",
-    "wiki/pages/entities/replika.md",
-    "wiki/raw/agents/midas/2026-05-21-cluely-variant-pack-founder-character.md",
-    "wiki/raw/agents/midas/2026-05-21-cluely-variant-pack-founder-character.md.tmp.5976.d86a9b62eb52",
-    "wiki/raw/agents/midas",
-    "wiki/pages/entities/jarvis.md.tmp.11776.dc4cafd514cf",
-    "wiki/index.md.tmp.11776.0fec8c4b40e3",
-    "wiki/index.md.tmp.11776.8d2548d3047b",
-    "wiki/pages/entities/jarvis.md.tmp.11776.6735a833c2ed",
-    "wiki/pages/sources/2026-05-20-extro-weekly-empty-state.md"
+    "wiki/raw/agents/bmw/2026-05-19-healthcare-front-office.md"
   ]
 }

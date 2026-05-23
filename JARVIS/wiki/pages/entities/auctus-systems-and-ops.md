@@ -3,7 +3,7 @@ title: Auctus Systems & Ops
 type: entity
 created: 2026-05-18
 last_updated: 2026-05-22
-sources: [2026-05-18-waiting-for-motivation-rethink, 2026-05-19-mercedes-healthcare-front-office-wedge, 2026-05-19-bmw-healthcare-front-office-leads, 2026-05-19-aston-healthcare-front-office-linkedin, 2026-05-20-mercedes-real-estate, 2026-05-21-bmw-hudson-county-real-estate-call-ready, 2026-05-22-ultron-prop-signal-client-readiness]
+sources: [2026-05-18-waiting-for-motivation-rethink, 2026-05-19-mercedes-healthcare-front-office-wedge, 2026-05-19-bmw-healthcare-front-office-leads, 2026-05-19-aston-healthcare-front-office-linkedin, 2026-05-20-mercedes-real-estate, 2026-05-21-bmw-hudson-county-real-estate-call-ready, 2026-05-22-ultron-prop-signal-client-readiness, 2026-05-22-bmw-hudson-county-re-brokers-full]
 tags: [auctus, venture, cashflow-business]
 status: draft
 ---
@@ -75,11 +75,13 @@ Auctus is the hub of one of the two wiki webs (see `wiki/CLAUDE.md` §7a). Three
 | Agent | Role | Latest ingested brief |
 |---|---|---|
 | `mercedes` | Research — verticals (real estate, IB, construction, energy, healthcare). Surfaces revenue gaps and product opportunities. | [[2026-05-20-mercedes-real-estate]] |
-| `bmw` | Lead-gen — target lists, decision-makers, buying signals, enrichment. | [[2026-05-21-bmw-hudson-county-real-estate-call-ready]] (166-row phone-verified Hudson list); prior: [[2026-05-19-bmw-healthcare-front-office-leads]] |
+| `bmw` | Lead-gen — target lists, decision-makers, buying signals, enrichment. | [[2026-05-22-bmw-hudson-county-re-brokers-full]] (92-row residential + commercial expansion, 96% named-DM rate); prior: [[2026-05-21-bmw-hudson-county-real-estate-call-ready]], [[2026-05-19-bmw-healthcare-front-office-leads]] |
 | `aston` | Marketing — LinkedIn and social content drafts grounded in behavior + persuasion psychology. | [[2026-05-19-aston-healthcare-front-office-linkedin]] |
 | `ultron` | Security + client-readiness audit — Auctus-owned products and deliverables. | [[2026-05-22-ultron-prop-signal-client-readiness]] |
 
-Healthcare-front-office briefs ingested 2026-05-20 as a coordinated set (concepts spun out: [[healthcare-front-office]], [[auctus-marketing-rules]]). Mercedes RE brief ingested 2026-05-20 (concepts spun out: [[hudson-county-real-estate]], [[hudson-county-landlord-ops-bundle]], [[broker-back-office-bundle]], [[jc-rent-control]], [[nar-settlement]], [[fincen-rre-rule]]). BMW Hudson RE call-ready list ingested 2026-05-21 — 166 rows phone-verified, every row dialable; superseded the 2026-05-20 BMW run (never ingested).
+Healthcare-front-office briefs ingested 2026-05-20 as a coordinated set (concepts spun out: [[healthcare-front-office]], [[auctus-marketing-rules]]). Mercedes RE brief ingested 2026-05-20 (concepts spun out: [[hudson-county-real-estate]], [[hudson-county-landlord-ops-bundle]], [[broker-back-office-bundle]], [[jc-rent-control]], [[nar-settlement]], [[fincen-rre-rule]]). BMW Hudson RE call-ready list ingested 2026-05-21 — 166 rows phone-verified, every row dialable; superseded the 2026-05-20 BMW run (never ingested). BMW residential + commercial expansion ingested 2026-05-22 — 92 new leads at 96% named-DM rate (concepts spun out: [[commercial-deal-desk-variant]], [[named-ops-manager-tell]]; entity stubs: [[compass-realty]], [[kislak-company]], [[engel-volkers-hoboken-jc]], [[team-francesco]]).
+
+**Strategy update from 2026-05-22 BMW run:** the "Compass = sell Gap 13 only" rule baked into [[broker-back-office-bundle]] is wrong — Compass publishes its full agent directory publicly, and Compass team leaders are direct W2 Gap 2/4 buyers. Auctus's W2 addressable universe in Hudson is materially larger than the prior framework implied. Worth a `/compass refresh`; worth a `/dispatch mercedes` to formalize Compass team leaders as a distinct ICP segment.
 
 ## Related
 

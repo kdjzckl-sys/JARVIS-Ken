@@ -12,6 +12,7 @@ Format: `- [[page-slug]] — one-line description (N sources)` where N is the co
 
 _Per-source summary pages. One row per ingested source. Newest first._
 
+- [[2026-05-22-bmw-hudson-county-re-brokers-full]] — BMW (Auctus lead-gen). 92-row residential + commercial broker expansion (96% named-DM rate, highest of three Hudson runs). **Load-bearing**: Compass NJ roster is publicly enumerable — revises [[broker-back-office-bundle]] addressable universe upward + collapses "Compass = sell Gap 13 only" rule. Commercial broker pyramid → seeds [[commercial-deal-desk-variant]] ($4–8k/mo for Kislak / M&M / Gebroe-Hammer specialists). New prospecting pattern: [[named-ops-manager-tell]].
 - [[2026-05-22-ultron-prop-signal-client-readiness]] — Ultron (security audit). PropSignal AI client-readiness sweep at commit 78956c7. 7 P0 / 9 P1 / 8 P2 / 5 P3. **Load-bearing**: app is functionally single-tenant (service_role bypasses RLS, no auth in front of Streamlit URL); the "pre-MLS" promise depends on a Zillow scrape destined to break. Gate to external customer link = Phase 1 auth interim; gate to customer #2 = real Supabase Auth (1–2 weeks app-side).
 - [[2026-05-21-bmw-hudson-county-real-estate-call-ready]] — BMW (Auctus lead-gen). 166-row phone-verified Hudson County RE call list against the Mercedes wedge; every row dialable today. Eight durable patterns (W2:W1 phone-discovery cost 5x, 50 Harrison St as densest operator hub, Bayonne Broadway W2 corridor, BoR-only W2 buyer with Compass exception) + dead-line traps (Hudson Place closed, The Agency winding down, TCJ excluded).
 - [[2026-05-20-bugatti-alt-ego-landscape-map]] — Bugatti (Alt. Ego research). Wide-aperture landscape: companion lane regulated/exiting, self-development lane open. Names Finch as biggest threat (not Character.ai), Rosebud as closest fundraising comp, reverse-acquihire as new modal exit. **Load-bearing for Alt. Ego positioning + raise path.**
@@ -39,16 +40,20 @@ _Companies, products, organizations, ventures, books, software, datasets._
 
 - [[alt-ego]] — Kenneth's gamified persona-development app; EDT theoretical anchor + Bugatti market positioning (self-dev lane, not companion lane) (draft) (5 sources)
 - [[athletic-development]] — domain entity for training, biomechanics, strength, lacrosse; Kenneth's body-keeping-up-with-athletics rail (stub) (4 sources)
-- [[auctus-systems-and-ops]] — Kenneth's AI consulting business; two named wedges (healthcare front-office; Hudson County real estate) (draft) (5 sources)
+- [[auctus-systems-and-ops]] — Kenneth's AI consulting business; two named wedges (healthcare front-office; Hudson County real estate) (draft) (8 sources)
 - [[character-ai]] — incumbent AI character chat, reverse-acquihired by Google; positioning anti-pattern for [[alt-ego]] (stub) (1 source)
+- [[compass-realty]] — publicly-traded residential brokerage; Hudson agent roster publicly enumerable; revises [[broker-back-office-bundle]] addressable universe (stub) (1 source)
+- [[engel-volkers-hoboken-jc]] — Engel & Völkers Hoboken + new JC office; sole-owner BoR Lisa Troyano-Ascolese; top same-day W2 target (stub) (1 source)
 - [[finance-career]] — domain entity for Kenneth's S&T / asset-management career path (stub)
 - [[finch]] — gamified-virtual-pet self-care app, $30M ARR bootstrapped; biggest adjacent threat to [[alt-ego]] (stub) (1 source)
 - [[jarvis]] — Kenneth's chief-of-staff system; hosts wiki + agents + workflow; first security baseline 2026-05-20 + network-CRM zero-state baseline (draft) (2 sources)
+- [[kislak-company]] — Woodbridge multifamily-only IS brokerage, 35 brokers; Hudson specialists Briones + Baxter are top [[commercial-deal-desk-variant]] leads (stub) (1 source)
 - [[latitude-voyage]] — Latitude's April 2026 release; closest structural-shape competitor to [[alt-ego]] (stub) (1 source)
 - [[philosophy-domain]] — domain entity for philosophy reading and frameworks; long-term knowledge rail (stub)
 - [[propsignal-ai]] — Kenneth's in-development pre-MLS lead-gen product for RE operators; Supabase + Streamlit; design-partner stage; auth + multi-tenancy rebuild is the gate to customer #2 (stub) (1 source)
 - [[replika]] — companion-AI cash machine; regulatory bullseye; monetization floor benchmark (stub) (1 source)
 - [[rosebud]] — AI journaling app; $6M Seed Bessemer-led; closest fundraising comp for [[alt-ego]] (stub) (1 source)
+- [[team-francesco]] — Christie's IRE Group Hoboken; full team capture; canonical example of [[named-ops-manager-tell]] (stub) (1 source)
 - [[whoop]] — wearable + AI coach; $10.1B Series G; ceiling comp + demographic-gap argument for [[alt-ego]] (stub) (1 source)
 
 ---
@@ -72,7 +77,8 @@ _Ideas, frameworks, theories, methods, mental models._
 - [[ai-chatbot-regulation]] — CA SB 243 + Utah HB 452 + NY suicide-protocol law + FTC 6(b); positioning constraint for [[alt-ego]] (stub) (1 source)
 - [[auctus-marketing-rules]] — Auctus content style sheet: don't-say-AI, price-as-qualifier, scene>stat, no fabricated stats (draft) (1 source)
 - [[biomechanics]] — hub: kinematics/kinetics, principles, sport-injury pairs, three load-bearing numbers (draft) (3 sources)
-- [[broker-back-office-bundle]] — Auctus W2 product hypothesis for Hudson RE: Deal Desk + Compliance Co-Pilot, $2–4k/mo; Day 2 hot dial list of 10 BoRs (draft) (2 sources)
+- [[broker-back-office-bundle]] — Auctus W2 product hypothesis for Hudson RE: Deal Desk + Compliance Co-Pilot, $2–4k/mo; Day 2 hot dial list of 10 BoRs; Compass team leaders now in addressable universe (draft) (3 sources)
+- [[commercial-deal-desk-variant]] — Auctus W2 variant for commercial multifamily IS brokers (LOI + OM + comp-pack + lender-package automation, $4–8k/mo); Kislak / M&M / Gebroe-Hammer DMs (stub) (1 source)
 - [[cook-greuter-stages]] — extended 10-stage EDT model with crosswalk to Loevinger (draft) (2 sources)
 - [[ego-development-theory]] — hub: Loevinger-Cook-Greuter tradition, stages, intervention research (draft) (3 sources)
 - [[enneagram]] — 9-type personality system; Narrative Tradition; Daniels 2018 study (draft) (1 source)
@@ -82,10 +88,12 @@ _Ideas, frameworks, theories, methods, mental models._
 - [[gtm]] — go-to-market patterns hub; wedge-by-vertical thesis (Auctus sales-led/founder-led stack) (draft) (4 sources)
 - [[healthcare-front-office]] — Auctus's first named sub-vertical: independent practices 5–25 providers + FQHCs; buyer/EHR/title patterns (draft) (3 sources)
 - [[hudson-county-landlord-ops-bundle]] — Auctus W1 product hypothesis: Tyler-portal filer + rent-setter + NJ eviction drafter, $600–1,200/mo; Day 1 hot dial list of 10 owner-operators (draft) (2 sources)
-- [[hudson-county-real-estate]] — Auctus's second named sub-vertical: NJ/NY-metro small/mid operators, Hudson-weighted; two-bundle wedge (draft) (3 sources)
+- [[hudson-county-real-estate]] — Auctus's second named sub-vertical: NJ/NY-metro small/mid operators, Hudson-weighted; two-bundle wedge + commercial variant (draft) (5 sources)
 - [[jc-rent-control]] — JC/Hoboken Chapter 260 + Tyler portal + Ord. 25-125 + Oct 2025 Min Penalty Ord. — W1 regulatory anchor; OPRA unlock open TODO (stub) (2 sources)
+- [[named-ops-manager-tell]] — prospecting tell: top-producer team publishing a named Operations Manager = warmest W2 immediate-call signal (stub) (1 source)
 - [[nar-settlement]] — buyer-rep + commission-disclosure regime; W2 regulatory anchor; Corcoran SS/Liberty live consolidation signal (stub) (2 sources)
 - [[reverse-acquihire-pattern]] — Inflection→MSFT, Character→Google, Limitless→Meta; new modal consumer-AI exit; bifurcates [[alt-ego]] raise path (stub) (1 source)
+
 - [[kinetic-chain]] — force transfer through body segments; sport-specific applications (draft) (4 sources)
 - [[loevinger-stages]] — original E1–E10 codes and stage table (draft) (2 sources)
 - [[meaning-making]] — what the ego does per EDT (draft) (3 sources)

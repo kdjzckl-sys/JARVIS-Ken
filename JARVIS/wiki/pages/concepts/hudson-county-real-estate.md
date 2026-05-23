@@ -3,7 +3,7 @@ title: Hudson County real estate (small/mid operator sub-vertical)
 type: concept
 created: 2026-05-20
 last_updated: 2026-05-22
-sources: [2026-05-20-mercedes-real-estate, 2026-05-20-bmw-hudson-county-real-estate, 2026-05-21-bmw-hudson-county-real-estate-call-ready, 2026-05-22-ultron-prop-signal-client-readiness]
+sources: [2026-05-20-mercedes-real-estate, 2026-05-20-bmw-hudson-county-real-estate, 2026-05-21-bmw-hudson-county-real-estate-call-ready, 2026-05-22-ultron-prop-signal-client-readiness, 2026-05-22-bmw-hudson-county-re-brokers-full]
 tags: [auctus, real-estate, hudson-county, gtm, sub-vertical]
 status: draft
 ---
@@ -22,7 +22,13 @@ The second sub-vertical [[auctus-systems-and-ops]] is wedging into. **NJ/NY-metr
 | Independent title shop (1–10 employees) | Owner / lead examiner | direct | Tooling-MISSING window for FinCEN RRE + closing-status concierge. |
 | Mortgage broker shop (1–20 LOs) | Owner / sales manager | direct | Compliance overhang heavier than RE (TRID/ECOA/Reg Z); ship-time risk. |
 
-**Broker-of-record is the W2 buyer 100% of the time** — not team leader, not office manager, not listing agent. Reconfirmed in [[2026-05-21-bmw-hudson-county-real-estate-call-ready]] across Howard Hanna Rand (Armagno), Corcoran SS (Smith + Covello), Century 21 Viewpoint (Von Byrden), KW (Hoboken + JC), Weichert (Hoboken + Bayonne), Coldwell Banker (Hoboken + JC). **Compass is the only exception** — back-office centralized; sell Gap 13 not Gap 2/4.
+**Broker-of-record is the W2 buyer 100% of the time** — not team leader, not office manager, not listing agent. Reconfirmed in [[2026-05-21-bmw-hudson-county-real-estate-call-ready]] across Howard Hanna Rand (Armagno), Corcoran SS (Smith + Covello), Century 21 Viewpoint (Von Byrden), KW (Hoboken + JC), Weichert (Hoboken + Bayonne), Coldwell Banker (Hoboken + JC).
+
+**Compass exception revised 2026-05-22.** Earlier framework said "Compass = back-office centralized at franchisor; sell Gap 13 only." [[2026-05-22-bmw-hudson-county-re-brokers-full]] demonstrated this was an assumption, not a fact — Compass publishes its full Hudson agent directory at `/agents/locations/hoboken-nj/31282/` and `/agents/locations/jersey-city-nj/31167/` with verified `firstname.lastname@compass.com` emails. Compass team leaders (Joelle Chilazi Group, Eddie Perez Group, Mumoli Collective, etc.) own their own production stacks outside the Compass platform and are direct W2 Gap 2/4 buyers. See [[compass-realty]]. Same likely true for KW (verify), Sotheby's (verify), Christie's (verified — [[team-francesco]] runs independently). **The "franchise = unreachable" heuristic should be replaced with "check if they publish a public agent directory; if yes, target team leaders directly."**
+
+**Commercial brokers are a separate ICP, not a downsell.** The 2026-05-22 run surfaced a pyramid: institutional vice chairs at Cushman / CBRE / JLL (top — out of W2 envelope, awareness-only) and Hudson-specialist multifamily IS brokers at [[kislak-company]] / Marcus & Millichap / Gebroe-Hammer (base — fit the Auctus W2 envelope but with different docs and a different pitch). See [[commercial-deal-desk-variant]] for the proposed $4-8k/mo bundle.
+
+**Prospecting filter from 2026-05-22:** [[named-ops-manager-tell]] — when a top-producer team publishes a named Operations Manager on the team page, they're signaling back-office is a meaningful bottleneck. That ops manager is the warmest immediate-call signal, warmer than the BoR. Canonical example: Rashella Zaslavsky at [[team-francesco]].
 
 ## Segment dynamics
 
@@ -36,14 +42,15 @@ The second sub-vertical [[auctus-systems-and-ops]] is wedging into. **NJ/NY-metr
 
 In parallel with the two bundles below, [[propsignal-ai]] is the candidate **product** for this same buyer — a pre-MLS lead-gen tool surfacing distressed-seller signals (Pre-Foreclosure, Probate, Absentee Owner, etc.) for the multifamily owner / broker-of-record cohort. As of the 2026-05-22 Ultron audit it is design-partner-stage only — single-tenant, no auth in front of the URL — and not multi-tenant ready until the 1–2-week Supabase Auth rebuild ships. **Implication for this wedge**: the Hudson dial list ([[2026-05-21-bmw-hudson-county-real-estate-call-ready]]) is operationally ahead of PropSignal. Outbound should lead with the bundles, not the product, until Phase 2 of P0-1 ships. PropSignal can run hand-held as a side dish for whichever bundle customer becomes the design partner. See [[2026-05-22-ultron-prop-signal-client-readiness]].
 
-## The Auctus wedge — two bundles
+## The Auctus wedge — two bundles + one variant
 
-[[2026-05-20-mercedes-real-estate]] names two parallel bundles:
+[[2026-05-20-mercedes-real-estate]] names two parallel bundles; the 2026-05-22 BMW run added a commercial variant.
 
 | Bundle | Gaps | Buyer | ACV | Why now |
 |---|---|---|---|---|
 | [[hudson-county-landlord-ops-bundle]] | Gap 5 (Tyler-portal filer) + Gap 14 (rent-setter) + Gap 18 (NJ eviction drafter) | multifamily owner / PM, 4–500 units in JC/Hoboken | $600–1,200/mo | 2025 JC crackdown + Min Penalty Ord. + Ord. 25-125 = pain just got teeth |
-| [[broker-back-office-bundle]] | Gap 2 (Deal Desk) + Gap 4 (Compliance Co-Pilot) | broker-of-record at 10–30-agent independent brokerage | $2–4k/mo | NAR settlement workflow shock 2024–25 |
+| [[broker-back-office-bundle]] | Gap 2 (Deal Desk) + Gap 4 (Compliance Co-Pilot) | broker-of-record at 10–30-agent independent brokerage (now including Compass team leaders, per [[compass-realty]]) | $2–4k/mo | NAR settlement workflow shock 2024–25 |
+| [[commercial-deal-desk-variant]] | LOI + OM + comp-pack + lender-package automation | commercial multifamily IS broker at lean specialist firm (Kislak, M&M, Gebroe-Hammer) | $4–8k/mo | Hudson commercial multifamily deal flow concentration in a narrow base of specialist DMs |
 
 Plays explicitly skipped: Gap 1 (leasing AI — Zuma/EliseAI/Funnel crowded), Gap 12 (tenant screening — RentRedi/TurboTenant commoditized), Gap 8/16 (mortgage — compliance overhang). Plays held for later: Gap 3 (work-order triage — needs Buildium/AppFolio partnership), Gap 7 (FinCEN — spec now, ship on appeal clarity).
 
