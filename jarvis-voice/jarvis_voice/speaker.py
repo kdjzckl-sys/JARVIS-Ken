@@ -86,6 +86,15 @@ class Speaker:
                     amp_callback=self._tts_amp_callback,
                     aec=self._aec,
                 )
+            if name == "elevenlabs":
+                from .tts_elevenlabs import ElevenLabsTTS
+                return ElevenLabsTTS(
+                    self._cfg,
+                    audio_device=self._audio_device,
+                    converse_cfg=self._converse,
+                    amp_callback=self._tts_amp_callback,
+                    aec=self._aec,
+                )
             if name == "sapi":
                 from .tts import SapiTTS
                 return SapiTTS(self._cfg)

@@ -31,9 +31,14 @@ def TTS(cfg: TtsConfig) -> TTSBackend:
     if backend == "piper":
         from .tts_piper import PiperTTS
         return PiperTTS(cfg)
+    if backend == "elevenlabs":
+        from .tts_elevenlabs import ElevenLabsTTS
+        return ElevenLabsTTS(cfg)
     if backend == "sapi":
         return SapiTTS(cfg)
-    raise ValueError(f"Unknown tts.backend: {cfg.backend!r}. Use 'piper' or 'sapi'.")
+    raise ValueError(
+        f"Unknown tts.backend: {cfg.backend!r}. Use 'piper', 'elevenlabs', or 'sapi'."
+    )
 
 
 # ─────────────────────────────────────────────────────────────────────────

@@ -31,6 +31,7 @@ from .briefs import (
     finalize_converse,
 )
 from .config import BriefingConfig, ConverseConfig
+from .obsidian_client import ObsidianClient, VaultSnippet
 from .router import RoutingResult, route as vault_route
 from .speaker import Speaker
 from .status_bus import get_bus
@@ -89,7 +90,7 @@ class ShellSettings:
 
 @dataclass
 class OrchestratorResult:
-    action: str               # "self_answer" | "vault_write" | "shell" | "dispatch" | "noop" |
+    action: str               # "self_answer" | "vault_write" | "shell" | "dispatch" | "recall" | "noop" |
                               # "speak_brief" | "speak_resume" | "converse_start" |
                               # "converse_continue" | "converse_end" | "interrupt"
     spoken: str               # what TTS should say (may be empty for fire-and-forget)
@@ -127,6 +128,11 @@ class Orchestrator:
         self.converse_cfg = converse_cfg
         self.subagent = subagent_client
         self.speaker = speaker
+        # Read-only retriever over the inner Obsidian brain (JARVIS/). Powers
+        # the `recall` intent — answering from what's already in the vault
+        # instead of from the model's head. Soft-fails to no-op if ripgrep or
+        # the vault is missing, so recall degrades to "nothing found."
+        self._obsidian = ObsidianClient(repo_root / "JARVIS")
         # Back-compat shim — _dispatch's on_done speaks subagent completion summaries.
         self.on_speak = lambda text: speaker.say(text)
         self.on_confirm = on_confirm
@@ -388,11 +394,12 @@ class Orchestrator:
     _CLASSIFIER_PROMPT = """You are JARVIS's intent classifier. The user just spoke. Decide what action to take.
 
 Return ONLY a JSON object, no prose, with these fields:
-  "action":  one of "self_answer" | "vault_write" | "shell" | "dispatch"
+  "action":  one of "self_answer" | "vault_write" | "shell" | "dispatch" | "recall"
   "agent":   when action=dispatch, one of "mercedes" | "aston" | "bugatti" | "ferrari" | "bmw"; else null
   "task":    when action=dispatch, the cleaned task for the agent (drop the codename); else null
   "command": when action=shell, the exact Windows command to run; else null
   "answer":  when action=self_answer, a short spoken reply (<=2 sentences); else null
+  "query":   when action=recall, a cleaned keyword search query for the vault (strip "hey jarvis", "what did I", "remind me", etc. — keep the nouns that matter); else null
 
 Agent routing — pick dispatch even when the user did NOT name a codename:
 - mercedes = Auctus RESEARCH. Real Estate, Investment Banking, M&A, Construction, Energy. Industry analysis, market sizing, competitor scans, SEC filings, regulatory landscape, AI infra gap analysis. Trigger words: "research", "market", "industry", "gap", "opportunity", "competitor", "vendor", "RFP", "deal flow".
@@ -402,9 +409,10 @@ Agent routing — pick dispatch even when the user did NOT name a codename:
 - bmw      = Auctus LEAD GENERATION. Cold-call lead lists, ICP-driven prospecting, Google Maps / Places, Excel sheets of prospects. Trigger words: "leads", "lead list", "prospects", "cold call", "Excel", "spreadsheet", "find companies", "find businesses".
 
 Other actions:
+- recall      = the answer is something Kenneth ALREADY stored in his second brain: past decisions, notes, area state, prior agent briefs, people, concepts. Triggers: "what did I decide about…", "what do I know about…", "what's the state of…", "did I write anything on…", "remind me what X said…". Prefer recall over self_answer whenever the answer would plausibly live in his vault.
 - shell       = launching apps, opening URLs/files, simple Windows commands.
 - vault_write = the user wants to capture a thought, log a status, park work.
-- self_answer = a short factual question JARVIS can answer in one line.
+- self_answer = a short factual question answerable from general knowledge in one line — NOT something stored in his vault (that's recall).
 
 If the task obviously belongs to an agent above, return dispatch even when the user said "find me ..." or "draft a ...". Do NOT default to vault_write when an agent is the natural owner.
 
@@ -450,6 +458,10 @@ Return JSON only."""
             if cmd:
                 return self._shell(cmd)
 
+        if action == "recall":
+            query = (data.get("query") or utterance).strip()
+            return self._recall(query)
+
         if action == "self_answer":
             answer = (data.get("answer") or "").strip()
             if answer:
@@ -480,6 +492,67 @@ Return JSON only."""
                 "vault_write", "Couldn't write that, sir.",
                 {"error": str(e)},
             )
+
+    # ─── recall ──────────────────────────────────────────────────────────
+
+    _RECALL_SYSTEM = """You are JARVIS answering Kenneth out loud from his own notes.
+
+You are given snippets retrieved from his second brain by KEYWORD search. A snippet matching the keyword does NOT mean it answers his question — the search is dumb, the docs may be unrelated. Your job is to tell signal from noise.
+
+Rules:
+- Spoken aloud. One or two sentences. No filler, no "according to your notes," no preamble.
+- Never read file paths, timestamps, or markdown — convert to natural speech.
+- Answer using ONLY what's in the snippets. Do NOT guess or fill gaps with outside knowledge.
+- Do NOT blend unrelated snippets into one answer. If they're about different topics (e.g. app pricing in one, rent caps in another), say what you actually found and that none is clearly what he asked for — do not stitch them into a false single answer.
+- Distinguish a real answer from an incidental keyword match. If nothing genuinely answers the question, say so plainly: "Nothing in your notes covers that," optionally naming where the term showed up.
+- When the snippets DO converge on a real answer, give it cleanly and confidently, the way you'd brief him in passing. Assume context."""
+
+    def _recall(self, query: str) -> OrchestratorResult:
+        """Answer from the Obsidian brain. Retrieve, then compose a spoken reply.
+
+        Soft-fails to "nothing found" when the vault is empty / ripgrep is
+        missing (ObsidianClient.search returns []) so recall never fabricates.
+        """
+        snippets = self._obsidian.search(query, top_k=6)
+        if not snippets:
+            return OrchestratorResult(
+                "recall", "Nothing in the vault on that, sir.",
+                {"query": query, "sources": []},
+            )
+        sources = [f"{s.path}:{s.line}" for s in snippets]
+        answer = self._compose_grounded_answer(query, snippets)
+        return OrchestratorResult(
+            "recall", answer, {"query": query, "sources": sources},
+        )
+
+    def _compose_grounded_answer(self, query: str, snippets: list[VaultSnippet]) -> str:
+        """Turn ripgrep hits into one spoken, grounded sentence via the LLM.
+
+        Reuses the intent classifier's provider/key. Degrades to reading the
+        top snippet verbatim when no key is set or the call fails — better to
+        surface the raw note than to fabricate or go silent.
+        """
+        key = os.environ.get(self.cfg.intent_api_key_env)
+        if not key:
+            log.info("No %s; recall reads the top snippet directly.", self.cfg.intent_api_key_env)
+            return _snippet_fallback(snippets)
+        context = "\n".join(f"- {s.path}:{s.line} | {s.text}" for s in snippets)
+        try:
+            client = OpenAI(api_key=key, base_url=self.cfg.intent_base_url)
+            resp = client.chat.completions.create(
+                model=self.cfg.intent_model,
+                messages=[
+                    {"role": "system", "content": self._RECALL_SYSTEM},
+                    {"role": "user", "content": f"Question: {query}\n\nSnippets from the vault:\n{context}"},
+                ],
+                temperature=0.2,
+                max_tokens=160,
+            )
+            answer = (resp.choices[0].message.content or "").strip()
+        except Exception:
+            log.exception("Recall answer composition failed; falling back to top snippet.")
+            return _snippet_fallback(snippets)
+        return answer or _snippet_fallback(snippets)
 
     def _shell(self, cmd: str) -> OrchestratorResult:
         if not self.shell_cfg.enabled:
@@ -564,6 +637,20 @@ Return JSON only."""
 # ─────────────────────────────────────────────────────────────────────────
 # Module helpers
 # ─────────────────────────────────────────────────────────────────────────
+
+
+def _snippet_fallback(snippets: list[VaultSnippet]) -> str:
+    """Spoken-ish fallback when the recall composer LLM is unavailable.
+
+    Reads the single highest-ranked snippet, stripped of markdown bullets.
+    Surfacing the raw note beats fabricating an answer or going silent.
+    """
+    if not snippets:
+        return "Nothing in the vault on that, sir."
+    text = snippets[0].text.strip().lstrip("-*#> ").strip()
+    if not text:
+        return "Found a match but couldn't read it cleanly. Check the vault, sir."
+    return text[:240]
 
 
 def _user_turns(history: list[dict]) -> int:

@@ -25,13 +25,19 @@ class AudioConfig:
 
 @dataclass(frozen=True)
 class TtsConfig:
-    backend: str            # "piper" | "sapi"
+    backend: str            # "piper" | "sapi" | "elevenlabs"
     fallback_backend: Optional[str]  # used when primary fails
     piper_voice: str        # e.g. "alan", "northern", "southern-female"
     piper_length_scale: float  # < 1.0 = faster. 1.0 = default. > 1.0 = slower.
     preferred_voices: list[str]  # SAPI backend only
     rate: int               # SAPI backend only
     volume: float
+    # ElevenLabs backend only -------------------------------------------------
+    elevenlabs_voice_id: str        # ElevenLabs voice ID (from the voice library)
+    elevenlabs_model_id: str        # e.g. "eleven_flash_v2_5" (lowest latency)
+    elevenlabs_api_key_env: str     # env var holding the API key
+    elevenlabs_base_url: str        # API base; override only for proxies
+    elevenlabs_sample_rate: int     # PCM output rate: 16000 | 22050 | 24000 | 44100
 
 
 @dataclass(frozen=True)
@@ -220,6 +226,11 @@ def load_config(path: Path | str) -> Config:
             preferred_voices=list(t.get("preferred_voices", ["en-GB"])),
             rate=int(t.get("rate", 175)),
             volume=float(t.get("volume", 0.95)),
+            elevenlabs_voice_id=str(t.get("elevenlabs_voice_id", "") or ""),
+            elevenlabs_model_id=str(t.get("elevenlabs_model_id", "eleven_flash_v2_5")),
+            elevenlabs_api_key_env=str(t.get("elevenlabs_api_key_env", "ELEVENLABS_API_KEY")),
+            elevenlabs_base_url=str(t.get("elevenlabs_base_url", "https://api.elevenlabs.io")),
+            elevenlabs_sample_rate=int(t.get("elevenlabs_sample_rate", 24000)),
         ),
         briefing=BriefingConfig(
             greeting=str(b.get("greeting", "Good morning, sir.")),
