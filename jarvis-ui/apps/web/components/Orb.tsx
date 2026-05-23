@@ -104,6 +104,11 @@ function ParticleOrb({ state, amplitude, palette, reducedMotion }: ParticleOrbPr
   const colorPrimary = useMemo(() => new THREE.Color(), []);
   const colorSecondary = useMemo(() => new THREE.Color(), []);
   const smoothedAmp = useRef(0);
+  // Audio-scaled time accumulator. Grows faster when amplitude is high so the
+  // whole animation (drift, band, breath, rotation) speeds up with voice —
+  // covers both JARVIS speaking (output volume) and the user speaking (input
+  // volume), since OrbStage selects the right source from conv.mode.
+  const audioTimeRef = useRef(0);
 
   const geometry = useMemo(() => new THREE.TetrahedronGeometry(TET_RADIUS), []);
   const material = useMemo(
@@ -142,7 +147,6 @@ function ParticleOrb({ state, amplitude, palette, reducedMotion }: ParticleOrbPr
 
   useFrame(({ clock }, delta) => {
     if (reducedMotion || !meshRef.current) return;
-    const t = clock.getElapsedTime();
     const cfg = modeRef.current;
 
     // Amplitude easing — fast attack, slow release. Same shape as the prior
@@ -154,6 +158,13 @@ function ParticleOrb({ state, amplitude, palette, reducedMotion }: ParticleOrbPr
         : 1 - Math.exp(-delta / 0.25);
     smoothedAmp.current += (ampTarget - smoothedAmp.current) * k;
     const a = smoothedAmp.current;
+
+    // Audio-scaled time advance — at amp=0 runs at 1x (state-driven baseline);
+    // at amp=1 runs at 1.8x. Replaces clock.getElapsedTime() in every motion
+    // formula below so voice (his or yours) speeds the whole animation up.
+    const speedScale = 1 + a * 0.8;
+    audioTimeRef.current += delta * speedScale;
+    const t = audioTimeRef.current;
 
     // Resolve palette once per frame.
     const p = paletteRef.current;
@@ -305,10 +316,12 @@ export function Orb({
       lastT = now;
       const cfg = MODES[stateRef.current];
       const a = ampRef.current;
-      // Match the shader's uScale breath, slightly amplified so a 1px
-      // dotted ring reads at all. Audio amp adds extra push when live.
-      phase += dt * cfg.pulseHz * 2 * Math.PI;
-      rotation += dt * cfg.speed * 6;
+      // Same audio-scale shape as ParticleOrb — amp=0 → 1x, amp=1 → 1.8x.
+      // Drives both the breath frequency and the rotation rate so the ring
+      // visibly accelerates when JARVIS or the user speaks.
+      const speedScale = 1 + a * 0.8;
+      phase += dt * cfg.pulseHz * 2 * Math.PI * speedScale;
+      rotation += dt * cfg.speed * 6 * speedScale;
       const breath = Math.sin(phase) * cfg.pulse * 1.8 + a * 0.18;
       const scale = 1 + breath;
       if (ringRef.current) {

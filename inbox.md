@@ -23,3 +23,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-05-20] For tomorrow's brief: two new wiki stub entities have zero sources — `[[finance-career]]` and `[[philosophy-domain]]`. Created today during the orphan-source audit. If they sit empty for 60+ days they'll show up in stub-debt lint. Surface as an open loop so the next finance or philosophy ingest routes through them and they accrete content.
 [2026-05-22 08:45] aston ran — `JARVIS/wiki/raw/agents/aston/2026-05-22-real-estate-nj-metro.md (turns=4, cost=$1.3427)
 - [2026-05-22 10:24] dispatch
+- [2026-05-23 07:00] bugatti watchlist empty — needs refill (file `areas/alt-ego/bugatti/watchlist.md` does not exist; autonomous bugatti run aborted)
+[2026-05-23 10:51] bugatti ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bugatti\2026-05-23T10-49-33.log) (turns=7, cost=$0.413)
+[2026-05-23 10:56] kenny ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-05-23T10-49-33.log) (turns=2, cost=$1.7204)
+- [2026-05-23 13:49] [SHELL-DENIED] `start https://www.google.com` — not on allowlist

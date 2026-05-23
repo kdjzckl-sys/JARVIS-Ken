@@ -24,3 +24,17 @@
 2026-05-22T09:27:26 night=2026-05-22T09-26 agent=extro iter=1 dry_run_would_invoke_runner
 2026-05-22T09:27:26 night=2026-05-22T09-26 agent=extro done iters=1 final_score=8 spend=0 minutes=0.2
 2026-05-22T09:27:26 night=2026-05-22T09-26 autoresearch_end total_spend=0 candidates_processed=6
+2026-05-23T10:49:33 night=2026-05-23T10-49 autoresearch_start
+2026-05-23T10:49:41 night=2026-05-23T10-49 skip agent=bugatti reason=brief_too_old hours=70.3
+2026-05-23T10:49:41 night=2026-05-23T10-49 skip agent=ferrari reason=brief_too_old hours=81.8
+2026-05-23T10:49:42 night=2026-05-23T10-49 skip agent=ford reason=brief_too_old hours=71.6
+2026-05-23T10:49:42 night=2026-05-23T10-49 skip agent=kenny reason=no_briefs_yet
+2026-05-23T10:49:42 night=2026-05-23T10-49 skip agent=extro reason=brief_too_old hours=70.3
+2026-05-23T10:49:43 night=2026-05-23T10-49 candidates=3 agents=mercedes,aston,bmw
+2026-05-23T10:50:13 night=2026-05-23T10-49 agent=mercedes start initial_score=20 brief=JARVIS/wiki/raw/agents/mercedes/2026-05-20-real-estate.md
+2026-05-23T10:50:14 night=2026-05-23T10-49 agent=mercedes skip reason=already_at_ceiling total=20
+2026-05-23T10:50:49 night=2026-05-23T10-49 agent=aston start initial_score=19 brief=JARVIS/wiki/raw/agents/aston/2026-05-22-real-estate-nj-metro.md
+2026-05-23T10:50:49 night=2026-05-23T10-49 agent=aston skip reason=already_at_ceiling total=19
+2026-05-23T10:51:14 night=2026-05-23T10-49 agent=bmw start initial_score=19 brief=JARVIS/wiki/raw/agents/bmw/2026-05-22-hudson-county-re-brokers-full.md
+2026-05-23T10:51:14 night=2026-05-23T10-49 agent=bmw skip reason=already_at_ceiling total=19
+2026-05-23T10:51:14 night=2026-05-23T10-49 autoresearch_end total_spend=0 candidates_processed=3

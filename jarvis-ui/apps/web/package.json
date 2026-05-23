@@ -7,12 +7,14 @@
     "build": "next build",
     "start": "next start -p 3001",
     "typecheck": "tsc --noEmit",
-    "bootstrap:gcal": "node scripts/bootstrap-google-oauth.mjs"
+    "bootstrap:gcal": "node scripts/bootstrap-google-oauth.mjs",
+    "postinstall": "node scripts/copy-vad-assets.mjs"
   },
   "dependencies": {
     "@elevenlabs/react": "^1.6.1",
     "@react-three/fiber": "^9.6.1",
     "@react-three/postprocessing": "^3.0.4",
+    "@ricky0123/vad-web": "^0.0.30",
     "clsx": "^2.1.1",
     "googleapis": "^171.4.0",
     "next": "^15.5.0",

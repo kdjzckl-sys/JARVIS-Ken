@@ -19,7 +19,9 @@
       "Bash(xargs -I {} grep -lE \"\\(sk-|sk_live|sk_test|SUPABASE_SERVICE_ROLE|service_role|API_KEY=|SECRET=|PASSWORD=|TOKEN=|ANTHROPIC_API_KEY\\)\" {})",
       "Bash(awk 'NR>1' \"C:/Users/lionelke/Downloads/JARVIS/JARVIS/wiki/raw/agents/bmw/2026-05-20-hudson-county-real-estate.csv\")",
       "WebFetch(domain:www.jerseycitynj.gov)",
-      "Bash(npm install *)"
+      "Bash(npm install *)",
+      "Bash(./.venv/Scripts/python.exe -m py_compile jarvis_voice/orchestrator.py)",
+      "Bash(./.venv/Scripts/python.exe -c \"from jarvis_voice.obsidian_client import ObsidianClient, VaultSnippet; print\\('IMPORT OK:', ObsidianClient.__name__, VaultSnippet.__name__\\)\")"
     ]
   }
 }
