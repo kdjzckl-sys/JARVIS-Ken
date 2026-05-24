@@ -50,19 +50,36 @@ const MODES: Record<
 };
 
 /**
- * Distinct color override per state. The sphere reads this when no agent is
- * dispatched; an agent palette wins when present. Hues chosen for visible
- * separation between states — listening (teal) ≠ thinking (violet) ≠
- * talking (mint).
+ * Single JARVIS blue. Every state uses this hue — what differentiates the
+ * states is intensity, pulse rate, and motion (see MODES + STATE_INTENSITY),
+ * not color. Agent palettes still override on dispatch.
+ *   Tune-in-one-place:
+ *     #00B8FF — current; bright cyan-blue
+ *     #1FB6FF — slightly softer
+ *     #00D4FF — closer to MCU HUD blue
  */
-const STATE_COLOR: Record<OrbState, string> = {
-  idle: "#7ec4ff",       // light blue — at rest
-  connecting: "#9ad3ff", // slightly warmer blue — handshake
-  listening: "#5eead4",  // teal — receptive (matches app accent)
-  thinking: "#a78bfa",   // violet — processing
-  talking: "#86efac",    // mint — speaking back
-  error: "#ff7070",      // red — failure
+const ORB_BLUE = "#00B8FF";
+
+/**
+ * Per-state energy multiplier. Brightens or dims the orb without touching
+ * hue. Combined with MODES (pulse/speed/distort), this is how the eye reads
+ * "what is JARVIS doing right now" — calm idle, hot listening, dim error.
+ */
+const STATE_INTENSITY: Record<OrbState, number> = {
+  idle: 0.85,
+  connecting: 0.85,
+  listening: 1.0,
+  thinking: 1.05,
+  talking: 1.15,
+  error: 0.55,
 };
+
+/**
+ * Exponential smoothing time constant for state transitions. ~95% of the way
+ * to target in 3×TAU (~600ms) — matches the "transition: 600ms" feel of the
+ * CSS spec without the harsh keyframe restart on state flips.
+ */
+const STATE_TRANSITION_TAU = 0.2;
 
 const PARTICLE_COUNT = 6000;
 const SPHERE_RADIUS = 0.9;
@@ -91,8 +108,16 @@ function ParticleOrb({ state, amplitude, palette, reducedMotion }: ParticleOrbPr
   const meshRef = useRef<THREE.InstancedMesh>(null);
   const groupRef = useRef<THREE.Group>(null);
 
-  const modeRef = useRef(MODES[state]);
-  modeRef.current = MODES[state];
+  // Target mode/intensity refreshed every render; smoothed values lerp toward
+  // them inside useFrame so state flips never snap. Initialized to the
+  // current state's values so the very first frame is on-target (no flash).
+  const targetMode = useRef(MODES[state]);
+  targetMode.current = MODES[state];
+  const smoothMode = useRef({ ...MODES[state] });
+  const targetIntensity = useRef(STATE_INTENSITY[state]);
+  targetIntensity.current = STATE_INTENSITY[state];
+  const smoothIntensity = useRef(STATE_INTENSITY[state]);
+
   const ampRef = useRef(amplitude);
   ampRef.current = amplitude;
   const paletteRef = useRef(palette);
@@ -136,7 +161,7 @@ function ParticleOrb({ state, amplitude, palette, reducedMotion }: ParticleOrbPr
       );
       dummy.updateMatrix();
       meshRef.current.setMatrixAt(i, dummy.matrix);
-      colorScratch.set("#7ec4ff");
+      colorScratch.set(ORB_BLUE);
       meshRef.current.setColorAt(i, colorScratch);
     }
     meshRef.current.instanceMatrix.needsUpdate = true;
@@ -147,7 +172,22 @@ function ParticleOrb({ state, amplitude, palette, reducedMotion }: ParticleOrbPr
 
   useFrame(({ clock }, delta) => {
     if (reducedMotion || !meshRef.current) return;
-    const cfg = modeRef.current;
+
+    // Smooth mode params + intensity toward their targets. Same exp-smoothing
+    // shape as the amplitude easing below. With TAU=0.2s, a state flip
+    // visibly settles over ~600ms — long enough to read as a transition,
+    // short enough not to feel sluggish.
+    const kState = 1 - Math.exp(-delta / STATE_TRANSITION_TAU);
+    const tm = targetMode.current;
+    const sm = smoothMode.current;
+    sm.distort += (tm.distort - sm.distort) * kState;
+    sm.speed += (tm.speed - sm.speed) * kState;
+    sm.pulse += (tm.pulse - sm.pulse) * kState;
+    sm.pulseHz += (tm.pulseHz - sm.pulseHz) * kState;
+    smoothIntensity.current +=
+      (targetIntensity.current - smoothIntensity.current) * kState;
+    const cfg = smoothMode.current;
+    const intensity = smoothIntensity.current;
 
     // Amplitude easing — fast attack, slow release. Same shape as the prior
     // shader's smoothing so audio reactivity feels identical.
@@ -221,7 +261,9 @@ function ParticleOrb({ state, amplitude, palette, reducedMotion }: ParticleOrbPr
       } else {
         colorScratch.copy(colorPrimary);
       }
-      const lift = 0.7 + band * 0.9 + a * 0.4;
+      // State intensity multiplies through here — same blue everywhere,
+      // brighter on listening/thinking/talking, dimmer on idle/error.
+      const lift = (0.7 + band * 0.9 + a * 0.4) * intensity;
       colorScratch.multiplyScalar(lift);
       mesh.setColorAt(i, colorScratch);
     }
@@ -281,7 +323,7 @@ export function Orb({
   // color so listening / thinking / talking are visually distinct.
   const palette: OrbPalette = dispatched
     ? AGENTS[dispatched].orbPalette
-    : { primary: STATE_COLOR[state] };
+    : { primary: ORB_BLUE };
 
   const [reducedMotion, setReducedMotion] = useState(false);
   useEffect(() => {
@@ -292,10 +334,11 @@ export function Orb({
     return () => m.removeEventListener("change", onChange);
   }, []);
 
-  // Ring follows the sphere — breathing scale + slow rotation driven by the
-  // same per-state MODES table as the shader. Phase and rotation are
-  // accumulators so changes to pulseHz/speed (on state transitions) don't
-  // jerk the sine wave or snap the rotation.
+  // Ring follows the sphere — breathing scale, slow rotation, and per-state
+  // opacity. All three smoothed toward their targets with the same TAU as
+  // the particle shader, so state flips animate instead of snapping. Phase
+  // and rotation are accumulators so a pulseHz change mid-cycle doesn't jerk
+  // the sine wave.
   const ringRef = useRef<HTMLDivElement>(null);
   const stateRef = useRef(state);
   stateRef.current = state;
@@ -303,29 +346,44 @@ export function Orb({
   ampRef.current = amp;
   useEffect(() => {
     if (reducedMotion) {
-      if (ringRef.current) ringRef.current.style.transform = "";
+      if (ringRef.current) {
+        ringRef.current.style.transform = "";
+        ringRef.current.style.opacity = "0.8";
+      }
       return;
     }
     let raf = 0;
     let phase = 0;
     let rotation = 0;
+    const smooth = { ...MODES[stateRef.current] };
+    let smoothI = STATE_INTENSITY[stateRef.current];
     let lastT = performance.now() / 1000;
     const tick = () => {
       const now = performance.now() / 1000;
       const dt = Math.min(now - lastT, 0.1);
       lastT = now;
-      const cfg = MODES[stateRef.current];
+      const target = MODES[stateRef.current];
+      const targetI = STATE_INTENSITY[stateRef.current];
+      const k = 1 - Math.exp(-dt / STATE_TRANSITION_TAU);
+      smooth.distort += (target.distort - smooth.distort) * k;
+      smooth.speed += (target.speed - smooth.speed) * k;
+      smooth.pulse += (target.pulse - smooth.pulse) * k;
+      smooth.pulseHz += (target.pulseHz - smooth.pulseHz) * k;
+      smoothI += (targetI - smoothI) * k;
       const a = ampRef.current;
       // Same audio-scale shape as ParticleOrb — amp=0 → 1x, amp=1 → 1.8x.
       // Drives both the breath frequency and the rotation rate so the ring
       // visibly accelerates when JARVIS or the user speaks.
       const speedScale = 1 + a * 0.8;
-      phase += dt * cfg.pulseHz * 2 * Math.PI * speedScale;
-      rotation += dt * cfg.speed * 6 * speedScale;
-      const breath = Math.sin(phase) * cfg.pulse * 1.8 + a * 0.18;
+      phase += dt * smooth.pulseHz * 2 * Math.PI * speedScale;
+      rotation += dt * smooth.speed * 6 * speedScale;
+      const breath = Math.sin(phase) * smooth.pulse * 1.8 + a * 0.18;
       const scale = 1 + breath;
       if (ringRef.current) {
         ringRef.current.style.transform = `rotate(${rotation}deg) scale(${scale})`;
+        // Ring opacity tracks state intensity — never invisible, but the
+        // delta is enough to read at a glance.
+        ringRef.current.style.opacity = (0.45 + smoothI * 0.4).toFixed(3);
       }
       raf = window.requestAnimationFrame(tick);
     };
@@ -366,9 +424,8 @@ export function Orb({
           style={{
             height: "40vmin",
             width: "40vmin",
-            border: `1px dotted ${STATE_COLOR[state]}`,
+            border: `1px dotted ${ORB_BLUE}`,
             opacity: 0.8,
-            transition: "border-color 600ms ease",
           }}
         />
       </div>
