@@ -32,8 +32,14 @@ export function useVoiceTrigger({ enabled, onSpeech }: Options) {
 
     (async () => {
       try {
+        // baseAssetPath = "/" tells VAD to fetch the worklet + .onnx model
+        // from /public. The ort-wasm-*.mjs loaders are placed in
+        // /_next/static/chunks at build time by CopyPlugin (see
+        // next.config.ts), so those dynamic imports resolve naturally —
+        // no ort.env.wasm.wasmPaths override needed.
         const { MicVAD } = await import("@ricky0123/vad-web");
         const instance = await MicVAD.new({
+          baseAssetPath: "/",
           minSpeechMs: 384,
           positiveSpeechThreshold: 0.55,
           negativeSpeechThreshold: 0.4,

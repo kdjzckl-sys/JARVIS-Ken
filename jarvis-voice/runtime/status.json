@@ -1,10 +1,10 @@
 {
   "online": true,
-  "started_at": 1779565591.397491,
+  "started_at": 1779591828.9561458,
   "main": "idle",
   "last_wake": null,
-  "last_utterance": "what did I decide about pricing",
-  "last_response": "Nothing in your notes covers a pricing decision, though the term \"pricing\" showed up in a few unrelated contexts, including a Pro pricing for Replika and a mention of a pricing page.",
+  "last_utterance": null,
+  "last_response": null,
   "mic_amp": 0.0,
   "tts_amp": 0.0,
   "agents": {

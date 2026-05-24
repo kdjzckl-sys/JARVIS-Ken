@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useConversation } from "@elevenlabs/react";
-import { Orb, OrbStateCycler, type OrbState } from "./Orb";
+import { Orb, type OrbState } from "./Orb";
 import { useVoiceTrigger } from "@/hooks/useVoiceTrigger";
 
 // User-speech amp threshold for the silence-watch. Tuned against ElevenLabs's
@@ -42,11 +42,9 @@ function getSessionVariables(): Record<string, string> {
  */
 export function OrbStage() {
   const conv = useConversation();
-  const [override, setOverride] = useState<OrbState | null>(null);
   const [amp, setAmp] = useState(0);
   const [localError, setLocalError] = useState<string | null>(null);
   const errorTimerRef = useRef<number | null>(null);
-  const isDev = process.env.NODE_ENV !== "production";
 
   useEffect(() => {
     return () => {
@@ -79,7 +77,7 @@ export function OrbStage() {
             ? "talking"
             : "listening";
 
-  const state: OrbState = override ?? (localError ? "error" : derived);
+  const state: OrbState = localError ? "error" : derived;
 
   // Poll amplitude from whichever side is active, and run the silence-watch
   // for auto-end on the same loop.
@@ -166,19 +164,11 @@ export function OrbStage() {
   });
 
   return (
-    <>
-      <Orb
-        state={state}
-        amplitude={amp}
-        onActivate={activate}
-        errorMessage={localError}
-      />
-      {isDev ? (
-        <OrbStateCycler
-          state={state}
-          setState={(s) => setOverride(s === derived ? null : s)}
-        />
-      ) : null}
-    </>
+    <Orb
+      state={state}
+      amplitude={amp}
+      onActivate={activate}
+      errorMessage={localError}
+    />
   );
 }

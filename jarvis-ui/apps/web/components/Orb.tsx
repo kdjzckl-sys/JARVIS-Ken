@@ -3,7 +3,7 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import type { BloomEffect } from "postprocessing";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { RefObject } from "react";
 import * as THREE from "three";
 import {
@@ -111,10 +111,8 @@ const PHI = 2.39996322972865332; // golden-angle radians
 
 /**
  * Layered particle budgets. Sums to ~100% — remainder is the outer "sparks"
- * drifting just past the shell. The layers stack into a JARVIS HUD-style
- * hologram: outer atmosphere, shell, tilted orbital rings, radial filaments
- * flowing outward, hot pulsing core.
- *   shell      — Fibonacci-distributed surface
+ * drifting just past the shell. Five layers:
+ *   shell      — Fibonacci-distributed surface, breathes radially
  *   filaments  — 64 fixed rays; particles travel outward then loop
  *   rings      — 9 tilted orbital bands rotating at different rates
  *   core       — hot dense center, throbs faster than the breath
@@ -443,7 +441,14 @@ export function Orb({
   // Shared ref so ParticleOrb's per-frame loop can mutate the bloom pass's
   // intensity directly — keeps the halo in sync with the particle breath
   // and TTS amplitude without any React re-renders.
+  // Use a callback ref: @react-three/postprocessing v3 JSON.stringifies its
+  // child props for diff detection, and an object ref containing a Three.js
+  // object (with circular .parent pointers) explodes that path. A stable
+  // callback function sidesteps it.
   const bloomRef = useRef<BloomEffect | null>(null);
+  const setBloomRef = useCallback((eff: BloomEffect | null) => {
+    bloomRef.current = eff;
+  }, []);
 
   const { agents } = useAgentEvents();
   const dispatched = pickDispatchedAgent(agents);
@@ -461,63 +466,6 @@ export function Orb({
     m.addEventListener("change", onChange);
     return () => m.removeEventListener("change", onChange);
   }, []);
-
-  // Ring follows the sphere — breathing scale, slow rotation, and per-state
-  // opacity. All three smoothed toward their targets with the same TAU as
-  // the particle shader, so state flips animate instead of snapping. Phase
-  // and rotation are accumulators so a pulseHz change mid-cycle doesn't jerk
-  // the sine wave.
-  const ringRef = useRef<HTMLDivElement>(null);
-  const stateRef = useRef(state);
-  stateRef.current = state;
-  const ampRef = useRef(amp);
-  ampRef.current = amp;
-  useEffect(() => {
-    if (reducedMotion) {
-      if (ringRef.current) {
-        ringRef.current.style.transform = "";
-        ringRef.current.style.opacity = "0.8";
-      }
-      return;
-    }
-    let raf = 0;
-    let phase = 0;
-    let rotation = 0;
-    const smooth = { ...MODES[stateRef.current] };
-    let smoothI = STATE_INTENSITY[stateRef.current];
-    let lastT = performance.now() / 1000;
-    const tick = () => {
-      const now = performance.now() / 1000;
-      const dt = Math.min(now - lastT, 0.1);
-      lastT = now;
-      const target = MODES[stateRef.current];
-      const targetI = STATE_INTENSITY[stateRef.current];
-      const k = 1 - Math.exp(-dt / STATE_TRANSITION_TAU);
-      smooth.distort += (target.distort - smooth.distort) * k;
-      smooth.speed += (target.speed - smooth.speed) * k;
-      smooth.pulse += (target.pulse - smooth.pulse) * k;
-      smooth.pulseHz += (target.pulseHz - smooth.pulseHz) * k;
-      smoothI += (targetI - smoothI) * k;
-      const a = ampRef.current;
-      // Same audio-scale shape as ParticleOrb — amp=0 → 1x, amp=1 → 1.8x.
-      // Drives both the breath frequency and the rotation rate so the ring
-      // visibly accelerates when JARVIS or the user speaks.
-      const speedScale = 1 + a * 0.8;
-      phase += dt * smooth.pulseHz * 2 * Math.PI * speedScale;
-      rotation += dt * smooth.speed * 6 * speedScale;
-      const breath = Math.sin(phase) * smooth.pulse * 1.8 + a * 0.18;
-      const scale = 1 + breath;
-      if (ringRef.current) {
-        ringRef.current.style.transform = `rotate(${rotation}deg) scale(${scale})`;
-        // Ring opacity tracks state intensity — never invisible, but the
-        // delta is enough to read at a glance.
-        ringRef.current.style.opacity = (0.45 + smoothI * 0.4).toFixed(3);
-      }
-      raf = window.requestAnimationFrame(tick);
-    };
-    raf = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(raf);
-  }, [reducedMotion]);
 
   const ariaLabel =
     state === "idle"
@@ -538,44 +486,22 @@ export function Orb({
 
   return (
     <div className="relative grid place-items-center">
+      {/* Visual canvas — intentionally larger than the visible orb so the
+          bloom halo has room to fade naturally instead of hitting the canvas
+          edge. pointer-events-none so this 80vmin area doesn't become an
+          invisible click zone around the smaller visible orb. */}
       <div
         aria-hidden
-        className="absolute pointer-events-none"
+        className="pointer-events-none"
         style={{
-          transform: `scale(${wrapperScale})`,
-          transition: "transform 600ms cubic-bezier(0.4, 0, 0.2, 1)",
-        }}
-      >
-        <div
-          ref={ringRef}
-          className="rounded-full"
-          style={{
-            height: "40vmin",
-            width: "40vmin",
-            border: `1px dotted ${ORB_BLUE}`,
-            opacity: 0.8,
-          }}
-        />
-      </div>
-      <button
-        type="button"
-        onClick={onActivate}
-        disabled={!interactive}
-        aria-label={ariaLabel}
-        data-orb-state={state}
-        data-orb-agent={dispatched ?? "idle"}
-        className="group relative grid place-items-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-        style={{
-          height: "32vmin",
-          width: "32vmin",
-          ["--amp" as unknown as string]: amp.toFixed(3),
-          cursor: interactive ? "pointer" : "default",
+          height: "80vmin",
+          width: "80vmin",
           transform: `scale(${wrapperScale})`,
           transition: "transform 600ms cubic-bezier(0.4, 0, 0.2, 1)",
         }}
       >
         <Canvas
-          camera={{ position: [0, 0, 3], fov: 45 }}
+          camera={{ position: [0, 0, 3.35], fov: 45 }}
           dpr={[1, 2]}
           gl={{ antialias: true, alpha: true, premultipliedAlpha: false }}
           onCreated={({ gl }) => {
@@ -592,7 +518,7 @@ export function Orb({
           />
           <EffectComposer>
             <Bloom
-              ref={bloomRef}
+              ref={setBloomRef}
               intensity={BLOOM_BASE_INTENSITY}
               luminanceThreshold={0}
               luminanceSmoothing={0.4}
@@ -600,7 +526,28 @@ export function Orb({
             />
           </EffectComposer>
         </Canvas>
-      </button>
+      </div>
+      {/* Click target — sized to the visible orb (~48vmin) so cursor only
+          changes within the actual orb area. Absolutely positioned over
+          the canvas; transparent. */}
+      <button
+        type="button"
+        onClick={onActivate}
+        disabled={!interactive}
+        aria-label={ariaLabel}
+        data-orb-state={state}
+        data-orb-agent={dispatched ?? "idle"}
+        className="absolute group rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        style={{
+          height: "72vmin",
+          width: "72vmin",
+          ["--amp" as unknown as string]: amp.toFixed(3),
+          cursor: interactive ? "pointer" : "default",
+          transform: `scale(${wrapperScale})`,
+          transition: "transform 600ms cubic-bezier(0.4, 0, 0.2, 1)",
+          background: "transparent",
+        }}
+      />
       {errorMessage ? (
         <div
           role="status"

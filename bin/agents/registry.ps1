@@ -13,6 +13,15 @@
 # Pagani is intentionally absent — it's event-triggered by Midas's brief
 # landing, not cron. See bin/agents/install-watcher.ps1 (TODO) for that.
 
+# `Autoresearch` field — opts an agent into the overnight/windowed improvement
+# loop and sets its cadence mode:
+#   @{ Mode = "window" } → fires across the daily window (WindowStart for
+#                          WindowDurationHours), re-firing every RefireEveryMinutes.
+#   @{ Mode = "247" }    → fires all day, same re-fire interval.
+# Absent = not on autoresearch. extro is intentionally absent (daytime run only).
+# An entry with an Autoresearch field but no Daily/DaysOfWeek (e.g. midas) is
+# autoresearch-only — install-cron.ps1 skips its daytime task registration.
+
 $global:JarvisAgentRegistry = @(
     @{
         Agent          = "mercedes"
@@ -22,6 +31,7 @@ $global:JarvisAgentRegistry = @(
         At             = "07:00"
         MaxInputTokens = 500000
         MaxTurns       = 30
+        Autoresearch   = @{ Mode = "window" }
         Description    = "Auctus research — surfaces AI gaps in the industry of the week."
     },
     @{
@@ -32,6 +42,7 @@ $global:JarvisAgentRegistry = @(
         At             = "08:00"
         MaxInputTokens = 400000
         MaxTurns       = 25
+        Autoresearch   = @{ Mode = "window" }
         Description    = "Auctus marketing — drafts ops-buyer LinkedIn/social copy from latest Mercedes brief."
     },
     @{
@@ -42,6 +53,7 @@ $global:JarvisAgentRegistry = @(
         At             = "06:00"
         MaxInputTokens = 500000
         MaxTurns       = 30
+        Autoresearch   = @{ Mode = "window" }
         Description    = "Auctus lead-gen — target list + decision-makers for latest Mercedes industry."
     },
     @{
@@ -52,6 +64,7 @@ $global:JarvisAgentRegistry = @(
         At             = "07:00"
         MaxInputTokens = 500000
         MaxTurns       = 30
+        Autoresearch   = @{ Mode = "window" }
         Description    = "Alt. Ego research — consumer AI / persona / creator competitor scan."
     },
     @{
@@ -62,7 +75,20 @@ $global:JarvisAgentRegistry = @(
         At             = "09:00"
         MaxInputTokens = 500000
         MaxTurns       = 30
+        Autoresearch   = @{ Mode = "window" }
         Description    = "Alt. Ego marketing — live-ingest next competitor in queue, decode + draft concepts."
+    },
+    @{
+        Agent          = "midas"
+        TaskName       = "JARVIS-Agent-Midas"
+        PromptTemplate = "midas-autonomous.md"
+        # Autoresearch-only — no Daily/DaysOfWeek, so no daytime cron task.
+        # The loop sharpens the latest Midas brief (seeded by a Ferrari->Midas
+        # dispatch). It does not bootstrap from an empty briefs dir.
+        MaxInputTokens = 400000
+        MaxTurns       = 25
+        Autoresearch   = @{ Mode = "window" }
+        Description    = "Alt. Ego marketing execution — sharpens latest Midas content brief overnight."
     },
     @{
         Agent          = "ford"
@@ -72,6 +98,7 @@ $global:JarvisAgentRegistry = @(
         At             = "09:00"
         MaxInputTokens = 400000
         MaxTurns       = 25
+        Autoresearch   = @{ Mode = "247" }
         Description    = "Personal research — next litreview topic from areas/personal/ford/queue.md."
     },
     @{
@@ -82,6 +109,7 @@ $global:JarvisAgentRegistry = @(
         At             = "06:00"
         MaxInputTokens = 300000
         MaxTurns       = 20
+        Autoresearch   = @{ Mode = "247" }
         Description    = "Daily pre-market macro + watchlist pulse for Kenneth."
     },
     @{
@@ -92,6 +120,7 @@ $global:JarvisAgentRegistry = @(
         At             = "10:00"
         MaxInputTokens = 300000
         MaxTurns       = 20
+        # No Autoresearch — daytime run only.
         Description    = "Networking — who's gone quiet, who to reach out to this week."
     }
 )
@@ -106,16 +135,31 @@ $global:JarvisRepoRoot = (Resolve-Path "$PSScriptRoot\..\..").Path
 # wreck tomorrow's daytime spend.
 
 $global:JarvisAutoresearchConfig = @{
-    # When the overnight task fires.
-    TaskName            = "JARVIS-Autoresearch-Overnight"
-    At                  = "02:00"
-    Daily               = $true
+    # Legacy single-overnight task. Kept here only so install/uninstall can
+    # unregister it — autoresearch is now per-agent (see registry Autoresearch
+    # field + install-cron.ps1).
+    LegacyTaskName      = "JARVIS-Autoresearch-Overnight"
 
-    # Global ceiling on overnight spend. Hard stop the loop when hit.
+    # Per-agent scheduling. Each tagged agent gets its own task that re-fires
+    # _autoresearch.ps1 -Agent <name> on this interval.
+    #   window mode → fires from WindowStart for WindowDurationHours.
+    #   247 mode    → fires all day (24h) on the same interval.
+    WindowStart         = "00:00"
+    WindowDurationHours = 6
+    RefireEveryMinutes  = 120
+
+    # Global ceiling per FIRE. Hard stop the loop when hit.
     NightlyBudgetUsd    = 10.00
 
-    # Per-agent ceilings.
+    # Per-agent ceiling per FIRE (one _autoresearch run).
     PerAgentBudgetUsd   = 2.00
+
+    # Per-agent ceiling per DAY across all fires. Sums today's agent-usage.log
+    # (daytime + every autoresearch fire). This is what bounds the windowed /
+    # 24-7 re-fire model — without it, per-fire caps reset each fire and daily
+    # spend is unbounded. Checked before each agent and inside the iter loop.
+    PerAgentDailyBudgetUsd = 3.00
+
     PerAgentMaxIter     = 5
     PerAgentWallMinutes = 30
 
@@ -123,7 +167,10 @@ $global:JarvisAutoresearchConfig = @{
     ScoreCeiling        = 18
 
     # Don't touch briefs older than this — assume Kenneth has already moved on.
+    # 247 agents get a longer window so a weekly brief (ford) stays eligible
+    # between runs instead of going stale 48h after Sunday.
     MaxBriefAgeHours    = 48
+    MaxBriefAgeHours247 = 240
 
     # Stop trying after N consecutive non-improvements per agent.
     MaxConsecutiveFlat  = 3

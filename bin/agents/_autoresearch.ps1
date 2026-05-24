@@ -151,10 +151,14 @@ $nightlySpend = 0.0
 
 Write-NightLog "autoresearch_start" $nightId
 
-# Pick agents to iterate.
+# Pick agents to iterate. Only agents tagged with an Autoresearch field in the
+# registry are eligible — everything else (extro, the reactive utility agents)
+# is skipped silently.
 $candidates = @()
 foreach ($entry in $global:JarvisAgentRegistry) {
     if ($Agent -and $entry.Agent -ne $Agent) { continue }
+    if (-not $entry.Autoresearch) { continue }
+
     $rubricPath = Join-Path $RepoRoot ".claude\scoring\$($entry.Agent).md"
     if (-not (Test-Path $rubricPath)) {
         Write-NightLog "skip agent=$($entry.Agent) reason=no_rubric" $nightId
@@ -173,9 +177,12 @@ foreach ($entry in $global:JarvisAgentRegistry) {
         Write-NightLog "skip agent=$($entry.Agent) reason=no_briefs_in_dir" $nightId
         continue
     }
+    # 247-mode agents get a longer eligibility window (a weekly brief shouldn't
+    # go stale 48h after it's written).
+    $ageCap = if ($entry.Autoresearch.Mode -eq "247") { $Cfg.MaxBriefAgeHours247 } else { $Cfg.MaxBriefAgeHours }
     $ageHours = ((Get-Date) - $latest.LastWriteTime).TotalHours
-    if ($ageHours -gt $Cfg.MaxBriefAgeHours) {
-        Write-NightLog "skip agent=$($entry.Agent) reason=brief_too_old hours=$([math]::Round($ageHours,1))" $nightId
+    if ($ageHours -gt $ageCap) {
+        Write-NightLog "skip agent=$($entry.Agent) reason=brief_too_old hours=$([math]::Round($ageHours,1)) cap=$ageCap" $nightId
         continue
     }
 
@@ -202,6 +209,16 @@ foreach ($c in $candidates) {
     $agentSpend = 0.0
     $iter = 0
     $consecutiveFlat = 0
+    $usageLog = Join-Path $RepoRoot "runtime\agent-usage.log"
+
+    # Per-day spend gate. With windowed / 24-7 re-firing, per-fire caps reset
+    # each run, so this is what actually bounds daily spend. Sums all of today's
+    # spend for the agent (daytime + prior fires) and skips if already at cap.
+    $todaySpend = Read-LatestSpendForAgent -Agent $agentName -UsageLog $usageLog
+    if ($todaySpend -ge $Cfg.PerAgentDailyBudgetUsd) {
+        Write-NightLog "agent=$agentName skip reason=daily_budget today_spend=$([math]::Round($todaySpend,2)) cap=$($Cfg.PerAgentDailyBudgetUsd)" $nightId
+        continue
+    }
 
     $currentScore = Get-BriefScore -BriefPath $c.BriefPath -RubricPath $c.RubricPath
     if (-not $currentScore) {
@@ -241,6 +258,11 @@ foreach ($c in $candidates) {
             Write-NightLog "agent=$agentName stop reason=converged flat_streak=$consecutiveFlat" $nightId
             break
         }
+        $todaySpendNow = Read-LatestSpendForAgent -Agent $agentName -UsageLog $usageLog
+        if ($todaySpendNow -ge $Cfg.PerAgentDailyBudgetUsd) {
+            Write-NightLog "agent=$agentName stop reason=daily_budget today_spend=$([math]::Round($todaySpendNow,2))" $nightId
+            break
+        }
 
         # Improvement hint for the runner.
         $hintPath = Join-Path $RepoRoot "runtime\agents\$agentName\retry-hint.txt"
@@ -264,7 +286,6 @@ This is not a casual improvement pass. The brief replaces the prior one if (and 
             break
         }
 
-        $usageLog = Join-Path $RepoRoot "runtime\agent-usage.log"
         $spendBefore = Read-LatestSpendForAgent -Agent $agentName -UsageLog $usageLog
 
         # Re-invoke the runner. IgnoreBudget — we manage budget here.

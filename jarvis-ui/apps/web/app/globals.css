@@ -29,34 +29,6 @@ body {
   overflow: hidden; /* single-screen, no scroll */
 }
 
-/* Dotted orbital ring grid — decorative, stable, pointer-events: none */
-.orbital-ring {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.orbital-ring::before,
-.orbital-ring::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  border: 1px dotted rgba(94, 234, 212, 0.16);
-}
-
-.orbital-ring::before {
-  height: 78vmin;
-  width: 78vmin;
-}
-
-.orbital-ring::after {
-  height: 54vmin;
-  width: 54vmin;
-}
-
 /* ── Orb ──────────────────────────────────────────────────────────────── */
 
 /* The central orb is rendered by `components/Orb.tsx` as an R3F canvas;

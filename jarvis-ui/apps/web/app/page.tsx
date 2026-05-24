@@ -33,9 +33,6 @@ export default async function Page() {
           long-open tab doesn't drift away from today's calendar / compass. */}
       <Heartbeat />
 
-      {/* Decorative dotted orbital ring grid — behind everything, never interactive */}
-      <div className="orbital-ring" aria-hidden />
-
       <div className="relative z-10 flex h-full flex-col">
         <Header />
 

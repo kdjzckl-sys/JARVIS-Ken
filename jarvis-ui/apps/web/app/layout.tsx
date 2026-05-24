@@ -10,7 +10,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>
+      {/* suppressHydrationWarning: Grammarly + other extensions inject
+          data-* attributes on body post-load, which React's hydration check
+          flags as a mismatch. Cosmetic only. */}
+      <body suppressHydrationWarning>
         <ConversationRoot>{children}</ConversationRoot>
       </body>
     </html>
