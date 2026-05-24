@@ -51,14 +51,3 @@
 2026-05-24T16:58:10 night=2026-05-24T16-56 agent=kenny start initial_score=19 brief=JARVIS/wiki/raw/agents/kenny/2026-05-23-premarket-briefing.md
 2026-05-24T16:58:10 night=2026-05-24T16-56 agent=kenny skip reason=already_at_ceiling total=19
 2026-05-24T16:58:10 night=2026-05-24T16-56 autoresearch_end total_spend=0 candidates_processed=2
-2026-05-24T17:53:08 night=2026-05-24T17-53 autoresearch_start
-2026-05-24T17:53:09 night=2026-05-24T17-53 candidates=1 agents=kenny
-2026-05-24T17:53:36 night=2026-05-24T17-53 agent=kenny start initial_score=19 brief=JARVIS/wiki/raw/agents/kenny/2026-05-24-premarket.md
-2026-05-24T17:53:36 night=2026-05-24T17-53 agent=kenny skip reason=already_at_ceiling total=19
-2026-05-24T17:53:36 night=2026-05-24T17-53 autoresearch_end total_spend=0 candidates_processed=1
-2026-05-24T17:53:48 night=2026-05-24T17-53 autoresearch_start
-2026-05-24T17:53:49 night=2026-05-24T17-53 candidates=1 agents=ford
-2026-05-24T17:54:09 night=2026-05-24T17-53 agent=ford start initial_score=17 brief=JARVIS/wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md
-2026-05-24T17:54:10 night=2026-05-24T17-53 agent=ford iter=1 dry_run_would_invoke_runner
-2026-05-24T17:54:10 night=2026-05-24T17-53 agent=ford done iters=1 final_score=17 spend=0 minutes=0.4
-2026-05-24T17:54:10 night=2026-05-24T17-53 autoresearch_end total_spend=0 candidates_processed=1
