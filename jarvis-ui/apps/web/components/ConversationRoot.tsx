@@ -1,6 +1,5 @@
 "use client";
 
-import { ConversationProvider } from "@elevenlabs/react";
 import {
   createContext,
   useCallback,
@@ -19,11 +18,13 @@ export interface TranscriptTurn {
 
 interface TranscriptContextValue {
   turns: TranscriptTurn[];
+  addTurn: (speaker: Speaker, text: string) => void;
   clear: () => void;
 }
 
 const TranscriptContext = createContext<TranscriptContextValue>({
   turns: [],
+  addTurn: () => {},
   clear: () => {},
 });
 
@@ -32,50 +33,35 @@ export function useTranscript(): TranscriptContextValue {
 }
 
 /**
- * Root provider for the ElevenLabs conversation + the local transcript store.
+ * Transcript store for the locally-rebuilt orb.
  *
- * agentId comes from NEXT_PUBLIC_ELEVENLABS_AGENT_ID; missing-id still mounts
- * cleanly — startSession just warns until set.
- *
- * Transcript: we keep the last 16 turns (more than enough for the visible
- * window; older ones get pruned). When the session ends, we clear.
+ * Previously this wrapped @elevenlabs/react's ConversationProvider and pulled
+ * turns from the cloud agent's onMessage. The orb now runs fully local
+ * (VAD → /transcribe → /respond → /speak), so there's no ElevenLabs provider —
+ * OrbStage pushes turns in directly via addTurn() as STT and the brain
+ * produce them. Keeps the last 16 turns; Transcript renders the tail.
  */
 export function ConversationRoot({ children }: { children: ReactNode }) {
-  const agentId = process.env.NEXT_PUBLIC_ELEVENLABS_AGENT_ID || "";
   const [turns, setTurns] = useState<TranscriptTurn[]>([]);
 
-  const handleMessage = useCallback(
-    (payload: { message: string; source: Speaker }) => {
-      if (!payload.message?.trim()) return;
-      setTurns((prev) => {
-        const next: TranscriptTurn = {
-          id: prev.length ? prev[prev.length - 1].id + 1 : 1,
-          speaker: payload.source,
-          text: payload.message,
-        };
-        const merged = [...prev, next];
-        return merged.length > 16 ? merged.slice(merged.length - 16) : merged;
-      });
-    },
-    [],
-  );
-
-  const handleDisconnect = useCallback(() => {
-    // Per spec: transcript clears ~3s after the session ends.
-    window.setTimeout(() => setTurns([]), 3000);
+  const addTurn = useCallback((speaker: Speaker, text: string) => {
+    if (!text.trim()) return;
+    setTurns((prev) => {
+      const next: TranscriptTurn = {
+        id: prev.length ? prev[prev.length - 1].id + 1 : 1,
+        speaker,
+        text,
+      };
+      const merged = [...prev, next];
+      return merged.length > 16 ? merged.slice(merged.length - 16) : merged;
+    });
   }, []);
 
   const clear = useCallback(() => setTurns([]), []);
 
   return (
-    <TranscriptContext.Provider value={{ turns, clear }}>
-      <ConversationProvider
-        agentId={agentId}
-        onMessage={handleMessage}
-        onDisconnect={handleDisconnect}
-      >
-        {children}
-      </ConversationProvider>
+    <TranscriptContext.Provider value={{ turns, addTurn, clear }}>
+      {children}
     </TranscriptContext.Provider>
   );
 }

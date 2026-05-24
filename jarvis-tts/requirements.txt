@@ -1,0 +1,8 @@
+# Jarvis TTS server deps.
+# Runs on the jarvis-voice venv (which already provides piper-tts + numpy +
+# onnxruntime); these are the additional web-service deps.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+# Provided by the shared jarvis-voice venv, pinned here for standalone installs:
+piper-tts==1.4.2
+numpy

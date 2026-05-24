@@ -3,7 +3,6 @@ import { OrbStage } from "@/components/OrbStage";
 import { Transcript } from "@/components/Transcript";
 import { BetCard } from "@/components/BetCard";
 import { CalendarCard } from "@/components/CalendarCard";
-import { ClientTools } from "@/components/ClientTools";
 import { OrbitalAgents } from "@/components/OrbitalAgents";
 import { Heartbeat } from "@/components/Heartbeat";
 import { parseBet, readCompass } from "@/lib/vault";
@@ -25,9 +24,9 @@ export default async function Page() {
 
   return (
     <main className="relative h-screen w-screen overflow-hidden">
-      {/* Registers client tools (vault reads, dispatch) with the ElevenLabs
-          conversation. Renders nothing. */}
-      <ClientTools />
+      {/* Vault reads + agent dispatch now run server-side through the local
+          orchestrator brain (/respond), so the old ElevenLabs ClientTools
+          registration is gone. */}
 
       {/* Silently re-fetches the server-rendered route every 5 min so a
           long-open tab doesn't drift away from today's calendar / compass. */}

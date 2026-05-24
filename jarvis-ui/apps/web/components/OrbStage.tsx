@@ -1,174 +1,135 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useConversation } from "@elevenlabs/react";
+import { useCallback, useRef, useState } from "react";
 import { Orb, type OrbState } from "./Orb";
-import { useVoiceTrigger } from "@/hooks/useVoiceTrigger";
+import { useVoiceCapture } from "@/hooks/useVoiceCapture";
+import { useTranscript } from "./ConversationRoot";
+import {
+  cancelSpeech,
+  float32ToWav,
+  type HistoryTurn,
+  respond,
+  speak,
+  transcribe,
+  unlockAudio,
+} from "@/lib/orbBackend";
 
-// User-speech amp threshold for the silence-watch. Tuned against ElevenLabs's
-// getInputVolume() — typical room noise sits well under 0.03; speech easily
-// crosses 0.1.
-const SILENCE_AMP_THRESHOLD = 0.03;
-// Auto-end the session after this many ms of mutual silence after JARVIS's
-// last reply. Resets whenever JARVIS speaks or the user speaks.
-const SILENCE_TIMEOUT_MS = 6000;
-
-/**
- * Dynamic variables passed into the ElevenLabs agent at session start. The
- * agent's first-message template references these via {{greeting}} and
- * {{time_of_day}} so JARVIS opens with something contextually appropriate
- * instead of a canned line.
- */
-function getSessionVariables(): Record<string, string> {
-  const h = new Date().getHours();
-  const bucket =
-    h >= 5 && h < 12
-      ? { time_of_day: "morning", greeting: "Morning" }
-      : h >= 12 && h < 17
-        ? { time_of_day: "afternoon", greeting: "Afternoon" }
-        : h >= 17 && h < 22
-          ? { time_of_day: "evening", greeting: "Evening" }
-          : { time_of_day: "night", greeting: "Late night" };
-  return bucket;
-}
+// Ignore speech segments shorter than this — coughs, clicks, half-words. The
+// VAD already gates on minSpeechMs, this is a belt-and-suspenders floor.
+const MIN_SEGMENT_S = 0.2;
 
 /**
- * Owns the orb's runtime state. Maps the four observables from useConversation
- * (status + mode + isSpeaking) onto a single OrbState. Click the orb to
- * start/end a session. Amplitude polled at ~30Hz off rAF.
+ * Owns the orb's runtime state for the LOCAL pipeline:
  *
- * Dev cycler overrides the derived state so you can preview every visual
- * even when the session isn't live.
+ *   speak → VAD captures audio → /transcribe → /respond → /speak → orb
+ *
+ * No ElevenLabs. State machine:
+ *   idle ──(speech start)──▶ listening ──(speech end)──▶ thinking
+ *        ──(reply)──▶ talking ──(playback ends)──▶ idle
+ *
+ * While thinking/talking we ignore new utterances (busyRef) so JARVIS's own
+ * voice bleeding into the mic can't trigger a feedback loop. Tap the orb to
+ * cut off the current reply.
  */
 export function OrbStage() {
-  const conv = useConversation();
+  const [state, setState] = useState<OrbState>("idle");
   const [amp, setAmp] = useState(0);
-  const [localError, setLocalError] = useState<string | null>(null);
-  const errorTimerRef = useRef<number | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const { addTurn, turns } = useTranscript();
 
-  useEffect(() => {
-    return () => {
-      if (errorTimerRef.current !== null) {
-        window.clearTimeout(errorTimerRef.current);
-      }
-    };
+  const busyRef = useRef(false);
+  const errorTimerRef = useRef<number | null>(null);
+  // Latest turns, readable inside the async handler without stale closure.
+  // At respond() time this holds the conversation BEFORE the current utterance.
+  const turnsRef = useRef(turns);
+  turnsRef.current = turns;
+
+  const flashError = useCallback((msg: string) => {
+    setErrorMessage(msg);
+    setState("error");
+    if (errorTimerRef.current !== null) window.clearTimeout(errorTimerRef.current);
+    errorTimerRef.current = window.setTimeout(() => {
+      setErrorMessage(null);
+      setState("idle");
+      setAmp(0);
+      errorTimerRef.current = null;
+    }, 3500);
   }, []);
 
-  const flashError = (msg: string) => {
-    setLocalError(msg);
-    if (errorTimerRef.current !== null) {
-      window.clearTimeout(errorTimerRef.current);
-    }
-    errorTimerRef.current = window.setTimeout(() => {
-      setLocalError(null);
-      errorTimerRef.current = null;
-    }, 4000);
-  };
+  const handleSpeechStart = useCallback(() => {
+    // Only show "listening" when we're actually free to act on it.
+    if (!busyRef.current) setState("listening");
+  }, []);
 
-  // Derive orb state from the conversation observables.
-  const derived: OrbState =
-    conv.status === "disconnected"
-      ? "idle"
-      : conv.status === "connecting"
-        ? "connecting"
-        : conv.status === "error"
-          ? "error"
-          : conv.mode === "speaking"
-            ? "talking"
-            : "listening";
-
-  const state: OrbState = localError ? "error" : derived;
-
-  // Poll amplitude from whichever side is active, and run the silence-watch
-  // for auto-end on the same loop.
-  const rafRef = useRef<number | null>(null);
-  const lastActivityRef = useRef(0);
-  useEffect(() => {
-    if (conv.status !== "connected") {
-      setAmp(0);
-      return;
-    }
-
-    // Reset the silence clock at session start so we don't end immediately.
-    lastActivityRef.current = performance.now();
-
-    let last = 0;
-    const tick = (t: number) => {
-      // Throttle to ~30Hz — orb only re-styles when amp actually moves.
-      if (t - last > 33) {
-        last = t;
-        try {
-          const next =
-            conv.mode === "speaking"
-              ? conv.getOutputVolume()
-              : conv.getInputVolume();
-          setAmp((prev) => (Math.abs(prev - next) < 0.01 ? prev : next));
-
-          // Silence watch: any activity (JARVIS talking OR user above
-          // threshold) resets the clock. After SILENCE_TIMEOUT_MS of mutual
-          // silence, end the session.
-          const userActive =
-            conv.mode !== "speaking" && next > SILENCE_AMP_THRESHOLD;
-          if (conv.mode === "speaking" || userActive) {
-            lastActivityRef.current = t;
-          } else if (t - lastActivityRef.current > SILENCE_TIMEOUT_MS) {
-            conv.endSession();
-          }
-        } catch {
-          // Volume getters throw if audio context not ready yet.
-        }
+  const handleUtterance = useCallback(
+    async (samples: Float32Array, sampleRate: number) => {
+      if (busyRef.current) return; // mid-turn: ignore (no self-trigger loop)
+      if (samples.length < sampleRate * MIN_SEGMENT_S) {
+        setState("idle");
+        return;
       }
-      rafRef.current = window.requestAnimationFrame(tick);
-    };
-    rafRef.current = window.requestAnimationFrame(tick);
-    return () => {
-      if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
-    };
-  }, [conv.status, conv.mode, conv]);
+      busyRef.current = true;
+      try {
+        setState("thinking");
 
-  // Mic permission is requested by startSession() itself.
-  const activate = async () => {
-    if (conv.status === "connected" || conv.status === "connecting") {
-      conv.endSession();
-      return;
-    }
-    if (!process.env.NEXT_PUBLIC_ELEVENLABS_AGENT_ID) {
-      console.warn(
-        "[JARVIS] NEXT_PUBLIC_ELEVENLABS_AGENT_ID is not set. Add it to apps/web/.env.local and restart.",
-      );
-      flashError("agent id not configured");
-      return;
-    }
-    try {
-      await conv.startSession({
-        dynamicVariables: getSessionVariables(),
-      });
-    } catch (err) {
-      console.error("[JARVIS] startSession failed:", err);
-      const e = err as { name?: string; message?: string };
-      const denied =
-        e?.name === "NotAllowedError" ||
-        /permission|denied|notallowed/i.test(e?.message ?? "");
-      flashError(denied ? "mic permission denied" : "session failed to start");
-    }
-  };
+        const wav = float32ToWav(samples, sampleRate);
+        const userText = await transcribe(wav);
+        if (!userText) {
+          setState("idle");
+          return;
+        }
+        addTurn("user", userText);
 
-  // Speech (any sustained ≥384ms utterance) auto-starts a session. Only
-  // enabled when no live session is running so the VAD releases the mic
-  // before ElevenLabs grabs it.
-  useVoiceTrigger({
-    enabled: conv.status === "disconnected",
-    onSpeech: () => {
-      void activate();
+        const history: HistoryTurn[] = turnsRef.current.map((t) => ({
+          role: t.speaker === "ai" ? "assistant" : "user",
+          text: t.text,
+        }));
+        const result = await respond(userText, history);
+        const reply = (result.spoken || "").trim();
+        if (!reply) {
+          setState("idle");
+          return;
+        }
+        addTurn("ai", reply);
+
+        setState("talking");
+        await speak(reply, { onAmplitude: setAmp });
+
+        setState("idle");
+        setAmp(0);
+      } catch (err) {
+        console.error("[orb] turn failed:", err);
+        flashError("local backend unreachable");
+      } finally {
+        busyRef.current = false;
+        setAmp(0);
+      }
     },
+    [addTurn, flashError],
+  );
+
+  useVoiceCapture({
+    onUtterance: handleUtterance,
+    onSpeechStart: handleSpeechStart,
   });
+
+  // Tap the orb: unlock audio (browser gesture requirement) and, if JARVIS is
+  // mid-reply, interrupt it.
+  const activate = useCallback(() => {
+    unlockAudio();
+    if (busyRef.current) {
+      cancelSpeech();
+      setState("idle");
+      setAmp(0);
+    }
+  }, []);
 
   return (
     <Orb
       state={state}
       amplitude={amp}
       onActivate={activate}
-      errorMessage={localError}
+      errorMessage={errorMessage}
     />
   );
 }

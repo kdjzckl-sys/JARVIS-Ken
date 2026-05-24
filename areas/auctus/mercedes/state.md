@@ -4,3 +4,6 @@ One line per run. Format: `YYYY-MM-DD | <industry / sub-segment> | top in-envelo
 
 - 2026-05-19 | healthcare (small-mid independent practices) | top in-envelope gap: denial-appeals letter generation (Appeal Engine) | gap counts: make-more 2 / save-time 8 / tooling 2 | slug: healthcare
 - 2026-05-20 | real-estate (NJ/NY-metro SMB operators, Hudson County weighted) | top in-envelope gap: Deal Desk (transaction coordination) — but recommended wedge is Hudson County Landlord Ops bundle (Gaps 5+14+18) | gap counts: make-more 4 / save-time 11 / tooling 3 | slug: real-estate
+- 2026-05-24 18:44 | null | slug: null
+- 2026-05-24 18:44 | gaps in | slug: gaps-in
+- 2026-05-24 18:45 | Asian market research | slug: asian-market-research
