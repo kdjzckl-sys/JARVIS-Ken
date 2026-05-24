@@ -38,3 +38,16 @@
 2026-05-23T10:51:14 night=2026-05-23T10-49 agent=bmw start initial_score=19 brief=JARVIS/wiki/raw/agents/bmw/2026-05-22-hudson-county-re-brokers-full.md
 2026-05-23T10:51:14 night=2026-05-23T10-49 agent=bmw skip reason=already_at_ceiling total=19
 2026-05-23T10:51:14 night=2026-05-23T10-49 autoresearch_end total_spend=0 candidates_processed=3
+2026-05-24T16:56:53 night=2026-05-24T16-56 autoresearch_start
+2026-05-24T16:56:54 night=2026-05-24T16-56 skip agent=mercedes reason=brief_too_old hours=49.7 cap=48
+2026-05-24T16:56:54 night=2026-05-24T16-56 skip agent=aston reason=brief_too_old hours=56.2 cap=48
+2026-05-24T16:56:54 night=2026-05-24T16-56 skip agent=bmw reason=brief_too_old hours=49.2 cap=48
+2026-05-24T16:56:54 night=2026-05-24T16-56 skip agent=bugatti reason=brief_too_old hours=100.4 cap=48
+2026-05-24T16:56:54 night=2026-05-24T16-56 skip agent=ferrari reason=brief_too_old hours=112 cap=48
+2026-05-24T16:56:54 night=2026-05-24T16-56 skip agent=midas reason=brief_too_old hours=70.6 cap=48
+2026-05-24T16:56:55 night=2026-05-24T16-56 candidates=2 agents=ford,kenny
+2026-05-24T16:57:32 night=2026-05-24T16-56 agent=ford start initial_score=18 brief=JARVIS/wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md
+2026-05-24T16:57:32 night=2026-05-24T16-56 agent=ford skip reason=already_at_ceiling total=18
+2026-05-24T16:58:10 night=2026-05-24T16-56 agent=kenny start initial_score=19 brief=JARVIS/wiki/raw/agents/kenny/2026-05-23-premarket-briefing.md
+2026-05-24T16:58:10 night=2026-05-24T16-56 agent=kenny skip reason=already_at_ceiling total=19
+2026-05-24T16:58:10 night=2026-05-24T16-56 autoresearch_end total_spend=0 candidates_processed=2

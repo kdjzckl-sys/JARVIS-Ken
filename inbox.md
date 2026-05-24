@@ -27,3 +27,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-05-23 10:51] bugatti ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bugatti\2026-05-23T10-49-33.log) (turns=7, cost=$0.413)
 [2026-05-23 10:56] kenny ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-05-23T10-49-33.log) (turns=2, cost=$1.7204)
 - [2026-05-23 13:49] [SHELL-DENIED] `start https://www.google.com` — not on allowlist
+- [2026-05-24 09:00] ford queue empty — needs refill (file `areas/personal/ford/queue.md` does not exist; no `areas/personal/` dir — ford area scaffolding never created. Autonomous ford-weekly run aborted, no subagent dispatched.)
+[2026-05-24 17:00] kenny ran — `JARVIS/wiki/raw/agents/kenny/2026-05-24-premarket.md (turns=11, cost=$1.4096)
+[2026-05-24 17:00] ford ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\ford\2026-05-24T16-56-53.log) (turns=12, cost=$0.4504)

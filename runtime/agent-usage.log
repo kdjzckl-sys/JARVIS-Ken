@@ -1,3 +1,5 @@
 ﻿2026-05-22T08:45:33 agent=aston status=ok cost_usd=1.3426885 turns=4 duration_ms=278829 brief=`JARVIS/wiki/raw/agents/aston/2026-05-22-real-estate-nj-metro.md
 2026-05-23T10:51:35 agent=bugatti status=ok cost_usd=0.4130185 turns=7 duration_ms=121238 brief=(no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bugatti\2026-05-23T10-49-33.log)
 2026-05-23T10:56:50 agent=kenny status=ok cost_usd=1.7203975 turns=2 duration_ms=430834 brief=(no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-05-23T10-49-33.log)
+2026-05-24T17:00:37 agent=kenny status=ok cost_usd=1.409563 turns=11 duration_ms=223672 brief=`JARVIS/wiki/raw/agents/kenny/2026-05-24-premarket.md
+2026-05-24T17:00:41 agent=ford status=ok cost_usd=0.4503795 turns=12 duration_ms=227934 brief=(no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\ford\2026-05-24T16-56-53.log)
