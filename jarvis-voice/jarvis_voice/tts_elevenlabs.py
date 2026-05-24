@@ -54,6 +54,26 @@ _READ_CHUNK = 4096
 _HTTP_TIMEOUT_S = 30
 
 
+# Named ElevenLabs voices — the analog of PIPER_VOICES. Lets config use a
+# friendly name instead of a raw ID, and (more importantly) keeps the voice ID
+# in version control, since config.yaml is gitignored. Add a voice by dropping
+# its ID from the ElevenLabs voice library here. `tts.elevenlabs_voice_id`
+# accepts EITHER a key from this dict OR a raw voice ID (pass-through).
+ELEVENLABS_VOICES: dict[str, dict[str, str]] = {
+    "charles": {
+        "id": "zNsotODqUhvbJ5wMG7Ei",
+        "label": "Charles — Expressive, Mature and Clear (British male)",
+    },
+}
+
+
+def _resolve_voice_id(value: str) -> str:
+    """Map a friendly catalog name to its ID; pass a raw ID through unchanged."""
+    v = (value or "").strip()
+    entry = ELEVENLABS_VOICES.get(v.lower())
+    return entry["id"] if entry else v
+
+
 class ElevenLabsTTS:
     """ElevenLabs streaming TTS. API matches PiperTTS so Speaker can swap it in.
 
@@ -76,7 +96,7 @@ class ElevenLabsTTS:
         self._cfg = cfg
         self._converse = converse_cfg
         self._aec = aec
-        self._voice_id = (cfg.elevenlabs_voice_id or "").strip()
+        self._voice_id = _resolve_voice_id(cfg.elevenlabs_voice_id)
         self._model_id = (cfg.elevenlabs_model_id or "eleven_flash_v2_5").strip()
         self._api_key_env = (cfg.elevenlabs_api_key_env or "ELEVENLABS_API_KEY").strip()
         self._base_url = (cfg.elevenlabs_base_url or "https://api.elevenlabs.io").rstrip("/")
