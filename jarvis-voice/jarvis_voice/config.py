@@ -94,6 +94,13 @@ class OnWakeConfig:
 
 
 @dataclass(frozen=True)
+class OnLaunchConfig:
+    """Side actions fired ONCE when the daemon starts (not per wake)."""
+    open_url: Optional[str]  # opened once at launch — e.g. the jarvis-ui orb
+    browser: str             # "chrome" | "default"
+
+
+@dataclass(frozen=True)
 class AgentEntry:
     """One subagent's LLM binding."""
     codename: str
@@ -176,6 +183,7 @@ class Config:
     whisper: WhisperConfig
     hotkeys: HotkeyConfig
     on_wake: OnWakeConfig
+    on_launch: OnLaunchConfig
     converse: ConverseConfig
     agents: dict[str, AgentEntry]
     orchestrator: OrchestratorSettings
@@ -203,6 +211,7 @@ def load_config(path: Path | str) -> Config:
     w = raw.get("whisper", {})
     h = raw.get("hotkeys", {})
     ow = raw.get("on_wake", {})
+    ol = raw.get("on_launch", {})
     cv = raw.get("converse", {})
 
     return Config(
@@ -261,6 +270,10 @@ def load_config(path: Path | str) -> Config:
             capture_seconds=float(ow.get("capture_seconds", 15.0)),
             end_silence_ms=int(ow.get("end_silence_ms", 800)),
             min_speech_ms=int(ow.get("min_speech_ms", 200)),
+        ),
+        on_launch=OnLaunchConfig(
+            open_url=(ol.get("open_url") or None),
+            browser=str(ol.get("browser", "chrome")),
         ),
         converse=ConverseConfig(
             enabled=bool(cv.get("enabled", True)),

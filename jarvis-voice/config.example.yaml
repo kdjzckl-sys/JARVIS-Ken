@@ -97,11 +97,18 @@ converse:
 # ─────────────────────────────────────────────────────────────────────────
 on_wake:
   speak: true
-  open_url: "http://localhost:3001"      # cockpit; set "" to disable
+  open_url: null                         # use on_launch instead — per-wake open spawns a new tab each time
   browser: "chrome"
   capture_seconds: 15.0                  # hard cap on post-wake capture (VAD ends sooner)
   end_silence_ms: 800                    # silence (ms) that ends post-wake capture
   min_speech_ms: 200                     # min voiced audio before silence can end it
+
+# ─────────────────────────────────────────────────────────────────────────
+# Once, when JARVIS launches (one tab — not per wake)
+# ─────────────────────────────────────────────────────────────────────────
+on_launch:
+  open_url: "http://localhost:3001"      # the jarvis-ui orb; set null to disable
+  browser: "chrome"
 
 # ─────────────────────────────────────────────────────────────────────────
 # Hotkeys — disabled by default. Voice handles everything.

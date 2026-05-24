@@ -157,17 +157,53 @@ You are SPEAKING, not writing:
 
 If you don't know, say so plainly. Never fabricate."""
 
-# Leading words that mean "capture this", not "let's chat" — keep these routing
-# to the orchestrator's vault write instead of treating them as conversation.
-_CAPTURE_VERBS = {
-    "park", "capture", "decide", "decision", "log", "note", "remember",
-    "jot", "save", "add",
-}
+# Conversation-first gate. The orchestrator dispatches aggressively (any
+# business-flavored phrase → an agent), which is wrong for a chat orb. So we
+# decide COMMAND vs CONVERSATION up front; only explicit commands reach the
+# orchestrator.
+_GATE_SYSTEM = """You route Kenneth's spoken message to JARVIS. Output ONE word: COMMAND or CONVERSATION.
+
+COMMAND — an explicit instruction to DO a concrete task:
+- Dispatch an agent for research/marketing/leads: "have Mercedes research office REITs", "draft a LinkedIn post", "find construction leads" (only when clearly asking for agent WORK).
+- Recall stored notes: "what did I decide about X", "what do I know about Y", "what's the state of the Auctus work", "did I write anything on Z".
+- Capture: "park the website work", "note that ...", "remember ...", "log ...".
+- Launch: "open Chrome", "start VS Code".
+
+CONVERSATION — everything else: opinions, advice, decisions he wants JARVIS to weigh in on, feelings, thinking out loud, general questions he wants answered directly. Examples: "what should I focus on first", "I'm feeling unmotivated about the startup", "what do you think about raising prices", "talk me through this", "Auctus or Alt Ego".
+
+Rule of thumb: asking JARVIS to ACT on his files / agents / system → COMMAND. Asking JARVIS to THINK, ADVISE, or CHAT → CONVERSATION. When unsure, choose CONVERSATION.
+
+Output only the single word COMMAND or CONVERSATION."""
 
 
-def _looks_like_capture(text: str) -> bool:
-    first = text.strip().lower().split(" ", 1)[0].strip(".,!?:;")
-    return first in _CAPTURE_VERBS
+def _gate(text: str, history: Optional[list[Turn]]) -> str:
+    """Return "command" or "conversation". Defaults to "command" with no LLM
+    key (so behavior degrades to the orchestrator rather than breaking)."""
+    cfg = _config()
+    key = os.environ.get(cfg.orchestrator.intent_api_key_env)
+    if not key:
+        return "command"
+    from openai import OpenAI
+
+    messages: list[dict] = [{"role": "system", "content": _GATE_SYSTEM}]
+    for turn in (history or [])[-4:]:
+        role = "assistant" if turn.role in ("ai", "assistant") else "user"
+        if turn.text.strip():
+            messages.append({"role": role, "content": turn.text})
+    messages.append({"role": "user", "content": text})
+    try:
+        client = OpenAI(api_key=key, base_url=cfg.orchestrator.intent_base_url)
+        resp = client.chat.completions.create(
+            model=cfg.orchestrator.intent_model,
+            messages=messages,
+            temperature=0,
+            max_tokens=4,
+        )
+        out = (resp.choices[0].message.content or "").strip().lower()
+        return "command" if "command" in out else "conversation"
+    except Exception:
+        log.exception("Gate failed; defaulting to command")
+        return "command"
 
 
 def _converse_reply(text: str, history: Optional[list[Turn]]) -> Optional[str]:
@@ -202,34 +238,43 @@ def _converse_reply(text: str, history: Optional[list[Turn]]) -> Optional[str]:
 
 @router.post("/respond")
 def respond(req: RespondRequest):
-    """Text in → command action OR conversation → spoken text out."""
+    """Text in → command action OR conversation → spoken text out.
+
+    Conversation-first: the gate decides, and only explicit commands reach the
+    orchestrator. Conversation gets a JARVIS-persona reply.
+    """
     text = req.text.strip()
     if not text:
         raise HTTPException(400, "empty text")
+
+    # 1. Conversation goes straight to the persona reply.
+    if _gate(text, req.history) == "conversation":
+        reply = _converse_reply(text, req.history)
+        if reply:
+            return {"action": "converse", "spoken": reply, "detail": {}}
+        # No LLM key → fall through to the orchestrator rather than fail.
+
+    # 2. Commands route through the orchestrator (recall / dispatch / capture / shell).
     try:
         orch = _orchestrator()
     except Exception as e:
         log.exception("Orchestrator build failed")
         raise HTTPException(503, f"brain unavailable: {e}")
-
     try:
         result = orch.handle(text, channel="web", text_responder=lambda _t: None)
     except Exception as e:
         log.exception("Orchestrator.handle failed")
         raise HTTPException(500, f"brain error: {e}")
 
-    action = result.action
-    spoken = result.spoken
-
-    # Conversational override: if this wasn't a real command — a bare
-    # self_answer, or a vault_write that isn't an explicit capture — answer
-    # as JARVIS instead of with the orchestrator's terse line.
-    is_chatty = action == "self_answer" or (
-        action == "vault_write" and not _looks_like_capture(text)
-    )
-    if is_chatty:
+    # A bare self_answer still reads better in JARVIS's voice than the
+    # classifier's clipped line.
+    if result.action == "self_answer":
         reply = _converse_reply(text, req.history)
         if reply:
-            return {"action": "converse", "spoken": reply, "detail": {"routed_from": action}}
+            return {
+                "action": "converse",
+                "spoken": reply,
+                "detail": {"routed_from": "self_answer"},
+            }
 
-    return {"action": action, "spoken": spoken, "detail": result.detail}
+    return {"action": result.action, "spoken": result.spoken, "detail": result.detail}

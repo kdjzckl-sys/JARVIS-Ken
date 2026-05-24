@@ -12,10 +12,11 @@ import os
 import sys
 
 # pythonw sets these to None; hand anything that writes to them a safe sink.
+# encoding/errors guard against cp1252 blowups on Unicode (e.g. "→") in logs.
 if sys.stdout is None:
-    sys.stdout = open(os.devnull, "w")
+    sys.stdout = open(os.devnull, "w", encoding="utf-8", errors="replace")
 if sys.stderr is None:
-    sys.stderr = open(os.devnull, "w")
+    sys.stderr = open(os.devnull, "w", encoding="utf-8", errors="replace")
 
 import uvicorn  # noqa: E402
 from tts_server import app  # noqa: E402

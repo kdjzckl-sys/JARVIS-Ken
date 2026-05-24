@@ -798,6 +798,16 @@ def main() -> int:
         cfg.wake_word.model.replace("_", " ").title(),
     )
 
+    # Launch action: open the orb (or any URL) ONCE, now, when JARVIS starts —
+    # not on every wake. One tab per launch.
+    if cfg.on_launch.open_url:
+        from .actions import open_url as _open_url
+        try:
+            _open_url(cfg.on_launch.open_url, cfg.on_launch.browser)
+            log.info("Launch: opened %s in %s", cfg.on_launch.open_url, cfg.on_launch.browser)
+        except Exception:
+            log.exception("Launch open_url failed")
+
     icon: Optional[pystray.Icon] = None
 
     def quit_app():

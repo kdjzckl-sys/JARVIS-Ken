@@ -27,6 +27,16 @@ export function OrbitalAgents() {
 
   return (
     <div className="pointer-events-none absolute inset-0 grid place-items-center">
+      {/* Neural-network links from the central orb out to each agent. Rendered
+          first so they sit BEHIND the orb (which is a later sibling in the DOM)
+          and the satellites. Faint when idle; bright + firing when working. */}
+      {AGENT_CODENAMES.map((codename) => (
+        <AgentLink
+          key={`link-${codename}`}
+          codename={codename}
+          state={agents[codename]}
+        />
+      ))}
       {AGENT_CODENAMES.map((codename) => (
         <AgentSatellite
           key={codename}
@@ -34,6 +44,33 @@ export function OrbitalAgents() {
           state={agents[codename]}
         />
       ))}
+    </div>
+  );
+}
+
+function AgentLink({
+  codename,
+  state,
+}: {
+  codename: AgentCodename;
+  state: AgentLiveState;
+}) {
+  const def = AGENTS[codename];
+  const color = def.glow ?? def.color;
+  const active = state.kind === "dispatched";
+  return (
+    <div
+      className="agent-link"
+      data-active={active ? "true" : "false"}
+      style={
+        {
+          ["--link-color"]: color,
+          ["--link-len"]: `${RADIUS_VMIN}vmin`,
+          transform: `rotate(${def.positionDeg}deg)`,
+        } as React.CSSProperties
+      }
+    >
+      <span className="agent-link-pulse" />
     </div>
   );
 }
