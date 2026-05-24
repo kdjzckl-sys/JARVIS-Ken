@@ -2,7 +2,9 @@
 
 import { Canvas, useFrame } from "@react-three/fiber";
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
+import type { BloomEffect } from "postprocessing";
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { RefObject } from "react";
 import * as THREE from "three";
 import {
   AGENTS,
@@ -32,10 +34,14 @@ interface Props {
 }
 
 /**
- * Mode table — distort + speed + pulse rate are JARVIS-mode driven (idle vs
- * listening vs talking). Color is overridden when an agent is dispatched.
- * Light-blue family by default; violet drift on thinking; desaturated red
- * on error.
+ * Per-state behavior knobs. Tune the orb's personality here.
+ *   distort  — shape variance from rest (0..1)
+ *   speed    — drift churn rate (~rad/s scale)
+ *   pulse    — radial breath depth (0..1, fraction of radius)
+ *   pulseHz  — breath frequency in Hz (2.4 ≈ 0.42s per cycle, speech cadence)
+ * For talking: pulseHz 2.0–2.6 reads as speaking; pulse 0.10–0.14 is the
+ * sweet spot (under → barely visible, over → goofy). Pair with
+ * STATE_INTENSITY (brightness) and STATE_BLOOM (halo).
  */
 const MODES: Record<
   OrbState,
@@ -45,7 +51,7 @@ const MODES: Record<
   connecting: { distort: 0.2, speed: 0.6, pulse: 0.05, pulseHz: 1.0 },
   listening: { distort: 0.3, speed: 1.2, pulse: 0.1, pulseHz: 2.0 },
   thinking: { distort: 0.42, speed: 1.6, pulse: 0.06, pulseHz: 1.4 },
-  talking: { distort: 0.38, speed: 1.0, pulse: 0.12, pulseHz: 2.4 },
+  talking: { distort: 0.4, speed: 1.1, pulse: 0.13, pulseHz: 2.2 },
   error: { distort: 0.05, speed: 0.1, pulse: 0.01, pulseHz: 0.2 },
 };
 
@@ -70,8 +76,25 @@ const STATE_INTENSITY: Record<OrbState, number> = {
   connecting: 0.85,
   listening: 1.0,
   thinking: 1.05,
-  talking: 1.15,
+  talking: 1.25,
   error: 0.55,
+};
+
+/**
+ * Bloom (halo) intensity multiplier per state. Talking gets the biggest glow
+ * so the orb feels like it's pushing air out when JARVIS speaks. The
+ * per-frame loop multiplies this by the base intensity AND adds a breath
+ * pulse + audio-amp pulse on top, so the halo visibly breathes with both
+ * the state's rhythm and the actual TTS volume.
+ */
+const BLOOM_BASE_INTENSITY = 1.1;
+const STATE_BLOOM: Record<OrbState, number> = {
+  idle: 1.0,
+  connecting: 1.0,
+  listening: 1.15,
+  thinking: 1.2,
+  talking: 1.5,
+  error: 0.8,
 };
 
 /**
@@ -81,16 +104,45 @@ const STATE_INTENSITY: Record<OrbState, number> = {
  */
 const STATE_TRANSITION_TAU = 0.2;
 
-const PARTICLE_COUNT = 6000;
-const SPHERE_RADIUS = 0.9;
+const PARTICLE_COUNT = 9000;
+const SPHERE_RADIUS = 0.9; // scene-units radius for the shell (was 30 in spec)
 const TET_RADIUS = 0.006;
 const PHI = 2.39996322972865332; // golden-angle radians
+
+/**
+ * Layered particle budgets. Sums to ~100% — remainder is the outer "sparks"
+ * drifting just past the shell. The layers stack into a JARVIS HUD-style
+ * hologram: outer atmosphere, shell, tilted orbital rings, radial filaments
+ * flowing outward, hot pulsing core.
+ *   shell      — Fibonacci-distributed surface
+ *   filaments  — 64 fixed rays; particles travel outward then loop
+ *   rings      — 9 tilted orbital bands rotating at different rates
+ *   core       — hot dense center, throbs faster than the breath
+ *   sparks     — the remainder, drift outside the shell
+ */
+const RATIO_SHELL = 0.35;
+const RATIO_FILAMENTS = 0.3;
+const RATIO_RINGS = 0.22;
+const RATIO_CORE = 0.08;
+const N_SHELL = Math.floor(PARTICLE_COUNT * RATIO_SHELL);
+const N_FILAMENTS = Math.floor(PARTICLE_COUNT * RATIO_FILAMENTS);
+const N_RINGS = Math.floor(PARTICLE_COUNT * RATIO_RINGS);
+const N_CORE = Math.floor(PARTICLE_COUNT * RATIO_CORE);
+const I_FIL_START = N_SHELL;
+const I_RING_START = I_FIL_START + N_FILAMENTS;
+const I_CORE_START = I_RING_START + N_RINGS;
+const I_SPARK_START = I_CORE_START + N_CORE;
+const NUM_RAYS = 64;
+const PER_RAY = Math.max(1, Math.floor(N_FILAMENTS / NUM_RAYS));
+const NUM_RINGS = 9;
+const PER_RING = Math.max(1, Math.floor(N_RINGS / NUM_RINGS));
 
 interface ParticleOrbProps {
   state: OrbState;
   amplitude: number;
   palette: OrbPalette;
   reducedMotion: boolean;
+  bloomRef: RefObject<BloomEffect | null>;
 }
 
 /**
@@ -104,7 +156,7 @@ interface ParticleOrbProps {
  * the band crest and with the live audio amp. Bloom downstream of the
  * Canvas adds the glow.
  */
-function ParticleOrb({ state, amplitude, palette, reducedMotion }: ParticleOrbProps) {
+function ParticleOrb({ state, amplitude, palette, reducedMotion, bloomRef }: ParticleOrbProps) {
   const meshRef = useRef<THREE.InstancedMesh>(null);
   const groupRef = useRef<THREE.Group>(null);
 
@@ -117,6 +169,9 @@ function ParticleOrb({ state, amplitude, palette, reducedMotion }: ParticleOrbPr
   const targetIntensity = useRef(STATE_INTENSITY[state]);
   targetIntensity.current = STATE_INTENSITY[state];
   const smoothIntensity = useRef(STATE_INTENSITY[state]);
+  const targetBloom = useRef(STATE_BLOOM[state]);
+  targetBloom.current = STATE_BLOOM[state];
+  const smoothBloom = useRef(STATE_BLOOM[state]);
 
   const ampRef = useRef(amplitude);
   ampRef.current = amplitude;
@@ -127,7 +182,7 @@ function ParticleOrb({ state, amplitude, palette, reducedMotion }: ParticleOrbPr
   const dummy = useMemo(() => new THREE.Object3D(), []);
   const colorScratch = useMemo(() => new THREE.Color(), []);
   const colorPrimary = useMemo(() => new THREE.Color(), []);
-  const colorSecondary = useMemo(() => new THREE.Color(), []);
+  const hslScratch = useMemo(() => ({ h: 0, s: 0, l: 0 }), []);
   const smoothedAmp = useRef(0);
   // Audio-scaled time accumulator. Grows faster when amplitude is high so the
   // whole animation (drift, band, breath, rotation) speeds up with voice —
@@ -186,6 +241,8 @@ function ParticleOrb({ state, amplitude, palette, reducedMotion }: ParticleOrbPr
     sm.pulseHz += (tm.pulseHz - sm.pulseHz) * kState;
     smoothIntensity.current +=
       (targetIntensity.current - smoothIntensity.current) * kState;
+    smoothBloom.current +=
+      (targetBloom.current - smoothBloom.current) * kState;
     const cfg = smoothMode.current;
     const intensity = smoothIntensity.current;
 
@@ -206,65 +263,131 @@ function ParticleOrb({ state, amplitude, palette, reducedMotion }: ParticleOrbPr
     audioTimeRef.current += delta * speedScale;
     const t = audioTimeRef.current;
 
-    // Resolve palette once per frame.
+    // Resolve palette hue once per frame. Agent palettes still tint the orb;
+    // otherwise we sit at ORB_BLUE's hue (~0.54, cyan-blue). Saturation and
+    // lightness come from each particle's distance ramp, not the palette.
     const p = paletteRef.current;
-    colorPrimary.set(p.primary || "#7ec4ff");
-    colorSecondary.set(p.secondary || p.primary || "#7ec4ff");
-    const twoTone = !!p.secondary;
+    colorPrimary.set(p.primary || ORB_BLUE);
+    colorPrimary.getHSL(hslScratch);
+    const baseHue = hslScratch.h;
 
-    // Rotating band axis (shared across all particles).
-    const axRawX = Math.sin(t * 0.55);
-    const axRawY = Math.cos(t * 0.42);
-    const axRawZ = Math.sin(t * 0.31 + 1.2);
-    const axLen = Math.sqrt(axRawX * axRawX + axRawY * axRawY + axRawZ * axRawZ) + 1e-5;
-    const axNX = axRawX / axLen;
-    const axNY = axRawY / axLen;
-    const axNZ = axRawZ / axLen;
-    const bandPhase = Math.cos(t * cfg.pulseHz);
-    const breathBase = cfg.pulse * Math.sin(t * cfg.pulseHz * 2 * Math.PI);
-    const ampSwell = a * 0.18;
+    // HUD timings — all frequencies driven by smoothed state, so transitions
+    // accelerate/decelerate the whole hologram in lockstep.
+    const breathSine = Math.sin(t * cfg.pulseHz * 2 * Math.PI);
+    const breath = 1 + cfg.pulse * breathSine;
+    const corePulse = 1 + 0.35 * Math.sin(t * cfg.pulseHz * 4);
+    const raySpin = t * 0.25 * cfg.speed;
+
+    // Animate bloom intensity: per-state base × breath pulse × amp pulse.
+    // The halo grows on each breath peak AND on each spike of TTS audio, so
+    // when JARVIS speaks the glow visibly pushes outward in sync with the
+    // words — the "pushing air out" effect from the spec.
+    if (bloomRef.current) {
+      const breathPulse = 1 + breathSine * 0.15;
+      const ampPulse = 1 + a * 0.3;
+      bloomRef.current.intensity =
+        BLOOM_BASE_INTENSITY * smoothBloom.current * breathPulse * ampPulse;
+    }
 
     const mesh = meshRef.current;
+    const r0 = SPHERE_RADIUS;
+    const distScale = 1 / (r0 * 1.3); // for the per-particle proximity ramp
+
     for (let i = 0; i < PARTICLE_COUNT; i++) {
-      // Fibonacci-sphere unit position.
-      const y = 1 - (i / (PARTICLE_COUNT - 1)) * 2;
-      const ring = Math.sqrt(Math.max(0, 1 - y * y));
-      const ang = PHI * i;
-      const bx = Math.cos(ang) * ring;
-      const by = y;
-      const bz = Math.sin(ang) * ring;
+      let px = 0;
+      let py = 0;
+      let pz = 0;
+      let layer = 0.5;
 
-      // Curl-style organic drift; state.speed drives how fast it churns.
-      const drift =
-        Math.sin(bx * 3.1 + t * cfg.speed * 0.9) *
-        Math.cos(by * 2.7 - t * cfg.speed * 0.7) *
-        Math.sin(bz * 3.3 + t * cfg.speed * 1.1);
+      if (i < N_SHELL) {
+        // Sphere shell — Fibonacci distribution, breathes radially.
+        const f = (i + 0.5) / N_SHELL;
+        const yy = 1 - 2 * f;
+        const rr = Math.sqrt(Math.max(0, 1 - yy * yy));
+        const ang = i * PHI + raySpin;
+        const r = r0 * breath;
+        px = Math.cos(ang) * rr * r;
+        py = yy * r;
+        pz = Math.sin(ang) * rr * r;
+        layer = 0.55;
+      } else if (i < I_RING_START) {
+        // Radial filaments — 64 fixed rays; particles flow outward and loop.
+        // State.speed scales the flow rate so talking pushes filaments faster.
+        const j = i - I_FIL_START;
+        const rayIdx = ((j / PER_RAY) | 0) % NUM_RAYS;
+        const onRay = j - Math.floor(j / PER_RAY) * PER_RAY;
+        const ryy = 1 - 2 * ((rayIdx + 0.5) / NUM_RAYS);
+        const rrr = Math.sqrt(Math.max(0, 1 - ryy * ryy));
+        const rang = rayIdx * PHI;
+        const dx = Math.cos(rang) * rrr;
+        const dy = ryy;
+        const dz = Math.sin(rang) * rrr;
+        const baseT = onRay / PER_RAY;
+        const flow = ((baseT + t * 0.35 * cfg.speed) % 1 + 1) % 1;
+        const dist = flow * r0 * 1.4 * breath;
+        px = dx * dist;
+        py = dy * dist;
+        pz = dz * dist;
+        layer = 0.9 - flow * 0.55;
+      } else if (i < I_CORE_START) {
+        // Tilted orbital rings — 9 bands rotating at varying rates.
+        const j = i - I_RING_START;
+        const ringIdx = ((j / PER_RING) | 0) % NUM_RINGS;
+        const onRing = j - Math.floor(j / PER_RING) * PER_RING;
+        const ringR = (0.4 + 0.65 * ((ringIdx + 0.5) / NUM_RINGS)) * r0;
+        const tilt = (ringIdx / NUM_RINGS) * Math.PI * 0.9;
+        const spin = raySpin * (1 + ringIdx * 0.12) + ringIdx * 0.7;
+        const aRing = (onRing / PER_RING) * Math.PI * 2 + spin;
+        const rx = Math.cos(aRing) * ringR;
+        const rz = Math.sin(aRing) * ringR;
+        const ct = Math.cos(tilt);
+        const st = Math.sin(tilt);
+        px = rx;
+        py = -rz * st;
+        pz = rz * ct;
+        layer = 0.95;
+      } else if (i < I_SPARK_START) {
+        // Hot dense core — pulses faster than the breath. Tight & bright.
+        const j = i - I_CORE_START;
+        const f2 = (j + 0.5) / N_CORE;
+        const yy2 = 1 - 2 * f2;
+        const rr2 = Math.sqrt(Math.max(0, 1 - yy2 * yy2));
+        const ang2 = j * PHI + t * 0.6 * cfg.speed;
+        const cR = r0 * 0.12 * corePulse;
+        px = Math.cos(ang2) * rr2 * cR;
+        py = yy2 * cR;
+        pz = Math.sin(ang2) * rr2 * cR;
+        layer = 1.0;
+      } else {
+        // Outer sparks — drifting atmosphere just past the shell.
+        const j = i - I_SPARK_START;
+        const sang = j * PHI + t * 0.08;
+        const sf = ((j * 0.7311 + t * 0.04) % 1 + 1) % 1;
+        const syy = 1 - 2 * sf;
+        const srr = Math.sqrt(Math.max(0, 1 - syy * syy));
+        const sR = r0 * (1.15 + 0.25 * Math.sin(j * 0.31 + t * 0.7));
+        px = Math.cos(sang) * srr * sR;
+        py = syy * sR;
+        pz = Math.sin(sang) * srr * sR;
+        layer = 0.3;
+      }
 
-      // Distance from the traveling band crest along the rotating axis.
-      const axDot = bx * axNX + by * axNY + bz * axNZ;
-      const bandArg = (axDot - bandPhase) * 5;
-      const band = Math.exp(-bandArg * bandArg);
-
-      const swell =
-        1 + breathBase + cfg.distort * drift * 0.22 + band * 0.18 + ampSwell;
-      const finalR = SPHERE_RADIUS * swell;
-
-      dummy.position.set(bx * finalR, by * finalR, bz * finalR);
+      dummy.position.set(px, py, pz);
       dummy.updateMatrix();
       mesh.setMatrixAt(i, dummy.matrix);
 
-      // Color: palette base; alternate to secondary when two-tone agent;
-      // brighten on band crest + audio amp. Multiplying past 1.0 is fine —
-      // the bloom pass will glow on the overshoot.
-      if (twoTone && i % 2) {
-        colorScratch.copy(colorSecondary);
-      } else {
-        colorScratch.copy(colorPrimary);
-      }
-      // State intensity multiplies through here — same blue everywhere,
-      // brighter on listening/thinking/talking, dimmer on idle/error.
-      const lift = (0.7 + band * 0.9 + a * 0.4) * intensity;
-      colorScratch.multiplyScalar(lift);
+      // Color: white-hot center, cyan-blue edge. Lightness scales with
+      // smoothed state intensity (talking bright, error dim) plus a small
+      // audio-amp lift so the hologram visibly brightens with voice.
+      const d = Math.sqrt(px * px + py * py + pz * pz) * distScale;
+      const proximity = 1 - Math.min(1, d);
+      const prox2 = proximity * proximity * layer;
+      const sat = 1 - 0.25 * prox2;
+      const lit = Math.min(
+        0.95,
+        (0.4 + 0.55 * prox2) * intensity * (1 + a * 0.2),
+      );
+      colorScratch.setHSL(baseHue, sat, lit);
       mesh.setColorAt(i, colorScratch);
     }
 
@@ -316,6 +439,11 @@ export function Orb({
 }: Props) {
   const amp = Math.max(0, Math.min(1, amplitude));
   const interactive = !!onActivate;
+
+  // Shared ref so ParticleOrb's per-frame loop can mutate the bloom pass's
+  // intensity directly — keeps the halo in sync with the particle breath
+  // and TTS amplitude without any React re-renders.
+  const bloomRef = useRef<BloomEffect | null>(null);
 
   const { agents } = useAgentEvents();
   const dispatched = pickDispatchedAgent(agents);
@@ -460,10 +588,12 @@ export function Orb({
             amplitude={amp}
             palette={palette}
             reducedMotion={reducedMotion}
+            bloomRef={bloomRef}
           />
           <EffectComposer>
             <Bloom
-              intensity={1.1}
+              ref={bloomRef}
+              intensity={BLOOM_BASE_INTENSITY}
               luminanceThreshold={0}
               luminanceSmoothing={0.4}
               mipmapBlur
