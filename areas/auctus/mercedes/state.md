@@ -7,3 +7,4 @@ One line per run. Format: `YYYY-MM-DD | <industry / sub-segment> | top in-envelo
 - 2026-05-24 18:44 | null | slug: null
 - 2026-05-24 18:44 | gaps in | slug: gaps-in
 - 2026-05-24 18:45 | Asian market research | slug: asian-market-research
+- 2026-05-24 18:54 | prioritization of Auctus and Alt Ego | slug: prioritization-of-auctus-and-alt-ego
