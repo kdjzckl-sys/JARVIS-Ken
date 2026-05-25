@@ -1,17 +1,17 @@
 {
   "online": true,
-  "started_at": 1779663364.6402068,
+  "started_at": 1779663993.4614878,
   "main": "idle",
-  "last_wake": null,
-  "last_utterance": "Can you please? Men there is it in our city of war",
-  "last_response": "Nothing in your notes covers the concept of a \"city of war\", the term doesn't appear to be related to any of the information about Hudson County, New Jersey, or real estate.",
+  "last_wake": "2026-05-25T00:19:40",
+  "last_utterance": null,
+  "last_response": null,
   "mic_amp": 0.0,
   "tts_amp": 0.0,
   "agents": {
     "mercedes": {
       "state": "idle",
-      "last_run": "2026-05-24T19:01:40.899584",
-      "last_brief": "areas\\auctus\\mercedes\\2026-05-24-research-gaps-in-the-automotive-industry-in-whic\\brief.md",
+      "last_run": null,
+      "last_brief": null,
       "last_error": null
     },
     "aston": {

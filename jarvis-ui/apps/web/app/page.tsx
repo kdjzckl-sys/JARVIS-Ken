@@ -3,7 +3,7 @@ import { OrbStage } from "@/components/OrbStage";
 import { Transcript } from "@/components/Transcript";
 import { BetCard } from "@/components/BetCard";
 import { CalendarCard } from "@/components/CalendarCard";
-import { OrbitalAgents } from "@/components/OrbitalAgents";
+import { AgentNetwork } from "@/components/AgentNetwork";
 import { Heartbeat } from "@/components/Heartbeat";
 import { parseBet, readCompass } from "@/lib/vault";
 import { listTodayEvents, type CalendarEvent } from "@/lib/calendar";
@@ -37,7 +37,9 @@ export default async function Page() {
 
         {/* Center stage: orb + transcript */}
         <section className="relative flex-1">
-          <OrbitalAgents />
+          {/* 3D agent network — full-viewport canvas behind the central orb.
+              Replaces the prior CSS satellite ring (OrbitalAgents). */}
+          <AgentNetwork />
           <div className="absolute inset-0 grid place-items-center">
             <OrbStage />
           </div>

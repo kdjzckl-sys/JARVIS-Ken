@@ -34,3 +34,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-05-24 18:05] what did I decide about pricing
 - [2026-05-24 18:53] [UNROUTED] park the auctus website work
 - [2026-05-24 18:56] [UNROUTED] park the auctus website work
+[2026-05-24 20:10] ford ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\ford\2026-05-24T20-01-00.log) (turns=7, cost=$2.8802)

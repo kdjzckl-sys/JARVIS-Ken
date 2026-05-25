@@ -1,9 +1,0 @@
-﻿[Autoresearch overnight loop — iteration 1 of 5]
-
-The current brief at JARVIS/wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md scored 17/20.
-Weakest dimension: specificity.
-Reason: Only 2 sources are genuinely primary (the eScholarship paper and the Constellations article, the latter cited from a search snippet rather than read in full), while the four foundational Girard works are referenced through Wikipedia and blog-tier secondary sources rather than cited directly.
-
-Your job is to produce a NEW brief on the same topic that scores higher than 17. Strengthen the specificity dimension specifically. Be concrete. Name actual companies, workflows, numbers, sources — anything the previous brief was vague about.
-
-This is not a casual improvement pass. The brief replaces the prior one if (and only if) the new score beats 17. If you can't beat that score, the prior brief stays.
