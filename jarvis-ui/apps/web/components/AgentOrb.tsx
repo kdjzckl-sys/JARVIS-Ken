@@ -24,9 +24,12 @@ import type { AgentPhase } from "@/hooks/useAgentScene";
  * reuses scratch objects.
  */
 
-const PARTICLE_COUNT = 1600;
+const PARTICLE_COUNT = 1200;
 const ORB_RADIUS = 8; // shell radius in scene units (satellite size on the 50u sphere)
-const TET_RADIUS = 0.05;
+// Particle size is tuned for the agent camera distance (~160u), NOT the orb's
+// own scale: at that distance a 0.05u tetrahedron is sub-pixel (invisible). 0.3
+// puts each particle at ~2px on screen — matching the central orb's read.
+const TET_RADIUS = 0.3;
 const PHI = 2.39996322972865332; // golden-angle radians
 const SWAY_AMP = 1.2; // bounded positional sway amplitude (scene units)
 
@@ -77,6 +80,30 @@ const PHASE_VISUAL: Record<AgentPhase, OrbVisual> = {
     pulseHz: 1.2,
     intensity: 0.7,
     desat: 0.1,
+    scaleBase: 1.0,
+    scalePulse: 0,
+    scalePulseHz: 0,
+  },
+  // At-rest ring member: dim, slow ~4s breath. Present but clearly dormant.
+  idle: {
+    distort: 0.16,
+    speed: 0.3,
+    pulse: 0.04,
+    pulseHz: 0.25,
+    intensity: 0.75,
+    desat: 0.05,
+    scaleBase: 1.0,
+    scalePulse: 0.015,
+    scalePulseHz: 0.25,
+  },
+  // Hand-off beat between idle and working.
+  connecting: {
+    distort: 0.25,
+    speed: 1.0,
+    pulse: 0.06,
+    pulseHz: 1.0,
+    intensity: 0.9,
+    desat: 0.05,
     scaleBase: 1.0,
     scalePulse: 0,
     scalePulseHz: 0,
@@ -157,8 +184,6 @@ export function AgentOrb({
   phaseRef.current = phase;
   const targetPosRef = useRef(targetPosition);
   targetPosRef.current = targetPosition;
-  const paletteRef = useRef(palette);
-  paletteRef.current = palette;
 
   // Smoothed scalar state (all mutated in-frame, never via setState).
   const sm = useRef({ ...PHASE_VISUAL[phase] });
@@ -172,8 +197,25 @@ export function AgentOrb({
 
   const dummy = useMemo(() => new THREE.Object3D(), []);
   const colorScratch = useMemo(() => new THREE.Color(), []);
-  const colorBase = useMemo(() => new THREE.Color(), []);
-  const hsl = useMemo(() => ({ h: 0, s: 0, l: 0 }), []);
+
+  // Resolve the orb's 1–3 particle tones once per palette. Particles cycle
+  // through them by index (i % count) — the multi-tone generalisation of the
+  // central orb's mod(gl_VertexID, 2) two-tone.
+  const hues = useMemo(() => {
+    const c = new THREE.Color();
+    const t = { h: 0, s: 0, l: 0 };
+    const hue: number[] = [];
+    const sat: number[] = [];
+    for (const hex of palette.orbHues) {
+      c.set(hex);
+      c.getHSL(t);
+      hue.push(t.h);
+      sat.push(t.s);
+    }
+    return { hue, sat, count: Math.max(1, hue.length) };
+  }, [palette]);
+  const huesRef = useRef(hues);
+  huesRef.current = hues;
 
   const geometry = useMemo(() => new THREE.TetrahedronGeometry(TET_RADIUS), []);
   const material = useMemo(
@@ -231,16 +273,21 @@ export function AgentOrb({
     if (!group || !mesh) return;
 
     const t = clock.getElapsedTime();
-    const [tx, ty, tz] = targetPosRef.current;
+    const [bx, by, bz] = targetPosRef.current; // fixed Fibonacci slot (base)
 
-    // Reduced motion: park at target, full scale/opacity, no per-frame churn.
+    // Reduced motion: park at the static base, no orbit/churn.
     if (reducedMotion) {
-      group.position.set(tx, ty, tz);
+      group.position.set(bx, by, bz);
       group.scale.setScalar(phaseRef.current === "shutting_down" ? 0.001 : 1);
       material.opacity = phaseRef.current === "shutting_down" ? 0 : 0.9;
-      positionsRef.current[codename]?.set(tx, ty, tz);
+      positionsRef.current[codename]?.set(bx, by, bz);
       return;
     }
+
+    // Static scattered slot (no revolution) — just hold position, with sway.
+    const tx = bx;
+    const ty = by;
+    const tz = bz;
 
     // Track phase-entry time for the spawn / shutdown timelines.
     if (prevPhaseRef.current !== phaseRef.current) {
@@ -306,11 +353,8 @@ export function AgentOrb({
       intensity *= 0.78 + 0.22 * Math.sin(t * 31 + seed * 50) * Math.cos(t * 13);
     }
 
-    // Resolve palette hue once per frame.
-    colorBase.set(paletteRef.current.core);
-    colorBase.getHSL(hsl);
-    const baseHue = hsl.h;
-    const baseSat = hsl.s;
+    // Particle hues resolved once per frame (chosen per-particle in the loop).
+    const H = huesRef.current;
     const desat = desatRef.current;
 
     const breathSine = Math.sin(at * cfg.pulseHz * 2 * Math.PI);
@@ -403,6 +447,10 @@ export function AgentOrb({
       const d = Math.sqrt(px * px + py * py + pz * pz) * distScale;
       const proximity = 1 - Math.min(1, d);
       const prox2 = proximity * proximity * layer;
+      // Cycle particles across the agent's 1–3 tones by index.
+      const ti = H.count > 1 ? i % H.count : 0;
+      const baseHue = H.hue[ti];
+      const baseSat = H.sat[ti];
       // Saturation: base hue saturation, knocked toward white at the hot centre
       // (whiteCore) and toward grey by the error desat.
       const sat = baseSat * (1 - 0.25 * prox2) * (1 - whiteCore * prox2) * (1 - desat);

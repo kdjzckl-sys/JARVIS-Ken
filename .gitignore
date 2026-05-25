@@ -10,6 +10,9 @@ Thumbs.db
 *.swp
 *.swo
 
+# Throwaway screenshot/verification tooling
+.tmp-shot/
+
 # Env files anywhere in the tree — belt-and-suspenders to subproject ignores
 **/.env
 **/.env.local

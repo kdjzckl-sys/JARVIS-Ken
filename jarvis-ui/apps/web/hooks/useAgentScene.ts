@@ -12,33 +12,31 @@ import { useAgentEvents, type AgentLiveState } from "@/hooks/useAgentEvents";
 /**
  * Bridges the existing event-bus hook (`useAgentEvents`, ws://localhost:8300)
  * into the data shape the 3D scene needs — WITHOUT touching useAgentEvents or
- * introducing a Zustand store. The bus only emits three kinds
- * (idle / dispatched / error); this hook layers the richer *visual* lifecycle
- * the orbs animate against on top:
+ * introducing a Zustand store.
  *
- *   bus idle → dispatched       ⇒  spawning  (800ms) → working
- *   bus dispatched (steady)     ⇒  working
- *   bus → error                 ⇒  error
- *   bus dispatched/error → idle ⇒  shutting_down (500ms) → removed
+ * All twelve agents are ALWAYS rendered, distributed on a Fibonacci sphere, so
+ * the scene reads as a persistent neural-network ring (matching the prior CSS
+ * satellite ring). The bus only drives each orb's *energy*, not its presence:
  *
- * Only agents with a live render entry are returned, so AgentNetwork renders
- * exactly the orbs that should be on screen. Positions are assigned by
- * Fibonacci sphere distribution over the *currently rendered* set, so adding
- * or removing an agent re-spaces the rest evenly (the orbs lerp to the new
- * targets in AgentOrb).
+ *   on mount        ⇒  spawning (flies out from centre, 800ms) → idle (dim)
+ *   bus dispatched  ⇒  working  (the fire-up)
+ *   bus error       ⇒  error
+ *   bus complete    ⇒  idle (dim) — the orb stays in the ring, it just cools
  *
  * Dev injector: in non-production, `window.jarvisAgents` exposes
  * launchAgent / setAgentState / shutdownAgent so the scene can be driven from
  * the browser console without a live bus (the prompt's verification steps).
  */
 
-/** Radius of the sphere the agent-orbs distribute on (scene units). */
-export const SCENE_RADIUS = 50;
+/** Radius of the ring the agent-orbs sit on (scene units). */
+export const SCENE_RADIUS = 60;
 
-const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
+const SPAWN_MS = 800;
 
 export type AgentPhase =
   | "spawning"
+  | "idle"
+  | "connecting"
   | "working"
   | "error"
   | "shutting_down";
@@ -61,26 +59,71 @@ interface RegistryEntry {
   enteredAt: number;
 }
 
-/**
- * Fibonacci sphere point. Uses the (i+0.5)/n offset variant so points avoid
- * the exact poles and a single agent lands on the equator (clean line to the
- * central orb) rather than straight at the camera.
- */
-function fibonacciPoint(
-  index: number,
-  count: number,
-  radius: number,
-): [number, number, number] {
-  const n = Math.max(1, count);
-  const y = 1 - 2 * ((index + 0.5) / n);
-  const ring = Math.sqrt(Math.max(0, 1 - y * y));
-  const theta = GOLDEN_ANGLE * index;
-  return [
-    Math.cos(theta) * ring * radius,
-    y * radius,
-    Math.sin(theta) * ring * radius,
-  ];
+/** Tiny deterministic RNG so scattered positions are stable across renders. */
+function mulberry32(seed: number): () => number {
+  let s = seed;
+  return () => {
+    s |= 0;
+    s = (s + 0x6d2b79f5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 }
+
+/** Minimum centre-to-centre spacing between orbs (scene units, ~3× orb radius). */
+const MIN_SEPARATION = 26;
+
+/**
+ * Scattered-but-non-overlapping positions for all agents, generated once.
+ * Dart-throwing: for each agent try random points in an annulus and keep the
+ * first that clears MIN_SEPARATION from every placed orb (or, failing that
+ * after many tries, the most-separated candidate). Deterministic seed → stable
+ * layout across renders. Kept near the XY plane (tiny z) so screen spacing
+ * matches world spacing and nothing hides behind anything else.
+ */
+function buildScatter(): Record<AgentCodename, [number, number, number]> {
+  const rng = mulberry32(0xa11ce5);
+  const rMin = SCENE_RADIUS * 0.7;
+  const rMax = SCENE_RADIUS * 1.07;
+  const minD2 = MIN_SEPARATION * MIN_SEPARATION;
+  const placed: { x: number; y: number }[] = [];
+  const out = {} as Record<AgentCodename, [number, number, number]>;
+
+  for (const code of AGENT_CODENAMES) {
+    let bestX = 0;
+    let bestY = 0;
+    let bestNearest = -1;
+    for (let attempt = 0; attempt < 120; attempt++) {
+      const ang = rng() * Math.PI * 2;
+      const rad = rMin + rng() * (rMax - rMin);
+      const x = Math.cos(ang) * rad;
+      const y = Math.sin(ang) * rad;
+      let nearest = Infinity;
+      for (const p of placed) {
+        const dx = x - p.x;
+        const dy = y - p.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < nearest) nearest = d2;
+      }
+      if (nearest >= minD2) {
+        bestX = x;
+        bestY = y;
+        break;
+      }
+      if (nearest > bestNearest) {
+        bestNearest = nearest;
+        bestX = x;
+        bestY = y;
+      }
+    }
+    placed.push({ x: bestX, y: bestY });
+    out[code] = [bestX, bestY, (rng() * 2 - 1) * 6]; // small depth jitter
+  }
+  return out;
+}
+
+const SCATTER_POSITIONS = buildScatter();
 
 function seedOf(code: string): number {
   let h = 0;
@@ -108,21 +151,19 @@ export function useAgentScene(): {
     return out;
   }, [sim, bus]);
 
-  // Latest kinds, readable inside timer callbacks without stale closure.
   const effectiveRef = useRef(effectiveKinds);
   effectiveRef.current = effectiveKinds;
 
+  // Registry holds ALL agents for the whole session (they never leave the ring).
   const registry = useRef<Map<AgentCodename, RegistryEntry>>(new Map());
   const timers = useRef<Map<string, number>>(new Map());
-  // `tick` bumps on every registry mutation so the render list below recomputes
-  // even when the bus signature is unchanged (e.g. spawning → working advance).
   const [tick, force] = useReducer((x: number) => x + 1, 0);
 
-  // Reconcile whenever the merged kind-signature changes.
-  const signature = AGENT_CODENAMES.map((c) => effectiveKinds[c][0]).join("");
-
-  useEffect(() => {
-    const setTimer = (key: string, ms: number, fn: () => void) => {
+  const setTimerRef = useRef<
+    ((key: string, ms: number, fn: () => void) => void) | null
+  >(null);
+  if (!setTimerRef.current) {
+    setTimerRef.current = (key, ms, fn) => {
       const existing = timers.current.get(key);
       if (existing !== undefined) window.clearTimeout(existing);
       timers.current.set(
@@ -133,7 +174,37 @@ export function useAgentScene(): {
         }, ms),
       );
     };
+  }
 
+  // Seed every agent once, spawning in from the centre then settling to idle.
+  useEffect(() => {
+    const now = Date.now();
+    for (const c of AGENT_CODENAMES) {
+      if (!registry.current.has(c)) {
+        registry.current.set(c, { phase: "spawning", enteredAt: now });
+        setTimerRef.current?.(`spawn:${c}`, SPAWN_MS, () => {
+          const entry = registry.current.get(c);
+          // Only settle to idle if the bus hasn't lit it up in the meantime.
+          if (entry && entry.phase === "spawning") {
+            entry.phase =
+              effectiveRef.current[c] === "dispatched"
+                ? "working"
+                : effectiveRef.current[c] === "error"
+                  ? "error"
+                  : "idle";
+            force();
+          }
+        });
+      }
+    }
+    force();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Reconcile energy state whenever the merged kind-signature changes.
+  const signature = AGENT_CODENAMES.map((c) => effectiveKinds[c][0]).join("");
+
+  useEffect(() => {
     const eff = effectiveRef.current;
     const reg = registry.current;
     const now = Date.now();
@@ -142,54 +213,17 @@ export function useAgentScene(): {
     for (const c of AGENT_CODENAMES) {
       const k = eff[c];
       const cur = reg.get(c);
+      if (!cur) continue; // not seeded yet; seed effect handles it
 
-      if (k === "dispatched") {
-        if (!cur) {
-          reg.set(c, { phase: "spawning", enteredAt: now });
-          changed = true;
-        } else if (cur.phase === "error" || cur.phase === "shutting_down") {
-          // Re-launch a fading / errored orb: spawn it again.
-          cur.phase = "spawning";
-          cur.enteredAt = now;
-          changed = true;
-        }
-        // spawning → working is handled by the timer below; working stays.
-        if (reg.get(c)?.phase === "spawning") {
-          setTimer(`spawn:${c}`, 800, () => {
-            const entry = registry.current.get(c);
-            if (
-              entry &&
-              entry.phase === "spawning" &&
-              effectiveRef.current[c] === "dispatched"
-            ) {
-              entry.phase = "working";
-              force();
-            }
-          });
-        }
-      } else if (k === "error") {
-        if (!cur || cur.phase !== "error") {
-          reg.set(c, { phase: "error", enteredAt: now });
-          changed = true;
-        }
-      } else {
-        // idle / complete
-        if (cur && cur.phase !== "shutting_down") {
-          cur.phase = "shutting_down";
-          cur.enteredAt = now;
-          changed = true;
-          setTimer(`kill:${c}`, 500, () => {
-            const entry = registry.current.get(c);
-            if (
-              entry &&
-              entry.phase === "shutting_down" &&
-              effectiveRef.current[c] === "idle"
-            ) {
-              registry.current.delete(c);
-              force();
-            }
-          });
-        }
+      // Don't interrupt the intro spawn animation.
+      if (cur.phase === "spawning") continue;
+
+      const next: AgentPhase =
+        k === "dispatched" ? "working" : k === "error" ? "error" : "idle";
+      if (cur.phase !== next) {
+        cur.phase = next;
+        cur.enteredAt = now;
+        changed = true;
       }
     }
 
@@ -245,24 +279,19 @@ export function useAgentScene(): {
     };
   }, []);
 
-  // Build the render list from the live registry, ordered by AGENT_CODENAMES
-  // for stable Fibonacci index assignment.
+  // All twelve agents at their scattered, non-overlapping slots.
   const renderAgents = useMemo(() => {
-    const present = AGENT_CODENAMES.filter((c) => registry.current.has(c));
-    const count = present.length;
-    return present.map((c, idx) => {
-      const entry = registry.current.get(c)!;
+    return AGENT_CODENAMES.map((c) => {
+      const entry = registry.current.get(c);
       return {
         codename: c,
         label: AGENTS[c].label,
         palette: AGENT_PALETTES[c],
-        phase: entry.phase,
-        targetPosition: fibonacciPoint(idx, count, SCENE_RADIUS),
+        phase: entry?.phase ?? "spawning",
+        targetPosition: SCATTER_POSITIONS[c],
         seed: seedOf(c),
       } satisfies RenderAgent;
     });
-    // `tick` advances on every registry mutation; `signature` covers bus/sim
-    // changes before the reconciler runs. Both must re-derive the list.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signature, tick]);
 

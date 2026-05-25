@@ -25,10 +25,44 @@ export interface AgentPalette {
   soft: string;
   white: string;
   deep: string;
+  /**
+   * 1–3 distinct particle tones (the agent's brand primary / secondary /
+   * tertiary). The orb cycles particles through these; a black/achromatic tone
+   * renders as bright white/silver particles (the orb's lightness is geometry-
+   * driven, so only hue + saturation come from here).
+   */
+  orbHues: string[];
 }
 
 function toHex(c: THREE.Color): string {
   return `#${c.getHexString()}`;
+}
+
+const _c = new THREE.Color();
+const _h = { h: 0, s: 0, l: 0 };
+
+/** Hue + saturation of a hex (the only channels the orb shader reads). */
+function hueSat(hex: string): { h: number; s: number } {
+  _c.set(hex);
+  _c.getHSL(_h);
+  return { h: _h.h, s: _h.s };
+}
+
+/**
+ * Two tones look the same on the orb when their hue AND saturation are close
+ * (lightness is ignored — it's driven by geometry). Used to drop tones that
+ * wouldn't read as distinct (e.g. silver vs black → both desaturated white).
+ */
+function tonesDistinct(
+  a: { h: number; s: number },
+  b: { h: number; s: number },
+): boolean {
+  let dh = Math.abs(a.h - b.h);
+  if (dh > 0.5) dh = 1 - dh; // circular hue
+  const ds = Math.abs(a.s - b.s);
+  // If both are near-grey, hue is meaningless — distinguish on saturation only.
+  if (a.s < 0.15 && b.s < 0.15) return ds > 0.2;
+  return dh > 0.05 || ds > 0.25;
 }
 
 /**
@@ -60,11 +94,32 @@ export function deriveAgentPalette(def: AgentDef): AgentPalette {
     Math.max(0.05, hsl.l * 0.4),
   );
 
+  // Particle tones from the RAW brand primary / secondary / tertiary, in order,
+  // keeping each only if it reads as distinct from the ones already kept. No
+  // glow substitution — black tones intentionally become white/silver particles
+  // rather than collapsing onto another tone's hue.
+  const candidates = [
+    def.orbPalette.primary,
+    def.orbPalette.secondary,
+    def.orbPalette.tertiary,
+  ].filter((c): c is string => Boolean(c));
+  const orbHues: string[] = [];
+  const kept: { h: number; s: number }[] = [];
+  for (const hex of candidates) {
+    const hs = hueSat(hex);
+    if (kept.every((k) => tonesDistinct(hs, k))) {
+      orbHues.push(hex);
+      kept.push(hs);
+    }
+  }
+  if (orbHues.length === 0) orbHues.push(def.orbPalette.primary);
+
   return {
     core: toHex(core),
     soft: toHex(soft),
     white: toHex(white),
     deep: toHex(deep),
+    orbHues,
   };
 }
 

@@ -5,9 +5,15 @@ import { Bloom, EffectComposer } from "@react-three/postprocessing";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { MutableRefObject } from "react";
 import * as THREE from "three";
+import { AGENT_CODENAMES } from "@/config/agents";
+import { AGENT_PALETTES } from "@/lib/agentPalette";
 import { AgentOrb } from "./AgentOrb";
 import { ConnectionLine } from "./ConnectionLine";
-import { useAgentScene, type RenderAgent } from "@/hooks/useAgentScene";
+import {
+  useAgentScene,
+  type RenderAgent,
+  type AgentPhase,
+} from "@/hooks/useAgentScene";
 
 /**
  * The multi-agent visualization layer. A full-viewport, transparent,
@@ -25,9 +31,16 @@ import { useAgentScene, type RenderAgent } from "@/hooks/useAgentScene";
  */
 
 const FROM_ORIGIN: [number, number, number] = [0, 0, 0];
-const CAMERA_Z = 160;
+const CAMERA_Z = 195; // pulled back so the scattered orbs all fit the frame
 const LABEL_Y_OFFSET = 13; // world-units above the orb centre for the label
 const GLOBAL_PACKET_CAP = 12;
+// JARVIS sits at the scene origin; dendrites reach in to it.
+const JARVIS_KEY = "__jarvis__";
+const JARVIS_POS = new THREE.Vector3(0, 0, 0);
+const JARVIS_RGB: [number, number, number] = (() => {
+  const c = new THREE.Color("#00B8FF");
+  return [c.r, c.g, c.b];
+})();
 
 type LabelEntry = { x: number; y: number; visible: boolean };
 
@@ -72,6 +85,17 @@ export function AgentNetwork() {
       ? Math.max(1, Math.min(3, Math.floor(GLOBAL_PACKET_CAP / workingCount)))
       : 0;
 
+  // Live phase lookup for the neural mesh (so links can light up when either
+  // endpoint agent is working). A ref so the mesh's per-frame loop reads the
+  // latest phases without a stale closure.
+  const phaseMap = useMemo(() => {
+    const m: Record<string, AgentPhase> = {};
+    for (const a of renderAgents) m[a.codename] = a.phase;
+    return m;
+  }, [renderAgents]);
+  const phaseRef = useRef(phaseMap);
+  phaseRef.current = phaseMap;
+
   return (
     <div className="pointer-events-none absolute inset-0">
       <Canvas
@@ -82,6 +106,11 @@ export function AgentNetwork() {
         style={{ background: "transparent", width: "100%", height: "100%" }}
         frameloop={renderAgents.length === 0 ? "never" : "always"}
       >
+        <NeuralMesh
+          positionsRef={positionsRef}
+          phaseRef={phaseRef}
+          reducedMotion={reducedMotion}
+        />
         {renderAgents.map((agent) => (
           <AgentOrb
             key={agent.codename}
@@ -124,6 +153,202 @@ export function AgentNetwork() {
       <AgentLabels renderAgents={renderAgents} labelRegistry={labelRegistry} />
     </div>
   );
+}
+
+// Per-vertex brightness by phase. Working edges glow and pulse at ~0.5s
+// (matching the orb fire-up); idle sits faint; spawning/connecting mid; error
+// flickers. Clamped so additive bloom doesn't blow out.
+const WORK_PULSE_HZ = 2;
+function edgeBrightness(
+  phase: AgentPhase | undefined,
+  t: number,
+  reducedMotion: boolean,
+): number {
+  switch (phase) {
+    case "working":
+      return reducedMotion
+        ? 1.4
+        : 1.0 + 0.6 * (0.5 + 0.5 * Math.sin(t * WORK_PULSE_HZ * 2 * Math.PI));
+    case "spawning":
+    case "connecting":
+      return 0.6;
+    case "error":
+      return reducedMotion ? 0.4 : 0.35 + 0.25 * Math.sin(t * 20);
+    default:
+      return 0.42; // idle / at rest
+  }
+}
+
+// Tiny deterministic RNG so the dendrite topology is stable across renders.
+function mulberry32(seed: number): () => number {
+  let s = seed;
+  return () => {
+    s |= 0;
+    s = (s + 0x6d2b79f5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** A dendrite vertex described in the A→B local frame (u = along, v = perp). */
+interface DVert {
+  a: string; // source orb
+  b: string; // target orb
+  u: number; // 0..1 along the A→B axis
+  v: number; // perpendicular offset coefficient (× chord length)
+  phase: number; // wiggle phase
+}
+
+/**
+ * The neural network as DENDRITES reaching in to JARVIS: each orb grows a
+ * branching tendril from itself to the central orb — a jagged main filament
+ * with side-forks and twigs, rather than a straight spoke. Topology is
+ * generated once (seeded) in a local orb→JARVIS frame; each frame the world
+ * positions are rebuilt from the live orb centres (so the tendrils track the
+ * scattered orbs) with a slow wiggle, coloured as a gradient from the orb's
+ * colour into JARVIS blue. A tendril lights up and pulses when its orb works.
+ *
+ * One THREE.LineSegments, per-vertex colour — a single draw call. No per-frame
+ * allocations: positions/colours are written into preallocated buffers.
+ */
+function NeuralMesh({
+  positionsRef,
+  phaseRef,
+  reducedMotion,
+}: {
+  positionsRef: MutableRefObject<Record<string, THREE.Vector3>>;
+  phaseRef: MutableRefObject<Record<string, AgentPhase>>;
+  reducedMotion: boolean;
+}) {
+  // Build the dendrite vertex list once. One tendril per orb, reaching from the
+  // orb (u=0) in to JARVIS at the centre (u=1). Vertices come in pairs (each
+  // pair = one line segment).
+  const verts = useMemo<DVert[]>(() => {
+    const rng = mulberry32(0x5eed);
+    const out: DVert[] = [];
+    const n = AGENT_CODENAMES.length;
+    const M = 6; // main-filament segments
+    for (let i = 0; i < n; i++) {
+      const a = AGENT_CODENAMES[i];
+      const b = JARVIS_KEY;
+      const push = (u: number, v: number) =>
+        out.push({ a, b, u, v, phase: rng() * Math.PI * 2 });
+
+      // Jagged main filament, anchored exactly on both orbs (v=0 at ends).
+      const main: { u: number; v: number }[] = [];
+      for (let k = 0; k <= M; k++) {
+        const u = k / M;
+        const taper = Math.sin(Math.PI * u); // 0 at the orbs, max mid-span
+        const v = k === 0 || k === M ? 0 : (rng() * 2 - 1) * 0.13 * taper;
+        main.push({ u, v });
+      }
+      for (let k = 0; k < M; k++) {
+        push(main[k].u, main[k].v);
+        push(main[k + 1].u, main[k + 1].v);
+      }
+
+      // Side branches off two interior nodes — a fork plus a short twig each.
+      for (const baseIdx of [2, 4]) {
+        const base = main[baseIdx];
+        const dir = rng() < 0.5 ? 1 : -1;
+        const n1u = base.u + 0.06;
+        const n1v = base.v + dir * (0.12 + rng() * 0.06);
+        const n2u = n1u + 0.05;
+        const n2v = n1v + dir * (0.14 + rng() * 0.08);
+        const twU = n1u - 0.03;
+        const twV = n1v - dir * (0.08 + rng() * 0.05);
+        push(base.u, base.v);
+        push(n1u, n1v); // fork base → node1
+        push(n1u, n1v);
+        push(n2u, n2v); // node1 → node2 (tip)
+        push(n1u, n1v);
+        push(twU, twV); // node1 → twig
+      }
+    }
+    return out;
+  }, []);
+
+  // Precompute each agent's core RGB once (never inside useFrame).
+  const agentRGB = useMemo(() => {
+    const m: Record<string, [number, number, number]> = {};
+    const c = new THREE.Color();
+    for (const code of AGENT_CODENAMES) {
+      c.set(AGENT_PALETTES[code].core);
+      m[code] = [c.r, c.g, c.b];
+    }
+    return m;
+  }, []);
+
+  const positions = useMemo(() => new Float32Array(verts.length * 3), [verts]);
+  const colors = useMemo(() => new Float32Array(verts.length * 3), [verts]);
+  const geometry = useMemo(() => {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    g.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    return g;
+  }, [positions, colors]);
+  const material = useMemo(
+    () =>
+      new THREE.LineBasicMaterial({
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.8,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      }),
+    [],
+  );
+  const segments = useMemo(() => {
+    const s = new THREE.LineSegments(geometry, material);
+    s.frustumCulled = false;
+    return s;
+  }, [geometry, material]);
+
+  useFrame(({ clock }) => {
+    const t = clock.getElapsedTime();
+    const pos = positionsRef.current;
+    const phases = phaseRef.current;
+    for (let i = 0; i < verts.length; i++) {
+      const dv = verts[i];
+      const pa = pos[dv.a];
+      const pb = dv.b === JARVIS_KEY ? JARVIS_POS : pos[dv.b];
+      const o = i * 3;
+      if (!pa || !pb) continue;
+
+      const dx = pb.x - pa.x;
+      const dy = pb.y - pa.y;
+      const dz = pb.z - pa.z;
+      const len = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
+      // Perpendicular in the screen (XY) plane.
+      let px = -dy;
+      let py = dx;
+      const pl = Math.sqrt(px * px + py * py) || 1;
+      px /= pl;
+      py /= pl;
+
+      const u = dv.u;
+      const wig = reducedMotion ? 1 : 1 + 0.3 * Math.sin(t * 1.5 + dv.phase);
+      const off = len * dv.v * wig;
+      positions[o] = pa.x + dx * u + px * off;
+      positions[o + 1] = pa.y + dy * u + py * off;
+      positions[o + 2] = pa.z + dz * u;
+
+      const ba = edgeBrightness(phases[dv.a], t, reducedMotion);
+      const bb =
+        dv.b === JARVIS_KEY ? 0.55 : edgeBrightness(phases[dv.b], t, reducedMotion);
+      const br = ba * (1 - u) + bb * u;
+      const ra = agentRGB[dv.a];
+      const rb = dv.b === JARVIS_KEY ? JARVIS_RGB : agentRGB[dv.b];
+      colors[o] = (ra[0] * (1 - u) + rb[0] * u) * br;
+      colors[o + 1] = (ra[1] * (1 - u) + rb[1] * u) * br;
+      colors[o + 2] = (ra[2] * (1 - u) + rb[2] * u) * br;
+    }
+    geometry.attributes.position.needsUpdate = true;
+    geometry.attributes.color.needsUpdate = true;
+  });
+
+  return <primitive object={segments} />;
 }
 
 /**
@@ -184,9 +409,11 @@ function AgentLabels({
         const targetOpacity =
           agent.phase === "spawning" || agent.phase === "shutting_down"
             ? 0
-            : agent.phase === "error"
-              ? 0.85
-              : 1;
+            : agent.phase === "idle"
+              ? 0.5
+              : agent.phase === "error"
+                ? 0.85
+                : 1;
         const visible = entry?.visible ?? false;
         if (entry && visible && targetOpacity > 0) {
           el.style.transform = `translate3d(${entry.x}px, ${entry.y}px, 0) translate(-50%, -120%)`;

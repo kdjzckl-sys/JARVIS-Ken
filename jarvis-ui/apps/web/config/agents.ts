@@ -33,6 +33,8 @@ export type Business = "auctus" | "altego" | "personal" | "network";
 export interface OrbPalette {
   primary: string;
   secondary?: string;
+  /** Optional third particle tone — agents with one render as three-tone orbs. */
+  tertiary?: string;
 }
 
 export interface AgentDef {
@@ -108,7 +110,9 @@ export const AGENTS: Record<AgentCodename, AgentDef> = {
     positionDeg: 120, // 7 o'clock
     voiceCapable: true,
     label: "Ferrari",
-    orbPalette: { primary: "#d40000" },
+    // Scuderia three-tone: race red + corsa yellow + black (renders as a
+    // white-hot accent on the orb).
+    orbPalette: { primary: "#d40000", secondary: "#ffcc00", tertiary: "#1a1a1a" },
   },
   midas: {
     codename: "midas",
@@ -156,7 +160,8 @@ export const AGENTS: Record<AgentCodename, AgentDef> = {
     positionDeg: -150, // 10 o'clock
     voiceCapable: true,
     label: "Ford",
-    orbPalette: { primary: "#b87333", secondary: "#8b0000" },
+    // Copper + dark red + a warm-white highlight.
+    orbPalette: { primary: "#b87333", secondary: "#8b0000", tertiary: "#f0ece6" },
   },
   kenny: {
     codename: "kenny",
@@ -168,7 +173,8 @@ export const AGENTS: Record<AgentCodename, AgentDef> = {
     positionDeg: -30, // 2 o'clock
     voiceCapable: true,
     label: "Kenny",
-    orbPalette: { primary: "#0d8a3e", secondary: "#a02020" },
+    // P&L green + red + silver (numbers on a screen).
+    orbPalette: { primary: "#0d8a3e", secondary: "#a02020", tertiary: "#dcdcdc" },
   },
   nissan: {
     codename: "nissan",
@@ -192,7 +198,8 @@ export const AGENTS: Record<AgentCodename, AgentDef> = {
     positionDeg: 30, // 4 o'clock
     voiceCapable: false,
     label: "Ultron",
-    orbPalette: { primary: "#bfbfbf", secondary: "#c91414" },
+    // Silver + threat red + amber warning.
+    orbPalette: { primary: "#bfbfbf", secondary: "#c91414", tertiary: "#ff8c1a" },
   },
 };
 
