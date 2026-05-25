@@ -122,6 +122,17 @@ $global:JarvisAgentRegistry = @(
         MaxTurns       = 20
         # No Autoresearch — daytime run only.
         Description    = "Networking — who's gone quiet, who to reach out to this week."
+    },
+    @{
+        Agent          = "vision"
+        TaskName       = "JARVIS-Agent-Vision"
+        PromptTemplate = "vision-daily.md"
+        Daily          = $true
+        At             = "05:30"
+        MaxInputTokens = 400000
+        MaxTurns       = 25
+        Autoresearch   = @{ Mode = "247" }
+        Description    = "Security + coding learning — next topic from areas/learning/vision/queue.md. Proactive counterpart to Ultron."
     }
 )
 

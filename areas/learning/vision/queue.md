@@ -1,0 +1,34 @@
+# Vision learning queue
+
+> One topic per line. Top uncommented line is picked next by the daily 05:30 run.
+> Consumed entries get `# `-commented automatically. Add new topics anywhere below.
+> Keep it in lane: coding craft, security, CS fundamentals. Stack-relevant first.
+
+## Security — directly hits Kenneth's stack
+# Supabase Row Level Security: how RLS is actually enforced, common policy bugs, and performance cost at scale  [done 2026-05-25]
+JWT vs server-side sessions for Next.js + Supabase auth — revocation, storage (httpOnly cookie vs localStorage), and the real tradeoffs
+Prompt injection and tool-use authorization in LLM agent systems (directly relevant to JARVIS's own agents + MCP scopes)
+Next.js server vs client component data-leak boundary — how secrets escape into the bundle and how to prevent it
+Secrets hygiene end to end: .env handling, git history scrubbing, rotation, and detection (what GitHub secret scanning actually catches)
+OWASP Top 10 (2021) — work through each category with a concrete Next.js/Supabase exploit + fix
+
+## Secure coding craft
+Input validation and output encoding done right — the difference, where each belongs, and the XSS/injection failure modes when you confuse them
+CSRF in 2026: SameSite cookies, double-submit, and when you still need a token
+Rate limiting that works: per-user vs per-IP, token bucket vs sliding window, and protecting AI endpoints from cost-abuse
+Idempotency keys and safe retries for payment/state-changing API routes
+
+## Stack internals & system design
+PostgreSQL indexing: B-tree vs GIN vs partial indexes, and reading an EXPLAIN ANALYZE plan
+The TypeScript type system as a correctness tool — narrowing, discriminated unions, and modeling impossible states out
+HTTP caching + CDN semantics: Cache-Control, ETags, stale-while-revalidate, and how they bite a Next.js deploy
+Database transaction isolation levels and the anomalies each one permits (with a concrete race-condition example)
+
+## CS fundamentals & crypto
+Hashing for passwords: bcrypt vs argon2id, work factors, and why fast hashes are the vuln
+Public-key crypto applied: signatures vs encryption, what TLS actually negotiates in a handshake
+Concurrency models compared: threads vs async/event-loop (Node, Python asyncio) — when each wins and the bugs each invites
+
+## DevSecOps
+Dependency supply-chain security: lockfile integrity, Dependabot, and the npm/pip attack surface
+CI/CD secrets and the risks of running untrusted code in your pipeline (relevant to JARVIS's scheduled agents + hooks)
