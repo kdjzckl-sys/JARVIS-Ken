@@ -132,10 +132,30 @@ $turns = if ($json.num_turns) { [int]$json.num_turns } else { 0 }
 $durationMs = ($finished - $started).TotalMilliseconds
 $briefPath = $null
 
-# Try to extract the wiki path the agent claimed to write. Agents end with
-# the line "Brief landed at wiki/raw/agents/<agent>/<slug>.md — ..."
-if ($json.result -match "Brief landed at (\S+\.md)") {
-    $briefPath = $Matches[1]
+# Detect the brief the agent wrote. Primary method: scan the agent's wiki
+# brief dir for the newest .md written during this run. This is robust to how
+# the agent phrases its closing line — the old "Brief landed at" regex broke
+# whenever the model paraphrased ("Brief saved", etc.), and even when it matched
+# it captured a bare "wiki/..." path that _score.ps1 then resolved to the wrong
+# place (missing the JARVIS/ prefix). The dir scan fixes both.
+$AgentWikiDir = Join-Path $RepoRoot "JARVIS\wiki\raw\agents\$Agent"
+if (Test-Path $AgentWikiDir) {
+    $freshBrief = Get-ChildItem -Path $AgentWikiDir -Filter "*.md" -File |
+        Where-Object { $_.LastWriteTime -ge $started } |
+        Sort-Object LastWriteTime -Descending |
+        Select-Object -First 1
+    if ($freshBrief) {
+        $briefPath = "JARVIS/wiki/raw/agents/$Agent/" + $freshBrief.Name
+    }
+}
+
+# Legacy fallback: trust the agent's closing line only if the dir scan found
+# nothing (e.g. an agent that writes to a non-standard path). Normalize a bare
+# "wiki/..." to the "JARVIS/wiki/..." the rest of the pipeline expects.
+if (-not $briefPath -and $json.result -match "Brief landed at (\S+\.md)") {
+    $claimed = $Matches[1]
+    if ($claimed -match "^wiki/") { $claimed = "JARVIS/$claimed" }
+    $briefPath = $claimed
 }
 
 # ─── Notify ────────────────────────────────────────────────────────────────
