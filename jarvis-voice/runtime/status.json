@@ -1,10 +1,10 @@
 {
   "online": true,
-  "started_at": 1779659804.7893236,
+  "started_at": 1779721479.197045,
   "main": "idle",
-  "last_wake": "2026-05-25T00:23:30",
-  "last_utterance": "Where are the agents?",
-  "last_response": "The agents are mercedes, aston, bugatti, ferrari, and bmw, each specializing in different areas.",
+  "last_wake": null,
+  "last_utterance": null,
+  "last_response": null,
   "mic_amp": 0.0,
   "tts_amp": 0.0,
   "agents": {

@@ -22,7 +22,10 @@
       "Bash(npm install *)",
       "Bash(./.venv/Scripts/python.exe -m py_compile jarvis_voice/orchestrator.py)",
       "Bash(./.venv/Scripts/python.exe -c \"from jarvis_voice.obsidian_client import ObsidianClient, VaultSnippet; print\\('IMPORT OK:', ObsidianClient.__name__, VaultSnippet.__name__\\)\")",
-      "PowerShell($errs = $null; $null = [System.Management.Automation.Language.Parser]::ParseFile\\(\"$PWD\\\\bin\\\\clipping-watcher.ps1\", [ref]$null, [ref]$errs\\); if \\($errs\\) { $errs | ForEach-Object { \"LINE $\\($_.Extent.StartLineNumber\\): $\\($_.Message\\)\" } } else { \"clipping-watcher.ps1: parse OK\" })"
+      "PowerShell($errs = $null; $null = [System.Management.Automation.Language.Parser]::ParseFile\\(\"$PWD\\\\bin\\\\clipping-watcher.ps1\", [ref]$null, [ref]$errs\\); if \\($errs\\) { $errs | ForEach-Object { \"LINE $\\($_.Extent.StartLineNumber\\): $\\($_.Message\\)\" } } else { \"clipping-watcher.ps1: parse OK\" })",
+      "PowerShell(powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"C:\\\\Users\\\\lionelke\\\\Downloads\\\\JARVIS\\\\bin\\\\agents\\\\install-cron.ps1\")",
+      "Bash(git add *)",
+      "Bash(git push *)"
     ]
   }
 }

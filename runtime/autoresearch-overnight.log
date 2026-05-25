@@ -64,3 +64,43 @@
 2026-05-24T22:00:34 night=2026-05-24T22-00 autoresearch_end total_spend=0 candidates_processed=1
 2026-05-25T00:17:32 night=2026-05-25T00-17 autoresearch_start
 2026-05-25T00:22:12 night=2026-05-25T00-22 autoresearch_start
+2026-05-25T12:18:03 night=2026-05-25T12-18 autoresearch_start
+2026-05-25T12:18:03 night=2026-05-25T12-18 candidates=1 agents=ford
+2026-05-25T12:18:22 night=2026-05-25T12-18 agent=ford start initial_score=19 brief=JARVIS/wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md
+2026-05-25T12:18:22 night=2026-05-25T12-18 agent=ford skip reason=already_at_ceiling total=19
+2026-05-25T12:18:22 night=2026-05-25T12-18 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-25T12:21:03 night=2026-05-25T12-21 autoresearch_start
+2026-05-25T12:21:03 night=2026-05-25T12-21 candidates=1 agents=kenny
+2026-05-25T12:21:27 night=2026-05-25T12-21 agent=kenny start initial_score=19 brief=JARVIS/wiki/raw/agents/kenny/2026-05-25-premarket-brief.md
+2026-05-25T12:21:27 night=2026-05-25T12-21 agent=kenny skip reason=already_at_ceiling total=19
+2026-05-25T12:21:27 night=2026-05-25T12-21 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-25T12:22:39 night=2026-05-25T12-22 autoresearch_start
+2026-05-25T12:22:39 night=2026-05-25T12-22 autoresearch_start
+2026-05-25T12:22:39 night=2026-05-25T12-22 autoresearch_start
+2026-05-25T12:22:39 night=2026-05-25T12-22 autoresearch_start
+2026-05-25T12:23:03 night=2026-05-25T12-22 agent=ford start initial_score=19 brief=JARVIS/wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md
+2026-05-25T12:23:03 night=2026-05-25T12-22 agent=ford skip reason=already_at_ceiling total=19
+2026-05-25T12:23:03 night=2026-05-25T12-22 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-25T12:23:06 night=2026-05-25T12-22 agent=kenny start initial_score=19 brief=JARVIS/wiki/raw/agents/kenny/2026-05-25-premarket-brief.md
+2026-05-25T12:23:06 night=2026-05-25T12-22 agent=kenny skip reason=already_at_ceiling total=19
+2026-05-25T12:23:06 night=2026-05-25T12-22 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-25T16:15:45 night=2026-05-25T16-15 autoresearch_start
+2026-05-25T16:15:45 night=2026-05-25T16-15 autoresearch_start
+2026-05-25T16:15:55 night=2026-05-25T16-15 candidates=1 agents=ford
+2026-05-25T16:15:55 night=2026-05-25T16-15 candidates=1 agents=kenny
+2026-05-25T16:16:53 night=2026-05-25T16-15 agent=ford start initial_score=19 brief=JARVIS/wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md
+2026-05-25T16:16:53 night=2026-05-25T16-15 agent=ford skip reason=already_at_ceiling total=19
+2026-05-25T16:16:53 night=2026-05-25T16-15 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-25T16:16:53 night=2026-05-25T16-15 agent=kenny start initial_score=19 brief=JARVIS/wiki/raw/agents/kenny/2026-05-25-premarket-brief.md
+2026-05-25T16:16:53 night=2026-05-25T16-15 agent=kenny skip reason=already_at_ceiling total=19
+2026-05-25T16:16:54 night=2026-05-25T16-15 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-25T16:18:02 night=2026-05-25T16-18 autoresearch_start
+2026-05-25T16:18:02 night=2026-05-25T16-18 candidates=1 agents=ford
+2026-05-25T16:18:23 night=2026-05-25T16-18 agent=ford start initial_score=19 brief=JARVIS/wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md
+2026-05-25T16:18:24 night=2026-05-25T16-18 agent=ford skip reason=already_at_ceiling total=19
+2026-05-25T16:18:24 night=2026-05-25T16-18 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-25T16:21:03 night=2026-05-25T16-21 autoresearch_start
+2026-05-25T16:21:03 night=2026-05-25T16-21 candidates=1 agents=kenny
+2026-05-25T16:21:22 night=2026-05-25T16-21 agent=kenny start initial_score=19 brief=JARVIS/wiki/raw/agents/kenny/2026-05-25-premarket-brief.md
+2026-05-25T16:21:22 night=2026-05-25T16-21 agent=kenny skip reason=already_at_ceiling total=19
+2026-05-25T16:21:22 night=2026-05-25T16-21 autoresearch_end total_spend=0 candidates_processed=1

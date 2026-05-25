@@ -35,3 +35,9 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-05-24 18:53] [UNROUTED] park the auctus website work
 - [2026-05-24 18:56] [UNROUTED] park the auctus website work
 [2026-05-24 20:10] ford ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\ford\2026-05-24T20-01-00.log) (turns=7, cost=$2.8802)
+- [2026-05-25 09:00] ferrari queue empty — needs refill (file `areas/alt-ego/ferrari/queue.md` does not exist; autonomous ferrari run aborted, no subagent dispatched)
+[2026-05-25 11:11] ferrari ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\ferrari\2026-05-25T11-09-39.log) (turns=8, cost=$0.3754)
+- [2026-05-25 07:00] mercedes queue empty — needs refill (file `areas/auctus/mercedes/queue.md` does not exist; folder has only memory.md + state.md run log. Autonomous mercedes-weekly run aborted, no subagent dispatched.)
+[2026-05-25 11:12] mercedes ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\mercedes\2026-05-25T11-09-39.log) (turns=12, cost=$0.4414)
+[2026-05-25 11:12] kenny ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-05-25T11-09-39.log) (turns=2, cost=$1.0358)
+[2026-05-25 11:14] extro ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\extro\2026-05-25T11-09-39.log) (turns=5, cost=$0.8996)

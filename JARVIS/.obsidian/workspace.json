@@ -41,12 +41,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki/pages/entities/auctus-systems-and-ops.md",
+                "file": "wiki/raw/agents/kenny/2026-05-25-premarket-brief.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "auctus-systems-and-ops"
+              "title": "2026-05-25-premarket-brief"
             }
           }
         ],
@@ -223,6 +223,8 @@
   },
   "active": "8e292991641a9eeb",
   "lastOpenFiles": [
+    "wiki/raw/agents/kenny/2026-05-25-premarket-brief.md",
+    "wiki/pages/entities/auctus-systems-and-ops.md",
     "wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md.best.bak",
     "wiki/raw/agents/kenny/2026-05-24-premarket.md",
     "wiki/raw/agents/ultron/2026-05-22-prop-signal-client-readiness.md",
@@ -237,7 +239,6 @@
     "wiki/index.md.tmp.22372.03837196a018",
     "wiki/index.md.tmp.22372.8153249dcb2d",
     "wiki/index.md.tmp.22372.080c00862c60",
-    "wiki/index.md.tmp.22372.d235382bea4f",
     "wiki/pages/concepts/named-ops-manager-tell.md",
     "wiki/pages/concepts/commercial-deal-desk-variant.md",
     "wiki/pages/entities/team-francesco.md",
@@ -257,7 +258,6 @@
     "wiki/pages/concepts/ai-chatbot-regulation.md",
     "wiki/pages/entities/propsignal-ai.md",
     "wiki/pages/sources/2026-05-22-ultron-prop-signal-client-readiness.md",
-    "wiki/raw/agents/aston/2026-05-22-real-estate-nj-metro.md",
-    "wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md"
+    "wiki/raw/agents/aston/2026-05-22-real-estate-nj-metro.md"
   ]
 }

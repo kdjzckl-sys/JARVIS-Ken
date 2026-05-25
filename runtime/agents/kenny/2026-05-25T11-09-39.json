@@ -1,0 +1,72 @@
+﻿{
+    "type":  "result",
+    "subtype":  "success",
+    "is_error":  false,
+    "api_error_status":  null,
+    "duration_ms":  165989,
+    "duration_api_ms":  184986,
+    "ttft_ms":  16963,
+    "num_turns":  2,
+    "result":  "Pre-market run done. One thing up front: **the scheduled instruction was truncated** ΓÇö it cut off at \"dispatch the `kenny` subagent with the instruction: Pull\" with no rest and no further steps. I ran the obvious default for a 06:00 pre-market job (pull the pre-market picture). If the schedule was supposed to do more than that, the cron\u0027s prompt got clipped and needs fixing.\n\nHere\u0027s the brief kenny pulled:\n\n---\n\n**Markets are CLOSED today ΓÇö Memorial Day.** No live tape. Reopen Tuesday 5/26. This is the weekend recap + week-ahead.\n\n**The setup:** Wall Street closed Friday at **record highs** (Dow record, S\u0026P\u0027s 8th straight weekly win ΓÇö longest since 2023) *despite* an active Iran crisis pushing oil and inflation expectations up. Record equities sitting on a hot inflation re-rating is the week\u0027s tension. One bad PCE print Thursday tests it.\n\n**Friday close:** S\u0026P 7,473 (+0.37%), Dow 50,580 (+0.58%, record), Nasdaq 26,344 (+0.19%). 10Y ~4.56%, DXY ~99ΓåÆ98.96, Brent ~$103.5 but **-5% on the week** on diplomatic progress, gold ~$4,500 (2nd weekly decline).\n\n**Heavy week ahead:**\n- **Thu 5/28 is the main event** ΓÇö April Core PCE + Q1 GDP 2nd est. + claims + durable goods. Street revised Q2 inflation up to ~4.5% headline / 3.4% core on the oil spike. Thursday is the first hard read on whether it\u0027s hitting core.\n- **Earnings:** Wed ΓÇö Salesforce, Marvell, Snowflake, Synopsys (AI/software read-through post-Nvidia\u0027s beat-and-raise). Thu ΓÇö Costco, Dell, Best Buy (consumer resilience vs. an oil-squeezed low end).\n- **Fed regime change:** Kevin Warsh sworn in as Chair Friday 5/22; first FOMC June 16ΓÇô17. Any Warsh comment gets over-read. **Hot PCE under a fresh, perceived-hawkish chair is the asymmetric risk.**\n\n**What\u0027s actually moving it:** (1) Iran ΓåÆ oil ΓåÆ inflation chain ΓÇö the whole macro picture hangs here; (2) AI/enterprise software earnings Wed; (3) consumer resilience Thu.\n\nBrief saved to `JARVIS/wiki/raw/agents/kenny/2026-05-25-premarket-brief.md`.\n\n---\n\n**Two things for you to decide:**\n\n1. **The truncated cron prompt.** This job\u0027s instruction is clipped in the schedule definition. It worked today by luck (I inferred intent), but it\u0027ll keep running on a fragment. Want me to find the scheduled-task definition and repair the full instruction?\n\n2. **Holiday guard.** Kenny flagged it too ΓÇö the job is hardcoded as if every day is a trading day. It fell back to holiday mode correctly today, but it\u0027s a wasted run on every US market holiday (7/3, 9/1, 11/26, 12/25, etc.). Worth adding a holiday-calendar skip.\n\nBoth are real fixes to the same cron. Say the word and I\u0027ll pull the schedule definition and fix the prompt + add the holiday guard in one pass.",
+    "stop_reason":  "end_turn",
+    "session_id":  "3638c7a7-14eb-4f36-ac3b-51a69b8c8440",
+    "total_cost_usd":  1.035806,
+    "usage":  {
+                  "input_tokens":  2279,
+                  "cache_creation_input_tokens":  27822,
+                  "cache_read_input_tokens":  21859,
+                  "output_tokens":  2864,
+                  "server_tool_use":  {
+                                          "web_search_requests":  0,
+                                          "web_fetch_requests":  0
+                                      },
+                  "service_tier":  "standard",
+                  "cache_creation":  {
+                                         "ephemeral_1h_input_tokens":  27822,
+                                         "ephemeral_5m_input_tokens":  0
+                                     },
+                  "inference_geo":  "",
+                  "iterations":  [
+                                     {
+                                         "input_tokens":  2,
+                                         "output_tokens":  1281,
+                                         "cache_read_input_tokens":  21859,
+                                         "cache_creation_input_tokens":  5963,
+                                         "cache_creation":  {
+                                                                "ephemeral_5m_input_tokens":  0,
+                                                                "ephemeral_1h_input_tokens":  5963
+                                                            },
+                                         "type":  "message"
+                                     }
+                                 ],
+                  "speed":  "standard"
+              },
+    "modelUsage":  {
+                       "claude-haiku-4-5-20251001":  {
+                                                         "inputTokens":  98395,
+                                                         "outputTokens":  2924,
+                                                         "cacheReadInputTokens":  0,
+                                                         "cacheCreationInputTokens":  0,
+                                                         "webSearchRequests":  7,
+                                                         "costUSD":  0.18301499999999998,
+                                                         "contextWindow":  200000,
+                                                         "maxOutputTokens":  32000
+                                                     },
+                       "claude-opus-4-7[1m]":  {
+                                                   "inputTokens":  7196,
+                                                   "outputTokens":  9688,
+                                                   "cacheReadInputTokens":  135772,
+                                                   "cacheCreationInputTokens":  81076,
+                                                   "webSearchRequests":  0,
+                                                   "costUSD":  0.8527910000000001,
+                                                   "contextWindow":  1000000,
+                                                   "maxOutputTokens":  64000
+                                               }
+                   },
+    "permission_denials":  [
+
+                           ],
+    "terminal_reason":  "completed",
+    "fast_mode_state":  "off",
+    "uuid":  "0a4638ab-0690-42fe-9096-34075d4882ec"
+}
