@@ -89,16 +89,25 @@ if ($arCfg.LegacyTaskName -and (Get-ScheduledTask -TaskName $arCfg.LegacyTaskNam
 }
 
 if (Test-Path $AutoresearchScript) {
+    # Stagger per-agent start times so they don't all fire on the same instant
+    # (the old behaviour: every task at 00:00, thrashing the shared log and the
+    # claude CLI). The 2h repetition preserves each offset, so they never
+    # realign. Paired with the lock-safe Write-NightLog in _autoresearch.ps1.
+    $arStaggerMinutes = 3
+    $arIndex = 0
     foreach ($entry in $global:JarvisAgentRegistry) {
         if (-not $entry.Autoresearch) { continue }
         $mode = $entry.Autoresearch.Mode
         $arTask = "JARVIS-Autoresearch-$($ti.ToTitleCase($entry.Agent))"
         $durationHours = if ($mode -eq "247") { 24 } else { $arCfg.WindowDurationHours }
 
-        # Daily trigger at WindowStart, carrying a repetition block so it re-fires
-        # every RefireEveryMinutes for the window/day duration.
-        $arTrigger = New-ScheduledTaskTrigger -Daily -At $arCfg.WindowStart
-        $arTrigger.Repetition = (New-ScheduledTaskTrigger -Once -At $arCfg.WindowStart `
+        $arStartAt = ([datetime]::ParseExact($arCfg.WindowStart, "HH:mm", $null)).AddMinutes($arIndex * $arStaggerMinutes).ToString("HH:mm")
+        $arIndex++
+
+        # Daily trigger at the staggered start, carrying a repetition block so it
+        # re-fires every RefireEveryMinutes for the window/day duration.
+        $arTrigger = New-ScheduledTaskTrigger -Daily -At $arStartAt
+        $arTrigger.Repetition = (New-ScheduledTaskTrigger -Once -At $arStartAt `
             -RepetitionInterval (New-TimeSpan -Minutes $arCfg.RefireEveryMinutes) `
             -RepetitionDuration (New-TimeSpan -Hours $durationHours)).Repetition
 
@@ -136,9 +145,9 @@ if (Test-Path $AutoresearchScript) {
             -Description "Autoresearch ($mode) for $($entry.Agent) — re-fires every $($arCfg.RefireEveryMinutes)min, day cap `$$($arCfg.PerAgentDailyBudgetUsd)." | Out-Null
 
         $label = if ($mode -eq "247") {
-            "24/7 every $($arCfg.RefireEveryMinutes)min"
+            "24/7 from $arStartAt every $($arCfg.RefireEveryMinutes)min"
         } else {
-            "$($arCfg.WindowStart) +$($durationHours)h every $($arCfg.RefireEveryMinutes)min"
+            "$arStartAt +$($durationHours)h every $($arCfg.RefireEveryMinutes)min"
         }
         Write-Host "Registered $arTask  ($label)" -ForegroundColor Cyan
     }

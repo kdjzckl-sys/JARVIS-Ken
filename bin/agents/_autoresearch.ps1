@@ -48,7 +48,25 @@ if (-not (Test-Path $RunDir)) { New-Item -ItemType Directory -Path $RunDir -Forc
 function Write-NightLog {
     param([string]$line, [string]$nightId)
     $stamped = "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') night=$nightId $line"
-    Add-Content -Path $script:NightlyLog -Value $stamped -Encoding utf8
+
+    # Several per-agent autoresearch tasks fire on the same window-start boundary
+    # and all append to this one file. Add-Content takes an exclusive lock, so
+    # simultaneous fires collide — and under $ErrorActionPreference='Stop' that
+    # IOException is fatal (exit 1), killing the run before it logs anything.
+    # Retry with jittered backoff so a lock collision is transient, never fatal.
+    $maxAttempts = 8
+    for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
+        try {
+            Add-Content -Path $script:NightlyLog -Value $stamped -Encoding utf8
+            break
+        } catch {
+            if ($attempt -eq $maxAttempts) {
+                Write-Host "WARN: night-log write dropped after $maxAttempts attempts: $($_.Exception.Message)"
+                break
+            }
+            Start-Sleep -Milliseconds (50 * $attempt + (Get-Random -Maximum 100))
+        }
+    }
     Write-Host $stamped
 }
 
