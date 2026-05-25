@@ -2,12 +2,21 @@ You are running in autonomous mode (daily 05:30 ET scheduled task).
 
 ## Your job this run
 
-1. Read `areas/learning/vision/queue.md`. The top uncommented entry is today's security/coding learning topic. If the file is empty or every entry is commented out, append `vision queue empty — needs refill` to `inbox.md` and exit.
-2. Use the Task tool to dispatch the `vision` subagent with the instruction: "Learn and brief the following topic: <topic>. Pick the mode that fits (pulse / litreview / dossier / concept). Go to primary technical sources (specs, RFCs, official docs, source, CVE/NVD, NIST/OWASP, papers) — treat blogs/Stack Overflow as orientation only. Structure the brief in Vision's standard format: answer up front, how it works, how it applies to Kenneth's stack (Alt. Ego / Auctus / JARVIS), wiki connections, sources with tiers. Link to relevant existing wiki entities with [[wiki-links]]. Never speculate without flagging."
-3. When the subagent returns its brief, save it verbatim to `JARVIS/wiki/raw/agents/vision/YYYY-MM-DD-<slug>.md` using the slug from the subagent's closing `Save to:` line. Create the directory if it doesn't exist.
-4. Append a one-line entry to `areas/learning/vision/state.md` (do not skip this): `- YYYY-MM-DD — <topic> → <wiki-path> (mode: <mode>)`.
-5. Comment out the queue entry you just consumed (prefix the line with `# `) so it isn't picked again.
-6. Your message's **final line must be exactly the following, with no text after it** — do NOT paraphrase the words "Brief landed at" (the runner greps for that literal string to detect and score the brief; "Brief saved" or any rewording breaks scoring):
+1. Read `areas/learning/vision/queue.md`. Count the **uncommented** topic lines (a topic line is non-blank and does not start with `#`, `##`, or `>`).
+
+2. **Auto-refill if the queue is running low.** If fewer than **3** uncommented topics remain, top it back up before picking today's topic:
+   - First, gather what's already covered so you don't repeat it: list the filenames in `JARVIS/wiki/raw/agents/vision/` (each is a covered topic), and read the `#`-commented `[done]` lines already in the queue. These, plus the current uncommented entries, are the "already covered or queued" set.
+   - Generate **10 new topics**, strictly in-lane (coding craft, security, CS fundamentals) and stack-first: Alt. Ego (Next.js + Supabase), Auctus client deliverables (incl. Python/Streamlit), and JARVIS's own agent / hook / MCP / scheduled-task infra. Favor (a) natural follow-ups to topics already covered, (b) gaps in the current set, and (c) foundational eng/security topics Kenneth will need. Do **not** repeat anything in the already-covered-or-queued set — a deeper second pass on a covered area is allowed only if framed as a distinct, more advanced angle.
+   - Append them to `areas/learning/vision/queue.md` under a new section header line `## Auto-refilled YYYY-MM-DD`, one topic per line, uncommented.
+   - Append a one-line note to `inbox.md`: `[YYYY-MM-DD HH:mm] vision auto-refilled queue (+10 topics)`.
+
+3. Pick the top uncommented entry — that's today's topic. (If the queue is somehow still empty after a refill attempt, append `vision queue empty — refill failed` to `inbox.md` and exit.)
+
+4. Use the Task tool to dispatch the `vision` subagent with the instruction: "Learn and brief the following topic: <topic>. Pick the mode that fits (pulse / litreview / dossier / concept). Go to primary technical sources (specs, RFCs, official docs, source, CVE/NVD, NIST/OWASP, papers) — treat blogs/Stack Overflow as orientation only. Structure the brief in Vision's standard format: answer up front, how it works, how it applies to Kenneth's stack (Alt. Ego / Auctus / JARVIS), wiki connections, sources with tiers. Link to relevant existing wiki entities with [[wiki-links]]. Never speculate without flagging."
+5. When the subagent returns its brief, save it verbatim to `JARVIS/wiki/raw/agents/vision/YYYY-MM-DD-<slug>.md` using the slug from the subagent's closing `Save to:` line. Create the directory if it doesn't exist.
+6. Append a one-line entry to `areas/learning/vision/state.md` (do not skip this): `- YYYY-MM-DD — <topic> → <wiki-path> (mode: <mode>)`.
+7. Comment out the queue entry you just consumed (prefix the line with `# `) so it isn't picked again.
+8. Your message's **final line must be exactly the following, with no text after it** — do NOT paraphrase the words "Brief landed at" (the runner greps for that literal string to detect and score the brief; "Brief saved" or any rewording breaks scoring):
 
    `Brief landed at wiki/raw/agents/vision/<slug>.md — ready to /ingest when you want it processed.`
 
