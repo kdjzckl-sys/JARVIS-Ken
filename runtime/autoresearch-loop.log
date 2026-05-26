@@ -343,3 +343,8 @@
 2026-05-26T15:18:36 night=2026-05-26T15-16 autoresearch_end total_spend=0 candidates_processed=1
 2026-05-26T16:18:04 night=2026-05-26T16-18 autoresearch_start
 2026-05-26T16:18:05 night=2026-05-26T16-18 candidates=1 agents=ford
+2026-05-26T16:18:42 night=2026-05-26T16-18 agent=ford start initial_score=19 brief=JARVIS/wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md
+2026-05-26T16:18:42 night=2026-05-26T16-18 agent=ford skip reason=already_at_ceiling total=19
+2026-05-26T16:18:42 night=2026-05-26T16-18 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T16:21:03 night=2026-05-26T16-21 autoresearch_start
+2026-05-26T16:21:04 night=2026-05-26T16-21 candidates=1 agents=kenny
