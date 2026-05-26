@@ -62,7 +62,9 @@
       "Bash(.venv/Scripts/python.exe -c \"import pandas,openai,streamlit; print\\('pandas',pandas.__version__,'| openai',openai.__version__,'| streamlit',streamlit.__version__\\)\")",
       "Bash(.venv/Scripts/python.exe -c ' *)",
       "Bash(GROQ_API_KEY=\"***REMOVED-GROQ-KEY***\" .venv/Scripts/python.exe -m scripts.test_groq_smoke)",
-      "Bash(echo \"EXIT=$?\")"
+      "Bash(echo \"EXIT=$?\")",
+      "Bash(powershell.exe -NoProfile -Command ' *)",
+      "Bash(curl -s -o /dev/null -w \"localhost:3000/login -> HTTP %{http_code}\\\\n\" --max-time 5 http://localhost:3000/login)"
     ]
   }
 }

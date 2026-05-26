@@ -12,7 +12,7 @@
 
 ## Security — directly hits Kenneth's stack
 # Supabase Row Level Security: how RLS is actually enforced, common policy bugs, and performance cost at scale  [done 2026-05-25]
-JWT vs server-side sessions for Next.js + Supabase auth — revocation, storage (httpOnly cookie vs localStorage), and the real tradeoffs
+# JWT vs server-side sessions for Next.js + Supabase auth — revocation, storage (httpOnly cookie vs localStorage), and the real tradeoffs  [done 2026-05-26]
 Prompt injection and tool-use authorization in LLM agent systems (directly relevant to JARVIS's own agents + MCP scopes)
 Next.js server vs client component data-leak boundary — how secrets escape into the bundle and how to prevent it
 Secrets hygiene end to end: .env handling, git history scrubbing, rotation, and detection (what GitHub secret scanning actually catches)

@@ -43,3 +43,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-05-25 11:14] extro ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\extro\2026-05-25T11-09-39.log) (turns=5, cost=$0.8996)
 [2026-05-25 17:53] vision ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\vision\2026-05-25T17-48-58.log) (turns=5, cost=$1.492)
 - [2026-05-25 17:59] [SHELL-DENIED] `obsidian` — not on allowlist
+[2026-05-26 07:50] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-05-26-premarket.md (turns=11, cost=$1.1306)
+[2026-05-26 07:52] vision ran — JARVIS/wiki/raw/agents/vision/2026-05-26-jwt-vs-sessions-supabase-nextjs.md (turns=8, cost=$1.4988)
+[2026-05-26 07:54] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-05-26-nj-nymetro-landlord-ops-title-expansion.md (turns=5, cost=$2.8349)
+[2026-05-26 08:00] aston SKIPPED — daily budget $5 hit (today: $5.46431275)

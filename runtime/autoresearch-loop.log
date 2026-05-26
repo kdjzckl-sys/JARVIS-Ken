@@ -182,3 +182,117 @@
 2026-05-26T00:24:37 night=2026-05-26T00-24 agent=vision start initial_score=19 brief=JARVIS/wiki/raw/agents/vision/2026-05-25-supabase-row-level-security.md
 2026-05-26T00:24:37 night=2026-05-26T00-24 agent=vision skip reason=already_at_ceiling total=19
 2026-05-26T00:24:37 night=2026-05-26T00-24 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T02:00:05 night=2026-05-26T02-00 autoresearch_start
+2026-05-26T02:00:06 night=2026-05-26T02-00 skip agent=mercedes reason=brief_too_old hours=82.8 cap=48
+2026-05-26T02:00:06 night=2026-05-26T02-00 autoresearch_end no_candidates
+2026-05-26T02:03:05 night=2026-05-26T02-03 autoresearch_start
+2026-05-26T02:03:05 night=2026-05-26T02-03 skip agent=aston reason=brief_too_old hours=89.3 cap=48
+2026-05-26T02:03:05 night=2026-05-26T02-03 autoresearch_end no_candidates
+2026-05-26T02:06:05 night=2026-05-26T02-06 autoresearch_start
+2026-05-26T02:06:06 night=2026-05-26T02-06 skip agent=bmw reason=brief_too_old hours=82.3 cap=48
+2026-05-26T02:06:06 night=2026-05-26T02-06 autoresearch_end no_candidates
+2026-05-26T02:09:05 night=2026-05-26T02-09 autoresearch_start
+2026-05-26T02:09:05 night=2026-05-26T02-09 skip agent=bugatti reason=brief_too_old hours=133.6 cap=48
+2026-05-26T02:09:05 night=2026-05-26T02-09 autoresearch_end no_candidates
+2026-05-26T02:12:05 night=2026-05-26T02-12 autoresearch_start
+2026-05-26T02:12:05 night=2026-05-26T02-12 skip agent=ferrari reason=brief_too_old hours=145.2 cap=48
+2026-05-26T02:12:05 night=2026-05-26T02-12 autoresearch_end no_candidates
+2026-05-26T02:15:05 night=2026-05-26T02-15 autoresearch_start
+2026-05-26T02:15:05 night=2026-05-26T02-15 skip agent=midas reason=brief_too_old hours=103.9 cap=48
+2026-05-26T02:15:06 night=2026-05-26T02-15 autoresearch_end no_candidates
+2026-05-26T02:18:05 night=2026-05-26T02-18 autoresearch_start
+2026-05-26T02:18:06 night=2026-05-26T02-18 candidates=1 agents=ford
+2026-05-26T02:18:35 night=2026-05-26T02-18 agent=ford start initial_score=19 brief=JARVIS/wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md
+2026-05-26T02:18:35 night=2026-05-26T02-18 agent=ford skip reason=already_at_ceiling total=19
+2026-05-26T02:18:35 night=2026-05-26T02-18 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T02:21:05 night=2026-05-26T02-21 autoresearch_start
+2026-05-26T02:21:05 night=2026-05-26T02-21 candidates=1 agents=kenny
+2026-05-26T02:21:29 night=2026-05-26T02-21 agent=kenny start initial_score=19 brief=JARVIS/wiki/raw/agents/kenny/2026-05-25-premarket-brief.md
+2026-05-26T02:21:29 night=2026-05-26T02-21 agent=kenny skip reason=already_at_ceiling total=19
+2026-05-26T02:21:29 night=2026-05-26T02-21 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T02:24:05 night=2026-05-26T02-24 autoresearch_start
+2026-05-26T02:24:05 night=2026-05-26T02-24 candidates=1 agents=vision
+2026-05-26T02:24:33 night=2026-05-26T02-24 agent=vision start initial_score=19 brief=JARVIS/wiki/raw/agents/vision/2026-05-25-supabase-row-level-security.md
+2026-05-26T02:24:33 night=2026-05-26T02-24 agent=vision skip reason=already_at_ceiling total=19
+2026-05-26T02:24:33 night=2026-05-26T02-24 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T04:00:04 night=2026-05-26T04-00 autoresearch_start
+2026-05-26T04:00:05 night=2026-05-26T04-00 skip agent=mercedes reason=brief_too_old hours=84.8 cap=48
+2026-05-26T04:00:05 night=2026-05-26T04-00 autoresearch_end no_candidates
+2026-05-26T04:03:05 night=2026-05-26T04-03 autoresearch_start
+2026-05-26T04:03:06 night=2026-05-26T04-03 skip agent=aston reason=brief_too_old hours=91.3 cap=48
+2026-05-26T04:03:06 night=2026-05-26T04-03 autoresearch_end no_candidates
+2026-05-26T04:06:05 night=2026-05-26T04-06 autoresearch_start
+2026-05-26T04:06:06 night=2026-05-26T04-06 skip agent=bmw reason=brief_too_old hours=84.3 cap=48
+2026-05-26T04:06:06 night=2026-05-26T04-06 autoresearch_end no_candidates
+2026-05-26T04:09:05 night=2026-05-26T04-09 autoresearch_start
+2026-05-26T04:09:05 night=2026-05-26T04-09 skip agent=bugatti reason=brief_too_old hours=135.6 cap=48
+2026-05-26T04:09:05 night=2026-05-26T04-09 autoresearch_end no_candidates
+2026-05-26T04:12:05 night=2026-05-26T04-12 autoresearch_start
+2026-05-26T04:12:05 night=2026-05-26T04-12 skip agent=ferrari reason=brief_too_old hours=147.2 cap=48
+2026-05-26T04:12:05 night=2026-05-26T04-12 autoresearch_end no_candidates
+2026-05-26T04:15:05 night=2026-05-26T04-15 autoresearch_start
+2026-05-26T04:15:05 night=2026-05-26T04-15 skip agent=midas reason=brief_too_old hours=105.9 cap=48
+2026-05-26T04:15:05 night=2026-05-26T04-15 autoresearch_end no_candidates
+2026-05-26T04:18:05 night=2026-05-26T04-18 autoresearch_start
+2026-05-26T04:18:06 night=2026-05-26T04-18 candidates=1 agents=ford
+2026-05-26T04:18:45 night=2026-05-26T04-18 agent=ford start initial_score=20 brief=JARVIS/wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md
+2026-05-26T04:18:45 night=2026-05-26T04-18 agent=ford skip reason=already_at_ceiling total=20
+2026-05-26T04:18:45 night=2026-05-26T04-18 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T04:21:05 night=2026-05-26T04-21 autoresearch_start
+2026-05-26T04:21:05 night=2026-05-26T04-21 candidates=1 agents=kenny
+2026-05-26T04:21:34 night=2026-05-26T04-21 agent=kenny start initial_score=19 brief=JARVIS/wiki/raw/agents/kenny/2026-05-25-premarket-brief.md
+2026-05-26T04:21:34 night=2026-05-26T04-21 agent=kenny skip reason=already_at_ceiling total=19
+2026-05-26T04:21:34 night=2026-05-26T04-21 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T04:24:04 night=2026-05-26T04-24 autoresearch_start
+2026-05-26T04:24:05 night=2026-05-26T04-24 candidates=1 agents=vision
+2026-05-26T04:24:25 night=2026-05-26T04-24 agent=vision start initial_score=19 brief=JARVIS/wiki/raw/agents/vision/2026-05-25-supabase-row-level-security.md
+2026-05-26T04:24:25 night=2026-05-26T04-24 agent=vision skip reason=already_at_ceiling total=19
+2026-05-26T04:24:25 night=2026-05-26T04-24 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T07:42:16 night=2026-05-26T07-42 autoresearch_start
+2026-05-26T07:42:16 night=2026-05-26T07-42 autoresearch_start
+2026-05-26T07:42:16 night=2026-05-26T07-42 autoresearch_start
+2026-05-26T07:42:16 night=2026-05-26T07-42 autoresearch_start
+2026-05-26T07:42:16 night=2026-05-26T07-42 autoresearch_start
+2026-05-26T07:42:16 night=2026-05-26T07-42 autoresearch_start
+2026-05-26T07:42:16 night=2026-05-26T07-42 skip agent=aston reason=brief_too_old hours=95 cap=48
+2026-05-26T07:42:17 night=2026-05-26T07-42 autoresearch_end no_candidates
+2026-05-26T07:42:16 night=2026-05-26T07-42 autoresearch_start
+2026-05-26T07:42:16 night=2026-05-26T07-42 autoresearch_start
+2026-05-26T07:42:17 night=2026-05-26T07-42 skip agent=bugatti reason=brief_too_old hours=139.2 cap=48
+2026-05-26T07:42:17 night=2026-05-26T07-42 autoresearch_end no_candidates
+2026-05-26T07:42:16 night=2026-05-26T07-42 autoresearch_start
+2026-05-26T07:42:17 night=2026-05-26T07-42 candidates=1 agents=kenny
+2026-05-26T07:42:17 night=2026-05-26T07-42 skip agent=midas reason=brief_too_old hours=109.3 cap=48
+2026-05-26T07:42:17 night=2026-05-26T07-42 skip agent=ferrari reason=brief_too_old hours=150.7 cap=48
+2026-05-26T07:42:17 night=2026-05-26T07-42 skip agent=bmw reason=brief_too_old hours=87.9 cap=48
+2026-05-26T07:42:17 night=2026-05-26T07-42 autoresearch_end no_candidates
+2026-05-26T07:42:17 night=2026-05-26T07-42 autoresearch_end no_candidates
+2026-05-26T07:42:17 night=2026-05-26T07-42 skip agent=mercedes reason=brief_too_old hours=88.5 cap=48
+2026-05-26T07:42:17 night=2026-05-26T07-42 candidates=1 agents=vision
+2026-05-26T07:42:17 night=2026-05-26T07-42 autoresearch_end no_candidates
+2026-05-26T07:42:17 night=2026-05-26T07-42 autoresearch_end no_candidates
+2026-05-26T07:42:17 night=2026-05-26T07-42 candidates=1 agents=ford
+2026-05-26T07:43:11 night=2026-05-26T07-42 agent=kenny start initial_score=19 brief=JARVIS/wiki/raw/agents/kenny/2026-05-25-premarket-brief.md
+2026-05-26T07:43:11 night=2026-05-26T07-42 agent=kenny skip reason=already_at_ceiling total=19
+2026-05-26T07:43:11 night=2026-05-26T07-42 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T07:43:13 night=2026-05-26T07-42 agent=ford start initial_score=19 brief=JARVIS/wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md
+2026-05-26T07:43:13 night=2026-05-26T07-42 agent=ford skip reason=already_at_ceiling total=19
+2026-05-26T07:43:13 night=2026-05-26T07-42 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T07:43:15 night=2026-05-26T07-42 agent=vision start initial_score=18 brief=JARVIS/wiki/raw/agents/vision/2026-05-25-supabase-row-level-security.md
+2026-05-26T07:43:15 night=2026-05-26T07-42 agent=vision skip reason=already_at_ceiling total=18
+2026-05-26T07:43:15 night=2026-05-26T07-42 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T08:18:08 night=2026-05-26T08-18 autoresearch_start
+2026-05-26T08:18:08 night=2026-05-26T08-18 candidates=1 agents=ford
+2026-05-26T08:18:45 night=2026-05-26T08-18 agent=ford start initial_score=19 brief=JARVIS/wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md
+2026-05-26T08:18:45 night=2026-05-26T08-18 agent=ford skip reason=already_at_ceiling total=19
+2026-05-26T08:18:45 night=2026-05-26T08-18 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T08:21:05 night=2026-05-26T08-21 autoresearch_start
+2026-05-26T08:21:06 night=2026-05-26T08-21 candidates=1 agents=kenny
+2026-05-26T08:21:33 night=2026-05-26T08-21 agent=kenny start initial_score=19 brief=JARVIS/wiki/raw/agents/kenny/2026-05-26-premarket.md
+2026-05-26T08:21:33 night=2026-05-26T08-21 agent=kenny skip reason=already_at_ceiling total=19
+2026-05-26T08:21:33 night=2026-05-26T08-21 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T08:24:05 night=2026-05-26T08-24 autoresearch_start
+2026-05-26T08:24:05 night=2026-05-26T08-24 candidates=1 agents=vision
+2026-05-26T08:24:33 night=2026-05-26T08-24 agent=vision start initial_score=19 brief=JARVIS/wiki/raw/agents/vision/2026-05-26-jwt-vs-sessions-supabase-nextjs.md
+2026-05-26T08:24:33 night=2026-05-26T08-24 agent=vision skip reason=already_at_ceiling total=19
+2026-05-26T08:24:33 night=2026-05-26T08-24 autoresearch_end total_spend=0 candidates_processed=1
