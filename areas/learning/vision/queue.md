@@ -4,8 +4,11 @@
 > Consumed entries get `# `-commented automatically. Add new topics anywhere below.
 > Keep it in lane: coding craft, security, CS fundamentals. Stack-relevant first.
 > Auto-refill: when fewer than 3 uncommented topics remain, the daily run appends
-> 10 fresh in-lane topics under a `## Auto-refilled <date>` header — no repeats of
+> fresh in-lane topics under a `## Auto-refilled <date>` header — no repeats of
 > anything already covered (existing briefs) or queued. You can still add your own.
+> Lifetime cap: refill stops once the queue has held 50 topics total (active +
+> consumed). At the cap, the run notifies inbox instead of refilling. Raise the
+> cap in `bin/agents/prompts/vision-daily.md` (step 2) if you want it to keep going.
 
 ## Security — directly hits Kenneth's stack
 # Supabase Row Level Security: how RLS is actually enforced, common policy bugs, and performance cost at scale  [done 2026-05-25]
