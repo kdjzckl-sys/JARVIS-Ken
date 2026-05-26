@@ -12,12 +12,17 @@ Format: `- [[page-slug]] — one-line description (N sources)` where N is the co
 
 _Per-source summary pages. One row per ingested source. Newest first._
 
+- [[2026-05-26-bmw-hudson-county-re-brokerages-200]] — BMW (Auctus lead-gen). 141 net-new Hudson brokerages across all 12 municipalities (honest count, refused to pad to 200). **Load-bearing**: RMLS-NJ FindOffice roster = the canonical Hudson brokerage directory; 108 entity-only rows resolvable via NJ DOBI broker-of-record registry (next pass). Small-towns-first call order.
+- [[2026-05-26-bmw-nj-nymetro-landlord-ops-title-expansion]] — BMW (Auctus lead-gen). 18 net-new Bergen/Essex/Newark/NYC + title/mortgage leads. **Load-bearing**: [[newark-rent-control]] proves the Landlord Ops wedge is a statewide product, not a JC product; title/mortgage have high named-DM density outside Hudson.
+- [[2026-05-26-vision-jwt-vs-sessions-supabase-nextjs]] — Vision (security learning). Supabase Auth is JWT-based; access tokens un-revocable mid-life, refresh rotation is the revocation lever, httpOnly cookies not localStorage. **Load-bearing**: specifies the "real auth" fill for [[propsignal-ai]]'s P0 + Alt. Ego's auth.
+- [[2026-05-25-vision-supabase-row-level-security]] — Vision (security learning). RLS is a per-row planner-injected WHERE; service_role bypasses it (the mechanism behind Ultron's PropSignal P0). Authorize on app_metadata; wrap auth.uid() for perf.
 - [[2026-05-22-bmw-hudson-county-re-brokers-full]] — BMW (Auctus lead-gen). 92-row residential + commercial broker expansion (96% named-DM rate, highest of three Hudson runs). **Load-bearing**: Compass NJ roster is publicly enumerable — revises [[broker-back-office-bundle]] addressable universe upward + collapses "Compass = sell Gap 13 only" rule. Commercial broker pyramid → seeds [[commercial-deal-desk-variant]] ($4–8k/mo for Kislak / M&M / Gebroe-Hammer specialists). New prospecting pattern: [[named-ops-manager-tell]].
 - [[2026-05-22-ultron-prop-signal-client-readiness]] — Ultron (security audit). PropSignal AI client-readiness sweep at commit 78956c7. 7 P0 / 9 P1 / 8 P2 / 5 P3. **Load-bearing**: app is functionally single-tenant (service_role bypasses RLS, no auth in front of Streamlit URL); the "pre-MLS" promise depends on a Zillow scrape destined to break. Gate to external customer link = Phase 1 auth interim; gate to customer #2 = real Supabase Auth (1–2 weeks app-side).
 - [[2026-05-21-bmw-hudson-county-real-estate-call-ready]] — BMW (Auctus lead-gen). 166-row phone-verified Hudson County RE call list against the Mercedes wedge; every row dialable today. Eight durable patterns (W2:W1 phone-discovery cost 5x, 50 Harrison St as densest operator hub, Bayonne Broadway W2 corridor, BoR-only W2 buyer with Compass exception) + dead-line traps (Hudson Place closed, The Agency winding down, TCJ excluded).
 - [[2026-05-20-bugatti-alt-ego-landscape-map]] — Bugatti (Alt. Ego research). Wide-aperture landscape: companion lane regulated/exiting, self-development lane open. Names Finch as biggest threat (not Character.ai), Rosebud as closest fundraising comp, reverse-acquihire as new modal exit. **Load-bearing for Alt. Ego positioning + raise path.**
 - [[2026-05-20-mercedes-real-estate]] — Mercedes (Auctus research). 18-gap RE pain map for NJ/NY-metro small/mid operators, Hudson-weighted; recommends two parallel bundles (Hudson Landlord Ops $600–1,200/mo + Broker Back Office $2–4k/mo). **Load-bearing for Auctus GTM — second named sub-vertical.**
 - [[2026-05-20-bmw-hudson-county-real-estate]] — BMW (Auctus lead-gen). 200-row Hudson County outbound list; **superseded** by 2026-05-21 call-ready rebuild. Ingested as historical audit-trail record — do not pull dial lists from here.
+- [[2026-05-20-ford-girard-mimetic-theory]] — Ford (personal research). Girard's mimetic theory (triangular desire, internal mediation, scapegoat) and its crosswalk to ego development. **Load-bearing**: mimetic theory is *content*, EDT is *structure* — they nest; surfaces the model-substitution vs mimetic-awareness positioning fork for [[alt-ego]].
 - [[2026-05-20-extro-weekly-empty-state]] — Extro (network CRM). Zero-state baseline: 0 contacts tracked. Captures the 4-network model + cadence ceilings + seeding path; first weekly diff target is 2026-05-27.
 - [[2026-05-20-ultron-jarvis-config-hygiene]] — Ultron (security audit). JARVIS .claude config + secrets-hygiene baseline. 0 P0 / 1 P1 / 3 P2 / 1 P3, no committed secrets. Durable threat model + permission-pattern principle (wildcards collapse intent).
 - [[2026-05-20-relentless-lacrosse-workouts-guide]] — Coach Kyle (Relentless Lacrosse). Lacrosse-specific S&C framework: 3 lifts/week, full-body movement-pattern splits, prehab-as-discipline. Coaching authority, no research backing. Contradicts Kenneth's 4–5x/week plan.
@@ -38,9 +43,9 @@ _Per-source summary pages. One row per ingested source. Newest first._
 
 _Companies, products, organizations, ventures, books, software, datasets._
 
-- [[alt-ego]] — Kenneth's gamified persona-development app; EDT theoretical anchor + Bugatti market positioning (self-dev lane, not companion lane) (draft) (5 sources)
+- [[alt-ego]] — Kenneth's gamified persona-development app; EDT theoretical anchor + Bugatti market positioning (self-dev lane, not companion lane); now carries first security/architecture bricks ([[supabase-auth-model]], [[supabase-rls]]) + the mimetic positioning fork (draft) (8 sources)
 - [[athletic-development]] — domain entity for training, biomechanics, strength, lacrosse; Kenneth's body-keeping-up-with-athletics rail (stub) (4 sources)
-- [[auctus-systems-and-ops]] — Kenneth's AI consulting business; two named wedges (healthcare front-office; Hudson County real estate) (draft) (8 sources)
+- [[auctus-systems-and-ops]] — Kenneth's AI consulting business; two named wedges (healthcare front-office; Hudson County real estate); RE wedge now mapped county-wide (141 firms) + proven portable statewide via [[newark-rent-control]] (draft) (10 sources)
 - [[character-ai]] — incumbent AI character chat, reverse-acquihired by Google; positioning anti-pattern for [[alt-ego]] (stub) (1 source)
 - [[compass-realty]] — publicly-traded residential brokerage; Hudson agent roster publicly enumerable; revises [[broker-back-office-bundle]] addressable universe (stub) (1 source)
 - [[engel-volkers-hoboken-jc]] — Engel & Völkers Hoboken + new JC office; sole-owner BoR Lisa Troyano-Ascolese; top same-day W2 target (stub) (1 source)
@@ -49,10 +54,11 @@ _Companies, products, organizations, ventures, books, software, datasets._
 - [[jarvis]] — Kenneth's chief-of-staff system; hosts wiki + agents + workflow; first security baseline 2026-05-20 + network-CRM zero-state baseline (draft) (2 sources)
 - [[kislak-company]] — Woodbridge multifamily-only IS brokerage, 35 brokers; Hudson specialists Briones + Baxter are top [[commercial-deal-desk-variant]] leads (stub) (1 source)
 - [[latitude-voyage]] — Latitude's April 2026 release; closest structural-shape competitor to [[alt-ego]] (stub) (1 source)
-- [[philosophy-domain]] — domain entity for philosophy reading and frameworks; long-term knowledge rail (stub)
-- [[propsignal-ai]] — Kenneth's in-development pre-MLS lead-gen product for RE operators; Supabase + Streamlit; design-partner stage; auth + multi-tenancy rebuild is the gate to customer #2 (stub) (1 source)
+- [[philosophy-domain]] — domain entity for philosophy reading and frameworks; long-term knowledge rail; first source: [[mimetic-theory]] (stub) (1 source)
+- [[propsignal-ai]] — Kenneth's in-development pre-MLS lead-gen product for RE operators; Supabase + Streamlit; design-partner stage; auth + multi-tenancy rebuild is the gate to customer #2 — fill now spec'd by Vision (anon key + per-user JWT so RLS binds) (stub) (3 sources)
 - [[replika]] — companion-AI cash machine; regulatory bullseye; monetization floor benchmark (stub) (1 source)
 - [[rosebud]] — AI journaling app; $6M Seed Bessemer-led; closest fundraising comp for [[alt-ego]] (stub) (1 source)
+- [[supabase]] — Postgres BaaS backing both ventures ([[alt-ego]] + [[propsignal-ai]]); auth/RLS hub; service_role bypass is the recurring footgun (stub) (3 sources)
 - [[team-francesco]] — Christie's IRE Group Hoboken; full team capture; canonical example of [[named-ops-manager-tell]] (stub) (1 source)
 - [[whoop]] — wearable + AI coach; $10.1B Series G; ceiling comp + demographic-gap argument for [[alt-ego]] (stub) (1 source)
 
@@ -88,15 +94,18 @@ _Ideas, frameworks, theories, methods, mental models._
 - [[gtm]] — go-to-market patterns hub; wedge-by-vertical thesis (Auctus sales-led/founder-led stack) (draft) (4 sources)
 - [[healthcare-front-office]] — Auctus's first named sub-vertical: independent practices 5–25 providers + FQHCs; buyer/EHR/title patterns (draft) (3 sources)
 - [[hudson-county-landlord-ops-bundle]] — Auctus W1 product hypothesis: Tyler-portal filer + rent-setter + NJ eviction drafter, $600–1,200/mo; Day 1 hot dial list of 10 owner-operators (draft) (2 sources)
-- [[hudson-county-real-estate]] — Auctus's second named sub-vertical: NJ/NY-metro small/mid operators, Hudson-weighted; two-bundle wedge + commercial variant (draft) (5 sources)
+- [[hudson-county-multifamily-ops]] — the multifamily owner/PM segment the W1 bundle targets; ~12 broker+PM double-wedge firms; generalizes to any NJ rent-control jurisdiction (stub) (3 sources)
+- [[hudson-county-real-estate]] — Auctus's second named sub-vertical: NJ/NY-metro small/mid operators, Hudson-weighted; two-bundle wedge + commercial variant; now mapped county-wide + extended out of Hudson (draft) (7 sources)
 - [[jc-rent-control]] — JC/Hoboken Chapter 260 + Tyler portal + Ord. 25-125 + Oct 2025 Min Penalty Ord. — W1 regulatory anchor; OPRA unlock open TODO (stub) (2 sources)
 - [[named-ops-manager-tell]] — prospecting tell: top-producer team publishing a named Operations Manager = warmest W2 immediate-call signal (stub) (1 source)
 - [[nar-settlement]] — buyer-rep + commission-disclosure regime; W2 regulatory anchor; Corcoran SS/Liberty live consolidation signal (stub) (2 sources)
+- [[newark-rent-control]] — P.L. 2025 c.085: universal registration + 4% cap + increase-denial enforcement; structurally identical to [[jc-rent-control]], proving the Landlord Ops wedge is statewide (stub) (1 source)
 - [[reverse-acquihire-pattern]] — Inflection→MSFT, Character→Google, Limitless→Meta; new modal consumer-AI exit; bifurcates [[alt-ego]] raise path (stub) (1 source)
 
 - [[kinetic-chain]] — force transfer through body segments; sport-specific applications (draft) (4 sources)
 - [[loevinger-stages]] — original E1–E10 codes and stage table (draft) (2 sources)
 - [[meaning-making]] — what the ego does per EDT (draft) (3 sources)
+- [[mimetic-theory]] — Girard's triangular desire / mediation / scapegoat; nests with [[ego-development-theory]] (content vs structure); the [[alt-ego]] positioning fork (stub) (1 source)
 - [[mobility]] — mechanical capacity to move correctly under load; foundational not recovery (draft) (3 sources)
 - [[movement-patterns]] — 5-pattern integrative framework (squat/hinge/lunge/push/pull) as the unit of programming (draft) (1 source)
 - [[muscle-fiber-types]] — slow-twitch vs fast-twitch; largely genetic; sport-fit implications (stub) (1 source)
@@ -106,6 +115,8 @@ _Ideas, frameworks, theories, methods, mental models._
 - [[sales-and-trading]] — career target, S&T at IB or asset management (stub)
 - [[somatotype]] — ectomorph/mesomorph/endomorph; sport-success correlations (stub) (1 source)
 - [[strength-training]] — programming, biomechanics lens, sport-fit lens, diagnostic gaps; **open question: 3x vs 4–5x/week** (draft) (5 sources)
+- [[supabase-auth-model]] — Supabase JWT access + rotating refresh; 1h expiry, httpOnly cookies, asymmetric keys; hard-revocation gap needs app-side flag (stub) (1 source)
+- [[supabase-rls]] — Postgres RLS as Supabase wires it; deny-all default, USING/WITH CHECK, service_role bypass footgun, app_metadata authz, per-row perf cliff (stub) (1 source)
 - [[vertical-development]] — umbrella for stage-based growth models; horizontal vs vertical (stub) (2 sources)
 
 ---

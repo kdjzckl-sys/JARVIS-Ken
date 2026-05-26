@@ -2,8 +2,8 @@
 title: Alt. Ego
 type: entity
 created: 2026-05-18
-last_updated: 2026-05-20
-sources: [2026-05-18-waiting-for-motivation-rethink, 2026-05-19-cook-greuter-edt-summary, 2026-05-19-loevinger-ego-development-wiki, 2026-05-19-daniels-2018-enneagram-ego-development, 2026-05-20-bugatti-alt-ego-landscape-map]
+last_updated: 2026-05-26
+sources: [2026-05-18-waiting-for-motivation-rethink, 2026-05-19-cook-greuter-edt-summary, 2026-05-19-loevinger-ego-development-wiki, 2026-05-19-daniels-2018-enneagram-ego-development, 2026-05-20-bugatti-alt-ego-landscape-map, 2026-05-25-vision-supabase-row-level-security, 2026-05-26-vision-jwt-vs-sessions-supabase-nextjs, 2026-05-20-ford-girard-mimetic-theory]
 tags: [alt-ego, venture, product, gamified-app, ego-development]
 status: draft
 ---
@@ -13,6 +13,17 @@ status: draft
 AI-powered, gamified app platform for persona/character development. Beta launch target: summer or fall 2026.
 
 Role in Kenneth's thesis: the biggest bet. The venture the long-term holding company is built around.
+
+## Positioning fork — mimetic (added 2026-05-26)
+
+[[mimetic-theory]] ([[2026-05-20-ford-girard-mimetic-theory]]) surfaces a `/decide`-worthy fork for Alt. Ego's positioning: **model-substitution** (give users better mimetic models — horizontal, large market, but re-skinned mimetic capture) vs. **mimetic-awareness** (help users *see that* they're mimetic — vertical, smaller market, [[ego-development-theory]]-aligned). Most "persona development" sold to a conventional-stage audience (the ~80%) is the former dressed as the latter — naming which one Alt. Ego is building is a real strategic choice.
+
+## Security & architecture (added 2026-05-26)
+
+First security/architecture bricks, from the new [[vision]] agent — auth is on Alt. Ego's critical path to beta:
+
+- **Auth model:** Alt. Ego runs Next.js + [[supabase]]. Use `@supabase/ssr` with httpOnly cookies (never localStorage), 1h access-token expiry, asymmetric signing keys, and an app-side `banned`/`revoked` flag for moderation (the JWT alone can't be killed mid-life). See [[supabase-auth-model]] ([[2026-05-26-vision-jwt-vs-sessions-supabase-nextjs]]).
+- **Multi-tenancy:** persona/character data is gated by [[supabase-rls]] — every table needs a policy, never let a `service_role` key touch a user-facing path, authorize on `app_metadata` not `user_metadata` ([[2026-05-25-vision-supabase-row-level-security]]).
 
 ## Theoretical anchor (added 2026-05-19)
 

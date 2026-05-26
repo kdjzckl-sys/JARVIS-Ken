@@ -2,13 +2,15 @@
 title: PropSignal AI
 type: entity
 created: 2026-05-22
-last_updated: 2026-05-22
-sources: [2026-05-22-ultron-prop-signal-client-readiness]
+last_updated: 2026-05-26
+sources: [2026-05-22-ultron-prop-signal-client-readiness, 2026-05-25-vision-supabase-row-level-security, 2026-05-26-vision-jwt-vs-sessions-supabase-nextjs]
 tags: [auctus, product, real-estate, prop-tech, pre-mls, supabase, streamlit]
 status: stub
 ---
 
 # PropSignal AI
+
+> **Auth fix reference (added 2026-05-26):** Ultron's P0-1/P0-2 ("runs every request as `service_role`, RLS bypassed, no app auth") now has its concrete fill spec'd by [[vision]] — the [[supabase-rls]] mechanics ([[2026-05-25-vision-supabase-row-level-security]]) plus the anon-key + per-user-JWT model ([[2026-05-26-vision-jwt-vs-sessions-supabase-nextjs]]). Ultron found the hole; Vision specifies the "real auth (Week 2-3)" fill.
 
 Kenneth's in-development pre-MLS lead-gen product for real-estate operators. Pulls signals from PropertyRadar / BatchData / RentCast (paid) plus county-CSV imports, scores leads via a deterministic scoring engine + LLM enrichment, surfaces them as a Kanban + map UI in Streamlit on a Supabase backend. Targets the small/mid Hudson County operator segment surfaced in [[hudson-county-real-estate]] — buyer is the multifamily owner-operator / broker-of-record / property manager who needs a daily "who to call first" list.
 

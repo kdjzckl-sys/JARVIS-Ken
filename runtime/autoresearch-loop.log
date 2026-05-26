@@ -296,3 +296,50 @@
 2026-05-26T08:24:33 night=2026-05-26T08-24 agent=vision start initial_score=19 brief=JARVIS/wiki/raw/agents/vision/2026-05-26-jwt-vs-sessions-supabase-nextjs.md
 2026-05-26T08:24:33 night=2026-05-26T08-24 agent=vision skip reason=already_at_ceiling total=19
 2026-05-26T08:24:33 night=2026-05-26T08-24 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T10:43:13 night=2026-05-26T10-43 autoresearch_start
+2026-05-26T10:43:13 night=2026-05-26T10-43 autoresearch_start
+2026-05-26T10:43:13 night=2026-05-26T10-43 autoresearch_start
+2026-05-26T10:43:14 night=2026-05-26T10-43 candidates=1 agents=ford
+2026-05-26T10:43:14 night=2026-05-26T10-43 candidates=1 agents=kenny
+2026-05-26T10:43:14 night=2026-05-26T10-43 candidates=1 agents=vision
+2026-05-26T10:45:06 night=2026-05-26T10-43 agent=ford start initial_score=20 brief=JARVIS/wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md
+2026-05-26T10:45:06 night=2026-05-26T10-43 agent=ford skip reason=already_at_ceiling total=20
+2026-05-26T10:45:06 night=2026-05-26T10-43 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T10:45:11 night=2026-05-26T10-43 agent=vision start initial_score=19 brief=JARVIS/wiki/raw/agents/vision/2026-05-26-jwt-vs-sessions-supabase-nextjs.md
+2026-05-26T10:45:11 night=2026-05-26T10-43 agent=vision skip reason=already_at_ceiling total=19
+2026-05-26T10:45:11 night=2026-05-26T10-43 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T10:45:13 night=2026-05-26T10-43 agent=kenny start initial_score=19 brief=JARVIS/wiki/raw/agents/kenny/2026-05-26-premarket.md
+2026-05-26T10:45:13 night=2026-05-26T10-43 agent=kenny skip reason=already_at_ceiling total=19
+2026-05-26T10:45:13 night=2026-05-26T10-43 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T12:18:06 night=2026-05-26T12-18 autoresearch_start
+2026-05-26T12:18:06 night=2026-05-26T12-18 candidates=1 agents=ford
+2026-05-26T12:18:39 night=2026-05-26T12-18 agent=ford start initial_score=19 brief=JARVIS/wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md
+2026-05-26T12:18:39 night=2026-05-26T12-18 agent=ford skip reason=already_at_ceiling total=19
+2026-05-26T12:18:39 night=2026-05-26T12-18 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T12:21:04 night=2026-05-26T12-21 autoresearch_start
+2026-05-26T12:21:04 night=2026-05-26T12-21 candidates=1 agents=kenny
+2026-05-26T12:21:29 night=2026-05-26T12-21 agent=kenny start initial_score=19 brief=JARVIS/wiki/raw/agents/kenny/2026-05-26-premarket.md
+2026-05-26T12:21:29 night=2026-05-26T12-21 agent=kenny skip reason=already_at_ceiling total=19
+2026-05-26T12:21:29 night=2026-05-26T12-21 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T12:24:04 night=2026-05-26T12-24 autoresearch_start
+2026-05-26T12:24:04 night=2026-05-26T12-24 candidates=1 agents=vision
+2026-05-26T12:24:26 night=2026-05-26T12-24 agent=vision start initial_score=20 brief=JARVIS/wiki/raw/agents/vision/2026-05-26-jwt-vs-sessions-supabase-nextjs.md
+2026-05-26T12:24:26 night=2026-05-26T12-24 agent=vision skip reason=already_at_ceiling total=20
+2026-05-26T12:24:26 night=2026-05-26T12-24 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T15:16:58 night=2026-05-26T15-16 autoresearch_start
+2026-05-26T15:16:58 night=2026-05-26T15-16 autoresearch_start
+2026-05-26T15:16:58 night=2026-05-26T15-16 autoresearch_start
+2026-05-26T15:16:59 night=2026-05-26T15-16 candidates=1 agents=kenny
+2026-05-26T15:16:59 night=2026-05-26T15-16 candidates=1 agents=ford
+2026-05-26T15:17:00 night=2026-05-26T15-16 candidates=1 agents=vision
+2026-05-26T15:18:15 night=2026-05-26T15-16 agent=ford start initial_score=19 brief=JARVIS/wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md
+2026-05-26T15:18:16 night=2026-05-26T15-16 agent=ford skip reason=already_at_ceiling total=19
+2026-05-26T15:18:16 night=2026-05-26T15-16 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T15:18:15 night=2026-05-26T15-16 agent=vision start initial_score=19 brief=JARVIS/wiki/raw/agents/vision/2026-05-26-jwt-vs-sessions-supabase-nextjs.md
+2026-05-26T15:18:16 night=2026-05-26T15-16 agent=vision skip reason=already_at_ceiling total=19
+2026-05-26T15:18:16 night=2026-05-26T15-16 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T15:18:36 night=2026-05-26T15-16 agent=kenny start initial_score=19 brief=JARVIS/wiki/raw/agents/kenny/2026-05-26-premarket.md
+2026-05-26T15:18:36 night=2026-05-26T15-16 agent=kenny skip reason=already_at_ceiling total=19
+2026-05-26T15:18:36 night=2026-05-26T15-16 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T16:18:04 night=2026-05-26T16-18 autoresearch_start
+2026-05-26T16:18:05 night=2026-05-26T16-18 candidates=1 agents=ford
