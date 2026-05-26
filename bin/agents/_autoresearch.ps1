@@ -1,6 +1,10 @@
-﻿# Autoresearch overnight loop.
+﻿# Autoresearch improvement loop.
 #
-# Fires nightly (02:00 ET via Task Scheduler — see install-cron.ps1).
+# Runs as one Task Scheduler task per tagged agent, staggered 3 min apart from
+# 00:00 ET and re-firing every RefireEveryMinutes (120 = 2h). Window-mode agents
+# fire only across the WindowDurationHours window (00:00 +6h); 247-mode agents
+# fire all day. Schedule + budgets are defined in registry.ps1
+# ($JarvisAutoresearchConfig); the tasks are registered by install-cron.ps1.
 # For each agent with a scoring rubric, finds the most recent brief and tries
 # to push its score higher. Karpathy-pattern: generate → score → keep if
 # better → iterate.
