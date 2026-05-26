@@ -13,7 +13,7 @@
 # Pagani is intentionally absent — it's event-triggered by Midas's brief
 # landing, not cron. See bin/agents/install-watcher.ps1 (TODO) for that.
 
-# `Autoresearch` field — opts an agent into the overnight/windowed improvement
+# `Autoresearch` field — opts an agent into the windowed/24-7 improvement
 # loop and sets its cadence mode:
 #   @{ Mode = "window" } → fires across the daily window (WindowStart for
 #                          WindowDurationHours), re-firing every RefireEveryMinutes.
@@ -88,7 +88,7 @@ $global:JarvisAgentRegistry = @(
         MaxInputTokens = 400000
         MaxTurns       = 25
         Autoresearch   = @{ Mode = "window" }
-        Description    = "Alt. Ego marketing execution — sharpens latest Midas content brief overnight."
+        Description    = "Alt. Ego marketing execution — sharpens latest Midas content brief in the autoresearch loop."
     },
     @{
         Agent          = "ford"
@@ -139,16 +139,16 @@ $global:JarvisAgentRegistry = @(
 $global:JarvisDailyBudgetUsd = 5.00
 $global:JarvisRepoRoot = (Resolve-Path "$PSScriptRoot\..\..").Path
 
-# ─── Autoresearch overnight loop config ──────────────────────────────────
+# ─── Autoresearch improvement loop config ────────────────────────────────
 #
-# These bound the autonomous improvement loop that runs nightly. Separate
-# budget from the daytime per-agent runs so a runaway overnight doesn't
-# wreck tomorrow's daytime spend.
+# These bound the autonomous improvement loop. Separate budget from the
+# daytime per-agent runs so a runaway loop doesn't wreck daytime spend.
 
 $global:JarvisAutoresearchConfig = @{
-    # Legacy single-overnight task. Kept here only so install/uninstall can
+    # Legacy single combined task. Kept here only so install/uninstall can
     # unregister it — autoresearch is now per-agent (see registry Autoresearch
-    # field + install-cron.ps1).
+    # field + install-cron.ps1). The literal below is the real registered task
+    # name on older machines; do not rename it or cleanup will miss it.
     LegacyTaskName      = "JARVIS-Autoresearch-Overnight"
 
     # Per-agent scheduling. Each tagged agent gets its own task that re-fires
@@ -160,7 +160,7 @@ $global:JarvisAutoresearchConfig = @{
     RefireEveryMinutes  = 120
 
     # Global ceiling per FIRE. Hard stop the loop when hit.
-    NightlyBudgetUsd    = 10.00
+    PerFireBudgetUsd    = 10.00
 
     # Per-agent ceiling per FIRE (one _autoresearch run).
     PerAgentBudgetUsd   = 2.00

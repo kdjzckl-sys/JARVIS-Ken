@@ -82,7 +82,7 @@ $AutoresearchScript = Join-Path $RepoRoot "bin\agents\_autoresearch.ps1"
 $arCfg = $global:JarvisAutoresearchConfig
 $ti = (Get-Culture).TextInfo
 
-# Retire the legacy single overnight task if it's still registered.
+# Retire the legacy single combined task if it's still registered.
 if ($arCfg.LegacyTaskName -and (Get-ScheduledTask -TaskName $arCfg.LegacyTaskName -ErrorAction SilentlyContinue)) {
     Unregister-ScheduledTask -TaskName $arCfg.LegacyTaskName -Confirm:$false
     Write-Host "Retired legacy $($arCfg.LegacyTaskName)" -ForegroundColor Yellow

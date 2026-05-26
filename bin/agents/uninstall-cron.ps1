@@ -29,7 +29,7 @@ foreach ($entry in $global:JarvisAgentRegistry) {
     }
 }
 
-# Legacy single overnight task.
+# Legacy single combined task.
 $legacy = $global:JarvisAutoresearchConfig.LegacyTaskName
 if ($legacy -and (Get-ScheduledTask -TaskName $legacy -ErrorAction SilentlyContinue)) {
     Unregister-ScheduledTask -TaskName $legacy -Confirm:$false
