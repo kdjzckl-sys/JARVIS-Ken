@@ -39,10 +39,14 @@
             "id": "8e292991641a9eeb",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
+              "type": "markdown",
+              "state": {
+                "file": "wiki/raw/agents/bmw/2026-05-26-hudson-county-re-brokerages-200.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "2026-05-26-hudson-county-re-brokerages-200"
             }
           }
         ],
@@ -219,8 +223,12 @@
   },
   "active": "8e292991641a9eeb",
   "lastOpenFiles": [
-    "wiki/raw/agents/bmw/2026-05-26-nj-nymetro-landlord-ops-title-expansion.csv",
     "wiki/raw/agents/bmw/2026-05-26-nj-nymetro-landlord-ops-title-expansion.md",
+    "wiki/raw/agents/bmw/2026-05-26-hudson-county-re-brokerages-200.md",
+    "wiki/raw/agents/bmw/2026-05-26-hudson-county-re-brokerages-200.csv",
+    "wiki/raw/agents/bmw/2026-05-21-hudson-county-real-estate-call-ready.md",
+    "wiki/raw/agents/bmw/2026-05-22-hudson-county-re-brokers-full.md",
+    "wiki/raw/agents/bmw/2026-05-26-nj-nymetro-landlord-ops-title-expansion.csv",
     "wiki/raw/agents/vision/2026-05-26-jwt-vs-sessions-supabase-nextjs.md",
     "wiki/raw/agents/vision/2026-05-26-jwt-vs-sessions-supabase-nextjs.md.tmp.18212.a23a35aae132",
     "wiki/raw/agents/kenny/2026-05-26-premarket.md",
@@ -238,8 +246,6 @@
     "wiki/raw/agents/mercedes/2026-05-20-real-estate.md",
     "wiki/log.md.tmp.22372.f11189f5db3a",
     "wiki/index.md.tmp.22372.f74157fad5d3",
-    "wiki/index.md.tmp.22372.1247c07fe983",
-    "wiki/index.md.tmp.22372.9a7dfafbf5e8",
     "wiki/pages/concepts/named-ops-manager-tell.md",
     "wiki/pages/concepts/commercial-deal-desk-variant.md",
     "wiki/pages/entities/team-francesco.md",
@@ -248,12 +254,10 @@
     "wiki/pages/entities/compass-realty.md",
     "wiki/pages/sources/2026-05-22-bmw-hudson-county-re-brokers-full.md",
     "wiki/raw/agents/bmw/2026-05-20-hudson-county-real-estate.md",
-    "wiki/raw/agents/bmw/2026-05-22-hudson-county-re-brokers-full.md",
     "wiki/pages/people/kenneth.md",
     "wiki/pages/concepts/vertical-development.md",
     "wiki/pages/concepts/somatotype.md",
     "wiki/pages/concepts/reverse-acquihire-pattern.md",
-    "wiki/pages/concepts/jc-rent-control.md",
-    "wiki/pages/concepts/hudson-county-real-estate.md"
+    "wiki/pages/concepts/jc-rent-control.md"
   ]
 }
