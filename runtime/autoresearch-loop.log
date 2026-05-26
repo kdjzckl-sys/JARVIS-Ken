@@ -348,3 +348,8 @@
 2026-05-26T16:18:42 night=2026-05-26T16-18 autoresearch_end total_spend=0 candidates_processed=1
 2026-05-26T16:21:03 night=2026-05-26T16-21 autoresearch_start
 2026-05-26T16:21:04 night=2026-05-26T16-21 candidates=1 agents=kenny
+2026-05-26T16:21:26 night=2026-05-26T16-21 agent=kenny start initial_score=19 brief=JARVIS/wiki/raw/agents/kenny/2026-05-26-premarket.md
+2026-05-26T16:21:26 night=2026-05-26T16-21 agent=kenny skip reason=already_at_ceiling total=19
+2026-05-26T16:21:26 night=2026-05-26T16-21 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T16:24:03 night=2026-05-26T16-24 autoresearch_start
+2026-05-26T16:24:03 night=2026-05-26T16-24 candidates=1 agents=vision
