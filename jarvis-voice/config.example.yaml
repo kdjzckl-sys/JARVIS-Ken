@@ -99,6 +99,7 @@ on_wake:
   speak: true
   open_url: null                         # use on_launch instead — per-wake open spawns a new tab each time
   browser: "chrome"
+  focus_window_title: "JARVIS"           # raise the orb window to the front on wake (no new tab). null to disable.
   capture_seconds: 15.0                  # hard cap on post-wake capture (VAD ends sooner)
   end_silence_ms: 800                    # silence (ms) that ends post-wake capture
   min_speech_ms: 200                     # min voiced audio before silence can end it

@@ -41,3 +41,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-05-25 11:12] mercedes ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\mercedes\2026-05-25T11-09-39.log) (turns=12, cost=$0.4414)
 [2026-05-25 11:12] kenny ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-05-25T11-09-39.log) (turns=2, cost=$1.0358)
 [2026-05-25 11:14] extro ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\extro\2026-05-25T11-09-39.log) (turns=5, cost=$0.8996)
+[2026-05-25 17:53] vision ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\vision\2026-05-25T17-48-58.log) (turns=5, cost=$1.492)
+- [2026-05-25 17:59] [SHELL-DENIED] `obsidian` — not on allowlist

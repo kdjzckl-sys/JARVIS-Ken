@@ -4,6 +4,9 @@ import path from "node:path";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Pin file-tracing root to the jarvis-ui workspace so Next doesn't latch
+  // onto a stray package-lock.json higher up (e.g. C:\Users\<you>\).
+  outputFileTracingRoot: path.resolve(__dirname, "../.."),
   webpack(config, { isServer }) {
     // onnxruntime-web (used by @ricky0123/vad-web) dynamically imports its
     // ort-wasm-*.mjs loaders at runtime. Webpack resolves those imports to

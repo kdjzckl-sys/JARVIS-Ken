@@ -31,7 +31,7 @@ import {
  */
 
 const FROM_ORIGIN: [number, number, number] = [0, 0, 0];
-const CAMERA_Z = 195; // pulled back so the scattered orbs all fit the frame
+const CAMERA_Z = 252; // pulled back so the SCENE_RADIUS-84 ring clears JARVIS yet keeps top/bottom orbs in frame
 const LABEL_Y_OFFSET = 13; // world-units above the orb centre for the label
 const GLOBAL_PACKET_CAP = 12;
 // JARVIS sits at the scene origin; dendrites reach in to it.
@@ -142,8 +142,8 @@ export function AgentNetwork() {
         />
         <EffectComposer>
           <Bloom
-            intensity={1.4}
-            luminanceThreshold={0.2}
+            intensity={1.6}
+            luminanceThreshold={0.14}
             luminanceSmoothing={0.4}
             mipmapBlur
           />
@@ -171,11 +171,11 @@ function edgeBrightness(
         : 1.0 + 0.6 * (0.5 + 0.5 * Math.sin(t * WORK_PULSE_HZ * 2 * Math.PI));
     case "spawning":
     case "connecting":
-      return 0.6;
+      return 0.85;
     case "error":
       return reducedMotion ? 0.4 : 0.35 + 0.25 * Math.sin(t * 20);
     default:
-      return 0.42; // idle / at rest
+      return 0.78; // idle / at rest — kept clearly visible, not just a hint
   }
 }
 
@@ -293,7 +293,7 @@ function NeuralMesh({
       new THREE.LineBasicMaterial({
         vertexColors: true,
         transparent: true,
-        opacity: 0.8,
+        opacity: 0.95,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
       }),

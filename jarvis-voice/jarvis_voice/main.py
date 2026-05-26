@@ -224,6 +224,15 @@ class BriefingDaemon:
                 except Exception:
                     log.exception("on_wake open_url failed")
 
+            # Surface the already-open orb window (no new tab) so JARVIS's face
+            # comes to the front when called. Fire-and-forget; never blocks wake.
+            if self.cfg.on_wake.focus_window_title:
+                from .actions import focus_window
+                try:
+                    focus_window(self.cfg.on_wake.focus_window_title)
+                except Exception:
+                    log.exception("on_wake focus_window failed")
+
             # Post-wake capture → orchestrator path (only when fully wired).
             if self.orchestrator is not None and self.transcriber is not None:
                 self.pill.show("● listening")

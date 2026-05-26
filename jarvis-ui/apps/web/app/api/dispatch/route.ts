@@ -1,9 +1,13 @@
 import { NextResponse } from "next/server";
+import { AGENT_CODENAMES, type AgentCodename } from "@/config/agents";
 
 export const dynamic = "force-dynamic";
 
-const AGENTS = ["mercedes", "bmw", "aston", "bugatti", "ferrari"] as const;
-type Agent = (typeof AGENTS)[number];
+// Every agent that has an orb on the UI is launchable — validate against the
+// single source of truth in config/agents.ts so adding an orb there is all it
+// takes. (This route only signals the bus; the agent runner does the work.)
+const AGENTS = AGENT_CODENAMES;
+type Agent = AgentCodename;
 
 interface DispatchBody {
   agent?: string;

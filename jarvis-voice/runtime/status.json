@@ -1,8 +1,8 @@
 {
   "online": true,
-  "started_at": 1779721479.197045,
+  "started_at": 1779767098.7388277,
   "main": "idle",
-  "last_wake": null,
+  "last_wake": "2026-05-25T23:56:17",
   "last_utterance": null,
   "last_response": null,
   "mic_amp": 0.0,

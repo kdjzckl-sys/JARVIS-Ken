@@ -26,6 +26,7 @@ export type AgentCodename =
   | "midas"
   | "nissan"
   | "ultron"
+  | "vision"
   | "pagani";
 
 export type Business = "auctus" | "altego" | "personal" | "network";
@@ -201,6 +202,16 @@ export const AGENTS: Record<AgentCodename, AgentDef> = {
     // Silver + threat red + amber warning.
     orbPalette: { primary: "#bfbfbf", secondary: "#c91414", tertiary: "#ff8c1a" },
   },
+  vision: {
+    codename: "vision",
+    business: "personal",
+    role: "security + coding learning",
+    color: "#ffe600", // bright yellow
+    positionDeg: 45, // 4:30 — sits beside Ultron, its reactive counterpart
+    voiceCapable: true,
+    label: "Vision",
+    orbPalette: { primary: "#ffe600" },
+  },
 };
 
 export const AGENT_CODENAMES: AgentCodename[] = [
@@ -216,6 +227,7 @@ export const AGENT_CODENAMES: AgentCodename[] = [
   "kenny",
   "nissan",
   "ultron",
+  "vision",
 ];
 
 /** Idle palette for the central orb (Jarvis at rest — no agent dispatched). */
@@ -328,5 +340,12 @@ export const ORB_TASK_PHRASES: Record<AgentCodename | "idle", string[]> = {
     "auditing secrets hygiene",
     "ranking findings by severity",
     "writing the report",
+  ],
+  vision: [
+    "scanning CVEs and advisories",
+    "reading the RFCs and docs",
+    "triangulating primary sources",
+    "tying it back to the stack",
+    "writing the brief",
   ],
 };

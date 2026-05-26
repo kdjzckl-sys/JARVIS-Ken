@@ -88,6 +88,7 @@ class OnWakeConfig:
     speak: bool             # if False, only fire side actions (no briefing)
     open_url: Optional[str] # if set, open this URL on every wake
     browser: str            # "chrome" | "default"
+    focus_window_title: Optional[str]  # if set, raise the matching window on wake
     capture_seconds: float  # hard cap on post-wake capture (was: fixed window)
     end_silence_ms: int     # trailing silence that ends the post-wake capture
     min_speech_ms: int      # minimum voiced audio before end_silence is allowed
@@ -267,6 +268,7 @@ def load_config(path: Path | str) -> Config:
             speak=bool(ow.get("speak", True)),
             open_url=(ow.get("open_url") or None),
             browser=str(ow.get("browser", "chrome")),
+            focus_window_title=(ow.get("focus_window_title") or None),
             capture_seconds=float(ow.get("capture_seconds", 15.0)),
             end_silence_ms=int(ow.get("end_silence_ms", 800)),
             min_speech_ms=int(ow.get("min_speech_ms", 200)),

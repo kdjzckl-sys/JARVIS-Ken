@@ -29,7 +29,28 @@ import { useAgentEvents, type AgentLiveState } from "@/hooks/useAgentEvents";
  */
 
 /** Radius of the ring the agent-orbs sit on (scene units). */
-export const SCENE_RADIUS = 60;
+export const SCENE_RADIUS = 84;
+
+/**
+ * Horizontal stretch on the scatter. The viewport is landscape, so the ring has
+ * far more room left/right than top/bottom — stretching X fills that unused
+ * width AND pushes the side orbs clear of JARVIS's central footprint. The
+ * top/bottom of the ring is the binding constraint (least screen room), so the
+ * extra spread goes sideways. 1.0 = circular.
+ */
+const HORIZONTAL_STRETCH = 1.25;
+
+/**
+ * Per-agent radial nudge (× base radius), applied after placement so it can only
+ * push an orb further OUT from JARVIS. Use it to pull a specific orb off the
+ * centre when its scatter slot crowds the middle. Y is clamped to the frame-safe
+ * limit (see buildScatter), so a nudge near the top/bottom spends itself
+ * sideways rather than clipping off-screen. Default 1.0.
+ */
+const RADIUS_NUDGE: Partial<Record<AgentCodename, number>> = {
+  ford: 1.12,
+  nissan: 1.12,
+};
 
 const SPAWN_MS = 800;
 
@@ -72,7 +93,7 @@ function mulberry32(seed: number): () => number {
 }
 
 /** Minimum centre-to-centre spacing between orbs (scene units, ~3× orb radius). */
-const MIN_SEPARATION = 26;
+const MIN_SEPARATION = 33;
 
 /**
  * Scattered-but-non-overlapping positions for all agents, generated once.
@@ -84,8 +105,15 @@ const MIN_SEPARATION = 26;
  */
 function buildScatter(): Record<AgentCodename, [number, number, number]> {
   const rng = mulberry32(0xa11ce5);
-  const rMin = SCENE_RADIUS * 0.7;
-  const rMax = SCENE_RADIUS * 1.07;
+  // rMin is the CLEARANCE FLOOR: every orb sits at least this far from centre,
+  // which keeps the whole ring outside the central JARVIS orb and its filament/
+  // spark animation (they fill the screen centre). rMax keeps the top/bottom
+  // orbs inside the frame. The band is intentionally thin so the orbs form a
+  // clean shell around JARVIS rather than crowding into him.
+  //   Orbs still overlap JARVIS?   → raise the 0.9 rMin factor.
+  //   Top/bottom orbs clipping?    → lower the 1.05 rMax factor.
+  const rMin = SCENE_RADIUS * 0.9;
+  const rMax = SCENE_RADIUS * 1.05;
   const minD2 = MIN_SEPARATION * MIN_SEPARATION;
   const placed: { x: number; y: number }[] = [];
   const out = {} as Record<AgentCodename, [number, number, number]>;
@@ -118,7 +146,14 @@ function buildScatter(): Record<AgentCodename, [number, number, number]> {
       }
     }
     placed.push({ x: bestX, y: bestY });
-    out[code] = [bestX, bestY, (rng() * 2 - 1) * 6]; // small depth jitter
+    // Separation is enforced on the circular coords; the X stretch + per-agent
+    // nudge are applied only to the final placement, so they can only push orbs
+    // further apart / further out. Y is capped at the frame-safe limit (1.07×)
+    // so an outward nudge near the top/bottom can't clip off-screen.
+    const nudge = RADIUS_NUDGE[code] ?? 1;
+    const maxAbsY = SCENE_RADIUS * 1.07;
+    const ny = Math.sign(bestY) * Math.min(Math.abs(bestY) * nudge, maxAbsY);
+    out[code] = [bestX * nudge * HORIZONTAL_STRETCH, ny, (rng() * 2 - 1) * 8];
   }
   return out;
 }

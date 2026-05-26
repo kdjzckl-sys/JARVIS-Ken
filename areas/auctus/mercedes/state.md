@@ -10,3 +10,6 @@ One line per run. Format: `YYYY-MM-DD | <industry / sub-segment> | top in-envelo
 - 2026-05-24 18:54 | prioritization of Auctus and Alt Ego | slug: prioritization-of-auctus-and-alt-ego
 - 2026-05-24 18:56 | research office REIT vacancies | slug: research-office-reit-vacancies
 - 2026-05-24 19:02 | research gaps in the automotive industry in which AI can fill and then send the  | slug: research-gaps-in-the-automotive-industry-in-whic
+- 2026-05-25 17:55 | research realistic revenue growth behind lead generation tool with AI for real e | slug: research-realistic-revenue-growth-behind-lead-ge
+- 2026-05-25 18:00 | is done with that. Could you just | slug: is-done-with-that-could-you-just
+- 2026-05-25 22:57 | research realistic revenue growth behind lead generation tool with AI for real e | slug: research-realistic-revenue-growth-behind-lead-ge

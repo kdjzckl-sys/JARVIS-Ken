@@ -76,7 +76,7 @@ export function ConnectionLine({
       new THREE.LineBasicMaterial({
         color: new THREE.Color(palette.core),
         transparent: true,
-        opacity: 0.3,
+        opacity: 0.55,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
       }),
@@ -182,11 +182,11 @@ export function ConnectionLine({
       lineMaterial.opacity = 0.8;
     } else if (state === "spawning") {
       lineMaterial.color.copy(colCore);
-      lineMaterial.opacity = 0.55;
+      lineMaterial.opacity = 0.72;
     } else {
-      // shutting_down / fallback
+      // idle / shutting_down / fallback — kept clearly visible at rest.
       lineMaterial.color.copy(colCore);
-      lineMaterial.opacity = 0.3 * reach;
+      lineMaterial.opacity = 0.55 * reach;
     }
 
     // Packets — only when working. Travel out (or in) along the curve, ~1Hz,

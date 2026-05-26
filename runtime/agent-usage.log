@@ -8,3 +8,4 @@
 2026-05-25T11:12:10 agent=mercedes status=ok cost_usd=0.44141875 turns=12 duration_ms=149334 brief=(no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\mercedes\2026-05-25T11-09-39.log)
 2026-05-25T11:12:54 agent=kenny status=ok cost_usd=1.035806 turns=2 duration_ms=194143 brief=(no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-05-25T11-09-39.log)
 2026-05-25T11:14:16 agent=extro status=ok cost_usd=0.89964125 turns=5 duration_ms=275239 brief=(no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\extro\2026-05-25T11-09-39.log)
+2026-05-25T17:53:30 agent=vision status=ok cost_usd=1.49204675 turns=5 duration_ms=271030 brief=(no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\vision\2026-05-25T17-48-58.log)
