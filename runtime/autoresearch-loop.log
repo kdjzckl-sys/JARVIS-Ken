@@ -363,3 +363,12 @@
 2026-05-26T20:45:06 night=2026-05-26T20-45 candidates=1 agents=vision
 2026-05-26T20:45:06 night=2026-05-26T20-45 candidates=1 agents=kenny
 2026-05-27T07:55:37 night=2026-05-27T07-55 autoresearch_start
+2026-05-27T07:56:59 night=2026-05-27T07-55 agent=ford start initial_score=19 brief=JARVIS/wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md
+2026-05-27T07:56:59 night=2026-05-27T07-55 agent=ford skip reason=already_at_ceiling total=19
+2026-05-27T07:56:59 night=2026-05-27T07-55 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-27T07:57:01 night=2026-05-27T07-55 agent=vision start initial_score=20 brief=JARVIS/wiki/raw/agents/vision/2026-05-26-jwt-vs-sessions-supabase-nextjs.md
+2026-05-27T07:57:01 night=2026-05-27T07-55 agent=vision skip reason=already_at_ceiling total=20
+2026-05-27T07:57:01 night=2026-05-27T07-55 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-27T07:57:01 night=2026-05-27T07-55 agent=kenny start initial_score=19 brief=JARVIS/wiki/raw/agents/kenny/2026-05-26-premarket.md
+2026-05-27T07:57:01 night=2026-05-27T07-55 agent=kenny skip reason=already_at_ceiling total=19
+2026-05-27T07:57:01 night=2026-05-27T07-55 autoresearch_end total_spend=0 candidates_processed=1
