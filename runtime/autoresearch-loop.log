@@ -372,3 +372,4 @@
 2026-05-27T07:57:01 night=2026-05-27T07-55 agent=kenny start initial_score=19 brief=JARVIS/wiki/raw/agents/kenny/2026-05-26-premarket.md
 2026-05-27T07:57:01 night=2026-05-27T07-55 agent=kenny skip reason=already_at_ceiling total=19
 2026-05-27T07:57:01 night=2026-05-27T07-55 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-27T07:57:16 night=2026-05-27T07-55 agent=bmw start initial_score=17 brief=JARVIS/wiki/raw/agents/bmw/2026-05-26-hudson-county-re-brokerages-200.md

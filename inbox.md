@@ -38,6 +38,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-05-25 09:00] ferrari queue empty — needs refill (file `areas/alt-ego/ferrari/queue.md` does not exist; autonomous ferrari run aborted, no subagent dispatched)
 [2026-05-25 11:11] ferrari ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\ferrari\2026-05-25T11-09-39.log) (turns=8, cost=$0.3754)
 - [2026-05-25 07:00] mercedes queue empty — needs refill (file `areas/auctus/mercedes/queue.md` does not exist; folder has only memory.md + state.md run log. Autonomous mercedes-weekly run aborted, no subagent dispatched.)
+- [2026-05-27 07:00] bugatti watchlist empty — needs refill (file `areas/alt-ego/bugatti/watchlist.md` STILL does not exist; 2nd miss after 2026-05-23. Autonomous bugatti run aborted again, no subagent dispatched. The scaffolding never got created — `bugatti/` has only memory.md + state.md. Recurring dead run: build the watchlist or kill the Wed/Sat schedule.)
 [2026-05-25 11:12] mercedes ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\mercedes\2026-05-25T11-09-39.log) (turns=12, cost=$0.4414)
 [2026-05-25 11:12] kenny ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-05-25T11-09-39.log) (turns=2, cost=$1.0358)
 [2026-05-25 11:14] extro ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\extro\2026-05-25T11-09-39.log) (turns=5, cost=$0.8996)
