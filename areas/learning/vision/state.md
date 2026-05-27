@@ -5,3 +5,4 @@
 
 <!-- runs appended below -->
 - 2026-05-26 — JWT vs server-side sessions for Next.js + Supabase auth → wiki/raw/agents/vision/2026-05-26-jwt-vs-sessions-supabase-nextjs.md (mode: concept)
+- 2026-05-27 — Prompt injection and tool-use authorization in LLM agent systems → wiki/raw/agents/vision/2026-05-27-prompt-injection-tool-use-authorization.md (mode: concept)
