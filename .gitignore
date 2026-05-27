@@ -20,3 +20,7 @@ Thumbs.db
 **/.env
 **/.env.local
 **/.env.*.local
+
+# Machine-generated runtime logs — continuously written, not worth versioning
+runtime/*.log
+runtime/**/*.log
