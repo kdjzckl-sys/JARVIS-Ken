@@ -16,3 +16,4 @@
 2026-05-27T07:58:55 agent=bugatti status=ok cost_usd=0.29483925 turns=8 duration_ms=196796 brief=(no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bugatti\2026-05-27T07-55-38.log)
 2026-05-27T08:00:25 agent=kenny status=ok cost_usd=1.08524275 turns=2 duration_ms=277837 brief=JARVIS/wiki/raw/agents/kenny/2026-05-27-premarket-pulse.md
 2026-05-27T08:01:47 agent=vision status=ok cost_usd=1.60346625 turns=9 duration_ms=359689 brief=JARVIS/wiki/raw/agents/vision/2026-05-27-prompt-injection-tool-use-authorization.md
+2026-05-27T08:09:41 agent=bmw status=ok cost_usd=4.24990175 turns=8 duration_ms=743695 brief=JARVIS/wiki/raw/agents/bmw/2026-05-26-hudson-county-re-brokerages-200.md

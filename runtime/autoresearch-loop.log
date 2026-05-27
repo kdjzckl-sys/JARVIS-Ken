@@ -373,3 +373,7 @@
 2026-05-27T07:57:01 night=2026-05-27T07-55 agent=kenny skip reason=already_at_ceiling total=19
 2026-05-27T07:57:01 night=2026-05-27T07-55 autoresearch_end total_spend=0 candidates_processed=1
 2026-05-27T07:57:16 night=2026-05-27T07-55 agent=bmw start initial_score=17 brief=JARVIS/wiki/raw/agents/bmw/2026-05-26-hudson-county-re-brokerages-200.md
+2026-05-27T08:09:41 night=2026-05-27T07-55 agent=bmw iter=1 result=no_new_brief
+2026-05-27T08:09:41 night=2026-05-27T07-55 agent=bmw stop reason=agent_budget spend=4.24990175
+2026-05-27T08:09:41 night=2026-05-27T07-55 agent=bmw done iters=2 final_score=17 spend=4.2499 minutes=14
+2026-05-27T08:09:41 night=2026-05-27T07-55 autoresearch_end total_spend=4.2499 candidates_processed=1
