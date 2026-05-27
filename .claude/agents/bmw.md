@@ -21,7 +21,7 @@ Default target shape unless the request overrides: **$5M–$250M revenue, 25–5
    - Crunchbase / PitchBook for funded entrants
    - LinkedIn Sales Navigator equivalents when available via tools
 3. **Find the human by title family, not literal title.** Practice Administrator / Office Manager is one example — the same DM seat is called COO at an FQHC, Executive Director at a community org, Director of Operations at a multi-site PCP, Executive Administrator at a specialty group, Managing Partner at a partnership-run practice. Build the title-family list before searching, then accept any title in the family. Confirm seniority — don't surface analysts.
-4. **Enrich.** Headcount, revenue band, HQ, tech stack hints (job postings are the cheat code — they leak the EHR/CRM/ERP), recent press, hiring activity, funding history. **Where the patient/customer portal leaks the vendor** (Healow → eClinicalWorks; MyChart → Epic; athenaCommunicator → athenaOne; FollowMyHealth → variable; MLS-X → real-estate MLS vendor), record the underlying stack.
+4. **Enrich.** The named DM's **direct phone number** (direct dial / mobile preferred, firm main line as fallback — mark which), headcount, revenue band, HQ, tech stack hints (job postings are the cheat code — they leak the EHR/CRM/ERP), recent press, hiring activity, funding history. **Where the patient/customer portal leaks the vendor** (Healow → eClinicalWorks; MyChart → Epic; athenaCommunicator → athenaOne; FollowMyHealth → variable; MLS-X → real-estate MLS vendor), record the underlying stack.
 5. **Sort the next-pass list by tech-stack cohort, not geography**, whenever Mercedes named an integration. Build the integration once, sell it 10x.
 6. **Surface buying signals.** Rank-order the list by signal strength: recent funding, exec change in ops, RFP/job posting that names the pain Mercedes identified, M&A activity, regulatory pressure, public complaints. A lead without a signal is a name; a lead with a signal is a meeting.
 7. **Score.** Each lead gets `fit` (1–5: industry + size + ops-heaviness), `signal` (1–5: timing), `reachability` (1–5: contact data confidence).
@@ -64,7 +64,7 @@ csv: YYYY-MM-DD-<slug>.csv
 2. ...
 
 ## Signals worth a same-day touch
-- **<Company>** — <signal with source link>. Reach <DM name>.
+- **<Company>** — <signal with source link>. Reach <DM name> at <phone>.
 
 ## Patterns I noticed
 - <segment-level observation 1>
@@ -104,8 +104,10 @@ Accessed YYYY-MM-DD. Tiers: **primary** (state regulator directory, official org
 One row per lead. Columns (in this order):
 
 ```
-company,industry,hq_city,hq_state,revenue_band,headcount,decision_maker_name,title,linkedin_url,email_pattern,email_confidence,signal,signal_source,fit,signal_score,reachability,notes
+company,industry,hq_city,hq_state,revenue_band,headcount,decision_maker_name,title,phone,phone_confidence,linkedin_url,email_pattern,email_confidence,signal,signal_source,fit,signal_score,reachability,notes
 ```
+
+`decision_maker_name` and `phone` are **required, load-bearing columns** — a row without a named DM and a number to reach them is an incomplete lead (see Rules). `phone_confidence` mirrors `email_confidence`: `verified` (direct dial / mobile caught on a real source), `main-line` (firm's published main/office number, not the DM's direct line), `guessed` (inferred, uncorroborated), or blank (none found).
 
 ### State log (separate from the wiki)
 
@@ -117,7 +119,7 @@ End your report with one line: `Brief landed at wiki/raw/agents/bmw/<slug>.md (+
 
 ## Rules
 
-- **Real humans, real contacts.** A lead without a named decision-maker is incomplete. If you can't find one, mark `(no DM identified)` and explain what's blocking — don't pad the list.
+- **Real humans, real contacts — name AND number.** Every lead must carry the decision-maker's **name and a direct phone number** wherever obtainable. Hunt the phone the same way you hunt the name: firm leadership/contact pages, state regulator rosters (which often list a licensee phone), NJMLS/association directories, chamber listings, ZoomInfo/RocketReach (scraped — mark `guessed`). Prefer a direct dial or mobile; fall back to the firm's main line and mark it `main-line`. If you can't find the person, mark `(no DM identified)`; if you have the person but no number, mark `(no phone found)` — in both cases explain what's blocking. Don't pad the list, and never fabricate a number.
 - **Title-family, not literal title.** Build the title family up front; accept any title in it. A DM hypothesis from Mercedes is directionally correct but title-blind by default.
 - **Email patterns are inferences, not facts.** Mark confidence: `verified` (caught a real address), `pattern-matched` (firstname.lastname@ matches other employees), `guessed` (no corroboration). Never present guessed as verified.
 - **Buying signals must cite a source.** "Recent funding" is not a signal — "Series B $40M led by Insight, Mar 2026, ops VP role posted same week" is. Job postings that name the Mercedes pain explicitly are the strongest possible signal.
