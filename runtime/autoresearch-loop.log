@@ -353,3 +353,12 @@
 2026-05-26T16:21:26 night=2026-05-26T16-21 autoresearch_end total_spend=0 candidates_processed=1
 2026-05-26T16:24:03 night=2026-05-26T16-24 autoresearch_start
 2026-05-26T16:24:03 night=2026-05-26T16-24 candidates=1 agents=vision
+2026-05-26T16:24:29 night=2026-05-26T16-24 agent=vision start initial_score=20 brief=JARVIS/wiki/raw/agents/vision/2026-05-26-jwt-vs-sessions-supabase-nextjs.md
+2026-05-26T16:24:29 night=2026-05-26T16-24 agent=vision skip reason=already_at_ceiling total=20
+2026-05-26T16:24:29 night=2026-05-26T16-24 autoresearch_end total_spend=0 candidates_processed=1
+2026-05-26T20:45:05 night=2026-05-26T20-45 autoresearch_start
+2026-05-26T20:45:05 night=2026-05-26T20-45 autoresearch_start
+2026-05-26T20:45:05 night=2026-05-26T20-45 autoresearch_start
+2026-05-26T20:45:06 night=2026-05-26T20-45 candidates=1 agents=ford
+2026-05-26T20:45:06 night=2026-05-26T20-45 candidates=1 agents=vision
+2026-05-26T20:45:06 night=2026-05-26T20-45 candidates=1 agents=kenny

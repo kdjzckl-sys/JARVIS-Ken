@@ -10,6 +10,9 @@ Thumbs.db
 *.swp
 *.swo
 
+# Claude Code per-machine settings — may contain local secrets/keys
+.claude/settings.local.json
+
 # Throwaway screenshot/verification tooling
 .tmp-shot/
 
