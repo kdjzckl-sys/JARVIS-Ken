@@ -14,3 +14,4 @@
 2026-05-26T07:54:37 agent=bmw status=ok cost_usd=2.83491525 turns=5 duration_ms=461999 brief=JARVIS/wiki/raw/agents/bmw/2026-05-26-nj-nymetro-landlord-ops-title-expansion.md
 2026-05-26T08:00:09 agent=aston status=skipped reason=budget today_spend=5.46431275
 2026-05-27T07:58:55 agent=bugatti status=ok cost_usd=0.29483925 turns=8 duration_ms=196796 brief=(no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bugatti\2026-05-27T07-55-38.log)
+2026-05-27T08:00:25 agent=kenny status=ok cost_usd=1.08524275 turns=2 duration_ms=277837 brief=JARVIS/wiki/raw/agents/kenny/2026-05-27-premarket-pulse.md
