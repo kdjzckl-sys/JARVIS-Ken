@@ -50,3 +50,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-05-26 08:00] aston SKIPPED — daily budget $5 hit (today: $5.46431275)
 [2026-05-27 07:58] bugatti ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bugatti\2026-05-27T07-55-38.log) (turns=8, cost=$0.2948)
 [2026-05-27 08:00] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-05-27-premarket-pulse.md (turns=2, cost=$1.0852)
+[2026-05-27 08:01] vision ran — JARVIS/wiki/raw/agents/vision/2026-05-27-prompt-injection-tool-use-authorization.md (turns=9, cost=$1.6035)
