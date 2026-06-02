@@ -24,3 +24,13 @@ Thumbs.db
 # Machine-generated runtime logs — continuously written, not worth versioning
 runtime/*.log
 runtime/**/*.log
+
+# Agent dispatch run records — machine-generated per-run metadata
+runtime/agents/*/*
+
+# JARVIS voice daemon runtime state — logs, pid, live status (regenerated each run)
+jarvis-voice/runtime/*
+!jarvis-voice/runtime/.gitkeep
+
+# Clipping watcher log
+queue/clippings/.watcher.log
