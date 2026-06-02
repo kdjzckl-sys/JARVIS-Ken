@@ -29,7 +29,8 @@ export type AgentCodename =
   | "vision"
   | "pagani"
   | "structuro"
-  | "bolt";
+  | "bolt"
+  | "lambo";
 
 export type Business = "auctus" | "altego" | "personal" | "network";
 
@@ -91,6 +92,19 @@ export const AGENTS: Record<AgentCodename, AgentDef> = {
     voiceCapable: true,
     label: "Aston",
     orbPalette: { primary: "#0a4d2e" },
+  },
+  lambo: {
+    codename: "lambo",
+    business: "auctus",
+    role: "sales pipeline / KPIs",
+    color: "#f7c600",
+    outline: "#0a0a0a",
+    glow: "#ffe04d",
+    positionDeg: 165, // 8:30 — beside BMW (9 o'clock), the lead-gen it tracks downstream of
+    voiceCapable: true,
+    label: "Lambo",
+    // Giallo + black — closer's scoreboard.
+    orbPalette: { primary: "#f7c600", secondary: "#0a0a0a" },
   },
   // ── Alt. Ego ─────────────────────────────────────────────────────────
   bugatti: {
@@ -246,6 +260,7 @@ export const AGENT_CODENAMES: AgentCodename[] = [
   "mercedes",
   "bmw",
   "aston",
+  "lambo",
   "bugatti",
   "ferrari",
   "midas",
@@ -391,5 +406,12 @@ export const ORB_TASK_PHRASES: Record<AgentCodename | "idle", string[]> = {
     "balancing CNS load",
     "setting macro targets",
     "checking recovery",
+  ],
+  lambo: [
+    "logging the day's doors",
+    "recomputing the funnel",
+    "contact / appt / close rates",
+    "flagging overdue follow-ups",
+    "feeding close-rate back to BMW",
   ],
 };

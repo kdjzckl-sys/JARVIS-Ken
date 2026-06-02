@@ -159,6 +159,14 @@ agents:
     api_key_env: GOOGLE_API_KEY_FERRARI
     refresh_cron: "0 9 * * MON,THU"
     multimodal: true
+  lambo:
+    # Sales pipeline + KPI tracker. Reactive (logs what Kenneth reports) — no
+    # refresh_cron, never on autoresearch. A light model is plenty; it parses
+    # terse activity, appends to log.csv, and recomputes the board.
+    provider: google
+    model: gemini-2.0-flash-exp
+    api_key_env: GOOGLE_API_KEY_LAMBO   # can point at any existing Google key
+    multimodal: false
 
 # ─────────────────────────────────────────────────────────────────────────
 # Orchestrator — intent classifier for post-wake utterances
