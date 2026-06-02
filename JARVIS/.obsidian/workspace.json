@@ -65,12 +65,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki/raw/agents/kenny/2026-06-02-premarket-brief.md",
+                "file": "wiki/raw/agents/bmw/2026-06-02-real-estate.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-06-02-premarket-brief"
+              "title": "2026-06-02-real-estate"
             }
           }
         ],
@@ -247,6 +247,10 @@
   },
   "active": "5d40377fde8b8798",
   "lastOpenFiles": [
+    "wiki/raw/agents/bmw/2026-06-02-real-estate-sequence.md",
+    "wiki/raw/agents/kenny/2026-06-02-premarket-brief.md",
+    "wiki/raw/agents/bmw/2026-06-02-real-estate.csv.tmp.22900.101780631b44",
+    "wiki/raw/agents/bmw/2026-06-02-real-estate.md.best.bak",
     "wiki/raw/agents/kenny/2026-06-01-premarket-pulse.md",
     "wiki/raw/agents/kenny/2026-05-27-premarket-pulse.md",
     "wiki/log.md.tmp.17428.1d4c5930fd2c",
@@ -259,13 +263,9 @@
     "wiki/pages/entities/prime-real-estate-group.md",
     "wiki/pages/entities/prime-real-estate-group.md.tmp.17428.3b7e87aaf1ea",
     "wiki/pages/sources/2026-06-02-bmw-hudson-county-re-brokerages-netnew.md",
-    "wiki/pages/sources/2026-06-02-bmw-hudson-county-re-brokerages-netnew.md.tmp.17428.3428c0beb7d1",
-    "wiki/raw/agents/bmw/2026-06-02-hudson-county-re-brokerages-netnew.csv",
     "wiki/raw/agents/bmw/2026-06-02-hudson-county-re-brokerages-netnew.md",
-    "wiki/raw/agents/bmw/2026-06-02-real-estate-sequence.md",
     "wiki/raw/agents/bmw/2026-06-02-real-estate.md",
     "wiki/raw/agents/aston/2026-06-02-nj-real-estate-wedge-content.md",
-    "wiki/raw/agents/kenny/2026-06-02-premarket-brief.md",
     "wiki/raw/agents/vision/2026-06-01-secrets-hygiene-end-to-end.md",
     "wiki/raw/agents/vision/2026-05-31-nextjs-server-client-data-leak-boundary.md",
     "Chaos Tracker.md",
