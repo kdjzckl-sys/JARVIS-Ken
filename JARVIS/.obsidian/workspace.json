@@ -74,7 +74,7 @@
             }
           }
         ],
-        "currentTab": 4
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -245,8 +245,11 @@
       "bases:Create new base": false
     }
   },
-  "active": "5d40377fde8b8798",
+  "active": "8e292991641a9eeb",
   "lastOpenFiles": [
+    "wiki/raw/agents/bmw/2026-06-02-real-estate.md",
+    "wiki/raw/agents/bmw/2026-06-02-nj-nymetro-re-200-expansion.md",
+    "wiki/raw/agents/bmw/2026-06-02-nj-nymetro-re-200-expansion.csv",
     "wiki/raw/agents/bmw/2026-06-02-real-estate-sequence.md",
     "wiki/raw/agents/kenny/2026-06-02-premarket-brief.md",
     "wiki/raw/agents/bmw/2026-06-02-real-estate.csv.tmp.22900.101780631b44",
@@ -261,10 +264,8 @@
     "wiki/pages/concepts/hudson-county-real-estate.md.tmp.17428.d428e7dc02d4",
     "wiki/pages/entities/auctus-systems-and-ops.md.tmp.17428.b5850e65bdd2",
     "wiki/pages/entities/prime-real-estate-group.md",
-    "wiki/pages/entities/prime-real-estate-group.md.tmp.17428.3b7e87aaf1ea",
     "wiki/pages/sources/2026-06-02-bmw-hudson-county-re-brokerages-netnew.md",
     "wiki/raw/agents/bmw/2026-06-02-hudson-county-re-brokerages-netnew.md",
-    "wiki/raw/agents/bmw/2026-06-02-real-estate.md",
     "wiki/raw/agents/aston/2026-06-02-nj-real-estate-wedge-content.md",
     "wiki/raw/agents/vision/2026-06-01-secrets-hygiene-end-to-end.md",
     "wiki/raw/agents/vision/2026-05-31-nextjs-server-client-data-leak-boundary.md",
