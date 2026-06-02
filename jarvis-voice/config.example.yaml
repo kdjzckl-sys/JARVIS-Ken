@@ -166,7 +166,12 @@ agents:
     provider: google
     model: gemini-2.0-flash-exp
     api_key_env: GOOGLE_API_KEY_LAMBO   # can point at any existing Google key
-    multimodal: false
+    # multimodal:true is the intent (Gemini Flash can OCR field photos), BUT the
+    # Hermes dispatch path currently IGNORES images (subagent_client.py: "Image
+    # input not yet supported via Hermes dispatch") — so photo ingest works via
+    # `/dispatch lambo ingest` in Claude Code, not via voice/Telegram, until the
+    # `--image` staging TODO is built. Text logging works on every surface.
+    multimodal: true
 
 # ─────────────────────────────────────────────────────────────────────────
 # Orchestrator — intent classifier for post-wake utterances

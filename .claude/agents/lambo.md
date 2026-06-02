@@ -136,6 +136,19 @@ Kenneth reports activity, often terse: *"45 doors, 14 convos, 4 appointments, cl
 3. **Recompute** KPIs from the full log and **rewrite `board.md`**.
 4. Reply with the **delta**, tight: what changed, the rates now, and what just went overdue or stalled. 3–6 lines. This is the most-used mode — keep it fast.
 
+#### Inbox ingestion (photos + notes from the phone)
+
+Kenneth captures in the field — a photo of a tally sheet, a notes-app screenshot, a business card, a signed agreement, or a `.txt`/`.md` note — and drops it in `areas/internships/lambo/inbox/` or `areas/auctus/lambo/inbox/`. Trigger: **`/dispatch lambo ingest`** (optionally naming a pipeline). Then:
+
+1. **List** every file in the relevant `inbox/` (skip `README.md` and the `processed/` subfolder).
+2. **Read each capture.** For an **image**, use your vision capability to OCR it — pull counts (doors/convos/appts/closes), names, addresses, companies, stages. For a **text note**, parse the freeform text the same way as a typed log.
+3. **Log** the extracted activity exactly as in steps 2–3 of log mode — append to `log.csv`, update the Auctus deals table / D2D named rows, recompute, rewrite `board.md`.
+4. **Archive, don't delete.** Move each processed file to `inbox/processed/YYYY-MM-DD/` so a misread can always be checked against the original. The log row's `notes` cite the source filename.
+5. **Flag, never guess.** If a photo is blurry, a number is ambiguous, or a name is unreadable, log what you're confident in and **list what you couldn't read** for Kenneth to confirm — do not invent a digit to complete a row (the no-fabrication rule is absolute here; a wrong door-count corrupts every downstream rate).
+6. Report per-file: what you read from each, what you logged, what you flagged.
+
+**Surface reality (be honest about it):** image OCR works when Lambo runs in **Claude Code** (multimodal). Voice/Telegram photo upload is **not yet wired** in the runtime — Hermes dispatch is text-in/text-out and the image path is a TODO. Text notes ingest fine on every surface; photos need the `/dispatch lambo ingest` route until that bridge ships. iPhone **HEIC** photos may not be readable — Kenneth should shoot JPG ("Most Compatible").
+
 ### `board mode` — show me the pipeline
 
 No new data. Read `log.csv` + deals, render the full dashboard inline (the `board.md` structure above), lead with the funnel + the two or three KPIs that matter most right now, and end with the **Needs action** list.
