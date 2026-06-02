@@ -2,8 +2,8 @@
 title: Hudson County real estate (small/mid operator sub-vertical)
 type: concept
 created: 2026-05-20
-last_updated: 2026-05-26
-sources: [2026-05-20-mercedes-real-estate, 2026-05-20-bmw-hudson-county-real-estate, 2026-05-21-bmw-hudson-county-real-estate-call-ready, 2026-05-22-ultron-prop-signal-client-readiness, 2026-05-22-bmw-hudson-county-re-brokers-full, 2026-05-26-bmw-hudson-county-re-brokerages-200, 2026-05-26-bmw-nj-nymetro-landlord-ops-title-expansion]
+last_updated: 2026-06-02
+sources: [2026-05-20-mercedes-real-estate, 2026-05-20-bmw-hudson-county-real-estate, 2026-05-21-bmw-hudson-county-real-estate-call-ready, 2026-05-22-ultron-prop-signal-client-readiness, 2026-05-22-bmw-hudson-county-re-brokers-full, 2026-05-26-bmw-hudson-county-re-brokerages-200, 2026-05-26-bmw-nj-nymetro-landlord-ops-title-expansion, 2026-06-02-bmw-hudson-county-re-brokerages-netnew]
 tags: [auctus, real-estate, hudson-county, gtm, sub-vertical]
 status: draft
 ---
@@ -13,6 +13,8 @@ status: draft
 The second sub-vertical [[auctus-systems-and-ops]] is wedging into. **NJ/NY-metro small-to-mid operators, Hudson County-weighted**: residential & small-commercial brokerages (5–75 agents), multifamily property managers (50–1,500 units), small-to-mid developers (1–5 active projects), independent title shops, mortgage broker shops (1–20 LOs). Sibling to [[healthcare-front-office]] — same Mercedes-shape sub-vertical hub, different vertical.
 
 **Update 2026-05-26 (two BMW runs):** the Hudson-core brokerage universe is now mapped — 141 net-new firms across all 12 municipalities via the RMLS-NJ roster ([[2026-05-26-bmw-hudson-county-re-brokerages-200]]). And the wedge proved **portable out of Hudson**: [[newark-rent-control]] is structurally identical to [[jc-rent-control]], extending [[hudson-county-multifamily-ops]] + the Landlord Ops bundle to Bergen/Essex/Newark/NYC plus the title and mortgage segments ([[2026-05-26-bmw-nj-nymetro-landlord-ops-title-expansion]]).
+
+**Update 2026-06-02 (7th BMW run — Hudson geo chapter closed):** a geo-strict net-new sweep returned ~14 candidates → **1 shipped** (Harrison Realty, name-only). The segment is **saturated** — six prior runs shipped 400+ firms, so a geo-cold pass now yields ~1 net-new lead. Two consequences: (1) **prospecting should pivot off geography** — next pass is tech-stack cohort (Liberty Board directory enumerable at `Agent.aspx?id=N`, sort by CRM/transaction stack) or out-of-county, not another Hudson sweep; (2) **consolidation is live** — [[prime-real-estate-group]] (~60 agents) was absorbed by Coldwell Banker Sept 2025, evidence the independent mid-tier is contracting. The runway to sell ops-automation to independents is closing as they get rolled into franchise tech stacks — which both compresses the timeline and sharpens the pitch. ([[2026-06-02-bmw-hudson-county-re-brokerages-netnew]])
 
 ## The buyer
 

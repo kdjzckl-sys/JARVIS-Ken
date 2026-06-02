@@ -12,6 +12,7 @@ Format: `- [[page-slug]] — one-line description (N sources)` where N is the co
 
 _Per-source summary pages. One row per ingested source. Newest first._
 
+- [[2026-06-02-bmw-hudson-county-re-brokerages-netnew]] — BMW (Auctus lead-gen). 7th Hudson run, geo-strict: ~14 sourced → **1 shipped** (Harrison Realty, name-only). **Load-bearing**: Hudson County is **mined out** for brokerages (~1 net-new/geo-pass after 400+ shipped) → pivot prospecting axis to tech-stack cohort or out-of-county. **Consolidation live**: [[prime-real-estate-group]] (~60 agents) absorbed by Coldwell Banker Sept 2025; independent mid-tier contracting. (1 source)
 - [[2026-05-29-structuro-athlete-who-trains]] — Structuro (habit architecture). First Structuro run: Atomic Habits applied to Kenneth's athlete identity. **Load-bearing**: [[identity-based-habits]] — habits as votes for identity; the predictive number is ~234 sessions/yr, not the scale. Five stacks anchored to real routines; 2-min fail-proof versions; never-miss-twice. Open: protein/sleep targets are estimated; compass orphan until /compass refresh. (1 source)
 - [[2026-05-26-bmw-hudson-county-re-brokerages-200]] — BMW (Auctus lead-gen). 141 net-new Hudson brokerages across all 12 municipalities (honest count, refused to pad to 200). **Load-bearing**: RMLS-NJ FindOffice roster = the canonical Hudson brokerage directory; 108 entity-only rows resolvable via NJ DOBI broker-of-record registry (next pass). Small-towns-first call order.
 - [[2026-05-26-bmw-nj-nymetro-landlord-ops-title-expansion]] — BMW (Auctus lead-gen). 18 net-new Bergen/Essex/Newark/NYC + title/mortgage leads. **Load-bearing**: [[newark-rent-control]] proves the Landlord Ops wedge is a statewide product, not a JC product; title/mortgage have high named-DM density outside Hudson.
@@ -47,7 +48,7 @@ _Companies, products, organizations, ventures, books, software, datasets._
 - [[alt-ego]] — Kenneth's gamified persona-development app; EDT theoretical anchor + Bugatti market positioning (self-dev lane, not companion lane); now carries first security/architecture bricks ([[supabase-auth-model]], [[supabase-rls]]) + the mimetic positioning fork (draft) (8 sources)
 - [[athletic-development]] — domain entity for training, biomechanics, strength, lacrosse; Kenneth's body-keeping-up-with-athletics rail; now carries the adherence layer ([[identity-based-habits]] via Structuro) (stub) (5 sources)
 - [[atomic-habits]] — James Clear's behavior-change book/framework; the system Structuro runs; applies to both [[athletic-development]] and [[alt-ego]] (stub) (1 source)
-- [[auctus-systems-and-ops]] — Kenneth's AI consulting business; two named wedges (healthcare front-office; Hudson County real estate); RE wedge now mapped county-wide (141 firms) + proven portable statewide via [[newark-rent-control]] (draft) (10 sources)
+- [[auctus-systems-and-ops]] — Kenneth's AI consulting business; two named wedges (healthcare front-office; Hudson County real estate); RE wedge now mapped county-wide (141 firms) + proven portable statewide via [[newark-rent-control]]; Hudson geo now saturated → pivot to tech-cohort/out-of-county (draft) (11 sources)
 - [[character-ai]] — incumbent AI character chat, reverse-acquihired by Google; positioning anti-pattern for [[alt-ego]] (stub) (1 source)
 - [[compass-realty]] — publicly-traded residential brokerage; Hudson agent roster publicly enumerable; revises [[broker-back-office-bundle]] addressable universe (stub) (1 source)
 - [[engel-volkers-hoboken-jc]] — Engel & Völkers Hoboken + new JC office; sole-owner BoR Lisa Troyano-Ascolese; top same-day W2 target (stub) (1 source)
@@ -57,6 +58,7 @@ _Companies, products, organizations, ventures, books, software, datasets._
 - [[kislak-company]] — Woodbridge multifamily-only IS brokerage, 35 brokers; Hudson specialists Briones + Baxter are top [[commercial-deal-desk-variant]] leads (stub) (1 source)
 - [[latitude-voyage]] — Latitude's April 2026 release; closest structural-shape competitor to [[alt-ego]] (stub) (1 source)
 - [[philosophy-domain]] — domain entity for philosophy reading and frameworks; long-term knowledge rail; first source: [[mimetic-theory]] (stub) (1 source)
+- [[prime-real-estate-group]] — Hoboken ~60-agent independent absorbed by Coldwell Banker Sept 2025; the consolidation exhibit for [[hudson-county-real-estate]] (stub) (1 source)
 - [[propsignal-ai]] — Kenneth's in-development pre-MLS lead-gen product for RE operators; Supabase + Streamlit; design-partner stage; auth + multi-tenancy rebuild is the gate to customer #2 — fill now spec'd by Vision (anon key + per-user JWT so RLS binds) (stub) (3 sources)
 - [[replika]] — companion-AI cash machine; regulatory bullseye; monetization floor benchmark (stub) (1 source)
 - [[rosebud]] — AI journaling app; $6M Seed Bessemer-led; closest fundraising comp for [[alt-ego]] (stub) (1 source)
@@ -98,7 +100,7 @@ _Ideas, frameworks, theories, methods, mental models._
 - [[healthcare-front-office]] — Auctus's first named sub-vertical: independent practices 5–25 providers + FQHCs; buyer/EHR/title patterns (draft) (3 sources)
 - [[hudson-county-landlord-ops-bundle]] — Auctus W1 product hypothesis: Tyler-portal filer + rent-setter + NJ eviction drafter, $600–1,200/mo; Day 1 hot dial list of 10 owner-operators (draft) (2 sources)
 - [[hudson-county-multifamily-ops]] — the multifamily owner/PM segment the W1 bundle targets; ~12 broker+PM double-wedge firms; generalizes to any NJ rent-control jurisdiction (stub) (3 sources)
-- [[hudson-county-real-estate]] — Auctus's second named sub-vertical: NJ/NY-metro small/mid operators, Hudson-weighted; two-bundle wedge + commercial variant; now mapped county-wide + extended out of Hudson (draft) (7 sources)
+- [[hudson-county-real-estate]] — Auctus's second named sub-vertical: NJ/NY-metro small/mid operators, Hudson-weighted; two-bundle wedge + commercial variant; mapped county-wide + extended out of Hudson; Hudson geo now saturated, consolidation live (draft) (8 sources)
 - [[identity-based-habits]] — Atomic Habits' core idea: habits as votes for identity; the adherence layer under [[athletic-development]]; same loop as [[gamified-self-development]]/[[alt-ego]] (stub) (1 source)
 - [[jc-rent-control]] — JC/Hoboken Chapter 260 + Tyler portal + Ord. 25-125 + Oct 2025 Min Penalty Ord. — W1 regulatory anchor; OPRA unlock open TODO (stub) (2 sources)
 - [[named-ops-manager-tell]] — prospecting tell: top-producer team publishing a named Operations Manager = warmest W2 immediate-call signal (stub) (1 source)

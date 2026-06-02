@@ -8,6 +8,15 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-06-02] ingest | BMW: Hudson County RE brokerages (geo-strict net-new, 7th run)
+
+- Source: `raw/agents/bmw/2026-06-02-hudson-county-re-brokerages-netnew.md` (+ sibling .csv, 1 row). Autonomous ingest at Kenneth's instruction — skipped the §4.2 discuss-first gate (agent briefs auto-ingest).
+- New pages: `pages/sources/2026-06-02-bmw-hudson-county-re-brokerages-netnew`, entity `prime-real-estate-group` (consolidation exhibit).
+- Touched: `auctus-systems-and-ops` (+source, BMW research-feed row, 2026-06-02 strategy update — Hudson saturated + consolidation live + `/compass refresh` flag), `hudson-county-real-estate` (+source, 2026-06-02 update closing the Hudson-geo chapter).
+- Load-bearing claims: (1) **Hudson County mined out** for brokerages — ~1 net-new/geo-pass after 400+ shipped across six runs → pivot prospecting axis to tech-stack cohort (Liberty Board directory enumerable at `Agent.aspx?id=N`) or out-of-county; (2) **consolidation live** — PRIME (~60 agents) absorbed by Coldwell Banker Sept 2025, independent mid-tier contracting.
+- §4a connection check: source links [[auctus-systems-and-ops]] (entity, one hop) ✓. New entity `prime-real-estate-group` links upstream to [[auctus-systems-and-ops]] + [[hudson-county-real-estate]] ✓. No orphans.
+- Bet-relevant flag surfaced to Kenneth: consolidation signal may warrant `/compass refresh`. BMW correctly did NOT write to `areas/auctus/state.md` (empty stub — no-fabrication rule).
+
 ## [2026-05-29] ingest | Structuro: The Athlete Identity Architecture
 
 - Source: `raw/agents/structuro/2026-05-29-athlete-who-trains.md` (first Structuro run, build mode). Autonomous ingest at Kenneth's instruction — skipped the §4.2 discuss-first gate.
