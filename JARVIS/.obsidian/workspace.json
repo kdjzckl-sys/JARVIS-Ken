@@ -65,12 +65,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki/raw/agents/kenny/2026-05-27-premarket-pulse.md",
+                "file": "wiki/raw/agents/kenny/2026-06-02-premarket-brief.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-05-27-premarket-pulse"
+              "title": "2026-06-02-premarket-brief"
             }
           }
         ],
@@ -245,26 +245,33 @@
       "bases:Create new base": false
     }
   },
-  "active": "4ca32c78318b6119",
+  "active": "5d40377fde8b8798",
   "lastOpenFiles": [
-    "wiki/raw/agents/vision/2026-06-01-secrets-hygiene-end-to-end.md",
     "wiki/raw/agents/kenny/2026-06-01-premarket-pulse.md",
+    "wiki/raw/agents/kenny/2026-05-27-premarket-pulse.md",
+    "wiki/log.md.tmp.17428.1d4c5930fd2c",
+    "wiki/index.md.tmp.17428.8a2798221316",
+    "wiki/index.md.tmp.17428.37577e34cef1",
+    "wiki/index.md.tmp.17428.1a4044a7fd6c",
+    "wiki/pages/concepts/hudson-county-real-estate.md.tmp.17428.f9ed686c6349",
+    "wiki/pages/concepts/hudson-county-real-estate.md.tmp.17428.d428e7dc02d4",
+    "wiki/pages/entities/auctus-systems-and-ops.md.tmp.17428.b5850e65bdd2",
+    "wiki/pages/entities/prime-real-estate-group.md",
+    "wiki/pages/entities/prime-real-estate-group.md.tmp.17428.3b7e87aaf1ea",
+    "wiki/pages/sources/2026-06-02-bmw-hudson-county-re-brokerages-netnew.md",
+    "wiki/pages/sources/2026-06-02-bmw-hudson-county-re-brokerages-netnew.md.tmp.17428.3428c0beb7d1",
+    "wiki/raw/agents/bmw/2026-06-02-hudson-county-re-brokerages-netnew.csv",
+    "wiki/raw/agents/bmw/2026-06-02-hudson-county-re-brokerages-netnew.md",
+    "wiki/raw/agents/bmw/2026-06-02-real-estate-sequence.md",
+    "wiki/raw/agents/bmw/2026-06-02-real-estate.md",
+    "wiki/raw/agents/aston/2026-06-02-nj-real-estate-wedge-content.md",
+    "wiki/raw/agents/kenny/2026-06-02-premarket-brief.md",
+    "wiki/raw/agents/vision/2026-06-01-secrets-hygiene-end-to-end.md",
     "wiki/raw/agents/vision/2026-05-31-nextjs-server-client-data-leak-boundary.md",
     "Chaos Tracker.md",
     "wiki/raw/agents/bmw/2026-05-26-hudson-county-re-brokerages-200.md",
     "wiki/raw/agents/vision/2026-05-27-prompt-injection-tool-use-authorization.md",
-    "wiki/raw/agents/kenny/2026-05-27-premarket-pulse.md",
     "wiki/raw/agents/kenny/2026-05-26-premarket.md",
-    "wiki/index.md.tmp.23680.edda27205a2b",
-    "wiki/index.md.tmp.23680.bf73a9d44cae",
-    "wiki/index.md.tmp.23680.4a9f2c86479c",
-    "wiki/index.md.tmp.23680.6de52d2aae5c",
-    "wiki/index.md.tmp.23680.7f67841dbd0d",
-    "wiki/index.md.tmp.23680.1bca4cc25bcf",
-    "wiki/index.md.tmp.23680.256b70d648fb",
-    "wiki/index.md.tmp.23680.906330b3d041",
-    "wiki/pages/entities/philosophy-domain.md.tmp.23680.f1d184df2e69",
-    "wiki/pages/entities/alt-ego.md.tmp.23680.c5eac527c88c",
     "wiki/pages/concepts/mimetic-theory.md",
     "wiki/pages/sources/2026-05-20-ford-girard-mimetic-theory.md",
     "wiki/pages/concepts/supabase-auth-model.md",
@@ -274,14 +281,6 @@
     "wiki/pages/sources/2026-05-25-vision-supabase-row-level-security.md",
     "wiki/pages/concepts/hudson-county-multifamily-ops.md",
     "wiki/pages/concepts/newark-rent-control.md",
-    "wiki/pages/sources/2026-05-26-bmw-nj-nymetro-landlord-ops-title-expansion.md",
-    "wiki/pages/sources/2026-05-26-bmw-hudson-county-re-brokerages-200.md",
-    "wiki/raw/agents/bmw/2026-05-26-nj-nymetro-landlord-ops-title-expansion.md",
-    "wiki/raw/agents/bmw/2026-05-21-hudson-county-real-estate-call-ready.md",
-    "wiki/raw/agents/bmw/2026-05-22-hudson-county-re-brokers-full.md",
-    "wiki/raw/agents/vision/2026-05-26-jwt-vs-sessions-supabase-nextjs.md",
-    "wiki/raw/agents/kenny/2026-05-25-premarket-brief.md",
-    "wiki/raw/agents/vision/2026-05-25-supabase-row-level-security.md",
-    "wiki/pages/entities/auctus-systems-and-ops.md"
+    "wiki/pages/sources/2026-05-26-bmw-nj-nymetro-landlord-ops-title-expansion.md"
   ]
 }
