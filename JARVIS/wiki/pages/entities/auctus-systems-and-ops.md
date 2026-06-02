@@ -2,8 +2,8 @@
 title: Auctus Systems & Ops
 type: entity
 created: 2026-05-18
-last_updated: 2026-05-26
-sources: [2026-05-18-waiting-for-motivation-rethink, 2026-05-19-mercedes-healthcare-front-office-wedge, 2026-05-19-bmw-healthcare-front-office-leads, 2026-05-19-aston-healthcare-front-office-linkedin, 2026-05-20-mercedes-real-estate, 2026-05-21-bmw-hudson-county-real-estate-call-ready, 2026-05-22-ultron-prop-signal-client-readiness, 2026-05-22-bmw-hudson-county-re-brokers-full, 2026-05-26-bmw-hudson-county-re-brokerages-200, 2026-05-26-bmw-nj-nymetro-landlord-ops-title-expansion]
+last_updated: 2026-06-02
+sources: [2026-05-18-waiting-for-motivation-rethink, 2026-05-19-mercedes-healthcare-front-office-wedge, 2026-05-19-bmw-healthcare-front-office-leads, 2026-05-19-aston-healthcare-front-office-linkedin, 2026-05-20-mercedes-real-estate, 2026-05-21-bmw-hudson-county-real-estate-call-ready, 2026-05-22-ultron-prop-signal-client-readiness, 2026-05-22-bmw-hudson-county-re-brokers-full, 2026-05-26-bmw-hudson-county-re-brokerages-200, 2026-05-26-bmw-nj-nymetro-landlord-ops-title-expansion, 2026-06-02-bmw-hudson-county-re-brokerages-netnew]
 tags: [auctus, venture, cashflow-business]
 status: draft
 ---
@@ -75,7 +75,7 @@ Auctus is the hub of one of the two wiki webs (see `wiki/CLAUDE.md` §7a). Three
 | Agent | Role | Latest ingested brief |
 |---|---|---|
 | `mercedes` | Research — verticals (real estate, IB, construction, energy, healthcare). Surfaces revenue gaps and product opportunities. | [[2026-05-20-mercedes-real-estate]] |
-| `bmw` | Lead-gen — target lists, decision-makers, buying signals, enrichment. | [[2026-05-26-bmw-hudson-county-re-brokerages-200]] (141 net-new Hudson firms, all 12 municipalities, RMLS-NJ roster unlock) + [[2026-05-26-bmw-nj-nymetro-landlord-ops-title-expansion]] (18 net-new Bergen/Essex/Newark/NYC + title/mortgage); prior: [[2026-05-22-bmw-hudson-county-re-brokers-full]], [[2026-05-21-bmw-hudson-county-real-estate-call-ready]], [[2026-05-19-bmw-healthcare-front-office-leads]] |
+| `bmw` | Lead-gen — target lists, decision-makers, buying signals, enrichment. | [[2026-06-02-bmw-hudson-county-re-brokerages-netnew]] (7th Hudson run — 1 net-new; **saturation signal**: Hudson geo is mined out) + [[2026-05-26-bmw-hudson-county-re-brokerages-200]] (141 net-new Hudson firms, all 12 municipalities, RMLS-NJ roster unlock) + [[2026-05-26-bmw-nj-nymetro-landlord-ops-title-expansion]] (18 net-new Bergen/Essex/Newark/NYC + title/mortgage); prior: [[2026-05-22-bmw-hudson-county-re-brokers-full]], [[2026-05-21-bmw-hudson-county-real-estate-call-ready]], [[2026-05-19-bmw-healthcare-front-office-leads]] |
 | `aston` | Marketing — LinkedIn and social content drafts grounded in behavior + persuasion psychology. | [[2026-05-19-aston-healthcare-front-office-linkedin]] |
 | `ultron` | Security + client-readiness audit — Auctus-owned products and deliverables. | [[2026-05-22-ultron-prop-signal-client-readiness]] |
 
