@@ -23,3 +23,54 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-05-20] For tomorrow's brief: two new wiki stub entities have zero sources — `[[finance-career]]` and `[[philosophy-domain]]`. Created today during the orphan-source audit. If they sit empty for 60+ days they'll show up in stub-debt lint. Surface as an open loop so the next finance or philosophy ingest routes through them and they accrete content.
 [2026-05-22 08:45] aston ran — `JARVIS/wiki/raw/agents/aston/2026-05-22-real-estate-nj-metro.md (turns=4, cost=$1.3427)
 - [2026-05-22 10:24] dispatch
+- [2026-05-23 07:00] bugatti watchlist empty — needs refill (file `areas/alt-ego/bugatti/watchlist.md` does not exist; autonomous bugatti run aborted)
+[2026-05-23 10:51] bugatti ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bugatti\2026-05-23T10-49-33.log) (turns=7, cost=$0.413)
+[2026-05-23 10:56] kenny ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-05-23T10-49-33.log) (turns=2, cost=$1.7204)
+- [2026-05-23 13:49] [SHELL-DENIED] `start https://www.google.com` — not on allowlist
+- [2026-05-24 09:00] ford queue empty — needs refill (file `areas/personal/ford/queue.md` does not exist; no `areas/personal/` dir — ford area scaffolding never created. Autonomous ford-weekly run aborted, no subagent dispatched.)
+[2026-05-24 17:00] kenny ran — `JARVIS/wiki/raw/agents/kenny/2026-05-24-premarket.md (turns=11, cost=$1.4096)
+[2026-05-24 17:00] ford ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\ford\2026-05-24T16-56-53.log) (turns=12, cost=$0.4504)
+- [2026-05-24 18:05] what is two plus two
+- [2026-05-24 18:05] what did I decide about pricing
+- [2026-05-24 18:53] [UNROUTED] park the auctus website work
+- [2026-05-24 18:56] [UNROUTED] park the auctus website work
+[2026-05-24 20:10] ford ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\ford\2026-05-24T20-01-00.log) (turns=7, cost=$2.8802)
+- [2026-05-25 09:00] ferrari queue empty — needs refill (file `areas/alt-ego/ferrari/queue.md` does not exist; autonomous ferrari run aborted, no subagent dispatched)
+[2026-05-25 11:11] ferrari ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\ferrari\2026-05-25T11-09-39.log) (turns=8, cost=$0.3754)
+- [2026-05-25 07:00] mercedes queue empty — needs refill (file `areas/auctus/mercedes/queue.md` does not exist; folder has only memory.md + state.md run log. Autonomous mercedes-weekly run aborted, no subagent dispatched.)
+- [2026-05-27 07:00] bugatti watchlist empty — needs refill (file `areas/alt-ego/bugatti/watchlist.md` STILL does not exist; 2nd miss after 2026-05-23. Autonomous bugatti run aborted again, no subagent dispatched. The scaffolding never got created — `bugatti/` has only memory.md + state.md. Recurring dead run: build the watchlist or kill the Wed/Sat schedule.)
+[2026-05-25 11:12] mercedes ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\mercedes\2026-05-25T11-09-39.log) (turns=12, cost=$0.4414)
+[2026-05-25 11:12] kenny ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-05-25T11-09-39.log) (turns=2, cost=$1.0358)
+[2026-05-25 11:14] extro ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\extro\2026-05-25T11-09-39.log) (turns=5, cost=$0.8996)
+[2026-05-25 17:53] vision ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\vision\2026-05-25T17-48-58.log) (turns=5, cost=$1.492)
+- [2026-05-25 17:59] [SHELL-DENIED] `obsidian` — not on allowlist
+[2026-05-26 07:50] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-05-26-premarket.md (turns=11, cost=$1.1306)
+[2026-05-26 07:52] vision ran — JARVIS/wiki/raw/agents/vision/2026-05-26-jwt-vs-sessions-supabase-nextjs.md (turns=8, cost=$1.4988)
+[2026-05-26 07:54] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-05-26-nj-nymetro-landlord-ops-title-expansion.md (turns=5, cost=$2.8349)
+[2026-05-26 08:00] aston SKIPPED — daily budget $5 hit (today: $5.46431275)
+[2026-05-27 07:58] bugatti ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bugatti\2026-05-27T07-55-38.log) (turns=8, cost=$0.2948)
+[2026-05-27 08:00] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-05-27-premarket-pulse.md (turns=2, cost=$1.0852)
+[2026-05-27 08:01] vision ran — JARVIS/wiki/raw/agents/vision/2026-05-27-prompt-injection-tool-use-authorization.md (turns=9, cost=$1.6035)
+[2026-05-27 08:09] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-05-26-hudson-county-re-brokerages-200.md (turns=8, cost=$4.2499)
+[2026-05-28 11:29] vision ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\vision\2026-05-28T11-18-56.log) (turns=1, cost=$0.0008)
+[2026-05-28 11:31] kenny ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-05-28T11-22-30.log) (turns=1, cost=$0.0006)
+[2026-05-28 11:42] ferrari ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\ferrari\2026-05-28T11-22-30.log) (turns=2, cost=$0.0924)
+- [2026-05-29] REVIEW TOMORROW — Prop-Signal-AI: 7 Ultron dispatches shipped customer-ready code surface (Next.js + FastAPI + Supabase, shared-project + RLS, VPS deploy). Migrations 013 + 014 LIVE. 7-item hands-only punch list. Full recap: `journal/daily/2026-05-29.md` ## Log + ## Open loops. Read `JARVIS/wiki/raw/agents/ultron/2026-05-28-prop-signal-ai-rearchitecture.md` first for context.
+[2026-05-29 11:53] aston ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\aston\2026-05-29T11-50-08.log) (turns=1, cost=$0)
+[2026-05-29 11:53] kenny ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-05-29T11-50-08.log) (turns=1, cost=$0)
+[2026-05-29 11:54] vision ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\vision\2026-05-29T11-50-08.log) (turns=1, cost=$0)
+- [2026-05-30 01:24] like what's it called like exams ended I built Jarvis out basically.
+- [2026-05-30 02:29] [SHELL-DENIED] `shutdown /h` — hard deny-list
+- [2026-05-31 07:00] bugatti watchlist empty — needs refill. **3rd consecutive dead run** (after 2026-05-23 + 2026-05-27). `areas/alt-ego/bugatti/watchlist.md` STILL doesn't exist; dir has only memory.md + state.md. The Wed/Sat autonomous schedule has now fired 3x with nothing to drive it. DECISION OVERDUE (flagged 2026-05-27): either (a) seed watchlist.md with the candidates already sitting in state.md — Finch adding a persona layer, AI Dungeon's Voyage, Rosebud, a16z self-dev seed cos — or (b) kill the schedule. I will not invent watchlist entries (CLAUDE.md rule 10). No subagent dispatched.
+[2026-05-31 15:37] bugatti ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bugatti\2026-05-31T15-35-26.log) (turns=8, cost=$0.4933)
+[2026-05-31 15:41] vision ran — JARVIS/wiki/raw/agents/vision/2026-05-31-nextjs-server-client-data-leak-boundary.md (turns=10, cost=$1.7574)
+[2026-06-01 19:47] mercedes ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\mercedes\2026-06-01T19-43-32.log) (turns=0, cost=$0)
+[2026-06-01 19:50] extro ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\extro\2026-06-01T19-43-32.log) (turns=2, cost=$0.4564)
+- [2026-06-01 09:00] ferrari queue empty — needs refill. Driver file `areas/alt-ego/ferrari/queue.md` does NOT exist (dir has only memory.md + state.md). Mon/Thu autonomous schedule fired with nothing to drive it. Last real ferrari run was 2026-05-24 (motivation-for-startup). To revive: create `queue.md` and seed it — top uncommented line is either (a) a competitor URL/handle to decode (analyze mode) or (b) a campaign brief request (create mode). No subagent dispatched; will not invent queue entries (CLAUDE.md rule 10).
+[2026-06-01 19:51] ferrari ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\ferrari\2026-06-01T19-43-29.log) (turns=10, cost=$0.3639)
+[2026-06-01 19:54] vision ran — JARVIS/wiki/raw/agents/vision/2026-06-01-secrets-hygiene-end-to-end.md (turns=10, cost=$1.3821)
+[2026-06-01 19:54] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-01-premarket-pulse.md (turns=13, cost=$1.9028)
+[2026-06-02 08:41] vision ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\vision\2026-06-02T08-40-06.log) (turns=0, cost=$0)
+[2026-06-02 08:49] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-02-premarket-brief.md (turns=4, cost=$1.286)
+[2026-06-02 08:49] aston ran — JARVIS/wiki/raw/agents/aston/2026-06-02-nj-real-estate-wedge-content.md (turns=7, cost=$1.1727)
+[2026-06-02 08:56] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-06-02-real-estate-sequence.md (turns=5, cost=$3.5575)

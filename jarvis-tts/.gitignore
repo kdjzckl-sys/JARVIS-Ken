@@ -1,0 +1,9 @@
+# Rendered audio cache — regenerated on demand, never commit.
+cache/
+# Server logs.
+runtime/
+# Local voice models if copied here (default reads ~/.jarvis-voice/piper-models).
+voices/
+__pycache__/
+*.pyc
+.venv/

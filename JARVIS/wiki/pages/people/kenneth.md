@@ -2,8 +2,8 @@
 title: Kenneth
 type: person
 created: 2026-05-18
-last_updated: 2026-05-18
-sources: []
+last_updated: 2026-05-29
+sources: [2026-05-29-structuro-athlete-who-trains]
 tags: [kenneth, user]
 status: draft
 ---
@@ -32,7 +32,7 @@ The user. Anything I learn long-term about him lands here. Day-to-day attention 
 - 170 lbs. Goal: build muscle, cut body fat to 10–15%.
 - Training, nutrition, sleep are first-class life areas.
 
-See [[strength-training]] for programming notes.
+See [[strength-training]] for programming notes and [[identity-based-habits]] for the adherence system (Structuro's athlete architecture, 2026-05-29-structuro-athlete-who-trains).
 
 ## Long-term thesis
 

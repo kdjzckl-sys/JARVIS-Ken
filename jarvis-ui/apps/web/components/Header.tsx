@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 export function Header() {
   const [now, setNow] = useState<Date | null>(null);
@@ -31,6 +32,12 @@ export function Header() {
         JARVIS
       </div>
       <div className="flex items-center gap-6 text-text-dim">
+        <Link
+          href="/dash"
+          className="text-text-dim hover:text-accent transition-colors"
+        >
+          agents
+        </Link>
         <span suppressHydrationWarning>{date}</span>
         <span suppressHydrationWarning>{time}</span>
         <span className="flex items-center gap-2">

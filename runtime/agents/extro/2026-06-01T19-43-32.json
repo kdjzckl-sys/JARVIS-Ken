@@ -1,0 +1,72 @@
+﻿{
+    "type":  "result",
+    "subtype":  "success",
+    "is_error":  false,
+    "api_error_status":  null,
+    "duration_ms":  220446,
+    "duration_api_ms":  92240,
+    "ttft_ms":  27034,
+    "num_turns":  2,
+    "result":  "Extro scan complete. Result: **the network CRM is empty ΓÇö clean slate.**\n\n- `areas/network/state.md` ΓÇö placeholder only (\"TBD ΓÇö Kenneth fills this in\")\n- `areas/network/parked.md` ΓÇö empty template, never used\n- `areas/network/contacts/` ΓÇö doesn\u0027t exist yet, zero contact files\n\nSo there\u0027s no warm/overdue/quiet picture to surface this week, because nothing\u0027s been seeded. Extro can\u0027t manufacture a network it doesn\u0027t have, and per the no-fabrication rule it correctly didn\u0027t invent contacts.\n\n**To make next Monday\u0027s scan worth anything, the CRM needs one seed pass.** Two ways in:\n\n1. Brain-dump the people you already know ΓÇö names, bucket (S\u0026T recruiting / Auctus prospects+referrers / Alt. Ego advisors / college+IB), how you met, last contact. Even rough; Extro structures it and sets cadences.\n2. Point Extro at an existing list ΓÇö LinkedIn export, a spreadsheet, notes ΓÇö and it\u0027ll ingest.\n\nUntil that happens, this scheduled scan will keep returning \"empty\" every week. Want to seed it next time you\u0027re at a keyboard, or should I leave the slot as-is?",
+    "stop_reason":  "end_turn",
+    "session_id":  "65c33aad-60b3-4952-a40c-2c376aba4d08",
+    "total_cost_usd":  0.45642775,
+    "usage":  {
+                  "input_tokens":  2562,
+                  "cache_creation_input_tokens":  33133,
+                  "cache_read_input_tokens":  29794,
+                  "output_tokens":  589,
+                  "server_tool_use":  {
+                                          "web_search_requests":  0,
+                                          "web_fetch_requests":  0
+                                      },
+                  "service_tier":  "standard",
+                  "cache_creation":  {
+                                         "ephemeral_1h_input_tokens":  33133,
+                                         "ephemeral_5m_input_tokens":  0
+                                     },
+                  "inference_geo":  "not_available",
+                  "iterations":  [
+                                     {
+                                         "input_tokens":  2,
+                                         "output_tokens":  435,
+                                         "cache_read_input_tokens":  29794,
+                                         "cache_creation_input_tokens":  3339,
+                                         "cache_creation":  {
+                                                                "ephemeral_5m_input_tokens":  0,
+                                                                "ephemeral_1h_input_tokens":  3339
+                                                            },
+                                         "type":  "message"
+                                     }
+                                 ],
+                  "speed":  "standard"
+              },
+    "modelUsage":  {
+                       "claude-haiku-4-5-20251001":  {
+                                                         "inputTokens":  482,
+                                                         "outputTokens":  17,
+                                                         "cacheReadInputTokens":  0,
+                                                         "cacheCreationInputTokens":  0,
+                                                         "webSearchRequests":  0,
+                                                         "costUSD":  0.000567,
+                                                         "contextWindow":  200000,
+                                                         "maxOutputTokens":  32000
+                                                     },
+                       "claude-opus-4-8[1m]":  {
+                                                   "inputTokens":  7756,
+                                                   "outputTokens":  1521,
+                                                   "cacheReadInputTokens":  67949,
+                                                   "cacheCreationInputTokens":  55213,
+                                                   "webSearchRequests":  0,
+                                                   "costUSD":  0.45586075000000004,
+                                                   "contextWindow":  1000000,
+                                                   "maxOutputTokens":  64000
+                                               }
+                   },
+    "permission_denials":  [
+
+                           ],
+    "terminal_reason":  "completed",
+    "fast_mode_state":  "off",
+    "uuid":  "2909d909-1c0c-412b-bd06-d353be3fc7c7"
+}

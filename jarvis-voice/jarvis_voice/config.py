@@ -25,13 +25,19 @@ class AudioConfig:
 
 @dataclass(frozen=True)
 class TtsConfig:
-    backend: str            # "piper" | "sapi"
+    backend: str            # "piper" | "sapi" | "elevenlabs"
     fallback_backend: Optional[str]  # used when primary fails
     piper_voice: str        # e.g. "alan", "northern", "southern-female"
     piper_length_scale: float  # < 1.0 = faster. 1.0 = default. > 1.0 = slower.
     preferred_voices: list[str]  # SAPI backend only
     rate: int               # SAPI backend only
     volume: float
+    # ElevenLabs backend only -------------------------------------------------
+    elevenlabs_voice_id: str        # ElevenLabs voice ID (from the voice library)
+    elevenlabs_model_id: str        # e.g. "eleven_flash_v2_5" (lowest latency)
+    elevenlabs_api_key_env: str     # env var holding the API key
+    elevenlabs_base_url: str        # API base; override only for proxies
+    elevenlabs_sample_rate: int     # PCM output rate: 16000 | 22050 | 24000 | 44100
 
 
 @dataclass(frozen=True)
@@ -82,9 +88,17 @@ class OnWakeConfig:
     speak: bool             # if False, only fire side actions (no briefing)
     open_url: Optional[str] # if set, open this URL on every wake
     browser: str            # "chrome" | "default"
+    focus_window_title: Optional[str]  # if set, raise the matching window on wake
     capture_seconds: float  # hard cap on post-wake capture (was: fixed window)
     end_silence_ms: int     # trailing silence that ends the post-wake capture
     min_speech_ms: int      # minimum voiced audio before end_silence is allowed
+
+
+@dataclass(frozen=True)
+class OnLaunchConfig:
+    """Side actions fired ONCE when the daemon starts (not per wake)."""
+    open_url: Optional[str]  # opened once at launch — e.g. the jarvis-ui orb
+    browser: str             # "chrome" | "default"
 
 
 @dataclass(frozen=True)
@@ -170,6 +184,7 @@ class Config:
     whisper: WhisperConfig
     hotkeys: HotkeyConfig
     on_wake: OnWakeConfig
+    on_launch: OnLaunchConfig
     converse: ConverseConfig
     agents: dict[str, AgentEntry]
     orchestrator: OrchestratorSettings
@@ -197,6 +212,7 @@ def load_config(path: Path | str) -> Config:
     w = raw.get("whisper", {})
     h = raw.get("hotkeys", {})
     ow = raw.get("on_wake", {})
+    ol = raw.get("on_launch", {})
     cv = raw.get("converse", {})
 
     return Config(
@@ -220,6 +236,11 @@ def load_config(path: Path | str) -> Config:
             preferred_voices=list(t.get("preferred_voices", ["en-GB"])),
             rate=int(t.get("rate", 175)),
             volume=float(t.get("volume", 0.95)),
+            elevenlabs_voice_id=str(t.get("elevenlabs_voice_id", "") or ""),
+            elevenlabs_model_id=str(t.get("elevenlabs_model_id", "eleven_flash_v2_5")),
+            elevenlabs_api_key_env=str(t.get("elevenlabs_api_key_env", "ELEVENLABS_API_KEY")),
+            elevenlabs_base_url=str(t.get("elevenlabs_base_url", "https://api.elevenlabs.io")),
+            elevenlabs_sample_rate=int(t.get("elevenlabs_sample_rate", 24000)),
         ),
         briefing=BriefingConfig(
             greeting=str(b.get("greeting", "Good morning, sir.")),
@@ -247,9 +268,14 @@ def load_config(path: Path | str) -> Config:
             speak=bool(ow.get("speak", True)),
             open_url=(ow.get("open_url") or None),
             browser=str(ow.get("browser", "chrome")),
+            focus_window_title=(ow.get("focus_window_title") or None),
             capture_seconds=float(ow.get("capture_seconds", 15.0)),
             end_silence_ms=int(ow.get("end_silence_ms", 800)),
             min_speech_ms=int(ow.get("min_speech_ms", 200)),
+        ),
+        on_launch=OnLaunchConfig(
+            open_url=(ol.get("open_url") or None),
+            browser=str(ol.get("browser", "chrome")),
         ),
         converse=ConverseConfig(
             enabled=bool(cv.get("enabled", True)),

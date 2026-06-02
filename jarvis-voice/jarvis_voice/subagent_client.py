@@ -27,10 +27,12 @@ import re
 import shutil
 import subprocess
 import threading
+import uuid
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
+from .events_bridge import emit as _emit_event
 from .obsidian_client import ObsidianClient
 from .status_bus import get_bus
 
@@ -44,6 +46,16 @@ _BUSINESS_FOR = {
     "bmw": "auctus",
     "bugatti": "alt-ego",
     "ferrari": "alt-ego",
+    "midas": "alt-ego",
+    "pagani": "alt-ego",
+    "extro": "network",
+    "bolt": "personal",
+    "ford": "personal",
+    "kenny": "personal",
+    "nissan": "personal",
+    "ultron": "personal",
+    "vision": "personal",
+    "structuro": "personal",
 }
 
 
@@ -171,6 +183,19 @@ class SubagentClient:
             last_run=_dt.datetime.now().isoformat(),
             last_error=None,
         )
+        # Light the orb: signal the web event bus that this agent is working.
+        cid = uuid.uuid4().hex[:12]
+
+        def _ms() -> int:
+            return int(_dt.datetime.now().timestamp() * 1000)
+
+        _emit_event({
+            "type": "agent.dispatched",
+            "agent": codename,
+            "correlationId": cid,
+            "task": task[:200],
+            "ts": _ms(),
+        })
         t0 = _dt.datetime.now()
         log.info("dispatch %s -> hermes: %s", codename, task[:80])
 
@@ -208,6 +233,7 @@ class SubagentClient:
         except subprocess.TimeoutExpired:
             msg = f"timed out after {_DISPATCH_TIMEOUT_S}s"
             bus.set_agent_error(codename, msg)
+            _emit_event({"type": "agent.error", "agent": codename, "correlationId": cid, "error": msg, "ts": _ms()})
             log.error("Subagent %s %s", codename, msg)
             raise RuntimeError(f"{codename} {msg}")
 
@@ -215,6 +241,7 @@ class SubagentClient:
             # Hermes -z prints errors to stderr and exits non-zero.
             err = (proc.stderr or "").strip()[:500]
             bus.set_agent_error(codename, err or f"exit {proc.returncode}")
+            _emit_event({"type": "agent.error", "agent": codename, "correlationId": cid, "error": err or f"exit {proc.returncode}", "ts": _ms()})
             log.error("Subagent %s exit %d: %s", codename, proc.returncode, err)
             raise RuntimeError(f"{codename} dispatch failed: {err or 'unknown error'}")
 
@@ -222,6 +249,7 @@ class SubagentClient:
         if not text:
             err = (proc.stderr or "").strip()[:500]
             bus.set_agent_error(codename, "empty response")
+            _emit_event({"type": "agent.error", "agent": codename, "correlationId": cid, "error": "empty response", "ts": _ms()})
             raise RuntimeError(f"{codename} returned empty response. stderr: {err}")
 
         elapsed = (_dt.datetime.now() - t0).total_seconds()
@@ -234,6 +262,7 @@ class SubagentClient:
             state="idle",
             last_brief=str(brief_path.relative_to(self.repo_root)),
         )
+        _emit_event({"type": "agent.complete", "agent": codename, "correlationId": cid, "ts": _ms()})
         log.info("dispatch %s done in %.1fs → %s", codename, elapsed, brief_path)
 
         return AgentResult(
@@ -267,6 +296,30 @@ class SubagentClient:
         line = f"- {ts} | {task[:80]} | slug: {slug}\n"
         with state_file.open("a", encoding="utf-8") as f:
             f.write(line)
+
+
+# Inter-agent handoff: an agent may end its reply with a line like
+#   @handoff bolt: build the 8-week sprint block
+# which enqueues exactly one bounded follow-up dispatch. Hop cap + no
+# immediate self-loop are enforced by the orchestrator that calls this.
+_HANDOFF_RE = re.compile(
+    r"^@handoff\s+(?P<code>[a-z]+)\s*:\s*(?P<task>.+)$",
+    re.IGNORECASE | re.MULTILINE,
+)
+
+
+def parse_handoff(
+    text: str, known: "frozenset[str] | set[str] | tuple[str, ...]"
+) -> Optional[tuple[str, str]]:
+    """First valid `@handoff <codename>: <task>` line as (codename, task), else None."""
+    if not text:
+        return None
+    for m in _HANDOFF_RE.finditer(text):
+        code = m.group("code").lower()
+        task = m.group("task").strip().strip(" .!?")
+        if code in known and task:
+            return code, task
+    return None
 
 
 def dispatch_async(

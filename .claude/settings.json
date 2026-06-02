@@ -60,7 +60,12 @@
       "WebFetch(domain:springer.com)",
       "WebFetch(domain:nature.com)",
       "WebFetch(domain:science.org)",
-      "WebFetch(domain:pnas.org)"
+      "WebFetch(domain:pnas.org)",
+
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git diff:*)",
+      "Bash(git status:*)"
     ]
   },
   "hooks": {
@@ -71,6 +76,18 @@
           {
             "type": "command",
             "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .claude/hooks/compass-protect.ps1"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .claude/hooks/auto-commit.ps1",
+            "timeout": 30,
+            "statusMessage": "Auto-committing changes..."
           }
         ]
       }

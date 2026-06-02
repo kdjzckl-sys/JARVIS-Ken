@@ -1,10 +1,10 @@
 {
   "online": true,
-  "started_at": 1779459542.567189,
+  "started_at": 1780281878.5939944,
   "main": "idle",
-  "last_wake": "2026-05-22T13:48:51",
-  "last_utterance": "Mm-hmm-hmm-hmm-hmm.",
-  "last_response": "I didn't quite catch that, could you please repeat?",
+  "last_wake": "2026-05-31T23:21:39",
+  "last_utterance": "Thanks. All right, bro. That's so performative.",
+  "last_response": "I'm here to help, what's on your mind?",
   "mic_amp": 0.0,
   "tts_amp": 0.0,
   "agents": {

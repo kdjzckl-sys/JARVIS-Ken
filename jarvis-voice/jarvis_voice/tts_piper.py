@@ -137,6 +137,13 @@ class PiperTTS:
             length_scale=cfg.piper_length_scale,
             volume=cfg.volume,
         )
+        # Voice pool — JARVIS speaks in his configured voice; agent readbacks
+        # can request a different Piper voice (mapped by business in the
+        # orchestrator). Additional voices load lazily on first use and cache.
+        self._default_voice_key = voice_key
+        self._voice_pool: dict[str, object] = {voice_key: self._voice}
+        # Marker so the Speaker facade knows it can pass `voice=` to say().
+        self.supports_voice = True
         self._lock = threading.Lock()
         # AudioOut handles barge-in streaming + amplitude tap. The non-barge-in
         # sd.play path in _synth_and_play stays silent on amplitude — short
@@ -154,16 +161,22 @@ class PiperTTS:
     # Standard TTS protocol
     # ------------------------------------------------------------------
 
-    def say(self, text: str, on_done: Optional[Callable[[], None]] = None) -> None:
+    def say(
+        self,
+        text: str,
+        on_done: Optional[Callable[[], None]] = None,
+        voice: Optional[str] = None,
+    ) -> None:
         if not text.strip():
             return
         with self._lock:
             log.info(
-                "Speaking: %s",
+                "Speaking%s: %s",
+                f" [{voice}]" if voice and voice != self._default_voice_key else "",
                 text[:120] + ("…" if len(text) > 120 else ""),
             )
             try:
-                self._synth_and_play(text)
+                self._synth_and_play(text, self._get_voice(voice))
             except Exception:
                 log.exception("Piper synthesis failed.")
             finally:
@@ -172,6 +185,25 @@ class PiperTTS:
                         on_done()
                     except Exception:
                         log.exception("on_done handler raised")
+
+    def _get_voice(self, voice_key: Optional[str]):
+        """Loaded PiperVoice for voice_key, lazily loaded + cached. Falls back
+        to the default voice on an unknown key or a load failure."""
+        if not voice_key or voice_key == self._default_voice_key:
+            return self._voice
+        cached = self._voice_pool.get(voice_key)
+        if cached is not None:
+            return cached
+        try:
+            model_path, config_path = _ensure_voice_files(voice_key)
+            from piper import PiperVoice
+            v = PiperVoice.load(model_path, config_path=config_path)
+            self._voice_pool[voice_key] = v
+            log.info("Loaded additional Piper voice: %s", voice_key)
+            return v
+        except Exception:
+            log.exception("Failed to load Piper voice %r; using default.", voice_key)
+            return self._voice
 
     def shutdown(self) -> None:
         # nothing to clean up — sounddevice manages its own stream lifecycle
@@ -230,13 +262,14 @@ class PiperTTS:
     # Internals
     # ------------------------------------------------------------------
 
-    def _synth_and_play(self, text: str) -> None:
+    def _synth_and_play(self, text: str, voice_obj=None) -> None:
         # synthesize() yields AudioChunk with audio_float_array (float32 numpy).
         # SynthesisConfig handles length_scale (speed) + volume — no manual
         # post-processing needed.
+        vo = voice_obj if voice_obj is not None else self._voice
         chunks: list[np.ndarray] = []
-        sample_rate: int = self._voice.config.sample_rate
-        for chunk in self._voice.synthesize(text, syn_config=self._syn_cfg):
+        sample_rate: int = vo.config.sample_rate
+        for chunk in vo.synthesize(text, syn_config=self._syn_cfg):
             arr = np.asarray(chunk.audio_float_array, dtype=np.float32)
             if arr.size > 0:
                 chunks.append(arr)

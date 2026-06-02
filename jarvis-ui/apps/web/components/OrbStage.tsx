@@ -1,128 +1,135 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useConversation } from "@elevenlabs/react";
-import { Orb, OrbStateCycler, type OrbState } from "./Orb";
+import { useCallback, useRef, useState } from "react";
+import { Orb, type OrbState } from "./Orb";
+import { useVoiceCapture } from "@/hooks/useVoiceCapture";
+import { useTranscript } from "./ConversationRoot";
+import {
+  cancelSpeech,
+  float32ToWav,
+  type HistoryTurn,
+  respond,
+  speak,
+  transcribe,
+  unlockAudio,
+} from "@/lib/orbBackend";
+
+// Ignore speech segments shorter than this — coughs, clicks, half-words. The
+// VAD already gates on minSpeechMs, this is a belt-and-suspenders floor.
+const MIN_SEGMENT_S = 0.2;
 
 /**
- * Owns the orb's runtime state. Maps the four observables from useConversation
- * (status + mode + isSpeaking) onto a single OrbState. Click the orb to
- * start/end a session. Amplitude polled at ~30Hz off rAF.
+ * Owns the orb's runtime state for the LOCAL pipeline:
  *
- * Dev cycler overrides the derived state so you can preview every visual
- * even when the session isn't live.
+ *   speak → VAD captures audio → /transcribe → /respond → /speak → orb
+ *
+ * No ElevenLabs. State machine:
+ *   idle ──(speech start)──▶ listening ──(speech end)──▶ thinking
+ *        ──(reply)──▶ talking ──(playback ends)──▶ idle
+ *
+ * While thinking/talking we ignore new utterances (busyRef) so JARVIS's own
+ * voice bleeding into the mic can't trigger a feedback loop. Tap the orb to
+ * cut off the current reply.
  */
 export function OrbStage() {
-  const conv = useConversation();
-  const [override, setOverride] = useState<OrbState | null>(null);
+  const [state, setState] = useState<OrbState>("idle");
   const [amp, setAmp] = useState(0);
-  const [localError, setLocalError] = useState<string | null>(null);
-  const errorTimerRef = useRef<number | null>(null);
-  const isDev = process.env.NODE_ENV !== "production";
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const { addTurn, turns } = useTranscript();
 
-  useEffect(() => {
-    return () => {
-      if (errorTimerRef.current !== null) {
-        window.clearTimeout(errorTimerRef.current);
-      }
-    };
+  const busyRef = useRef(false);
+  const errorTimerRef = useRef<number | null>(null);
+  // Latest turns, readable inside the async handler without stale closure.
+  // At respond() time this holds the conversation BEFORE the current utterance.
+  const turnsRef = useRef(turns);
+  turnsRef.current = turns;
+
+  const flashError = useCallback((msg: string) => {
+    setErrorMessage(msg);
+    setState("error");
+    if (errorTimerRef.current !== null) window.clearTimeout(errorTimerRef.current);
+    errorTimerRef.current = window.setTimeout(() => {
+      setErrorMessage(null);
+      setState("idle");
+      setAmp(0);
+      errorTimerRef.current = null;
+    }, 3500);
   }, []);
 
-  const flashError = (msg: string) => {
-    setLocalError(msg);
-    if (errorTimerRef.current !== null) {
-      window.clearTimeout(errorTimerRef.current);
-    }
-    errorTimerRef.current = window.setTimeout(() => {
-      setLocalError(null);
-      errorTimerRef.current = null;
-    }, 4000);
-  };
+  const handleSpeechStart = useCallback(() => {
+    // Only show "listening" when we're actually free to act on it.
+    if (!busyRef.current) setState("listening");
+  }, []);
 
-  // Derive orb state from the conversation observables.
-  const derived: OrbState =
-    conv.status === "disconnected"
-      ? "idle"
-      : conv.status === "connecting"
-        ? "connecting"
-        : conv.status === "error"
-          ? "error"
-          : conv.mode === "speaking"
-            ? "talking"
-            : "listening";
-
-  const state: OrbState = override ?? (localError ? "error" : derived);
-
-  // Poll amplitude from whichever side is active.
-  const rafRef = useRef<number | null>(null);
-  useEffect(() => {
-    if (conv.status !== "connected") {
-      setAmp(0);
-      return;
-    }
-
-    let last = 0;
-    const tick = (t: number) => {
-      // Throttle to ~30Hz — orb only re-styles when amp actually moves.
-      if (t - last > 33) {
-        last = t;
-        try {
-          const next =
-            conv.mode === "speaking"
-              ? conv.getOutputVolume()
-              : conv.getInputVolume();
-          setAmp((prev) => (Math.abs(prev - next) < 0.01 ? prev : next));
-        } catch {
-          // Volume getters throw if audio context not ready yet.
-        }
+  const handleUtterance = useCallback(
+    async (samples: Float32Array, sampleRate: number) => {
+      if (busyRef.current) return; // mid-turn: ignore (no self-trigger loop)
+      if (samples.length < sampleRate * MIN_SEGMENT_S) {
+        setState("idle");
+        return;
       }
-      rafRef.current = window.requestAnimationFrame(tick);
-    };
-    rafRef.current = window.requestAnimationFrame(tick);
-    return () => {
-      if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
-    };
-  }, [conv.status, conv.mode, conv]);
+      busyRef.current = true;
+      try {
+        setState("thinking");
 
-  // Mic permission is requested by startSession() itself.
-  const activate = async () => {
-    if (conv.status === "connected" || conv.status === "connecting") {
-      conv.endSession();
-      return;
+        const wav = float32ToWav(samples, sampleRate);
+        const userText = await transcribe(wav);
+        if (!userText) {
+          setState("idle");
+          return;
+        }
+        addTurn("user", userText);
+
+        const history: HistoryTurn[] = turnsRef.current.map((t) => ({
+          role: t.speaker === "ai" ? "assistant" : "user",
+          text: t.text,
+        }));
+        const result = await respond(userText, history);
+        const reply = (result.spoken || "").trim();
+        if (!reply) {
+          setState("idle");
+          return;
+        }
+        addTurn("ai", reply);
+
+        setState("talking");
+        await speak(reply, { onAmplitude: setAmp });
+
+        setState("idle");
+        setAmp(0);
+      } catch (err) {
+        console.error("[orb] turn failed:", err);
+        flashError("local backend unreachable");
+      } finally {
+        busyRef.current = false;
+        setAmp(0);
+      }
+    },
+    [addTurn, flashError],
+  );
+
+  useVoiceCapture({
+    onUtterance: handleUtterance,
+    onSpeechStart: handleSpeechStart,
+  });
+
+  // Tap the orb: unlock audio (browser gesture requirement) and, if JARVIS is
+  // mid-reply, interrupt it.
+  const activate = useCallback(() => {
+    unlockAudio();
+    if (busyRef.current) {
+      cancelSpeech();
+      setState("idle");
+      setAmp(0);
     }
-    if (!process.env.NEXT_PUBLIC_ELEVENLABS_AGENT_ID) {
-      console.warn(
-        "[JARVIS] NEXT_PUBLIC_ELEVENLABS_AGENT_ID is not set. Add it to apps/web/.env.local and restart.",
-      );
-      flashError("agent id not configured");
-      return;
-    }
-    try {
-      await conv.startSession();
-    } catch (err) {
-      console.error("[JARVIS] startSession failed:", err);
-      const e = err as { name?: string; message?: string };
-      const denied =
-        e?.name === "NotAllowedError" ||
-        /permission|denied|notallowed/i.test(e?.message ?? "");
-      flashError(denied ? "mic permission denied" : "session failed to start");
-    }
-  };
+  }, []);
 
   return (
-    <>
-      <Orb
-        state={state}
-        amplitude={amp}
-        onActivate={activate}
-        errorMessage={localError}
-      />
-      {isDev ? (
-        <OrbStateCycler
-          state={state}
-          setState={(s) => setOverride(s === derived ? null : s)}
-        />
-      ) : null}
-    </>
+    <Orb
+      state={state}
+      amplitude={amp}
+      onActivate={activate}
+      errorMessage={errorMessage}
+    />
   );
 }

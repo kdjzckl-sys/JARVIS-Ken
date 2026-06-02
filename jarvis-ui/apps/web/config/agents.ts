@@ -26,13 +26,18 @@ export type AgentCodename =
   | "midas"
   | "nissan"
   | "ultron"
-  | "pagani";
+  | "vision"
+  | "pagani"
+  | "structuro"
+  | "bolt";
 
 export type Business = "auctus" | "altego" | "personal" | "network";
 
 export interface OrbPalette {
   primary: string;
   secondary?: string;
+  /** Optional third particle tone — agents with one render as three-tone orbs. */
+  tertiary?: string;
 }
 
 export interface AgentDef {
@@ -108,7 +113,9 @@ export const AGENTS: Record<AgentCodename, AgentDef> = {
     positionDeg: 120, // 7 o'clock
     voiceCapable: true,
     label: "Ferrari",
-    orbPalette: { primary: "#d40000" },
+    // Scuderia three-tone: race red + corsa yellow + black (renders as a
+    // white-hot accent on the orb).
+    orbPalette: { primary: "#d40000", secondary: "#ffcc00", tertiary: "#1a1a1a" },
   },
   midas: {
     codename: "midas",
@@ -156,7 +163,8 @@ export const AGENTS: Record<AgentCodename, AgentDef> = {
     positionDeg: -150, // 10 o'clock
     voiceCapable: true,
     label: "Ford",
-    orbPalette: { primary: "#b87333", secondary: "#8b0000" },
+    // Copper + dark red + a warm-white highlight.
+    orbPalette: { primary: "#b87333", secondary: "#8b0000", tertiary: "#f0ece6" },
   },
   kenny: {
     codename: "kenny",
@@ -168,7 +176,8 @@ export const AGENTS: Record<AgentCodename, AgentDef> = {
     positionDeg: -30, // 2 o'clock
     voiceCapable: true,
     label: "Kenny",
-    orbPalette: { primary: "#0d8a3e", secondary: "#a02020" },
+    // P&L green + red + silver (numbers on a screen).
+    orbPalette: { primary: "#0d8a3e", secondary: "#a02020", tertiary: "#dcdcdc" },
   },
   nissan: {
     codename: "nissan",
@@ -192,7 +201,44 @@ export const AGENTS: Record<AgentCodename, AgentDef> = {
     positionDeg: 30, // 4 o'clock
     voiceCapable: false,
     label: "Ultron",
-    orbPalette: { primary: "#bfbfbf", secondary: "#c91414" },
+    // Silver + threat red + amber warning.
+    orbPalette: { primary: "#bfbfbf", secondary: "#c91414", tertiary: "#ff8c1a" },
+  },
+  vision: {
+    codename: "vision",
+    business: "personal",
+    role: "security + coding learning",
+    color: "#ffe600", // bright yellow
+    positionDeg: 45, // 4:30 — sits beside Ultron, its reactive counterpart
+    voiceCapable: true,
+    label: "Vision",
+    orbPalette: { primary: "#ffe600" },
+  },
+  structuro: {
+    codename: "structuro",
+    business: "personal",
+    role: "habit architecture",
+    color: "#4f46e5",
+    outline: "#8a94a6",
+    glow: "#8b83f0",
+    positionDeg: -45, // 1:30 — between Nissan (1) and Kenny (2), the personal cluster
+    voiceCapable: true,
+    label: "Structuro",
+    // Blueprint indigo + scaffold steel — structure/architecture, not a car brand.
+    orbPalette: { primary: "#4f46e5", secondary: "#8a94a6" },
+  },
+  bolt: {
+    codename: "bolt",
+    business: "personal",
+    role: "athletic performance coach",
+    color: "#aaff00",
+    outline: "#111111",
+    glow: "#c2ff4d",
+    positionDeg: -15, // 2:30 — personal cluster, between Aston (3) and Kenny (2)
+    voiceCapable: true,
+    label: "Bolt",
+    // Volt green + track black — speed/athletics, not a car brand.
+    orbPalette: { primary: "#aaff00", secondary: "#111111" },
   },
 };
 
@@ -209,6 +255,9 @@ export const AGENT_CODENAMES: AgentCodename[] = [
   "kenny",
   "nissan",
   "ultron",
+  "vision",
+  "structuro",
+  "bolt",
 ];
 
 /** Idle palette for the central orb (Jarvis at rest — no agent dispatched). */
@@ -321,5 +370,26 @@ export const ORB_TASK_PHRASES: Record<AgentCodename | "idle", string[]> = {
     "auditing secrets hygiene",
     "ranking findings by severity",
     "writing the report",
+  ],
+  vision: [
+    "scanning CVEs and advisories",
+    "reading the RFCs and docs",
+    "triangulating primary sources",
+    "tying it back to the stack",
+    "writing the brief",
+  ],
+  structuro: [
+    "grounding in real routines",
+    "naming the identity",
+    "stacking the habits",
+    "shrinking to two minutes",
+    "designing the environment",
+  ],
+  bolt: [
+    "reading the training log",
+    "programming the split",
+    "balancing CNS load",
+    "setting macro targets",
+    "checking recovery",
   ],
 };

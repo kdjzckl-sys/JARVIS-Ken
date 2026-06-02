@@ -34,8 +34,47 @@
               "icon": "lucide-file",
               "title": "2026-05-20-hudson-county-real-estate"
             }
+          },
+          {
+            "id": "8e292991641a9eeb",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
+          },
+          {
+            "id": "937b73e3a8d345df",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Chaos Tracker.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Chaos Tracker"
+            }
+          },
+          {
+            "id": "5d40377fde8b8798",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "wiki/raw/agents/kenny/2026-05-27-premarket-pulse.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "2026-05-27-premarket-pulse"
+            }
           }
-        ]
+        ],
+        "currentTab": 4
       }
     ],
     "direction": "vertical"
@@ -92,8 +131,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "right": {
     "id": "7a0c9c35355ce8d5",
@@ -109,7 +147,6 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "wiki/raw/agents/mercedes/2026-05-20-real-estate.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -119,7 +156,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks for 2026-05-20-real-estate"
+              "title": "Backlinks"
             }
           },
           {
@@ -185,11 +222,9 @@
             "type": "leaf",
             "state": {
               "type": "file-properties",
-              "state": {
-                "file": "wiki/raw/agents/mercedes/2026-05-20-real-estate.md"
-              },
+              "state": {},
               "icon": "lucide-info",
-              "title": "File properties for 2026-05-20-real-estate"
+              "title": "File properties"
             }
           }
         ],
@@ -210,43 +245,43 @@
       "bases:Create new base": false
     }
   },
-  "active": "3e471576c46dfd4f",
+  "active": "4ca32c78318b6119",
   "lastOpenFiles": [
-    "wiki/log.md.tmp.22372.f11189f5db3a",
-    "wiki/index.md.tmp.22372.f74157fad5d3",
-    "wiki/index.md.tmp.22372.1247c07fe983",
-    "wiki/index.md.tmp.22372.9a7dfafbf5e8",
-    "wiki/index.md.tmp.22372.03837196a018",
-    "wiki/index.md.tmp.22372.8153249dcb2d",
-    "wiki/index.md.tmp.22372.080c00862c60",
-    "wiki/index.md.tmp.22372.d235382bea4f",
-    "wiki/pages/sources/2026-05-20-bmw-hudson-county-real-estate.md.tmp.22372.31437e78f695",
-    "wiki/pages/sources/2026-05-21-bmw-hudson-county-real-estate-call-ready.md.tmp.22372.22f5a53247e9",
-    "wiki/pages/concepts/broker-back-office-bundle.md.tmp.22372.6b8e4283cf1e",
-    "wiki/pages/concepts/named-ops-manager-tell.md",
-    "wiki/pages/concepts/commercial-deal-desk-variant.md",
-    "wiki/pages/entities/team-francesco.md",
-    "wiki/pages/entities/engel-volkers-hoboken-jc.md",
-    "wiki/pages/entities/kislak-company.md",
-    "wiki/pages/entities/compass-realty.md",
-    "wiki/pages/sources/2026-05-22-bmw-hudson-county-re-brokers-full.md",
-    "wiki/raw/agents/bmw/2026-05-20-hudson-county-real-estate.md",
+    "wiki/raw/agents/vision/2026-06-01-secrets-hygiene-end-to-end.md",
+    "wiki/raw/agents/kenny/2026-06-01-premarket-pulse.md",
+    "wiki/raw/agents/vision/2026-05-31-nextjs-server-client-data-leak-boundary.md",
+    "Chaos Tracker.md",
+    "wiki/raw/agents/bmw/2026-05-26-hudson-county-re-brokerages-200.md",
+    "wiki/raw/agents/vision/2026-05-27-prompt-injection-tool-use-authorization.md",
+    "wiki/raw/agents/kenny/2026-05-27-premarket-pulse.md",
+    "wiki/raw/agents/kenny/2026-05-26-premarket.md",
+    "wiki/index.md.tmp.23680.edda27205a2b",
+    "wiki/index.md.tmp.23680.bf73a9d44cae",
+    "wiki/index.md.tmp.23680.4a9f2c86479c",
+    "wiki/index.md.tmp.23680.6de52d2aae5c",
+    "wiki/index.md.tmp.23680.7f67841dbd0d",
+    "wiki/index.md.tmp.23680.1bca4cc25bcf",
+    "wiki/index.md.tmp.23680.256b70d648fb",
+    "wiki/index.md.tmp.23680.906330b3d041",
+    "wiki/pages/entities/philosophy-domain.md.tmp.23680.f1d184df2e69",
+    "wiki/pages/entities/alt-ego.md.tmp.23680.c5eac527c88c",
+    "wiki/pages/concepts/mimetic-theory.md",
+    "wiki/pages/sources/2026-05-20-ford-girard-mimetic-theory.md",
+    "wiki/pages/concepts/supabase-auth-model.md",
+    "wiki/pages/concepts/supabase-rls.md",
+    "wiki/pages/entities/supabase.md",
+    "wiki/pages/sources/2026-05-26-vision-jwt-vs-sessions-supabase-nextjs.md",
+    "wiki/pages/sources/2026-05-25-vision-supabase-row-level-security.md",
+    "wiki/pages/concepts/hudson-county-multifamily-ops.md",
+    "wiki/pages/concepts/newark-rent-control.md",
+    "wiki/pages/sources/2026-05-26-bmw-nj-nymetro-landlord-ops-title-expansion.md",
+    "wiki/pages/sources/2026-05-26-bmw-hudson-county-re-brokerages-200.md",
+    "wiki/raw/agents/bmw/2026-05-26-nj-nymetro-landlord-ops-title-expansion.md",
+    "wiki/raw/agents/bmw/2026-05-21-hudson-county-real-estate-call-ready.md",
     "wiki/raw/agents/bmw/2026-05-22-hudson-county-re-brokers-full.md",
-    "wiki/raw/agents/mercedes/2026-05-20-real-estate.md",
-    "wiki/pages/people/kenneth.md",
-    "wiki/pages/concepts/vertical-development.md",
-    "wiki/pages/concepts/somatotype.md",
-    "wiki/pages/concepts/reverse-acquihire-pattern.md",
-    "wiki/pages/concepts/jc-rent-control.md",
-    "wiki/pages/concepts/hudson-county-real-estate.md",
-    "wiki/pages/concepts/hudson-county-landlord-ops-bundle.md",
-    "wiki/pages/concepts/ai-chatbot-regulation.md",
-    "wiki/pages/entities/propsignal-ai.md",
-    "wiki/pages/sources/2026-05-22-ultron-prop-signal-client-readiness.md",
-    "wiki/raw/agents/ultron/2026-05-22-prop-signal-client-readiness.md",
-    "wiki/raw/agents/aston/2026-05-22-real-estate-nj-metro.md",
-    "wiki/raw/agents/ford/2026-05-20-girard-mimetic-theory.md",
-    "wiki/raw/agents/extro/2026-05-20-weekly-empty-state.md",
-    "wiki/raw/agents/bmw/2026-05-19-healthcare-front-office.md"
+    "wiki/raw/agents/vision/2026-05-26-jwt-vs-sessions-supabase-nextjs.md",
+    "wiki/raw/agents/kenny/2026-05-25-premarket-brief.md",
+    "wiki/raw/agents/vision/2026-05-25-supabase-row-level-security.md",
+    "wiki/pages/entities/auctus-systems-and-ops.md"
   ]
 }

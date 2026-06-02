@@ -26,19 +26,36 @@ audio:
   max_seconds: 120
 
 # ─────────────────────────────────────────────────────────────────────────
-# Text-to-speech — offline neural via Piper.
+# Text-to-speech.
 #
-# Two backends:
-#   - "piper" — primary; neural, offline, British voices. Auto-downloads
-#               voice model (~60 MB) on first use.
-#   - "sapi"  — Windows-only fallback. Hazel female on most Win11 builds.
+# Three backends:
+#   - "piper"      — neural, offline, British voices. Auto-downloads the voice
+#                    model (~60 MB) on first use. Free, no key.
+#   - "elevenlabs" — cloud neural. Best voice, bills per character. Streams raw
+#                    PCM into the same audio path, so barge-in + AEC + the orb
+#                    visualizer keep working unchanged.
+#   - "sapi"       — Windows-only. Hazel female on most Win11 builds.
+#
+# To make ElevenLabs the main voice:
+#   1. set backend: "elevenlabs"
+#   2. add ELEVENLABS_API_KEY to .env
+#   3. set elevenlabs_voice_id below (from the ElevenLabs voice library)
+# Until key + voice_id are set, it auto-falls back to fallback_backend, so
+# flipping the switch early is safe — JARVIS just keeps speaking on Piper.
 # ─────────────────────────────────────────────────────────────────────────
 tts:
   backend: "piper"
-  fallback_backend: null    # set to "sapi" to fall back to Windows TTS
+  fallback_backend: "piper"  # used when the primary errors (EL offline / quota / no key)
 
   piper_voice: "northern"   # "alan" | "northern" | "southern-female"
   piper_length_scale: 1.00
+
+  # ElevenLabs (cloud) ------------------------------------------------------
+  elevenlabs_voice_id: ""               # REQUIRED for the elevenlabs backend
+  elevenlabs_model_id: "eleven_flash_v2_5"   # lowest-latency model
+  elevenlabs_api_key_env: "ELEVENLABS_API_KEY"
+  elevenlabs_base_url: "https://api.elevenlabs.io"
+  elevenlabs_sample_rate: 24000         # 16000 | 22050 | 24000 | 44100
 
   preferred_voices:         # SAPI only
     - "Hazel"
@@ -80,11 +97,19 @@ converse:
 # ─────────────────────────────────────────────────────────────────────────
 on_wake:
   speak: true
-  open_url: "http://localhost:3001"      # cockpit; set "" to disable
+  open_url: null                         # use on_launch instead — per-wake open spawns a new tab each time
   browser: "chrome"
+  focus_window_title: "JARVIS"           # raise the orb window to the front on wake (no new tab). null to disable.
   capture_seconds: 15.0                  # hard cap on post-wake capture (VAD ends sooner)
   end_silence_ms: 800                    # silence (ms) that ends post-wake capture
   min_speech_ms: 200                     # min voiced audio before silence can end it
+
+# ─────────────────────────────────────────────────────────────────────────
+# Once, when JARVIS launches (one tab — not per wake)
+# ─────────────────────────────────────────────────────────────────────────
+on_launch:
+  open_url: "http://localhost:3001"      # the jarvis-ui orb; set null to disable
+  browser: "chrome"
 
 # ─────────────────────────────────────────────────────────────────────────
 # Hotkeys — disabled by default. Voice handles everything.

@@ -7,3 +7,10 @@ dist
 out
 *.log
 .DS_Store
+
+# VAD + ONNX-runtime assets — copied from node_modules by apps/web
+# postinstall. Regenerated on every `npm install`, no need to track.
+apps/web/public/vad.worklet.bundle.min.js
+apps/web/public/silero_vad_legacy.onnx
+apps/web/public/silero_vad_v5.onnx
+apps/web/public/ort-wasm-*

@@ -20,6 +20,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Optional
+from urllib.parse import quote_plus, urlsplit
 
 from openai import OpenAI
 
@@ -31,16 +32,44 @@ from .briefs import (
     finalize_converse,
 )
 from .config import BriefingConfig, ConverseConfig
+from .obsidian_client import ObsidianClient, VaultSnippet
 from .router import RoutingResult, route as vault_route
 from .speaker import Speaker
 from .status_bus import get_bus
-from .subagent_client import SubagentClient, dispatch_async
+from .subagent_client import SubagentClient, dispatch_async, parse_handoff
+from .events_bridge import emit as emit_event
 from .shell_exec import execute as shell_execute
+from .actions import open_url
 from .vault import VaultWriteError, append, list_area_slugs
 
 log = logging.getLogger("jarvis_voice.orchestrator")
 
-_AGENT_CODENAMES = ("mercedes", "aston", "bugatti", "ferrari", "bmw")
+_AGENT_CODENAMES = (
+    "mercedes", "aston", "bugatti", "ferrari", "bmw", "bolt",
+    "midas", "pagani", "extro", "ford", "kenny", "nissan",
+    "ultron", "vision", "structuro",
+)
+
+# Per-agent readback voice (Piper). Mapped by business so each domain sounds
+# distinct from JARVIS (who keeps his configured voice — northern by default).
+# Three Piper voices split across the businesses; unmapped agents → default.
+#   Auctus + Personal → alan (British male) · Alt. Ego + Network → southern-female
+_AGENT_VOICE = {
+    # Auctus
+    "mercedes": "alan", "aston": "alan", "bmw": "alan",
+    # Alt. Ego
+    "bugatti": "southern-female", "ferrari": "southern-female",
+    "midas": "southern-female", "pagani": "southern-female",
+    # Network
+    "extro": "southern-female",
+    # Personal
+    "bolt": "alan", "ford": "alan", "kenny": "alan", "nissan": "alan",
+    "ultron": "alan", "vision": "alan", "structuro": "alan",
+}
+
+# Max inter-agent handoff hops per chain (original dispatch is hop 0). Caps a
+# runaway @handoff loop at 3 total dispatches.
+_MAX_HANDOFF_HOPS = 2
 
 # Natural-language wrappers around an agent codename, e.g.
 #   "ask mercedes to research X"     -> dispatch(mercedes, "research X")
@@ -50,9 +79,11 @@ _AGENT_CODENAMES = ("mercedes", "aston", "bugatti", "ferrari", "bmw")
 #   "mercedes, can you research X"   -> dispatch(mercedes, "research X")
 _AGENT_WRAPPER_RE = re.compile(
     r"^\s*"
+    r"(?:(?:hey|yo|ok|okay)\s+)?"            # direct address: "hey bolt, ..."
     r"(?:(?:can\s+you\s+)?(?:please\s+)?"
     r"(?:ask|have|tell|get|let)\s+)?"
-    r"(?P<code>mercedes|aston|bugatti|ferrari|bmw)"
+    r"(?P<code>mercedes|aston|bugatti|ferrari|bmw|bolt|midas|pagani"
+    r"|extro|ford|kenny|nissan|ultron|vision|structuro)"
     r"\s*[,:]?\s*"
     r"(?:can\s+you\s+|please\s+|(?:to|on|about|with|for)\s+)?"
     r"(?P<task>.+?)\s*[.!?]*\s*$",
@@ -67,6 +98,42 @@ _ACTION_VERBS = (
     "search", "look", "check", "compose", "write", "review",
     "what's", "what is", "who is", "tell me", "explain", "show",
     "where's", "where is", "how", "list",
+)
+
+# ── "pull up X [on <site>]" → open a browser tab ──────────────────────────
+# Frictionless media/launch intent: "pull up Bloomberg radio on YouTube",
+# "pull up the S&P chart on Google", "pull up Spotify". Resolves to a URL and
+# opens it in Chrome via actions.open_url — the same path on_launch/on_wake
+# use — rather than the confirm-gated shell, so it fires in one breath.
+_PULL_UP_RE = re.compile(
+    r"^\s*(?:pull|bring)\s+up\s+(?P<thing>.+?)"
+    r"(?:\s+(?:on|in|via|using)\s+(?P<site>[A-Za-z][\w .&-]*?))?\s*[.!?]*\s*$",
+    re.IGNORECASE,
+)
+
+# site keyword (spaces stripped, lowercased) → search-URL template.
+_SITE_SEARCH = {
+    "youtube": "https://www.youtube.com/results?search_query={q}",
+    "youtubemusic": "https://music.youtube.com/search?q={q}",
+    "google": "https://www.google.com/search?q={q}",
+    "googlemaps": "https://www.google.com/maps/search/{q}",
+    "maps": "https://www.google.com/maps/search/{q}",
+    "spotify": "https://open.spotify.com/search/{q}",
+    "wikipedia": "https://en.wikipedia.org/w/index.php?search={q}",
+    "amazon": "https://www.amazon.com/s?k={q}",
+    "twitter": "https://x.com/search?q={q}&f=live",
+    "x": "https://x.com/search?q={q}&f=live",
+    "reddit": "https://www.reddit.com/search/?q={q}",
+    "linkedin": "https://www.linkedin.com/search/results/all/?keywords={q}",
+    "github": "https://github.com/search?q={q}",
+}
+
+# Interrogative openers — "pull up what I decided about X" is a recall, not a
+# web search. When `thing` starts with one of these and no site was named,
+# bail out of the browser path and let the recall/LLM classifier own it.
+_INTERROGATIVES = (
+    "what", "whats", "who", "whos", "how", "why", "when", "where",
+    "wheres", "whether", "if", "did", "do", "does", "is", "are",
 )
 
 
@@ -89,7 +156,7 @@ class ShellSettings:
 
 @dataclass
 class OrchestratorResult:
-    action: str               # "self_answer" | "vault_write" | "shell" | "dispatch" | "noop" |
+    action: str               # "self_answer" | "vault_write" | "shell" | "dispatch" | "recall" | "noop" |
                               # "speak_brief" | "speak_resume" | "converse_start" |
                               # "converse_continue" | "converse_end" | "interrupt"
     spoken: str               # what TTS should say (may be empty for fire-and-forget)
@@ -127,6 +194,11 @@ class Orchestrator:
         self.converse_cfg = converse_cfg
         self.subagent = subagent_client
         self.speaker = speaker
+        # Read-only retriever over the inner Obsidian brain (JARVIS/). Powers
+        # the `recall` intent — answering from what's already in the vault
+        # instead of from the model's head. Soft-fails to no-op if ripgrep or
+        # the vault is missing, so recall degrades to "nothing found."
+        self._obsidian = ObsidianClient(repo_root / "JARVIS")
         # Back-compat shim — _dispatch's on_done speaks subagent completion summaries.
         self.on_speak = lambda text: speaker.say(text)
         self.on_confirm = on_confirm
@@ -358,6 +430,18 @@ class Orchestrator:
         lower = utterance.lower()
         first = lower.split(" ", 1)[0] if lower else ""
 
+        # "pull up <thing> [on <site>]" → open a browser tab. Deterministic,
+        # before the agent/vault paths so it never gets misrouted to a note.
+        pu = _PULL_UP_RE.match(utterance)
+        if pu:
+            thing = pu.group("thing").strip().strip(" .,!?:;")
+            site = (pu.group("site") or "").strip().strip(" .,!?:;")
+            first_word = re.sub(r"[^a-z]", "", thing.lower().split(" ", 1)[0])
+            # "pull up what I decided…" is recall, not a search — only bail when
+            # no explicit site was named (with a site, it's clearly a web open).
+            if thing and not (not site and first_word in _INTERROGATIVES):
+                return self._pull_up(thing, site)
+
         # Natural-language agent dispatch — handles "ask mercedes to ...",
         # "have aston draft ...", "tell ferrari to critique ...", as well as
         # the original "mercedes, <task>" form. The unified regex extracts
@@ -388,11 +472,12 @@ class Orchestrator:
     _CLASSIFIER_PROMPT = """You are JARVIS's intent classifier. The user just spoke. Decide what action to take.
 
 Return ONLY a JSON object, no prose, with these fields:
-  "action":  one of "self_answer" | "vault_write" | "shell" | "dispatch"
-  "agent":   when action=dispatch, one of "mercedes" | "aston" | "bugatti" | "ferrari" | "bmw"; else null
+  "action":  one of "self_answer" | "vault_write" | "shell" | "dispatch" | "recall"
+  "agent":   when action=dispatch, one of "mercedes" | "aston" | "bugatti" | "ferrari" | "bmw" | "bolt" | "midas" | "pagani" | "extro" | "ford" | "kenny" | "nissan" | "ultron" | "vision" | "structuro"; else null
   "task":    when action=dispatch, the cleaned task for the agent (drop the codename); else null
   "command": when action=shell, the exact Windows command to run; else null
   "answer":  when action=self_answer, a short spoken reply (<=2 sentences); else null
+  "query":   when action=recall, a cleaned keyword search query for the vault (strip "hey jarvis", "what did I", "remind me", etc. — keep the nouns that matter); else null
 
 Agent routing — pick dispatch even when the user did NOT name a codename:
 - mercedes = Auctus RESEARCH. Real Estate, Investment Banking, M&A, Construction, Energy. Industry analysis, market sizing, competitor scans, SEC filings, regulatory landscape, AI infra gap analysis. Trigger words: "research", "market", "industry", "gap", "opportunity", "competitor", "vendor", "RFP", "deal flow".
@@ -400,11 +485,22 @@ Agent routing — pick dispatch even when the user did NOT name a codename:
 - bugatti  = Alt. Ego RESEARCH. Consumer AI apps, persona/character platforms, VC funds, funding rounds, cap tables, App Store charts, retention benchmarks. Trigger words: "round", "valuation", "VC", "startup", "App Store", "DAU", "MAU", "Character.ai", "Replika", "consumer AI".
 - ferrari  = Alt. Ego MARKETING. Instagram/Reels, multimodal (can see images), founder content for consumer AI audience, hook taxonomy, growth loops, GTM theory. Trigger words: "reel", "instagram", "IG", "TikTok", "caption", "hook", "thumbnail", "video", "go-to-market", "GTM", "PLG".
 - bmw      = Auctus LEAD GENERATION. Cold-call lead lists, ICP-driven prospecting, Google Maps / Places, Excel sheets of prospects. Trigger words: "leads", "lead list", "prospects", "cold call", "Excel", "spreadsheet", "find companies", "find businesses".
+- bolt     = ATHLETIC PERFORMANCE COACH. Training programs, lifting splits, sprint/speed work, nutrition and macros, sleep and recovery, return to lacrosse/basketball. Trigger words: "workout", "training", "lift", "split", "sprint", "macros", "calories", "protein", "recovery", "deload", "mobility", "program", "cut", "bulk".
+- midas    = Alt. Ego MARKETING EXECUTION (ships Ferrari's concept). Posting-ready content across IG/TikTok/YT Shorts/X/Reddit, content calendar, launch sequences, per-platform cuts. Trigger words: "post this", "content calendar", "platform cut", "launch sequence", "schedule the post", "ship the content".
+- pagani   = Alt. Ego VIDEO EDITING / PRODUCTION. Aspect-ratio retargets (9:16/1:1/16:9), captions, audio cues, on-screen text, per-platform exports, edit-decision-list. Trigger words: "edit the video", "retarget", "captions", "export", "shot list", "9:16", "reel edit", "cut the clip".
+- extro    = LINKEDIN 1:1 NETWORKING. Connection requests, follow-ups, DMs in Kenneth's voice, relationship CRM, who's gone quiet. NOT content (aston), NOT lead lists (bmw). Trigger words: "connection request", "follow up with", "DM", "reach out to", "who should I message", "relationship", "reconnect".
+- ford     = PERSONAL RESEARCH. Philosophy, psychology, finance, science, frameworks, people, books and papers. Primary-source research briefs. Trigger words: "explain", "research" (non-business topics), "what is", "dossier on", "literature on", "book on", "concept of".
+- kenny    = QUANT FINANCE. DCF, WACC, comps, CAPM, options/Greeks, credit, FX, fixed income, cap rates, LBO, M&A accretion-dilution. Trigger words: "DCF", "valuation", "WACC", "comps", "LBO", "accretion", "cap rate", "price this", "model this", "Greeks", "yield", "duration".
+- nissan   = WRITER. Rough notes → clean email/doc/pitch in Kenneth's voice, no AI tells, two strategic variants when high-stakes. Trigger words: "write this", "draft an email", "clean this up", "rewrite", "polish", "turn this into", "make this sound".
+- ultron   = SECURITY + CODING (audit/build). OWASP, Supabase RLS, Next.js auth, secrets, CVEs, pre-deploy review, paired secure coding. Trigger words: "audit", "security review", "is this safe", "RLS", "vulnerability", "secure", "review the code", "before I deploy".
+- vision   = SECURITY + CODING LEARNING. Teaches secure-coding patterns, CVEs, framework internals, system design, crypto, CS fundamentals, AI/LLM security. Trigger words: "teach me", "how does X work" (security/eng), "learn about", "explain the CVE", "framework internals", "system design".
+- structuro = HABIT ARCHITECTURE. Atomic Habits system — identity, habit stacks on real routines, 2-minute versions, compound math, environment design. Trigger words: "build a habit", "habit stack", "routine", "break a habit", "atomic habits", "identity", "system for".
 
 Other actions:
+- recall      = the answer is something Kenneth ALREADY stored in his second brain: past decisions, notes, area state, prior agent briefs, people, concepts. Triggers: "what did I decide about…", "what do I know about…", "what's the state of…", "did I write anything on…", "remind me what X said…". Prefer recall over self_answer whenever the answer would plausibly live in his vault.
 - shell       = launching apps, opening URLs/files, simple Windows commands.
 - vault_write = the user wants to capture a thought, log a status, park work.
-- self_answer = a short factual question JARVIS can answer in one line.
+- self_answer = a short factual question answerable from general knowledge in one line — NOT something stored in his vault (that's recall).
 
 If the task obviously belongs to an agent above, return dispatch even when the user said "find me ..." or "draft a ...". Do NOT default to vault_write when an agent is the natural owner.
 
@@ -450,6 +546,10 @@ Return JSON only."""
             if cmd:
                 return self._shell(cmd)
 
+        if action == "recall":
+            query = (data.get("query") or utterance).strip()
+            return self._recall(query)
+
         if action == "self_answer":
             answer = (data.get("answer") or "").strip()
             if answer:
@@ -481,6 +581,114 @@ Return JSON only."""
                 {"error": str(e)},
             )
 
+    # ─── recall ──────────────────────────────────────────────────────────
+
+    _RECALL_SYSTEM = """You are JARVIS answering Kenneth out loud from his own notes.
+
+You are given snippets retrieved from his second brain by KEYWORD search. A snippet matching the keyword does NOT mean it answers his question — the search is dumb, the docs may be unrelated. Your job is to tell signal from noise.
+
+Rules:
+- Spoken aloud. One or two sentences. No filler, no "according to your notes," no preamble.
+- Never read file paths, timestamps, or markdown — convert to natural speech.
+- Answer using ONLY what's in the snippets. Do NOT guess or fill gaps with outside knowledge.
+- Do NOT blend unrelated snippets into one answer. If they're about different topics (e.g. app pricing in one, rent caps in another), say what you actually found and that none is clearly what he asked for — do not stitch them into a false single answer.
+- Distinguish a real answer from an incidental keyword match. If nothing genuinely answers the question, say so plainly: "Nothing in your notes covers that," optionally naming where the term showed up.
+- When the snippets DO converge on a real answer, give it cleanly and confidently, the way you'd brief him in passing. Assume context."""
+
+    def _recall(self, query: str) -> OrchestratorResult:
+        """Answer from the Obsidian brain. Retrieve, then compose a spoken reply.
+
+        Soft-fails to "nothing found" when the vault is empty / ripgrep is
+        missing (ObsidianClient.search returns []) so recall never fabricates.
+        """
+        snippets = self._obsidian.search(query, top_k=10)
+        if not snippets:
+            return OrchestratorResult(
+                "recall", "Nothing in the vault on that, sir.",
+                {"query": query, "sources": []},
+            )
+        sources = [f"{s.path}:{s.line}" for s in snippets]
+        answer = self._compose_grounded_answer(query, snippets)
+        return OrchestratorResult(
+            "recall", answer, {"query": query, "sources": sources},
+        )
+
+    def _compose_grounded_answer(self, query: str, snippets: list[VaultSnippet]) -> str:
+        """Turn ripgrep hits into one spoken, grounded sentence via the LLM.
+
+        Reuses the intent classifier's provider/key. Degrades to reading the
+        top snippet verbatim when no key is set or the call fails — better to
+        surface the raw note than to fabricate or go silent.
+        """
+        key = os.environ.get(self.cfg.intent_api_key_env)
+        if not key:
+            log.info("No %s; recall reads the top snippet directly.", self.cfg.intent_api_key_env)
+            return _snippet_fallback(snippets)
+        context = "\n".join(f"- {s.path}:{s.line} | {s.text}" for s in snippets)
+        try:
+            client = OpenAI(api_key=key, base_url=self.cfg.intent_base_url)
+            resp = client.chat.completions.create(
+                model=self.cfg.intent_model,
+                messages=[
+                    {"role": "system", "content": self._RECALL_SYSTEM},
+                    {"role": "user", "content": f"Question: {query}\n\nSnippets from the vault:\n{context}"},
+                ],
+                temperature=0.2,
+                max_tokens=160,
+            )
+            answer = (resp.choices[0].message.content or "").strip()
+        except Exception:
+            log.exception("Recall answer composition failed; falling back to top snippet.")
+            return _snippet_fallback(snippets)
+        return answer or _snippet_fallback(snippets)
+
+    def _pull_up(self, thing: str, site: str) -> OrchestratorResult:
+        """Resolve 'pull up <thing> [on <site>]' to a URL and open it.
+
+        Resolution order:
+          1. Explicit site ("on YouTube") → that site's search for <thing>.
+          2. No site, <thing> is itself a known site ("pull up Spotify") →
+             that site's home page.
+          3. No site, <thing> looks like a domain ("pull up bloomberg.com",
+             "pull up notion dot so") → open it directly.
+          4. Otherwise → a Google search for <thing> (a harmless results page).
+        """
+        q = quote_plus(thing)
+        site_key = re.sub(r"[^a-z0-9]", "", site.lower()) if site else ""
+        thing_key = re.sub(r"[^a-z0-9]", "", thing.lower())
+
+        url: Optional[str] = None
+        spoken_site = ""
+        if site_key and site_key in _SITE_SEARCH:
+            url = _SITE_SEARCH[site_key].format(q=q)
+            spoken_site = f" on {site}"
+        elif site_key:
+            # Named a site we don't have a search template for — search Google
+            # scoped to that site so "pull up X on <whatever>" still does something.
+            url = _SITE_SEARCH["google"].format(q=quote_plus(f"{thing} {site}"))
+            spoken_site = f" on {site}"
+        elif thing_key in _SITE_SEARCH:
+            # "pull up YouTube" → that site's home page (search-template origin).
+            url = f"{urlsplit(_SITE_SEARCH[thing_key].format(q='')).scheme}://" \
+                  f"{urlsplit(_SITE_SEARCH[thing_key].format(q='')).netloc}"
+        elif _looks_like_domain(thing):
+            url = "https://" + _normalize_domain(thing)
+        else:
+            url = _SITE_SEARCH["google"].format(q=q)
+
+        ok = False
+        try:
+            ok = open_url(url, "chrome")
+        except Exception:
+            log.exception("pull-up open_url failed for %s", url)
+        spoken = (
+            f"Pulling up {thing}{spoken_site}, sir."
+            if ok else f"Couldn't open that one, sir."
+        )
+        return OrchestratorResult(
+            "browser", spoken, {"thing": thing, "site": site, "url": url, "opened": ok},
+        )
+
     def _shell(self, cmd: str) -> OrchestratorResult:
         if not self.shell_cfg.enabled:
             return OrchestratorResult("noop", "Shell is disabled, sir.", {})
@@ -497,45 +705,76 @@ Return JSON only."""
         )
         return OrchestratorResult("shell", result.summary, {"result": result})
 
+    def _voice_for(self, codename: str) -> Optional[str]:
+        """Piper voice key for an agent's readback, or None for the default."""
+        return _AGENT_VOICE.get(codename)
+
     def _dispatch(
         self,
         codename: str,
         task: str,
         *,
         text_responder: Optional[Callable[[str], None]] = None,
+        hop: int = 0,
     ) -> OrchestratorResult:
         if not task:
             return OrchestratorResult(
                 "noop", f"{codename.title()} is standing by — give me a task.", {}
             )
-        # Capture how to respond when the agent finishes. Voice channel speaks;
-        # text channel routes to whatever responder the channel handed us.
-        # Capture matters because dispatch_async fires on_done from a worker
-        # thread later — by then self._current_channel may have moved on.
+        # Capture how to respond when the agent finishes. Voice channel speaks
+        # in the agent's own (per-business) voice; text channel routes to
+        # whatever responder the channel handed us. Capture matters because
+        # dispatch_async fires on_done from a worker thread later — by then
+        # self._current_channel may have moved on.
+        is_voice = text_responder is None
+        voice = self._voice_for(codename)
         responder = text_responder if text_responder is not None else self.on_speak
+
+        def speak_back(msg: str) -> None:
+            try:
+                if is_voice:
+                    self.speaker.say(msg, voice=voice)
+                else:
+                    responder(msg)
+            except Exception:
+                log.exception("Dispatch responder failed.")
 
         def on_done(result, err):
             if err is not None:
-                try:
-                    responder(f"{codename.title()} hit an error.")
-                except Exception:
-                    log.exception("Dispatch error responder failed.")
+                speak_back(f"{codename.title()} hit an error.")
                 self._bus.set_agent(codename, state="error")
                 return
             # Short readback — first ~2 sentences of the response.
             text = (result.response_text or "").strip()
             head = re.split(r"(?<=[.!?])\s+", text, maxsplit=2)
             readback = " ".join(head[:2])[:400] if head else "Done."
-            try:
-                responder(f"{codename.title()} is done. {readback}")
-            except Exception:
-                log.exception("Dispatch completion responder failed.")
+            speak_back(f"{codename.title()} is done. {readback}")
+
+            # Inter-agent handoff: one bounded follow-up if the reply ends with
+            # an `@handoff <code>: <task>` line — capped hops, no self-loop, and
+            # only to an agent that's actually wired.
+            if hop < _MAX_HANDOFF_HOPS:
+                ho = parse_handoff(text, _AGENT_CODENAMES)
+                if ho and ho[0] != codename and ho[0] in self.subagent.agents:
+                    next_code, next_task = ho
+                    emit_event({
+                        "type": "agent.handoff",
+                        "from": codename,
+                        "agent": next_code,
+                        "task": next_task[:200],
+                        "ts": int(_dt.datetime.now().timestamp() * 1000),
+                    })
+                    speak_back(f"Handing off to {next_code.title()}.")
+                    self._dispatch(
+                        next_code, next_task,
+                        text_responder=text_responder, hop=hop + 1,
+                    )
 
         dispatch_async(self.subagent, codename, task, on_done=on_done)
         return OrchestratorResult(
             "dispatch",
             f"On it, sir. {codename.title()} is on the case.",
-            {"agent": codename, "task": task},
+            {"agent": codename, "task": task, "hop": hop},
         )
 
     # ────────────────────────────────────────────────────────────────────
@@ -564,6 +803,35 @@ Return JSON only."""
 # ─────────────────────────────────────────────────────────────────────────
 # Module helpers
 # ─────────────────────────────────────────────────────────────────────────
+
+
+_DOMAIN_RE = re.compile(r"^[a-z0-9-]+(?:\.[a-z0-9-]+)+$", re.IGNORECASE)
+
+
+def _normalize_domain(thing: str) -> str:
+    """Turn a spoken/typed domain into a bare host: 'notion dot so' → 'notion.so'."""
+    s = re.sub(r"\s+dot\s+", ".", thing.strip(), flags=re.IGNORECASE)
+    s = re.sub(r"\s+", "", s)
+    return s.lower().rstrip("/")
+
+
+def _looks_like_domain(thing: str) -> bool:
+    """True if <thing> is a single bare domain (written 'x.com' or spoken 'x dot com')."""
+    return bool(_DOMAIN_RE.match(_normalize_domain(thing)))
+
+
+def _snippet_fallback(snippets: list[VaultSnippet]) -> str:
+    """Spoken-ish fallback when the recall composer LLM is unavailable.
+
+    Reads the single highest-ranked snippet, stripped of markdown bullets.
+    Surfacing the raw note beats fabricating an answer or going silent.
+    """
+    if not snippets:
+        return "Nothing in the vault on that, sir."
+    text = snippets[0].text.strip().lstrip("-*#> ").strip()
+    if not text:
+        return "Found a match but couldn't read it cleanly. Check the vault, sir."
+    return text[:240]
 
 
 def _user_turns(history: list[dict]) -> int:

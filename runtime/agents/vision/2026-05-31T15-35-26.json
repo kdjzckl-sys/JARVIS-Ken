@@ -1,0 +1,72 @@
+﻿{
+    "type":  "result",
+    "subtype":  "success",
+    "is_error":  false,
+    "api_error_status":  null,
+    "duration_ms":  326950,
+    "duration_api_ms":  286039,
+    "ttft_ms":  7527,
+    "num_turns":  10,
+    "result":  "Done. Queue had 16 uncommented topics (lifetime 19/50) ΓÇö no refill needed. Vision ran a **concept** brief on today\u0027s top topic, the Next.js server/client data-leak boundary ΓÇö directly load-bearing for Alt. Ego. Brief saved, state logged, queue entry consumed.\n\nBrief landed at wiki/raw/agents/vision/2026-05-31-nextjs-server-client-data-leak-boundary.md ΓÇö ready to /ingest when you want it processed.",
+    "stop_reason":  "end_turn",
+    "session_id":  "67c157b7-b8a8-4828-9d4b-19aa42db7295",
+    "total_cost_usd":  1.7573980000000002,
+    "usage":  {
+                  "input_tokens":  5466,
+                  "cache_creation_input_tokens":  58308,
+                  "cache_read_input_tokens":  264216,
+                  "output_tokens":  10998,
+                  "server_tool_use":  {
+                                          "web_search_requests":  0,
+                                          "web_fetch_requests":  0
+                                      },
+                  "service_tier":  "standard",
+                  "cache_creation":  {
+                                         "ephemeral_1h_input_tokens":  58308,
+                                         "ephemeral_5m_input_tokens":  0
+                                     },
+                  "inference_geo":  "not_available",
+                  "iterations":  [
+                                     {
+                                         "input_tokens":  2,
+                                         "output_tokens":  165,
+                                         "cache_read_input_tokens":  57392,
+                                         "cache_creation_input_tokens":  916,
+                                         "cache_creation":  {
+                                                                "ephemeral_5m_input_tokens":  0,
+                                                                "ephemeral_1h_input_tokens":  916
+                                                            },
+                                         "type":  "message"
+                                     }
+                                 ],
+                  "speed":  "standard"
+              },
+    "modelUsage":  {
+                       "claude-haiku-4-5-20251001":  {
+                                                         "inputTokens":  7326,
+                                                         "outputTokens":  1264,
+                                                         "cacheReadInputTokens":  0,
+                                                         "cacheCreationInputTokens":  0,
+                                                         "webSearchRequests":  0,
+                                                         "costUSD":  0.013645999999999998,
+                                                         "contextWindow":  200000,
+                                                         "maxOutputTokens":  32000
+                                                     },
+                       "claude-opus-4-8[1m]":  {
+                                                   "inputTokens":  22919,
+                                                   "outputTokens":  20953,
+                                                   "cacheReadInputTokens":  554764,
+                                                   "cacheCreationInputTokens":  132472,
+                                                   "webSearchRequests":  0,
+                                                   "costUSD":  1.743752,
+                                                   "contextWindow":  1000000,
+                                                   "maxOutputTokens":  64000
+                                               }
+                   },
+    "permission_denials":  [
+
+                           ],
+    "terminal_reason":  "completed",
+    "fast_mode_state":  "off",
+    "uuid":  "ace570b5-7703-4d7d-a4cb-c73f8e033bae"
+}

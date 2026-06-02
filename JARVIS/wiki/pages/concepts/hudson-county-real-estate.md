@@ -2,8 +2,8 @@
 title: Hudson County real estate (small/mid operator sub-vertical)
 type: concept
 created: 2026-05-20
-last_updated: 2026-05-22
-sources: [2026-05-20-mercedes-real-estate, 2026-05-20-bmw-hudson-county-real-estate, 2026-05-21-bmw-hudson-county-real-estate-call-ready, 2026-05-22-ultron-prop-signal-client-readiness, 2026-05-22-bmw-hudson-county-re-brokers-full]
+last_updated: 2026-05-26
+sources: [2026-05-20-mercedes-real-estate, 2026-05-20-bmw-hudson-county-real-estate, 2026-05-21-bmw-hudson-county-real-estate-call-ready, 2026-05-22-ultron-prop-signal-client-readiness, 2026-05-22-bmw-hudson-county-re-brokers-full, 2026-05-26-bmw-hudson-county-re-brokerages-200, 2026-05-26-bmw-nj-nymetro-landlord-ops-title-expansion]
 tags: [auctus, real-estate, hudson-county, gtm, sub-vertical]
 status: draft
 ---
@@ -11,6 +11,8 @@ status: draft
 # Hudson County real estate (small/mid operator sub-vertical)
 
 The second sub-vertical [[auctus-systems-and-ops]] is wedging into. **NJ/NY-metro small-to-mid operators, Hudson County-weighted**: residential & small-commercial brokerages (5–75 agents), multifamily property managers (50–1,500 units), small-to-mid developers (1–5 active projects), independent title shops, mortgage broker shops (1–20 LOs). Sibling to [[healthcare-front-office]] — same Mercedes-shape sub-vertical hub, different vertical.
+
+**Update 2026-05-26 (two BMW runs):** the Hudson-core brokerage universe is now mapped — 141 net-new firms across all 12 municipalities via the RMLS-NJ roster ([[2026-05-26-bmw-hudson-county-re-brokerages-200]]). And the wedge proved **portable out of Hudson**: [[newark-rent-control]] is structurally identical to [[jc-rent-control]], extending [[hudson-county-multifamily-ops]] + the Landlord Ops bundle to Bergen/Essex/Newark/NYC plus the title and mortgage segments ([[2026-05-26-bmw-nj-nymetro-landlord-ops-title-expansion]]).
 
 ## The buyer
 

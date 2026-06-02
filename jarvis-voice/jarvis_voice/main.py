@@ -224,6 +224,15 @@ class BriefingDaemon:
                 except Exception:
                     log.exception("on_wake open_url failed")
 
+            # Surface the already-open orb window (no new tab) so JARVIS's face
+            # comes to the front when called. Fire-and-forget; never blocks wake.
+            if self.cfg.on_wake.focus_window_title:
+                from .actions import focus_window
+                try:
+                    focus_window(self.cfg.on_wake.focus_window_title)
+                except Exception:
+                    log.exception("on_wake focus_window failed")
+
             # Post-wake capture → orchestrator path (only when fully wired).
             if self.orchestrator is not None and self.transcriber is not None:
                 self.pill.show("● listening")
@@ -469,7 +478,7 @@ class _NullSpeaker:
     every method that channel="text" might still reach is a no-op.
     """
 
-    def say(self, text: str, on_done=None) -> None:  # noqa: ANN001
+    def say(self, text: str, on_done=None, voice=None) -> None:  # noqa: ANN001
         return None
 
     def say_with_barge_in(self, text: str, *, on_barge_in=None) -> str:  # noqa: ANN001
@@ -797,6 +806,16 @@ def main() -> int:
         "resume <area>, decide <topic>, coach me, stop.",
         cfg.wake_word.model.replace("_", " ").title(),
     )
+
+    # Launch action: open the orb (or any URL) ONCE, now, when JARVIS starts —
+    # not on every wake. One tab per launch.
+    if cfg.on_launch.open_url:
+        from .actions import open_url as _open_url
+        try:
+            _open_url(cfg.on_launch.open_url, cfg.on_launch.browser)
+            log.info("Launch: opened %s in %s", cfg.on_launch.open_url, cfg.on_launch.browser)
+        except Exception:
+            log.exception("Launch open_url failed")
 
     icon: Optional[pystray.Icon] = None
 

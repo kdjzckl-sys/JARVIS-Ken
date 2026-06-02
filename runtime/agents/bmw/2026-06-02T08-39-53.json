@@ -1,0 +1,72 @@
+﻿{
+    "type":  "result",
+    "subtype":  "success",
+    "is_error":  false,
+    "api_error_status":  null,
+    "duration_ms":  881296,
+    "duration_api_ms":  655205,
+    "ttft_ms":  225048,
+    "num_turns":  5,
+    "result":  "Autonomous run complete. Here\u0027s what shipped.\n\n## Tuesday lead-gen run ΓÇö NJ-metro real estate\n\nSource brief: Mercedes `2026-05-20-real-estate` (industry: `real-estate`, NJ/NY-metro small-to-mid operators, Hudson County-weighted). bmw built off it.\n\n**5 verified accounts, 5 of 5 with a named decision-maker + dialable phone.** No padding, no fabricated contacts ΓÇö all net-new against the 700+ rows from the five prior May runs.\n\n| # | Account | DM | Gap | Geo |\n|---|---|---|---|---|\n| 1 | e-Title Direct | Felice Galvan, COO | Title Examiner Assist + Closing Status | Red Bank |\n| 2 | Passaic Valley Title | Dave Pietkiewicz, Pres. | Title Examiner Assist | Clifton |\n| 3 | Cortes \u0026 Hay Title | David Hay, Pres. | Title | Hoboken/Flemington |\n| 4 | Forescene Title | Trudy Grimaldi, Owner | Title Examiner Assist | Oradell |\n| 5 | Top Vine Mortgage | Pasckvale \u0026 Cervo, Mng. Partners | LO Intake Concierge | Martinsville |\n\n**Gap mapping:** 4 title shops ΓåÆ Mercedes Gap 6/17 (Title Examiner Assist + Closing Status Concierge), 1 mortgage shop ΓåÆ Gap 8 (LO Intake). Why-now spine is the FinCEN residential rule putting the settlement agent on the hook as default reporter.\n\n**Funnel:** ~18 sourced ΓåÆ 5 cleared. Cuts: 9 dupes of prior runs, 4 no-named-DM (refused to ship info@ rows), 2 out-of-geo/absorbed.\n\n**The signal worth your attention:** the Hudson-core title/mortgage/PM well is tapped. Five runs have already named most NJ-metro independents ΓÇö this run mostly re-surfaced companies you already have, which is why bmw had to push out to Bergen/Passaic/Monmouth/Somerset to find net-new. Phone confidence is main-line for 4 of 5 (no direct dials surfaced; it refused to guess). **Next action it flagged: machine-pull the NJDOBI Registered Title Search Business Entities registry** ΓÇö the canonical state roster for this exact segment, which converts search-and-hope into a complete named sweep.\n\nFiles:\n- `JARVIS/wiki/raw/agents/bmw/2026-06-02-real-estate.md`\n- `JARVIS/wiki/raw/agents/bmw/2026-06-02-real-estate.csv`\n- `JARVIS/wiki/raw/agents/bmw/2026-06-02-real-estate-sequence.md` (cold-email prep ΓÇö not sent)\n\nReady to `/ingest` when you want the brief processed into the wiki.",
+    "stop_reason":  "end_turn",
+    "session_id":  "05a78cf8-71e7-4692-bebb-6596957aa912",
+    "total_cost_usd":  3.55752175,
+    "usage":  {
+                  "input_tokens":  9459,
+                  "cache_creation_input_tokens":  20873,
+                  "cache_read_input_tokens":  156249,
+                  "output_tokens":  2927,
+                  "server_tool_use":  {
+                                          "web_search_requests":  0,
+                                          "web_fetch_requests":  0
+                                      },
+                  "service_tier":  "standard",
+                  "cache_creation":  {
+                                         "ephemeral_1h_input_tokens":  20873,
+                                         "ephemeral_5m_input_tokens":  0
+                                     },
+                  "inference_geo":  "not_available",
+                  "iterations":  [
+                                     {
+                                         "input_tokens":  2,
+                                         "output_tokens":  1031,
+                                         "cache_read_input_tokens":  35465,
+                                         "cache_creation_input_tokens":  9634,
+                                         "cache_creation":  {
+                                                                "ephemeral_5m_input_tokens":  0,
+                                                                "ephemeral_1h_input_tokens":  9634
+                                                            },
+                                         "type":  "message"
+                                     }
+                                 ],
+                  "speed":  "standard"
+              },
+    "modelUsage":  {
+                       "claude-haiku-4-5-20251001":  {
+                                                         "inputTokens":  353738,
+                                                         "outputTokens":  13150,
+                                                         "cacheReadInputTokens":  0,
+                                                         "cacheCreationInputTokens":  0,
+                                                         "webSearchRequests":  27,
+                                                         "costUSD":  0.6894880000000001,
+                                                         "contextWindow":  200000,
+                                                         "maxOutputTokens":  32000
+                                                     },
+                       "claude-opus-4-8[1m]":  {
+                                                   "inputTokens":  25347,
+                                                   "outputTokens":  29443,
+                                                   "cacheReadInputTokens":  1986335,
+                                                   "cacheCreationInputTokens":  161929,
+                                                   "webSearchRequests":  0,
+                                                   "costUSD":  2.868033750000001,
+                                                   "contextWindow":  1000000,
+                                                   "maxOutputTokens":  64000
+                                               }
+                   },
+    "permission_denials":  [
+
+                           ],
+    "terminal_reason":  "completed",
+    "fast_mode_state":  "off",
+    "uuid":  "ed9fbce4-14f0-4ef4-9075-b83fff5fa849"
+}

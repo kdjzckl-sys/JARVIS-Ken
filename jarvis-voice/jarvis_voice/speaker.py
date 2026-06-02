@@ -86,6 +86,15 @@ class Speaker:
                     amp_callback=self._tts_amp_callback,
                     aec=self._aec,
                 )
+            if name == "elevenlabs":
+                from .tts_elevenlabs import ElevenLabsTTS
+                return ElevenLabsTTS(
+                    self._cfg,
+                    audio_device=self._audio_device,
+                    converse_cfg=self._converse,
+                    amp_callback=self._tts_amp_callback,
+                    aec=self._aec,
+                )
             if name == "sapi":
                 from .tts import SapiTTS
                 return SapiTTS(self._cfg)
@@ -99,8 +108,18 @@ class Speaker:
     # Public API
     # ------------------------------------------------------------------
 
-    def say(self, text: str, on_done: Optional[Callable[[], None]] = None) -> None:
-        """Speak text, blocking until done. Fallback on primary failure."""
+    def say(
+        self,
+        text: str,
+        on_done: Optional[Callable[[], None]] = None,
+        voice: Optional[str] = None,
+    ) -> None:
+        """Speak text, blocking until done. Fallback on primary failure.
+
+        `voice` optionally overrides the backend voice for this one utterance
+        (used to give agent readbacks a per-business voice). Only backends that
+        advertise `supports_voice` receive it; others speak in their default.
+        """
         if not text.strip():
             return
         bus = get_bus()
@@ -110,7 +129,10 @@ class Speaker:
             try:
                 for backend in self._candidates():
                     try:
-                        backend.say(text, on_done=on_done)
+                        if voice and getattr(backend, "supports_voice", False):
+                            backend.say(text, on_done=on_done, voice=voice)
+                        else:
+                            backend.say(text, on_done=on_done)
                         self._active = backend
                         return
                     except Exception:

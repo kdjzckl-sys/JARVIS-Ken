@@ -11,6 +11,7 @@
     "start": "npm run start --workspace=apps/web",
     "typecheck": "npm run typecheck --workspace=apps/web",
     "kill": "powershell -NoProfile -Command \"Get-NetTCPConnection -LocalPort 3001 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }; if (Get-NetTCPConnection -LocalPort 3001 -ErrorAction SilentlyContinue) { Write-Host 'Port 3001 still bound' } else { Write-Host 'Port 3001 free' }\"",
-    "dev:fresh": "npm run kill && npm run dev"
+    "open:when-ready": "node apps/web/scripts/open-when-ready.mjs",
+    "dev:fresh": "npm run kill && start /B \"\" npm run open:when-ready && npm run dev"
   }
 }

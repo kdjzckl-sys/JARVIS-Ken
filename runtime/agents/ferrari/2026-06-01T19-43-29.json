@@ -1,0 +1,72 @@
+﻿{
+    "type":  "result",
+    "subtype":  "success",
+    "is_error":  false,
+    "api_error_status":  null,
+    "duration_ms":  277702,
+    "duration_api_ms":  70401,
+    "ttft_ms":  100883,
+    "num_turns":  10,
+    "result":  "Done. No dispatch this run ΓÇö here\u0027s the call and why.\n\n**Ferrari run ΓÇö 2026-06-01 09:00 (Mon/Thu autonomous): no-op, logged to inbox.**\n\nThe driver file `areas/alt-ego/ferrari/queue.md` doesn\u0027t exist. The directory holds only `memory.md` and `state.md`. Per the run spec, an empty/absent queue means: log to inbox and exit. No subagent dispatched, and I didn\u0027t invent queue entries (rule 10).\n\nThis is the same failure mode as bugatti, which is now 3+ dead runs deep with its `watchlist.md` missing. **You now have two autonomous content schedules firing on empty driver files** ΓÇö ferrari (Mon/Thu) and bugatti (Wed/Sat). That\u0027s wasted schedule fires and inbox noise.\n\nThe decision in front of you, same as bugatti: either seed the queue file or kill the schedule.\n\nTo revive ferrari, create `areas/alt-ego/ferrari/queue.md` where the top uncommented line is one of:\n- a competitor URL/handle ΓåÆ **analyze mode** (live-ingest, decode what\u0027s working)\n- a campaign brief request ΓåÆ **create mode**\n\nLast real ferrari run was 2026-05-24 (motivation-for-startup); before that, the Cluely cross-platform decode on 05-20. So the agent works ΓÇö it\u0027s just starved for input. If you want, I can draft a starter queue from the competitors ferrari has already touched, but you\u0027d need to confirm the targets ΓÇö I won\u0027t fabricate them.",
+    "stop_reason":  "end_turn",
+    "session_id":  "b41c1540-4fbf-4d4b-9e98-d7a39149e1fb",
+    "total_cost_usd":  0.36388925000000005,
+    "usage":  {
+                  "input_tokens":  5470,
+                  "cache_creation_input_tokens":  16333,
+                  "cache_read_input_tokens":  309218,
+                  "output_tokens":  3169,
+                  "server_tool_use":  {
+                                          "web_search_requests":  0,
+                                          "web_fetch_requests":  0
+                                      },
+                  "service_tier":  "standard",
+                  "cache_creation":  {
+                                         "ephemeral_1h_input_tokens":  16333,
+                                         "ephemeral_5m_input_tokens":  0
+                                     },
+                  "inference_geo":  "not_available",
+                  "iterations":  [
+                                     {
+                                         "input_tokens":  2,
+                                         "output_tokens":  509,
+                                         "cache_read_input_tokens":  40215,
+                                         "cache_creation_input_tokens":  328,
+                                         "cache_creation":  {
+                                                                "ephemeral_5m_input_tokens":  0,
+                                                                "ephemeral_1h_input_tokens":  328
+                                                            },
+                                         "type":  "message"
+                                     }
+                                 ],
+                  "speed":  "standard"
+              },
+    "modelUsage":  {
+                       "claude-haiku-4-5-20251001":  {
+                                                         "inputTokens":  559,
+                                                         "outputTokens":  13,
+                                                         "cacheReadInputTokens":  0,
+                                                         "cacheCreationInputTokens":  0,
+                                                         "webSearchRequests":  0,
+                                                         "costUSD":  0.000624,
+                                                         "contextWindow":  200000,
+                                                         "maxOutputTokens":  32000
+                                                     },
+                       "claude-opus-4-8[1m]":  {
+                                                   "inputTokens":  5470,
+                                                   "outputTokens":  3169,
+                                                   "cacheReadInputTokens":  309218,
+                                                   "cacheCreationInputTokens":  16333,
+                                                   "webSearchRequests":  0,
+                                                   "costUSD":  0.36326525,
+                                                   "contextWindow":  1000000,
+                                                   "maxOutputTokens":  64000
+                                               }
+                   },
+    "permission_denials":  [
+
+                           ],
+    "terminal_reason":  "completed",
+    "fast_mode_state":  "off",
+    "uuid":  "c3fb9c5e-dcf3-4c56-9058-d107bbae8536"
+}

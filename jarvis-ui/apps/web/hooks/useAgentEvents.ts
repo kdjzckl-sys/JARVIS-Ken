@@ -23,6 +23,9 @@ const INITIAL: AgentLiveMap = {
   kenny: { kind: "idle" },
   nissan: { kind: "idle" },
   ultron: { kind: "idle" },
+  vision: { kind: "idle" },
+  structuro: { kind: "idle" },
+  bolt: { kind: "idle" },
 };
 
 interface RawEvent {

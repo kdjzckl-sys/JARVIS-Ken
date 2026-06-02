@@ -1,0 +1,72 @@
+﻿{
+    "type":  "result",
+    "subtype":  "success",
+    "is_error":  false,
+    "api_error_status":  null,
+    "duration_ms":  235279,
+    "duration_api_ms":  203415,
+    "ttft_ms":  17922,
+    "num_turns":  2,
+    "result":  "Pre-market run complete. Kenny pulled live and saved the brief to `JARVIS/wiki/raw/agents/kenny/2026-05-27-premarket-pulse.md`.\n\n**Top line for today:** Risk grinding higher into record closes ΓÇö S\u0026P/Nasdaq futures green, Kospi at a record ΓÇö but the entire tape is hostage to **US-Iran ceasefire wording**. Brent at ~$100 is what drove April CPI to 3.8% y/y, which is why the Fed is pinned at 3.50ΓÇô3.75% with **cuts now priced out for all of 2026**. Curve bull-flattened (10Y ΓåÆ 4.48%) on peace-deal hope. Thin data day ΓÇö **new home sales (10:00 ET)** is the only real print. Watch oil headlines over everything.\n\n**Relevance for you:**\n- **S\u0026T:** Headline-driven vol day ΓÇö three Fed speakers (Jefferson 20:00 the one to read) + thin data. Asymmetric front-end rally if ceasefire firms; cheap-ish equity hedges into a binary geopolitical tail.\n- **Auctus Energy:** Direct ΓÇö $100 Brent is the client cost story, ceasefire is the relief catalyst.\n- **Auctus RE/Construction:** Soft housing + no-cut/high-mortgage regime = residential demand headwind.\n- **Auctus IB/M\u0026A:** High financing cost favors strategic/stock deals over levered; geopolitics caps cross-border.\n\n**One caveat:** Kenny couldn\u0027t verify a live 2Y print (Treasury + CNBC quote pages blocked), so the 2s10s read is directional, not confirmed ΓÇö flagged in the note.\n\n---\n\n**Flagging a gap in this run:** my instructions were truncated mid-sentence ΓÇö I only received step 1 (\"dispatch `kenny` with: PullΓÇª\"). Steps 2+ of the scheduled job didn\u0027t come through, so I executed the pre-market pulse as the obvious intent and stopped there. If this daily task is supposed to also route the brief somewhere, run `/ingest`, or chain into `/morning`, that didn\u0027t happen this run. Worth checking the scheduled task\u0027s full prompt so tomorrow\u0027s 06:00 run gets the complete instruction set.",
+    "stop_reason":  "end_turn",
+    "session_id":  "4ce950d4-ee25-4437-84bf-92d118f3064d",
+    "total_cost_usd":  1.0852427500000001,
+    "usage":  {
+                  "input_tokens":  2483,
+                  "cache_creation_input_tokens":  11218,
+                  "cache_read_input_tokens":  37929,
+                  "output_tokens":  2185,
+                  "server_tool_use":  {
+                                          "web_search_requests":  0,
+                                          "web_fetch_requests":  0
+                                      },
+                  "service_tier":  "standard",
+                  "cache_creation":  {
+                                         "ephemeral_1h_input_tokens":  11218,
+                                         "ephemeral_5m_input_tokens":  0
+                                     },
+                  "inference_geo":  "",
+                  "iterations":  [
+                                     {
+                                         "input_tokens":  2,
+                                         "output_tokens":  878,
+                                         "cache_read_input_tokens":  21696,
+                                         "cache_creation_input_tokens":  5755,
+                                         "cache_creation":  {
+                                                                "ephemeral_5m_input_tokens":  0,
+                                                                "ephemeral_1h_input_tokens":  5755
+                                                            },
+                                         "type":  "message"
+                                     }
+                                 ],
+                  "speed":  "standard"
+              },
+    "modelUsage":  {
+                       "claude-haiku-4-5-20251001":  {
+                                                         "inputTokens":  127551,
+                                                         "outputTokens":  3491,
+                                                         "cacheReadInputTokens":  0,
+                                                         "cacheCreationInputTokens":  0,
+                                                         "webSearchRequests":  11,
+                                                         "costUSD":  0.255006,
+                                                         "contextWindow":  200000,
+                                                         "maxOutputTokens":  32000
+                                                     },
+                       "claude-opus-4-7[1m]":  {
+                                                   "inputTokens":  13350,
+                                                   "outputTokens":  9229,
+                                                   "cacheReadInputTokens":  218686,
+                                                   "cacheCreationInputTokens":  67747,
+                                                   "webSearchRequests":  0,
+                                                   "costUSD":  0.8302367500000001,
+                                                   "contextWindow":  1000000,
+                                                   "maxOutputTokens":  64000
+                                               }
+                   },
+    "permission_denials":  [
+
+                           ],
+    "terminal_reason":  "completed",
+    "fast_mode_state":  "off",
+    "uuid":  "135608a9-d951-4c69-be83-cfeb162d6b80"
+}

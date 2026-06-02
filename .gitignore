@@ -10,7 +10,17 @@ Thumbs.db
 *.swp
 *.swo
 
+# Claude Code per-machine settings — may contain local secrets/keys
+.claude/settings.local.json
+
+# Throwaway screenshot/verification tooling
+.tmp-shot/
+
 # Env files anywhere in the tree — belt-and-suspenders to subproject ignores
 **/.env
 **/.env.local
 **/.env.*.local
+
+# Machine-generated runtime logs — continuously written, not worth versioning
+runtime/*.log
+runtime/**/*.log

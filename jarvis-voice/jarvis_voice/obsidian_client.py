@@ -79,7 +79,7 @@ class ObsidianClient:
             "-i",                  # case-insensitive
             "-n",                  # line numbers
             "--no-heading",
-            "--max-count=3",       # cap per file so one chatty note can't dominate
+            "--max-count=4",       # cap per file so one chatty note can't dominate
             pattern,
             str(self.vault_path),
         ]
@@ -100,11 +100,15 @@ class ObsidianClient:
             log.warning("ripgrep exit %d: %s", proc.returncode, (proc.stderr or "")[:200])
             return []
         snippets = self._parse(proc.stdout)
-        # Re-rank: more keyword hits in the snippet text = higher.
+        # Re-rank: most distinct keyword hits first; then prefer Kenneth's own
+        # knowledge over the cloned skill-repo reference material; then shorter
+        # (denser) lines. Path rank keeps obsidian-mind / obsidian-second-brain
+        # boilerplate from crowding out his actual notes on a keyword collision.
         scored = sorted(
             snippets,
             key=lambda s: (
                 -sum(1 for w in keywords if w.lower() in s.text.lower()),
+                _path_rank(s.path),
                 len(s.text),
             ),
         )
@@ -192,3 +196,15 @@ def _extract_keywords(query: str) -> list[str]:
     """Significant query words (≥3 chars, not stopwords)."""
     raw = re.findall(r"[a-zA-Z][a-zA-Z0-9_-]{2,}", query.lower())
     return [w for w in raw if w not in _STOPWORDS]
+
+
+# Cloned AI-agent skill repos living inside the vault — reference material, not
+# Kenneth's knowledge. Sink them below his own notes on a keyword tie.
+_REFERENCE_DIRS = ("obsidian-mind", "obsidian-second-brain")
+
+
+def _path_rank(path: str) -> int:
+    """0 = Kenneth's own knowledge (wiki/areas/journal/decisions); 2 = skill-repo
+    reference clones. Lower sorts first."""
+    p = path.lower()
+    return 2 if any(d in p for d in _REFERENCE_DIRS) else 0

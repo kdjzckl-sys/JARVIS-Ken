@@ -29,34 +29,6 @@ body {
   overflow: hidden; /* single-screen, no scroll */
 }
 
-/* Dotted orbital ring grid — decorative, stable, pointer-events: none */
-.orbital-ring {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.orbital-ring::before,
-.orbital-ring::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  border: 1px dotted rgba(94, 234, 212, 0.16);
-}
-
-.orbital-ring::before {
-  height: 78vmin;
-  width: 78vmin;
-}
-
-.orbital-ring::after {
-  height: 54vmin;
-  width: 54vmin;
-}
-
 /* ── Orb ──────────────────────────────────────────────────────────────── */
 
 /* The central orb is rendered by `components/Orb.tsx` as an R3F canvas;
@@ -67,9 +39,64 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .agent-sat,
-  .agent-sat-body {
+  .agent-sat-body,
+  .agent-link-pulse {
     animation: none !important;
   }
+}
+
+/* ── Neural-network links (central orb → agents) ───────────────────────── */
+
+.agent-link {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 2px;
+  width: var(--link-len, 28vmin);
+  /* rotate() is applied inline per-agent (positionDeg); pivot at the orb center */
+  transform-origin: 0 50%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--link-color) 30%, transparent) 100%
+  );
+  opacity: 0.1;
+  transition: opacity 500ms ease;
+}
+
+.agent-link[data-active="true"] {
+  opacity: 0.7;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--link-color) 100%
+  );
+  box-shadow: 0 0 6px color-mix(in srgb, var(--link-color) 50%, transparent);
+}
+
+/* The "firing" pulse — a glowing dot that travels orb → agent while working. */
+.agent-link-pulse {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 1.1vmin;
+  height: 1.1vmin;
+  margin-top: -0.55vmin;
+  border-radius: 50%;
+  background: var(--link-color);
+  box-shadow: 0 0 8px var(--link-color), 0 0 16px var(--link-color);
+  opacity: 0;
+}
+
+.agent-link[data-active="true"] .agent-link-pulse {
+  animation: link-fire 1.1s linear infinite;
+}
+
+@keyframes link-fire {
+  0%   { transform: translateX(0);                opacity: 0; }
+  12%  { opacity: 1; }
+  88%  { opacity: 1; }
+  100% { transform: translateX(var(--link-len, 28vmin)); opacity: 0; }
 }
 
 /* ── Orbital agent satellites ──────────────────────────────────────────── */

@@ -10,7 +10,8 @@ import { useTranscript } from "./ConversationRoot";
  * Style:
  *  - User turns: cyan tint
  *  - AI turns: white/off-white
- *  - Center-aligned, narrow column (~50vw)
+ *  - Bottom-anchored, small type (12px) so both speakers' lines stay readable
+ *    at a glance without crowding the orb. Center-aligned, narrow column.
  *  - No timestamps, no labels, no copy buttons
  */
 export function Transcript() {
@@ -21,11 +22,11 @@ export function Transcript() {
 
   return (
     <div
-      className="pointer-events-none mt-8 grid place-items-center text-center"
-      style={{ minHeight: "5em", maxWidth: "50vw" }}
+      className="pointer-events-none grid place-items-center text-center"
+      style={{ minHeight: "3.5em", maxWidth: "40vw" }}
       aria-live="polite"
     >
-      <div className="flex flex-col items-center gap-1">
+      <div className="flex flex-col items-center gap-0.5">
         {visible.map((turn, idx) => {
           // Newest is idx === visible.length - 1; older = dimmer.
           const ageFromNewest = visible.length - 1 - idx;
@@ -36,8 +37,8 @@ export function Transcript() {
               data-speaker={turn.speaker}
               className={
                 turn.speaker === "user"
-                  ? "text-[15px] leading-snug text-accent"
-                  : "text-[15px] leading-snug text-text"
+                  ? "text-[12px] leading-snug text-accent"
+                  : "text-[12px] leading-snug text-text"
               }
               style={{ opacity }}
             >

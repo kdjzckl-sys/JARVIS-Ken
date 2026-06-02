@@ -3,8 +3,7 @@ import { OrbStage } from "@/components/OrbStage";
 import { Transcript } from "@/components/Transcript";
 import { BetCard } from "@/components/BetCard";
 import { CalendarCard } from "@/components/CalendarCard";
-import { ClientTools } from "@/components/ClientTools";
-import { OrbitalAgents } from "@/components/OrbitalAgents";
+import { AgentNetwork } from "@/components/AgentNetwork";
 import { Heartbeat } from "@/components/Heartbeat";
 import { parseBet, readCompass } from "@/lib/vault";
 import { listTodayEvents, type CalendarEvent } from "@/lib/calendar";
@@ -25,30 +24,29 @@ export default async function Page() {
 
   return (
     <main className="relative h-screen w-screen overflow-hidden">
-      {/* Registers client tools (vault reads, dispatch) with the ElevenLabs
-          conversation. Renders nothing. */}
-      <ClientTools />
+      {/* Vault reads + agent dispatch now run server-side through the local
+          orchestrator brain (/respond), so the old ElevenLabs ClientTools
+          registration is gone. */}
 
       {/* Silently re-fetches the server-rendered route every 5 min so a
           long-open tab doesn't drift away from today's calendar / compass. */}
       <Heartbeat />
-
-      {/* Decorative dotted orbital ring grid — behind everything, never interactive */}
-      <div className="orbital-ring" aria-hidden />
 
       <div className="relative z-10 flex h-full flex-col">
         <Header />
 
         {/* Center stage: orb + transcript */}
         <section className="relative flex-1">
-          <OrbitalAgents />
+          {/* 3D agent network — full-viewport canvas behind the central orb.
+              Replaces the prior CSS satellite ring (OrbitalAgents). */}
+          <AgentNetwork />
           <div className="absolute inset-0 grid place-items-center">
             <OrbStage />
           </div>
-          <div
-            className="absolute left-1/2 -translate-x-1/2"
-            style={{ top: "calc(50% + 22vmin)" }}
-          >
+          {/* Live speech-to-text transcript — anchored to the bottom of the
+              stage, just above the footer rail, in small 12px type so both
+              Kenneth's and JARVIS's lines stay readable without crowding the orb. */}
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2">
             <Transcript />
           </div>
         </section>

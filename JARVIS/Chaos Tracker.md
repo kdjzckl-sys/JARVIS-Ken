@@ -1,0 +1,1 @@
+A prism with contained energy representing the things going on in your life. You can do things to lower and it shows things the bring the chaos out. It can occasionally break the prism but you can contain it again. 

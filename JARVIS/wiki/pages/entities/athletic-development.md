@@ -2,8 +2,8 @@
 title: Athletic Development
 type: entity
 created: 2026-05-20
-last_updated: 2026-05-20
-sources: [2026-05-19-physio-pedia-biomechanics-in-sport, 2026-05-19-pliability-biomechanics-train-smarter, 2026-05-19-bryant-melbourne-biomechanics-fast, 2026-05-20-relentless-lacrosse-workouts-guide]
+last_updated: 2026-05-29
+sources: [2026-05-19-physio-pedia-biomechanics-in-sport, 2026-05-19-pliability-biomechanics-train-smarter, 2026-05-19-bryant-melbourne-biomechanics-fast, 2026-05-20-relentless-lacrosse-workouts-guide, 2026-05-29-structuro-athlete-who-trains]
 tags: [training, biomechanics, strength, lacrosse, life-area]
 status: stub
 ---
@@ -29,6 +29,7 @@ Role in Kenneth's thesis: training, nutrition, and sleep are first-class life ar
 - [[strength-training]] — primary application
 - [[muscle-fiber-types]] — slow-twitch vs fast-twitch implications
 - [[somatotype]] — body-composition framework
+- [[identity-based-habits]] — the *adherence* layer: how the training/fuel/recovery actually gets done, day over day
 
 ## Sources fed in so far
 
@@ -37,7 +38,12 @@ Role in Kenneth's thesis: training, nutrition, and sleep are first-class life ar
 - 2026-05-19-bryant-melbourne-biomechanics-fast
 - 2026-05-20-relentless-lacrosse-workouts-guide
 
+## Agent research feeds
+
+- 2026-05-29-structuro-athlete-who-trains — Structuro's athlete-identity habit architecture (Atomic Habits applied to this life-area). First habit-system source on this entity. Keystone vote: showing up; the predictive number is ~234 sessions/year.
+
 ## Related
 
 - [[kenneth]] — the operator
 - [[goal-setting]] — SMART framework applies here too (e.g., "deadlift 2x BW by Aug 2026" beats "get stronger")
+- [[atomic-habits]] — the framework Structuro runs against this life-area

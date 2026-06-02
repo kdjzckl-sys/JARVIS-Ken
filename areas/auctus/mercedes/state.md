@@ -4,3 +4,16 @@ One line per run. Format: `YYYY-MM-DD | <industry / sub-segment> | top in-envelo
 
 - 2026-05-19 | healthcare (small-mid independent practices) | top in-envelope gap: denial-appeals letter generation (Appeal Engine) | gap counts: make-more 2 / save-time 8 / tooling 2 | slug: healthcare
 - 2026-05-20 | real-estate (NJ/NY-metro SMB operators, Hudson County weighted) | top in-envelope gap: Deal Desk (transaction coordination) — but recommended wedge is Hudson County Landlord Ops bundle (Gaps 5+14+18) | gap counts: make-more 4 / save-time 11 / tooling 3 | slug: real-estate
+- 2026-05-24 18:44 | null | slug: null
+- 2026-05-24 18:44 | gaps in | slug: gaps-in
+- 2026-05-24 18:45 | Asian market research | slug: asian-market-research
+- 2026-05-24 18:54 | prioritization of Auctus and Alt Ego | slug: prioritization-of-auctus-and-alt-ego
+- 2026-05-24 18:56 | research office REIT vacancies | slug: research-office-reit-vacancies
+- 2026-05-24 19:02 | research gaps in the automotive industry in which AI can fill and then send the  | slug: research-gaps-in-the-automotive-industry-in-whic
+- 2026-05-25 17:55 | research realistic revenue growth behind lead generation tool with AI for real e | slug: research-realistic-revenue-growth-behind-lead-ge
+- 2026-05-25 18:00 | is done with that. Could you just | slug: is-done-with-that-could-you-just
+- 2026-05-25 22:57 | research realistic revenue growth behind lead generation tool with AI for real e | slug: research-realistic-revenue-growth-behind-lead-ge
+- 2026-05-29 12:44 | finished print products suite | slug: finished-print-products-suite
+- 2026-05-30 02:29 | research AI gaps in the finance industry | slug: research-ai-gaps-in-the-finance-industry
+- 2026-05-31 15:59 | launch | slug: launch
+- 2026-06-01 | CONSULTANT | PropSignal — which data sources to add for higher-quality leads | recommendation: consolidate on ATTOM (distress+equity+ownership) first, then probate feed, then gated skip-trace | slug: propsignal-knowledge-base-data-sources

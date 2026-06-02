@@ -1,0 +1,72 @@
+﻿{
+    "type":  "result",
+    "subtype":  "success",
+    "is_error":  false,
+    "api_error_status":  null,
+    "duration_ms":  482709,
+    "duration_api_ms":  309162,
+    "ttft_ms":  99856,
+    "num_turns":  13,
+    "result":  "Pre-market run complete. The truncated instruction (\"...dispatch kenny with the instruction: Pull\") was the whole job ΓÇö confirmed by the artifact trail: daily kenny briefs land in `wiki/raw/agents/kenny/` and don\u0027t feed the daily note. File written (12.9KB), auto-commit hook will pick it up.\n\n## 2026-06-01 pre-market pulse ΓÇö what changed\n\n**The regime flipped on you over the weekend.** The US-Iran ceasefire that pulled Brent down ~20% last week broke ΓÇö Iran suspended comms, called the truce \"violated on all fronts\" over Israel\u0027s Lebanon offensive, threatened the Strait of Hormuz, and the US intercepted two Iranian missiles aimed at Kuwait. Oil gapped **WTI +5.2% ($91.94), Brent +4.1% ($94.92)**, reversing the entire macro story from five sessions ago.\n\nBut equities aren\u0027t trading the war. **S\u0026P / Nasdaq / Dow all hit fresh record closes** on an Nvidia RTX Spark supership catalyst (Oracle +9.9%, MSFT +2.3%). So the tape is split ΓÇö AI capex out-shouting geopolitics at the index level. Watch how long that holds if Hormuz headlines escalate.\n\n**Rates:** 10Y 4.46%, **2Y now live at ~4.05%** (the stale ~3.97% carried since mid-May is finally resolved), 2s10s ~+41bp. Hot **ISM Manufacturing at 54** (strongest since May \u002722) + re-accelerating oil both reinforce **no-cut-2026**. Fed held 3.50ΓÇô3.75%.\n\n**For your contexts:** S\u0026T ΓÇö the asymmetric front-end rally thesis from 5/27 is dead; oil\u0027s back to leading breakevens higher, curve leaking flatter. Auctus energy clients ΓÇö $90s Brent cost story is back on. RE/construction ΓÇö higher-for-longer mortgage drag intact.\n\n**One real gap:** VIX / oil-vol didn\u0027t pull cleanly, and on a ceasefire-breakdown day vol *is* the read ΓÇö kenny flagged it for next pass. Full brief with sources is in the wiki.",
+    "stop_reason":  "end_turn",
+    "session_id":  "243af643-25b4-49dc-8ae8-d10c8cb85171",
+    "total_cost_usd":  1.90280775,
+    "usage":  {
+                  "input_tokens":  12161,
+                  "cache_creation_input_tokens":  65372,
+                  "cache_read_input_tokens":  399038,
+                  "output_tokens":  6459,
+                  "server_tool_use":  {
+                                          "web_search_requests":  0,
+                                          "web_fetch_requests":  0
+                                      },
+                  "service_tier":  "standard",
+                  "cache_creation":  {
+                                         "ephemeral_1h_input_tokens":  65372,
+                                         "ephemeral_5m_input_tokens":  0
+                                     },
+                  "inference_geo":  "not_available",
+                  "iterations":  [
+                                     {
+                                         "input_tokens":  2,
+                                         "output_tokens":  936,
+                                         "cache_read_input_tokens":  55461,
+                                         "cache_creation_input_tokens":  416,
+                                         "cache_creation":  {
+                                                                "ephemeral_5m_input_tokens":  0,
+                                                                "ephemeral_1h_input_tokens":  416
+                                                            },
+                                         "type":  "message"
+                                     }
+                                 ],
+                  "speed":  "standard"
+              },
+    "modelUsage":  {
+                       "claude-haiku-4-5-20251001":  {
+                                                         "inputTokens":  171018,
+                                                         "outputTokens":  4353,
+                                                         "cacheReadInputTokens":  0,
+                                                         "cacheCreationInputTokens":  0,
+                                                         "webSearchRequests":  9,
+                                                         "costUSD":  0.282783,
+                                                         "contextWindow":  200000,
+                                                         "maxOutputTokens":  32000
+                                                     },
+                       "claude-opus-4-8[1m]":  {
+                                                   "inputTokens":  27498,
+                                                   "outputTokens":  15923,
+                                                   "cacheReadInputTokens":  660982,
+                                                   "cacheCreationInputTokens":  120635,
+                                                   "webSearchRequests":  0,
+                                                   "costUSD":  1.62002475,
+                                                   "contextWindow":  1000000,
+                                                   "maxOutputTokens":  64000
+                                               }
+                   },
+    "permission_denials":  [
+
+                           ],
+    "terminal_reason":  "completed",
+    "fast_mode_state":  "off",
+    "uuid":  "533ab645-5294-4f9f-a588-53316f18a9dd"
+}

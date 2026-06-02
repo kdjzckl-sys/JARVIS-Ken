@@ -1,12 +1,19 @@
 # Real-time clipping watcher.
 #
 # Watches JARVIS/wiki/raw/web/ for new clippings dropped by Obsidian Web Clipper.
-# On a new file: invokes claude.exe headless with the clipper agent prompt to draft
-# the wiki section 4 step 2 brief, writes the brief to queue/clippings/, appends a
-# one-liner to inbox.md, and fires a Windows toast.
+# Two-phase, autonomous (no per-clipping approval):
+#   Phase 1 (triage): invoke claude headless on Haiku (no tools) to draft the
+#     wiki section 4 brief + recommendation, write it to queue/clippings/.
+#   Phase 2 (act): on the brief's Recommendation --
+#     SKIP   -> mark queue skipped, log, done. No wiki write, no inbox nag.
+#     DEFER  -> mark queue deferred, drop a [CLIP-DEFER] line in inbox.md.
+#     INGEST -> hand to a tool-enabled claude pass (stronger model,
+#               --dangerously-skip-permissions) that runs the full section 4
+#               ingest. Its guardrails (no entity link / raw/chats / contradiction)
+#               make it FLAG to inbox.md instead of writing, when they trip.
 #
-# Kenneth approves or skips each brief via /ingest. Nothing touches wiki/pages/ until
-# he does. This script never modifies the raw clipping.
+# This script never modifies the raw clipping. The INGEST pass writes to wiki/pages/
+# unsupervised -- the agent guardrails in .claude/agents/clipper.md are the safety net.
 #
 # Run: powershell -NoProfile -ExecutionPolicy Bypass -File bin/clipping-watcher.ps1
 # Install as logon-trigger Scheduled Task: bin/install-clipping-watcher.ps1
@@ -22,7 +29,8 @@ $AgentFile    = Join-Path $RepoRoot ".claude\agents\clipper.md"
 $IndexFile    = Join-Path $RepoRoot "JARVIS\wiki\index.md"
 $LogFile      = Join-Path $QueueDir ".watcher.log"
 $ClaudeExe    = if ($env:CLAUDE_EXE) { $env:CLAUDE_EXE } else { "claude.exe" }
-$Model        = "claude-haiku-4-5-20251001"
+$Model        = "claude-haiku-4-5-20251001"                                              # phase-1 triage brief
+$IngestModel  = if ($env:CLIPPER_INGEST_MODEL) { $env:CLIPPER_INGEST_MODEL } else { "claude-sonnet-4-6" }  # phase-2 wiki write
 $DebounceMs   = 3000
 
 if (-not (Test-Path $WatchDir))  { throw "Watch dir missing: $WatchDir" }
@@ -203,6 +211,72 @@ function Shuttle-Clippings {
     }
 }
 
+function Get-Recommendation {
+    # Pull INGEST / SKIP / DEFER out of the brief's Recommendation bullet.
+    param([string]$briefText)
+    $m = [regex]::Match($briefText, '(?is)Recommendation\b.*?\b(INGEST|SKIP|DEFER)\b')
+    if ($m.Success) { return $m.Groups[1].Value.ToUpperInvariant() }
+    $m2 = [regex]::Match($briefText, '\b(INGEST|SKIP|DEFER)\b')
+    if ($m2.Success) { return $m2.Groups[1].Value.ToUpperInvariant() }
+    return "UNKNOWN"
+}
+
+function Set-QueueStatus {
+    # Rewrite the `status:` line in a queue file's frontmatter.
+    param([string]$queueFile, [string]$status)
+    if (-not (Test-Path $queueFile)) { return }
+    $enc = New-Object System.Text.UTF8Encoding($false)
+    $t = [System.IO.File]::ReadAllText($queueFile, $enc)
+    $t = [regex]::Replace($t, '(?m)^status:\s*.*$', "status: $status", 1)
+    [System.IO.File]::WriteAllText($queueFile, $t, $enc)
+}
+
+function Build-IngestPrompt {
+    param([string]$agentBody, [string]$clippingPath, [string]$indexPath, [string]$repoRoot)
+    $sb = New-Object System.Text.StringBuilder
+    [void]$sb.AppendLine("You are running headless with full tool access in the JARVIS repo (root: $repoRoot). This is the autonomous INGEST pass for a web clipping -- no human will approve it. Use your tools to do the work. Do not ask questions; do not wait for input.")
+    [void]$sb.AppendLine("")
+    [void]$sb.AppendLine("Clipping to ingest: $clippingPath")
+    [void]$sb.AppendLine("Wiki index:         $indexPath")
+    [void]$sb.AppendLine("")
+    [void]$sb.AppendLine("Do this:")
+    [void]$sb.AppendLine("1. Read JARVIS/wiki/CLAUDE.md (sections 4, 4a, 7a, 8, 10) for the ingest schema. Follow it exactly.")
+    [void]$sb.AppendLine("2. Read the clipping in full and read index.md.")
+    [void]$sb.AppendLine("3. GUARDRAILS -- if ANY of these trip, write NO wiki page. Instead append one line to $repoRoot\inbox.md exactly: '[CLIP-REVIEW] <title> -- <one-line why> -- $clippingPath', then end your reply with 'FLAGGED -- <which guardrail>'. The three triggers: (a) you cannot link the source to any entity page and there is no clear entity to stub; (b) the clipping path is under raw/chats/; (c) it contradicts an existing load-bearing claim.")
+    [void]$sb.AppendLine("4. Otherwise run the full ingest, section 4 steps 3-7: write pages/sources/<source-id>.md, create/update touched pages, satisfy the 4a connection check (at least one entity link, both directions), update index.md, append to log.md.")
+    [void]$sb.AppendLine("5. End your reply with ONE line: 'INGESTED -> <source-id> (touched N pages)' OR 'FLAGGED -- <which guardrail>'.")
+    [void]$sb.AppendLine("")
+    [void]$sb.AppendLine("=== clipper agent contract (your standing rules) ===")
+    [void]$sb.AppendLine($agentBody)
+    return $sb.ToString()
+}
+
+function Invoke-Ingest {
+    # Phase 2: tool-enabled, skip-permissions claude pass that actually writes the wiki.
+    param([string]$sourceId, [string]$clippingPath)
+    $agentBody = Strip-Frontmatter (Read-Utf8 $AgentFile)
+    $prompt    = Build-IngestPrompt $agentBody $clippingPath $IndexFile $RepoRoot
+    Write-Log "  INGEST pass: invoking claude ($IngestModel, tools on)..."
+    $out = ""
+    Push-Location $RepoRoot
+    $prevOut = [Console]::OutputEncoding
+    $prevIn  = [Console]::InputEncoding
+    [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+    [Console]::InputEncoding  = New-Object System.Text.UTF8Encoding($false)
+    try {
+        $out = $prompt | & $ClaudeExe -p --model $IngestModel --dangerously-skip-permissions --max-turns 60 2>&1 | Out-String
+    } catch {
+        Write-Log "  ingest failed: $($_.Exception.Message)"
+        $out = $null
+    } finally {
+        [Console]::OutputEncoding = $prevOut
+        [Console]::InputEncoding  = $prevIn
+        Pop-Location
+    }
+    if ($null -eq $out) { return $null }
+    return $out.Trim()
+}
+
 function Process-Clipping {
     param([string]$path)
 
@@ -265,11 +339,43 @@ function Process-Clipping {
     Write-Utf8NoBom $queueFile ($header + $brief.Trim() + "`r`n")
     Write-Log "  wrote brief: $queueFile"
 
-    $stamp     = Get-Date -Format "yyyy-MM-dd HH:mm"
-    $inboxLine = "- [$stamp] clipping queued: **$title** -- run ``/ingest $sourceId``"
-    Append-Utf8NoBom $InboxFile $inboxLine
+    # --- Phase 2: act on the recommendation (autonomous) ---
+    $stamp = Get-Date -Format "yyyy-MM-dd HH:mm"
+    $rec   = Get-Recommendation $brief
+    Write-Log "  recommendation: $rec"
 
-    Send-Toast "JARVIS - clipping queued" $title
+    switch ($rec) {
+        "SKIP" {
+            Set-QueueStatus $queueFile "skipped"
+            Write-Log "  SKIP -- no wiki write, no inbox entry"
+            # Deliberately quiet: skips shouldn't nag.
+        }
+        "DEFER" {
+            Set-QueueStatus $queueFile "deferred"
+            Append-Utf8NoBom $InboxFile "- [$stamp] [CLIP-DEFER] **$title** -- brief at queue/clippings/$sourceId.md"
+            Send-Toast "JARVIS - clipping deferred" $title
+        }
+        default {
+            # INGEST (or UNKNOWN, handled conservatively by the agent's guardrails).
+            $result = Invoke-Ingest $sourceId $path
+            if ($null -eq $result -or $result -eq "") {
+                Set-QueueStatus $queueFile "ingest-error"
+                Append-Utf8NoBom $InboxFile "- [$stamp] [CLIP-REVIEW] **$title** -- auto-ingest errored, run ``/ingest $sourceId`` manually"
+                Write-Log "  ingest pass returned nothing -- flagged for manual /ingest"
+                Send-Toast "JARVIS - clipping ingest failed" $title
+            } elseif ($result -match '(?i)\bFLAGGED\b') {
+                Set-QueueStatus $queueFile "flagged"
+                Write-Log "  FLAGGED by guardrail: $($result -split "`n" | Select-Object -Last 1)"
+                # The agent already appended its own [CLIP-REVIEW] line to inbox.md.
+                Send-Toast "JARVIS - clipping needs review" $title
+            } else {
+                Set-QueueStatus $queueFile "ingested"
+                Write-Log "  INGESTED: $($result -split "`n" | Select-Object -Last 1)"
+                Append-Utf8NoBom $InboxFile "- [$stamp] clipping ingested (auto): **$title**"
+                Send-Toast "JARVIS - clipping ingested" $title
+            }
+        }
+    }
 }
 
 # --- main ---
