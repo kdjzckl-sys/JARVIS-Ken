@@ -26,11 +26,15 @@ Limits (v1):
   - Converse mode (decide / coach) refuses cleanly over text — the
     voice loop assumes mic-stays-open semantics. Phase 3 will give it
     a text-friendly equivalent (each user message = one turn answer).
-  - No file/voice/photo attachments yet; text in, text out.
+  - No voice attachments yet. Photos ARE handled: an inbound photo (or
+    image document) is downloaded into the Lambo field-capture inbox
+    (areas/<pipeline>/lambo/inbox/) for later `/dispatch lambo ingest`.
+    Capture is decoupled from OCR — the dispatch path stays text-only.
   - One bot ⇄ one or more allowed chats; no group support.
 """
 from __future__ import annotations
 
+import datetime as _dt
 import json
 import logging
 import os
@@ -40,6 +44,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from pathlib import Path
 from typing import Callable, Optional
 
 from .orchestrator import Orchestrator
@@ -47,6 +52,13 @@ from .orchestrator import Orchestrator
 log = logging.getLogger("jarvis_voice.text_channel")
 
 _TG_API = "https://api.telegram.org/bot{token}/{method}"
+# Telegram file downloads live on a different path than the Bot API methods.
+_TG_FILE = "https://api.telegram.org/file/bot{token}/{file_path}"
+
+# Caption keywords that route a field photo to the Auctus (B2B) pipeline.
+# Everything else defaults to the internship (D2D field-capture) inbox —
+# that's the whole reason this path exists: snap a tally sheet on the doors.
+_AUCTUS_HINTS = ("auctus", "b2b")
 
 
 class TelegramChannel:
@@ -182,10 +194,10 @@ class TelegramChannel:
         msg = upd.get("message") or {}
         chat = msg.get("chat") or {}
         chat_id = chat.get("id")
-        text = (msg.get("text") or "").strip()
-        if chat_id is None or not text:
+        if chat_id is None:
             return
 
+        # Allowlist gate is shared by both the photo and text paths.
         if int(chat_id) not in self.allowed:
             log.warning(
                 "Rejecting Telegram message from chat_id=%s (not on allowlist). "
@@ -193,6 +205,19 @@ class TelegramChannel:
                 chat_id,
             )
             self._send(chat_id, "Not authorized.")
+            return
+
+        # Photo / image-document → Lambo field-capture inbox. This decouples
+        # capture (instant, phone-native) from OCR (happens in Claude Code via
+        # `/dispatch lambo ingest`). We do NOT OCR here — the Hermes dispatch
+        # path is text-only; this just lands the file where the ingest looks.
+        image = _pick_image(msg)
+        if image is not None:
+            self._handle_photo(chat_id, msg, image)
+            return
+
+        text = (msg.get("text") or "").strip()
+        if not text:
             return
 
         log.info("telegram <- %s: %r", chat_id, text[:120])
@@ -218,6 +243,89 @@ class TelegramChannel:
         reply = self._format_reply(result)
         if reply:
             self._send(chat_id, reply)
+
+    # ------------------------------------------------------------------
+    # Photo / field-capture handling (Lambo inbox)
+    # ------------------------------------------------------------------
+
+    def _handle_photo(self, chat_id: int, msg: dict, image: "tuple[str, str]") -> None:
+        """Download a Telegram photo into the right Lambo inbox folder.
+
+        `image` is (file_id, suggested_ext). The caption (if any) routes the
+        pipeline and is saved as a sidecar `.txt` so Lambo's ingest picks up
+        the field context ("Maple St, 45 doors") alongside the image.
+        """
+        file_id, ext = image
+        caption = (msg.get("caption") or "").strip()
+        pipeline = _route_pipeline(caption)
+
+        try:
+            data = self._download_telegram_file(file_id)
+        except Exception:
+            log.exception("Telegram photo download failed (file_id=%s).", file_id)
+            self._send(chat_id, "Couldn't pull that photo off Telegram. Try again?")
+            return
+
+        inbox = (
+            Path(self.orchestrator.repo_root)
+            / "areas" / pipeline / "lambo" / "inbox"
+        )
+        try:
+            inbox.mkdir(parents=True, exist_ok=True)
+        except Exception:
+            log.exception("Could not create Lambo inbox at %s.", inbox)
+            self._send(chat_id, "Saved-folder isn't reachable. Check the daemon's repo path.")
+            return
+
+        stamp = _dt.datetime.now().strftime("%Y%m%d-%H%M%S")
+        base = f"tg-{stamp}-{chat_id}"
+        img_path = inbox / f"{base}{ext}"
+        # Avoid clobbering when two photos land in the same second (Telegram
+        # albums arrive as separate messages with identical timestamps).
+        n = 1
+        while img_path.exists():
+            img_path = inbox / f"{base}-{n}{ext}"
+            n += 1
+        try:
+            img_path.write_bytes(data)
+            if caption:
+                img_path.with_suffix(".txt").write_text(caption, encoding="utf-8")
+        except Exception:
+            log.exception("Could not write photo to %s.", img_path)
+            self._send(chat_id, "Got the photo but couldn't save it. Check disk/permissions.")
+            return
+
+        queued = _count_inbox(inbox)
+        log.info("telegram photo -> %s (queued=%d, pipeline=%s)", img_path, queued, pipeline)
+
+        heic_warn = (
+            "\n⚠️ That's a HEIC — OCR may fail. Send as a *photo* (compressed), "
+            "not a file, so Telegram converts it to JPEG."
+            if ext.lower() in (".heic", ".heif") else ""
+        )
+        cap_note = f"\nCaption saved: \"{caption}\"" if caption else ""
+        self._send(
+            chat_id,
+            f"📸 Saved to {pipeline} inbox ({queued} queued).{cap_note}"
+            f"\nRun `/dispatch lambo ingest` in Claude Code to log it.{heic_warn}",
+        )
+
+    def _download_telegram_file(self, file_id: str) -> bytes:
+        """Two-step Telegram download: getFile → fetch from the file CDN."""
+        # 1) getFile resolves the file_id to a server-side relative path.
+        meta_url = _TG_API.format(token=self.token, method="getFile")
+        meta_url = f"{meta_url}?{urllib.parse.urlencode({'file_id': file_id})}"
+        req = urllib.request.Request(meta_url, method="GET")
+        with urllib.request.urlopen(req, timeout=15, context=self._ssl_ctx) as resp:
+            meta = json.loads(resp.read() or b"{}")
+        if not meta.get("ok"):
+            raise RuntimeError(f"getFile not ok: {meta!r}")
+        file_path = meta["result"]["file_path"]
+        # 2) Download the bytes from the file endpoint (note: NOT the API path).
+        dl_url = _TG_FILE.format(token=self.token, file_path=file_path)
+        req = urllib.request.Request(dl_url, method="GET")
+        with urllib.request.urlopen(req, timeout=30, context=self._ssl_ctx) as resp:
+            return resp.read()
 
     @staticmethod
     def _format_reply(result) -> Optional[str]:
@@ -280,6 +388,49 @@ class TelegramChannel:
             log.warning("Telegram sendMessage HTTP %s: %s", e.code, e.reason)
         except Exception:
             log.exception("Telegram sendMessage failed.")
+
+
+def _pick_image(msg: dict) -> "Optional[tuple[str, str]]":
+    """Return (file_id, ext) for an inbound image, else None.
+
+    Telegram sends a compressed image two ways:
+      - `photo`: a list of PhotoSize, ascending; the last is largest and is
+        always JPEG (Telegram transcodes) — preferred, dodges HEIC entirely.
+      - `document`: an uncompressed file. Only treat it as an image when its
+        mime_type is image/*; keep the original extension (may be HEIC).
+    """
+    photos = msg.get("photo")
+    if isinstance(photos, list) and photos:
+        largest = photos[-1]
+        fid = largest.get("file_id")
+        if fid:
+            return (fid, ".jpg")
+    doc = msg.get("document") or {}
+    mime = (doc.get("mime_type") or "").lower()
+    if mime.startswith("image/") and doc.get("file_id"):
+        name = doc.get("file_name") or ""
+        ext = os.path.splitext(name)[1] or ("." + mime.split("/", 1)[1].split(";")[0])
+        return (doc["file_id"], ext)
+    return None
+
+
+def _route_pipeline(caption: str) -> str:
+    """internships (default, D2D field capture) unless the caption says auctus."""
+    low = (caption or "").lower()
+    if any(h in low for h in _AUCTUS_HINTS):
+        return "auctus"
+    return "internships"
+
+
+def _count_inbox(inbox: Path) -> int:
+    """Count capture files queued in an inbox (skip README.md + processed/)."""
+    try:
+        return sum(
+            1 for p in inbox.iterdir()
+            if p.is_file() and p.name.lower() != "readme.md"
+        )
+    except Exception:
+        return 0
 
 
 def build_from_env(

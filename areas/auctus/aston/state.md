@@ -8,3 +8,4 @@ One line per run. Format: `YYYY-MM-DD | <campaign / topic> | platform | angle pi
 - 2026-05-26 08:00 | Weekly pulse. Run your standard method on your coverage area. Surface the most c | slug: weekly-pulse-run-your-standard-method-on-your-co
 - 2026-06-02 | NJ real estate wedge content — Hudson Landlord Ops + Broker Back Office + founder regulatory-shock POV | LinkedIn + Email | angle: Tyler-portal (Wedge 1) + TC-cost-math (Wedge 2) + regulation-is-the-trigger (founder POV) | slug: nj-real-estate-wedge-content
 - 2026-06-02 13:39 | marketing attempt | slug: marketing-attempt
+- 2026-06-03 11:33 | buy information | slug: buy-information
