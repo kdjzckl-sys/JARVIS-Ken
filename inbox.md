@@ -75,3 +75,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-02 08:49] aston ran — JARVIS/wiki/raw/agents/aston/2026-06-02-nj-real-estate-wedge-content.md (turns=7, cost=$1.1727)
 [2026-06-02 08:56] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-06-02-real-estate-sequence.md (turns=5, cost=$3.5575)
 [2026-06-02 09:42] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-06-02-real-estate.md (turns=18, cost=$8.1456)
+[2026-06-03 10:26] kenny ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-06-03T10-02-27.log) (turns=1, cost=$0)
+[2026-06-03 10:26] bugatti ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bugatti\2026-06-03T10-02-27.log) (turns=1, cost=$0)
+[2026-06-03 10:26] vision ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\vision\2026-06-03T10-02-27.log) (turns=1, cost=$0)
