@@ -40,6 +40,7 @@ from .subagent_client import SubagentClient, dispatch_async, parse_handoff
 from .events_bridge import emit as emit_event
 from .shell_exec import execute as shell_execute
 from .actions import open_url
+from .app_bridge import query as app_query_run
 from .vault import VaultWriteError, append, list_area_slugs
 
 log = logging.getLogger("jarvis_voice.orchestrator")
@@ -127,6 +128,32 @@ _SITE_SEARCH = {
     "linkedin": "https://www.linkedin.com/search/results/all/?keywords={q}",
     "github": "https://github.com/search?q={q}",
 }
+
+# High-precision account-query cues. When one matches we route straight to
+# app_query (read Kenneth's live Gmail/Calendar/Drive) without paying the LLM
+# classifier round-trip. Tight by design — anchored on possessives ("my
+# calendar", "email me") so a passing mention of "calendar" in a note doesn't
+# trip it. Ambiguous phrasings still fall through to the LLM classifier, which
+# also knows app_query. Order matters: this runs after the agent-wrapper check
+# so "ask mercedes about my calendar" still dispatches to Mercedes.
+_APP_QUERY_RE = re.compile(
+    r"(?:"
+    r"\bon\s+my\s+(?:calendar|schedule|agenda)\b"
+    r"|\bmy\s+(?:calendar|schedule|agenda)\b"
+    r"|\bam\s+i\s+free\b"
+    r"|\b(?:next|upcoming)\s+(?:meeting|event|appointment)\b"
+    r"|\bwhat(?:'?s| is| does)?\s+my\s+(?:day|week|schedule)\b"
+    r"|\b(?:check|read)\s+my\s+(?:e-?mail|inbox|mail)\b"
+    r"|\b(?:any|new|unread)\s+(?:e-?mails?|inbox|messages?)\b"
+    r"|\bmy\s+(?:e-?mail|inbox)\b"
+    r"|\be-?mail(?:ed)?\s+me\b"
+    r"|\be-?mails?\s+from\b"
+    r"|\b(?:what'?s|currently)\s+playing\b"
+    r"|\bin\s+my\s+(?:google\s+)?drive\b"
+    r"|\bmy\s+(?:google\s+)?drive\b"
+    r")",
+    re.IGNORECASE,
+)
 
 # Interrogative openers — "pull up what I decided about X" is a recall, not a
 # web search. When `thing` starts with one of these and no site was named,
@@ -459,6 +486,12 @@ class Orchestrator:
         if first in ("park", "decide", "decision", "capture") or ":" in utterance.split(" ", 1)[0]:
             return self._vault_write(utterance, mode="directed")
 
+        # High-confidence account queries → read live Gmail/Calendar/Drive.
+        # Deterministic, skips the LLM classifier. Runs after vault verbs so an
+        # explicit "decide: …" or "park …" still wins.
+        if _APP_QUERY_RE.search(utterance):
+            return self._app_query(utterance)
+
         # Strong action verbs — don't write to vault, route to LLM classifier.
         if first in _ACTION_VERBS:
             return None  # let stage 2 handle
@@ -472,9 +505,9 @@ class Orchestrator:
     _CLASSIFIER_PROMPT = """You are JARVIS's intent classifier. The user just spoke. Decide what action to take.
 
 Return ONLY a JSON object, no prose, with these fields:
-  "action":  one of "self_answer" | "vault_write" | "shell" | "dispatch" | "recall"
+  "action":  one of "self_answer" | "vault_write" | "shell" | "dispatch" | "recall" | "app_query"
   "agent":   when action=dispatch, one of "mercedes" | "aston" | "bugatti" | "ferrari" | "bmw" | "bolt" | "midas" | "pagani" | "extro" | "ford" | "kenny" | "nissan" | "ultron" | "vision" | "structuro"; else null
-  "task":    when action=dispatch, the cleaned task for the agent (drop the codename); else null
+  "task":    when action=dispatch, the cleaned task for the agent (drop the codename); when action=app_query, the cleaned question to ask of his accounts (strip "hey jarvis", "can you", etc.); else null
   "command": when action=shell, the exact Windows command to run; else null
   "answer":  when action=self_answer, a short spoken reply (<=2 sentences); else null
   "query":   when action=recall, a cleaned keyword search query for the vault (strip "hey jarvis", "what did I", "remind me", etc. — keep the nouns that matter); else null
@@ -498,9 +531,12 @@ Agent routing — pick dispatch even when the user did NOT name a codename:
 
 Other actions:
 - recall      = the answer is something Kenneth ALREADY stored in his second brain: past decisions, notes, area state, prior agent briefs, people, concepts. Triggers: "what did I decide about…", "what do I know about…", "what's the state of…", "did I write anything on…", "remind me what X said…". Prefer recall over self_answer whenever the answer would plausibly live in his vault.
+- app_query   = the answer lives in Kenneth's LIVE connected accounts — Gmail, Google Calendar, Google Drive, Microsoft 365 / Outlook, Spotify. Read-only lookups about his real email, schedule, files, or what's playing. Triggers: "what's on my calendar", "am I free Thursday", "did <person> email me back", "any unread from <x>", "find my <doc> in Drive", "when's my next meeting", "what's currently playing". This reads his actual accounts, NOT his vault (that's recall) and NOT general knowledge (that's self_answer).
 - shell       = launching apps, opening URLs/files, simple Windows commands.
 - vault_write = the user wants to capture a thought, log a status, park work.
-- self_answer = a short factual question answerable from general knowledge in one line — NOT something stored in his vault (that's recall).
+- self_answer = a short factual question answerable from general knowledge in one line — NOT something stored in his vault (recall) and NOT in his accounts (app_query).
+
+Distinguish carefully: "what did I decide about pricing" = recall (his notes). "what's on my calendar tomorrow" = app_query (his live Google Calendar). "what's the capital of France" = self_answer.
 
 If the task obviously belongs to an agent above, return dispatch even when the user said "find me ..." or "draft a ...". Do NOT default to vault_write when an agent is the natural owner.
 
@@ -549,6 +585,10 @@ Return JSON only."""
         if action == "recall":
             query = (data.get("query") or utterance).strip()
             return self._recall(query)
+
+        if action == "app_query":
+            task = (data.get("task") or utterance).strip()
+            return self._app_query(task)
 
         if action == "self_answer":
             answer = (data.get("answer") or "").strip()
@@ -641,6 +681,20 @@ Rules:
             log.exception("Recall answer composition failed; falling back to top snippet.")
             return _snippet_fallback(snippets)
         return answer or _snippet_fallback(snippets)
+
+    def _app_query(self, task: str) -> OrchestratorResult:
+        """Read Kenneth's live accounts (Gmail/Calendar/Drive/M365/Spotify).
+
+        Delegates to the app_bridge, which shells out to the local `claude` CLI
+        with a read-only connector allow-list. Soft-fails to a spoken error line —
+        never raises — so any channel can ship the result uniformly.
+        """
+        self._bus.update(main="thinking")
+        res = app_query_run(task)
+        return OrchestratorResult(
+            "app_query", res.answer,
+            {"task": task, "ok": res.ok, "reason": res.reason},
+        )
 
     def _pull_up(self, thing: str, site: str) -> OrchestratorResult:
         """Resolve 'pull up <thing> [on <site>]' to a URL and open it.
