@@ -223,11 +223,13 @@
   },
   "active": "937b73e3a8d345df",
   "lastOpenFiles": [
-    "wiki/raw/agents/bmw/2026-06-02-nj-nymetro-re-200-expansion.md",
+    "wiki/raw/agents/bmw/2026-06-02-real-estate-sequence.md",
     "wiki/raw/agents/bmw/2026-06-02-master-re-leads.md",
+    "wiki/raw/agents/bmw/2026-05-26-nj-nymetro-landlord-ops-title-expansion.csv.tmp.31544.e700b19ba575",
+    "wiki/raw/agents/bmw/2026-05-26-nj-nymetro-landlord-ops-title-expansion.md.best.bak",
+    "wiki/raw/agents/bmw/2026-06-02-nj-nymetro-re-200-expansion.md",
     "wiki/raw/agents/bmw/2026-05-26-nj-nymetro-landlord-ops-title-expansion.md",
     "wiki/raw/agents/bmw/2026-06-02-hudson-manhattan-brokers.md",
-    "wiki/raw/agents/bmw/2026-06-02-real-estate-sequence.md",
     "Chaos Tracker.md",
     "wiki/raw/agents/aston/2026-05-22-real-estate-nj-metro.md",
     "wiki/raw/agents/aston/2026-06-02-nj-real-estate-wedge-content.md",
@@ -243,8 +245,6 @@
     "wiki/index.md.tmp.17428.37577e34cef1",
     "wiki/index.md.tmp.17428.1a4044a7fd6c",
     "wiki/pages/concepts/hudson-county-real-estate.md.tmp.17428.f9ed686c6349",
-    "wiki/pages/concepts/hudson-county-real-estate.md.tmp.17428.d428e7dc02d4",
-    "wiki/pages/entities/auctus-systems-and-ops.md.tmp.17428.b5850e65bdd2",
     "wiki/pages/entities/prime-real-estate-group.md",
     "wiki/pages/sources/2026-06-02-bmw-hudson-county-re-brokerages-netnew.md",
     "wiki/raw/agents/bmw/2026-06-02-hudson-county-re-brokerages-netnew.md",
@@ -257,7 +257,6 @@
     "wiki/pages/sources/2026-05-20-ford-girard-mimetic-theory.md",
     "wiki/pages/concepts/supabase-auth-model.md",
     "wiki/pages/concepts/supabase-rls.md",
-    "wiki/pages/entities/supabase.md",
-    "wiki/pages/sources/2026-05-26-vision-jwt-vs-sessions-supabase-nextjs.md"
+    "wiki/pages/entities/supabase.md"
   ]
 }
