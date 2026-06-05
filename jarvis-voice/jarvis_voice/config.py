@@ -175,6 +175,47 @@ class TelegramSettings:
 
 
 @dataclass(frozen=True)
+class SmsSettings:
+    """Mobile text channel via Twilio SMS — for a phone that can't run Telegram.
+
+    Disabled by default. To enable: create a Twilio account, buy a number, put
+    TWILIO_ACCOUNT_SID + TWILIO_AUTH_TOKEN in .env, expose the daemon via a
+    tunnel, point the number's inbound webhook at <tunnel>/sms, set public_url
+    to that exact URL, and add your phone numbers to allowed_numbers.
+    """
+    enabled: bool
+    account_sid_env: str          # env var holding the Twilio Account SID
+    auth_token_env: str           # env var holding the Twilio Auth Token
+    from_number: str              # the Twilio number JARVIS sends from (E.164)
+    allowed_numbers: list[str]    # allowlist of sender numbers (E.164)
+    public_url: str               # exact URL Twilio POSTs to (for signature check)
+    host: str                     # local bind host (tunnel forwards here)
+    port: int                     # local bind port
+
+
+@dataclass(frozen=True)
+class EmailSettings:
+    """Mobile text channel via email (IMAP poll in, SMTP out). Zero-cost, no
+    new service, no inbound exposure — for a phone that can't run Telegram.
+
+    Disabled by default. To enable: use a dedicated mailbox, create an app
+    password (Gmail: needs 2FA), put it in .env, set the address + your sender
+    allowlist, set enabled: true.
+    """
+    enabled: bool
+    address: str                  # the mailbox JARVIS owns and replies from
+    password_env: str             # env var holding that mailbox's app password
+    allowed_senders: list[str]    # allowlist of From addresses
+    imap_host: str
+    imap_port: int
+    smtp_host: str
+    smtp_port: int
+    require_verified_sender: bool  # require DMARC/SPF pass (anti-spoof)
+    poll_interval_s: int
+    mailbox: str                  # IMAP folder to watch
+
+
+@dataclass(frozen=True)
 class Config:
     vault_path: Path
     wake_word: WakeWordConfig
@@ -190,6 +231,8 @@ class Config:
     orchestrator: OrchestratorSettings
     shell: ShellSettings
     telegram: TelegramSettings
+    sms: SmsSettings
+    email: EmailSettings
     notifier: NotifierSettingsCfg
     aec: AecSettings
 
@@ -298,6 +341,8 @@ def load_config(path: Path | str) -> Config:
         orchestrator=_parse_orchestrator(raw.get("orchestrator", {})),
         shell=_parse_shell(raw.get("shell", {})),
         telegram=_parse_telegram(raw.get("telegram", {})),
+        sms=_parse_sms(raw.get("sms", {})),
+        email=_parse_email(raw.get("email", {})),
         notifier=_parse_notifier(raw.get("notifier", {})),
         aec=_parse_aec(raw.get("aec", {})),
     )
@@ -392,4 +437,39 @@ def _parse_telegram(raw: dict) -> TelegramSettings:
         token_env=str(raw.get("token_env", "TELEGRAM_BOT_TOKEN")),
         allowed_chat_ids=ids,
         poll_timeout_s=int(raw.get("poll_timeout_s", 25)),
+    )
+
+
+def _parse_sms(raw: dict) -> SmsSettings:
+    raw = raw or {}
+    nums_raw = raw.get("allowed_numbers", []) or []
+    nums = [str(n).strip() for n in nums_raw if str(n).strip()]
+    return SmsSettings(
+        enabled=bool(raw.get("enabled", False)),
+        account_sid_env=str(raw.get("account_sid_env", "TWILIO_ACCOUNT_SID")),
+        auth_token_env=str(raw.get("auth_token_env", "TWILIO_AUTH_TOKEN")),
+        from_number=str(raw.get("from_number", "") or ""),
+        allowed_numbers=nums,
+        public_url=str(raw.get("public_url", "") or ""),
+        host=str(raw.get("host", "127.0.0.1")),
+        port=int(raw.get("port", 8770)),
+    )
+
+
+def _parse_email(raw: dict) -> EmailSettings:
+    raw = raw or {}
+    senders_raw = raw.get("allowed_senders", []) or []
+    senders = [str(a).strip() for a in senders_raw if str(a).strip()]
+    return EmailSettings(
+        enabled=bool(raw.get("enabled", False)),
+        address=str(raw.get("address", "") or ""),
+        password_env=str(raw.get("password_env", "JARVIS_EMAIL_PASSWORD")),
+        allowed_senders=senders,
+        imap_host=str(raw.get("imap_host", "imap.gmail.com")),
+        imap_port=int(raw.get("imap_port", 993)),
+        smtp_host=str(raw.get("smtp_host", "smtp.gmail.com")),
+        smtp_port=int(raw.get("smtp_port", 587)),
+        require_verified_sender=bool(raw.get("require_verified_sender", True)),
+        poll_interval_s=int(raw.get("poll_interval_s", 20)),
+        mailbox=str(raw.get("mailbox", "INBOX")),
     )

@@ -199,6 +199,66 @@ telegram:
   poll_timeout_s: 25             # long-poll window; 25 is the sweet spot
 
 # ─────────────────────────────────────────────────────────────────────────
+# SMS — mobile text channel via Twilio. For a phone that can't run Telegram;
+# uses native Messages, no app install. Inbound is a webhook (not a poll), so
+# it needs a public tunnel pointing at host:port below.
+#
+# Setup:
+#   1. Twilio account → buy a number → copy Account SID + Auth Token
+#   2. Put TWILIO_ACCOUNT_SID=... and TWILIO_AUTH_TOKEN=... in jarvis-voice/.env
+#   3. Stand up a tunnel to host:port, e.g.
+#        cloudflared tunnel --url http://127.0.0.1:8770
+#   4. In the Twilio console, set the number's "A message comes in" webhook to
+#        <your-tunnel-url>/sms   (HTTP POST)
+#   5. Set public_url below to that EXACT url (used for signature validation)
+#   6. Add your phone numbers (E.164, e.g. +12015551234) to allowed_numbers
+#   7. Set enabled: true
+#
+# Security: every inbound text is verified by Twilio signature (fail-closed —
+# no public_url or bad signature = rejected) AND must come from an allowed
+# number. Bind host stays loopback; the tunnel is the only way in.
+# ─────────────────────────────────────────────────────────────────────────
+sms:
+  enabled: false
+  account_sid_env: TWILIO_ACCOUNT_SID
+  auth_token_env: TWILIO_AUTH_TOKEN
+  from_number: ""                # your Twilio number, E.164 e.g. "+12015550123"
+  allowed_numbers: []            # your phone(s), E.164 e.g. ["+12015551234"]
+  public_url: ""                 # exact webhook URL Twilio posts to, e.g. "https://abc.trycloudflare.com/sms"
+  host: "127.0.0.1"              # local bind — the tunnel forwards here
+  port: 8770
+
+# ─────────────────────────────────────────────────────────────────────────
+# Email — mobile text channel, zero-cost. IMAP poll in, SMTP out. For a phone
+# that can't run Telegram; uses native Mail, no app install, no inbound
+# exposure (the daemon reaches out, nothing reaches in).
+#
+# Setup (Gmail example):
+#   1. Use a DEDICATED mailbox (e.g. jarvis.you@gmail.com), not your main inbox
+#   2. Enable 2FA on it, then create an App Password
+#        (Google Account → Security → App passwords)
+#   3. Put JARVIS_EMAIL_PASSWORD=<that app password> in jarvis-voice/.env
+#   4. Set address below + add your sending address(es) to allowed_senders
+#   5. Set enabled: true
+#
+# To use it: email that mailbox from an allowed address. Subject is ignored;
+# the body is the message. JARVIS replies in-thread. require_verified_sender
+# drops mail that fails DMARC/SPF (anti-spoof) — leave on for major providers.
+# ─────────────────────────────────────────────────────────────────────────
+email:
+  enabled: false
+  address: ""                    # the mailbox JARVIS owns, e.g. "jarvis.you@gmail.com"
+  password_env: JARVIS_EMAIL_PASSWORD
+  allowed_senders: []            # addresses you'll email FROM, e.g. ["you@icloud.com"]
+  imap_host: imap.gmail.com
+  imap_port: 993
+  smtp_host: smtp.gmail.com
+  smtp_port: 587
+  require_verified_sender: true  # require DMARC/SPF pass; loosen only if a legit sender fails
+  poll_interval_s: 20
+  mailbox: INBOX
+
+# ─────────────────────────────────────────────────────────────────────────
 # Outbound notifier — proactive nudges (drift, stale parks, missing contract).
 #
 # Stay-quiet rule: if no check trips, nothing is sent. No heartbeats.
@@ -207,7 +267,7 @@ telegram:
 notifier:
   enabled: false
   cron: "0 9 * * *"              # daily 09:00 local
-  channels: ["telegram"]         # subset of ["telegram", "voice"]
+  channels: ["telegram"]         # subset of ["telegram", "sms", "email", "voice"]
   contract_required_by_hour: 10  # nudge if no focus contract by this hour (0 disables)
   stale_park_days: 14            # nudge if any parked area is older than this (0 disables)
   inbox_threshold: 10            # nudge if inbox has >= this many items (0 disables)

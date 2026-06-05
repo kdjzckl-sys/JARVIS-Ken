@@ -42,6 +42,8 @@ from .speaker import Speaker
 from .status_bus import get_bus
 from .subagent_client import AgentConfig as _AgentCfg, SubagentClient
 from .text_channel import build_from_env as _build_telegram
+from .sms_channel import build_from_env as _build_sms
+from .email_channel import build_from_env as _build_email
 from .transcriber import Transcriber, make_transcriber
 from .vad_capture import VadCapture
 from .vault import VaultWriteError, append, list_area_slugs
@@ -750,6 +752,40 @@ def main() -> int:
             poll_timeout_s=cfg.telegram.poll_timeout_s,
         )
 
+    # SMS text channel — for a phone that can't run Telegram. Only spawned if
+    # enabled AND the Twilio creds are present in env. Inbound is a webhook, so
+    # it also needs a public tunnel pointed at <host:port> and public_url set.
+    sms_channel = None
+    if cfg.sms.enabled and orchestrator is not None:
+        sms_channel = _build_sms(
+            cfg.sms.account_sid_env,
+            cfg.sms.auth_token_env,
+            cfg.sms.from_number,
+            cfg.sms.allowed_numbers,
+            cfg.sms.public_url,
+            orchestrator,
+            host=cfg.sms.host,
+            port=cfg.sms.port,
+        )
+
+    # Email text channel — zero-cost, no inbound exposure. IMAP poll + SMTP.
+    # Only spawned if enabled AND the app-password env var is set.
+    email_channel = None
+    if cfg.email.enabled and orchestrator is not None:
+        email_channel = _build_email(
+            cfg.email.address,
+            cfg.email.password_env,
+            cfg.email.allowed_senders,
+            orchestrator,
+            imap_host=cfg.email.imap_host,
+            imap_port=cfg.email.imap_port,
+            smtp_host=cfg.email.smtp_host,
+            smtp_port=cfg.email.smtp_port,
+            require_verified_sender=cfg.email.require_verified_sender,
+            poll_interval_s=cfg.email.poll_interval_s,
+            mailbox=cfg.email.mailbox,
+        )
+
     # Outbound notifier — proactive nudges on a cron. Channels are wired
     # only if their target is live (Telegram present, speaker always is).
     notifier: Optional[Notifier] = None
@@ -765,6 +801,8 @@ def main() -> int:
                 contract_required_by_hour=cfg.notifier.contract_required_by_hour,
             ),
             send_telegram=telegram_channel.broadcast if telegram_channel is not None else None,
+            send_sms=sms_channel.broadcast if sms_channel is not None else None,
+            send_email=email_channel.broadcast if email_channel is not None else None,
             send_voice=speaker.say,
         )
 
@@ -799,6 +837,10 @@ def main() -> int:
             log.info("Scheduled refreshes: %s", [(s.codename, s.cron) for s in scheduled])
     if telegram_channel is not None:
         telegram_channel.start()
+    if sms_channel is not None:
+        sms_channel.start()
+    if email_channel is not None:
+        email_channel.start()
     if notifier is not None:
         notifier.start()
     log.info(
@@ -828,6 +870,10 @@ def main() -> int:
             agent_scheduler.stop()
         if telegram_channel is not None:
             telegram_channel.stop()
+        if sms_channel is not None:
+            sms_channel.stop()
+        if email_channel is not None:
+            email_channel.stop()
         if notifier is not None:
             notifier.stop()
         speaker.shutdown()
