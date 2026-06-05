@@ -16,7 +16,7 @@
 # Prompt injection and tool-use authorization in LLM agent systems (directly relevant to JARVIS's own agents + MCP scopes)  [done 2026-05-27]
 # Next.js server vs client component data-leak boundary — how secrets escape into the bundle and how to prevent it  [done 2026-05-31]
 # Secrets hygiene end to end: .env handling, git history scrubbing, rotation, and detection (what GitHub secret scanning actually catches)  [done 2026-06-01]
-OWASP Top 10 (2021) — work through each category with a concrete Next.js/Supabase exploit + fix
+# OWASP Top 10 (2021) — work through each category with a concrete Next.js/Supabase exploit + fix  [done 2026-06-05]
 
 ## Secure coding craft
 Input validation and output encoding done right — the difference, where each belongs, and the XSS/injection failure modes when you confuse them
