@@ -9,3 +9,4 @@ One line per run. Format: `YYYY-MM-DD | <campaign / topic> | platform | angle pi
 - 2026-06-02 | NJ real estate wedge content — Hudson Landlord Ops + Broker Back Office + founder regulatory-shock POV | LinkedIn + Email | angle: Tyler-portal (Wedge 1) + TC-cost-math (Wedge 2) + regulation-is-the-trigger (founder POV) | slug: nj-real-estate-wedge-content
 - 2026-06-02 13:39 | marketing attempt | slug: marketing-attempt
 - 2026-06-03 11:33 | buy information | slug: buy-information
+- 2026-06-05 | NJ real estate content set — Hudson Landlord Ops + Broker Back Office (fresh anchors) | LinkedIn + Email/DM | angle: scarcity-of-time (Wedge 1) + 40-hrs-buried-labor (Wedge 2) + rule-that's-gone why-now bridge | slug: nj-re-landlord-broker-content-set
