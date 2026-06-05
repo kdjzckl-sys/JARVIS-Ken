@@ -84,3 +84,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-05 10:00] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-05-premarket-brief.md (turns=9, cost=$1.721)
 [2026-06-05 10:01] vision ran — JARVIS/wiki/raw/agents/vision/2026-06-05-owasp-top-10-2021-nextjs-supabase.md (turns=9, cost=$1.5732)
 [2026-06-05 10:03] aston ran — JARVIS/wiki/raw/agents/aston/2026-06-05-nj-re-landlord-broker-content-set.md (turns=5, cost=$1.4629)
+[2026-06-05 10:09] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-05-26-nj-nymetro-landlord-ops-title-expansion.md (turns=6, cost=$3.9226)
