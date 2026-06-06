@@ -19,7 +19,7 @@
 # OWASP Top 10 (2021) — work through each category with a concrete Next.js/Supabase exploit + fix  [done 2026-06-05]
 
 ## Secure coding craft
-Input validation and output encoding done right — the difference, where each belongs, and the XSS/injection failure modes when you confuse them
+# Input validation and output encoding done right — the difference, where each belongs, and the XSS/injection failure modes when you confuse them  [done 2026-06-06]
 CSRF in 2026: SameSite cookies, double-submit, and when you still need a token
 Rate limiting that works: per-user vs per-IP, token bucket vs sliding window, and protecting AI endpoints from cost-abuse
 Idempotency keys and safe retries for payment/state-changing API routes

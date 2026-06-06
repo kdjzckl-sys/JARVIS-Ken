@@ -9,3 +9,4 @@
 - 2026-05-31 — Next.js server vs client component data-leak boundary → wiki/raw/agents/vision/2026-05-31-nextjs-server-client-data-leak-boundary.md (mode: concept)
 - 2026-06-01 — Secrets hygiene end to end (.env, history scrubbing, rotation, detection) → wiki/raw/agents/vision/2026-06-01-secrets-hygiene-end-to-end.md (mode: concept)
 - 2026-06-05 — OWASP Top 10 (2021) — each category with a concrete Next.js/Supabase exploit + fix → wiki/raw/agents/vision/2026-06-05-owasp-top-10-2021-nextjs-supabase.md (mode: concept)
+- 2026-06-06 — Input validation vs output encoding (the distinction, where each belongs, XSS/injection failure modes) → wiki/raw/agents/vision/2026-06-06-input-validation-vs-output-encoding.md (mode: concept)
