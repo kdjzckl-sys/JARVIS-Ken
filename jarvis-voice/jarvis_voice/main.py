@@ -42,6 +42,7 @@ from .speaker import Speaker
 from .status_bus import get_bus
 from .subagent_client import AgentConfig as _AgentCfg, SubagentClient
 from .text_channel import build_from_env as _build_telegram
+from .slack_channel import build_from_env as _build_slack
 from .sms_channel import build_from_env as _build_sms
 from .email_channel import build_from_env as _build_email
 from .transcriber import Transcriber, make_transcriber
