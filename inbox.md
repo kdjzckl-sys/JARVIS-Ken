@@ -89,3 +89,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-06 13:49] bugatti ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bugatti\2026-06-06T13-47-09.log) (turns=9, cost=$0.4594)
 [2026-06-06 13:52] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-06-weekend-market-read.md (turns=9, cost=$1.8179)
 [2026-06-06 13:53] vision ran — JARVIS/wiki/raw/agents/vision/2026-06-06-input-validation-vs-output-encoding.md (turns=9, cost=$1.7178)
+[2026-06-06 14:19] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-06-06-nj-nymetro-re-expansion-dated-signals-50-sequence.md (turns=6, cost=$5.5664)
