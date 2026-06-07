@@ -22,3 +22,8 @@ faster-whisper>=1.0.3     # local STT — used by post-wake intent capture too
 openai>=1.55.0
 python-dotenv>=1.0.1
 apscheduler>=3.10.4
+
+# Slack text channel (Socket Mode — outbound WebSocket, no tunnel). Only needed
+# if slack.enabled: true in config.yaml. The other text channels (Telegram,
+# SMS, email) are stdlib-only; Slack's Socket Mode protocol warrants the SDK.
+slack_sdk>=3.27.0

@@ -161,6 +161,7 @@ class Notifier:
         vault_path: Path,
         settings: NotifierSettings,
         send_telegram: Optional[Callable[[str], None]] = None,
+        send_slack: Optional[Callable[[str], None]] = None,
         send_sms: Optional[Callable[[str], None]] = None,
         send_email: Optional[Callable[[str], None]] = None,
         send_voice: Optional[Callable[[str], None]] = None,
@@ -168,6 +169,7 @@ class Notifier:
         self.vault = vault_path
         self.settings = settings
         self.send_telegram = send_telegram
+        self.send_slack = send_slack
         self.send_sms = send_sms
         self.send_email = send_email
         self.send_voice = send_voice
@@ -257,6 +259,12 @@ class Notifier:
                 sent_anywhere = True
             except Exception:
                 log.exception("Notifier telegram broadcast failed.")
+        if "slack" in channels and self.send_slack is not None:
+            try:
+                self.send_slack(body)
+                sent_anywhere = True
+            except Exception:
+                log.exception("Notifier slack broadcast failed.")
         if "sms" in channels and self.send_sms is not None:
             try:
                 self.send_sms(body)

@@ -184,9 +184,30 @@ orchestrator:
   confirm_destructive: true
 
 # ─────────────────────────────────────────────────────────────────────────
-# Telegram — mobile text channel. Off-desk reach for JARVIS.
+# Slack — PRIMARY off-desk text channel (replaces Telegram). Socket Mode:
+# the app dials out over a WebSocket, so no public webhook / tunnel needed.
 #
 # Setup:
+#   1. Create a Slack app (api.slack.com/apps → From scratch)
+#   2. Socket Mode → enable; generate an App-Level Token with connections:write
+#      → that's the xapp- token
+#   3. OAuth & Permissions → Bot Token Scopes: chat:write, im:history, im:read,
+#      im:write → Install to workspace → copy the xoxb- bot token
+#   4. Event Subscriptions → Subscribe to bot events: message.im
+#   5. Put SLACK_BOT_TOKEN=xoxb-… and SLACK_APP_TOKEN=xapp-… in jarvis-voice/.env
+#   6. DM the bot, find your Slack user ID (profile → ⋯ → Copy member ID),
+#      add it to allowed_user_ids; set enabled: true
+#   7. pip install slack_sdk   (the only channel that needs a dep)
+# ─────────────────────────────────────────────────────────────────────────
+slack:
+  enabled: false
+  bot_token_env: SLACK_BOT_TOKEN
+  app_token_env: SLACK_APP_TOKEN
+  allowed_user_ids: []           # your Slack user ID(s), e.g. ["U0123ABCD"]
+
+# ─────────────────────────────────────────────────────────────────────────
+# Telegram — legacy mobile text channel. Superseded by Slack above; kept for
+# anyone who prefers it. Leave disabled if you're on Slack.
 #   1. Create a bot with @BotFather → grab the token
 #   2. Put TELEGRAM_BOT_TOKEN=<token> in jarvis-voice/.env
 #   3. Get your chat ID from @userinfobot → add it to allowed_chat_ids
@@ -267,7 +288,7 @@ email:
 notifier:
   enabled: false
   cron: "0 9 * * *"              # daily 09:00 local
-  channels: ["telegram"]         # subset of ["telegram", "sms", "email", "voice"]
+  channels: ["slack"]            # subset of ["slack", "telegram", "sms", "email", "voice"]
   contract_required_by_hour: 10  # nudge if no focus contract by this hour (0 disables)
   stale_park_days: 14            # nudge if any parked area is older than this (0 disables)
   inbox_threshold: 10            # nudge if inbox has >= this many items (0 disables)

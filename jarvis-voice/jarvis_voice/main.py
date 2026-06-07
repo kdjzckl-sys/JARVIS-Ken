@@ -753,6 +753,18 @@ def main() -> int:
             poll_timeout_s=cfg.telegram.poll_timeout_s,
         )
 
+    # Slack text channel — primary off-desk doorway (replaces Telegram).
+    # Socket Mode: outbound WebSocket, no tunnel. Only spawned if enabled AND
+    # both Slack tokens are present in env.
+    slack_channel = None
+    if cfg.slack.enabled and orchestrator is not None:
+        slack_channel = _build_slack(
+            cfg.slack.bot_token_env,
+            cfg.slack.app_token_env,
+            cfg.slack.allowed_user_ids,
+            orchestrator,
+        )
+
     # SMS text channel — for a phone that can't run Telegram. Only spawned if
     # enabled AND the Twilio creds are present in env. Inbound is a webhook, so
     # it also needs a public tunnel pointed at <host:port> and public_url set.
@@ -802,6 +814,7 @@ def main() -> int:
                 contract_required_by_hour=cfg.notifier.contract_required_by_hour,
             ),
             send_telegram=telegram_channel.broadcast if telegram_channel is not None else None,
+            send_slack=slack_channel.broadcast if slack_channel is not None else None,
             send_sms=sms_channel.broadcast if sms_channel is not None else None,
             send_email=email_channel.broadcast if email_channel is not None else None,
             send_voice=speaker.say,
@@ -838,6 +851,8 @@ def main() -> int:
             log.info("Scheduled refreshes: %s", [(s.codename, s.cron) for s in scheduled])
     if telegram_channel is not None:
         telegram_channel.start()
+    if slack_channel is not None:
+        slack_channel.start()
     if sms_channel is not None:
         sms_channel.start()
     if email_channel is not None:
@@ -871,6 +886,8 @@ def main() -> int:
             agent_scheduler.stop()
         if telegram_channel is not None:
             telegram_channel.stop()
+        if slack_channel is not None:
+            slack_channel.stop()
         if sms_channel is not None:
             sms_channel.stop()
         if email_channel is not None:
