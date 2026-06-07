@@ -178,12 +178,26 @@ function edgeBrightness(
         : 1.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * WORK_PULSE_HZ * 2 * Math.PI));
     case "spawning":
     case "connecting":
-      return 0.75;
+      return 0.5;
     case "error":
       return reducedMotion ? 0.5 : 0.45 + 0.25 * Math.sin(t * 20);
     default:
-      return 0.9; // idle / at rest — every tendril clearly readable (well below the working highlight)
+      return 0.12; // idle / at rest — web nearly vanishes, leaving a clean orb + ring; working tendrils pop hard above this
   }
+}
+
+// Resting tendrils desaturate toward this cool HUD blue so the at-rest web reads
+// as one cohesive filament field, not 16 clashing brand colors. A working agent
+// snaps back to its own hue (mix factor 0) so the active path stands out.
+const REST_BLUE: [number, number, number] = (() => {
+  const c = new THREE.Color("#2f6ea5");
+  return [c.r, c.g, c.b];
+})();
+
+function restMix(phase: AgentPhase | undefined): number {
+  if (phase === "working") return 0; // full brand color when active
+  if (phase === "error" || phase === "connecting" || phase === "spawning") return 0.35;
+  return 0.62; // idle — mostly unified blue, a hint of the agent's color
 }
 
 // Tiny deterministic RNG so the dendrite topology is stable across renders.
@@ -350,12 +364,17 @@ function NeuralMesh({
           ? 0.4 + 0.6 * Math.max(0, Math.min(1, ba - 0.4))
           : edgeBrightness(phases[dv.b], t, reducedMotion);
       const br = ba * (1 - u) + bb * u;
-      // Hue is the agent's OWN colour along the whole tendril (no fade into
-      // JARVIS blue) — only the brightness fades toward the hub.
+      // Colour: the agent's own hue, but desaturated toward a unified HUD blue
+      // while at rest (restMix) so the idle web is calm rather than a rainbow.
+      // Brightness still fades toward the hub.
+      const km = restMix(phases[dv.a]);
       const ra = agentRGB[dv.a];
-      colArr[o] = ra[0] * br;
-      colArr[o + 1] = ra[1] * br;
-      colArr[o + 2] = ra[2] * br;
+      const cr = ra[0] * (1 - km) + REST_BLUE[0] * km;
+      const cg = ra[1] * (1 - km) + REST_BLUE[1] * km;
+      const cb = ra[2] * (1 - km) + REST_BLUE[2] * km;
+      colArr[o] = cr * br;
+      colArr[o + 1] = cg * br;
+      colArr[o + 2] = cb * br;
     }
     posBuf.needsUpdate = true;
     colBuf.needsUpdate = true;
@@ -426,11 +445,17 @@ function AgentLabels({
         const el = nodes.current.get(agent.codename);
         if (!el) continue;
         const entry = labelRegistry.current[agent.codename];
-        // Every agent's name stays fully readable: only the brief spawn /
-        // shutdown transitions hide it; in every resting/active state it's at
-        // full opacity, never dimmed away.
+        // Resting names sit quiet (so 16 labels don't shout); a working /
+        // erroring / connecting agent's name lifts to full. Spawn / shutdown
+        // transitions hide it entirely.
         const targetOpacity =
-          agent.phase === "spawning" || agent.phase === "shutting_down" ? 0 : 1;
+          agent.phase === "spawning" || agent.phase === "shutting_down"
+            ? 0
+            : agent.phase === "working" ||
+                agent.phase === "error" ||
+                agent.phase === "connecting"
+              ? 1
+              : 0.42;
         const visible = entry?.visible ?? false;
         if (entry && visible && targetOpacity > 0) {
           // Clamp the centred label so an outer-ring orb's name can't slide off

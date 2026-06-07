@@ -205,6 +205,7 @@
   },
   "active": "937b73e3a8d345df",
   "lastOpenFiles": [
+    "wiki/raw/manual/2026-05-21-jc-rent-registry-opra-draft.md",
     "wiki/raw/agents/bmw/2026-06-06-nj-nymetro-re-expansion-dated-signals-50-sequence.md",
     "wiki/raw/agents/bmw/2026-06-06-nj-nymetro-re-expansion-dated-signals-50.csv",
     "wiki/raw/agents/bmw/2026-06-06-nj-nymetro-re-expansion-dated-signals-50.md",
@@ -239,7 +240,6 @@
     "wiki/pages/sources/2026-06-02-bmw-hudson-county-re-brokerages-netnew.md",
     "wiki/raw/agents/bmw/2026-06-02-hudson-county-re-brokerages-netnew.md",
     "wiki/raw/agents/vision/2026-06-01-secrets-hygiene-end-to-end.md",
-    "wiki/raw/agents/vision/2026-05-31-nextjs-server-client-data-leak-boundary.md",
-    "wiki/raw/agents/bmw/2026-05-26-hudson-county-re-brokerages-200.md"
+    "wiki/raw/agents/vision/2026-05-31-nextjs-server-client-data-leak-boundary.md"
   ]
 }

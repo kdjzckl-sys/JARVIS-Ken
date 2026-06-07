@@ -5,6 +5,8 @@ import { BetCard } from "@/components/BetCard";
 import { CalendarCard } from "@/components/CalendarCard";
 import { AgentNetwork } from "@/components/AgentNetwork";
 import { Heartbeat } from "@/components/Heartbeat";
+import { HudFrame } from "@/components/HudFrame";
+import { SystemLine } from "@/components/SystemLine";
 import { parseBet, readCompass } from "@/lib/vault";
 import { listTodayEvents, type CalendarEvent } from "@/lib/calendar";
 
@@ -32,6 +34,9 @@ export default async function Page() {
           long-open tab doesn't drift away from today's calendar / compass. */}
       <Heartbeat />
 
+      {/* Decorative corner brackets behind everything — the HUD frame. */}
+      <HudFrame />
+
       <div className="relative z-10 flex h-full flex-col">
         <Header />
 
@@ -51,9 +56,13 @@ export default async function Page() {
           </div>
         </section>
 
-        {/* Bottom rail: the bet (left) + today's calendar (right) */}
+        {/* Bottom rail: the bet + live system line (left) · today's calendar
+            (right). The system line ties the HUD to live agent state. */}
         <footer className="relative z-10 flex items-end justify-between gap-8 px-10 py-6">
-          <BetCard bet={bet} />
+          <div className="flex flex-col gap-3">
+            <BetCard bet={bet} />
+            <SystemLine />
+          </div>
           <CalendarCard events={events} />
         </footer>
       </div>
