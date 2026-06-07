@@ -28,6 +28,24 @@ export async function readToday(): Promise<string | null> {
   return readFileOrNull(path.join(getVaultPath(), "today.md"));
 }
 
+/**
+ * Read an arbitrary markdown file from inside the vault, sandboxed. Used to
+ * serve agent briefs (e.g. `areas/auctus/aston/2026-06-03-x/brief.md`) to the
+ * dashboard. Rejects traversal, absolute paths, anything outside the vault, and
+ * non-markdown — briefs are the only thing this should ever surface.
+ */
+export async function readVaultMarkdown(relPath: string): Promise<string | null> {
+  const cleaned = relPath.replace(/\\/g, "/").replace(/^\/+/, "");
+  if (!cleaned || cleaned.includes("..") || !cleaned.endsWith(".md")) return null;
+  const root = getVaultPath();
+  const abs = path.resolve(root, cleaned);
+  // Confine to the vault root after resolution — defends against any traversal
+  // the textual check missed.
+  const rootWithSep = root.endsWith(path.sep) ? root : root + path.sep;
+  if (abs !== root && !abs.startsWith(rootWithSep)) return null;
+  return readFileOrNull(abs);
+}
+
 export async function readAreaState(area: string): Promise<string | null> {
   // area is untrusted (will eventually come from the voice agent). Strip any
   // path traversal — only allow simple slugs like "auctus/mercedes".

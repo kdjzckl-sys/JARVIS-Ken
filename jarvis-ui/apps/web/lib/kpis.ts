@@ -1,0 +1,149 @@
+import { promises as fs } from "fs";
+import path from "path";
+import { getVaultPath } from "./vault";
+
+/**
+ * Reader for Lambo's KPI boards. Lambo owns the computation — it regenerates
+ * `areas/<area>/lambo/board.md` on every run from the append-only `log.csv`.
+ * The dashboard only *surfaces* that board; it never recomputes funnels itself,
+ * so the UI can't diverge from Lambo's numbers.
+ *
+ * Two funnels exist today:
+ *   - Auctus pipeline      → areas/auctus/lambo/board.md
+ *   - Internship D2D field → areas/internships/lambo/board.md
+ *
+ * Boards on their template ("no data yet", all-zero funnel) surface honestly as
+ * `hasData: false` — never fabricated.
+ */
+
+export interface FunnelStage {
+  stage: string;
+  count: number;
+  conversion: string; // "—" until Lambo has data
+}
+
+export interface Kpi {
+  label: string;
+  value: string; // "—" / "12%" / "$4,500" — whatever Lambo rendered
+}
+
+export interface KpiBoard {
+  key: string; // "auctus" | "internships"
+  title: string;
+  hasData: boolean;
+  funnel: FunnelStage[];
+  kpis: Kpi[];
+  needsAction: string[];
+}
+
+const BOARDS: { key: string; rel: string; fallbackTitle: string }[] = [
+  { key: "auctus", rel: "areas/auctus/lambo/board.md", fallbackTitle: "Auctus Pipeline" },
+  {
+    key: "internships",
+    rel: "areas/internships/lambo/board.md",
+    fallbackTitle: "Field Sales (D2D)",
+  },
+];
+
+/** Pull the body lines of a `## Section` until the next `##` heading or EOF. */
+function sectionLines(lines: string[], heading: RegExp): string[] {
+  const start = lines.findIndex((l) => heading.test(l.trim()));
+  if (start === -1) return [];
+  const out: string[] = [];
+  for (let i = start + 1; i < lines.length; i++) {
+    if (/^##\s/.test(lines[i])) break;
+    out.push(lines[i]);
+  }
+  return out;
+}
+
+/** Split a markdown table row `| a | b | c |` into trimmed cells. */
+function cells(row: string): string[] {
+  return row
+    .replace(/^\s*\|/, "")
+    .replace(/\|\s*$/, "")
+    .split("|")
+    .map((c) => c.trim());
+}
+
+function parseBoard(key: string, fallbackTitle: string, text: string): KpiBoard {
+  const lines = text.split(/\r?\n/);
+
+  const h1 = lines.find((l) => /^#\s+/.test(l));
+  const title = h1
+    ? h1
+        .replace(/^#\s+/, "")
+        .split("·")[0] // strip the " · no data yet" suffix Lambo appends
+        .replace(/^Lambo\s*[—-]\s*/i, "")
+        .trim() || fallbackTitle
+    : fallbackTitle;
+
+  // Funnel table.
+  const funnel: FunnelStage[] = [];
+  for (const raw of sectionLines(lines, /^##\s+Funnel/i)) {
+    const line = raw.trim();
+    if (!line.startsWith("|")) continue;
+    if (/^\|\s*-{2,}/.test(line) || /^\|\s*Stage/i.test(line)) continue; // sep / header
+    const c = cells(line);
+    if (c.length < 2) continue;
+    const count = Number(c[1].replace(/[^0-9.-]/g, ""));
+    funnel.push({
+      stage: c[0],
+      count: Number.isFinite(count) ? count : 0,
+      conversion: c[2] ?? "—",
+    });
+  }
+
+  // KPIs bullet list — "- Label (formula): value".
+  const kpis: Kpi[] = [];
+  for (const raw of sectionLines(lines, /^##\s+KPIs/i)) {
+    const line = raw.trim();
+    if (!line.startsWith("- ")) continue;
+    const body = line.slice(2);
+    const idx = body.lastIndexOf(":");
+    if (idx === -1) {
+      kpis.push({ label: body.trim(), value: "—" });
+    } else {
+      kpis.push({
+        label: body.slice(0, idx).trim(),
+        value: body.slice(idx + 1).trim() || "—",
+      });
+    }
+  }
+
+  const needsAction = sectionLines(lines, /^##\s+Needs action/i)
+    .map((l) => l.trim().replace(/^[-*]\s*/, ""))
+    .filter((l) => l.length > 0);
+
+  const hasData = funnel.some((s) => s.count > 0);
+  return { key, title, hasData, funnel, kpis, needsAction };
+}
+
+async function readBoard(
+  key: string,
+  rel: string,
+  fallbackTitle: string,
+): Promise<KpiBoard | null> {
+  try {
+    const text = await fs.readFile(path.join(getVaultPath(), rel), "utf8");
+    return parseBoard(key, fallbackTitle, text);
+  } catch {
+    return null; // board file absent — Lambo never ran for this funnel
+  }
+}
+
+/** All KPI boards that exist on disk, in declared order. */
+export async function getKpiBoards(): Promise<KpiBoard[]> {
+  const boards = await Promise.all(
+    BOARDS.map((b) => readBoard(b.key, b.rel, b.fallbackTitle)),
+  );
+  return boards.filter((b): b is KpiBoard => b !== null);
+}
+
+/** Boards relevant to one business dashboard. Only Auctus has KPI funnels today. */
+export async function getKpiBoardsForBusiness(
+  business: string,
+): Promise<KpiBoard[]> {
+  if (business !== "auctus") return [];
+  return getKpiBoards();
+}

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { AgentActivity } from "@/lib/agentsActivity";
 
 const STATE_LABEL: Record<AgentActivity["state"], string> = {
@@ -5,6 +6,17 @@ const STATE_LABEL: Record<AgentActivity["state"], string> = {
   thinking: "working",
   error: "error",
 };
+
+/** "2026-06-03T11:33:09.7" or "2026-06-03 11:33" → "Jun 3, 11:33". */
+function fmtRun(raw: string | null): string | null {
+  if (!raw) return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}:\d{2}))?/.exec(raw);
+  if (!m) return raw;
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const mon = months[Number(m[2]) - 1] ?? m[2];
+  const day = Number(m[3]);
+  return m[4] ? `${mon} ${day}, ${m[4]}` : `${mon} ${day}`;
+}
 
 function dotColor(state: AgentActivity["state"], color: string): string {
   if (state === "error") return "#ff5050";
@@ -52,12 +64,29 @@ export function AgentCard({ a }: { a: AgentActivity }) {
         </span>
       </div>
 
-      <div className="text-[11px] text-[var(--text-dim)]">{a.role}</div>
+      <div className="flex items-baseline justify-between gap-2">
+        <span className="text-[11px] text-[var(--text-dim)]">{a.role}</span>
+        {fmtRun(a.lastRun) ? (
+          <span className="shrink-0 text-[10px] text-[var(--text-faint)]">
+            {fmtRun(a.lastRun)}
+          </span>
+        ) : null}
+      </div>
 
       {a.state === "error" && a.lastError ? (
         <div className="rounded border border-red-500/40 bg-red-950/40 px-2 py-1 text-[11px] text-red-300">
           {a.lastError}
         </div>
+      ) : null}
+
+      {a.lastBrief ? (
+        <Link
+          href={`/brief?path=${encodeURIComponent(a.lastBrief)}`}
+          className="text-[11px] text-[var(--text-dim)] hover:text-accent"
+          style={{ color: a.color }}
+        >
+          latest brief ›
+        </Link>
       ) : null}
 
       <div className="flex flex-col gap-1.5">

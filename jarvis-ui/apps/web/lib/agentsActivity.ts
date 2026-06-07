@@ -4,9 +4,14 @@ import { getVaultPath } from "./vault";
 import {
   AGENTS,
   AGENT_CODENAMES,
+  BUSINESSES,
+  BUSINESS_LABELS,
   type AgentCodename,
   type Business,
 } from "@/config/agents";
+
+// Re-export so existing server-side importers (pages, api routes) keep working.
+export { BUSINESSES, BUSINESS_LABELS };
 
 /**
  * Server-side reader for "what each agent has been doing", grouped by business.
@@ -30,19 +35,17 @@ const VAULT_BIZ: Record<Business, string> = {
   network: "network",
 };
 
-export const BUSINESS_LABELS: Record<Business, string> = {
-  auctus: "Auctus",
-  altego: "Alt. Ego",
-  personal: "Personal",
-  network: "Network",
-};
-
-export const BUSINESSES: Business[] = ["auctus", "altego", "personal", "network"];
-
 export interface AgentRun {
-  ts: string; // "YYYY-MM-DD HH:MM"
+  ts: string; // "YYYY-MM-DD" or "YYYY-MM-DD HH:MM"
   task: string;
   slug: string;
+}
+
+/** Normalize a vault-relative path (Windows `\` → `/`), or null. */
+function normPath(p: string | null | undefined): string | null {
+  if (!p) return null;
+  const s = p.replace(/\\/g, "/").replace(/^\/+/, "").trim();
+  return s.length ? s : null;
 }
 
 export type AgentState = "idle" | "thinking" | "error";
@@ -61,8 +64,39 @@ export interface AgentActivity {
   recent: AgentRun[]; // newest first, up to 5
 }
 
-// `- 2026-05-31 14:02 | research office REIT vacancies | slug: research-office-reit`
-const RUN_RE = /^- (\d{4}-\d{2}-\d{2} \d{2}:\d{2})\s*\|\s*(.+?)\s*\|\s*slug:\s*(.+)$/;
+/**
+ * Parse one run-log line into a run, or null if it isn't a run entry.
+ *
+ * Agents write per-agent formats, all sharing the spine `- <date>[ <time>] |
+ * <topic> | ...pipe-separated fields... | slug: <slug>`:
+ *   - `- 2026-05-19 | healthcare | top gap: X | slug: healthcare`   (date, no time, 3 fields)
+ *   - `- 2026-05-31 14:02 | research office REIT | slug: research`  (date+time, 1 field)
+ *   - `- 2026-06-01 | CONSULTANT | PropSignal — ... | slug: ...`
+ * The earlier rigid regex (date+time AND exactly one field) dropped most of
+ * these. We anchor only on the leading date and a trailing `slug:`, take the
+ * first field as the human-meaningful task, and tolerate everything between.
+ */
+const LINE_RE =
+  /^-\s+(\d{4}-\d{2}-\d{2})(?:[ T](\d{2}:\d{2})(?::\d{2})?(?:\.\d+)?)?\s*\|\s*(.+)$/;
+
+function parseRun(line: string): AgentRun | null {
+  const m = LINE_RE.exec(line.trim());
+  if (!m) return null;
+  const ts = m[2] ? `${m[1]} ${m[2]}` : m[1];
+  const fields = m[3].split("|").map((f) => f.trim());
+
+  let slug = "";
+  const slugIdx = fields.findIndex((f) => /^slug:/i.test(f));
+  if (slugIdx !== -1) {
+    slug = fields[slugIdx].replace(/^slug:\s*/i, "").trim();
+    fields.splice(slugIdx, 1);
+  }
+
+  const task = (fields[0] ?? "").trim();
+  // Skip garbled voice-dispatch noise — a "null" task/slug carries no signal.
+  if (!task || task.toLowerCase() === "null") return null;
+  return { ts, task, slug: slug || task };
+}
 
 async function readRuns(vaultBiz: string, code: string): Promise<AgentRun[]> {
   const p = path.join(getVaultPath(), "areas", vaultBiz, code, "state.md");
@@ -74,8 +108,8 @@ async function readRuns(vaultBiz: string, code: string): Promise<AgentRun[]> {
   }
   const runs: AgentRun[] = [];
   for (const line of text.split(/\r?\n/)) {
-    const m = RUN_RE.exec(line.trim());
-    if (m) runs.push({ ts: m[1], task: m[2], slug: m[3] });
+    const run = parseRun(line);
+    if (run) runs.push(run);
   }
   return runs.reverse(); // newest first
 }
@@ -125,7 +159,7 @@ export async function getAgentsActivity(
         state: normState(s.state),
         lastRun: s.last_run ?? recent[0]?.ts ?? null,
         lastError: s.last_error ?? null,
-        lastBrief: s.last_brief ?? null,
+        lastBrief: normPath(s.last_brief),
         recent: recent.slice(0, 5),
       };
     }),

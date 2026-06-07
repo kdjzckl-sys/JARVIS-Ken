@@ -133,25 +133,35 @@ If voice-out + wake-word capture is doing its job, you won't need these.
 
 ## Channels
 
-Three doorways, one orchestrator. Each call to `Orchestrator.handle()` carries a `channel` (`"voice"` or `"text"`) that controls whether the local speaker fires and which side-effects run.
+One orchestrator, several doorways. Each call to `Orchestrator.handle()` carries a `channel` (`"voice"` or `"text"`) that controls whether the local speaker fires and which side-effects run.
 
 | Channel | How it enters | When to use |
 | --- | --- | --- |
 | Voice (default) | "Hey Jarvis" → VAD-driven capture → orchestrator | At desk, hands free |
-| Telegram | Bot poll → orchestrator (channel=`text`) | Phone, off-desk, async |
+| **Slack** (primary text) | Socket Mode WebSocket → orchestrator (channel=`text`) | Phone, off-desk, async |
+| SMS (Twilio) | Webhook → orchestrator (channel=`text`) | A phone that can't run a chat app; needs a tunnel |
+| Email (IMAP/SMTP) | Poll → orchestrator (channel=`text`) | Zero-cost, no tunnel; ~20s latency |
+| Telegram (legacy) | Bot poll → orchestrator (channel=`text`) | Superseded by Slack; still works |
 | CLI | `python -m jarvis_voice.main --handle "<utterance>"` | Shell, Claude Code skill, scripts |
 
-The voice path drives the speaker directly. Text channels (Telegram + CLI) get all output through `result.spoken` and `result.detail.script` and ship it themselves. Subagent dispatch completions ride a per-channel `text_responder` so the right destination gets the readback even after this orchestrator call has returned.
+The voice path drives the speaker directly. Text channels get all output through `result.spoken` / `result.detail.script` and ship it themselves; subagent dispatch completions ride a per-channel `text_responder` so the readback lands on the right destination after the call returns. Each channel allow-lists its senders; converse mode (decide/coach) is voice-only for now.
 
-### Telegram
+### Slack (primary)
 
-Off by default. Setup in three steps:
+Socket Mode — the app dials OUT to Slack over a WebSocket, so there's no public webhook or tunnel (the same no-inbound-exposure property Telegram had). One dependency: `pip install slack_sdk` (the other text channels are stdlib-only; Slack's stateful protocol warrants the SDK).
 
-1. Create a bot via @BotFather → grab the token
-2. Get your chat ID from @userinfobot
-3. Drop the token in `.env` (`TELEGRAM_BOT_TOKEN=...`), set `telegram.enabled: true`, add your chat ID to `allowed_chat_ids`
+1. Create a Slack app (api.slack.com/apps → from scratch)
+2. Socket Mode → enable; make an App-Level Token with `connections:write` → `xapp-…`
+3. OAuth & Permissions → bot scopes `chat:write`, `im:history`, `im:read`, `im:write` → install → `xoxb-…`
+4. Event Subscriptions → bot event `message.im`
+5. `.env`: `SLACK_BOT_TOKEN=xoxb-…`, `SLACK_APP_TOKEN=xapp-…`
+6. Add your Slack user ID to `slack.allowed_user_ids`, set `slack.enabled: true`
 
-Polling is long-poll over stdlib HTTPS — no `python-telegram-bot` dep. Converse mode (decide/coach) refuses cleanly over text for now (voice-only); everything else (vault writes, subagent dispatch, intent routing) works the same way.
+Authorization is the user-ID allowlist; authenticity is the Socket Mode connection itself (no signature needed — unlike the SMS webhook).
+
+### Telegram (legacy)
+
+Off by default; superseded by Slack but still wired. Create a bot via @BotFather, get your chat ID from @userinfobot, drop `TELEGRAM_BOT_TOKEN` in `.env`, set `telegram.enabled: true`, add your chat ID to `allowed_chat_ids`. Long-poll over stdlib HTTPS — no `python-telegram-bot` dep.
 
 ### CLI handle
 

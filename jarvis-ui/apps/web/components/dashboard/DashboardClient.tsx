@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AgentCard } from "./AgentCard";
 import { AgentPromptBox } from "./AgentPromptBox";
+import { KpiPanel } from "./KpiPanel";
 import type { AgentActivity } from "@/lib/agentsActivity";
+import type { KpiBoard } from "@/lib/kpis";
 import type { Business } from "@/config/agents";
 
 /**
@@ -16,23 +18,32 @@ export function DashboardClient({
   business,
   label,
   initial,
+  initialKpis = [],
 }: {
   business: Business;
   label: string;
   initial: AgentActivity[];
+  initialKpis?: KpiBoard[];
 }) {
   const [agents, setAgents] = useState<AgentActivity[]>(initial);
+  const [kpis, setKpis] = useState<KpiBoard[]>(initialKpis);
 
   useEffect(() => {
     let cancelled = false;
     const tick = async () => {
       try {
-        const r = await fetch(`/api/agents?business=${business}`, {
-          cache: "no-store",
-        });
-        if (!r.ok) return;
-        const data = (await r.json()) as { agents?: AgentActivity[] };
-        if (!cancelled && data.agents) setAgents(data.agents);
+        const [aRes, kRes] = await Promise.all([
+          fetch(`/api/agents?business=${business}`, { cache: "no-store" }),
+          fetch(`/api/kpis?business=${business}`, { cache: "no-store" }),
+        ]);
+        if (aRes.ok) {
+          const data = (await aRes.json()) as { agents?: AgentActivity[] };
+          if (!cancelled && data.agents) setAgents(data.agents);
+        }
+        if (kRes.ok) {
+          const data = (await kRes.json()) as { boards?: KpiBoard[] };
+          if (!cancelled && data.boards) setKpis(data.boards);
+        }
       } catch {
         // bus/file read hiccup — keep the last good snapshot
       }
@@ -72,6 +83,13 @@ export function DashboardClient({
       </header>
 
       <section className="flex-1 overflow-y-auto px-8 pb-4">
+        {kpis.length > 0 ? (
+          <div className="mb-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
+            {kpis.map((b) => (
+              <KpiPanel key={b.key} board={b} />
+            ))}
+          </div>
+        ) : null}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {agents.map((a) => (
             <AgentCard key={a.codename} a={a} />

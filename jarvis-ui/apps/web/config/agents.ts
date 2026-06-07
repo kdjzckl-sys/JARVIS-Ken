@@ -34,6 +34,17 @@ export type AgentCodename =
 
 export type Business = "auctus" | "altego" | "personal" | "network";
 
+/** Business order + display labels. Client-safe (no fs) so client components
+ * and the rollup can import them without pulling in server-only readers. */
+export const BUSINESSES: Business[] = ["auctus", "altego", "personal", "network"];
+
+export const BUSINESS_LABELS: Record<Business, string> = {
+  auctus: "Auctus",
+  altego: "Alt. Ego",
+  personal: "Personal",
+  network: "Network",
+};
+
 export interface OrbPalette {
   primary: string;
   secondary?: string;

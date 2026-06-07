@@ -26,6 +26,7 @@ const INITIAL: AgentLiveMap = {
   vision: { kind: "idle" },
   structuro: { kind: "idle" },
   bolt: { kind: "idle" },
+  lambo: { kind: "idle" },
 };
 
 interface RawEvent {
