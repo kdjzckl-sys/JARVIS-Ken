@@ -322,7 +322,9 @@ function ParticleOrb({ state, amplitude, palette, reducedMotion, bloomRef }: Par
         const dz = Math.sin(rang) * rrr;
         const baseT = onRay / PER_RAY;
         const flow = ((baseT + t * 0.35 * cfg.speed) % 1 + 1) % 1;
-        const dist = flow * r0 * 1.4 * breath;
+        // Filaments stay close to the shell (was 1.4×) so the orb reads as a
+        // contained core instead of a sea-urchin spiking out toward the ring.
+        const dist = flow * r0 * 1.05 * breath;
         px = dx * dist;
         py = dy * dist;
         pz = dz * dist;

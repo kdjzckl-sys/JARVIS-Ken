@@ -356,12 +356,12 @@ function NeuralMesh({
       posArr[o + 2] = pa.z + dz * u;
 
       const ba = edgeBrightness(phases[dv.a], t, reducedMotion);
-      // The JARVIS end of a tendril normally sits faint, but lifts toward full
-      // when its agent is working — so the path lights up along its whole length
-      // into the central orb, not just at the orb end.
+      // The JARVIS end of a tendril tracks the strand's own resting brightness
+      // (so the converging hub stays faint at rest — no glowing petal rosette),
+      // and lifts toward full only once its agent is actually working (ba > ~0.5).
       const bb =
         dv.b === JARVIS_KEY
-          ? 0.4 + 0.6 * Math.max(0, Math.min(1, ba - 0.4))
+          ? ba * 0.6 + 0.7 * Math.max(0, ba - 0.5)
           : edgeBrightness(phases[dv.b], t, reducedMotion);
       const br = ba * (1 - u) + bb * u;
       // Colour: the agent's own hue, but desaturated toward a unified HUD blue
@@ -445,17 +445,15 @@ function AgentLabels({
         const el = nodes.current.get(agent.codename);
         if (!el) continue;
         const entry = labelRegistry.current[agent.codename];
-        // Resting names sit quiet (so 16 labels don't shout); a working /
-        // erroring / connecting agent's name lifts to full. Spawn / shutdown
-        // transitions hide it entirely.
+        // Names stay hidden at rest for maximum calm — only an active agent
+        // (working / error / connecting) surfaces its label; the node's own
+        // color still carries identity when idle.
         const targetOpacity =
-          agent.phase === "spawning" || agent.phase === "shutting_down"
-            ? 0
-            : agent.phase === "working" ||
-                agent.phase === "error" ||
-                agent.phase === "connecting"
-              ? 1
-              : 0.42;
+          agent.phase === "working" ||
+          agent.phase === "error" ||
+          agent.phase === "connecting"
+            ? 1
+            : 0;
         const visible = entry?.visible ?? false;
         if (entry && visible && targetOpacity > 0) {
           // Clamp the centred label so an outer-ring orb's name can't slide off
