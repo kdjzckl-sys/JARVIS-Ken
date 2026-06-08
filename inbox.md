@@ -93,3 +93,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-07 14:25] ford ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\ford\2026-06-07T14-08-13.log) (turns=0, cost=$0)
 [2026-06-07 14:25] kenny ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-06-07T14-08-13.log) (turns=0, cost=$0)
 [2026-06-07 14:26] vision ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\vision\2026-06-07T14-08-14.log) (turns=1, cost=$0)
+[2026-06-08 10:04] extro ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\extro\2026-06-08T10-03-07.log) (turns=2, cost=$0.5218)
+[2026-06-08 10:09] mercedes ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\mercedes\2026-06-08T10-08-55.log) (turns=0, cost=$0)
