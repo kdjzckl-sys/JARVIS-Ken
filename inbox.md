@@ -100,3 +100,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-08 10:16] vision ran — JARVIS/wiki/raw/agents/vision/2026-06-08-csrf-samesite-double-submit-tokens.md (turns=8, cost=$1.7091)
 - [2026-06-08 21:55] [SHELL-DENIED] `power on` — not on allowlist
 [2026-06-09 10:32] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-09-premarket-briefing.md (turns=2, cost=$1.3851)
+[2026-06-09 10:33] aston ran — JARVIS/wiki/raw/agents/aston/2026-06-09-hudson-landlord-broker-backoffice.md (turns=7, cost=$1.2733)
