@@ -66,12 +66,20 @@ export function RollupClient({
         <h1 className="text-accent text-[18px] font-medium tracking-wide2 uppercase">
           Agent Dashboards
         </h1>
-        <Link
-          href="/"
-          className="text-[12px] uppercase tracking-wide2 text-[var(--text-dim)] hover:text-accent"
-        >
-          orb ›
-        </Link>
+        <div className="flex items-baseline gap-4">
+          <Link
+            href="/dash/leads"
+            className="text-[12px] uppercase tracking-wide2 text-[var(--text-dim)] hover:text-accent"
+          >
+            bmw leads ›
+          </Link>
+          <Link
+            href="/"
+            className="text-[12px] uppercase tracking-wide2 text-[var(--text-dim)] hover:text-accent"
+          >
+            orb ›
+          </Link>
+        </div>
       </header>
 
       <section className="flex-1 overflow-y-auto px-8 pb-8">

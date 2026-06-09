@@ -1,0 +1,242 @@
+import { promises as fs } from "fs";
+import path from "path";
+import { getVaultPath } from "./vault";
+
+/**
+ * Server-side reader for the BMW real-estate lead lists, surfaced into the
+ * agent dashboard. Reads the deduped master CSV plus the latest expansion run,
+ * unifies their (different) schemas by header name, and dedupes the expansion
+ * rows against the master by normalized company name — the master is always the
+ * base record; only company-net-new expansion rows are appended.
+ *
+ * Source of truth is the BMW agent's CSVs under
+ * `JARVIS/wiki/raw/agents/bmw/`. Nothing here is written back — read-only.
+ */
+
+const BMW_DIR = ["JARVIS", "wiki", "raw", "agents", "bmw"];
+
+/** The two files the dashboard surfaces. `master` is the base; `new50` is the
+ * latest expansion run (net-new rows appended after dedup). */
+const SOURCES = [
+  { file: "2026-06-02-master-re-leads.csv", label: "master" },
+  {
+    file: "2026-06-06-nj-nymetro-re-expansion-dated-signals-50.csv",
+    label: "new-50",
+  },
+] as const;
+
+export interface Lead {
+  company: string;
+  industry: string;
+  hqCity: string;
+  hqState: string;
+  revenueBand: string;
+  headcount: string;
+  dmName: string;
+  title: string;
+  phone: string;
+  phoneConfidence: string;
+  linkedinUrl: string;
+  email: string;
+  emailConfidence: string;
+  signal: string;
+  signalDate: string;
+  signalSource: string;
+  fit: string;
+  signalScore: string;
+  reachability: string;
+  notes: string;
+  source: string; // which file label this row came from
+}
+
+export interface LeadsSummary {
+  total: number;
+  withDm: number;
+  withPhone: number;
+  outboundReady: number; // named DM AND phone
+  withSignalDate: number;
+  byState: Record<string, number>;
+  fromMaster: number;
+  fromNew50: number;
+  new50Overlap: number; // expansion rows dropped as dups of master
+}
+
+export interface LeadsData {
+  leads: Lead[];
+  summary: LeadsSummary;
+}
+
+/**
+ * Minimal RFC-4180 CSV parser: handles quoted fields, escaped `""` quotes, and
+ * embedded commas/newlines inside quotes. Returns an array of rows (each an
+ * array of cell strings). Good enough for the BMW exports — no streaming needed.
+ */
+function parseCsv(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let cell = "";
+  let inQuotes = false;
+  // Strip a leading BOM if present.
+  const s = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (inQuotes) {
+      if (c === '"') {
+        if (s[i + 1] === '"') {
+          cell += '"';
+          i++;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        cell += c;
+      }
+      continue;
+    }
+    if (c === '"') {
+      inQuotes = true;
+    } else if (c === ",") {
+      row.push(cell);
+      cell = "";
+    } else if (c === "\n" || c === "\r") {
+      // Handle CRLF as one break; ignore the paired char.
+      if (c === "\r" && s[i + 1] === "\n") i++;
+      row.push(cell);
+      cell = "";
+      // Skip fully blank lines.
+      if (row.length > 1 || row[0] !== "") rows.push(row);
+      row = [];
+    } else {
+      cell += c;
+    }
+  }
+  // Flush trailing cell/row (file may not end in a newline).
+  if (cell !== "" || row.length > 0) {
+    row.push(cell);
+    if (row.length > 1 || row[0] !== "") rows.push(row);
+  }
+  return rows;
+}
+
+/** Normalized dedup key: lowercase, punctuation stripped, whitespace collapsed.
+ * Mirrors `bin/merge_bmw_leads.py` so the dashboard dedups the same way. */
+function companyKey(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Build a header→index map so we can read by column name across schemas. */
+function headerIndex(header: string[]): Record<string, number> {
+  const idx: Record<string, number> = {};
+  header.forEach((h, i) => {
+    idx[h.trim().toLowerCase()] = i;
+  });
+  return idx;
+}
+
+function cell(row: string[], idx: Record<string, number>, ...names: string[]): string {
+  for (const n of names) {
+    const i = idx[n];
+    if (i !== undefined && row[i] !== undefined) {
+      const v = row[i].trim();
+      if (v) return v;
+    }
+  }
+  return "";
+}
+
+function rowToLead(row: string[], idx: Record<string, number>, source: string): Lead {
+  return {
+    company: cell(row, idx, "company"),
+    industry: cell(row, idx, "industry"),
+    hqCity: cell(row, idx, "hq_city"),
+    hqState: cell(row, idx, "hq_state"),
+    revenueBand: cell(row, idx, "revenue_band"),
+    headcount: cell(row, idx, "headcount"),
+    dmName: cell(row, idx, "decision_maker_name"),
+    title: cell(row, idx, "title"),
+    phone: cell(row, idx, "phone"),
+    phoneConfidence: cell(row, idx, "phone_confidence"),
+    linkedinUrl: cell(row, idx, "linkedin_url"),
+    email: cell(row, idx, "email", "email_pattern"),
+    emailConfidence: cell(row, idx, "email_confidence"),
+    signal: cell(row, idx, "signal"),
+    signalDate: cell(row, idx, "signal_date"),
+    signalSource: cell(row, idx, "signal_source"),
+    fit: cell(row, idx, "fit"),
+    signalScore: cell(row, idx, "signal_score"),
+    reachability: cell(row, idx, "reachability"),
+    notes: cell(row, idx, "notes"),
+    source,
+  };
+}
+
+async function readSource(file: string): Promise<string[][] | null> {
+  const p = path.join(getVaultPath(), ...BMW_DIR, file);
+  try {
+    const text = await fs.readFile(p, "utf8");
+    return parseCsv(text);
+  } catch {
+    return null;
+  }
+}
+
+export async function getLeads(): Promise<LeadsData> {
+  const leads: Lead[] = [];
+  const seen = new Set<string>();
+  let fromMaster = 0;
+  let fromNew50 = 0;
+  let new50Overlap = 0;
+
+  for (const src of SOURCES) {
+    const rows = await readSource(src.file);
+    if (!rows || rows.length < 2) continue;
+    const idx = headerIndex(rows[0]);
+    for (let r = 1; r < rows.length; r++) {
+      const lead = rowToLead(rows[r], idx, src.label);
+      if (!lead.company) continue;
+      const key = companyKey(lead.company);
+      if (seen.has(key)) {
+        if (src.label === "new-50") new50Overlap++;
+        continue;
+      }
+      seen.add(key);
+      leads.push(lead);
+      if (src.label === "master") fromMaster++;
+      else fromNew50++;
+    }
+  }
+
+  const byState: Record<string, number> = {};
+  let withDm = 0;
+  let withPhone = 0;
+  let outboundReady = 0;
+  let withSignalDate = 0;
+  for (const l of leads) {
+    if (l.dmName) withDm++;
+    if (l.phone) withPhone++;
+    if (l.dmName && l.phone) outboundReady++;
+    if (l.signalDate) withSignalDate++;
+    const st = l.hqState || "—";
+    byState[st] = (byState[st] ?? 0) + 1;
+  }
+
+  return {
+    leads,
+    summary: {
+      total: leads.length,
+      withDm,
+      withPhone,
+      outboundReady,
+      withSignalDate,
+      byState,
+      fromMaster,
+      fromNew50,
+      new50Overlap,
+    },
+  };
+}

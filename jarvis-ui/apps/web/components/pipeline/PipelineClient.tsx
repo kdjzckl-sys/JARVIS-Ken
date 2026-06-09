@@ -1,0 +1,224 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { PipelineBoard } from "./PipelineBoard";
+import { DealEditor } from "./DealEditor";
+import {
+  PIPELINES,
+  PIPELINE_KEYS,
+  emptyDeal,
+  type Deal,
+  type DealsFile,
+  type PipelineKey,
+} from "@/config/pipelines";
+
+type Store = Record<PipelineKey, DealsFile>;
+
+function todayStr(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+/** Headline stats above each board — open deals, hot count, weighted pipeline. */
+function summarize(file: DealsFile, key: PipelineKey) {
+  const open = file.deals.filter((d) => {
+    const st = PIPELINES[key].stages.find((s) => s.key === d.stage);
+    return !st?.terminal && !d.qual.disqualified;
+  });
+  const hot = open.filter((d) => d.qual.band === "hot").length;
+  const overdue = open.filter((d) => d.next_touch && d.next_touch < todayStr()).length;
+  const pipelineAcv = open.reduce((s, d) => s + (d.acv || 0), 0);
+  return { open: open.length, hot, overdue, pipelineAcv };
+}
+
+/**
+ * The interactive sales pipeline — Lambo's two funnels (Auctus B2B + D2D field
+ * sales) as draggable Kanban boards. Reads/writes `deals.json` through the
+ * /api/lambo routes; Lambo (the agent) stays the brain and recomputes funnel
+ * KPIs from the append-only log. Polls every 6s, but pauses the merge while the
+ * editor is open or a save is in flight so it never clobbers an in-progress edit.
+ */
+export function PipelineClient({ initial }: { initial: Store }) {
+  const [store, setStore] = useState<Store>(initial);
+  const [active, setActive] = useState<PipelineKey>("auctus");
+  const [editing, setEditing] = useState<Deal | null>(null);
+  const busy = useRef(false); // suppress poll-merge during edit/save
+
+  useEffect(() => {
+    let cancelled = false;
+    const tick = async () => {
+      if (busy.current || editing) return;
+      try {
+        const res = await fetch("/api/lambo/deals", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = (await res.json()) as { pipelines?: Store };
+        if (!cancelled && data.pipelines && !busy.current && !editing) {
+          setStore((cur) => ({ ...cur, ...data.pipelines }));
+        }
+      } catch {
+        // keep last good snapshot on a read hiccup
+      }
+    };
+    const id = window.setInterval(tick, 6000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(id);
+    };
+  }, [editing]);
+
+  function replaceDeal(key: PipelineKey, deal: Deal) {
+    setStore((cur) => {
+      const file = cur[key];
+      const idx = file.deals.findIndex((d) => d.id === deal.id);
+      const deals = idx === -1 ? [...file.deals, deal] : file.deals.map((d) => (d.id === deal.id ? deal : d));
+      return { ...cur, [key]: { ...file, deals } };
+    });
+  }
+
+  // Optimistic drag-move, then persist. Reverts to server truth on failure.
+  async function handleMove(id: string, toStage: string) {
+    const key = active;
+    const before = store[key];
+    setStore((cur) => ({
+      ...cur,
+      [key]: { ...cur[key], deals: cur[key].deals.map((d) => (d.id === id ? { ...d, stage: toStage } : d)) },
+    }));
+    busy.current = true;
+    try {
+      const res = await fetch("/api/lambo/move", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ pipeline: key, id, toStage }),
+      });
+      const data = (await res.json()) as { ok: boolean; deal?: Deal };
+      if (data.ok && data.deal) replaceDeal(key, data.deal);
+      else setStore((cur) => ({ ...cur, [key]: before }));
+    } catch {
+      setStore((cur) => ({ ...cur, [key]: before }));
+    } finally {
+      busy.current = false;
+    }
+  }
+
+  async function handleSave(deal: Deal) {
+    const key = active;
+    busy.current = true;
+    try {
+      const res = await fetch("/api/lambo/deal", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ pipeline: key, deal }),
+      });
+      const data = (await res.json()) as { ok: boolean; deal?: Deal };
+      if (data.ok && data.deal) replaceDeal(key, data.deal);
+    } finally {
+      busy.current = false;
+      setEditing(null);
+    }
+  }
+
+  async function handleDelete(id: string) {
+    const key = active;
+    busy.current = true;
+    try {
+      await fetch("/api/lambo/deal", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ pipeline: key, delete: true, id }),
+      });
+      setStore((cur) => ({ ...cur, [key]: { ...cur[key], deals: cur[key].deals.filter((d) => d.id !== id) } }));
+    } finally {
+      busy.current = false;
+      setEditing(null);
+    }
+  }
+
+  const file = store[active];
+  const cfg = PIPELINES[active];
+  const stats = summarize(file, active);
+
+  return (
+    <main className="flex h-screen w-screen flex-col overflow-hidden">
+      <header className="flex items-center justify-between px-6 py-3">
+        <div className="flex items-center gap-4">
+          <Link href="/dash" className="text-[12px] uppercase tracking-wide2 text-[var(--text-dim)] hover:text-accent">
+            ‹ dashboards
+          </Link>
+          <h1 className="text-accent text-[16px] font-medium uppercase tracking-wide2">Pipeline</h1>
+          <div className="flex gap-1">
+            {PIPELINE_KEYS.map((k) => (
+              <button
+                key={k}
+                onClick={() => setActive(k)}
+                className="rounded px-2.5 py-1 text-[11px] uppercase tracking-wide2 transition-colors"
+                style={{
+                  color: active === k ? "var(--bg)" : "var(--text-dim)",
+                  background: active === k ? "var(--accent)" : "transparent",
+                  border: `1px solid ${active === k ? "var(--accent)" : "var(--accent-edge)"}`,
+                }}
+              >
+                {PIPELINES[k].label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="flex items-center gap-4 text-[11px] text-[var(--text-faint)]">
+          <span className="tabular-nums">{stats.open} open</span>
+          <span className="tabular-nums" style={{ color: stats.hot > 0 ? "#fb7185" : undefined }}>
+            {stats.hot} hot
+          </span>
+          {stats.overdue > 0 ? (
+            <span className="tabular-nums" style={{ color: "#fbbf24" }}>
+              {stats.overdue} overdue
+            </span>
+          ) : null}
+          {stats.pipelineAcv > 0 ? (
+            <span className="tabular-nums text-[var(--text-dim)]">
+              ${(stats.pipelineAcv / 1000).toFixed(0)}k pipeline
+            </span>
+          ) : null}
+          <button
+            onClick={() => setEditing(emptyDeal(active, todayStr()))}
+            className="rounded px-3 py-1 text-[11px] font-medium"
+            style={{ background: "var(--accent)", color: "var(--bg)" }}
+          >
+            + deal
+          </button>
+        </div>
+      </header>
+
+      <section className="flex-1 overflow-hidden px-6 pb-4">
+        {file.deals.length === 0 ? (
+          <div className="flex h-full flex-col items-center justify-center gap-2 text-[var(--text-faint)]">
+            <span className="text-[13px]">No deals in {cfg.label} yet.</span>
+            <span className="text-[11px]">
+              {active === "auctus"
+                ? "Leads enter from a BMW list — or add one to start the funnel."
+                : "Named appointments & follow-ups appear here once you log them."}
+            </span>
+            <button
+              onClick={() => setEditing(emptyDeal(active, todayStr()))}
+              className="mt-2 rounded px-3 py-1 text-[11px] font-medium"
+              style={{ background: "var(--accent)", color: "var(--bg)" }}
+            >
+              + add deal
+            </button>
+          </div>
+        ) : (
+          <PipelineBoard config={cfg} deals={file.deals} onMove={handleMove} onEdit={setEditing} />
+        )}
+      </section>
+
+      {editing ? (
+        <DealEditor
+          pipeline={active}
+          deal={editing}
+          onClose={() => setEditing(null)}
+          onSave={handleSave}
+          onDelete={handleDelete}
+        />
+      ) : null}
+    </main>
+  );
+}

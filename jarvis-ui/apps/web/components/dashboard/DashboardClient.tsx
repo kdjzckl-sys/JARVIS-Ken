@@ -74,12 +74,20 @@ export function DashboardClient({
             {agents.length} agents
           </span>
         </div>
-        <Link
-          href="/"
-          className="text-[12px] uppercase tracking-wide2 text-[var(--text-dim)] hover:text-accent"
-        >
-          orb ›
-        </Link>
+        <div className="flex items-center gap-4">
+          <Link
+            href="/pipeline"
+            className="text-[12px] uppercase tracking-wide2 text-[var(--text-dim)] hover:text-accent"
+          >
+            pipeline ›
+          </Link>
+          <Link
+            href="/"
+            className="text-[12px] uppercase tracking-wide2 text-[var(--text-dim)] hover:text-accent"
+          >
+            orb ›
+          </Link>
+        </div>
       </header>
 
       <section className="flex-1 overflow-y-auto px-8 pb-4">

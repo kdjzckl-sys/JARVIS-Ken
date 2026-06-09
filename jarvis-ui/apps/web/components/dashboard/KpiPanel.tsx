@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { KpiBoard } from "@/lib/kpis";
 
 /** Largest funnel count, for proportional bar widths (min 1 to avoid /0). */
@@ -24,9 +25,13 @@ export function KpiPanel({ board }: { board: KpiBoard }) {
       style={{ background: "var(--bg-raised)", borderColor: "var(--accent-edge)" }}
     >
       <div className="flex items-baseline justify-between gap-3">
-        <h3 className="text-[13px] font-medium uppercase tracking-wide2 text-accent">
-          {board.title}
-        </h3>
+        <Link
+          href="/pipeline"
+          className="text-[13px] font-medium uppercase tracking-wide2 text-accent hover:underline"
+          title="Open the interactive pipeline board"
+        >
+          {board.title} ›
+        </Link>
         {!board.hasData ? (
           <span className="text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">
             no data yet

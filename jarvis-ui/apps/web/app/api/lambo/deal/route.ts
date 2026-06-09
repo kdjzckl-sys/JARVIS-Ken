@@ -1,0 +1,47 @@
+import { NextResponse } from "next/server";
+import { upsertDeal, deleteDeal } from "@/lib/deals";
+import { isPipelineKey, type Deal } from "@/config/pipelines";
+
+export const dynamic = "force-dynamic";
+
+interface DealBody {
+  pipeline?: string;
+  deal?: Partial<Deal>;
+  delete?: boolean;
+  id?: string;
+}
+
+/**
+ * Create / edit / delete a single deal from the board's editor drawer.
+ * `{ pipeline, deal }` upserts (score/band recomputed server-side from
+ * fit+intent); `{ pipeline, delete: true, id }` removes it.
+ */
+export async function POST(req: Request) {
+  let body: DealBody;
+  try {
+    body = (await req.json()) as DealBody;
+  } catch {
+    return NextResponse.json({ ok: false, error: "invalid JSON body" }, { status: 400 });
+  }
+
+  const { pipeline } = body;
+  if (!pipeline || !isPipelineKey(pipeline)) {
+    return NextResponse.json({ ok: false, error: `unknown pipeline "${pipeline}"` }, { status: 400 });
+  }
+
+  if (body.delete) {
+    if (!body.id) {
+      return NextResponse.json({ ok: false, error: "id is required to delete" }, { status: 400 });
+    }
+    const ok = await deleteDeal(pipeline, body.id);
+    if (!ok) return NextResponse.json({ ok: false, error: `no deal "${body.id}"` }, { status: 404 });
+    return NextResponse.json({ ok: true, deleted: body.id });
+  }
+
+  if (!body.deal || !body.deal.title?.trim()) {
+    return NextResponse.json({ ok: false, error: "deal.title is required" }, { status: 400 });
+  }
+  const deal = await upsertDeal(pipeline, body.deal);
+  if (!deal) return NextResponse.json({ ok: false, error: "could not save deal" }, { status: 400 });
+  return NextResponse.json({ ok: true, deal });
+}
