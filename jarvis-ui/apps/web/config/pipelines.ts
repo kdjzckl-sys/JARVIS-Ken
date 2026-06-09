@@ -13,6 +13,14 @@ export type PipelineKey = "auctus" | "internships";
 
 export type Band = "hot" | "warm" | "cold";
 
+/**
+ * Kenneth's manual work-order override, set on the card or by Lambo on his word.
+ * Distinct from `band` (the machine's Fit+Intent estimate): `priority` is his
+ * call and wins for sort. `null` = unset → fall back to band. Mirrors the
+ * `priority` field documented in `.claude/agents/lambo.md`.
+ */
+export type Priority = "red" | "yellow" | "green" | null;
+
 /** BANT (Auctus) or decision-maker/need/timeline/budget (D2D) — labeled booleans. */
 export type QualChecklist = Record<string, boolean>;
 
@@ -35,6 +43,7 @@ export interface Deal {
   next_action: string;
   next_touch: string; // YYYY-MM-DD or "" — past = overdue
   source: string; // BMW CSV slug (Auctus) / area (D2D)
+  priority: Priority; // Kenneth's R/Y/G override — beats band for sort; null = unset
   qual: Qual;
   notes: string;
   created: string; // YYYY-MM-DD
@@ -142,6 +151,42 @@ export const BAND_COLOR: Record<Band, string> = {
   cold: "rgba(229, 231, 235, 0.42)", // text-faint
 };
 
+/** Traffic-light colors for the manual priority override. */
+export const PRIORITY_COLOR: Record<"red" | "yellow" | "green", string> = {
+  green: "#34d399", // emerald — work now
+  yellow: "#fbbf24", // amber — nurture
+  red: "#f87171", // red — deprioritize (not a kill; disqualify is separate)
+};
+
+export const PRIORITY_LABEL: Record<"red" | "yellow" | "green", string> = {
+  green: "Work now",
+  yellow: "Nurture",
+  red: "Deprioritize",
+};
+
+/**
+ * Sort rank for the manual override: green first, then yellow, then unset
+ * (which then falls back to band/score within its tier), then red last. Matches
+ * Lambo's board-mode order in `.claude/agents/lambo.md`.
+ */
+export function priorityRank(p: Priority): number {
+  switch (p) {
+    case "green":
+      return 0;
+    case "yellow":
+      return 1;
+    case "red":
+      return 3;
+    default:
+      return 2; // null — ordered by band/score within this middle tier
+  }
+}
+
+/** Coerce any parsed value to a valid Priority (defends the JSON boundary). */
+export function coercePriority(v: unknown): Priority {
+  return v === "red" || v === "yellow" || v === "green" ? v : null;
+}
+
 /** Kebab an id from a title. Stable dedupe key shared with Lambo. */
 export function dealIdFromTitle(title: string): string {
   return title
@@ -167,6 +212,7 @@ export function emptyDeal(pipeline: PipelineKey, today: string): Deal {
     next_action: "",
     next_touch: "",
     source: "",
+    priority: null,
     qual: { fit: 0, intent: 0, score: 0, band: "cold", checklist, disqualified: false, reason: "" },
     notes: "",
     created: today,

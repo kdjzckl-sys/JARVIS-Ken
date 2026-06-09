@@ -6,9 +6,11 @@ import {
   scoreOf,
   bandFor,
   dealIdFromTitle,
+  coercePriority,
   type PipelineKey,
   type DealsFile,
   type Deal,
+  type Priority,
 } from "@/config/pipelines";
 
 /**
@@ -66,6 +68,7 @@ function normalizeDeal(raw: Partial<Deal>, key: PipelineKey): Deal {
     next_action: raw.next_action || "",
     next_touch: raw.next_touch || "",
     source: raw.source || "",
+    priority: coercePriority(raw.priority),
     qual: {
       fit,
       intent,
@@ -167,6 +170,26 @@ export async function moveDeal(
   deal.updated = today();
   await writeDeals(key, file);
   await appendStageChange(key, deal, fromStage, toStage);
+  return deal;
+}
+
+/**
+ * Set a deal's manual priority (Kenneth's R/Y/G override). Patches `deals.json`
+ * only — priority is a work-order flag, not a funnel event, so it deliberately
+ * does NOT append to `log.csv`. Bumps `updated` so the later-timestamp-wins
+ * reconciliation lets a board edit beat a stale agent snapshot.
+ */
+export async function setPriority(
+  key: PipelineKey,
+  id: string,
+  priority: Priority,
+): Promise<Deal | null> {
+  const file = await readDeals(key);
+  const deal = file.deals.find((d) => d.id === id);
+  if (!deal) return null;
+  deal.priority = priority;
+  deal.updated = today();
+  await writeDeals(key, file);
   return deal;
 }
 

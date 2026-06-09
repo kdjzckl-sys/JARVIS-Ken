@@ -11,6 +11,7 @@ import {
   type Deal,
   type DealsFile,
   type PipelineKey,
+  type Priority,
 } from "@/config/pipelines";
 
 type Store = Record<PipelineKey, DealsFile>;
@@ -90,6 +91,33 @@ export function PipelineClient({ initial }: { initial: Store }) {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ pipeline: key, id, toStage }),
+      });
+      const data = (await res.json()) as { ok: boolean; deal?: Deal };
+      if (data.ok && data.deal) replaceDeal(key, data.deal);
+      else setStore((cur) => ({ ...cur, [key]: before }));
+    } catch {
+      setStore((cur) => ({ ...cur, [key]: before }));
+    } finally {
+      busy.current = false;
+    }
+  }
+
+  // Optimistic priority set, then persist. Reverts to server truth on failure.
+  // Doesn't set `busy` (no editor/save in flight) but skips the log — priority
+  // is a work-order flag, not a funnel event.
+  async function handlePriority(id: string, priority: Priority) {
+    const key = active;
+    const before = store[key];
+    setStore((cur) => ({
+      ...cur,
+      [key]: { ...cur[key], deals: cur[key].deals.map((d) => (d.id === id ? { ...d, priority } : d)) },
+    }));
+    busy.current = true;
+    try {
+      const res = await fetch("/api/lambo/priority", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ pipeline: key, id, priority }),
       });
       const data = (await res.json()) as { ok: boolean; deal?: Deal };
       if (data.ok && data.deal) replaceDeal(key, data.deal);
@@ -206,7 +234,13 @@ export function PipelineClient({ initial }: { initial: Store }) {
             </button>
           </div>
         ) : (
-          <PipelineBoard config={cfg} deals={file.deals} onMove={handleMove} onEdit={setEditing} />
+          <PipelineBoard
+            config={cfg}
+            deals={file.deals}
+            onMove={handleMove}
+            onEdit={setEditing}
+            onPriority={handlePriority}
+          />
         )}
       </section>
 

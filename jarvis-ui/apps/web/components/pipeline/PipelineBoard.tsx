@@ -2,12 +2,19 @@
 
 import { useState } from "react";
 import { DealCard } from "./DealCard";
-import type { Deal, PipelineConfig } from "@/config/pipelines";
+import { priorityRank, type Deal, type Priority, type PipelineConfig } from "@/config/pipelines";
 
-/** Sort: hottest first, then soonest next-touch. Disqualified sink to the bottom. */
+/**
+ * Sort within a column: disqualified sink to the bottom; then Kenneth's manual
+ * priority (green → yellow → unset → red); then, within each priority tier,
+ * hottest score first and soonest next-touch. Priority is his override; score
+ * orders everything he hasn't flagged.
+ */
 function sortDeals(deals: Deal[]): Deal[] {
   return [...deals].sort((a, b) => {
     if (a.qual.disqualified !== b.qual.disqualified) return a.qual.disqualified ? 1 : -1;
+    const pr = priorityRank(a.priority) - priorityRank(b.priority);
+    if (pr !== 0) return pr;
     if (b.qual.score !== a.qual.score) return b.qual.score - a.qual.score;
     const at = a.next_touch || "9999-99-99";
     const bt = b.next_touch || "9999-99-99";
@@ -25,11 +32,13 @@ export function PipelineBoard({
   deals,
   onMove,
   onEdit,
+  onPriority,
 }: {
   config: PipelineConfig;
   deals: Deal[];
   onMove: (id: string, toStage: string) => void;
   onEdit: (deal: Deal) => void;
+  onPriority: (id: string, priority: Priority) => void;
 }) {
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [overStage, setOverStage] = useState<string | null>(null);
@@ -86,6 +95,7 @@ export function PipelineBoard({
                   config={config}
                   onEdit={onEdit}
                   onDragStart={setDraggingId}
+                  onPriority={onPriority}
                 />
               ))}
               {col.length === 0 ? (

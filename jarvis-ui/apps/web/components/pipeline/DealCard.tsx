@@ -1,6 +1,116 @@
 "use client";
 
-import { BAND_COLOR, type Deal, type PipelineConfig } from "@/config/pipelines";
+import { useEffect, useRef, useState } from "react";
+import {
+  BAND_COLOR,
+  PRIORITY_COLOR,
+  PRIORITY_LABEL,
+  type Deal,
+  type Priority,
+  type PipelineConfig,
+} from "@/config/pipelines";
+
+const PRIORITY_OPTIONS: Array<"green" | "yellow" | "red"> = ["green", "yellow", "red"];
+
+/** Swallow card-level click/drag so interacting with the control never opens the
+ *  editor or starts a card drag. */
+function swallow(e: { stopPropagation: () => void }): void {
+  e.stopPropagation();
+}
+
+/**
+ * The R/Y/G priority control. The dot shows the current flag (hollow when
+ * unset); clicking opens a tiny traffic-light picker. Picking a color sets it
+ * (clicking the active color again clears it); × clears. Kenneth's override —
+ * it beats the computed band for sort order.
+ */
+function PriorityControl({
+  value,
+  onChange,
+}: {
+  value: Priority;
+  onChange: (p: Priority) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDoc = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", onDoc);
+    return () => document.removeEventListener("mousedown", onDoc);
+  }, [open]);
+
+  const color = value ? PRIORITY_COLOR[value] : null;
+
+  return (
+    <div
+      ref={ref}
+      className="relative shrink-0"
+      draggable={false}
+      onMouseDown={swallow}
+      onClick={swallow}
+    >
+      <button
+        type="button"
+        aria-label={value ? `Priority: ${PRIORITY_LABEL[value]} — change` : "Set priority"}
+        title={value ? `${PRIORITY_LABEL[value]} — click to change` : "Set priority"}
+        onClick={(e) => {
+          swallow(e);
+          setOpen((o) => !o);
+        }}
+        className="grid h-3.5 w-3.5 place-items-center rounded-full transition-transform hover:scale-110"
+        style={{
+          background: color ?? "transparent",
+          border: color ? "none" : "1px solid var(--text-faint)",
+          boxShadow: color ? `0 0 6px ${color}` : "none",
+        }}
+      />
+      {open ? (
+        <div
+          className="absolute left-0 top-5 z-20 flex items-center gap-1.5 rounded-md border p-1.5 shadow-lg"
+          style={{ background: "var(--bg-raised)", borderColor: "var(--accent-edge)" }}
+        >
+          {PRIORITY_OPTIONS.map((opt) => (
+            <button
+              key={opt}
+              type="button"
+              title={PRIORITY_LABEL[opt]}
+              aria-label={PRIORITY_LABEL[opt]}
+              onClick={(e) => {
+                swallow(e);
+                onChange(value === opt ? null : opt);
+                setOpen(false);
+              }}
+              className="h-4 w-4 rounded-full transition-transform hover:scale-110"
+              style={{
+                background: PRIORITY_COLOR[opt],
+                outline: value === opt ? "2px solid var(--text)" : "none",
+                outlineOffset: "1px",
+              }}
+            />
+          ))}
+          <button
+            type="button"
+            title="Clear priority"
+            aria-label="Clear priority"
+            onClick={(e) => {
+              swallow(e);
+              onChange(null);
+              setOpen(false);
+            }}
+            className="grid h-4 w-4 place-items-center rounded-full text-[11px] leading-none text-[var(--text-faint)] hover:text-[var(--text)]"
+            style={{ border: "1px solid var(--text-faint)" }}
+          >
+            ×
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
 
 /** YYYY-MM-DD string for "today" in local time. */
 function todayStr(): string {
@@ -24,11 +134,13 @@ export function DealCard({
   config,
   onEdit,
   onDragStart,
+  onPriority,
 }: {
   deal: Deal;
   config: PipelineConfig;
   onEdit: (deal: Deal) => void;
   onDragStart: (id: string) => void;
+  onPriority: (id: string, priority: Priority) => void;
 }) {
   const acv = fmtAcv(deal.acv);
   const overdue = deal.next_touch !== "" && deal.next_touch < todayStr();
@@ -48,20 +160,31 @@ export function DealCard({
       style={{
         background: "var(--bg-raised)",
         borderColor: "var(--accent-edge)",
+        borderLeft: deal.priority
+          ? `3px solid ${PRIORITY_COLOR[deal.priority]}`
+          : undefined,
         opacity: dq ? 0.5 : 1,
       }}
     >
       <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <div
-            className="truncate text-[12.5px] font-medium text-[var(--text)]"
-            style={dq ? { textDecoration: "line-through" } : undefined}
-          >
-            {deal.title || "—"}
+        <div className="flex min-w-0 items-start gap-1.5">
+          <div className="mt-0.5">
+            <PriorityControl
+              value={deal.priority}
+              onChange={(p) => onPriority(deal.id, p)}
+            />
           </div>
-          {deal.subtitle ? (
-            <div className="truncate text-[10.5px] text-[var(--text-faint)]">{deal.subtitle}</div>
-          ) : null}
+          <div className="min-w-0">
+            <div
+              className="truncate text-[12.5px] font-medium text-[var(--text)]"
+              style={dq ? { textDecoration: "line-through" } : undefined}
+            >
+              {deal.title || "—"}
+            </div>
+            {deal.subtitle ? (
+              <div className="truncate text-[10.5px] text-[var(--text-faint)]">{deal.subtitle}</div>
+            ) : null}
+          </div>
         </div>
         <span
           className="shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold tabular-nums"
