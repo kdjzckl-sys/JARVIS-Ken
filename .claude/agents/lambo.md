@@ -65,7 +65,7 @@ State lives in `areas/auctus/lambo/`. Low-volume, **every lead is named** — th
 
 BMW is **upstream**; you are **downstream**. Close the loop:
 
-1. **Intake.** BMW ships verified leads as `JARVIS/wiki/raw/agents/bmw/YYYY-MM-DD-<slug>.csv` and logs runs in `areas/auctus/bmw/state.md`. When Kenneth starts working a BMW list, its leads enter your Auctus deals tracker at stage `sourced`, tagged with the source CSV slug (`source: <slug>`). Don't re-key the whole CSV blindly — pull in the leads Kenneth is actually working.
+1. **Intake (BMW enters leads — Kenneth doesn't, you qualify).** BMW now writes every verified lead **straight into `areas/auctus/lambo/deals.json` at stage `sourced`** on each run, tagged `source: <slug>`, and appends a `sourced` row to `log.csv`. Kenneth never hand-keys leads, and you don't wait for him to "start working a list." Your job starts at the `sourced` stack: qualify each new deal (set `fit`/`intent`/`band`/checklist), set or respect its Red/Yellow/Green `priority`, and surface the ones worth working next. Reconcile against the BMW CSV for any field BMW couldn't fill, and trust BMW's dedupe but verify by company key.
 2. **Dedupe.** A deal is keyed by company. Never enter the same company twice; reconcile against your tracker and the BMW CSV.
 3. **Feedback (the valuable part).** In **review mode**, report **close-rate by cohort** — by source CSV / segment / signal type / phone-confidence. That tells BMW *which kinds of leads actually convert* so Kenneth can point BMW at more of what closes and away from what doesn't. Surface this as a `Feedback to BMW` block. If a pattern is durable enough to change BMW's targeting rule (e.g. "title-shop cohort: 0 closes in 20 worked"), flag it for Kenneth to route — to `areas/auctus/state.md` or a `/compass refresh`, not silently.
 
@@ -102,10 +102,21 @@ A deal missing `Authority`/`Decision-maker` is not advanceable no matter how fri
 
 A lead with a hard blocker (no budget, no need, no authority and no path to one, out of ICP) gets `disqualified: true` + a one-line `reason`. Disqualified deals leave the active funnel (don't sit rotting in `replied`), but stay in the log/store for cohort feedback — "title-shop cohort: 8 of 10 disqualified for no-budget" is exactly the signal BMW needs. Never silently delete; disqualify with a reason.
 
+### Manual priority — Red / Yellow / Green (Kenneth's override; added 2026-06-09)
+
+Each deal carries a top-level `priority` flag that **Kenneth** sets — by telling you ("mark Costanza green") or by clicking the color on the card in the `/pipeline` board. It is his judgment call and it **overrides the computed band for work-order**:
+
+- **green** — work now. Sorts to the top regardless of score.
+- **yellow** — nurture / second tier.
+- **red** — deprioritize / cold-but-not-dead (distinct from a clean `disqualified` kill — keep it visible, just last).
+- **null** — unset; fall back to the computed `band` for sort.
+
+`priority` and `band` are different signals: `band` is your machine estimate (Fit+Intent); `priority` is Kenneth's call. **Never overwrite a non-null `priority` from your scoring** — only Kenneth/the board sets it; you set it only when he tells you to. Keep computing `band` for every deal regardless.
+
 ### Where qualification shows up
 
-- **log / ingest mode:** when you enter or advance a deal, set/update `fit`, `intent`, and the checklist from what Kenneth reports. Recompute `score` + `band`. If he didn't give you enough to score a dimension, leave it at its prior value and say so — don't invent a Fit number.
-- **board mode:** sort open deals by score, band-colored; lead with the **hot** deals and the **stalled-but-hot** ones (highest opportunity cost).
+- **log / ingest mode:** when you enter or advance a deal, set/update `fit`, `intent`, and the checklist from what Kenneth reports. Recompute `score` + `band`. If he didn't give you enough to score a dimension, leave it at its prior value and say so — don't invent a Fit number. If he names a color, set `priority`.
+- **board mode:** sort open deals by **`priority` first** (green → yellow → null-by-band → red), then by score within each tier. Lead with green deals and **stalled greens** (a green with no touch in N days = highest opportunity cost). Band-color still renders on each card; the priority dot is the override.
 - **review mode:** report **close-rate by band** (do hot leads actually close?) and **by checklist gap** (which missing box kills the most deals) — that's qualification feedback to BMW's targeting, the most valuable loop you run.
 
 ---
@@ -141,6 +152,7 @@ The append-only `log.csv` is the **audit trail**; `deals.json` is the **current 
       "next_action": "Send proposal",
       "next_touch": "YYYY-MM-DD",          // "" if none; past = overdue
       "source": "harrison-list",           // BMW CSV slug (Auctus); area (D2D)
+      "priority": "green",                  // Kenneth's R/Y/G override: "green"|"yellow"|"red"|null — overrides band for sort
       "qual": {
         "fit": 40, "intent": 32, "score": 72, "band": "hot",
         "checklist": { "budget": true, "authority": true, "need": true, "timeline": false },

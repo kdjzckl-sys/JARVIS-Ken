@@ -37,28 +37,35 @@ export default async function Page() {
       {/* Decorative corner brackets behind everything — the HUD frame. */}
       <HudFrame />
 
-      <div className="relative z-10 flex h-full flex-col">
-        <Header />
+      {/* Center stage spans the FULL viewport so the orb + neural network are
+          concentric on the TRUE screen center — not the center of a flex section
+          squeezed unevenly by the header (top) and the taller footer (bottom),
+          which pushed both off-center before. Header + footer now float on top
+          (z-10) instead of stealing layout height from the stage. */}
+      <div className="absolute inset-0 z-0">
+        {/* 3D agent network — full-viewport canvas behind the central orb.
+            Replaces the prior CSS satellite ring (OrbitalAgents). */}
+        <AgentNetwork />
+        <div className="absolute inset-0 grid place-items-center">
+          <OrbStage />
+        </div>
+        {/* Live speech-to-text transcript — anchored just above the footer rail,
+            in small 12px type so both lines stay readable without crowding the orb. */}
+        <div className="absolute bottom-28 left-1/2 -translate-x-1/2">
+          <Transcript />
+        </div>
+      </div>
 
-        {/* Center stage: orb + transcript */}
-        <section className="relative flex-1">
-          {/* 3D agent network — full-viewport canvas behind the central orb.
-              Replaces the prior CSS satellite ring (OrbitalAgents). */}
-          <AgentNetwork />
-          <div className="absolute inset-0 grid place-items-center">
-            <OrbStage />
-          </div>
-          {/* Live speech-to-text transcript — anchored to the bottom of the
-              stage, just above the footer rail, in small 12px type so both
-              Kenneth's and JARVIS's lines stay readable without crowding the orb. */}
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2">
-            <Transcript />
-          </div>
-        </section>
+      <div className="pointer-events-none relative z-10 flex h-full flex-col">
+        <div className="pointer-events-auto">
+          <Header />
+        </div>
+
+        <div className="flex-1" />
 
         {/* Bottom rail: the bet + live system line (left) · today's calendar
             (right). The system line ties the HUD to live agent state. */}
-        <footer className="relative z-10 flex items-end justify-between gap-8 px-10 py-6">
+        <footer className="pointer-events-auto flex items-end justify-between gap-8 px-10 py-6">
           <div className="flex flex-col gap-3">
             <BetCard bet={bet} />
             <SystemLine />

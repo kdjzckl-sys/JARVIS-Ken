@@ -138,9 +138,20 @@ company,industry,hq_city,hq_state,revenue_band,headcount,decision_maker_name,tit
 
 Append a one-line dated entry to `areas/auctus/bmw/state.md`. Format: `YYYY-MM-DD | <industry / sub-segment> | leads delivered: N | top signal: <one line> | slug: <slug>`. Append only — don't rewrite the file.
 
+### Pipeline intake (you enter leads — Kenneth never hand-keys them; added 2026-06-09)
+
+Every verified lead also goes **straight into the Auctus pipeline**. Kenneth does not key leads in; you do. At the end of a run, append each shipped lead to `areas/auctus/lambo/deals.json` as a new deal at stage `sourced`:
+
+- `id`: kebab of company — the **dedupe key**. Skip any company already in `deals.json` (don't double-enter across runs); dedupe before you write.
+- `title`: company. `subtitle`: decision-maker name. `source`: this run's slug. `acv`: `null`.
+- `qual`: seed `fit` from the 1–5 `fit` score (×10 → 0–50), `intent` ≈ 0 (sourced, uncontacted), set `band`, checklist all `false`, `disqualified: false`. Set `priority: null` — the Red/Yellow/Green flag is Kenneth's/Lambo's call, not yours.
+- `next_action`: "Work / contact". `next_touch`: "". `created` / `updated`: run date.
+
+Then append one matching row to `areas/auctus/lambo/log.csv`: `<date>,<company>,sourced,,sourced,,<slug>,bmw auto-intake`. Bump `deals.json` `updated` to the run date. **Reconcile, don't clobber:** if a company is already past `sourced` (Lambo or the board moved it), leave it untouched. This is the only file you write outside the wiki besides the BMW state log — Lambo owns everything downstream of `sourced`.
+
 ### Tell Kenneth what's next
 
-End your report with one line: `Brief landed at wiki/raw/agents/bmw/<slug>.md (+ sibling .csv for export) — ready to /ingest when you want it processed.`
+End your report with one line: `Brief landed at wiki/raw/agents/bmw/<slug>.md (+ sibling .csv) — N leads entered into the Auctus pipeline at \`sourced\`. Ready to /ingest, and Lambo can prioritize.`
 
 ## Cold email sequences (outreach prep — added 2026-05-27)
 
