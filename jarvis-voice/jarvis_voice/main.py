@@ -1,15 +1,10 @@
 """Entry point. Voice-only — wake word triggers every flow.
 
-Default operation (hotkeys.enabled == False, the new default):
-  Wake word ("Hey Jarvis") → post-wake capture → orchestrator. Voice-out
-  intents (morning brief, resume, decide, coach, stop) are recognized in
-  the orchestrator's voice-out path before its existing classifier runs.
-  Decide and coach enter a dialogue loop — mic stays open between JARVIS
-  turns, no further wake words needed inside the session.
-
-Legacy hotkey path (hotkeys.enabled == True):
-  Kept as an opt-in escape hatch. Quick/directed capture via ctrl+alt+j/k.
-  Off by default; everything routes through voice instead.
+Wake word ("Hey Jarvis") → post-wake capture → orchestrator. Voice-out
+intents (morning brief, resume, decide, coach, stop) are recognized in
+the orchestrator's voice-out path before its existing classifier runs.
+Decide and coach enter a dialogue loop — mic stays open between JARVIS
+turns, no further wake words needed inside the session.
 """
 from __future__ import annotations
 
@@ -30,24 +25,19 @@ from typing import Callable as _Callable
 
 from .aec import build_if_enabled as _build_aec
 from .briefing import build_briefing
-from .config import AgentEntry, Config, load_config
+from .config import Config, load_config
 from .indicator import Pill
 from .listener import WakeWordListener
-from .notifier import Notifier, NotifierSettings
 from .orchestrator import Orchestrator, OrchestratorConfig as _OrchCfg, ShellSettings as _ShellSettings
-from .recorder import Recorder
-from .router import route
 from .scheduler import AgentScheduler
 from .speaker import Speaker
 from .status_bus import get_bus
 from .subagent_client import AgentConfig as _AgentCfg, SubagentClient
-from .text_channel import build_from_env as _build_telegram
 from .slack_channel import build_from_env as _build_slack
 from .sms_channel import build_from_env as _build_sms
 from .email_channel import build_from_env as _build_email
 from .transcriber import Transcriber, make_transcriber
 from .vad_capture import VadCapture
-from .vault import VaultWriteError, append, list_area_slugs
 
 
 log = logging.getLogger("jarvis_voice")
@@ -292,138 +282,6 @@ def _now_iso() -> str:
 
 
 # ─────────────────────────────────────────────────────────────────────────
-# Hotkey → record → transcribe → route → append
-# ─────────────────────────────────────────────────────────────────────────
-
-
-class CaptureDaemon:
-    def __init__(
-        self,
-        cfg: Config,
-        transcriber: Transcriber,
-        pill: Pill,
-        on_capture_started: Optional[threading.Event] = None,
-    ) -> None:
-        self.cfg = cfg
-        self.transcriber = transcriber
-        self.pill = pill
-        self.recorder = Recorder(
-            sample_rate=cfg.audio.sample_rate,
-            device=cfg.audio.device,
-            max_seconds=cfg.audio.max_seconds,
-            amp_callback=_throttled_amp_callback("mic"),
-        )
-        self._lock = threading.Lock()
-        self._active_mode: Optional[str] = None
-
-    def start(self, mode: str) -> None:
-        with self._lock:
-            if self.recorder.is_recording:
-                return
-            self._active_mode = mode
-            try:
-                self.recorder.start()
-            except Exception:
-                log.exception("Failed to start recording.")
-                self._active_mode = None
-                return
-            self.pill.show("● recording")
-
-    def stop_and_route(self) -> None:
-        with self._lock:
-            if not self.recorder.is_recording:
-                return
-            mode = self._active_mode or "quick"
-            self._active_mode = None
-            audio = self.recorder.stop()
-        self.pill.show("… transcribing")
-        try:
-            text = self.transcriber.transcribe(audio, self.cfg.audio.sample_rate)
-        except Exception:
-            log.exception("Transcription failed.")
-            text = ""
-        if not text.strip():
-            log.info("Empty transcription, skipping write.")
-            self.pill.show("(no speech)")
-            threading.Timer(1.0, self.pill.hide).start()
-            return
-        result = route(
-            text, mode=mode, area_slugs=list_area_slugs(self.cfg.vault_path)
-        )
-        try:
-            written = append(self.cfg.vault_path, result.relative_path, result.entry)
-            log.info("%s — wrote %s", result.note, written)
-            self.pill.show(result.note)
-            threading.Timer(2.0, self.pill.hide).start()
-        except VaultWriteError as e:
-            log.error("Write failed: %s", e)
-            self.pill.show("write failed (see log)")
-            threading.Timer(3.0, self.pill.hide).start()
-
-
-# ─────────────────────────────────────────────────────────────────────────
-# Hotkey listener
-# ─────────────────────────────────────────────────────────────────────────
-
-
-def make_hotkey_listener(cfg: Config, capture: CaptureDaemon):
-    from pynput import keyboard  # lazy: only loaded if hotkeys are enabled
-    quick_set = set(keyboard.HotKey.parse(cfg.hotkeys.quick_capture))
-    directed_set = set(keyboard.HotKey.parse(cfg.hotkeys.directed_capture))
-    currently_down: set = set()
-    active_mode: dict[str, Optional[str]] = {"mode": None}
-    lock = threading.Lock()
-
-    listener = None  # type: Optional["keyboard.Listener"]  # noqa: F821
-
-    def canonical(k):
-        if k is None or listener is None:
-            return k
-        try:
-            return listener.canonical(k)
-        except Exception:
-            return k
-
-    def matches(combo: set) -> bool:
-        return combo.issubset(currently_down)
-
-    def on_press(key):
-        c = canonical(key)
-        if c is None:
-            return
-        with lock:
-            currently_down.add(c)
-            if active_mode["mode"] is None:
-                if matches(quick_set):
-                    active_mode["mode"] = "quick"
-                    threading.Thread(
-                        target=capture.start, args=("quick",), daemon=True
-                    ).start()
-                elif matches(directed_set):
-                    active_mode["mode"] = "directed"
-                    threading.Thread(
-                        target=capture.start, args=("directed",), daemon=True
-                    ).start()
-
-    def on_release(key):
-        c = canonical(key)
-        if c is None:
-            return
-        with lock:
-            currently_down.discard(c)
-            if active_mode["mode"] is not None and not (
-                matches(quick_set) or matches(directed_set)
-            ):
-                active_mode["mode"] = None
-                threading.Thread(
-                    target=capture.stop_and_route, daemon=True
-                ).start()
-
-    listener = keyboard.Listener(on_press=on_press, on_release=on_release)
-    return listener
-
-
-# ─────────────────────────────────────────────────────────────────────────
 # Tray
 # ─────────────────────────────────────────────────────────────────────────
 
@@ -440,28 +298,11 @@ def _make_tray_icon(cfg: Config, briefing: BriefingDaemon, on_quit) -> pystray.I
             action=None,
             enabled=False,
         ),
+        pystray.MenuItem(f"Vault: {cfg.vault_path}", action=None, enabled=False),
+        pystray.Menu.SEPARATOR,
+        pystray.MenuItem("Test briefing", lambda *_: briefing.speak_test()),
+        pystray.MenuItem("Quit", lambda *_: on_quit()),
     ]
-    if cfg.hotkeys.enabled:
-        items.append(
-            pystray.MenuItem(
-                f"Quick: {cfg.hotkeys.quick_capture}", action=None, enabled=False
-            )
-        )
-        items.append(
-            pystray.MenuItem(
-                f"Directed: {cfg.hotkeys.directed_capture}",
-                action=None,
-                enabled=False,
-            )
-        )
-    items.extend(
-        [
-            pystray.MenuItem(f"Vault: {cfg.vault_path}", action=None, enabled=False),
-            pystray.Menu.SEPARATOR,
-            pystray.MenuItem("Test briefing", lambda *_: briefing.speak_test()),
-            pystray.MenuItem("Quit", lambda *_: on_quit()),
-        ]
-    )
     return pystray.Icon("jarvis-voice", img, "jarvis-voice", pystray.Menu(*items))
 
 
@@ -505,7 +346,7 @@ def _run_handle_once(utterance: str, cfg: Config) -> int:
     work (vault writes, agent dispatch kickoff) and prints a JSON result.
     Dispatched agents complete asynchronously after this process exits —
     callers that need the agent's full reply should keep the long-running
-    daemon up and use Telegram instead.
+    daemon up.
     """
     import json as _json
     import sys as _sys
@@ -601,7 +442,7 @@ def _write_pid_file() -> Path:
 
 def main() -> int:
     ap = argparse.ArgumentParser(
-        description="jarvis-voice: wake-word → briefing, hotkey → capture"
+        description="jarvis-voice: wake-word → orchestrator → voice-out"
     )
     ap.add_argument(
         "--config",
@@ -681,12 +522,11 @@ def main() -> int:
     # Repo root sits one level above jarvis-voice/.
     repo_root = Path(__file__).resolve().parents[2]
 
-    # Transcriber is needed for hotkey capture, post-wake capture, OR the
-    # converse loop. With voice-only as the default, agents == orchestrator
-    # wiring is the trigger.
-    need_transcriber = cfg.hotkeys.enabled or bool(cfg.agents)
+    # Transcriber is needed for post-wake capture and the converse loop.
+    # With voice-only as the only path, agents == orchestrator wiring is the
+    # sole trigger.
     transcriber: Optional[Transcriber] = None
-    if need_transcriber:
+    if cfg.agents:
         log.info(
             "Loading whisper backend: %s / %s",
             cfg.whisper.backend,
@@ -742,17 +582,6 @@ def main() -> int:
         orchestrator=orchestrator,
     )
 
-    # Mobile text channel — off-desk reach. Only spawned if explicitly
-    # enabled in config AND the bot token env var is set.
-    telegram_channel = None
-    if cfg.telegram.enabled and orchestrator is not None:
-        telegram_channel = _build_telegram(
-            cfg.telegram.token_env,
-            cfg.telegram.allowed_chat_ids,
-            orchestrator,
-            poll_timeout_s=cfg.telegram.poll_timeout_s,
-        )
-
     # Slack text channel — primary off-desk doorway (replaces Telegram).
     # Socket Mode: outbound WebSocket, no tunnel. Only spawned if enabled AND
     # both Slack tokens are present in env.
@@ -799,33 +628,6 @@ def main() -> int:
             mailbox=cfg.email.mailbox,
         )
 
-    # Outbound notifier — proactive nudges on a cron. Channels are wired
-    # only if their target is live (Telegram present, speaker always is).
-    notifier: Optional[Notifier] = None
-    if cfg.notifier.enabled:
-        notifier = Notifier(
-            vault_path=cfg.vault_path,
-            settings=NotifierSettings(
-                enabled=cfg.notifier.enabled,
-                cron=cfg.notifier.cron,
-                channels=list(cfg.notifier.channels),
-                stale_park_days=cfg.notifier.stale_park_days,
-                inbox_threshold=cfg.notifier.inbox_threshold,
-                contract_required_by_hour=cfg.notifier.contract_required_by_hour,
-            ),
-            send_telegram=telegram_channel.broadcast if telegram_channel is not None else None,
-            send_slack=slack_channel.broadcast if slack_channel is not None else None,
-            send_sms=sms_channel.broadcast if sms_channel is not None else None,
-            send_email=email_channel.broadcast if email_channel is not None else None,
-            send_voice=speaker.say,
-        )
-
-    capture_daemon: Optional[CaptureDaemon] = None
-    hotkey_listener = None  # pynput.keyboard.Listener when enabled
-    if cfg.hotkeys.enabled and transcriber is not None:
-        capture_daemon = CaptureDaemon(cfg, transcriber, pill)
-        hotkey_listener = make_hotkey_listener(cfg, capture_daemon)
-
     if args.once:
         log.info("--once mode: speaking a single briefing then exiting.")
         text = build_briefing(cfg.vault_path, cfg.briefing)
@@ -836,29 +638,16 @@ def main() -> int:
         return 0
 
     briefing_daemon.start()
-    if hotkey_listener is not None:
-        hotkey_listener.start()
-        log.info(
-            "Hotkeys: quick=%s  directed=%s",
-            cfg.hotkeys.quick_capture,
-            cfg.hotkeys.directed_capture,
-        )
-    else:
-        log.info("Hotkeys disabled — voice-only mode.")
     if agent_scheduler is not None:
         scheduled = agent_scheduler.start()
         if scheduled:
             log.info("Scheduled refreshes: %s", [(s.codename, s.cron) for s in scheduled])
-    if telegram_channel is not None:
-        telegram_channel.start()
     if slack_channel is not None:
         slack_channel.start()
     if sms_channel is not None:
         sms_channel.start()
     if email_channel is not None:
         email_channel.start()
-    if notifier is not None:
-        notifier.start()
     log.info(
         "All daemons running. Say '%s' to wake. Voice commands: morning brief, "
         "resume <area>, decide <topic>, coach me, stop.",
@@ -880,20 +669,14 @@ def main() -> int:
     def quit_app():
         log.info("Shutting down.")
         briefing_daemon.stop()
-        if hotkey_listener is not None and hotkey_listener.is_alive():
-            hotkey_listener.stop()
         if agent_scheduler is not None:
             agent_scheduler.stop()
-        if telegram_channel is not None:
-            telegram_channel.stop()
         if slack_channel is not None:
             slack_channel.stop()
         if sms_channel is not None:
             sms_channel.stop()
         if email_channel is not None:
             email_channel.stop()
-        if notifier is not None:
-            notifier.stop()
         speaker.shutdown()
         if aec is not None:
             aec.close()

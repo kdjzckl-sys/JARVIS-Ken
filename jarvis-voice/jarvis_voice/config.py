@@ -25,12 +25,9 @@ class AudioConfig:
 
 @dataclass(frozen=True)
 class TtsConfig:
-    backend: str            # "piper" | "sapi" | "elevenlabs"
-    fallback_backend: Optional[str]  # used when primary fails
+    backend: str            # "piper" | "elevenlabs"
     piper_voice: str        # e.g. "alan", "northern", "southern-female"
     piper_length_scale: float  # < 1.0 = faster. 1.0 = default. > 1.0 = slower.
-    preferred_voices: list[str]  # SAPI backend only
-    rate: int               # SAPI backend only
     volume: float
     # ElevenLabs backend only -------------------------------------------------
     elevenlabs_voice_id: str        # ElevenLabs voice ID (from the voice library)
@@ -74,13 +71,6 @@ class WhisperConfig:
     compute_type: str
     language: str
     vad_filter: bool
-
-
-@dataclass(frozen=True)
-class HotkeyConfig:
-    quick_capture: str
-    directed_capture: str
-    enabled: bool
 
 
 @dataclass(frozen=True)
@@ -143,35 +133,6 @@ class AecSettings:
     filter_ms: int      # Tail length in ms — 100–300 typical for desktop rooms
     ref_buffer_ms: int  # Max amount of reference audio buffered
     dll_path: str       # Explicit override; "" = search standard locations
-
-
-@dataclass(frozen=True)
-class NotifierSettingsCfg:
-    """Outbound nudge schedule + check thresholds.
-
-    Mirrors NotifierSettings in notifier.py — kept here so config.py owns
-    parsing without importing apscheduler.
-    """
-    enabled: bool
-    cron: str                        # e.g. "0 9 * * *"
-    channels: list[str]              # subset of {"telegram", "voice"}
-    stale_park_days: int             # 0 disables
-    inbox_threshold: int             # 0 disables
-    contract_required_by_hour: int   # 0–23; 0 disables the contract check
-
-
-@dataclass(frozen=True)
-class TelegramSettings:
-    """Mobile text channel via Telegram Bot API.
-
-    Disabled by default. To enable: create a bot with @BotFather, drop the
-    token into .env as TELEGRAM_BOT_TOKEN, get your chat ID from
-    @userinfobot, and add it to allowed_chat_ids.
-    """
-    enabled: bool
-    token_env: str            # env var name holding the bot token
-    allowed_chat_ids: list[int]  # whitelist of Telegram chat IDs
-    poll_timeout_s: int
 
 
 @dataclass(frozen=True)
@@ -238,18 +199,15 @@ class Config:
     tts: TtsConfig
     briefing: BriefingConfig
     whisper: WhisperConfig
-    hotkeys: HotkeyConfig
     on_wake: OnWakeConfig
     on_launch: OnLaunchConfig
     converse: ConverseConfig
     agents: dict[str, AgentEntry]
     orchestrator: OrchestratorSettings
     shell: ShellSettings
-    telegram: TelegramSettings
     slack: SlackSettings
     sms: SmsSettings
     email: EmailSettings
-    notifier: NotifierSettingsCfg
     aec: AecSettings
 
 
@@ -269,7 +227,6 @@ def load_config(path: Path | str) -> Config:
     t = raw.get("tts", {})
     b = raw.get("briefing", {})
     w = raw.get("whisper", {})
-    h = raw.get("hotkeys", {})
     ow = raw.get("on_wake", {})
     ol = raw.get("on_launch", {})
     cv = raw.get("converse", {})
@@ -289,11 +246,8 @@ def load_config(path: Path | str) -> Config:
         ),
         tts=TtsConfig(
             backend=str(t.get("backend", "piper")),
-            fallback_backend=(t.get("fallback_backend") or None) or None,
             piper_voice=str(t.get("piper_voice", "northern")),
             piper_length_scale=float(t.get("piper_length_scale", 1.0)),
-            preferred_voices=list(t.get("preferred_voices", ["en-GB"])),
-            rate=int(t.get("rate", 175)),
             volume=float(t.get("volume", 0.95)),
             elevenlabs_voice_id=str(t.get("elevenlabs_voice_id", "") or ""),
             elevenlabs_model_id=str(t.get("elevenlabs_model_id", "eleven_flash_v2_5")),
@@ -317,11 +271,6 @@ def load_config(path: Path | str) -> Config:
             compute_type=str(w.get("compute_type", "int8")),
             language=str(w.get("language", "en")),
             vad_filter=bool(w.get("vad_filter", True)),
-        ),
-        hotkeys=HotkeyConfig(
-            enabled=bool(h.get("enabled", False)),
-            quick_capture=str(h.get("quick_capture", "<ctrl>+<alt>+j")),
-            directed_capture=str(h.get("directed_capture", "<ctrl>+<alt>+k")),
         ),
         on_wake=OnWakeConfig(
             speak=bool(ow.get("speak", True)),
@@ -356,11 +305,9 @@ def load_config(path: Path | str) -> Config:
         agents=_parse_agents(raw.get("agents", {})),
         orchestrator=_parse_orchestrator(raw.get("orchestrator", {})),
         shell=_parse_shell(raw.get("shell", {})),
-        telegram=_parse_telegram(raw.get("telegram", {})),
         slack=_parse_slack(raw.get("slack", {})),
         sms=_parse_sms(raw.get("sms", {})),
         email=_parse_email(raw.get("email", {})),
-        notifier=_parse_notifier(raw.get("notifier", {})),
         aec=_parse_aec(raw.get("aec", {})),
     )
 
@@ -421,39 +368,6 @@ def _parse_aec(raw: dict) -> AecSettings:
         filter_ms=int(raw.get("filter_ms", 200)),
         ref_buffer_ms=int(raw.get("ref_buffer_ms", 800)),
         dll_path=str(raw.get("dll_path", "") or ""),
-    )
-
-
-def _parse_notifier(raw: dict) -> NotifierSettingsCfg:
-    raw = raw or {}
-    channels_raw = raw.get("channels", ["telegram"]) or []
-    channels = [str(c).lower() for c in channels_raw if c]
-    return NotifierSettingsCfg(
-        enabled=bool(raw.get("enabled", False)),
-        cron=str(raw.get("cron", "0 9 * * *")),
-        channels=channels,
-        stale_park_days=int(raw.get("stale_park_days", 14)),
-        inbox_threshold=int(raw.get("inbox_threshold", 10)),
-        contract_required_by_hour=int(raw.get("contract_required_by_hour", 10)),
-    )
-
-
-def _parse_telegram(raw: dict) -> TelegramSettings:
-    raw = raw or {}
-    ids_raw = raw.get("allowed_chat_ids", []) or []
-    # Coerce strings/floats to int; skip blanks so a stray "" in YAML doesn't
-    # poison the allowlist with a 0 that matches nobody (or worse, matches).
-    ids: list[int] = []
-    for x in ids_raw:
-        try:
-            ids.append(int(x))
-        except (TypeError, ValueError):
-            continue
-    return TelegramSettings(
-        enabled=bool(raw.get("enabled", False)),
-        token_env=str(raw.get("token_env", "TELEGRAM_BOT_TOKEN")),
-        allowed_chat_ids=ids,
-        poll_timeout_s=int(raw.get("poll_timeout_s", 25)),
     )
 
 

@@ -190,57 +190,6 @@ Rules:
 You will receive the running transcript. Output ONLY the next question OR the final JSON."""
 
 
-# Scripted question tracks for when the LLM composer is unavailable
-# (no API key, network down, rate-limited). Walked in order, one per turn,
-# until the user has answered all of them — then we close the session and
-# write the transcript like a normal converse run.
-#
-# These aren't a replacement for the LLM — they're a graceful degradation
-# so /decide and /coach keep producing usable decision logs and coaching
-# transcripts even when the composer is offline.
-_DECIDE_SCRIPT = [
-    "What's the actual call you're trying to make?",
-    "What are the options on the table?",
-    "What does each one cost you — time, money, optionality?",
-    "What does each one buy you that the others don't?",
-    "What's your gut answer right now?",
-    "What would change your mind?",
-]
-
-_COACH_SCRIPT = [
-    "What are you actually stuck on — in one sentence?",
-    "What's the version of this you're not saying out loud?",
-    "What assumption underneath that have you not tested?",
-    "If a friend in your spot told you that answer, what would you push them on?",
-    "What's the smallest move that would tell you which way to go?",
-]
-
-
-def _scripted_next(history: list[dict], mode: str) -> dict:
-    """Pick the next scripted question, or wrap up if we've walked the script.
-
-    Counts user turns to find our position: question N is asked after the
-    user has answered N-1 prior questions. When we run out of script, we
-    return {"kind": "done"} so finalize_converse writes the transcript.
-    """
-    script = _DECIDE_SCRIPT if mode == "decide" else _COACH_SCRIPT
-    user_turns = sum(1 for h in history if h.get("role") == "user")
-    if user_turns < len(script):
-        return {"kind": "question", "text": script[user_turns]}
-    # Walked the whole track — close out.
-    title = "decision" if mode == "decide" else "coach session"
-    last_user = next(
-        (h["text"] for h in reversed(history) if h.get("role") == "user"),
-        "",
-    )
-    summary = (
-        f"Scripted {mode} session (composer offline). "
-        f"Final answer: {last_user}" if last_user else
-        f"Scripted {mode} session (composer offline). No final answer recorded."
-    )
-    return {"kind": "done", "title": title, "summary": summary}
-
-
 def compose_question(
     history: list[dict],
     mode: str,
@@ -252,27 +201,21 @@ def compose_question(
 
       {"kind": "question", "text": "..."}                      — keep going
       {"kind": "done", "title": "...", "summary": "..."}       — wrap up
-      {"kind": "error", "text": "..."}                         — should not happen
+      {"kind": "error", "text": "..."}                         — composer down
 
-    Composer offline (no key, network failure, non-OK response) degrades
-    gracefully to a scripted question track via `_scripted_next`. The
-    session still produces a usable transcript.
+    If the composer key is missing or the call fails, returns
+    {"kind": "error"} and the caller speaks a one-line failure + ends the
+    session. Voice mode trusts that GROQ_API_KEY is set; no scripted track.
     """
     key = os.environ.get(cfg.composer_api_key_env)
     if not key:
-        log.info(
-            "Composer key %s missing; using scripted %s track.",
-            cfg.composer_api_key_env, mode,
-        )
-        return _scripted_next(history, mode)
+        log.error("Composer key %s missing — converse cannot run.", cfg.composer_api_key_env)
+        return {"kind": "error", "text": f"Composer offline: {cfg.composer_api_key_env} not set."}
 
     system = _DECIDE_SYSTEM if mode == "decide" else _COACH_SYSTEM
     messages: list[dict] = [{"role": "system", "content": system}]
     if initial_topic:
-        messages.append({
-            "role": "user",
-            "content": f"Topic: {initial_topic}",
-        })
+        messages.append({"role": "user", "content": f"Topic: {initial_topic}"})
     for turn in history:
         role = "assistant" if turn["role"] == "jarvis" else "user"
         messages.append({"role": role, "content": turn["text"]})
@@ -286,17 +229,15 @@ def compose_question(
             max_tokens=200,
         )
         text = (resp.choices[0].message.content or "").strip()
-    except Exception:
-        log.exception("Composer call failed; falling back to scripted track.")
-        return _scripted_next(history, mode)
+    except Exception as e:
+        log.exception("Composer call failed.")
+        return {"kind": "error", "text": f"Composer call failed: {e}"}
 
     parsed = _try_parse_done(text)
     if parsed is not None:
         return parsed
     if not text:
-        # Empty model response — degrade to scripted rather than feeding
-        # silence to the speaker.
-        return _scripted_next(history, mode)
+        return {"kind": "error", "text": "Composer returned empty."}
     return {"kind": "question", "text": text}
 
 

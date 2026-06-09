@@ -1,9 +1,7 @@
 # jarvis-voice — config. Copy to config.yaml and edit.
 #
-# Voice-only by default. Wake word ("Hey Jarvis") triggers every flow:
-# briefing, resume, decide, coach, capture. No hotkeys, no GUI clicks.
-#
-# Hotkeys can be re-enabled below if you want a keyboard escape hatch.
+# Voice-only. Wake word ("Hey Jarvis") triggers every flow: briefing,
+# resume, decide, coach, capture. No hotkeys, no GUI clicks.
 
 # Absolute path to the JARVIS vault.
 vault_path: "C:/Users/lionelke/Downloads/JARVIS"
@@ -28,27 +26,23 @@ audio:
 # ─────────────────────────────────────────────────────────────────────────
 # Text-to-speech.
 #
-# Three backends:
-#   - "piper"      — neural, offline, British voices. Auto-downloads the voice
-#                    model (~60 MB) on first use. Free, no key.
-#   - "elevenlabs" — cloud neural. Best voice, bills per character. Streams raw
-#                    PCM into the same audio path, so barge-in + AEC + the orb
-#                    visualizer keep working unchanged.
-#   - "sapi"       — Windows-only. Hazel female on most Win11 builds.
+# Two backends:
+#   - "piper"      — neural, offline, British voices. Auto-downloads the
+#                    voice model (~60 MB) on first use. Free, no key.
+#   - "elevenlabs" — cloud neural. Best voice, bills per character. Streams
+#                    raw PCM into the same audio path, so barge-in + AEC +
+#                    the orb visualizer keep working unchanged.
 #
-# To make ElevenLabs the main voice:
+# To switch to ElevenLabs:
 #   1. set backend: "elevenlabs"
 #   2. add ELEVENLABS_API_KEY to .env
 #   3. set elevenlabs_voice_id below (from the ElevenLabs voice library)
-# Until key + voice_id are set, it auto-falls back to fallback_backend, so
-# flipping the switch early is safe — JARVIS just keeps speaking on Piper.
 # ─────────────────────────────────────────────────────────────────────────
 tts:
   backend: "piper"
-  fallback_backend: "piper"  # used when the primary errors (EL offline / quota / no key)
-
   piper_voice: "northern"   # "alan" | "northern" | "southern-female"
   piper_length_scale: 1.00
+  volume: 0.95
 
   # ElevenLabs (cloud) ------------------------------------------------------
   elevenlabs_voice_id: ""               # REQUIRED for the elevenlabs backend
@@ -56,13 +50,6 @@ tts:
   elevenlabs_api_key_env: "ELEVENLABS_API_KEY"
   elevenlabs_base_url: "https://api.elevenlabs.io"
   elevenlabs_sample_rate: 24000         # 16000 | 22050 | 24000 | 44100
-
-  preferred_voices:         # SAPI only
-    - "Hazel"
-    - "Susan"
-    - "en-GB"
-  rate: 175
-  volume: 0.95
 
 # ─────────────────────────────────────────────────────────────────────────
 # Briefing content
@@ -110,14 +97,6 @@ on_wake:
 on_launch:
   open_url: "http://localhost:3001"      # the jarvis-ui orb; set null to disable
   browser: "chrome"
-
-# ─────────────────────────────────────────────────────────────────────────
-# Hotkeys — disabled by default. Voice handles everything.
-# ─────────────────────────────────────────────────────────────────────────
-hotkeys:
-  enabled: false
-  quick_capture: "<ctrl>+<alt>+j"
-  directed_capture: "<ctrl>+<alt>+k"
 
 # ─────────────────────────────────────────────────────────────────────────
 # Local Whisper — used for all post-wake STT (capture, converse, intents)
@@ -184,8 +163,8 @@ orchestrator:
   confirm_destructive: true
 
 # ─────────────────────────────────────────────────────────────────────────
-# Slack — PRIMARY off-desk text channel (replaces Telegram). Socket Mode:
-# the app dials out over a WebSocket, so no public webhook / tunnel needed.
+# Slack — off-desk text channel. Socket Mode: the app dials out over a
+# WebSocket, so no public webhook / tunnel needed.
 #
 # Setup:
 #   1. Create a Slack app (api.slack.com/apps → From scratch)
@@ -204,20 +183,6 @@ slack:
   bot_token_env: SLACK_BOT_TOKEN
   app_token_env: SLACK_APP_TOKEN
   allowed_user_ids: []           # your Slack user ID(s), e.g. ["U0123ABCD"]
-
-# ─────────────────────────────────────────────────────────────────────────
-# Telegram — legacy mobile text channel. Superseded by Slack above; kept for
-# anyone who prefers it. Leave disabled if you're on Slack.
-#   1. Create a bot with @BotFather → grab the token
-#   2. Put TELEGRAM_BOT_TOKEN=<token> in jarvis-voice/.env
-#   3. Get your chat ID from @userinfobot → add it to allowed_chat_ids
-#   4. Set enabled: true below
-# ─────────────────────────────────────────────────────────────────────────
-telegram:
-  enabled: false
-  token_env: TELEGRAM_BOT_TOKEN
-  allowed_chat_ids: []           # list of integer chat IDs you authorize
-  poll_timeout_s: 25             # long-poll window; 25 is the sweet spot
 
 # ─────────────────────────────────────────────────────────────────────────
 # SMS — mobile text channel via Twilio. For a phone that can't run Telegram;
@@ -278,20 +243,6 @@ email:
   require_verified_sender: true  # require DMARC/SPF pass; loosen only if a legit sender fails
   poll_interval_s: 20
   mailbox: INBOX
-
-# ─────────────────────────────────────────────────────────────────────────
-# Outbound notifier — proactive nudges (drift, stale parks, missing contract).
-#
-# Stay-quiet rule: if no check trips, nothing is sent. No heartbeats.
-# Sends via Telegram by default — enable telegram above first.
-# ─────────────────────────────────────────────────────────────────────────
-notifier:
-  enabled: false
-  cron: "0 9 * * *"              # daily 09:00 local
-  channels: ["slack"]            # subset of ["slack", "telegram", "sms", "email", "voice"]
-  contract_required_by_hour: 10  # nudge if no focus contract by this hour (0 disables)
-  stale_park_days: 14            # nudge if any parked area is older than this (0 disables)
-  inbox_threshold: 10            # nudge if inbox has >= this many items (0 disables)
 
 # ─────────────────────────────────────────────────────────────────────────
 # Acoustic echo cancellation via libspeexdsp (loaded via ctypes).

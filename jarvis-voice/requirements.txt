@@ -8,22 +8,17 @@ Pillow>=10.4.0
 # Wake-word detection — listens continuously for "Hey Jarvis"
 openwakeword>=0.6.0
 
-# TTS — two backends, picked in config.yaml → tts.backend:
-#   - "piper" (primary, offline neural, ~60 MB model auto-downloaded)
-#   - "sapi"  (Windows fallback; ships with the OS)
+# TTS — piper (offline neural) primary, elevenlabs (cloud) optional via config.
 piper-tts>=1.2.0
-pyttsx3>=2.98
 
-# Hotkey capture path (off by default; only loaded when hotkeys.enabled: true)
-pynput>=1.7.7
-faster-whisper>=1.0.3     # local STT — used by post-wake intent capture too
+# Local STT — post-wake intent capture and converse turns.
+faster-whisper>=1.0.3
 
-# v2: per-agent LLM clients (Groq, Gemini, Mistral, Cerebras — all OpenAI-compatible)
+# Per-agent LLM clients (Groq, Gemini, Mistral, Cerebras — OpenAI-compatible)
 openai>=1.55.0
 python-dotenv>=1.0.1
 apscheduler>=3.10.4
 
-# Slack text channel (Socket Mode — outbound WebSocket, no tunnel). Only needed
-# if slack.enabled: true in config.yaml. The other text channels (Telegram,
-# SMS, email) are stdlib-only; Slack's Socket Mode protocol warrants the SDK.
+# Slack text channel (Socket Mode — outbound WebSocket, no tunnel). Only
+# needed if slack.enabled: true in config.yaml.
 slack_sdk>=3.27.0
