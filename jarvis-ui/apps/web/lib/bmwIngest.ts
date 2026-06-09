@@ -1,0 +1,87 @@
+import { getAllBmwLeads, bmwLeadsMtime, type Lead } from "./leads";
+import { addSourcedDeals } from "./deals";
+import { dealIdFromTitle, type Deal } from "@/config/pipelines";
+
+/**
+ * BMW → Lambo intake (deterministic half). Reads every verified BMW lead and
+ * enters net-new companies into the Auctus pipeline at `sourced`. Idempotent,
+ * non-destructive (see `addSourcedDeals`). Cheap to call on every read: a
+ * module-level mtime cache means it only re-parses the CSVs when BMW actually
+ * shipped a new/updated file, so the dashboard/board polls don't re-scan ~570
+ * rows every few seconds.
+ *
+ * The fuzzy half — promoting a sourced lead to contacted/replied/meeting from
+ * signals in inbox.md / daily notes / calendar — is the Lambo agent's job on its
+ * 15-min tick (see `.claude/agents/lambo.md`), not this module.
+ */
+
+let lastMtime = -1;
+let lastResult = { added: 0, skipped: 0, total: 0 };
+
+function num(v: string): number {
+  const x = Number(v);
+  return Number.isFinite(x) ? x : 0;
+}
+
+/**
+ * Map a BMW lead to a sourced deal. BMW scores fit/signal/reachability 1–5;
+ * we seed Lambo's Fit (0–50, "right buyer?") from fit+reachability and leave
+ * Intent at 0 (uncontacted) — score/band are recomputed in normalizeDeal. The
+ * raw BMW scores + signal date are preserved in notes so nothing is lost.
+ */
+function leadToDeal(l: Lead): Partial<Deal> {
+  const fit5 = num(l.fit);
+  const sig5 = num(l.signalScore);
+  const reach5 = num(l.reachability);
+  const fit = Math.max(0, Math.min(50, Math.round(((fit5 + reach5) / 2) * 10)));
+
+  const noteBits: string[] = [];
+  if (fit5 || sig5 || reach5) noteBits.push(`BMW fit ${fit5} / signal ${sig5} / reach ${reach5}`);
+  if (l.signalDate) noteBits.push(`signal ${l.signalDate}`);
+  if (l.hqCity || l.hqState) noteBits.push([l.hqCity, l.hqState].filter(Boolean).join(", "));
+
+  return {
+    id: dealIdFromTitle(l.company),
+    title: l.company,
+    subtitle: l.dmName || "",
+    stage: "sourced",
+    acv: null, // BMW doesn't price the deal — set on the board / by Lambo later
+    next_action: "Work / contact",
+    next_touch: "",
+    source: `bmw:${l.source}`,
+    priority: null,
+    qual: {
+      fit,
+      intent: 0,
+      score: 0, // recomputed
+      band: "cold", // recomputed
+      checklist: { budget: false, authority: Boolean(l.dmName), need: false, timeline: false },
+      disqualified: false,
+      reason: "",
+    },
+    notes: noteBits.join(" · "),
+  };
+}
+
+/**
+ * Ingest BMW leads into the Auctus pipeline. Returns the counts. Skips the
+ * CSV re-parse + write when nothing changed since the last run. `force` bypasses
+ * the cache (used by the explicit POST route).
+ */
+export async function ingestBmwLeads(
+  force = false,
+): Promise<{ added: number; skipped: number; total: number }> {
+  let mt = 0;
+  try {
+    mt = await bmwLeadsMtime();
+  } catch {
+    return lastResult;
+  }
+  if (!force && mt === lastMtime) return lastResult;
+
+  const leads = await getAllBmwLeads();
+  const res = await addSourcedDeals("auctus", leads.map(leadToDeal));
+  lastMtime = mt;
+  lastResult = res;
+  return res;
+}

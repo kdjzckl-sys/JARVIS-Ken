@@ -216,6 +216,10 @@ export function DealCard({
               {overdue ? "⚠ " : ""}
               {deal.next_touch.slice(5)}
             </span>
+          ) : deal.updated ? (
+            <span className="text-[var(--text-faint)]" title="last touch">
+              {deal.updated.slice(5)}
+            </span>
           ) : null}
         </div>
       </div>

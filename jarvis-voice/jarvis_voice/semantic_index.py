@@ -50,6 +50,12 @@ _QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 _MAX_CHARS = 1200
 _MIN_CHARS = 40  # drop trivially short chunks (lone headings, dividers)
 
+# Embedding batch size. fastembed defaults to 256, which on bge-base allocates
+# a multi-GB attention tensor (batch × heads × seq² × 4B) and OOMs onnxruntime
+# on this box. 16 keeps peak memory bounded; the vault is small so the extra
+# passes cost nothing perceptible.
+_EMBED_BATCH = 16
+
 # Index file names, stored together under the index directory.
 _VECTORS_FILE = "vectors.npy"
 _META_FILE = "meta.json"
@@ -194,7 +200,7 @@ class SemanticIndex:
         # Batch-embed all queued chunks in one pass.
         if to_embed:
             texts = [c["text"] for c in to_embed]
-            embs = list(model.embed(texts))
+            embs = list(model.embed(texts, batch_size=_EMBED_BATCH))
             for c, e in zip(to_embed, embs):
                 v = np.asarray(e, dtype=np.float32)
                 n = np.linalg.norm(v)

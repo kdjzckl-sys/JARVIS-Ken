@@ -1,5 +1,29 @@
 {
   "pipeline": "internships",
-  "updated": "",
-  "deals": []
+  "updated": "2026-06-09",
+  "deals": [
+    {
+      "id": "demo-d2d-maple-st",
+      "title": "DEMO — 14 Maple St (delete me)",
+      "subtitle": "Garcia household · demo card",
+      "stage": "appointment",
+      "acv": 300,
+      "next_action": "D2D demo — log a real door to replace this",
+      "next_touch": "2026-06-11",
+      "source": "demo",
+      "priority": "yellow",
+      "qual": {
+        "fit": 35,
+        "intent": 20,
+        "score": 55,
+        "band": "warm",
+        "checklist": { "decision_maker": true, "need": true, "timeline": false, "budget": false },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "Demo D2D card — Field Sales leads come from manual field captures, not BMW. Delete after viewing.",
+      "created": "2026-06-09",
+      "updated": "2026-06-09"
+    }
+  ]
 }

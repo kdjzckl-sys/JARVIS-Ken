@@ -1,4 +1,5 @@
 import { readDeals } from "./deals";
+import { ingestBmwLeads } from "./bmwIngest";
 import { PIPELINES } from "@/config/pipelines";
 
 /**
@@ -28,6 +29,7 @@ export interface AuctusDashboard {
 const TERMINAL = new Set(["won", "lost"]);
 
 export async function getAuctusDashboard(): Promise<AuctusDashboard> {
+  await ingestBmwLeads().catch(() => {}); // pull in new BMW leads before aggregating
   const file = await readDeals("auctus"); // fail-soft → { deals: [] }
 
   const stages: Record<string, number> = {};

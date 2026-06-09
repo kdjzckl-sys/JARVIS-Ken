@@ -185,6 +185,64 @@ async function readSource(file: string): Promise<string[][] | null> {
   }
 }
 
+/**
+ * Every BMW lead across ALL CSVs in `wiki/raw/agents/bmw/`, deduped by company
+ * (master record wins, then newest run). Unlike `getLeads` (which surfaces the
+ * two named files for the leads table), this is the full verified universe — the
+ * source the Lambo pipeline ingests from, so a brand-new BMW run CSV dropped in
+ * the folder is picked up automatically.
+ */
+export async function getAllBmwLeads(): Promise<Lead[]> {
+  const dir = path.join(getVaultPath(), ...BMW_DIR);
+  let files: string[];
+  try {
+    files = (await fs.readdir(dir)).filter((f) => f.toLowerCase().endsWith(".csv"));
+  } catch {
+    return [];
+  }
+  // Master first so its richer record wins dedupe; then newest dated runs first.
+  files.sort((a, b) => {
+    const am = a.includes("master") ? 0 : 1;
+    const bm = b.includes("master") ? 0 : 1;
+    return am !== bm ? am - bm : b.localeCompare(a);
+  });
+
+  const leads: Lead[] = [];
+  const seen = new Set<string>();
+  for (const file of files) {
+    const rows = await readSource(file);
+    if (!rows || rows.length < 2) continue;
+    const idx = headerIndex(rows[0]);
+    const label = file.includes("master") ? "master" : file.replace(/\.csv$/i, "");
+    for (let r = 1; r < rows.length; r++) {
+      const lead = rowToLead(rows[r], idx, label);
+      if (!lead.company) continue;
+      const key = companyKey(lead.company);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      leads.push(lead);
+    }
+  }
+  return leads;
+}
+
+/** Newest mtime (ms) across the BMW CSVs — a cheap change-signal so the ingest
+ * only re-parses when BMW actually shipped something. 0 if the folder is gone. */
+export async function bmwLeadsMtime(): Promise<number> {
+  const dir = path.join(getVaultPath(), ...BMW_DIR);
+  try {
+    const files = (await fs.readdir(dir)).filter((f) => f.toLowerCase().endsWith(".csv"));
+    let max = 0;
+    for (const f of files) {
+      const st = await fs.stat(path.join(dir, f));
+      if (st.mtimeMs > max) max = st.mtimeMs;
+    }
+    return max;
+  } catch {
+    return 0;
+  }
+}
+
 export async function getLeads(): Promise<LeadsData> {
   const leads: Lead[] = [];
   const seen = new Set<string>();

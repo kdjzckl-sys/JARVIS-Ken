@@ -173,6 +173,47 @@ export async function moveDeal(
   return deal;
 }
 
+/** Demo seed cards — phased out automatically once real BMW leads land. */
+const DEMO_IDS = new Set(["demo-acme-realty", "demo-borough-brokers", "demo-d2d-maple-st"]);
+
+/**
+ * Append new leads as `sourced` deals — the BMW → Lambo intake. Idempotent and
+ * non-destructive: a company already in the store (by id) is skipped, never
+ * overwritten, so a manual stage move / ACV / priority the board already holds
+ * survives re-ingest. Once real leads land, the demo seed cards phase out.
+ * Writes only when something actually changed.
+ */
+export async function addSourcedDeals(
+  key: PipelineKey,
+  incoming: Partial<Deal>[],
+): Promise<{ added: number; skipped: number; total: number }> {
+  const file = await readDeals(key);
+  const ids = new Set(file.deals.map((d) => d.id));
+  let added = 0;
+  let skipped = 0;
+  for (const inc of incoming) {
+    const norm = normalizeDeal(inc, key);
+    if (!norm.id || ids.has(norm.id)) {
+      skipped++;
+      continue;
+    }
+    ids.add(norm.id);
+    norm.created = norm.created || today();
+    norm.updated = norm.updated || today();
+    file.deals.push(norm);
+    added++;
+  }
+
+  let changed = added > 0;
+  if (added > 0) {
+    const before = file.deals.length;
+    file.deals = file.deals.filter((d) => !DEMO_IDS.has(d.id));
+    if (file.deals.length !== before) changed = true;
+  }
+  if (changed) await writeDeals(key, file);
+  return { added, skipped, total: file.deals.length };
+}
+
 /**
  * Set a deal's manual priority (Kenneth's R/Y/G override). Patches `deals.json`
  * only — priority is a work-order flag, not a funnel event, so it deliberately
