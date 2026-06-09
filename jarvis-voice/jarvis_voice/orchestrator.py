@@ -32,7 +32,8 @@ from .briefs import (
     finalize_converse,
 )
 from .config import BriefingConfig, ConverseConfig
-from .obsidian_client import ObsidianClient, VaultSnippet
+from .hybrid_retriever import HybridRetriever
+from .obsidian_client import VaultSnippet
 from .router import RoutingResult, route as vault_route
 from .speaker import Speaker
 from .status_bus import get_bus
@@ -223,9 +224,11 @@ class Orchestrator:
         self.speaker = speaker
         # Read-only retriever over the inner Obsidian brain (JARVIS/). Powers
         # the `recall` intent — answering from what's already in the vault
-        # instead of from the model's head. Soft-fails to no-op if ripgrep or
-        # the vault is missing, so recall degrades to "nothing found."
-        self._obsidian = ObsidianClient(repo_root / "JARVIS")
+        # instead of from the model's head. Hybrid: keyword (ripgrep) fused
+        # with semantic (embeddings) so paraphrase queries hit. Soft-fails to
+        # keyword-only if the semantic index is unbuilt, and to "nothing found"
+        # if ripgrep or the vault is missing too.
+        self._obsidian = HybridRetriever(repo_root / "JARVIS")
         # Back-compat shim — _dispatch's on_done speaks subagent completion summaries.
         self.on_speak = lambda text: speaker.say(text)
         self.on_confirm = on_confirm

@@ -33,7 +33,7 @@ from pathlib import Path
 from typing import Optional
 
 from .events_bridge import emit as _emit_event
-from .obsidian_client import ObsidianClient
+from .hybrid_retriever import HybridRetriever
 from .status_bus import get_bus
 
 log = logging.getLogger("jarvis_voice.subagent_client")
@@ -146,9 +146,10 @@ class SubagentClient:
         self._bus = get_bus()
         self._hermes_exe: Optional[str] = None  # resolved lazily on first dispatch
         # Inner JARVIS vault — where obsidian-mind + obsidian-second-brain live.
-        # If absent, ObsidianClient soft-fails to no-op (dispatch still runs,
-        # just without vault grounding).
-        self._obsidian = ObsidianClient(repo_root / "JARVIS")
+        # Hybrid keyword+semantic grounding. If the semantic index is unbuilt it
+        # degrades to keyword-only; if the vault/ripgrep are absent it soft-fails
+        # to no-op (dispatch still runs, just without vault grounding).
+        self._obsidian = HybridRetriever(repo_root / "JARVIS")
 
     def dispatch(
         self,
