@@ -140,10 +140,17 @@ export async function getKpiBoards(): Promise<KpiBoard[]> {
   return boards.filter((b): b is KpiBoard => b !== null);
 }
 
-/** Boards relevant to one business dashboard. Only Auctus has KPI funnels today. */
+/**
+ * Boards relevant to one business dashboard. The Auctus dashboard surfaces only
+ * the Auctus funnel (now rendered live from deals.json by <AuctusPipelineCard>,
+ * which replaces this board.md-sourced panel). The D2D field-sales funnel is a
+ * different domain and lives on the /pipeline board's Internship tab — it is
+ * intentionally NOT shown here, so nothing on this dashboard links away.
+ */
 export async function getKpiBoardsForBusiness(
   business: string,
 ): Promise<KpiBoard[]> {
   if (business !== "auctus") return [];
-  return getKpiBoards();
+  const boards = await getKpiBoards();
+  return boards.filter((b) => b.key === "auctus");
 }
