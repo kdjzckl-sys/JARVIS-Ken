@@ -11,3 +11,4 @@
 - 2026-06-05 — OWASP Top 10 (2021) — each category with a concrete Next.js/Supabase exploit + fix → wiki/raw/agents/vision/2026-06-05-owasp-top-10-2021-nextjs-supabase.md (mode: concept)
 - 2026-06-06 — Input validation vs output encoding (the distinction, where each belongs, XSS/injection failure modes) → wiki/raw/agents/vision/2026-06-06-input-validation-vs-output-encoding.md (mode: concept)
 - 2026-06-08 — CSRF in 2026: SameSite cookies, double-submit, and when you still need a token → wiki/raw/agents/vision/2026-06-08-csrf-samesite-double-submit-tokens.md (mode: concept)
+- 2026-06-09 — Rate limiting that works: per-user vs per-IP, token bucket vs sliding window, protecting AI endpoints from cost-abuse → wiki/raw/agents/vision/2026-06-09-rate-limiting-per-user-per-ip-ai-cost-abuse.md (mode: concept)

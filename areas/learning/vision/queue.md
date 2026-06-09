@@ -21,7 +21,7 @@
 ## Secure coding craft
 # Input validation and output encoding done right — the difference, where each belongs, and the XSS/injection failure modes when you confuse them  [done 2026-06-06]
 # CSRF in 2026: SameSite cookies, double-submit, and when you still need a token  [done 2026-06-08]
-Rate limiting that works: per-user vs per-IP, token bucket vs sliding window, and protecting AI endpoints from cost-abuse
+# Rate limiting that works: per-user vs per-IP, token bucket vs sliding window, and protecting AI endpoints from cost-abuse  [done 2026-06-09]
 Idempotency keys and safe retries for payment/state-changing API routes
 
 ## Stack internals & system design
