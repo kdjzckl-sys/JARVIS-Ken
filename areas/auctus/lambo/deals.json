@@ -1,5 +1,52 @@
 {
   "pipeline": "auctus",
-  "updated": "",
-  "deals": []
+  "updated": "2026-06-09",
+  "deals": [
+    {
+      "id": "demo-acme-realty",
+      "title": "DEMO — Acme Realty (delete me)",
+      "subtitle": "Sample lead · click the dot →",
+      "stage": "contacted",
+      "acv": 6000,
+      "next_action": "Test the R/Y/G control",
+      "next_touch": "2026-06-12",
+      "source": "demo",
+      "priority": "green",
+      "qual": {
+        "fit": 42,
+        "intent": 30,
+        "score": 72,
+        "band": "hot",
+        "checklist": { "budget": true, "authority": true, "need": true, "timeline": false },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "Demo card — delete after viewing.",
+      "created": "2026-06-09",
+      "updated": "2026-06-09"
+    },
+    {
+      "id": "demo-borough-brokers",
+      "title": "DEMO — Borough Brokers (delete me)",
+      "subtitle": "Hollow dot = unset priority",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Click the hollow dot to set a color",
+      "next_touch": "",
+      "source": "demo",
+      "priority": null,
+      "qual": {
+        "fit": 28,
+        "intent": 18,
+        "score": 46,
+        "band": "warm",
+        "checklist": { "budget": false, "authority": true, "need": true, "timeline": false },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "Demo card — delete after viewing.",
+      "created": "2026-06-09",
+      "updated": "2026-06-09"
+    }
+  ]
 }
