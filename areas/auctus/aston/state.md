@@ -10,3 +10,4 @@ One line per run. Format: `YYYY-MM-DD | <campaign / topic> | platform | angle pi
 - 2026-06-02 13:39 | marketing attempt | slug: marketing-attempt
 - 2026-06-03 11:33 | buy information | slug: buy-information
 - 2026-06-05 | NJ real estate content set — Hudson Landlord Ops + Broker Back Office (fresh anchors) | LinkedIn + Email/DM | angle: scarcity-of-time (Wedge 1) + 40-hrs-buried-labor (Wedge 2) + rule-that's-gone why-now bridge | slug: nj-re-landlord-broker-content-set
+- 2026-06-09 | NJ real estate — Hudson County Landlord Ops + Broker Back Office (from 05-20 Mercedes brief) | LinkedIn + Email/DM | angle: COI-near-miss (Landlord A2) + 180-tasks-10-sides (Broker A3) | slug: hudson-landlord-broker-backoffice
