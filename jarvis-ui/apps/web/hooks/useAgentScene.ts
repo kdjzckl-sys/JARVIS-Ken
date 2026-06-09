@@ -171,7 +171,6 @@ export function useAgentScene(): {
       }
     }
     force();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Reconcile energy state whenever the merged kind-signature changes.

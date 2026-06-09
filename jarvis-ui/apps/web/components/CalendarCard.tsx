@@ -15,7 +15,7 @@ export function CalendarCard({ events }: Props) {
   return (
     <div className="space-y-2 text-right">
       <div className="text-[11px] tracking-wide2 uppercase text-accent/70">
-        today's calendar
+        today&apos;s calendar
       </div>
       {events && events.length > 0 ? (
         <ul className="space-y-1 text-[13px]">

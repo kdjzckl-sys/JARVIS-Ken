@@ -237,11 +237,12 @@ export function AgentOrb({
   // orb starts at the central origin so the line begins collapsed and grows as
   // the orb flies out. AgentNetwork also pre-seeds this; belt-and-suspenders.
   useEffect(() => {
-    if (!positionsRef.current[codename]) {
-      positionsRef.current[codename] = new THREE.Vector3(0, 0, 0);
+    const positions = positionsRef.current;
+    if (!positions[codename]) {
+      positions[codename] = new THREE.Vector3(0, 0, 0);
     }
     return () => {
-      delete positionsRef.current[codename];
+      delete positions[codename];
     };
   }, [codename, positionsRef]);
 
