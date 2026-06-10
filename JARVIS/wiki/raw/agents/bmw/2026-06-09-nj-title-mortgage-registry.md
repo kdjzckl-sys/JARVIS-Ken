@@ -7,8 +7,8 @@ sub_segment: independent NJ title/closing shops (Gap 6/7/17) + small mortgage br
 geo: NJ (Hudson/Bergen/Essex/Union/Middlesex/Monmouth/Ocean/Somerset), NJ-metro
 size_band: $1M–$5M rev / 1–25 headcount (title shops flex down per brief), ops-heavy, no in-house AI team
 pitch: "Title Examiner Assist + Closing Status Concierge" (Gap 6/17) at $1.5–3.5k/mo; "FinCEN Filer standby" (Gap 7) $500–1,500/mo; "LO Intake Concierge" (Gap 8) $1.5–4k/mo
-leads_delivered: 10
-top_signal: NJDOBI Registered Title Search Business Entities registry is the canonical named-DM + direct-phone primary source for the title cohort — one regulator file delivers active-license liveness + a dialable principal per shop; FinCEN RRE appeal is the dated why-now spine
+leads_delivered: 21
+top_signal: NJDOBI Registered Title Search Business Entities registry is the canonical named-DM + direct-phone primary source for the title cohort — one regulator file delivers active-license liveness + a dialable principal per shop; FinCEN RRE appeal is the dated why-now spine. EXPANDED 2026-06-10 — 11 net-new (9 title from a full 147-row registry re-pull into Camden/Burlington/Gloucester/Salem/Mercer + 2 mortgage from the NMLS cohort).
 csv: 2026-06-09-nj-title-mortgage-registry.csv
 ---
 
@@ -23,6 +23,10 @@ csv: 2026-06-09-nj-title-mortgage-registry.csv
 - **Run date:** 2026-06-09.
 
 ## Verification funnel
+
+> **2026-06-10 expansion pass.** Total now **21** (11 net-new + the original 10). The full sequence brief + per-account personalization table is the scored artifact: `2026-06-09-nj-title-mortgage-registry-sequence.md`. Net-new = 9 title shops (full 147-row NJDOBI re-pull into the under-covered Camden/Burlington/Gloucester/Salem/Mercer/Middlesex/Essex counties): Presidential Title, e-Title Solutions, Priority Search, Homestead Title, Southern United, Salem Oak, Riverside Abstract, Enterprise Search & Abstract, Union Title — plus 2 mortgage: Greater NJ Mortgage (Doshi), AMS Mortgage (Morgado VP). Cut this pass: 12 duplicates (incl. Two Rivers/Cohen, Top Vine/Cervo, Monarch — all caught against master/prior CSVs), 2 liveness-uncorroborable (Summit Title, Suburban Abstract), 1 name-collision (Cordaro). Honest ceiling 21, not padded to 25 — NMLS portal 403s automated bulk-pull so brokers were verified one-by-one.
+
+### Original pass (2026-06-09)
 - **Candidates sourced: ~20 → cleared the gate: 10 → shipped: 10.**
 - **Cut and why (10 cut):**
   - **Out of shape / enterprise (1):** Indecomm Holdings (East Brunswick) — 1,500+ employees, $332M rev, national mortgage-tech BPO *with its own in-house automation platform*. Textbook disqualification.

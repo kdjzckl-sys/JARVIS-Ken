@@ -1,6 +1,6 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-06-09",
+  "updated": "2026-06-10",
   "deals": [
     {
       "id": "bond-new-york",
@@ -18565,6 +18565,314 @@
       "notes": "BMW fit 4 / signal 2 / reach 3 · Pittsburgh, PA",
       "created": "2026-06-09",
       "updated": "2026-06-09"
+    },
+    {
+      "id": "presidential-title-agency-inc",
+      "title": "Presidential Title Agency Inc.",
+      "subtitle": "Cynthia M. Carlamere",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-09-nj-title-mortgage-registry",
+      "priority": null,
+      "qual": {
+        "fit": 45,
+        "intent": 0,
+        "score": 45,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 5 / signal 3 / reach 4 · Blackwood, NJ",
+      "created": "2026-06-10",
+      "updated": "2026-06-10"
+    },
+    {
+      "id": "e-title-solutions-llc",
+      "title": "e-Title Solutions LLC",
+      "subtitle": "Rosemarie Fedak",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-09-nj-title-mortgage-registry",
+      "priority": null,
+      "qual": {
+        "fit": 45,
+        "intent": 0,
+        "score": 45,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 5 / signal 3 / reach 4 · Hamilton, NJ",
+      "created": "2026-06-10",
+      "updated": "2026-06-10"
+    },
+    {
+      "id": "priority-search-services-llc",
+      "title": "Priority Search Services LLC",
+      "subtitle": "Clyde T. Kopchak",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-09-nj-title-mortgage-registry",
+      "priority": null,
+      "qual": {
+        "fit": 45,
+        "intent": 0,
+        "score": 45,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 5 / signal 3 / reach 4 · Tinton Falls, NJ",
+      "created": "2026-06-10",
+      "updated": "2026-06-10"
+    },
+    {
+      "id": "homestead-title-agency-inc",
+      "title": "Homestead Title Agency Inc.",
+      "subtitle": "Sean O'Donnell",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-09-nj-title-mortgage-registry",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 4 / signal 3 / reach 4 · Woodbury, NJ",
+      "created": "2026-06-10",
+      "updated": "2026-06-10"
+    },
+    {
+      "id": "southern-united-title-agency-llc",
+      "title": "Southern United Title Agency LLC",
+      "subtitle": "Rene't Kondras",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-09-nj-title-mortgage-registry",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 4 / signal 3 / reach 4 · Marlton, NJ",
+      "created": "2026-06-10",
+      "updated": "2026-06-10"
+    },
+    {
+      "id": "salem-oak-title-agency-inc",
+      "title": "Salem Oak Title Agency Inc.",
+      "subtitle": "Sherry L. Black",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-09-nj-title-mortgage-registry",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 4 / signal 3 / reach 4 · Salem, NJ",
+      "created": "2026-06-10",
+      "updated": "2026-06-10"
+    },
+    {
+      "id": "riverside-abstract-llc",
+      "title": "Riverside Abstract LLC",
+      "subtitle": "Brian Getts",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-09-nj-title-mortgage-registry",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 4 / signal 3 / reach 4 · Riverside, NJ",
+      "created": "2026-06-10",
+      "updated": "2026-06-10"
+    },
+    {
+      "id": "enterprise-search-abstract-inc",
+      "title": "Enterprise Search & Abstract Inc.",
+      "subtitle": "Darlene Amato",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-09-nj-title-mortgage-registry",
+      "priority": null,
+      "qual": {
+        "fit": 35,
+        "intent": 0,
+        "score": 35,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 4 / signal 2 / reach 3 · Woodbury, NJ",
+      "created": "2026-06-10",
+      "updated": "2026-06-10"
+    },
+    {
+      "id": "union-title-company-llc",
+      "title": "Union Title Company LLC",
+      "subtitle": "Michael Dineen",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-09-nj-title-mortgage-registry",
+      "priority": null,
+      "qual": {
+        "fit": 35,
+        "intent": 0,
+        "score": 35,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 4 / signal 2 / reach 3 · Pennsville, NJ",
+      "created": "2026-06-10",
+      "updated": "2026-06-10"
+    },
+    {
+      "id": "greater-nj-mortgage-corp",
+      "title": "Greater NJ Mortgage Corp",
+      "subtitle": "Shailesh Doshi",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-09-nj-title-mortgage-registry",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 4 / signal 2 / reach 4 · Edison, NJ",
+      "created": "2026-06-10",
+      "updated": "2026-06-10"
+    },
+    {
+      "id": "ams-mortgage-services-inc",
+      "title": "AMS Mortgage Services Inc.",
+      "subtitle": "Manny Morgado",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-09-nj-title-mortgage-registry",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 4 / signal 2 / reach 4 · Newark, NJ",
+      "created": "2026-06-10",
+      "updated": "2026-06-10"
     }
   ]
 }
