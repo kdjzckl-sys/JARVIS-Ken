@@ -103,3 +103,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-09 10:33] aston ran — JARVIS/wiki/raw/agents/aston/2026-06-09-hudson-landlord-broker-backoffice.md (turns=7, cost=$1.2733)
 [2026-06-09 10:37] vision ran — JARVIS/wiki/raw/agents/vision/2026-06-09-rate-limiting-per-user-per-ip-ai-cost-abuse.md (turns=9, cost=$2.0844)
 [2026-06-09 10:40] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-06-09-nj-title-mortgage-registry-sequence.md (turns=5, cost=$3.9052)
+[2026-06-10 07:08] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-10-premarket.md (turns=10, cost=$1.5045)
+[2026-06-10 07:08] vision ran — JARVIS/wiki/raw/agents/vision/2026-06-10-idempotency-keys-safe-retries.md (turns=9, cost=$1.314)
