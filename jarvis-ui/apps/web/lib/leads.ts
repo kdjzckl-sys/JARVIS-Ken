@@ -1,6 +1,8 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { getVaultPath } from "./vault";
+import { readDeals } from "./deals";
+import { PIPELINES, type Priority } from "@/config/pipelines";
 
 /**
  * Server-side reader for the BMW real-estate lead lists, surfaced into the
@@ -297,4 +299,88 @@ export async function getLeads(): Promise<LeadsData> {
       new50Overlap,
     },
   };
+}
+
+/**
+ * A D2D field-sales lead, flattened from one Lambo `internships` deal for the
+ * leads table. Kenneth's own door-to-door tracker — distinct from BMW's B2B
+ * leads, so it carries the funnel-stage shape (name/where/stage/value) instead
+ * of the BMW columns (DM/phone/signal). Read-only here; the editable board is
+ * still `/pipeline`.
+ */
+export interface D2dLead {
+  id: string;
+  name: string; // deal title (person)
+  where: string; // deal subtitle (location / context)
+  stage: string; // stage label
+  stageKey: string;
+  terminal: "won" | "lost" | null;
+  nextAction: string;
+  nextTouch: string; // YYYY-MM-DD or "" — past = overdue
+  value: number | null; // deal acv
+  area: string; // deal source
+  band: string; // hot/warm/cold
+  priority: Priority;
+  notes: string;
+  disqualified: boolean;
+}
+
+export interface D2dSummary {
+  total: number;
+  open: number; // not terminal, not disqualified
+  hot: number;
+  overdue: number; // open with next_touch in the past
+  closed: number; // terminal "won"
+}
+
+export interface D2dLeadsData {
+  leads: D2dLead[];
+  summary: D2dSummary;
+}
+
+/**
+ * Kenneth's D2D field-sales leads, read from Lambo's `internships` deal store
+ * and flattened for the leads dashboard. Mirrors `getLeads` (read-only); the
+ * source of truth and the editable board both stay in the `/pipeline` route.
+ */
+export async function getD2dLeads(): Promise<D2dLeadsData> {
+  const file = await readDeals("internships");
+  const stages = PIPELINES.internships.stages;
+  const todayStr = new Date().toISOString().slice(0, 10);
+
+  const leads: D2dLead[] = file.deals.map((d) => {
+    const st = stages.find((s) => s.key === d.stage);
+    return {
+      id: d.id,
+      name: d.title,
+      where: d.subtitle,
+      stage: st?.label ?? d.stage,
+      stageKey: d.stage,
+      terminal: st?.terminal ?? null,
+      nextAction: d.next_action,
+      nextTouch: d.next_touch,
+      value: d.acv,
+      area: d.source,
+      band: d.qual.band,
+      priority: d.priority,
+      notes: d.notes,
+      disqualified: d.qual.disqualified,
+    };
+  });
+
+  let open = 0;
+  let hot = 0;
+  let overdue = 0;
+  let closed = 0;
+  for (const l of leads) {
+    const isOpen = !l.terminal && !l.disqualified;
+    if (isOpen) {
+      open++;
+      if (l.band === "hot") hot++;
+      if (l.nextTouch && l.nextTouch < todayStr) overdue++;
+    }
+    if (l.terminal === "won") closed++;
+  }
+
+  return { leads, summary: { total: leads.length, open, hot, overdue, closed } };
 }

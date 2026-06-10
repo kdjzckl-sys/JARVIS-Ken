@@ -71,7 +71,7 @@ export function RollupClient({
             href="/dash/leads"
             className="text-[12px] uppercase tracking-wide2 text-[var(--text-dim)] hover:text-accent"
           >
-            bmw leads ›
+            leads ›
           </Link>
           <Link
             href="/"

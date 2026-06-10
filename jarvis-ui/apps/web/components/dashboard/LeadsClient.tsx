@@ -2,23 +2,34 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import type { Lead, LeadsSummary } from "@/lib/leads";
+import type { Lead, LeadsSummary, D2dLead, D2dSummary } from "@/lib/leads";
+import { BAND_COLOR, PRIORITY_COLOR, type Band } from "@/config/pipelines";
+
+type Source = "all" | "bmw" | "d2d";
 
 /**
- * The BMW leads table inside the agent dashboard. Seeded server-side, then
- * polls /api/leads (slow — leads change only when BMW ships a run) and handles
- * search, the outbound-ready / new-50 filters, state filter, and sort entirely
- * client-side over the in-memory list.
+ * The leads table inside the agent dashboard. Two sources behind one search box:
+ * BMW's B2B real-estate leads and Kenneth's own D2D field-sales tracker (Lambo's
+ * `internships` deals). Seeded server-side, then polls /api/leads and filters
+ * both lists client-side. The source switcher scopes which table(s) show; the
+ * search box always filters whatever is visible, so "all" searches both at once.
  */
 export function LeadsClient({
   initialLeads,
   initialSummary,
+  initialD2d,
+  initialD2dSummary,
 }: {
   initialLeads: Lead[];
   initialSummary: LeadsSummary;
+  initialD2d: D2dLead[];
+  initialD2dSummary: D2dSummary;
 }) {
   const [leads, setLeads] = useState(initialLeads);
   const [summary, setSummary] = useState(initialSummary);
+  const [d2d, setD2d] = useState(initialD2d);
+  const [d2dSummary, setD2dSummary] = useState(initialD2dSummary);
+  const [source, setSource] = useState<Source>("all");
   const [q, setQ] = useState("");
   const [readyOnly, setReadyOnly] = useState(false);
   const [newOnly, setNewOnly] = useState(false);
@@ -33,10 +44,17 @@ export function LeadsClient({
           const d = (await res.json()) as {
             leads?: Lead[];
             summary?: LeadsSummary;
+            d2d?: { leads?: D2dLead[]; summary?: D2dSummary };
           };
-          if (!cancelled && d.leads && d.summary) {
-            setLeads(d.leads);
-            setSummary(d.summary);
+          if (!cancelled) {
+            if (d.leads && d.summary) {
+              setLeads(d.leads);
+              setSummary(d.summary);
+            }
+            if (d.d2d?.leads && d.d2d.summary) {
+              setD2d(d.d2d.leads);
+              setD2dSummary(d.d2d.summary);
+            }
           }
         }
       } catch {
@@ -55,7 +73,10 @@ export function LeadsClient({
     [summary.byState],
   );
 
-  const filtered = useMemo(() => {
+  const showBmw = source === "all" || source === "bmw";
+  const showD2d = source === "all" || source === "d2d";
+
+  const filteredBmw = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return leads.filter((l) => {
       if (readyOnly && !(l.dmName && l.phone)) return false;
@@ -69,6 +90,19 @@ export function LeadsClient({
     });
   }, [leads, q, readyOnly, newOnly, state]);
 
+  const filteredD2d = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    return d2d.filter((l) => {
+      if (needle) {
+        const hay = `${l.name} ${l.where} ${l.stage} ${l.nextAction} ${l.area} ${l.notes}`.toLowerCase();
+        if (!hay.includes(needle)) return false;
+      }
+      return true;
+    });
+  }, [d2d, q]);
+
+  const shownCount = (showBmw ? filteredBmw.length : 0) + (showD2d ? filteredD2d.length : 0);
+
   return (
     <main className="flex h-screen w-screen flex-col overflow-hidden">
       <header className="flex items-center justify-between px-8 py-4">
@@ -80,28 +114,65 @@ export function LeadsClient({
             ‹ dashboards
           </Link>
           <h1 className="text-accent text-[18px] font-medium tracking-wide2 uppercase">
-            BMW Leads
+            Leads
           </h1>
           <span className="text-[11px] text-[var(--text-faint)]">
-            {summary.fromMaster} master · {summary.fromNew50} new-50
-            {summary.new50Overlap > 0 ? ` · ${summary.new50Overlap} dup dropped` : ""}
+            {summary.total} BMW · {d2dSummary.total} D2D
           </span>
         </div>
-        <Link
-          href="/"
-          className="text-[12px] uppercase tracking-wide2 text-[var(--text-dim)] hover:text-accent"
-        >
-          orb ›
-        </Link>
+        <div className="flex items-center gap-4">
+          <Link
+            href="/pipeline"
+            className="text-[12px] uppercase tracking-wide2 text-[var(--text-dim)] hover:text-accent"
+          >
+            pipeline ›
+          </Link>
+          <Link
+            href="/"
+            className="text-[12px] uppercase tracking-wide2 text-[var(--text-dim)] hover:text-accent"
+          >
+            orb ›
+          </Link>
+        </div>
       </header>
 
-      {/* Summary chips */}
+      {/* Source switcher */}
+      <div className="flex items-center gap-1 px-8 pb-3">
+        {(["all", "bmw", "d2d"] as Source[]).map((s) => (
+          <button
+            key={s}
+            onClick={() => setSource(s)}
+            className="rounded px-3 py-1 text-[11px] uppercase tracking-wide2 transition-colors"
+            style={{
+              color: source === s ? "var(--bg)" : "var(--text-dim)",
+              background: source === s ? "var(--accent)" : "transparent",
+              border: `1px solid ${source === s ? "var(--accent)" : "var(--accent-edge)"}`,
+            }}
+          >
+            {s === "all" ? "all" : s === "bmw" ? "BMW · B2B" : "D2D · field"}
+          </button>
+        ))}
+        <span className="ml-2 text-[11px] text-[var(--text-faint)]">{shownCount} shown</span>
+      </div>
+
+      {/* Summary chips — scoped to visible source(s) */}
       <div className="flex flex-wrap gap-2 px-8 pb-3">
-        <Stat label="total" value={summary.total} />
-        <Stat label="named DM" value={summary.withDm} />
-        <Stat label="phone" value={summary.withPhone} />
-        <Stat label="outbound-ready" value={summary.outboundReady} accent />
-        <Stat label="dated signal" value={summary.withSignalDate} />
+        {showBmw ? (
+          <>
+            <Stat label="bmw total" value={summary.total} />
+            <Stat label="named DM" value={summary.withDm} />
+            <Stat label="phone" value={summary.withPhone} />
+            <Stat label="outbound-ready" value={summary.outboundReady} accent />
+          </>
+        ) : null}
+        {showD2d ? (
+          <>
+            <Stat label="d2d open" value={d2dSummary.open} />
+            <Stat label="hot" value={d2dSummary.hot} accent />
+            <Stat label="overdue" value={d2dSummary.overdue} />
+            <Stat label="closed" value={d2dSummary.closed} />
+          </>
+        ) : null}
       </div>
 
       {/* Controls */}
@@ -109,115 +180,230 @@ export function LeadsClient({
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="search company, DM, city, signal…"
+          placeholder={
+            source === "d2d"
+              ? "search name, where, stage, area…"
+              : source === "bmw"
+                ? "search company, DM, city, signal…"
+                : "search both — company, name, signal, area…"
+          }
           className="w-72 rounded-md border bg-transparent px-3 py-1.5 text-[13px] text-[var(--text)] outline-none focus:border-accent"
           style={{ borderColor: "var(--accent-edge)" }}
         />
-        <Toggle on={readyOnly} onClick={() => setReadyOnly((v) => !v)} label="outbound-ready only" />
-        <Toggle on={newOnly} onClick={() => setNewOnly((v) => !v)} label="new-50 only" />
-        <select
-          value={state}
-          onChange={(e) => setState(e.target.value)}
-          className="rounded-md border bg-transparent px-2 py-1.5 text-[12px] text-[var(--text)] outline-none focus:border-accent"
-          style={{ borderColor: "var(--accent-edge)" }}
-        >
-          <option value="" style={{ background: "var(--bg-raised)" }}>
-            all states
-          </option>
-          {states.map((s) => (
-            <option key={s} value={s} style={{ background: "var(--bg-raised)" }}>
-              {s} ({summary.byState[s]})
-            </option>
-          ))}
-        </select>
-        <span className="text-[11px] text-[var(--text-faint)]">
-          {filtered.length} shown
-        </span>
+        {showBmw ? (
+          <>
+            <Toggle on={readyOnly} onClick={() => setReadyOnly((v) => !v)} label="outbound-ready only" />
+            <Toggle on={newOnly} onClick={() => setNewOnly((v) => !v)} label="new-50 only" />
+            <select
+              value={state}
+              onChange={(e) => setState(e.target.value)}
+              className="rounded-md border bg-transparent px-2 py-1.5 text-[12px] text-[var(--text)] outline-none focus:border-accent"
+              style={{ borderColor: "var(--accent-edge)" }}
+            >
+              <option value="" style={{ background: "var(--bg-raised)" }}>
+                all states
+              </option>
+              {states.map((s) => (
+                <option key={s} value={s} style={{ background: "var(--bg-raised)" }}>
+                  {s} ({summary.byState[s]})
+                </option>
+              ))}
+            </select>
+          </>
+        ) : null}
       </div>
 
-      {/* Table */}
+      {/* Tables */}
       <section className="flex-1 overflow-auto px-8 pb-6">
-        <table className="w-full border-collapse text-[12px]">
-          <thead className="sticky top-0" style={{ background: "var(--bg)" }}>
-            <tr className="text-left text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">
-              <Th>Company</Th>
-              <Th>Decision-maker</Th>
-              <Th>Phone</Th>
-              <Th>Loc</Th>
-              <Th>Signal</Th>
-              <Th>Src</Th>
-            </tr>
-          </thead>
-          <tbody>
-            {filtered.map((l, i) => (
-              <tr
-                key={`${l.company}-${i}`}
-                className="border-t align-top hover:bg-[var(--bg-raised)]"
-                style={{ borderColor: "var(--accent-edge)" }}
-              >
-                <td className="py-2 pr-3">
-                  <div className="text-[var(--text)]">{l.company}</div>
-                  <div className="text-[10px] text-[var(--text-faint)]">
-                    {l.industry}
-                    {l.headcount ? ` · ${l.headcount}` : ""}
-                  </div>
-                </td>
-                <td className="py-2 pr-3">
-                  {l.dmName ? (
-                    <>
-                      <div className="text-[var(--text-dim)]">{l.dmName}</div>
-                      <div className="text-[10px] text-[var(--text-faint)]">{l.title}</div>
-                    </>
-                  ) : (
-                    <span className="text-[var(--text-faint)]">—</span>
-                  )}
-                </td>
-                <td className="py-2 pr-3 tabular-nums">
-                  {l.phone ? (
-                    <>
-                      <div className="text-[var(--text-dim)]">{l.phone}</div>
-                      {l.phoneConfidence ? (
-                        <div className="text-[10px] text-[var(--text-faint)]">
-                          {l.phoneConfidence}
-                        </div>
-                      ) : null}
-                    </>
-                  ) : (
-                    <span className="text-[var(--text-faint)]">—</span>
-                  )}
-                </td>
-                <td className="py-2 pr-3 text-[var(--text-dim)] whitespace-nowrap">
-                  {[l.hqCity, l.hqState].filter(Boolean).join(", ") || "—"}
-                </td>
-                <td className="py-2 pr-3">
-                  <div className="max-w-md text-[var(--text-dim)] line-clamp-2">
-                    {l.signal || "—"}
-                  </div>
-                  {l.signalDate ? (
-                    <div className="text-[10px] text-accent">{l.signalDate}</div>
-                  ) : null}
-                </td>
-                <td className="py-2 pr-1 whitespace-nowrap">
-                  <span
-                    className="text-[10px] uppercase tracking-wide2"
-                    style={{ color: l.source === "new-50" ? "var(--accent)" : "var(--text-faint)" }}
-                  >
-                    {l.source}
-                  </span>
-                </td>
-              </tr>
-            ))}
-            {filtered.length === 0 ? (
-              <tr>
-                <td colSpan={6} className="py-8 text-center text-[var(--text-faint)]">
-                  no leads match
-                </td>
-              </tr>
+        {showBmw ? (
+          <>
+            {source === "all" ? (
+              <SectionLabel label="BMW · B2B" count={filteredBmw.length} />
             ) : null}
-          </tbody>
-        </table>
+            <BmwTable leads={filteredBmw} />
+          </>
+        ) : null}
+
+        {showD2d ? (
+          <>
+            {source === "all" ? (
+              <SectionLabel label="D2D · field sales" count={filteredD2d.length} top={showBmw} />
+            ) : null}
+            <D2dTable leads={filteredD2d} />
+          </>
+        ) : null}
       </section>
     </main>
+  );
+}
+
+function SectionLabel({ label, count, top }: { label: string; count: number; top?: boolean }) {
+  return (
+    <div className={`flex items-baseline gap-2 pb-2 ${top ? "pt-6" : ""}`}>
+      <span className="text-[11px] uppercase tracking-wide2 text-accent">{label}</span>
+      <span className="text-[10px] text-[var(--text-faint)]">{count}</span>
+    </div>
+  );
+}
+
+function BmwTable({ leads }: { leads: Lead[] }) {
+  return (
+    <table className="w-full border-collapse text-[12px]">
+      <thead className="sticky top-0" style={{ background: "var(--bg)" }}>
+        <tr className="text-left text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">
+          <Th>Company</Th>
+          <Th>Decision-maker</Th>
+          <Th>Phone</Th>
+          <Th>Loc</Th>
+          <Th>Signal</Th>
+          <Th>Src</Th>
+        </tr>
+      </thead>
+      <tbody>
+        {leads.map((l, i) => (
+          <tr
+            key={`${l.company}-${i}`}
+            className="border-t align-top hover:bg-[var(--bg-raised)]"
+            style={{ borderColor: "var(--accent-edge)" }}
+          >
+            <td className="py-2 pr-3">
+              <div className="text-[var(--text)]">{l.company}</div>
+              <div className="text-[10px] text-[var(--text-faint)]">
+                {l.industry}
+                {l.headcount ? ` · ${l.headcount}` : ""}
+              </div>
+            </td>
+            <td className="py-2 pr-3">
+              {l.dmName ? (
+                <>
+                  <div className="text-[var(--text-dim)]">{l.dmName}</div>
+                  <div className="text-[10px] text-[var(--text-faint)]">{l.title}</div>
+                </>
+              ) : (
+                <span className="text-[var(--text-faint)]">—</span>
+              )}
+            </td>
+            <td className="py-2 pr-3 tabular-nums">
+              {l.phone ? (
+                <>
+                  <div className="text-[var(--text-dim)]">{l.phone}</div>
+                  {l.phoneConfidence ? (
+                    <div className="text-[10px] text-[var(--text-faint)]">{l.phoneConfidence}</div>
+                  ) : null}
+                </>
+              ) : (
+                <span className="text-[var(--text-faint)]">—</span>
+              )}
+            </td>
+            <td className="py-2 pr-3 text-[var(--text-dim)] whitespace-nowrap">
+              {[l.hqCity, l.hqState].filter(Boolean).join(", ") || "—"}
+            </td>
+            <td className="py-2 pr-3">
+              <div className="max-w-md text-[var(--text-dim)] line-clamp-2">{l.signal || "—"}</div>
+              {l.signalDate ? <div className="text-[10px] text-accent">{l.signalDate}</div> : null}
+            </td>
+            <td className="py-2 pr-1 whitespace-nowrap">
+              <span
+                className="text-[10px] uppercase tracking-wide2"
+                style={{ color: l.source === "new-50" ? "var(--accent)" : "var(--text-faint)" }}
+              >
+                {l.source}
+              </span>
+            </td>
+          </tr>
+        ))}
+        {leads.length === 0 ? (
+          <tr>
+            <td colSpan={6} className="py-8 text-center text-[var(--text-faint)]">
+              no BMW leads match
+            </td>
+          </tr>
+        ) : null}
+      </tbody>
+    </table>
+  );
+}
+
+function D2dTable({ leads }: { leads: D2dLead[] }) {
+  return (
+    <table className="w-full border-collapse text-[12px]">
+      <thead className="sticky top-0" style={{ background: "var(--bg)" }}>
+        <tr className="text-left text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">
+          <Th>Name</Th>
+          <Th>Where</Th>
+          <Th>Stage</Th>
+          <Th>Next action</Th>
+          <Th>Value</Th>
+          <Th>Area</Th>
+        </tr>
+      </thead>
+      <tbody>
+        {leads.map((l, i) => {
+          const overdue = l.nextTouch && l.nextTouch < new Date().toISOString().slice(0, 10);
+          const dimmed = l.terminal || l.disqualified;
+          return (
+            <tr
+              key={`${l.id}-${i}`}
+              className="border-t align-top hover:bg-[var(--bg-raised)]"
+              style={{ borderColor: "var(--accent-edge)", opacity: dimmed ? 0.55 : 1 }}
+            >
+              <td className="py-2 pr-3">
+                <div className="flex items-center gap-1.5">
+                  {l.priority ? (
+                    <span
+                      className="inline-block h-2 w-2 shrink-0 rounded-full"
+                      style={{ background: PRIORITY_COLOR[l.priority] }}
+                      title={l.priority}
+                    />
+                  ) : null}
+                  <span className="text-[var(--text)]">{l.name || "—"}</span>
+                </div>
+                {l.disqualified ? (
+                  <div className="text-[10px] text-[var(--text-faint)] line-through">disqualified</div>
+                ) : (
+                  <div className="text-[10px]" style={{ color: BAND_COLOR[l.band as Band] }}>
+                    {l.band}
+                  </div>
+                )}
+              </td>
+              <td className="py-2 pr-3 text-[var(--text-dim)]">{l.where || "—"}</td>
+              <td className="py-2 pr-3 whitespace-nowrap">
+                <span
+                  className="text-[11px]"
+                  style={{ color: l.terminal === "won" ? "var(--accent)" : "var(--text-dim)" }}
+                >
+                  {l.stage}
+                </span>
+              </td>
+              <td className="py-2 pr-3">
+                <div className="max-w-md text-[var(--text-dim)] line-clamp-2">{l.nextAction || "—"}</div>
+                {l.nextTouch ? (
+                  <div className="text-[10px]" style={{ color: overdue ? "#fbbf24" : "var(--text-faint)" }}>
+                    {overdue ? "overdue " : "next "}
+                    {l.nextTouch}
+                  </div>
+                ) : null}
+              </td>
+              <td className="py-2 pr-3 tabular-nums text-[var(--text-dim)] whitespace-nowrap">
+                {l.value ? `$${(l.value / 1000).toFixed(l.value >= 1000 ? 0 : 1)}k` : "—"}
+              </td>
+              <td className="py-2 pr-1 whitespace-nowrap">
+                <span className="text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">
+                  {l.area || "—"}
+                </span>
+              </td>
+            </tr>
+          );
+        })}
+        {leads.length === 0 ? (
+          <tr>
+            <td colSpan={6} className="py-8 text-center text-[var(--text-faint)]">
+              no D2D leads match
+            </td>
+          </tr>
+        ) : null}
+      </tbody>
+    </table>
   );
 }
 
