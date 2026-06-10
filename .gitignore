@@ -38,3 +38,6 @@ jarvis-voice/runtime/*
 
 # Clipping watcher log
 queue/clippings/.watcher.log
+
+# Semantic-index build scratch logs (transient)
+jarvis-voice/_idx*
