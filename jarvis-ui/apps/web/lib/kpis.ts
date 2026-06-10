@@ -1,6 +1,9 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { getVaultPath } from "./vault";
+import { readDeals } from "./deals";
+import { ingestBmwLeads } from "./bmwIngest";
+import { PIPELINES, type PipelineKey, type DealsFile } from "@/config/pipelines";
 
 /**
  * Reader for Lambo's KPI boards. Lambo owns the computation — it regenerates
@@ -140,17 +143,95 @@ export async function getKpiBoards(): Promise<KpiBoard[]> {
   return boards.filter((b): b is KpiBoard => b !== null);
 }
 
+/** Compact money: $4.5k / $12k / $850. */
+function money(n: number): string {
+  if (n >= 10000) return `$${Math.round(n / 1000)}k`;
+  if (n >= 1000) return `$${(n / 1000).toFixed(1)}k`;
+  return `$${n.toLocaleString()}`;
+}
+
+/** YYYY-MM-DD for "today" (UTC) — overdue compare only, exactness not critical. */
+function todayStr(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
 /**
- * Boards relevant to one business dashboard. The Auctus dashboard surfaces both
- * pipeline funnels as board.md-sourced KpiPanels — the Auctus B2B funnel and the
- * D2D field-sales funnel — so the tab is the at-a-glance numbers view for both.
- * Each panel's title links to the interactive /pipeline board for the live,
- * editable version. Lambo owns the numbers; this only surfaces board.md.
+ * Build a KpiBoard straight from Lambo's live per-deal store (`deals.json`) — the
+ * same source the /pipeline board reads — so the dashboard funnel reflects deals
+ * the moment BMW enters them or a card moves, instead of waiting for Lambo to
+ * regenerate board.md. Stage counts and ACV sums come from current state; the
+ * funnel drops the terminal "lost" column. Conversion % needs the historical
+ * log, which this path doesn't read, so it shows "—" (the board.md panels on the
+ * /dash index still carry Lambo's computed conversions).
+ */
+function liveBoardFromDeals(key: PipelineKey, file: DealsFile, title: string): KpiBoard {
+  const cfg = PIPELINES[key];
+  const counts: Record<string, number> = {};
+  for (const s of cfg.stages) counts[s.key] = 0;
+
+  let pipelineValue = 0;
+  let wonValue = 0;
+  let open = 0;
+  let hot = 0;
+  let acvUnset = 0;
+  let overdue = 0;
+  const today = todayStr();
+
+  for (const d of file.deals) {
+    counts[d.stage] = (counts[d.stage] ?? 0) + 1;
+    const st = cfg.stages.find((s) => s.key === d.stage);
+    const acv = typeof d.acv === "number" ? d.acv : null;
+    if (d.stage === "won") {
+      if (acv !== null) wonValue += acv;
+    } else if (!st?.terminal) {
+      if (!d.qual.disqualified) {
+        open++;
+        if (d.qual.band === "hot") hot++;
+        if (d.next_touch && d.next_touch < today) overdue++;
+      }
+      if (acv !== null) pipelineValue += acv;
+      else acvUnset += 1;
+    }
+  }
+
+  const funnel: FunnelStage[] = cfg.stages
+    .filter((s) => s.key !== "lost")
+    .map((s) => ({ stage: s.label, count: counts[s.key] ?? 0, conversion: "—" }));
+
+  const kpis: Kpi[] = [
+    {
+      label: `Open ${cfg.valueLabel}`,
+      value: pipelineValue > 0 ? money(pipelineValue) : acvUnset > 0 ? "— (unset)" : "—",
+    },
+    { label: "Won", value: wonValue > 0 ? money(wonValue) : "—" },
+    { label: "Open deals", value: String(open) },
+    { label: "Hot", value: String(hot) },
+  ];
+
+  const needsAction =
+    overdue > 0 ? [`${overdue} overdue follow-up${overdue === 1 ? "" : "s"}`] : [];
+
+  return { key, title, hasData: file.deals.length > 0, funnel, kpis, needsAction };
+}
+
+/**
+ * Boards for the Auctus business dashboard, built LIVE from `deals.json` (not
+ * board.md) so the tab tracks the /pipeline board to the second. Surfaces both
+ * funnels — Auctus B2B and D2D field sales — as non-interactive KpiPanels whose
+ * titles link to the editable /pipeline board. Runs the BMW lead intake first so
+ * freshly-sourced companies show up immediately, mirroring the old live card.
  */
 export async function getKpiBoardsForBusiness(
   business: string,
 ): Promise<KpiBoard[]> {
   if (business !== "auctus") return [];
-  const boards = await getKpiBoards();
-  return boards.filter((b) => b.key === "auctus" || b.key === "internships");
+  await ingestBmwLeads().catch(() => {}); // pull in new BMW leads before aggregating
+  const [auctus, internships] = await Promise.all([
+    readDeals("auctus"),
+    readDeals("internships"),
+  ]);
+  return [
+    liveBoardFromDeals("auctus", auctus, "Auctus Pipeline"),
+    liveBoardFromDeals("internships", internships, "Field Sales (D2D)"),
+  ];
 }

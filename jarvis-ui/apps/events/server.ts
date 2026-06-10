@@ -29,15 +29,19 @@ function isJarvisEvent(x: unknown): x is JarvisEvent {
   const o = x as Record<string, unknown>;
   if (typeof o.type !== "string") return false;
   if (typeof o.agent !== "string") return false;
-  if (typeof o.correlationId !== "string") return false;
   if (typeof o.ts !== "number") return false;
+  // correlationId is required for the per-agent lifecycle events but NOT for
+  // agent.handoff (the orchestrator emits handoffs outside a dispatch id).
   switch (o.type) {
     case "agent.dispatched":
-      return typeof o.task === "string";
+      return typeof o.correlationId === "string" && typeof o.task === "string";
     case "agent.complete":
-      return true;
+      return typeof o.correlationId === "string";
     case "agent.error":
-      return typeof o.error === "string";
+      return typeof o.correlationId === "string" && typeof o.error === "string";
+    case "agent.handoff":
+      // from-agent handed task to the target agent (o.agent), routed via JARVIS.
+      return typeof o.from === "string" && typeof o.task === "string";
     default:
       return false;
   }

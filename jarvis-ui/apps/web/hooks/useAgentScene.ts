@@ -7,7 +7,11 @@ import {
   type AgentCodename,
 } from "@/config/agents";
 import { AGENT_PALETTES, type AgentPalette } from "@/lib/agentPalette";
-import { useAgentEvents, type AgentLiveState } from "@/hooks/useAgentEvents";
+import {
+  useAgentEvents,
+  type AgentLiveState,
+  type HandoffPing,
+} from "@/hooks/useAgentEvents";
 
 /**
  * Bridges the existing event-bus hook (`useAgentEvents`, ws://localhost:8300)
@@ -107,8 +111,9 @@ function seedOf(code: string): number {
 export function useAgentScene(): {
   renderAgents: RenderAgent[];
   busConnected: boolean;
+  lastHandoff: HandoffPing | null;
 } {
-  const { agents: bus, busConnected } = useAgentEvents();
+  const { agents: bus, busConnected, lastHandoff } = useAgentEvents();
   // Dev / console overrides. Keyed entries win over the bus for that agent.
   const [sim, setSim] = useState<
     Partial<Record<AgentCodename, AgentLiveState>>
@@ -267,5 +272,5 @@ export function useAgentScene(): {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signature, tick]);
 
-  return { renderAgents, busConnected };
+  return { renderAgents, busConnected, lastHandoff };
 }

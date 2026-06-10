@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { type AgentCodename } from "@/config/agents";
 
 export type AgentLiveState =
@@ -9,6 +9,29 @@ export type AgentLiveState =
   | { kind: "error"; correlationId: string; message: string; flashedAt: number };
 
 export type AgentLiveMap = Record<AgentCodename, AgentLiveState>;
+
+/** One row in the rolling comms log the feed renders. */
+export interface CommsLogEntry {
+  id: string;
+  ts: number;
+  kind: "dispatched" | "handoff" | "complete" | "error";
+  agent: AgentCodename; // subject / target
+  from?: AgentCodename; // handoff source
+  task?: string;
+  error?: string;
+}
+
+/** A transient agent->JARVIS->agent routing signal the orb animates. Its
+ * identity (id) changes on every handoff so the scene can react via effect. */
+export interface HandoffPing {
+  id: string;
+  from: AgentCodename;
+  to: AgentCodename;
+  task: string;
+  ts: number;
+}
+
+const LOG_CAP = 60;
 
 const INITIAL: AgentLiveMap = {
   mercedes: { kind: "idle" },
@@ -32,6 +55,7 @@ const INITIAL: AgentLiveMap = {
 interface RawEvent {
   type: string;
   agent?: AgentCodename;
+  from?: AgentCodename;
   correlationId?: string;
   task?: string;
   error?: string;
@@ -48,9 +72,14 @@ interface RawEvent {
 export function useAgentEvents(): {
   agents: AgentLiveMap;
   busConnected: boolean;
+  log: CommsLogEntry[];
+  lastHandoff: HandoffPing | null;
 } {
   const [agents, setAgents] = useState<AgentLiveMap>(INITIAL);
   const [busConnected, setBusConnected] = useState(false);
+  const [log, setLog] = useState<CommsLogEntry[]>([]);
+  const [lastHandoff, setLastHandoff] = useState<HandoffPing | null>(null);
+  const seq = useRef(0);
 
   useEffect(() => {
     const url = process.env.NEXT_PUBLIC_EVENT_BUS_URL || "ws://localhost:8300";
@@ -92,8 +121,39 @@ export function useAgentEvents(): {
         if (!parsed.agent) return; // hello frame or unrelated
         const agent = parsed.agent;
         const ts = parsed.ts ?? Date.now();
+        const mkId = () => `${parsed!.type}:${ts}:${agent}:${seq.current++}`;
+        const pushLog = (entry: CommsLogEntry) =>
+          setLog((l) => {
+            const next = [...l, entry];
+            return next.length > LOG_CAP ? next.slice(next.length - LOG_CAP) : next;
+          });
+
+        if (parsed.type === "agent.handoff") {
+          // Agent-to-agent message, routed via JARVIS. Doesn't change the
+          // target's energy here — the target's own agent.dispatched (which
+          // follows) flips it to working. We record the routed edge + log row.
+          if (!parsed.from) return;
+          const ping: HandoffPing = {
+            id: mkId(),
+            from: parsed.from,
+            to: agent,
+            task: parsed.task ?? "",
+            ts,
+          };
+          pushLog({
+            id: ping.id,
+            ts,
+            kind: "handoff",
+            agent,
+            from: parsed.from,
+            task: parsed.task ?? "",
+          });
+          setLastHandoff(ping);
+          return;
+        }
 
         if (parsed.type === "agent.dispatched") {
+          pushLog({ id: mkId(), ts, kind: "dispatched", agent, task: parsed.task ?? "" });
           setAgents((m) => ({
             ...m,
             [agent]: {
@@ -104,8 +164,10 @@ export function useAgentEvents(): {
             },
           }));
         } else if (parsed.type === "agent.complete") {
+          pushLog({ id: mkId(), ts, kind: "complete", agent });
           setAgents((m) => ({ ...m, [agent]: { kind: "idle" } }));
         } else if (parsed.type === "agent.error") {
+          pushLog({ id: mkId(), ts, kind: "error", agent, error: parsed.error ?? "error" });
           setAgents((m) => ({
             ...m,
             [agent]: {
@@ -146,5 +208,5 @@ export function useAgentEvents(): {
     };
   }, []);
 
-  return { agents, busConnected };
+  return { agents, busConnected, log, lastHandoff };
 }

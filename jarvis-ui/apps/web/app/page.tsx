@@ -4,6 +4,7 @@ import { Transcript } from "@/components/Transcript";
 import { BetCard } from "@/components/BetCard";
 import { CalendarCard } from "@/components/CalendarCard";
 import { AgentNetwork } from "@/components/AgentNetwork";
+import { AgentCommsFeed } from "@/components/AgentCommsFeed";
 import { Heartbeat } from "@/components/Heartbeat";
 import { HudFrame } from "@/components/HudFrame";
 import { SystemLine } from "@/components/SystemLine";
@@ -72,6 +73,12 @@ export default async function Page() {
           </div>
           <CalendarCard events={events} />
         </footer>
+      </div>
+
+      {/* Live inter-agent comms feed — agents talking to each other via JARVIS,
+          streamed off the same ws bus as the orb. Right edge, below the header. */}
+      <div className="absolute right-5 top-24 z-10">
+        <AgentCommsFeed />
       </div>
     </main>
   );

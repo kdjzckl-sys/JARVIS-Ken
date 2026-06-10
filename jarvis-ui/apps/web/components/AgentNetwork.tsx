@@ -17,6 +17,7 @@ import {
   type RenderAgent,
   type AgentPhase,
 } from "@/hooks/useAgentScene";
+import { type HandoffPing } from "@/hooks/useAgentEvents";
 
 /**
  * The multi-agent visualization layer. A full-viewport, transparent,
@@ -42,6 +43,9 @@ const GLOBAL_PACKET_CAP = 12;
 // JARVIS sits at the scene origin; dendrites reach in to it.
 const JARVIS_KEY = "__jarvis__";
 const JARVIS_POS = new THREE.Vector3(0, 0, 0);
+// Handoff routing: a packet flies source -> JARVIS -> target over this many
+// seconds, then the route is pruned. The "agents communicating via JARVIS" beat.
+const ROUTE_SEC = 1.2;
 
 // `y` is the lifted anchor (orb centre raised by LABEL_Y_OFFSET) used for the
 // default above-the-orb placement; `oy` is the orb centre itself, used to flip
@@ -50,7 +54,25 @@ const JARVIS_POS = new THREE.Vector3(0, 0, 0);
 type LabelEntry = { x: number; y: number; oy: number; visible: boolean };
 
 export function AgentNetwork() {
-  const { renderAgents } = useAgentScene();
+  const { renderAgents, lastHandoff } = useAgentScene();
+
+  // Active handoff routes (source -> JARVIS -> target packets). Each ping spawns
+  // one; a per-ping timer prunes it after the flight completes.
+  const [routes, setRoutes] = useState<HandoffPing[]>([]);
+  const routeTimers = useRef<number[]>([]);
+  useEffect(() => {
+    if (!lastHandoff) return;
+    const ping = lastHandoff;
+    setRoutes((r) => [...r, ping]);
+    const t = window.setTimeout(() => {
+      setRoutes((r) => r.filter((x) => x.id !== ping.id));
+    }, ROUTE_SEC * 1000 + 300);
+    routeTimers.current.push(t);
+  }, [lastHandoff]);
+  useEffect(() => {
+    const timers = routeTimers.current;
+    return () => timers.forEach((t) => window.clearTimeout(t));
+  }, []);
 
   const [reducedMotion, setReducedMotion] = useState(false);
   useEffect(() => {
@@ -141,6 +163,9 @@ export function AgentNetwork() {
             reducedMotion={reducedMotion}
           />
         ))}
+        {routes.map((ping) => (
+          <RoutedPacket key={ping.id} ping={ping} positionsRef={positionsRef} />
+        ))}
         <ProjectionUpdater
           positionsRef={positionsRef}
           labelRegistry={labelRegistry}
@@ -157,6 +182,67 @@ export function AgentNetwork() {
 
       <AgentLabels renderAgents={renderAgents} labelRegistry={labelRegistry} />
     </div>
+  );
+}
+
+/**
+ * One handoff packet: a glowing bead that flies from the source orb IN to the
+ * JARVIS hub, then OUT to the target orb — the literal "routed via JARVIS" beat.
+ * Reads live orb centres from positionsRef so it tracks the moving orbs. The
+ * parent prunes it ~ROUTE_SEC after spawn; past p>=1 it just hides itself.
+ */
+function RoutedPacket({
+  ping,
+  positionsRef,
+}: {
+  ping: HandoffPing;
+  positionsRef: MutableRefObject<Record<string, THREE.Vector3>>;
+}) {
+  const meshRef = useRef<THREE.Mesh>(null);
+  const startRef = useRef<number | null>(null);
+
+  const color = useMemo(
+    () => new THREE.Color(AGENT_PALETTES[ping.from]?.core ?? "#ffffff"),
+    [ping.from],
+  );
+
+  useFrame(({ clock }) => {
+    const mesh = meshRef.current;
+    if (!mesh) return;
+    if (startRef.current === null) startRef.current = clock.getElapsedTime();
+    const p = (clock.getElapsedTime() - startRef.current) / ROUTE_SEC;
+    const from = positionsRef.current[ping.from];
+    const to = positionsRef.current[ping.to];
+    if (!from || !to || p >= 1) {
+      mesh.visible = false;
+      return;
+    }
+    mesh.visible = true;
+    // First half: source -> JARVIS origin. Second half: origin -> target.
+    const firstLeg = p < 0.5;
+    const seg = firstLeg ? p / 0.5 : (p - 0.5) / 0.5;
+    const a = firstLeg ? from : JARVIS_POS;
+    const b = firstLeg ? JARVIS_POS : to;
+    mesh.position.set(
+      a.x + (b.x - a.x) * seg,
+      a.y + (b.y - a.y) * seg,
+      a.z + (b.z - a.z) * seg,
+    );
+    const s = 1 + 0.5 * Math.sin(p * Math.PI); // swell mid-flight, taper at ends
+    mesh.scale.setScalar(s);
+  });
+
+  return (
+    <mesh ref={meshRef}>
+      <sphereGeometry args={[2.4, 16, 16]} />
+      <meshBasicMaterial
+        color={color}
+        transparent
+        opacity={0.95}
+        blending={THREE.AdditiveBlending}
+        depthWrite={false}
+      />
+    </mesh>
   );
 }
 

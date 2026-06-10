@@ -4,12 +4,24 @@
  * its own progress. Keep this file dependency-free so it can be imported
  * from anywhere (server, browser, scripts).
  */
+// Full agent roster (keep in sync with apps/web config/agents AGENT_CODENAMES).
 export type AgentId =
   | "mercedes"
   | "bmw"
   | "aston"
   | "bugatti"
-  | "ferrari";
+  | "ferrari"
+  | "midas"
+  | "pagani"
+  | "extro"
+  | "ford"
+  | "kenny"
+  | "nissan"
+  | "ultron"
+  | "vision"
+  | "structuro"
+  | "bolt"
+  | "lambo";
 
 export type JarvisEvent =
   | {
@@ -31,4 +43,14 @@ export type JarvisEvent =
       correlationId: string;
       error: string;
       ts: number;
+    }
+  // Agent-to-agent handoff, routed via JARVIS: `from` handed `task` to `agent`.
+  // No correlationId (the orchestrator emits this outside the dispatch's id).
+  | {
+      type: "agent.handoff";
+      from: AgentId;
+      agent: AgentId;
+      task: string;
+      ts: number;
+      correlationId?: string;
     };
