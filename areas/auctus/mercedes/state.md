@@ -16,4 +16,5 @@ One line per run. Format: `YYYY-MM-DD | <industry / sub-segment> | top in-envelo
 - 2026-05-29 12:44 | finished print products suite | slug: finished-print-products-suite
 - 2026-05-30 02:29 | research AI gaps in the finance industry | slug: research-ai-gaps-in-the-finance-industry
 - 2026-05-31 15:59 | launch | slug: launch
-- 2026-06-01 | CONSULTANT | PropSignal — which data sources to add for higher-quality leads | recommendation: consolidate on ATTOM (distress+equity+ownership) first, then probate feed, then gated skip-trace | slug: propsignal-knowledge-base-data-sources
+- 2026-06-01 | CONSULTANT | PropSignal — which data sources to add for higher-quality leads | recommendation: consolidate on ATTOM (distress+equity+ownership) first, then probate feed, then gated skip-trace | slug: propsignal-knowledge-base-data-sources- 2026-06-10 12:53 | stop | slug: stop
+- 2026-06-10 12:53 | Remove the meeting lead for Auctus and put back into sourced | slug: remove-the-meeting-lead-for-auctus-and-put-back
