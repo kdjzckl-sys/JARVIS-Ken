@@ -288,3 +288,39 @@ shell:
     - "dir*"
     - "ipconfig*"
     - "tasklist*"
+
+# ---------------------------------------------------------------------------
+# hermes-mail - email TRIAGE agent (reads UNTRUSTED inbound Gmail).
+#
+# IMPORTANT: this agent does NOT dispatch through Hermes like the 15 agents in
+# the `agents:` roster above. It rides the claude.ai Gmail connector, which only
+# `claude -p` can reach - so it is dispatched by jarvis_voice.mail_triage_dispatch
+# (build_triage_command -> `claude -p --agent hermes-mail --allowedTools <7 verbs>`),
+# NOT by `hermes --profile`. Do NOT add it to `agents:` - that would route it
+# through the wrong (Hermes) path and bypass the tool-allowlist gate.
+#
+# Security gate (P1->P0): drafts-only. The allowlist is EXACTLY 7 Gmail verbs
+# (read/label/create_draft); the connector has no send verb. Adding send/Bash/
+# Write/any other tool escalates injection P1->P0 and needs a fresh threat model
+# + a decisions/ entry (see .claude/agents/hermes-mail.md hard gate). The real
+# enforcement lives in mail_triage_dispatch.GMAIL_ALLOWLIST + _assert_gate();
+# the list below is documentary and must stay in sync.
+#
+# NOT auto-wired: no cron, no channel calls this. Live path is a MANUAL verify
+# (Kenneth reads the one-thread result) before any cadence is added.
+# ---------------------------------------------------------------------------
+mail_triage:
+  enabled: false                 # documentary; dispatch is manual via mail_triage_dispatch
+  agent: hermes-mail
+  dispatch: "claude -p"          # NOT hermes - needs the claude.ai Gmail connector
+  permission_mode: default       # confirm exact value against `claude --help` on verify
+  drafts_only: true              # enforced by the toolset: the Gmail MCP has no send verb
+  triage_log_dir: "JARVIS/wiki/raw/agents/hermes-mail/triage"
+  allowed_tools:                 # THE GATE - exactly these 7, nothing else
+    - mcp__claude_ai_Gmail__search_threads
+    - mcp__claude_ai_Gmail__get_thread
+    - mcp__claude_ai_Gmail__list_labels
+    - mcp__claude_ai_Gmail__label_thread
+    - mcp__claude_ai_Gmail__label_message
+    - mcp__claude_ai_Gmail__create_label
+    - mcp__claude_ai_Gmail__create_draft

@@ -8,6 +8,7 @@
     "start": "next start -p 3001",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
+    "test": "node --test lib/*.test.mjs",
     "bootstrap:gcal": "node scripts/bootstrap-google-oauth.mjs",
     "postinstall": "node scripts/copy-vad-assets.mjs"
   },

@@ -43,3 +43,9 @@ jobs:
 
       - name: Lint apps/web
         run: npm run lint -w apps/web
+
+      # Security unit tests: the renderMarkdownSafe XSS/MXSS suite. The park note
+      # calls this suite "the proof the bug can't reappear" — it runs in CI so a
+      # regression in the brief-viewer render path fails the build, not review.
+      - name: Test apps/web
+        run: npm run test -w apps/web
