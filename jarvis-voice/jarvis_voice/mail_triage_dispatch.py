@@ -320,9 +320,10 @@ def _write_triage_log(repo_root: Path, result_text: str) -> Path:
     out_dir = repo_root / "JARVIS" / "wiki" / "raw" / "agents" / "hermes-mail" / "triage"
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{date}.md"
-    header = "" if path.exists() else f"# Email triage — {date}\n\n"
+    # The agent's output already carries its own "# Email triage — <date>" header
+    # (per the .claude/agents/hermes-mail.md output contract) — do NOT add a
+    # second one. On a same-day re-run, separate the appended block with a rule.
+    sep = "\n\n---\n\n" if path.exists() else ""
     with path.open("a", encoding="utf-8") as f:
-        if header:
-            f.write(header)
-        f.write(result_text.rstrip() + "\n")
+        f.write(sep + result_text.rstrip() + "\n")
     return path
