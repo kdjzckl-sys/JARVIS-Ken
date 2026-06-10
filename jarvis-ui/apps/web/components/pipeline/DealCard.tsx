@@ -128,6 +128,11 @@ function fmtAcv(acv: number | null): string | null {
  * qualification at a glance: score badge band-colored, the BANT/D2D checklist as
  * filled/empty dots, ACV, and an overdue next-touch in rose. Disqualified deals
  * render struck-through and dimmed — visibly out of the active funnel.
+ *
+ * `interactive` gates the click-to-edit + hover affordance: the Auctus board
+ * runs non-interactive (no hover, no click-into-editor) and instead surfaces the
+ * lead's `phone` inline — the lead details live on the card, not behind a click.
+ * Drag-to-move and the priority control stay live in both modes.
  */
 export function DealCard({
   deal,
@@ -135,12 +140,16 @@ export function DealCard({
   onEdit,
   onDragStart,
   onPriority,
+  interactive = true,
+  phone,
 }: {
   deal: Deal;
   config: PipelineConfig;
   onEdit: (deal: Deal) => void;
   onDragStart: (id: string) => void;
   onPriority: (id: string, priority: Priority) => void;
+  interactive?: boolean;
+  phone?: { phone: string; confidence: string } | null;
 }) {
   const acv = fmtAcv(deal.acv);
   const overdue = deal.next_touch !== "" && deal.next_touch < todayStr();
@@ -155,8 +164,10 @@ export function DealCard({
         e.dataTransfer.effectAllowed = "move";
         onDragStart(deal.id);
       }}
-      onClick={() => onEdit(deal)}
-      className="group cursor-pointer rounded-md border p-2.5 transition-colors hover:border-[var(--accent)]"
+      onClick={interactive ? () => onEdit(deal) : undefined}
+      className={`group rounded-md border p-2.5 transition-colors ${
+        interactive ? "cursor-pointer hover:border-[var(--accent)]" : ""
+      }`}
       style={{
         background: "var(--bg-raised)",
         borderColor: "var(--accent-edge)",
@@ -183,6 +194,20 @@ export function DealCard({
             </div>
             {deal.subtitle ? (
               <div className="truncate text-[10.5px] text-[var(--text-faint)]">{deal.subtitle}</div>
+            ) : null}
+            {phone !== undefined ? (
+              <div className="truncate text-[10.5px] tabular-nums text-[var(--text-dim)]">
+                {phone ? (
+                  <>
+                    {phone.phone}
+                    {phone.confidence ? (
+                      <span className="text-[var(--text-faint)]"> · {phone.confidence}</span>
+                    ) : null}
+                  </>
+                ) : (
+                  <span className="text-[var(--text-faint)]">no phone</span>
+                )}
+              </div>
             ) : null}
           </div>
         </div>

@@ -207,7 +207,7 @@
       "next_action": "Work / contact",
       "next_touch": "",
       "source": "bmw:master",
-      "priority": null,
+      "priority": "yellow",
       "qual": {
         "fit": 45,
         "intent": 0,

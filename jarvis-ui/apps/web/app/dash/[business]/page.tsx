@@ -6,7 +6,6 @@ import {
   BUSINESSES,
 } from "@/lib/agentsActivity";
 import { getKpiBoardsForBusiness } from "@/lib/kpis";
-import { getAuctusDashboard, type AuctusDashboard } from "@/lib/dashboards";
 import type { Business } from "@/config/agents";
 
 export const dynamic = "force-dynamic";
@@ -25,12 +24,9 @@ export default async function BusinessDashboard({
   if (!(BUSINESSES as string[]).includes(business)) notFound();
   const biz = business as Business;
 
-  const [initial, kpiBoards, auctusDashboard] = await Promise.all([
+  const [initial, kpiBoards] = await Promise.all([
     getAgentsActivity(biz),
     getKpiBoardsForBusiness(biz),
-    biz === "auctus"
-      ? getAuctusDashboard()
-      : Promise.resolve<AuctusDashboard | null>(null),
   ]);
 
   return (
@@ -39,7 +35,6 @@ export default async function BusinessDashboard({
       label={BUSINESS_LABELS[biz]}
       initial={initial}
       initialKpis={kpiBoards}
-      initialAuctusDashboard={auctusDashboard}
     />
   );
 }

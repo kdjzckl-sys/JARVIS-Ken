@@ -40,11 +40,58 @@ function summarize(file: DealsFile, key: PipelineKey) {
  * KPIs from the append-only log. Polls every 6s, but pauses the merge while the
  * editor is open or a save is in flight so it never clobbers an in-progress edit.
  */
+/** Normalized company key — mirrors `lib/leads.ts` so the BMW phone join matches
+ * the dashboard's own dedupe. */
+function companyKey(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function PipelineClient({ initial }: { initial: Store }) {
   const [store, setStore] = useState<Store>(initial);
   const [active, setActive] = useState<PipelineKey>("auctus");
   const [editing, setEditing] = useState<Deal | null>(null);
+  const [phoneByCompany, setPhoneByCompany] = useState<
+    Record<string, { phone: string; confidence: string }>
+  >({});
   const busy = useRef(false); // suppress poll-merge during edit/save
+
+  // BMW phone join for the Auctus board: Lambo deals don't carry a phone, so we
+  // pull BMW's lead list and key it by normalized company name. Loaded once on
+  // mount and refreshed on the leads cadence; the board only reads it for Auctus.
+  useEffect(() => {
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const res = await fetch("/api/leads", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          leads?: { company: string; phone: string; phoneConfidence: string }[];
+        };
+        const map: Record<string, { phone: string; confidence: string }> = {};
+        for (const lead of data.leads ?? []) {
+          if (lead.company && lead.phone) {
+            map[companyKey(lead.company)] = {
+              phone: lead.phone,
+              confidence: lead.phoneConfidence ?? "",
+            };
+          }
+        }
+        if (!cancelled) setPhoneByCompany(map);
+      } catch {
+        // keep last good snapshot
+      }
+    };
+    load();
+    const id = window.setInterval(load, 30000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(id);
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -240,6 +287,8 @@ export function PipelineClient({ initial }: { initial: Store }) {
             onMove={handleMove}
             onEdit={setEditing}
             onPriority={handlePriority}
+            interactive={active !== "auctus"}
+            phoneByCompany={active === "auctus" ? phoneByCompany : undefined}
           />
         )}
       </section>

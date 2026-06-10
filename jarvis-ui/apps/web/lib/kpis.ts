@@ -141,16 +141,16 @@ export async function getKpiBoards(): Promise<KpiBoard[]> {
 }
 
 /**
- * Boards relevant to one business dashboard. The Auctus dashboard surfaces only
- * the Auctus funnel (now rendered live from deals.json by <AuctusPipelineCard>,
- * which replaces this board.md-sourced panel). The D2D field-sales funnel is a
- * different domain and lives on the /pipeline board's Internship tab — it is
- * intentionally NOT shown here, so nothing on this dashboard links away.
+ * Boards relevant to one business dashboard. The Auctus dashboard surfaces both
+ * pipeline funnels as board.md-sourced KpiPanels — the Auctus B2B funnel and the
+ * D2D field-sales funnel — so the tab is the at-a-glance numbers view for both.
+ * Each panel's title links to the interactive /pipeline board for the live,
+ * editable version. Lambo owns the numbers; this only surfaces board.md.
  */
 export async function getKpiBoardsForBusiness(
   business: string,
 ): Promise<KpiBoard[]> {
   if (business !== "auctus") return [];
   const boards = await getKpiBoards();
-  return boards.filter((b) => b.key === "auctus");
+  return boards.filter((b) => b.key === "auctus" || b.key === "internships");
 }

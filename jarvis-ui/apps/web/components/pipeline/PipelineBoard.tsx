@@ -4,6 +4,16 @@ import { useState } from "react";
 import { DealCard } from "./DealCard";
 import { priorityRank, type Deal, type Priority, type PipelineConfig } from "@/config/pipelines";
 
+/** Normalized company key — mirrors `lib/leads.ts` so the BMW phone join matches
+ * the dashboard's own dedupe. */
+function companyKey(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 /**
  * Sort within a column: disqualified sink to the bottom; then Kenneth's manual
  * priority (green → yellow → unset → red); then, within each priority tier,
@@ -33,12 +43,16 @@ export function PipelineBoard({
   onMove,
   onEdit,
   onPriority,
+  interactive = true,
+  phoneByCompany,
 }: {
   config: PipelineConfig;
   deals: Deal[];
   onMove: (id: string, toStage: string) => void;
   onEdit: (deal: Deal) => void;
   onPriority: (id: string, priority: Priority) => void;
+  interactive?: boolean;
+  phoneByCompany?: Record<string, { phone: string; confidence: string }>;
 }) {
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [overStage, setOverStage] = useState<string | null>(null);
@@ -96,6 +110,8 @@ export function PipelineBoard({
                   onEdit={onEdit}
                   onDragStart={setDraggingId}
                   onPriority={onPriority}
+                  interactive={interactive}
+                  phone={phoneByCompany ? phoneByCompany[companyKey(d.title)] ?? null : undefined}
                 />
               ))}
               {col.length === 0 ? (

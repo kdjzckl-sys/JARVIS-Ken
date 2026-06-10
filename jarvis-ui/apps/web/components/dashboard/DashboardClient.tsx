@@ -5,10 +5,8 @@ import Link from "next/link";
 import { AgentCard } from "./AgentCard";
 import { AgentPromptBox } from "./AgentPromptBox";
 import { KpiPanel } from "./KpiPanel";
-import { AuctusPipelineCard } from "./AuctusPipelineCard";
 import type { AgentActivity } from "@/lib/agentsActivity";
 import type { KpiBoard } from "@/lib/kpis";
-import type { AuctusDashboard } from "@/lib/dashboards";
 import type { Business } from "@/config/agents";
 
 /**
@@ -21,29 +19,22 @@ export function DashboardClient({
   label,
   initial,
   initialKpis = [],
-  initialAuctusDashboard = null,
 }: {
   business: Business;
   label: string;
   initial: AgentActivity[];
   initialKpis?: KpiBoard[];
-  initialAuctusDashboard?: AuctusDashboard | null;
 }) {
   const [agents, setAgents] = useState<AgentActivity[]>(initial);
   const [kpis, setKpis] = useState<KpiBoard[]>(initialKpis);
-  const [auctusDash, setAuctusDash] = useState<AuctusDashboard | null>(initialAuctusDashboard);
 
   useEffect(() => {
     let cancelled = false;
-    const isAuctus = business === "auctus";
     const tick = async () => {
       try {
-        const [aRes, kRes, dRes] = await Promise.all([
+        const [aRes, kRes] = await Promise.all([
           fetch(`/api/agents?business=${business}`, { cache: "no-store" }),
           fetch(`/api/kpis?business=${business}`, { cache: "no-store" }),
-          isAuctus
-            ? fetch(`/api/dashboards/auctus`, { cache: "no-store" })
-            : Promise.resolve(null),
         ]);
         if (aRes.ok) {
           const data = (await aRes.json()) as { agents?: AgentActivity[] };
@@ -52,10 +43,6 @@ export function DashboardClient({
         if (kRes.ok) {
           const data = (await kRes.json()) as { boards?: KpiBoard[] };
           if (!cancelled && data.boards) setKpis(data.boards);
-        }
-        if (dRes && dRes.ok) {
-          const data = (await dRes.json()) as { ok?: boolean } & AuctusDashboard;
-          if (!cancelled && data.ok) setAuctusDash(data);
         }
       } catch {
         // bus/file read hiccup — keep the last good snapshot
@@ -68,12 +55,11 @@ export function DashboardClient({
     };
   }, [business]);
 
-  // The Auctus pipeline funnel now renders live from deals.json via
-  // <AuctusPipelineCard>; drop the board.md-sourced "auctus" KpiBoard so it
-  // isn't shown twice. Other funnels (e.g. Field Sales D2D) keep KpiPanel.
-  const kpiPanels = kpis.filter((b) => b.key !== "auctus");
-  const showAuctusCard = business === "auctus" && auctusDash !== null;
-  const hasPanels = showAuctusCard || kpiPanels.length > 0;
+  // The Auctus tab shows both pipeline funnels as board.md-sourced KpiPanels —
+  // Auctus B2B and D2D field sales (see getKpiBoardsForBusiness). Each panel's
+  // title links to the interactive /pipeline board. No funnel is filtered out.
+  const kpiPanels = kpis;
+  const hasPanels = kpiPanels.length > 0;
 
   const options = agents.map((a) => ({ codename: a.codename, label: a.label }));
 
@@ -113,7 +99,6 @@ export function DashboardClient({
       <section className="flex-1 overflow-y-auto px-8 pb-4">
         {hasPanels ? (
           <div className="mb-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
-            {showAuctusCard ? <AuctusPipelineCard dashboard={auctusDash!} /> : null}
             {kpiPanels.map((b) => (
               <KpiPanel key={b.key} board={b} />
             ))}
