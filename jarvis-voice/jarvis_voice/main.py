@@ -638,6 +638,19 @@ def main() -> int:
         return 0
 
     briefing_daemon.start()
+    # Refresh the semantic recall index in the background. Incremental — only
+    # files changed since last run get re-embedded — so this is seconds when
+    # warm and a one-time ~6min on a cold machine. Daemon thread so it never
+    # blocks the wake word; recall degrades to keyword-only until it lands.
+    def _reindex() -> None:
+        try:
+            from .semantic_index import SemanticIndex
+            stats = SemanticIndex(repo_root / "JARVIS").build()
+            log.info("Semantic index refreshed: %s", stats)
+        except Exception:  # noqa: BLE001 — best-effort; recall still works without it
+            log.exception("Semantic index refresh failed; recall stays keyword-only.")
+
+    threading.Thread(target=_reindex, name="semantic-reindex", daemon=True).start()
     if agent_scheduler is not None:
         scheduled = agent_scheduler.start()
         if scheduled:

@@ -28,6 +28,10 @@ runtime/**/*.log
 # Agent dispatch run records — machine-generated per-run metadata
 runtime/agents/*/*
 
+# Semantic recall index — regenerable embeddings (vectors.npy + meta.json),
+# rebuilt incrementally on daemon start. ~8MB, not worth versioning.
+runtime/semantic_index/
+
 # JARVIS voice daemon runtime state — logs, pid, live status (regenerated each run)
 jarvis-voice/runtime/*
 !jarvis-voice/runtime/.gitkeep

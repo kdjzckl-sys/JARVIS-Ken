@@ -14,6 +14,10 @@ piper-tts>=1.2.0
 # Local STT — post-wake intent capture and converse turns.
 faster-whisper>=1.0.3
 
+# Semantic vault recall — local ONNX embeddings (bge-base) for the hybrid
+# retriever. No torch; onnxruntime only. Powers paraphrase-aware `recall`.
+fastembed>=0.8.0
+
 # Per-agent LLM clients (Groq, Gemini, Mistral, Cerebras — OpenAI-compatible)
 openai>=1.55.0
 python-dotenv>=1.0.1

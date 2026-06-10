@@ -28,6 +28,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import os
 import re
 from pathlib import Path
 from typing import Optional
@@ -240,8 +241,12 @@ class SemanticIndex:
         except Exception:  # noqa: BLE001 — any import failure → soft-fail
             log.warning("fastembed not importable; semantic retrieval disabled.")
             return None
+        # Pin onnxruntime to all cores. Without this it runs single-threaded and
+        # embedding is ~10x slower (0.9s/chunk vs ~0.15s) — the difference
+        # between a 6-minute cold build and a 40-minute one, and between 136ms
+        # and ~1s of query latency on every recall.
         try:
-            self._model = TextEmbedding(_MODEL_NAME)
+            self._model = TextEmbedding(_MODEL_NAME, threads=os.cpu_count() or 4)
         except Exception:
             log.exception("Failed to load embedding model %s.", _MODEL_NAME)
             return None
@@ -370,3 +375,42 @@ def _window(sec_lines: list[str], start_line: int) -> list[tuple[int, str]]:
 def _clean(text: str) -> str:
     """Collapse runs of blank lines so the embedded text is dense."""
     return re.sub(r"\n{3,}", "\n\n", text).strip()
+
+
+# ─────────────────────────────────────────────────────────────────────────
+# CLI — `python -m jarvis_voice.semantic_index [--force] [--query "..."]`
+# ─────────────────────────────────────────────────────────────────────────
+
+
+def _main() -> None:
+    import argparse
+    import sys
+    import time
+
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    ap = argparse.ArgumentParser(description="Build/query the JARVIS semantic index.")
+    ap.add_argument("--vault", default=None, help="Vault path (default: <repo>/JARVIS).")
+    ap.add_argument("--force", action="store_true", help="Re-embed every file.")
+    ap.add_argument("--query", default=None, help="Run a query instead of building.")
+    ap.add_argument("--top-k", type=int, default=5)
+    args = ap.parse_args()
+
+    # Default vault: repo root is two parents up from this file
+    # (jarvis-voice/jarvis_voice/semantic_index.py → repo/jarvis-voice → repo).
+    vault = Path(args.vault) if args.vault else Path(__file__).resolve().parents[2] / "JARVIS"
+    si = SemanticIndex(vault)
+
+    if args.query:
+        for snip in si.search(args.query, top_k=args.top_k):
+            print(f"{snip.path}:{snip.line}  {snip.text[:90].strip()}")
+        return
+
+    t = time.time()
+    stats = si.build(force=args.force)
+    print(f"built in {time.time() - t:.0f}s -> {stats}")
+    if not stats.get("ok"):
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    _main()
