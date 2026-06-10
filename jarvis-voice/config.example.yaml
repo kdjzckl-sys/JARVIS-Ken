@@ -310,17 +310,27 @@ shell:
 # (Kenneth reads the one-thread result) before any cadence is added.
 # ---------------------------------------------------------------------------
 mail_triage:
-  enabled: false                 # documentary; dispatch is manual via mail_triage_dispatch
+  # VERIFIED LIVE 2026-06-10 as a READ-ONLY triage classifier. The claude.ai
+  # Gmail connector grants only READ scopes, so label/draft writes fail at the
+  # OAuth layer regardless of the allowlist. Operational posture is read-only
+  # (the 3 read verbs). Labels/drafts need a write-scoped Gmail MCP (Path 2) -
+  # a separate, later decision.
+  enabled: false                 # no cron auto-runs it; manual via mail_triage_dispatch
   agent: hermes-mail
   dispatch: "claude -p"          # NOT hermes - needs the claude.ai Gmail connector
-  permission_mode: default       # confirm exact value against `claude --help` on verify
-  drafts_only: true              # enforced by the toolset: the Gmail MCP has no send verb
+  read_only: true                # ships read-only; set false only after Path 2 write scopes
+  model: "claude-haiku-4-5-20251001"   # cheap classify; bump to a sonnet id if nuance slips
+  permission_mode: dontAsk       # verified: hard-denies anything off the allowlist, never prompts
+  drafts_only: true              # also enforced by the toolset: the Gmail MCP has no send verb
   triage_log_dir: "JARVIS/wiki/raw/agents/hermes-mail/triage"
-  allowed_tools:                 # THE GATE - exactly these 7, nothing else
-    - mcp__claude_ai_Gmail__search_threads
-    - mcp__claude_ai_Gmail__get_thread
-    - mcp__claude_ai_Gmail__list_labels
-    - mcp__claude_ai_Gmail__label_thread
-    - mcp__claude_ai_Gmail__label_message
-    - mcp__claude_ai_Gmail__create_label
-    - mcp__claude_ai_Gmail__create_draft
+  # Operational read-only set = the first 3 (read) verbs. The full 7 below is the
+  # designed gate for when a write-scoped Gmail MCP (Path 2) is added. Real
+  # enforcement: mail_triage_dispatch.GMAIL_ALLOWLIST + _assert_gate().
+  allowed_tools:
+    - mcp__claude_ai_Gmail__search_threads   # read  (used in read-only)
+    - mcp__claude_ai_Gmail__get_thread       # read  (used in read-only)
+    - mcp__claude_ai_Gmail__list_labels      # read  (used in read-only)
+    - mcp__claude_ai_Gmail__label_thread     # write (Path 2 only)
+    - mcp__claude_ai_Gmail__label_message    # write (Path 2 only)
+    - mcp__claude_ai_Gmail__create_label     # write (Path 2 only)
+    - mcp__claude_ai_Gmail__create_draft     # write (Path 2 only)
