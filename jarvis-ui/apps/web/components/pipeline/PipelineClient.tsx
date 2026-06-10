@@ -210,8 +210,20 @@ export function PipelineClient({ initial }: { initial: Store }) {
     }
   }
 
-  const file = store[active];
   const cfg = PIPELINES[active];
+  const rawFile = store[active];
+
+  // Name search: filter by company/contact/source so the board shows only
+  // matching leads across every stage. Case-insensitive substring match.
+  const q = query.trim().toLowerCase();
+  const file = q
+    ? {
+        ...rawFile,
+        deals: rawFile.deals.filter((d) =>
+          [d.title, d.subtitle, d.source].some((f) => f?.toLowerCase().includes(q)),
+        ),
+      }
+    : rawFile;
   const stats = summarize(file, active);
 
   return (
@@ -240,6 +252,25 @@ export function PipelineClient({ initial }: { initial: Store }) {
           </div>
         </div>
         <div className="flex items-center gap-4 text-[11px] text-[var(--text-faint)]">
+          <div className="relative">
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search leads…"
+              className="w-44 rounded bg-transparent px-2.5 py-1 text-[11px] text-[var(--text-dim)] placeholder:text-[var(--text-faint)] focus:outline-none"
+              style={{ border: "1px solid var(--accent-edge)" }}
+            />
+            {query ? (
+              <button
+                onClick={() => setQuery("")}
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 text-[12px] text-[var(--text-faint)] hover:text-accent"
+                aria-label="Clear search"
+              >
+                ×
+              </button>
+            ) : null}
+          </div>
           <span className="tabular-nums">{stats.open} open</span>
           <span className="tabular-nums" style={{ color: stats.hot > 0 ? "#fb7185" : undefined }}>
             {stats.hot} hot
@@ -265,7 +296,18 @@ export function PipelineClient({ initial }: { initial: Store }) {
       </header>
 
       <section className="flex-1 overflow-hidden px-6 pb-4">
-        {file.deals.length === 0 ? (
+        {file.deals.length === 0 && q ? (
+          <div className="flex h-full flex-col items-center justify-center gap-2 text-[var(--text-faint)]">
+            <span className="text-[13px]">No leads match “{query.trim()}”.</span>
+            <button
+              onClick={() => setQuery("")}
+              className="mt-1 rounded px-3 py-1 text-[11px] font-medium"
+              style={{ border: "1px solid var(--accent-edge)", color: "var(--text-dim)" }}
+            >
+              Clear search
+            </button>
+          </div>
+        ) : file.deals.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center gap-2 text-[var(--text-faint)]">
             <span className="text-[13px]">No deals in {cfg.label} yet.</span>
             <span className="text-[11px]">
