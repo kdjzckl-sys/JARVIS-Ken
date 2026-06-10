@@ -53,6 +53,7 @@ function companyKey(name: string): string {
 export function PipelineClient({ initial }: { initial: Store }) {
   const [store, setStore] = useState<Store>(initial);
   const [active, setActive] = useState<PipelineKey>("auctus");
+  const [query, setQuery] = useState("");
   const [editing, setEditing] = useState<Deal | null>(null);
   const [phoneByCompany, setPhoneByCompany] = useState<
     Record<string, { phone: string; confidence: string }>
