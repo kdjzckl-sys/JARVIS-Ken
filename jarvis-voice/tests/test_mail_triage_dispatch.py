@@ -42,15 +42,26 @@ def test_assert_gate_passes_on_frozen_set():
     mt._assert_gate()  # must not raise
 
 
-def test_command_contains_agent_allowlist_and_json():
+def test_command_defaults_to_read_only_three_verbs():
     cmd = mt.build_triage_command("triage my unread threads")
     assert cmd[0:2] == ["claude", "-p"]
     assert "--agent" in cmd and "hermes-mail" in cmd
     assert "--allowedTools" in cmd
     tools_arg = cmd[cmd.index("--allowedTools") + 1]
+    # read-only posture: the 3 read verbs present, the 4 write verbs absent.
+    for verb in mt.READ_ONLY_TOOLS:
+        assert verb in tools_arg
+    for write_verb in ("create_draft", "label_thread", "label_message", "create_label"):
+        assert write_verb not in tools_arg
+    assert "--output-format" in cmd and "json" in cmd
+    assert "--model" in cmd
+
+
+def test_command_read_only_false_uses_full_seven():
+    cmd = mt.build_triage_command("triage", read_only=False)
+    tools_arg = cmd[cmd.index("--allowedTools") + 1]
     for verb in mt.GMAIL_ALLOWLIST:
         assert verb in tools_arg
-    assert "--output-format" in cmd and "json" in cmd
 
 
 def test_command_never_skips_permissions():

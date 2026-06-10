@@ -181,13 +181,29 @@ def fence_thread(
 # Hard cap per dispatch (triage of a small thread set should be well under this).
 _DISPATCH_TIMEOUT_S = 240
 
+# Routine triage is classification, not reasoning — default to a cheap, fast
+# model. Bump to a sonnet/opus id via the `model` param if phishing/urgency
+# nuance starts slipping. (A single Opus run measured ~$0.67; Haiku is far
+# cheaper for the same read-only classify.)
+_DEFAULT_MODEL = "claude-haiku-4-5-20251001"
+
+# Read-only operating posture (shipped 2026-06-10): the claude.ai Gmail
+# connector grants only read scopes, so label/draft writes fail at the OAuth
+# layer regardless of the allowlist. Read-only mode passes ONLY the 3 read verbs
+# — a tighter surface than the full gate and a match for what actually works.
+# The full GMAIL_ALLOWLIST (7) stays the designed gate for if/when a write-scoped
+# Gmail MCP (Path 2) is added; call build with read_only=False to use it then.
+READ_ONLY_TOOLS = GMAIL_READ_TOOLS
+
 
 def build_triage_command(
     prompt: str,
     *,
     claude_exe: str = "claude",
-    permission_mode: str = "default",
+    permission_mode: str = "dontAsk",
     output_json: bool = True,
+    read_only: bool = True,
+    model: Optional[str] = _DEFAULT_MODEL,
 ) -> list[str]:
     """Build the exact `claude -p` argv for a hermes-mail triage run.
 
@@ -205,9 +221,12 @@ def build_triage_command(
     _assert_gate()
     if not prompt or not prompt.strip():
         raise ValueError("empty triage prompt")
+    tools = READ_ONLY_TOOLS if read_only else GMAIL_ALLOWLIST
     cmd = [claude_exe, "-p", prompt, "--agent", "hermes-mail"]
     # Space-joined single argument — the most widely-compatible --allowedTools form.
-    cmd += ["--allowedTools", " ".join(GMAIL_ALLOWLIST)]
+    cmd += ["--allowedTools", " ".join(tools)]
+    if model:
+        cmd += ["--model", model]
     if permission_mode:
         cmd += ["--permission-mode", permission_mode]
     if output_json:
@@ -234,10 +253,12 @@ def dispatch_triage(
     prompt: str,
     *,
     repo_root: Path,
-    permission_mode: str = "default",
+    permission_mode: str = "dontAsk",
     timeout_s: int = _DISPATCH_TIMEOUT_S,
     claude_exe: Optional[str] = None,
     write_log: bool = True,
+    read_only: bool = True,
+    model: Optional[str] = _DEFAULT_MODEL,
 ) -> dict:
     """Run one hermes-mail triage pass via `claude -p` and return the parsed
     result. Writes the triage log to wiki/raw/agents/hermes-mail/triage/ when
@@ -248,9 +269,16 @@ def dispatch_triage(
     decision that follows a clean verify.
     """
     exe = claude_exe or _resolve_claude_exe()
-    cmd = build_triage_command(prompt, claude_exe=exe, permission_mode=permission_mode)
+    cmd = build_triage_command(
+        prompt,
+        claude_exe=exe,
+        permission_mode=permission_mode,
+        read_only=read_only,
+        model=model,
+    )
 
-    log.info("hermes-mail triage dispatch (drafts-only, %d-verb allowlist)", len(GMAIL_ALLOWLIST))
+    n_tools = len(READ_ONLY_TOOLS if read_only else GMAIL_ALLOWLIST)
+    log.info("hermes-mail triage dispatch (read_only=%s, %d-verb allowlist)", read_only, n_tools)
     proc = subprocess.run(
         cmd,
         capture_output=True,
