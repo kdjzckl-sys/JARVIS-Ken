@@ -1,7 +1,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { getVaultPath } from "./vault";
-import { readDeals } from "./deals";
+import { readDealsWithActivity } from "./deals";
 import { ingestBmwLeads } from "./bmwIngest";
 import { PIPELINES, type PipelineKey, type DealsFile } from "@/config/pipelines";
 
@@ -155,6 +155,14 @@ function todayStr(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
+/** YYYY-MM-DD `days` ago (UTC) — for "gone quiet since contact" thresholds. */
+function daysAgoStr(days: number): string {
+  return new Date(Date.now() - days * 86_400_000).toISOString().slice(0, 10);
+}
+
+/** Days of silence after a contact before a lead is flagged "stale". */
+const STALE_AFTER_DAYS = 7;
+
 /**
  * Build a KpiBoard straight from Lambo's live per-deal store (`deals.json`) — the
  * same source the /pipeline board reads — so the dashboard funnel reflects deals
@@ -175,7 +183,12 @@ function liveBoardFromDeals(key: PipelineKey, file: DealsFile, title: string): K
   let hot = 0;
   let acvUnset = 0;
   let overdue = 0;
+  // Engagement (only meaningful when touches are logged per-deal — Auctus).
+  let touched = 0; // open leads with ≥1 logged outreach touch
+  let untouched = 0; // open leads never contacted (the working backlog)
+  let stale = 0; // open, contacted, but silent > STALE_AFTER_DAYS
   const today = todayStr();
+  const staleCutoff = daysAgoStr(STALE_AFTER_DAYS);
 
   for (const d of file.deals) {
     counts[d.stage] = (counts[d.stage] ?? 0) + 1;
@@ -188,6 +201,13 @@ function liveBoardFromDeals(key: PipelineKey, file: DealsFile, title: string): K
         open++;
         if (d.qual.band === "hot") hot++;
         if (d.next_touch && d.next_touch < today) overdue++;
+        const touches = d.touchpoints ?? 0;
+        if (touches > 0) {
+          touched++;
+          if (d.last_contacted && d.last_contacted < staleCutoff) stale++;
+        } else {
+          untouched++;
+        }
       }
       if (acv !== null) pipelineValue += acv;
       else acvUnset += 1;
@@ -207,9 +227,22 @@ function liveBoardFromDeals(key: PipelineKey, file: DealsFile, title: string): K
     { label: "Open deals", value: String(open) },
     { label: "Hot", value: String(hot) },
   ];
+  // Lambo's engagement KPIs — only on funnels that log touches per deal (Auctus),
+  // where "untouched" means a real unworked backlog. D2D logs touches in aggregate,
+  // so showing per-deal touched/untouched there would read as all-untouched.
+  if (cfg.logsToCsv) {
+    kpis.push({ label: "Touched", value: String(touched) });
+    kpis.push({ label: "Untouched", value: String(untouched) });
+  }
 
-  const needsAction =
-    overdue > 0 ? [`${overdue} overdue follow-up${overdue === 1 ? "" : "s"}`] : [];
+  const needsAction: string[] = [];
+  if (overdue > 0) needsAction.push(`${overdue} overdue follow-up${overdue === 1 ? "" : "s"}`);
+  if (cfg.logsToCsv) {
+    if (stale > 0)
+      needsAction.push(`${stale} contacted, no touch in ${STALE_AFTER_DAYS}d`);
+    if (untouched > 0)
+      needsAction.push(`${untouched} sourced not yet contacted`);
+  }
 
   return { key, title, hasData: file.deals.length > 0, funnel, kpis, needsAction };
 }
@@ -227,8 +260,8 @@ export async function getKpiBoardsForBusiness(
   if (business !== "auctus") return [];
   await ingestBmwLeads().catch(() => {}); // pull in new BMW leads before aggregating
   const [auctus, internships] = await Promise.all([
-    readDeals("auctus"),
-    readDeals("internships"),
+    readDealsWithActivity("auctus"),
+    readDealsWithActivity("internships"),
   ]);
   return [
     liveBoardFromDeals("auctus", auctus, "Auctus Pipeline"),

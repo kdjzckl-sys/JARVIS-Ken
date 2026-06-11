@@ -6,6 +6,7 @@ import {
   BUSINESSES,
 } from "@/lib/agentsActivity";
 import { getKpiBoardsForBusiness } from "@/lib/kpis";
+import { getDeliverability } from "@/lib/deliverability";
 import type { Business } from "@/config/agents";
 
 export const dynamic = "force-dynamic";
@@ -24,9 +25,10 @@ export default async function BusinessDashboard({
   if (!(BUSINESSES as string[]).includes(business)) notFound();
   const biz = business as Business;
 
-  const [initial, kpiBoards] = await Promise.all([
+  const [initial, kpiBoards, deliverability] = await Promise.all([
     getAgentsActivity(biz),
     getKpiBoardsForBusiness(biz),
+    getDeliverability(biz),
   ]);
 
   return (
@@ -35,6 +37,7 @@ export default async function BusinessDashboard({
       label={BUSINESS_LABELS[biz]}
       initial={initial}
       initialKpis={kpiBoards}
+      initialDeliverability={deliverability}
     />
   );
 }

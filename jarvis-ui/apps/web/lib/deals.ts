@@ -140,12 +140,65 @@ interface Activity {
 }
 
 /**
- * Derive per-company activity from Lambo's append-only `log.csv`:
- * `date,company,event,...`. Every data row is one logged touch; `count` is the
- * total and `last` is the most recent date. Keyed by normalized company so it
- * joins to a deal's title. Returns an empty map if the log is absent — never
- * fabricates activity. This is the read-only KPI layer: Lambo (and BMW, when it
- * logs outreach) append rows; the board only counts them.
+ * Explicit outreach events — a touch regardless of stage. This is the vocabulary
+ * BMW should emit to `log.csv` when it sends/dials (one row per attempt). Matched
+ * case-insensitively against the `event` column. Extend this set as BMW's logging
+ * vocabulary firms up — it's the single place the touch definition lives.
+ */
+const OUTREACH_EVENTS = new Set([
+  "contacted",
+  "contact",
+  "email",
+  "email-sent",
+  "call",
+  "dial",
+  "cold-call",
+  "voicemail",
+  "vm",
+  "reply",
+  "replied",
+  "linkedin",
+  "dm",
+  "touch",
+  "outreach",
+  "followup",
+  "follow-up",
+  "sequence",
+]);
+
+/**
+ * Stages whose arrival implies a contact actually happened. A `stage-change` row
+ * into one of these counts as a touch — you can't reach "replied"/"meeting"
+ * without an outreach attempt — so the metric is meaningful before BMW emits
+ * explicit outreach rows. Moves into `sourced` (no contact) or `lost`
+ * (administrative kill) deliberately do NOT count.
+ */
+const CONTACT_STAGES = new Set(["contacted", "replied", "meeting", "proposal", "won"]);
+
+/**
+ * Decide whether one log row is a real outreach touch. Counts explicit outreach
+ * events, plus stage-changes into a contact-implying stage. Everything else
+ * (priority flips, disqualify notes, moves into sourced/lost) is ignored — so the
+ * touchpoint count reflects actual contact, not every audit row.
+ */
+function rowIsTouch(cells: string[]): boolean {
+  const event = (cells[2] || "").trim().toLowerCase();
+  if (OUTREACH_EVENTS.has(event)) return true;
+  if (event === "stage-change") {
+    const toStage = (cells[4] || "").trim().toLowerCase();
+    return CONTACT_STAGES.has(toStage);
+  }
+  return false;
+}
+
+/**
+ * Derive per-company outreach activity from Lambo's append-only `log.csv`:
+ * `date,company,event,from_stage,to_stage,...`. Only real outreach rows count
+ * (see `rowIsTouch`): `count` is the touch total and `last` is the most recent
+ * touch date. Keyed by normalized company so it joins to a deal's title. Returns
+ * an empty map if the log is absent — never fabricates activity. This is the
+ * read-only KPI layer: Lambo (and BMW, when it logs outreach) append rows; the
+ * board only counts them.
  */
 async function readActivity(key: PipelineKey): Promise<Map<string, Activity>> {
   const map = new Map<string, Activity>();
@@ -162,6 +215,7 @@ async function readActivity(key: PipelineKey): Promise<Map<string, Activity>> {
     const line = lines[i];
     if (!line.trim()) continue;
     const cells = parseCsvLine(line);
+    if (!rowIsTouch(cells)) continue;
     const date = (cells[0] || "").trim();
     const company = companyKey(cells[1] || "");
     if (!company) continue;
