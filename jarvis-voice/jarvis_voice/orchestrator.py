@@ -47,7 +47,7 @@ from .vault import VaultWriteError, append, list_area_slugs
 log = logging.getLogger("jarvis_voice.orchestrator")
 
 _AGENT_CODENAMES = (
-    "mercedes", "aston", "bugatti", "ferrari", "bmw", "bolt",
+    "mercedes", "aston", "bmw", "lambo", "bugatti", "ferrari", "bolt",
     "midas", "pagani", "extro", "ford", "kenny", "nissan",
     "ultron", "vision", "structuro",
 )
@@ -58,7 +58,7 @@ _AGENT_CODENAMES = (
 #   Auctus + Personal → alan (British male) · Alt. Ego + Network → southern-female
 _AGENT_VOICE = {
     # Auctus
-    "mercedes": "alan", "aston": "alan", "bmw": "alan",
+    "mercedes": "alan", "aston": "alan", "bmw": "alan", "lambo": "alan",
     # Alt. Ego
     "bugatti": "southern-female", "ferrari": "southern-female",
     "midas": "southern-female", "pagani": "southern-female",
@@ -84,7 +84,7 @@ _AGENT_WRAPPER_RE = re.compile(
     r"(?:(?:hey|yo|ok|okay)\s+)?"            # direct address: "hey bolt, ..."
     r"(?:(?:can\s+you\s+)?(?:please\s+)?"
     r"(?:ask|have|tell|get|let)\s+)?"
-    r"(?P<code>mercedes|aston|bugatti|ferrari|bmw|bolt|midas|pagani"
+    r"(?P<code>mercedes|aston|bmw|lambo|bugatti|ferrari|bolt|midas|pagani"
     r"|extro|ford|kenny|nissan|ultron|vision|structuro)"
     r"\s*[,:]?\s*"
     r"(?:can\s+you\s+|please\s+|(?:to|on|about|with|for)\s+)?"
@@ -509,7 +509,7 @@ class Orchestrator:
 
 Return ONLY a JSON object, no prose, with these fields:
   "action":  one of "self_answer" | "vault_write" | "shell" | "dispatch" | "recall" | "app_query"
-  "agent":   when action=dispatch, one of "mercedes" | "aston" | "bugatti" | "ferrari" | "bmw" | "bolt" | "midas" | "pagani" | "extro" | "ford" | "kenny" | "nissan" | "ultron" | "vision" | "structuro"; else null
+  "agent":   when action=dispatch, one of "mercedes" | "aston" | "bmw" | "lambo" | "bugatti" | "ferrari" | "bolt" | "midas" | "pagani" | "extro" | "ford" | "kenny" | "nissan" | "ultron" | "vision" | "structuro"; else null
   "task":    when action=dispatch, the cleaned task for the agent (drop the codename); when action=app_query, the cleaned question to ask of his accounts (strip "hey jarvis", "can you", etc.); else null
   "command": when action=shell, the exact Windows command to run; else null
   "answer":  when action=self_answer, a short spoken reply (<=2 sentences); else null
@@ -521,6 +521,7 @@ Agent routing — pick dispatch even when the user did NOT name a codename:
 - bugatti  = Alt. Ego RESEARCH. Consumer AI apps, persona/character platforms, VC funds, funding rounds, cap tables, App Store charts, retention benchmarks. Trigger words: "round", "valuation", "VC", "startup", "App Store", "DAU", "MAU", "Character.ai", "Replika", "consumer AI".
 - ferrari  = Alt. Ego MARKETING. Instagram/Reels, multimodal (can see images), founder content for consumer AI audience, hook taxonomy, growth loops, GTM theory. Trigger words: "reel", "instagram", "IG", "TikTok", "caption", "hook", "thumbnail", "video", "go-to-market", "GTM", "PLG".
 - bmw      = Auctus LEAD GENERATION. Cold-call lead lists, ICP-driven prospecting, Google Maps / Places, Excel sheets of prospects. Trigger words: "leads", "lead list", "prospects", "cold call", "Excel", "spreadsheet", "find companies", "find businesses".
+- lambo    = SALES PIPELINE + KPI SCOREBOARD (Auctus B2B + D2D field sales). Reports the funnel, conversion rates, pipeline value, what's converting/leaking, overdue & stalled deals — read-only board/review. Downstream of BMW. Trigger words: "pipeline", "funnel", "conversion rate", "close rate", "KPI", "board", "review my pipeline", "what's converting", "how's the pipeline", "deals", "scoreboard". NOT lead-finding (that's bmw).
 - bolt     = ATHLETIC PERFORMANCE COACH. Training programs, lifting splits, sprint/speed work, nutrition and macros, sleep and recovery, return to lacrosse/basketball. Trigger words: "workout", "training", "lift", "split", "sprint", "macros", "calories", "protein", "recovery", "deload", "mobility", "program", "cut", "bulk".
 - midas    = Alt. Ego MARKETING EXECUTION (ships Ferrari's concept). Posting-ready content across IG/TikTok/YT Shorts/X/Reddit, content calendar, launch sequences, per-platform cuts. Trigger words: "post this", "content calendar", "platform cut", "launch sequence", "schedule the post", "ship the content".
 - pagani   = Alt. Ego VIDEO EDITING / PRODUCTION. Aspect-ratio retargets (9:16/1:1/16:9), captions, audio cues, on-screen text, per-platform exports, edit-decision-list. Trigger words: "edit the video", "retarget", "captions", "export", "shot list", "9:16", "reel edit", "cut the clip".

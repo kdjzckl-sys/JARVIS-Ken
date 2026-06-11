@@ -20,7 +20,7 @@ log = logging.getLogger("jarvis_voice.status_bus")
 _RUNTIME_DIR = Path(__file__).resolve().parents[1] / "runtime"
 _STATUS_FILE = _RUNTIME_DIR / "status.json"
 _AGENTS = (
-    "mercedes", "aston", "bugatti", "ferrari", "bmw", "bolt",
+    "mercedes", "aston", "bmw", "lambo", "bugatti", "ferrari", "bolt",
     "midas", "pagani", "extro", "ford", "kenny", "nissan",
     "ultron", "vision", "structuro",
 )

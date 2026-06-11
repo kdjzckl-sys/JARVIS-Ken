@@ -44,6 +44,7 @@ _BUSINESS_FOR = {
     "mercedes": "auctus",
     "aston": "auctus",
     "bmw": "auctus",
+    "lambo": "auctus",
     "bugatti": "alt-ego",
     "ferrari": "alt-ego",
     "midas": "alt-ego",
