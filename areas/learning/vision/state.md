@@ -13,3 +13,4 @@
 - 2026-06-08 — CSRF in 2026: SameSite cookies, double-submit, and when you still need a token → wiki/raw/agents/vision/2026-06-08-csrf-samesite-double-submit-tokens.md (mode: concept)
 - 2026-06-09 — Rate limiting that works: per-user vs per-IP, token bucket vs sliding window, protecting AI endpoints from cost-abuse → wiki/raw/agents/vision/2026-06-09-rate-limiting-per-user-per-ip-ai-cost-abuse.md (mode: concept)
 - 2026-06-10 — Idempotency keys and safe retries for payment/state-changing API routes → wiki/raw/agents/vision/2026-06-10-idempotency-keys-safe-retries.md (mode: concept)
+- 2026-06-11 — PostgreSQL indexing: B-tree vs GIN vs partial indexes, and reading an EXPLAIN ANALYZE plan → wiki/raw/agents/vision/2026-06-11-postgres-indexing-btree-gin-partial-explain.md (mode: concept)
