@@ -129,10 +129,11 @@ function fmtAcv(acv: number | null): string | null {
  * filled/empty dots, ACV, and an overdue next-touch in rose. Disqualified deals
  * render struck-through and dimmed — visibly out of the active funnel.
  *
- * `interactive` gates the click-to-edit + hover affordance: the Auctus board
- * runs non-interactive (no hover, no click-into-editor) and instead surfaces the
- * lead's `phone` inline — the lead details live on the card, not behind a click.
- * Drag-to-move and the priority control stay live in both modes.
+ * `interactive` gates the click-to-edit + hover affordance. Both boards now run
+ * interactive: click a card to open the editor and reassign its stage (or any
+ * field) regardless of which stage it's in. The Auctus board additionally
+ * surfaces the lead's `phone` inline. Drag-to-move and the priority control stay
+ * live in both modes.
  */
 export function DealCard({
   deal,
@@ -155,6 +156,8 @@ export function DealCard({
   const overdue = deal.next_touch !== "" && deal.next_touch < todayStr();
   const band = deal.qual.band;
   const dq = deal.qual.disqualified;
+  const touches = deal.touchpoints ?? 0;
+  const lastContacted = deal.last_contacted || "";
 
   return (
     <div
@@ -221,18 +224,28 @@ export function DealCard({
       </div>
 
       <div className="mt-2 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1" title={config.checklist.map((c) => c.label).join(" · ")}>
-          {config.checklist.map((c) => (
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1" title={config.checklist.map((c) => c.label).join(" · ")}>
+            {config.checklist.map((c) => (
+              <span
+                key={c.key}
+                className="h-1.5 w-1.5 rounded-full"
+                style={{
+                  background: deal.qual.checklist[c.key] ? "var(--accent)" : "transparent",
+                  border: deal.qual.checklist[c.key] ? "none" : "1px solid var(--text-faint)",
+                }}
+                title={c.label}
+              />
+            ))}
+          </div>
+          {touches > 0 ? (
             <span
-              key={c.key}
-              className="h-1.5 w-1.5 rounded-full"
-              style={{
-                background: deal.qual.checklist[c.key] ? "var(--accent)" : "transparent",
-                border: deal.qual.checklist[c.key] ? "none" : "1px solid var(--text-faint)",
-              }}
-              title={c.label}
-            />
-          ))}
+              className="text-[10px] tabular-nums text-[var(--text-dim)]"
+              title={`${touches} logged touch${touches === 1 ? "" : "es"}${lastContacted ? ` · last contacted ${lastContacted}` : ""}`}
+            >
+              {touches}×{lastContacted ? ` · ${lastContacted.slice(5)}` : ""}
+            </span>
+          ) : null}
         </div>
         <div className="flex items-center gap-2 text-[10px] tabular-nums">
           {acv ? <span className="text-[var(--text-dim)]">{acv}</span> : null}

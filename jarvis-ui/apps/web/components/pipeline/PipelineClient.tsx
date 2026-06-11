@@ -330,7 +330,7 @@ export function PipelineClient({ initial }: { initial: Store }) {
             onMove={handleMove}
             onEdit={setEditing}
             onPriority={handlePriority}
-            interactive={active !== "auctus"}
+            interactive
             phoneByCompany={active === "auctus" ? phoneByCompany : undefined}
           />
         )}

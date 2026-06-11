@@ -1,6 +1,6 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-06-10",
+  "updated": "2026-06-11",
   "deals": [
     {
       "id": "bond-new-york",
@@ -202,7 +202,7 @@
       "id": "mns-real-estate",
       "title": "MNS Real Estate",
       "subtitle": "Andrew Barrocas",
-      "stage": "meeting",
+      "stage": "sourced",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -224,7 +224,7 @@
       },
       "notes": "BMW fit 4 / signal 3 / reach 5 · Brooklyn, NY",
       "created": "2026-06-09",
-      "updated": "2026-06-10"
+      "updated": "2026-06-11"
     },
     {
       "id": "platinum-forbes-global-properties",
@@ -16778,10 +16778,10 @@
       "id": "stanton-company-realtors",
       "title": "Stanton Company REALTORS",
       "subtitle": "Richard Stanton",
-      "stage": "sourced",
+      "stage": "meeting",
       "acv": null,
       "next_action": "Work / contact",
-      "next_touch": "",
+      "next_touch": "2026-06-12",
       "source": "bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50",
       "priority": null,
       "qual": {
@@ -16800,7 +16800,7 @@
       },
       "notes": "BMW fit 5 / signal 2 / reach 5 · Montclair, NJ",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-11"
     },
     {
       "id": "christina-gibbons-group",

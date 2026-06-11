@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { readDeals, readAllDeals } from "@/lib/deals";
+import { readDealsWithActivity, readAllDeals } from "@/lib/deals";
 import { ingestBmwLeads } from "@/lib/bmwIngest";
 import { isPipelineKey } from "@/config/pipelines";
 
@@ -20,7 +20,7 @@ export async function GET(req: Request) {
     if (!isPipelineKey(pipeline)) {
       return NextResponse.json({ ok: false, error: `unknown pipeline "${pipeline}"` }, { status: 400 });
     }
-    return NextResponse.json({ ok: true, pipelines: { [pipeline]: await readDeals(pipeline) } });
+    return NextResponse.json({ ok: true, pipelines: { [pipeline]: await readDealsWithActivity(pipeline) } });
   }
   return NextResponse.json({ ok: true, pipelines: await readAllDeals() });
 }

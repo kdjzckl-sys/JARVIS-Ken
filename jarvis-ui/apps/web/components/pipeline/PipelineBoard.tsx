@@ -4,6 +4,9 @@ import { useState } from "react";
 import { DealCard } from "./DealCard";
 import { priorityRank, type Deal, type Priority, type PipelineConfig } from "@/config/pipelines";
 
+/** Max cards rendered per column before the "show more" expander kicks in. */
+const CARD_CAP = 50;
+
 /** Normalized company key — mirrors `lib/leads.ts` so the BMW phone join matches
  * the dashboard's own dedupe. */
 function companyKey(name: string): string {
@@ -56,6 +59,19 @@ export function PipelineBoard({
 }) {
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [overStage, setOverStage] = useState<string | null>(null);
+  // Per-column render cap: a stage with hundreds of leads (e.g. Sourced) would
+  // mount hundreds of cards and bog the board. Render the top CARD_CAP by sort
+  // and let the user expand a column on demand. Header count stays the true total.
+  const [expanded, setExpanded] = useState<Set<string>>(new Set());
+
+  function toggleExpanded(stageKey: string) {
+    setExpanded((cur) => {
+      const next = new Set(cur);
+      if (next.has(stageKey)) next.delete(stageKey);
+      else next.add(stageKey);
+      return next;
+    });
+  }
 
   function dealsIn(stageKey: string): Deal[] {
     return sortDeals(deals.filter((d) => d.stage === stageKey));
@@ -67,6 +83,9 @@ export function PipelineBoard({
         const col = dealsIn(stage.key);
         const acvSum = col.reduce((s, d) => s + (d.acv || 0), 0);
         const isOver = overStage === stage.key;
+        const isExpanded = expanded.has(stage.key);
+        const visible = isExpanded ? col : col.slice(0, CARD_CAP);
+        const hidden = col.length - visible.length;
         return (
           <div
             key={stage.key}
@@ -102,7 +121,7 @@ export function PipelineBoard({
               </span>
             </div>
             <div className="flex flex-1 flex-col gap-2 overflow-y-auto px-2 pb-2">
-              {col.map((d) => (
+              {visible.map((d) => (
                 <DealCard
                   key={d.id}
                   deal={d}
@@ -114,6 +133,23 @@ export function PipelineBoard({
                   phone={phoneByCompany ? phoneByCompany[companyKey(d.title)] ?? null : undefined}
                 />
               ))}
+              {hidden > 0 ? (
+                <button
+                  onClick={() => toggleExpanded(stage.key)}
+                  className="rounded-md border border-dashed py-2 text-[10.5px] text-[var(--text-dim)] transition-colors hover:border-[var(--accent)] hover:text-accent"
+                  style={{ borderColor: "var(--accent-edge)" }}
+                >
+                  + show {hidden} more
+                </button>
+              ) : isExpanded && col.length > CARD_CAP ? (
+                <button
+                  onClick={() => toggleExpanded(stage.key)}
+                  className="rounded-md border border-dashed py-2 text-[10.5px] text-[var(--text-faint)] transition-colors hover:border-[var(--accent)] hover:text-accent"
+                  style={{ borderColor: "var(--accent-edge)" }}
+                >
+                  − show less
+                </button>
+              ) : null}
               {col.length === 0 ? (
                 <div className="px-1 py-3 text-center text-[10px] text-[var(--text-faint)]">—</div>
               ) : null}

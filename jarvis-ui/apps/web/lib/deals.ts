@@ -99,10 +99,109 @@ export async function readDeals(key: PipelineKey): Promise<DealsFile> {
   }
 }
 
+/** Normalized company key for joining log rows to deals — mirrors the board's
+ * own `companyKey` (lowercase, strip punctuation, collapse whitespace). */
+function companyKey(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Parse one CSV line into cells, honoring double-quoted cells with escaped `""`. */
+function parseCsvLine(line: string): string[] {
+  const cells: string[] = [];
+  let cur = "";
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (line[i + 1] === '"') {
+          cur += '"';
+          i++;
+        } else inQuotes = false;
+      } else cur += ch;
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ",") {
+      cells.push(cur);
+      cur = "";
+    } else cur += ch;
+  }
+  cells.push(cur);
+  return cells;
+}
+
+interface Activity {
+  count: number;
+  last: string; // latest YYYY-MM-DD seen
+}
+
+/**
+ * Derive per-company activity from Lambo's append-only `log.csv`:
+ * `date,company,event,...`. Every data row is one logged touch; `count` is the
+ * total and `last` is the most recent date. Keyed by normalized company so it
+ * joins to a deal's title. Returns an empty map if the log is absent — never
+ * fabricates activity. This is the read-only KPI layer: Lambo (and BMW, when it
+ * logs outreach) append rows; the board only counts them.
+ */
+async function readActivity(key: PipelineKey): Promise<Map<string, Activity>> {
+  const map = new Map<string, Activity>();
+  if (!PIPELINES[key].logsToCsv) return map;
+  let text: string;
+  try {
+    text = await fs.readFile(path.join(getVaultPath(), REL[key].log), "utf8");
+  } catch {
+    return map; // no log yet
+  }
+  const lines = text.split(/\r?\n/);
+  for (let i = 1; i < lines.length; i++) {
+    // skip header (row 0) and blanks
+    const line = lines[i];
+    if (!line.trim()) continue;
+    const cells = parseCsvLine(line);
+    const date = (cells[0] || "").trim();
+    const company = companyKey(cells[1] || "");
+    if (!company) continue;
+    const prev = map.get(company);
+    if (prev) {
+      prev.count++;
+      if (date > prev.last) prev.last = date;
+    } else {
+      map.set(company, { count: 1, last: date });
+    }
+  }
+  return map;
+}
+
+/** Overlay derived touchpoint/last-contacted KPIs onto a file's deals. */
+function withActivity(file: DealsFile, activity: Map<string, Activity>): DealsFile {
+  return {
+    ...file,
+    deals: file.deals.map((d) => {
+      const a = activity.get(companyKey(d.title));
+      return { ...d, touchpoints: a?.count ?? 0, last_contacted: a?.last ?? "" };
+    }),
+  };
+}
+
+/**
+ * Like `readDeals`, but enriches each deal with Lambo's log-derived KPIs
+ * (`touchpoints`, `last_contacted`) for display. Use for the board's read path;
+ * the write paths (move/upsert/priority) stay on the bare `readDeals` so these
+ * derived fields are never persisted back into `deals.json`.
+ */
+export async function readDealsWithActivity(key: PipelineKey): Promise<DealsFile> {
+  const [file, activity] = await Promise.all([readDeals(key), readActivity(key)]);
+  return withActivity(file, activity);
+}
+
 export async function readAllDeals(): Promise<Record<PipelineKey, DealsFile>> {
   const [auctus, internships] = await Promise.all([
-    readDeals("auctus"),
-    readDeals("internships"),
+    readDealsWithActivity("auctus"),
+    readDealsWithActivity("internships"),
   ]);
   return { auctus, internships };
 }

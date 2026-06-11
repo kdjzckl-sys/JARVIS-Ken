@@ -48,6 +48,15 @@ export interface Deal {
   notes: string;
   created: string; // YYYY-MM-DD
   updated: string; // YYYY-MM-DD
+  /**
+   * Derived, display-only — NOT persisted to deals.json. Lambo owns these KPIs:
+   * the server computes them from the append-only `log.csv` on read and attaches
+   * them to the API response. `touchpoints` = count of logged activity rows for
+   * the company; `last_contacted` = most recent of those dates ("" if none).
+   * The board reads them; it never writes them.
+   */
+  touchpoints?: number;
+  last_contacted?: string; // YYYY-MM-DD or ""
 }
 
 export interface DealsFile {
