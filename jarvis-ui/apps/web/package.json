@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "test": "node --test lib/*.test.mjs",
     "bootstrap:gcal": "node scripts/bootstrap-google-oauth.mjs",
+    "bootstrap:gmail": "node scripts/bootstrap-gmail-oauth.mjs",
     "postinstall": "node scripts/copy-vad-assets.mjs"
   },
   "dependencies": {

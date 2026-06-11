@@ -310,6 +310,59 @@ def dispatch_triage(
     return envelope if isinstance(envelope, dict) else {"result": result_text}
 
 
+# ──────────────────────────────────────────────────────────────────────────
+# Path 2 bridge — apply the read-only agent's decisions via the SEND-LESS Node
+# executor. The agent never gets a write tool; this trusted bridge is the only
+# write path and it cannot send (see jarvis-ui/apps/web/scripts/gmail-apply.mjs).
+# ──────────────────────────────────────────────────────────────────────────
+
+
+def gmail_apply_script(repo_root: Path) -> Path:
+    """Path to the send-less Gmail executor."""
+    return repo_root / "jarvis-ui" / "apps" / "web" / "scripts" / "gmail-apply.mjs"
+
+
+def gmail_actions_payload(actions: list[dict]) -> str:
+    """The exact JSON piped to the executor's stdin. Pure — unit-testable."""
+    return json.dumps({"actions": list(actions)})
+
+
+def apply_gmail_actions(
+    actions: list[dict],
+    *,
+    repo_root: Path,
+    node_exe: str = "node",
+    timeout_s: int = 60,
+) -> dict:
+    """Apply triage write actions (labels + drafts) via the trusted send-less
+    executor. `actions` is a list of {threadId, labels?, draft?} dicts — already
+    structured by the dispatch layer, NEVER raw email. Returns the executor's
+    parsed result. Raises if the script is missing or the run fails.
+
+    This is gated behind Path 2 (a Gmail-scoped GMAIL_REFRESH_TOKEN); until that
+    token exists the executor returns an auth error, which surfaces here.
+    """
+    script = gmail_apply_script(repo_root)
+    if not script.exists():
+        raise FileNotFoundError(f"gmail-apply.mjs not found at {script}")
+    proc = subprocess.run(
+        [node_exe, str(script)],
+        input=gmail_actions_payload(actions),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        timeout=timeout_s,
+        cwd=str(script.parent.parent),  # apps/web — so the executor finds .env.local
+        check=False,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"gmail-apply failed (exit {proc.returncode}): "
+            f"{(proc.stderr or proc.stdout or '').strip()[:400]}"
+        )
+    return json.loads(proc.stdout or "{}")
+
+
 def _write_triage_log(repo_root: Path, result_text: str) -> Path:
     """Save the agent's triage rows under its own vault subtree (the only place
     hermes-mail output is allowed to land)."""
