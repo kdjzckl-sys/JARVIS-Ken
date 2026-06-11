@@ -71,14 +71,15 @@ export default async function Page() {
             <BetCard bet={bet} />
             <SystemLine />
           </div>
-          <CalendarCard events={events} />
+          {/* Right column, bottom-anchored: live inter-agent comms feed stacked
+              above today's calendar. Docked in the lower-right corner so it
+              stays clear of the centered orb (a circle curves away from the
+              corner) instead of crossing it like a top-anchored panel did. */}
+          <div className="flex flex-col items-end gap-3">
+            <AgentCommsFeed />
+            <CalendarCard events={events} />
+          </div>
         </footer>
-      </div>
-
-      {/* Live inter-agent comms feed — agents talking to each other via JARVIS,
-          streamed off the same ws bus as the orb. Right edge, below the header. */}
-      <div className="absolute right-5 top-24 z-10">
-        <AgentCommsFeed />
       </div>
     </main>
   );

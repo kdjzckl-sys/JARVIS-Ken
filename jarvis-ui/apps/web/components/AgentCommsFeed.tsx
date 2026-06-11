@@ -98,7 +98,7 @@ export function AgentCommsFeed() {
   return (
     <div
       className="pointer-events-auto flex w-[300px] flex-col overflow-hidden rounded-lg border"
-      style={{ background: "var(--bg-raised)", borderColor: "var(--accent-edge)", maxHeight: "44vh" }}
+      style={{ background: "var(--bg-raised)", borderColor: "var(--accent-edge)", maxHeight: "30vh" }}
     >
       <div
         className="flex items-center justify-between border-b px-3 py-2"
