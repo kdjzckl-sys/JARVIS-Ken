@@ -25,14 +25,17 @@ function Write-WatchdogLog {
 }
 
 # Service = a daemon we keep alive. Pattern matches the process command line.
+# (ClippingWatcher runs as powershell.exe, the others as python/pythonw — so the
+# process query below includes all three host exes and disambiguates by Pattern.)
 $Services = @(
-    @{ Task = "JarvisVoice"; Pattern = 'jarvis_voice\.main' },
-    @{ Task = "JarvisTTS";   Pattern = 'run_server\.py'     }
+    @{ Task = "JarvisVoice";          Pattern = 'jarvis_voice\.main'  },
+    @{ Task = "JarvisTTS";            Pattern = 'run_server\.py'      },
+    @{ Task = "JARVIS-ClippingWatcher"; Pattern = 'clipping-watcher\.ps1' }
 )
 
 foreach ($svc in $Services) {
     try {
-        $alive = Get-CimInstance Win32_Process -Filter "Name='python.exe' OR Name='pythonw.exe'" |
+        $alive = Get-CimInstance Win32_Process -Filter "Name='python.exe' OR Name='pythonw.exe' OR Name='powershell.exe'" |
             Where-Object { $_.CommandLine -match $svc.Pattern }
 
         if (-not $alive) {
