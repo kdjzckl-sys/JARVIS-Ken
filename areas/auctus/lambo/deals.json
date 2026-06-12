@@ -1854,7 +1854,7 @@
       "id": "costanza-realtors-inc",
       "title": "Costanza Realtors Inc",
       "subtitle": "Ben Costanza",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -1874,15 +1874,15 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 4 / reach 5 · signal 2026-Q1 · Bayonne, NJ",
+      "notes": "BMW fit 5 / signal 4 / reach 5 · signal 2026-Q1 · Bayonne, NJ\nWrong number\n",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-12"
     },
     {
       "id": "mid-realty-inc",
       "title": "Mid-Realty Inc",
       "subtitle": "Jarlynn Hyde",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -1902,15 +1902,15 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 4 / reach 5 · signal 2026-Q1 · Kearny, NJ",
+      "notes": "BMW fit 5 / signal 4 / reach 5 · signal 2026-Q1 · Kearny, NJ \nSomething the firm is not dealing with right now",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-12"
     },
     {
       "id": "rosa-agency-inc-neno-rosa",
       "title": "Rosa Agency Inc (Neno-Rosa)",
       "subtitle": "Augusto (Augie) Neno",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -1930,9 +1930,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 4 / reach 5 · signal 2025-12 · Kearny, NJ",
+      "notes": "BMW fit 5 / signal 4 / reach 5 · signal 2025-12 · Kearny, NJ\nGallie gk \n",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-12"
     },
     {
       "id": "jcity-realty-llc",
