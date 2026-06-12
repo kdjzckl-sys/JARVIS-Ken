@@ -146,7 +146,7 @@
       "id": "leslie-j-garfield-co",
       "title": "Leslie J. Garfield & Co",
       "subtitle": "Jed Garfield",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -166,9 +166,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 3 / reach 5 · New York, NY",
+      "notes": "BMW fit 5 / signal 3 / reach 5 · New York, NY\nWent to voicemail",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-12"
     },
     {
       "id": "real-new-york",
@@ -342,7 +342,7 @@
       "id": "mirador-real-estate",
       "title": "Mirador Real Estate",
       "subtitle": "Karla Saladino",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -364,7 +364,7 @@
       },
       "notes": "BMW fit 5 / signal 3 / reach 5 · New York, NY",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-12"
     },
     {
       "id": "manhattan-boutique-real-estate",
@@ -426,7 +426,7 @@
       "id": "coleman-real-estate",
       "title": "Coleman Real Estate",
       "subtitle": "Matthew Coleman",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -446,9 +446,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 3 / reach 5 · New York, NY",
+      "notes": "BMW fit 5 / signal 3 / reach 5 · New York, NY\nContacted prior",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-12"
     },
     {
       "id": "olshan-realty",
@@ -1686,7 +1686,7 @@
       "id": "hauss-dwell-real-estate",
       "title": "Hauss & Dwell Real Estate",
       "subtitle": "Julio Gallardo",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -1706,9 +1706,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 5 / reach 5 · signal 2026-03 · Hoboken, NJ",
+      "notes": "BMW fit 5 / signal 5 / reach 5 · signal 2026-03 · Hoboken, NJ\nspoke to Bogandan passing to Julio\n",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-12"
     },
     {
       "id": "hudson-digs-realty-llc",
@@ -1742,7 +1742,7 @@
       "id": "exit-realty-urban-living",
       "title": "EXIT Realty Urban Living",
       "subtitle": "Sunil Chillar",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -1762,9 +1762,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 4 / reach 5 · signal 2026-Q1 · Jersey City, NJ",
+      "notes": "BMW fit 5 / signal 4 / reach 5 · signal 2026-Q1 · Jersey City, NJ\nWent to voicemail",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-12"
     },
     {
       "id": "lifestyle-international-realty-llc",
@@ -16781,7 +16781,7 @@
       "stage": "replied",
       "acv": null,
       "next_action": "Work / contact",
-      "next_touch": "2026-06-12",
+      "next_touch": "2026-06-15",
       "source": "bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50",
       "priority": null,
       "qual": {
@@ -18873,6 +18873,62 @@
       "notes": "BMW fit 4 / signal 2 / reach 4 · Newark, NJ",
       "created": "2026-06-10",
       "updated": "2026-06-10"
+    },
+    {
+      "id": "scott-title-services-llc",
+      "title": "Scott Title Services LLC",
+      "subtitle": "Richard Scott",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-09-nj-title-mortgage-registry",
+      "priority": null,
+      "qual": {
+        "fit": 45,
+        "intent": 0,
+        "score": 45,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 5 / signal 5 / reach 4 · Shrewsbury, NJ",
+      "created": "2026-06-12",
+      "updated": "2026-06-12"
+    },
+    {
+      "id": "platinum-abstract-company-llc",
+      "title": "Platinum Abstract Company LLC",
+      "subtitle": "Marnie Clauss",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-09-nj-title-mortgage-registry",
+      "priority": null,
+      "qual": {
+        "fit": 35,
+        "intent": 0,
+        "score": 35,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 4 / signal 4 / reach 3 · Merchantville, NJ",
+      "created": "2026-06-12",
+      "updated": "2026-06-12"
     }
   ]
 }
