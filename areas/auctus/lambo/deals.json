@@ -1,6 +1,6 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-06-11",
+  "updated": "2026-06-12",
   "deals": [
     {
       "id": "bond-new-york",
@@ -90,7 +90,7 @@
       "id": "the-modlin-group",
       "title": "The Modlin Group",
       "subtitle": "Adam Modlin",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -112,7 +112,7 @@
       },
       "notes": "BMW fit 5 / signal 4 / reach 5 · New York, NY",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-12"
     },
     {
       "id": "kleier-residential",
@@ -202,7 +202,7 @@
       "id": "mns-real-estate",
       "title": "MNS Real Estate",
       "subtitle": "Andrew Barrocas",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -222,9 +222,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 4 / signal 3 / reach 5 · Brooklyn, NY",
+      "notes": "BMW fit 4 / signal 3 / reach 5 · Brooklyn, NY \nCall back Monday\n",
       "created": "2026-06-09",
-      "updated": "2026-06-11"
+      "updated": "2026-06-12"
     },
     {
       "id": "platinum-forbes-global-properties",
@@ -16778,7 +16778,7 @@
       "id": "stanton-company-realtors",
       "title": "Stanton Company REALTORS",
       "subtitle": "Richard Stanton",
-      "stage": "meeting",
+      "stage": "replied",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "2026-06-12",
@@ -16798,9 +16798,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 2 / reach 5 · Montclair, NJ",
+      "notes": "BMW fit 5 / signal 2 / reach 5 · Montclair, NJ, reschedule appointment",
       "created": "2026-06-09",
-      "updated": "2026-06-11"
+      "updated": "2026-06-12"
     },
     {
       "id": "christina-gibbons-group",
