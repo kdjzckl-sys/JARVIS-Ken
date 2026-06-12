@@ -49,3 +49,47 @@ foreach ($svc in $Services) {
         Write-WatchdogLog "ERROR $taskName - $errText"
     }
 }
+
+# ---------------------------------------------------------------------------
+# Mobile-capture git sync.
+#
+# The iPhone (Working Copy + a Shortcut) drops note files into inbox/mobile/ and
+# pushes to origin. Pull those down, then push the box's own auto-committed work
+# back up so origin stays a current base for the phone to pull from. The phone
+# only ever ADDS files under inbox/mobile/ while the box edits inbox.md, so the
+# two never touch the same path and the rebase stays conflict-free.
+#
+# Runs LAST and fully guarded: a git or credential failure must never stop the
+# daemon self-heal above. git writes progress to stderr on a normal run, which
+# trips the script-wide "Stop" policy, so we drop to Continue here and gate on
+# $LASTEXITCODE instead. Logs only on an actual change or error — a quiet
+# "already in sync" tick stays silent, per the no-heartbeat rule.
+# ---------------------------------------------------------------------------
+$prevEAP = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
+try {
+    $before  = (& git -C $RepoRoot rev-parse HEAD 2>$null)
+    $pullOut = (& git -C $RepoRoot pull --rebase --autostash origin main 2>&1)
+    if ($LASTEXITCODE -ne 0) {
+        Write-WatchdogLog "ERROR git-pull - $pullOut"
+        & git -C $RepoRoot rebase --abort 2>$null   # never leave a half-rebase
+    } else {
+        $after = (& git -C $RepoRoot rev-parse HEAD 2>$null)
+        if ($before -ne $after) {
+            Write-WatchdogLog "SYNC pull - new commits brought down from origin"
+        }
+        $ahead = (& git -C $RepoRoot rev-list --count origin/main..main 2>$null)
+        if ($ahead -and ([int]$ahead) -gt 0) {
+            $pushOut = (& git -C $RepoRoot push origin main 2>&1)
+            if ($LASTEXITCODE -ne 0) {
+                Write-WatchdogLog "ERROR git-push - $pushOut"
+            } else {
+                Write-WatchdogLog "SYNC push - $ahead local commit(s) sent to origin"
+            }
+        }
+    }
+} catch {
+    Write-WatchdogLog "ERROR git-sync - $($_.Exception.Message)"
+} finally {
+    $ErrorActionPreference = $prevEAP
+}
