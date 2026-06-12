@@ -14,3 +14,4 @@
 - 2026-06-09 — Rate limiting that works: per-user vs per-IP, token bucket vs sliding window, protecting AI endpoints from cost-abuse → wiki/raw/agents/vision/2026-06-09-rate-limiting-per-user-per-ip-ai-cost-abuse.md (mode: concept)
 - 2026-06-10 — Idempotency keys and safe retries for payment/state-changing API routes → wiki/raw/agents/vision/2026-06-10-idempotency-keys-safe-retries.md (mode: concept)
 - 2026-06-11 — PostgreSQL indexing: B-tree vs GIN vs partial indexes, and reading an EXPLAIN ANALYZE plan → wiki/raw/agents/vision/2026-06-11-postgres-indexing-btree-gin-partial-explain.md (mode: concept)
+- 2026-06-12 — The TypeScript type system as a correctness tool — narrowing, discriminated unions, and modeling impossible states out → wiki/raw/agents/vision/2026-06-12-typescript-types-as-correctness-tool.md (mode: concept)
