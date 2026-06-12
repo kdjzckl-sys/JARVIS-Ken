@@ -101,24 +101,43 @@ $claudeArgs = @(
     "--dangerously-skip-permissions"
 )
 
-Push-Location $RepoRoot
-try {
-    $started = Get-Date
-    $rawOutput = & claude @claudeArgs 2>&1 | Out-String
-    $finished = Get-Date
-} finally {
-    Pop-Location
+# Invoke with one retry. Concurrent `claude -p` fires (batch triggers, or the
+# autoresearch window stacking) occasionally return EMPTY stdout or non-JSON —
+# a transient rate-limit/spawn collision, not a real failure. Without a retry
+# the runner logged these as dead runs (observed 2026-06-12: 5 BOM-only logs,
+# incl. kenny+ford failing the same second). Back off and try once more before
+# giving up. The success path is unchanged.
+$started = Get-Date
+$rawOutput = ""
+$json = $null
+$maxAttempts = 2
+for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
+    Push-Location $RepoRoot
+    try {
+        $rawOutput = & claude @claudeArgs 2>&1 | Out-String
+        $finished = Get-Date
+    } finally {
+        Pop-Location
+    }
+
+    if (-not [string]::IsNullOrWhiteSpace($rawOutput)) {
+        try { $json = $rawOutput | ConvertFrom-Json } catch { $json = $null }
+    }
+
+    if ($json) { break }
+    if ($attempt -lt $maxAttempts) {
+        Write-Host "$Agent attempt $attempt produced empty/non-JSON output — retrying in 20s..."
+        Start-Sleep -Seconds 20
+    }
 }
 
 # Save raw output for debugging.
 Set-Content -Path $RunLog -Value $rawOutput -Encoding utf8
 
-# ─── Parse JSON response ──────────────────────────────────────────────────
-$json = $null
-try {
-    $json = $rawOutput | ConvertFrom-Json
+# ─── Parse JSON response (already parsed in the retry loop above) ──────────
+if ($json) {
     $json | ConvertTo-Json -Depth 20 | Set-Content -Path $RunJson -Encoding utf8
-} catch {
+} else {
     $errMsg = "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] $Agent FAILED — non-JSON output (see $RunLog)"
     Add-Content -Path $InboxPath -Value $errMsg -Encoding utf8
     Add-Content -Path $UsageLog  -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=error reason=parse_failure cost_usd=0" -Encoding utf8
