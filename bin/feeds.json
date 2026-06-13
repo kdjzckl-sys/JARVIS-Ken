@@ -1,0 +1,11 @@
+{
+  "_comment": "Self-feeding clipper source. feed-puller.ps1 polls these RSS/Atom feeds, dedupes against runtime/feed-seen.json, and drops new articles as clippings into JARVIS/wiki/raw/web/ for the clipping-watcher to triage. 'match' (optional) is a regex pre-filter on title+summary so broad feeds only clip on-lane items. maxPerRun caps how many clippings a single run can add (cost control - each one triggers a clipper triage).",
+  "maxPerRun": 5,
+  "maxAgeDays": 7,
+  "feeds": [
+    { "name": "Hacker News front page", "lane": "tech / auctus / alt-ego", "url": "https://news.ycombinator.com/rss", "match": "(?i)\\b(A\\.?I|LLM|agent|GPT|Claude|Anthropic|OpenAI|startup|seed round|Series [A-C]|consumer|persona|companion|automation|Supabase|Next\\.js)\\b" },
+    { "name": "arXiv cs.AI", "lane": "ai-research", "url": "http://export.arxiv.org/rss/cs.AI", "match": "(?i)\\b(persona|companion|character|coaching|self-?improvement|gamif|agent|alignment|retrieval|RAG|evaluation|safety)\\b" },
+    { "name": "Federal Reserve press", "lane": "finance / macro", "url": "https://www.federalreserve.gov/feeds/press_all.xml" }
+  ],
+  "_dropped_feeds_to_replace": "a16z (https://a16z.com/feed/ -> 404) and Marginal Revolution (Cloudflare 403 on bots) were removed during build. Swap in verified RSS URLs for the consumer-AI/VC and economics/ideas lanes when you have them; the puller handles RSS 2.0, Atom, and RSS 1.0/RDF."
+}

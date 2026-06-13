@@ -1,12 +1,12 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-06-12",
+  "updated": "2026-06-13",
   "deals": [
     {
       "id": "bond-new-york",
       "title": "BOND New York",
       "subtitle": "Bruno Ricciotti",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -26,15 +26,15 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 4 / reach 4 · New York, NY",
+      "notes": "BMW fit 5 / signal 4 / reach 4 · New York, NY Unreachable couldn't get to Bruno",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "core-real-estate",
       "title": "CORE Real Estate",
       "subtitle": "Shaun Osher",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -56,7 +56,7 @@
       },
       "notes": "BMW fit 5 / signal 3 / reach 4 · New York, NY",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "nest-seekers-international",
@@ -138,9 +138,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 4 / reach 4 · New York, NY",
+      "notes": "BMW fit 5 / signal 4 / reach 4 · New York, NY couldn't get a hold of her, went to voicemail",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "leslie-j-garfield-co",
@@ -454,7 +454,7 @@
       "id": "olshan-realty",
       "title": "Olshan Realty",
       "subtitle": "Donna Olshan",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -476,7 +476,7 @@
       },
       "notes": "BMW fit 4 / signal 2 / reach 5 · New York, NY",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "highline-residential",
@@ -1938,7 +1938,7 @@
       "id": "jcity-realty-llc",
       "title": "JCity Realty LLC",
       "subtitle": "Natalie Miniard",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -1958,15 +1958,15 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 4 / reach 5 · signal 2026-Q1 · Jersey City, NJ",
+      "notes": "BMW fit 5 / signal 4 / reach 5 · signal 2026-Q1 · Jersey City, NJ wrong number",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "joseph-a-del-forno-inc",
       "title": "Joseph A. Del Forno Inc",
       "subtitle": "Paul Del Forno",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -1986,9 +1986,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 5 / reach 5 · signal 2026-03-03 · Jersey City, NJ",
+      "notes": "BMW fit 5 / signal 5 / reach 5 · signal 2026-03-03 · Jersey City, NJ spoke to gk not interested",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "integrated-real-estate-and-management-llc",
@@ -2162,7 +2162,7 @@
       "id": "boyne-realty",
       "title": "Boyne Realty",
       "subtitle": "Brian Henry",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -2182,9 +2182,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 3 / reach 5 · signal 2026 · Jersey City, NJ",
+      "notes": "BMW fit 5 / signal 3 / reach 5 · signal 2026 · Jersey City, NJ Looking to retire",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "triumph-group-real-estate",
@@ -2302,7 +2302,7 @@
       "id": "michael-cervelli-real-estate-llc-north-bergen-brokerage-offi",
       "title": "Michael Cervelli Real Estate LLC (North Bergen brokerage office)",
       "subtitle": "Michael Cervelli",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -2324,13 +2324,13 @@
       },
       "notes": "BMW fit 5 / signal 3 / reach 5 · signal 2026-Q1 · North Bergen, NJ",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "smart-realty-inc",
       "title": "Smart Realty Inc",
       "subtitle": "Lennard Schwartz Charles",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -2352,13 +2352,13 @@
       },
       "notes": "BMW fit 5 / signal 3 / reach 5 · signal 2026 · Weehawken, NJ",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "coccia-realty-inc-better-homes-gardens",
       "title": "Coccia Realty Inc (Better Homes & Gardens)",
       "subtitle": "Jan R. Kwapniewski",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -2378,9 +2378,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 3 / reach 5 · signal 2026 · Kearny, NJ",
+      "notes": "BMW fit 5 / signal 3 / reach 5 · signal 2026 · Kearny, NJ Owned by Anywhere",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "san-philip-real-estate-agency-inc",
@@ -2442,7 +2442,7 @@
       "id": "r-fiore-real-estate-llc",
       "title": "R. Fiore Real Estate LLC",
       "subtitle": "Raymond J. Fiore",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -2464,13 +2464,13 @@
       },
       "notes": "BMW fit 5 / signal 3 / reach 5 · signal 2026-06-30 · Hoboken, NJ",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "elysian-realty",
       "title": "Elysian Realty",
       "subtitle": "Robert Brennan",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -2490,9 +2490,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 3 / reach 5 · signal 2026-06-30 · Hoboken, NJ",
+      "notes": "BMW fit 5 / signal 3 / reach 5 · signal 2026-06-30 · Hoboken, NJ could convert but terrible cold call pitch from my end\n",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "renaissance-real-estate-of-hoboken-inc",
@@ -2806,7 +2806,7 @@
       "id": "scarpato-real-estate",
       "title": "Scarpato Real Estate",
       "subtitle": "Salvatore Scarpato",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -2826,9 +2826,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 3 / reach 5 · signal 2026 · North Bergen, NJ",
+      "notes": "BMW fit 5 / signal 3 / reach 5 · signal 2026 · North Bergen, NJ no respone, went to voicemail box",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "twill-realty-llc",
@@ -6222,7 +6222,7 @@
       "id": "coldwell-banker-realty-hoboken",
       "title": "Coldwell Banker Realty - Hoboken",
       "subtitle": "Jill Biggs",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -6242,15 +6242,15 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 5 / reach 5 · Hoboken, NJ",
+      "notes": "BMW fit 5 / signal 5 / reach 5 · Hoboken, NJ everyone is busy, went to voicemail box ",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "keller-williams-city-life-realty-hoboken",
       "title": "Keller Williams City Life Realty Hoboken",
       "subtitle": "Paige Wilgocki",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -6270,9 +6270,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 4 / reach 5 · Hoboken, NJ",
+      "notes": "BMW fit 5 / signal 4 / reach 5 · Hoboken, NJ no one picked up or went to voicemail box",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "prominent-properties-sothebys-weehawken",
@@ -16414,7 +16414,7 @@
       "id": "realty-executives-elite-homes",
       "title": "Realty Executives Elite Homes",
       "subtitle": "Matthew De Fede",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -16434,9 +16434,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 4 / reach 5 · signal 2024-12-19 · Nutley, NJ",
+      "notes": "BMW fit 5 / signal 4 / reach 5 · signal 2024-12-19 · Nutley, NJ no go",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "kza-realty-group",
@@ -16638,7 +16638,7 @@
       "id": "salmon-real-estate",
       "title": "Salmon Real Estate",
       "subtitle": "Christine DeHart",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -16658,9 +16658,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 4 / reach 5 · signal 2025-06-11 · Staten Island, NY",
+      "notes": "BMW fit 5 / signal 4 / reach 5 · signal 2025-06-11 · Staten Island, NY \nCall during the Weekdays, seemed interested but couldn't really tell",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "spiralny",
@@ -16778,7 +16778,7 @@
       "id": "stanton-company-realtors",
       "title": "Stanton Company REALTORS",
       "subtitle": "Richard Stanton",
-      "stage": "replied",
+      "stage": "meeting",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "2026-06-15",
@@ -16798,9 +16798,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 2 / reach 5 · Montclair, NJ, reschedule appointment",
+      "notes": "BMW fit 5 / signal 2 / reach 5 · Montclair, NJ, Appointmnet for June 15 at Noon",
       "created": "2026-06-09",
-      "updated": "2026-06-12"
+      "updated": "2026-06-13"
     },
     {
       "id": "christina-gibbons-group",
@@ -16834,7 +16834,7 @@
       "id": "bertelsen-realty-management-co",
       "title": "Bertelsen Realty & Management Co.",
       "subtitle": "Nils H. Bertelsen",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -16854,9 +16854,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 2 / reach 5 · Englewood, NJ",
+      "notes": "BMW fit 5 / signal 2 / reach 5 · Englewood, NJ\nwent to voicemail ",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "sknj-realty-llc",
@@ -16890,7 +16890,7 @@
       "id": "nicholas-real-estate-agency",
       "title": "Nicholas Real Estate Agency",
       "subtitle": "Nicholas Tselepis",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -16910,9 +16910,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 2 / reach 5 · Clifton, NJ",
+      "notes": "BMW fit 5 / signal 2 / reach 5 · Clifton, NJ Not interested",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "vera-nechama-realty-v-and-n-group",
