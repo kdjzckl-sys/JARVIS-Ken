@@ -1,0 +1,20 @@
+# Mercedes industry queue — Auctus AI-gap scan targets
+
+> One industry per line. Top uncommented line is scanned next by the Monday 07:00 run.
+> Consumed industries get `# `-commented automatically. Add new ones anywhere below.
+> LANE (mode A — current): real-estate stack + adjacents. To switch to open vertical
+>   research-pick (mode B), see the MODE SWITCH comment in bin/agents/prompts/mercedes-weekly.md.
+> Auto-refill: when fewer than 3 uncommented industries remain, the run appends more
+>   (in-lane), up to a 30-industry lifetime cap.
+> Seeded 2026-06-13 (real-estate stack, per current Auctus lead-gen priority).
+
+Residential real estate brokerages
+Title & escrow companies
+Mortgage lending / loan origination
+Property management firms
+Commercial real estate brokerages
+Real estate appraisal firms
+Real estate insurance agencies
+Home inspection services
+Real estate closing / settlement attorneys
+Short-term rental (Airbnb/VRBO) management companies

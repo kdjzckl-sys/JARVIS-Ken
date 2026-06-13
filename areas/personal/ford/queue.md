@@ -1,0 +1,18 @@
+# Ford research queue — Kenneth's litreview / dossier / concept topics
+
+> One topic per line. Top uncommented line is researched next by the Sunday 09:00 run.
+> Consumed topics get `# `-commented automatically. Add new ones anywhere below.
+> Lane: philosophy, psychology, finance/markets, the connections between them,
+>   decision frameworks, and people/books/papers worth knowing.
+> Auto-refill: when fewer than 3 uncommented topics remain, the run appends more
+>   (in-lane), up to a 50-topic lifetime cap.
+> Seeded 2026-06-13 from Kenneth's compass learning goals.
+
+Prospect theory (Kahneman & Tversky) — what it got right, and where it breaks down
+René Girard's mimetic desire — and its application to markets, status, and competition
+The Kelly criterion — mathematical foundation and why practitioners deviate from full Kelly
+Reflexivity (George Soros) — how it links epistemology to market behavior
+Expected value vs. ergodicity (Ole Peters) — why time-averages diverge from ensemble-averages
+Antifragility (Taleb) — convexity, optionality, and the barbell strategy
+The map is not the territory (Korzybski) — mental models and their failure modes
+Stoicism vs. existentialism on agency — a practical synthesis for high-pressure decisions
