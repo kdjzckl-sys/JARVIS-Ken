@@ -113,10 +113,18 @@ $json = $null
 $maxAttempts = 2
 for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
     Push-Location $RepoRoot
+    # claude.exe writes warnings (e.g. "no stdin data received in 3s") to stderr.
+    # Under $ErrorActionPreference='Stop', 2>&1 turns any such line into a fatal
+    # NativeCommandError that kills the run. Drop to Continue around just this call
+    # so a benign warning never aborts an otherwise-successful run; the $json check
+    # below is the real success gate.
+    $prevEAP = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
     try {
         $rawOutput = & claude @claudeArgs 2>&1 | Out-String
         $finished = Get-Date
     } finally {
+        $ErrorActionPreference = $prevEAP
         Pop-Location
     }
 
