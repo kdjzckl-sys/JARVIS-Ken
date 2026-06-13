@@ -594,7 +594,7 @@
       "id": "value-companies-inc",
       "title": "Value Companies Inc",
       "subtitle": "Andrew \"Andy\" Abramson",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -614,9 +614,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 3 / reach 4 · Clifton, NJ",
+      "notes": "BMW fit 5 / signal 3 / reach 4 · Clifton, NJ Number not in service",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "top-vine-mortgage-services-llc",
@@ -650,7 +650,7 @@
       "id": "brightwire-loans-llc",
       "title": "Brightwire Loans LLC",
       "subtitle": "Todd Harrington",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -670,9 +670,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 2 / reach 4 · River Edge, NJ",
+      "notes": "BMW fit 5 / signal 2 / reach 4 · River Edge, NJ Everything is set for that",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "mortgage-xpress-llc",
