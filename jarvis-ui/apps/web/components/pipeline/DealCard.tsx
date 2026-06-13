@@ -5,6 +5,10 @@ import {
   BAND_COLOR,
   PRIORITY_COLOR,
   PRIORITY_LABEL,
+  autoPriorityScore,
+  workRankTier,
+  WORK_RANK_COLOR,
+  todayStr,
   type Deal,
   type Priority,
   type PipelineConfig,
@@ -112,12 +116,6 @@ function PriorityControl({
   );
 }
 
-/** YYYY-MM-DD string for "today" in local time. */
-function todayStr(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
-
 function fmtAcv(acv: number | null): string | null {
   if (acv === null || acv === undefined || Number.isNaN(acv)) return null;
   return `$${acv.toLocaleString()}`;
@@ -152,12 +150,18 @@ export function DealCard({
   interactive?: boolean;
   phone?: { phone: string; confidence: string } | null;
 }) {
+  const today = todayStr();
   const acv = fmtAcv(deal.acv);
-  const overdue = deal.next_touch !== "" && deal.next_touch < todayStr();
+  const overdue = deal.next_touch !== "" && deal.next_touch < today;
   const band = deal.qual.band;
   const dq = deal.qual.disqualified;
   const touches = deal.touchpoints ?? 0;
   const lastContacted = deal.last_contacted || "";
+  // Lambo's live work-rank — what drives the sort. Surface it so "top of the list
+  // = high priority" is legible on the card itself. Hidden for terminal/dq deals.
+  const rank = autoPriorityScore(deal, today);
+  const rankTier = workRankTier(rank);
+  const showRank = !dq && rank > 0;
 
   return (
     <div

@@ -196,6 +196,136 @@ export function coercePriority(v: unknown): Priority {
   return v === "red" || v === "yellow" || v === "green" ? v : null;
 }
 
+// ── Auto-prioritization engine ──────────────────────────────────────────────
+// Lambo's deterministic, live work-rank. There is no background daemon: this is
+// recomputed on every board view, so the list re-ranks itself the moment Kenneth
+// opens /pipeline or edits a note. It orders the deals he hasn't manually flagged
+// — his R/Y/G priority still wins the sort outright (see `priorityRank`); the
+// work-rank only orders WITHIN a priority tier. Pure + `today`-parameterized so
+// it's testable and SSR-stable (no `Date.now()` at call sites that matter).
+
+/**
+ * Stage urgency — how time-sensitive / close-to-revenue the stage is. Mid-to-late
+ * funnel deals that are actually moving carry the most opportunity cost if left
+ * cold; raw sourced leads carry little; terminal stages carry none. Covers both
+ * pipelines' stage keys in one map.
+ */
+const STAGE_URGENCY: Record<string, number> = {
+  // Auctus (B2B)
+  proposal: 40,
+  meeting: 34,
+  replied: 28,
+  contacted: 16,
+  sourced: 8,
+  // D2D (field sales) named mid-funnel
+  followup: 34,
+  appointment: 28,
+  // terminal — out of the work order
+  won: 0,
+  lost: 0,
+};
+
+/** Buying / momentum phrases in a deal's notes — pull it UP the list. */
+const POSITIVE_SIGNALS: Array<[RegExp, number]> = [
+  [/ready to (sign|buy|start|move|go)/i, 25],
+  [/wants? to sign|sign(ing)? (this|next) week/i, 22],
+  [/send (the |a )?(proposal|sow|contract)|wants? (a )?proposal|proposal requested/i, 20],
+  [/wants? (a )?(demo|call|meeting)|book(ed|ing)? (a )?(demo|call|meeting)/i, 15],
+  [/call ?back|callback|asked (me )?to call|requested a call/i, 14],
+  [/urgent|asap|deadline|time[- ]sensitive|by (eod|end of)/i, 14],
+  [/asked about (pric|cost|budget|timeline)|pricing/i, 13],
+  [/budget (approved|confirmed|in place)|has budget|funded/i, 12],
+  [/decision[- ]?maker|spoke (to|with) (the )?(owner|ceo|founder|principal)/i, 12],
+  [/very interested|super interested|excited|keen\b|eager/i, 12],
+  [/warm intro|referr?al|referred by/i, 8],
+  [/interested\b/i, 8],
+  [/follow ?up|following up|circle back/i, 6],
+];
+
+/** Stall / kill phrases — push a deal DOWN the list (short of a clean disqualify). */
+const NEGATIVE_SIGNALS: Array<[RegExp, number]> = [
+  [/do not (contact|call)|unsubscribe|remove me/i, 25],
+  [/not interested|no interest/i, 20],
+  [/no budget|can'?t afford|too expensive|out of budget/i, 18],
+  [/wrong (number|person|contact)/i, 16],
+  [/ghost(ed|ing)?|no response|unresponsive|never (replied|responded)/i, 14],
+  [/already (have|using|with)|happy with (their|our|the)/i, 12],
+  [/next (quarter|year)|maybe later|reach out (later|in)|revisit/i, 12],
+  [/\b(dead|cold|stale)\b/i, 10],
+];
+
+/** Net note-signal contribution, clamped so one keyword-stuffed note can't dominate. */
+function signalScore(text: string): number {
+  if (!text) return 0;
+  let s = 0;
+  for (const [re, w] of POSITIVE_SIGNALS) if (re.test(text)) s += w;
+  for (const [re, w] of NEGATIVE_SIGNALS) if (re.test(text)) s -= w;
+  return Math.max(-30, Math.min(35, s));
+}
+
+/** Whole days a − b for two YYYY-MM-DD strings. 0 if either is blank/invalid. */
+function dayDelta(a: string, b: string): number {
+  if (!a || !b) return 0;
+  const ta = Date.parse(`${a}T00:00:00`);
+  const tb = Date.parse(`${b}T00:00:00`);
+  if (Number.isNaN(ta) || Number.isNaN(tb)) return 0;
+  return Math.round((ta - tb) / 86_400_000);
+}
+
+/**
+ * Work-rank (0–100): stage urgency + note-signal scan + overdue/staleness +
+ * intent momentum. Higher sorts to the top. `today` is YYYY-MM-DD. Disqualified
+ * and terminal (won/lost) deals return 0 — they're out of the work order.
+ */
+export function autoPriorityScore(deal: Deal, today: string): number {
+  if (deal.qual.disqualified) return 0;
+  let score = STAGE_URGENCY[deal.stage] ?? 10;
+  if (score === 0) return 0; // terminal stage
+
+  // Notes + next action — what Kenneth actually typed about the lead.
+  score += signalScore(`${deal.notes || ""}  ${deal.next_action || ""}`);
+
+  // Overdue / due-now: a past next_touch is the strongest "do this now" signal.
+  if (deal.next_touch) {
+    const overdue = dayDelta(today, deal.next_touch); // >0 = days past due
+    if (overdue > 0) score += Math.min(18, 8 + overdue);
+    else if (overdue === 0) score += 10;
+    // a future next_touch is scheduled, not pressing — no boost
+  }
+
+  // Staleness: an active deal with no contact in 2+ weeks is opportunity cost.
+  if (deal.last_contacted) {
+    const since = dayDelta(today, deal.last_contacted);
+    if (since >= 14) score += Math.min(12, 6 + (since - 14) / 2);
+  }
+
+  // Intent momentum (0–50 → 0–10).
+  score += Math.round((deal.qual.intent || 0) * 0.2);
+
+  return Math.max(0, Math.min(100, Math.round(score)));
+}
+
+/** Display tier for the work-rank chip (separate thresholds from the Fit×Intent band). */
+export function workRankTier(rank: number): "high" | "mid" | "low" {
+  if (rank >= 55) return "high";
+  if (rank >= 30) return "mid";
+  return "low";
+}
+
+export const WORK_RANK_COLOR: Record<"high" | "mid" | "low", string> = {
+  high: "#34d399", // emerald — work now
+  mid: "#fbbf24", // amber — soon
+  low: "rgba(229, 231, 235, 0.42)", // faint — back burner
+};
+
+/** YYYY-MM-DD for "today" in local time. Shared by the board sort and the card. */
+export function todayStr(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(
+    d.getDate(),
+  ).padStart(2, "0")}`;
+}
+
 /** Kebab an id from a title. Stable dedupe key shared with Lambo. */
 export function dealIdFromTitle(title: string): string {
   return title

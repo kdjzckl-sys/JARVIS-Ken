@@ -2,7 +2,14 @@
 
 import { useState } from "react";
 import { DealCard } from "./DealCard";
-import { priorityRank, type Deal, type Priority, type PipelineConfig } from "@/config/pipelines";
+import {
+  priorityRank,
+  autoPriorityScore,
+  todayStr,
+  type Deal,
+  type Priority,
+  type PipelineConfig,
+} from "@/config/pipelines";
 
 /** Max cards rendered per column before the "show more" expander kicks in. */
 const CARD_CAP = 50;
@@ -19,16 +26,20 @@ function companyKey(name: string): string {
 
 /**
  * Sort within a column: disqualified sink to the bottom; then Kenneth's manual
- * priority (green → yellow → unset → red); then, within each priority tier,
- * hottest score first and soonest next-touch. Priority is his override; score
- * orders everything he hasn't flagged.
+ * priority (green → yellow → unset → red); then, within each priority tier, by
+ * Lambo's live work-rank (stage urgency + note signals + overdue + intent),
+ * highest first, with soonest next-touch as the tiebreak. Manual priority is his
+ * override; the work-rank orders everything he hasn't flagged — recomputed every
+ * render, so editing a note or letting a touch go overdue re-ranks the list.
  */
 function sortDeals(deals: Deal[]): Deal[] {
+  const today = todayStr();
   return [...deals].sort((a, b) => {
     if (a.qual.disqualified !== b.qual.disqualified) return a.qual.disqualified ? 1 : -1;
     const pr = priorityRank(a.priority) - priorityRank(b.priority);
     if (pr !== 0) return pr;
-    if (b.qual.score !== a.qual.score) return b.qual.score - a.qual.score;
+    const rb = autoPriorityScore(b, today) - autoPriorityScore(a, today);
+    if (rb !== 0) return rb;
     const at = a.next_touch || "9999-99-99";
     const bt = b.next_touch || "9999-99-99";
     return at.localeCompare(bt);
