@@ -118,7 +118,7 @@
       "id": "kleier-residential",
       "title": "Kleier Residential",
       "subtitle": "Michele Kleier",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -230,7 +230,7 @@
       "id": "platinum-forbes-global-properties",
       "title": "Platinum Forbes Global Properties",
       "subtitle": "Dezireh Eyn",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -250,15 +250,15 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 4 / reach 4 · New York, NY",
+      "notes": "BMW fit 5 / signal 4 / reach 4 · New York, NY last contacted on 06/05/2026\nOctavia gk receptionist passing message to Dezireh on 06/13",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "bohemia-realty-group",
       "title": "Bohemia Realty Group",
       "subtitle": "Sarah Saltzberg",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -278,15 +278,15 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 4 / reach 4 · New York, NY",
+      "notes": "BMW fit 5 / signal 4 / reach 4 · New York, NY went to voicemail ",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "level-group",
       "title": "Level Group",
       "subtitle": "Larry Link",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -306,15 +306,15 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 4 / signal 2 / reach 5 · New York, NY",
+      "notes": "BMW fit 4 / signal 2 / reach 5 · New York, NY Went to voicemail",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "sloane-square-nyc",
       "title": "Sloane Square NYC",
       "subtitle": "Jaar-mel Sloane",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -334,9 +334,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 4 / signal 1 / reach 5 · New York, NY",
+      "notes": "BMW fit 4 / signal 1 / reach 5 · New York, NY Went to voicemail",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "mirador-real-estate",
@@ -370,7 +370,7 @@
       "id": "manhattan-boutique-real-estate",
       "title": "Manhattan Boutique Real Estate",
       "subtitle": "Joan Brothers",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -390,9 +390,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 4 / signal 1 / reach 5 · New York, NY",
+      "notes": "BMW fit 4 / signal 1 / reach 5 · New York, NY already set with everything ",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "exr",
