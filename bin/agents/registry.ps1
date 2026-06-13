@@ -52,7 +52,7 @@ $global:JarvisAgentRegistry = @(
         DaysOfWeek     = @("Tuesday")
         At             = "06:00"
         MaxInputTokens = 500000
-        MaxTurns       = 30
+        MaxTurns       = 20   # capped 2026-06-12 (was 30) - bound runaway lead-gen cost (hit ~$9/run at 30)
         Autoresearch   = @{ Mode = "window" }
         Description    = "Auctus lead-gen — target list + decision-makers for latest Mercedes industry."
     },
