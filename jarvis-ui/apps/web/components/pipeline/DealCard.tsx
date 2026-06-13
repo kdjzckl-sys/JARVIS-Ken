@@ -139,6 +139,7 @@ export function DealCard({
   onEdit,
   onDragStart,
   onPriority,
+  onScript,
   interactive = true,
   phone,
 }: {
@@ -147,6 +148,7 @@ export function DealCard({
   onEdit: (deal: Deal) => void;
   onDragStart: (id: string) => void;
   onPriority: (id: string, priority: Priority) => void;
+  onScript?: (deal: Deal) => void;
   interactive?: boolean;
   phone?: { phone: string; confidence: string } | null;
 }) {
@@ -180,7 +182,9 @@ export function DealCard({
         borderColor: "var(--accent-edge)",
         borderLeft: deal.priority
           ? `3px solid ${PRIORITY_COLOR[deal.priority]}`
-          : undefined,
+          : showRank
+            ? `3px solid ${WORK_RANK_COLOR[rankTier]}`
+            : undefined,
         opacity: dq ? 0.5 : 1,
       }}
     >
@@ -229,6 +233,18 @@ export function DealCard({
 
       <div className="mt-2 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
+          {showRank ? (
+            <span
+              className="shrink-0 rounded px-1 py-0.5 text-[9.5px] font-semibold tabular-nums leading-none"
+              style={{
+                color: WORK_RANK_COLOR[rankTier],
+                background: `color-mix(in srgb, ${WORK_RANK_COLOR[rankTier]} 14%, transparent)`,
+              }}
+              title={`Lambo work-rank ${rank}/100 — stage + notes + overdue + intent. Drives the sort within each priority tier.`}
+            >
+              ▲{rank}
+            </span>
+          ) : null}
           <div className="flex items-center gap-1" title={config.checklist.map((c) => c.label).join(" · ")}>
             {config.checklist.map((c) => (
               <span
@@ -252,6 +268,23 @@ export function DealCard({
           ) : null}
         </div>
         <div className="flex items-center gap-2 text-[10px] tabular-nums">
+          {onScript && !dq ? (
+            <button
+              type="button"
+              aria-label="Draft call script"
+              title="Draft call script"
+              draggable={false}
+              onMouseDown={swallow}
+              onClick={(e) => {
+                swallow(e);
+                onScript(deal);
+              }}
+              className="rounded px-1 py-0.5 text-[10px] leading-none text-[var(--text-faint)] transition-colors hover:text-accent"
+              style={{ border: "1px solid var(--accent-edge)" }}
+            >
+              ☎ script
+            </button>
+          ) : null}
           {acv ? <span className="text-[var(--text-dim)]">{acv}</span> : null}
           {deal.next_touch ? (
             <span style={{ color: overdue ? BAND_COLOR.hot : "var(--text-faint)" }} title="next touch">

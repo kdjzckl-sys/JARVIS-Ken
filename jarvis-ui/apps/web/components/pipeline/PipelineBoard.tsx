@@ -57,6 +57,7 @@ export function PipelineBoard({
   onMove,
   onEdit,
   onPriority,
+  onScript,
   interactive = true,
   phoneByCompany,
 }: {
@@ -65,6 +66,7 @@ export function PipelineBoard({
   onMove: (id: string, toStage: string) => void;
   onEdit: (deal: Deal) => void;
   onPriority: (id: string, priority: Priority) => void;
+  onScript?: (deal: Deal) => void;
   interactive?: boolean;
   phoneByCompany?: Record<string, { phone: string; confidence: string }>;
 }) {
@@ -140,6 +142,7 @@ export function PipelineBoard({
                   onEdit={onEdit}
                   onDragStart={setDraggingId}
                   onPriority={onPriority}
+                  onScript={onScript}
                   interactive={interactive}
                   phone={phoneByCompany ? phoneByCompany[companyKey(d.title)] ?? null : undefined}
                 />

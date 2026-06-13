@@ -1,0 +1,147 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import type { Deal, PipelineKey } from "@/config/pipelines";
+
+/**
+ * Right-side drawer that shows Lambo's generated cold-call script for one deal.
+ * Mirrors DealEditor's drawer shell (overlay + right panel + HUD theme vars).
+ * Fetches POST /api/lambo/script on open, renders the returned script as plain
+ * text — never HTML, so a model-authored string can't inject markup. Handles the
+ * loading, error, and refusal (disqualified / do-not-contact) cases.
+ */
+export function ScriptPanel({
+  pipeline,
+  deal,
+  onClose,
+}: {
+  pipeline: PipelineKey;
+  deal: Deal;
+  onClose: () => void;
+}) {
+  const [loading, setLoading] = useState(true);
+  const [script, setScript] = useState<string>("");
+  const [error, setError] = useState<string>("");
+  const [refused, setRefused] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    setScript("");
+    setError("");
+    setRefused(false);
+    setCopied(false);
+
+    const run = async () => {
+      try {
+        const res = await fetch("/api/lambo/script", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ pipeline, id: deal.id }),
+          cache: "no-store",
+        });
+        const data = (await res.json().catch(() => null)) as
+          | { ok?: boolean; script?: string; error?: string; refused?: boolean }
+          | null;
+        if (cancelled) return;
+        if (data?.ok && typeof data.script === "string") {
+          setScript(data.script);
+        } else {
+          setRefused(Boolean(data?.refused));
+          setError(data?.error || `Couldn't draft a script (HTTP ${res.status}).`);
+        }
+      } catch {
+        if (!cancelled) setError("Network error reaching the script generator.");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+    run();
+    return () => {
+      cancelled = true;
+    };
+  }, [pipeline, deal.id]);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(script);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1500);
+    } catch {
+      // clipboard blocked — leave the button as-is
+    }
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex justify-end" onClick={onClose}>
+      <div className="absolute inset-0 bg-black/40" />
+      <div
+        className="relative flex h-full w-full max-w-md flex-col gap-3 overflow-y-auto border-l p-5"
+        style={{ background: "var(--bg)", borderColor: "var(--accent-edge)" }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h2 className="text-[13px] font-medium uppercase tracking-wide2 text-accent">
+              Call script
+            </h2>
+            <div className="mt-0.5 truncate text-[12.5px] text-[var(--text)]">{deal.title || "—"}</div>
+            {deal.subtitle ? (
+              <div className="truncate text-[10.5px] text-[var(--text-faint)]">{deal.subtitle}</div>
+            ) : null}
+          </div>
+          <button
+            onClick={onClose}
+            className="shrink-0 text-[12px] text-[var(--text-dim)] hover:text-accent"
+            aria-label="Close"
+          >
+            close ✕
+          </button>
+        </div>
+
+        {loading ? (
+          <div className="flex flex-1 items-center justify-center text-[12px] text-[var(--text-faint)]">
+            <span className="animate-pulse">Drafting a script for {deal.title || "this lead"}…</span>
+          </div>
+        ) : error ? (
+          <div
+            className="rounded-md border p-3 text-[12px] leading-relaxed"
+            style={{
+              borderColor: refused ? "var(--accent-edge)" : "#f87171",
+              color: refused ? "var(--text-dim)" : "#fca5a5",
+              background: "var(--bg-raised)",
+            }}
+          >
+            {error}
+          </div>
+        ) : (
+          <>
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">
+                Read-aloud · grounded in this deal
+              </span>
+              <button
+                onClick={copy}
+                className="rounded px-2.5 py-1 text-[11px] font-medium transition-colors"
+                style={{ border: "1px solid var(--accent-edge)", color: "var(--text-dim)" }}
+              >
+                {copied ? "copied ✓" : "copy"}
+              </button>
+            </div>
+            <pre
+              className="flex-1 whitespace-pre-wrap rounded-md border p-3 text-[12px] leading-relaxed text-[var(--text)]"
+              style={{
+                background: "var(--bg-raised)",
+                borderColor: "var(--accent-edge)",
+                fontFamily: "inherit",
+              }}
+            >
+              {script}
+            </pre>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
