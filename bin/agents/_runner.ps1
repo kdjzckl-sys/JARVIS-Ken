@@ -129,7 +129,14 @@ for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
     }
 
     if (-not [string]::IsNullOrWhiteSpace($rawOutput)) {
-        try { $json = $rawOutput | ConvertFrom-Json } catch { $json = $null }
+        # claude.exe stderr warnings get merged ahead of the JSON via 2>&1, so the
+        # captured text can be "Warning: ...{json}". Extract the JSON object (first
+        # '{' to last '}') before parsing so stderr noise can't fail an otherwise
+        # successful run. Falls back to the raw text if no braces are found.
+        $jsonText = $rawOutput
+        $first = $jsonText.IndexOf('{'); $lastB = $jsonText.LastIndexOf('}')
+        if ($first -ge 0 -and $lastB -gt $first) { $jsonText = $jsonText.Substring($first, $lastB - $first + 1) }
+        try { $json = $jsonText | ConvertFrom-Json } catch { $json = $null }
     }
 
     if ($json) { break }
