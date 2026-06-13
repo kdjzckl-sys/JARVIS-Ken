@@ -538,7 +538,7 @@
       "id": "new-heights-realty",
       "title": "New Heights Realty",
       "subtitle": "Robert Kleinbardt",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -558,9 +558,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 4 / signal 2 / reach 5 · New York, NY",
+      "notes": "BMW fit 4 / signal 2 / reach 5 · New York, NY Went to voicemail ",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "living-new-york",
