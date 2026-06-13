@@ -678,7 +678,7 @@
       "id": "mortgage-xpress-llc",
       "title": "Mortgage Xpress LLC",
       "subtitle": "Paris Petritsis III",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -698,9 +698,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 2 / reach 4 · Parsippany, NJ",
+      "notes": "BMW fit 5 / signal 2 / reach 4 · Parsippany, NJ no clue who to contact",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "bms-apartment-management",
@@ -958,7 +958,7 @@
       "id": "action-title-research-llc",
       "title": "Action Title Research LLC",
       "subtitle": "Christopher Leonard",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -978,9 +978,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 5 / reach 4 · Hasbrouck Heights, NJ",
+      "notes": "BMW fit 5 / signal 5 / reach 4 · Hasbrouck Heights, NJ no one picked up\ncould use a voicemail system automations",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "coastal-title-agency-inc",

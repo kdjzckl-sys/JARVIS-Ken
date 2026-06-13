@@ -133,6 +133,30 @@ $global:JarvisAgentRegistry = @(
         MaxTurns       = 25
         Autoresearch   = @{ Mode = "247" }
         Description    = "Security + coding learning — next topic from areas/learning/vision/queue.md. Proactive counterpart to Ultron."
+    },
+    # ── Chief-of-staff layer. These sit ABOVE the worker agents: each reviews +
+    #    synthesizes + steers its domain fleet once a week (Sunday evening, after
+    #    the week's worker runs). No Autoresearch field — a chief produces a rollup,
+    #    not a scored research brief, so the autoresearch loop must not touch it.
+    @{
+        Agent          = "rolls"
+        TaskName       = "JARVIS-Agent-Rolls"
+        PromptTemplate = "rolls-weekly.md"
+        DaysOfWeek     = @("Sunday")
+        At             = "18:00"
+        MaxInputTokens = 500000
+        MaxTurns       = 25
+        Description    = "Auctus chief of staff — QA + synthesize + steer the Auctus fleet (mercedes/bmw/aston/lambo); one weekly rollup."
+    },
+    @{
+        Agent          = "maybach"
+        TaskName       = "JARVIS-Agent-Maybach"
+        PromptTemplate = "maybach-weekly.md"
+        DaysOfWeek     = @("Sunday")
+        At             = "18:30"
+        MaxInputTokens = 500000
+        MaxTurns       = 25
+        Description    = "Alt. Ego chief of staff — QA + synthesize + steer the Alt. Ego fleet (bugatti/ferrari/midas/pagani); one weekly rollup."
     }
 )
 
