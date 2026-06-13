@@ -15,3 +15,4 @@
 - 2026-06-10 — Idempotency keys and safe retries for payment/state-changing API routes → wiki/raw/agents/vision/2026-06-10-idempotency-keys-safe-retries.md (mode: concept)
 - 2026-06-11 — PostgreSQL indexing: B-tree vs GIN vs partial indexes, and reading an EXPLAIN ANALYZE plan → wiki/raw/agents/vision/2026-06-11-postgres-indexing-btree-gin-partial-explain.md (mode: concept)
 - 2026-06-12 — The TypeScript type system as a correctness tool — narrowing, discriminated unions, and modeling impossible states out → wiki/raw/agents/vision/2026-06-12-typescript-types-as-correctness-tool.md (mode: concept)
+- 2026-06-13 — HTTP caching + CDN semantics: Cache-Control, ETags, stale-while-revalidate, and how they bite a Next.js deploy → wiki/raw/agents/vision/2026-06-13-http-caching-cdn-nextjs.md (mode: concept)

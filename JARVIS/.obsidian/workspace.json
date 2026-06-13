@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki/raw/agents/hermes-mail/triage/2026-06-10.md",
+                "file": "wiki/raw/agents/structuro/2026-05-29-athlete-who-trains.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-06-10"
+              "title": "2026-05-29-athlete-who-trains"
             }
           }
         ],
@@ -207,8 +207,12 @@
       "bases:Create new base": false
     }
   },
-  "active": "937b73e3a8d345df",
+  "active": "4ca32c78318b6119",
   "lastOpenFiles": [
+    "wiki/raw/agents/vision/2026-06-13-http-caching-cdn-nextjs.md",
+    "wiki/raw/agents/vision/2026-06-13-http-caching-cdn-nextjs.md.tmp.27544.b56ffb11e590",
+    "wiki/raw/agents/vision/2026-06-12-typescript-types-as-correctness-tool.md",
+    "wiki/raw/agents/hermes-mail/triage/2026-06-10.md",
     "wiki/raw/agents/kenny/2026-06-13-premarket-snapshot.md",
     "wiki/raw/agents/kenny/2026-06-12-premarket-brief.md",
     "wiki/raw/agents/kenny/2026-06-11-premarket-brief.md",
@@ -232,7 +236,6 @@
     "wiki/raw/agents/bmw/_build_expansion.py",
     "wiki/raw/agents/bmw/_master_companies.txt",
     "wiki/raw/agents/bmw/2026-05-26-nj-nymetro-landlord-ops-title-expansion.md.tmp.10712.5b9ea29e74bd",
-    "wiki/raw/agents/bmw/2026-05-26-nj-nymetro-landlord-ops-title-expansion.md.tmp.10712.4c425045103c",
     "wiki/raw/agents/aston/2026-06-05-nj-re-landlord-broker-content-set.md",
     "wiki/raw/agents/vision/2026-06-05-owasp-top-10-2021-nextjs-supabase.md",
     "wiki/raw/agents/bmw/2026-06-02-real-estate-sequence.md",
@@ -241,9 +244,6 @@
     "wiki/raw/agents/bmw/2026-06-02-hudson-manhattan-brokers.md",
     "Chaos Tracker.md",
     "wiki/raw/agents/aston/2026-05-22-real-estate-nj-metro.md",
-    "wiki/raw/agents/aston/2026-06-02-nj-real-estate-wedge-content.md",
-    "wiki/raw/agents/bmw/2026-06-02-real-estate.md",
-    "wiki/raw/agents/kenny/2026-06-02-premarket-brief.md",
-    "wiki/raw/agents/kenny/2026-06-01-premarket-pulse.md"
+    "wiki/raw/agents/aston/2026-06-02-nj-real-estate-wedge-content.md"
   ]
 }
