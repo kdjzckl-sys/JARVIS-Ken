@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki/raw/agents/kenny/2026-06-06-weekend-market-read.md",
+                "file": "wiki/raw/agents/kenny/2026-06-13-premarket-snapshot.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-06-06-weekend-market-read"
+              "title": "2026-06-13-premarket-snapshot"
             }
           }
         ],
@@ -209,6 +209,12 @@
   },
   "active": "937b73e3a8d345df",
   "lastOpenFiles": [
+    "wiki/raw/agents/kenny/2026-06-12-premarket-brief.md",
+    "wiki/raw/agents/kenny/2026-06-11-premarket-brief.md",
+    "wiki/raw/agents/kenny/2026-06-10-premarket.md",
+    "wiki/raw/agents/kenny/2026-06-13-premarket-snapshot.md",
+    "wiki/raw/agents/kenny/2026-06-09-premarket-briefing.md",
+    "wiki/raw/agents/kenny/2026-06-06-weekend-market-read.md",
     "wiki/raw/agents/ultron/2026-06-06-prop-signal-predeploy-audit.md.tmp.47884.b2068fd839e2",
     "wiki/raw/agents/ultron/2026-06-06-prop-signal-predeploy-audit.md",
     "wiki/raw/manual/2026-05-21-jc-rent-registry-opra-draft.md",
@@ -218,7 +224,6 @@
     "wiki/raw/agents/bmw/2026-06-06-nj-nymetro-re-expansion-dated-signals-50.md.tmp.39552.b80cbd42d0d3",
     "wiki/raw/agents/vision/2026-06-06-input-validation-vs-output-encoding.md",
     "wiki/raw/agents/vision/2026-06-06-input-validation-vs-output-encoding.md.tmp.46932.f17d237dacfe",
-    "wiki/raw/agents/kenny/2026-06-06-weekend-market-read.md",
     "wiki/raw/agents/bmw/2026-06-05-nj-nymetro-re-expansion-50.md.best.bak",
     "wiki/raw/agents/kenny/2026-06-05-premarket-brief.md",
     "wiki/raw/agents/bmw/2026-06-02-master-re-leads.md",
@@ -229,7 +234,6 @@
     "wiki/raw/agents/bmw/2026-05-26-nj-nymetro-landlord-ops-title-expansion.md.tmp.10712.5b9ea29e74bd",
     "wiki/raw/agents/bmw/2026-05-26-nj-nymetro-landlord-ops-title-expansion.md.tmp.10712.4c425045103c",
     "wiki/raw/agents/aston/2026-06-05-nj-re-landlord-broker-content-set.md",
-    "wiki/raw/agents/aston/2026-06-05-nj-re-landlord-broker-content-set.md.tmp.6136.11594dd56539",
     "wiki/raw/agents/vision/2026-06-05-owasp-top-10-2021-nextjs-supabase.md",
     "wiki/raw/agents/bmw/2026-06-02-real-estate-sequence.md",
     "wiki/raw/agents/bmw/2026-06-02-nj-nymetro-re-200-expansion.md",
@@ -240,10 +244,6 @@
     "wiki/raw/agents/aston/2026-06-02-nj-real-estate-wedge-content.md",
     "wiki/raw/agents/bmw/2026-06-02-real-estate.md",
     "wiki/raw/agents/kenny/2026-06-02-premarket-brief.md",
-    "wiki/raw/agents/kenny/2026-06-01-premarket-pulse.md",
-    "wiki/raw/agents/kenny/2026-05-27-premarket-pulse.md",
-    "wiki/pages/entities/prime-real-estate-group.md",
-    "wiki/pages/sources/2026-06-02-bmw-hudson-county-re-brokerages-netnew.md",
-    "wiki/raw/agents/bmw/2026-06-02-hudson-county-re-brokerages-netnew.md"
+    "wiki/raw/agents/kenny/2026-06-01-premarket-pulse.md"
   ]
 }
