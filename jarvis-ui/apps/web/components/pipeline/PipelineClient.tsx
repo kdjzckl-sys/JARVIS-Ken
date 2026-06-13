@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { PipelineBoard } from "./PipelineBoard";
 import { DealEditor } from "./DealEditor";
+import { ScriptPanel } from "./ScriptPanel";
 import {
   PIPELINES,
   PIPELINE_KEYS,
@@ -55,6 +56,7 @@ export function PipelineClient({ initial }: { initial: Store }) {
   const [active, setActive] = useState<PipelineKey>("auctus");
   const [query, setQuery] = useState("");
   const [editing, setEditing] = useState<Deal | null>(null);
+  const [scripting, setScripting] = useState<Deal | null>(null);
   const [phoneByCompany, setPhoneByCompany] = useState<
     Record<string, { phone: string; confidence: string }>
   >({});
@@ -330,6 +332,7 @@ export function PipelineClient({ initial }: { initial: Store }) {
             onMove={handleMove}
             onEdit={setEditing}
             onPriority={handlePriority}
+            onScript={setScripting}
             interactive
             phoneByCompany={active === "auctus" ? phoneByCompany : undefined}
           />
@@ -344,6 +347,10 @@ export function PipelineClient({ initial }: { initial: Store }) {
           onSave={handleSave}
           onDelete={handleDelete}
         />
+      ) : null}
+
+      {scripting ? (
+        <ScriptPanel pipeline={active} deal={scripting} onClose={() => setScripting(null)} />
       ) : null}
     </main>
   );
