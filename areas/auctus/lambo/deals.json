@@ -1014,7 +1014,7 @@
       "id": "all-jersey-title-llc",
       "title": "All Jersey Title LLC",
       "subtitle": "Scott Lever",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -1034,15 +1034,15 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 3 / reach 4 · West Caldwell, NJ",
+      "notes": "BMW fit 5 / signal 3 / reach 4 · West Caldwell, NJ\nNot in service number",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "gemini-abstract-llc",
       "title": "Gemini Abstract LLC",
       "subtitle": "Danielle Grillon-Jones",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -1062,9 +1062,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 2 / reach 4 · West Caldwell, NJ",
+      "notes": "BMW fit 5 / signal 2 / reach 4 · West Caldwell, NJ no one is picking up\nCould use an automated ai voicemail system",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "oxford-title-services-inc",
@@ -1118,9 +1118,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 2 / reach 4 · Edison, NJ",
+      "notes": "BMW fit 5 / signal 2 / reach 4 · Edison, NJ went to voicemail",
       "created": "2026-06-09",
-      "updated": "2026-06-09"
+      "updated": "2026-06-13"
     },
     {
       "id": "atlantic-coast-abstract-company-inc",

@@ -8,13 +8,19 @@
 >   (in-lane), up to a 30-industry lifetime cap.
 > Seeded 2026-06-13 (real-estate stack, per current Auctus lead-gen priority).
 
-Residential real estate brokerages
-Title & escrow companies
 Mortgage lending / loan origination
 Property management firms
+Short-term rental (Airbnb/VRBO) management companies
 Commercial real estate brokerages
 Real estate appraisal firms
 Real estate insurance agencies
 Home inspection services
 Real estate closing / settlement attorneys
-Short-term rental (Airbnb/VRBO) management companies
+Residential real estate brokerages
+Title & escrow companies
+
+# REORDERED 2026-06-13 by Rolls (weekly steer). BMW logs residential brokerages (Hudson +
+#   Manhattan) MINED-OUT after 8+ runs and title cohort NEAR-EXHAUSTED at its named-DM+liveness
+#   bar. Demoted both to the bottom. Promoted the cohorts BMW itself flags as healthiest-unworked:
+#   mortgage (BMW: "reopen only via NMLS Consumer Access county bulk-pull"), property-management
+#   tech-cohort ("enumerable"), and short-term-rental (greenfield, 0 prior runs). Scan these next.
