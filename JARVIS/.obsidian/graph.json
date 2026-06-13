@@ -43,16 +43,16 @@
       }
     }
   ],
-  "collapse-display": false,
+  "collapse-display": true,
   "showArrow": false,
   "textFadeMultiplier": 0,
-  "nodeSizeMultiplier": 0.97318339100346,
-  "lineSizeMultiplier": 1,
+  "nodeSizeMultiplier": 1.17664359861592,
+  "lineSizeMultiplier": 1.14273356401384,
   "collapse-forces": false,
   "centerStrength": 0.399653979238754,
   "repelStrength": 10.1384083044983,
   "linkStrength": 1,
   "linkDistance": 500,
-  "scale": 0.05932617187499886,
-  "close": false
+  "scale": 0.0831742783592738,
+  "close": true
 }
