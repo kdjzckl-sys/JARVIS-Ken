@@ -120,3 +120,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-12 10:28] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-06-09-nj-title-mortgage-registry-sequence.md (turns=9, cost=$8.9419)
 [2026-06-13 09:58] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-13-premarket-snapshot.md (turns=2, cost=$1.2901)
 [2026-06-13 10:00] vision ran — JARVIS/wiki/raw/agents/vision/2026-06-13-http-caching-cdn-nextjs.md (turns=9, cost=$1.6519)
+- [2026-06-13 12:07] [SHELL-DENIED] `shutdown /s` — hard deny-list
