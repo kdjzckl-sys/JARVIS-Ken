@@ -124,3 +124,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-06-13 13:02] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-06-13 14:10] rolls ran — JARVIS/wiki/raw/agents/rolls/2026-06-13-auctus-weekly-rollup.md (turns=17, cost=$0.7621) [runner false-failed on stderr capture; fixed]
 - [2026-06-14 10:08] feed-puller dropped 4 new clipping(s) into the triage queue
+- [2026-06-14 10:09] clipping ingested (auto): **Federal Reserve Board announces final rule that establishes data standards for certain information collections**
