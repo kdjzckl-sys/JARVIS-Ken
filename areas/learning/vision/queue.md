@@ -28,7 +28,7 @@
 # PostgreSQL indexing: B-tree vs GIN vs partial indexes, and reading an EXPLAIN ANALYZE plan  [done 2026-06-11]
 # The TypeScript type system as a correctness tool — narrowing, discriminated unions, and modeling impossible states out  [done 2026-06-12]
 # HTTP caching + CDN semantics: Cache-Control, ETags, stale-while-revalidate, and how they bite a Next.js deploy  [done 2026-06-13]
-Database transaction isolation levels and the anomalies each one permits (with a concrete race-condition example)
+# Database transaction isolation levels and the anomalies each one permits (with a concrete race-condition example)  [done 2026-06-14]
 
 ## CS fundamentals & crypto
 Hashing for passwords: bcrypt vs argon2id, work factors, and why fast hashes are the vuln
