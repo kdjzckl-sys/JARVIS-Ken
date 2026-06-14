@@ -378,3 +378,7 @@ Five agent briefs ingested in one batch. 3 kenny premarket briefs skipped per CL
 - **Ford Girard mimetic theory** → new source [[2026-05-20-ford-girard-mimetic-theory]]; new concept [[mimetic-theory]]; reverse-linked [[philosophy-domain]] (0→1) + [[alt-ego]] (mimetic positioning fork). Fixed dangling [[alt. ego]] → [[alt-ego]] on philosophy-domain.
 - **Connection check (§4a):** all 5 source pages reach an entity in one hop — BMW pair → [[auctus-systems-and-ops]]; Vision pair → [[alt-ego]] + [[supabase]]; Ford → [[philosophy-domain]] + [[alt-ego]]. All new concept/entity stubs link an upstream entity. No orphans. Dangling links left as pages-worth-writing (§3): [[token-storage]], [[jwt-vs-sessions]], [[rene-girard]], [[peter-thiel]], [[kegan-orders-of-consciousness]], [[wanting-book]], [[vision]].
 - **Action gate for Kenneth:** (1) `/dispatch bmw` DOBI broker-of-record crosswalk to name the 108 entity-only Hudson firms; (2) `/decide` the Alt. Ego mimetic positioning fork; (3) PropSignal "real auth" rebuild now has a spec.
+
+## [2026-06-14] skip | Federal Reserve Board announces final rule that establishes data standards for certain information collections
+
+Content-empty auto-clip — Web Clipper captured only the page headline, no article body. No claims, no substance, nothing to link or ingest. Re-clip from the source URL if the rule text is needed.
