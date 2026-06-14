@@ -126,3 +126,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-06-14 10:08] feed-puller dropped 4 new clipping(s) into the triage queue
 - [2026-06-14 10:09] clipping ingested (auto): **Federal Reserve Board announces final rule that establishes data standards for certain information collections**[2026-06-14 10:11] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-14-weekend-week-ahead-setup.md (turns=2, cost=$1.2883)
 [2026-06-14 10:14] vision ran — JARVIS/wiki/raw/agents/vision/2026-06-14-transaction-isolation-levels-postgres-write-skew.md (turns=9, cost=$2.0736)
+- [2026-06-14 09:00] ford ran — JARVIS/wiki/raw/agents/ford/2026-06-14-prospect-theory.md (litreview; ready to /ingest). Queue 7 uncommented left, lifetime 8/50.
