@@ -128,3 +128,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-14 10:14] vision ran — JARVIS/wiki/raw/agents/vision/2026-06-14-transaction-isolation-levels-postgres-write-skew.md (turns=9, cost=$2.0736)
 - [2026-06-14 09:00] ford ran — JARVIS/wiki/raw/agents/ford/2026-06-14-prospect-theory.md (litreview; ready to /ingest). Queue 7 uncommented left, lifetime 8/50.
 [2026-06-14 10:15] ford ran — JARVIS/wiki/raw/agents/ford/2026-06-14-prospect-theory.md (turns=12, cost=$2.4667)
+[2026-06-14 18:30] rolls SKIPPED — daily budget $5 hit (today: $5.8286195)
+[2026-06-14 18:30] maybach SKIPPED — daily budget $5 hit (today: $5.8286195)
