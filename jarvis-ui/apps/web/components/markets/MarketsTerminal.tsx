@@ -96,8 +96,21 @@ export function MarketsTerminal({
         </div>
       </header>
 
-      {/* Three live columns. */}
-      <section className="grid flex-1 grid-cols-1 gap-px overflow-hidden lg:grid-cols-[300px_1fr_360px]">
+      {/* THE MAIN ATTRACTION — live TV + radio video wall, full width. */}
+      <section className="flex h-[58vh] shrink-0 flex-col px-6 pt-3 pb-2">
+        <h2 className="mb-2 flex items-baseline gap-2 text-[11px] uppercase tracking-wide2 text-[var(--text-faint)]">
+          live tv · radio
+        </h2>
+        <div className="min-h-0 flex-1">
+          <TvGrid />
+        </div>
+      </section>
+
+      {/* Supporting strip — the tape, news, Kenny's read + deals. */}
+      <section
+        className="grid flex-1 grid-cols-1 gap-px overflow-hidden border-t lg:grid-cols-[280px_1fr_340px]"
+        style={{ borderColor: "var(--accent-edge)" }}
+      >
         <div className="overflow-y-auto border-r px-4 py-3" style={{ borderColor: "var(--accent-edge)" }}>
           <QuotesColumn quotes={quotes} />
         </div>
@@ -107,18 +120,12 @@ export function MarketsTerminal({
           <NewsColumn items={news} />
         </div>
 
-        <div className="overflow-y-auto border-l px-4 py-3" style={{ borderColor: "var(--accent-edge)" }}>
-          <div className="mb-4">
-            <h3 className="mb-2 text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">live tv · radio</h3>
-            <TvGrid />
+        <div className="flex flex-col gap-4 overflow-y-auto border-l px-4 py-3" style={{ borderColor: "var(--accent-edge)" }}>
+          <div className="min-h-[28%] shrink-0">
+            <CommentaryPanel />
           </div>
           <DealsPanel deals={deals} ipos={ipos} hasKey={hasKey} />
         </div>
-      </section>
-
-      {/* Kenny's read — full-width footer strip. */}
-      <section className="h-[20vh] border-t px-6 py-2" style={{ borderColor: "var(--accent-edge)" }}>
-        <CommentaryPanel />
       </section>
     </main>
   );
