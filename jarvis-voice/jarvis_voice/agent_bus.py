@@ -195,20 +195,32 @@ class AgentBusWatcher:
             self._slack.broadcast(f"[dispatch] {from_} → {to}: {task[:120]}")
 
     def _handle_escalate(self, msg: dict[str, Any]) -> None:
-        """Post urgent finding to Slack + WebSocket + status_bus."""
+        """Write urgent finding to inbox.md + WebSocket event + status_bus dashboard card.
+
+        Primary delivery is inbox.md (always works, no credentials). Slack is
+        an optional supplement when configured.
+        """
         from_ = msg.get("from", "agent")
         severity = msg.get("severity", "P?")
         surface = msg.get("surface", "unknown")
         headline = msg.get("headline", "")
         brief = msg.get("brief", "")
+        ts = msg.get("ts", time.strftime("%Y-%m-%dT%H:%M:%S"))
 
-        slack_text = f"*[{severity}] {from_} — {surface}*\n{headline}\nBrief: `{brief}`"
+        # Primary: write to inbox.md so Kenneth sees it on /morning or whenever
+        # he reads the inbox — no credentials required.
+        inbox_line = (
+            f"[{ts}] [{severity}] {from_} escalation — {surface}: {headline}  "
+            f"Brief: {brief}"
+        )
+        self._append_inbox(inbox_line)
+
+        # Supplement: Slack if configured (no-op when tokens not set).
         if self._slack is not None:
+            slack_text = f"*[{severity}] {from_} — {surface}*\n{headline}\nBrief: `{brief}`"
             self._slack.broadcast(slack_text)
-        else:
-            log.warning("agent-bus escalate: Slack not available — logged only. %s", slack_text)
 
-        # WebSocket event.
+        # WebSocket event for live orb/dashboard reactivity.
         self._emit_event({
             "type": "agent.escalate",
             "from": from_,
@@ -219,7 +231,7 @@ class AgentBusWatcher:
             "ts": int(time.time() * 1000),
         })
 
-        # Update status_bus so the dashboard surfaces it.
+        # Dashboard notification card via status_bus (polled every 4s).
         bus = self._get_status_bus()
         if bus is not None:
             current = bus.snapshot().get("pending_escalations", [])
@@ -229,45 +241,61 @@ class AgentBusWatcher:
                 "severity": severity,
                 "surface": surface,
                 "headline": headline,
-                "ts": msg.get("ts", ""),
+                "brief": brief,
+                "ts": ts,
             }
             bus.update(pending_escalations=[entry] + current[:9])  # keep last 10
 
     def _handle_question(self, msg: dict[str, Any]) -> None:
-        """Post question to Slack as a thread; store pending state for reply routing."""
+        """Write agent question to inbox.md + status_bus; store reply routing state.
+
+        Primary delivery is inbox.md and the dashboard's pending_questions card.
+        Kenneth answers via the dashboard reply input → POST /api/agent-reply.
+        Slack is an optional supplement when configured.
+        """
         from_ = msg.get("from", "agent")
         question = msg.get("question", "")
         reply_file = msg.get("reply_file", "")
         brief = msg.get("brief", "")
         msg_id = msg.get("id", "")
+        ts = msg.get("ts", time.strftime("%Y-%m-%dT%H:%M:%S"))
 
-        slack_text = (
-            f"*[question from {from_}]*\n{question}"
-            f"\n_Reply in this thread — your answer routes back to the agent._"
-            f"\nBrief: `{brief}`"
+        # Primary: inbox.md. Include the msg_id so Kenneth can reference it
+        # if he wants to reply via CLI.
+        inbox_line = (
+            f"[{ts}] [QUESTION from {from_}] {question}  "
+            f"(id: {msg_id} — answer via dashboard or: "
+            f"write reply to runtime/agent-replies/{msg_id}.md)  "
+            f"Brief: {brief}"
         )
+        self._append_inbox(inbox_line)
 
-        thread_ts = None
+        # Supplement: Slack when configured.
         if self._slack is not None:
-            # Post to alerts channel (or DM if no channel configured) and capture ts.
+            slack_text = (
+                f"*[question from {from_}]*\n{question}"
+                f"\n_Reply via dashboard or Slack thread._\nBrief: `{brief}`"
+            )
             thread_ts = self._post_question_slack(slack_text)
         else:
-            log.warning("agent-bus question: Slack not available — logged only. %s", question)
+            thread_ts = None
 
-        # Store pending state so we can route a reply.
+        # Store pending state for reply routing (dashboard or Slack thread).
         pending = {
             "msg_id": msg_id,
             "from": from_,
+            "question": question,
             "reply_file": reply_file,
             "slack_thread_ts": thread_ts,
-            "ts": msg.get("ts", ""),
+            "brief": brief,
+            "ts": ts,
         }
         pending_path = self._pending_dir / f"{msg_id}.json"
         tmp = pending_path.with_suffix(".json.tmp")
         tmp.write_text(json.dumps(pending, indent=2), encoding="utf-8")
         os.replace(tmp, pending_path)
 
-        # Update status_bus.
+        # Dashboard notification card via status_bus.
         bus = self._get_status_bus()
         if bus is not None:
             current = bus.snapshot().get("pending_questions", [])
@@ -275,7 +303,8 @@ class AgentBusWatcher:
                 "id": msg_id,
                 "from": from_,
                 "question": question[:200],
-                "ts": msg.get("ts", ""),
+                "brief": brief,
+                "ts": ts,
             }
             bus.update(pending_questions=[entry] + current[:9])
 
@@ -320,6 +349,15 @@ class AgentBusWatcher:
     # ------------------------------------------------------------------
     # Helpers
     # ------------------------------------------------------------------
+
+    def _append_inbox(self, line: str) -> None:
+        """Append one line to inbox.md. The primary no-credentials delivery path."""
+        inbox = self._repo_root / "inbox.md"
+        try:
+            with open(inbox, "a", encoding="utf-8") as f:
+                f.write(line + "\n")
+        except OSError:
+            log.warning("agent-bus: failed to append to inbox.md")
 
     def _post_question_slack(self, text: str) -> Optional[str]:
         """Post to the Slack alerts channel (env JARVIS_ALERTS_CHANNEL) or DM.

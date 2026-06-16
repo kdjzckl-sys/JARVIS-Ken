@@ -32,13 +32,21 @@ export function RollupClient({
   const [agents, setAgents] = useState(initialAgents);
   const [boards, setBoards] = useState(initialBoards);
 
+  type Escalation = { id: string; from: string; severity: string; surface: string; headline: string; brief: string; ts: string };
+  type PendingQuestion = { id: string; from: string; question: string; brief: string; ts: string };
+  const [escalations, setEscalations] = useState<Escalation[]>([]);
+  const [pendingQuestions, setPendingQuestions] = useState<PendingQuestion[]>([]);
+  const [replyText, setReplyText] = useState<Record<string, string>>({});
+  const [replyStatus, setReplyStatus] = useState<Record<string, "idle" | "sending" | "sent">>({});
+
   useEffect(() => {
     let cancelled = false;
     const tick = async () => {
       try {
-        const [aRes, kRes] = await Promise.all([
+        const [aRes, kRes, sRes] = await Promise.all([
           fetch("/api/agents", { cache: "no-store" }),
           fetch("/api/kpis", { cache: "no-store" }),
+          fetch("/api/status", { cache: "no-store" }),
         ]);
         if (aRes.ok) {
           const d = (await aRes.json()) as { agents?: AgentActivity[] };
@@ -48,16 +56,41 @@ export function RollupClient({
           const d = (await kRes.json()) as { boards?: KpiBoard[] };
           if (!cancelled && d.boards) setBoards(d.boards);
         }
+        if (sRes.ok) {
+          const d = (await sRes.json()) as { pending_escalations?: Escalation[]; pending_questions?: PendingQuestion[] };
+          if (!cancelled) {
+            setEscalations(d.pending_escalations ?? []);
+            setPendingQuestions(d.pending_questions ?? []);
+          }
+        }
       } catch {
         // keep last good snapshot
       }
     };
     const id = window.setInterval(tick, 4000);
+    tick();
     return () => {
       cancelled = true;
       window.clearInterval(id);
     };
   }, []);
+
+  async function sendReply(msgId: string) {
+    const text = replyText[msgId]?.trim();
+    if (!text) return;
+    setReplyStatus((s) => ({ ...s, [msgId]: "sending" }));
+    try {
+      await fetch("/api/agent-reply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ msg_id: msgId, text }),
+      });
+      setReplyStatus((s) => ({ ...s, [msgId]: "sent" }));
+      setPendingQuestions((qs) => qs.filter((q) => q.id !== msgId));
+    } catch {
+      setReplyStatus((s) => ({ ...s, [msgId]: "idle" }));
+    }
+  }
 
   // Vault search state
   const [query, setQuery] = useState("");
@@ -112,6 +145,54 @@ export function RollupClient({
       </header>
 
       <section className="flex-1 overflow-y-auto px-8 pb-8">
+        {/* Agent escalations */}
+        {escalations.map((esc) => (
+          <div key={esc.id} className="mb-3 flex flex-col gap-1 rounded-lg border border-red-500/60 bg-red-950/40 p-4">
+            <div className="flex items-baseline justify-between">
+              <span className="text-[11px] font-semibold uppercase tracking-wide2 text-red-300">
+                [{esc.severity}] {esc.from} — {esc.surface}
+              </span>
+              <span className="text-[10px] text-red-400/60">{fmt(esc.ts)}</span>
+            </div>
+            <span className="text-[12px] text-red-100">{esc.headline}</span>
+            <span className="truncate text-[10px] text-red-400/70">Brief: {esc.brief}</span>
+          </div>
+        ))}
+
+        {/* Agent questions awaiting reply */}
+        {pendingQuestions.map((q) => (
+          <div key={q.id} className="mb-3 rounded-lg border p-4" style={{ borderColor: "var(--accent-edge)", background: "var(--bg-raised)" }}>
+            <div className="flex items-baseline justify-between mb-1">
+              <span className="text-[11px] uppercase tracking-wide2 text-accent">question from {q.from}</span>
+              <span className="text-[10px] text-[var(--text-faint)]">{fmt(q.ts)}</span>
+            </div>
+            <p className="text-[12px] text-[var(--text)] mb-2">{q.question}</p>
+            {replyStatus[q.id] === "sent" ? (
+              <span className="text-[11px] text-green-400">answered ✓</span>
+            ) : (
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={replyText[q.id] ?? ""}
+                  onChange={(e) => setReplyText((r) => ({ ...r, [q.id]: e.target.value }))}
+                  onKeyDown={(e) => e.key === "Enter" && sendReply(q.id)}
+                  placeholder="Your answer…"
+                  className="flex-1 rounded border bg-transparent px-2 py-1 text-[12px] text-[var(--text)] placeholder-[var(--text-faint)] outline-none focus:border-accent"
+                  style={{ borderColor: "var(--accent-edge)" }}
+                />
+                <button
+                  onClick={() => sendReply(q.id)}
+                  disabled={replyStatus[q.id] === "sending"}
+                  className="rounded px-3 py-1 text-[11px] uppercase tracking-wide2 text-accent border disabled:opacity-50"
+                  style={{ borderColor: "var(--accent-edge)" }}
+                >
+                  {replyStatus[q.id] === "sending" ? "…" : "send"}
+                </button>
+              </div>
+            )}
+          </div>
+        ))}
+
         {errors.length > 0 ? (
           <div className="mb-4 flex flex-col gap-1 rounded-lg border border-red-500/40 bg-red-950/30 p-4">
             <span className="text-[10px] uppercase tracking-wide2 text-red-300">
