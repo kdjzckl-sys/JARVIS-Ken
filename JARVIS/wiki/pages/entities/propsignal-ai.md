@@ -2,8 +2,8 @@
 title: PropSignal AI
 type: entity
 created: 2026-05-22
-last_updated: 2026-05-26
-sources: [2026-05-22-ultron-prop-signal-client-readiness, 2026-05-25-vision-supabase-row-level-security, 2026-05-26-vision-jwt-vs-sessions-supabase-nextjs]
+last_updated: 2026-06-16
+sources: [2026-05-22-ultron-prop-signal-client-readiness, 2026-05-25-vision-supabase-row-level-security, 2026-05-26-vision-jwt-vs-sessions-supabase-nextjs, 2026-06-16-chatgpt-memory-export]
 tags: [auctus, product, real-estate, prop-tech, pre-mls, supabase, streamlit]
 status: stub
 ---
@@ -58,6 +58,22 @@ Per Ultron's Section 4, week-by-week (verbatim):
 ## Relation to Auctus
 
 PropSignal AI is **product-shaped** where the other Auctus wedges ([[healthcare-front-office]], [[hudson-county-landlord-ops-bundle]], [[broker-back-office-bundle]]) are **bundle-shaped** (recurring service + light tooling). If the auth + tenant rebuild ships clean, PropSignal becomes a third pattern in the Auctus catalog: licensed software with per-tenant deployment. If it doesn't, the audit's Section 4 punch-list is the cost-to-shipping that determines whether the product line is worth the maintenance vs going pure-services.
+
+## LLM-sourced (unverified) — idea lineage
+
+From Kenneth's ChatGPT memory export ([[2026-06-16-chatgpt-memory-export]]). First-party self-reports captured by an LLM — `status: speculative`, never load-bearing (CLAUDE.md §10). These are the **precursor ideas that became PropSignal**, not facts about the current product (which is documented in the trusted body above from Ultron/Vision audits).
+
+The lineage, in order (Mar 2026):
+
+- **Public-documents lead-source list** → CSV/Excel of RE lead sources from public records (early-Mar). (LLM-only — needs primary source)
+- **Hoboken/JC cold-call list generator** (Relevance AI) — scrape phone numbers for RE firms in Hoboken/Jersey City. (LLM-only — needs primary source)
+- **DistressBuild Lead Engine** — autonomous trigger logic over distress signals (Mar 20). (LLM-only — needs primary source)
+- **Construction-firm project agent PRD** — high-intent renovation leads pulled from public datasets (Mar 24). (LLM-only — needs primary source)
+- **HNW-homeowner construction platform PRD** — HNW homeowners, high-value homes, renovation cost estimates for any condition, satellite imagery (Mar 24). (LLM-only — needs primary source)
+
+Plus a memory entry literally labeled "PropSignal / lead-ops" — RE/construction workflow automation, lead mgmt, CRM export, prioritization of code violations / fire damage / vacant / structural distress; fields = lead score, tier, distress severity, property value, renovation estimate, escalation, contact status. The direct conceptual ancestor of the audited product. (LLM-only — needs primary source)
+
+Read together, these show PropSignal didn't arrive whole — it condensed out of a quarter of construction/renovation/distress lead-gen prototypes, all aimed at the same Hudson-County RE operator the live product targets.
 
 ## Agent research feeds
 

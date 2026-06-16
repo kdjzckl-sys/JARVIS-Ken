@@ -3,7 +3,7 @@ title: Auctus Systems & Ops
 type: entity
 created: 2026-05-18
 last_updated: 2026-06-16
-sources: [2026-05-18-waiting-for-motivation-rethink, 2026-05-19-mercedes-healthcare-front-office-wedge, 2026-05-19-bmw-healthcare-front-office-leads, 2026-05-19-aston-healthcare-front-office-linkedin, 2026-05-20-mercedes-real-estate, 2026-05-21-bmw-hudson-county-real-estate-call-ready, 2026-05-22-ultron-prop-signal-client-readiness, 2026-05-22-bmw-hudson-county-re-brokers-full, 2026-05-26-bmw-hudson-county-re-brokerages-200, 2026-05-26-bmw-nj-nymetro-landlord-ops-title-expansion, 2026-06-02-bmw-hudson-county-re-brokerages-netnew, 2026-06-15-generative-ai-for-managerial-decision-making-under-ambiguity, 2026-06-16-agentleak-a-benchmark-for-internal-channel-privacy-leakage-i, 2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate, 2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-06-16-toolself-unifying-task-execution-and-self-reconfiguration-vi]
+sources: [2026-05-18-waiting-for-motivation-rethink, 2026-05-19-mercedes-healthcare-front-office-wedge, 2026-05-19-bmw-healthcare-front-office-leads, 2026-05-19-aston-healthcare-front-office-linkedin, 2026-05-20-mercedes-real-estate, 2026-05-21-bmw-hudson-county-real-estate-call-ready, 2026-05-22-ultron-prop-signal-client-readiness, 2026-05-22-bmw-hudson-county-re-brokers-full, 2026-05-26-bmw-hudson-county-re-brokerages-200, 2026-05-26-bmw-nj-nymetro-landlord-ops-title-expansion, 2026-06-02-bmw-hudson-county-re-brokerages-netnew, 2026-06-15-generative-ai-for-managerial-decision-making-under-ambiguity, 2026-06-16-agentleak-a-benchmark-for-internal-channel-privacy-leakage-i, 2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate, 2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-06-16-toolself-unifying-task-execution-and-self-reconfiguration-vi, 2026-06-16-chatgpt-memory-export]
 tags: [auctus, venture, cashflow-business]
 status: draft
 ---
@@ -68,6 +68,15 @@ Pipeline against SMART (2026-05-18-waiting-for-motivation-rethink):
 
 "Cashflow business" is the meaning layer (the *why*) — funds Alt. Ego. That's solid. The SMART layer is empty. Per Topor, this is the "exercise more" failure mode. Fill in once verticals and pricing solidify via Mercedes/Aston outputs.
 
+## LLM-sourced (unverified)
+
+From Kenneth's ChatGPT memory export ([[2026-06-16-chatgpt-memory-export]]). First-party self-reports captured by an LLM — `status: speculative`, never load-bearing (CLAUDE.md §10).
+
+- **Founded Jan 2026** — resume line "Founder/Consultant, Jan 2026–Present." (LLM-only — needs primary source)
+- **Origin wedge = local Hoboken / Jersey City professional-services + real estate.** This is **narrower than the current page framing** ("small, medium, and large businesses"); the dump's earliest framing is explicitly local-service-business (à la Seton Hall CYC), AI growth+ops for Hoboken/JC across industries. (LLM-only — needs primary source)
+- **Pricing ~$5–6k initial fee + ~$2k/mo retainer.** (LLM-only — needs primary source)
+- **Earliest named prospects:** Corcoran Group Hoboken (targeted for a strategy call, Jan 2026) + Vessel Mobile Detailing (first unofficial client, via Instagram). (LLM-only — needs primary source)
+
 ## Agent research feeds
 
 Auctus is the hub of one of the two wiki webs (see `wiki/CLAUDE.md` §7a). Three subagents feed this page; every brief they produce is ingested as a source page that links back here.
@@ -94,6 +103,10 @@ Healthcare-front-office briefs ingested 2026-05-20 as a coordinated set (concept
 - [[2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate]] — arXiv preprint on multi-agent debate architecture. Core finding: unguided initialization causes all agents to adopt identical reasoning paths, so "debate" collapses to majority voting over duplicated answers. Fix: seed agents on diverse solution paths before debate begins (Path Generation Agent), then critique reasoning steps not outputs (process-centric debate). Applies to any Auctus multi-agent reasoning pipeline — debate homogeneity is a design constraint, not just a research finding. See [[multi-agent-debate]].
 - [[2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe]] — arXiv preprint on agentic AI evaluation methodology. BizBench domain matches Auctus multi-agent business deliverables. Core finding: two-layer evaluation (stable skills + claim-level assessment with evidence-dependency gating) outperforms holistic LLM-as-a-judge in stability and failure-mode detection. Evidence-dependency gating is the operational pattern: any business recommendation built on a refuted premise is invalidated before the deliverable ships. See [[agentic-evaluation]].
 - [[2026-06-16-toolself-unifying-task-execution-and-self-reconfiguration-vi]] — arXiv preprint on runtime self-reconfiguration for LLM agents. Core finding: treating configuration updates as tools in the agent's action space gains 28.8 points over static-configuration baseline after CAT training. Applies to any Auctus multi-agent client build where a static pipeline degrades when domain shifts mid-run. See [[runtime-agent-adaptation]].
+
+## Sources (non-agent)
+
+- [[2026-06-16-chatgpt-memory-export]] — Kenneth's ChatGPT memory dump. Source of the `## LLM-sourced (unverified)` section above (founding date, origin wedge, pricing, first prospects). Speculative; the local-service origin framing is narrower than this page's current top line — flag for reconciliation, do not promote without a primary source.
 
 ## Related
 

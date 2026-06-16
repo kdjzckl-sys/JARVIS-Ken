@@ -15,6 +15,17 @@ Long-term continuity. What JARVIS should keep remembering about Kenneth and the 
 - Internships: Investment Banking Intern at Acquisition Network (M&A deal sourcing). Summer 2026 intern: undecided.
 - Carries multiple concurrent roles. The expensive cost isn't context switching — it's the background-tab tax from areas not currently being touched.
 
+## Imported from ChatGPT memory (2026-06-16)
+
+Durable facts pulled from Kenneth's ChatGPT saved memory. Conflicts with the starter block were reconciled before saving; stale/ephemeral items were dropped.
+
+- School: **Seton Hall University** (Stillman School of Business), South Orange NJ. **B.S. in Business, Mathematical Finance major**, expected class of 2029, GPA 3.8. Hoboken NJ resident; Hoboken High School class of 2025 (prior: HS for Climate Justice 2022–23, St. John's Prep 2021–22). *[Degree reconciliation — ChatGPT had both "B.S. Business" and "B.S. Mathematical Finance"; correct if wrong.]*
+- Languages: English & Spanish fluent; Tamil conversational.
+- Auctus economics: standard offer is **~$5–6k initial fee + ~$2k/mo retainer**; founded Jan 2026; origin wedge was local Hoboken/Jersey City professional-services + real estate (later scaled to the SMB→enterprise framing in the starter block).
+- Concurrent roles beyond Acquisition Network (IB intern, deal sourcing, Oct 2025–present): **Hall Street Fund / SMIF** (Equity Research Analyst / Portfolio Manager / Freshman Ambassador), **Consult Your Community** (Business Analyst, ex-IMPACT), **Stillman Exchange** (staff writer), **Chess Club captain**.
+- Interests/hobbies beyond training: competitive chess, trumpet, music production, cooking, pool, reading — alongside the known lacrosse/basketball/lifting.
+- Experience credentials: Forage virtual programs (CBRE CRE, Citi Market Quant, BofA Global Markets S&T, JPM Risk); certs/training — BCG Strategy Consulting, Envestnet on Campus, Citi Markets S&T.
+
 ---
 
 This file accumulates over time. `/wrap` appends here when something is worth remembering long-term.
