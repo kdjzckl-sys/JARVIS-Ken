@@ -201,6 +201,7 @@
   },
   "active": "7b51d9ba4828aa5c",
   "lastOpenFiles": [
+    "wiki/raw/agents/maybach",
     "wiki/raw/agents/vision/2026-06-16-alt-ego-production-readiness-standard.md",
     "wiki/raw/agents/vision/2026-06-16-alt-ego-production-readiness-standard.md.tmp.27240.fa3be0f62295",
     "wiki/index.md.tmp.23704.73ba59237d9d",
@@ -235,7 +236,6 @@
     "wiki/raw/agents/bmw/2026-06-16-nj-ex-hudson-rentcontrol-pm.md",
     "wiki/raw/agents/vision/2026-06-16-public-key-crypto-signatures-vs-encryption-tls-handshake.md",
     "wiki/raw/agents/rolls/2026-06-13-auctus-weekly-rollup.md",
-    "wiki/raw/agents/aston/2026-06-16-auctus-launch-batch.md",
-    "wiki/pages/concepts/llm-sycophancy.md"
+    "wiki/raw/agents/aston/2026-06-16-auctus-launch-batch.md"
   ]
 }
