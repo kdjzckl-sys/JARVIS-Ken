@@ -69,16 +69,18 @@ This chart is the deterministic input the [[edt-jungian-identity-prototype]] and
 
 (2026-06-16-chatgpt-memory-export, confirmed by Kenneth 2026-06-16)
 
-## LLM-sourced (unverified)
+## Languages
 
-From Kenneth's ChatGPT memory export ([[2026-06-16-chatgpt-memory-export]]). First-party self-reports captured by an LLM — `status: speculative`, never load-bearing (CLAUDE.md §10). Confirmed items (degree, role roster, origin chart, archetype laws, and Alt. Ego framing) have been promoted to the trusted body above. Dropped per Kenneth's explicit choice (raw file only): religion, the crush, wake times, the Micro Ch.1 study notes, the ChatGPT account email/handle.
+- English & Spanish fluent; Tamil conversational. (2026-06-16-chatgpt-memory-export, confirmed by Kenneth 2026-06-16)
 
-### Languages
-- English & Spanish fluent; Tamil conversational. (LLM-only — needs primary source)
+## Case-comp track record
 
-### Case-comp track record
-- **Point72 Case Study** — three-statement model, DCF, sensitivity, trading comps for **Li Auto**; Buy recommendation. (LLM-only — needs primary source)
-- **Crowe National Case Competition** — **AuraFlow**, an ethical-tech platform; business model + GTM + $1.1M budget. (LLM-only — needs primary source)
+- **Point72 Case Study** — three-statement model, DCF, sensitivity, trading comps for **Li Auto**; Buy recommendation. (2026-06-16-chatgpt-memory-export, confirmed by Kenneth 2026-06-16)
+- **Crowe National Case Competition** — **AuraFlow**, an ethical-tech platform; business model + GTM + $1.1M budget. (2026-06-16-chatgpt-memory-export, confirmed by Kenneth 2026-06-16)
+
+## Dropped on import
+
+From the ChatGPT memory export ([[2026-06-16-chatgpt-memory-export]]), Kenneth chose to leave these in the raw file only (never promoted to the wiki): religion, the crush, wake times, the Micro Ch.1 study notes, the ChatGPT account email/handle.
 
 ## Related
 

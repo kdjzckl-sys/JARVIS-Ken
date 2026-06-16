@@ -68,14 +68,12 @@ Pipeline against SMART (2026-05-18-waiting-for-motivation-rethink):
 
 "Cashflow business" is the meaning layer (the *why*) — funds Alt. Ego. That's solid. The SMART layer is empty. Per Topor, this is the "exercise more" failure mode. Fill in once verticals and pricing solidify via Mercedes/Aston outputs.
 
-## LLM-sourced (unverified)
+## Founding and origin (confirmed)
 
-From Kenneth's ChatGPT memory export ([[2026-06-16-chatgpt-memory-export]]). First-party self-reports captured by an LLM — `status: speculative`, never load-bearing (CLAUDE.md §10).
-
-- **Founded Jan 2026** — resume line "Founder/Consultant, Jan 2026–Present." (LLM-only — needs primary source)
-- **Origin wedge = local Hoboken / Jersey City professional-services + real estate.** This is **narrower than the current page framing** ("small, medium, and large businesses"); the dump's earliest framing is explicitly local-service-business (à la Seton Hall CYC), AI growth+ops for Hoboken/JC across industries. (LLM-only — needs primary source)
-- **Pricing ~$5–6k initial fee + ~$2k/mo retainer.** (LLM-only — needs primary source)
-- **Earliest named prospects:** Corcoran Group Hoboken (targeted for a strategy call, Jan 2026) + Vessel Mobile Detailing (first unofficial client, via Instagram). (LLM-only — needs primary source)
+- **Founded Jan 2026** — resume line "Founder/Consultant, Jan 2026–Present." (2026-06-16-chatgpt-memory-export, confirmed by Kenneth 2026-06-16)
+- **Historical origin wedge = local Hoboken / Jersey City professional-services + real estate.** The earliest framing was explicitly local-service-business (à la Seton Hall CYC) — AI growth + ops for Hoboken/JC across industries. This is the venture's *origin*, narrower than the current "small, medium, and large businesses" framing it has since broadened to. (2026-06-16-chatgpt-memory-export, confirmed by Kenneth 2026-06-16)
+- **Pricing ~$5–6k initial fee + ~$2k/mo retainer.** (2026-06-16-chatgpt-memory-export, confirmed by Kenneth 2026-06-16)
+- **Earliest named prospects:** Corcoran Group Hoboken (targeted for a strategy call, Jan 2026) + Vessel Mobile Detailing (first unofficial client, via Instagram). (2026-06-16-chatgpt-memory-export, confirmed by Kenneth 2026-06-16)
 
 ## Agent research feeds
 
@@ -106,7 +104,7 @@ Healthcare-front-office briefs ingested 2026-05-20 as a coordinated set (concept
 
 ## Sources (non-agent)
 
-- [[2026-06-16-chatgpt-memory-export]] — Kenneth's ChatGPT memory dump. Source of the `## LLM-sourced (unverified)` section above (founding date, origin wedge, pricing, first prospects). Speculative; the local-service origin framing is narrower than this page's current top line — flag for reconciliation, do not promote without a primary source.
+- [[2026-06-16-chatgpt-memory-export]] — Kenneth's ChatGPT memory dump. Source of the `## Founding and origin (confirmed)` section above (founding date, origin wedge, pricing, first prospects), all confirmed by Kenneth 2026-06-16. The local-service origin framing is the venture's historical starting point — narrower than the current top line because Auctus has since broadened, not a contradiction.
 
 ## Related
 
