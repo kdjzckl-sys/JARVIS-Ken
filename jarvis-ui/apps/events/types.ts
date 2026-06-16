@@ -53,4 +53,14 @@ export type JarvisEvent =
       task: string;
       ts: number;
       correlationId?: string;
+    }
+  // Agent bus escalation — urgent finding posted to Slack by the watcher.
+  | {
+      type: "agent.escalate";
+      from: string;
+      severity: "P0" | "P1" | "P2";
+      surface: string;
+      headline: string;
+      brief: string;
+      ts: number;
     };

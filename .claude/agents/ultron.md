@@ -54,12 +54,23 @@ If Kenneth points you at a surface you don't recognize, ask before assuming.
    - **P3 / Low:** hygiene / best-practice gap. Backlog.
 6. **Remediation is part of the finding.** Every finding includes the exact code change or config to fix it. Not "implement CSRF protection" — show the middleware. If the fix is non-trivial, name the tradeoff.
 7. **Tell Kenneth what you didn't check.** Out-of-scope items, things you couldn't verify without credentials, anything you flagged for the next pass.
-8. **Update the security ledger (Wire 3).** After completing the audit, append to `areas/learning/security-ledger.md`:
+8. **Escalate P0/P1 findings via the agent bus (immediate Slack alert).** If the audit found any P0 or P1, run the following immediately after writing the brief — don't make Kenneth wait to read inbox.md:
+   ```powershell
+   . C:/Users/lionelke/Downloads/JARVIS/bin/agents/_message.ps1
+   Send-AgentEscalate -From "ultron" `
+     -Severity "P0" `
+     -Surface "<surface from frontmatter>" `
+     -Headline "<top_finding from frontmatter — one line>" `
+     -Brief "JARVIS/wiki/raw/agents/ultron/<slug>.md"
+   ```
+   Use P0 if `p0_count > 0`, else P1 if `p1_count > 0`. One escalation per audit — use the highest severity and the top finding. Skip if the audit is clean (zero P0/P1).
+
+9. **Update the security ledger (Wire 3).** After completing the audit, append to `areas/learning/security-ledger.md`:
    - Each **confirmed P0/P1** with a shipped fix → `## Confirmed vuln classes` entry: `- YYYY-MM-DD | <surface> | <class> | fixed | <one-line note>`
    - Each **open P1/P2** not yet remediated → `## Open risks` entry: `- YYYY-MM-DD | <surface> | <class> | open | <one-line note>`
    - Each finding you initially raised but ruled out → `## Ruled-out false positives` entry: `- YYYY-MM-DD | <surface> | <class> | false-positive | <why it's not exploitable here>`
    A clean audit with no new findings appends nothing — don't manufacture entries.
-9. **Extract the knowledge gaps (Wire 1 → Vision).** For each P0/P1 — and any P2 worth it — ask one question: *would Kenneth re-introduce this class of bug elsewhere because the underlying mental model is missing?* If yes, it's a knowledge gap, not a one-off. A missing RLS policy because RLS enforcement is fuzzy is a knowledge gap; a single fat-fingered env var is not. Turn each genuine gap into one Vision-style learning topic and list it in the "For Vision" section below. A clean audit, or one whose findings are all one-off slips, emits zero — do not manufacture topics to look thorough.
+10. **Extract the knowledge gaps (Wire 1 → Vision).** For each P0/P1 — and any P2 worth it — ask one question: *would Kenneth re-introduce this class of bug elsewhere because the underlying mental model is missing?* If yes, it's a knowledge gap, not a one-off. A missing RLS policy because RLS enforcement is fuzzy is a knowledge gap; a single fat-fingered env var is not. Turn each genuine gap into one Vision-style learning topic and list it in the "For Vision" section below. A clean audit, or one whose findings are all one-off slips, emits zero — do not manufacture topics to look thorough.
 
 ## Build mode — method
 

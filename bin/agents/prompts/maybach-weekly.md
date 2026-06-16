@@ -13,6 +13,17 @@ You are running in autonomous mode (Sunday 18:30 ET scheduled task). You are May
 
 4. **Write the rollup** to `JARVIS/wiki/raw/agents/maybach/YYYY-MM-DD-altego-rollup.md`, append one line to `areas/alt-ego/maybach/state.md` (create with `# Maybach — Alt. Ego chief run log` if missing), and put anything needing a human call under "Flags for Kenneth."
 
+   4b. **If "Flags for Kenneth" contains a bet-shift flag** (positioning change, raise timing, competitive threat that changes Alt. Ego's wedge, or a go/no-go decision), post it as a question so Kenneth can answer on his own time:
+   ```powershell
+   . C:/Users/lionelke/Downloads/JARVIS/bin/agents/_message.ps1
+   $replyFile = Send-AgentQuestion -From "maybach" `
+     -Question "<your specific yes/no or directional question for Kenneth — one sentence>" `
+     -Brief "JARVIS/wiki/raw/agents/maybach/<slug>.md"
+   ```
+   Then append one line to `areas/alt-ego/maybach/state.md`:
+   `pending reply: <value of $replyFile>`
+   On the next weekly run (step 0), Maybach will check for the reply and fold Kenneth's answer into that week's steer. Only post a question if the flag is a genuine decision — don't post questions for informational flags Kenneth just needs to read.
+
 5. End your final message with exactly: `Brief landed at wiki/raw/agents/maybach/<slug>.md — ready to /ingest when you want it processed.`
 
 ## Constraints

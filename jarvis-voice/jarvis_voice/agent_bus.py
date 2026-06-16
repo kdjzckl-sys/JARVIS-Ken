@@ -1,0 +1,412 @@
+"""Agent message bus watcher.
+
+Polls runtime/agent-bus.jsonl every `poll_interval_s` seconds and routes
+new messages:
+
+  agent.dispatch  → dispatch_async to the target agent via Hermes
+  agent.escalate  → Slack broadcast + WebSocket event + status_bus update
+  agent.question  → Slack thread post + pending-questions/<id>.json
+                    Kenneth replies in the Slack thread; SlackChannel calls
+                    handle_slack_reply() which writes the reply to a file
+                    the next agent run can read via Get-AgentReply.
+
+Cursor state is kept in runtime/agent-bus-cursor.json so the watcher
+survives restarts without reprocessing old messages.
+"""
+from __future__ import annotations
+
+import json
+import logging
+import os
+import threading
+import time
+from pathlib import Path
+from typing import TYPE_CHECKING, Any, Optional
+
+if TYPE_CHECKING:
+    from .slack_channel import SlackChannel
+    from .subagent_client import SubagentClient
+
+log = logging.getLogger("jarvis_voice.agent_bus")
+
+_POLL_INTERVAL_S = 4.0
+
+
+class AgentBusWatcher:
+    """Daemon thread that tails runtime/agent-bus.jsonl and routes messages."""
+
+    def __init__(
+        self,
+        repo_root: Path,
+        slack_channel: Optional["SlackChannel"],
+        subagent_client: Optional["SubagentClient"],
+        poll_interval_s: float = _POLL_INTERVAL_S,
+    ) -> None:
+        self._repo_root = Path(repo_root)
+        self._bus_file = self._repo_root / "runtime" / "agent-bus.jsonl"
+        self._cursor_file = self._repo_root / "runtime" / "agent-bus-cursor.json"
+        self._replies_dir = self._repo_root / "runtime" / "agent-replies"
+        self._pending_dir = self._repo_root / "runtime" / "pending-questions"
+        self._slack = slack_channel
+        self._subagent = subagent_client
+        self._poll = poll_interval_s
+        self._stop_event = threading.Event()
+        self._thread: Optional[threading.Thread] = None
+        # Ref to the StatusBus singleton (imported lazily to avoid circular imports).
+        self._status_bus = None
+
+        # Ensure dirs exist.
+        self._replies_dir.mkdir(parents=True, exist_ok=True)
+        self._pending_dir.mkdir(parents=True, exist_ok=True)
+        self._bus_file.touch(exist_ok=True)
+
+    # ------------------------------------------------------------------
+    # Lifecycle
+    # ------------------------------------------------------------------
+
+    def start(self) -> None:
+        self._thread = threading.Thread(
+            target=self._loop, name="agent-bus-watcher", daemon=True
+        )
+        self._thread.start()
+        log.info("AgentBusWatcher started (poll=%.1fs, bus=%s)", self._poll, self._bus_file)
+
+    def stop(self) -> None:
+        self._stop_event.set()
+        if self._thread is not None:
+            self._thread.join(timeout=10)
+
+    # ------------------------------------------------------------------
+    # Main loop
+    # ------------------------------------------------------------------
+
+    def _loop(self) -> None:
+        while not self._stop_event.is_set():
+            try:
+                self._tick()
+            except Exception:
+                log.exception("AgentBusWatcher tick failed.")
+            self._stop_event.wait(self._poll)
+
+    def _tick(self) -> None:
+        last_line = self._read_cursor()
+        try:
+            lines = self._bus_file.read_text(encoding="utf-8").splitlines()
+        except OSError:
+            return
+        new_lines = lines[last_line:]
+        if not new_lines:
+            return
+        for i, raw in enumerate(new_lines):
+            raw = raw.strip()
+            if not raw:
+                continue
+            try:
+                msg = json.loads(raw)
+            except json.JSONDecodeError:
+                log.warning("agent-bus: bad JSON at line %d: %r", last_line + i, raw[:80])
+                continue
+            self._process_message(msg)
+        self._write_cursor(last_line + len(new_lines))
+
+    # ------------------------------------------------------------------
+    # Cursor
+    # ------------------------------------------------------------------
+
+    def _read_cursor(self) -> int:
+        try:
+            data = json.loads(self._cursor_file.read_text(encoding="utf-8"))
+            return int(data.get("last_line", 0))
+        except (OSError, ValueError, json.JSONDecodeError):
+            return 0
+
+    def _write_cursor(self, last_line: int) -> None:
+        tmp = self._cursor_file.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps({"last_line": last_line}), encoding="utf-8")
+        os.replace(tmp, self._cursor_file)
+
+    # ------------------------------------------------------------------
+    # Dispatch
+    # ------------------------------------------------------------------
+
+    def _process_message(self, msg: dict[str, Any]) -> None:
+        msg_type = msg.get("type", "")
+        msg_id = msg.get("id", "?")
+        log.info("agent-bus: processing %s (id=%s from=%s)", msg_type, msg_id, msg.get("from"))
+        try:
+            if msg_type == "agent.dispatch":
+                self._handle_dispatch(msg)
+            elif msg_type == "agent.escalate":
+                self._handle_escalate(msg)
+            elif msg_type == "agent.question":
+                self._handle_question(msg)
+            else:
+                log.debug("agent-bus: unknown type %r — skipping", msg_type)
+        except Exception:
+            log.exception("agent-bus: failed to handle message id=%s", msg_id)
+
+    def _handle_dispatch(self, msg: dict[str, Any]) -> None:
+        """Route agent.dispatch → dispatch_async to target agent via Hermes."""
+        to = msg.get("to", "")
+        task = msg.get("task", "")
+        context_brief = msg.get("context_brief", "")
+        priority = msg.get("priority", "normal")
+        from_ = msg.get("from", "bus")
+
+        if not to or not task:
+            log.warning("agent-bus dispatch missing 'to' or 'task': %s", msg.get("id"))
+            return
+
+        # Prepend context brief (first 2000 chars) if provided.
+        if context_brief:
+            brief_path = self._repo_root / context_brief
+            try:
+                ctx = brief_path.read_text(encoding="utf-8")[:2000]
+                task = f"[Context from {context_brief}]\n{ctx}\n\n---\n\n{task}"
+            except OSError:
+                log.warning("agent-bus: context_brief not found: %s", context_brief)
+
+        if self._subagent is None:
+            log.warning("agent-bus: no SubagentClient — cannot dispatch %s", to)
+            return
+
+        def _on_done(result, exc):
+            if exc:
+                log.error("agent-bus: dispatch to %s failed: %s", to, exc)
+                self._append_result(msg["id"], to, "error", str(exc))
+            else:
+                log.info("agent-bus: dispatch to %s complete", to)
+                self._append_result(msg["id"], to, "dispatched", "")
+
+        from .subagent_client import dispatch_async
+        dispatch_async(self._subagent, to, task, on_done=_on_done)
+
+        # Emit handoff event to the WebSocket bus.
+        self._emit_event({
+            "type": "agent.handoff",
+            "from": from_,
+            "agent": to,
+            "task": task[:120],
+            "ts": int(time.time() * 1000),
+        })
+
+        # Slack ping for high-priority dispatches.
+        if priority == "high" and self._slack is not None:
+            self._slack.broadcast(f"[dispatch] {from_} → {to}: {task[:120]}")
+
+    def _handle_escalate(self, msg: dict[str, Any]) -> None:
+        """Post urgent finding to Slack + WebSocket + status_bus."""
+        from_ = msg.get("from", "agent")
+        severity = msg.get("severity", "P?")
+        surface = msg.get("surface", "unknown")
+        headline = msg.get("headline", "")
+        brief = msg.get("brief", "")
+
+        slack_text = f"*[{severity}] {from_} — {surface}*\n{headline}\nBrief: `{brief}`"
+        if self._slack is not None:
+            self._slack.broadcast(slack_text)
+        else:
+            log.warning("agent-bus escalate: Slack not available — logged only. %s", slack_text)
+
+        # WebSocket event.
+        self._emit_event({
+            "type": "agent.escalate",
+            "from": from_,
+            "severity": severity,
+            "surface": surface,
+            "headline": headline,
+            "brief": brief,
+            "ts": int(time.time() * 1000),
+        })
+
+        # Update status_bus so the dashboard surfaces it.
+        bus = self._get_status_bus()
+        if bus is not None:
+            current = bus.snapshot().get("pending_escalations", [])
+            entry = {
+                "id": msg.get("id", ""),
+                "from": from_,
+                "severity": severity,
+                "surface": surface,
+                "headline": headline,
+                "ts": msg.get("ts", ""),
+            }
+            bus.update(pending_escalations=[entry] + current[:9])  # keep last 10
+
+    def _handle_question(self, msg: dict[str, Any]) -> None:
+        """Post question to Slack as a thread; store pending state for reply routing."""
+        from_ = msg.get("from", "agent")
+        question = msg.get("question", "")
+        reply_file = msg.get("reply_file", "")
+        brief = msg.get("brief", "")
+        msg_id = msg.get("id", "")
+
+        slack_text = (
+            f"*[question from {from_}]*\n{question}"
+            f"\n_Reply in this thread — your answer routes back to the agent._"
+            f"\nBrief: `{brief}`"
+        )
+
+        thread_ts = None
+        if self._slack is not None:
+            # Post to alerts channel (or DM if no channel configured) and capture ts.
+            thread_ts = self._post_question_slack(slack_text)
+        else:
+            log.warning("agent-bus question: Slack not available — logged only. %s", question)
+
+        # Store pending state so we can route a reply.
+        pending = {
+            "msg_id": msg_id,
+            "from": from_,
+            "reply_file": reply_file,
+            "slack_thread_ts": thread_ts,
+            "ts": msg.get("ts", ""),
+        }
+        pending_path = self._pending_dir / f"{msg_id}.json"
+        tmp = pending_path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(pending, indent=2), encoding="utf-8")
+        os.replace(tmp, pending_path)
+
+        # Update status_bus.
+        bus = self._get_status_bus()
+        if bus is not None:
+            current = bus.snapshot().get("pending_questions", [])
+            entry = {
+                "id": msg_id,
+                "from": from_,
+                "question": question[:200],
+                "ts": msg.get("ts", ""),
+            }
+            bus.update(pending_questions=[entry] + current[:9])
+
+    # ------------------------------------------------------------------
+    # Slack reply routing (called from SlackChannel._on_request)
+    # ------------------------------------------------------------------
+
+    def handle_slack_reply(self, thread_ts: str, text: str) -> bool:
+        """Try to route a Slack thread reply to a pending question's reply_file.
+
+        Returns True if the reply was routed (caller should NOT pass to orchestrator),
+        False if no pending question matches this thread.
+        """
+        for pending_file in self._pending_dir.glob("*.json"):
+            try:
+                data = json.loads(pending_file.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            if data.get("slack_thread_ts") == thread_ts:
+                reply_file = Path(data["reply_file"])
+                reply_file.parent.mkdir(parents=True, exist_ok=True)
+                reply_file.write_text(text.strip(), encoding="utf-8")
+                log.info(
+                    "agent-bus: reply from Slack routed to %s (question from %s)",
+                    reply_file, data.get("from"),
+                )
+                pending_file.unlink(missing_ok=True)
+                # Ack back in Slack.
+                if self._slack is not None:
+                    self._slack.broadcast(
+                        f"Got it — routing your answer to {data.get('from', 'the agent')}."
+                    )
+                # Remove from status_bus pending list.
+                bus = self._get_status_bus()
+                if bus is not None:
+                    msg_id = data.get("msg_id", "")
+                    current = bus.snapshot().get("pending_questions", [])
+                    bus.update(pending_questions=[q for q in current if q.get("id") != msg_id])
+                return True
+        return False
+
+    # ------------------------------------------------------------------
+    # Helpers
+    # ------------------------------------------------------------------
+
+    def _post_question_slack(self, text: str) -> Optional[str]:
+        """Post to the Slack alerts channel (env JARVIS_ALERTS_CHANNEL) or DM.
+        Returns the message ts for thread reply detection."""
+        if self._slack is None or self._slack._web is None:
+            return None
+        alerts_channel = os.environ.get("JARVIS_ALERTS_CHANNEL", "").strip()
+        try:
+            if alerts_channel:
+                resp = self._slack._web.chat_postMessage(channel=alerts_channel, text=text)
+                return resp.get("ts")
+            else:
+                # Fall back to DM broadcast — ts not trackable across multiple DMs,
+                # so questions via DM won't get reply-routing. Log a warning.
+                log.warning(
+                    "JARVIS_ALERTS_CHANNEL not set — question posted as DM broadcast; "
+                    "Slack thread reply routing disabled for this question."
+                )
+                self._slack.broadcast(text)
+                return None
+        except Exception:
+            log.exception("agent-bus: failed to post question to Slack")
+            return None
+
+    def _append_result(self, for_id: str, to: str, status: str, detail: str) -> None:
+        """Write an agent.dispatch_result line to the bus (informational)."""
+        ts = time.strftime("%Y-%m-%dT%H:%M:%S")
+        obj = {
+            "id": f"{ts}-watcher-result",
+            "ts": ts,
+            "from": "_watcher",
+            "type": "agent.dispatch_result",
+            "for_id": for_id,
+            "to": to,
+            "status": status,
+            "detail": detail,
+        }
+        line = json.dumps(obj)
+        try:
+            with open(self._bus_file, "a", encoding="utf-8") as f:
+                f.write(line + "\n")
+        except OSError:
+            log.warning("agent-bus: failed to append dispatch_result")
+
+    def _emit_event(self, event: dict[str, Any]) -> None:
+        """POST to the local WebSocket event bus (port 8300). Fire-and-forget."""
+        import urllib.request
+        import urllib.error
+        try:
+            body = json.dumps(event).encode("utf-8")
+            req = urllib.request.Request(
+                "http://127.0.0.1:8300/emit",
+                data=body,
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            urllib.request.urlopen(req, timeout=2)
+        except Exception:
+            pass  # event bus may not be running; never block the watcher
+
+    def _get_status_bus(self):
+        if self._status_bus is None:
+            try:
+                from .status_bus import get_bus
+                self._status_bus = get_bus()
+            except Exception:
+                pass
+        return self._status_bus
+
+
+# ------------------------------------------------------------------
+# Thin wrapper so _handle_dispatch can call the existing dispatch_async
+# pattern without importing the whole subagent_client at module load time.
+# ------------------------------------------------------------------
+
+def dispatch_async(client: "SubagentClient", codename: str, task: str, *, on_done=None) -> None:
+    """Fire-and-forget agent dispatch. Mirrors orchestrator.py's pattern."""
+    import threading
+
+    def _work() -> None:
+        try:
+            result = client.dispatch(codename, task)
+            if on_done:
+                on_done(result, None)
+        except Exception as exc:
+            log.exception("agent_bus dispatch_async %s failed", codename)
+            if on_done:
+                on_done(None, exc)
+
+    threading.Thread(target=_work, name=f"bus-dispatch-{codename}", daemon=True).start()

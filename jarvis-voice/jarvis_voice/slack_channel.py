@@ -74,6 +74,8 @@ class SlackChannel:
         self._web = None          # slack_sdk.WebClient, built on start
         self._sm = None           # SocketModeClient, built on start
         self._bot_user_id: Optional[str] = None
+        # Set by main.py after construction so question replies route to the bus.
+        self._agent_bus_watcher = None
 
     # ------------------------------------------------------------------
     # Lifecycle
@@ -167,6 +169,18 @@ class SlackChannel:
         channel = event.get("channel")
         thread_ts = event.get("thread_ts") or event.get("ts")
         log.info("slack <- %s: %r", user, text[:120])
+
+        # If this is a thread reply and a pending agent question matches, route
+        # the reply to the agent bus watcher instead of the orchestrator.
+        is_thread_reply = bool(event.get("thread_ts"))
+        if is_thread_reply and self._agent_bus_watcher is not None:
+            try:
+                routed = self._agent_bus_watcher.handle_slack_reply(thread_ts, text)
+                if routed:
+                    return  # consumed by the bus watcher; don't send to orchestrator
+            except Exception:
+                log.exception("agent-bus slack reply routing failed; falling through to orchestrator.")
+
         self._dispatch_async(channel, thread_ts, text)
 
     def _dispatch_async(self, channel: str, thread_ts: Optional[str], text: str) -> None:

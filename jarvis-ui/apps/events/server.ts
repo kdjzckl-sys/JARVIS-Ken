@@ -42,6 +42,13 @@ function isJarvisEvent(x: unknown): x is JarvisEvent {
     case "agent.handoff":
       // from-agent handed task to the target agent (o.agent), routed via JARVIS.
       return typeof o.from === "string" && typeof o.task === "string";
+    case "agent.escalate":
+      return (
+        typeof o.from === "string" &&
+        typeof (o as Record<string, unknown>).severity === "string" &&
+        typeof (o as Record<string, unknown>).surface === "string" &&
+        typeof (o as Record<string, unknown>).headline === "string"
+      );
     default:
       return false;
   }

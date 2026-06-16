@@ -45,6 +45,8 @@ class StatusBus:
                 a: {"state": "idle", "last_run": None, "last_brief": None, "last_error": None}
                 for a in _AGENTS
             },
+            "pending_escalations": [],
+            "pending_questions": [],
         }
         _RUNTIME_DIR.mkdir(parents=True, exist_ok=True)
         self._flush()

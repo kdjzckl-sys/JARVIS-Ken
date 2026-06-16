@@ -36,6 +36,7 @@ from .subagent_client import AgentConfig as _AgentCfg, SubagentClient
 from .slack_channel import build_from_env as _build_slack
 from .sms_channel import build_from_env as _build_sms
 from .email_channel import build_from_env as _build_email
+from .agent_bus import AgentBusWatcher
 from .transcriber import Transcriber, make_transcriber
 from .vad_capture import VadCapture
 
@@ -657,6 +658,20 @@ def main() -> int:
             log.info("Scheduled refreshes: %s", [(s.codename, s.cron) for s in scheduled])
     if slack_channel is not None:
         slack_channel.start()
+
+    # Agent message bus — watches runtime/agent-bus.jsonl and routes cross-agent
+    # messages (dispatch, escalate, question/reply). Wired after slack_channel so
+    # it can hold a reference for Slack delivery.
+    agent_bus_watcher = AgentBusWatcher(
+        repo_root=repo_root,
+        slack_channel=slack_channel,
+        subagent_client=subagent_client,
+    )
+    agent_bus_watcher.start()
+    # Back-ref so SlackChannel can route thread replies to the bus watcher.
+    if slack_channel is not None:
+        slack_channel._agent_bus_watcher = agent_bus_watcher
+
     if sms_channel is not None:
         sms_channel.start()
     if email_channel is not None:
@@ -682,6 +697,7 @@ def main() -> int:
     def quit_app():
         log.info("Shutting down.")
         briefing_daemon.stop()
+        agent_bus_watcher.stop()
         if agent_scheduler is not None:
             agent_scheduler.stop()
         if slack_channel is not None:
