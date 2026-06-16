@@ -66,6 +66,87 @@ export async function readAreaState(area: string): Promise<string | null> {
  *
  *   ## Next section
  */
+export interface VaultSearchResult {
+  file: string;   // repo-relative path
+  line: number;
+  snippet: string; // up to 3 lines of context around the match
+}
+
+/**
+ * Full-text search across the wiki pages + agent briefs using ripgrep.
+ * Returns up to `limit` results. Never throws — returns [] on any error
+ * (rg not on PATH, no matches, query too short).
+ *
+ * Searched paths (relative to vault root):
+ *   JARVIS/wiki/pages/   — curated knowledge graph
+ *   JARVIS/wiki/raw/agents/ — agent briefs
+ */
+export async function searchVault(
+  query: string,
+  limit = 5,
+): Promise<VaultSearchResult[]> {
+  if (!query || query.trim().length < 2) return [];
+
+  const { execFile } = await import("child_process");
+  const { promisify } = await import("util");
+  const execFileAsync = promisify(execFile);
+
+  const root = getVaultPath();
+  const searchPaths = [
+    path.join(root, "JARVIS", "wiki", "pages"),
+    path.join(root, "JARVIS", "wiki", "raw", "agents"),
+  ];
+
+  try {
+    const { stdout } = await execFileAsync(
+      "rg",
+      [
+        "--json",
+        "-i",
+        "--max-count", "2",
+        "-C", "1",
+        "--max-filesize", "200K",
+        "--",
+        query.trim(),
+        ...searchPaths,
+      ],
+      { maxBuffer: 1024 * 512, timeout: 8000 },
+    );
+
+    const results: VaultSearchResult[] = [];
+    const seenFiles = new Set<string>();
+
+    for (const line of stdout.split("\n")) {
+      if (!line.trim()) continue;
+      let msg: { type: string; data: Record<string, unknown> };
+      try { msg = JSON.parse(line); } catch { continue; }
+      if (msg.type !== "match") continue;
+
+      const data = msg.data as {
+        path?: { text?: string };
+        line_number?: number;
+        lines?: { text?: string };
+        submatches?: unknown[];
+      };
+      const filePath = data?.path?.text ?? "";
+      const lineNum = data?.line_number ?? 0;
+      const lineText = (data?.lines?.text ?? "").replace(/\r?\n$/, "");
+
+      // Deduplicate by file — surface each file once
+      const relFile = filePath.replace(/\\/g, "/").replace(root.replace(/\\/g, "/") + "/", "");
+      if (seenFiles.has(relFile)) continue;
+      seenFiles.add(relFile);
+
+      results.push({ file: relFile, line: lineNum, snippet: lineText });
+      if (results.length >= limit) break;
+    }
+
+    return results;
+  } catch {
+    return [];
+  }
+}
+
 export function parseBet(compass: string | null): string | null {
   if (!compass) return null;
 

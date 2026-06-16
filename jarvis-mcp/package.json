@@ -1,0 +1,21 @@
+{
+  "name": "jarvis-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "JARVIS MCP server — exposes vault read tools to claude.ai browser",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx index.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

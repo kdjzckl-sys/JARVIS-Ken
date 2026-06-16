@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { buildRollup } from "@/lib/rollup";
 import type { AgentActivity } from "@/lib/agentsActivity";
 import type { KpiBoard } from "@/lib/kpis";
+import type { VaultSearchResult } from "@/lib/vault";
 
 /** "2026-06-06 15:18" → "Jun 6, 15:18"; "2026-06-05" → "Jun 5". */
 function fmt(ts: string | null): string {
@@ -57,6 +58,28 @@ export function RollupClient({
       window.clearInterval(id);
     };
   }, []);
+
+  // Vault search state
+  const [query, setQuery] = useState("");
+  const [searchResults, setSearchResults] = useState<VaultSearchResult[]>([]);
+  const [searching, setSearching] = useState(false);
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    if (!query || query.trim().length < 2) { setSearchResults([]); return; }
+    debounceRef.current = setTimeout(async () => {
+      setSearching(true);
+      try {
+        const res = await fetch(`/api/vault/search?q=${encodeURIComponent(query)}&limit=5`);
+        if (res.ok) {
+          const d = (await res.json()) as { results?: VaultSearchResult[] };
+          setSearchResults(d.results ?? []);
+        }
+      } catch { /* keep last */ }
+      setSearching(false);
+    }, 300);
+  }, [query]);
 
   const { businesses, briefs, errors } = buildRollup(agents, boards);
 
@@ -174,6 +197,35 @@ export function RollupClient({
                 </Link>
               ))}
             </div>
+          )}
+        </div>
+        <div className="mt-6">
+          <h2 className="mb-2 text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">
+            vault search
+          </h2>
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="search wiki + briefs…"
+            className="w-full rounded border bg-transparent px-3 py-1.5 text-[12px] text-[var(--text)] placeholder-[var(--text-faint)] outline-none focus:border-accent"
+            style={{ borderColor: "var(--accent-edge)" }}
+          />
+          {searchResults.length > 0 && (
+            <div className="mt-2 flex flex-col divide-y" style={{ borderColor: "var(--accent-edge)" }}>
+              {searchResults.map((r) => (
+                <div key={`${r.file}-${r.line}`} className="py-2">
+                  <div className="truncate text-[11px] text-accent">{r.file}</div>
+                  <div className="mt-0.5 truncate text-[11px] text-[var(--text-dim)]">{r.snippet}</div>
+                </div>
+              ))}
+            </div>
+          )}
+          {searching && (
+            <span className="mt-1 block text-[10px] text-[var(--text-faint)]">searching…</span>
+          )}
+          {!searching && query.trim().length >= 2 && searchResults.length === 0 && (
+            <span className="mt-1 block text-[10px] text-[var(--text-faint)]">no results</span>
           )}
         </div>
       </section>
