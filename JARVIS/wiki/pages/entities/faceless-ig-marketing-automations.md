@@ -4,15 +4,13 @@ type: entity
 created: 2026-06-16
 last_updated: 2026-06-16
 sources: [2026-06-16-chatgpt-memory-export]
-tags: [project-graveyard, prototype, marketing-automation, llm-sourced]
+tags: [project-graveyard, prototype, marketing-automation]
 status: stub
 ---
 
 # Faceless IG Marketing Automations
 
-> All claims here are LLM-sourced and unverified ([[2026-06-16-chatgpt-memory-export]]). Speculative, never load-bearing.
-
-A Jan-2026 build: Make.com blueprints for "Dating App – Instagram AI Assistant" and "Student-as-a-Stock App – Instagram AI Assistant" — faceless social automation (no selfies/talking-head; stock video, B-roll, text animations, charts, meme carousels) for the early prototype apps. (LLM-only — needs primary source)
+A Jan-2026 build: Make.com blueprints for "Dating App – Instagram AI Assistant" and "Student-as-a-Stock App – Instagram AI Assistant" — faceless social automation (no selfies/talking-head; stock video, B-roll, text animations, charts, meme carousels) for the early prototype apps. (2026-06-16-chatgpt-memory-export, confirmed by Kenneth 2026-06-16)
 
 ## Why it's in the wiki
 

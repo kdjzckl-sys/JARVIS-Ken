@@ -1,6 +1,6 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-06-13",
+  "updated": "2026-06-16",
   "deals": [
     {
       "id": "bond-new-york",
@@ -16778,10 +16778,10 @@
       "id": "stanton-company-realtors",
       "title": "Stanton Company REALTORS",
       "subtitle": "Richard Stanton",
-      "stage": "meeting",
+      "stage": "proposal",
       "acv": null,
       "next_action": "Work / contact",
-      "next_touch": "2026-06-15",
+      "next_touch": "2026-06-24",
       "source": "bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50",
       "priority": null,
       "qual": {
@@ -16798,9 +16798,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "BMW fit 5 / signal 2 / reach 5 · Montclair, NJ, Appointmnet for June 15 at Noon",
+      "notes": "BMW fit 5 / signal 2 / reach 5 · Montclair, NJ, Appointmnet for June 15 at Noon, did the meeting already\n",
       "created": "2026-06-09",
-      "updated": "2026-06-13"
+      "updated": "2026-06-16"
     },
     {
       "id": "christina-gibbons-group",
@@ -18929,6 +18929,370 @@
       "notes": "BMW fit 4 / signal 4 / reach 3 · Merchantville, NJ",
       "created": "2026-06-12",
       "updated": "2026-06-12"
+    },
+    {
+      "id": "national-integrity-title-agency",
+      "title": "National Integrity Title Agency",
+      "subtitle": "Fran Turchi & George E. Duffield Sr.",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-16-nj-title-mortgage-outside-hudson",
+      "priority": null,
+      "qual": {
+        "fit": 45,
+        "intent": 0,
+        "score": 45,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 5 / signal 4 / reach 4 · Marlton, NJ",
+      "created": "2026-06-16",
+      "updated": "2026-06-16"
+    },
+    {
+      "id": "counsellors-title-agency",
+      "title": "Counsellors Title Agency",
+      "subtitle": "Ralph Aponte",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-16-nj-title-mortgage-outside-hudson",
+      "priority": null,
+      "qual": {
+        "fit": 45,
+        "intent": 0,
+        "score": 45,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 5 / signal 3 / reach 4 · Toms River, NJ",
+      "created": "2026-06-16",
+      "updated": "2026-06-16"
+    },
+    {
+      "id": "morris-home-title-agency",
+      "title": "Morris Home Title Agency",
+      "subtitle": "Gordon Korn",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-16-nj-title-mortgage-outside-hudson",
+      "priority": null,
+      "qual": {
+        "fit": 45,
+        "intent": 0,
+        "score": 45,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 5 / signal 3 / reach 4 · Morristown, NJ",
+      "created": "2026-06-16",
+      "updated": "2026-06-16"
+    },
+    {
+      "id": "emerald-title-agency",
+      "title": "Emerald Title Agency",
+      "subtitle": "Elizabeth (Betsy) Kusnirik",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-16-nj-title-mortgage-outside-hudson",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 4 / signal 2 / reach 4 · Hamilton, NJ",
+      "created": "2026-06-16",
+      "updated": "2026-06-16"
+    },
+    {
+      "id": "title-evolution-llc",
+      "title": "Title Evolution LLC",
+      "subtitle": "Jennifer Costner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-16-nj-title-mortgage-outside-hudson",
+      "priority": null,
+      "qual": {
+        "fit": 45,
+        "intent": 0,
+        "score": 45,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 4 / signal 2 / reach 5 · Bordentown, NJ",
+      "created": "2026-06-16",
+      "updated": "2026-06-16"
+    },
+    {
+      "id": "federation-title-agency",
+      "title": "Federation Title Agency",
+      "subtitle": "Randel Jones",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-16-nj-title-mortgage-outside-hudson",
+      "priority": null,
+      "qual": {
+        "fit": 10,
+        "intent": 0,
+        "score": 10,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 2 / signal 4 / reach 0 · Cherry Hill, NJ",
+      "created": "2026-06-16",
+      "updated": "2026-06-16"
+    },
+    {
+      "id": "harper-management",
+      "title": "Harper Management",
+      "subtitle": "Bob Harper",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-16-nj-ex-hudson-rentcontrol-pm",
+      "priority": null,
+      "qual": {
+        "fit": 50,
+        "intent": 0,
+        "score": 50,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 5 / signal 5 / reach 5 · East Orange, NJ",
+      "created": "2026-06-16",
+      "updated": "2026-06-16"
+    },
+    {
+      "id": "mig-real-estate",
+      "title": "MIG Real Estate",
+      "subtitle": "Anthony Marin",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-16-nj-ex-hudson-rentcontrol-pm",
+      "priority": null,
+      "qual": {
+        "fit": 50,
+        "intent": 0,
+        "score": 50,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 5 / signal 5 / reach 5 · Newark, NJ",
+      "created": "2026-06-16",
+      "updated": "2026-06-16"
+    },
+    {
+      "id": "damario-management-inc",
+      "title": "D'Amario Management Inc.",
+      "subtitle": "Gina D'Amario-Aubin",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-16-nj-ex-hudson-rentcontrol-pm",
+      "priority": null,
+      "qual": {
+        "fit": 50,
+        "intent": 0,
+        "score": 50,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 5 / signal 4 / reach 5 · Paterson, NJ",
+      "created": "2026-06-16",
+      "updated": "2026-06-16"
+    },
+    {
+      "id": "tverdov-housing",
+      "title": "Tverdov Housing",
+      "subtitle": "Pete Tverdov",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-16-nj-ex-hudson-rentcontrol-pm",
+      "priority": null,
+      "qual": {
+        "fit": 50,
+        "intent": 0,
+        "score": 50,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 5 / signal 4 / reach 5 · New Brunswick, NJ",
+      "created": "2026-06-16",
+      "updated": "2026-06-16"
+    },
+    {
+      "id": "tower-management-service-lp",
+      "title": "Tower Management Service L.P.",
+      "subtitle": "Jon A. Schiavo",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-16-nj-ex-hudson-rentcontrol-pm",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 4 / signal 4 / reach 4 · River Edge, NJ",
+      "created": "2026-06-16",
+      "updated": "2026-06-16"
+    },
+    {
+      "id": "atlantic-management-group",
+      "title": "Atlantic Management Group",
+      "subtitle": "Joseph Leitz",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-16-nj-ex-hudson-rentcontrol-pm",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 4 / signal 3 / reach 4 · Secaucus, NJ",
+      "created": "2026-06-16",
+      "updated": "2026-06-16"
+    },
+    {
+      "id": "rpm-development-group",
+      "title": "RPM Development Group",
+      "subtitle": "Rich Mattocks",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-16-nj-ex-hudson-rentcontrol-pm",
+      "priority": null,
+      "qual": {
+        "fit": 35,
+        "intent": 0,
+        "score": 35,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 3 / signal 4 / reach 4 · Montclair, NJ",
+      "created": "2026-06-16",
+      "updated": "2026-06-16"
     }
   ]
 }

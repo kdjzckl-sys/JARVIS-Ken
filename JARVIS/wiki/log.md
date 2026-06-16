@@ -8,6 +8,12 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-06-16] verify | ChatGPT memory export fully confirmed
+
+- Kenneth confirmed **all retained claims** from `2026-06-16-chatgpt-memory-export` as correct on 2026-06-16. As first-party facts about himself (languages, clubs, businesses, project history), his confirmation is primary-source verification per CLAUDE.md §10 rule 5.
+- Promoted every remaining `## LLM-sourced (unverified)` claim into trusted bodies and removed all such headings: `kenneth` (Languages + Case-comp track record → own sections; added `## Dropped on import` note), `auctus-systems-and-ops` (founding/pricing/origin → `## Founding and origin (confirmed)`, reconciled the origin-wedge flag as historical fact), `propsignal-ai` (idea lineage → `## Idea lineage`). Stripped hedging blockquotes + `(LLM-only — needs primary source)` tags from the four project-graveyard stubs and dropped their `llm-sourced` frontmatter tag. Every promoted claim stamped `(2026-06-16-chatgpt-memory-export, confirmed by Kenneth 2026-06-16)`.
+- Flipped source frontmatter `verified: false` → `verified: true`; rewrote `## Verified by Kenneth` to cover all 10 confirmed categories; dropped items (religion, crush, wake times, Micro Ch.1, account email) stay raw-only by Kenneth's choice. No `## LLM-sourced (unverified)` heading or this-source `(LLM-only — needs primary source)` tag remains anywhere in pages/.
+
 ## [2026-06-16] ingest | ChatGPT memory export
 
 - Source: `raw/chats/2026-06-16-chatgpt-memory-export.md` (source_id `2026-06-16-chatgpt-memory-export`). LLM-sourced per §10 — chat frontmatter (`llm: gpt (ChatGPT memory)`, `participants: [kenneth, chatgpt]`, `verified: false`); **every claim speculative, none load-bearing.** Dropped per Kenneth's explicit choice (raw only): religion, the crush, wake times, Micro Ch.1 notes, ChatGPT account email/handle.
