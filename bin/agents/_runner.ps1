@@ -31,7 +31,10 @@ param(
 $ErrorActionPreference = "Stop"
 . "$PSScriptRoot\registry.ps1"
 
-$entry = $global:JarvisAgentRegistry | Where-Object { $_.Agent -eq $Agent }
+# An agent may have multiple schedule entries (e.g. kenny runs open/midday/close,
+# each a distinct TaskName but all firing `_runner.ps1 -Agent kenny`). Take the
+# first match — entries for the same agent share the same PromptTemplate/limits.
+$entry = $global:JarvisAgentRegistry | Where-Object { $_.Agent -eq $Agent } | Select-Object -First 1
 if (-not $entry) {
     Write-Error "Unknown agent: $Agent. Check bin/agents/registry.ps1."
 }

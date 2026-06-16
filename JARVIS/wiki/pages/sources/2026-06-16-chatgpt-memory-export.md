@@ -26,12 +26,12 @@ Dropped per Kenneth's explicit 2026-06-16 instruction (stay only in the raw file
 ### Identity & education
 - Education: Seton Hall University / Stillman School of Business, **B.S. in Mathematical Finance**, expected class of 2029, GPA 3.8 (confirmed by Kenneth, 2026-06-16, in JARVIS chat — see `## Verified by Kenneth` below). The earlier "B.S. Business" readings in this dump were wrong; the contradiction below is resolved.
 - Languages: English & Spanish fluent, Tamil conversational (LLM-only — needs primary source).
-- Vedic astrology chart and six personal "archetype laws" recorded verbatim on [[kenneth]] — Kenneth explicitly chose to KEEP both (LLM-only — needs primary source).
+- Vedic astrology chart and six personal "archetype laws" recorded verbatim on [[kenneth]] (confirmed by Kenneth, 2026-06-16, in JARVIS chat — promoted to the [[kenneth]] trusted body).
 
 ### Ventures & career
 - [[auctus-systems-and-ops]] founded **Jan 2026**; origin wedge = local Hoboken / Jersey City professional-services + real estate; pricing ~$5–6k initial + ~$2k/mo retainer; earliest prospect targets Corcoran Group Hoboken + Vessel Mobile Detailing (LLM-only — needs primary source).
 - [[alt-ego]] architecture: three worlds ([[alt-ego-astra]], [[alt-ego-higher-self]], [[alt-ego-brotherhood]]) on a four-graph backbone, "one brain, three surfaces"; deterministic origin/astrology engine; "$3.5M Seed" / "$1.2M ARR" 12-month pitch-deck economics (confirmed by Kenneth, 2026-06-16, in JARVIS chat — see `## Verified by Kenneth` below). Full detail now in the [[alt-ego]] `## Confirmed architecture` section.
-- Role roster: Hall Street Fund / SMIF, Consult Your Community, Stillman Exchange, Chess Club captain, Acquisition Network (IB intern, deal sourcing) (LLM-only — needs primary source).
+- Role roster: Hall Street Fund / SMIF, Consult Your Community, Stillman Exchange, Chess Club captain, Acquisition Network (IB intern, deal sourcing) (confirmed by Kenneth, 2026-06-16, in JARVIS chat — promoted to the [[kenneth]] trusted body).
 
 ### Project graveyard (idea lineage)
 - [[students-as-stocks-app]], [[autism-dating-app]], [[edt-jungian-identity-prototype]], [[faceless-ig-marketing-automations]] — the 2026-Q1 prototype run that precedes the two live ventures (LLM-only — needs primary source).
@@ -48,8 +48,11 @@ This dump carries mixed-trust claims; most remain `verified: false`. On 2026-06-
 
 1. **Alt. Ego framing / architecture** — the three-world identity-intelligence platform (Astra / Higher-Self / Brotherhood), four-graph backbone, "one brain, three surfaces," "System computes. LLM explains.", origin/reveal pipeline, persisted data architecture, $3.5M-seed / 10k-paid-subs / $1.2M-ARR pitch economics, M1–M5 roadmap, July–August 2026 beta, design/privacy/onboarding/build principles. Promoted to [[alt-ego]] `## Confirmed architecture`.
 2. **Degree = B.S. in Mathematical Finance** (Seton Hall / Stillman, expected 2029, GPA 3.8). The earlier "B.S. Business" entries were wrong; contradiction resolved. Promoted to [[kenneth]] body.
+3. **Role roster** — Hall Street Fund / SMIF, Consult Your Community, Stillman Exchange, Chess Club captain, Acquisition Network. Promoted to [[kenneth]] `## Roles`.
+4. **Vedic origin chart** (verbatim). Promoted to [[kenneth]] `## Origin chart (Vedic)`.
+5. **Six personal archetype laws** (verbatim). Promoted to [[kenneth]] `## Personal archetype laws`.
 
-Everything NOT in this list (astrology chart, six archetype laws, role roster, languages, case-comp record, Auctus founding/pricing details, project-graveyard lineage, PropSignal lineage) remains `verified: false` — Kenneth confirmed only the two items above. The file-level `verified` flag stays `false` because the dump is mixed.
+Everything NOT in this list (languages, case-comp record, Auctus founding/pricing details, project-graveyard lineage, PropSignal lineage) remains `verified: false` — Kenneth confirmed only the items above. The file-level `verified` flag stays `false` because the dump is mixed.
 
 ## Connections
 
