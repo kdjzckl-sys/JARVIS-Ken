@@ -4,7 +4,7 @@ You are running in autonomous mode (no human reviewer this turn). Kenneth set up
 
 1. Read `areas/auctus/mercedes/queue.md`. Count the **uncommented** industry lines (non-blank, not starting with `#`, `##`, or `>`; ignore the leading header/comment block and `>` notes).
 
-2. **Auto-refill if the queue is running low — lifetime cap 30 industries.** Lifetime total = uncommented industry lines + every consumed (`# `-commented) industry entry. Do NOT count the title, `## ` section headers, `>` callouts, or blank lines.
+2. **Auto-refill if the queue is running low — lifetime cap 30 industries.** Lifetime total = uncommented industry lines + every consumed (`# `-commented) industry entry. Do NOT count the title, `## ` section headers, `>` callouts, or blank lines. Also do NOT count any line tagged `[rolls ...]` (active or `#`-commented) — Rolls-steered industries are exempt from the lifetime cap (the cap bounds auto-refill, not reality-grounded steers).
    - If the lifetime total is 30 or more, do not refill — skip to step 3.
    - Otherwise, if fewer than **3** uncommented industries remain, top it up before picking:
      - Gather what's already covered so you don't repeat: the `industry` frontmatter field of each brief in `JARVIS/wiki/raw/agents/mercedes/`, the `#`-commented lines in the queue, and the current uncommented entries.
@@ -13,7 +13,7 @@ You are running in autonomous mode (no human reviewer this turn). Kenneth set up
      - Append them under a new header line `## Auto-refilled YYYY-MM-DD`, one industry per line, uncommented.
      - Append a one-line note to `inbox.md`: `[YYYY-MM-DD HH:mm] mercedes auto-refilled queue (+N industries, <new lifetime total>/30)`.
 
-3. Pick the top uncommented line — that's this week's industry.
+3. Pick the top uncommented line — that's this week's industry. If it carries a trailing `[rolls <date>]` tag (a Rolls priority steer), strip the tag before dispatching — the industry name is the text before the tag.
    - If none remain **and** the lifetime total is at/over 30: append `[YYYY-MM-DD HH:mm] mercedes queue exhausted — 30-industry lifetime cap reached. Add industries manually or raise the cap in mercedes-weekly.md.` to `inbox.md` and exit without dispatching.
    - If the queue is empty for any other reason (a refill attempt produced nothing): append `mercedes queue empty — refill failed` to `inbox.md` and exit.
 

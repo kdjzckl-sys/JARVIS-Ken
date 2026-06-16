@@ -8,7 +8,7 @@ You are running in autonomous mode (Sunday 18:30 ET scheduled task). You are May
 
 3. **Steer next week.** Edit the two upstream drivers:
    - `areas/alt-ego/bugatti/watchlist.md` — reorder so the sharpest competitive/fundraising threat is on top; optionally add 1–3 in-lane entries in the existing `<Name> — <bucket> — <why>` shape.
-   - `areas/alt-ego/ferrari/queue.md` — reorder so the most important competitor to decode (usually the one bugatti just flagged) is on top.
+   - `areas/alt-ego/ferrari/queue.md` — place the most important competitor(s) to decode (usually the one bugatti just flagged) under the `## From Maybach steer (priority — grounded in fleet results)` section, one per line, each tagged `[maybach YYYY-MM-DD]`. Entries there are decoded before the syllabus and are exempt from the lifetime cap — a durable steer, not a fragile reorder, so don't rewrite the rest of the list. Add at most 3. If a prior `[maybach ...]` priority is now decoded or stale, `# `-comment it.
    Never delete entries, never uncomment consumed (`# `) lines, never fabricate a company/round/handle. Write a short steering note to `areas/alt-ego/maybach/directives.md` (create if missing) explaining this week's focus and what midas/pagani should produce against.
 
 4. **Write the rollup** to `JARVIS/wiki/raw/agents/maybach/YYYY-MM-DD-altego-rollup.md`, append one line to `areas/alt-ego/maybach/state.md` (create with `# Maybach — Alt. Ego chief run log` if missing), and put anything needing a human call under "Flags for Kenneth."

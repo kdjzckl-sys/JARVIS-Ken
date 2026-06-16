@@ -17,3 +17,5 @@
 - 2026-06-12 — The TypeScript type system as a correctness tool — narrowing, discriminated unions, and modeling impossible states out → wiki/raw/agents/vision/2026-06-12-typescript-types-as-correctness-tool.md (mode: concept)
 - 2026-06-13 — HTTP caching + CDN semantics: Cache-Control, ETags, stale-while-revalidate, and how they bite a Next.js deploy → wiki/raw/agents/vision/2026-06-13-http-caching-cdn-nextjs.md (mode: concept)
 - 2026-06-14 — Database transaction isolation levels and the anomalies each one permits (with a concrete race-condition example) → wiki/raw/agents/vision/2026-06-14-transaction-isolation-levels-postgres-write-skew.md (mode: concept)
+- 2026-06-15 — Hashing for passwords: bcrypt vs argon2id, work factors, and why fast hashes are the vuln → wiki/raw/agents/vision/2026-06-15-password-hashing-bcrypt-argon2id-work-factors.md (mode: concept)
+- 2026-06-16 — Public-key crypto applied: signatures vs encryption, what TLS actually negotiates in a handshake → wiki/raw/agents/vision/2026-06-16-public-key-crypto-signatures-vs-encryption-tls-handshake.md (mode: concept)

@@ -9,7 +9,17 @@
 > Seeded 2026-06-13 from bugatti's competitor research. Entries are company names —
 >   Ferrari resolves + verifies their actual handles during live-ingest (no fabricated handles).
 
-Status AI — find + decode social (IG/TikTok/X); newest threat, persona-as-play "Sims for social"
+## From Maybach steer (priority — grounded in fleet results)
+
+> Maybach's weekly steer places the most important competitor to decode (usually
+> the one bugatti just flagged) here. The Mon/Thu run picks the top uncommented
+> line, so these are decoded before the list below. Tagged `[maybach <date>]`
+> for provenance; EXEMPT from the 40-entry lifetime cap (the cap bounds
+> auto-refill, not reality-grounded steers). Consumed entries get `# `-commented.
+
+<!-- Maybach-steered competitors land here. Empty until the first weekly steer. -->
+
+# Status AI — find + decode social (IG/TikTok/X); newest threat, persona-as-play "Sims for social" [done 2026-06-15 → 2026-06-15-status-ai-cross-platform]
 Finch — find + decode social; habit/self-dev loop leader, watch for a persona layer
 AI Dungeon / Latitude (Voyage) — find + decode social; closest product comp, persona continuity
 Rosebud — find + decode social; AI journaling/self-dev, Bessemer-backed

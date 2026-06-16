@@ -18,3 +18,5 @@ One line per run. Format: `YYYY-MM-DD | <industry / sub-segment> | top in-envelo
 - 2026-05-31 15:59 | launch | slug: launch
 - 2026-06-01 | CONSULTANT | PropSignal — which data sources to add for higher-quality leads | recommendation: consolidate on ATTOM (distress+equity+ownership) first, then probate feed, then gated skip-trace | slug: propsignal-knowledge-base-data-sources- 2026-06-10 12:53 | stop | slug: stop
 - 2026-06-10 12:53 | Remove the meeting lead for Auctus and put back into sourced | slug: remove-the-meeting-lead-for-auctus-and-put-back
+
+- 2026-06-15 | mortgage lending / loan origination (small-mid IMBs + broker shops) | top in-envelope gap: Condition Clearer (document chase + condition clearing) | gap counts: make-more 3 / save-time 5 / tooling 4 | slug: mortgage-origination

@@ -8,7 +8,17 @@
 >   (in-lane), up to a 30-industry lifetime cap.
 > Seeded 2026-06-13 (real-estate stack, per current Auctus lead-gen priority).
 
-Mortgage lending / loan origination
+## From Rolls steer (priority — grounded in fleet results)
+
+> Rolls's weekly steer places highest-return industries here (per bmw leads +
+> lambo close rates). The Monday run picks the top uncommented line, so these
+> are scanned before the list below. Tagged `[rolls <date>]` for provenance;
+> EXEMPT from the 30-industry lifetime cap (the cap bounds auto-refill, not
+> reality-grounded steers). Consumed entries get `# `-commented like any other.
+
+<!-- Rolls-steered industries land here. Empty until the first weekly steer. -->
+
+# Mortgage lending / loan origination
 Property management firms
 Short-term rental (Airbnb/VRBO) management companies
 Commercial real estate brokerages

@@ -2,8 +2,8 @@
 title: JARVIS (Kenneth's chief-of-staff system)
 type: entity
 created: 2026-05-20
-last_updated: 2026-05-20
-sources: [2026-05-20-ultron-jarvis-config-hygiene, 2026-05-20-extro-weekly-empty-state]
+last_updated: 2026-06-16
+sources: [2026-05-20-ultron-jarvis-config-hygiene, 2026-05-20-extro-weekly-empty-state, 2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-15-generative-ai-for-managerial-decision-making-under-ambiguity, 2026-06-16-agentleak-a-benchmark-for-internal-channel-privacy-leakage-i, 2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-06-16-toolself-unifying-task-execution-and-self-reconfiguration-vi]
 tags: [jarvis, infrastructure, system, internal]
 status: draft
 ---
@@ -79,8 +79,24 @@ First baselines from the JARVIS subagent fleet (ingested 2026-05-21):
 - [[2026-05-20-ultron-jarvis-config-hygiene]] — security audit (0 P0 / 1 P1 / 3 P2 / 1 P3).
 - [[2026-05-20-extro-weekly-empty-state]] — network CRM weekly, zero-state baseline (0 contacts tracked).
 
+## Knowledge retrieval (recall system)
+
+JARVIS's recall system is a hybrid keyword + semantic index: ripgrep over raw markdown files (keyword, exact match) fused with fastembed embedding vectors (semantic similarity) via RRF (Reciprocal Rank Fusion). Launched 2026-06-10, superseding keyword-only stance.
+
+Architecture note: the index stores **verbatim text** (raw wiki pages, agent briefs, daily notes) — not extracted facts or structured summaries. A 2026-06-15 arXiv ablation study ([[2026-06-15-verbatim-chunks-beat-extracted-artifacts]]) validates this choice: verbatim chunks beat LLM-extracted artifacts by 15.9pp–22.0pp on long-conversation memory benchmarks. If JARVIS ever adds extracted memory summaries, they should augment the verbatim store, not replace it.
+
+## Sources
+
+- [[2026-06-15-verbatim-chunks-beat-extracted-artifacts]] — controlled ablation validating verbatim-chunk retrieval over extracted artifacts
+- [[2026-06-15-generative-ai-for-managerial-decision-making-under-ambiguity]] — arXiv study on GenAI sycophancy in business contexts; relevant to JARVIS prompting design (anti-sycophancy is an explicit JARVIS voice rule); see [[llm-sycophancy]]
+- [[2026-06-16-agentleak-a-benchmark-for-internal-channel-privacy-leakage-i]] — arXiv benchmark on internal-channel privacy in multi-agent LLM systems; JARVIS's coordinator-worker dispatch matches the tested architecture; output-only audits miss 41.7% of violations; see [[multi-agent-llm-privacy]]
+- [[2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate]] — arXiv preprint on multi-agent debate architecture; core finding: unguided initialization causes all agents to adopt identical reasoning paths → debate degenerates to majority voting; fix is diverse path seeding before debate begins; see [[multi-agent-debate]]
+- [[2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for]] — arXiv preprint on episodic memory for LLM agents; heterogeneous hierarchical architecture (assistant agents hold uncompressed contexts + reason locally; master orchestrates globally); +7.75% F1 and –70% token cost on LoCoMo vs SOTA; see [[conversational-memory]]
+- [[2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe]] — arXiv preprint on agentic AI evaluation; two-layer framework (stable evaluation skills + claim-level assessment with evidence-dependency gating); outperforms holistic LLM-as-a-judge on BizBench / HealthBench / DR.BENCH; see [[agentic-evaluation]]
+
 ## Related
 
 - [[kenneth]] — the operator
 - [[auctus-systems-and-ops]] — venture served by JARVIS infra
 - [[alt-ego]] — venture served by JARVIS infra (web/ surface)
+- [[conversational-memory]] — concept hub for memory representation in LLM systems

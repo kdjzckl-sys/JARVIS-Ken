@@ -10,6 +10,16 @@
 > consumed). At the cap, the run notifies inbox instead of refilling. Raise the
 > cap in `bin/agents/prompts/vision-daily.md` (step 2) if you want it to keep going.
 
+## From Ultron audits (priority — grounded in real findings)
+
+> Ultron's audit-mode briefs feed knowledge-gap topics here (Wire 1). The daily
+> run picks the top uncommented line, so these are studied before the syllabus
+> below. Tagged `[ultron <surface> <date> P<n>]` for provenance; EXEMPT from the
+> 50-topic lifetime cap (the cap bounds the auto-generated syllabus, not real
+> findings). Consumed entries get `# `-commented like any other.
+
+<!-- Ultron-sourced topics land here. Empty until the first audit feeds it. -->
+
 ## Security — directly hits Kenneth's stack
 # Supabase Row Level Security: how RLS is actually enforced, common policy bugs, and performance cost at scale  [done 2026-05-25]
 # JWT vs server-side sessions for Next.js + Supabase auth — revocation, storage (httpOnly cookie vs localStorage), and the real tradeoffs  [done 2026-05-26]
@@ -31,8 +41,8 @@
 # Database transaction isolation levels and the anomalies each one permits (with a concrete race-condition example)  [done 2026-06-14]
 
 ## CS fundamentals & crypto
-Hashing for passwords: bcrypt vs argon2id, work factors, and why fast hashes are the vuln
-Public-key crypto applied: signatures vs encryption, what TLS actually negotiates in a handshake
+# Hashing for passwords: bcrypt vs argon2id, work factors, and why fast hashes are the vuln  [done 2026-06-15]
+# Public-key crypto applied: signatures vs encryption, what TLS actually negotiates in a handshake  [done 2026-06-16]
 Concurrency models compared: threads vs async/event-loop (Node, Python asyncio) — when each wins and the bugs each invites
 
 ## DevSecOps

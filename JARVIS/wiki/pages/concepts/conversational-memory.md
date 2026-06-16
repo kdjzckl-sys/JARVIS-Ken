@@ -1,0 +1,43 @@
+---
+title: Conversational Memory
+type: concept
+created: 2026-06-15
+last_updated: 2026-06-15
+sources: [2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for]
+tags: [llm, retrieval, memory, jarvis]
+status: stub
+last_updated: 2026-06-16
+---
+
+# Conversational Memory
+
+How LLM-based systems store and retrieve dialogue history for use in future reasoning turns. Two main representation approaches:
+
+1. **Verbatim chunks** — raw conversation segments stored as text and chunked for retrieval. Preserves all verbatim detail. Retrieves better empirically.
+2. **Extracted artifacts** — an LLM distills history into typed facts, decisions, or events. Structured and space-efficient. But lossy — extraction discards detail the downstream model needs.
+
+## Key result
+
+**load-bearing** (2026-06-15-verbatim-chunks-beat-extracted-artifacts): Verbatim chunks beat LLM-extracted artifacts by 15.9pp on LoCoMo and 22.0pp on LongMemEval-S in a controlled ablation. A 1-hop semantic graph does not close the gap. Mechanism: lossy distillation. Practical rule: extracted artifacts should *augment* a verbatim store, not replace it. A `chunks ∪ artifacts` union matches verbatim-only on both benchmarks.
+
+## Application to JARVIS
+
+JARVIS's recall system stores wiki source pages and agent briefs as raw markdown (verbatim text), indexed by ripgrep + fastembed semantic embeddings fused by RRF. That architecture is verbatim-chunk retrieval — validated by the controlled ablation. If JARVIS ever moves toward structured extracted memory (e.g., distilled fact sheets replacing raw source pages), this result is the constraint: extraction should supplement raw storage, never replace it.
+
+## E-mem: multi-agent episodic architecture
+
+A second architecture pattern for preserving context integrity (2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for): instead of a single retriever over a flat verbatim store, E-mem assigns multiple **assistant agents** to maintain uncompressed memory segments and reason locally within them; a **master agent** aggregates globally. This is episodic context reconstruction rather than passive retrieval.
+
+LoCoMo result: 54%+ F1, +7.75% over SOTA, –70% token cost. Abstract only — local-reasoning mechanism is stated but not fully described.
+
+**Relationship to verbatim-chunk rule:** E-mem's "uncompressed memory contexts" converge with the verbatim-chunk finding — both reject lossy distillation as a preprocessing step. E-mem extends one step further: not just preserve verbatim text, but have agents reason locally within activated segments rather than retrieve everything at once. If JARVIS ever scales to multi-agent dispatch with dedicated memory agents, E-mem is the reference architecture.
+
+## TODO sources
+
+- Primary benchmarks: LoCoMo and LongMemEval-S papers (for benchmark methodology).
+- Concurrent work on "near-verbatim, provenance-preserving units" mentioned in abstract.
+
+## Related
+
+- [[jarvis]] — primary entity; the recall system this concept directly informs
+- [[2026-06-15-verbatim-chunks-beat-extracted-artifacts]] — primary source anchoring this stub

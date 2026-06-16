@@ -130,3 +130,20 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-14 10:15] ford ran — JARVIS/wiki/raw/agents/ford/2026-06-14-prospect-theory.md (turns=12, cost=$2.4667)
 [2026-06-14 18:30] rolls SKIPPED — daily budget $5 hit (today: $5.8286195)
 [2026-06-14 18:30] maybach SKIPPED — daily budget $5 hit (today: $5.8286195)
+- [2026-06-15 12:01] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-06-15 12:07] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-06-15 12:07] [CLIP-DEFER] **Actionable Interpretability Must Be Defined in Terms of Symmetries** -- brief at queue/clippings/2026-06-15-actionable-interpretability-must-be-defined-in-terms-of-symm.md[2026-06-15 12:08] extro ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\extro\2026-06-15T12-05-34.log) (turns=2, cost=$0.502)
+[2026-06-15 12:09] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-15-premarket-brief.md (turns=2, cost=$1.1551)
+[2026-06-15 12:11] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-06-15-mortgage-origination.md (turns=7, cost=$1.6111)
+- [2026-06-15 12:10] clipping ingested (auto): **Show HN: I wrote a C++ ray tracer from scratch without AI**[2026-06-15 12:14] vision ran — JARVIS/wiki/raw/agents/vision/2026-06-15-password-hashing-bcrypt-argon2id-work-factors.md (turns=9, cost=$1.9963)
+[2026-06-15 12:14] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-06-15-status-ai-cross-platform.md (turns=12, cost=$2.0403)
+- [2026-06-15 12:14] clipping ingested (auto): **Verbatim Chunks Beat Extracted Artifacts: A Controlled Ablation of Memory Representations for Long LLM Conversations**- [2026-06-16 10:12] feed-puller dropped 5 new clipping(s) into the triage queue
+[2026-06-16 10:15] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-16-premarket-brief.md (turns=2, cost=$1.3217)
+[2026-06-16 10:16] aston ran — JARVIS/wiki/raw/agents/aston/2026-06-16-real-estate-two-bundles.md (turns=5, cost=$1.4459)
+- [2026-06-16 10:12] clipping ingested (auto): **Generative AI for Managerial Decision-Making under Ambiguity and Sycophancy**[2026-06-16 10:17] aston ran — JARVIS/wiki/raw/agents/aston/2026-06-16-auctus-launch-batch.md (turns=7, cost=$1.8715)
+[2026-06-16 10:18] autoresearch improved aston: 16/20 -> 17/20 (2 iters, $3.32)
+[2026-06-16 10:18] vision ran — JARVIS/wiki/raw/agents/vision/2026-06-16-public-key-crypto-signatures-vs-encryption-tls-handshake.md (turns=9, cost=$2.0182)
+- [2026-06-16 10:20] clipping ingested (auto): **AgentLeak: A Benchmark for Internal-Channel Privacy Leakage in Multi-Agent LLM Systems**
+- [2026-06-16 10:26] clipping ingested (auto): **DynaDebate: Breaking Homogeneity in Multi-Agent Debate with Dynamic Path Generation**
+- [2026-06-16 10:31] clipping ingested (auto): **E-mem: Multi-agent based Episodic Context Reconstruction for LLM Agent Memory**[2026-06-16 10:41] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-06-16-nj-title-mortgage-outside-hudson.md (turns=5, cost=$9.0509)
+- [2026-06-16 10:37] clipping ingested (auto): **JADE: Expert-Grounded Dynamic Evaluation for Open-Ended Professional Tasks**

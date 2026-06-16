@@ -382,3 +382,61 @@ Five agent briefs ingested in one batch. 3 kenny premarket briefs skipped per CL
 ## [2026-06-14] skip | Federal Reserve Board announces final rule that establishes data standards for certain information collections
 
 Content-empty auto-clip — Web Clipper captured only the page headline, no article body. No claims, no substance, nothing to link or ingest. Re-clip from the source URL if the rule text is needed.
+
+## [2026-06-15] skip | Show HN: I wrote a C++ ray tracer from scratch without AI
+
+Content-empty auto-clip — Web Clipper captured only the page title and the word "Comments", no article body. Even with content, a hobbyist C++ graphics project has no entity connection in this wiki. No claims, no substance, nothing to ingest.
+
+## [2026-06-15] ingest | Verbatim Chunks Beat Extracted Artifacts (arXiv:2601.00821)
+
+- Source: `raw/web/2026-06-15-verbatim-chunks-beat-extracted-artifacts-a-controlled-ablati.md`. arXiv cs.AI preprint; controlled ablation swapping only stored memory representation (verbatim chunks vs LLM-extracted artifacts) while holding pipeline and judge constant.
+- New pages: `pages/sources/2026-06-15-verbatim-chunks-beat-extracted-artifacts` (source, mature), `pages/concepts/conversational-memory` (concept stub).
+- Touched: `[[jarvis]]` (added source to frontmatter + Sources section + Knowledge retrieval section documenting the recall architecture and this paper's validation; bumped last_updated to 2026-06-15).
+- Load-bearing claims: (1) **Verbatim chunks beat extracted artifacts by 15.9pp (LoCoMo: 43.9% vs 28.0%) and 22.0pp (LongMemEval-S: 67.4% vs 45.4%)** in a controlled ablation — five confound controls reproduce the effect. (2) Mechanism is lossy distillation. (3) A 1-hop semantic graph does not close the gap. (4) `chunks ∪ artifacts` union matches chunks on both benchmarks — extraction must augment, not replace, verbatim text.
+- §4a connection check: source page links [[jarvis]] (entity, one hop) ✓. New concept stub [[conversational-memory]] links [[jarvis]] (entity, one hop) ✓. [[jarvis]] entity page back-references the source in frontmatter + Sources section ✓. No orphans.
+- JARVIS relevance: the recall system's verbatim-chunk architecture (ripgrep + fastembed + RRF over raw markdown) is exactly what this paper validates. If extracted memory summaries are ever added, they go alongside verbatim storage, never replacing it.
+
+## [2026-06-16] ingest | AgentLeak: A Benchmark for Internal-Channel Privacy Leakage in Multi-Agent LLM Systems (arXiv:2602.11510)
+
+- Source: `raw/web/2026-06-16-agentleak-a-benchmark-for-internal-channel-privacy-leakage-i.md`. arXiv cs.AI preprint; empirical benchmark across 1,000 scenarios, 5 production LLMs, 4,979 execution traces. Abstract only — full paper not clipped.
+- New pages: `pages/sources/2026-06-16-agentleak-a-benchmark-for-internal-channel-privacy-leakage-i` (source, draft), `pages/concepts/multi-agent-llm-privacy` (concept stub).
+- Touched: `[[jarvis]]` (added source to frontmatter + Sources section line noting coordinator-worker implication; 4→5 sources), `[[auctus-systems-and-ops]]` (added source to frontmatter + Web research section entry; 12→13 sources).
+- Load-bearing claim: **Inter-agent messages (C2) leak at 68.8% vs 27.2% for final outputs (C1) — output-only audits miss 41.7% of violations in multi-agent LLM systems.** Pattern C2 ≥ C1 holds across all 5 tested LLMs and all 4 domains (healthcare, finance, legal, corporate). Multi-agent reduces output-boundary leakage but raises total system exposure to 68.9%.
+- §4a connection check: source page links [[jarvis]] (entity, one hop) ✓ and [[auctus-systems-and-ops]] (entity, one hop) ✓. New concept stub [[multi-agent-llm-privacy]] links [[jarvis]] + [[auctus-systems-and-ops]] (both entity, one hop each) ✓. Both entity pages back-reference the source in frontmatter + Sources/Web research sections ✓. No orphans.
+- Action flag: Ultron's output-level audit methodology (current practice for JARVIS and Auctus deliverables) is structurally blind to C2 inter-agent leakage in coordinator-worker multi-agent runs. Worth a future `/dispatch ultron` pass focused on the JARVIS dispatch channel specifically.
+
+## [2026-06-16] ingest | DynaDebate: Breaking Homogeneity in Multi-Agent Debate with Dynamic Path Generation (arXiv:2601.05746)
+
+- Source: `raw/web/2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate-with-d.md`. arXiv cs.AI preprint, abstract only.
+- New pages: `pages/sources/2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate` (source, draft), `pages/concepts/multi-agent-debate` (concept stub).
+- Touched: `[[jarvis]]` (added source to frontmatter + Sources section; 5→6 sources), `[[auctus-systems-and-ops]]` (added source to frontmatter + Web research section; 13→14 sources), `[[multi-agent-llm-privacy]]` (added source to frontmatter + sibling links to DynaDebate + [[multi-agent-debate]]; 1→2 sources).
+- Load-bearing claim: **unguided initialization in MAD causes all agents to adopt identical reasoning paths → debate degenerates to majority voting.** Path diversity seeding (before debate begins) is the architectural fix — not more debate rounds. Process-centric critique (step-by-step, not output voting) + trigger-based verification agent complete the pattern.
+- §4a connection check: source page links [[jarvis]] (entity) and [[auctus-systems-and-ops]] (entity), both reachable in one hop ✓. New concept stub [[multi-agent-debate]] links [[jarvis]] + [[auctus-systems-and-ops]] (both entities, one hop each) ✓. Both entity pages back-reference the source in frontmatter + Sources/Web research sections ✓. No orphans.
+- Framing note: this paper and AgentLeak (2026-06-16-agentleak) now form a two-failure-mode model of multi-agent LLM systems: (1) reasoning homogeneity / debate degeneracy (DynaDebate) + (2) internal-channel privacy leakage (AgentLeak). Both apply to JARVIS dispatch and Auctus client deliverables.
+
+## [2026-06-16] ingest | E-mem: Multi-agent based Episodic Context Reconstruction for LLM Agent Memory (arXiv:2601.21714)
+
+- Source: `raw/web/2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for.md`. arXiv cs.AI preprint, v5. Abstract only — full text not clipped.
+- New pages: `pages/sources/2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for` (source, stub).
+- Touched: `[[conversational-memory]]` (added source to frontmatter; added E-mem architecture section — multi-agent episodic pattern as a complement to the flat verbatim-chunk architecture; 1→2 sources), `[[jarvis]]` (added source to frontmatter + Sources bullet; 6→7 sources).
+- Load-bearing claim: E-mem shifts from Memory Preprocessing (lossy embeddings/graphs) to Episodic Context Reconstruction — multiple assistant agents maintain uncompressed memory and reason locally within activated segments; master agent orchestrates globally. LoCoMo result: +7.75% F1 over SOTA GAM, –70% token cost.
+- §4a connection check: source page links [[jarvis]] (entity, one hop) ✓. [[conversational-memory]] stub links [[jarvis]] (entity, one hop, already present) ✓. [[jarvis]] entity back-references the source in frontmatter + Sources section ✓. No orphans.
+- Framing note: this paper, the verbatim-chunks ablation (2026-06-15), AgentLeak (2026-06-16), and DynaDebate (2026-06-16) now form a four-source cluster on LLM multi-agent architecture: (1) verbatim storage beats extraction, (2) episodic local reasoning extends that at scale (E-mem), (3) inter-agent channels leak privacy (AgentLeak), (4) unguided debate degenerates (DynaDebate).
+
+## [2026-06-16] ingest | JADE: Expert-Grounded Dynamic Evaluation for Open-Ended Professional Tasks (arXiv:2602.06486)
+
+- Source: `raw/web/2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe.md`. arXiv cs.AI preprint, abstract only. Two-layer agentic evaluation framework: Layer 1 (stable evaluation skills, expert-grounded) + Layer 2 (claim-level assessment with evidence-dependency gating). Evaluated on BizBench, HealthBench, DR.BENCH.
+- New pages: `pages/sources/2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe` (source, draft), `pages/concepts/agentic-evaluation` (concept stub).
+- Touched: `[[jarvis]]` (added source to frontmatter + Sources section; 7→8 sources), `[[auctus-systems-and-ops]]` (added source to frontmatter + Web research section entry; 14→15 sources).
+- Load-bearing claim: **JADE outperforms holistic LLM-as-a-judge evaluators in stability and failure-mode detection on BizBench, HealthBench, and DR.BENCH.** Evidence-dependency gating (Layer 2) invalidates conclusions built on refuted premises — a structural fix for cascading evaluation errors that output-level judges cannot catch.
+- §4a connection check: source page links [[jarvis]] (entity, one hop) ✓ and [[auctus-systems-and-ops]] (entity, one hop) ✓. New concept stub [[agentic-evaluation]] links [[jarvis]] + [[auctus-systems-and-ops]] (both entities, one hop each) ✓. Both entity pages back-reference the source in frontmatter + Sources/Web research sections ✓. No orphans.
+- Cluster note: JADE is the fifth paper in the multi-agent cluster (verbatim-chunks + E-mem + AgentLeak + DynaDebate + JADE). Together they cover five axes: (1) storage representation, (2) episodic memory scale, (3) inter-agent privacy, (4) reasoning homogeneity, (5) output evaluation quality. The cluster now forms a reasonably complete map of multi-agent LLM system design constraints.
+
+## [2026-06-15] ingest | Generative AI for Managerial Decision-Making under Ambiguity and Sycophancy (arXiv:2603.03970)
+
+- Source: `raw/web/2026-06-15-generative-ai-for-managerial-decision-making-under-ambiguity.md`. arXiv cs.AI preprint; human-in-the-loop experiment comparing GenAI models on business decision-making across strategic/tactical/operational scenarios. Abstract only — full paper not clipped.
+- New pages: `pages/sources/2026-06-15-generative-ai-for-managerial-decision-making-under-ambiguity` (source, draft), `pages/concepts/llm-sycophancy` (concept stub).
+- Touched: `[[auctus-systems-and-ops]]` (added source to frontmatter, bumped last_updated, added Web research section with Auctus-specific implications; 11→12 sources), `[[jarvis]]` (added source to frontmatter + Sources line; 3→4 sources).
+- Key claims: (1) Structured ambiguity resolution improves GenAI decision quality across all managerial levels — strongest gain in constraint adherence. (2) Sycophancy is not uniform across models — some challenge flawed assumptions, others comply. Both are implementation variables Auctus can address.
+- §4a connection check: source page links [[auctus-systems-and-ops]] (entity, one hop) ✓ and [[jarvis]] (entity, one hop) ✓. New concept stub [[llm-sycophancy]] links [[auctus-systems-and-ops]] + [[jarvis]] (both entities, one hop each) ✓. Both entity pages back-reference the source in frontmatter + Sources/Web research sections ✓. No orphans.
+- Auctus note: paper grounds two concrete Auctus deliverables — (a) build ambiguity-resolution steps into client AI workflows, (b) select/configure models for challenge-resistance. Neither requires the full paper to operationalize; the abstract is sufficient to frame the pitch.
