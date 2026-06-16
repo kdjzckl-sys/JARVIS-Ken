@@ -12,6 +12,7 @@ Format: `- [[page-slug]] — one-line description (N sources)` where N is the co
 
 _Per-source summary pages. One row per ingested source. Newest first._
 
+- [[2026-06-16-toolself-unifying-task-execution-and-self-reconfiguration-vi]] — arXiv preprint (cs.AI). Runtime self-reconfiguration for LLM agents: treats config updates (sub-goals, strategies, toolboxes, context) as tools in the agent's action space; post-CAT training gains 28.8 pts over static baseline; zero-shot rivals task-specialized agents. Adds runtime-adaptation axis to the JARVIS multi-agent cluster. Abstract only. (0 sources)
 - [[2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe]] — arXiv preprint (cs.AI). Two-layer agentic evaluation: stable evaluation skills (Layer 1) + claim-level assessment with evidence-dependency gating (Layer 2). Outperforms holistic LLM-as-a-judge on BizBench, HealthBench, DR.BENCH. Applies to JARVIS dispatch quality review and Auctus multi-agent deliverable QA. Abstract only. (0 sources)
 - [[2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for]] — arXiv preprint (cs.AI). Shifts LLM memory from lossy Memory Preprocessing (embeddings/graphs) to Episodic Context Reconstruction: assistant agents hold uncompressed contexts and reason locally; master agent orchestrates globally. +7.75% F1 and –70% token cost on LoCoMo vs SOTA. Applicable to JARVIS recall design at scale. Abstract only. (0 sources)
 - [[2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate]] — arXiv preprint (cs.AI). Unguided initialization in multi-agent debate causes agents to adopt identical reasoning paths → majority-voting degeneracy. Fix: diverse path seeding + process-centric critique + trigger-based verification. Applies to JARVIS dispatch design and Auctus multi-agent deliverables. Abstract only. (0 sources)
@@ -116,6 +117,7 @@ _Ideas, frameworks, theories, methods, mental models._
 - [[nar-settlement]] — buyer-rep + commission-disclosure regime; W2 regulatory anchor; Corcoran SS/Liberty live consolidation signal (stub) (2 sources)
 - [[newark-rent-control]] — P.L. 2025 c.085: universal registration + 4% cap + increase-denial enforcement; structurally identical to [[jc-rent-control]], proving the Landlord Ops wedge is statewide (stub) (1 source)
 - [[reverse-acquihire-pattern]] — Inflection→MSFT, Character→Google, Limitless→Meta; new modal consumer-AI exit; bifurcates [[alt-ego]] raise path (stub) (1 source)
+- [[runtime-agent-adaptation]] — capacity for LLM agents to update configuration mid-run (sub-goals, strategies, toolboxes) rather than operating under static pre-execution configs; ToolSelf's paradigm; relevant to JARVIS dispatch design and Auctus multi-agent builds (stub) (1 source)
 
 - [[kinetic-chain]] — force transfer through body segments; sport-specific applications (draft) (4 sources)
 - [[loevinger-stages]] — original E1–E10 codes and stage table (draft) (2 sources)

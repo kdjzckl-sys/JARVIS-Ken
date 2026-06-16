@@ -201,6 +201,9 @@
   },
   "active": "7b51d9ba4828aa5c",
   "lastOpenFiles": [
+    "wiki/log.md.tmp.41820.78f960b1384c",
+    "wiki/pages/entities/jarvis.md.tmp.41820.42d1938389bf",
+    "wiki/pages/entities/auctus-systems-and-ops.md.tmp.41820.6bcacadc4243",
     "wiki/pages/concepts/runtime-agent-adaptation.md",
     "wiki/pages/concepts/runtime-agent-adaptation.md.tmp.41820.bc929b8384b8",
     "wiki/pages/sources/2026-06-16-toolself-unifying-task-execution-and-self-reconfiguration-vi.md",
@@ -213,9 +216,7 @@
     "wiki/pages/sources/2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe.md",
     "wiki/pages/sources/2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe.md.tmp.26392.5c5072436bec",
     "wiki/index.md.tmp.22804.d3f469121bf3",
-    "wiki/pages/concepts/conversational-memory.md.tmp.22804.93e7e17841ba",
     "wiki/pages/sources/2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for.md",
-    "wiki/log.md.tmp.13948.ad1f0bbe37f4",
     "wiki/raw/agents/bmw/2026-06-16-nj-title-mortgage-outside-hudson.md",
     "wiki/pages/concepts/multi-agent-debate.md",
     "wiki/pages/sources/2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate.md",
@@ -235,7 +236,6 @@
     "wiki/raw/web/2026-06-16-agentleak-a-benchmark-for-internal-channel-privacy-leakage-i.md",
     "wiki/raw/web/2026-06-16-toolself-unifying-task-execution-and-self-reconfiguration-vi.md",
     "wiki/pages/concepts/conversational-memory.md",
-    "wiki/pages/sources/2026-06-15-verbatim-chunks-beat-extracted-artifacts.md",
-    "wiki/raw/agents/vision/2026-06-15-password-hashing-bcrypt-argon2id-work-factors.md"
+    "wiki/pages/sources/2026-06-15-verbatim-chunks-beat-extracted-artifacts.md"
   ]
 }
