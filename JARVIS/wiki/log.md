@@ -8,6 +8,14 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-06-16] ingest | ChatGPT memory export
+
+- Source: `raw/chats/2026-06-16-chatgpt-memory-export.md` (source_id `2026-06-16-chatgpt-memory-export`). LLM-sourced per §10 — chat frontmatter (`llm: gpt (ChatGPT memory)`, `participants: [kenneth, chatgpt]`, `verified: false`); **every claim speculative, none load-bearing.** Dropped per Kenneth's explicit choice (raw only): religion, the crush, wake times, Micro Ch.1 notes, ChatGPT account email/handle.
+- New pages: source `2026-06-16-chatgpt-memory-export`; project-graveyard entity stubs `students-as-stocks-app`, `autism-dating-app`, `edt-jungian-identity-prototype`, `faceless-ig-marketing-automations`; Alt. Ego world stubs `alt-ego-astra`, `alt-ego-higher-self`, `alt-ego-brotherhood`.
+- Touched (all via `## LLM-sourced (unverified)` sections per §10.4 — never into trusted bodies): `alt-ego` (three worlds + four-graph backbone + "System computes, LLM explains" + identity-engine/reveal pipeline + persisted data arch + $3.5M-Seed/$1.2M-ARR pitch economics + positioning evolution + design/privacy/build principles + Jul–Aug 2026 beta), `auctus-systems-and-ops` (founded Jan 2026, local Hoboken/JC origin wedge — narrower than current top line, $5–6k+$2k/mo pricing, Corcoran/Vessel first prospects), `propsignal-ai` (DistressBuild → construction PRDs → cold-call list-gen idea lineage), `kenneth` (Seton Hall/Stillman education, languages, full role roster, Point72/Crowe case-comp record, Vedic chart + six archetype laws kept verbatim). +source-id and reverse links on all four. `index.md` + this log updated.
+- §4a connection check (3 random touched pages): `edt-jungian-identity-prototype` → [[alt-ego]] (entity, one hop) ✓; `2026-06-16-chatgpt-memory-export` → [[alt-ego]]/[[auctus-systems-and-ops]]/[[propsignal-ai]]/[[kenneth]] (entities, one hop) ✓; `alt-ego-higher-self` → [[alt-ego]] (entity, one hop) ✓. No orphans.
+- Two items flagged for Kenneth's primary-source verification: (1) **Alt. Ego framing** — the export describes a three-world identity-intelligence platform far more specific than the page's "gamified persona-development app" top line; update the trusted framing only after the deck/spec confirms it. (2) **Degree contradiction** — "B.S. Business" vs "B.S. Mathematical Finance" recorded in the same dump; needs a transcript/enrollment record to settle.
+
 ## [2026-06-02] ingest | BMW: Hudson County RE brokerages (geo-strict net-new, 7th run)
 
 - Source: `raw/agents/bmw/2026-06-02-hudson-county-re-brokerages-netnew.md` (+ sibling .csv, 1 row). Autonomous ingest at Kenneth's instruction — skipped the §4.2 discuss-first gate (agent briefs auto-ingest).
