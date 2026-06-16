@@ -36,6 +36,8 @@ export function DashboardClient({
   );
   // Deliverability is BMW-only — currently just Auctus has an outreach domain.
   const showDeliverability = business === "auctus";
+  // Kenny's Markets domain links straight through to his live terminal.
+  const showTerminal = business === "markets";
 
   useEffect(() => {
     let cancelled = false;
@@ -97,6 +99,14 @@ export function DashboardClient({
           </span>
         </div>
         <div className="flex items-center gap-4">
+          {showTerminal ? (
+            <Link
+              href="/markets"
+              className="text-accent text-[12px] uppercase tracking-wide2 hover:underline"
+            >
+              terminal ›
+            </Link>
+          ) : null}
           <Link
             href="/pipeline"
             className="text-[12px] uppercase tracking-wide2 text-[var(--text-dim)] hover:text-accent"

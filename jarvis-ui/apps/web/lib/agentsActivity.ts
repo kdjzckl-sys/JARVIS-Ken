@@ -32,6 +32,10 @@ const VAULT_BIZ: Record<Business, string> = {
   auctus: "auctus",
   altego: "alt-ego",
   personal: "personal",
+  // Kenny's "markets" domain is a UI grouping only — his state/briefs still live
+  // under areas/personal/kenny/ (where the cron + commentary route write), so
+  // this maps back to the personal folder. No files move when the tile splits out.
+  markets: "personal",
   network: "network",
 };
 

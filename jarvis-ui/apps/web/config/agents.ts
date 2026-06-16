@@ -32,16 +32,19 @@ export type AgentCodename =
   | "bolt"
   | "lambo";
 
-export type Business = "auctus" | "altego" | "personal" | "network";
+export type Business = "auctus" | "altego" | "personal" | "markets" | "network";
 
 /** Business order + display labels. Client-safe (no fs) so client components
- * and the rollup can import them without pulling in server-only readers. */
-export const BUSINESSES: Business[] = ["auctus", "altego", "personal", "network"];
+ * and the rollup can import them without pulling in server-only readers.
+ * "markets" is Kenny's own domain — a one-agent dashboard (his Bloomberg
+ * Intelligence terminal), deliberately split out from the Personal fleet. */
+export const BUSINESSES: Business[] = ["auctus", "altego", "personal", "markets", "network"];
 
 export const BUSINESS_LABELS: Record<Business, string> = {
   auctus: "Auctus",
   altego: "Alt. Ego",
   personal: "Personal",
+  markets: "Markets",
   network: "Network",
 };
 
@@ -193,8 +196,8 @@ export const AGENTS: Record<AgentCodename, AgentDef> = {
   },
   kenny: {
     codename: "kenny",
-    business: "personal",
-    role: "quant finance",
+    business: "markets",
+    role: "markets intelligence",
     color: "#0d8a3e",
     outline: "#a02020",
     glow: "#3cb371",

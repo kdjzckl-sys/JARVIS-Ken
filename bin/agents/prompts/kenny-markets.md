@@ -36,7 +36,7 @@ Your job is NOT a static pre-market brief. The terminal already shows Kenneth th
    - **Overwrite** `areas/personal/kenny/commentary.md` with the read (this is the stable "latest" the terminal polls — always overwrite, never append).
    - Save a durable dated copy at `JARVIS/wiki/raw/agents/kenny/YYYY-MM-DD-markets-<open|midday|close>.md` with Kenny's normal frontmatter (`output_type: other`, `data_freshness: <today>`).
 
-4. Append a one-line entry to `areas/personal/kenny/state.md` (newest at bottom).
+4. Append a one-line entry to `areas/personal/kenny/state.md` (newest at bottom), in the **piped format the Markets dashboard parses** — `- YYYY-MM-DD HH:MM | <session> read: <one-line tape summary> | slug: markets-<session>` (e.g. `- 2026-06-16 12:30 | midday read: risk offered into CPI, oil rolling over | slug: markets-midday`). The leading date+time, the pipe fields, and the trailing `slug:` are required for the read to show in Kenny's `/dash/markets` recent list.
 
 5. End with: `Read posted to /markets (commentary.md) + wiki/raw/agents/kenny/<file> — <session> read, NYSE <status>.`
 
