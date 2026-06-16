@@ -104,13 +104,34 @@ $global:JarvisAgentRegistry = @(
     @{
         Agent          = "kenny"
         TaskName       = "JARVIS-Agent-Kenny"
-        PromptTemplate = "kenny-daily.md"
+        PromptTemplate = "kenny-markets.md"
         Daily          = $true
-        At             = "06:00"
+        At             = "06:30"
         MaxInputTokens = 300000
         MaxTurns       = 20
         Autoresearch   = @{ Mode = "247" }
-        Description    = "Daily pre-market macro + watchlist pulse for Kenneth."
+        Description    = "Markets Intelligence — the OPEN read for the /markets terminal."
+    },
+    @{
+        Agent          = "kenny"
+        TaskName       = "JARVIS-Agent-Kenny-Midday"
+        PromptTemplate = "kenny-markets.md"
+        Daily          = $true
+        At             = "12:30"
+        MaxInputTokens = 300000
+        MaxTurns       = 20
+        # No Autoresearch — the open run already owns the 24/7 slot for kenny.
+        Description    = "Markets Intelligence — the MIDDAY read for the /markets terminal."
+    },
+    @{
+        Agent          = "kenny"
+        TaskName       = "JARVIS-Agent-Kenny-Close"
+        PromptTemplate = "kenny-markets.md"
+        Daily          = $true
+        At             = "16:15"
+        MaxInputTokens = 300000
+        MaxTurns       = 20
+        Description    = "Markets Intelligence — the CLOSE read for the /markets terminal."
     },
     @{
         Agent          = "extro"
