@@ -6,7 +6,7 @@ Long-term continuity. What JARVIS should keep remembering about Kenneth and the 
 
 - Kenneth, college freshman in the NJ/NY area, majoring in Mathematical Finance.
 - Founder of **Auctus Systems & Ops** — AI consulting for SMB/mid-market/large-enterprise AI adoption.
-- Founder of **Alt. Ego** — AI-powered, gamified persona/character-development app. Beta launch target: summer/fall 2026.
+- Founder of **Alt. Ego** — an identity-intelligence platform: reveals who you really are, then builds your life around it. Three worlds — Astra (Know Yourself), Higher-Self (Build Yourself), Brotherhood (Prove Yourself). Beta launch target: summer/fall 2026. *(Framing confirmed by Kenneth 2026-06-16; architecture detail in wiki [[alt-ego]].)*
 - Currently on semester break — no active coursework.
 - Infra in use: Claude Code CLI (light), Next.js + Node frontend, Supabase backend.
 - Thinks in founder/financial frameworks. Wants direct, quantitative communication. No filler, no apologies, no "great question." Push back when wrong.
@@ -19,7 +19,7 @@ Long-term continuity. What JARVIS should keep remembering about Kenneth and the 
 
 Durable facts pulled from Kenneth's ChatGPT saved memory. Conflicts with the starter block were reconciled before saving; stale/ephemeral items were dropped.
 
-- School: **Seton Hall University** (Stillman School of Business), South Orange NJ. **B.S. in Business, Mathematical Finance major**, expected class of 2029, GPA 3.8. Hoboken NJ resident; Hoboken High School class of 2025 (prior: HS for Climate Justice 2022–23, St. John's Prep 2021–22). *[Degree reconciliation — ChatGPT had both "B.S. Business" and "B.S. Mathematical Finance"; correct if wrong.]*
+- School: **Seton Hall University** (Stillman School of Business), South Orange NJ. **B.S. in Mathematical Finance**, expected class of 2029, GPA 3.8. Hoboken NJ resident; Hoboken High School class of 2025 (prior: HS for Climate Justice 2022–23, St. John's Prep 2021–22). *(Degree confirmed by Kenneth 2026-06-16.)*
 - Languages: English & Spanish fluent; Tamil conversational.
 - Auctus economics: standard offer is **~$5–6k initial fee + ~$2k/mo retainer**; founded Jan 2026; origin wedge was local Hoboken/Jersey City professional-services + real estate (later scaled to the SMB→enterprise framing in the starter block).
 - Concurrent roles beyond Acquisition Network (IB intern, deal sourcing, Oct 2025–present): **Hall Street Fund / SMIF** (Equity Research Analyst / Portfolio Manager / Freshman Ambassador), **Consult Your Community** (Business Analyst, ex-IMPACT), **Stillman Exchange** (staff writer), **Chess Club captain**.

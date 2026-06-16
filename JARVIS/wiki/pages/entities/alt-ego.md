@@ -4,15 +4,17 @@ type: entity
 created: 2026-05-18
 last_updated: 2026-06-16
 sources: [2026-05-18-waiting-for-motivation-rethink, 2026-05-19-cook-greuter-edt-summary, 2026-05-19-loevinger-ego-development-wiki, 2026-05-19-daniels-2018-enneagram-ego-development, 2026-05-20-bugatti-alt-ego-landscape-map, 2026-05-25-vision-supabase-row-level-security, 2026-05-26-vision-jwt-vs-sessions-supabase-nextjs, 2026-05-20-ford-girard-mimetic-theory, 2026-06-16-chatgpt-memory-export]
-tags: [alt-ego, venture, product, gamified-app, ego-development]
+tags: [alt-ego, venture, product, identity-intelligence, ego-development]
 status: draft
 ---
 
 # Alt. Ego
 
-AI-powered, gamified app platform for persona/character development. Beta launch target: summer or fall 2026.
+An **identity-intelligence platform** — "reveals who you really are, then builds your life around it." Built on three worlds: **Astra ([[alt-ego-astra|Know Yourself]])**, **Higher-Self ([[alt-ego-higher-self|Build Yourself]])**, **Brotherhood ([[alt-ego-brotherhood|Prove Yourself]])**. Beta launch target: July–August 2026.
 
 Role in Kenneth's thesis: the biggest bet. The venture the long-term holding company is built around.
+
+(Framing + architecture confirmed by Kenneth, 2026-06-16, in JARVIS chat — 2026-06-16-chatgpt-memory-export.)
 
 ## Positioning fork — mimetic (added 2026-05-26)
 
@@ -120,29 +122,27 @@ Per [[reverse-acquihire-pattern]]: consumer-AI exit market has bifurcated. Plan 
 - **Stage assessment**: ship a WUSCT-style measure? Or refuse to make stage claims and stay in the horizontal lane?
 - **Where would Kenneth himself score on the WUSCT?** Worth knowing. Founder mismatch with target user matters here.
 
-## LLM-sourced (unverified)
+## Confirmed architecture (Kenneth, 2026-06-16)
 
-From Kenneth's ChatGPT memory export ([[2026-06-16-chatgpt-memory-export]]). Per CLAUDE.md §10 these are first-party self-reports captured by an LLM — `status: speculative`, never load-bearing. They materially expand the product picture beyond the one-line "gamified persona-development app," but nothing below anchors a trusted claim until a primary source (Kenneth's own deck/spec) confirms it.
+The three-world identity-intelligence architecture below was first captured from Kenneth's ChatGPT memory export ([[2026-06-16-chatgpt-memory-export]]) and **confirmed by Kenneth, 2026-06-16, in JARVIS chat**. Kenneth is the founder and primary authority on his own product, so his confirmation is a primary-source verification (CLAUDE.md §10 rule 5). Promoted out of the former `## LLM-sourced (unverified)` section.
 
-**Three worlds, three roles.** Alt. Ego is structured as three "worlds": [[alt-ego-astra]] = **Know Yourself** ("understand me"), [[alt-ego-higher-self]] = **Build Yourself** ("train me"), [[alt-ego-brotherhood]] = **Prove Yourself** ("hold me to it"). (LLM-only — needs primary source)
+**Three worlds, three roles.** Alt. Ego is structured as three "worlds": [[alt-ego-astra]] = **Know Yourself** ("understand me"), [[alt-ego-higher-self]] = **Build Yourself** ("train me"), [[alt-ego-brotherhood]] = **Prove Yourself** ("hold me to it"). (2026-06-16-chatgpt-memory-export, confirmed by Kenneth 2026-06-16)
 
-**Four-graph backbone — "one brain, three surfaces."** The three worlds share a single substrate: Identity Graph, Capability Graph, Commitment Graph, Social Graph. The worlds are surfaces over one shared model, not separate apps. (LLM-only — needs primary source)
+**Four-graph backbone — "one brain, three surfaces."** The three worlds share a single substrate: Identity Graph, Capability Graph, Commitment Graph, Social Graph. The worlds are surfaces over one shared model, not separate apps. (2026-06-16-chatgpt-memory-export, confirmed by Kenneth 2026-06-16)
 
-**Engineering rule: "System computes. LLM explains."** Deterministic computation produces the result; the LLM only narrates it. (LLM-only — needs primary source)
+**Engineering rule: "System computes. LLM explains."** Deterministic computation produces the result; the LLM only narrates it. (2026-06-16-chatgpt-memory-export, confirmed by Kenneth 2026-06-16)
 
-**Identity engine + reveal pipeline.** A deterministic origin/astrology engine drives an initiation flow: Phase 1 origin-signal extraction → Phase 2 archetype + pathway analysis → pathway naming → icon generation → persistent post-reveal profile. (Spec does not fully cover Astra/Higher-Self/Brotherhood implementation or final rendering.) This is the formal descendant of the [[edt-jungian-identity-prototype]] + the deterministic astrology questionnaire. (LLM-only — needs primary source)
+**Identity engine + reveal pipeline.** A deterministic origin/astrology engine drives an initiation flow: Phase 1 origin-signal extraction → Phase 2 archetype + pathway analysis → pathway naming → icon generation → persistent post-reveal profile. This is the formal descendant of the [[edt-jungian-identity-prototype]] + the deterministic astrology questionnaire. (2026-06-16-chatgpt-memory-export, confirmed by Kenneth 2026-06-16)
 
-**Persisted data architecture.** The system persists: raw + normalized birth input, chart object, trait graph, Phase 1 reveal payload, free-text answers, Phase 2 extractions, archetype score cards, EDT estimate, pathway naming, icon seed, final profile snapshot. (LLM-only — needs primary source)
+**Persisted data architecture.** The system persists: raw + normalized birth input, chart object, trait graph, Phase 1 reveal payload, free-text answers, Phase 2 extractions, archetype score cards, EDT estimate, pathway naming, icon seed, final profile snapshot. (2026-06-16-chatgpt-memory-export, confirmed by Kenneth 2026-06-16)
 
-**Pitch-deck economics.** 10 specialized agents; an Event-Driven Cross-World Bus connecting Astra/Higher-Self/Brotherhood; roadmap M1–M2 (Platform Skeleton) → M5+ (Full Orchestration); **"$3.5M Seed"**; 12-month target **10,000 paid subscribers · Brotherhood Beta live · $1.2M ARR.** (LLM-only — needs primary source)
+**Pitch-deck economics.** 10 specialized agents; an Event-Driven Cross-World Bus connecting Astra/Higher-Self/Brotherhood; roadmap M1–M2 (Platform Skeleton) → M5+ (Full Orchestration); **$3.5M Seed**; 12-month target **10,000 paid subscribers · Brotherhood Beta live · $1.2M ARR.** (2026-06-16-chatgpt-memory-export, confirmed by Kenneth 2026-06-16)
 
-**Positioning evolution.** Started as an "identity intelligence platform for ambitious men" — "a system that reveals your true self, and then builds your life around it"; later broadened to both genders with the identity core kept. Chose the self-development-app gap; pitched friends/deans/professors and found a "huge" market; competes with LinkedIn. (LLM-only — needs primary source)
+**Positioning.** Started as an "identity intelligence platform for ambitious men" — "a system that reveals your true self, and then builds your life around it"; later broadened to both genders with the identity core kept. Chose the self-development-app gap; pitched friends/deans/professors and found a "huge" market; competes with LinkedIn. (2026-06-16-chatgpt-memory-export, confirmed by Kenneth 2026-06-16)
 
-**Design / privacy / onboarding / build-priority principles.** UX: "cinematic at reveal moments, elegant and calm in daily use"; design principles "Meaning before spectacle," "Progressive disclosure," "Accountability must feel serious, but never humiliating"; onboarding is "not a test — an initiation, a layered uncovering." Privacy: Astra reflections + shadow details and the Chronicle/free-text are private by default unless shared into Brotherhood. Build priority order: 1 correctness, 2 consistency, 3 trust, 4 explainability, 5 presentation polish — don't overbuild community logic/icon rendering/deep Astra sensing until the profile core is stable. (LLM-only — needs primary source)
+**Design / privacy / onboarding / build-priority principles.** UX: "cinematic at reveal moments, elegant and calm in daily use"; design principles "Meaning before spectacle," "Progressive disclosure," "Accountability must feel serious, but never humiliating"; onboarding is "not a test — an initiation, a layered uncovering." Privacy: Astra reflections + shadow details and the Chronicle/free-text are private by default unless shared into Brotherhood. Build priority order: 1 correctness, 2 consistency, 3 trust, 4 explainability, 5 presentation polish — don't overbuild community logic/icon rendering/deep Astra sensing until the profile core is stable. (2026-06-16-chatgpt-memory-export, confirmed by Kenneth 2026-06-16)
 
-**Timeline & hardest part.** Summer beta **July–August 2026**; prototype exists, Astra furthest along; [[alt-ego-higher-self]] named the hardest part to build. (LLM-only — needs primary source)
-
-> **Framing flag (for Kenneth):** the trusted body of this page still leads with "gamified persona-development app" + the EDT/Bugatti positioning work. This export describes a far more specific three-world identity-intelligence platform. The wiki's Alt. Ego framing should likely be updated to match — but only after a primary source (the deck/spec) verifies the architecture above. Do not promote any of it into the trusted body until then.
+**Timeline & hardest part.** Summer beta **July–August 2026**; prototype exists, Astra furthest along; [[alt-ego-higher-self]] named the hardest part to build. (2026-06-16-chatgpt-memory-export, confirmed by Kenneth 2026-06-16)
 
 ## Agent research feeds
 
@@ -159,7 +159,7 @@ Bugatti's first landscape map ingested 2026-05-20. Six entity stubs spun out ([[
 
 Non-agent sources (chats, clippings, manual notes) attaching to this page:
 
-- [[2026-06-16-chatgpt-memory-export]] — Kenneth's ChatGPT memory dump. Source of the `## LLM-sourced (unverified)` section above (three worlds, four-graph backbone, identity engine + reveal pipeline, pitch-deck economics, design/privacy/build principles). Speculative; needs primary-source verification.
+- [[2026-06-16-chatgpt-memory-export]] — Kenneth's ChatGPT memory dump. Source of the `## Confirmed architecture` section above (three worlds, four-graph backbone, identity engine + reveal pipeline, pitch-deck economics, design/privacy/build principles). Confirmed by Kenneth 2026-06-16 — primary-source verified per §10 rule 5.
 
 ## Related
 

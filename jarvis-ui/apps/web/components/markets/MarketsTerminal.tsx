@@ -1,0 +1,125 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import type { IpoItem, NewsItem, Quote } from "@/config/markets";
+import { QuotesColumn } from "./QuotesColumn";
+import { NewsColumn } from "./NewsColumn";
+import { TvGrid } from "./TvGrid";
+import { DealsPanel } from "./DealsPanel";
+import { CommentaryPanel } from "./CommentaryPanel";
+
+/**
+ * Kenny's Bloomberg Intelligence terminal. Server seeds the first paint with
+ * quotes + news; this client then polls each lane on its own cadence:
+ *   quotes 15s · news 60s · IPOs 5min  (commentary polls inside its own panel).
+ * The four lanes are independent so a slow feed never blocks the tape.
+ */
+export function MarketsTerminal({
+  initialQuotes,
+  initialNews,
+  initialDeals,
+}: {
+  initialQuotes: Quote[];
+  initialNews: NewsItem[];
+  initialDeals: NewsItem[];
+}) {
+  const [quotes, setQuotes] = useState(initialQuotes);
+  const [news, setNews] = useState(initialNews);
+  const [deals, setDeals] = useState(initialDeals);
+  const [ipos, setIpos] = useState<IpoItem[]>([]);
+  const [hasKey, setHasKey] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const pullQuotes = async () => {
+      try {
+        const r = await fetch("/api/markets/quotes", { cache: "no-store" });
+        const d = (await r.json()) as { quotes?: Quote[] };
+        if (!cancelled && d.quotes) setQuotes(d.quotes);
+      } catch {
+        /* keep last good */
+      }
+    };
+    const pullNews = async () => {
+      try {
+        const r = await fetch("/api/markets/news", { cache: "no-store" });
+        const d = (await r.json()) as { items?: NewsItem[]; deals?: NewsItem[] };
+        if (!cancelled) {
+          if (d.items) setNews(d.items);
+          if (d.deals) setDeals(d.deals);
+        }
+      } catch {
+        /* keep last good */
+      }
+    };
+    const pullIpos = async () => {
+      try {
+        const r = await fetch("/api/markets/ipos", { cache: "no-store" });
+        const d = (await r.json()) as { ipos?: IpoItem[]; hasKey?: boolean };
+        if (!cancelled) {
+          if (d.ipos) setIpos(d.ipos);
+          setHasKey(Boolean(d.hasKey));
+        }
+      } catch {
+        /* keep last good */
+      }
+    };
+
+    pullIpos(); // not seeded server-side — pull once on mount
+    const q = window.setInterval(pullQuotes, 15_000);
+    const n = window.setInterval(pullNews, 60_000);
+    const i = window.setInterval(pullIpos, 5 * 60_000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(q);
+      window.clearInterval(n);
+      window.clearInterval(i);
+    };
+  }, []);
+
+  return (
+    <main className="flex h-screen w-screen flex-col overflow-hidden">
+      <header className="flex items-center justify-between border-b px-6 py-3" style={{ borderColor: "var(--accent-edge)" }}>
+        <div className="flex items-baseline gap-3">
+          <h1 className="text-accent text-[16px] font-medium uppercase tracking-wide2">Markets Intelligence</h1>
+          <span className="text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">Kenny</span>
+        </div>
+        <div className="flex items-baseline gap-4">
+          <Link href="/dash" className="text-[12px] uppercase tracking-wide2 text-[var(--text-dim)] hover:text-accent">
+            dashboards ›
+          </Link>
+          <Link href="/" className="text-[12px] uppercase tracking-wide2 text-[var(--text-dim)] hover:text-accent">
+            orb ›
+          </Link>
+        </div>
+      </header>
+
+      {/* Three live columns. */}
+      <section className="grid flex-1 grid-cols-1 gap-px overflow-hidden lg:grid-cols-[300px_1fr_360px]">
+        <div className="overflow-y-auto border-r px-4 py-3" style={{ borderColor: "var(--accent-edge)" }}>
+          <QuotesColumn quotes={quotes} />
+        </div>
+
+        <div className="overflow-y-auto px-4 py-3">
+          <h3 className="mb-1 text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">news tape</h3>
+          <NewsColumn items={news} />
+        </div>
+
+        <div className="overflow-y-auto border-l px-4 py-3" style={{ borderColor: "var(--accent-edge)" }}>
+          <div className="mb-4">
+            <h3 className="mb-2 text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">live tv · radio</h3>
+            <TvGrid />
+          </div>
+          <DealsPanel deals={deals} ipos={ipos} hasKey={hasKey} />
+        </div>
+      </section>
+
+      {/* Kenny's read — full-width footer strip. */}
+      <section className="h-[20vh] border-t px-6 py-2" style={{ borderColor: "var(--accent-edge)" }}>
+        <CommentaryPanel />
+      </section>
+    </main>
+  );
+}

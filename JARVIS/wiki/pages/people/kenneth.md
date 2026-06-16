@@ -14,7 +14,7 @@ The user. Anything I learn long-term about him lands here. Day-to-day attention 
 
 ## Snapshot
 
-- College freshman, NJ/NY area. Major: Mathematical Finance.
+- College freshman, NJ/NY area. Degree: **B.S. in Mathematical Finance**, Seton Hall University / Stillman School of Business, expected class of 2029, GPA 3.8 (2026-06-16-chatgpt-memory-export, confirmed by Kenneth 2026-06-16).
 - Founder of [[auctus-systems-and-ops]] (cashflow) and [[alt-ego]] (the big bet).
 - Career target: [[sales-and-trading]] at an investment bank or asset management.
 - Internship: M&A deal sourcing at Acquisition Network.
@@ -46,8 +46,7 @@ See [[strength-training]] for programming notes and [[identity-based-habits]] fo
 From Kenneth's ChatGPT memory export ([[2026-06-16-chatgpt-memory-export]]). First-party self-reports captured by an LLM — `status: speculative`, never load-bearing (CLAUDE.md §10). Dropped per Kenneth's explicit choice (raw file only): religion, the crush, wake times, the Micro Ch.1 study notes, the ChatGPT account email/handle.
 
 ### Education
-- Seton Hall University / Stillman School of Business; **B.S. Business with a Mathematical Finance major**; expected class of **2029**; GPA **3.8**. (LLM-only — needs primary source)
-- **Contradiction to resolve:** the dump records the degree as "B.S. in Business" (2025-07, 2026-04) *and* "B.S. Mathematical Finance" (2025-12). JARVIS's brief says Mathematical Finance major. Most likely reconciliation: B.S. Business *with a* Math-Finance major — but unverified. Needs a transcript / enrollment record before either reading is treated as fact. (LLM-only — needs primary source)
+- **Confirmed and promoted to the trusted body above** (Snapshot): **B.S. in Mathematical Finance**, Seton Hall / Stillman, expected 2029, GPA 3.8. Confirmed by Kenneth 2026-06-16 (2026-06-16-chatgpt-memory-export). The dump's earlier "B.S. Business" readings (2025-07, 2026-04) were wrong; the degree contradiction is resolved — no longer unverified.
 
 ### Languages
 - English & Spanish fluent; Tamil conversational. (LLM-only — needs primary source)

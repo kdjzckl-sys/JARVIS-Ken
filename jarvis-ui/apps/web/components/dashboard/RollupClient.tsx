@@ -68,6 +68,12 @@ export function RollupClient({
         </h1>
         <div className="flex items-baseline gap-4">
           <Link
+            href="/markets"
+            className="text-[12px] uppercase tracking-wide2 text-[var(--text-dim)] hover:text-accent"
+          >
+            markets ›
+          </Link>
+          <Link
             href="/dash/leads"
             className="text-[12px] uppercase tracking-wide2 text-[var(--text-dim)] hover:text-accent"
           >

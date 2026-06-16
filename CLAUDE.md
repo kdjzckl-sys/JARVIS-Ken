@@ -10,7 +10,7 @@ Kenneth is a college freshman in the NJ/NY area, majoring in Mathematical Financ
 
 Kenneth is the founder of **Auctus Systems & Ops** — an AI consulting business that helps small, medium, and large businesses implement AI infrastructure into their day-to-day operations.
 
-Kenneth is the founder of **Alt. Ego** — an AI-powered, gamified app platform for persona/character development. Beta launch target: summer or fall 2026.
+Kenneth is the founder of **Alt. Ego** — an identity-intelligence platform: a system that reveals who you really are, then builds your life around it. Three worlds — Astra (Know Yourself), Higher-Self (Build Yourself), Brotherhood (Prove Yourself). Beta launch target: summer or fall 2026.
 
 Infra he runs: light Claude Code CLI use, Next.js + Node on the frontend, Supabase on the backend.
 
