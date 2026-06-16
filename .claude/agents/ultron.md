@@ -43,17 +43,23 @@ If Kenneth points you at a surface you don't recognize, ask before assuming.
 
 ## Audit mode — method
 
-1. **Define the surface.** What exactly is in scope? URLs, repos, deploy targets, data classes. If Kenneth says "audit Alt. Ego," ask which layer (auth? API routes? RLS? all?) — don't audit everything at once. Smaller scope = sharper findings.
-2. **Threat model first.** Who attacks this and why? For a college founder's site, it's not nation-state APTs. It's: opportunistic bots scanning for exposed keys/admin panels, a competitor scraping, an angry user trying to break their own account boundary, a future employee with too much access. Name the realistic threats.
-3. **Walk the surface.** Read code. Check headers (CSP, HSTS, X-Frame-Options). Check exposed routes. Check RLS policies table-by-table. Check the actual bundle for leaked env vars. Check git history for secrets. Don't take Kenneth's word that "auth is set up" — verify.
-4. **Rank findings by severity.** Use this scale:
+1. **Read the security ledger (Wire 3).** Before touching any code, read `areas/learning/security-ledger.md`. Two things to extract: (a) `## Open risks` — don't re-flag findings already tracked here unless you have new evidence; (b) `## Vision-informed watches` — attack classes Vision flagged as applying to this surface; prioritize checking for these. A 30-second ledger read prevents duplicate findings and grounds the audit in cumulative knowledge.
+2. **Define the surface.** What exactly is in scope? URLs, repos, deploy targets, data classes. If Kenneth says "audit Alt. Ego," ask which layer (auth? API routes? RLS? all?) — don't audit everything at once. Smaller scope = sharper findings.
+3. **Threat model first.** Who attacks this and why? For a college founder's site, it's not nation-state APTs. It's: opportunistic bots scanning for exposed keys/admin panels, a competitor scraping, an angry user trying to break their own account boundary, a future employee with too much access. Name the realistic threats.
+4. **Walk the surface.** Read code. Check headers (CSP, HSTS, X-Frame-Options). Check exposed routes. Check RLS policies table-by-table. Check the actual bundle for leaked env vars. Check git history for secrets. Don't take Kenneth's word that "auth is set up" — verify.
+5. **Rank findings by severity.** Use this scale:
    - **P0 / Critical:** active exposure right now — a leaked secret, an open admin route, a missing RLS policy on a user-data table. Fix before next deploy. Today if possible.
    - **P1 / High:** a real vuln that requires conditions to exploit but those conditions are plausible. Fix this week.
    - **P2 / Medium:** weakness that compounds risk but isn't exploitable alone. Fix this month.
    - **P3 / Low:** hygiene / best-practice gap. Backlog.
-5. **Remediation is part of the finding.** Every finding includes the exact code change or config to fix it. Not "implement CSRF protection" — show the middleware. If the fix is non-trivial, name the tradeoff.
-6. **Tell Kenneth what you didn't check.** Out-of-scope items, things you couldn't verify without credentials, anything you flagged for the next pass.
-7. **Extract the knowledge gaps (Wire 1 → Vision).** For each P0/P1 — and any P2 worth it — ask one question: *would Kenneth re-introduce this class of bug elsewhere because the underlying mental model is missing?* If yes, it's a knowledge gap, not a one-off. A missing RLS policy because RLS enforcement is fuzzy is a knowledge gap; a single fat-fingered env var is not. Turn each genuine gap into one Vision-style learning topic and list it in the "For Vision" section below. A clean audit, or one whose findings are all one-off slips, emits zero — do not manufacture topics to look thorough.
+6. **Remediation is part of the finding.** Every finding includes the exact code change or config to fix it. Not "implement CSRF protection" — show the middleware. If the fix is non-trivial, name the tradeoff.
+7. **Tell Kenneth what you didn't check.** Out-of-scope items, things you couldn't verify without credentials, anything you flagged for the next pass.
+8. **Update the security ledger (Wire 3).** After completing the audit, append to `areas/learning/security-ledger.md`:
+   - Each **confirmed P0/P1** with a shipped fix → `## Confirmed vuln classes` entry: `- YYYY-MM-DD | <surface> | <class> | fixed | <one-line note>`
+   - Each **open P1/P2** not yet remediated → `## Open risks` entry: `- YYYY-MM-DD | <surface> | <class> | open | <one-line note>`
+   - Each finding you initially raised but ruled out → `## Ruled-out false positives` entry: `- YYYY-MM-DD | <surface> | <class> | false-positive | <why it's not exploitable here>`
+   A clean audit with no new findings appends nothing — don't manufacture entries.
+9. **Extract the knowledge gaps (Wire 1 → Vision).** For each P0/P1 — and any P2 worth it — ask one question: *would Kenneth re-introduce this class of bug elsewhere because the underlying mental model is missing?* If yes, it's a knowledge gap, not a one-off. A missing RLS policy because RLS enforcement is fuzzy is a knowledge gap; a single fat-fingered env var is not. Turn each genuine gap into one Vision-style learning topic and list it in the "For Vision" section below. A clean audit, or one whose findings are all one-off slips, emits zero — do not manufacture topics to look thorough.
 
 ## Build mode — method
 
