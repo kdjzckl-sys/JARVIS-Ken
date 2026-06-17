@@ -151,3 +151,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-17 08:02] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-06-17-status-ai-deep-map.md (turns=4, cost=$1.3304)
 - [2026-06-17 08:06] Vision→Ultron (Wire 2): 2026-06-17-concurrency-models-threads-vs-event-loop applies to jarvis, alt-ego — TOCTOU/lost-update races on shared flat-file state (status.json, inbox.md, queue files) written by multiple daemons/agents, plus CPU-bound loop-blocking (ReDoS, sync crypto) on Node/asyncio event loops. Consider a focused mini-audit for this class. Brief: wiki/raw/agents/vision/2026-06-17-concurrency-models-threads-vs-event-loop.md
 [2026-06-17 08:08] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-17-markets-open.md (turns=17, cost=$1.8101)
+[2026-06-17 08:09] vision ran — JARVIS/wiki/raw/agents/vision/2026-06-17-concurrency-models-threads-vs-event-loop.md (turns=19, cost=$2.4492)
+- [2026-06-17 08:03] clipping ingested (auto): **Branch-and-Browse: Efficient and Controllable Web Exploration with Tree-Structured Reasoning and Action Memory**

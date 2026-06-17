@@ -272,40 +272,95 @@ export async function getNews(): Promise<{ items: NewsItem[]; deals: NewsItem[] 
  * "video unavailable". The working path is to embed the live broadcast's actual
  * video id — but that id rotates per stream session, so we resolve it live here
  * (server-side, cached) instead of hard-coding. We fetch the channel's /live
- * page with a consent cookie and pull the first videoId; presence of an
- * hlsManifestUrl confirms it's actually broadcasting (vs an old VOD).
+ * page with a consent cookie and pull the live video's id.
+ *
+ * Extraction is canonical-first: the `<link rel="canonical" .../watch?v=ID>` (and
+ * its `videoDetails.videoId` twin) is the live broadcast itself, whereas the
+ * first bare `"videoId"` on the ~1MB page can be a sidebar/recommended thumbnail.
+ * A live marker (`hlsManifestUrl` or `"isLive":true`) must be present, else we
+ * treat the channel as off-air rather than embedding a stale VOD. One retry +
+ * an accept-language header keep transient bot/consent walls from blanking it.
  */
 async function fetchLiveVideoId(channelId: string): Promise<string | null> {
-  const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), 8000);
-  try {
-    const r = await fetch(`https://www.youtube.com/channel/${channelId}/live`, {
-      headers: { "user-agent": UA, cookie: "CONSENT=YES+1", accept: "text/html" },
-      cache: "no-store",
-      signal: ctrl.signal,
-    });
-    if (!r.ok) return null;
-    const html = await r.text();
-    // Only treat as live if a live manifest is present — guards against the
-    // page falling back to a recent VOD when the channel is off-air.
-    if (!/hlsManifestUrl/.test(html)) return null;
-    const m = /"videoId":"([A-Za-z0-9_-]{11})"/.exec(html);
-    return m ? m[1] : null;
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(t);
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 8000);
+    try {
+      const r = await fetch(`https://www.youtube.com/channel/${channelId}/live`, {
+        headers: {
+          "user-agent": UA,
+          "accept-language": "en-US,en;q=0.9",
+          cookie: "CONSENT=YES+1",
+          accept: "text/html",
+        },
+        cache: "no-store",
+        signal: ctrl.signal,
+      });
+      if (r.ok) {
+        const html = await r.text();
+        // Confirm it's actually broadcasting (vs the page falling back to a VOD).
+        if (/hlsManifestUrl/.test(html) || /"isLive":true/.test(html)) {
+          const canon = /<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})"/.exec(html);
+          if (canon) return canon[1];
+          const details = /"videoDetails":\{"videoId":"([A-Za-z0-9_-]{11})"/.exec(html);
+          if (details) return details[1];
+          const m = /"videoId":"([A-Za-z0-9_-]{11})"/.exec(html);
+          if (m) return m[1];
+        }
+      }
+    } catch {
+      /* fall through to the retry */
+    } finally {
+      clearTimeout(t);
+    }
   }
+  return null;
 }
 
-/** Resolve all configured channels to embeddable live video ids. */
-export async function getLiveTv(): Promise<LiveChannel[]> {
+/**
+ * Live-TV resolution is cached + stale-tolerant so the video wall stays live
+ * through transient YouTube hiccups. A fresh resolve lives TV_TTL_MS; both the
+ * SSR paint (page.tsx) and the /api/markets/tv poll read this one cache, so we
+ * never hammer YouTube (and risk a rate-limit → null → off-air spiral). If a
+ * re-resolve comes back empty for a channel that was live moments ago, we keep
+ * serving its last-good id for up to TV_STALE_MS rather than flipping the box to
+ * "off-air" — it self-heals to the new id on the next successful resolve.
+ */
+const TV_TTL_MS = 5 * 60_000;
+const TV_STALE_MS = 60 * 60_000;
+let tvCache: { at: number; channels: LiveChannel[] } | null = null;
+let tvInflight: Promise<LiveChannel[]> | null = null;
+const lastGoodVid = new Map<string, { id: string; at: number }>();
+
+async function resolveLiveTv(): Promise<LiveChannel[]> {
   return mapLimit(TV_CHANNELS, 4, async (ch): Promise<LiveChannel> => {
     // kind "youtube" carries a channel id we resolve; anything else passes its
     // src through as a direct embed (none configured today, but kept honest).
-    const videoId = ch.kind === "youtube" ? await fetchLiveVideoId(ch.src) : null;
+    let videoId = ch.kind === "youtube" ? await fetchLiveVideoId(ch.src) : null;
+    if (videoId) {
+      lastGoodVid.set(ch.name, { id: videoId, at: Date.now() });
+    } else {
+      const last = lastGoodVid.get(ch.name);
+      if (last && Date.now() - last.at < TV_STALE_MS) videoId = last.id;
+    }
     return { name: ch.name, videoId, watch: ch.watch, note: ch.note };
   });
+}
+
+/** Resolve all configured channels to embeddable live video ids (cached). */
+export async function getLiveTv(): Promise<LiveChannel[]> {
+  if (tvCache && Date.now() - tvCache.at < TV_TTL_MS) return tvCache.channels;
+  if (tvInflight) return tvInflight;
+  tvInflight = (async () => {
+    try {
+      const channels = await resolveLiveTv();
+      tvCache = { at: Date.now(), channels };
+      return channels;
+    } finally {
+      tvInflight = null;
+    }
+  })();
+  return tvInflight;
 }
 
 // ── IPO calendar (Nasdaq public API — no key) ──────────────────────────────

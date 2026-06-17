@@ -3,7 +3,7 @@ title: LLM Sycophancy
 type: concept
 created: 2026-06-15
 last_updated: 2026-06-15
-sources: [2026-06-15-generative-ai-for-managerial-decision-making-under-ambiguity]
+sources: [2026-06-15-generative-ai-for-managerial-decision-making-under-ambiguity, 2026-06-17-causalt5k-diagnosing-refusal-and-failure-modes-in-trustworth]
 tags: [ai-research, llm-behavior, decision-making, auctus]
 status: stub
 ---

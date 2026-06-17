@@ -2,7 +2,7 @@
 source_id: 2026-06-17-branch-and-browse-efficient-and-controllable-web-exploration
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-06-17-branch-and-browse-efficient-and-controllable-web-exploration.md
 queued: 2026-06-17 08:03:25
-status: pending
+status: ingested
 ---
 
 I'm encountering permission barriers to complete the wiki ingest. Let me report the outcome and note what encountered the block:

@@ -11,12 +11,10 @@
  *   - Alpha Vantage (optional ALPHAVANTAGE_API_KEY) fills the UST 2Y, which Yahoo
  *     has no clean index for. Used surgically + cached 12h: AV's free tier is
  *     25 req/day, so it never touches the live 15s poll for anything else.
- *   - FRED (optional FRED_API_KEY) is a fallback for the 2Y and the only source
- *     for IG/HY credit-spread OAS — but those rows aren't shown by default
- *     (credit is read off the HY/IG ETFs in the Credit lane). Re-add them with a
- *     FRED key if you want the precise spreads.
+ *   - FRED (FRED_API_KEY) is a fallback for the 2Y and the source for the IG/HY
+ *     credit-spread OAS rows (ICE BofA series — no Yahoo/AV equivalent).
  *   - Nasdaq's public IPO calendar powers the Deals panel — no key.
- * The terminal is fully functional with NO keys.
+ * The terminal works with NO keys; AV adds the 2Y, FRED adds the OAS spreads.
  */
 
 /** How a value is formatted + how its change is expressed. */
@@ -79,11 +77,11 @@ export const QUOTE_GROUPS: QuoteGroup[] = [
     ],
   },
   {
-    // Credit read via the tradeable ETFs. IG/HY OAS spread rows are FRED-only
-    // (no Alpha Vantage / Yahoo source) — re-add them here with a FRED key:
-    //   { key: "HY_OAS", label: "HY OAS", kind: "spread", fred: "BAMLH0A0HYM2" },
+    // OAS spreads (ICE BofA, FRED) + the tradeable credit ETFs.
     title: "Credit",
     items: [
+      { key: "IG_OAS", label: "IG OAS", kind: "spread", fred: "BAMLC0A0CM" },
+      { key: "HY_OAS", label: "HY OAS", kind: "spread", fred: "BAMLH0A0HYM2" },
       eq("LQD", "LQD · IG"),
       eq("HYG", "HYG · HY"),
       eq("JNK", "JNK · HY"),

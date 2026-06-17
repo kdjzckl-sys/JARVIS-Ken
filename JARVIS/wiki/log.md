@@ -8,6 +8,15 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-06-17] ingest | Branch-and-Browse: Efficient and Controllable Web Exploration (arXiv:2510.19838)
+
+- Source: `raw/web/2026-06-17-branch-and-browse-efficient-and-controllable-web-exploration.md`. arXiv cs.AI preprint, v2. Abstract only — full paper not clipped.
+- New pages: `pages/sources/2026-06-17-branch-and-browse-efficient-and-controllable-web-exploration` (source, draft); `pages/concepts/llm-web-agents` (concept stub).
+- Touched: `[[jarvis]]` (added source to frontmatter + Sources section; 9→10 sources).
+- Load-bearing claim: **Branch-and-Browse achieves 35.8% task success on WebArena and reduces execution time by up to 40.4% vs SOTA** via tree-structured exploration, web state replay with background reasoning, and page action memory. One source only — treat as preliminary until full paper is read.
+- §4a connection check: source page links `[[jarvis]]` (entity, one hop) ✓. New concept stub `[[llm-web-agents]]` links `[[jarvis]]` (entity, one hop) ✓. `[[jarvis]]` entity back-references source in frontmatter + Sources section ✓. No orphans.
+- Cluster note: this is paper #7 in the JARVIS multi-agent architecture cluster. Adds a 7th design axis — goal-oriented web exploration — alongside: (1) storage representation, (2) episodic memory scale, (3) inter-agent privacy, (4) reasoning homogeneity, (5) output evaluation quality, (6) runtime adaptation.
+
 ## [2026-06-16] verify | ChatGPT memory export fully confirmed
 
 - Kenneth confirmed **all retained claims** from `2026-06-16-chatgpt-memory-export` as correct on 2026-06-16. As first-party facts about himself (languages, clubs, businesses, project history), his confirmation is primary-source verification per CLAUDE.md §10 rule 5.
