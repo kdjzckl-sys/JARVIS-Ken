@@ -482,6 +482,10 @@ Content-empty auto-clip — Web Clipper captured only the page title and the wor
 - §4a connection check: source page links [[jarvis]] (entity, one hop) ✓ and [[auctus-systems-and-ops]] (entity, one hop) ✓. New concept stub [[runtime-agent-adaptation]] links [[jarvis]] + [[auctus-systems-and-ops]] (both entities, one hop each) ✓. Both entity pages back-reference the source in frontmatter + Sources/Web research sections ✓. No orphans.
 - Cluster note: this is paper #6 in the JARVIS multi-agent architecture cluster (verbatim-chunks + E-mem + AgentLeak + DynaDebate + JADE + ToolSelf). The six papers now cover six design axes: (1) storage representation, (2) episodic memory scale, (3) inter-agent privacy, (4) reasoning homogeneity, (5) output evaluation quality, (6) runtime adaptation. The cluster is approaching a complete design-constraint map for production multi-agent LLM systems.
 
+## [2026-06-17] skip | The founder's playbook: Building an AI-native startup
+
+Content-empty auto-clip — Web Clipper captured only the page title and the word "Comments", no article body. No claims, no substance, nothing to link or ingest. Re-clip from https://claude.com/blog/the-founders-playbook if the article content is needed.
+
 ## [2026-06-15] ingest | Generative AI for Managerial Decision-Making under Ambiguity and Sycophancy (arXiv:2603.03970)
 
 - Source: `raw/web/2026-06-15-generative-ai-for-managerial-decision-making-under-ambiguity.md`. arXiv cs.AI preprint; human-in-the-loop experiment comparing GenAI models on business decision-making across strategic/tactical/operational scenarios. Abstract only — full paper not clipped.
