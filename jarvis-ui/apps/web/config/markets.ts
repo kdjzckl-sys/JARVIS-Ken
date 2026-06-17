@@ -8,11 +8,10 @@
  * Provider model (see lib/markets.ts):
  *   - Yahoo v8 chart endpoint is the no-key baseline — covers indices, metals,
  *     energy, FX, the Treasury-yield indices, credit ETFs, and every equity.
- *   - Finnhub (optional FINNHUB_API_KEY) overrides US single-stock quotes with
- *     fresher prints and powers the IPO calendar.
  *   - FRED (optional FRED_API_KEY) supplies the things Yahoo can't: the 2Y
  *     point and IG/HY credit spreads (OAS). Without it those rows read "—".
- * The terminal is fully functional on Yahoo alone; keys are upgrades.
+ *   - Nasdaq's public IPO calendar powers the Deals panel — no key.
+ * The terminal is fully functional with NO keys; FRED is the only (optional) one.
  */
 
 /** How a value is formatted + how its change is expressed. */
@@ -30,8 +29,6 @@ export interface Instrument {
   kind: Kind;
   /** Yahoo v8 chart symbol (the no-key baseline source). */
   yahoo?: string;
-  /** Finnhub /quote symbol — US equities/ETFs only. Overrides Yahoo when keyed. */
-  finnhub?: string;
   /** FRED series id — used when there is no Yahoo symbol (2Y, credit spreads). */
   fred?: string;
 }
@@ -41,13 +38,12 @@ export interface QuoteGroup {
   items: Instrument[];
 }
 
-/** Helper: a US equity/ETF resolvable by both Yahoo and Finnhub off one ticker. */
+/** Helper: a US equity/ETF resolvable by its ticker on Yahoo. */
 const eq = (key: string, label: string): Instrument => ({
   key,
   label,
   kind: "price",
   yahoo: key,
-  finnhub: key,
 });
 
 /**
