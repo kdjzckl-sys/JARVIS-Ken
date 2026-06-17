@@ -393,8 +393,19 @@ class AgentBusWatcher:
         """Append one line to inbox.md. The primary no-credentials delivery path."""
         inbox = self._repo_root / "inbox.md"
         try:
+            # Guard against a missing trailing newline so the new entry can't
+            # concatenate onto the last existing line.
+            prefix = ""
+            try:
+                if inbox.exists() and inbox.stat().st_size > 0:
+                    with open(inbox, "rb") as fr:
+                        fr.seek(-1, os.SEEK_END)
+                        if fr.read(1) != b"\n":
+                            prefix = "\n"
+            except OSError:
+                pass
             with open(inbox, "a", encoding="utf-8") as f:
-                f.write(line + "\n")
+                f.write(prefix + line + "\n")
         except OSError:
             log.warning("agent-bus: failed to append to inbox.md")
 

@@ -30,8 +30,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "msg_id and text required" }, { status: 400 });
   }
 
-  const repoRoot = path.join(getVaultPath(), "..");
-  const pendingPath = path.join(repoRoot, "runtime", "pending-questions", `${msg_id}.json`);
+  // getVaultPath() is the repo root; the bus watcher keeps pending-questions
+  // under repo-root/runtime (NOT jarvis-voice/runtime, which is the StatusBus).
+  const pendingPath = path.join(getVaultPath(), "runtime", "pending-questions", `${msg_id}.json`);
 
   let pendingData: { reply_file?: string; from?: string };
   try {

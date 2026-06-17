@@ -11,7 +11,7 @@
 # Two flags from that pass: the "a16z companion→coach pivot" claim did NOT re-confirm (treat as
 # inference until re-sourced); Status AI valuation undisclosed; AI-coach cluster funding unverified.
 
-Status AI — threat — NEW: $17M seed+A (GC/USV/YC, May'26) gamified persona-roleplay "Sims for social"; owns the persona-as-game mechanic, one pivot from Alt. Ego's lane.
+# Status AI — threat — NEW: $17M seed+A (GC/USV/YC, May'26) gamified persona-roleplay "Sims for social"; owns the persona-as-game mechanic, one pivot from Alt. Ego's lane. [deep-mapped 2026-06-17 → 2026-06-17-status-ai-deep-map.md]
 Finch — threat — ~$30-40M ARR bootstrapped, still no persona layer; highest-leverage watch is whether it adds one to its proven habit loop.
 AI Dungeon / Voyage (Latitude) — product — expanded beta Apr'26, 160k+ AI characters, persistent-memory "World Engine"; closest product comp for persona continuity + $15/30/50 tiering.
 Rosebud — fundraising — Bessemer $6M Seed (Apr'25), no A yet; cleanest self-dev terms comp — its Series A timing is the tell on whether the lane is heating.

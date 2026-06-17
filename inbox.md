@@ -147,4 +147,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-06-16 10:26] clipping ingested (auto): **DynaDebate: Breaking Homogeneity in Multi-Agent Debate with Dynamic Path Generation**
 - [2026-06-16 10:31] clipping ingested (auto): **E-mem: Multi-agent based Episodic Context Reconstruction for LLM Agent Memory**[2026-06-16 10:41] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-06-16-nj-title-mortgage-outside-hudson.md (turns=5, cost=$9.0509)
 - [2026-06-16 10:37] clipping ingested (auto): **JADE: Expert-Grounded Dynamic Evaluation for Open-Ended Professional Tasks**
-- [2026-06-16 10:43] clipping ingested (auto): **ToolSelf: Unifying Task Execution and Self-Reconfiguration via Tool-Driven Emergent Adaptation**
+- [2026-06-16 10:43] clipping ingested (auto): **ToolSelf: Unifying Task Execution and Self-Reconfiguration via Tool-Driven Emergent Adaptation**- [2026-06-17 08:00] feed-puller dropped 5 new clipping(s) into the triage queue
