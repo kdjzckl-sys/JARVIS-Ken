@@ -5,18 +5,16 @@ import type { IpoItem } from "@/config/markets";
 export const dynamic = "force-dynamic";
 
 /**
- * GET /api/markets/ipos — upcoming IPO calendar (Finnhub). Cached 30min; the
- * calendar barely moves intraday. Returns hasKey:false (and an empty list) when
- * FINNHUB_API_KEY is unset, so the UI can show a "connect a key" hint rather
- * than a confusing empty panel.
+ * GET /api/markets/ipos — upcoming IPO calendar (Nasdaq public API, no key).
+ * Cached 30min; the calendar barely moves intraday.
  */
 const TTL_MS = 30 * 60_000;
-let cache: { at: number; ipos: IpoItem[]; hasKey: boolean } | null = null;
+let cache: { at: number; ipos: IpoItem[] } | null = null;
 
 export async function GET() {
   if (!cache || Date.now() - cache.at >= TTL_MS) {
-    const { ipos, hasKey } = await getIpos();
-    cache = { at: Date.now(), ipos, hasKey };
+    const { ipos } = await getIpos();
+    cache = { at: Date.now(), ipos };
   }
-  return NextResponse.json({ ipos: cache.ipos, hasKey: cache.hasKey, asOf: new Date().toISOString() });
+  return NextResponse.json({ ipos: cache.ipos, asOf: new Date().toISOString() });
 }

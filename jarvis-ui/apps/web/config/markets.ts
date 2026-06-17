@@ -260,7 +260,7 @@ export interface Quote {
   /** Percent change (for price/fx). null for yields/spreads where bps is used. */
   changePct: number | null;
   /** Where the value came from this tick. */
-  source: "yahoo" | "finnhub" | "fred" | null;
+  source: "yahoo" | "fred" | null;
 }
 
 export interface NewsItem {

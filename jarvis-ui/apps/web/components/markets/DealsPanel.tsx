@@ -5,10 +5,9 @@ import { ago } from "./format";
 
 /**
  * Right-rail bottom panel — M&A headlines (from the deals-filtered tape) and the
- * upcoming IPO calendar (Finnhub). IPOs only populate with a FINNHUB_API_KEY; we
- * say so explicitly rather than show a blank list.
+ * upcoming IPO calendar (Nasdaq public API, no key).
  */
-export function DealsPanel({ deals, ipos, hasKey }: { deals: NewsItem[]; ipos: IpoItem[]; hasKey: boolean }) {
+export function DealsPanel({ deals, ipos }: { deals: NewsItem[]; ipos: IpoItem[] }) {
   return (
     <div className="flex flex-col gap-4">
       <div>
@@ -38,11 +37,7 @@ export function DealsPanel({ deals, ipos, hasKey }: { deals: NewsItem[]; ipos: I
 
       <div>
         <h3 className="mb-1 text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">upcoming IPOs</h3>
-        {!hasKey ? (
-          <span className="text-[11px] text-[var(--text-faint)]">
-            set <code className="rounded bg-white/5 px-1">FINNHUB_API_KEY</code> to load the IPO calendar
-          </span>
-        ) : ipos.length ? (
+        {ipos.length ? (
           <div className="flex flex-col">
             {ipos.map((ipo, i) => (
               <div
