@@ -106,17 +106,6 @@ async function fromYahoo(symbol: string): Promise<Raw | null> {
   return { value: meta.regularMarketPrice, prev, source: "yahoo" };
 }
 
-/** Finnhub /quote — US equities/ETFs, real-time-ish. Requires a key. */
-async function fromFinnhub(symbol: string, key: string): Promise<Raw | null> {
-  const url = `https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(symbol)}&token=${key}`;
-  const data = await fetchJson<{ c?: number; pc?: number }>(url);
-  // c=0 with pc=0 is Finnhub's "unknown symbol" signature — treat as a miss so
-  // the caller falls back to Yahoo rather than printing a fake $0.00.
-  if (!data || typeof data.c !== "number" || data.c === 0) return null;
-  const prev = typeof data.pc === "number" && data.pc !== 0 ? data.pc : null;
-  return { value: data.c, prev, source: "finnhub" };
-}
-
 /** FRED latest observation (+ prior) for a series. Requires a key. */
 async function fromFred(series: string, key: string): Promise<Raw | null> {
   const url = `https://api.stlouisfed.org/fred/series/observations?series_id=${encodeURIComponent(
@@ -132,10 +121,9 @@ async function fromFred(series: string, key: string): Promise<Raw | null> {
 }
 
 /** Resolve one instrument through the provider precedence chain. */
-async function resolve(inst: Instrument, group: string, finnhubKey: string, fredKey: string): Promise<Quote> {
+async function resolve(inst: Instrument, group: string, fredKey: string): Promise<Quote> {
   let raw: Raw | null = null;
   if (inst.fred && fredKey) raw = await fromFred(inst.fred, fredKey);
-  if (!raw && inst.finnhub && finnhubKey) raw = await fromFinnhub(inst.finnhub, finnhubKey);
   if (!raw && inst.yahoo) raw = await fromYahoo(inst.yahoo);
 
   const base: Quote = {
@@ -162,11 +150,8 @@ async function resolve(inst: Instrument, group: string, finnhubKey: string, fred
 
 /** Resolve the whole watchlist for one tick. */
 export async function getQuotes(): Promise<Quote[]> {
-  const finnhubKey = process.env.FINNHUB_API_KEY ?? "";
   const fredKey = process.env.FRED_API_KEY ?? "";
-  return mapLimit(ALL_INSTRUMENTS, 8, (inst) =>
-    resolve(inst, GROUP_OF.get(inst.key) ?? "", finnhubKey, fredKey),
-  );
+  return mapLimit(ALL_INSTRUMENTS, 8, (inst) => resolve(inst, GROUP_OF.get(inst.key) ?? "", fredKey));
 }
 
 // ── News (RSS) ───────────────────────────────────────────────────────────
@@ -295,41 +280,75 @@ export async function getLiveTv(): Promise<LiveChannel[]> {
   });
 }
 
-// ── IPO calendar (Finnhub) ─────────────────────────────────────────────────
+// ── IPO calendar (Nasdaq public API — no key) ──────────────────────────────
 
-/** Upcoming IPOs from Finnhub for the next ~30 days. Empty without a key. */
-export async function getIpos(): Promise<{ ipos: IpoItem[]; hasKey: boolean }> {
-  const key = process.env.FINNHUB_API_KEY ?? "";
-  if (!key) return { ipos: [], hasKey: false };
+interface NasdaqIpoRow {
+  proposedTickerSymbol?: string;
+  companyName?: string;
+  proposedExchange?: string;
+  proposedSharePrice?: string;
+  sharesOffered?: string;
+  expectedPriceDate?: string;
+  dollarValueOfSharesOffered?: string;
+}
 
-  const today = new Date();
-  const to = new Date(today.getTime() + 30 * 24 * 60 * 60 * 1000);
-  const fmt = (d: Date) => d.toISOString().slice(0, 10);
-  const url = `https://finnhub.io/api/v1/calendar/ipo?from=${fmt(today)}&to=${fmt(to)}&token=${key}`;
+/** "6/25/2026" → "2026-06-25" for stable sorting; pass through anything else. */
+function isoFromMDY(s: string | undefined): string {
+  const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s ?? "");
+  if (!m) return s ?? "";
+  return `${m[3]}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`;
+}
 
-  const data = await fetchJson<{
-    ipoCalendar?: Array<{
-      date?: string;
-      symbol?: string;
-      name?: string;
-      exchange?: string;
-      price?: string;
-      numberOfShares?: number;
-      status?: string;
-    }>;
-  }>(url);
+/** Fetch one month of Nasdaq's IPO calendar. Needs browser-ish headers. */
+async function fetchNasdaqMonth(yyyymm: string): Promise<NasdaqIpoRow[]> {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 8000);
+  try {
+    const r = await fetch(`https://api.nasdaq.com/api/ipo/calendar?date=${yyyymm}`, {
+      headers: { "user-agent": UA, accept: "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.9" },
+      cache: "no-store",
+      signal: ctrl.signal,
+    });
+    if (!r.ok) return [];
+    const data = (await r.json()) as { data?: { upcoming?: { upcomingTable?: { rows?: NasdaqIpoRow[] } } } };
+    return data?.data?.upcoming?.upcomingTable?.rows ?? [];
+  } catch {
+    return [];
+  } finally {
+    clearTimeout(t);
+  }
+}
 
-  const rows = data?.ipoCalendar ?? [];
-  const ipos: IpoItem[] = rows.slice(0, 20).map((r) => ({
-    date: r.date ?? "",
-    symbol: r.symbol ?? "",
-    name: r.name ?? "",
-    exchange: r.exchange ?? "",
-    priceRange: r.price ? `$${r.price}` : "—",
-    shares: r.numberOfShares ? r.numberOfShares.toLocaleString() : "—",
-    status: r.status ?? "",
-  }));
-  // Soonest first.
-  ipos.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
-  return { ipos, hasKey: true };
+/**
+ * Upcoming IPOs from Nasdaq's public calendar (no API key). Pulls the current
+ * month + next month so a date near the boundary isn't missed, dedupes by
+ * ticker, sorts soonest-first.
+ */
+export async function getIpos(): Promise<{ ipos: IpoItem[] }> {
+  const now = new Date();
+  const m1 = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+  const next = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+  const m2 = `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, "0")}`;
+
+  const [a, b] = await Promise.all([fetchNasdaqMonth(m1), fetchNasdaqMonth(m2)]);
+
+  const seen = new Set<string>();
+  const ipos: IpoItem[] = [];
+  for (const r of [...a, ...b]) {
+    const symbol = (r.proposedTickerSymbol ?? "").trim();
+    const key = symbol || (r.companyName ?? "");
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    ipos.push({
+      date: isoFromMDY(r.expectedPriceDate),
+      symbol,
+      name: r.companyName ?? "",
+      exchange: r.proposedExchange ?? "",
+      priceRange: r.proposedSharePrice ? `$${r.proposedSharePrice}` : "—",
+      shares: r.sharesOffered ?? "—",
+      status: "upcoming",
+    });
+  }
+  ipos.sort((x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : 0));
+  return { ipos: ipos.slice(0, 20) };
 }
