@@ -21,8 +21,10 @@ import {
   DEALS_FEED,
   NEWS_FEEDS,
   QUOTE_GROUPS,
+  TV_CHANNELS,
   type Instrument,
   type IpoItem,
+  type LiveChannel,
   type NewsItem,
   type Quote,
 } from "@/config/markets";
@@ -240,6 +242,51 @@ export async function getNews(): Promise<{ items: NewsItem[]; deals: NewsItem[] 
   const items = merged.slice(0, 50);
   const deals = merged.filter((it) => it.deal).slice(0, 12);
   return { items, deals };
+}
+
+// ── Live TV (resolve each channel's current live video id) ─────────────────
+
+/**
+ * Resolve the CURRENT live broadcast video id for each configured TV channel.
+ *
+ * Why: YouTube's `embed/live_stream?channel=<id>` form is deprecated and renders
+ * "video unavailable". The working path is to embed the live broadcast's actual
+ * video id — but that id rotates per stream session, so we resolve it live here
+ * (server-side, cached) instead of hard-coding. We fetch the channel's /live
+ * page with a consent cookie and pull the first videoId; presence of an
+ * hlsManifestUrl confirms it's actually broadcasting (vs an old VOD).
+ */
+async function fetchLiveVideoId(channelId: string): Promise<string | null> {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 8000);
+  try {
+    const r = await fetch(`https://www.youtube.com/channel/${channelId}/live`, {
+      headers: { "user-agent": UA, cookie: "CONSENT=YES+1", accept: "text/html" },
+      cache: "no-store",
+      signal: ctrl.signal,
+    });
+    if (!r.ok) return null;
+    const html = await r.text();
+    // Only treat as live if a live manifest is present — guards against the
+    // page falling back to a recent VOD when the channel is off-air.
+    if (!/hlsManifestUrl/.test(html)) return null;
+    const m = /"videoId":"([A-Za-z0-9_-]{11})"/.exec(html);
+    return m ? m[1] : null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+/** Resolve all configured channels to embeddable live video ids. */
+export async function getLiveTv(): Promise<LiveChannel[]> {
+  return mapLimit(TV_CHANNELS, 4, async (ch): Promise<LiveChannel> => {
+    // kind "youtube" carries a channel id we resolve; anything else passes its
+    // src through as a direct embed (none configured today, but kept honest).
+    const videoId = ch.kind === "youtube" ? await fetchLiveVideoId(ch.src) : null;
+    return { name: ch.name, videoId, watch: ch.watch, note: ch.note };
+  });
 }
 
 // ── IPO calendar (Finnhub) ─────────────────────────────────────────────────

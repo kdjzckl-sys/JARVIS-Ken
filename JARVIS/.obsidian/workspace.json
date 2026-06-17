@@ -8,27 +8,16 @@
         "type": "tabs",
         "children": [
           {
-            "id": "cba7aa4a910e2a74",
+            "id": "1b2b34b2d7236d15",
             "type": "leaf",
             "state": {
-              "type": "graph",
+              "type": "empty",
               "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
-            }
-          },
-          {
-            "id": "7b51d9ba4828aa5c",
-            "type": "leaf",
-            "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
+              "icon": "lucide-file",
+              "title": "New tab"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -199,8 +188,9 @@
       "bases:Create new base": false
     }
   },
-  "active": "7b51d9ba4828aa5c",
+  "active": "1b2b34b2d7236d15",
   "lastOpenFiles": [
+    "Untitled.base",
     "wiki/raw/agents/maybach",
     "wiki/raw/agents/vision/2026-06-16-alt-ego-production-readiness-standard.md",
     "wiki/raw/agents/vision/2026-06-16-alt-ego-production-readiness-standard.md.tmp.27240.fa3be0f62295",
@@ -213,7 +203,6 @@
     "wiki/index.md.tmp.23704.3ab1d86cae31",
     "wiki/index.md.tmp.23704.02100704f6ce",
     "wiki/pages/entities/auctus-systems-and-ops.md.tmp.23704.57e88284eb67",
-    "wiki/pages/sources/2026-06-16-chatgpt-memory-export.md.tmp.23704.842deff5a7b9",
     "wiki/pages/entities/alt-ego-brotherhood.md",
     "wiki/pages/entities/alt-ego-higher-self.md",
     "wiki/pages/entities/alt-ego-astra.md",

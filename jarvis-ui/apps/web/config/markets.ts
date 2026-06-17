@@ -174,11 +174,21 @@ export const NEWS_FEEDS: { source: string; url: string }[] = [
   { source: "WSJ Tech", url: "https://feeds.content.dowjones.io/public/rss/RSSWSJD" },
   { source: "CNBC", url: "https://www.cnbc.com/id/100003114/device/rss/rss.html" },
   { source: "CNBC Markets", url: "https://www.cnbc.com/id/20910258/device/rss/rss.html" },
-  {
-    source: "Google News",
-    url: "https://news.google.com/rss/search?q=stock+market+OR+treasury+OR+fed+when:1d&hl=en-US&gl=US&ceid=US:en",
-  },
   { source: "MarketWatch", url: "https://feeds.content.dowjones.io/public/rss/mw_topstories" },
+  // Recognized publishers with verified-fresh direct feeds.
+  { source: "NYT Business", url: "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml" },
+  { source: "NYT Economy", url: "https://rss.nytimes.com/services/xml/rss/nyt/Economy.xml" },
+  { source: "The Economist", url: "https://www.economist.com/finance-and-economics/rss.xml" },
+  { source: "Guardian Business", url: "https://www.theguardian.com/uk/business/rss" },
+  { source: "Investing.com", url: "https://www.investing.com/rss/news_25.rss" },
+  { source: "Seeking Alpha", url: "https://seekingalpha.com/market_currents.xml" },
+  // Marquee finance names whose own RSS is dead/empty (FT) or discontinued
+  // (Reuters, Bloomberg) — surfaced via Google News site-scoped queries so the
+  // brand still shows in the tape. Thin feeds are harmless: the merge dedupes
+  // and the recency sort + 50-cap drops anything stale.
+  { source: "Reuters", url: "https://news.google.com/rss/search?q=site:reuters.com+(markets+OR+economy+OR+stocks)&hl=en-US&gl=US&ceid=US:en" },
+  { source: "Bloomberg", url: "https://news.google.com/rss/search?q=site:bloomberg.com+(markets+OR+stocks+OR+economy)&hl=en-US&gl=US&ceid=US:en" },
+  { source: "Financial Times", url: "https://news.google.com/rss/search?q=site:ft.com+(markets+OR+economy)&hl=en-US&gl=US&ceid=US:en" },
 ];
 
 /**
@@ -265,6 +275,17 @@ export interface NewsItem {
   ts: number;
   /** Whether the headline matched the deal/IPO keyword filter. */
   deal: boolean;
+}
+
+export interface LiveChannel {
+  name: string;
+  /** Current live broadcast video id, or null when the channel is off-air /
+   * unresolved. The client embeds by video id (the channel-live embed form is
+   * deprecated and shows "video unavailable"). */
+  videoId: string | null;
+  /** External watch URL — fallback link when off-air or embed-blocked. */
+  watch?: string;
+  note?: string;
 }
 
 export interface IpoItem {

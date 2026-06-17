@@ -1,103 +1,82 @@
 "use client";
 
-import { TV_CHANNELS, type TvChannel } from "@/config/markets";
-
-/**
- * Build the embed URL. For YouTube we use the channel live-stream form, which
- * auto-resolves the channel's CURRENT live broadcast (autoplay off, muted, so
- * the boxes don't fight for audio). For iframe channels (e.g. TuneIn radio) the
- * configured src is used directly.
- */
-function embedSrc(ch: TvChannel): string {
-  if (ch.kind === "youtube") {
-    // autoplay=1 + mute=1: every stream starts playing on load with no click.
-    // Browsers only permit autoplay while muted, so they come up silent — click
-    // the speaker on the one you want to hear. playsinline keeps it in the tile.
-    return `https://www.youtube.com/embed/live_stream?channel=${ch.src}&autoplay=1&mute=1&playsinline=1&modestbranding=1&rel=0`;
-  }
-  return ch.src;
-}
+import type { LiveChannel } from "@/config/markets";
 
 const IFRAME_PROPS = {
   allow: "autoplay; encrypted-media; picture-in-picture; clipboard-write",
   referrerPolicy: "strict-origin-when-cross-origin" as const,
   sandbox: "allow-scripts allow-same-origin allow-presentation allow-popups",
-  loading: "lazy" as const,
 };
 
-/**
- * The hero video wall. Live-TV channels render as large players filling the
- * available height; the radio stream sits beneath as a slim now-playing bar.
- * Iframes are locked down: src comes only from static config (never user input),
- * sandboxed, and limited to a player's capabilities. A "watch ›" link is always
- * offered for channels that block embedding (CNBC's live feed in particular).
- */
-export function TvGrid() {
-  const videos = TV_CHANNELS.filter((c) => c.kind === "youtube");
-  const audio = TV_CHANNELS.filter((c) => c.kind === "iframe");
+/** Embed the resolved live broadcast by video id — autoplay, muted (browsers
+ * only autoplay while muted; click the speaker to unmute). */
+function embedSrc(videoId: string): string {
+  return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&playsinline=1&modestbranding=1&rel=0`;
+}
 
+function LiveDot() {
   return (
-    <div className="flex h-full flex-col gap-3">
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-        {videos.map((ch) => (
-          <div
-            key={ch.name}
-            className="flex min-h-0 flex-col overflow-hidden rounded-xl border"
-            style={{ background: "#000", borderColor: "var(--accent-edge)" }}
-          >
-            <div className="flex items-center justify-between px-3 py-1.5">
-              <span className="flex items-center gap-2 text-[12px] uppercase tracking-wide2 text-accent">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-70" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-red-500" />
-                </span>
-                {ch.name}
-              </span>
-              {ch.watch ? (
-                <a
-                  href={ch.watch}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[10px] uppercase tracking-wide2 text-[var(--text-faint)] hover:text-accent"
-                >
-                  watch ›
-                </a>
-              ) : null}
-            </div>
-            <div className="relative min-h-0 flex-1">
-              <iframe src={embedSrc(ch)} title={ch.name} className="absolute inset-0 h-full w-full" {...IFRAME_PROPS} />
-            </div>
-            {ch.note ? <span className="px-3 py-1 text-[9px] text-[var(--text-faint)]">{ch.note}</span> : null}
-          </div>
-        ))}
-      </div>
+    <span className="relative flex h-1.5 w-1.5">
+      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-70" />
+      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-red-500" />
+    </span>
+  );
+}
 
-      {audio.map((ch) => (
+/**
+ * The hero video wall. Each channel's CURRENT live video id is resolved
+ * server-side (see lib/markets getLiveTv) and embedded directly — autoplaying on
+ * load. A channel with no resolvable live id (off-air) shows a clean watch-link
+ * card instead of a broken "video unavailable" player. Iframes are locked down:
+ * the video id is server-resolved (not user input), sandboxed, and limited to a
+ * player's capabilities.
+ */
+export function TvGrid({ channels }: { channels: LiveChannel[] }) {
+  return (
+    <div className="grid h-full min-h-0 grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+      {channels.map((ch) => (
         <div
           key={ch.name}
-          className="flex shrink-0 items-center gap-3 overflow-hidden rounded-xl border px-3 py-2"
-          style={{ background: "var(--bg-raised)", borderColor: "var(--accent-edge)" }}
+          className="flex min-h-0 flex-col overflow-hidden rounded-xl border"
+          style={{ background: "#000", borderColor: "var(--accent-edge)" }}
         >
-          <span className="flex shrink-0 items-center gap-2 text-[12px] uppercase tracking-wide2 text-accent">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-70" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-red-500" />
+          <div className="flex items-center justify-between px-3 py-1.5">
+            <span className="flex items-center gap-2 text-[12px] uppercase tracking-wide2 text-accent">
+              {ch.videoId ? <LiveDot /> : null}
+              {ch.name}
             </span>
-            {ch.name}
-          </span>
-          <div className="h-[70px] flex-1">
-            <iframe src={embedSrc(ch)} title={ch.name} className="h-full w-full" {...IFRAME_PROPS} />
+            {ch.watch ? (
+              <a
+                href={ch.watch}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[10px] uppercase tracking-wide2 text-[var(--text-faint)] hover:text-accent"
+              >
+                watch ›
+              </a>
+            ) : null}
           </div>
-          {ch.watch ? (
-            <a
-              href={ch.watch}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="shrink-0 text-[10px] uppercase tracking-wide2 text-[var(--text-faint)] hover:text-accent"
-            >
-              open ›
-            </a>
-          ) : null}
+          <div className="relative min-h-0 flex-1">
+            {ch.videoId ? (
+              <iframe
+                src={embedSrc(ch.videoId)}
+                title={ch.name}
+                className="absolute inset-0 h-full w-full"
+                {...IFRAME_PROPS}
+              />
+            ) : (
+              <a
+                href={ch.watch || "#"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-center hover:text-accent"
+              >
+                <span className="text-[11px] uppercase tracking-wide2 text-[var(--text-faint)]">off-air</span>
+                <span className="text-[11px] text-[var(--text-dim)]">watch on site ›</span>
+              </a>
+            )}
+          </div>
+          {ch.note ? <span className="px-3 py-1 text-[9px] text-[var(--text-faint)]">{ch.note}</span> : null}
         </div>
       ))}
     </div>

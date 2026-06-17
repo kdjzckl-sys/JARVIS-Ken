@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import type { IpoItem, NewsItem, Quote } from "@/config/markets";
+import type { IpoItem, LiveChannel, NewsItem, Quote } from "@/config/markets";
 import { QuotesColumn } from "./QuotesColumn";
 import { NewsColumn } from "./NewsColumn";
 import { TvGrid } from "./TvGrid";
@@ -19,14 +19,17 @@ export function MarketsTerminal({
   initialQuotes,
   initialNews,
   initialDeals,
+  initialTv,
 }: {
   initialQuotes: Quote[];
   initialNews: NewsItem[];
   initialDeals: NewsItem[];
+  initialTv: LiveChannel[];
 }) {
   const [quotes, setQuotes] = useState(initialQuotes);
   const [news, setNews] = useState(initialNews);
   const [deals, setDeals] = useState(initialDeals);
+  const [tv, setTv] = useState<LiveChannel[]>(initialTv);
   const [ipos, setIpos] = useState<IpoItem[]>([]);
   const [hasKey, setHasKey] = useState(false);
 
@@ -67,15 +70,28 @@ export function MarketsTerminal({
       }
     };
 
+    const pullTv = async () => {
+      try {
+        const r = await fetch("/api/markets/tv", { cache: "no-store" });
+        const d = (await r.json()) as { channels?: LiveChannel[] };
+        if (!cancelled && d.channels) setTv(d.channels);
+      } catch {
+        /* keep last good */
+      }
+    };
+
     pullIpos(); // not seeded server-side — pull once on mount
     const q = window.setInterval(pullQuotes, 15_000);
     const n = window.setInterval(pullNews, 60_000);
     const i = window.setInterval(pullIpos, 5 * 60_000);
+    // Re-resolve live video ids every 5min to catch stream-session rotations.
+    const t = window.setInterval(pullTv, 5 * 60_000);
     return () => {
       cancelled = true;
       window.clearInterval(q);
       window.clearInterval(n);
       window.clearInterval(i);
+      window.clearInterval(t);
     };
   }, []);
 
@@ -102,7 +118,7 @@ export function MarketsTerminal({
           live tv · radio
         </h2>
         <div className="min-h-0 flex-1">
-          <TvGrid />
+          <TvGrid channels={tv} />
         </div>
       </section>
 
