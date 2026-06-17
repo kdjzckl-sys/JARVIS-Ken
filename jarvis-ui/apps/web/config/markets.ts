@@ -8,10 +8,15 @@
  * Provider model (see lib/markets.ts):
  *   - Yahoo v8 chart endpoint is the no-key baseline — covers indices, metals,
  *     energy, FX, the Treasury-yield indices, credit ETFs, and every equity.
- *   - FRED (optional FRED_API_KEY) supplies the things Yahoo can't: the 2Y
- *     point and IG/HY credit spreads (OAS). Without it those rows read "—".
+ *   - Alpha Vantage (optional ALPHAVANTAGE_API_KEY) fills the UST 2Y, which Yahoo
+ *     has no clean index for. Used surgically + cached 12h: AV's free tier is
+ *     25 req/day, so it never touches the live 15s poll for anything else.
+ *   - FRED (optional FRED_API_KEY) is a fallback for the 2Y and the only source
+ *     for IG/HY credit-spread OAS — but those rows aren't shown by default
+ *     (credit is read off the HY/IG ETFs in the Credit lane). Re-add them with a
+ *     FRED key if you want the precise spreads.
  *   - Nasdaq's public IPO calendar powers the Deals panel — no key.
- * The terminal is fully functional with NO keys; FRED is the only (optional) one.
+ * The terminal is fully functional with NO keys.
  */
 
 /** How a value is formatted + how its change is expressed. */
@@ -29,7 +34,9 @@ export interface Instrument {
   kind: Kind;
   /** Yahoo v8 chart symbol (the no-key baseline source). */
   yahoo?: string;
-  /** FRED series id — used when there is no Yahoo symbol (2Y, credit spreads). */
+  /** Alpha Vantage TREASURY_YIELD maturity (e.g. "2year") — preferred for the 2Y. */
+  av?: string;
+  /** FRED series id — fallback for the 2Y / source for credit OAS. */
   fred?: string;
 }
 
@@ -65,17 +72,18 @@ export const QUOTE_GROUPS: QuoteGroup[] = [
     title: "Rates",
     items: [
       { key: "UST3M", label: "UST 3M", kind: "yield", yahoo: "^IRX" },
-      { key: "UST2Y", label: "UST 2Y", kind: "yield", fred: "DGS2" },
+      { key: "UST2Y", label: "UST 2Y", kind: "yield", av: "2year", fred: "DGS2" },
       { key: "UST5Y", label: "UST 5Y", kind: "yield", yahoo: "^FVX" },
       { key: "UST10Y", label: "UST 10Y", kind: "yield", yahoo: "^TNX" },
       { key: "UST30Y", label: "UST 30Y", kind: "yield", yahoo: "^TYX" },
     ],
   },
   {
+    // Credit read via the tradeable ETFs. IG/HY OAS spread rows are FRED-only
+    // (no Alpha Vantage / Yahoo source) — re-add them here with a FRED key:
+    //   { key: "HY_OAS", label: "HY OAS", kind: "spread", fred: "BAMLH0A0HYM2" },
     title: "Credit",
     items: [
-      { key: "IG_OAS", label: "IG OAS", kind: "spread", fred: "BAMLC0A0CM" },
-      { key: "HY_OAS", label: "HY OAS", kind: "spread", fred: "BAMLH0A0HYM2" },
       eq("LQD", "LQD · IG"),
       eq("HYG", "HYG · HY"),
       eq("JNK", "JNK · HY"),
@@ -260,7 +268,7 @@ export interface Quote {
   /** Percent change (for price/fx). null for yields/spreads where bps is used. */
   changePct: number | null;
   /** Where the value came from this tick. */
-  source: "yahoo" | "fred" | null;
+  source: "yahoo" | "alphavantage" | "fred" | null;
 }
 
 export interface NewsItem {

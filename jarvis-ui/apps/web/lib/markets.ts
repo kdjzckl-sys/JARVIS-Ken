@@ -120,10 +120,37 @@ async function fromFred(series: string, key: string): Promise<Raw | null> {
   return { value: nums[0], prev: nums[1] ?? null, source: "fred" };
 }
 
+/**
+ * Alpha Vantage TREASURY_YIELD — used only for the UST 2Y (Yahoo has no clean
+ * 2Y index). AV's free tier is 25 req/day, so we cache HARD: a good value lives
+ * 12h (~2 calls/day), a miss is retried after 2h (caps failures at ~12/day).
+ * This keeps AV well clear of the daily limit even though getQuotes runs on the
+ * 15s poll — every poll inside the window is a cache hit, not a network call.
+ */
+const AV_OK_TTL = 12 * 60 * 60 * 1000;
+const AV_MISS_TTL = 2 * 60 * 60 * 1000;
+const avCache = new Map<string, { at: number; raw: Raw | null }>();
+
+async function fromAlphaVantage(maturity: string, key: string): Promise<Raw | null> {
+  const hit = avCache.get(maturity);
+  if (hit && Date.now() - hit.at < (hit.raw ? AV_OK_TTL : AV_MISS_TTL)) return hit.raw;
+
+  const url = `https://www.alphavantage.co/query?function=TREASURY_YIELD&interval=daily&maturity=${encodeURIComponent(
+    maturity,
+  )}&apikey=${key}`;
+  const data = await fetchJson<{ data?: Array<{ value?: string }> }>(url);
+  // Newest first; AV marks missing days with ".". Take the first two real values.
+  const nums = (data?.data ?? []).map((r) => Number(r.value)).filter((n) => Number.isFinite(n));
+  const raw: Raw | null = nums.length ? { value: nums[0], prev: nums[1] ?? null, source: "alphavantage" } : null;
+  avCache.set(maturity, { at: Date.now(), raw });
+  return raw;
+}
+
 /** Resolve one instrument through the provider precedence chain. */
-async function resolve(inst: Instrument, group: string, fredKey: string): Promise<Quote> {
+async function resolve(inst: Instrument, group: string, avKey: string, fredKey: string): Promise<Quote> {
   let raw: Raw | null = null;
-  if (inst.fred && fredKey) raw = await fromFred(inst.fred, fredKey);
+  if (inst.av && avKey) raw = await fromAlphaVantage(inst.av, avKey);
+  if (!raw && inst.fred && fredKey) raw = await fromFred(inst.fred, fredKey);
   if (!raw && inst.yahoo) raw = await fromYahoo(inst.yahoo);
 
   const base: Quote = {
@@ -150,8 +177,9 @@ async function resolve(inst: Instrument, group: string, fredKey: string): Promis
 
 /** Resolve the whole watchlist for one tick. */
 export async function getQuotes(): Promise<Quote[]> {
+  const avKey = process.env.ALPHAVANTAGE_API_KEY ?? "";
   const fredKey = process.env.FRED_API_KEY ?? "";
-  return mapLimit(ALL_INSTRUMENTS, 8, (inst) => resolve(inst, GROUP_OF.get(inst.key) ?? "", fredKey));
+  return mapLimit(ALL_INSTRUMENTS, 8, (inst) => resolve(inst, GROUP_OF.get(inst.key) ?? "", avKey, fredKey));
 }
 
 // ── News (RSS) ───────────────────────────────────────────────────────────

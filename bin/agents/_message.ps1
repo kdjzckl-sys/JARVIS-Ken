@@ -35,9 +35,14 @@ function _Append-Bus {
     # Retry with jittered backoff - identical logic to Write-LoopLog in
     # _autoresearch.ps1 so parallel Task Scheduler fires never deadlock.
     $MaxAttempts = 8
+    # UTF-8 WITHOUT BOM. `Add-Content -Encoding UTF8` (PS 5.1) prepends a BOM on
+    # a fresh file, which lands on line 0 of the JSONL and makes the Python
+    # watcher's json.loads drop the first message. AppendAllText with a no-BOM
+    # encoding keeps the bus clean; it also creates the file if missing.
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
     for ($i = 0; $i -lt $MaxAttempts; $i++) {
         try {
-            Add-Content -LiteralPath $script:_BusFile -Value $Json -Encoding UTF8
+            [System.IO.File]::AppendAllText($script:_BusFile, $Json + "`n", $utf8NoBom)
             return
         } catch {
             if ($i -eq ($MaxAttempts - 1)) {

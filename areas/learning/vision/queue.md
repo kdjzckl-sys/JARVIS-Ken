@@ -43,7 +43,7 @@
 ## CS fundamentals & crypto
 # Hashing for passwords: bcrypt vs argon2id, work factors, and why fast hashes are the vuln  [done 2026-06-15]
 # Public-key crypto applied: signatures vs encryption, what TLS actually negotiates in a handshake  [done 2026-06-16]
-Concurrency models compared: threads vs async/event-loop (Node, Python asyncio) — when each wins and the bugs each invites
+# Concurrency models compared: threads vs async/event-loop (Node, Python asyncio) — when each wins and the bugs each invites  [done 2026-06-17]
 
 ## DevSecOps
 Dependency supply-chain security: lockfile integrity, Dependabot, and the npm/pip attack surface

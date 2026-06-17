@@ -2,8 +2,8 @@
 title: JARVIS (Kenneth's chief-of-staff system)
 type: entity
 created: 2026-05-20
-last_updated: 2026-06-16
-sources: [2026-05-20-ultron-jarvis-config-hygiene, 2026-05-20-extro-weekly-empty-state, 2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-15-generative-ai-for-managerial-decision-making-under-ambiguity, 2026-06-16-agentleak-a-benchmark-for-internal-channel-privacy-leakage-i, 2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-06-16-toolself-unifying-task-execution-and-self-reconfiguration-vi]
+last_updated: 2026-06-17
+sources: [2026-05-20-ultron-jarvis-config-hygiene, 2026-05-20-extro-weekly-empty-state, 2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-15-generative-ai-for-managerial-decision-making-under-ambiguity, 2026-06-16-agentleak-a-benchmark-for-internal-channel-privacy-leakage-i, 2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-06-16-toolself-unifying-task-execution-and-self-reconfiguration-vi, 2026-06-17-branch-and-browse-efficient-and-controllable-web-exploration]
 tags: [jarvis, infrastructure, system, internal]
 status: draft
 ---
@@ -94,6 +94,7 @@ Architecture note: the index stores **verbatim text** (raw wiki pages, agent bri
 - [[2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for]] — arXiv preprint on episodic memory for LLM agents; heterogeneous hierarchical architecture (assistant agents hold uncompressed contexts + reason locally; master orchestrates globally); +7.75% F1 and –70% token cost on LoCoMo vs SOTA; see [[conversational-memory]]
 - [[2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe]] — arXiv preprint on agentic AI evaluation; two-layer framework (stable evaluation skills + claim-level assessment with evidence-dependency gating); outperforms holistic LLM-as-a-judge on BizBench / HealthBench / DR.BENCH; see [[agentic-evaluation]]
 - [[2026-06-16-toolself-unifying-task-execution-and-self-reconfiguration-vi]] — arXiv preprint on runtime self-reconfiguration for LLM agents; JARVIS's static `.claude/agents/` configs are exactly the failure mode ToolSelf formalizes; see [[runtime-agent-adaptation]]
+- [[2026-06-17-branch-and-browse-efficient-and-controllable-web-exploration]] — arXiv preprint on tree-structured web agent exploration; Branch-and-Browse's subtask management + page action memory adds a 7th axis to the multi-agent cluster (goal-oriented web exploration); see [[llm-web-agents]]
 
 ## Related
 

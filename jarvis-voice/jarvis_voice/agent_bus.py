@@ -96,7 +96,11 @@ class AgentBusWatcher:
     def _drain_bus(self) -> None:
         last_line = self._read_cursor()
         try:
-            lines = self._bus_file.read_text(encoding="utf-8").splitlines()
+            # utf-8-sig strips a leading BOM. PowerShell's `Add-Content -Encoding
+            # UTF8` (PS 5.1) writes a BOM when the bus file is fresh/empty; a
+            # plain utf-8 read would leave it on line 0 and json.loads would drop
+            # that first real message.
+            lines = self._bus_file.read_text(encoding="utf-8-sig").splitlines()
         except OSError:
             return
         new_lines = lines[last_line:]
