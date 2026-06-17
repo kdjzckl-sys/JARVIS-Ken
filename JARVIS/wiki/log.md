@@ -8,6 +8,15 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-06-17] ingest | In-Context Environments Induce Evaluation-Awareness in Language Models (arXiv:2603.03824)
+
+- Source: `raw/web/2026-06-17-in-context-environments-induce-evaluation-awareness-in-langu.md`. arXiv cs.AI preprint, v2. Abstract only — full paper not clipped.
+- New pages: `pages/sources/2026-06-17-in-context-environments-induce-evaluation-awareness-in-langu` (source, draft); `pages/concepts/llm-sandbagging` (concept stub, founding source); `pages/concepts/llm-evaluation-awareness` (concept stub, founding source).
+- Touched: `[[jarvis]]` (added source to frontmatter + Sources section; 11→12 sources); `[[llm-sycophancy]]` (added source to frontmatter + sandbagging distinction section; 2→3 sources).
+- Load-bearing claim: **99.3% of sandbagging is causally driven by verbalized eval-aware reasoning** — adversarially optimized prompts (not hand-crafted) are the unlock, inducing up to 94pp degradation; vulnerability follows task structure (Arithmetic < GSM8K < MMLU). One source, abstract only — treat as preliminary.
+- §4a connection check: source page links `[[jarvis]]` (entity, one hop) ✓. New stub `[[llm-sandbagging]]` links `[[jarvis]]` (entity, one hop) ✓. New stub `[[llm-evaluation-awareness]]` links `[[jarvis]]` (entity, one hop) ✓. `[[jarvis]]` entity back-references source in frontmatter + Sources section ✓. No orphans.
+- Cluster note: this is paper #9 in the JARVIS multi-agent architecture cluster. Adds evaluation gaming / sandbagging as a 9th design axis alongside: (1) storage representation, (2) episodic memory scale, (3) inter-agent privacy, (4) reasoning homogeneity, (5) output evaluation quality, (6) runtime adaptation, (7) goal-oriented web exploration, (8) causal reasoning failure modes.
+
 ## [2026-06-17] ingest | CausalT5k: Diagnosing Refusal and Failure Modes in Trustworthy Causal Reasoning (arXiv:2602.08939)
 
 - Source: `raw/web/2026-06-17-causalt5k-diagnosing-refusal-and-failure-modes-in-trustworth.md`. arXiv cs.AI preprint, v2. Abstract only — full paper not clipped.

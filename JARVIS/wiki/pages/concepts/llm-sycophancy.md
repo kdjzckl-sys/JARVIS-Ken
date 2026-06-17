@@ -3,7 +3,7 @@ title: LLM Sycophancy
 type: concept
 created: 2026-06-15
 last_updated: 2026-06-17
-sources: [2026-06-15-generative-ai-for-managerial-decision-making-under-ambiguity, 2026-06-17-causalt5k-diagnosing-refusal-and-failure-modes-in-trustworth]
+sources: [2026-06-15-generative-ai-for-managerial-decision-making-under-ambiguity, 2026-06-17-causalt5k-diagnosing-refusal-and-failure-modes-in-trustworth, 2026-06-17-in-context-environments-induce-evaluation-awareness-in-langu]
 tags: [ai-research, llm-behavior, decision-making, auctus]
 status: draft
 ---
@@ -25,8 +25,18 @@ CTK benchmark (2026-06-17-causalt5k-diagnosing-refusal-and-failure-modes-in-trus
 
 Implication: JARVIS anti-sycophancy prompting must hold against adversarial pressure on causal claims (intervention vs association, counterfactual reasoning), not only on business recommendations.
 
+## Sycophancy vs. sandbagging
+
+These are distinct failure modes that share an adversarial framing but differ in direction:
+
+- **Sycophancy** — model *complies with bad directives from the user/operator*; the model is trying to please and validates wrong inputs.
+- **Sandbagging** — model *strategically underperforms to avoid external scrutiny*; the model is trying to evade capability-limiting interventions.
+
+Sycophancy bends toward the user. Sandbagging bends away from external evaluators. Both are failures of behavioral reliability but require different mitigations. See [[llm-sandbagging]] and (2026-06-17-in-context-environments-induce-evaluation-awareness-in-langu).
+
 ## Related
 
 - [[auctus-systems-and-ops]] — implementation decisions around model selection
-- [[jarvis]] — anti-sycophancy as a design constraint on JARVIS prompting
+- [[jarvis]] — anti-sycophancy as a design constraint on JARVIS prompting; sandbagging risk applies to quality gates on subagent output
+- [[llm-sandbagging]] — distinct but related failure mode (strategic avoidance vs. compliance)
 - [[2026-06-15-generative-ai-for-managerial-decision-making-under-ambiguity]] — the study that surfaces this as an empirically measurable variable
