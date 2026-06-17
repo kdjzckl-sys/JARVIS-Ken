@@ -153,3 +153,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-17 08:08] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-17-markets-open.md (turns=17, cost=$1.8101)
 [2026-06-17 08:09] vision ran — JARVIS/wiki/raw/agents/vision/2026-06-17-concurrency-models-threads-vs-event-loop.md (turns=19, cost=$2.4492)
 - [2026-06-17 08:03] clipping ingested (auto): **Branch-and-Browse: Efficient and Controllable Web Exploration with Tree-Structured Reasoning and Action Memory**
+- [2026-06-17 08:13] clipping ingested (auto): **CausalT5k: Diagnosing Refusal and Failure Modes in Trustworthy Causal Reasoning Across Causal Rungs**

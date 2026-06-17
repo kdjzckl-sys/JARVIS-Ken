@@ -2,7 +2,7 @@
 source_id: 2026-06-17-causalt5k-diagnosing-refusal-and-failure-modes-in-trustworth
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-06-17-causalt5k-diagnosing-refusal-and-failure-modes-in-trustworth.md
 queued: 2026-06-17 08:13:19
-status: pending
+status: ingested
 ---
 
 # Brief: CausalT5k
