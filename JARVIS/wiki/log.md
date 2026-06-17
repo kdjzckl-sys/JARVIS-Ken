@@ -8,6 +8,15 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-06-17] ingest | CausalT5k: Diagnosing Refusal and Failure Modes in Trustworthy Causal Reasoning (arXiv:2602.08939)
+
+- Source: `raw/web/2026-06-17-causalt5k-diagnosing-refusal-and-failure-modes-in-trustworth.md`. arXiv cs.AI preprint, v2. Abstract only — full paper not clipped.
+- New pages: `pages/sources/2026-06-17-causalt5k-diagnosing-refusal-and-failure-modes-in-trustworth` (source, draft); `pages/concepts/llm-causal-reasoning` (concept stub, founding source).
+- Touched: `[[jarvis]]` (added source to frontmatter + Sources section; 10→11 sources); `[[llm-sycophancy]]` (added source to frontmatter + Bad Flip Rate section; stub→draft; 1→2 sources).
+- Load-bearing claim: **CTK reveals LLM causal reasoning failure modes that aggregate accuracy cannot diagnose — Bad Flip Rate (pressure-induced sycophantic drift on correct causal judgments), Wise Refusal quality, Sheep/Wolf taxonomy, and five failure modes including Rung Collapse under scaling.** One source only — preliminary.
+- §4a connection check: source page links `[[jarvis]]` (entity, one hop) ✓. New concept stub `[[llm-causal-reasoning]]` links `[[jarvis]]` (entity, one hop) ✓. `[[jarvis]]` entity back-references source in frontmatter + Sources section ✓. No orphans.
+- Cluster note: this is paper #8 in the JARVIS multi-agent architecture cluster. Adds causal reasoning failure diagnosis as an 8th design axis alongside: (1) storage representation, (2) episodic memory scale, (3) inter-agent privacy, (4) reasoning homogeneity, (5) output evaluation quality, (6) runtime adaptation, (7) goal-oriented web exploration.
+
 ## [2026-06-17] ingest | Branch-and-Browse: Efficient and Controllable Web Exploration (arXiv:2510.19838)
 
 - Source: `raw/web/2026-06-17-branch-and-browse-efficient-and-controllable-web-exploration.md`. arXiv cs.AI preprint, v2. Abstract only — full paper not clipped.

@@ -4,9 +4,9 @@
  * process.env inside these functions) never reach the browser bundle.
  *
  * Providers, in precedence order per instrument:
- *   1. FRED   — when an instrument has a `fred` series id (2Y, IG/HY OAS).
- *   2. Finnhub — US equities/ETFs, only when FINNHUB_API_KEY is set.
- *   3. Yahoo  — the no-key baseline for everything else.
+ *   1. Alpha Vantage — the UST 2Y (instrument has an `av` maturity), if keyed.
+ *   2. FRED          — 2Y fallback + IG/HY credit-spread OAS (`fred` series), if keyed.
+ *   3. Yahoo         — the no-key baseline for everything else.
  *
  * All upstream fetches are read-only GETs against fixed, config-defined URLs —
  * there is no user input on this path, so there is no injection surface. RSS

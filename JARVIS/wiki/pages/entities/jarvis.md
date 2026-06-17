@@ -95,6 +95,7 @@ Architecture note: the index stores **verbatim text** (raw wiki pages, agent bri
 - [[2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe]] — arXiv preprint on agentic AI evaluation; two-layer framework (stable evaluation skills + claim-level assessment with evidence-dependency gating); outperforms holistic LLM-as-a-judge on BizBench / HealthBench / DR.BENCH; see [[agentic-evaluation]]
 - [[2026-06-16-toolself-unifying-task-execution-and-self-reconfiguration-vi]] — arXiv preprint on runtime self-reconfiguration for LLM agents; JARVIS's static `.claude/agents/` configs are exactly the failure mode ToolSelf formalizes; see [[runtime-agent-adaptation]]
 - [[2026-06-17-branch-and-browse-efficient-and-controllable-web-exploration]] — arXiv preprint on tree-structured web agent exploration; Branch-and-Browse's subtask management + page action memory adds a 7th axis to the multi-agent cluster (goal-oriented web exploration); see [[llm-web-agents]]
+- [[2026-06-17-causalt5k-diagnosing-refusal-and-failure-modes-in-trustworth]] — arXiv preprint on LLM causal reasoning failure diagnosis; CTK's Bad Flip Rate formalizes pressure-induced sycophantic drift; Wise Refusal maps to JARVIS's "say so when you don't know" rule; adds 8th design axis (causal reasoning failure modes) to the multi-agent cluster; see [[llm-causal-reasoning]] and [[llm-sycophancy]]
 
 ## Related
 

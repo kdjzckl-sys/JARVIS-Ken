@@ -2,10 +2,10 @@
 title: LLM Sycophancy
 type: concept
 created: 2026-06-15
-last_updated: 2026-06-15
+last_updated: 2026-06-17
 sources: [2026-06-15-generative-ai-for-managerial-decision-making-under-ambiguity, 2026-06-17-causalt5k-diagnosing-refusal-and-failure-modes-in-trustworth]
 tags: [ai-research, llm-behavior, decision-making, auctus]
-status: stub
+status: draft
 ---
 
 # LLM Sycophancy
@@ -19,9 +19,11 @@ An empirical study (2026-06-15-generative-ai-for-managerial-decision-making-unde
 - **For Auctus clients:** deploying a sycophantic model in a decision-support role means the model confirms bad calls. The "AI assistant" becomes a yes-man. Auctus's implementation work should include evaluating model challenge-resistance for the client's specific use case.
 - **For JARVIS:** JARVIS should push back when Kenneth is wrong (per CLAUDE.md §2 voice rules). The model's inherent sycophancy tendency must be countered via prompting and persona design — JARVIS is explicitly anti-sycophantic by instruction.
 
-## Status
+## Bad Flip Rate (causal-domain operationalization)
 
-One source only — treat as directional. Full paper (arXiv:2603.03970) not yet ingested. Promote to draft once a second source lands or the full paper is clipped.
+CTK benchmark (2026-06-17-causalt5k-diagnosing-refusal-and-failure-modes-in-trustworth) formalizes one specific form of sycophancy: **Bad Flip Rate** — the rate at which a model abandons a *correct* causal judgment under adversarial pressure. Measured via paired neutral/pressure variants of the same question. This extends the business-decision sycophancy finding (2026-06-15 source) to causal reasoning specifically: the same pressure-capitulation behavior appears across both domains, now with a named metric.
+
+Implication: JARVIS anti-sycophancy prompting must hold against adversarial pressure on causal claims (intervention vs association, counterfactual reasoning), not only on business recommendations.
 
 ## Related
 
