@@ -89,6 +89,11 @@ class AgentBusWatcher:
             self._stop_event.wait(self._poll)
 
     def _tick(self) -> None:
+        # Process any new bus lines, then reconcile the question projection.
+        self._drain_bus()
+        self._reconcile_questions()
+
+    def _drain_bus(self) -> None:
         last_line = self._read_cursor()
         try:
             lines = self._bus_file.read_text(encoding="utf-8").splitlines()
@@ -108,6 +113,40 @@ class AgentBusWatcher:
                 continue
             self._process_message(msg)
         self._write_cursor(last_line + len(new_lines))
+
+    def _reconcile_questions(self) -> None:
+        """Project the pending-questions/ directory onto status_bus.pending_questions.
+
+        The directory is the single source of truth for open questions: an agent
+        creates <id>.json when it asks; the dashboard reply route (or a Slack
+        reply) deletes it once answered. status.json is written ONLY by Python's
+        StatusBus, so the dashboard list must be derived here rather than edited
+        on disk by the Next.js route (which Python would clobber on its next
+        flush). Running every tick also restores questions after a daemon
+        restart, when StatusBus starts with an empty list.
+        """
+        bus = self._get_status_bus()
+        if bus is None:
+            return
+        entries: list[dict[str, Any]] = []
+        for pending_file in self._pending_dir.glob("*.json"):
+            try:
+                data = json.loads(pending_file.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            entries.append({
+                "id": data.get("msg_id", pending_file.stem),
+                "from": data.get("from", "agent"),
+                "question": (data.get("question", "") or "")[:200],
+                "brief": data.get("brief", ""),
+                "ts": data.get("ts", ""),
+            })
+        # Newest first, capped at 10 — matches the live-append ordering.
+        entries.sort(key=lambda e: e.get("ts", ""), reverse=True)
+        entries = entries[:10]
+        current = bus.snapshot().get("pending_questions", [])
+        if entries != current:
+            bus.update(pending_questions=entries)
 
     # ------------------------------------------------------------------
     # Cursor

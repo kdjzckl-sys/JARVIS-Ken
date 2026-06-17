@@ -11,8 +11,11 @@ export const dynamic = "force-dynamic";
  * Routes Kenneth's reply to a pending agent question:
  * 1. Read runtime/pending-questions/<msg_id>.json to find the reply_file path.
  * 2. Write the reply text to that file.
- * 3. Delete the pending-questions entry (removes the dashboard card).
- * 4. Update runtime/status.json to drop the answered question from pending_questions.
+ * 3. Delete the pending-questions entry — this is the single source of truth.
+ *    The jarvis-voice AgentBusWatcher reconciles status.json from the
+ *    pending-questions/ directory every ~4s, dropping the card. status.json is
+ *    written exclusively by Python's StatusBus, so this route must NOT touch it
+ *    (Python would clobber any edit on its next flush).
  */
 export async function POST(req: Request) {
   let body: { msg_id?: string; text?: string };
@@ -46,22 +49,10 @@ export async function POST(req: Request) {
   await fs.mkdir(path.dirname(replyFile), { recursive: true });
   await fs.writeFile(replyFile, text.trim(), "utf-8");
 
-  // Remove the pending-questions entry.
+  // Remove the pending-questions entry. The watcher reconciles status.json
+  // from this directory on its next tick (~4s), which clears the dashboard
+  // card. The client also removes it optimistically so there's no visible lag.
   await fs.unlink(pendingPath).catch(() => {});
-
-  // Drop this question from status.json's pending_questions list.
-  try {
-    const statusPath = path.join(repoRoot, "runtime", "status.json");
-    const raw = await fs.readFile(statusPath, "utf-8");
-    const data = JSON.parse(raw) as Record<string, unknown>;
-    const current = (data.pending_questions ?? []) as Array<{ id?: string }>;
-    data.pending_questions = current.filter((q) => q.id !== msg_id);
-    const tmp = statusPath + ".tmp";
-    await fs.writeFile(tmp, JSON.stringify(data, null, 2), "utf-8");
-    await fs.rename(tmp, statusPath);
-  } catch {
-    // Best-effort; watcher will reconcile on next tick.
-  }
 
   return NextResponse.json({ ok: true, from: pendingData.from ?? "agent" });
 }
