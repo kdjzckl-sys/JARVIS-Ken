@@ -155,3 +155,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-06-17 08:03] clipping ingested (auto): **Branch-and-Browse: Efficient and Controllable Web Exploration with Tree-Structured Reasoning and Action Memory**
 - [2026-06-17 08:13] clipping ingested (auto): **CausalT5k: Diagnosing Refusal and Failure Modes in Trustworthy Causal Reasoning Across Causal Rungs**
 - [2026-06-17 08:30] clipping ingested (auto): **In-Context Environments Induce Evaluation-Awareness in Language Models**
+- [2026-06-17 08:36] clipping ingested (auto): **The founder's playbook: Building an AI-native startup**
