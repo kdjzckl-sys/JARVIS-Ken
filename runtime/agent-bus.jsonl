@@ -1,0 +1,2 @@
+{"id":"probe-1","ts":"2026-06-16T12:00:00","from":"_probe","type":"agent.noop"}
+{"id":"20260616-224743-smoketest-0","ts":"2026-06-16T22:47:43","from":"smoketest","type":"agent.dispatch","to":"nissan","task":"Respond with exactly this one line and nothing else: SMOKE TEST OK - bus dispatch wired. Do not use any tools, do not research, do not ask questions.","context_brief":"","priority":"normal"}

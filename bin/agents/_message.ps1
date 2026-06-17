@@ -1,4 +1,4 @@
-# Agent message bus helpers — dot-source this file to get Send-AgentDispatch,
+# Agent message bus helpers - dot-source this file to get Send-AgentDispatch,
 # Send-AgentEscalate, Send-AgentQuestion, and Get-AgentReply.
 #
 # All four functions append one JSONL line to runtime/agent-bus.jsonl using
@@ -32,7 +32,7 @@ function _Get-MsgId {
 
 function _Append-Bus {
     param([string]$Json)
-    # Retry with jittered backoff — identical logic to Write-LoopLog in
+    # Retry with jittered backoff - identical logic to Write-LoopLog in
     # _autoresearch.ps1 so parallel Task Scheduler fires never deadlock.
     $MaxAttempts = 8
     for ($i = 0; $i -lt $MaxAttempts; $i++) {
@@ -145,7 +145,7 @@ function Send-AgentQuestion {
     <#
     .SYNOPSIS
     Post a question to Kenneth via Slack (with reply routing).
-    Returns the reply_file path — save this to state.md as "pending reply: <path>"
+    Returns the reply_file path - save this to state.md as "pending reply: <path>"
     so the agent can check for an answer on its next run via Get-AgentReply.
 
     .PARAMETER From
@@ -176,7 +176,7 @@ function Send-AgentQuestion {
     }
     $json = $obj | ConvertTo-Json -Compress
     _Append-Bus $json
-    Write-Host "[bus] question from $From — reply_file: $replyFile"
+    Write-Host "[bus] question from $From - reply_file: $replyFile"
     return $replyFile
 }
 
