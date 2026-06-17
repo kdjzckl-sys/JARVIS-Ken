@@ -160,14 +160,24 @@ export const ALL_INSTRUMENTS: Instrument[] = QUOTE_GROUPS.flatMap((g) => g.items
  * resilient by design.)
  */
 export const NEWS_FEEDS: { source: string; url: string }[] = [
+  // WSJ — public RSS gives free headlines + links. Article bodies are paywalled;
+  // clicking through opens wsj.com, where a logged-in subscription renders the
+  // full piece. (There is no public API for a personalized "My WSJ" feed, so we
+  // surface WSJ's section feeds and let the browser session handle the read.)
+  // NOTE: the legacy feeds.a.dj.com WSJ feeds are FROZEN (stale Jan-2025 items) —
+  // these point at the live content.dowjones.io host (same host as the working
+  // MarketWatch feed below). If a WSJ feed ever goes stale, the recency sort +
+  // 50-item cap drops it silently; re-verify the slug here.
+  { source: "WSJ Markets", url: "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain" },
+  { source: "WSJ Business", url: "https://feeds.content.dowjones.io/public/rss/WSJcomUSBusiness" },
+  { source: "WSJ World", url: "https://feeds.content.dowjones.io/public/rss/RSSWorldNews" },
+  { source: "WSJ Tech", url: "https://feeds.content.dowjones.io/public/rss/RSSWSJD" },
   { source: "CNBC", url: "https://www.cnbc.com/id/100003114/device/rss/rss.html" },
   { source: "CNBC Markets", url: "https://www.cnbc.com/id/20910258/device/rss/rss.html" },
-  { source: "CNBC Economy", url: "https://www.cnbc.com/id/20910258/device/rss/rss.html" },
   {
     source: "Google News",
     url: "https://news.google.com/rss/search?q=stock+market+OR+treasury+OR+fed+when:1d&hl=en-US&gl=US&ceid=US:en",
   },
-  { source: "Yahoo Finance", url: "https://finance.yahoo.com/news/rssindex" },
   { source: "MarketWatch", url: "https://feeds.content.dowjones.io/public/rss/mw_topstories" },
 ];
 
@@ -212,12 +222,6 @@ export const TV_CHANNELS: TvChannel[] = [
     watch: "https://www.youtube.com/@markets/live",
   },
   {
-    name: "Yahoo Finance",
-    kind: "youtube",
-    src: "UCEAZeUIeJs0IjQiqTCdVSIg",
-    watch: "https://finance.yahoo.com/live/",
-  },
-  {
     name: "CNBC",
     kind: "youtube",
     src: "UCvJJ_dzjViJCoLf5uKUTwoA",
@@ -225,10 +229,14 @@ export const TV_CHANNELS: TvChannel[] = [
     note: "CNBC live is often members-only on YouTube — use the watch link if the box is blank.",
   },
   {
-    name: "Bloomberg Radio",
-    kind: "iframe",
-    src: "https://tunein.com/embed/player/s47900/",
-    watch: "https://www.bloomberg.com/audio",
+    // Replaced Yahoo Finance. id = canonical channel id, confirmed against the
+    // channel's own videos.xml feed (<name>Schwab Network</name>). Free markets
+    // TV, live through the trading day. Swap freely — any always-on YouTube
+    // finance channel's UC id works with the embed/live_stream form.
+    name: "Schwab Network",
+    kind: "youtube",
+    src: "UCqoSrYgusd8ZddtMoWhjHYA",
+    watch: "https://schwabnetwork.com/watch",
   },
 ];
 

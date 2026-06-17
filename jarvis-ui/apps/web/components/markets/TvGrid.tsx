@@ -10,7 +10,10 @@ import { TV_CHANNELS, type TvChannel } from "@/config/markets";
  */
 function embedSrc(ch: TvChannel): string {
   if (ch.kind === "youtube") {
-    return `https://www.youtube.com/embed/live_stream?channel=${ch.src}&autoplay=0&mute=1&modestbranding=1&rel=0`;
+    // autoplay=1 + mute=1: every stream starts playing on load with no click.
+    // Browsers only permit autoplay while muted, so they come up silent — click
+    // the speaker on the one you want to hear. playsinline keeps it in the tile.
+    return `https://www.youtube.com/embed/live_stream?channel=${ch.src}&autoplay=1&mute=1&playsinline=1&modestbranding=1&rel=0`;
   }
   return ch.src;
 }
