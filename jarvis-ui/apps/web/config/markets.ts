@@ -222,9 +222,10 @@ export interface TvChannel {
  * hard-code a rotating video id). Channel ids are real and current; if a network
  * disables embedding, the box surfaces a "watch on YouTube/site" link instead.
  *
- * CNBC's main TV feed is frequently members-only / geo-gated on YouTube — its
- * box is best-effort with a link-out to cnbc.com/live-tv. Bloomberg TV and
- * Yahoo Finance run free 24/7 live streams that embed reliably.
+ * Lineup is chosen for reliability: Bloomberg TV and Yahoo Finance run free 24/7
+ * streams that embed cleanly; Schwab Network is markets-hours. CNBC's main feed
+ * was dropped — it's frequently members-only / login-gated and renders "video
+ * unavailable" in a third-party embed.
  */
 export const TV_CHANNELS: TvChannel[] = [
   {
@@ -234,17 +235,21 @@ export const TV_CHANNELS: TvChannel[] = [
     watch: "https://www.youtube.com/@markets/live",
   },
   {
-    name: "CNBC",
+    // Yahoo Finance runs a free 24/7 live stream that embeds reliably — unlike
+    // CNBC's main YouTube feed, which is frequently members-only / login-gated
+    // and renders "video unavailable" in a third-party embed. id confirmed live
+    // against the channel's /live page.
+    name: "Yahoo Finance",
     kind: "youtube",
-    src: "UCvJJ_dzjViJCoLf5uKUTwoA",
-    watch: "https://www.cnbc.com/live-tv/",
-    note: "CNBC live is often members-only on YouTube — use the watch link if the box is blank.",
+    src: "UCEAZeUIeJs0IjQiqTCdVSIg",
+    watch: "https://finance.yahoo.com/live/",
   },
   {
-    // Replaced Yahoo Finance. id = canonical channel id, confirmed against the
-    // channel's own videos.xml feed (<name>Schwab Network</name>). Free markets
-    // TV, live through the trading day. Swap freely — any always-on YouTube
-    // finance channel's UC id works with the embed/live_stream form.
+    // id = canonical channel id, confirmed against the channel's own videos.xml
+    // feed (<name>Schwab Network</name>). Free markets TV — live through the
+    // trading day, so it can genuinely go off-air overnight/weekends (the
+    // stale-fallback can't revive a stream that has actually ended). Swap freely:
+    // any always-on YouTube finance channel's UC id works with the resolver.
     name: "Schwab Network",
     kind: "youtube",
     src: "UCqoSrYgusd8ZddtMoWhjHYA",
