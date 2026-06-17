@@ -2,7 +2,7 @@
 source_id: 2026-06-17-would-a-large-language-model-pay-extra-for-a-view-inferring
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-06-17-would-a-large-language-model-pay-extra-for-a-view-inferring.md
 queued: 2026-06-17 08:39:47
-status: pending
+status: ingested
 ---
 
 # Brief: Would a Large Language Model Pay Extra for a View?

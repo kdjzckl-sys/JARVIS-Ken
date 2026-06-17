@@ -156,3 +156,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-06-17 08:13] clipping ingested (auto): **CausalT5k: Diagnosing Refusal and Failure Modes in Trustworthy Causal Reasoning Across Causal Rungs**
 - [2026-06-17 08:30] clipping ingested (auto): **In-Context Environments Induce Evaluation-Awareness in Language Models**
 - [2026-06-17 08:36] clipping ingested (auto): **The founder's playbook: Building an AI-native startup**
+- [2026-06-17 08:39] clipping ingested (auto): **Would a Large Language Model Pay Extra for a View? Inferring Willingness to Pay from Subjective Choices**
