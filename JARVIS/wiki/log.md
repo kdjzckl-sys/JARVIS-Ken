@@ -486,6 +486,10 @@ Content-empty auto-clip — Web Clipper captured only the page title and the wor
 
 Content-empty auto-clip — Web Clipper captured only the page title and the word "Comments", no article body. No claims, no substance, nothing to link or ingest. Re-clip from https://claude.com/blog/the-founders-playbook if the article content is needed.
 
+## [2026-06-17] skip | Would a Large Language Model Pay Extra for a View? Inferring Willingness to Pay from Subjective Choices (arXiv:2602.09802)
+
+Abstract-only clip, narrow travel-assistant WTP domain, no live Kenneth thread; persona-driven cost-overestimation signal is already covered with better depth and operational handles in [[llm-sycophancy]] (three sources, actionable). Ingesting would add a thin source page with no new knowledge and no entity not already linked.
+
 ## [2026-06-15] ingest | Generative AI for Managerial Decision-Making under Ambiguity and Sycophancy (arXiv:2603.03970)
 
 - Source: `raw/web/2026-06-15-generative-ai-for-managerial-decision-making-under-ambiguity.md`. arXiv cs.AI preprint; human-in-the-loop experiment comparing GenAI models on business decision-making across strategic/tactical/operational scenarios. Abstract only — full paper not clipped.
