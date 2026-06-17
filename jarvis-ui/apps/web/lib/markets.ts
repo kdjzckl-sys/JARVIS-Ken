@@ -15,6 +15,7 @@
  * HTML downstream.
  */
 
+import { getWsjNewsletterNews } from "./gmailNews";
 import {
   ALL_INSTRUMENTS,
   DEAL_KEYWORDS,
@@ -223,11 +224,16 @@ function parseFeed(xml: string, source: string): NewsItem[] {
 /** Fetch + merge all news feeds, dedupe by title, sort newest first. */
 export async function getNews(): Promise<{ items: NewsItem[]; deals: NewsItem[] }> {
   const feeds = [...NEWS_FEEDS, DEALS_FEED];
-  const fetched = await mapLimit(feeds, 6, async (f) => {
-    const xml = await fetchText(f.url);
-    return xml ? parseFeed(xml, f.source) : [];
-  });
-  const all = fetched.flat();
+  const [fetched, wsjMail] = await Promise.all([
+    mapLimit(feeds, 8, async (f) => {
+      const xml = await fetchText(f.url);
+      return xml ? parseFeed(xml, f.source) : [];
+    }),
+    // Personalized WSJ newsletters from Gmail — empty unless GMAIL_REFRESH_TOKEN
+    // is set. Read-only; never throws (see lib/gmailNews).
+    getWsjNewsletterNews().catch(() => []),
+  ]);
+  const all = [...fetched.flat(), ...wsjMail];
 
   // Dedupe on a normalized title (same story syndicated across feeds).
   const seen = new Set<string>();
