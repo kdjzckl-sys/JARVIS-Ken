@@ -82,7 +82,8 @@ function Send-AgentDispatch {
         [Parameter(Mandatory)][string]$To,
         [Parameter(Mandatory)][string]$Task,
         [string]$ContextBrief = "",
-        [string]$Priority = "normal"
+        [string]$Priority = "normal",
+        [ValidateSet("hermes","claude")][string]$Engine = "hermes"
     )
     $id = _Get-MsgId $From
     $ts = Get-Date -Format "yyyy-MM-ddTHH:mm:ss"
@@ -95,10 +96,11 @@ function Send-AgentDispatch {
         task          = $Task
         context_brief = $ContextBrief
         priority      = $Priority
+        engine        = $Engine
     }
     $json = $obj | ConvertTo-Json -Compress
     _Append-Bus $json
-    Write-Host "[bus] dispatch: $From -> $To ($Priority)"
+    Write-Host "[bus] dispatch: $From -> $To ($Priority, $Engine)"
 }
 
 function Send-AgentEscalate {
