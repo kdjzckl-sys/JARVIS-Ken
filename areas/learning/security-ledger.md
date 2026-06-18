@@ -22,7 +22,9 @@
 > Ultron appends here for P1/P2 findings that need a future pass.
 > Ultron reads this before each new audit — skip re-flagging anything already tracked.
 
-<!-- entries land here -->
+- 2026-06-18 | jarvis | SSRF / confused-deputy (LLM browser → localhost control plane :8001/:8300/:3001) | open | playwright MCP dormant; needs --blocked-origins localhost + --isolated before any scheduled use
+- 2026-06-18 | jarvis | session reuse / persistent browser profile leak | open | never point a real-login user-data-dir at untrusted-URL jobs; use --isolated
+- 2026-06-18 | jarvis | MCP npx supply-chain (transitive tree unpinned despite version pin) | open | pre-install + lockfile-hash-pin instead of `npx -y` for scheduled invocations
 
 ## Ruled-out false positives
 
