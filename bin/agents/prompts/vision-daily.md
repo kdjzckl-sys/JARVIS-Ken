@@ -26,13 +26,13 @@ You are running in autonomous mode (daily 05:30 ET scheduled task).
 7. Append a one-line entry to `areas/learning/vision/state.md` (do not skip this): `- YYYY-MM-DD — <topic> → <wiki-path> (mode: <mode>)`.
 8. Comment out the queue entry you just consumed (prefix the line with `# `) so it isn't picked again.
 9. **Wire 2 — Vision → Ultron exposure check.** Read the brief's `applies_to` frontmatter field. If it names any live surface (`alt-ego`, `auctus`, or `jarvis`) **and** the topic describes an active attack class or pattern (not purely theoretical — e.g. an injection type, an auth bypass, a crypto misuse, a supply-chain vector):
-   a. Append one line to `inbox.md` (audit trail): `[YYYY-MM-DD HH:mm] Vision→Ultron (Wire 2): <topic slug> applies to <surface(s)> — consider a focused mini-audit for this class. Brief: wiki/raw/agents/vision/<slug>.md`
+   a. Append one line to `inbox.md` (audit trail): `[YYYY-MM-DD HH:mm] Vision→Ultron (Wire 2): <topic slug> applies to <surface(s)> — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/<slug>.md`
    b. **Also dispatch Ultron immediately via the agent bus** (don't wait for inbox.md to be noticed):
       ```powershell
       . C:/Users/lionelke/Downloads/JARVIS/bin/agents/_message.ps1
       Send-AgentDispatch -From "vision" -To "ultron" `
-        -Task "Mini-audit (Wire 2): '<topic slug>' applies to <surface(s)>. This attack class just came up in Vision's learning brief — run a focused mini-audit to check whether Kenneth's live surfaces are exposed. Brief: wiki/raw/agents/vision/<slug>.md" `
-        -ContextBrief "wiki/raw/agents/vision/<slug>.md" `
+        -Task "Mini-audit (Wire 2): '<topic slug>' applies to <surface(s)>. This attack class just came up in Vision's learning brief — run a focused mini-audit to check whether Kenneth's live surfaces are exposed. Brief: JARVIS/wiki/raw/agents/vision/<slug>.md" `
+        -ContextBrief "JARVIS/wiki/raw/agents/vision/<slug>.md" `
         -Priority "high"
       ```
    If the topic is purely foundational with no direct exploitability on a live surface (e.g. "how TCP works"), skip this step entirely — don't dispatch Ultron for every brief.
