@@ -5,7 +5,7 @@ This is the single load-bearing security primitive for the email-triage agent
 subject, display name, address, attachment text, prior-thread context — must pass
 through `fence_untrusted_email()` before it can reach the model. The function
 implements the §2.3 pipeline of the build spec
-(`wiki/raw/agents/ultron/2026-06-09-email-triage-hermes-agent-spec.md`):
+(`JARVIS/wiki/raw/agents/ultron/2026-06-09-email-triage-hermes-agent-spec.md`):
 
     decode (quoted-printable / base64)
       -> NFKC normalize
