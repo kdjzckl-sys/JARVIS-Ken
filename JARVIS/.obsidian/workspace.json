@@ -21,7 +21,7 @@
             }
           },
           {
-            "id": "51d751c46d6d5946",
+            "id": "ccae23807a3405c0",
             "type": "leaf",
             "state": {
               "type": "graph",
@@ -202,9 +202,10 @@
       "bases:Create new base": false
     }
   },
-  "active": "51d751c46d6d5946",
+  "active": "ccae23807a3405c0",
   "lastOpenFiles": [
     "Untitled.base",
+    "wiki/pages/concepts/sales-and-trading.md",
     "wiki/raw/agents/ultron/2026-06-16-prop-signal-enterprise-sprint.md",
     "wiki/raw/agents/ultron/2026-06-09-odysseus-parts-audit.md",
     "wiki/raw/agents/ultron/2026-06-09-email-triage-hermes-agent-spec.md",
@@ -237,7 +238,6 @@
     "wiki/pages/sources/2026-06-16-toolself-unifying-task-execution-and-self-reconfiguration-vi.md",
     "wiki/pages/concepts/agentic-evaluation.md",
     "wiki/pages/sources/2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe.md",
-    "wiki/pages/sources/2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for.md",
-    "wiki/raw/agents/bmw/2026-06-16-nj-title-mortgage-outside-hudson.md"
+    "wiki/pages/sources/2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for.md"
   ]
 }
