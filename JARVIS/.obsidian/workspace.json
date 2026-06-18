@@ -19,8 +19,19 @@
               "icon": "lucide-table",
               "title": "Untitled"
             }
+          },
+          {
+            "id": "51d751c46d6d5946",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -191,8 +202,9 @@
       "bases:Create new base": false
     }
   },
-  "active": "4ca32c78318b6119",
+  "active": "51d751c46d6d5946",
   "lastOpenFiles": [
+    "Untitled.base",
     "wiki/raw/agents/ultron/2026-06-16-prop-signal-enterprise-sprint.md",
     "wiki/raw/agents/ultron/2026-06-09-odysseus-parts-audit.md",
     "wiki/raw/agents/ultron/2026-06-09-email-triage-hermes-agent-spec.md",
@@ -201,7 +213,6 @@
     "wiki/raw/agents/mercedes/2026-06-01-propsignal-knowledge-base-data-sources.md",
     "wiki/raw/agents/extro/2026-05-25-weekly-network-seed.md",
     "wiki/raw/agents/ultron/2026-05-28-prop-signal-ai-rearchitecture.md",
-    "Untitled.base",
     "wiki/raw/agents/maybach",
     "wiki/raw/agents/vision/2026-06-16-alt-ego-production-readiness-standard.md",
     "wiki/raw/agents/vision/2026-06-16-alt-ego-production-readiness-standard.md.tmp.27240.fa3be0f62295",
@@ -227,7 +238,6 @@
     "wiki/pages/concepts/agentic-evaluation.md",
     "wiki/pages/sources/2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe.md",
     "wiki/pages/sources/2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for.md",
-    "wiki/raw/agents/bmw/2026-06-16-nj-title-mortgage-outside-hudson.md",
-    "wiki/pages/concepts/multi-agent-debate.md"
+    "wiki/raw/agents/bmw/2026-06-16-nj-title-mortgage-outside-hudson.md"
   ]
 }
