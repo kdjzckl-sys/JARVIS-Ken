@@ -1,23 +1,23 @@
-# Markets read — 2026-06-17 open
+# Markets read — 2026-06-18 midday
 
-_As of 08:05 ET._
+_As of 11:49 ET._
 
 ## Tape
-Quiet, coiled, single-variable. Everything today is Warsh's first FOMC at 2 PM ET — a hold at 3.50–3.75% is ~96–99% priced, so the rate is a non-event; the trade is the dot plot and the presser. With hot May CPI (4.2% headline / 2.9% core, energy-driven) still on the tape and a fresh chair who campaigns "higher-for-longer," the risk is a hawkish dots shift, not a dovish surprise. Futures reflect the paralysis: Nasdaq leads modestly (+0.53%) on a tech bid, Dow flat after a record close yesterday, VIX pinned at 16.4. Asia closed firm (Nikkei +0.7%, Kospi +1.6%); Europe flat-to-up. Nobody wants size on before 2 PM.
+Risk-on relief bounce. The day after Warsh's hawkish debut FOMC — S&P -1.21%, Dow -1%, 2Y +16bp Wednesday — the tape is clawing back, with S&P +0.89%, Nasdaq +1.16%, Russell +1.30% leading (small caps love the curve coming back in), VIX -7% to 17.1. Two drivers stacked: (1) a Trump–Iran interim peace deal pulled the geopolitical premium out of crude and gold, and (2) the long end is easing (10Y -0.6% to 4.44%) even as the front end stays pinned, so yesterday's bear-steepen is partly unwinding. This is a relief retrace, not a thesis reversal — the dot plot still says the next move is a hike, with FedWatch ~61% for October. Watch whether the bounce holds through the lunch lull or fades into the close.
 
 ## Moves that matter
-- **Nasdaq futures** 30,474 (+0.53%): only index with a pulse pre-Fed — tech grinds back after yesterday's mega-cap selloff (MAGS -0.4%). Dow futures flat (-0.01%) off a record high; the rotation is reversing intraday.
-- **10Y UST** ~4.47% (H.15, June 16 close): bled lower from the ~4.55% CPI-day spike as the oil shock faded. This is the chart that decides the equity reaction at 2 PM — see sensitivity.
-- **VIX** 16.4 (-0.3%): no fear bid into a chair debut, which is itself the tell — market is positioned for "hold + hawkish-but-no-surprise."
-- **DXY** ~99.6, paused below 100.2: dollar firm on higher-for-longer; EUR/USD soft. A hawkish dot plot sends DXY through 100.
-- **WTI** ~$76.6: steadied as the Iran–Israel interim-deal talks (ceasefire since Apr 8, withdrawal terms being negotiated) cap the war premium. This is what let core CPI stay tame at 0.2% m/m and pulled the 10Y back — the single biggest macro tailwind in the tape right now.
-- **GEV** ~$975 (+3.6% Mon): rebounded on the AI-power story — $2.4B Q1 data-center equipment orders. The buildout's cleanest pure-play; next leg is margin/delivery, not the narrative.
+- **S&P 500** 7,486 (+0.89%), **Nasdaq** 26,324 (+1.16%), **Russell 2000** 2,956 (+1.30%): broad bounce, small-cap-led — rate-sensitive cohort recovers as the long end eases. (Yahoo Finance, 11:44 ET)
+- **10Y UST** 4.44% (-0.6% / ~-2bp): long end retraces while 2Y holds ~4.20% (CNBC/ycharts close). 2s10s steepening from yesterday is consolidating, not extending — the hawkish front-end story is intact, the term premium is what's bleeding off. (Yahoo, ycharts, 11:44 ET)
+- **WTI** $73.67 (-3.08%), **Brent** $77.50 (-2.58%), **Gold** $4,251 (-2.97%): the Iran peace-deal trade — geopolitical premium drained across energy and the safe-haven metal in one move. Disinflationary at the margin; helps the Fed's patience case even as the dots tilt hawkish. (Yahoo, 11:44 ET)
+- **DXY** 100.68 (+0.59%), EUR/USD 1.1480 (-0.24%), USD/JPY 161.09 (+0.34%): dollar firmer post-FOMC — higher-for-longer plus a hike on the table is dollar-supportive; JPY back near 161 keeps intervention chatter live. (Yahoo, 11:44 ET)
+- **GEV** $1,103.87 (+5.24%): the standout watchlist name — power/grid AI-energy buildout bid hard, outpacing the tape ~6x. (Yahoo, 11:43 ET)
+- **LLY** ~$1,112 / **MRK**: pharma flat-to-soft (LLY -0.9% from Wed close), lagging the risk-on bounce — defensives give back as cyclicals and AI-infra lead. (Yahoo, Wed close)
 
 ## AI-infra basket
-Buildout names firm — the tech bid in Nasdaq futures is the picks-and-shovels complex (NVDA, GEV, power) leading, not the broad mega-caps. GEV's data-center order book and the standing NVDA–LLY $1B drug-discovery lab keep silicon+power+pharma-compute as the structural bid under any Fed wobble. Rate-sensitive sleeves (DC REITs DLR/EQIX, power names on their bond-proxy leg) are the ones most exposed if the dots go hawkish.
+The buildout is leading the bounce. GEV +5.2% and VRT +6% are the engine — Vertiv riding the NVIDIA 800V DC co-development for Rubin Ultra plus the ThermoKey acquisition (closed 6/12), cementing it as the physical-data-center play. NVDA +1.77% ($208) anchors silicon. Power and interconnect outrunning the index — when risk comes back, the capex-supercycle names are where it goes first.
 
 ## Deals & IPOs
-Hot. **SpaceX** priced its IPO at ~$135 (~$1.75T valuation, largest in history), debuted June 12 on Nasdaq (SPCX) — watch the post-debut tape as lockup/float dynamics settle. **SpaceX–Cursor** ~$60B all-stock (X67 sub into Anysphere) is the eye-popper — AI-coding consolidation at scale. **Olin–Huntsman** $12B all-stock chemicals MoE; **Yum! / Pizza Hut** $2.7B divestiture; **Ingredion–Tate & Lyle** $3.6B. M&A machine is running through the macro noise.
+Heavy IPO day — 15 pricings on the calendar (Yahoo). SpaceX/xAI remains the megacap-IPO overhang ($135 fixed price, Nasdaq debut). Vertiv's ThermoKey close (6/12) is the relevant strategic-M&A read-through for the basket. Nothing else net-new material at midday.
 
 ## The sensitivity
-The dot plot at 2 PM. **Base (hold + dots show 1 cut held for late-2026):** muted relief, 10Y stays ~4.45–4.50%, Nasdaq holds the bid. **Bear (dots remove the cut / median drifts to 2027):** 10Y → 4.60%+, DXY through 100, tech/REITs lead a leg down — GEV, DLR, EQIX most exposed on the bond-proxy unwind. **Bull (Warsh signals data-dependence with energy framed as transitory):** 10Y → 4.35%, broad risk-on, small-caps and rate-sensitives outperform. Skew is to the bear given a new hawk-leaning chair anchoring his credibility on a 4.2% CPI print.
+The afternoon hinges on the **long end**. If the 10Y resumes climbing toward 4.50%+ (term premium rebuilds, or supply pressure), the rate-sensitive bounce — Russell, AI-infra, anything long-duration — reverses fastest; ~10bp on the 10Y is the difference between this holding into the close and fading. The front end is the bigger structural risk (a hike is now the base case), but it's the long end that flips the intraday tape.
