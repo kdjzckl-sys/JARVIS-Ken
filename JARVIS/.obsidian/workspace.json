@@ -193,6 +193,13 @@
   },
   "active": "4ca32c78318b6119",
   "lastOpenFiles": [
+    "wiki/raw/agents/ultron/2026-06-16-prop-signal-enterprise-sprint.md",
+    "wiki/raw/agents/ultron/2026-06-09-odysseus-parts-audit.md",
+    "wiki/raw/agents/ultron/2026-06-09-email-triage-hermes-agent-spec.md",
+    "wiki/raw/agents/ultron/2026-05-31-propsignal.md",
+    "wiki/raw/agents/mercedes/2026-06-15-mortgage-origination.md",
+    "wiki/raw/agents/mercedes/2026-06-01-propsignal-knowledge-base-data-sources.md",
+    "wiki/raw/agents/extro/2026-05-25-weekly-network-seed.md",
     "wiki/raw/agents/ultron/2026-05-28-prop-signal-ai-rearchitecture.md",
     "Untitled.base",
     "wiki/raw/agents/maybach",
@@ -221,13 +228,6 @@
     "wiki/pages/sources/2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe.md",
     "wiki/pages/sources/2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for.md",
     "wiki/raw/agents/bmw/2026-06-16-nj-title-mortgage-outside-hudson.md",
-    "wiki/pages/concepts/multi-agent-debate.md",
-    "wiki/pages/sources/2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate.md",
-    "wiki/pages/concepts/multi-agent-llm-privacy.md",
-    "wiki/pages/sources/2026-06-16-agentleak-a-benchmark-for-internal-channel-privacy-leakage-i.md",
-    "wiki/raw/agents/bmw/2026-06-16-nj-ex-hudson-rentcontrol-pm.md",
-    "wiki/raw/agents/vision/2026-06-16-public-key-crypto-signatures-vs-encryption-tls-handshake.md",
-    "wiki/raw/agents/rolls/2026-06-13-auctus-weekly-rollup.md",
-    "wiki/raw/agents/aston/2026-06-16-auctus-launch-batch.md"
+    "wiki/pages/concepts/multi-agent-debate.md"
   ]
 }

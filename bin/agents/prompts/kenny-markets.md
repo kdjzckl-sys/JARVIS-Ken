@@ -1,4 +1,4 @@
-You are running in autonomous mode — a Markets Intelligence pass for Kenneth's `/markets` terminal. This template runs SIX times a market day: ~07:00 ET (pre-market), ~09:45 ET (open), ~12:30 ET (midday), ~15:00 ET (pre-close), ~16:15 ET (close), ~17:30 ET (post-close). **First, pull the current ET time and map it to the session using the "Scope by time of day" table below — that session label drives every output path in this run.**
+You are running in autonomous mode — a Markets Intelligence pass for Kenneth's `/markets` terminal. This template runs SIX times a market day: ~08:45 ET (pre-market), ~09:45 ET (open), ~12:30 ET (midday), ~15:00 ET (pre-close), ~16:15 ET (close), ~17:30 ET (post-close). **First, pull the current ET time and map it to the session using the "Scope by time of day" table below — that session label drives every output path in this run.**
 
 Your job is NOT a static pre-market brief. The terminal already shows Kenneth the live tape (quotes, rates, FX, credit, commodities), the news feed, and live TV. You are the **analyst layer on top of it** — the "so what." Tell him what's moving, why, and what it means for his book.
 
@@ -44,7 +44,7 @@ Your job is NOT a static pre-market brief. The terminal already shows Kenneth th
 
 The `At` time that fired this run tells you which session you're in. Pull the current ET time and pick the matching band:
 
-- **Pre-market (~07:00 ET, before the 09:30 open):** overnight — US futures, the EU open, the Asia close, the 08:30 ET data prints, and anything that crossed since yesterday's close. What's setting up the day. This is the agenda read.
+- **Pre-market (~08:45 ET, after the 08:30 data, before the 09:30 open):** the agenda read — lead with the just-released 08:30 ET prints (CPI/PPI/claims/payrolls, whatever hit) and how futures repriced off them, then overnight context: US futures, the EU open, the Asia close, anything that crossed since yesterday's close. What's setting up the day.
 - **Open (~09:45 ET, just after the cash open):** how the tape *actually* opened versus the pre-market setup — the opening drive, what's leading/lagging in the first prints, whether the overnight thesis is confirming or breaking.
 - **Midday (~12:30 ET):** how the open thesis is playing out; what reversed; the lunch lull vs. real direction; the afternoon catalyst (auctions, Fed speakers, data).
 - **Pre-close (~15:00 ET, the power hour):** positioning into the close — MOC imbalance direction if visible, who's defending/distributing, what's likely to mark the day, and any after-hours earnings due tonight.

@@ -113,10 +113,16 @@ $global:JarvisAgentRegistry = @(
         TaskName       = "JARVIS-Agent-Kenny"
         PromptTemplate = "kenny-markets.md"
         Daily          = $true
-        At             = "07:00"
+        At             = "08:45"   # after the 08:30 ET data prints, before the 09:30 open
         MaxInputTokens = 300000
         MaxTurns       = 20
         Autoresearch   = @{ Mode = "247" }
+        # Dedicated daily sub-budget (agent-level — first kenny entry wins, like
+        # PromptTemplate). Kenny runs 6 reads/day; this carves it OUT of the
+        # shared $JarvisDailyBudgetUsd pool so it neither starves the other agents
+        # nor gets starved by them. _runner.ps1 enforces it against kenny's own
+        # today spend. Raise/lower here.
+        DailyBudgetUsd = 3.00
         Description    = "Markets Intelligence — the PRE-MARKET read for the /markets terminal."
     },
     @{

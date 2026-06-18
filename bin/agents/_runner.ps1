@@ -56,18 +56,48 @@ if (-not (Test-Path $PromptPath)) {
 }
 
 # ─── Budget check ──────────────────────────────────────────────────────────
+# Two pools:
+#   - Shared pool: agents without their own cap draw down $JarvisDailyBudgetUsd
+#     collectively.
+#   - Dedicated sub-budgets: any agent with a `DailyBudgetUsd` field in the
+#     registry is carved OUT of the shared pool and checked against its OWN
+#     today spend only. This keeps a high-frequency agent (e.g. kenny, 6 reads/
+#     day) from starving the others or being starved by them.
 if (-not $IgnoreBudget -and (Test-Path $UsageLog)) {
     $todayPrefix = Get-Date -Format "yyyy-MM-dd"
-    $todaySpend = 0.0
-    Get-Content $UsageLog | ForEach-Object {
-        if ($_ -match "^$todayPrefix.*cost_usd=([0-9.]+)") {
-            $todaySpend += [double]$Matches[1]
+
+    # Agents with a dedicated daily budget (agent → cap). Sourced from the whole
+    # registry, not just $entry, so the shared-pool sum can exclude them.
+    $carvedAgents = @{}
+    foreach ($e in $global:JarvisAgentRegistry) {
+        if ($e.DailyBudgetUsd -and -not $carvedAgents.ContainsKey($e.Agent)) {
+            $carvedAgents[$e.Agent] = [double]$e.DailyBudgetUsd
         }
     }
-    if ($todaySpend -ge $global:JarvisDailyBudgetUsd) {
-        $skipMsg = "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] $Agent SKIPPED — daily budget `$$($global:JarvisDailyBudgetUsd) hit (today: `$$todaySpend)"
+
+    $thisAgentSpend = 0.0
+    $sharedPoolSpend = 0.0
+    Get-Content $UsageLog | ForEach-Object {
+        if ($_ -match "^$todayPrefix") {
+            $lineAgent = if ($_ -match "agent=(\S+)") { $Matches[1] } else { "" }
+            $lineCost  = if ($_ -match "cost_usd=([0-9.]+)") { [double]$Matches[1] } else { 0.0 }
+            if ($lineAgent -eq $Agent) { $thisAgentSpend += $lineCost }
+            if (-not $carvedAgents.ContainsKey($lineAgent)) { $sharedPoolSpend += $lineCost }
+        }
+    }
+
+    $overBudget = $false; $capLabel = ""; $spentLabel = ""
+    if ($carvedAgents.ContainsKey($Agent)) {
+        $cap = $carvedAgents[$Agent]
+        if ($thisAgentSpend -ge $cap) { $overBudget = $true; $capLabel = $cap; $spentLabel = $thisAgentSpend }
+    } else {
+        if ($sharedPoolSpend -ge $global:JarvisDailyBudgetUsd) { $overBudget = $true; $capLabel = $global:JarvisDailyBudgetUsd; $spentLabel = $sharedPoolSpend }
+    }
+
+    if ($overBudget) {
+        $skipMsg = "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] $Agent SKIPPED — daily budget `$$capLabel hit (today: `$$spentLabel)"
         Add-Content -Path $InboxPath -Value $skipMsg -Encoding utf8
-        Add-Content -Path $UsageLog  -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=skipped reason=budget today_spend=$todaySpend" -Encoding utf8
+        Add-Content -Path $UsageLog  -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=skipped reason=budget today_spend=$spentLabel" -Encoding utf8
         Write-Host $skipMsg
         return
     }
