@@ -80,6 +80,25 @@ def _resolve_hermes_home() -> str:
 _DISPATCH_TIMEOUT_S = 420
 
 
+# Model for the `claude -p` agent path (Wire-2 ultron audits etc). sonnet-4-6 is
+# strong enough for a real code audit at a fraction of opus cost; bump to
+# "claude-opus-4-8" here if audit depth slips. The win over the Hermes path is
+# the real Read/Grep/Bash tooling, not just the model tier.
+_CLAUDE_AGENT_MODEL = "claude-sonnet-4-6"
+
+
+def _resolve_claude_exe() -> str:
+    """Find the Claude Code CLI. The agent path needs it on PATH (same box that's
+    logged into Kenneth's claude.ai account — see project_headless_claude_connectors)."""
+    on_path = shutil.which("claude")
+    if on_path:
+        return on_path
+    raise RuntimeError(
+        "claude CLI not found on PATH. The claude -p agent dispatch path needs "
+        "Claude Code installed and logged in on this box."
+    )
+
+
 def _kill_proc_tree(pid: int) -> None:
     """Kill a process AND all its descendants.
 
@@ -307,6 +326,112 @@ class SubagentClient:
             elapsed_s=elapsed,
         )
 
+    def dispatch_claude(
+        self,
+        codename: str,
+        task: str,
+        *,
+        model: str = _CLAUDE_AGENT_MODEL,
+    ) -> AgentResult:
+        """Run one agent via `claude -p --agent <codename>` instead of Hermes.
+
+        This is the heavy path: it loads the rich `.claude/agents/<codename>.md`
+        definition and runs with real Claude Code tools (Read/Grep/Glob/Bash) at
+        the repo root, so the agent can actually inspect code. Used for Wire-2
+        ultron audits, which llama-via-Hermes can't do (it hand-waves or times
+        out — see project_agent_comms_bus_live). The agent reads any referenced
+        brief itself via Read, so we do NOT prepend vault context here (keeps the
+        prompt — and the brief slug — clean).
+        """
+        claude_exe = _resolve_claude_exe()
+        bus = self._bus
+        bus.set_agent(
+            codename,
+            state="thinking",
+            last_run=_dt.datetime.now().isoformat(),
+            last_error=None,
+        )
+        cid = uuid.uuid4().hex[:12]
+
+        def _ms() -> int:
+            return int(_dt.datetime.now().timestamp() * 1000)
+
+        _emit_event({
+            "type": "agent.dispatched", "agent": codename, "correlationId": cid,
+            "task": task[:200], "ts": _ms(),
+        })
+        t0 = _dt.datetime.now()
+        log.info("dispatch %s -> claude -p (model=%s): %s", codename, model, task[:80])
+
+        # Read/inspect toolset only — no Write/Edit (audit reads, doesn't mutate).
+        # Bash is needed for grep/gh and the Send-AgentEscalate bus call on P0/P1.
+        allowed = "Read Grep Glob Bash"
+        cmd = [
+            claude_exe, "-p", task,
+            "--agent", codename,
+            "--allowedTools", allowed,
+            "--model", model,
+            "--permission-mode", "dontAsk",
+            "--output-format", "json",
+        ]
+        # Defense in depth: never let a permission-skipping flag into the argv.
+        if any("dangerously" in a.lower() or "skip-permission" in a.lower() for a in cmd):
+            raise RuntimeError("refusing to build a permission-skipping claude command")
+
+        proc = subprocess.Popen(
+            cmd,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            text=True, encoding="utf-8", errors="replace",
+            cwd=str(self.repo_root),  # repo root so the agent reads real code
+        )
+        try:
+            stdout, stderr = proc.communicate(timeout=_DISPATCH_TIMEOUT_S)
+        except subprocess.TimeoutExpired:
+            _kill_proc_tree(proc.pid)
+            try:
+                stdout, stderr = proc.communicate(timeout=15)
+            except subprocess.TimeoutExpired:
+                stdout, stderr = "", ""
+            msg = f"timed out after {_DISPATCH_TIMEOUT_S}s"
+            bus.set_agent_error(codename, msg)
+            _emit_event({"type": "agent.error", "agent": codename, "correlationId": cid, "error": msg, "ts": _ms()})
+            log.error("Subagent %s (claude) %s", codename, msg)
+            raise RuntimeError(f"{codename} {msg}")
+
+        if proc.returncode != 0:
+            err = (stderr or "").strip()[:500]
+            bus.set_agent_error(codename, err or f"exit {proc.returncode}")
+            _emit_event({"type": "agent.error", "agent": codename, "correlationId": cid, "error": err or f"exit {proc.returncode}", "ts": _ms()})
+            log.error("Subagent %s (claude) exit %d: %s", codename, proc.returncode, err)
+            raise RuntimeError(f"{codename} claude dispatch failed: {err or 'unknown error'}")
+
+        raw = (stdout or "").strip()
+        # `--output-format json` wraps the agent text in a {"result": ...} envelope.
+        text = ""
+        if raw:
+            try:
+                env = json.loads(raw)
+                text = (env.get("result", raw) if isinstance(env, dict) else raw).strip()
+            except json.JSONDecodeError:
+                text = raw
+        if not text:
+            err = (stderr or "").strip()[:500]
+            bus.set_agent_error(codename, "empty response")
+            _emit_event({"type": "agent.error", "agent": codename, "correlationId": cid, "error": "empty response", "ts": _ms()})
+            raise RuntimeError(f"{codename} (claude) returned empty response. stderr: {err}")
+
+        elapsed = (_dt.datetime.now() - t0).total_seconds()
+        slug = _slug(task)
+        brief_path = self._write_brief(codename, slug, task, text)
+        self._append_state(codename, task, slug)
+        bus.set_agent(codename, state="idle", last_brief=str(brief_path.relative_to(self.repo_root)))
+        _emit_event({"type": "agent.complete", "agent": codename, "correlationId": cid, "ts": _ms()})
+        log.info("dispatch %s (claude) done in %.1fs → %s", codename, elapsed, brief_path)
+        return AgentResult(
+            codename=codename, slug=slug, brief_path=brief_path,
+            response_text=text, elapsed_s=elapsed,
+        )
+
     def _write_brief(
         self, codename: str, slug: str, task: str, response_text: str
     ) -> Path:
@@ -363,12 +488,20 @@ def dispatch_async(
     *,
     on_done: Optional[callable] = None,
     image_b64: Optional[str] = None,
+    engine: str = "hermes",
 ) -> threading.Thread:
-    """Fire-and-forget dispatch. on_done(result|None, exception|None)."""
+    """Fire-and-forget dispatch. on_done(result|None, exception|None).
+
+    engine="hermes" (default) shells `hermes --profile`; engine="claude" routes
+    to `claude -p --agent` for the heavy, real-tool path (Wire-2 audits).
+    """
 
     def run():
         try:
-            result = client.dispatch(codename, task, image_b64=image_b64)
+            if engine == "claude":
+                result = client.dispatch_claude(codename, task)
+            else:
+                result = client.dispatch(codename, task, image_b64=image_b64)
             if on_done:
                 on_done(result, None)
         except Exception as e:

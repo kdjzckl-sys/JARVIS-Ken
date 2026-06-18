@@ -1,6 +1,6 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-06-16",
+  "updated": "2026-06-18",
   "deals": [
     {
       "id": "bond-new-york",
@@ -19293,6 +19293,258 @@
       "notes": "BMW fit 3 / signal 4 / reach 4 · Montclair, NJ",
       "created": "2026-06-16",
       "updated": "2026-06-16"
+    },
+    {
+      "id": "fortune-title-agency-inc",
+      "title": "Fortune Title Agency Inc.",
+      "subtitle": "Nicholas P. Timpanaro",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-17-nj-title-mortgage-outside-hudson",
+      "priority": null,
+      "qual": {
+        "fit": 15,
+        "intent": 0,
+        "score": 15,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 3 / signal 4 / reach 0 · Roseland (Essex), NJ",
+      "created": "2026-06-18",
+      "updated": "2026-06-18"
+    },
+    {
+      "id": "quality-title-abstract-agency",
+      "title": "Quality Title & Abstract Agency",
+      "subtitle": "James B. Jordan Jr.",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-17-nj-title-mortgage-outside-hudson",
+      "priority": null,
+      "qual": {
+        "fit": 15,
+        "intent": 0,
+        "score": 15,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 3 / signal 4 / reach 0 · Ocean (Monmouth), NJ",
+      "created": "2026-06-18",
+      "updated": "2026-06-18"
+    },
+    {
+      "id": "smart-choice-title-agency-llc",
+      "title": "Smart Choice Title Agency LLC",
+      "subtitle": "Beth Simeone",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-17-nj-title-mortgage-outside-hudson",
+      "priority": null,
+      "qual": {
+        "fit": 10,
+        "intent": 0,
+        "score": 10,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 2 / signal 4 / reach 0 · Roseland/Parsippany (Essex/Morris), NJ",
+      "created": "2026-06-18",
+      "updated": "2026-06-18"
+    },
+    {
+      "id": "national-title-agency-of-new-jersey",
+      "title": "National Title Agency of New Jersey",
+      "subtitle": "Lou Forrester",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-17-nj-title-mortgage-outside-hudson",
+      "priority": null,
+      "qual": {
+        "fit": 15,
+        "intent": 0,
+        "score": 15,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 3 / signal 4 / reach 0 · Marlton (Burlington), NJ",
+      "created": "2026-06-18",
+      "updated": "2026-06-18"
+    },
+    {
+      "id": "american-home-title-agency-inc",
+      "title": "American Home Title Agency Inc.",
+      "subtitle": "Steven Valleau",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-17-nj-title-mortgage-outside-hudson",
+      "priority": null,
+      "qual": {
+        "fit": 10,
+        "intent": 0,
+        "score": 10,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 2 / signal 4 / reach 0 · Marlton (Burlington), NJ",
+      "created": "2026-06-18",
+      "updated": "2026-06-18"
+    },
+    {
+      "id": "hunter-title-agency-inc",
+      "title": "Hunter Title Agency Inc.",
+      "subtitle": "Paul Galman",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-17-nj-title-mortgage-outside-hudson",
+      "priority": null,
+      "qual": {
+        "fit": 10,
+        "intent": 0,
+        "score": 10,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 2 / signal 4 / reach 0 · Cherry Hill (Camden), NJ",
+      "created": "2026-06-18",
+      "updated": "2026-06-18"
+    },
+    {
+      "id": "true-value-title-llc",
+      "title": "True Value Title LLC",
+      "subtitle": "Robert (Bob) Giardina",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-17-nj-title-mortgage-outside-hudson",
+      "priority": null,
+      "qual": {
+        "fit": 10,
+        "intent": 0,
+        "score": 10,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 2 / signal 5 / reach 0 · Springfield (Essex), NJ",
+      "created": "2026-06-18",
+      "updated": "2026-06-18"
+    },
+    {
+      "id": "rw-schrader-title-agency-llc",
+      "title": "R.W. Schrader Title Agency LLC",
+      "subtitle": "Reinhold (Bill) Schrader",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-17-nj-title-mortgage-outside-hudson",
+      "priority": null,
+      "qual": {
+        "fit": 10,
+        "intent": 0,
+        "score": 10,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 2 / signal 4 / reach 0 · Point Pleasant (Ocean), NJ",
+      "created": "2026-06-18",
+      "updated": "2026-06-18"
+    },
+    {
+      "id": "angel-title-abstract-inc",
+      "title": "Angel Title & Abstract Inc.",
+      "subtitle": "Catherine Tierney Glenn",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-17-nj-title-mortgage-outside-hudson",
+      "priority": null,
+      "qual": {
+        "fit": 10,
+        "intent": 0,
+        "score": 10,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "BMW fit 2 / signal 4 / reach 0 · Middletown (Monmouth), NJ",
+      "created": "2026-06-18",
+      "updated": "2026-06-18"
     }
   ]
 }

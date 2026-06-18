@@ -31,8 +31,9 @@ param(
 $ErrorActionPreference = "Stop"
 . "$PSScriptRoot\registry.ps1"
 
-# An agent may have multiple schedule entries (e.g. kenny runs open/midday/close,
-# each a distinct TaskName but all firing `_runner.ps1 -Agent kenny`). Take the
+# An agent may have multiple schedule entries (e.g. kenny runs six reads —
+# pre-market/open/midday/pre-close/close/post-close — each a distinct TaskName
+# but all firing `_runner.ps1 -Agent kenny`). Take the
 # first match — entries for the same agent share the same PromptTemplate/limits.
 $entry = $global:JarvisAgentRegistry | Where-Object { $_.Agent -eq $Agent } | Select-Object -First 1
 if (-not $entry) {

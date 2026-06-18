@@ -8,13 +8,16 @@
         "type": "tabs",
         "children": [
           {
-            "id": "1b2b34b2d7236d15",
+            "id": "b30a1e787db6adf2",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
+              "type": "bases",
+              "state": {
+                "file": "Untitled.base",
+                "viewName": "Table"
+              },
+              "icon": "lucide-table",
+              "title": "Untitled"
             }
           }
         ]
@@ -188,7 +191,7 @@
       "bases:Create new base": false
     }
   },
-  "active": "1b2b34b2d7236d15",
+  "active": "4ca32c78318b6119",
   "lastOpenFiles": [
     "wiki/raw/agents/ultron/2026-05-28-prop-signal-ai-rearchitecture.md",
     "Untitled.base",

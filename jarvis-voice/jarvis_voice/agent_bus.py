@@ -189,19 +189,27 @@ class AgentBusWatcher:
             log.exception("agent-bus: failed to handle message id=%s", msg_id)
 
     def _handle_dispatch(self, msg: dict[str, Any]) -> None:
-        """Route agent.dispatch → dispatch_async to target agent via Hermes."""
+        """Route agent.dispatch → dispatch_async to the target agent.
+
+        engine="hermes" (default) shells `hermes --profile`; engine="claude"
+        routes to `claude -p --agent` — the heavy, real-tool path for audits
+        that Hermes can't actually do.
+        """
         to = msg.get("to", "")
         task = msg.get("task", "")
         context_brief = msg.get("context_brief", "")
         priority = msg.get("priority", "normal")
         from_ = msg.get("from", "bus")
+        engine = msg.get("engine", "hermes")
 
         if not to or not task:
             log.warning("agent-bus dispatch missing 'to' or 'task': %s", msg.get("id"))
             return
 
-        # Prepend context brief (first 2000 chars) if provided.
-        if context_brief:
+        # Prepend context brief (first 2000 chars) only for the Hermes path —
+        # the claude path reads the referenced brief itself via the Read tool,
+        # so prepending would just bloat the prompt and dirty the brief slug.
+        if context_brief and engine != "claude":
             brief_path = self._repo_root / context_brief
             try:
                 ctx = brief_path.read_text(encoding="utf-8")[:2000]
@@ -222,7 +230,7 @@ class AgentBusWatcher:
                 self._append_result(msg["id"], to, "dispatched", "")
 
         from .subagent_client import dispatch_async
-        dispatch_async(self._subagent, to, task, on_done=_on_done)
+        dispatch_async(self._subagent, to, task, on_done=_on_done, engine=engine)
 
         # Emit handoff event to the WebSocket bus.
         self._emit_event({

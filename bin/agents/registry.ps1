@@ -101,15 +101,33 @@ $global:JarvisAgentRegistry = @(
         Autoresearch   = @{ Mode = "247" }
         Description    = "Personal research — next litreview topic from areas/personal/ford/queue.md."
     },
+    # ── Kenny runs SIX reads a market day. All fire `_runner.ps1 -Agent kenny`
+    #    on the same prompt template (kenny-markets.md); the agent infers WHICH
+    #    session it is from the wall clock (ET), so the `At` times below double
+    #    as the session boundaries — keep them ordered and non-overlapping, and
+    #    keep them in sync with the "Scope by time of day" table in the prompt.
+    #    Times are ET (Kenneth's TZ). Exactly ONE entry carries Autoresearch so
+    #    the per-agent JARVIS-Autoresearch-Kenny task is registered once.
     @{
         Agent          = "kenny"
         TaskName       = "JARVIS-Agent-Kenny"
         PromptTemplate = "kenny-markets.md"
         Daily          = $true
-        At             = "06:30"
+        At             = "07:00"
         MaxInputTokens = 300000
         MaxTurns       = 20
         Autoresearch   = @{ Mode = "247" }
+        Description    = "Markets Intelligence — the PRE-MARKET read for the /markets terminal."
+    },
+    @{
+        Agent          = "kenny"
+        TaskName       = "JARVIS-Agent-Kenny-Open"
+        PromptTemplate = "kenny-markets.md"
+        Daily          = $true
+        At             = "09:45"
+        MaxInputTokens = 300000
+        MaxTurns       = 20
+        # No Autoresearch — the pre-market run owns the 24/7 slot for kenny.
         Description    = "Markets Intelligence — the OPEN read for the /markets terminal."
     },
     @{
@@ -120,8 +138,17 @@ $global:JarvisAgentRegistry = @(
         At             = "12:30"
         MaxInputTokens = 300000
         MaxTurns       = 20
-        # No Autoresearch — the open run already owns the 24/7 slot for kenny.
         Description    = "Markets Intelligence — the MIDDAY read for the /markets terminal."
+    },
+    @{
+        Agent          = "kenny"
+        TaskName       = "JARVIS-Agent-Kenny-Preclose"
+        PromptTemplate = "kenny-markets.md"
+        Daily          = $true
+        At             = "15:00"
+        MaxInputTokens = 300000
+        MaxTurns       = 20
+        Description    = "Markets Intelligence — the PRE-CLOSE read for the /markets terminal."
     },
     @{
         Agent          = "kenny"
@@ -132,6 +159,16 @@ $global:JarvisAgentRegistry = @(
         MaxInputTokens = 300000
         MaxTurns       = 20
         Description    = "Markets Intelligence — the CLOSE read for the /markets terminal."
+    },
+    @{
+        Agent          = "kenny"
+        TaskName       = "JARVIS-Agent-Kenny-Postclose"
+        PromptTemplate = "kenny-markets.md"
+        Daily          = $true
+        At             = "17:30"
+        MaxInputTokens = 300000
+        MaxTurns       = 20
+        Description    = "Markets Intelligence — the POST-CLOSE read for the /markets terminal."
     },
     @{
         Agent          = "extro"

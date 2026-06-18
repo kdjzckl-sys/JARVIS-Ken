@@ -5,7 +5,8 @@ import { renderMarkdownSafe } from "../../lib/markdown.mjs";
 
 /**
  * Bottom strip — Kenny's read on the tape. Polls /api/markets/commentary, which
- * serves the latest markdown Kenny writes at open / midday / close. Rendered via
+ * serves the latest markdown Kenny writes at pre-market / open / midday /
+ * pre-close / close / post-close. Rendered via
  * renderMarkdownSafe (escapes source, emits only a whitelisted tag set) — the
  * same XSS-safe path the brief viewer uses; no raw author HTML reaches the DOM.
  */
@@ -52,7 +53,7 @@ export function CommentaryPanel() {
           />
         ) : (
           <span className="text-[11px] text-[var(--text-faint)]">
-            Kenny hasn’t posted a read yet — runs at market open, midday, and close.
+            Kenny hasn’t posted a read yet — runs pre-market, open, midday, pre-close, close, and post-close.
           </span>
         )}
       </div>
