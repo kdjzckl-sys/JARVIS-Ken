@@ -392,14 +392,14 @@ class SubagentClient:
             cwd=str(self.repo_root),  # repo root so the agent reads real code
         )
         try:
-            stdout, stderr = proc.communicate(timeout=_DISPATCH_TIMEOUT_S)
+            stdout, stderr = proc.communicate(timeout=_CLAUDE_DISPATCH_TIMEOUT_S)
         except subprocess.TimeoutExpired:
             _kill_proc_tree(proc.pid)
             try:
                 stdout, stderr = proc.communicate(timeout=15)
             except subprocess.TimeoutExpired:
                 stdout, stderr = "", ""
-            msg = f"timed out after {_DISPATCH_TIMEOUT_S}s"
+            msg = f"timed out after {_CLAUDE_DISPATCH_TIMEOUT_S}s"
             bus.set_agent_error(codename, msg)
             _emit_event({"type": "agent.error", "agent": codename, "correlationId": cid, "error": msg, "ts": _ms()})
             log.error("Subagent %s (claude) %s", codename, msg)
