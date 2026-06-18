@@ -26,7 +26,10 @@ const BOILERPLATE =
 function gmailAuth() {
   const clientId = process.env.GOOGLE_CLIENT_ID;
   const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
-  const refreshToken = process.env.GMAIL_REFRESH_TOKEN;
+  // Prefer the strictly read-only token (bootstrap-gmail-readonly.mjs); fall back
+  // to the gmail.modify token only if that's the one present. This reader never
+  // writes either way — least privilege by default.
+  const refreshToken = process.env.GMAIL_READONLY_REFRESH_TOKEN || process.env.GMAIL_REFRESH_TOKEN;
   if (!clientId || !clientSecret || !refreshToken) return null;
   const client = new google.auth.OAuth2(clientId, clientSecret);
   client.setCredentials({ refresh_token: refreshToken });

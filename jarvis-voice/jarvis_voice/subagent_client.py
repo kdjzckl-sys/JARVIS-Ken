@@ -87,6 +87,12 @@ _DISPATCH_TIMEOUT_S = 420
 # the real Read/Grep/Bash tooling, not just the model tier.
 _CLAUDE_AGENT_MODEL = "claude-sonnet-4-6"
 
+# The claude agent path genuinely runs longer than a Hermes chat — it reads
+# files with real tools. Give it more headroom than the Hermes cap. The dispatch
+# task must still be SCOPED (a focused mini-audit, not a whole-surface sweep) or
+# even this isn't enough — see the Wire-2 task in bin/agents/prompts/vision-daily.md.
+_CLAUDE_DISPATCH_TIMEOUT_S = 600
+
 
 def _resolve_claude_exe() -> str:
     """Find the Claude Code CLI. The agent path needs it on PATH (same box that's

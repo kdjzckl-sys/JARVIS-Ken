@@ -11,6 +11,7 @@
     "test": "node --test lib/*.test.mjs",
     "bootstrap:gcal": "node scripts/bootstrap-google-oauth.mjs",
     "bootstrap:gmail": "node scripts/bootstrap-gmail-oauth.mjs",
+    "bootstrap:gmail:readonly": "node scripts/bootstrap-gmail-readonly.mjs",
     "postinstall": "node scripts/copy-vad-assets.mjs"
   },
   "dependencies": {
