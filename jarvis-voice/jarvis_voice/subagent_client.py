@@ -74,9 +74,32 @@ def _resolve_hermes_home() -> str:
 
 
 # Hard cap per dispatch. Hermes may take a few seconds to boot per call,
-# plus the LLM call itself. Subagent tasks generally complete in well under
-# 2 minutes; longer than that and something's stuck.
-_DISPATCH_TIMEOUT_S = 240
+# plus the LLM call itself. Most subagent tasks finish in under 2 minutes, but
+# a deep ultron audit that actually reads code can run several minutes, so the
+# cap has headroom. It is a ceiling, not a wait — fast agents return immediately.
+_DISPATCH_TIMEOUT_S = 420
+
+
+def _kill_proc_tree(pid: int) -> None:
+    """Kill a process AND all its descendants.
+
+    On Windows, a timeout kill hits only the immediate child; Hermes spawns
+    grandchildren that keep the stdout pipe open, so communicate() can block
+    past the timeout (the dispatch then hangs and the agent sticks in
+    'thinking' forever). `taskkill /T /F` takes out the whole tree so the pipe
+    closes and the dispatch fails cleanly to an error state.
+    """
+    try:
+        if os.name == "nt":
+            subprocess.run(
+                ["taskkill", "/F", "/T", "/PID", str(pid)],
+                capture_output=True, timeout=15, check=False,
+            )
+        else:
+            import signal
+            os.killpg(os.getpgid(pid), signal.SIGKILL)
+    except Exception:
+        log.exception("failed to kill process tree for pid %s", pid)
 
 
 @dataclass(frozen=True)
@@ -220,19 +243,28 @@ class SubagentClient:
         # venv shell started before the installer ran.
         sub_env = dict(os.environ)
         sub_env["HERMES_HOME"] = _resolve_hermes_home()
+        # Popen + communicate (not subprocess.run) so a timeout can kill the
+        # whole process tree. subprocess.run's internal kill only reaps the
+        # immediate child; a Hermes grandchild holding the stdout pipe would
+        # otherwise block the post-timeout read and hang the dispatch forever.
+        proc = subprocess.Popen(
+            [self._hermes_exe, "--profile", codename, "--ignore-rules", "-z", enriched_task],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            cwd=str(Path(os.environ.get("TEMP", "."))),
+            env=sub_env,
+        )
         try:
-            proc = subprocess.run(
-                [self._hermes_exe, "--profile", codename, "--ignore-rules", "-z", enriched_task],
-                capture_output=True,
-                text=True,
-                encoding="utf-8",
-                errors="replace",
-                timeout=_DISPATCH_TIMEOUT_S,
-                cwd=str(Path(os.environ.get("TEMP", "."))),
-                env=sub_env,
-                check=False,
-            )
+            stdout, stderr = proc.communicate(timeout=_DISPATCH_TIMEOUT_S)
         except subprocess.TimeoutExpired:
+            _kill_proc_tree(proc.pid)
+            try:
+                stdout, stderr = proc.communicate(timeout=15)
+            except subprocess.TimeoutExpired:
+                stdout, stderr = "", ""
             msg = f"timed out after {_DISPATCH_TIMEOUT_S}s"
             bus.set_agent_error(codename, msg)
             _emit_event({"type": "agent.error", "agent": codename, "correlationId": cid, "error": msg, "ts": _ms()})
@@ -241,15 +273,15 @@ class SubagentClient:
 
         if proc.returncode != 0:
             # Hermes -z prints errors to stderr and exits non-zero.
-            err = (proc.stderr or "").strip()[:500]
+            err = (stderr or "").strip()[:500]
             bus.set_agent_error(codename, err or f"exit {proc.returncode}")
             _emit_event({"type": "agent.error", "agent": codename, "correlationId": cid, "error": err or f"exit {proc.returncode}", "ts": _ms()})
             log.error("Subagent %s exit %d: %s", codename, proc.returncode, err)
             raise RuntimeError(f"{codename} dispatch failed: {err or 'unknown error'}")
 
-        text = (proc.stdout or "").strip()
+        text = (stdout or "").strip()
         if not text:
-            err = (proc.stderr or "").strip()[:500]
+            err = (stderr or "").strip()[:500]
             bus.set_agent_error(codename, "empty response")
             _emit_event({"type": "agent.error", "agent": codename, "correlationId": cid, "error": "empty response", "ts": _ms()})
             raise RuntimeError(f"{codename} returned empty response. stderr: {err}")
