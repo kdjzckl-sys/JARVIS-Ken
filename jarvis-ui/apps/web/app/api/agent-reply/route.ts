@@ -46,9 +46,22 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "no reply_file in pending question" }, { status: 500 });
   }
 
+  // Path-traversal guard. reply_file originates in a bus message and is
+  // attacker-influenceable; without containment a crafted agent.question could
+  // point it anywhere and this write becomes an arbitrary-file write of
+  // Kenneth's answer text. Confine it to runtime/agent-replies/.
+  const repliesBase = path.resolve(getVaultPath(), "runtime", "agent-replies");
+  const resolved = path.resolve(replyFile);
+  if (resolved !== repliesBase && !resolved.startsWith(repliesBase + path.sep)) {
+    return NextResponse.json(
+      { ok: false, error: "reply_file outside allowed directory" },
+      { status: 400 },
+    );
+  }
+
   // Write the reply.
-  await fs.mkdir(path.dirname(replyFile), { recursive: true });
-  await fs.writeFile(replyFile, text.trim(), "utf-8");
+  await fs.mkdir(path.dirname(resolved), { recursive: true });
+  await fs.writeFile(resolved, text.trim(), "utf-8");
 
   // Remove the pending-questions entry. The watcher reconciles status.json
   // from this directory on its next tick (~4s), which clears the dashboard

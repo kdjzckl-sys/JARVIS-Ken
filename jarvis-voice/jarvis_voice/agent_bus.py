@@ -311,6 +311,18 @@ class AgentBusWatcher:
         msg_id = msg.get("id", "")
         ts = msg.get("ts", time.strftime("%Y-%m-%dT%H:%M:%S"))
 
+        # Path-traversal guard. reply_file comes from the bus message and is
+        # attacker-influenceable (any agent that can append to the bus sets it).
+        # The downstream sinks (dashboard /api/agent-reply, Slack reply) write
+        # Kenneth's answer text to this path, so an uncontained path is an
+        # arbitrary-file-write. Reject anything outside runtime/agent-replies/.
+        safe_reply = self._safe_reply_path(reply_file)
+        if safe_reply is None:
+            log.error("agent-bus: question %s has unsafe/missing reply_file %r — dropping",
+                      msg_id, reply_file)
+            return
+        reply_file = str(safe_reply)
+
         # Primary: inbox.md. Include the msg_id so Kenneth can reference it
         # if he wants to reply via CLI.
         inbox_line = (
@@ -375,7 +387,13 @@ class AgentBusWatcher:
             except (OSError, json.JSONDecodeError):
                 continue
             if data.get("slack_thread_ts") == thread_ts:
-                reply_file = Path(data["reply_file"])
+                # Re-check containment at the write sink (defense in depth — the
+                # pending file is on disk and could have been tampered with).
+                reply_file = self._safe_reply_path(data.get("reply_file", ""))
+                if reply_file is None:
+                    log.error("agent-bus: pending %s has unsafe reply_file — refusing write",
+                              pending_file.name)
+                    return False
                 reply_file.parent.mkdir(parents=True, exist_ok=True)
                 reply_file.write_text(text.strip(), encoding="utf-8")
                 log.info(
@@ -400,6 +418,27 @@ class AgentBusWatcher:
     # ------------------------------------------------------------------
     # Helpers
     # ------------------------------------------------------------------
+
+    def _safe_reply_path(self, reply_file: str) -> Optional[Path]:
+        """Resolve reply_file and confirm it stays inside runtime/agent-replies/.
+
+        Returns the resolved Path, or None if empty/unresolvable/escaping. The
+        path-traversal guard for the agent-question reply loop: reply_file comes
+        from a bus message (attacker-influenceable), and the reply sinks write
+        Kenneth's answer text to it, so an uncontained path is an arbitrary-file
+        write. Legit reply files (from Send-AgentQuestion) are absolute paths
+        already under this dir, so they pass unchanged.
+        """
+        if not reply_file:
+            return None
+        base = self._replies_dir.resolve()
+        try:
+            resolved = Path(reply_file).resolve()
+        except (OSError, ValueError, RuntimeError):
+            return None
+        if resolved == base or base in resolved.parents:
+            return resolved
+        return None
 
     def _append_inbox(self, line: str) -> None:
         """Append one line to inbox.md. The primary no-credentials delivery path."""
