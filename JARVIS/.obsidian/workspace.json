@@ -24,10 +24,17 @@
             "id": "ccae23807a3405c0",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
+              "type": "canvas",
+              "state": {
+                "file": "Untitled.canvas",
+                "viewState": {
+                  "x": 0,
+                  "y": 0,
+                  "zoom": 0
+                }
+              },
+              "icon": "lucide-layout-dashboard",
+              "title": "Untitled"
             }
           }
         ],
@@ -204,6 +211,7 @@
   },
   "active": "ccae23807a3405c0",
   "lastOpenFiles": [
+    "Untitled.canvas",
     "wiki/raw/agents/kenny/2026-06-18-markets-midday.md",
     "wiki/index.md",
     "Untitled.base",
@@ -238,7 +246,6 @@
     "wiki/raw/chats/2026-06-16-chatgpt-memory-export.md",
     "wiki/pages/concepts/runtime-agent-adaptation.md",
     "wiki/pages/sources/2026-06-16-toolself-unifying-task-execution-and-self-reconfiguration-vi.md",
-    "wiki/pages/concepts/agentic-evaluation.md",
-    "wiki/pages/sources/2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe.md"
+    "wiki/pages/concepts/agentic-evaluation.md"
   ]
 }

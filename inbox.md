@@ -159,3 +159,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-06-17 08:39] clipping ingested (auto): **Would a Large Language Model Pay Extra for a View? Inferring Willingness to Pay from Subjective Choices**[2026-06-17 11:17] aston ran — JARVIS/wiki/raw/agents/aston/2026-06-13-auctus-launch-batch.md (turns=10, cost=$2.3628)
 [2026-06-17 11:19] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-06-17-nj-title-mortgage-outside-hudson.md (turns=7, cost=$4.5441)
 [2026-06-17 11:20] autoresearch improved bmw: 13/20 -> 16/20 (2 iters, $4.54)
+[2026-06-18 11:53] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-18-markets-midday.md (turns=12, cost=$1.9734)
