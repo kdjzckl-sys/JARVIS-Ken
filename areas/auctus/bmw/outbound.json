@@ -1,12 +1,90 @@
 {
-  "updated": "2026-06-18T15:40:00-04:00",
-  "window": { "stages": ["sourced", "contacted"], "leads_in_window": 3 },
-  "verified": 2,
-  "blocked": 1,
+  "updated": "2026-06-18T22:31:43.709Z",
+  "window": {
+    "stages": [
+      "sourced",
+      "contacted"
+    ],
+    "leads_in_window": 697
+  },
+  "verified": 58,
+  "blocked": 639,
   "routed": {
-    "cruise": { "count": 2, "leads": ["acme-property-group", "beta-realty-partners"] },
-    "apex": { "count": 1, "leads": ["acme-property-group"] },
-    "spark": { "count": 0, "leads": [] },
-    "lambo": { "count": 1, "leads": ["beta-realty-partners"] }
+    "cruise": {
+      "count": 0,
+      "leads": []
+    },
+    "apex": {
+      "count": 0,
+      "leads": []
+    },
+    "spark": {
+      "count": 0,
+      "leads": []
+    },
+    "lambo": {
+      "count": 58,
+      "leads": [
+        "joseph-a-del-forno-inc",
+        "integrated-real-estate-and-management-llc",
+        "2sixty-property-management",
+        "total-property-concepts",
+        "r-fiore-real-estate-llc",
+        "elysian-realty",
+        "renaissance-real-estate-of-hoboken-inc",
+        "swensen-heights-realty-inc",
+        "accel-real-estate-inc",
+        "agency-realty-llc",
+        "chelsea-realty-inc",
+        "corporate-realty",
+        "deugen-realty-group-llc",
+        "elite-brokers-llc",
+        "elite-nj",
+        "gold-cliff-real-estate-llc",
+        "h-property-brokers",
+        "hudson-homes-realty",
+        "hudson-river-realty",
+        "hunter-homes-llc",
+        "maridian-real-estate-inc",
+        "midtown-realty-group-llc",
+        "nexthome-driven",
+        "onboard-real-estate-new-jersey-llc",
+        "patina-realty-llc",
+        "prestige-properties",
+        "stack-and-stack-llc",
+        "westside-realty-group-llc",
+        "realty-international-inc",
+        "myny-real-estate",
+        "the-agency-rutherford",
+        "century-21-venture-real-estate",
+        "unify-real-estate-team",
+        "power-realty-group",
+        "tarvin-realtors",
+        "rho-residential",
+        "realty-executives-elite-homes",
+        "kza-realty-group",
+        "r2m-realty-ready-to-move",
+        "signature-realty-nj-llc",
+        "smith-hanten-properties-llc",
+        "brick-mortar-llc",
+        "accord-real-estate-group",
+        "astor-brokerage-ltd",
+        "salmon-real-estate",
+        "spiralny",
+        "exit-realty-lucky-associates",
+        "greater-realty-management",
+        "mig-real-estate-marin-investment-group",
+        "blossom-realty"
+      ]
+    }
+  },
+  "_dryrun": {
+    "mode": "heuristic-local",
+    "blocked_reasons": {
+      "marked-unreachable": 8,
+      "needs-enrichment": 298,
+      "low-fit": 333
+    },
+    "note": "Dry-run: routed from contact data present in deals.json; NO real deliverability/phone/identity/consent verification (needs enrichment). Nothing was sent."
   }
 }
