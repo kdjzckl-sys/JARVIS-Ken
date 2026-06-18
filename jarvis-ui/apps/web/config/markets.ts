@@ -199,7 +199,7 @@ export const NEWS_FEEDS: { source: string; url: string }[] = [
  */
 export const DEALS_FEED = {
   source: "Deals",
-  url: "https://news.google.com/rss/search?q=(merger+OR+acquisition+OR+takeover+OR+buyout+OR+%22agreed+to+acquire%22)+when:2d&hl=en-US&gl=US&ceid=US:en",
+  url: "https://news.google.com/rss/search?q=(merger+OR+acquisition+OR+takeover+OR+buyout+OR+%22agreed+to+acquire%22+OR+%22completes+acquisition%22+OR+%22closes+acquisition%22)+when:30d&hl=en-US&gl=US&ceid=US:en",
 };
 
 /** Keyword filter used to flag deal/IPO items inside the general tape too. */

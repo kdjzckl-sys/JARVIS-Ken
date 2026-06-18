@@ -31,6 +31,7 @@ export function MarketsTerminal({
   const [deals, setDeals] = useState(initialDeals);
   const [tv, setTv] = useState<LiveChannel[]>(initialTv);
   const [ipos, setIpos] = useState<IpoItem[]>([]);
+  const [pricedIpos, setPricedIpos] = useState<IpoItem[]>([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -59,8 +60,11 @@ export function MarketsTerminal({
     const pullIpos = async () => {
       try {
         const r = await fetch("/api/markets/ipos", { cache: "no-store" });
-        const d = (await r.json()) as { ipos?: IpoItem[] };
-        if (!cancelled && d.ipos) setIpos(d.ipos);
+        const d = (await r.json()) as { ipos?: IpoItem[]; priced?: IpoItem[] };
+        if (!cancelled) {
+          if (d.ipos) setIpos(d.ipos);
+          if (d.priced) setPricedIpos(d.priced);
+        }
       } catch {
         /* keep last good */
       }
@@ -136,7 +140,7 @@ export function MarketsTerminal({
           <div className="min-h-[28%] shrink-0">
             <CommentaryPanel />
           </div>
-          <DealsPanel deals={deals} ipos={ipos} />
+          <DealsPanel deals={deals} ipos={ipos} pricedIpos={pricedIpos} />
         </div>
       </section>
     </main>

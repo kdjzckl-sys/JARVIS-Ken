@@ -262,7 +262,8 @@ export async function getNews(): Promise<{ items: NewsItem[]; deals: NewsItem[] 
   }
 
   const items = merged.slice(0, 50);
-  const deals = merged.filter((it) => it.deal).slice(0, 12);
+  // Deals now span the last ~30 days (see DEALS_FEED), so surface more of them.
+  const deals = merged.filter((it) => it.deal).slice(0, 20);
   return { items, deals };
 }
 
@@ -400,6 +401,8 @@ interface NasdaqIpoRow {
   proposedSharePrice?: string;
   sharesOffered?: string;
   expectedPriceDate?: string;
+  /** Present on rows in the `priced` (completed) section. */
+  pricedDate?: string;
   dollarValueOfSharesOffered?: string;
 }
 
@@ -410,8 +413,14 @@ function isoFromMDY(s: string | undefined): string {
   return `${m[3]}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`;
 }
 
+/** Both sections of one month of Nasdaq's IPO calendar. */
+interface NasdaqMonth {
+  upcoming: NasdaqIpoRow[];
+  priced: NasdaqIpoRow[];
+}
+
 /** Fetch one month of Nasdaq's IPO calendar. Needs browser-ish headers. */
-async function fetchNasdaqMonth(yyyymm: string): Promise<NasdaqIpoRow[]> {
+async function fetchNasdaqMonth(yyyymm: string): Promise<NasdaqMonth> {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), 8000);
   try {
@@ -420,46 +429,82 @@ async function fetchNasdaqMonth(yyyymm: string): Promise<NasdaqIpoRow[]> {
       cache: "no-store",
       signal: ctrl.signal,
     });
-    if (!r.ok) return [];
-    const data = (await r.json()) as { data?: { upcoming?: { upcomingTable?: { rows?: NasdaqIpoRow[] } } } };
-    return data?.data?.upcoming?.upcomingTable?.rows ?? [];
+    if (!r.ok) return { upcoming: [], priced: [] };
+    const data = (await r.json()) as {
+      data?: {
+        upcoming?: { upcomingTable?: { rows?: NasdaqIpoRow[] } };
+        priced?: { rows?: NasdaqIpoRow[] };
+      };
+    };
+    return {
+      upcoming: data?.data?.upcoming?.upcomingTable?.rows ?? [],
+      priced: data?.data?.priced?.rows ?? [],
+    };
   } catch {
-    return [];
+    return { upcoming: [], priced: [] };
   } finally {
     clearTimeout(t);
   }
 }
 
+function toIpoItem(r: NasdaqIpoRow, status: IpoItem["status"], dateStr: string | undefined): IpoItem {
+  return {
+    date: isoFromMDY(dateStr),
+    symbol: (r.proposedTickerSymbol ?? "").trim(),
+    name: r.companyName ?? "",
+    exchange: r.proposedExchange ?? "",
+    priceRange: r.proposedSharePrice ? `$${r.proposedSharePrice}` : "—",
+    shares: r.sharesOffered ?? "—",
+    status,
+  };
+}
+
 /**
- * Upcoming IPOs from Nasdaq's public calendar (no API key). Pulls the current
- * month + next month so a date near the boundary isn't missed, dedupes by
- * ticker, sorts soonest-first.
+ * IPO calendar from Nasdaq's public API (no key). Returns two lists:
+ *   - `ipos`   — upcoming, soonest-first (current + next month).
+ *   - `priced` — completed in the last 30 days, newest-first (prev + current
+ *                month, so a date near the boundary isn't missed).
+ * Both dedupe by ticker/company.
  */
-export async function getIpos(): Promise<{ ipos: IpoItem[] }> {
+export async function getIpos(): Promise<{ ipos: IpoItem[]; priced: IpoItem[] }> {
   const now = new Date();
-  const m1 = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+  const ym = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  const prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
   const next = new Date(now.getFullYear(), now.getMonth() + 1, 1);
-  const m2 = `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, "0")}`;
 
-  const [a, b] = await Promise.all([fetchNasdaqMonth(m1), fetchNasdaqMonth(m2)]);
+  const [p, a, b] = await Promise.all([
+    fetchNasdaqMonth(ym(prev)),
+    fetchNasdaqMonth(ym(now)),
+    fetchNasdaqMonth(ym(next)),
+  ]);
 
-  const seen = new Set<string>();
+  // Upcoming — current + next month, soonest-first.
+  const seenUp = new Set<string>();
   const ipos: IpoItem[] = [];
-  for (const r of [...a, ...b]) {
-    const symbol = (r.proposedTickerSymbol ?? "").trim();
-    const key = symbol || (r.companyName ?? "");
-    if (!key || seen.has(key)) continue;
-    seen.add(key);
-    ipos.push({
-      date: isoFromMDY(r.expectedPriceDate),
-      symbol,
-      name: r.companyName ?? "",
-      exchange: r.proposedExchange ?? "",
-      priceRange: r.proposedSharePrice ? `$${r.proposedSharePrice}` : "—",
-      shares: r.sharesOffered ?? "—",
-      status: "upcoming",
-    });
+  for (const r of [...a.upcoming, ...b.upcoming]) {
+    const key = (r.proposedTickerSymbol ?? "").trim() || (r.companyName ?? "");
+    if (!key || seenUp.has(key)) continue;
+    seenUp.add(key);
+    ipos.push(toIpoItem(r, "upcoming", r.expectedPriceDate));
   }
   ipos.sort((x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : 0));
-  return { ipos: ipos.slice(0, 20) };
+
+  // Priced — last 30 days, newest-first.
+  const cutoff = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 30);
+  const cutoffIso = `${cutoff.getFullYear()}-${String(cutoff.getMonth() + 1).padStart(2, "0")}-${String(
+    cutoff.getDate(),
+  ).padStart(2, "0")}`;
+  const seenPr = new Set<string>();
+  const priced: IpoItem[] = [];
+  for (const r of [...p.priced, ...a.priced]) {
+    const key = (r.proposedTickerSymbol ?? "").trim() || (r.companyName ?? "");
+    if (!key || seenPr.has(key)) continue;
+    const date = isoFromMDY(r.pricedDate);
+    if (date < cutoffIso) continue; // older than 30 days
+    seenPr.add(key);
+    priced.push(toIpoItem(r, "priced", r.pricedDate));
+  }
+  priced.sort((x, y) => (x.date > y.date ? -1 : x.date < y.date ? 1 : 0));
+
+  return { ipos: ipos.slice(0, 20), priced: priced.slice(0, 20) };
 }
