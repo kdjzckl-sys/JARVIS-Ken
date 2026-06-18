@@ -225,3 +225,12 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-06-18 14:15] You can use one of those bags.
 - [2026-06-18 14:15] Ahem.
 - [2026-06-18 14:17] I
+- [2026-06-18 14:18] You're going to snow forward It's basketball Over you, Derek, you're the man let's skip to the locker today. Yo. No, we're not doing that. Okay, my bad Hi man, that's a fellow! Thanks, Abunay! Here comes Nas Reed with the lamb. What? Oh, he missed. You're not going anywhere, Mr. Hardin. Yeah, yeah. Oh no, we got a lot. Okay, Ross. Yeah, with your right hand, I see Russ. I see you Russ. What a nice mess. All 16 on the physio house. Cook that boy Julius. Barbecue ticket. No, he needs to brew, but it's my turn. Oh, what a good one. What a good one. Fuck it, baby. You're doing a three-second violation. Brody, what's wrong with you, man? He was my food. You went into this to me! I just scored! It was Julie's turn! Oh, my man, now I need more. Some people didn't expect Spider-Man brand new day to start with this. The trailer opens with Spider-Man completely releasing control. Peter swings through the city, but his new organic webs are pulling him everywhere. He craps.
+- [2026-06-18 14:19] We met in high school with a mutual friend. He played basketball, hyped the basketball. He kind of just met through the basketball world. I remember going to the Raptors game a long time ago, and we were in the nose, please. And he was like, don't worry, like, I'll be playing here one day. I'll be in the NBA. Mm-hmm. That's the way I'm shooting all the guys. I'm going to play for the children. I got a race that makes me. I'm cheering up some of my kid. I have one night. I'm here. I want to cherish it with the day. They said, don't worry, I ever could take this away from you. I'm just so happy I get to say I'm part of this. Because you are. I work my butthole. I love people without me. I wasn't supposed to be the H.C. You took a chance at me. My two-man is that. How could they, man? That's it. You're in good. I do what I was talking to.
+- [2026-06-18 14:20] I already did. Okay. I already know. What happened?
+- [2026-06-18 14:21] Who do you think he is?
+- [2026-06-18 14:22] Thank you.
+- [2026-06-18 14:23] Oh my gosh.
+- [2026-06-18 14:23] K. Jarvis.
+- [2026-06-18 14:23] Bye, bye.
+- [2026-06-18 14:24] Congratulations. I want coming home. Can you hear me?
