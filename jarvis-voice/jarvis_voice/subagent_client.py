@@ -21,6 +21,7 @@ plus sources.md when applicable. State.md gets an append-only one-liner.
 from __future__ import annotations
 
 import datetime as _dt
+import json
 import logging
 import os
 import re
