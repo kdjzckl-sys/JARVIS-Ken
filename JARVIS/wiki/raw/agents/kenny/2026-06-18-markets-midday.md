@@ -4,14 +4,58 @@ query: Markets Intelligence midday read — 2026-06-18, post-FOMC digestion
 date: 2026-06-18
 subject: US markets (indices, rates, FX, commodities, AI-infra basket)
 output_type: other
-top_number: S&P 500 +0.76% (7,477); Russell 2000 -0.72% — bounce narrowing at 12:25 ET
-sensitivity_driver: 10Y long-end direction (~10bp flips the intraday tape) — now actively biting
+top_number: "SPY +1.00% / QQQ +2.26% / IWM +1.39% — bounce fully re-broadened at 12:50 ET"
+sensitivity_driver: 10Y re-easing (TLT +0.50%) unlocked small-cap reversal; banks still lagging
 data_freshness: 2026-06-18
 ---
 
 # Markets read — 2026-06-18 midday
 
-_As of ~12:25 ET. (Updates the 11:49 ET read — the tape has changed underneath the index.)_
+_12:50 ET update appended below the 12:25 ET read. The thesis has flipped: the canary sang the other direction._
+
+---
+
+## UPDATE — 12:50 ET: Bounce re-broadened. Thesis revision.
+
+The 12:25 read flagged Russell 2000 small-cap rollover (-0.72%) as the early warning that the long-end was biting. In the 25 minutes since, that signal has fully reversed — and the mechanism it predicted ran in the opposite direction.
+
+**TLT +0.50%** is the key data point. The long end re-eased off its approach toward 4.50%, and the rate-sensitive small-cap cohort responded immediately: **IWM +1.39%** — a ~2.1pp swing from the -0.72% print at 12:25. The bounce has re-broadened exactly as the brief said it would if yields came back in.
+
+### Live tape (~12:50 ET)
+| | Price | Change | vs 12:25 |
+|---|---|---|---|
+| **SPY** | 746.47 | +1.00% | ↑ from +0.76% |
+| **QQQ** | 738.87 | **+2.26%** | ↑↑ from +0.80% |
+| **IWM** | 293.90 | **+1.39%** | ↑↑↑ from -0.72% |
+| **DIA** | 516.25 | +0.26% | ↓ from +0.59% |
+| **TLT** | 86.76 | **+0.50%** | re-easing (key) |
+| **GLD** | 387.05 | -0.40% | gave back rebound |
+| **NVDA** | 210.23 | **+2.73%** | accelerated from flat |
+| **META** | 576.85 | +1.63% | |
+| **AMZN** | 243.40 | +2.48% | |
+| **AAPL** | 297.18 | +0.42% | |
+| **TSLA** | 393.41 | -0.75% | |
+| **MSFT** | 379.02 | +0.03% | |
+| **JPM** | 328.97 | **-1.35%** | banks lagging |
+| **GS** | 1105.08 | +0.54% | |
+| **BTC-USD** | 62,603 | **-2.87%** | diverging from equities |
+
+### What changed
+1. **Long end re-eased.** TLT +0.50% = yields fell back from the 4.46–4.50% range the 12:25 read flagged as the risk. The mechanism worked: rate pressure off → small caps unlock.
+2. **INTEL-AAPL chip deal catalyst.** Trump social-media post flagged Intel would design and build chips stateside with Apple — sparked a broad semiconductor / Nasdaq bid. QQQ +2.26% is the expression; NVDA +2.73% along for the ride.
+3. **Small-cap reversal is complete.** IWM went from -0.72% to +1.39% in 25 minutes. This isn't a tick — it's a regime shift within the session. Breadth is re-broadening.
+4. **Dow underperforming** (now +0.26%) because banks are underwater: JPM -1.35%. Financials aren't participating in the rate-relief rally, which is unusual — banks typically benefit from the yield-curve read. The credit-risk interpretation of the Warsh hike-signal may be weighing: potential hike → credit stress → bank loan-loss provisioning concern overrides NIM benefit. Worth watching.
+5. **BTC -2.87%** while equities rally is a divergence. Crypto-specific pressure or institutional rotation out of digital assets into the equity recovery. Not a macro signal yet, but note it.
+6. **Gold -0.40%** gave back the late-morning rebound. Earlier in the Asian session gold was up ~1% on the Iran deal → lower oil → lower inflation → less rate pressure read (Gulf Business, CNBC 0616 GMT). By US midday, the risk-on rotation is suppressing safe-haven demand.
+
+### Revised afternoon thesis
+The rate thesis is now bullish intraday: re-easing long end + re-broadened rally. The original sensitivity (10Y through 4.50% pulls everything down) is still the correct framework — it's just that the 10Y backed away from that level rather than breaching it. The watch for the afternoon is whether the long end holds this re-easing. If bond selling resumes into the close, the IWM reversal reverses again. That remains the single most important input.
+
+Secondary watch: **INTC-AAPL chip deal durability** — Trump social media posts have reversed before. If this walks back, the Nasdaq outperformance leg goes with it.
+
+Iran deal unchanged: WTI (~$75.8), gold (-0.40%), still pricing the interim deal; reversal-risk headline remains live but is no longer the primary tape driver intraday.
+
+---
 
 ## Tape
 The relief bounce is narrowing into the lunch lull, and the split is the story. Large caps are holding — S&P +0.76% (7,477), Nasdaq +0.80% (26,229), Dow +0.59% — but **small caps have rolled over: Russell 2000 -0.72%, a ~2-point swing from +1.30% just 40 minutes ago.** That reversal is exactly the sensitivity the morning read flagged: the long end stopped easing and started backing up (10Y off its ~4.44% morning low toward ~4.46%+), and the rate-sensitive cohort turns first. VIX is still down ~8% to 16.97 — index-level calm masking a breadth deterioration underneath. The relief retrace after Warsh's hawkish debut (Wed: S&P -1.21%, 2Y +16bp) is losing its small-cap engine while the megacaps keep it green. This is the bounce thinning out, not a new leg up.
@@ -42,3 +86,12 @@ Accessed 2026-06-18, ~12:25 ET.
 3. **Sunday Guardian / HDFCSky / FXStreet.** WTI ~$75.8 (-1.3%, off the lows), Iran 14-point interim deal text released (60-day extension, Hormuz reopening, oil-sanction relief); reversal-risk chatter. Tier: trade.
 4. **IBTimes / TradingKey.** Gold rebound to ~$4,329 off the $4,219 low; two-way risk on the peace deal. Tier: trade.
 5. **CNBC / TheStreet FOMC recap (carried).** Warsh debut FOMC, dots tilt to a 2026 hike, FedWatch ~61% Oct. Tier: trade.
+
+---
+
+**12:50 ET update sources.**
+
+6. **Yahoo Finance (live pull).** SPY 746.47 +1.00%, QQQ 738.87 +2.26%, IWM 293.90 +1.39%, DIA 516.25 +0.26%, TLT 86.76 +0.50%, GLD 387.05 -0.40%, NVDA 210.23 +2.73%, META 576.85 +1.63%, AMZN 243.40 +2.48%, AAPL 297.18 +0.42%, TSLA 393.41 -0.75%, MSFT 379.02 +0.03%, JPM 328.97 -1.35%, GS 1105.08 +0.54%, BTC-USD 62,603 -2.87%. ~12:48 ET. Tier: scraped.
+7. **TheStreet / Yahoo Finance.** [S&P 500 rises, oil retreats after Fed holds rates — June 18 live blog](https://www.thestreet.com/stock-market-today/stock-market-today-dow-jones-sp-500-nasdaq-updates-june-18-2026). S&P +1.15%, Nasdaq +1.5% intraday recovery; Trump social-media post on INTC-AAPL chip deal driving semiconductor bid. Tier: trade.
+8. **Gulf Business / CNBC.** [Gold climbs as oil drops on US-Iran interim peace deal](https://gulfbusiness.com/en/2026/gold/gold-climbs-as-oil-drops-on-us-iran-interim-peace-deal/). Gold up 1% early session (~$4,298 spot at 0616 GMT) on lower oil → lower inflation → less rate pressure read; gave back by US midday. Tier: trade.
+9. **CNBC.** [Markets cheer US-Iran agreement, but investors caution deal is yet to be signed](https://www.cnbc.com/amp/2026/06/15/us-iran-deal-stocks-bonds-gold-oil.html). Two-way risk on Iran deal durability, still live. Tier: trade.
