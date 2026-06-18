@@ -162,3 +162,66 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-18 11:53] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-18-markets-midday.md (turns=12, cost=$1.9734)
 [2026-06-18 12:33] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-18-markets-midday.md (turns=14, cost=$1.3919)
 [2026-06-18 12:54] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-18-markets-midday.md (turns=21, cost=$0.8915)
+- [2026-06-18 13:47] You look like a horse. You look like a horse. You look like a horse.
+- [2026-06-18 13:49] See what's in it.
+- [2026-06-18 13:50] That's all.
+- [2026-06-18 13:50] We'll go to the song and see if that's the one that we see. We have the space that they never hear. They have, but it's kind of cool there.
+- [2026-06-18 13:50] and now it's down.
+- [2026-06-18 13:51] Thank you.
+- [2026-06-18 13:51] and the rest of us are different decisions that we have in the area.
+- [2026-06-18 13:51] and you can get somebody else in here.
+- [2026-06-18 13:52] Take a front. . . . . . . . . .
+- [2026-06-18 13:52] We got a question.
+- [2026-06-18 13:53] Stay perfect.
+- [2026-06-18 13:54] Yes, I
+- [2026-06-18 13:55] and we're going to be back in a second. And we're going to have a little bit more of that to be a partial piece for our assembly. We've always got a lot of things. Thank you so much for having me.
+- [2026-06-18 13:57] Thank you. Thank you. Thank you. Oh my God. What a meeting. Now you can bring me. Yeah, we have to keep it on a fortune. No, that's how you respond. Yeah. Yeah. Yeah. So, you know what? Great. Well, thank you. Okay. I'm perfect. Thank you. Thank you. Thank you. Thanks for having me. Have a nice day. Good night. Have a good night. Thank you. You're welcome. Yeah. Good night. Good night. Good night. Good night. You're welcome. Good night. Good night. Good night. Good night. Good night.
+- [2026-06-18 13:58] Good thing, Grubo. Yeah, but this was like my hiring department. I didn't say that. That's what I meant. Because they gave us like... Wait, what? What's my opinion? Mumble, there's a U, or two, both. There's N. It's P-O-R-T, U-G-A-L, both. Oh. You can fix it, I think. No, no, no, I don't want to. But it's nice and I'm home with color.
+- [2026-06-18 13:58] I thank you.
+- [2026-06-18 13:58] Let's do that. I already got my show on my phone.
+- [2026-06-18 14:00] Can I launch this tool?
+- [2026-06-18 14:00] I'm really late. Kenneth, don't talk. I'm a graduation practice. I'll talk to my partner. No, no, no, I'll talk to Kenneth Leibold! Yeah!
+- [2026-06-18 14:01] No, I'm not letting you go. Run, go. I said I'll talk and don't get it. What? Wasting an hour of my time through this new city, only with their gay friends. Stop it. You know, fuck. Stop it. Stop it, please. Over here criticizing us. He doesn't even know how to pick friends. Stop it, Kenneth, please.
+- [2026-06-18 14:01] This is not good, it will bolt at the end.
+- [2026-06-18 14:01] Wait for what? Your glove is in the box. Yeah those stupid people. Stop it already!
+- [2026-06-18 14:01] You too? I told you don't talk to my name. I'll talk to him. You don't ask him. Go over there.
+- [2026-06-18 14:01] You too. You don't know how to act with each other at all. Let me do the correct thing. Not you. Alright, then do it. It's not your space. Stop. I don't need to be in a place to do it. Stupid idiot.
+- [2026-06-18 14:02] You wanna watch TV?
+- [2026-06-18 14:03] How about you, Adam? Oh.
+- [2026-06-18 14:03] He is rather stupid. One minute. Three.
+- [2026-06-18 14:03] We don't even see it coming glad.
+- [2026-06-18 14:03] See you in the...
+- [2026-06-18 14:04] The hell is this? I know!
+- [2026-06-18 14:04] There's anything that you'll regret there's gonna be drama. Yeah, cuz it's all the PS that he does
+- [2026-06-18 14:04] Right in the most important thing inside my vision. Some motivation like that.
+- [2026-06-18 14:05] I think this is get up from a conversation. Can you?
+- [2026-06-18 14:05] Did you read this letter that this guy even wrote the sires? The most stupidest thing I've ever seen. No, I know it's stupid. I ripped it up and threw it in the trash. It's a dumb mom. So this kid bases off his life for three years that he had in a new town, new school, and choices that he decides to make. A motivational letter my butt.
+- [2026-06-18 14:07] Don't say that. Me, I want to make sure he hears it. No, no. And then stop. Stop. Help. Okay. Help. Can you help? Okay. Stop. He doesn't know how to process anything. We clearly know that by now. Stop it. I don't need things flying here. Me and Cyrus don't need to be involved in this. And you two cannot be. Every time you two are together, you're hands on each other, which is not good. Alright? Mother like he needs to learn how to control his emotions. I get that. Second of all, second of all, you should not be going to library. Third of all, you should be home by 330. I don't need to be wasting our time trying to find the stupid breath. Reading among the book with three other emo kids. Where in the park? In the library. Did you even take a look? I've told you five times. Okay, first of all, you put him in a, what's the word called? No, it's like a... First of all, tell him if he doesn't come home, he doesn't graduate.
+- [2026-06-18 14:07] Hey you if you can hear me or I've been in the shower
+- [2026-06-18 14:07] than normal stuff. I can't wait for all the...
+- [2026-06-18 14:07] This is what happens when everybody is saying, a motor saying that the family therapy is me. Yes, I do. Thanks, Estelle. This is. Can everybody.
+- [2026-06-18 14:08] It's hard to see.
+- [2026-06-18 14:08] I've had thought you. This is how we behave. Have you seen me even lay off finger as far as you? It's not You started by talking and you said you put your hand and hate come here and he lost his mind
+- [2026-06-18 14:08] We're waiting the door slide off.
+- [2026-06-18 14:08] I know I'm up there.
+- [2026-06-18 14:08] Oh, I see that's the other part. That's it. That's it.
+- [2026-06-18 14:09] to change the letter from ourselves. Maybe not full of it.
+- [2026-06-18 14:09] You want to aid in that mission together?
+- [2026-06-18 14:09] Oh, he has a bottle for you today? Yeah. Even better. He probably has a pair. Ah, when? Can I have a sandwich? Yes, I personally. And I'll take a sandwich. And I'll take a sandwich. And I'll take a sandwich.
+- [2026-06-18 14:09] I don't like that back. I don't like that. I don't even worry, I don't even worry, I don't even worry. I don't even know what to do.
+- [2026-06-18 14:10] It's not bad.
+- [2026-06-18 14:10] Cover your mouth, wear a mask! I am. This would have never happened if your kid just would have got all of a sudden play around here in every way. Bring in some comedy movies and such.
+- [2026-06-18 14:11] I'm going to fix one. The middle one can help it. That we just go right here.
+- [2026-06-18 14:12] Or it's getting serious. Go again, Finn. Baby Miss Switz's water? I did, I read it already. Oh, that was very nice. She put a message for everybody.
+- [2026-06-18 14:12] When this of our life came to your class, all the way to me wasn't here today. Wasn't here today. At least not the whole day or something. His daughter is graduating.
+- [2026-06-18 14:12] What?
+- [2026-06-18 14:13] Not in place for you.
+- [2026-06-18 14:13] I think it's on each side. Into your closing out. Stay in and come out.
+- [2026-06-18 14:13] You're gonna pick a shot. So, can I open the main gear to get your towel out of there? So, let it sleep.
+- [2026-06-18 14:13] Ahh!
+- [2026-06-18 14:13] Sorry, it's here.
+- [2026-06-18 14:15] The last one I should...
+- [2026-06-18 14:15] It's there for today.
+- [2026-06-18 14:15] You can use one of those bags.
+- [2026-06-18 14:15] Ahem.
+- [2026-06-18 14:17] I
