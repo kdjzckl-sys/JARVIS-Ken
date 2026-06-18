@@ -144,7 +144,7 @@ Append a one-line dated entry to `areas/alt-ego/bugatti/state.md`. Format: `YYYY
 
 ### Tell Kenneth what's next
 
-End your report with one line: `Brief landed at wiki/raw/agents/bugatti/<slug>.md — ready to /ingest when you want it processed.`
+End your report with one line: `Brief landed at JARVIS/wiki/raw/agents/bugatti/<slug>.md — ready to /ingest when you want it processed.`
 
 ## Rules
 

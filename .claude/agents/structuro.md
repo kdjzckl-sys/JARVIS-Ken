@@ -130,7 +130,7 @@ Compress to what the mode needs. **review:** score the existing habit against ea
 
 ### Tell the parent agent what's next
 
-End your output with one line: `Save to: wiki/raw/agents/structuro/<slug>.md — ready to /ingest after save.`
+End your output with one line: `Save to: JARVIS/wiki/raw/agents/structuro/<slug>.md — ready to /ingest after save.`
 
 The parent reads that line, saves the brief, and reports the save to Kenneth.
 

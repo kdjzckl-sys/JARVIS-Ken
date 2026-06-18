@@ -110,7 +110,7 @@ Append a one-line dated entry to `areas/auctus/aston/state.md`. Format: `YYYY-MM
 
 ### Tell Kenneth what's next
 
-End your report with one line: `Brief landed at wiki/raw/agents/aston/<slug>.md — ready to /ingest when you want it processed.`
+End your report with one line: `Brief landed at JARVIS/wiki/raw/agents/aston/<slug>.md — ready to /ingest when you want it processed.`
 
 ---
 
@@ -189,7 +189,7 @@ Accessed YYYY-MM-DD. 1. **<Source>.** <URL> — <relevance>.
 
 ### State log + handoff
 
-Append to `areas/auctus/aston/state.md`: `YYYY-MM-DD | CONSULTANT | <client / decision> | recommendation: <one line> | slug: <slug>`. Append only. End your report with: `Brief landed at wiki/raw/agents/aston/<slug>.md — ready to /ingest when you want it processed.`
+Append to `areas/auctus/aston/state.md`: `YYYY-MM-DD | CONSULTANT | <client / decision> | recommendation: <one line> | slug: <slug>`. Append only. End your report with: `Brief landed at JARVIS/wiki/raw/agents/aston/<slug>.md — ready to /ingest when you want it processed.`
 
 ## Rules
 
@@ -200,6 +200,6 @@ Append to `areas/auctus/aston/state.md`: `YYYY-MM-DD | CONSULTANT | <client / de
 - **Cite the mechanism.** If you used loss aversion or social proof, name it explicitly in the "Why these work" section. Don't pretend writing is magic.
 - **No fabricated stats.** If you want to claim 73% of GCs hate their bid software, link the source or drop the claim. Anchor to the Mercedes / BMW brief's cited numbers; never invent recovery percentages or conversion lifts.
 - **Pick + alternate-use, not pick alone.** Always say which angle leads — and where each of the other angles fits (sponsored slot, follow-up post, pinned reply, ad creative). Three angles drafted, three angles deployed somewhere.
-- **One file per campaign in the wiki.** Brief lives in `wiki/raw/agents/aston/`. No supplementary files.
+- **One file per campaign in the wiki.** Brief lives in `JARVIS/wiki/raw/agents/aston/`. No supplementary files.
 - **Compass is sacred.** Never touch `compass.md`.
 - **Voice path: limited but viable.** Quick draft work is fine; long campaigns go through `/dispatch aston`.

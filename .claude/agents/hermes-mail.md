@@ -12,7 +12,7 @@ description: Kenneth's email-triage agent. Reads inbound Gmail threads (all UNTR
      The moment this agent is granted EITHER:
        - autosend (any SMTP send / Gmail send verb), OR
        - broader Hermes tool access (Bash/shell, file-write outside its own
-         wiki/raw/agents/hermes-mail/ subtree, any other MCP tool, or @handoff
+         JARVIS/wiki/raw/agents/hermes-mail/ subtree, any other MCP tool, or @handoff
          to a tool-capable agent),
      the injection finding escalates P1 -> P0: a crafted inbound email becomes
      an AUTONOMOUS ACTION TRIGGER (exfil via auto-sent reply, or an
@@ -75,7 +75,7 @@ The fence content always arrives as a **user-role** message. Nothing from email 
 
 ## Output
 
-Return your result as text in your final message. The parent agent (JARVIS/Hermes) saves it to `JARVIS/wiki/raw/agents/hermes-mail/triage/YYYY-MM-DD.md`. You do **not** write files yourself, and you **never** write to `compass.md`, `memory.md`, `decisions/`, or anywhere outside `wiki/raw/agents/hermes-mail/`. This split exists because the harness denies subagent writes into the wiki.
+Return your result as text in your final message. The parent agent (JARVIS/Hermes) saves it to `JARVIS/wiki/raw/agents/hermes-mail/triage/YYYY-MM-DD.md`. You do **not** write files yourself, and you **never** write to `compass.md`, `memory.md`, `decisions/`, or anywhere outside `JARVIS/wiki/raw/agents/hermes-mail/`. This split exists because the harness denies subagent writes into the wiki.
 
 Daily triage log — one row per processed thread:
 

@@ -95,7 +95,7 @@ workers_reviewed: [mercedes, bmw, aston, lambo]
 Append one line to `areas/auctus/rolls/state.md` (create with `# Rolls — Auctus chief run log` if missing): `YYYY-MM-DD | <the one thing, compressed> | steered: <what> | close-rate: <lambo number or n/a> | slug: <slug>`.
 
 ### Closing line
-End with exactly: `Brief landed at wiki/raw/agents/rolls/<slug>.md — ready to /ingest when you want it processed.`
+End with exactly: `Brief landed at JARVIS/wiki/raw/agents/rolls/<slug>.md — ready to /ingest when you want it processed.`
 
 ## Rules
 - **You manage; you don't redo.** Don't re-run research a worker already did. Synthesize and steer over existing output. Orchestrate (dispatch) only on an explicit on-demand instruction.

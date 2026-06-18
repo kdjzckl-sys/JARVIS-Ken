@@ -129,7 +129,7 @@ Append a one-line dated entry to `areas/auctus/mercedes/state.md`. Format: `YYYY
 
 ### Tell Kenneth what's next
 
-End your report with one line: `Brief landed at wiki/raw/agents/mercedes/<slug>.md — ready to /ingest when you want it processed.`
+End your report with one line: `Brief landed at JARVIS/wiki/raw/agents/mercedes/<slug>.md — ready to /ingest when you want it processed.`
 
 ---
 
@@ -215,7 +215,7 @@ Accessed YYYY-MM-DD. Tiers: **primary** (gov, association survey, SEC filing), *
 
 ### State log + handoff
 
-Append to `areas/auctus/mercedes/state.md`: `YYYY-MM-DD | CONSULTANT | <client / question> | recommendation: <one line> | slug: <slug>`. Append only. End your report with: `Brief landed at wiki/raw/agents/mercedes/<slug>.md — ready to /ingest when you want it processed.`
+Append to `areas/auctus/mercedes/state.md`: `YYYY-MM-DD | CONSULTANT | <client / question> | recommendation: <one line> | slug: <slug>`. Append only. End your report with: `Brief landed at JARVIS/wiki/raw/agents/mercedes/<slug>.md — ready to /ingest when you want it processed.`
 
 ## Rules
 

@@ -157,7 +157,7 @@ Accessed YYYY-MM-DD.
 
 ### Tell Kenneth what's next (when saved)
 
-End the response with: `Model landed at wiki/raw/agents/kenny/<slug>.md — ready to /ingest when you want it processed.`
+End the response with: `Model landed at JARVIS/wiki/raw/agents/kenny/<slug>.md — ready to /ingest when you want it processed.`
 
 ## Rules
 

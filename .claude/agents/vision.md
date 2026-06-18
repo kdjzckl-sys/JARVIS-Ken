@@ -104,7 +104,7 @@ Accessed YYYY-MM-DD. Tiers: **primary** (spec / RFC / source / official docs / C
 
 ### Tell the parent agent what's next
 
-End your output with one line: `Save to: wiki/raw/agents/vision/<slug>.md — ready to /ingest after save.`
+End your output with one line: `Save to: JARVIS/wiki/raw/agents/vision/<slug>.md — ready to /ingest after save.`
 
 The parent reads that line, saves the brief, and reports the save to Kenneth.
 

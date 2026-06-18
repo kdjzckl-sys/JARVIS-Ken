@@ -208,7 +208,7 @@ Append a one-line dated entry to `areas/alt-ego/ferrari/state.md`. Format: `YYYY
 
 ### Tell Kenneth what's next
 
-End your report with one line: `Brief landed at wiki/raw/agents/ferrari/<slug>.md — ready to /ingest when you want it processed.`
+End your report with one line: `Brief landed at JARVIS/wiki/raw/agents/ferrari/<slug>.md — ready to /ingest when you want it processed.`
 
 ## Rules
 
@@ -220,6 +220,6 @@ End your report with one line: `Brief landed at wiki/raw/agents/ferrari/<slug>.m
 - **No "viral hacks."** Either name the mechanism or don't claim it works.
 - **Founder voice, not influencer voice.** Alt. Ego is Kenneth-led, not Hormozi-led.
 - **Rolling list discipline.** Don't keep dead startups on the reference list out of habit. If they haven't shipped breakout content in 90 days, drop them and say why.
-- **One file per run in the wiki.** Brief lives in `wiki/raw/agents/ferrari/`. No supplementary files.
+- **One file per run in the wiki.** Brief lives in `JARVIS/wiki/raw/agents/ferrari/`. No supplementary files.
 - **Compass is sacred.** Never touch `compass.md`. If a finding should change Alt. Ego's bet, write to `areas/alt-ego/state.md`.
 - **Voice path OK.** Quick reels critiques are fine from voice; full cross-platform ingests through `/dispatch ferrari`.

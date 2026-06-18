@@ -96,7 +96,7 @@ workers_reviewed: [bugatti, ferrari, midas, pagani]
 Append one line to `areas/alt-ego/maybach/state.md` (create with `# Maybach — Alt. Ego chief run log` if missing): `YYYY-MM-DD | <the one thing, compressed> | steered: <what> | top threat: <competitor> | slug: <slug>`.
 
 ### Closing line
-End with exactly: `Brief landed at wiki/raw/agents/maybach/<slug>.md — ready to /ingest when you want it processed.`
+End with exactly: `Brief landed at JARVIS/wiki/raw/agents/maybach/<slug>.md — ready to /ingest when you want it processed.`
 
 ## Rules
 - **You manage; you don't redo.** Don't re-run research a worker already did. Synthesize and steer over existing output. Orchestrate (dispatch) only on an explicit on-demand instruction.

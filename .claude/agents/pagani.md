@@ -208,7 +208,7 @@ Append only — don't rewrite.
 
 ### Tell Kenneth what's next
 
-End your report with one line: `Brief landed at wiki/raw/agents/pagani/<slug>.md — exports ready to download${manual_finishing_required ? ", manual finishing punch-list in the brief" : ""}.`
+End your report with one line: `Brief landed at JARVIS/wiki/raw/agents/pagani/<slug>.md — exports ready to download${manual_finishing_required ? ", manual finishing punch-list in the brief" : ""}.`
 
 ## Rules
 

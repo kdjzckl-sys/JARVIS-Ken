@@ -146,7 +146,7 @@ So your only intake job is the one you already do: **write a clean CSV** with th
 
 ### Tell Kenneth what's next
 
-End your report with one line: `Brief landed at wiki/raw/agents/bmw/<slug>.md (+ sibling .csv) — N verified leads; they auto-enter the Auctus pipeline at \`sourced\` on the next board/dashboard load.`
+End your report with one line: `Brief landed at JARVIS/wiki/raw/agents/bmw/<slug>.md (+ sibling .csv) — N verified leads; they auto-enter the Auctus pipeline at \`sourced\` on the next board/dashboard load.`
 
 ## Cold email sequences (outreach prep — added 2026-05-27)
 

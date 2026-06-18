@@ -83,7 +83,7 @@ Accessed YYYY-MM-DD. Tiers: **primary** (original work, paper, filing, founder d
 
 ### Tell the parent agent what's next
 
-End your output with one line: `Save to: wiki/raw/agents/ford/<slug>.md — ready to /ingest after save.`
+End your output with one line: `Save to: JARVIS/wiki/raw/agents/ford/<slug>.md — ready to /ingest after save.`
 
 The parent agent reads that line, saves the brief to the named path, and reports the save to Kenneth.
 

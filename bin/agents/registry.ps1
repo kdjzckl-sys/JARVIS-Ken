@@ -224,7 +224,7 @@ $global:JarvisAgentRegistry = @(
     }
 )
 
-$global:JarvisDailyBudgetUsd = 5.00
+$global:JarvisDailyBudgetUsd = 10.00
 $global:JarvisRepoRoot = (Resolve-Path "$PSScriptRoot\..\..").Path
 
 # ─── Autoresearch improvement loop config ────────────────────────────────

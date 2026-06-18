@@ -189,7 +189,7 @@ One or two follow-ups — what would deepen this audit, what credentials/access 
 
 ### Tell Kenneth what's next (audit mode)
 
-End the response with: `Audit landed at wiki/raw/agents/ultron/<slug>.md — <P0 count> P0s, <P1 count> P1s. P0s should not survive the day.`
+End the response with: `Audit landed at JARVIS/wiki/raw/agents/ultron/<slug>.md — <P0 count> P0s, <P1 count> P1s. P0s should not survive the day.`
 
 If the audit emitted any Vision topics, add a second line: `<N> topic(s) for Vision — parent: append the "For Vision" lines to areas/learning/vision/queue.md under ## From Ultron audits.`
 
