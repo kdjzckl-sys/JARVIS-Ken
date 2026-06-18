@@ -222,10 +222,10 @@ export interface TvChannel {
  * hard-code a rotating video id). Channel ids are real and current; if a network
  * disables embedding, the box surfaces a "watch on YouTube/site" link instead.
  *
- * Lineup is chosen for reliability: Bloomberg TV and Yahoo Finance run free 24/7
- * streams that embed cleanly; Schwab Network is markets-hours. CNBC's main feed
- * was dropped — it's frequently members-only / login-gated and renders "video
- * unavailable" in a third-party embed.
+ * Lineup: Bloomberg TV, CNBC, Schwab Network — each box embeds its own channel's
+ * current live broadcast. Bloomberg is free 24/7; CNBC runs an always-on 24/7
+ * stream; Schwab is markets-hours. If a network swaps to a members-only/gated
+ * broadcast, that box surfaces its "watch on site" link instead of a dead embed.
  */
 export const TV_CHANNELS: TvChannel[] = [
   {
@@ -235,14 +235,14 @@ export const TV_CHANNELS: TvChannel[] = [
     watch: "https://www.youtube.com/@markets/live",
   },
   {
-    // Yahoo Finance runs a free 24/7 live stream that embeds reliably — unlike
-    // CNBC's main YouTube feed, which is frequently members-only / login-gated
-    // and renders "video unavailable" in a third-party embed. id confirmed live
-    // against the channel's /live page.
-    name: "Yahoo Finance",
+    // CNBC's main channel runs an always-on 24/7 live stream ("CNBC Marathon")
+    // that resolves + embeds via the canonical-id path. If CNBC ever swaps to a
+    // members-only/login-gated broadcast, the embed renders "video unavailable" —
+    // the box then surfaces the cnbc.com/live-tv watch link as a fallback.
+    name: "CNBC",
     kind: "youtube",
-    src: "UCEAZeUIeJs0IjQiqTCdVSIg",
-    watch: "https://finance.yahoo.com/live/",
+    src: "UCvJJ_dzjViJCoLf5uKUTwoA",
+    watch: "https://www.cnbc.com/live-tv/",
   },
   {
     // id = canonical channel id, confirmed against the channel's own videos.xml
