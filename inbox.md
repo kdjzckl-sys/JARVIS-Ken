@@ -160,3 +160,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-17 11:19] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-06-17-nj-title-mortgage-outside-hudson.md (turns=7, cost=$4.5441)
 [2026-06-17 11:20] autoresearch improved bmw: 13/20 -> 16/20 (2 iters, $4.54)
 [2026-06-18 11:53] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-18-markets-midday.md (turns=12, cost=$1.9734)
+[2026-06-18 12:33] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-18-markets-midday.md (turns=14, cost=$1.3919)
