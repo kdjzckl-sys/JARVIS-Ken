@@ -15,6 +15,9 @@
  * HTML downstream.
  */
 
+import { readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { getWsjNewsletterNews } from "./gmailNews";
 import {
   ALL_INSTRUMENTS,
@@ -319,32 +322,57 @@ async function fetchLiveVideoId(channelId: string): Promise<string | null> {
 
 /**
  * Live-TV resolution is cached + stale-tolerant so the video wall stays live
- * through transient YouTube hiccups. A fresh resolve lives TV_TTL_MS; both the
- * SSR paint (page.tsx) and the /api/markets/tv poll read this one cache, so we
- * never hammer YouTube (and risk a rate-limit → null → off-air spiral). If a
- * re-resolve comes back empty for a channel that was live moments ago, we keep
- * serving its last-good id for up to TV_STALE_MS rather than flipping the box to
- * "off-air" — it self-heals to the new id on the next successful resolve.
+ * through YouTube hiccups AND extended blocks. Both the SSR paint (page.tsx) and
+ * the /api/markets/tv poll read one in-memory cache (TV_TTL_MS), so we scrape
+ * YouTube at most ~twice an hour — important, because hammering its ~1MB /live
+ * page on a tight loop is what gets a long-running server's connections flagged
+ * (the exact failure where fresh curl/node resolve fine but the dev server gets
+ * nulls). The last-good video id per channel is persisted to disk, so a server
+ * restart or a multi-hour block doesn't blank the wall: these channel→id
+ * mappings are stable for days, so a banked id keeps embedding the live stream
+ * until a fresh resolve succeeds (TV_STALE_MS). Only a genuinely-ended stream
+ * past the stale window flips a box to the watch-link card.
  */
-const TV_TTL_MS = 5 * 60_000;
-const TV_STALE_MS = 60 * 60_000;
+const TV_TTL_MS = 30 * 60_000;
+const TV_STALE_MS = 24 * 60 * 60_000;
+const TV_STORE = join(tmpdir(), "jarvis-markets-tv.json");
 let tvCache: { at: number; channels: LiveChannel[] } | null = null;
 let tvInflight: Promise<LiveChannel[]> | null = null;
-const lastGoodVid = new Map<string, { id: string; at: number }>();
+
+type LastGood = Record<string, { id: string; at: number }>;
+function loadLastGood(): LastGood {
+  try {
+    return JSON.parse(readFileSync(TV_STORE, "utf8")) as LastGood;
+  } catch {
+    return {};
+  }
+}
+function saveLastGood(store: LastGood): void {
+  try {
+    writeFileSync(TV_STORE, JSON.stringify(store));
+  } catch {
+    /* best-effort — disk persistence is an optimization, not a requirement */
+  }
+}
+const lastGoodVid: LastGood = loadLastGood();
 
 async function resolveLiveTv(): Promise<LiveChannel[]> {
-  return mapLimit(TV_CHANNELS, 4, async (ch): Promise<LiveChannel> => {
+  let dirty = false;
+  const channels = await mapLimit(TV_CHANNELS, 4, async (ch): Promise<LiveChannel> => {
     // kind "youtube" carries a channel id we resolve; anything else passes its
     // src through as a direct embed (none configured today, but kept honest).
     let videoId = ch.kind === "youtube" ? await fetchLiveVideoId(ch.src) : null;
     if (videoId) {
-      lastGoodVid.set(ch.name, { id: videoId, at: Date.now() });
+      lastGoodVid[ch.name] = { id: videoId, at: Date.now() };
+      dirty = true;
     } else {
-      const last = lastGoodVid.get(ch.name);
+      const last = lastGoodVid[ch.name];
       if (last && Date.now() - last.at < TV_STALE_MS) videoId = last.id;
     }
     return { name: ch.name, videoId, watch: ch.watch, note: ch.note };
   });
+  if (dirty) saveLastGood(lastGoodVid);
+  return channels;
 }
 
 /** Resolve all configured channels to embeddable live video ids (cached). */
