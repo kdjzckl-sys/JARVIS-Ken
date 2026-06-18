@@ -11,10 +11,10 @@
             "id": "1b2b34b2d7236d15",
             "type": "leaf",
             "state": {
-              "type": "empty",
+              "type": "graph",
               "state": {},
-              "icon": "lucide-file",
-              "title": "New tab"
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
             }
           }
         ]
@@ -190,6 +190,7 @@
   },
   "active": "1b2b34b2d7236d15",
   "lastOpenFiles": [
+    "wiki/raw/agents/ultron/2026-05-28-prop-signal-ai-rearchitecture.md",
     "Untitled.base",
     "wiki/raw/agents/maybach",
     "wiki/raw/agents/vision/2026-06-16-alt-ego-production-readiness-standard.md",
@@ -202,7 +203,6 @@
     "wiki/index.md.tmp.23704.3917e7849b76",
     "wiki/index.md.tmp.23704.3ab1d86cae31",
     "wiki/index.md.tmp.23704.02100704f6ce",
-    "wiki/pages/entities/auctus-systems-and-ops.md.tmp.23704.57e88284eb67",
     "wiki/pages/entities/alt-ego-brotherhood.md",
     "wiki/pages/entities/alt-ego-higher-self.md",
     "wiki/pages/entities/alt-ego-astra.md",
