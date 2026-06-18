@@ -244,7 +244,14 @@ Write-Host $inboxLine
 $ScoringRubric = Join-Path $RepoRoot ".claude\scoring\$Agent.md"
 $ScorerScript  = Join-Path $RepoRoot "bin\agents\_score.ps1"
 
-if (-not $SkipScoring -and (Test-Path $ScoringRubric) -and (Test-Path $ScorerScript) -and $briefPath) {
+# Markets reads aren't scoreable research briefs — the rubric expects an
+# analysis brief, so scoring a `*-markets-*` read always returns "invalid" and
+# burns a model call every run. Skip them. (Kenny's durable quant models go
+# through the interactive subagent path, not this runner, so this only ever
+# skips the autonomous terminal reads.)
+$isMarketsRead = $briefPath -and ($briefPath -match '-markets-')
+
+if (-not $SkipScoring -and -not $isMarketsRead -and (Test-Path $ScoringRubric) -and (Test-Path $ScorerScript) -and $briefPath) {
     Write-Host "Scoring $Agent brief…"
     & $ScorerScript -Agent $Agent -BriefRelativePath $briefPath -RunJsonPath $RunJson
 }

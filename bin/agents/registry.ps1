@@ -124,9 +124,10 @@ $global:JarvisAgentRegistry = @(
         # Dedicated daily sub-budget (agent-level). Kenny runs 6 reads/day; this
         # carves it OUT of the shared $JarvisDailyBudgetUsd pool so it neither
         # starves the other agents nor gets starved by them. _runner.ps1 enforces
-        # it against kenny's own today spend. On Sonnet, 6 reads ≈ $2.40/day; $5
-        # leaves headroom for retries + the autoresearch loop. Raise/lower here.
-        DailyBudgetUsd = 5.00
+        # it against kenny's own today spend. On Sonnet a read runs ~$0.89 (measured
+        # 2026-06-18), so 6 reads ≈ $5.34/day; $7 leaves headroom for retries +
+        # the autoresearch loop. Raise/lower here.
+        DailyBudgetUsd = 7.00
         Description    = "Markets Intelligence — the PRE-MARKET read for the /markets terminal."
     },
     @{
