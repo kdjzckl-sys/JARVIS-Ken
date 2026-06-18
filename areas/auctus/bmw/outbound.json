@@ -1,0 +1,12 @@
+{
+  "updated": "2026-06-18T15:40:00-04:00",
+  "window": { "stages": ["sourced", "contacted"], "leads_in_window": 3 },
+  "verified": 2,
+  "blocked": 1,
+  "routed": {
+    "cruise": { "count": 2, "leads": ["acme-property-group", "beta-realty-partners"] },
+    "apex": { "count": 1, "leads": ["acme-property-group"] },
+    "spark": { "count": 0, "leads": [] },
+    "lambo": { "count": 1, "leads": ["beta-realty-partners"] }
+  }
+}
