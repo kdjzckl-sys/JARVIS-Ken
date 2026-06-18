@@ -24,7 +24,7 @@ finding escalates P1 -> P0 (a crafted email becomes an autonomous action
 trigger). `_assert_gate()` runs at import and refuses to load if the allowlist
 is ever widened past the frozen set or contains a forbidden action word. This
 mirrors the hard-gate comment in `.claude/agents/hermes-mail.md` and the spec
-§3 gate (`wiki/raw/agents/ultron/2026-06-09-email-triage-hermes-agent-spec.md`).
+§3 gate (`JARVIS/wiki/raw/agents/ultron/2026-06-09-email-triage-hermes-agent-spec.md`).
 
 THE SANITIZER IN THE LOOP
 -------------------------
@@ -261,7 +261,7 @@ def dispatch_triage(
     model: Optional[str] = _DEFAULT_MODEL,
 ) -> dict:
     """Run one hermes-mail triage pass via `claude -p` and return the parsed
-    result. Writes the triage log to wiki/raw/agents/hermes-mail/triage/ when
+    result. Writes the triage log to JARVIS/wiki/raw/agents/hermes-mail/triage/ when
     `write_log` is set.
 
     This is the MANUAL entry point for Kenneth's one-thread verify (spec §4).
