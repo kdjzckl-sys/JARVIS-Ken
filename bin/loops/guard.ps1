@@ -1,0 +1,49 @@
+<#
+  guard.ps1  --  PreToolUse hook for Claude Code (deterministic guardrail). Windows PowerShell 5.1.
+
+  Flags decide policy; this hook ENFORCES it in code, regardless of how the prompt is worded.
+  Claude Code pipes the proposed tool call as JSON on stdin. Exit 0 = allow, exit 2 = block
+  (the message on stderr is shown to the model so it can find another path).
+
+  agent-loop.ps1 wires this in per-run via `--settings` (matcher "Write|Edit|Bash"), so it only
+  guards the loop's claude runs — not your interactive Claude Code session, and not the target
+  repo's own config.
+
+  Protected paths default to the loop-unsafe set; override with the JARVIS_GUARD_PROTECTED env var
+  (semicolon-separated) if a given target needs a different list.
+#>
+$ErrorActionPreference = "Stop"
+$raw = [Console]::In.ReadToEnd()
+try { $in = $raw | ConvertFrom-Json } catch { exit 0 }   # if we can't parse, don't block
+
+$tool  = $in.tool_name
+$path  = $in.tool_input.file_path
+$cmd   = $in.tool_input.command
+
+# Paths that must never be written by the loop. Override via env (semicolon-separated).
+$protected = if ($env:JARVIS_GUARD_PROTECTED) {
+  $env:JARVIS_GUARD_PROTECTED -split ';' | Where-Object { $_ }
+} else {
+  @('compass.md', 'wiki/raw/', 'wiki\raw\', 'decisions/', 'decisions\', '.env')
+}
+
+function Deny($msg) { [Console]::Error.WriteLine("BLOCKED by guard.ps1: $msg"); exit 2 }
+
+if (($tool -eq 'Write' -or $tool -eq 'Edit') -and $path) {
+  $norm = $path -replace '\\', '/'
+  foreach ($p in ($protected -replace '\\', '/')) {
+    if ($norm -like "*$p*") { Deny "write to protected path '$path'." }
+  }
+}
+
+if ($tool -eq 'Bash' -and $cmd) {
+  if ($cmd -match '\bgit\s+push\b')                        { Deny "git push is not permitted in the loop." }
+  if ($cmd -match '\bgit\s+.*--force\b|\bgit\s+push\s+-f') { Deny "force-push is not permitted." }
+  if ($cmd -match '\bgit\s+reset\s+--hard\b')              { Deny "git reset --hard would discard checkpoints." }
+  if ($cmd -match '\brm\s+-rf\s+/|\brm\s+-rf\s+~')         { Deny "destructive recursive delete." }
+  foreach ($p in $protected) {
+    if ($cmd -match [regex]::Escape($p)) { Deny "command touches protected path '$p'." }
+  }
+}
+
+exit 0

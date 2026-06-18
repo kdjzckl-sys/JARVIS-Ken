@@ -1,0 +1,18 @@
+{
+  "agent": "bmw",
+  "goalFile": "brief.md",
+  "planFile": null,
+  "requirePlanComplete": false,
+  "gitCheckpoint": false,
+  "model": "sonnet",
+  "permissionMode": "bypassPermissions",
+  "maxIters": 15,
+  "maxUsd": 8,
+  "maxTurns": 25,
+  "stallWindow": 3,
+  "gate": [
+    { "name": "leads", "cmd": "python C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\loops\\validators\\validate-leads.py leads.csv --min 50" }
+  ],
+  "promptTemplate": "Act as the bmw subagent (Auctus lead-gen — see .claude/agents/bmw.md). Read brief.md for the target industry/ICP. The harness gate runs validate-leads.py against leads.csv and passes only when there are >=50 rows, each with company,name,phone,role,signal,source, every phone a usable direct line, and no duplicates; latest gate: {gate}. Add the next batch of VERIFIED leads to leads.csv — append rows, never pad, never fabricate a contact or phone. Every lead must clear bmw's verification gate before it goes in. If you cannot verify a direct phone, do NOT write the row. Stop after this batch.",
+  "_note": "bmw fills leads.csv with REAL verified contacts. The gate checks structure+dedupe, not truth — until Firecrawl/Exa MCP (scope 3) is wired, run this ATTENDED so you can spot-check that phones are real, not plausible. ProjectDir should be a working dir holding brief.md (the target ICP) and leads.csv (created on first run)."
+}

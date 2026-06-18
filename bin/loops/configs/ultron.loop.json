@@ -1,0 +1,20 @@
+{
+  "agent": "ultron",
+  "goalFile": "acceptance.md",
+  "planFile": "PLAN.md",
+  "requirePlanComplete": true,
+  "gitCheckpoint": true,
+  "model": "opus",
+  "permissionMode": "bypassPermissions",
+  "maxIters": 25,
+  "maxUsd": 15,
+  "maxTurns": 30,
+  "stallWindow": 3,
+  "gate": [
+    { "name": "typecheck", "cmd": "npm run -s typecheck" },
+    { "name": "lint",      "cmd": "npm run -s lint" },
+    { "name": "test",      "cmd": "npm test --silent" },
+    { "name": "build",     "cmd": "npm run -s build" }
+  ],
+  "promptTemplate": "Act as the ultron subagent in BUILD-LOOP mode (see .claude/agents/ultron.md). Read PLAN.md and acceptance.md in the working directory. Latest machine-gate result (authoritative, run by the harness): {gate}. Make ONE verified increment: pick the single highest-priority unchecked PLAN.md item OR the top failing gate check (fixing red beats new scope), implement it cleanly matching existing patterns, write/run the relevant test yourself to confirm it, check it off in PLAN.md, and append one line to JOURNAL.md (\"iter {iter} - <what changed and why>\"). Never edit compass.md, wiki/raw/, decisions/, or .env. Never run git push or history-rewriting git. Never weaken or delete a test to go green. If blocked by something code can't resolve (missing creds, ambiguous spec, external dep), write the blocker to JOURNAL.md and stop. Stop when this one increment is verified."
+}

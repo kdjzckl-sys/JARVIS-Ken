@@ -1,0 +1,200 @@
+<#
+  agent-loop.ps1  —  generic plan -> act -> verify -> repeat harness (Windows PowerShell 5.1).
+
+  Ultron's build-loop, generalized: every loopable agent is a *.loop.json describing its gate,
+  its goal, and its per-iteration prompt. The rule that decides whether an agent CAN loop:
+  its "done" must be a command that exits 0. Code agents gate on tests; lead-gen on a leads
+  validator; queue agents on an empty queue. Taste agents (copy, strategy, prose) have no honest
+  gate -> don't loop them unattended.
+
+  Ported from the pwsh original to Windows PowerShell 5.1 (the runtime the rest of JARVIS uses).
+  Key changes vs the source doc:
+    * permissionMode is mapped/validated against the REAL Claude CLI values
+      (default | acceptEdits | plan | bypassPermissions). Legacy "auto"/"dontAsk" are remapped.
+    * NotifyUrl defaults to :8350 (the dashboard) so it never collides with the :8300 JARVIS bus.
+    * The guard hook is scoped to THIS loop's claude runs via `--settings`, so it never touches
+      your interactive Claude Code session or the target repo's own config.
+
+  Requires: Windows PowerShell 5.1+, Claude Code CLI on PATH (authenticated), git (if the config
+  sets gitCheckpoint:true).
+
+  Usage:
+    powershell -NoProfile -ExecutionPolicy Bypass -File bin\loops\agent-loop.ps1 `
+      -ConfigPath bin\loops\configs\ultron.loop.json -ProjectDir C:\code\my-product
+#>
+[CmdletBinding()]
+param(
+  [Parameter(Mandatory)] [string]$ConfigPath,
+  [string]$ProjectDir,
+  [string]$NotifyUrl = "http://localhost:8350/event",   # dashboard ingest (see loop_dashboard.py)
+  [hashtable]$Override = @{}                              # optional: @{ maxIters=10; maxUsd=5 }
+)
+
+$ErrorActionPreference = "Stop"
+$GuardScript = Join-Path $PSScriptRoot "guard.ps1"
+$cfg = Get-Content $ConfigPath -Raw | ConvertFrom-Json
+
+# resolve settings: param-override > config > default
+function Pick($name, $default) {
+  if ($Override.ContainsKey($name)) { return $Override[$name] }
+  if ($null -ne $cfg.$name)         { return $cfg.$name }
+  return $default
+}
+$agent        = $cfg.agent
+$ProjectDir   = if ($ProjectDir) { $ProjectDir } elseif ($cfg.projectDir) { $cfg.projectDir } else { throw "ProjectDir not set (param or config)." }
+$MaxIters     = [int]   (Pick 'maxIters'     25)
+$MaxUsd       = [double](Pick 'maxUsd'       15)
+$MaxTurns     = [int]   (Pick 'maxTurns'     30)
+$StallWindow  = [int]   (Pick 'stallWindow'  3)
+$Model        =          Pick 'model'        'opus'
+$RawPerm      =          Pick 'permissionMode' 'bypassPermissions'
+$GitCheckpoint= [bool]  (Pick 'gitCheckpoint' $true)
+$RequirePlan  = [bool]  (Pick 'requirePlanComplete' $false)
+$Checks       = $cfg.gate
+
+# --- permission mode: map legacy values, validate against the real CLI set ---
+# The source doc used "auto"/"dontAsk", which the CLI rejects. Headless `claude -p` cannot answer
+# an interactive prompt, so an unattended loop needs bypassPermissions; the guard hook below is
+# the deterministic safety net that makes that safe (blocks protected paths + dangerous commands).
+$permMap = @{ auto = 'bypassPermissions'; dontAsk = 'bypassPermissions' }
+$PermMode = if ($permMap.ContainsKey($RawPerm)) { $permMap[$RawPerm] } else { $RawPerm }
+$validPerm = @('default','acceptEdits','plan','bypassPermissions')
+if ($validPerm -notcontains $PermMode) {
+  throw "permissionMode '$RawPerm' is not valid. Use one of: $($validPerm -join ', ') (or legacy auto/dontAsk -> bypassPermissions)."
+}
+
+if (-not (Test-Path $GuardScript)) { throw "guard.ps1 not found next to this script: $GuardScript" }
+
+Set-Location $ProjectDir
+$runId  = Get-Date -Format "yyyyMMdd-HHmmss"
+$runKey = "$agent-$runId"
+$branch = "loop/$agent-$runId"
+$logDir = Join-Path $ProjectDir ".loops/$agent/$runId"
+New-Item -ItemType Directory -Force -Path $logDir | Out-Null
+
+# --- guard hook, scoped to this loop only (passed via --settings) -----------
+# This applies the deterministic guardrail to the loop's claude runs WITHOUT editing the target
+# repo's settings.json or affecting any interactive session.
+$guardSettings = Join-Path $logDir "guard.settings.json"
+$guardObj = @{
+  hooks = @{
+    PreToolUse = @(
+      @{
+        matcher = "Write|Edit|Bash"
+        hooks   = @(
+          @{ type = "command"; command = "powershell -NoProfile -ExecutionPolicy Bypass -File `"$GuardScript`"" }
+        )
+      }
+    )
+  }
+}
+# Write WITHOUT a BOM — PS 5.1 `Set-Content -Encoding utf8` prepends one, and the
+# `claude --settings` JSON parser can choke on a leading BOM.
+[System.IO.File]::WriteAllText($guardSettings, ($guardObj | ConvertTo-Json -Depth 10), (New-Object System.Text.UTF8Encoding($false)))
+
+function Notify($obj) {
+  $obj.agent = $agent; $obj.run_id = $runKey; $obj.ts = [int][double]::Parse((Get-Date -UFormat %s))
+  if ($NotifyUrl) {
+    try {
+      Invoke-RestMethod -Uri $NotifyUrl -Method Post -TimeoutSec 4 `
+        -ContentType "application/json" -Body ($obj | ConvertTo-Json -Depth 6) | Out-Null
+    } catch { }
+  }
+}
+
+function Run-Gate {
+  $results = @(); $failing = 0
+  foreach ($c in $Checks) {
+    cmd /c $c.cmd *> (Join-Path $logDir "gate-$($c.name).log")
+    $ok = ($LASTEXITCODE -eq 0); if (-not $ok) { $failing++ }
+    $results += [pscustomobject]@{ name = $c.name; pass = $ok }
+  }
+  [pscustomobject]@{ failing = $failing; results = $results; allPass = ($failing -eq 0) }
+}
+
+function Plan-Complete {
+  if (-not $RequirePlan -or -not $cfg.planFile) { return $true }
+  $p = Join-Path $ProjectDir $cfg.planFile
+  if (-not (Test-Path $p)) { return $false }
+  -not (Select-String -Path $p -Pattern '^\s*-\s*\[\s\]' -Quiet)
+}
+
+function Build-Prompt($iter, $gateText) {
+  $t = $cfg.promptTemplate
+  if (-not $t) {
+    $t = "Act as the {agent} subagent (see .claude/agents/{agent}.md). Read {goalFile}. " +
+         "Latest gate (authoritative, run by the harness): {gate}. Make ONE verified increment " +
+         "toward the goal, confirm it yourself, update {planFile} and JOURNAL.md, then stop. " +
+         "If blocked by something you can't resolve, log it and stop instead of guessing."
+  }
+  $t.Replace('{iter}', "$iter").Replace('{gate}', $gateText).Replace('{agent}', $agent).
+     Replace('{goalFile}', [string]$cfg.goalFile).Replace('{planFile}', [string]$cfg.planFile)
+}
+
+function Run-Agent($prompt, $iter) {
+  $iterLog = Join-Path $logDir "iter-$iter.jsonl"
+  $lines = & claude -p $prompt --output-format stream-json --verbose `
+            --permission-mode $PermMode --max-turns $MaxTurns --model $Model `
+            --settings $guardSettings `
+            2>&1 | Tee-Object -FilePath $iterLog
+  $result = $null
+  foreach ($l in $lines) {
+    try { $o = $l | ConvertFrom-Json -ErrorAction Stop } catch { continue }
+    if ($o.type -eq "result") { $result = $o }
+  }
+  return $result
+}
+
+# --- preflight -------------------------------------------------------------
+foreach ($f in @($cfg.goalFile)) {
+  if ($f -and -not (Test-Path (Join-Path $ProjectDir $f))) { throw "$f (goalFile) is missing in $ProjectDir." }
+}
+if ($GitCheckpoint) {
+  & git rev-parse --is-inside-work-tree *> $null
+  if ($LASTEXITCODE -ne 0) { throw "gitCheckpoint:true but $ProjectDir isn't a git repo." }
+  & git checkout -b $branch
+}
+
+$spent = 0.0; $history = New-Object System.Collections.Generic.List[int]; $status = "running"
+Write-Host "`n[$agent] loop  caps: $MaxIters iters / `$$MaxUsd / $MaxTurns turns  perm=$PermMode  gate: $($Checks.Count) checks" -ForegroundColor Green
+
+$gate = Run-Gate
+Write-Host ("seed gate: {0}/{1} failing" -f $gate.failing, $Checks.Count) -ForegroundColor Yellow
+
+for ($iter = 1; $iter -le $MaxIters; $iter++) {
+  if ($gate.allPass -and (Plan-Complete)) { $status = "success"; break }
+
+  $gateText = ($gate.results | ForEach-Object { "{0}:{1}" -f $_.name, (@("FAIL","pass")[[int]$_.pass]) }) -join "; "
+  Write-Host "`n[$agent] === iteration $iter ===" -ForegroundColor Cyan
+  Notify @{ event="iter_start"; iter=$iter; max_iters=$MaxIters; max_usd=$MaxUsd; branch=$branch; gate=$gate.results; spent=[math]::Round($spent,2) }
+
+  $r = Run-Agent (Build-Prompt $iter $gateText) $iter
+  if ($r -and $r.total_cost_usd) { $spent += [double]$r.total_cost_usd }
+
+  if ($GitCheckpoint) { & git add -A; & git commit -m "$agent iter $iter" *> $null }
+
+  $gate = Run-Gate
+  $history.Add([int]$gate.failing)
+  $line = "[$agent] iter {0}: {1}/{2} failing | `$$([math]::Round($spent,2)) | turns={3}" -f $iter, $gate.failing, $Checks.Count, $r.num_turns
+  Write-Host $line -ForegroundColor Yellow; Add-Content (Join-Path $logDir "loop.log") $line
+  Notify @{ event="iter_end"; iter=$iter; failing=$gate.failing; total_checks=$Checks.Count; max_iters=$MaxIters; max_usd=$MaxUsd; spent=[math]::Round($spent,2); gate=$gate.results }
+
+  # guardrails
+  if ($spent -ge $MaxUsd) { $status = "cost_cap"; break }
+  if ($r -and $r.is_error -and ($r.subtype -ne "error_max_turns")) { $status = "agent_error"; break }
+  if ($history.Count -ge $StallWindow -and $gate.failing -gt 0) {
+    $arr = $history.ToArray(); $win = $arr[($arr.Count-$StallWindow)..($arr.Count-1)]; $improved = $false
+    for ($i=1; $i -lt $win.Count; $i++) { if ($win[$i] -lt $win[$i-1]) { $improved = $true; break } }
+    if (-not $improved) { $status = "stalled"; break }
+  }
+}
+if ($status -eq "running") { $status = "max_iters" }
+
+Notify @{ event="done"; status=$status; iter=$iter; spent=[math]::Round($spent,2); branch=$branch }
+if ($status -eq "success") {
+  Write-Host "`n[$agent] DONE - gate green$(if($RequirePlan){' and plan complete'})." -ForegroundColor Green
+} else {
+  "[$agent] stopped: $status | iter $iter/$MaxIters | spent `$$([math]::Round($spent,2)) | logs: $logDir" |
+    Tee-Object (Join-Path $ProjectDir "ESCALATION-$agent.md")
+  Write-Host "`n[$agent] STOPPED ($status). See ESCALATION-$agent.md" -ForegroundColor Red
+}
