@@ -4,41 +4,41 @@ query: Markets Intelligence midday read — 2026-06-18, post-FOMC digestion
 date: 2026-06-18
 subject: US markets (indices, rates, FX, commodities, AI-infra basket)
 output_type: other
-top_number: S&P 500 +0.89% (7,486) at 11:49 ET
-sensitivity_driver: 10Y long-end direction (~10bp flips the intraday tape)
+top_number: S&P 500 +0.76% (7,477); Russell 2000 -0.72% — bounce narrowing at 12:25 ET
+sensitivity_driver: 10Y long-end direction (~10bp flips the intraday tape) — now actively biting
 data_freshness: 2026-06-18
 ---
 
 # Markets read — 2026-06-18 midday
 
-_As of 11:49 ET._
+_As of ~12:25 ET. (Updates the 11:49 ET read — the tape has changed underneath the index.)_
 
 ## Tape
-Risk-on relief bounce. The day after Warsh's hawkish debut FOMC — S&P -1.21%, Dow -1%, 2Y +16bp Wednesday — the tape is clawing back, with S&P +0.89%, Nasdaq +1.16%, Russell +1.30% leading (small caps love the curve coming back in), VIX -7% to 17.1. Two drivers stacked: (1) a Trump–Iran interim peace deal pulled the geopolitical premium out of crude and gold, and (2) the long end is easing (10Y -0.6% to 4.44%) even as the front end stays pinned, so yesterday's bear-steepen is partly unwinding. This is a relief retrace, not a thesis reversal — the dot plot still says the next move is a hike, with FedWatch ~61% for October. Watch whether the bounce holds through the lunch lull or fades into the close.
+The relief bounce is narrowing into the lunch lull, and the split is the story. Large caps are holding — S&P +0.76% (7,477), Nasdaq +0.80% (26,229), Dow +0.59% — but **small caps have rolled over: Russell 2000 -0.72%, a ~2-point swing from +1.30% just 40 minutes ago.** That reversal is exactly the sensitivity the morning read flagged: the long end stopped easing and started backing up (10Y off its ~4.44% morning low toward ~4.46%+), and the rate-sensitive cohort turns first. VIX is still down ~8% to 16.97 — index-level calm masking a breadth deterioration underneath. The relief retrace after Warsh's hawkish debut (Wed: S&P -1.21%, 2Y +16bp) is losing its small-cap engine while the megacaps keep it green. This is the bounce thinning out, not a new leg up.
 
 ## Moves that matter
-- **S&P 500** 7,486 (+0.89%), **Nasdaq** 26,324 (+1.16%), **Russell 2000** 2,956 (+1.30%): broad bounce, small-cap-led — rate-sensitive cohort recovers as the long end eases. (Yahoo Finance, 11:44 ET)
-- **10Y UST** 4.44% (-0.6% / ~-2bp): long end retraces while 2Y holds ~4.20% (CNBC/ycharts close). 2s10s steepening from yesterday is consolidating, not extending — the hawkish front-end story is intact, the term premium is what's bleeding off. (Yahoo, ycharts, 11:44 ET)
-- **WTI** $73.67 (-3.08%), **Brent** $77.50 (-2.58%), **Gold** $4,251 (-2.97%): the Iran peace-deal trade — geopolitical premium drained across energy and the safe-haven metal in one move. Disinflationary at the margin; helps the Fed's patience case even as the dots tilt hawkish. (Yahoo, 11:44 ET)
-- **DXY** 100.68 (+0.59%), EUR/USD 1.1480 (-0.24%), USD/JPY 161.09 (+0.34%): dollar firmer post-FOMC — higher-for-longer plus a hike on the table is dollar-supportive; JPY back near 161 keeps intervention chatter live. (Yahoo, 11:44 ET)
-- **GEV** $1,103.87 (+5.24%): the standout watchlist name — power/grid AI-energy buildout bid hard, outpacing the tape ~6x. (Yahoo, 11:43 ET)
-- **LLY** ~$1,112 / **MRK**: pharma flat-to-soft (LLY -0.9% from Wed close), lagging the risk-on bounce — defensives give back as cyclicals and AI-infra lead. (Yahoo, Wed close)
+- **S&P 500** 7,477 (+0.76%), **Nasdaq** 26,229 (+0.80%), **Dow** 51,798 (+0.59%), **Russell 2000** 2,918 (**-0.72%**): the rotation flipped — small caps led at 11:49 (+1.30%) and now lag outright. Megacap-carried tape; breadth narrowing. (Yahoo Finance, ~12:20 ET)
+- **VIX** 16.97 (-7.97%): vol still bleeding at the index level even as small caps sell — the hedging bid isn't there yet. (Yahoo, ~12:20 ET)
+- **10Y UST** ~4.46%+ (backing up off the 4.44% morning low; 2Y pinned ~4.20%): the long end's reversal is the proximate cause of the Russell roll. 6/17 close was 4.49% and the morning's term-premium relief is fading. Watch 4.50%. (FRED 6/17 close 4.49%; tradingeconomics intraday)
+- **WTI** ~$75.8 (-1.3%), **Gold** ~$4,329 intraday (rebounding off the $4,219 low): both have **pared the Iran-deal losses** — at 11:49 WTI was -3.08% and gold -2.97%. Geopolitical premium is leaking back in as the deal's durability gets questioned (some desks flagging reversal-risk headlines). Two-way risk on the peace deal is now live. (Yahoo, sundayguardian/HDFCSky, ~12:00 ET)
+- **GEV** ~$1,016 (+3.4%, range $992–$1,025): still the watchlist leader but **off its highs** — was printing ~$1,104 at 11:49. The AI-energy bid is intact but cooling with the tape. (Yahoo/CNN, ~12:15 ET)
+- **VRT** ~$334 (off the $337.76 intraday high): Vertiv holding most of its gain on the NVIDIA 800V Rubin Ultra co-dev + ThermoKey close, but fading with everything else. (Yahoo, ~12:15 ET)
 
 ## AI-infra basket
-The buildout is leading the bounce. GEV +5.2% and VRT +6% are the engine — Vertiv riding the NVIDIA 800V DC co-development for Rubin Ultra plus the ThermoKey acquisition (closed 6/12), cementing it as the physical-data-center play. NVDA +1.77% ($208) anchors silicon. Power and interconnect outrunning the index — when risk comes back, the capex-supercycle names are where it goes first.
+Still green, now leading on the way down too. GEV (~$1,016, +3.4%) and VRT (~$334) are off their late-morning highs but holding the bulk of their gains — NVDA flat-to-up at $208.82 anchors silicon. The basket is behaving as the high-beta expression of the bounce: first up this morning, now giving back fastest as the long end backs up. If the 10Y pushes 4.50%+ this afternoon, this is where the air comes out — long-duration capex names are the most rate-sensitive part of the large-cap complex.
 
 ## Deals & IPOs
-Heavy IPO day — 15 pricings on the calendar (Yahoo). SpaceX/xAI remains the megacap-IPO overhang ($135 fixed price, Nasdaq debut). Vertiv's ThermoKey close (6/12) is the relevant strategic-M&A read-through for the basket. Nothing else net-new material at midday.
+No net-new material since 11:49. Heavy primary calendar (~15 pricings), SpaceX/xAI megacap-IPO overhang ($135 fixed, Nasdaq debut) still the structural read. Vertiv's ThermoKey close (6/12) remains the relevant basket M&A read-through.
 
 ## The sensitivity
-The afternoon hinges on the **long end**. If the 10Y resumes climbing toward 4.50%+ (term premium rebuilds, or supply pressure), the rate-sensitive bounce — Russell, AI-infra, anything long-duration — reverses fastest; ~10bp on the 10Y is the difference between this holding into the close and fading. The front end is the bigger structural risk (a hike is now the base case), but it's the long end that flips the intraday tape.
+Unchanged thesis, now in motion: the afternoon is the **long end**. The Russell reversal confirms the rate-sensitive cohort is already repricing as the 10Y backs up off its morning low. The trigger levels: **10Y through 4.50%** pulls the megacap bounce (and the AI-infra basket) down with the small caps into the close; if the long end re-eases back toward 4.43%, the morning's broad bounce can re-broaden. Second watch is the **Iran deal** — oil and gold have already started re-pricing the geopolitical premium back in, so a durability-of-deal headline moves crude/gold and the disinflation read with it. ~10bp on the 10Y is still the difference between holding and fading.
 
 ## Sources
 
-Accessed 2026-06-18.
+Accessed 2026-06-18, ~12:25 ET.
 
-1. **Yahoo Finance markets.** finance.yahoo.com/markets — live index/FX/commodity levels, 11:44 ET. Tier: scraped.
-2. **Yahoo Finance quotes (NVDA/GEV/VRT/LLY).** finance.yahoo.com/quote/ — single-name levels, 11:43-11:44 ET. Tier: scraped.
-3. **ycharts / CNBC.** 2Y Treasury 4.20% (6/17 close), curve context. Tier: scraped.
-4. **CNBC / TheStreet FOMC recap.** Warsh debut FOMC, dot plot to 3.75%, FedWatch ~61% Oct hike. Tier: trade.
-5. **Reuters/Bloomberg.** Trump–Iran interim peace deal driving oil/gold lower. Tier: trade.
+1. **Yahoo Finance / CNN Markets.** Index, VIX, single-name levels (S&P 7,477 / Nasdaq 26,229 / Dow 51,798 / Russell 2,918 / VIX 16.97; GEV $1,016 +3.4%; VRT $334; NVDA $208.82), ~12:15–12:20 ET. Tier: scraped.
+2. **FRED (DGS10/DGS2) / TradingEconomics.** 10Y 6/17 close 4.49%, intraday backing up off the 4.44% morning low; 2Y ~4.20%. Tier: primary/scraped.
+3. **Sunday Guardian / HDFCSky / FXStreet.** WTI ~$75.8 (-1.3%, off the lows), Iran 14-point interim deal text released (60-day extension, Hormuz reopening, oil-sanction relief); reversal-risk chatter. Tier: trade.
+4. **IBTimes / TradingKey.** Gold rebound to ~$4,329 off the $4,219 low; two-way risk on the peace deal. Tier: trade.
+5. **CNBC / TheStreet FOMC recap (carried).** Warsh debut FOMC, dots tilt to a 2026 hike, FedWatch ~61% Oct. Tier: trade.
