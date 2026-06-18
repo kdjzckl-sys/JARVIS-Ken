@@ -117,12 +117,16 @@ $global:JarvisAgentRegistry = @(
         MaxInputTokens = 300000
         MaxTurns       = 20
         Autoresearch   = @{ Mode = "247" }
-        # Dedicated daily sub-budget (agent-level — first kenny entry wins, like
-        # PromptTemplate). Kenny runs 6 reads/day; this carves it OUT of the
-        # shared $JarvisDailyBudgetUsd pool so it neither starves the other agents
-        # nor gets starved by them. _runner.ps1 enforces it against kenny's own
-        # today spend. Raise/lower here.
-        DailyBudgetUsd = 3.00
+        # Model override (agent-level — first kenny entry wins, like PromptTemplate).
+        # Markets reads summarize live tape; Sonnet is ~5x cheaper than Opus and
+        # plenty for the job (~$0.40/read vs ~$2). Remove to fall back to the CLI default.
+        Model          = "claude-sonnet-4-6"
+        # Dedicated daily sub-budget (agent-level). Kenny runs 6 reads/day; this
+        # carves it OUT of the shared $JarvisDailyBudgetUsd pool so it neither
+        # starves the other agents nor gets starved by them. _runner.ps1 enforces
+        # it against kenny's own today spend. On Sonnet, 6 reads ≈ $2.40/day; $5
+        # leaves headroom for retries + the autoresearch loop. Raise/lower here.
+        DailyBudgetUsd = 5.00
         Description    = "Markets Intelligence — the PRE-MARKET read for the /markets terminal."
     },
     @{

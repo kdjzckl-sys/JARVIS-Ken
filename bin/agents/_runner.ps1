@@ -134,6 +134,8 @@ $claudeArgs = @(
     "--max-turns", $entry.MaxTurns.ToString(),
     "--dangerously-skip-permissions"
 )
+# Optional per-agent model override (registry `Model` field). Absent → CLI default.
+if ($entry.Model) { $claudeArgs += @("--model", $entry.Model) }
 
 # Invoke with one retry. Concurrent `claude -p` fires (batch triggers, or the
 # autoresearch window stacking) occasionally return EMPTY stdout or non-JSON —
