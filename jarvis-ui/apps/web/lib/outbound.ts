@@ -13,10 +13,11 @@ import {
 /**
  * Reader for the Outbound panel's data sources. `dyno` (the router agent)
  * verifies each lead in the first two pipeline stages and fans the cleared ones
- * out to its channel agents (cruise/apex/spark/lambo), writing one routing
- * snapshot to `areas/<business>/bmw/outbound.json`. This module surfaces that
- * snapshot — it never verifies, routes, or sends. Absent file → `null`, and the
- * panel shows an honest empty/pending state.
+ * out to its cold channel agents (cruise/apex/paddock/spark), writing one routing
+ * snapshot to `areas/<business>/bmw/outbound.json`. lambo is NOT a routed channel:
+ * it owns every reply, so its number is `handed_to_lambo`, not a `routed` entry.
+ * This module surfaces that snapshot — it never verifies, routes, or sends.
+ * Absent file → `null`, and the panel shows an honest empty/pending state.
  *
  * Contract (`outbound.json`):
  *   {
@@ -24,11 +25,12 @@ import {
  *     "window": { "stages": ["sourced","contacted"], "leads_in_window": 3 },
  *     "verified": 2,
  *     "blocked": 1,
+ *     "handed_to_lambo": 1,
  *     "routed": {
- *       "cruise": { "count": 2, "leads": ["acme-corp"] },
- *       "apex":   { "count": 1, "leads": [] },
- *       "spark":  { "count": 0, "leads": [] },
- *       "lambo":  { "count": 1, "leads": [] }
+ *       "cruise":  { "count": 2, "leads": ["acme-corp"] },
+ *       "apex":    { "count": 1, "leads": [] },
+ *       "paddock": { "count": 0, "leads": [] },
+ *       "spark":   { "count": 0, "leads": [] }
  *     }
  *   }
  */
@@ -45,6 +47,8 @@ export interface OutboundReport {
   window: { stages: string[]; leadsInWindow: number };
   verified: number;
   blocked: number;
+  /** Leads that replied on any channel and were claimed by lambo (left the window). */
+  handedToLambo: number;
   routed: Record<OutboundChannel, ChannelRouting>;
 }
 
@@ -103,6 +107,7 @@ export async function getOutbound(business: string): Promise<OutboundReport | nu
     window: { stages: strs(win.stages), leadsInWindow: num(win.leads_in_window) },
     verified: num(raw.verified),
     blocked: num(raw.blocked),
+    handedToLambo: num(raw.handed_to_lambo),
     routed,
   };
 }

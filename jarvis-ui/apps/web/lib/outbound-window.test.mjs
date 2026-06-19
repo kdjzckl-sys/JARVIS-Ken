@@ -64,6 +64,13 @@ test("empty / missing inputs yield an empty window and never throw", () => {
   assert.deepEqual(outboundWindowStages(undefined), []);
 });
 
-test("the four channel agents are wired, in order", () => {
-  assert.deepEqual([...OUTBOUND_CHANNELS], ["cruise", "apex", "spark", "lambo"]);
+test("the four cold channel agents are wired, in order", () => {
+  assert.deepEqual([...OUTBOUND_CHANNELS], ["cruise", "apex", "paddock", "spark"]);
+});
+
+test("lambo is NOT a cold channel — it owns replies, never a routed target", () => {
+  assert.ok(
+    !OUTBOUND_CHANNELS.includes("lambo"),
+    "lambo must not appear in OUTBOUND_CHANNELS — replies hand off to it, dyno never routes cold to it",
+  );
 });

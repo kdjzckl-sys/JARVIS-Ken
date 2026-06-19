@@ -1,6 +1,6 @@
 import { getAllBmwLeads, bmwLeadsMtime, type Lead } from "./leads";
 import { addSourcedDeals } from "./deals";
-import { dealIdFromTitle, type Deal } from "@/config/pipelines";
+import { dealIdFromTitle, type Deal, type DealChannels } from "@/config/pipelines";
 
 /**
  * BMW → Lambo intake (deterministic half). Reads every verified BMW lead and
@@ -21,6 +21,28 @@ let lastResult = { added: 0, skipped: 0, total: 0 };
 function num(v: string): number {
   const x = Number(v);
   return Number.isFinite(x) ? x : 0;
+}
+
+/**
+ * Build the outbound channel block dyno routes on from a BMW lead. Each handle
+ * is additive — present only when BMW actually found it — so a sparse lead just
+ * drops the channels it lacks. Phone is captured for lambo's warm calls, not as
+ * a cold channel. Returns undefined when BMW shipped no reachable handle at all.
+ */
+function leadToChannels(l: Lead): DealChannels | undefined {
+  const c: DealChannels = {};
+  if (l.email) c.email = l.email;
+  if (l.phone) c.phone = l.phone;
+  // apex needs the DECISION-MAKER's profile, not the brokerage's page. Only a
+  // personal `/in/` URL is a social-identity match; a `/company/` page is not a
+  // person and must not clear apex — drop it so the lead falls to enrichment.
+  if (l.linkedinUrl && /linkedin\.com\/in\//i.test(l.linkedinUrl)) c.linkedin = l.linkedinUrl;
+  if (l.twitter) c.twitter = l.twitter;
+  if (l.instagram) c.instagram = l.instagram;
+  const referral = [l.referralIntroPath, l.referralMutuals].filter(Boolean).join("; ");
+  if (referral) c.referral = referral;
+  if (/^(y|yes|true|1)$/i.test(l.smsConsent.trim())) c.sms_consent = true;
+  return Object.keys(c).length ? c : undefined;
 }
 
 /**
@@ -59,6 +81,7 @@ function leadToDeal(l: Lead): Partial<Deal> {
       disqualified: false,
       reason: "",
     },
+    channels: leadToChannels(l),
     notes: noteBits.join(" · "),
   };
 }

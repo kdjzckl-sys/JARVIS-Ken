@@ -39,8 +39,13 @@ export interface Lead {
   phone: string;
   phoneConfidence: string;
   linkedinUrl: string;
+  twitter: string;
+  instagram: string;
+  referralIntroPath: string;
+  referralMutuals: string;
   email: string;
   emailConfidence: string;
+  smsConsent: string;
   signal: string;
   signalDate: string;
   signalSource: string;
@@ -164,8 +169,13 @@ function rowToLead(row: string[], idx: Record<string, number>, source: string): 
     phone: cell(row, idx, "phone"),
     phoneConfidence: cell(row, idx, "phone_confidence"),
     linkedinUrl: cell(row, idx, "linkedin_url"),
+    twitter: cell(row, idx, "twitter"),
+    instagram: cell(row, idx, "instagram"),
+    referralIntroPath: cell(row, idx, "referral_intro_path"),
+    referralMutuals: cell(row, idx, "referral_mutuals"),
     email: cell(row, idx, "email", "email_pattern"),
     emailConfidence: cell(row, idx, "email_confidence"),
+    smsConsent: cell(row, idx, "sms_consent"),
     signal: cell(row, idx, "signal"),
     signalDate: cell(row, idx, "signal_date"),
     signalSource: cell(row, idx, "signal_source"),

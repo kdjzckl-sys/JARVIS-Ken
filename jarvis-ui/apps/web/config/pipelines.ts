@@ -34,6 +34,22 @@ export interface Qual {
   reason: string; // one-line kill reason when disqualified
 }
 
+/**
+ * The per-channel contact handles BMW enriches and dyno routes outbound on
+ * (email→cruise, social→apex, referral→paddock, phone+consent→spark). Optional
+ * and additive — a missing handle just drops that channel at routing time. Phone
+ * is captured for lambo's warm calls on reply, not as a cold channel.
+ */
+export interface DealChannels {
+  email?: string;
+  phone?: string;
+  linkedin?: string;
+  twitter?: string;
+  instagram?: string;
+  referral?: string; // intro path and/or named mutuals — paddock's fuel
+  sms_consent?: boolean; // logged TCPA consent — gates spark (a follow-up, never cold)
+}
+
 export interface Deal {
   id: string; // kebab of title — the dedupe key
   title: string; // company (Auctus) / person (D2D)
@@ -45,6 +61,8 @@ export interface Deal {
   source: string; // BMW CSV slug (Auctus) / area (D2D)
   priority: Priority; // Kenneth's R/Y/G override — beats band for sort; null = unset
   qual: Qual;
+  /** Outbound contact handles (BMW-enriched, dyno-routed). Absent on older deals. */
+  channels?: DealChannels;
   notes: string;
   created: string; // YYYY-MM-DD
   updated: string; // YYYY-MM-DD

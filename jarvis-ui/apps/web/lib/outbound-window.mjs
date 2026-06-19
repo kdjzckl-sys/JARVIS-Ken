@@ -10,8 +10,14 @@
  * enforces that rule in one place. No imports — runs under `node --test`.
  */
 
-/** The channel agents dyno fans verified leads out to, in display order. */
-export const OUTBOUND_CHANNELS = /** @type {const} */ (["cruise", "apex", "spark", "lambo"]);
+/**
+ * The cold channel agents dyno fans verified leads out to, in display order.
+ * lambo is deliberately NOT here — it is not a cold channel. It owns every
+ * REPLY: the instant a lead responds on any channel, lambo claims it, moves it
+ * out of the outbound window, and the channel agents go silent on it. Its count
+ * surfaces as `handed_to_lambo`, not as a routed channel.
+ */
+export const OUTBOUND_CHANNELS = /** @type {const} */ (["cruise", "apex", "paddock", "spark"]);
 
 /**
  * The stage keys that form the outbound window: the first two columns of a

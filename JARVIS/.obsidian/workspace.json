@@ -24,10 +24,24 @@
             "id": "ccae23807a3405c0",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
+              "type": "markdown",
+              "state": {
+                "file": "wiki/index.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "index"
             }
           }
         ],
@@ -204,6 +218,10 @@
   },
   "active": "ccae23807a3405c0",
   "lastOpenFiles": [
+    "wiki/pages/sources/2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate.md",
+    "wiki/pages/concepts/agentic-evaluation.md",
+    "wiki/pages/concepts/llm-agent-skill-revision.md",
+    "wiki/pages/sources/2026-06-18-skillrevise-improving-llm-authored-agent-skills-via-trace-co.md",
     "wiki/raw/agents/kenny/markets-2026-06-19-post-close.md",
     "wiki/raw/agents/kenny/2026-06-19-markets-close.md",
     "wiki/raw/agents/kenny/2026-06-19-post-close.md",
@@ -230,10 +248,6 @@
     "wiki/pages/concepts/sales-and-trading.md",
     "wiki/raw/agents/ultron/2026-06-16-prop-signal-enterprise-sprint.md",
     "wiki/raw/agents/ultron/2026-06-09-odysseus-parts-audit.md",
-    "wiki/raw/agents/ultron/2026-06-09-email-triage-hermes-agent-spec.md",
-    "wiki/raw/agents/ultron/2026-05-31-propsignal.md",
-    "wiki/raw/agents/mercedes/2026-06-15-mortgage-origination.md",
-    "wiki/raw/agents/mercedes/2026-06-01-propsignal-knowledge-base-data-sources.md",
     "wiki/raw/agents/maybach",
     "wiki/raw/agents/vision/2026-06-16-alt-ego-production-readiness-standard.md.tmp.27240.fa3be0f62295",
     "wiki/index.md.tmp.23704.73ba59237d9d",

@@ -9,9 +9,12 @@
  *   3. Verifies each in-window lead against what is actually in the record:
  *        - ICP fit      → qual.disqualified / qual.fit
  *        - DNC / unreachable → notes scan (compliance + reachability)
- *        - email/phone/LinkedIn/consent → extracted from subtitle + notes + next_action
- *      and routes each cleared channel (email→cruise, phone→lambo, LinkedIn→apex,
- *      phone+consent→spark).
+ *        - email/social/referral/phone/consent → deal.channels (BMW-enriched) first,
+ *          then a text scan of subtitle + notes + next_action as fallback
+ *      and routes each cleared cold channel (email→cruise, social[LinkedIn/X/IG]→apex,
+ *      referral path→paddock, phone+consent→spark — spark only as a FOLLOW-UP, never a
+ *      first touch, so it also needs another channel cleared). lambo is NOT a cold
+ *      channel: it owns replies, counted as `handed_to_lambo` (deals at stage `replied`).
  *   4. Writes the real routing snapshot to areas/auctus/bmw/outbound.json.
  *
  * DRY-RUN means: it sends NOTHING and moves NO cards — it only reads the board and
@@ -51,7 +54,13 @@ const FIT_MIN = 20; // qual.fit (0–50) below this = too weak to work outbound 
 
 const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
 const PHONE_RE = /(?:\+?\d[\d\-.\s()]{8,}\d)/;
-const LINKEDIN_RE = /linkedin\.com\/(?:in|company)\//i;
+// Personal profile ONLY — apex needs the decision-maker, so a `/company/` page
+// is not a social-identity match and must not clear the social channel.
+const LINKEDIN_RE = /linkedin\.com\/in\//i;
+const TWITTER_RE = /(?:twitter\.com\/|x\.com\/|(?:^|\s)@[A-Za-z0-9_]{2,15}\b)/i;
+const INSTAGRAM_RE = /instagram\.com\/|(?:^|\s)ig[:\s]/i;
+// A real warm-intro path or named mutual connection — paddock's only fuel.
+const REFERRAL_RE = /\b(?:warm intro|intro(?:duction)? (?:via|from|through)|referr(?:al|ed)|mutual(?:s| connection)|introduced by|knows? (?:our|a)|via (?:a )?(?:client|mutual|connection))\b/i;
 const CONSENT_RE = /\b(?:consent|opted[-\s]?in|opt[-\s]?in|sms ok|texting ok|agreed to (?:be )?text)\b/i;
 const DNC_RE = /\b(?:do not (?:call|contact)|dnc|unsubscribe|remove me)\b/i;
 const UNREACHABLE_RE = /\b(?:unreachable|couldn'?t (?:get|reach)|bad number|wrong (?:number|contact)|no (?:phone|email|contact) (?:found|on file))\b/i;
@@ -65,19 +74,32 @@ function verify(deal) {
   if (DNC_RE.test(text)) return { cleared: [], blocked: "dnc/suppressed" };
   if ((q.fit ?? 0) < FIT_MIN) return { cleared: [], blocked: "low-fit" };
 
-  const hasEmail = EMAIL_RE.test(text);
-  const hasPhone = PHONE_RE.test(text);
-  const hasLinkedin = LINKEDIN_RE.test(text);
-  const hasConsent = CONSENT_RE.test(text);
+  // Structured handles BMW enriched (deal.channels) are authoritative; fall back
+  // to a text scan of subtitle/notes for older or manually-entered deals.
+  const ch = deal.channels && typeof deal.channels === "object" ? deal.channels : {};
+  const hasEmail = Boolean(ch.email) || EMAIL_RE.test(text);
+  const hasPhone = Boolean(ch.phone) || PHONE_RE.test(text);
+  const hasSocial =
+    Boolean(ch.linkedin || ch.twitter || ch.instagram) ||
+    LINKEDIN_RE.test(text) ||
+    TWITTER_RE.test(text) ||
+    INSTAGRAM_RE.test(text);
+  const hasReferral = Boolean(ch.referral) || REFERRAL_RE.test(text);
+  const hasConsent = ch.sms_consent === true || CONSENT_RE.test(text);
 
+  // Cold channels first — these can open a conversation.
   const cleared = [];
   if (hasEmail) cleared.push("cruise");
-  if (hasLinkedin) cleared.push("apex");
-  if (hasPhone) cleared.push("lambo");
-  if (hasPhone && hasConsent) cleared.push("spark");
+  if (hasSocial) cleared.push("apex");
+  if (hasReferral) cleared.push("paddock");
+
+  // spark is a FOLLOW-UP only, never a first touch: it needs phone + logged
+  // consent AND at least one other channel already opening the thread.
+  if (hasPhone && hasConsent && cleared.length > 0) cleared.push("spark");
 
   if (cleared.length === 0) {
-    // ICP-fit, not suppressed, but no reachable channel sits in the record.
+    // ICP-fit, not suppressed, but no COLD channel sits in the record. A bare
+    // phone is NOT a cold channel here — it's for lambo's warm calls on reply.
     return { cleared: [], blocked: UNREACHABLE_RE.test(text) ? "marked-unreachable" : "needs-enrichment" };
   }
   return { cleared, blocked: null };
@@ -93,6 +115,9 @@ function main() {
   }
   const deals = Array.isArray(dealsFile.deals) ? dealsFile.deals : [];
   const window = leadsInOutboundWindow(deals, WINDOW_KEYS);
+  // lambo owns every reply: a lead that responded has moved to `replied` and out
+  // of the outbound window. That count is the handoff, not a routed cold channel.
+  const handedToLambo = deals.filter((d) => d && d.stage === "replied").length;
 
   const routed = {};
   for (const ch of OUTBOUND_CHANNELS) routed[ch] = { count: 0, leads: [] };
@@ -122,6 +147,7 @@ function main() {
     window: { stages: WINDOW_KEYS, leads_in_window: window.length },
     verified,
     blocked,
+    handed_to_lambo: handedToLambo,
     routed,
     _dryrun: {
       mode: "heuristic-local",
@@ -137,6 +163,7 @@ function main() {
   console.log(`  leads in window : ${window.length}  (of ${deals.length} total deals)`);
   console.log(`  verified (≥1 ch): ${verified}`);
   console.log(`  blocked         : ${blocked}`);
+  console.log(`  → lambo (replied) : ${handedToLambo}`);
   console.log(`  routed →`);
   for (const ch of OUTBOUND_CHANNELS) console.log(`    ${ch.padEnd(7)}: ${routed[ch].count}`);
   console.log(`  blocked reasons →`);

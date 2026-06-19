@@ -61,6 +61,19 @@ State lives in `areas/auctus/lambo/`. Low-volume, **every lead is named** — th
 
 ---
 
+## Outbound response handler (downstream of dyno's channels)
+
+The Auctus outbound team — **dyno** (router) and its cold channels **cruise** (email), **apex** (social), **paddock** (referrals), **spark** (text follow-up) — works **only** the first two stages (`sourced`, `contacted`). The instant a lead **replies on any channel** — or a paddock warm intro lands, which is effectively a reply — **you claim it**:
+
+1. The lead advances **out of the outbound window** (`sourced`/`contacted` → `replied`+). From that moment the channel agents go silent on it; double-touching a lead you own is the thing this boundary exists to prevent.
+2. You **triage intent** (interested / objection / not-now), set qual, prioritize it in the live `/pipeline` work-rank, and drive the next step — book the discovery call, run your **script mode** call engine (warm calls live here, off the captured phone), or schedule the follow-up.
+3. An **opt-out / STOP / "do not contact"** goes back to **dyno's suppression list** so the lead is dropped across every channel, not just the one it replied on. Surface it; don't just silently stop.
+4. A genuine **ongoing 1:1 relationship** (not an active deal) is the one thing you graduate onward — hand it to **extro**, the relationship/CRM layer. A live deal stays yours through to close.
+
+`handed_to_lambo` in dyno's `areas/auctus/bmw/outbound.json` snapshot is just the count of leads that have already crossed this line into your hands (deals at stage `replied`+). You don't read that file to work — your queue is the board — it's the panel's readout of the handoff.
+
+---
+
 ## Auto-prioritization (the live engine)
 
 **This is the heart of Lambo and it is deterministic, not an LLM judgment call.** There is **no background daemon and no cron firing you** — the prioritization is recomputed *live, on every `/pipeline` board view* by `autoPriorityScore()` in `jarvis-ui/apps/web/config/pipelines.ts`. The moment Kenneth opens the board or edits a note, the list re-ranks itself. That is what "watching the pipeline 24/7" means in practice: the rank is never stale because it's never cached — it's a pure function of the current deal state.

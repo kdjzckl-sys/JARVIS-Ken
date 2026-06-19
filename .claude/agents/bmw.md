@@ -129,10 +129,20 @@ Accessed YYYY-MM-DD. Tiers: **primary** (state regulator directory, official org
 One row per lead. Columns (in this order):
 
 ```
-company,industry,hq_city,hq_state,revenue_band,headcount,decision_maker_name,title,phone,phone_confidence,linkedin_url,email_pattern,email_confidence,signal,signal_source,fit,signal_score,reachability,notes
+company,industry,hq_city,hq_state,revenue_band,headcount,decision_maker_name,title,phone,phone_confidence,linkedin_url,twitter,instagram,referral_intro_path,referral_mutuals,email_pattern,email_confidence,sms_consent,signal,signal_source,fit,signal_score,reachability,notes
 ```
 
 `decision_maker_name` and `phone` are **required, load-bearing columns** — a row without a named DM and a number to reach them is an incomplete lead (see Rules). `phone_confidence` mirrors `email_confidence`: `verified` (direct dial / mobile caught on a real source), `main-line` (firm's published main/office number, not the DM's direct line), `guessed` (inferred, uncorroborated), or blank (none found).
+
+### Outbound channel enrichment (the handles dyno routes on — added 2026-06-19)
+
+dyno fans each verified lead out to every cold channel it carries a real handle for, so **attempt every active-channel field** — a missing handle just drops that one channel at routing time, it doesn't block the lead. Per channel:
+
+- **`linkedin_url` / `twitter` / `instagram`** — the DM's real, identity-matched social handles (LinkedIn primary). Feeds **apex**. **For LinkedIn the goal is the decision-maker's personal profile (`linkedin.com/in/...`), NOT the brokerage's company page (`/company/...`).** apex DMs a person, not a firm — a company page is dropped at ingest and never clears apex, so it's effectively a blank. Hunt the DM's `/in/` profile: firm "our team"/agent pages that link out, the state license roster name + LinkedIn search, the email-pattern name match. Same identity bar as the name — a guessed profile is worse than a blank one. If you can only find the company page, leave `linkedin_url` blank and note the DM profile as a gap.
+- **`referral_intro_path` / `referral_mutuals`** — a genuine warm-intro path (e.g. `via Hoboken CRE group`) and/or named mutual connection(s), semicolon-separated. Feeds **paddock**, the highest-converting channel. Only a real path — never a guessed "they probably know someone." Blank is the honest default; most cold leads have none.
+- **`sms_consent`** — `yes` only with logged prior express consent on file (cite it in `notes`); blank/`no` otherwise. Feeds **spark**, but spark is follow-up-only, so consent alone never opens a thread. Never infer consent — absent record = no consent.
+
+Same no-fabrication bar as phone/email: an unconfirmed handle, intro path, or consent record ships **blank**, never guessed. These columns are additive — `decision_maker_name` and `phone` remain the load-bearing ones, and the pipeline ingest keys on headers so the new columns don't disturb intake.
 
 ### State log (separate from the wiki)
 
@@ -142,7 +152,7 @@ Append a one-line dated entry to `areas/auctus/bmw/state.md`. Format: `YYYY-MM-D
 
 Every verified lead flows into the Auctus pipeline at `sourced` **without you writing `deals.json`**. The jarvis-ui ingest (`lib/bmwIngest.ts`) reads **every CSV in `JARVIS/wiki/raw/agents/bmw/`**, dedupes by company, and enters net-new companies as `sourced` deals automatically — idempotent, never overwriting a deal the board/Lambo already moved. Lambo's 15-min tick reconciles and enriches.
 
-So your only intake job is the one you already do: **write a clean CSV** with the load-bearing columns (`company`, `decision_maker_name`, `phone`, `fit`, `signal_score`, `reachability`, `signal_date`). New leads appear in the board's **Sourced** column within one poll. Do **not** hand-write `deals.json` or `log.csv` — that's Lambo's store, and double-writing would fight the ingest.
+So your only intake job is the one you already do: **write a clean CSV** with the load-bearing columns (`company`, `decision_maker_name`, `phone`, `fit`, `signal_score`, `reachability`, `signal_date`) **plus the outbound channel columns** (`email`/`email_pattern`, `linkedin_url`, `twitter`, `instagram`, `referral_intro_path`, `referral_mutuals`, `sms_consent`). The ingest carries those handles into each deal's structured `channels` block — which is exactly what **dyno** routes on (email→cruise, social→apex, referral→paddock, phone+consent→spark). A handle you leave blank simply drops that channel; a handle you fill lights it up. New leads appear in the board's **Sourced** column within one poll, already routable. Do **not** hand-write `deals.json` or `log.csv` — that's Lambo's store, and double-writing would fight the ingest.
 
 ### Tell Kenneth what's next
 

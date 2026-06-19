@@ -1,5 +1,5 @@
-/** Channel agents dyno routes verified leads to. */
-export type OutboundChannel = "cruise" | "apex" | "spark" | "lambo";
+/** Cold channel agents dyno routes verified leads to (lambo owns replies, not a channel). */
+export type OutboundChannel = "cruise" | "apex" | "paddock" | "spark";
 
 export const OUTBOUND_CHANNELS: readonly OutboundChannel[];
 

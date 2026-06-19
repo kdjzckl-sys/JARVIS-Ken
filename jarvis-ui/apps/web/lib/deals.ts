@@ -10,6 +10,7 @@ import {
   type PipelineKey,
   type DealsFile,
   type Deal,
+  type DealChannels,
   type Priority,
 } from "@/config/pipelines";
 
@@ -50,6 +51,23 @@ function emptyFile(key: PipelineKey): DealsFile {
   return { pipeline: key, updated: "", deals: [] };
 }
 
+/**
+ * Coerce the outbound channel handles, dropping empties so an absent block stays
+ * absent (JSON.stringify omits `undefined`). Keeps deals.json clean and gives
+ * dyno only real handles to route on. Returns undefined when nothing is present.
+ */
+function normChannels(raw: unknown): DealChannels | undefined {
+  if (!raw || typeof raw !== "object") return undefined;
+  const r = raw as Record<string, unknown>;
+  const c: DealChannels = {};
+  for (const k of ["email", "phone", "linkedin", "twitter", "instagram", "referral"] as const) {
+    const v = r[k];
+    if (typeof v === "string" && v.trim()) c[k] = v.trim();
+  }
+  if (r.sms_consent === true) c.sms_consent = true;
+  return Object.keys(c).length ? c : undefined;
+}
+
 /** Coerce a parsed deal to the current schema, recomputing score/band defensively. */
 function normalizeDeal(raw: Partial<Deal>, key: PipelineKey): Deal {
   const cfg = PIPELINES[key];
@@ -78,6 +96,7 @@ function normalizeDeal(raw: Partial<Deal>, key: PipelineKey): Deal {
       disqualified: Boolean(raw.qual?.disqualified),
       reason: raw.qual?.reason || "",
     },
+    channels: normChannels(raw.channels),
     notes: raw.notes || "",
     created: raw.created || stamp || "",
     updated: stamp || "",
@@ -341,23 +360,47 @@ export async function addSourcedDeals(
   incoming: Partial<Deal>[],
 ): Promise<{ added: number; skipped: number; total: number }> {
   const file = await readDeals(key);
-  const ids = new Set(file.deals.map((d) => d.id));
+  const byId = new Map(file.deals.map((d) => [d.id, d]));
+  // The first two stages — the outbound window. Only deals here are routed, so
+  // those are the only existing deals worth backfilling channels onto.
+  const windowKeys = new Set(PIPELINES[key].stages.slice(0, 2).map((s) => s.key));
   let added = 0;
   let skipped = 0;
+  let enriched = 0;
   for (const inc of incoming) {
     const norm = normalizeDeal(inc, key);
-    if (!norm.id || ids.has(norm.id)) {
+    if (!norm.id) {
       skipped++;
       continue;
     }
-    ids.add(norm.id);
+    const existing = byId.get(norm.id);
+    if (existing) {
+      // Channel (re-)enrichment: BMW's CSV is the source of truth for contact
+      // handles, so for a lead still in the outbound window we sync `channels`
+      // to what BMW now ships — adding handles it lacked AND correcting stale
+      // ones (e.g. a company page swapped for the DM's `/in/` profile). Only
+      // when the block actually changed, so re-ingests don't churn the file.
+      // Touches ONLY channels — never the stage/priority/ACV/notes the board or
+      // Lambo may own.
+      if (
+        norm.channels &&
+        windowKeys.has(existing.stage) &&
+        JSON.stringify(norm.channels) !== JSON.stringify(existing.channels)
+      ) {
+        existing.channels = norm.channels;
+        enriched++;
+      }
+      skipped++;
+      continue;
+    }
+    byId.set(norm.id, norm);
     norm.created = norm.created || today();
     norm.updated = norm.updated || today();
     file.deals.push(norm);
     added++;
   }
 
-  let changed = added > 0;
+  let changed = added > 0 || enriched > 0;
   if (added > 0) {
     const before = file.deals.length;
     file.deals = file.deals.filter((d) => !DEMO_IDS.has(d.id));

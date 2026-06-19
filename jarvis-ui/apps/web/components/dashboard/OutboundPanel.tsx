@@ -16,9 +16,9 @@ function pct(r: number): string {
 
 const CHANNEL_META: Record<OutboundChannel, { label: string; role: string }> = {
   cruise: { label: "cruise", role: "email" },
-  apex: { label: "apex", role: "linkedin" },
-  spark: { label: "spark", role: "sms" },
-  lambo: { label: "lambo", role: "calls" },
+  apex: { label: "apex", role: "social" },
+  paddock: { label: "paddock", role: "referral" },
+  spark: { label: "spark", role: "text follow-up" },
 };
 
 /** cruise owns deliverability health — surfaced inline on its channel row. */
@@ -40,8 +40,9 @@ function CruiseHealth({ d }: { d: DeliverabilityReport | null }) {
 /**
  * Auctus Outbound panel — replaces the old Email Deliverability card. Surfaces
  * `dyno`'s routing of the leads in the FIRST TWO pipeline stages out to its
- * channel agents (cruise/apex/spark/lambo); deliverability folds in under
- * cruise. Pure presentation of what dyno writes — it never verifies or sends.
+ * cold channel agents (cruise/apex/paddock/spark); deliverability folds in under
+ * cruise, and lambo sits below as the reply-handoff line. Pure presentation of
+ * what dyno writes — it never verifies or sends.
  * No leads in the window → honest empty state. dyno not run yet → pending state.
  */
 export function OutboundPanel({
@@ -71,7 +72,7 @@ export function OutboundPanel({
         </span>
         <span className="text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">
           {hasWindow
-            ? `${count} lead${count === 1 ? "" : "s"} in first 2 stages`
+            ? `${count} lead${count === 1 ? "" : "s"} · Sourced + Contacted`
             : "no leads in window"}
         </span>
       </div>
@@ -134,12 +135,24 @@ export function OutboundPanel({
             })}
           </div>
 
-          <p
-            className="border-t pt-3 text-[10px] leading-relaxed text-[var(--text-faint)]"
+          <div
+            className="flex items-center justify-between gap-3 border-t pt-3"
             style={{ borderColor: "var(--accent-edge)" }}
           >
-            dyno verifies and routes every lead in the first two stages; agents only touch what it
-            clears.
+            <span className="flex items-center gap-2 text-[11px] text-[var(--text-dim)]">
+              <span style={{ color: "var(--accent)" }}>&rarr;</span>
+              lambo owns any lead that replies
+            </span>
+            {report ? (
+              <span className="text-[11px] tabular-nums text-[var(--text-dim)]">
+                {report.handedToLambo} handed off
+              </span>
+            ) : null}
+          </div>
+
+          <p className="text-[10px] leading-relaxed text-[var(--text-faint)]">
+            dyno verifies and routes every lead in the first two stages; the channel agents only
+            touch what it clears, and go silent the instant lambo claims a reply.
           </p>
         </>
       ) : (
@@ -147,7 +160,7 @@ export function OutboundPanel({
           No leads in the first two pipeline stages. When BMW sources leads into{" "}
           <span className="text-[var(--text-faint)]">Sourced</span> or{" "}
           <span className="text-[var(--text-faint)]">Contacted</span>, dyno verifies each and fans
-          the cleared ones out to cruise, apex, spark, and lambo — their routing shows here.
+          the cleared ones out to cruise, apex, paddock, and spark — their routing shows here.
         </p>
       )}
     </div>
