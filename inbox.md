@@ -240,3 +240,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-06-18 20:00] feed-puller dropped 5 new clipping(s) into the triage queue
 [2026-06-19 17:21] vision FAILED — non-JSON output (see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\vision\2026-06-19T17-20-46.log)
 - [2026-06-19 17:21] feed-puller dropped 5 new clipping(s) into the triage queue
+[2026-06-19 17:25] aston ran — JARVIS/wiki/raw/agents/aston/2026-06-19-mortgage-origination-content.md (turns=5, cost=$1.3708)

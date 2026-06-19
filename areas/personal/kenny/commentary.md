@@ -1,23 +1,53 @@
-# Markets read — 2026-06-18 pre-close
+# Markets read — 2026-06-19 | Holiday (Juneteenth)
 
-_As of 15:05 ET._
+_Session: Post-Close / Holiday. US equity and bond markets closed — NYSE, Nasdaq, and US bond markets all dark for Juneteenth. Next session: Monday June 22. Read quality: **reduced** — no intraday flow. All index levels are Wednesday June 18 closing prints. FX running with thin holiday liquidity. The signal today is how Warsh's first meeting reprices Monday's open, not tape action._
 
-## Tape
-Midday thesis held and extended. S&P 500 +0.97% to 7,492, Nasdaq +1.54% to 26,421, Russell +1.69% to 2,967 — the rally broadened through the afternoon with growth and small caps both accelerating, VIX -9% to 16.77. The long end — the key sensitivity flagged at midday — never re-tested 4.50%: 10Y settled in around 4.46%, 30Y -5bp to 4.90%, 2Y flat at 4.20%, so the 2s10s holds ~+26bp. That rate backdrop kept the AI-infra and rate-sensitive cohort bid into the power hour. The day's counter-narrative is Accenture: ACN -18% intraday on a revenue miss, full-year guidance cut, and explicit language on the Iran war carving out $400M in consulting revenue — a blunt read-through on what AI cannibalization + geopolitical demand disruption does to enterprise services budgets even when the index rips. Risk-on close is the call; distribution not visible in the tape data, and the Juneteenth holiday Friday means no session tomorrow — today's latecomers accelerating into it.
+---
+
+## Tape (June 18 close — last live print)
+
+| Index | Level | Change |
+|---|---|---|
+| SPX | 7,500.58 | +1.08% |
+| NDX | 26,517.93 | +1.91% |
+| DJIA | 51,564.70 | +0.14% |
+| RUT | 2,979.77 | +2.12% |
+| VIX | 16.78 | +2.32% |
+
+DJIA flat at +0.14% while NDX runs +1.91% and RUT +2.12% is a clean growth-over-value / small-cap-risk-on print. VIX ticking up +2.32% into a rally day is the tell: someone is buying protection through the holiday — not fading the close.
+
+---
 
 ## Moves that matter
-- **S&P 500** 7,492 (+0.97%), **Nasdaq** 26,421 (+1.54%), **Russell 2000** 2,967 (+1.69%): rally extended and broad into the close — Nasdaq outperformance driven by semi/AI names, Russell's relative strength confirms the curve-flattening-isn't-getting-worse read. (Yahoo Finance, ~15:00 ET)
-- **TSM** $459.00 (+6.21%): the single loudest print in the basket — TSMC flagged by Zacks as a momentum standout amid surging AI chip demand, outrunning even NVDA. Validates the silicon-layer capex theme and flows straight through to the equipment/networking names. (Yahoo Finance, ~14:58 ET)
-- **ACN** $127.66 (-18.17%): opposite side of the ledger — Q3 revenue of $18.7B missed by ~$100M, full-year local-currency growth guide cut to 3-4% from 3-5%, softer bookings, and Iran war carved $400M out of consulting pipeline. Morgan Stanley downgraded to Equal Weight ($177 target from $240); Truist cut to Hold. The read-through: enterprise IT services budgets are under AI-substitution pressure; humans doing slide-deck strategy may be the next casualty. (Yahoo Finance / Seeking Alpha / Bloomberg, ~15:00 ET)
-- **GEV** $1,100.13 (+4.89%): Bernstein initiated with Outperform and $1,206 target, citing the only scaled vertically integrated platform serving the global electricity system with Q1 orders +71% YoY to $18.3B; backlog +$13B QoQ. Running two days of gains into the close. (Yahoo Finance / CoinCentral, ~14:58 ET)
-- **10Y UST** ~4.46% (flat to slightly higher vs. 4.44% midday), **30Y** 4.90% (-5bp), **2Y** 4.20% (flat): long end held the line — the pre-close sensitivity didn't trigger. 2s10s ~+26bp, curve structure constructive. (Yahoo Finance / ycharts / tradingeconomics, ~15:00 ET)
-- **Gold** $4,240.50 (-3.22%), **WTI** $75.65 (-0.47%), **Brent** $79.51 (-0.05%): gold resumed its Iran-deal selloff from midday and pushed through -3%; crude partially stabilized after midday's -3% flush, still -0.5% — the geopolitical premium is out, now the question is where the new floor is. (Yahoo Finance, ~14:49 ET)
+
+- **Warsh holds, signals hike — killed forward guidance.** June 17 FOMC: rates held at 3.50–3.75%. Median dot for year-end 2026 revised UP to 3.8% from 3.4% in March — a 40bp hawkish shift driven explicitly by Iran-war inflation risk. Warsh's communique ran 130 words vs. 341 in April. He is deliberately removing Fed communication as a market backstop; the market now has to price its own uncertainty. That is a structural vol bid, not a one-day blip. (CNBC/NPR, June 17 2026)
+
+- **DXY reclaimed 100, near May 2025 highs.** Dollar index at ~100.9, up ~1% from prior session after the hike signal. BoE and SNB both held rates — monetary divergence is dollar-positive. EUR/USD 1.1469, GBP/USD 1.3237, USD/JPY 161.28. The JPY level at 161 will start testing Ministry of Finance intervention patience — watch that pair Monday. (Yahoo Finance, accessed June 19 2026)
+
+- **Rates: curve positive but narrow.** 2Y at 4.225%, 10Y at 4.451%, 30Y at 4.901%. 2s10s spread +22.6bps — positive slope, but if the hike signal materializes the front end reprices hard. 2Y through 4.40% is the first stress marker to watch. Long-end T-Note futures down -0.27% (holiday thin) — the bond market is not dismissing the hike. (Yahoo Finance, June 19 2026)
+
+- **Iran premium now inside the dot plot.** FOMC minutes explicitly link the rate hike scenario to Iran-war inflation. Geopolitical risk is no longer background noise — it is a formal input to Fed projections. Stalled US-Iran nuclear talks (confirmed today) reinforce the timeline uncertainty. Energy price floors get a bid from that; gold's -3.2% Wednesday selloff may have overshot if talks stay stuck. (Yahoo Finance / CNBC, accessed June 19 2026)
+
+- **AI talent signal: Jumper leaves DeepMind for Anthropic.** John Jumper — Nobel laureate, AlphaFold architect — departing Google DeepMind for Anthropic. Talent-market read: Anthropic is pulling top scientific researchers at a volume that matters. Implication for the AI-infra basket is mixed: GOOGL model leadership under pressure; Anthropic private so no direct equity play, but the competitive intensity in foundation models drives more compute demand across the board, net positive for NVDA/AVGO/TSM. (Yahoo Finance News, accessed June 19 2026)
+
+---
 
 ## AI-infra basket
-Full bid into the close. TSM +6.2% is the headline — the foundry call on AI chip demand is being priced in real time. AVGO +3.9% ($408), AMD +3.6% ($531), NVDA +2.6% ($210) anchor silicon. VRT +6.0% ($318) holds its NVIDIA 800V co-development premium. CRDO +5.1% ($262) on record FY26 results (revenue tripled YoY). ETN +3.1% ($422) in power/grid; GEV +4.9% is the grid capex story. ANET +2.4% ($169) in networking. DLR +0.3%, EQIX flat — REITs lagging the operating names, duration headwind still present even with the long end stable. The basket is outrunning the Nasdaq by roughly 2-4x today; when risk comes back in after a hawkish macro jolt, the capex-supercycle names absorb it first.
+
+No live print today. Wednesday's close had the full basket in bid: TSM +6.2% was the loudest print, followed by CRDO +5.1%, VRT +6.0%, GEV +4.9%. Entering the long weekend, the basket is outrunning the Nasdaq by 2-4x on the day. Key risk into Monday: Warsh's hike signal is rate-negative for long-duration growth, but AI capex orders are near-term earnings, not terminal-value dependent. GEV (backlog +$13B QoQ, orders +71% YoY per Wednesday's Bernstein initiation) and CRDO (revenue tripled YoY) are the names with the most fundamental insulation from a rates shock. DLR and EQIX are the most exposed — data-center REIT cap rates price off the 10Y; if 10Y extends toward 4.7% the REITs re-rate negatively first. NVDA and AVGO are the read-through on whether the buildout thesis survives a hawkish Fed — both held well through Wednesday. Watch them at Monday open.
+
+---
 
 ## Deals & IPOs
-SpaceX ($SPCX) IPO aftermath still the dominant deal-flow story: priced $135/share (June 11), closed first day +19% at $161 and a $2.1T market cap, then announced a $60B all-stock acquisition of Cursor (AI coding) four days post-IPO. Deal expected to close Q3 2026; strategic rationale is plugging xAI into Cursor's $4B ARR and 1M+ paying-user install base. ACN's collapse today adds a secondary M&A read: if AI is replacing consulting headcount, acquirers and PE will test which parts of legacy consulting are defensible vs. which are margin sinkholes — watch for sector consolidation. Accenture separately announced $4.18B in cybersecurity deals as a partial offset (Seeking Alpha), which is the right area to be buying vs. the generalist book. (TechCrunch / Bloomberg / Seeking Alpha, accessed 2026-06-18)
+
+Holiday quiet. No new deal flow confirmed today. Carry forward from Wednesday: SpaceX ($SPCX) post-IPO Cursor ($4B ARR AI coding) acquisition pending Q3 close; ACN's -18% Wednesday raised the read-through question of whether generalist IT services is a consolidation target or a margin sinkhole — expect that thesis to be tested Monday if any peer confirms bookings pressure. IPO calendar for next 30 days: no specific names confirmed in today's pull.
+
+---
 
 ## The sensitivity
-**ACN's read-through to IT services + consulting demand.** The risk into Monday (markets closed Friday for Juneteenth) is that ACN's -18% is a canary: enterprise clients are pulling generalist consulting spend as they reroute budgets toward AI tooling, and any peer — IBM, Capgemini, Cognizant, even MSFT Professional Services — that reports similar bookings softness will re-open the question of whether the AI capex trade is a zero-sum shift from labor-intensive IT services to silicon. If that narrative gains Monday and drags IT services peers down, the tech index headline stays firm (semi/infra) but the "AI rising tide lifts all boats" story cracks. Magnitude: ACN is an $80B market cap company; contagion to Cognizant, CTSH, Capgemini ADRs could add -5% to -10% to that cohort. The bull close needs ACN to be idiosyncratic (Iran exposure specific, federal book specific) rather than structural.
+
+**Warsh killed the Fed put and put a hike back in the dot.** That is the one thing to carry. The market closed Wednesday +1% as if the hold was dovish; the fine print says the next move is more likely UP than down, with a hawkish new chairman who is explicitly not going to telegraph his moves. Monday's open is the first full session where that information is fully digested. If June CPI (due next week) or any payrolls surprise comes in hot, the repricing is immediate and the 2Y leads. Watch 2Y/10Y spread into Monday — a narrowing curve (2Y rising faster than 10Y) tells you the hike signal is being believed. That scenario is negative for rate-sensitive growth (REITs, long-duration tech) and positive for the dollar and financials (steeper short-end NIM). The AI-infra basket is the open question: durable capex cycles survive rate shocks if the earnings are real; the next earnings round will tell you.
+
+---
+
+_Sources: Yahoo Finance (indices, FX, yields — June 18-19 2026 closing levels, accessed 2026-06-19); CNBC [Fed June 2026 rate decision](https://www.cnbc.com/amp/2026/06/17/fed-interest-rate-decision-june-2026.html); NPR [Warsh first meeting](https://www.npr.org/2026/06/17/nx-s1-5860084/fed-chief-warsh-first-fomc-meeting); Yahoo Finance [Juneteenth closure](https://finance.yahoo.com/markets/stocks/articles/stock-market-closed-juneteenth-heres-090308899.html); Yahoo Finance [Juneteenth schedule](https://finance.yahoo.com/markets/stocks/articles/key-closures-juneteenth-markets-2026-182108105.html); StreetStats (VIX); WebSearch (DXY, sector rotation — accessed 2026-06-19). Next US session: Monday June 22._
