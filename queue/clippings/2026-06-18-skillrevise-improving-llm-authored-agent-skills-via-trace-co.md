@@ -2,7 +2,7 @@
 source_id: 2026-06-18-skillrevise-improving-llm-authored-agent-skills-via-trace-co
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-06-18-skillrevise-improving-llm-authored-agent-skills-via-trace-co.md
 queued: 2026-06-19 17:43:34
-status: pending
+status: ingested
 ---
 
 # Brief: SkillRevise – Execution-Grounded Agent Skill Refinement
