@@ -237,3 +237,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-18 15:08] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-18-markets-preclose.md (turns=12, cost=$1.6446)
 [2026-06-18 16:39] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-18-markets-close.md (turns=20, cost=$0.6552)
 [2026-06-18 18:15] kenny ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-06-18T18-11-49.log) (turns=1, cost=$0)
+- [2026-06-18 20:00] feed-puller dropped 5 new clipping(s) into the triage queue
