@@ -48,9 +48,30 @@ June 18 was a semiconductor day, not a broad infra day. Intel and Micron drove t
 
 ---
 
+## Sector Scorecard (June 18, all confirmed via Yahoo Finance)
+
+| Sector | ETF | Close | Chg% |
+|---|---|---|---|
+| Technology | XLK | $191.44 | +3.04% |
+| Consumer Discretionary | XLY | $117.16 | +1.45% |
+| Industrials | XLI | $180.91 | +0.73% |
+| Utilities | XLU | $44.76 | +0.67% |
+| Comm. Services | XLC | $109.45 | +0.23% |
+| Real Estate | XLRE | $43.86 | -0.25% |
+| Materials | XLB | $51.81 | -0.40% |
+| Consumer Staples | XLP | $83.30 | -0.45% |
+| Health Care | XLV | $149.40 | -0.87% |
+| Financials | XLF | $53.57 | -0.89% |
+| Energy | XLE | $53.77 | -1.65% |
+
+XLK +3.04% led by ~280bps over the second-best sector. Energy dead last on Iran MOU; XLF soft as hawkish rate signal creates curve uncertainty for NIM timing.
+
+---
+
 ## Deals & IPOs
 
 - **Apple-Intel chip manufacturing partnership** (Trump announcement June 18, WSJ preliminary May 2026). Deal terms, financial structure, and timeline TBD. Neither company confirmed yet.
+- **Accenture (ACN) -18% post-earnings** — not a deal, but relevant for M&A thesis: ACN at 10.9x trailing earnings is the cheapest it has been in years. If consulting margins keep compressing, PE consolidation (private IT services roll-ups) becomes the exit. Watch IBM commentary Monday.
 - **MDA Space / Blue Canyon Technologies** — announced June 19. Canadian space-tech acquires US-based satellite bus manufacturer. Defense/space adjacency; no direct equities impact on the watchlist.
 
 ---
