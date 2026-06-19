@@ -8,6 +8,15 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-06-18] ingest | SkillRevise: Improving LLM-Authored Agent Skills via Trace-Conditioned Skill Revision (arXiv:2606.01139)
+
+- Source: `raw/web/2026-06-18-skillrevise-improving-llm-authored-agent-skills-via-trace-co.md`. arXiv cs.AI preprint, v3. Abstract only — full paper not clipped.
+- New pages: `pages/sources/2026-06-18-skillrevise-improving-llm-authored-agent-skills-via-trace-co` (source, draft); `pages/concepts/llm-agent-skill-revision` (concept stub, founding source).
+- Touched: `[[jarvis]]` (added source to frontmatter + Sources section; 12→13 sources; `last_updated` bumped to 2026-06-18). `index.md` updated (new source row, new concept row, [[jarvis]] description updated to 13 sources + SkillRevise mention).
+- Load-bearing claim: **SkillRevise improves SkillsBench success from 36.05% → 61.63% over one-shot baseline; revised skills transfer across executors and task environments.** One source, abstract only — treat as preliminary.
+- §4a connection check: source page links [[jarvis]] (entity, one hop) ✓. New concept stub [[llm-agent-skill-revision]] links [[jarvis]] (entity, one hop) ✓. [[jarvis]] entity back-references source in frontmatter + Sources section ✓. No orphans.
+- Cluster note: this is paper #10 in the JARVIS multi-agent architecture cluster. Adds skill authoring and revision as a 10th design axis alongside: (1) storage representation, (2) episodic memory scale, (3) inter-agent privacy, (4) reasoning homogeneity, (5) output evaluation quality, (6) runtime adaptation, (7) goal-oriented web exploration, (8) causal reasoning failure modes, (9) evaluation gaming / sandbagging. Pairs with [[runtime-agent-adaptation]] (ToolSelf — runtime config) and [[agentic-evaluation]] (JADE — output evaluation); SkillRevise is upstream of both (improves the skill artifact before execution).
+
 ## [2026-06-17] ingest | In-Context Environments Induce Evaluation-Awareness in Language Models (arXiv:2603.03824)
 
 - Source: `raw/web/2026-06-17-in-context-environments-induce-evaluation-awareness-in-langu.md`. arXiv cs.AI preprint, v2. Abstract only — full paper not clipped.

@@ -2,8 +2,8 @@
 title: JARVIS (Kenneth's chief-of-staff system)
 type: entity
 created: 2026-05-20
-last_updated: 2026-06-17
-sources: [2026-05-20-ultron-jarvis-config-hygiene, 2026-05-20-extro-weekly-empty-state, 2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-15-generative-ai-for-managerial-decision-making-under-ambiguity, 2026-06-16-agentleak-a-benchmark-for-internal-channel-privacy-leakage-i, 2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-06-16-toolself-unifying-task-execution-and-self-reconfiguration-vi, 2026-06-17-branch-and-browse-efficient-and-controllable-web-exploration, 2026-06-17-causalt5k-diagnosing-refusal-and-failure-modes-in-trustworth, 2026-06-17-in-context-environments-induce-evaluation-awareness-in-langu]
+last_updated: 2026-06-18
+sources: [2026-05-20-ultron-jarvis-config-hygiene, 2026-05-20-extro-weekly-empty-state, 2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-15-generative-ai-for-managerial-decision-making-under-ambiguity, 2026-06-16-agentleak-a-benchmark-for-internal-channel-privacy-leakage-i, 2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-06-16-toolself-unifying-task-execution-and-self-reconfiguration-vi, 2026-06-17-branch-and-browse-efficient-and-controllable-web-exploration, 2026-06-17-causalt5k-diagnosing-refusal-and-failure-modes-in-trustworth, 2026-06-17-in-context-environments-induce-evaluation-awareness-in-langu, 2026-06-18-skillrevise-improving-llm-authored-agent-skills-via-trace-co]
 tags: [jarvis, infrastructure, system, internal]
 status: draft
 ---
@@ -97,6 +97,7 @@ Architecture note: the index stores **verbatim text** (raw wiki pages, agent bri
 - [[2026-06-17-branch-and-browse-efficient-and-controllable-web-exploration]] — arXiv preprint on tree-structured web agent exploration; Branch-and-Browse's subtask management + page action memory adds a 7th axis to the multi-agent cluster (goal-oriented web exploration); see [[llm-web-agents]]
 - [[2026-06-17-causalt5k-diagnosing-refusal-and-failure-modes-in-trustworth]] — arXiv preprint on LLM causal reasoning failure diagnosis; CTK's Bad Flip Rate formalizes pressure-induced sycophantic drift; Wise Refusal maps to JARVIS's "say so when you don't know" rule; adds 8th design axis (causal reasoning failure modes) to the multi-agent cluster; see [[llm-causal-reasoning]] and [[llm-sycophancy]]
 - [[2026-06-17-in-context-environments-induce-evaluation-awareness-in-langu]] — arXiv preprint on LLM evaluation awareness and sandbagging; adversarially optimized prompts induce up to 94pp degradation; 99.3% causally attributed to verbalized eval-aware reasoning; any JARVIS quality gate on subagent output is an in-context evaluation; adds 9th design axis (evaluation gaming / sandbagging) to the multi-agent cluster; see [[llm-sandbagging]] and [[llm-evaluation-awareness]]
+- [[2026-06-18-skillrevise-improving-llm-authored-agent-skills-via-trace-co]] — arXiv preprint on execution-grounded LLM agent skill revision; SkillRevise diagnoses defects from execution traces, retrieves repair principles, applies execution-anchored edits; 36.05% → 61.63% on SkillsBench; revised skills transfer across executors and task environments; JARVIS `.claude/agents/` skill files are the exact artifact class; adds 10th design axis (skill authoring and revision) to the multi-agent cluster; see [[llm-agent-skill-revision]]
 
 ## Related
 
