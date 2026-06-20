@@ -49,7 +49,9 @@ function leadToChannels(l: Lead): DealChannels | undefined {
  * Map a BMW lead to a sourced deal. BMW scores fit/signal/reachability 1–5;
  * we seed Lambo's Fit (0–50, "right buyer?") from fit+reachability and leave
  * Intent at 0 (uncontacted) — score/band are recomputed in normalizeDeal. The
- * raw BMW scores + signal date are preserved in notes so nothing is lost.
+ * note leads with BMW's buying-signal TEXT (the "why now" that makes a lead a
+ * meeting, not just a name), then its source, scores, and city — so the card's
+ * notes carry real context instead of bare numbers.
  */
 function leadToDeal(l: Lead): Partial<Deal> {
   const fit5 = num(l.fit);
@@ -58,8 +60,14 @@ function leadToDeal(l: Lead): Partial<Deal> {
   const fit = Math.max(0, Math.min(50, Math.round(((fit5 + reach5) / 2) * 10)));
 
   const noteBits: string[] = [];
+  // Lead with the buying signal itself — what BMW actually found.
+  if (l.signal) {
+    noteBits.push(l.signalDate ? `Signal: ${l.signal} (${l.signalDate})` : `Signal: ${l.signal}`);
+  } else if (l.signalDate) {
+    noteBits.push(`signal ${l.signalDate}`);
+  }
+  if (l.signalSource && l.signalSource.length <= 80) noteBits.push(`src: ${l.signalSource}`);
   if (fit5 || sig5 || reach5) noteBits.push(`BMW fit ${fit5} / signal ${sig5} / reach ${reach5}`);
-  if (l.signalDate) noteBits.push(`signal ${l.signalDate}`);
   if (l.hqCity || l.hqState) noteBits.push([l.hqCity, l.hqState].filter(Boolean).join(", "));
 
   return {

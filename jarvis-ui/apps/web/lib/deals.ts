@@ -77,6 +77,30 @@ function normChannels(raw: unknown): DealChannels | undefined {
   return Object.keys(c).length ? c : undefined;
 }
 
+/**
+ * The note segment shapes the BMW ingest emits (joined by " · "): a Signal line,
+ * a source line, a "signal DATE" line, a "BMW fit.." score line, or a Title-Case
+ * "City, ST". A note made entirely of these is machine-generated and safe to
+ * refresh; anything else means Kenneth typed something and we must NOT clobber it.
+ */
+const MACHINE_NOTE_SEG: RegExp[] = [
+  /^Signal: /,
+  /^src: /,
+  /^signal \d{4}-\d{2}-\d{2}$/,
+  /^BMW fit /,
+  /^([A-Z0-9][\w.'&#/-]*)(\s+[A-Z0-9][\w.'&#/-]*)*,\s*[A-Z]{2}$/, // Title-Case "City, ST"
+];
+
+/** True when every segment of `s` is BMW-generated (or it's blank) — safe to refresh. */
+function isMachineNote(s: string): boolean {
+  const t = (s || "").trim();
+  if (!t) return true;
+  return t.split(" · ").every((seg) => {
+    const x = seg.trim();
+    return x === "" || MACHINE_NOTE_SEG.some((re) => re.test(x));
+  });
+}
+
 /** Coerce a parsed deal to the current schema, recomputing score/band defensively. */
 function normalizeDeal(raw: Partial<Deal>, key: PipelineKey): Deal {
   const cfg = PIPELINES[key];
@@ -451,21 +475,26 @@ export async function addSourcedDeals(
     }
     const existing = byId.get(norm.id);
     if (existing) {
-      // Channel (re-)enrichment: BMW's CSV is the source of truth for contact
-      // handles, so for a lead still in the outbound window we sync `channels`
-      // to what BMW now ships — adding handles it lacked AND correcting stale
-      // ones (e.g. a company page swapped for the DM's `/in/` profile). Only
-      // when the block actually changed, so re-ingests don't churn the file.
-      // Touches ONLY channels — never the stage/priority/ACV/notes the board or
-      // Lambo may own.
-      if (
-        norm.channels &&
-        windowKeys.has(existing.stage) &&
-        JSON.stringify(norm.channels) !== JSON.stringify(existing.channels)
-      ) {
-        existing.channels = norm.channels;
-        enriched++;
+      // (Re-)enrich a lead still in the outbound window from BMW's CSV — the
+      // source of truth for contact handles and signal context. Never touches
+      // stage/priority/ACV the board or Lambo own.
+      let touched = false;
+      if (windowKeys.has(existing.stage)) {
+        // Channels: sync to what BMW now ships — add handles it lacked AND
+        // correct stale ones (e.g. a company page swapped for the DM's profile).
+        if (norm.channels && JSON.stringify(norm.channels) !== JSON.stringify(existing.channels)) {
+          existing.channels = norm.channels;
+          touched = true;
+        }
+        // Notes: refresh BMW's signal/score context — but ONLY while the note is
+        // still machine-generated. The instant Kenneth types a real note, this
+        // guard stops touching it, so his notes are never clobbered by a re-ingest.
+        if (norm.notes && norm.notes !== existing.notes && isMachineNote(existing.notes)) {
+          existing.notes = norm.notes;
+          touched = true;
+        }
       }
+      if (touched) enriched++;
       skipped++;
       continue;
     }

@@ -30,21 +30,32 @@ function companyKey(name: string): string {
  * is his override; everything he hasn't flagged is ordered by qualification and
  * work-rank, recomputed every render.
  *
- * The work order is stage-aware. In the two outbound stages — **Sourced** and
- * **Contacted** — Lambo organizes by **qualification first** (the Fit×Intent
- * score), so the best buyers top the column. In Sourced that's effectively Fit
- * (intent is 0 pre-contact); in Contacted the work-rank tiebreak folds in the
- * note signals (momentum / objections) — qualification *and* notes. Later stages
- * (replied → meeting → proposal) stay work-rank-led, where urgency to act on a
- * live deal should drive the list over raw buyer-fit.
+ * A lead with no phone can't be worked on the pipeline, so it sinks to the bottom
+ * of its priority tier — just above disqualified — regardless of how it scores.
+ * Kenneth's manual R/Y/G flag still wins above that (an explicit green stays up).
+ *
+ * The rest of the work order is stage-aware. In the two outbound stages —
+ * **Sourced** and **Contacted** — Lambo organizes by **qualification first** (the
+ * Fit×Intent score), so the best buyers top the column. In Sourced that's
+ * effectively Fit (intent is 0 pre-contact); in Contacted the work-rank tiebreak
+ * folds in the note signals (momentum / objections) — qualification *and* notes.
+ * Later stages (replied → meeting → proposal) stay work-rank-led, where urgency
+ * to act on a live deal should drive the list over raw buyer-fit.
  */
-function sortDeals(deals: Deal[], stageIndex: number): Deal[] {
+function sortDeals(
+  deals: Deal[],
+  stageIndex: number,
+  hasPhone: (d: Deal) => boolean,
+): Deal[] {
   const today = todayStr();
   const qualLed = stageIndex === 0 || stageIndex === 1; // Sourced or Contacted
   return [...deals].sort((a, b) => {
     if (a.qual.disqualified !== b.qual.disqualified) return a.qual.disqualified ? 1 : -1;
     const pr = priorityRank(a.priority) - priorityRank(b.priority);
     if (pr !== 0) return pr;
+    // No phone → bottom of the tier (can't dial it, can't work it).
+    const ph = (hasPhone(a) ? 0 : 1) - (hasPhone(b) ? 0 : 1);
+    if (ph !== 0) return ph;
     if (qualLed) {
       const qd = (b.qual.score || 0) - (a.qual.score || 0);
       if (qd !== 0) return qd;
@@ -97,11 +108,20 @@ export function PipelineBoard({
     });
   }
 
+  // A lead "has a phone" if BMW surfaced one (phoneByCompany — what the card
+  // shows) or it's in the deal's own channels. Same signal the card renders, so
+  // a "no phone" card and a bottom-sorted card always agree.
+  function hasPhone(d: Deal): boolean {
+    const p = phoneByCompany ? phoneByCompany[companyKey(d.title)] : undefined;
+    return Boolean((p && p.phone) || d.channels?.phone);
+  }
+
   function dealsIn(stageKey: string): Deal[] {
     const idx = config.stages.findIndex((s) => s.key === stageKey);
     return sortDeals(
       deals.filter((d) => d.stage === stageKey),
       idx,
+      hasPhone,
     );
   }
 

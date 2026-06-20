@@ -1,99 +1,84 @@
-# Alt. Ego — Marketing Generation Stack
+# Alt. Ego — Marketing Generation Stack (FREE-first)
 
 **Owner:** Ferrari → Midas → Pagani (the Alt. Ego marketing chain).
-**Standing directive (Kenneth, 2026-06-19):** *Video generation is PRIMARY. Everything else is secondary.* Every concept aims to ship as motion video; stills, audio, design, and 3D exist to feed or finish the video.
+**Standing directive (Kenneth):** video generation is the PRIMARY output; everything else is secondary. **And: the stack must be free.** (2026-06-19)
 
-This file is the canonical toolchain. Each marketing agent carries a compact `## Generation stack (video-primary)` section that points here. When the stack changes, edit this file and the agents inherit it.
-
----
-
-## Tier 0 — PRIMARY: Video generation (Higgsfield connector)
-
-The default output mode. If a concept *can* be a video, it is a video.
-
-### Models (verified in the live catalog 2026-06-19)
-
-| Model | Use it for | Notes |
-|---|---|---|
-| `kling3_0` | Hero / launch pieces | Flagship. Multi-shot, audio sync, motion transfer. Modes `std`/`pro`/`4k`; `sound` on/off (off = cheaper). Start + end frame. |
-| `kling3_0_turbo` | Volume / fast iteration | Budget text-to-video + single start-frame animation. Cheapest fast lane. |
-| `seedance_2_0` | Identity-consistent shots | Reference-driven, keeps a character consistent across shots; start/end frame; native audio. `std` = quality, `fast` = cheaper/lower-tier. |
-| `grok_video_v15` | Cheap image-to-video | xAI preview. Animates exactly one start image; prompt drives motion + sound direction. |
-| `kling2_6` | Cinematic motion / physics | 5s or 10s, advanced physics. |
-| `marketing_studio_video` | Ad / product pieces | The default when the piece is a straight product/ad spot. |
-
-### The core recipe — image-to-video pipeline
-
-Pure text-to-video is the fallback. The reliable path is:
-
-1. **Start frame** (Tier 1, image) — generate or supply the first frame.
-2. **Animate** — feed that frame as `start_image` to a video model. Prompt carries motion, camera, atmosphere.
-3. **Retarget** — 9:16 is primary (TikTok/Reels/Shorts); 1:1 and 16:9 secondary (X/Reddit).
-4. **Finish** — composite captions / on-screen text / end card in Canva (Tier 3), then export.
-
-### Cost & limits (verified 2026-06-19)
-
-- **~7.5 credits / 5s clip** (kling turbo, seedance fast). `get_cost: true` preflights any job — always preflight video before submitting.
-- Always check `balance` before a batch. Respect the concurrency cap (free = 1 concurrent job).
-
-### ⚠️ PLAN GATE (verified 2026-06-19 — load-bearing)
-
-**Video generation requires a Higgsfield *basic* plan or higher. The *free* plan blocks ALL video models** — `kling3_0`, `kling3_0_turbo`, `seedance_2_0` (fast), and `grok_video_v15` each return *"Requires basic plan or higher."* Images run fine on free; video does not.
-
-Current account: **free, 10 credits.** Until it's upgraded:
-- Pagani produces the **shot list + generated start frames + the exact model/prompt each shot would run**, and flags the gate. It does **not** claim a video shipped.
-- The moment the plan is on basic+, the same briefs run end-to-end with no rewrite.
+This file is the canonical toolchain. Each marketing agent carries a compact `## Generation stack (video-primary)` section pointing here. Edit this file; the agents inherit it.
 
 ---
 
-## Tier 1 — SECONDARY: Image generation (Higgsfield)
+## The one hard truth (read this first)
 
-Serves the video (start frames) and standalone stills / key art / carousels.
+**There is no fully-free, headless, on-this-box video generation.** Verified 2026-06-19:
+- **Higgsfield free plan** = images only; every video model is plan-gated to basic+ (paid).
+- **This machine has no discrete GPU** (Intel integrated graphics only). Local open-source video models — LTX-Video, Wan 2.2, HunyuanVideo, Mochi — all need a 16–24 GB NVIDIA card. They will not run here.
+- **`Open-Generative-AI`** (the GitHub repo from the IG caption) is real (20k★, MIT) but its free local video engine (`Wan2GP`) is *bring-your-own-GPU*; its cloud video runs on a **paid Muapi.ai** key.
 
-| Model | Use it for | Notes |
-|---|---|---|
-| `soul_2` | Cinematic stills, start frames, portraits/UGC/editorial | Workhorse. ~0.12 cr each at 2k. Runs on the free plan. |
-| `soul_2` + `soul_id` | A consistent recurring Alt. Ego character | Train a reusable "Soul" from 5–20 photos (~10 min). Use when a persona must look the same across many pieces. |
-| `nano_banana_pro` | 4K, on-image text, diagrams | Cards with real text (e.g. character-sheet teases). |
-| `soul_cast` | Text-only character / avatar | Quick one-off avatar with no reference. |
-| `marketing_studio_image` | Commercial / product / ad stills | Product-led posts. |
+So **free video = a manual step Kenneth runs on a free surface.** The agents do everything *around* that step for free: generate the start frame, write the exact prompt + model, and tell Kenneth which free surface to run it on. The agents never claim a video auto-shipped on this box.
 
 ---
 
-## Tier 2 — SECONDARY: Audio
+## Tier 0 — PRIMARY: Video (free surfaces, manual step)
 
-- **Higgsfield `generate_audio`** / model-native audio — music bed + sound direction inside a Higgsfield video.
-- **ElevenLabs** — Kenneth's voice for VO beds (built, flip on when needed — see JARVIS memory `project_elevenlabs_voice_option1`).
+The recipe is unchanged from the paid stack — **start frame → animate → retarget → finish** — only the animate step moves to a free surface. Ranked best → easiest:
+
+| Path | What it is | Free? | Tradeoff |
+|---|---|---|---|
+| **Google Colab / Kaggle + LTX-Video** | Free cloud GPU (T4) running ComfyUI + LTX-Video (image-to-video, fits free T4, Apache-2.0, native audio) | ✅ truly $0 | Manual notebook run; session time limits (~3–4 h Colab, 30 h/wk Kaggle); not agent-drivable headlessly |
+| **Kaggle / Colab + Wan 2.2** | Same, heavier model, better quality | ✅ $0 | May exceed free T4 VRAM — LTX is the safer free fit |
+| **Free-tier hosted web UIs** | Kling (kling.ai daily free credits), Hailuo/MiniMax, Vidu, Pika, Krea | ⚠️ "free" | Daily caps, watermarks, ToS limits; upload start frame → generate → download |
+| **Open-Generative-AI + Muapi** | The repo's cloud path | ❌ paid | BYO paid key, per-use billing. Optional upgrade, not free. See security note. |
+| **Higgsfield basic+** | The paid connector (agent-drivable headless) | ❌ paid | The only path where the agents auto-generate video end-to-end. ~$9–17/mo. |
+
+**Default free path: Colab + LTX-Video.** Pagani produces the start frame + the exact LTX prompt + the notebook to run; Kenneth runs the cell and drops the clip back for finishing.
+
+Free video models worth knowing (for the manual surface): **LTX-Video** (Lightricks, Apache-2.0, 16 GB-friendly, fastest), **Wan 2.2** (Alibaba, quality leader, heavier), **HunyuanVideo** (Tencent, 13B, cinematic), **Mochi 1** (Genmo).
 
 ---
 
-## Tier 3 — SECONDARY: Design / text-heavy assets (Canva MCP)
+## Tier 1 — SECONDARY: Image (free, agent-drivable today)
 
-Canva is the **finishing/compositing layer**, not the generator. It takes generated video + stills and adds captions, on-screen text, end cards, aspect retargets, brand-template framing, and per-platform exports. Video generation feeds *into* Canva — not the reverse. (This is the inversion of Pagani's old default, where Canva was primary.)
+Start frames + stills + carousels. Priority:
+
+| Tool | Free? | Agent-drivable | Notes |
+|---|---|---|---|
+| **Higgsfield `soul_2`** | ⚠️ free-plan credits | ✅ via connector NOW | 0.12 cr each, ~80 from current balance, then depletes (refill cadence unknown). Best for agent-driven start frames *today*. |
+| **`sd.cpp`** (from Open-Generative-AI, local) | ✅ truly $0, no key, **CPU-ok** | ❌ manual (desktop app) | Z-Image Turbo / Dreamshaper / Realistic Vision run on CPU — slow but free and unlimited. The fallback when Higgsfield credits run out. Runs on *this* Intel box. |
+| **Free-tier hosted** (Flux/SDXL on HF Spaces, Krea free, Leonardo free) | ⚠️ daily caps | ❌ manual | Watermarks / caps vary. |
 
 ---
 
-## Tier 4 — SECONDARY: 3D (Higgsfield `generate_3d`)
+## Tier 2 — SECONDARY: Audio (free)
 
-Image → GLB mesh. Niche — product or 3D-asset use only.
+- **Piper TTS** — local, CPU, free, no GPU. VO beds on this box. (Or **ElevenLabs free tier**, 10k chars/mo, for higher-quality VO.)
+- **Music:** YouTube Audio Library, Pixabay, free-to-use libraries. Never lift trending audio for founder-character pieces (voice gate).
 
 ---
 
-## Founder authentication vs. video-primary (reconciliation)
+## Tier 3 — SECONDARY: Design / finishing (free)
 
-Alt. Ego is founder-led; a fully AI-generated face is a brand risk. The stack resolves the tension with a split:
+- **Canva free** — captions, on-screen text, end cards, aspect retargets, exports. Finishing layer, not the generator.
+- **CapCut free** — does the beat-sync / J-cuts / speed ramps Canva can't (the manual-finishing items Pagani already offloads). Free tier is enough for vertical short-form.
 
-- **Founder-character / brand-core pieces** (the "Kenneth talks to camera" concepts) → founder-captured footage is the spine. AI video is **B-roll and atmosphere around it**, never a synthetic Kenneth.
-- **Atmosphere / archetype / B-roll / concept pieces** (e.g. the runner / tunnel / spotlight montage) → **fully generatable**. Faceless is fine here by design.
+---
 
-Rule of thumb: AI video **supplements** the founder, it does not **impersonate** him. Never generate a synthetic Kenneth face/voice without explicit say-so.
+## The IG-caption repo — verdict & security
+
+`github.com/Anil-matcha/Open-Generative-AI` — **real, MIT, 20k★.** Not a scam itself. But:
+- **"Free" is misleading.** Cloud/video = paid Muapi key. The only free part is local: `sd.cpp` (CPU images — useful here) and `Wan2GP` (video, needs a GPU we don't have).
+- **The IG caption is the sketchy part:** bait account, link withheld behind "comment Higgsfield," "free" overclaim, garbled model names.
+- **Supply-chain risk = the forks.** 3.4k forks exist (e.g. `avabbbb`, `sunnychase`); a DM'd link is exactly how a poisoned fork gets handed to you. **Only ever use the verified original; never a DM link.**
+- **Before it runs anything here:** Ultron-audit (per CLAUDE.md §6 — new tools are a supply-chain gate), and treat any API key as BYO-paid with full key hygiene.
+
+**Use it for:** the free CPU `sd.cpp` image engine as an image fallback. **Don't use it for:** a "free" video claim — that's paid Muapi or a GPU you don't have.
 
 ---
 
 ## Hard rules (inherited by all three agents)
 
-1. **Video-primary.** Default output is motion. Ship a still or text-only piece only when video genuinely can't carry it, or as a start-frame step toward a video.
-2. **Honor the plan gate.** On the free plan, video = shot list + start frames + model/prompt spec, never a claimed export.
-3. **Preflight cost.** `get_cost: true` and check `balance` before generating video. Respect the 1-concurrent-job cap on free.
-4. **No synthetic founder.** AI video supplements Kenneth; it never impersonates his face or voice.
-5. **Never automate publishing.** Kenneth posts every export himself — unchanged from the existing agent rules.
+1. **Video-primary, free-surface.** Default output is motion video; the animate step runs on a free surface (Colab-LTX default, free-tier hosted backup). Agents produce start frame + exact prompt + which surface — never a claimed auto-export on this box.
+2. **Free-first.** Reach for paid (Higgsfield basic+ / Muapi) only when Kenneth explicitly opts to pay for headless end-to-end. Default everything to the free path.
+3. **Honest about the manual step.** Say plainly: "this clip needs you to run the Colab cell / the free web UI." Don't imply the agents generated it.
+4. **No synthetic founder.** AI video supplements Kenneth (B-roll/atmosphere); it never impersonates his face or voice.
+5. **Audit new tools.** Any repo/MCP (incl. Open-Generative-AI) goes through Ultron before it runs. Never a DM'd link or unverified fork.
+6. **Never automate publishing.** Kenneth posts every export himself.
