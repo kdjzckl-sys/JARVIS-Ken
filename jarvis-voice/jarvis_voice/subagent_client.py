@@ -115,6 +115,15 @@ def claude_timeout_for(codename: str) -> int:
     return _CLAUDE_TIMEOUT_FOR.get(codename, _CLAUDE_DISPATCH_TIMEOUT_S)
 
 
+# Heavy claude -p subprocesses are each a full Bun standalone executable + a
+# Claude Code agent session (hundreds of MB to GBs of RAM). Firing several at
+# once — e.g. a mercedes chain launching ultron+vision while 5 Hermes runs are
+# live — exhausts RAM + the Windows paging file and Bun panics (exit 3 /
+# WinError 1455 "paging file too small"). Serialize them: one claude -p at a
+# time, globally. Hermes runs are lighter (HTTP LLM calls) and stay parallel.
+_CLAUDE_CONCURRENCY = threading.Semaphore(1)
+
+
 # Where Hermes installs on Windows. Used to find the launcher if it's not
 # on PATH (PATH inheritance is unreliable from a venv started before
 # install) and to set HERMES_HOME for the dispatch subprocess so profiles
@@ -444,26 +453,33 @@ class SubagentClient:
         if any("dangerously" in a.lower() or "skip-permission" in a.lower() for a in cmd):
             raise RuntimeError("refusing to build a permission-skipping claude command")
 
-        proc = subprocess.Popen(
-            cmd,
-            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-            text=True, encoding="utf-8", errors="replace",
-            cwd=str(self.repo_root),  # repo root so the agent reads real code
-        )
         claude_timeout = claude_timeout_for(codename)
+        # Gate so only one heavy claude -p runs at a time (RAM/pagefile guard).
+        # The agent already shows "thinking" above, so a queued dispatch reads as
+        # working on the dashboard while it waits its turn.
+        _CLAUDE_CONCURRENCY.acquire()
         try:
-            stdout, stderr = proc.communicate(timeout=claude_timeout)
-        except subprocess.TimeoutExpired:
-            _kill_proc_tree(proc.pid)
+            proc = subprocess.Popen(
+                cmd,
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                text=True, encoding="utf-8", errors="replace",
+                cwd=str(self.repo_root),  # repo root so the agent reads real code
+            )
             try:
-                stdout, stderr = proc.communicate(timeout=15)
+                stdout, stderr = proc.communicate(timeout=claude_timeout)
             except subprocess.TimeoutExpired:
-                stdout, stderr = "", ""
-            msg = f"timed out after {claude_timeout}s"
-            bus.set_agent_error(codename, msg)
-            _emit_event({"type": "agent.error", "agent": codename, "correlationId": cid, "error": msg, "ts": _ms()})
-            log.error("Subagent %s (claude) %s", codename, msg)
-            raise RuntimeError(f"{codename} {msg}")
+                _kill_proc_tree(proc.pid)
+                try:
+                    stdout, stderr = proc.communicate(timeout=15)
+                except subprocess.TimeoutExpired:
+                    stdout, stderr = "", ""
+                msg = f"timed out after {claude_timeout}s"
+                bus.set_agent_error(codename, msg)
+                _emit_event({"type": "agent.error", "agent": codename, "correlationId": cid, "error": msg, "ts": _ms()})
+                log.error("Subagent %s (claude) %s", codename, msg)
+                raise RuntimeError(f"{codename} {msg}")
+        finally:
+            _CLAUDE_CONCURRENCY.release()
 
         if proc.returncode != 0:
             err = (stderr or "").strip()[:500]
