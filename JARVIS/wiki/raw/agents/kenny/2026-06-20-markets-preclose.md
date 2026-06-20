@@ -1,47 +1,117 @@
 ---
 agent: kenny
-query: Markets Intelligence pre-close read 2026-06-20
+query: Pre-close markets intelligence pass — 2026-06-20 15:00 ET
 date: 2026-06-20
 subject: Markets / macro / AI-infra basket
 output_type: other
-data_freshness: 2026-06-20
+session: pre-close
+top_number: SPX 7,500.58 (+1.08% June 18 close) — last live print before Juneteenth/weekend closure
+sensitivity_driver: 10Y UST yield (4.49%) — 23bps from DLR/EQIX cap-rate re-rating threshold; May PCE June 25 and Micron AC June 24 are the binary week-ahead events
+data_freshness: 2026-06-20 (live pulls this session; index/yield levels are June 18 closes — last live session before Juneteenth holiday + Saturday)
 ---
 
-# Markets read — 2026-06-20 pre-close
+## Markets Brief — Pre-Close (15:00 ET) | 2026-06-20
 
-_As of 14:21 ET._
+> **Calendar flag:** NYSE/Nasdaq closed Thu June 19 (Juneteenth federal holiday). June 20 is Saturday — no session. All prices are **June 18 closing prints**, the last live tape. CME crude/futures reopen Sunday ~18:00 ET. Next US equity open: **Monday June 22.**
 
-## Tape
+---
 
-Risk-on, extending the post-Warsh FOMC relief trade into the second session after Thursday's Juneteenth close. The single variable driving the day is the Iran deal confirmation: the formal signing ceremony in Switzerland today removes the last Hormuz uncertainty — WTI has collapsed from $99 (May 24 Globex gap-up) to $76.54, draining ~20% of geopolitical risk premium in under four weeks. That does two things simultaneously: it backstops the Fed's hold thesis by softening goods PCE, and it removes the biggest tail risk that was holding IG credit spreads wide and keeping institutional longs hedged. S&P closed Monday at a record 7,554 (+1.65%); Nasdaq closed at 26,684 (+3.07%); both are consolidating, not filling the gap. Into OpEx Friday with no material AH earnings tonight, MOC flow reads buy-side-tilted — short covering from the FOMC bear skew that didn't pay off, and index rebalance proximity. Thin volume argues against reading the tape as conviction.
+### Indices
 
-## Moves that matter
+| Index | Price | Day Chg% | Note |
+|-------|-------|----------|------|
+| S&P 500 (SPX) | 7,500.58 | +1.08% | Full recovery from Wed -1.21% Warsh-Fed selloff |
+| Nasdaq (NDX) | 30,406.19 | +2.48% | Chip-led; Apple-Intel foundry news + AI positioning |
+| Dow (DJIA) | 51,564.70 | +0.14% | Lagged — industrials/financials muted |
+| Russell 2000 (RUT) | 2,979.77 | +2.12% | Led the session; rate-sensitivity + recon positioning |
 
-- **GEV** $1,109.73 (+5.80%, close 6/18; Yahoo Finance accessed 2026-06-20): Biggest single-session move since late 2025 on grid-equipment demand + Iran-deal tailwind on power economics. Holding near record. The AI-energy PPA structure (multi-decade grid contracts) means this is not an oil-price correlated name — Iran deal is mildly additive, not the driver. GEV is the AI-infra basket's cleanest long.
+Week read: SPX net ~flat. The tape absorbed a hawkish dot-plot surprise on June 17 (worst first-Fed-day for a new chair since 1994), then reclaimed all of it on June 18. Constructive — institutional bid absorbed the Warsh shock rather than extending it.
 
-- **NVDA** $210.69 (+2.95%, close 6/18; Yahoo Finance accessed 2026-06-20): Fully retraced the June 4 four-percent chip selloff. Apple-Intel foundry deal (announced June 18) lifted the entire semi complex — read-through is renewed domestic fab commitment backstopping AI-silicon demand. No new catalyst today but the macro floor (Warsh hold) keeps the bid.
+---
 
-- **10Y UST** 4.451% / 30Y 4.901% / 5Y 4.225% / 2Y ~4.20% (Fed H.15/Yahoo Finance, accessed 2026-06-20): Long end not moving post-FOMC. 2s10s ~+25bps and steepening — pricing growth-optionality, not outright hike risk. Nine of eighteen FOMC dots above current FFR (3.50–3.75%) read as tail, not base case. Warsh withheld his own dot; interpreted as dovish by omission.
+### VIX
 
-- **WTI crude** $76.54 (+0.91%, 6/19 close; Yahoo Finance accessed 2026-06-20): Down from $99 in four weeks on Iran deal. Hormuz reopening formally signed today. VST/CEG insulated via long-dated PPAs; ETN/PWR trade on capex cycle, not spot oil. Oil collapse is net positive for AI-infra basket.
+**16.78** | +2.32% (June 18 close) | Direction: mild bid, not spiking
 
-- **Gold** $4,172.90 (-1.72%, 6/19 close; COMEX/Yahoo Finance accessed 2026-06-20): Safe-haven bleed-off mirrors the oil move. DXY 100.85 (6/19 close; Yahoo Finance accessed 2026-06-20). Geopolitical risk premium exiting both simultaneously.
+VIX below 18 alongside positive tape and a hawkish Fed shock = hedges already lean. Absence of a vol spike during the selloff-recovery sequence is a buy-side tell. Structural complacency risk builds if 10Y drifts toward 4.70%.
 
-- **BLK** ~$1,058.85 (close 6/20; search data accessed 2026-06-20): Flat. No catalyst. AUM equity tailwind vs. fixed-income mandate fee uncertainty on hawkish dot overhang.
+---
 
-- **LLY** $1,098.57 (-1.21%, 6/18) / **MRK** $113.87 (-1.36%, 6/18; Yahoo Finance accessed 2026-06-20): Pharma underperforming on sector rotation out of defensives into cyclicals/growth. No company-specific catalysts.
+### Yields
 
-## AI-infra basket
+| Tenor | Yield | Note |
+|-------|-------|------|
+| 2Y UST | 4.20% | Jumped on FOMC June 17, partially faded; short-end pricing elevated rates |
+| 10Y UST | 4.49% | +~5-8bps on week; 23bps from the 4.70% DLR/EQIX cap-rate threshold |
+| 2s10s | +29bps | Steepening since March; carry positive |
 
-Power leads. GEV +5.8% Wednesday headline; VST/CEG intact. Silicon: NVDA $210.69, AVGO $411–412, recovering June 4 selloff on Apple-Intel/domestic-fab catalyst. Interconnect: VRT +6.0% Wednesday, ANET Q1 $2.71B revenue (+35.1% YoY), raised FY guide to 27.7%, lifted AI-networking revenue target to $3.5B — networking layer confirming the buildout. Data-center REITs (DLR, EQIX) carried by risk-on. Hyperscalers (MSFT/GOOGL/AMZN/META) unchanged until Q2 earnings in July. Basket running on: (1) Warsh hold floor, (2) Iran deal removing the inflation tail, (3) Apple-Intel as demand-confirmation signal.
+Source: Federal Reserve H.15, June 18, 2026 (accessed 2026-06-20).
 
-## Deals & IPOs
+The dot-plot median moved to 3.80% EOY (from 3.40% in March) — 9 of 18 officials show at least one hike. Warsh withheld his own dot deliberately. The 10Y at 4.49% is the mechanical driver: PE compression on large-cap tech, cap-rate re-rating on data-center REITs, and AI-capex IRR recalculation all price off this number.
 
-SpaceX (SPCX) debuted June 12 at $135, closed at ~$161 (+19%), >$2T market cap — largest IPO in history. IPO market healthy: 46 traditional IPOs raised $28.2B through May 31 vs. 25/$11.1B a year prior (LSEG/PwC accessed 2026-06-20). M&A: Accenture acquired runZero + Netrise + majority stake in Dragos (~$4.175B combined). ACN -18% this week on AI-cannibalization + Iran war revenue hit.
+---
 
-## The sensitivity
+### Sector Leadership
 
-Warsh's withheld dot is the unpriced variable. If July CPI shows sticky services inflation with no Hormuz excuse — or if Warsh signals explicitly between meetings — October hike re-prices from tail (~61% implied) to base case: 2Y moves 15–25bps, 10Y tests 4.65%+, AI-infra basket -8% to -10%. The Iran deal bought the Fed six months of goods-PCE cover. It did not solve services. Magnitude: explicit hike signal or July core CPI ≥0.4% MoM → 10Y to 4.65%+ → basket -8% to -10% in the session.
+| Sector | Direction | Driver |
+|--------|-----------|--------|
+| Technology | Leading (+) | 14 of top 20 SPX performers; chip recovery + Apple-Intel news |
+| Comm Services | Leading (+) | Strong June monthly; Meta/Alphabet carried |
+| Consumer Discretionary | Leading (+) | Small-cap rally + crude price relief |
+| Energy | Lagging (-) | US-Iran MOU signed France; Hormuz reopening = supply relief priced in |
+| Utilities / REITs | Lagging (flat/-) | Rate-hike signal caps rate-sensitives; 10Y proximity to 4.70% is the ceiling |
+| Industrials | Neutral | Dow's underperformance tells the story — no rotation out of tech into old economy |
+
+---
+
+### Top Movers
+
+**Gainers (June 18, large-cap)**
+
+| Name | Ticker | Move | Driver |
+|------|--------|------|--------|
+| Micron Technology | MU | ATH $1,133.99 | ~+70% YTD; Apple-Intel foundry; HBM narrative; earnings June 24 AC |
+| NVIDIA | NVDA | +2.95% ($210.69) | Chip recovery; AI capex spend cycle unbroken |
+| Russell 2000 basket | RUT/IWM | +2.12% | Relief rally + Russell reconstitution positioning (effective June 29) |
+| Eli Lilly | LLY | ref $1,098.57 | GLP-1 volume thesis; Fed-immune secular story |
+
+**Laggers (June 18, large-cap)**
+
+| Name | Ticker | Move | Driver |
+|------|--------|------|--------|
+| Energy sector | XLE | Down | Iran MOU removes Hormuz supply-shock premium |
+| Gold | GLD/XAU | -1.74% ($4,137/oz) | Dollar strength (DXY 13-month high 100.72) |
+| Data-center REITs | DLR, EQIX | Under pressure | 10Y proximity to cap-rate re-rating threshold |
+
+---
+
+### AI-Infra Basket
+
+- **Silicon/compute:** NVDA $210.69 (+2.95%), MU ATH $1,133.99 — AI capex commitment too far into cycle to reverse on one dot-plot. Micron June 24 AC is the binary event of the week ahead (rev consensus $34.52B / EPS $19.72 / buy-side whisper $38-41B — inline reads as a miss given the run).
+- **Hyperscalers:** MSFT $379.40, GOOGL $368.03, AMZN $244.39, META $577.22 — multi-year AI capex programs committed; rate sensitivity real, not a reversal catalyst until Q2 earnings in July.
+- **Power/grid:** GEV last ref $1,006.86–$1,109.73 range on week — secular load-growth thesis intact. Near-term: higher 10Y re-discounts capex-heavy projects. Watch if 10Y clears 4.70%.
+- **Data-center REITs (DLR, EQIX):** 10Y at 4.49% puts them 23bps from the threshold where cap-rate re-rating accelerates. Most rate-vulnerable leg of the basket.
+- **Russell reconstitution (effective June 29):** Smaller AI-infra names (TLN, CRDO) face elevated intraday ranges the week of June 22-26. Watch IWM/MDY futures basis for arb signals.
+
+---
+
+### Deals & IPOs
+
+SpaceX (SPCX) debuted June 12 at $135, closed ~$161 (+19%), >$2T market cap — largest IPO in history per available search data. IPO market healthy: 46 traditional IPOs raised $28.2B through May 31 vs 25/$11.1B a year prior. Russell reconstitution semi-annual rebalance (Russell 3000 market cap +29% YoY to $75.6T as of April 30 rank date) is the dominant structural event of this period.
+
+---
+
+### Last-Hour Tape Read
+
+No live session today (Saturday). The setup entering Monday June 22: the tape proved resilient — SPX absorbed a hawkish Warsh shock and fully recovered in one session. But the drivers (chip rally, Iran MOU relief) were event-specific, not macro-conviction buying. VIX at 16.78 with hawkish Fed and 10Y at 4.49% means the market is carrying more rate risk than vol is pricing. The week-ahead binary is **Micron AC June 24 + May PCE June 25.** A Micron guide-down paired with core PCE ≥3.4% (prior 3.3%) is the tail risk that forces the AI-infra de-rate the rate market has been telegraphing. Hormuz MOU removes the energy excuse from PCE — if core stays elevated without the commodity premium, the nine hike dots become actionable by October.
+
+---
+
+### Key News (Last 2hrs / Weekend)
+
+- **US-Iran MOU (France, June 15-18):** Hormuz blockade formally unwinding. Bloomberg confirmed oil physically moving through the strait Saturday. CME crude expected ~-4% Sunday open; WTI from $74.68 toward $71-72 (~30% below 2026 peak). Energy sector further downside; core PCE gets harder to read, not easier, when the commodity cover is removed.
+- **Warsh Fed (June 17 decision):** Hold at 3.50-3.75%, 12-0. Nine of 18 dots show 2026 hike; Warsh withheld his own dot. Median EOY projection 3.80% vs 3.40% March. October hike now market-implied. June 17 was worst SPX first-Fed-day for a new chair since 1994 (-1.21%).
+- **Apple-Intel foundry (June 18):** Trump announced; companies did not formally confirm. Intel +10.6%, MU hit ATH $1,133.99, NVDA +3.0%. Event-driven squeeze, not a regime change — watch June 24 MU earnings for whether AI-memory demand justifies the level.
 
 ---
 
@@ -49,9 +119,11 @@ Warsh's withheld dot is the unpriced variable. If July CPI shows sticky services
 
 Accessed 2026-06-20.
 
-1. **Yahoo Finance.** https://finance.yahoo.com — ^GSPC, ^IXIC, ^TNX, ^FVX, ^TYX, GEV, NVDA, LLY, MRK, BLK, GC=F, CL=F, DX-Y.NYB. Primary.
-2. **NPR / CNBC / Chase / Kiplinger.** FOMC June 2026 coverage — Warsh hold at 3.50–3.75%, dot plot, withheld projection. Primary.
-3. **InteractiveCrypto / Yahoo Finance.** SpaceX IPO debut coverage, June 12–13 2026. Trade.
-4. **LSEG / PwC.** IPO market midyear 2026 data. Trade.
-5. **TradingEconomics / FRED.** ICE BofA IG OAS ~80bps, HY OAS ~278bps, June 2026. Primary.
-6. **Barchart / StockTwits / Yahoo Finance.** GEV/VST/CEG/power-grid coverage. Trade.
+1. **Federal Reserve H.15.** https://www.federalreserve.gov/releases/h15/ — 2Y 4.20%, 10Y 4.49%, June 18, 2026. Tier: primary.
+2. **TheStreet.** https://www.thestreet.com/stock-market-today/stock-market-today-dow-jones-sp-500-nasdaq-updates-june-18-2026 — June 18 index closes, sector movers, Iran MOU impact. Tier: trade.
+3. **CNBC.** https://www.cnbc.com/2026/06/17/fed-interest-rate-decision-june-2026.html — Warsh hold, dot plot, 9 of 18 hike signal. Tier: primary trade.
+4. **Fox Business.** https://www.foxbusiness.com/economy/federal-reserve-cut-interest-rates-2026 — dot-plot median 3.80% EOY. Tier: trade.
+5. **Al Jazeera.** https://www.aljazeera.com/economy/2026/6/15/stock-markets-soar-oil-falls-as-us-iran-confirm-deal-to-end-war — US-Iran framework, crude selloff. Tier: trade.
+6. **LSEG / FTSE Russell.** https://www.lseg.com/en/media-centre/press-releases/ftse-russell/2026/ftse-russell-begins-june-2026-semi-annual-russell-us-indexes-reconstitution — Russell recon effective June 29; $75.6T market cap. Tier: primary.
+7. **Yahoo Finance / VIX.** https://finance.yahoo.com/quote/%5EVIX/ — VIX 16.78, +2.32%. Tier: scraped.
+8. **gurufocus.** https://www.gurufocus.com/economic_indicators/234/vix — VIX 16.41 June 2026 average context. Tier: scraped.
