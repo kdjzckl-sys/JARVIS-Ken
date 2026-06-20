@@ -13,6 +13,10 @@ import {
   type Priority,
   type PipelineConfig,
 } from "@/config/pipelines";
+import type { LeadVerdict } from "@/lib/outbound-engine.mjs";
+import { VerificationDots } from "./VerificationDots";
+import { RoutedChips } from "./RoutedChips";
+import { LAMBO_COLOR } from "./channels";
 
 const PRIORITY_OPTIONS: Array<"green" | "yellow" | "red"> = ["green", "yellow", "red"];
 
@@ -142,6 +146,10 @@ export function DealCard({
   onScript,
   interactive = true,
   phone,
+  verdict,
+  showOutbound = false,
+  dim = false,
+  onReply,
 }: {
   deal: Deal;
   config: PipelineConfig;
@@ -151,6 +159,14 @@ export function DealCard({
   onScript?: (deal: Deal) => void;
   interactive?: boolean;
   phone?: { phone: string; confidence: string } | null;
+  /** dyno verdict for this lead (Auctus outbound) — drives dots + routed chips. */
+  verdict?: LeadVerdict;
+  /** Render the outbound row (verification dots + routed chips) — outbound zone only. */
+  showOutbound?: boolean;
+  /** Dimmed because a channel-band filter is active and this lead isn't in it. */
+  dim?: boolean;
+  /** reply → lambo (Contacted cards only). */
+  onReply?: (deal: Deal) => void;
 }) {
   const today = todayStr();
   const acv = fmtAcv(deal.acv);
@@ -185,7 +201,7 @@ export function DealCard({
           : showRank
             ? `3px solid ${WORK_RANK_COLOR[rankTier]}`
             : undefined,
-        opacity: dq ? 0.5 : 1,
+        opacity: dq ? 0.5 : dim ? 0.35 : 1,
       }}
     >
       <div className="flex items-start justify-between gap-2">
@@ -231,6 +247,13 @@ export function DealCard({
         </span>
       </div>
 
+      {showOutbound ? (
+        <div className="mt-1.5 flex items-center justify-between gap-2">
+          <VerificationDots checks={verdict?.checks} />
+          <RoutedChips verdict={verdict} />
+        </div>
+      ) : null}
+
       <div className="mt-2 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           {showRank ? (
@@ -268,6 +291,23 @@ export function DealCard({
           ) : null}
         </div>
         <div className="flex items-center gap-2 text-[10px] tabular-nums">
+          {onReply && !dq ? (
+            <button
+              type="button"
+              aria-label="Reply — hand to lambo"
+              title="Mark replied — hands the lead to lambo (leaves the outbound window)"
+              draggable={false}
+              onMouseDown={swallow}
+              onClick={(e) => {
+                swallow(e);
+                onReply(deal);
+              }}
+              className="rounded px-1 py-0.5 text-[10px] leading-none transition-colors"
+              style={{ border: `1px solid ${LAMBO_COLOR}55`, color: LAMBO_COLOR }}
+            >
+              reply → lambo
+            </button>
+          ) : null}
           {onScript && !dq ? (
             <button
               type="button"

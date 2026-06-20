@@ -396,58 +396,66 @@ export function PipelineClient({ initial }: { initial: Store }) {
         </div>
       </header>
 
-      <section className="flex flex-1 gap-4 overflow-hidden px-6 pb-4">
-        <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-          {file.deals.length === 0 && q ? (
-            <div className="flex h-full flex-col items-center justify-center gap-2 text-[var(--text-faint)]">
-              <span className="text-[13px]">No leads match “{query.trim()}”.</span>
-              <button
-                onClick={() => setQuery("")}
-                className="mt-1 rounded px-3 py-1 text-[11px] font-medium"
-                style={{ border: "1px solid var(--accent-edge)", color: "var(--text-dim)" }}
-              >
-                Clear search
-              </button>
-            </div>
-          ) : file.deals.length === 0 ? (
-            <div className="flex h-full flex-col items-center justify-center gap-2 text-[var(--text-faint)]">
-              <span className="text-[13px]">No deals in {cfg.label} yet.</span>
-              <span className="text-[11px]">
-                {active === "auctus"
-                  ? "Leads enter from a BMW list — or add one to start the funnel."
-                  : "Named appointments & follow-ups appear here once you log them."}
-              </span>
-              <button
-                onClick={() => setEditing(emptyDeal(active, todayStr()))}
-                className="mt-2 rounded px-3 py-1 text-[11px] font-medium"
-                style={{ background: "var(--accent)", color: "var(--bg)" }}
-              >
-                + add deal
-              </button>
-            </div>
-          ) : (
-            <PipelineBoard
-              config={cfg}
-              deals={file.deals}
-              onMove={handleMove}
-              onEdit={setEditing}
-              onPriority={handlePriority}
-              onScript={setScripting}
-              interactive
-              phoneByCompany={active === "auctus" ? phoneByCompany : undefined}
-            />
-          )}
-        </div>
+      {isAuctus ? (
+        <>
+          <KpiStrip data={kpi} loading={obLoading && !outbound} />
+          <ChannelBand
+            report={outbound}
+            deliverability={deliverability}
+            activeFilter={channelFilter}
+            onFilter={setChannelFilter}
+            onRunDyno={handleRunDyno}
+            onReset={() => setChannelFilter(null)}
+            running={running}
+            loading={obLoading && !outbound}
+          />
+          <NeedsLine staleContacted={staleContacted} sourcedUncontacted={sourcedUncontacted} />
+        </>
+      ) : null}
 
-        {active === "auctus" ? (
-          <aside className="hidden w-[316px] shrink-0 overflow-y-auto lg:block">
-            <OutboundPanel
-              report={outbound}
-              deliverability={deliverability}
-              windowInfo={outboundWindow}
-            />
-          </aside>
-        ) : null}
+      <section className="flex-1 overflow-hidden px-6 pb-4 pt-4">
+        {file.deals.length === 0 && q ? (
+          <div className="flex h-full flex-col items-center justify-center gap-2 text-[var(--text-faint)]">
+            <span className="text-[13px]">No leads match “{query.trim()}”.</span>
+            <button
+              onClick={() => setQuery("")}
+              className="mt-1 rounded px-3 py-1 text-[11px] font-medium"
+              style={{ border: "1px solid var(--accent-edge)", color: "var(--text-dim)" }}
+            >
+              Clear search
+            </button>
+          </div>
+        ) : file.deals.length === 0 ? (
+          <div className="flex h-full flex-col items-center justify-center gap-2 text-[var(--text-faint)]">
+            <span className="text-[13px]">No deals in {cfg.label} yet.</span>
+            <span className="text-[11px]">
+              {active === "auctus"
+                ? "Leads enter from a BMW list — or add one to start the funnel."
+                : "Named appointments & follow-ups appear here once you log them."}
+            </span>
+            <button
+              onClick={() => setEditing(emptyDeal(active, todayStr()))}
+              className="mt-2 rounded px-3 py-1 text-[11px] font-medium"
+              style={{ background: "var(--accent)", color: "var(--bg)" }}
+            >
+              + add deal
+            </button>
+          </div>
+        ) : (
+          <PipelineBoard
+            config={cfg}
+            deals={file.deals}
+            onMove={handleMove}
+            onEdit={setEditing}
+            onPriority={handlePriority}
+            onScript={setScripting}
+            interactive
+            phoneByCompany={isAuctus ? phoneByCompany : undefined}
+            perLead={isAuctus ? outbound?.perLead : undefined}
+            channelFilter={isAuctus ? channelFilter : null}
+            onReply={isAuctus ? handleReply : undefined}
+          />
+        )}
       </section>
 
       {editing ? (

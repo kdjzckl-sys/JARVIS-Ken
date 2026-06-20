@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { DealCard } from "./DealCard";
+import { LAMBO_COLOR, type OutboundChannelKey } from "./channels";
+import type { LeadVerdict } from "@/lib/outbound-engine.mjs";
 import {
   priorityRank,
   autoPriorityScore,
@@ -10,6 +12,13 @@ import {
   type Priority,
   type PipelineConfig,
 } from "@/config/pipelines";
+
+/** Does a lead's verdict match the active channel filter? spark = the follow-up flag. */
+function matchesChannel(verdict: LeadVerdict | undefined, filter: OutboundChannelKey): boolean {
+  if (!verdict) return false;
+  if (filter === "spark") return verdict.followup;
+  return verdict.channels.includes(filter);
+}
 
 /** Max cards rendered per column before the "show more" expander kicks in. */
 const CARD_CAP = 50;
@@ -82,6 +91,9 @@ export function PipelineBoard({
   onScript,
   interactive = true,
   phoneByCompany,
+  perLead,
+  channelFilter,
+  onReply,
 }: {
   config: PipelineConfig;
   deals: Deal[];
@@ -91,6 +103,12 @@ export function PipelineBoard({
   onScript?: (deal: Deal) => void;
   interactive?: boolean;
   phoneByCompany?: Record<string, { phone: string; confidence: string }>;
+  /** dyno per-lead verdicts (Auctus) — drives the cards' dots + routed chips. */
+  perLead?: Record<string, LeadVerdict>;
+  /** Active channel-band filter: dims cards not routed to this channel. */
+  channelFilter?: OutboundChannelKey | null;
+  /** reply → lambo, on a Contacted card. */
+  onReply?: (deal: Deal) => void;
 }) {
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [overStage, setOverStage] = useState<string | null>(null);
@@ -138,13 +156,17 @@ export function PipelineBoard({
 
   return (
     <div className="flex h-full gap-3 overflow-x-auto pb-2">
-      {config.stages.map((stage) => {
+      {config.stages.map((stage, stageIdx) => {
         const col = dealsIn(stage.key);
         const acvSum = col.reduce((s, d) => s + (d.acv || 0), 0);
         const isOver = overStage === stage.key;
         const isExpanded = expanded.has(stage.key);
         const visible = isExpanded ? col : col.slice(0, CARD_CAP);
         const hidden = col.length - visible.length;
+        // Outbound zone = the first two stages (Sourced, Contacted) when dyno
+        // data is present; Replied is where lambo takes over.
+        const outboundZone = perLead !== undefined && (stageIdx === 0 || stageIdx === 1);
+        const isReplied = stage.key === "replied";
         return (
           <div
             key={stage.key}
@@ -167,12 +189,40 @@ export function PipelineBoard({
               background: isOver ? "color-mix(in srgb, var(--accent) 7%, transparent)" : "transparent",
             }}
           >
-            <div className="flex items-center justify-between px-3 py-2">
-              <span
-                className="text-[11px] font-medium uppercase tracking-wide2"
-                style={{ color: stage.terminal === "lost" ? "var(--text-faint)" : "var(--text-dim)" }}
-              >
-                {stage.label}
+            <div
+              className="flex items-center justify-between px-3 py-2"
+              style={
+                outboundZone
+                  ? { borderTop: "2px solid var(--accent)", borderTopLeftRadius: 8, borderTopRightRadius: 8 }
+                  : isReplied
+                    ? { borderTop: `2px solid ${LAMBO_COLOR}`, borderTopLeftRadius: 8, borderTopRightRadius: 8 }
+                    : undefined
+              }
+            >
+              <span className="flex items-center gap-1.5">
+                <span
+                  className="text-[11px] font-medium uppercase tracking-wide2"
+                  style={{ color: stage.terminal === "lost" ? "var(--text-faint)" : "var(--text-dim)" }}
+                >
+                  {stage.label}
+                </span>
+                {outboundZone ? (
+                  <span
+                    className="rounded px-1 py-0.5 text-[8.5px] font-semibold uppercase tracking-wide2"
+                    style={{ color: "var(--accent)", background: "color-mix(in srgb, var(--accent) 14%, transparent)" }}
+                    title="dyno's outbound window"
+                  >
+                    outbound
+                  </span>
+                ) : isReplied ? (
+                  <span
+                    className="rounded px-1 py-0.5 text-[8.5px] font-semibold uppercase tracking-wide2"
+                    style={{ color: LAMBO_COLOR, background: `color-mix(in srgb, ${LAMBO_COLOR} 14%, transparent)` }}
+                    title="lambo owns replies"
+                  >
+                    lambo
+                  </span>
+                ) : null}
               </span>
               <span className="text-[10px] tabular-nums text-[var(--text-faint)]">
                 {col.length}
@@ -191,6 +241,10 @@ export function PipelineBoard({
                   onScript={onScript}
                   interactive={interactive}
                   phone={phoneByCompany ? phoneFor(d) : undefined}
+                  verdict={perLead?.[d.id]}
+                  showOutbound={outboundZone}
+                  dim={channelFilter ? !matchesChannel(perLead?.[d.id], channelFilter) : false}
+                  onReply={stage.key === "contacted" ? onReply : undefined}
                 />
               ))}
               {hidden > 0 ? (
