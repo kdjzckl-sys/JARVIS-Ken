@@ -58,7 +58,61 @@ _BUSINESS_FOR = {
     "ultron": "personal",
     "vision": "personal",
     "structuro": "personal",
+    # Chiefs of staff + outbound channel team (claude-engine only — no Hermes profile).
+    "rolls": "auctus",
+    "dyno": "auctus",
+    "cruise": "auctus",
+    "apex": "auctus",
+    "paddock": "auctus",
+    "spark": "auctus",
+    "maybach": "alt-ego",
 }
+
+
+# Agents that have NO Hermes profile under ~/.hermes/profiles/. They exist only
+# as Claude-Code agent defs (.claude/agents/<code>.md), so they MUST run via the
+# `claude -p --agent` engine. default_engine() routes them automatically; a bus
+# message may still override with an explicit "engine" field.
+_CLAUDE_ONLY_AGENTS = frozenset(
+    {"rolls", "maybach", "dyno", "cruise", "apex", "paddock", "spark"}
+)
+
+# Per-agent tool grants for the claude engine. Default is read-only — research /
+# audit / draft agents return their brief as text (written by _write_brief), so
+# they never need filesystem writes. ultron + vision are the exception: the
+# autonomous build-loop has to create and modify real code, so they get
+# Write/Edit. The deploy gate is enforced by prompt ("stop before deploy"), not
+# tool removal — Bash is required for tests/build regardless.
+_CLAUDE_READONLY_TOOLS = "Read Grep Glob Bash"
+_CLAUDE_BUILD_TOOLS = "Read Grep Glob Bash Write Edit"
+_CLAUDE_TOOLS_FOR = {
+    "ultron": _CLAUDE_BUILD_TOOLS,
+    "vision": _CLAUDE_BUILD_TOOLS,
+}
+
+# Per-agent claude-engine timeout override. A write-enabled build pass (ultron/
+# vision) needs far more than the 10-min default to plan→code→test, so give it
+# 30 min. Still a ceiling per pass, not a full build-until-done loop — repeated
+# passes come from the weekly cron + chain re-fires.
+_CLAUDE_TIMEOUT_FOR = {
+    "ultron": 1800,
+    "vision": 1800,
+}
+
+
+def default_engine(codename: str) -> str:
+    """'claude' for profile-less agents (chiefs/outbound), else 'hermes'."""
+    return "claude" if codename in _CLAUDE_ONLY_AGENTS else "hermes"
+
+
+def claude_tools_for(codename: str) -> str:
+    """Allowed-tools string for the claude engine. ultron/vision get write."""
+    return _CLAUDE_TOOLS_FOR.get(codename, _CLAUDE_READONLY_TOOLS)
+
+
+def claude_timeout_for(codename: str) -> int:
+    """Claude-engine subprocess timeout (s). ultron/vision builds get 30 min."""
+    return _CLAUDE_TIMEOUT_FOR.get(codename, _CLAUDE_DISPATCH_TIMEOUT_S)
 
 
 # Where Hermes installs on Windows. Used to find the launcher if it's not
@@ -339,16 +393,20 @@ class SubagentClient:
         task: str,
         *,
         model: str = _CLAUDE_AGENT_MODEL,
+        allowed_tools: Optional[str] = None,
     ) -> AgentResult:
         """Run one agent via `claude -p --agent <codename>` instead of Hermes.
 
         This is the heavy path: it loads the rich `.claude/agents/<codename>.md`
-        definition and runs with real Claude Code tools (Read/Grep/Glob/Bash) at
-        the repo root, so the agent can actually inspect code. Used for Wire-2
-        ultron audits, which llama-via-Hermes can't do (it hand-waves or times
-        out — see project_agent_comms_bus_live). The agent reads any referenced
-        brief itself via Read, so we do NOT prepend vault context here (keeps the
-        prompt — and the brief slug — clean).
+        definition and runs with real Claude Code tools at the repo root, so the
+        agent can actually inspect (and, for ultron/vision, build) code. Used for
+        Wire-2 ultron audits and the autonomous build-loop, which llama-via-Hermes
+        can't do (it hand-waves or times out — see project_agent_comms_bus_live).
+        The agent reads any referenced brief itself via Read, so we do NOT prepend
+        vault context here (keeps the prompt — and the brief slug — clean).
+
+        `allowed_tools` overrides the per-agent default from claude_tools_for()
+        (read-only for most, Read/Write/Edit/Bash for ultron+vision).
         """
         claude_exe = _resolve_claude_exe()
         bus = self._bus
@@ -370,9 +428,10 @@ class SubagentClient:
         t0 = _dt.datetime.now()
         log.info("dispatch %s -> claude -p (model=%s): %s", codename, model, task[:80])
 
-        # Read/inspect toolset only — no Write/Edit (audit reads, doesn't mutate).
-        # Bash is needed for grep/gh and the Send-AgentEscalate bus call on P0/P1.
-        allowed = "Read Grep Glob Bash"
+        # Per-agent tool policy: read-only for audit/research/draft agents;
+        # Read/Write/Edit/Bash for ultron+vision so the build-loop can ship code.
+        # An explicit allowed_tools arg (from a bus message) wins.
+        allowed = allowed_tools or claude_tools_for(codename)
         cmd = [
             claude_exe, "-p", task,
             "--agent", codename,
@@ -391,15 +450,16 @@ class SubagentClient:
             text=True, encoding="utf-8", errors="replace",
             cwd=str(self.repo_root),  # repo root so the agent reads real code
         )
+        claude_timeout = claude_timeout_for(codename)
         try:
-            stdout, stderr = proc.communicate(timeout=_CLAUDE_DISPATCH_TIMEOUT_S)
+            stdout, stderr = proc.communicate(timeout=claude_timeout)
         except subprocess.TimeoutExpired:
             _kill_proc_tree(proc.pid)
             try:
                 stdout, stderr = proc.communicate(timeout=15)
             except subprocess.TimeoutExpired:
                 stdout, stderr = "", ""
-            msg = f"timed out after {_CLAUDE_DISPATCH_TIMEOUT_S}s"
+            msg = f"timed out after {claude_timeout}s"
             bus.set_agent_error(codename, msg)
             _emit_event({"type": "agent.error", "agent": codename, "correlationId": cid, "error": msg, "ts": _ms()})
             log.error("Subagent %s (claude) %s", codename, msg)
@@ -495,18 +555,23 @@ def dispatch_async(
     *,
     on_done: Optional[callable] = None,
     image_b64: Optional[str] = None,
-    engine: str = "hermes",
+    engine: Optional[str] = None,
+    allowed_tools: Optional[str] = None,
 ) -> threading.Thread:
     """Fire-and-forget dispatch. on_done(result|None, exception|None).
 
-    engine="hermes" (default) shells `hermes --profile`; engine="claude" routes
-    to `claude -p --agent` for the heavy, real-tool path (Wire-2 audits).
+    engine="hermes" shells `hermes --profile`; engine="claude" routes to
+    `claude -p --agent` for the heavy, real-tool path (audits + build-loop).
+    engine=None auto-selects via default_engine() — 'claude' for profile-less
+    agents (chiefs/outbound), 'hermes' otherwise. allowed_tools overrides the
+    per-agent claude tool policy (ultron/vision get write by default).
     """
+    resolved_engine = engine or default_engine(codename)
 
     def run():
         try:
-            if engine == "claude":
-                result = client.dispatch_claude(codename, task)
+            if resolved_engine == "claude":
+                result = client.dispatch_claude(codename, task, allowed_tools=allowed_tools)
             else:
                 result = client.dispatch(codename, task, image_b64=image_b64)
             if on_done:

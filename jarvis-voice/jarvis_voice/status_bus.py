@@ -23,6 +23,11 @@ _AGENTS = (
     "mercedes", "aston", "bmw", "lambo", "bugatti", "ferrari", "bolt",
     "midas", "pagani", "extro", "ford", "kenny", "nissan",
     "ultron", "vision", "structuro",
+    # Chiefs of staff + outbound channel team. These have NO Hermes profile —
+    # they run via the `claude` engine (.claude/agents/<code>.md). Added so the
+    # /dash cockpit tracks them and the bus can route to them. See
+    # subagent_client._CLAUDE_ONLY_AGENTS.
+    "rolls", "maybach", "dyno", "cruise", "apex", "paddock", "spark",
 )
 
 

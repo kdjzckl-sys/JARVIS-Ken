@@ -575,7 +575,7 @@ def main() -> int:
         )
         log.info("Orchestrator wired with agents: %s", sorted(cfg.agents.keys()))
 
-        agent_scheduler = AgentScheduler(subagent_client, cfg.agents)
+        agent_scheduler = AgentScheduler(subagent_client, cfg.agents, repo_root=repo_root)
 
     briefing_daemon = BriefingDaemon(
         cfg, speaker, pill,

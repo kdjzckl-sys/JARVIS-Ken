@@ -1,21 +1,38 @@
 """APScheduler wrapper — fires each subagent on its configured cron.
 
-Reads `refresh_cron` from every agent in config.agents and registers a job
-that calls SubagentClient.dispatch with a generic "weekly pulse" task. The
-agent's own brief defines what a pulse means.
+Reads `refresh_cron` from every agent in config.agents and registers a job that
+ENQUEUES an agent.dispatch on runtime/agent-bus.jsonl (it does NOT call
+SubagentClient directly). Routing through the bus means a scheduled run flows
+through the exact same watcher path as a manual dispatch: the daemon picks it up,
+drives status.json idle→thinking→idle (so the /dash cockpit shows it running),
+and — crucially — the on-complete pipeline cascade in agent_bus._CHAINS fires the
+downstream agents. A direct client.dispatch() would update status.json but skip
+the cascade, breaking the pipeline.
 
-Cron strings use the standard 5-field crontab syntax. Use a 5- or 6-field
-format like "0 7 * * MON,THU" — see APScheduler CronTrigger.from_crontab.
+Each agent's task is `refresh_task` from config, falling back to a generic pulse.
+The engine is auto-selected by the watcher (claude for profile-less chiefs/
+outbound, hermes otherwise).
+
+History: the in-process APScheduler was retired 2026-06-12 because it fired a
+GENERIC pulse via cheap Hermes and double-ran with the bin/agents Windows-task
+cron. This bus-routed version fixes both: it fires SPECIFIC pipeline tasks and is
+the single recurrence path for the pipeline ROOT agents only (downstream agents
+arrive via _CHAINS, never their own cron) — so do NOT also register these roots
+in bin/agents/registry.ps1, or they double-run again.
+
+Cron strings use standard 5-field crontab syntax, e.g. "0 7 * * MON,THU".
 """
 from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Optional
 
 from apscheduler.schedulers.background import BackgroundScheduler
 from apscheduler.triggers.cron import CronTrigger
 
+from .agent_bus import append_dispatch
 from .config import AgentEntry
 from .subagent_client import SubagentClient
 
@@ -37,9 +54,18 @@ class ScheduledAgent:
 
 
 class AgentScheduler:
-    def __init__(self, client: SubagentClient, agents: dict[str, AgentEntry]) -> None:
+    def __init__(
+        self,
+        client: SubagentClient,
+        agents: dict[str, AgentEntry],
+        repo_root: Optional[Path] = None,
+    ) -> None:
         self.client = client
         self.agents = agents
+        # Bus file the daemon's AgentBusWatcher tails (repo-root/runtime).
+        # client.repo_root is the same root main.py passes the watcher.
+        root = repo_root if repo_root is not None else getattr(client, "repo_root", Path("."))
+        self._bus_file = Path(root) / "runtime" / "agent-bus.jsonl"
         self.scheduler: Optional[BackgroundScheduler] = None
 
     def start(self) -> list[ScheduledAgent]:
@@ -76,8 +102,14 @@ class AgentScheduler:
             self.scheduler = None
 
     def _fire(self, codename: str) -> None:
+        """Enqueue the agent on the bus. The watcher runs it (status.json) and
+        fires its _CHAINS downstream on completion."""
         try:
-            log.info("scheduled fire: %s", codename)
-            self.client.dispatch(codename, _PULSE_PROMPT)
+            entry = self.agents.get(codename)
+            task = (entry.refresh_task if entry and entry.refresh_task else _PULSE_PROMPT)
+            ok = append_dispatch(
+                self._bus_file, to=codename, task=task, from_="scheduler",
+            )
+            log.info("scheduled fire: %s (enqueued=%s)", codename, ok)
         except Exception:
             log.exception("scheduled run for %s failed", codename)

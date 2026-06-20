@@ -32,6 +32,100 @@ log = logging.getLogger("jarvis_voice.agent_bus")
 _POLL_INTERVAL_S = 4.0
 
 
+# Pipeline cascade. When an upstream agent's dispatch completes, the watcher
+# fires each downstream spec as a fresh agent.dispatch with the upstream's brief
+# as context_brief. The graph is an acyclic DAG (no agent appears both as a key
+# and inside its own descendants) so the cascade terminates. engine omitted →
+# auto-selected by dispatch_async. Mirrors Rolls/Maybach's chief-of-staff chains:
+#   mercedes → ultron(build)+vision   |  bmw → dyno → cruise/apex/paddock/spark
+#   ferrari  → midas+pagani
+_CHAINS: dict[str, list[dict[str, Any]]] = {
+    "mercedes": [
+        {"to": "ultron", "engine": "claude",
+         "task": "Build mode — full autonomous build-loop. From the attached Mercedes "
+                 "RE gap research, pick the single highest-leverage productizable gap and "
+                 "build the product: plan, code, test, iterate until enterprise-ready. You "
+                 "have Read/Write/Edit/Bash. HARD GATE: do NOT deploy or git-push to prod — "
+                 "stop at the deploy gate and surface the plan for Kenneth."},
+        {"to": "vision", "engine": "claude",
+         "task": "Assist Ultron's build from the attached Mercedes RE gap research: "
+                 "secure-coding review, CVE/pattern checks for the chosen stack, and fill "
+                 "knowledge gaps as the build proceeds. Flag anything Ultron should harden."},
+    ],
+    "ferrari": [
+        {"to": "midas",
+         "task": "Execute the attached Ferrari strategy into posting-ready content across "
+                 "Instagram/TikTok/YouTube Shorts/X/Reddit via the approved FREE stack "
+                 "(Pollinations/Cloudflare images, Colab-LTX video — NO Higgsfield), faceless, "
+                 "premium/cinematic/minimal dark. Kenneth posts manually. Write your brief."},
+        {"to": "pagani",
+         "task": "Assist Midas executing the attached Ferrari strategy — design/visual assets "
+                 "via the Canva path. Write your brief."},
+    ],
+    "bmw": [
+        {"to": "dyno", "engine": "claude",
+         "task": "Verify each lead in the attached BMW batch (ICP fit, email deliverable, "
+                 "social identity match, referral path real, phone valid, compliance/DNC + SMS "
+                 "consent) and route each cleared lead to the channels it clears. Write a "
+                 "routing record. NEVER send outreach yourself."},
+    ],
+    "dyno": [
+        {"to": "cruise", "engine": "claude",
+         "task": "Draft + stage approval-ready cold-email sequences for the dyno-cleared, "
+                 "email-deliverable leads in the attached routing record, in Kenneth's voice. "
+                 "NEVER auto-send. Write your brief."},
+        {"to": "apex", "engine": "claude",
+         "task": "Draft human-paced connection requests + first-touch DMs for the dyno-cleared, "
+                 "social-matched leads in the attached routing record, in Kenneth's voice. "
+                 "NEVER auto-send, never headless LinkedIn. Write your brief."},
+        {"to": "paddock", "engine": "claude",
+         "task": "Draft ask-for-intro messages to the mutual connections for dyno-cleared leads "
+                 "in the attached routing record that carry a real referral path. Never "
+                 "fabricate a relationship; never auto-send. Write your brief."},
+        {"to": "spark", "engine": "claude",
+         "task": "Draft compliant SMS follow-ups ONLY for dyno-cleared leads in the attached "
+                 "routing record with a valid phone AND logged prior consent. No consent, no "
+                 "message. Never auto-send. Write your brief."},
+    ],
+}
+
+
+def append_dispatch(
+    bus_file: Path,
+    *,
+    to: str,
+    task: str,
+    engine: Optional[str] = None,
+    context_brief: str = "",
+    from_: str = "_chain",
+    priority: str = "normal",
+) -> bool:
+    """Append one agent.dispatch line to the bus file. Used by the chain cascade
+    and by the in-daemon scheduler so scheduled runs flow through the same watcher
+    path (status.json + chaining). Returns True on success."""
+    ts = time.strftime("%Y-%m-%dT%H:%M:%S")
+    obj: dict[str, Any] = {
+        "id": f"{ts}-{from_}-{to}",
+        "ts": ts,
+        "from": from_,
+        "type": "agent.dispatch",
+        "to": to,
+        "task": task,
+        "priority": priority,
+    }
+    if engine:
+        obj["engine"] = engine
+    if context_brief:
+        obj["context_brief"] = context_brief
+    try:
+        with open(bus_file, "a", encoding="utf-8") as f:
+            f.write(json.dumps(obj) + "\n")
+        return True
+    except OSError:
+        log.warning("agent-bus: failed to append dispatch to %s", to)
+        return False
+
+
 class AgentBusWatcher:
     """Daemon thread that tails runtime/agent-bus.jsonl and routes messages."""
 
@@ -200,7 +294,11 @@ class AgentBusWatcher:
         context_brief = msg.get("context_brief", "")
         priority = msg.get("priority", "normal")
         from_ = msg.get("from", "bus")
-        engine = msg.get("engine", "hermes")
+        # engine=None → dispatch_async auto-selects (claude for profile-less
+        # chiefs/outbound, hermes otherwise). allowed_tools overrides the per-agent
+        # claude tool policy (ultron/vision build with Write/Edit by default).
+        engine = msg.get("engine") or None
+        allowed_tools = msg.get("allowed_tools") or None
 
         if not to or not task:
             log.warning("agent-bus dispatch missing 'to' or 'task': %s", msg.get("id"))
@@ -216,6 +314,16 @@ class AgentBusWatcher:
                 task = f"[Context from {context_brief}]\n{ctx}\n\n---\n\n{task}"
             except OSError:
                 log.warning("agent-bus: context_brief not found: %s", context_brief)
+        elif context_brief and engine == "claude":
+            # The claude engine has the Read tool — don't inline the brief (bloats
+            # the prompt + dirties the slug). Instead name the path so the agent
+            # reads the upstream output itself. Without this, chained claude agents
+            # (ultron/vision/dyno/outbound) get a task that says "the attached
+            # research" with nothing attached.
+            task = (
+                f"{task}\n\n[Upstream brief — Read this file for the input to build on: "
+                f"{context_brief}]"
+            )
 
         if self._subagent is None:
             log.warning("agent-bus: no SubagentClient — cannot dispatch %s", to)
@@ -228,9 +336,15 @@ class AgentBusWatcher:
             else:
                 log.info("agent-bus: dispatch to %s complete", to)
                 self._append_result(msg["id"], to, "dispatched", "")
+                # Pipeline cascade: fire any downstream agents now that this
+                # agent's brief exists, passing it as their context_brief.
+                self._maybe_chain(to, result)
 
         from .subagent_client import dispatch_async
-        dispatch_async(self._subagent, to, task, on_done=_on_done, engine=engine)
+        dispatch_async(
+            self._subagent, to, task,
+            on_done=_on_done, engine=engine, allowed_tools=allowed_tools,
+        )
 
         # Emit handoff event to the WebSocket bus.
         self._emit_event({
@@ -482,6 +596,51 @@ class AgentBusWatcher:
         except Exception:
             log.exception("agent-bus: failed to post question to Slack")
             return None
+
+    def _maybe_chain(self, upstream: str, result: Any) -> None:
+        """Fire downstream agents in _CHAINS[upstream], passing the just-written
+        brief as their context_brief. No-op if the agent has no downstream or the
+        run produced no brief (e.g. inline build with no AgentResult)."""
+        downstream = _CHAINS.get(upstream)
+        if not downstream:
+            return
+        brief_rel = ""
+        brief_path = getattr(result, "brief_path", None)
+        if brief_path is not None:
+            try:
+                brief_rel = str(Path(brief_path).relative_to(self._repo_root)).replace("\\", "/")
+            except (ValueError, TypeError):
+                brief_rel = ""
+        for spec in downstream:
+            to = spec.get("to", "")
+            task = spec.get("task", "")
+            if not to or not task:
+                continue
+            self._append_dispatch(
+                to=to,
+                task=task,
+                engine=spec.get("engine"),
+                context_brief=brief_rel,
+                from_=f"chain:{upstream}",
+            )
+            log.info("agent-bus: chained %s → %s", upstream, to)
+
+    def _append_dispatch(
+        self,
+        *,
+        to: str,
+        task: str,
+        engine: Optional[str] = None,
+        context_brief: str = "",
+        from_: str = "_chain",
+        priority: str = "normal",
+    ) -> None:
+        """Append an agent.dispatch line to the bus. The watcher picks it up on
+        the next tick — this is how the pipeline self-feeds."""
+        append_dispatch(
+            self._bus_file, to=to, task=task, engine=engine,
+            context_brief=context_brief, from_=from_, priority=priority,
+        )
 
     def _append_result(self, for_id: str, to: str, status: str, detail: str) -> None:
         """Write an agent.dispatch_result line to the bus (informational)."""

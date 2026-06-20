@@ -101,6 +101,8 @@ class AgentEntry:
     base_url: str
     multimodal: bool
     refresh_cron: Optional[str]
+    # Per-agent task fired on the cron. None → the scheduler's generic pulse.
+    refresh_task: Optional[str] = None
 
 
 @dataclass(frozen=True)
@@ -334,6 +336,7 @@ def _parse_agents(raw: dict) -> dict[str, AgentEntry]:
             base_url=str(body.get("base_url") or _PROVIDER_DEFAULTS.get(provider, "")),
             multimodal=bool(body.get("multimodal", False)),
             refresh_cron=body.get("refresh_cron") or None,
+            refresh_task=body.get("refresh_task") or None,
         )
     return out
 
