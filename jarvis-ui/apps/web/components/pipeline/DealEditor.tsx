@@ -10,6 +10,26 @@ import {
   type PipelineKey,
 } from "@/config/pipelines";
 
+/** Turn a stored channel handle into a clickable href. */
+function urlFor(kind: string, raw: string): string {
+  const s = raw.trim();
+  if (kind === "email") return `mailto:${s}`;
+  if (kind === "phone") return `tel:${s.replace(/[^\d+]/g, "")}`;
+  if (/^https?:\/\//i.test(s)) return s;
+  const handle = s.replace(/^@/, "");
+  if (kind === "twitter") return `https://twitter.com/${handle}`;
+  if (kind === "instagram") return `https://instagram.com/${handle}`;
+  return `https://${s}`; // linkedin / generic
+}
+
+const REACH_FIELDS: { key: "email" | "phone" | "linkedin" | "twitter" | "instagram"; label: string }[] = [
+  { key: "email", label: "Email" },
+  { key: "phone", label: "Phone" },
+  { key: "linkedin", label: "LinkedIn" },
+  { key: "twitter", label: "X / Twitter" },
+  { key: "instagram", label: "Instagram" },
+];
+
 /**
  * Right-side editor drawer for one deal. Edits every field including the
  * qualification: Fit + Intent sliders drive a live score/band, the BANT/D2D
@@ -89,6 +109,59 @@ export function DealEditor({
             <span className={labelCls}>{cfg.sourceLabel}</span>
             <input className={inputCls} value={d.source} onChange={(e) => patch({ source: e.target.value })} />
           </label>
+        </div>
+
+        {/* Ways to reach — every channel dyno has on file, clickable. */}
+        <div className="flex flex-col gap-2 rounded-md border p-3" style={{ borderColor: "var(--accent-edge)" }}>
+          <div className="flex items-center justify-between">
+            <span className={labelCls}>Ways to reach</span>
+            {d.channels?.sms_consent ? (
+              <span
+                className="rounded px-1.5 py-0.5 text-[10px] font-medium"
+                style={{ color: "var(--accent)", background: "color-mix(in srgb, var(--accent) 14%, transparent)" }}
+                title="Explicit SMS consent on file — spark may follow up"
+              >
+                SMS consent ✓
+              </span>
+            ) : null}
+          </div>
+          {REACH_FIELDS.some((f) => d.channels?.[f.key]) ? (
+            <div className="flex flex-col gap-1.5">
+              {REACH_FIELDS.map((f) => {
+                const val = d.channels?.[f.key];
+                if (!val) return null;
+                const external = f.key !== "email" && f.key !== "phone";
+                return (
+                  <div key={f.key} className="flex items-center gap-2 text-[12px]">
+                    <span className="w-20 shrink-0 text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">
+                      {f.label}
+                    </span>
+                    <a
+                      href={urlFor(f.key, val)}
+                      target={external ? "_blank" : undefined}
+                      rel={external ? "noopener noreferrer" : undefined}
+                      className="truncate text-accent hover:underline"
+                      title={val}
+                    >
+                      {val}
+                    </a>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <span className="text-[11px] text-[var(--text-faint)]">
+              No contact channels on file yet — dyno can&apos;t reach this lead until BMW enriches one.
+            </span>
+          )}
+          {d.channels?.referral ? (
+            <div className="flex items-start gap-2 text-[12px]">
+              <span className="w-20 shrink-0 text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">
+                Referral
+              </span>
+              <span className="text-[var(--text-dim)]">{d.channels.referral}</span>
+            </div>
+          ) : null}
         </div>
 
         <div className="grid grid-cols-2 gap-2">
