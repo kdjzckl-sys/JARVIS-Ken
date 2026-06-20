@@ -5,7 +5,10 @@ import Link from "next/link";
 import { PipelineBoard } from "./PipelineBoard";
 import { DealEditor } from "./DealEditor";
 import { ScriptPanel } from "./ScriptPanel";
-import { OutboundPanel } from "@/components/dashboard/OutboundPanel";
+import { KpiStrip } from "./KpiStrip";
+import { ChannelBand } from "./ChannelBand";
+import { NeedsLine } from "./NeedsLine";
+import { type OutboundChannelKey } from "./channels";
 import {
   PIPELINES,
   PIPELINE_KEYS,
@@ -15,7 +18,7 @@ import {
   type PipelineKey,
   type Priority,
 } from "@/config/pipelines";
-import type { OutboundReport, OutboundWindow } from "@/lib/outbound";
+import type { OutboundReport } from "@/lib/outbound";
 import type { DeliverabilityReport } from "@/lib/deliverability";
 
 type Store = Record<PipelineKey, DealsFile>;
@@ -63,11 +66,13 @@ export function PipelineClient({ initial }: { initial: Store }) {
   const [phoneByCompany, setPhoneByCompany] = useState<
     Record<string, { phone: string; confidence: string }>
   >({});
-  // Outbound rail (Auctus only): dyno's routing snapshot + cruise deliverability,
-  // shown beside the board so the pipeline and outbound live on one dashboard.
+  // Outbound engine state (Auctus only): dyno's routing snapshot + per-lead
+  // verdicts + cruise deliverability, merged into the header strip + the cards.
   const [outbound, setOutbound] = useState<OutboundReport | null>(null);
   const [deliverability, setDeliverability] = useState<DeliverabilityReport | null>(null);
-  const [outboundWindow, setOutboundWindow] = useState<OutboundWindow | null>(null);
+  const [obLoading, setObLoading] = useState(true); // first outbound fetch → skeletons
+  const [channelFilter, setChannelFilter] = useState<OutboundChannelKey | null>(null);
+  const [running, setRunning] = useState(false); // Run Dyno in flight
   const busy = useRef(false); // suppress poll-merge during edit/save
 
   // BMW phone-confidence join for the Auctus board. The deal's own `channels.phone`
@@ -117,14 +122,14 @@ export function PipelineClient({ initial }: { initial: Store }) {
         const data = (await res.json()) as {
           report?: OutboundReport | null;
           deliverability?: DeliverabilityReport | null;
-          window?: OutboundWindow | null;
         };
         if (cancelled) return;
         setOutbound(data.report ?? null);
         setDeliverability(data.deliverability ?? null);
-        setOutboundWindow(data.window ?? null);
       } catch {
         // keep last good snapshot
+      } finally {
+        if (!cancelled) setObLoading(false);
       }
     };
     load();
@@ -251,6 +256,33 @@ export function PipelineClient({ initial }: { initial: Store }) {
     }
   }
 
+  // Run Dyno: re-run the verification/routing engine server-side (dyno's own
+  // write), then refresh the snapshot so the strip + cards update live.
+  async function handleRunDyno() {
+    if (running) return;
+    setRunning(true);
+    try {
+      await fetch("/api/outbound/run?business=auctus", { method: "POST" });
+      const res = await fetch("/api/outbound?business=auctus", { cache: "no-store" });
+      if (res.ok) {
+        const data = (await res.json()) as {
+          report?: OutboundReport | null;
+          deliverability?: DeliverabilityReport | null;
+        };
+        setOutbound(data.report ?? null);
+        setDeliverability(data.deliverability ?? null);
+      }
+    } catch {
+      // leave the last snapshot in place on failure
+    } finally {
+      setRunning(false);
+    }
+  }
+
+  // A reply hands the lead to lambo — it moves out of the outbound window to
+  // `replied`, and the channel agents go silent on it.
+  const handleReply = (deal: Deal) => handleMove(deal.id, "replied");
+
   const cfg = PIPELINES[active];
   const rawFile = store[active];
 
@@ -266,6 +298,34 @@ export function PipelineClient({ initial }: { initial: Store }) {
       }
     : rawFile;
   const stats = summarize(file, active);
+
+  // Strip metrics come from the FULL pipeline (not the search filter) so the
+  // command numbers stay stable while you search the board.
+  const isAuctus = active === "auctus";
+  const fullStats = summarize(rawFile, active);
+  const routedTotal = outbound
+    ? (["cruise", "apex", "paddock", "spark"] as const).reduce(
+        (s, c) => s + (outbound.routed[c]?.count ?? 0),
+        0,
+      )
+    : 0;
+  const kpi = {
+    openDeals: fullStats.open,
+    verified: outbound?.verified ?? 0,
+    routed: routedTotal,
+    blocked: outbound?.blocked ?? 0,
+    handedToLambo: outbound?.handedToLambo ?? 0,
+    pipelineAcv: fullStats.pipelineAcv,
+  };
+  const daysSince = (d: string): number => {
+    if (!d) return Infinity;
+    const t = Date.parse(`${d}T00:00:00`);
+    return Number.isNaN(t) ? Infinity : Math.floor((Date.now() - t) / 86_400_000);
+  };
+  const staleContacted = isAuctus
+    ? rawFile.deals.filter((d) => d.stage === "contacted" && daysSince(d.last_contacted || "") > 7).length
+    : 0;
+  const sourcedUncontacted = isAuctus ? rawFile.deals.filter((d) => d.stage === "sourced").length : 0;
 
   return (
     <main className="flex h-screen w-screen flex-col overflow-hidden">

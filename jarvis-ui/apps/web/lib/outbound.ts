@@ -9,6 +9,7 @@ import {
   leadsInOutboundWindow,
   type OutboundChannel,
 } from "./outbound-window.mjs";
+import type { LeadVerdict } from "./outbound-engine.mjs";
 
 /**
  * Reader for the Outbound panel's data sources. `dyno` (the router agent)
@@ -42,6 +43,8 @@ export interface ChannelRouting {
   leads: string[];
 }
 
+export type { LeadVerdict };
+
 export interface OutboundReport {
   updated: string;
   window: { stages: string[]; leadsInWindow: number };
@@ -50,6 +53,8 @@ export interface OutboundReport {
   /** Leads that replied on any channel and were claimed by lambo (left the window). */
   handedToLambo: number;
   routed: Record<OutboundChannel, ChannelRouting>;
+  /** Per-lead verdicts, keyed by lead_id — drives each card's dots/chips/reason. */
+  perLead: Record<string, LeadVerdict>;
 }
 
 /** Live cross-check of the window, read straight from the kanban (deals.json). */
@@ -102,6 +107,16 @@ export async function getOutbound(business: string): Promise<OutboundReport | nu
   const win =
     raw.window && typeof raw.window === "object" ? (raw.window as Record<string, unknown>) : {};
 
+  const perLead: Record<string, LeadVerdict> = {};
+  if (Array.isArray(raw.per_lead)) {
+    for (const entry of raw.per_lead as unknown[]) {
+      if (entry && typeof entry === "object") {
+        const v = entry as LeadVerdict;
+        if (typeof v.lead_id === "string") perLead[v.lead_id] = v;
+      }
+    }
+  }
+
   return {
     updated: typeof raw.updated === "string" ? raw.updated : "",
     window: { stages: strs(win.stages), leadsInWindow: num(win.leads_in_window) },
@@ -109,6 +124,7 @@ export async function getOutbound(business: string): Promise<OutboundReport | nu
     blocked: num(raw.blocked),
     handedToLambo: num(raw.handed_to_lambo),
     routed,
+    perLead,
   };
 }
 
