@@ -124,6 +124,7 @@ export function evaluate(deal) {
   return {
     lead_id: deal.id,
     checks: { icp: ev.icp, email: ev.email, phone: ev.phone, social: ev.social, compliance: ev.compliance },
+    referral: ev.referral, // a real warm-intro path (paddock) — not one of the 5 dots
     verified: r.verified,
     channels: r.channels,
     followup: r.followup,

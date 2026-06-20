@@ -266,7 +266,7 @@ function DealCardImpl({
       </div>
 
       {showOutbound ? (
-        <div className="mt-1.5 flex items-center justify-between gap-2">
+        <div className="mt-1.5 flex flex-col gap-1">
           <VerificationDots checks={verdict?.checks} />
           <RoutedChips verdict={verdict} />
         </div>
@@ -369,6 +369,7 @@ function sameVerdict(a?: LeadVerdict, b?: LeadVerdict): boolean {
     a.verified === b.verified &&
     a.followup === b.followup &&
     a.blocked_reason === b.blocked_reason &&
+    a.referral === b.referral &&
     a.channels.join() === b.channels.join() &&
     a.checks.icp === b.checks.icp &&
     a.checks.email === b.checks.email &&

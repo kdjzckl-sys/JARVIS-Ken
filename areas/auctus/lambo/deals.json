@@ -19006,9 +19006,9 @@
       "source": "bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50",
       "priority": null,
       "qual": {
-        "fit": 44,
+        "fit": 50,
         "intent": 0,
-        "score": 44,
+        "score": 50,
         "band": "warm",
         "checklist": {
           "budget": false,

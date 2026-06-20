@@ -19,6 +19,8 @@ export interface LeadVerdict {
     social: CheckStatus;
     compliance: CheckStatus;
   };
+  /** A real referral path (paddock channel) — extra evidence, not a dot check. */
+  referral: boolean;
   verified: boolean;
   channels: string[];
   followup: boolean;

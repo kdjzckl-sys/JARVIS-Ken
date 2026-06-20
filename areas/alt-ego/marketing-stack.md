@@ -7,7 +7,7 @@
 
 ## The two hard truths (read first)
 
-1. **No free, headless, on-this-box video.** This machine has no discrete GPU (Intel integrated only), so local video models (LTX/Wan/Hunyuan) won't run here. Free video = a **manual step** on a free surface (cloud GPU notebook or a free web UI).
+1. **No free video on *this box*, but there IS a free *headless* path off-box (proven 2026-06-20).** This machine has no discrete GPU (Intel integrated only), so local video models won't run here. BUT the **HF Space `Lightricks/ltx-video-distilled`**, driven from WSL Node via `@gradio/client` + an HF read token, animates frames on HF's remote GPU — free and headless (the agents can run it). The catch: **free ZeroGPU quota ≈ 3 short clips/day per account**; past that, fall back to a Colab notebook (no quota) or HF PRO. So: ~3 clips/day are fully automated-free; bigger batches use the manual Colab surface.
 2. **Commercial-use gate.** This is *marketing* — the output is commercial. So the model license matters:
    - **Commercial-safe & watermark-free:** open models on the right license — **FLUX.1-schnell (Apache-2.0)**, **LTX-Video**, **Wan 2.2**. Use these for anything you actually post.
    - **NOT commercial-safe on free tier:** Kling / Hailuo / Pika free tiers (watermark + non-commercial), and **FLUX.1-dev** (non-commercial license). Fine for drafts/tests, *not* for published Alt. Ego content.
@@ -20,7 +20,8 @@ Recipe: **start frame → animate → retarget → finish.** Ranked for *marketi
 
 | Path | Free? | Commercial-safe? | Note |
 |---|---|---|---|
-| **Colab/Kaggle + LTX-Video** ← default for posts | ✅ $0 | ✅ yes (license-clean, no watermark) | free cloud GPU, image-to-video; manual notebook run; LTX-2 Fast is top-tier (June-2026 arena ~1920) |
+| **HF Space `ltx-video-distilled`** ← default, *agent-drivable headless* | ✅ $0 | ✅ yes (LTX, license-clean) | proven working — WSL Node + `@gradio/client` + HF read token (`~/.hf_token`), driver `~/ltx-driver/drive.mjs`. **Quota ≈ 3 clips/day/account**, then use Colab. |
+| **Colab/Kaggle + LTX-Video** ← no-quota fallback / batches | ✅ $0 | ✅ yes (license-clean, no watermark) | free cloud GPU, image-to-video; manual notebook run (`.tmp/altego-reel/altego_reel_ltx_colab.ipynb`); no quota cap |
 | **Colab/Kaggle + Wan 2.2** | ✅ $0 | ✅ yes (Apache) | heavier/better quality; may exceed free T4 VRAM |
 | **Hailuo / Kling / Pika free tiers** | ⚠️ capped | ❌ watermark + non-commercial | Hailuo 200 first-run credits & fastest (<2 min); Kling 66/day; Pika 80/mo. **Drafts/tests only — never a published post.** |
 | **fal.ai (one API key → Veo/Kling/Wan/Seedance/LTX)** | ❌ pay-per-use | ✅ (commercial plans) | the opt-in headless upgrade if you ever pay; single key, agent-drivable |

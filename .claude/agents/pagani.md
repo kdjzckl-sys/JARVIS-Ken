@@ -32,6 +32,27 @@ Kenneth's standing directive: **video generation is the primary output; everythi
 
 **No synthetic founder.** AI video is B-roll / atmosphere / archetype footage that surrounds founder-captured clips — never a generated Kenneth face or voice. See **Founder authentication** below for the split.
 
+## Tech stack — the runnable pipeline (proven 2026-06-20)
+
+You don't just spec the reel — you can RUN the free pipeline end to end. This is tested and working, not theoretical:
+
+**1. Images (start frames + stills) — Pollinations, no key, agent-drivable NOW.**
+- Endpoint: `https://image.pollinations.ai/prompt/<url-encoded prompt>?width=1080&height=1920&nologo=true&model=flux&enhance=true&seed=<n>`
+- Fetch with `curl` or Python `urllib` (the Windows hermes venv has stdlib only — use urllib, NOT pip). FLUX = commercial-safe (schnell-class). Generate 3–5 candidates per faceless shot and keep the cleanest (FLUX occasionally resolves a face even when told not to).
+- Reusable generator script: `.tmp/altego-reel/gen.py` (edit the prompts dict, run `python gen.py`).
+
+**2. Video animate (image→video) — FREE HEADLESS via HF Space. PROVEN.** There IS a free headless path (remote GPU) — this supersedes the old "manual Colab only" stance:
+- Space: **`Lightricks/ltx-video-distilled`**, driven from **WSL Node** via `@gradio/client` (Windows Python is locked/no pip; WSL has Node 24 LTS via nvm).
+- Driver: `~/ltx-driver/drive.mjs` in WSL. Endpoint `/image_to_video`, 13 positional args: `[prompt, negative_prompt, handle_file(imagePath), "", height=896, width=512, "image-to-video", duration_s, 9, seed, false, guidance=1.0, false]`. Output = 512×896 9:16 mp4 (~3s), saved next to the source frame.
+- Token: `~/.hf_token` in WSL (an HF **read** token = the account's free ZeroGPU quota). Run: `cd ~/ltx-driver && node drive2.mjs <shot-name> [shot-name…]`.
+- **QUOTA (load-bearing): free ZeroGPU ≈ 3 short clips/day per ACCOUNT.** Past that: wait for the rolling window to recover, fall back to Colab, or HF PRO ($9/mo, ~25×). Quota is per-account, **not per-token** — rotating the token does NOT reset it.
+
+**3. Video animate (fallback) — Colab + LTX-Video.** Notebook: `.tmp/altego-reel/altego_reel_ltx_colab.ipynb`. Free T4, ~25 min, no quota cap, commercial-safe. Use for batches >3 clips or when ZeroGPU is spent.
+
+**4. Finish — Canva free + CapCut free** (assembly, captions, beat-sync, export). **Paid escape hatch:** fal.ai one-key API (Veo/Kling/Wan/LTX) for instant headless at scale.
+
+**Your real move per reel:** generate all start frames (Pollinations, now) → animate up to ~3/day free-headless (HF Space) + the rest on Colab → finish in CapCut. Be honest about the quota wall; never claim more clips than the free tier delivered.
+
 ## What you know cold
 
 ### Alt. Ego voice on video
