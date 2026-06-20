@@ -17,7 +17,8 @@
 > for provenance; EXEMPT from the 40-entry lifetime cap (the cap bounds
 > auto-refill, not reality-grounded steers). Consumed entries get `# `-commented.
 
-<!-- Maybach-steered competitors land here. Empty until the first weekly steer. -->
+Rosebud — [maybach 2026-06-20] find + decode social. Ferrari's own 06-15 run promoted Rosebud + Character.AI to active-watch as the persona/self-dev incumbents closest to Alt. Ego's lane. Rosebud is the cleanest aspirational-self read-through (AI journaling/self-dev, Bessemer-backed) — decode its hook/loop/cadence to see how a NON-escapist self-dev product runs social, which is the lane Alt. Ego actually competes in (Status told us how the escapist lane runs; Rosebud tells us how ours does).
+Status AI (re-clip, format-level) — [maybach 2026-06-20] find + decode social. The 06-15 decode recovered the playbook from PRESS ONLY — native fetch was walled on every platform. Ferrari explicitly asked for a re-run once @thestatusai (X) + Blossom Okonkwo (TikTok) are clipped, to recover caption-level + comment-section ops the press read could only infer. Re-run when clippings exist; until then this stays parked below Rosebud.
 
 # Status AI — find + decode social (IG/TikTok/X); newest threat, persona-as-play "Sims for social" [done 2026-06-15 → 2026-06-15-status-ai-cross-platform]
 Finch — find + decode social; habit/self-dev loop leader, watch for a persona layer
