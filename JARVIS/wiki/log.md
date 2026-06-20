@@ -8,6 +8,8 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-06-19] skip | DataMagic: Transforming Tabular Data into Data Insight Video — abstract-only, niche data-to-video output format, no active Kenneth thread, multi-agent angle domain-specific to video scene generation (not agent coordination)
+
 ## [2026-06-18] ingest | SkillRevise: Improving LLM-Authored Agent Skills via Trace-Conditioned Skill Revision (arXiv:2606.01139)
 
 - Source: `raw/web/2026-06-18-skillrevise-improving-llm-authored-agent-skills-via-trace-co.md`. arXiv cs.AI preprint, v3. Abstract only — full paper not clipped.

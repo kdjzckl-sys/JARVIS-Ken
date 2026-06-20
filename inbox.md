@@ -248,4 +248,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-19 17:32] kenny ran — JARVIS/wiki/raw/agents/kenny/markets-2026-06-19-post-close.md (turns=5, cost=$1.9313)
 [2026-06-19 17:43] kenny ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-06-19T17-30-03.log) (turns=3, cost=$1.5778)
 - [2026-06-19 17:43] clipping ingested (auto): **SkillRevise: Improving LLM-Authored Agent Skills via Trace-Conditioned Skill Revision**
-- [2026-06-19 17:49] clipping ingested (auto): **AutoPass: Evidence-Guided LLM Agents for Compiler Performance Tuning**
+- [2026-06-19 17:49] clipping ingested (auto): **AutoPass: Evidence-Guided LLM Agents for Compiler Performance Tuning**- [2026-06-19 20:00] feed-puller dropped 5 new clipping(s) into the triage queue
