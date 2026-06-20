@@ -253,3 +253,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-06-19 20:06] [CLIP-DEFER] **Editorial Alignment: A Participatory Approach to Engaging Editorial Expertise in LLM-mediated Knowledge Dissemination** -- brief at queue/clippings/2026-06-19-editorial-alignment-a-participatory-approach-to-engaging-edi.md
 - [2026-06-19 20:08] clipping ingested (auto): **LLM agent safety, multi-turn red-teaming, jailbreak benchmarks, adversarial robustness, safety-critical systems**- [2026-06-20 14:19] feed-puller dropped 5 new clipping(s) into the triage queue
 [2026-06-20 14:21] vision FAILED — non-JSON output (see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\vision\2026-06-20T14-18-39.log)
+[2026-06-20 14:24] bugatti ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bugatti\2026-06-20T14-18-39.log) (turns=3, cost=$1.6136)

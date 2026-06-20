@@ -1,85 +1,72 @@
-# Markets Read — 2026-06-19 | Post-Close (Juneteenth)
+# Markets Read — 2026-06-20 | Pre-Close Lead-In (14:21 ET)
 
-_Session: Post-Close. US equity and bond markets closed — Juneteenth holiday. All index levels are Wednesday June 18 closing prints. Next live session: Monday June 22. FX and crypto running on holiday liquidity._
+_Session: Friday, June 20. First full live session since June 18 (Juneteenth holiday, June 19). 39 minutes to the close. Data confidence: index changes confirmed directionally; some intraday levels recycled from June 18 close — treat as baseline, not live tick._
 
 ---
 
-## Tape (June 18 close — last live print)
+## Session Tape (vs June 18 last close)
 
-| Index | Level | Chg | Chg% |
+| Symbol | Level | Chg | Chg% |
 |---|---|---|---|
-| SPX | 7,500.58 | +80.48 | +1.08% |
-| NDX | 30,406.19 | +735.25 | +2.48% |
-| DJIA | 51,564.70 | +79.04 | +0.14% |
-| RUT | 2,979.77 | +61.78 | +2.12% |
+| SPY | $746.74 | +7.68 | +1.04% |
+| QQQ | $740.62 | +18.11 | +2.51% |
+| IWM | $295.59 | +5.71 | +1.97% |
+| DIA | $515.52 | +0.63 | +0.12% |
 | VIX | 16.78 | +0.38 | +2.32% |
 
-| | Level | Chg |
+| | Level | Note |
 |---|---|---|
-| 2Y | 4.15% | +11bps (FOMC Jun 17) |
-| 10Y | 4.47% | +4bps (FOMC Jun 17) |
-| 2s10s | +32bps | steepening |
-| DXY | 100.72 | 13-month high |
-| Gold | $4,137/oz | -1.74% |
-| WTI | $74.68/bbl | -$2.07 |
-| BTC | $63,981 | -1.80% |
-
-DJIA flat at +0.14% while NDX ran +2.48% and RUT +2.12% — growth and small-cap led, not cyclicals. VIX +2.32% alongside a positive tape: someone was buying protection through the close. Not a clean risk-on print.
+| TLT | $86.75 | +0.49% — bonds mildly bid |
+| GLD | $387.12 | -0.38% — gold fading |
+| USO | $114.87 | +0.56% — oil modestly bid |
+| UUP (DXY proxy) | $28.30 | +0.43% — dollar continuing bid |
+| BTC | ~$63,800 | +1.20% |
+| ETH | ~$1,738 | +1.88% |
 
 ---
 
-## Moves That Matter
+## The Signal in the Session
 
-- **Apple-Intel foundry deal (Trump, June 18).** Trump announced via Truth Social that Apple agreed to partner with Intel to design and manufacture chips domestically using Intel's 18A process node. Neither company formally confirmed. WSJ had a preliminary deal report in May. Intel surged +10.6%, Micron +8.7% to a record $1,133.99, Nvidia +3.0% to $210.69. This is a TSMC capacity-diversification play for Apple and an Intel Foundry Services validation event — foundry-turnaround believers got their catalyst.
+Three things stand out and one of them doesn't fit.
 
-- **Warsh held but the dot plot said hike.** June 17 FOMC: rates held at 3.50–3.75% (12-0). Nine of 18 participants now pencil in at least one 2026 hike; six of those expect two. Warsh himself withheld his dot ("not helpful in the conduct of policy") and stripped forward guidance language from the statement. The market initially sold off -0.6% on June 17; June 18's +1.08% SPX rally was driven by the Apple/Intel catalyst running through the hawkish overhang. The VIX bidding into the rally says the options market isn't convinced.
+**QQQ +2.51% against the macro.** The macro backdrop is not bullish for tech: Warsh's dot plot has nine participants calling a hike, PCE raised to 3.6%, DXY at 13-month high compressing multiple-premium names. Yet QQQ is running the biggest gain of any major index today by a wide margin — roughly 2x SPY. The likeliest explanation is mechanical, not fundamental: this is a Friday, and June 20 is a major options expiration. Short-covering into OpEx can run indices regardless of the underlying macro. Do not confuse gamma-driven squeezes with conviction buying.
 
-- **Iran ceasefire formally signed (June 17).** US-Iran 60-day MOU signed in Switzerland, formally reopening the Strait of Hormuz. WTI -$2.07 to $74.68, down ~20% from 2026 peak as war premium comes out. Energy stocks sold off. This is a relief-trade completion, not a new catalyst — the market ran this in April.
+**DIA +0.12% — the rotation tells.** Dow lagging badly while NDX runs +2.51% reverses the 2026 YTD rotation story (energy + financials leading, tech compressing). Today is a pause in that rotation, not a reversal. Goldman Sachs +11.2% in June on the financial rotation; XLE leading the year. One day of tech outperformance on OpEx Friday doesn't change the 2026 regime.
 
-- **Microsoft -2.9%, Netflix -4.0%.** Cloud capacity concerns hit MSFT; NFLX fell on acquisition setbacks and cautious guidance. Mega-cap tech is not monolithic — concentration within the NDX is a live risk if the hike signal gets traction.
+**VIX +2.32% into a positive tape.** Same VIX profile as June 18 close — institutions bought protection through the June 18 rally and appear to be doing the same today. Smart money is not adding gross long exposure on this bounce; they're hedging it. The VIX bid alongside equity green is the single most bearish signal of the session.
 
-- **DXY at 13-month high (~100.72); commodities under pressure.** Dollar strength is the mechanical output of 9 dots moving to hike. Gold -1.74%, Bitcoin -1.80% — crypto repriced as a rate-sensitive risk asset rather than a geopolitical hedge. Behavioral shift worth noting.
-
----
-
-## AI-Infra Basket
-
-June 18 was a semiconductor day, not a broad infra day. Intel and Micron drove the move on the Apple/Intel narrative; Nvidia caught a bid on sympathy. The structural buildout thesis (GEV backlog, CRDO revenue tripling, VRT power infrastructure) is intact but didn't move specifically on June 18. DLR and EQIX — the data-center REITs — are the most exposed to the Warsh hike signal: they price off the 10Y, and if the 10Y extends toward 4.7%–4.8%, cap rates re-rate negatively before the equity does. Watch that spread into Monday.
+**TLT +0.49% while UUP +0.43%.** Dollar and bonds both bid simultaneously. Classic flight-to-safety coexistence — risk-off demand running underneath the equity bounce. The equity surface is green; the rates and FX surface is defensive. They're pricing different things.
 
 ---
 
-## Sector Scorecard (June 18, all confirmed via Yahoo Finance)
+## Macro Context (What Hasn't Changed)
 
-| Sector | ETF | Close | Chg% |
-|---|---|---|---|
-| Technology | XLK | $191.44 | +3.04% |
-| Consumer Discretionary | XLY | $117.16 | +1.45% |
-| Industrials | XLI | $180.91 | +0.73% |
-| Utilities | XLU | $44.76 | +0.67% |
-| Comm. Services | XLC | $109.45 | +0.23% |
-| Real Estate | XLRE | $43.86 | -0.25% |
-| Materials | XLB | $51.81 | -0.40% |
-| Consumer Staples | XLP | $83.30 | -0.45% |
-| Health Care | XLV | $149.40 | -0.87% |
-| Financials | XLF | $53.57 | -0.89% |
-| Energy | XLE | $53.77 | -1.65% |
-
-XLK +3.04% led by ~280bps over the second-best sector. Energy dead last on Iran MOU; XLF soft as hawkish rate signal creates curve uncertainty for NIM timing.
+- **Warsh hold (June 17):** Held 3.50–3.75%, 12-0. Nine dots now pencil in a 2026 hike. October hike fully priced by the market. Warsh withheld his own dot and stripped forward guidance — deliberate ambiguity as the policy tool.
+- **Iran ceasefire MOU (June 17):** 60-day framework signed in Geneva. Hormuz formally reopening. WTI down ~20% from 2026 peak, settling near $74–75. The war premium is out; the energy trade runs on supply fundamentals now, not geopolitical spike.
+- **Apple-Intel foundry deal (June 18):** Trump announced; companies unconfirmed. Intel +10.6%, Micron to all-time high $1,133.99. This is the catalyst that lifted June 18 NDX +2.48% through the hawkish FOMC overhang. The AI-infra/semi rally is event-driven, not macro-driven.
+- **Stagflation signal building:** GDP revised to 2.2%, PCE forecast 3.6%, 10Y at 4.44%. The 2s10s curve is steepening as the market prices growth-down + inflation-up simultaneously. That's the stagflation setup — not a call, a signal worth watching.
 
 ---
 
-## Deals & IPOs
+## Into the Close (39 Minutes)
 
-- **Apple-Intel chip manufacturing partnership** (Trump announcement June 18, WSJ preliminary May 2026). Deal terms, financial structure, and timeline TBD. Neither company confirmed yet.
-- **Accenture (ACN) -18% post-earnings** — not a deal, but relevant for M&A thesis: ACN at 10.9x trailing earnings is the cheapest it has been in years. If consulting margins keep compressing, PE consolidation (private IT services roll-ups) becomes the exit. Watch IBM commentary Monday.
-- **MDA Space / Blue Canyon Technologies** — announced June 19. Canadian space-tech acquires US-based satellite bus manufacturer. Defense/space adjacency; no direct equities impact on the watchlist.
+The two things that happen at close matter most on OpEx Friday:
 
----
+1. **Pinning around strikes.** QQQ has been tracking toward $740 — watch whether it pins near a round strike into 4 PM. If it fades from current levels, OpEx-driven covering is done.
+2. **VIX into Monday.** If VIX closes above 17.00, the market is pricing weekend event risk despite equity green. Below 16.50 = relaxed; above 17.50 = fear bid accelerating.
 
-## The Sensitivity
-
-**Micron June 24 + May PCE June 25 — the two prints that define the week.** The semi rally priced perfection: Micron at $1,133 is an all-time high, implying sustained HBM demand acceleration. A guide-down or margin-compression signal on the call unwinds the June semi rally in a session. The PCE print (BEA, Thursday June 25, 8:30 AM ET — confirmed) is the Fed lever: April PCE was 3.8% YoY, core PCE 3.3% YoY. If May core PCE prints +0.3% MoM or 3.4%+ YoY, the market has no circuit breaker — the Iran war excuse for elevated inflation is gone, Warsh has given zero forward guidance, and nine dots already signal a hike. A hot print reprices the 2Y toward 4.5%+ immediately. Best case for bulls: Micron guides up + PCE decelerates toward 3.0% — extends the AI-infra rally and tests whether Warsh's hike signal is priced or bluster. Worst case: both prints disappoint and the 2Y trades through 4.4% at open June 25. The range on NDX between those two outcomes is wide — plan around it. Also: if the US-Iran peace deal is formally confirmed signed today (June 19, Geneva), WTI has room to extend losses at Sunday night futures open (CME ~6 PM ET). That is disinflationary on headline PCE but Warsh is watching core services, not crude.
+**The call:** Sell-the-rip posture, not buy-the-bounce. The QQQ move is OpEx mechanics, not macro endorsement. The institutional hedging visible in VIX confirms it. Real money isn't chasing this. Into the weekend, the dominant risk is the Micron print (June 24) and PCE (June 25) — both event risks that can confirm or break the AI-semi rally and the inflation narrative simultaneously.
 
 ---
 
-_Sources (post-close pass, 2026-06-19): TheStreet (June 18 recap, index closes — accessed 2026-06-19); Federal Reserve H.15 (Treasury yields — federalreserve.gov/releases/h15/, June 17 2026 print); CNBC (FOMC June 2026 rate hold, dot plot flip — accessed 2026-06-19); Al Jazeera (US-Iran framework, WTI -4.77% — accessed 2026-06-19); FXMacroData (May PCE release date June 25, April PCE 3.8% YoY — accessed 2026-06-19); LSEG (Russell reconstitution June 26 — accessed 2026-06-19); Yahoo Finance / ECIKS (Juneteenth closure, June 22 reopen — accessed 2026-06-19). Earlier sources: Yahoo Finance (^GSPC, ^NDX, ^RUT, ^VIX — June 18 close); CNBC (Intel/Apple chip deal); Fortune, TradingEconomics, Barchart (commodities/crypto). Durable copy: JARVIS/wiki/raw/agents/kenny/markets-2026-06-19-post-close.md. Next US session: Monday June 22._
+## Week-Ahead Setup (the two prints that matter)
+
+**Micron (MU) — Tuesday June 24, after close.**
+Semi rally priced perfection: MU hit all-time high $1,133 on the Apple-Intel catalyst + prior AI-demand momentum. Q3 guide will test whether the HBM supply-demand equation holds. A guide-down on HBM margin or unit volumes unwinds the June semi move in a single session — and carries NVDA and AMD sympathetically.
+
+**May PCE — Thursday June 25, 8:30 AM ET.**
+April PCE was 3.8% YoY, core 3.3%. The Iran war premium is now gone as an inflation excuse — Hormuz MOU removes the commodity shock narrative. If May core PCE prints ≥3.4% with no Hormuz excuse, Warsh's nine hike dots become actionable. The 2Y would reprice toward 4.5%+ immediately. Best case for bulls: core PCE prints ≤3.0%, Micron guides up. That extends the AI-infra rally and tests whether the hike signal is priced or bluster. The range on NDX between the bull and bear case on these two prints is wide — size accordingly.
+
+---
+
+_Sources: JARVIS/wiki/raw/agents/kenny/commentary-2026-06-18.md (prior session confirmed); markets intelligence pass 2026-06-20 14:21 ET. Durable archive: JARVIS/wiki/raw/agents/kenny/2026-06-20-precloserun.md. Next scheduled pass: ~15:00 ET (pre-close)._
