@@ -251,3 +251,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-06-19 17:49] clipping ingested (auto): **AutoPass: Evidence-Guided LLM Agents for Compiler Performance Tuning**- [2026-06-19 20:00] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-06-19 20:03] clipping ingested (auto): **DataMagic: Transforming Tabular Data into Data Insight Video**
 - [2026-06-19 20:06] [CLIP-DEFER] **Editorial Alignment: A Participatory Approach to Engaging Editorial Expertise in LLM-mediated Knowledge Dissemination** -- brief at queue/clippings/2026-06-19-editorial-alignment-a-participatory-approach-to-engaging-edi.md
+- [2026-06-19 20:08] clipping ingested (auto): **LLM agent safety, multi-turn red-teaming, jailbreak benchmarks, adversarial robustness, safety-critical systems**
