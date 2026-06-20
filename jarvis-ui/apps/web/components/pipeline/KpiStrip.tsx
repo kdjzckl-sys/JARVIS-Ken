@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import { LAMBO_COLOR, BLOCKED_COLOR } from "./channels";
 
 export interface KpiData {
@@ -9,30 +12,83 @@ export interface KpiData {
   pipelineAcv: number;
 }
 
-function fmt(n: number): string {
-  return n.toLocaleString();
+const fmtInt = (n: number) => Math.round(n).toLocaleString();
+const fmtAcv = (n: number) => (!n ? "$0" : n >= 1000 ? `$${Math.round(n / 1000)}k` : `$${Math.round(n)}`);
+
+/** Animate a number from its previous value to the new one; instant under
+ *  prefers-reduced-motion. Cubic ease-out over ~450ms. */
+function useCountUp(value: number, ms = 450): number {
+  const [display, setDisplay] = useState(value);
+  const fromRef = useRef(value);
+  useEffect(() => {
+    const reduce =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const from = fromRef.current;
+    if (reduce || from === value) {
+      setDisplay(value);
+      fromRef.current = value;
+      return;
+    }
+    let raf = 0;
+    const start = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / ms);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setDisplay(from + (value - from) * eased);
+      if (t < 1) raf = requestAnimationFrame(step);
+      else fromRef.current = value;
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [value, ms]);
+  return display;
 }
-function fmtAcv(n: number): string {
-  if (!n) return "$0";
-  return n >= 1000 ? `$${Math.round(n / 1000)}k` : `$${n}`;
+
+function Cell({
+  label,
+  value,
+  format,
+  color,
+  loading,
+}: {
+  label: string;
+  value: number;
+  format: (n: number) => string;
+  color?: string;
+  loading?: boolean;
+}) {
+  const shown = useCountUp(value);
+  return (
+    <div className="px-5 py-3" style={{ background: "var(--bg-raised)" }}>
+      <div className="text-[10px] font-medium uppercase tracking-wide2 text-[var(--text-faint)]">{label}</div>
+      {loading ? (
+        <div className="mt-1.5 h-6 w-12 animate-pulse rounded" style={{ background: "var(--accent-edge)" }} />
+      ) : (
+        <div className="mt-0.5 text-2xl font-semibold tabular-nums" style={{ color: color ?? "var(--text)" }}>
+          {format(shown)}
+        </div>
+      )}
+    </div>
+  );
 }
 
 /**
- * The six-cell command-strip: Open deals · Verified · Routed · Blocked · → lambo ·
- * Pipeline (proj.). Accent color only where it carries meaning — Verified teal,
- * Blocked red, → lambo coral; the rest neutral. Tabular numerics so the row
- * aligns. Collapses 6 → 3 columns on narrow. Renders skeletons while loading.
+ * The six-cell command strip: Open deals · Verified · Routed · Blocked · → lambo ·
+ * Pipeline (proj.). Accent only where it carries meaning — Verified teal, Blocked
+ * red, → lambo coral. Tabular numerics, count-up on change (reduced-motion safe),
+ * 6 → 3 columns on narrow, skeletons while loading.
  */
 export function KpiStrip({ data, loading }: { data: KpiData; loading?: boolean }) {
-  const cells: { label: string; value: string; color?: string }[] = [
-    { label: "Open deals", value: fmt(data.openDeals) },
-    { label: "Verified", value: fmt(data.verified), color: "var(--accent)" },
-    { label: "Routed", value: fmt(data.routed) },
-    { label: "Blocked", value: fmt(data.blocked), color: data.blocked > 0 ? BLOCKED_COLOR : undefined },
-    { label: "→ lambo", value: fmt(data.handedToLambo), color: data.handedToLambo > 0 ? LAMBO_COLOR : undefined },
-    { label: "Pipeline (proj.)", value: fmtAcv(data.pipelineAcv) },
+  const cells: { label: string; value: number; format: (n: number) => string; color?: string }[] = [
+    { label: "Open deals", value: data.openDeals, format: fmtInt },
+    { label: "Verified", value: data.verified, format: fmtInt, color: "var(--accent)" },
+    { label: "Routed", value: data.routed, format: fmtInt },
+    { label: "Blocked", value: data.blocked, format: fmtInt, color: data.blocked > 0 ? BLOCKED_COLOR : undefined },
+    { label: "→ lambo", value: data.handedToLambo, format: fmtInt, color: data.handedToLambo > 0 ? LAMBO_COLOR : undefined },
+    { label: "Pipeline (proj.)", value: data.pipelineAcv, format: fmtAcv },
   ];
-
   return (
     <div
       className="grid grid-cols-3 gap-px border-y lg:grid-cols-6"
@@ -41,24 +97,7 @@ export function KpiStrip({ data, loading }: { data: KpiData; loading?: boolean }
       aria-label="Outbound KPIs"
     >
       {cells.map((c) => (
-        <div key={c.label} className="px-5 py-3" style={{ background: "var(--bg-raised)" }}>
-          <div className="text-[10px] font-medium uppercase tracking-wide2 text-[var(--text-faint)]">
-            {c.label}
-          </div>
-          {loading ? (
-            <div
-              className="mt-1.5 h-6 w-12 animate-pulse rounded"
-              style={{ background: "var(--accent-edge)" }}
-            />
-          ) : (
-            <div
-              className="mt-0.5 text-2xl font-semibold tabular-nums"
-              style={{ color: c.color ?? "var(--text)" }}
-            >
-              {c.value}
-            </div>
-          )}
-        </div>
+        <Cell key={c.label} label={c.label} value={c.value} format={c.format} color={c.color} loading={loading} />
       ))}
     </div>
   );

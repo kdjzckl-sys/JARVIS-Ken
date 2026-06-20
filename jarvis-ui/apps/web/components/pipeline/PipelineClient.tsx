@@ -74,6 +74,10 @@ export function PipelineClient({ initial }: { initial: Store }) {
   const [channelFilter, setChannelFilter] = useState<OutboundChannelKey | null>(null);
   const [running, setRunning] = useState(false); // Run Dyno in flight
   const busy = useRef(false); // suppress poll-merge during edit/save
+  // Last JSON seen per poll — skip setState when a tick brings nothing new, so an
+  // idle poll never re-renders the board (keeps the memoized cards memoized).
+  const lastDealsJson = useRef("");
+  const lastOutboundJson = useRef("");
 
   // BMW phone-confidence join for the Auctus board. The deal's own `channels.phone`
   // is the canonical number now (BMW enriches it from every CSV), but this join —
@@ -124,8 +128,12 @@ export function PipelineClient({ initial }: { initial: Store }) {
           deliverability?: DeliverabilityReport | null;
         };
         if (cancelled) return;
-        setOutbound(data.report ?? null);
-        setDeliverability(data.deliverability ?? null);
+        const json = JSON.stringify({ r: data.report ?? null, d: data.deliverability ?? null });
+        if (json !== lastOutboundJson.current) {
+          lastOutboundJson.current = json;
+          setOutbound(data.report ?? null);
+          setDeliverability(data.deliverability ?? null);
+        }
       } catch {
         // keep last good snapshot
       } finally {
@@ -149,7 +157,13 @@ export function PipelineClient({ initial }: { initial: Store }) {
         if (!res.ok) return;
         const data = (await res.json()) as { pipelines?: Store };
         if (!cancelled && data.pipelines && !busy.current && !editing) {
-          setStore((cur) => ({ ...cur, ...data.pipelines }));
+          // Skip the merge when the board hasn't changed — preserves deal object
+          // identity so memoized cards don't re-render on an idle poll.
+          const json = JSON.stringify(data.pipelines);
+          if (json !== lastDealsJson.current) {
+            lastDealsJson.current = json;
+            setStore((cur) => ({ ...cur, ...data.pipelines }));
+          }
         }
       } catch {
         // keep last good snapshot on a read hiccup
@@ -335,10 +349,12 @@ export function PipelineClient({ initial }: { initial: Store }) {
             ‹ dashboards
           </Link>
           <h1 className="text-accent text-[16px] font-medium uppercase tracking-wide2">Pipeline</h1>
-          <div className="flex gap-1">
+          <div className="flex gap-1" role="tablist" aria-label="Pipeline view">
             {PIPELINE_KEYS.map((k) => (
               <button
                 key={k}
+                role="tab"
+                aria-selected={active === k}
                 onClick={() => setActive(k)}
                 className="rounded px-2.5 py-1 text-[11px] uppercase tracking-wide2 transition-colors"
                 style={{

@@ -20,9 +20,6 @@ function matchesChannel(verdict: LeadVerdict | undefined, filter: OutboundChanne
   return verdict.channels.includes(filter);
 }
 
-/** Max cards rendered per column before the "show more" expander kicks in. */
-const CARD_CAP = 50;
-
 /** Normalized company key — mirrors `lib/leads.ts` so the BMW phone join matches
  * the dashboard's own dedupe. */
 function companyKey(name: string): string {
@@ -112,19 +109,9 @@ export function PipelineBoard({
 }) {
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [overStage, setOverStage] = useState<string | null>(null);
-  // Per-column render cap: a stage with hundreds of leads (e.g. Sourced) would
-  // mount hundreds of cards and bog the board. Render the top CARD_CAP by sort
-  // and let the user expand a column on demand. Header count stays the true total.
-  const [expanded, setExpanded] = useState<Set<string>>(new Set());
-
-  function toggleExpanded(stageKey: string) {
-    setExpanded((cur) => {
-      const next = new Set(cur);
-      if (next.has(stageKey)) next.delete(stageKey);
-      else next.add(stageKey);
-      return next;
-    });
-  }
+  // No render cap: every card mounts, but each uses CSS `content-visibility:auto`
+  // so the browser skips layout/paint for off-screen cards. A 1,000-card column
+  // scrolls smoothly with no JS windowing and no dependency.
 
   // The phone shown on a card. The deal's own `channels.phone` is canonical — BMW
   // enriched it from ALL its CSVs into the deal, so it covers every lead, not just
@@ -160,9 +147,6 @@ export function PipelineBoard({
         const col = dealsIn(stage.key);
         const acvSum = col.reduce((s, d) => s + (d.acv || 0), 0);
         const isOver = overStage === stage.key;
-        const isExpanded = expanded.has(stage.key);
-        const visible = isExpanded ? col : col.slice(0, CARD_CAP);
-        const hidden = col.length - visible.length;
         // Outbound zone = the first two stages (Sourced, Contacted) when dyno
         // data is present; Replied is where lambo takes over.
         const outboundZone = perLead !== undefined && (stageIdx === 0 || stageIdx === 1);
@@ -229,8 +213,12 @@ export function PipelineBoard({
                 {acvSum > 0 ? ` · $${(acvSum / 1000).toFixed(acvSum >= 10000 ? 0 : 1)}k` : ""}
               </span>
             </div>
-            <div className="flex flex-1 flex-col gap-2 overflow-y-auto px-2 pb-2">
-              {visible.map((d) => (
+            <div
+              className="flex flex-1 flex-col gap-2 overflow-y-auto px-2 pb-2"
+              role="list"
+              aria-label={`${stage.label} — ${col.length} lead${col.length === 1 ? "" : "s"}`}
+            >
+              {col.map((d) => (
                 <DealCard
                   key={d.id}
                   deal={d}
@@ -247,23 +235,6 @@ export function PipelineBoard({
                   onReply={stage.key === "contacted" ? onReply : undefined}
                 />
               ))}
-              {hidden > 0 ? (
-                <button
-                  onClick={() => toggleExpanded(stage.key)}
-                  className="rounded-md border border-dashed py-2 text-[10.5px] text-[var(--text-dim)] transition-colors hover:border-[var(--accent)] hover:text-accent"
-                  style={{ borderColor: "var(--accent-edge)" }}
-                >
-                  + show {hidden} more
-                </button>
-              ) : isExpanded && col.length > CARD_CAP ? (
-                <button
-                  onClick={() => toggleExpanded(stage.key)}
-                  className="rounded-md border border-dashed py-2 text-[10.5px] text-[var(--text-faint)] transition-colors hover:border-[var(--accent)] hover:text-accent"
-                  style={{ borderColor: "var(--accent-edge)" }}
-                >
-                  − show less
-                </button>
-              ) : null}
               {col.length === 0 ? (
                 <div className="px-1 py-3 text-center text-[10px] text-[var(--text-faint)]">—</div>
               ) : null}

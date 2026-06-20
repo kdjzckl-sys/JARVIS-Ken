@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import {
   BAND_COLOR,
   PRIORITY_COLOR,
@@ -137,7 +137,7 @@ function fmtAcv(acv: number | null): string | null {
  * surfaces the lead's `phone` inline. Drag-to-move and the priority control stay
  * live in both modes.
  */
-export function DealCard({
+function DealCardImpl({
   deal,
   config,
   onEdit,
@@ -190,6 +190,19 @@ export function DealCard({
         onDragStart(deal.id);
       }}
       onClick={interactive ? () => onEdit(deal) : undefined}
+      role="listitem"
+      tabIndex={interactive ? 0 : undefined}
+      aria-label={`${deal.title || "deal"} — open`}
+      onKeyDown={
+        interactive
+          ? (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onEdit(deal);
+              }
+            }
+          : undefined
+      }
       className={`group rounded-md border p-2.5 transition-colors ${
         interactive ? "cursor-pointer hover:border-[var(--accent)]" : ""
       }`}
@@ -202,6 +215,11 @@ export function DealCard({
             ? `3px solid ${WORK_RANK_COLOR[rankTier]}`
             : undefined,
         opacity: dq ? 0.5 : dim ? 0.35 : 1,
+        // Native list virtualization: the browser skips layout/paint for cards
+        // off-screen, so a 1,000-card column scrolls without jank and no JS
+        // windowing / dependency. The intrinsic size keeps the scrollbar honest.
+        contentVisibility: "auto",
+        containIntrinsicSize: "0 104px",
       }}
     >
       <div className="flex items-start justify-between gap-2">
@@ -341,3 +359,38 @@ export function DealCard({
     </div>
   );
 }
+
+/** Cheap deep-ish compare of a lead's verdict so a dyno tick only re-renders the
+ *  cards whose verdict actually changed, not the whole board. */
+function sameVerdict(a?: LeadVerdict, b?: LeadVerdict): boolean {
+  if (a === b) return true;
+  if (!a || !b) return false;
+  return (
+    a.verified === b.verified &&
+    a.followup === b.followup &&
+    a.blocked_reason === b.blocked_reason &&
+    a.channels.join() === b.channels.join() &&
+    a.checks.icp === b.checks.icp &&
+    a.checks.email === b.checks.email &&
+    a.checks.phone === b.checks.phone &&
+    a.checks.social === b.checks.social &&
+    a.checks.compliance === b.checks.compliance
+  );
+}
+
+/**
+ * Memoized: re-render only when this card's own data changes. Callback props are
+ * treated as behaviorally stable (ignored here), so a parent re-render — a dyno
+ * tick, a search keystroke, a drag on another card — doesn't re-render every card.
+ */
+export const DealCard = memo(DealCardImpl, (p, n) => {
+  return (
+    p.deal === n.deal &&
+    p.dim === n.dim &&
+    p.showOutbound === n.showOutbound &&
+    p.interactive === n.interactive &&
+    p.phone?.phone === n.phone?.phone &&
+    p.phone?.confidence === n.phone?.confidence &&
+    sameVerdict(p.verdict, n.verdict)
+  );
+});
