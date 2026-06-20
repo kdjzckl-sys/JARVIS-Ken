@@ -25,6 +25,8 @@
 - 2026-06-18 | jarvis | SSRF / confused-deputy (LLM browser → localhost control plane :8001/:8300/:3001) | open | playwright MCP dormant; needs --blocked-origins localhost + --isolated before any scheduled use
 - 2026-06-18 | jarvis | session reuse / persistent browser profile leak | open | never point a real-login user-data-dir at untrusted-URL jobs; use --isolated
 - 2026-06-18 | jarvis | MCP npx supply-chain (transitive tree unpinned despite version pin) | open | pre-install + lockfile-hash-pin instead of `npx -y` for scheduled invocations
+- 2026-06-19 | other (open-gen-ai) | repo-substitution / typosquat (3 copycat Higgsfield forks + name clash w/ wired Higgsfield MCP) | open | clone only Anil-matcha/Open-Generative-AI @ v2.0.0, verify HEAD; never a DM'd link
+- 2026-06-19 | other (open-gen-ai) | submodule trust inheritance (Vibe-Workflow pulls from SamurAIGPT org) + opaque native sd.cpp binary | open | check 3 submodule + 3 workspace package.json for install hooks on clone; prefer source build over .exe; safetensors only
 
 ## Ruled-out false positives
 

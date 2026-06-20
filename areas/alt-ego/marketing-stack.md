@@ -26,11 +26,12 @@ The recipe is unchanged from the paid stack — **start frame → animate → re
 |---|---|---|---|
 | **Google Colab / Kaggle + LTX-Video** | Free cloud GPU (T4) running ComfyUI + LTX-Video (image-to-video, fits free T4, Apache-2.0, native audio) | ✅ truly $0 | Manual notebook run; session time limits (~3–4 h Colab, 30 h/wk Kaggle); not agent-drivable headlessly |
 | **Kaggle / Colab + Wan 2.2** | Same, heavier model, better quality | ✅ $0 | May exceed free T4 VRAM — LTX is the safer free fit |
+| **Open-Generative-AI (Wan2GP) on free GPU** | The repo's free local video engine, run on a free Colab/Kaggle GPU | ✅ $0 | **The adopted console** — one self-hosted UI that also does the free `sd.cpp` images + lipsync. BYO-GPU → point it at free cloud GPU. **Ultron-gated before first run.** |
 | **Free-tier hosted web UIs** | Kling (kling.ai daily free credits), Hailuo/MiniMax, Vidu, Pika, Krea | ⚠️ "free" | Daily caps, watermarks, ToS limits; upload start frame → generate → download |
-| **Open-Generative-AI + Muapi** | The repo's cloud path | ❌ paid | BYO paid key, per-use billing. Optional upgrade, not free. See security note. |
+| **Open-Generative-AI + Muapi** | The repo's cloud path (Kling/Veo/Sora/Seedream etc.) | ❌ paid | BYO Muapi key, per-use billing. Opt-in headless upgrade, not free. |
 | **Higgsfield basic+** | The paid connector (agent-drivable headless) | ❌ paid | The only path where the agents auto-generate video end-to-end. ~$9–17/mo. |
 
-**Default free path: Colab + LTX-Video.** Pagani produces the start frame + the exact LTX prompt + the notebook to run; Kenneth runs the cell and drops the clip back for finishing.
+**Default free path: Open-Generative-AI as the console.** Adopted (Kenneth's call, 2026-06-19). Run the repo's free local `sd.cpp` for start frames + stills on this box, and its `Wan2GP` engine on a free Colab/Kaggle GPU for the animate step (LTX-Video remains the lighter alternative on the same free GPU). Pagani produces the start frame + exact prompt + the surface to run; Kenneth runs it in the console and drops the clip back for finishing. **First run is gated on the Ultron audit** (see the repo section below).
 
 Free video models worth knowing (for the manual surface): **LTX-Video** (Lightricks, Apache-2.0, 16 GB-friendly, fastest), **Wan 2.2** (Alibaba, quality leader, heavier), **HunyuanVideo** (Tencent, 13B, cinematic), **Mochi 1** (Genmo).
 
@@ -42,8 +43,8 @@ Start frames + stills + carousels. Priority:
 
 | Tool | Free? | Agent-drivable | Notes |
 |---|---|---|---|
-| **Higgsfield `soul_2`** | ⚠️ free-plan credits | ✅ via connector NOW | 0.12 cr each, ~80 from current balance, then depletes (refill cadence unknown). Best for agent-driven start frames *today*. |
-| **`sd.cpp`** (from Open-Generative-AI, local) | ✅ truly $0, no key, **CPU-ok** | ❌ manual (desktop app) | Z-Image Turbo / Dreamshaper / Realistic Vision run on CPU — slow but free and unlimited. The fallback when Higgsfield credits run out. Runs on *this* Intel box. |
+| **`sd.cpp`** via **Open-Generative-AI** (local, adopted) | ✅ truly $0, no key, **CPU-ok, unlimited** | ⚠️ console/CLI (not the MCP connector) | **The primary free image engine.** Z-Image Turbo / Dreamshaper / Realistic Vision run on CPU — slower than cloud but free and *unlimited*, no credit depletion. Runs on *this* Intel box. Ultron-gated before first run. |
+| **Higgsfield `soul_2`** | ⚠️ free-plan credits | ✅ via MCP connector NOW | 0.12 cr each, ~80 from current balance, then depletes (refill cadence unknown). Use for *quick agent-driven* start frames while credits last; fall back to `sd.cpp` for unlimited free. |
 | **Free-tier hosted** (Flux/SDXL on HF Spaces, Krea free, Leonardo free) | ⚠️ daily caps | ❌ manual | Watermarks / caps vary. |
 
 ---
@@ -62,15 +63,23 @@ Start frames + stills + carousels. Priority:
 
 ---
 
-## The IG-caption repo — verdict & security
+## Open-Generative-AI — the adopted free console
 
-`github.com/Anil-matcha/Open-Generative-AI` — **real, MIT, 20k★.** Not a scam itself. But:
-- **"Free" is misleading.** Cloud/video = paid Muapi key. The only free part is local: `sd.cpp` (CPU images — useful here) and `Wan2GP` (video, needs a GPU we don't have).
-- **The IG caption is the sketchy part:** bait account, link withheld behind "comment Higgsfield," "free" overclaim, garbled model names.
-- **Supply-chain risk = the forks.** 3.4k forks exist (e.g. `avabbbb`, `sunnychase`); a DM'd link is exactly how a poisoned fork gets handed to you. **Only ever use the verified original; never a DM link.**
-- **Before it runs anything here:** Ultron-audit (per CLAUDE.md §6 — new tools are a supply-chain gate), and treat any API key as BYO-paid with full key hygiene.
+`github.com/Anil-matcha/Open-Generative-AI` — real, MIT, 20k★. **Adopted into the stack (Kenneth's call, 2026-06-19)** as the unified free generation console.
 
-**Use it for:** the free CPU `sd.cpp` image engine as an image fallback. **Don't use it for:** a "free" video claim — that's paid Muapi or a GPU you don't have.
+**What we use it for (free only):**
+- **`sd.cpp`** — local CPU image gen, no key, unlimited. The **primary free image engine** (Tier 1). Runs on this Intel box.
+- **`Wan2GP`** — local video engine. BYO-GPU, so run it on a **free Colab/Kaggle GPU** for the animate step (Tier 0).
+- One self-hosted UI instead of juggling separate notebooks. Also does lipsync.
+
+**What we do NOT use (stays off unless Kenneth opts to pay):**
+- The **Muapi.ai cloud key** — that's the paid path (Kling/Veo/Sora). Run fully local, skip the key, to stay free.
+
+**Security gate (mandatory — CLAUDE.md §6):**
+- **Ultron audits before first run.** A new tool that handles keys and runs code on the primary daemon box is a supply-chain gate, same as a deploy. Audit brief: `JARVIS/wiki/raw/agents/ultron/` (run 2026-06-19). **Do not install/run until the audit returns go.**
+- **Only the verified original** (`Anil-matcha/Open-Generative-AI`), pinned to the commit/tag Ultron names. **Never a DM'd link or a fork** (`avabbbb`, `sunnychase`, et al. — 3.4k forks exist; that's the poisoning vector).
+- **Key hygiene:** if Muapi is ever added, store the key per Ultron's guidance, never in the repo tree, and treat it as BYO-paid.
+- **Isolation:** install per Ultron's hardened procedure (separate dir / venv, least-privilege) — not loose on the box that runs jarvis-voice + Supabase creds.
 
 ---
 
