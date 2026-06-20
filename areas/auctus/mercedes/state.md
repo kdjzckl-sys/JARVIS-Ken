@@ -20,3 +20,4 @@ One line per run. Format: `YYYY-MM-DD | <industry / sub-segment> | top in-envelo
 - 2026-06-10 12:53 | Remove the meeting lead for Auctus and put back into sourced | slug: remove-the-meeting-lead-for-auctus-and-put-back
 
 - 2026-06-15 | mortgage lending / loan origination (small-mid IMBs + broker shops) | top in-envelope gap: Condition Clearer (document chase + condition clearing) | gap counts: make-more 3 / save-time 5 / tooling 4 | slug: mortgage-origination
+- 2026-06-20 | real estate (full stack — resi+CRE brokerage, property mgmt, STR, mortgage/title adjacents) | top in-envelope gap: Lease Reader (CRE lease abstraction, SMB tier) — top productizable build pick | gap counts: make-more 4 / save-time 8 / tooling 3 | slug: real-estate-stack
