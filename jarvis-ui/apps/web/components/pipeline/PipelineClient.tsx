@@ -5,6 +5,7 @@ import Link from "next/link";
 import { PipelineBoard } from "./PipelineBoard";
 import { DealEditor } from "./DealEditor";
 import { ScriptPanel } from "./ScriptPanel";
+import { OutboundPanel } from "@/components/dashboard/OutboundPanel";
 import {
   PIPELINES,
   PIPELINE_KEYS,
@@ -14,6 +15,8 @@ import {
   type PipelineKey,
   type Priority,
 } from "@/config/pipelines";
+import type { OutboundReport, OutboundWindow } from "@/lib/outbound";
+import type { DeliverabilityReport } from "@/lib/deliverability";
 
 type Store = Record<PipelineKey, DealsFile>;
 
@@ -60,6 +63,11 @@ export function PipelineClient({ initial }: { initial: Store }) {
   const [phoneByCompany, setPhoneByCompany] = useState<
     Record<string, { phone: string; confidence: string }>
   >({});
+  // Outbound rail (Auctus only): dyno's routing snapshot + cruise deliverability,
+  // shown beside the board so the pipeline and outbound live on one dashboard.
+  const [outbound, setOutbound] = useState<OutboundReport | null>(null);
+  const [deliverability, setDeliverability] = useState<DeliverabilityReport | null>(null);
+  const [outboundWindow, setOutboundWindow] = useState<OutboundWindow | null>(null);
   const busy = useRef(false); // suppress poll-merge during edit/save
 
   // BMW phone-confidence join for the Auctus board. The deal's own `channels.phone`
@@ -86,6 +94,35 @@ export function PipelineClient({ initial }: { initial: Store }) {
           }
         }
         if (!cancelled) setPhoneByCompany(map);
+      } catch {
+        // keep last good snapshot
+      }
+    };
+    load();
+    const id = window.setInterval(load, 30000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(id);
+    };
+  }, []);
+
+  // Outbound snapshot for the rail — dyno's routing + cruise deliverability +
+  // the live first-two-stage window. Auctus only; polled on the slow cadence.
+  useEffect(() => {
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const res = await fetch("/api/outbound?business=auctus", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          report?: OutboundReport | null;
+          deliverability?: DeliverabilityReport | null;
+          window?: OutboundWindow | null;
+        };
+        if (cancelled) return;
+        setOutbound(data.report ?? null);
+        setDeliverability(data.deliverability ?? null);
+        setOutboundWindow(data.window ?? null);
       } catch {
         // keep last good snapshot
       }
@@ -299,46 +336,58 @@ export function PipelineClient({ initial }: { initial: Store }) {
         </div>
       </header>
 
-      <section className="flex-1 overflow-hidden px-6 pb-4">
-        {file.deals.length === 0 && q ? (
-          <div className="flex h-full flex-col items-center justify-center gap-2 text-[var(--text-faint)]">
-            <span className="text-[13px]">No leads match “{query.trim()}”.</span>
-            <button
-              onClick={() => setQuery("")}
-              className="mt-1 rounded px-3 py-1 text-[11px] font-medium"
-              style={{ border: "1px solid var(--accent-edge)", color: "var(--text-dim)" }}
-            >
-              Clear search
-            </button>
-          </div>
-        ) : file.deals.length === 0 ? (
-          <div className="flex h-full flex-col items-center justify-center gap-2 text-[var(--text-faint)]">
-            <span className="text-[13px]">No deals in {cfg.label} yet.</span>
-            <span className="text-[11px]">
-              {active === "auctus"
-                ? "Leads enter from a BMW list — or add one to start the funnel."
-                : "Named appointments & follow-ups appear here once you log them."}
-            </span>
-            <button
-              onClick={() => setEditing(emptyDeal(active, todayStr()))}
-              className="mt-2 rounded px-3 py-1 text-[11px] font-medium"
-              style={{ background: "var(--accent)", color: "var(--bg)" }}
-            >
-              + add deal
-            </button>
-          </div>
-        ) : (
-          <PipelineBoard
-            config={cfg}
-            deals={file.deals}
-            onMove={handleMove}
-            onEdit={setEditing}
-            onPriority={handlePriority}
-            onScript={setScripting}
-            interactive
-            phoneByCompany={active === "auctus" ? phoneByCompany : undefined}
-          />
-        )}
+      <section className="flex flex-1 gap-4 overflow-hidden px-6 pb-4">
+        <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+          {file.deals.length === 0 && q ? (
+            <div className="flex h-full flex-col items-center justify-center gap-2 text-[var(--text-faint)]">
+              <span className="text-[13px]">No leads match “{query.trim()}”.</span>
+              <button
+                onClick={() => setQuery("")}
+                className="mt-1 rounded px-3 py-1 text-[11px] font-medium"
+                style={{ border: "1px solid var(--accent-edge)", color: "var(--text-dim)" }}
+              >
+                Clear search
+              </button>
+            </div>
+          ) : file.deals.length === 0 ? (
+            <div className="flex h-full flex-col items-center justify-center gap-2 text-[var(--text-faint)]">
+              <span className="text-[13px]">No deals in {cfg.label} yet.</span>
+              <span className="text-[11px]">
+                {active === "auctus"
+                  ? "Leads enter from a BMW list — or add one to start the funnel."
+                  : "Named appointments & follow-ups appear here once you log them."}
+              </span>
+              <button
+                onClick={() => setEditing(emptyDeal(active, todayStr()))}
+                className="mt-2 rounded px-3 py-1 text-[11px] font-medium"
+                style={{ background: "var(--accent)", color: "var(--bg)" }}
+              >
+                + add deal
+              </button>
+            </div>
+          ) : (
+            <PipelineBoard
+              config={cfg}
+              deals={file.deals}
+              onMove={handleMove}
+              onEdit={setEditing}
+              onPriority={handlePriority}
+              onScript={setScripting}
+              interactive
+              phoneByCompany={active === "auctus" ? phoneByCompany : undefined}
+            />
+          )}
+        </div>
+
+        {active === "auctus" ? (
+          <aside className="hidden w-[316px] shrink-0 overflow-y-auto lg:block">
+            <OutboundPanel
+              report={outbound}
+              deliverability={deliverability}
+              windowInfo={outboundWindow}
+            />
+          </aside>
+        ) : null}
       </section>
 
       {editing ? (

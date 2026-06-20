@@ -41,16 +41,43 @@ export function ScriptPanel({
           body: JSON.stringify({ pipeline, id: deal.id }),
           cache: "no-store",
         });
-        const data = (await res.json().catch(() => null)) as
-          | { ok?: boolean; script?: string; error?: string; refused?: boolean }
-          | null;
-        if (cancelled) return;
-        if (data?.ok && typeof data.script === "string") {
-          setScript(data.script);
-        } else {
-          setRefused(Boolean(data?.refused));
-          setError(data?.error || `Couldn't draft a script (HTTP ${res.status}).`);
+
+        // JSON => a pre-flight error or refusal (no key, disqualified, do-not-contact…).
+        const ctype = res.headers.get("content-type") || "";
+        if (ctype.includes("application/json")) {
+          const data = (await res.json().catch(() => null)) as
+            | { ok?: boolean; script?: string; error?: string; refused?: boolean }
+            | null;
+          if (cancelled) return;
+          if (data?.ok && typeof data.script === "string") {
+            setScript(data.script);
+          } else {
+            setRefused(Boolean(data?.refused));
+            setError(data?.error || `Couldn't draft a script (HTTP ${res.status}).`);
+          }
+          return;
         }
+
+        // Otherwise it's the streamed script — render it as it arrives.
+        if (!res.ok || !res.body) {
+          if (!cancelled) setError(`Couldn't draft a script (HTTP ${res.status}).`);
+          return;
+        }
+        const reader = res.body.getReader();
+        const dec = new TextDecoder();
+        let acc = "";
+        if (!cancelled) setLoading(false); // first byte ends the spinner; text fills in live
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          acc += dec.decode(value, { stream: true });
+          if (cancelled) {
+            reader.cancel().catch(() => {});
+            return;
+          }
+          setScript(acc);
+        }
+        if (!cancelled && !acc.trim()) setError("The model returned an empty script. Try again.");
       } catch {
         if (!cancelled) setError("Network error reaching the script generator.");
       } finally {

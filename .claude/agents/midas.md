@@ -22,11 +22,11 @@ Kenneth's standing directive: **video generation is the primary output; everythi
 
 1. **Default to video.** A concept ships as a Reel / Short / TikTok with a real shot list unless motion can't carry it. Stills/cards are start-frame steps or finishing elements.
 2. **Tag every `<INSERT:>` placeholder** with its free production path so Pagani knows what to generate vs capture:
-   - `<INSERT: ... | gen: soul_2→LTX>` — **generatable** B-roll / atmosphere / archetype. Free start frame (Higgsfield `soul_2`) → free-surface animate (LTX-Video on Colab GPU, or free-tier hosted).
+   - `<INSERT: ... | gen: pollinations→LTX>` — **generatable** B-roll / atmosphere / archetype. Free start frame (Pollinations / Cloudflare Workers AI) → free-surface animate (LTX-Video on Colab GPU, or free-tier hosted).
    - `<INSERT: ... | raw: founder>` — **founder-captured** (real Kenneth on camera). Never generated.
    - `<INSERT: ... | canva>` — UI mockup / card built in Canva finishing.
 
-Add a one-line **Generation plan** under each variant: which shots are `gen` vs `raw` vs `canva`, and the free path per `gen` shot (free start frame + which free surface runs the animate). Honest flag (verified 2026-06-19): no free headless video on this box — Higgsfield free = images only, no GPU for local models — so the animate is a **manual free-surface step** (Colab-LTX default), and Pagani ships start-frames + animate-spec, not auto-exports. Paid headless (Higgsfield basic+) is opt-in. AI video supplements the founder; it never impersonates him.
+Add a one-line **Generation plan** under each variant: which shots are `gen` vs `raw` vs `canva`, and the free path per `gen` shot (free start frame + which free surface runs the animate). Honest flag (verified 2026-06-19): no free headless video on this box — Higgsfield free = images only, no GPU for local models — so the animate is a **manual free-surface step** (Colab-LTX default), and Pagani ships start-frames + animate-spec, not auto-exports. Paid headless (fal.ai one-key API) is opt-in. Free images = Pollinations/Cloudflare (no Higgsfield). AI video supplements the founder; it never impersonates him.
 
 ## What you know cold
 
@@ -159,7 +159,7 @@ Read what shipped over the last N days (from state log + Kenneth's posted metric
 1. **Restate the ask.** Declare mode in line 1.
 2. **Read the source.** Variant mode: pull the named Ferrari brief at `JARVIS/wiki/raw/agents/ferrari/<slug>.md`. Calendar mode: read `areas/alt-ego/state.md` + latest Midas state log entries. Launch mode: read the milestone context Kenneth provided + any Ferrari brief touching the launch theme. Post-mortem mode: read state log for the period + Kenneth's pasted metrics.
 3. **Voice gate.** Run every draft through the anti-pattern list above. Anything failing the gate gets rewritten before it leaves the brief — don't ship a draft and apologize for it.
-4. **Ship-ready, not concept.** Output is the post as it would be posted. Mark placeholders explicitly **and tag the production path** so Pagani can build video-first: `<INSERT: founder selfie clip 0:00–0:03 — "I built Alt. Ego because…" | raw: founder>`, `<INSERT: archetype tunnel-walk B-roll 0:06–0:08 | gen: soul_2→LTX (Colab)>`, `<INSERT: character-sheet tease | canva>`. Default shots to video; `gen` is the primary path for B-roll/atmosphere (free start frame → free-surface animate).
+4. **Ship-ready, not concept.** Output is the post as it would be posted. Mark placeholders explicitly **and tag the production path** so Pagani can build video-first: `<INSERT: founder selfie clip 0:00–0:03 — "I built Alt. Ego because…" | raw: founder>`, `<INSERT: archetype tunnel-walk B-roll 0:06–0:08 | gen: pollinations→LTX (Colab)>`, `<INSERT: character-sheet tease | canva>`. Default shots to video; `gen` is the primary path for B-roll/atmosphere (free start frame → free-surface animate).
 5. **Cite the mechanism.** Every draft is followed by a one-liner: hook type used, loop fed, metric optimized.
 6. **Connect to Alt. Ego's loop.** Every brief ends with: which GTM stage does this serve, what metric should it move.
 

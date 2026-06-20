@@ -11,7 +11,12 @@ interface ScriptBody {
 }
 
 const NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions";
-const NVIDIA_MODEL = "meta/llama-3.3-70b-instruct";
+// Default to the fast 8B model — a call script is a tightly-templated, data-grounded
+// task where the small model is plenty and runs several times faster than 70B. Set
+// NVIDIA_SCRIPT_MODEL=meta/llama-3.3-70b-instruct to trade speed back for richer
+// voice. Output is streamed either way, so the script appears as it's written.
+const NVIDIA_MODEL = process.env.NVIDIA_SCRIPT_MODEL || "meta/llama-3.1-8b-instruct";
+const NVIDIA_MAX_TOKENS = Number(process.env.NVIDIA_SCRIPT_MAX_TOKENS) || 900;
 
 /**
  * Do-not-contact detector. Mirrors the strongest NEGATIVE_SIGNAL in
@@ -260,7 +265,8 @@ export async function POST(req: Request) {
           { role: "user", content: userMessage },
         ],
         temperature: 0.55,
-        max_tokens: 1100,
+        max_tokens: NVIDIA_MAX_TOKENS,
+        stream: true, // token-by-token — the script renders as it's written
       }),
       cache: "no-store",
     });
@@ -271,7 +277,7 @@ export async function POST(req: Request) {
     );
   }
 
-  if (!upstream.ok) {
+  if (!upstream.ok || !upstream.body) {
     // Do NOT forward the upstream body verbatim — it can echo request detail.
     // Surface only the status so we never leak header/key material downstream.
     return NextResponse.json(
@@ -280,30 +286,58 @@ export async function POST(req: Request) {
     );
   }
 
-  let data: unknown;
-  try {
-    data = await upstream.json();
-  } catch {
-    return NextResponse.json({ ok: false, error: "Malformed response from the NVIDIA API." }, { status: 502 });
-  }
+  // Re-emit the OpenAI-style SSE as a plain UTF-8 text stream of just the content
+  // deltas. The client appends chunks straight into the (text-only) <pre>, so the
+  // script appears within a beat of the call instead of after the whole generation.
+  const reader = upstream.body.getReader();
+  const decoder = new TextDecoder();
+  const encoder = new TextEncoder();
+  let buffer = "";
 
-  const script = extractScript(data);
-  if (!script) {
-    return NextResponse.json(
-      { ok: false, error: "The model returned an empty script. Try again." },
-      { status: 502 },
-    );
-  }
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      try {
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split("\n");
+          buffer = lines.pop() ?? ""; // keep the last partial line
+          for (const line of lines) {
+            const t = line.trim();
+            if (!t.startsWith("data:")) continue;
+            const payload = t.slice(5).trim();
+            if (payload === "[DONE]") {
+              controller.close();
+              return;
+            }
+            try {
+              const json = JSON.parse(payload) as {
+                choices?: { delta?: { content?: unknown } }[];
+              };
+              const delta = json.choices?.[0]?.delta?.content;
+              if (typeof delta === "string" && delta) controller.enqueue(encoder.encode(delta));
+            } catch {
+              // partial / keep-alive line — ignore
+            }
+          }
+        }
+      } catch {
+        // upstream hiccup mid-stream — close with whatever we have
+      } finally {
+        controller.close();
+      }
+    },
+    cancel() {
+      reader.cancel().catch(() => {});
+    },
+  });
 
-  return NextResponse.json({ ok: true, script });
-}
-
-/** Pull the assistant text out of an OpenAI-compatible chat completion, defensively. */
-function extractScript(data: unknown): string {
-  if (!data || typeof data !== "object") return "";
-  const choices = (data as { choices?: unknown }).choices;
-  if (!Array.isArray(choices) || choices.length === 0) return "";
-  const msg = (choices[0] as { message?: { content?: unknown } }).message;
-  const content = msg?.content;
-  return typeof content === "string" ? content.trim() : "";
+  return new Response(stream, {
+    headers: {
+      "content-type": "text/plain; charset=utf-8",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+    },
+  });
 }

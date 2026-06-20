@@ -1,71 +1,76 @@
-# Alt. Ego — Marketing Generation Stack (FREE-first)
+# Alt. Ego — Marketing Generation Stack (FREE-first, NO Higgsfield)
 
 **Owner:** Ferrari → Midas → Pagani (the Alt. Ego marketing chain).
-**Standing directive (Kenneth):** video generation is the PRIMARY output; everything else is secondary. **And the stack must be free.** (2026-06-19)
-
-This file is the canonical toolchain. Each marketing agent carries a compact `## Generation stack (video-primary)` section pointing here. Edit this file; the agents inherit it.
+**Standing directive (Kenneth):** video generation is PRIMARY, everything else secondary; the stack must be **free**; and **no Higgsfield** (removed 2026-06-20). Each marketing agent carries a compact `## Generation stack` section pointing here.
 
 ---
 
-## The one hard truth (read this first)
+## The two hard truths (read first)
 
-**There is no fully-free, headless, on-this-box video generation.** Verified 2026-06-19:
-- **Higgsfield free plan** = images only; every video model is plan-gated to basic+ (paid).
-- **This machine has no discrete GPU** (Intel integrated graphics only). Local open-source video models — LTX-Video, Wan 2.2, HunyuanVideo, Mochi — all need a 16–24 GB NVIDIA card. They will not run here.
-
-So **free video = a manual step Kenneth runs on a free surface.** The agents do everything *around* that step for free: generate the start frame, write the exact prompt + model, and tell Kenneth which free surface to run it on. The agents never claim a video auto-shipped on this box.
+1. **No free, headless, on-this-box video.** This machine has no discrete GPU (Intel integrated only), so local video models (LTX/Wan/Hunyuan) won't run here. Free video = a **manual step** on a free surface (cloud GPU notebook or a free web UI).
+2. **Commercial-use gate.** This is *marketing* — the output is commercial. So the model license matters:
+   - **Commercial-safe & watermark-free:** open models on the right license — **FLUX.1-schnell (Apache-2.0)**, **LTX-Video**, **Wan 2.2**. Use these for anything you actually post.
+   - **NOT commercial-safe on free tier:** Kling / Hailuo / Pika free tiers (watermark + non-commercial), and **FLUX.1-dev** (non-commercial license). Fine for drafts/tests, *not* for published Alt. Ego content.
 
 ---
 
-## Tier 0 — PRIMARY: Video (free surfaces, manual step)
+## Tier 0 — PRIMARY: Video (free, manual)
 
-The recipe is **start frame → animate → retarget → finish** — the animate step runs on a free surface. Ranked best → easiest:
+Recipe: **start frame → animate → retarget → finish.** Ranked for *marketing* (commercial) use:
 
-| Path | What it is | Free? | Tradeoff |
+| Path | Free? | Commercial-safe? | Note |
 |---|---|---|---|
-| **Google Colab / Kaggle + LTX-Video** | Free cloud GPU (T4) running ComfyUI + LTX-Video (image-to-video, fits free T4, Apache-2.0, native audio) | ✅ truly $0 | Manual notebook run; session limits (~3–4 h Colab, 30 h/wk Kaggle); not agent-drivable headlessly |
-| **Kaggle / Colab + Wan 2.2** | Same, heavier model, better quality | ✅ $0 | May exceed free T4 VRAM — LTX is the safer free fit |
-| **Free-tier hosted web UIs** | Kling (kling.ai daily free credits), Hailuo/MiniMax, Vidu, Pika, Krea | ⚠️ "free" | Daily caps, watermarks, ToS limits; upload start frame → generate → download |
-| **Higgsfield basic+** | The paid connector (agent-drivable headless) | ❌ paid | The only path where the agents auto-generate video end-to-end. ~$9–17/mo. Opt-in only. |
+| **Colab/Kaggle + LTX-Video** ← default for posts | ✅ $0 | ✅ yes (license-clean, no watermark) | free cloud GPU, image-to-video; manual notebook run; LTX-2 Fast is top-tier (June-2026 arena ~1920) |
+| **Colab/Kaggle + Wan 2.2** | ✅ $0 | ✅ yes (Apache) | heavier/better quality; may exceed free T4 VRAM |
+| **Hailuo / Kling / Pika free tiers** | ⚠️ capped | ❌ watermark + non-commercial | Hailuo 200 first-run credits & fastest (<2 min); Kling 66/day; Pika 80/mo. **Drafts/tests only — never a published post.** |
+| **fal.ai (one API key → Veo/Kling/Wan/Seedance/LTX)** | ❌ pay-per-use | ✅ (commercial plans) | the opt-in headless upgrade if you ever pay; single key, agent-drivable |
 
-**Default free path: Colab + LTX-Video.** Pagani produces the start frame + the exact LTX prompt + the notebook to run; Kenneth runs the cell and drops the clip back for finishing.
-
-Free video models worth knowing (for the manual surface): **LTX-Video** (Lightricks, Apache-2.0, 16 GB-friendly, fastest), **Wan 2.2** (Alibaba, quality leader, heavier), **HunyuanVideo** (Tencent, 13B, cinematic), **Mochi 1** (Genmo).
+**Default free path: Colab + LTX-Video.** Pagani produces the start frame + exact LTX prompt + the notebook; you run the cell and drop the clip back.
 
 ---
 
-## Tier 1 — SECONDARY: Image (free, agent-drivable today)
+## Tier 1 — PRIMARY: Image (free, agent-drivable) — *Higgsfield replacement*
 
-Start frames + stills + carousels.
+| Tool | Free? | Key? | Agent-drivable | Note |
+|---|---|---|---|---|
+| **Pollinations.ai** ← new primary | ✅ free, unlimited | ❌ no key | ✅ plain HTTP GET (`image.pollinations.ai/prompt/...`) | FLUX-backed; agents curl it directly, no auth. The simplest agent-driven image path. |
+| **Cloudflare Workers AI** | ✅ ~230 FLUX-schnell/day | ✅ free token | ✅ REST API | Higher quality/volume; FLUX.1-schnell (Apache, commercial-safe). Best when Pollinations quality isn't enough. |
+| **Hugging Face Inference** | ✅ free tier | ✅ free token | ✅ REST/SDK | FLUX.1-schnell / SD3.5 / SDXL; rate-limited, niche-model access. |
+| **Google Gemini API (AI Studio)** | ✅ free tier | ✅ free key | ✅ REST/SDK | Imagen / Gemini image; generous free tier. Check commercial terms per model. |
 
-| Tool | Free? | Agent-drivable | Notes |
-|---|---|---|---|
-| **Higgsfield `soul_2`** | ⚠️ free-plan credits | ✅ via MCP connector NOW | 0.12 cr each, ~80 from current balance, then depletes (refill cadence unknown). Best for agent-driven start frames *today*. |
-| **Free-tier hosted** (Flux/SDXL on HF Spaces, Krea free, Leonardo free) | ⚠️ daily caps | ❌ manual | Watermarks / caps vary. Use when Higgsfield credits run out. |
+**Default: Pollinations** for agent-driven start frames + quick stills (no key, no limit), **Cloudflare Workers AI** when you need FLUX-schnell quality/commercial-clean output. Stick to **FLUX.1-schnell** (Apache-2.0) for anything published; avoid FLUX.1-dev for commercial.
 
-> Note: there is **no truly-unlimited free local image engine on this box** without a discrete GPU. Free images come from Higgsfield credits (deplete) or hosted free tiers (capped). If a GPU box or cloud GPU is ever added, local SDXL/Flux via ComfyUI becomes the unlimited-free option.
+> Still no *unlimited local* image engine without a GPU — but Pollinations (unlimited, no key) effectively fills that gap over the network for free.
 
 ---
 
 ## Tier 2 — SECONDARY: Audio (free)
 
-- **Piper TTS** — local, CPU, free, no GPU. VO beds on this box. (Or **ElevenLabs free tier**, 10k chars/mo, for higher-quality VO.)
-- **Music:** YouTube Audio Library, Pixabay, free-to-use libraries. Never lift trending audio for founder-character pieces (voice gate).
+- **Piper TTS** — local, CPU, free, no GPU. VO beds on this box.
+- **ElevenLabs free tier** (10k chars/mo) for higher-quality VO when needed.
+- **Music:** YouTube Audio Library, Pixabay, free-to-use libraries (commercial-cleared). Never lift trending audio for founder-character pieces (voice gate).
 
 ---
 
 ## Tier 3 — SECONDARY: Design / finishing (free)
 
 - **Canva free** — captions, on-screen text, end cards, aspect retargets, exports. Finishing layer, not the generator.
-- **CapCut free** — does the beat-sync / J-cuts / speed ramps Canva can't (the manual-finishing items Pagani already offloads). Free tier is enough for vertical short-form.
+- **CapCut free** — beat-sync / J-cuts / speed ramps Canva can't (Pagani's manual-finishing items).
+
+---
+
+## Agent-drivability
+
+- **Images:** agents call **Pollinations** directly (Bash `curl` / WebFetch — no key, no MCP needed). Cloudflare/HF/Google need a free key stored once; the agent then hits the REST endpoint.
+- **Video:** still a **manual free-surface step** (Colab-LTX or a free UI). Agents produce the start frame + exact prompt + which surface; they never claim an auto-export.
 
 ---
 
 ## Hard rules (inherited by all three agents)
 
-1. **Video-primary, free-surface.** Default output is motion video; the animate step runs on a free surface (Colab-LTX default, free-tier hosted backup). Agents produce start frame + exact prompt + which surface — never a claimed auto-export on this box.
-2. **Free-first.** Reach for paid (Higgsfield basic+) only when Kenneth explicitly opts to pay for headless end-to-end. Default everything to the free path.
-3. **Honest about the manual step.** Say plainly: "this clip needs you to run the Colab cell / the free web UI." Don't imply the agents generated it.
-4. **No synthetic founder.** AI video supplements Kenneth (B-roll/atmosphere); it never impersonates his face or voice.
-5. **Audit new tools.** Any repo/MCP goes through Ultron before it runs. Never a DM'd link or unverified fork.
+1. **No Higgsfield.** It is removed from the stack. Default image = Pollinations / Cloudflare; default video animate = Colab-LTX.
+2. **Commercial-safe for anything published.** FLUX.1-schnell / LTX / Wan only on posts. Kling/Hailuo/Pika free + FLUX-dev = drafts/tests only (watermark / non-commercial).
+3. **Video-primary, free-surface.** Default output is motion video; the animate step runs on a free surface. Agents ship start frame + prompt + surface, never a claimed auto-export.
+4. **No synthetic founder.** AI supplements Kenneth (B-roll/atmosphere); never impersonates his face or voice.
+5. **Audit new tools.** Any repo/MCP goes through Ultron before it runs.
 6. **Never automate publishing.** Kenneth posts every export himself.

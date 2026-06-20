@@ -204,7 +204,20 @@ async function readSource(file: string): Promise<string[][] | null> {
  * source the Lambo pipeline ingests from, so a brand-new BMW run CSV dropped in
  * the folder is picked up automatically.
  */
+// Cache the full lead universe keyed on the newest CSV mtime — getAllBmwLeads is
+// hit on every board poll, every ingest, and every call-script request, and it
+// parses ~17 files / ~700 rows each time. Re-reads only when BMW ships a change.
+let _allBmwCache: { mtime: number; leads: Lead[] } | null = null;
+
 export async function getAllBmwLeads(): Promise<Lead[]> {
+  let mtime = -1;
+  try {
+    mtime = await bmwLeadsMtime();
+  } catch {
+    // fall through to a fresh read
+  }
+  if (_allBmwCache && _allBmwCache.mtime === mtime) return _allBmwCache.leads;
+
   const dir = path.join(getVaultPath(), ...BMW_DIR);
   let files: string[];
   try {
@@ -235,6 +248,7 @@ export async function getAllBmwLeads(): Promise<Lead[]> {
       leads.push(lead);
     }
   }
+  _allBmwCache = { mtime, leads };
   return leads;
 }
 
