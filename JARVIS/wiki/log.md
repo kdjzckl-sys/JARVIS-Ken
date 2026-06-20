@@ -8,6 +8,15 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-06-19] ingest | NRT-Bench: Multi-Turn Red-Teaming of LLM Agents in Safety-Critical Systems (arXiv:2606.20408)
+
+- Source: `raw/web/2026-06-19-llm-agent-safety-multi-turn-red-teaming-jailbreak-benchmarks.md`. arXiv cs.AI preprint, v1. Abstract only — full paper not clipped.
+- New pages: `pages/sources/2026-06-19-llm-agent-safety-multi-turn-red-teaming-jailbreak-benchmarks` (source, draft); `pages/concepts/llm-multi-turn-adversarial-robustness` (concept stub, founding source).
+- Touched: `[[jarvis]]` (added source to frontmatter + Sources section; 13→14 sources; `last_updated` bumped to 2026-06-19). `[[auctus-systems-and-ops]]` (added source to frontmatter + Web research section; 17→18 sources; `last_updated` bumped to 2026-06-19). `index.md` updated (new source row, new concept row, [[jarvis]] description updated to 14 sources + NRT-Bench mention, [[auctus-systems-and-ops]] count corrected to 18 + NRT-Bench mention).
+- Load-bearing claims: (1) **Adaptive multi-turn attacks achieve 8.7%–12.1% success against frontier LLM operator teams** in a nuclear power plant safety simulation — harm is an objective signal (CSF loss), not LLM-judged text. (2) **Failure modes are nearly disjoint across frontier models**: of 149 sessions, none defeat all four models while a third defeat at least one — vulnerabilities are model-specific, not nested. (3) **Defense compositionality does not hold across frontier LLMs**: the same guardrail stack or safety-advisor agent that lowers attack success for one model can raise it for another. One source, abstract only — treat as preliminary.
+- §4a connection check: source page links [[jarvis]] (entity, one hop) ✓ and [[auctus-systems-and-ops]] (entity, one hop) ✓. New concept stub [[llm-multi-turn-adversarial-robustness]] links [[jarvis]] + [[auctus-systems-and-ops]] (both entities, one hop each) ✓. Both entity pages back-reference the source in frontmatter + Sources/Web research sections ✓. No orphans.
+- Cluster note: this is paper #11 in the JARVIS multi-agent architecture cluster. Adds adversarial robustness under sustained adaptive pressure as an 11th design axis alongside: (1) storage representation, (2) episodic memory scale, (3) inter-agent privacy, (4) reasoning homogeneity, (5) output evaluation quality, (6) runtime adaptation, (7) goal-oriented web exploration, (8) causal reasoning failure modes, (9) evaluation gaming / sandbagging, (10) skill authoring and revision. The non-monotonic guardrail finding pairs with (4) and (5) — you can optimize debate diversity and evaluation quality, but a defense calibrated on one model may actively worsen another.
+
 ## [2026-06-19] skip | DataMagic: Transforming Tabular Data into Data Insight Video — abstract-only, niche data-to-video output format, no active Kenneth thread, multi-agent angle domain-specific to video scene generation (not agent coordination)
 
 ## [2026-06-18] ingest | SkillRevise: Improving LLM-Authored Agent Skills via Trace-Conditioned Skill Revision (arXiv:2606.01139)

@@ -2,7 +2,7 @@
 source_id: 2026-06-19-datamagic-transforming-tabular-data-into-data-insight-video
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-06-19-datamagic-transforming-tabular-data-into-data-insight-video.md
 queued: 2026-06-19 20:03:04
-status: pending
+status: ingested
 ---
 
 # Brief: DataMagic — Narrative Data Videos

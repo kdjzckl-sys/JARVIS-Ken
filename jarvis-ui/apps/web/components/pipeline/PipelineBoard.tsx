@@ -26,18 +26,29 @@ function companyKey(name: string): string {
 
 /**
  * Sort within a column: disqualified sink to the bottom; then Kenneth's manual
- * priority (green → yellow → unset → red); then, within each priority tier, by
- * Lambo's live work-rank (stage urgency + note signals + overdue + intent),
- * highest first, with soonest next-touch as the tiebreak. Manual priority is his
- * override; the work-rank orders everything he hasn't flagged — recomputed every
- * render, so editing a note or letting a touch go overdue re-ranks the list.
+ * priority (green → yellow → unset → red); then the work order. Manual priority
+ * is his override; everything he hasn't flagged is ordered by qualification and
+ * work-rank, recomputed every render.
+ *
+ * The work order is stage-aware. In the two outbound stages — **Sourced** and
+ * **Contacted** — Lambo organizes by **qualification first** (the Fit×Intent
+ * score), so the best buyers top the column. In Sourced that's effectively Fit
+ * (intent is 0 pre-contact); in Contacted the work-rank tiebreak folds in the
+ * note signals (momentum / objections) — qualification *and* notes. Later stages
+ * (replied → meeting → proposal) stay work-rank-led, where urgency to act on a
+ * live deal should drive the list over raw buyer-fit.
  */
-function sortDeals(deals: Deal[]): Deal[] {
+function sortDeals(deals: Deal[], stageIndex: number): Deal[] {
   const today = todayStr();
+  const qualLed = stageIndex === 0 || stageIndex === 1; // Sourced or Contacted
   return [...deals].sort((a, b) => {
     if (a.qual.disqualified !== b.qual.disqualified) return a.qual.disqualified ? 1 : -1;
     const pr = priorityRank(a.priority) - priorityRank(b.priority);
     if (pr !== 0) return pr;
+    if (qualLed) {
+      const qd = (b.qual.score || 0) - (a.qual.score || 0);
+      if (qd !== 0) return qd;
+    }
     const rb = autoPriorityScore(b, today) - autoPriorityScore(a, today);
     if (rb !== 0) return rb;
     const at = a.next_touch || "9999-99-99";
@@ -87,7 +98,11 @@ export function PipelineBoard({
   }
 
   function dealsIn(stageKey: string): Deal[] {
-    return sortDeals(deals.filter((d) => d.stage === stageKey));
+    const idx = config.stages.findIndex((s) => s.key === stageKey);
+    return sortDeals(
+      deals.filter((d) => d.stage === stageKey),
+      idx,
+    );
   }
 
   return (

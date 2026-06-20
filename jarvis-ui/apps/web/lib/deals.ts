@@ -43,6 +43,15 @@ function today(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
+/** Position of a stage in its pipeline (sourced=0, contacted=1, …). -1 if unknown. */
+function stageIndex(key: PipelineKey, stage: string): number {
+  return PIPELINES[key].stages.findIndex((s) => s.key === stage);
+}
+
+// Per-pipeline cache so the log→stage reconcile only re-reads when the log moved.
+const lastLogMtime: Record<string, number> = {};
+const lastReconcile: Record<string, { moved: number }> = {};
+
 function dealsPath(key: PipelineKey): string {
   return path.join(getVaultPath(), REL[key].deals);
 }
@@ -269,6 +278,73 @@ function withActivity(file: DealsFile, activity: Map<string, Activity>): DealsFi
 export async function readDealsWithActivity(key: PipelineKey): Promise<DealsFile> {
   const [file, activity] = await Promise.all([readDeals(key), readActivity(key)]);
   return withActivity(file, activity);
+}
+
+/**
+ * Restore each deal's stage from Lambo's append-only `log.csv` — the documented
+ * source of truth for funnel history. `deals.json` can drift from the log: a
+ * re-source (or a regenerated store) resets every lead to `sourced` while the
+ * log still records that the lead was contacted / advanced. This replays the
+ * LATEST logged stage per company and advances any deal sitting behind it.
+ *
+ * Forward-only and recovery-only: it never regresses a deal the board pushed
+ * past the log, never moves a deal the log doesn't mention, and only matches
+ * `stage-change` rows. So the worst it can do is recover progress that was lost.
+ * Idempotent + mtime-cached on the log; writes only when a stage actually moved
+ * (so a 24/7 board poll never churns the file once everything is in sync).
+ */
+export async function reconcileStagesFromLog(
+  key: PipelineKey,
+  force = false,
+): Promise<{ moved: number }> {
+  if (!PIPELINES[key].logsToCsv) return { moved: 0 };
+  const abs = path.join(getVaultPath(), REL[key].log);
+  let mt = 0;
+  try {
+    mt = (await fs.stat(abs)).mtimeMs;
+  } catch {
+    return { moved: 0 }; // no log yet — nothing to restore
+  }
+  if (!force && mt === (lastLogMtime[key] ?? -1)) return lastReconcile[key] ?? { moved: 0 };
+
+  let text: string;
+  try {
+    text = await fs.readFile(abs, "utf8");
+  } catch {
+    return { moved: 0 };
+  }
+
+  // Latest logged stage per company. File order is chronological (append-only),
+  // so ">=" lets a later same-date row win the day.
+  const latest = new Map<string, { stage: string; date: string }>();
+  const lines = text.split(/\r?\n/);
+  for (let i = 1; i < lines.length; i++) {
+    if (!lines[i].trim()) continue;
+    const cells = parseCsvLine(lines[i]);
+    if ((cells[2] || "").trim().toLowerCase() !== "stage-change") continue;
+    const company = companyKey(cells[1] || "");
+    const toStage = (cells[4] || "").trim().toLowerCase();
+    const date = (cells[0] || "").trim();
+    if (!company || stageIndex(key, toStage) < 0) continue;
+    const prev = latest.get(company);
+    if (!prev || date >= prev.date) latest.set(company, { stage: toStage, date });
+  }
+
+  const file = await readDeals(key);
+  let moved = 0;
+  for (const d of file.deals) {
+    const logged = latest.get(companyKey(d.title));
+    if (!logged) continue;
+    if (stageIndex(key, logged.stage) > stageIndex(key, d.stage)) {
+      d.stage = logged.stage;
+      if (logged.date > d.updated) d.updated = logged.date;
+      moved++;
+    }
+  }
+  if (moved > 0) await writeDeals(key, file);
+  lastLogMtime[key] = mt;
+  lastReconcile[key] = { moved };
+  return { moved };
 }
 
 export async function readAllDeals(): Promise<Record<PipelineKey, DealsFile>> {

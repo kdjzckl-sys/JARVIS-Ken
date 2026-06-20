@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { ingestBmwLeads } from "@/lib/bmwIngest";
+import { reconcileStagesFromLog } from "@/lib/deals";
 
 export const dynamic = "force-dynamic";
 
@@ -18,5 +19,6 @@ export async function POST(req: Request) {
     // no body → default (cache-respecting) ingest
   }
   const result = await ingestBmwLeads(force);
-  return NextResponse.json({ ok: true, ...result });
+  const restored = await reconcileStagesFromLog("auctus", force).catch(() => ({ moved: 0 }));
+  return NextResponse.json({ ok: true, ...result, stagesRestored: restored.moved });
 }
