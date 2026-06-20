@@ -26,7 +26,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki/index.md",
+                "file": "wiki/raw/agents/midas/2026-05-21-cluely-variant-pack-founder-character.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -41,7 +41,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "index"
+              "title": "2026-05-21-cluely-variant-pack-founder-character"
             }
           }
         ],
@@ -216,8 +216,16 @@
       "bases:Create new base": false
     }
   },
-  "active": "4ca32c78318b6119",
+  "active": "ccae23807a3405c0",
   "lastOpenFiles": [
+    "wiki/raw/agents/ferrari/2026-06-15-status-ai-cross-platform.md",
+    "wiki/raw/agents/bugatti/2026-05-20-angel-vc-founder-primer.md",
+    "wiki/raw/agents/bugatti/2026-06-13-alt-ego-watchlist-bootstrap.md",
+    "wiki/raw/agents/bugatti/2026-06-17-status-ai-deep-map.md",
+    "wiki/SETUP.md",
+    "wiki/log.md",
+    "wiki/index.md",
+    "wiki/Home.md",
     "wiki/pages/concepts/llm-multi-turn-adversarial-robustness.md",
     "wiki/pages/sources/2026-06-19-llm-agent-safety-multi-turn-red-teaming-jailbreak-benchmarks.md",
     "wiki/raw/web/2026-06-19-datamagic-transforming-tabular-data-into-data-insight-video.md",
@@ -236,14 +244,6 @@
     "wiki/raw/web/2026-06-19-autopass-evidence-guided-llm-agents-for-compiler-performance.md",
     "wiki/raw/web/2026-06-19-norway-imposes-near-ban-on-ai-in-elementary-school.md",
     "wiki/raw/web/2026-06-19-john-jumper-to-join-anthropic.md",
-    "wiki/raw/web/2026-06-19-companies-rein-in-ai-usage-as-costs-strain-budgets.md",
-    "wiki/raw/web/2026-06-19-amazon-drops-sam-altman-movie-after-announcing-openai-partne.md",
-    "wiki/raw/web/2026-06-18-skillrevise-improving-llm-authored-agent-skills-via-trace-co.md",
-    "wiki/raw/web/2026-06-18-the-korean-telecom-giant-at-the-center-of-anthropics-mythos.md",
-    "wiki/raw/web/2026-06-18-federal-reserve-board-requests-comment-on-proposal-to-requir.md",
-    "wiki/raw/web/2026-06-18-federal-reserve-board-issues-enforcement-action-with-former-2.md",
-    "wiki/raw/web/2026-06-18-federal-reserve-board-issues-enforcement-action-with-former.md",
-    "wiki/raw/agents/kenny/2026-06-18-markets-close.md",
     "wiki/raw/agents/kenny/2026-06-18-markets-close.md.tmp.39956.49686dd56836",
     "wiki/raw/agents/kenny/2026-06-18-markets-midday.md.tmp.9912.e6eb5299bef4",
     "Untitled.canvas",
