@@ -52,6 +52,22 @@ function stageIndex(key: PipelineKey, stage: string): number {
 const lastLogMtime: Record<string, number> = {};
 const lastReconcile: Record<string, { moved: number }> = {};
 
+// Intent (0–50) implied by a deal's stage — how far it has actually moved.
+// Sourced = untouched; each step down the funnel is more engagement. Lambo's
+// baseline; Kenneth's slider edits override it (see the qual refresh guard).
+const STAGE_INTENT: Record<string, number> = {
+  sourced: 0,
+  contacted: 12,
+  replied: 28,
+  meeting: 38,
+  proposal: 45,
+  won: 50,
+  lost: 0,
+  // D2D stages (harmless for Auctus):
+  appointment: 30,
+  followup: 22,
+};
+
 function dealsPath(key: PipelineKey): string {
   return path.join(getVaultPath(), REL[key].deals);
 }
@@ -502,6 +518,31 @@ export async function addSourcedDeals(
       if (norm.notes && norm.notes !== existing.notes && isMachineNote(existing.notes)) {
         existing.notes = norm.notes;
         touched = true;
+      }
+      // Qualification: set Lambo's baseline — signal-aware Fit + BANT from BMW,
+      // Intent from the deal's current stage — but ONLY while Kenneth hasn't
+      // qualified it himself. "Untouched" = the machine default: not disqualified,
+      // Intent still 0, and Need/Timeline/Budget all unchecked. Once he drags a
+      // slider or checks a box, this leaves the deal alone.
+      const q = existing.qual;
+      const untouched =
+        !q.disqualified && !q.intent && !q.checklist.need && !q.checklist.timeline && !q.checklist.budget;
+      if (norm.qual && untouched) {
+        const fit = norm.qual.fit;
+        const intent = STAGE_INTENT[existing.stage] ?? 0;
+        const score = scoreOf(fit, intent);
+        const nextQual = {
+          ...q,
+          fit,
+          intent,
+          score,
+          band: bandFor(score),
+          checklist: { ...q.checklist, ...norm.qual.checklist },
+        };
+        if (JSON.stringify(nextQual) !== JSON.stringify(q)) {
+          existing.qual = nextQual;
+          touched = true;
+        }
       }
       if (touched) enriched++;
       skipped++;

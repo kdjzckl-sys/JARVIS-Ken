@@ -45,22 +45,30 @@ function leadToChannels(l: Lead): DealChannels | undefined {
   return Object.keys(c).length ? c : undefined;
 }
 
+// A signal whose text implies a "when" — feeds the BANT Timeline box.
+const TIMELINE_RE =
+  /\b(rfp|hiring|hired|posted|posting|job|funding|raised|series [a-d]|acquir|merger|launch|expand|expansion|new office|opening|deadline|q[1-4]\b|migrat|implement|onboard|mandate|compliance|eff\.?\s|effective|new law|act\b)\b/i;
+
 /**
- * Map a BMW lead to a sourced deal. BMW scores fit/signal/reachability 1–5;
- * we seed Lambo's Fit (0–50, "right buyer?") from fit+reachability and leave
- * Intent at 0 (uncontacted) — score/band are recomputed in normalizeDeal. The
- * note leads with BMW's buying-signal TEXT (the "why now" that makes a lead a
- * meeting, not just a name), then its source, scores, and city — so the card's
- * notes carry real context instead of bare numbers.
+ * Map a BMW lead to a sourced deal. The note leads with BMW's per-lead ANALYST
+ * note (the real intel — direct dials, DM background, the angle), then the buying
+ * signal, source, scores, and city. Qualification is signal-aware: Fit (0–50,
+ * "right buyer?") weights BMW's fit, reachability AND signal strength; the BANT
+ * checklist is seeded from the data we actually have (Authority = a named DM with
+ * a title; Need = a real buying signal; Timeline = the signal implies a when).
+ * Intent stays 0 here (uncontacted) — the ingest sets it from the deal's stage.
+ * score/band are recomputed in normalizeDeal.
  */
 function leadToDeal(l: Lead): Partial<Deal> {
   const fit5 = num(l.fit);
   const sig5 = num(l.signalScore);
   const reach5 = num(l.reachability);
-  const fit = Math.max(0, Math.min(50, Math.round(((fit5 + reach5) / 2) * 10)));
+  // Signal strength now moves Fit — a strong-signal buyer outranks a bland one
+  // that happens to share a fit score. Max (5/5/5) = 50.
+  const fit = Math.max(0, Math.min(50, Math.round(fit5 * 6 + reach5 * 2 + sig5 * 2)));
 
   const noteBits: string[] = [];
-  // Lead with the buying signal itself — what BMW actually found.
+  if (l.notes) noteBits.push(l.notes); // BMW's per-lead analyst note — the real context
   if (l.signal) {
     noteBits.push(l.signalDate ? `Signal: ${l.signal} (${l.signalDate})` : `Signal: ${l.signal}`);
   } else if (l.signalDate) {
@@ -84,10 +92,15 @@ function leadToDeal(l: Lead): Partial<Deal> {
     priority: null,
     qual: {
       fit,
-      intent: 0,
+      intent: 0, // ingest sets this from the stage
       score: 0, // recomputed
       band: "cold", // recomputed
-      checklist: { budget: false, authority: Boolean(l.dmName), need: false, timeline: false },
+      checklist: {
+        budget: false, // can't infer — Kenneth's to confirm
+        authority: Boolean(l.dmName && l.title), // a named DM in a real seat
+        need: Boolean(l.signal), // a real buying signal = a real need
+        timeline: TIMELINE_RE.test(`${l.signal} ${l.notes}`),
+      },
       disqualified: false,
       reason: "",
     },
