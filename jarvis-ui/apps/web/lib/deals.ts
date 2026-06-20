@@ -461,9 +461,6 @@ export async function addSourcedDeals(
 ): Promise<{ added: number; skipped: number; total: number }> {
   const file = await readDeals(key);
   const byId = new Map(file.deals.map((d) => [d.id, d]));
-  // The first two stages — the outbound window. Only deals here are routed, so
-  // those are the only existing deals worth backfilling channels onto.
-  const windowKeys = new Set(PIPELINES[key].stages.slice(0, 2).map((s) => s.key));
   let added = 0;
   let skipped = 0;
   let enriched = 0;
@@ -475,24 +472,36 @@ export async function addSourcedDeals(
     }
     const existing = byId.get(norm.id);
     if (existing) {
-      // (Re-)enrich a lead still in the outbound window from BMW's CSV — the
-      // source of truth for contact handles and signal context. Never touches
-      // stage/priority/ACV the board or Lambo own.
+      // Keep the lead's BMW info connected to its deal at EVERY stage. This is
+      // additive enrichment only — it never touches the stage / priority / ACV
+      // the board or Lambo own, and every field is guarded against clobbering a
+      // hand edit. So the contact, phone, and signal travel with the lead all the
+      // way down the funnel, not just while it sits in the first two columns.
       let touched = false;
-      if (windowKeys.has(existing.stage)) {
-        // Channels: sync to what BMW now ships — add handles it lacked AND
-        // correct stale ones (e.g. a company page swapped for the DM's profile).
-        if (norm.channels && JSON.stringify(norm.channels) !== JSON.stringify(existing.channels)) {
-          existing.channels = norm.channels;
-          touched = true;
-        }
-        // Notes: refresh BMW's signal/score context — but ONLY while the note is
-        // still machine-generated. The instant Kenneth types a real note, this
-        // guard stops touching it, so his notes are never clobbered by a re-ingest.
-        if (norm.notes && norm.notes !== existing.notes && isMachineNote(existing.notes)) {
-          existing.notes = norm.notes;
-          touched = true;
-        }
+      // Channels: sync to BMW's current handles (phone/email/social/referral) —
+      // add what it lacked AND correct stale ones (e.g. a company LinkedIn page
+      // swapped for the DM's `/in/` profile).
+      if (norm.channels && JSON.stringify(norm.channels) !== JSON.stringify(existing.channels)) {
+        existing.channels = norm.channels;
+        touched = true;
+      }
+      // Contact: extend a bare DM name with the title BMW carries ("Name · Title")
+      // — but only when the new subtitle is the existing one plus more, so a
+      // hand-edited contact is never overwritten.
+      if (
+        norm.subtitle &&
+        norm.subtitle !== existing.subtitle &&
+        norm.subtitle.startsWith(existing.subtitle)
+      ) {
+        existing.subtitle = norm.subtitle;
+        touched = true;
+      }
+      // Notes: refresh BMW's signal/score context — but ONLY while the note is
+      // still machine-generated. The instant Kenneth types a real note, this
+      // guard stops touching it, so his notes are never clobbered by a re-ingest.
+      if (norm.notes && norm.notes !== existing.notes && isMachineNote(existing.notes)) {
+        existing.notes = norm.notes;
+        touched = true;
       }
       if (touched) enriched++;
       skipped++;

@@ -73,7 +73,9 @@ function leadToDeal(l: Lead): Partial<Deal> {
   return {
     id: dealIdFromTitle(l.company),
     title: l.company,
-    subtitle: l.dmName || "",
+    // Contact = the decision-maker's name AND their title, so the deal carries
+    // the full human, not just a name ("Maria Delgado · Managing Broker").
+    subtitle: [l.dmName, l.title].filter(Boolean).join(" · "),
     stage: "sourced",
     acv: null, // BMW doesn't price the deal — set on the board / by Lambo later
     next_action: "Work / contact",

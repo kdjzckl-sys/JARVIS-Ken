@@ -108,12 +108,23 @@ export function PipelineBoard({
     });
   }
 
-  // A lead "has a phone" if BMW surfaced one (phoneByCompany — what the card
-  // shows) or it's in the deal's own channels. Same signal the card renders, so
-  // a "no phone" card and a bottom-sorted card always agree.
+  // The phone shown on a card. The deal's own `channels.phone` is canonical — BMW
+  // enriched it from ALL its CSVs into the deal, so it covers every lead, not just
+  // the two files the `phoneByCompany` join reads. We still take the confidence
+  // label from that join when the company matches. Falls back to the join for any
+  // deal without channels.
+  function phoneFor(d: Deal): { phone: string; confidence: string } | null {
+    const fromJoin = phoneByCompany ? phoneByCompany[companyKey(d.title)] : undefined;
+    if (d.channels?.phone) {
+      return { phone: d.channels.phone, confidence: fromJoin?.confidence ?? "" };
+    }
+    return fromJoin ?? null;
+  }
+
+  // "Has a phone" for the sort — exactly what the card resolves, so a "no phone"
+  // card and a bottom-sorted card always agree.
   function hasPhone(d: Deal): boolean {
-    const p = phoneByCompany ? phoneByCompany[companyKey(d.title)] : undefined;
-    return Boolean((p && p.phone) || d.channels?.phone);
+    return phoneFor(d) !== null;
   }
 
   function dealsIn(stageKey: string): Deal[] {
@@ -179,7 +190,7 @@ export function PipelineBoard({
                   onPriority={onPriority}
                   onScript={onScript}
                   interactive={interactive}
-                  phone={phoneByCompany ? phoneByCompany[companyKey(d.title)] ?? null : undefined}
+                  phone={phoneByCompany ? phoneFor(d) : undefined}
                 />
               ))}
               {hidden > 0 ? (

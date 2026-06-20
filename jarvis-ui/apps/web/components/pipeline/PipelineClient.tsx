@@ -62,9 +62,11 @@ export function PipelineClient({ initial }: { initial: Store }) {
   >({});
   const busy = useRef(false); // suppress poll-merge during edit/save
 
-  // BMW phone join for the Auctus board: Lambo deals don't carry a phone, so we
-  // pull BMW's lead list and key it by normalized company name. Loaded once on
-  // mount and refreshed on the leads cadence; the board only reads it for Auctus.
+  // BMW phone-confidence join for the Auctus board. The deal's own `channels.phone`
+  // is the canonical number now (BMW enriches it from every CSV), but this join —
+  // from the two named lead files — supplies the confidence label (verified /
+  // main-line / guessed) the card shows next to it. Refreshed on the leads cadence;
+  // Auctus only.
   useEffect(() => {
     let cancelled = false;
     const load = async () => {

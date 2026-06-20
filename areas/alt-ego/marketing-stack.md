@@ -75,11 +75,17 @@ Start frames + stills + carousels. Priority:
 **What we do NOT use (stays off unless Kenneth opts to pay):**
 - The **Muapi.ai cloud key** — that's the paid path (Kling/Veo/Sora). Run fully local, skip the key, to stay free.
 
-**Security gate (mandatory — CLAUDE.md §6):**
-- **Ultron audits before first run.** A new tool that handles keys and runs code on the primary daemon box is a supply-chain gate, same as a deploy. Audit brief: `JARVIS/wiki/raw/agents/ultron/` (run 2026-06-19). **Do not install/run until the audit returns go.**
-- **Only the verified original** (`Anil-matcha/Open-Generative-AI`), pinned to the commit/tag Ultron names. **Never a DM'd link or a fork** (`avabbbb`, `sunnychase`, et al. — 3.4k forks exist; that's the poisoning vector).
-- **Key hygiene:** if Muapi is ever added, store the key per Ultron's guidance, never in the repo tree, and treat it as BYO-paid.
-- **Isolation:** install per Ultron's hardened procedure (separate dir / venv, least-privilege) — not loose on the box that runs jarvis-voice + Supabase creds.
+**Security gate — Ultron audit: GO (conditional), 2026-06-19.** Brief: `JARVIS/wiki/raw/agents/ultron/2026-06-19-open-generative-ai-adoption.md` (0 P0, 2 P1 clone-time gates). Clean by open-source standards — no install hooks, MIT, real maintainer, keyless path genuinely keyless. The risk is running it on the box that holds your secrets, not the code. **Hardened first-run procedure (do all of it):**
+
+1. **Clone canonical + pinned only:** `git clone --recurse-submodules --branch v2.0.0 https://github.com/Anil-matcha/Open-Generative-AI.git` — then confirm `git rev-parse HEAD` / `git tag --points-at HEAD` = `v2.0.0`, owner `Anil-matcha`, ~20k★. **Never a DM'd/Discord/shortened link or a fork** (`avabbbb`, `sunnychase`, `ClabstreamTeam` — typosquats).
+2. **Isolate (pick one, strongest first):** **WSL2** (no access to Windows `.env`s) ▸ dedicated **non-admin Windows user** owning only the app dir ▸ at minimum a dir **outside any repo holding secrets** (not under JARVIS).
+3. **Inspect submodules before building:** `git submodule status` (expect 3 — one pulls from `SamurAIGPT`, a different org); skim each submodule + workspace `package.json` for install hooks.
+4. **Install pinned, then audit:** `npm ci` (not `npm install`), then `npm audit` — stop on any critical.
+5. **Run web mode:** `npm run dev`. **Do NOT** install the NSIS `.exe` or run `electron:dev`.
+6. **Watch egress ~5 min first launch** (`Get-NetTCPConnection` snippet in the brief) — expect HuggingFace only in keyless mode, nothing else.
+7. **Weights: `.safetensors` only**, never `.ckpt`/`.pt` (pickle = code-on-load). Set `OPEN_GENERATIVE_AI_LOCAL_AI_DIR` to a scratch path.
+
+**Key hygiene:** staying keyless (no Muapi) keeps it free and dormant on the one localStorage finding. If Muapi is ever added, scope a low-limit key, treat localStorage as plaintext-at-rest, rotate on suspicion.
 
 ---
 
