@@ -87,6 +87,12 @@ Start frames + stills + carousels. Priority:
 
 **Key hygiene:** staying keyless (no Muapi) keeps it free and dormant on the one localStorage finding. If Muapi is ever added, scope a low-limit key, treat localStorage as plaintext-at-rest, rotate on suspicion.
 
+**Install state — INSTALLED & RUNNING (2026-06-19).** Per the hardened procedure, in **WSL2 Ubuntu** (isolated from Windows/JARVIS secrets):
+- Location: `~/apps/Open-Generative-AI` (WSL filesystem), pinned to tag `v2.0.0`, native Node 24 LTS via nvm.
+- Installed with `npm ci --ignore-scripts` (no lifecycle scripts ran) → `npm run build:packages`. Audit: 0 critical (16 high are dormant `node-gyp`/build-toolchain deps; left as-is, not force-fixed). Next.js telemetry disabled.
+- **Run it:** `wsl` → `cd ~/apps/Open-Generative-AI && export NVM_DIR=$HOME/.nvm && . $NVM_DIR/nvm.sh && npm run dev` → open **http://localhost:3000** in the Windows browser (WSL localhost forwarding). Web mode only — never the Electron `.exe`.
+- Keyless (no Muapi). First image generation downloads the chosen `sd.cpp` weights — use **safetensors only** (Z-Image Turbo / Dreamshaper / Realistic Vision); watch egress goes to HuggingFace only.
+
 ---
 
 ## Hard rules (inherited by all three agents)
