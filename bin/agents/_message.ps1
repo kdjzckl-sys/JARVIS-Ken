@@ -22,6 +22,17 @@ $script:_RepliesDir = [System.IO.Path]::GetFullPath($script:_RepliesDir)
 # Script-scope counter for unique IDs within one process invocation.
 $script:_MsgCounter = 0
 
+# Profile-less agents: chiefs of staff + the outbound channel team exist ONLY as
+# Claude-Code agent defs (.claude/agents/<code>.md) — they have NO Hermes profile
+# under ~/.hermes/profiles/. Dispatching them on the "hermes" engine is dead on
+# arrival ("Unknown agent"). This list MUST stay in sync with
+# jarvis_voice.subagent_client._CLAUDE_ONLY_AGENTS — the daemon-side router uses
+# the same set to auto-correct. ultron/vision also run claude-engine but keep a
+# Hermes profile, so they're omitted here (either engine works for them).
+$script:_ClaudeOnlyAgents = @(
+    "rolls", "maybach", "dyno", "cruise", "apex", "paddock", "spark"
+)
+
 function _Get-MsgId {
     param([string]$From)
     $ts = Get-Date -Format "yyyyMMdd-HHmmss"
@@ -83,8 +94,22 @@ function Send-AgentDispatch {
         [Parameter(Mandatory)][string]$Task,
         [string]$ContextBrief = "",
         [string]$Priority = "normal",
-        [ValidateSet("hermes","claude")][string]$Engine = "hermes"
+        # Empty = auto-resolve from $To (claude for profile-less agents, else
+        # hermes). Pass an explicit value only to force a specific engine.
+        [ValidateSet("","hermes","claude")][string]$Engine = ""
     )
+    # Engine resolution. Profile-less agents (chiefs + outbound team) have no
+    # Hermes profile, so a "hermes" dispatch to them dies on arrival. Auto-route
+    # them to claude, and hard-correct an explicit -Engine hermes that names one
+    # of them (the daemon-side watcher applies the same guard as defense in depth).
+    if ($script:_ClaudeOnlyAgents -contains $To) {
+        if ($Engine -eq "hermes") {
+            Write-Warning "[_message.ps1] '$To' has no Hermes profile; overriding -Engine hermes -> claude."
+        }
+        $Engine = "claude"
+    } elseif ([string]::IsNullOrEmpty($Engine)) {
+        $Engine = "hermes"
+    }
     $id = _Get-MsgId $From
     $ts = Get-Date -Format "yyyy-MM-ddTHH:mm:ss"
     $obj = [ordered]@{

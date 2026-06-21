@@ -304,6 +304,19 @@ class AgentBusWatcher:
             log.warning("agent-bus dispatch missing 'to' or 'task': %s", msg.get("id"))
             return
 
+        # Defense in depth: a profile-less agent (chiefs + outbound team) has no
+        # Hermes profile, so an explicit engine="hermes" addressed to one is dead
+        # on arrival ("Unknown agent"). The PowerShell helper auto-corrects at the
+        # source, but a hand-written or legacy bus line can still arrive wrong —
+        # hard-correct it here so the dispatch lands regardless of who fired it.
+        from .subagent_client import _CLAUDE_ONLY_AGENTS
+        if engine == "hermes" and to in _CLAUDE_ONLY_AGENTS:
+            log.warning(
+                "agent-bus: '%s' has no Hermes profile; overriding engine hermes -> claude",
+                to,
+            )
+            engine = "claude"
+
         # Prepend context brief (first 2000 chars) only for the Hermes path —
         # the claude path reads the referenced brief itself via the Read tool,
         # so prepending would just bloat the prompt and dirty the brief slug.
