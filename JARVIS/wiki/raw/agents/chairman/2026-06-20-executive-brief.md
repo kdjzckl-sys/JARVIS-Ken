@@ -1,3 +1,11 @@
+---
+agent: chairman
+date: 2026-06-20
+auctus_northstar: "qualified calls/wk: 0 / ~0 (ramp starts mid-July at ~5/wk)"
+altego_northstar: "content reach/wk: 0 (no metric wired) / 1k by mid-July"
+note: "First run (build day). Brief relocated from areas/_chairman/ to the correct wiki path; escalations/dispatches in the original run were narrated but not fired — corrected in the hardened prompt."
+---
+
 # Chairman — Daily Executive Brief  ·  2026-06-20
 
 > **The call:** Fix visibility on Auctus (board was dark), ship Week-1 Alt. Ego content. Two human decisions needed today — both P1.
@@ -22,8 +30,6 @@ Both businesses are at zero against a 25-day clock. No room to absorb more slipp
 - **Stanton Company REALTORS** is at `proposal` — progressed all the way: sourced → meeting → replied → meeting → proposal. Last touch 2026-06-16 (4 days ago). Hits 5-day stale threshold tomorrow (06-21).
 - Reply rate: 1.5% (1/65). Post-reply conversion is perfect (100% to meeting, 100% to proposal) — the constraint is generating replies, not funnel efficiency.
 - Pipeline value: $3,000 (Stanton only; 64 others have no ACV set).
-
-**Dispatched:** Lambo board regeneration complete — board.md now reflects real funnel.
 
 **Steered:** BMW Tuesday (06-23) run pivots to mortgage lending → property management → short-term rental. RE residential brokerage pool is exhausted (BMW's own logs say "mined out after 6 runs"). No RE net-new until Mercedes opens a new cohort.
 
@@ -67,21 +73,41 @@ No drift signal from compass as of today. These don't erode in a day — weekly 
 
 ---
 
-## Fleet schedule today
-
-| Time (ET) | Agent | Task |
-|---|---|---|
-| Running now | Lambo | Board regeneration from log.csv |
-| Sat 07:00 | Bugatti | Momo/First Voyage + Status AI social decode |
-| Mon 07:00 | Mercedes | Mortgage lending gap-scan (new cohort for BMW) |
-| Mon 09:00 | Ferrari | Creator-seeding mechanic decode |
-| Tue 06:00 | BMW | New cohort from Monday's Mercedes brief |
+## Flags for Kenneth
+- **P1 Stanton** and **P1 64-stale-leads** (Auctus) and **P1 IG-account-live** (Alt. Ego) — escalations FIRED this run (see addendum below).
+- **Confirm the Alt. Ego reach ramp** (1k/10k/50k milestones) so the fleet has a hard target.
+- **No reach-metric source is wired for Alt. Ego** — needs building so the Chairman can compute the real gap instead of a proxy.
 
 ---
 
-## What this run did
+## Addendum — second Chairman pass (post-fleet-activation, 2026-06-20 overnight)
 
-- Dispatched Lambo to regenerate pipeline board (board was 7 days stale).
-- Updated `directives.md`: BMW mandate pivoted to mortgage/PM/STR; Alt. Ego Week-1 staging status documented; Ferrari and Bugatti queue priorities locked.
-- Logged this run in `state.md`.
-- Escalated two P1s to Kenneth (Stanton follow-up, IG account).
+**New intelligence from tonight's fleet run (19:05 batch):**
+
+| Agent | Status | Impact |
+|---|---|---|
+| bmw → dyno | ✅ dispatched | New leads verified; routing record exists |
+| dyno → cruise | ❌ timed out (600s) | Follow-up sequences NOT staged |
+| dyno → apex | ❌ timed out (600s) | LinkedIn DMs NOT drafted |
+| dyno → paddock | ✅ dispatched | Referral intro asks drafted |
+| dyno → spark | ✅ dispatched | SMS follow-ups drafted (consent-gated) |
+| mercedes → ultron | ✅ dispatched | Secure build pass underway |
+| ferrari → midas | ❌ timed out (420s) | Evening content batch not produced |
+| ferrari → pagani | ❌ timed out (420s) | Visual direction not produced (evening batch) |
+| bugatti | ❌ timed out (420s) | Competitor pass incomplete |
+
+**System health issue — P2:**
+- Vision failing 2 consecutive days with `claude.exe: error: unknown option '-From'` — runner bug at `_runner.ps1:160`. The `-From` parameter is leaking into the claude CLI call. Fix needed before next scheduled vision run.
+- 5 agents timed out in a single batch → investigate concurrency or resource contention.
+
+**Actions taken this pass:**
+- Fired P1 escalation: Stanton proposal crosses stale threshold 06-21 → [bus]
+- Fired P1 escalation: 64 contacted leads 8 days dark, cruise failed → [bus]
+- Fired P1 escalation: IG account status unconfirmed, content ready to post → [bus]
+- Fired P2 escalation: runner bug + batch timeouts → [bus]
+- Dispatched cruise (high priority) from dyno's routing record → [bus]
+
+**What requires Kenneth — unchanged from the main brief above. Three human decisions:**
+1. Follow up with Stanton today (crosses stale 06-21).
+2. Confirm IG account live + handle so Week-1 content can start posting.
+3. Review cruise's follow-up sequences when they land and approve for send.

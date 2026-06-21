@@ -259,3 +259,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-20 14:29] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-20-markets-preclose.md (turns=15, cost=$1.6393)
 [2026-06-20 15:11] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-20-markets-preclose.md (turns=15, cost=$1.8473)
 [2026-06-20 17:36] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-20-markets-postclose.md (turns=15, cost=$1.2354)
+[2026-06-20 23:41] chairman ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\chairman\2026-06-20T23-35-00.log) (turns=4, cost=$1.204)
+[2026-06-20T23:51:01] [P1] chairman escalation — auctus: Stanton Company REALTORS proposal goes stale TOMORROW (06-21) — follow up today  Brief: JARVIS/wiki/raw/agents/chairman/2026-06-20-executive-brief.md
+[2026-06-20T23:51:10] [P1] chairman escalation — auctus: 64 contacted leads are 8 days dark — cruise timed out; follow-up sequences not staged  Brief: JARVIS/wiki/raw/agents/chairman/2026-06-20-executive-brief.md
+[2026-06-20T23:51:17] [P1] chairman escalation — alt-ego: IG account status unconfirmed — Week-1 content package staged but zero posting until account is live  Brief: JARVIS/wiki/raw/agents/chairman/2026-06-20-executive-brief.md
+[2026-06-20T23:51:24] [P2] chairman escalation — jarvis: Vision agent failing 2 days straight + midas/pagani/bugatti/cruise/apex all timed out today — runner bug (-From flag passed to claude CLI at _runner.ps1:160)  Brief: JARVIS/wiki/raw/agents/chairman/2026-06-20-executive-brief.md
