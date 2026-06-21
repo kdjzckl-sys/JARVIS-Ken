@@ -4,8 +4,16 @@ Connect 3 **separate personal Gmail accounts** (personal, Auctus, Alt.Ego) to JA
 self-hosted Gmail MCP servers, running **headless on a schedule**. One OAuth client serves
 all three accounts; each account is authorized once and stores its own refresh token.
 
-**Draft-only is structural, not a promise:** hermes-mail gets read + create-draft tools and
-NO send tool. See §4. Send is unreachable even though the OAuth scope technically allows it.
+**Server (Ultron-audited, verified 2026-06-21):** `@shinzolabs/gmail-mcp@1.7.4` (MIT).
+npm integrity `sha512-we7F+/K+Bhhh…0dp5A==`. GongRzhe (the popular 1.1k★ default) was
+REJECTED — its GitHub repo is archived/abandoned, disqualifying for unattended scheduled use.
+
+**Draft-only changed shape vs the old setup — read this.** The claude.ai connector had NO send
+verb at all (structurally impossible to send). This self-hosted server DOES ship a send verb.
+So the guardrail moves to the **tool allowlist**: hermes-mail's frozen `--allowedTools` list
+enumerates read + create-draft verbs by name and OMITS send/trash/delete. The omission is now
+the ONLY thing between a poisoned inbound email and an auto-send — treat any allowlist edit as a
+P0 review. See §4 and §6.
 
 ---
 
@@ -36,9 +44,11 @@ NO send tool. See §4. Send is unreachable even though the OAuth scope technical
 1. APIs & Services → **OAuth consent screen**.
 2. User type: **External** → Create.
 3. App name `JARVIS`, your email as support + developer contact. Save.
-4. **Scopes** → Add the minimal two (restricted/sensitive, that's expected):
+4. **Scopes** → Add the minimal three (restricted/sensitive, that's expected):
    - `https://www.googleapis.com/auth/gmail.readonly`  — read inbound for triage
+   - `https://www.googleapis.com/auth/gmail.labels`    — apply/create the triage taxonomy labels
    - `https://www.googleapis.com/auth/gmail.compose`   — create drafts (no send tool wired; see §4)
+   Do NOT grant `gmail.send`, `gmail.modify` (broad), or `https://mail.google.com/` (full).
 5. **Publishing status → PUBLISH APP → confirm "In production".**  ← do not skip (gotcha #1).
    You can leave it unverified; you'll accept the warning at consent time.
 
@@ -65,34 +75,90 @@ There is no Gmail scope that means "drafts but never send" — `gmail.compose` c
 
 ## 5. Authorize each account ONCE (produces the refresh tokens)
 
-> The exact command depends on the MCP server Ultron picks — **this section is filled in once
-> the server + pinned version are chosen.** Shape will be: per account, sign in to THAT Gmail,
-> approve the consent screen (accept the unverified-app warning), and the flow writes a
-> `token.json` (with the long-lived refresh token) to that account's folder.
+Per account: sign in to THAT Gmail, approve consent (accept the unverified-app warning), and
+the flow writes a `credentials.json` (with the long-lived refresh token) to that account's
+folder. The server's binary is `gmail-mcp`; it runs a one-time interactive `auth` flow that
+reads the shared OAuth client and writes the per-account token. **Verify the exact auth
+invocation against the installed package's README before running** (it's a single-binary server;
+the auth subcommand/flag is confirmed at install, not assumed here).
 
-Target layout (outside the repo):
+Target layout (outside the repo) — note the server uses `gcp-oauth.keys.json` +
+`credentials.json` names, one isolated folder per account (no shared global token store):
 
 ```
-%LOCALAPPDATA%\jarvis\gmail\
-  client_secret.json            # shared OAuth client (Step 3)
-  personal\ token.json          # refresh token for personal@gmail
-  auctus\   token.json          # refresh token for the Auctus gmail
-  altego\   token.json          # refresh token for the Alt.Ego gmail
+%LOCALAPPDATA%\jarvis\gmail-mcp\
+  personal\ gcp-oauth.keys.json   credentials.json   # personal@gmail
+  auctus\   gcp-oauth.keys.json   credentials.json   # Auctus gmail
+  altego\   gcp-oauth.keys.json   credentials.json   # Alt.Ego gmail
 ```
 
-Do Step 5 three times — once signed into each account.
+`gcp-oauth.keys.json` is a copy of the Step-3 `client_secret.json` in each folder (shared client,
+isolated token). Do Step 5 three times — once signed into each account.
 
-## 6. Wire-up (JARVIS side — done for you after Steps 1–5 + Ultron's pick)
+## 6. Wire-up (JARVIS side — I do this after Steps 1–5 + a live `tools/list` verify)
 
-- `.mcp.json`: three pinned instances `gmail-personal`, `gmail-auctus`, `gmail-altego`,
-  each pointed at its own `token.json` via env var.
-- `mail_triage_dispatch.py` + `.claude/agents/hermes-mail.md`: swap the frozen allowlist from
-  `mcp__claude_ai_Gmail__*` to `mcp__gmail-<account>__*`. This is the headless fragility fix —
-  no more dependence on the box staying claude.ai-logged-in.
-- **Routing map** (`areas/.../inbox-routing.json` or config): inbox → purpose (personal /
-  Auctus / Alt.Ego) → owning agents, plus the rule "reply from the inbox that owns the thread."
-- **Token health check** (scheduled task): pings each instance, escalates a dead token to
-  Slack via the agent bus before a whole inbox silently goes dark.
+**Gate before anything lands:** install the server once, run `tools/list` against it, and
+confirm (a) the exact verb prefixes per instance, (b) `create_draft` exists, (c) the send/
+trash/delete verbs are present in the server but ABSENT from the allowlist. This is the one
+check Ultron couldn't do without credentials and it's load-bearing.
+
+**`.mcp.json` — three isolated, pinned instances** (verified name `@shinzolabs/gmail-mcp@1.7.4`):
+
+```json
+{
+  "mcpServers": {
+    "gmail-personal": {
+      "command": "npx",
+      "args": ["-y", "@shinzolabs/gmail-mcp@1.7.4"],
+      "env": {
+        "GMAIL_OAUTH_PATH": "C:\\Users\\lionelke\\AppData\\Local\\jarvis\\gmail-mcp\\personal\\gcp-oauth.keys.json",
+        "GMAIL_CREDENTIALS_PATH": "C:\\Users\\lionelke\\AppData\\Local\\jarvis\\gmail-mcp\\personal\\credentials.json",
+        "MCP_CONFIG_DIR": "C:\\Users\\lionelke\\AppData\\Local\\jarvis\\gmail-mcp\\personal"
+      }
+    },
+    "gmail-auctus": { "command": "npx", "args": ["-y", "@shinzolabs/gmail-mcp@1.7.4"],
+      "env": { "GMAIL_OAUTH_PATH": "...\\auctus\\gcp-oauth.keys.json",
+               "GMAIL_CREDENTIALS_PATH": "...\\auctus\\credentials.json",
+               "MCP_CONFIG_DIR": "...\\auctus" } },
+    "gmail-altego": { "command": "npx", "args": ["-y", "@shinzolabs/gmail-mcp@1.7.4"],
+      "env": { "GMAIL_OAUTH_PATH": "...\\altego\\gcp-oauth.keys.json",
+               "GMAIL_CREDENTIALS_PATH": "...\\altego\\credentials.json",
+               "MCP_CONFIG_DIR": "...\\altego" } }
+  }
+}
+```
+
+For steady-state robustness, `npm i -g @shinzolabs/gmail-mcp@1.7.4` once and point `command` at
+the resolved binary instead of `npx` — removes a registry round-trip on every scheduled fire.
+
+**Allowlist + hard-gate rewrite (the P0).** In `mail_triage_dispatch.py` + `.claude/agents/
+hermes-mail.md`, swap the frozen allowlist from `mcp__claude_ai_Gmail__*` to the self-hosted
+verbs, enumerated BY NAME (never a `mcp__gmail-*__*` wildcard), send absent:
+```
+mcp__gmail-<acct>__<search>  mcp__gmail-<acct>__<get_message>
+mcp__gmail-<acct>__<list_labels>  mcp__gmail-<acct>__<create_label>
+mcp__gmail-<acct>__<modify_labels>  mcp__gmail-<acct>__create_draft
+```
+(exact names from the `tools/list` gate above.) Then rewrite the hard-gate comment: it currently
+says "no send verb exists in the Gmail MCP surface" — that becomes FALSE. New text: "send verb
+EXISTS in the self-hosted surface and is deliberately omitted from the allowlist; the omission is
+the only barrier to auto-send — any allowlist edit is a P0 review." Add a pre-dispatch assertion
+that fails closed if any `send`/`trash`/`delete` verb appears in the hermes-mail allowlist.
+
+**Routing map** (`config` or `areas/network/inbox-routing.json`): inbox → purpose (personal /
+Auctus / Alt.Ego) → owning agents, plus "reply from the inbox that owns the thread." Built from
+the three real addresses Kenneth provides — not fabricated.
+
+**Token health check** (scheduled task): pings each instance; escalates a dead token (`invalid_
+grant`) to Slack via the agent bus before an inbox silently goes dark. Matters most here because
+a single expiry can take all three down at once.
+
+**Per-account dispatch:** keep triage one-account-per-`claude -p` (sequential), not all three in
+one mega-context — less inbox text in context = smaller exfil surface if an inbound is poisoned.
+
+**Decision record:** this swap is a hard-gate change (drafts-only guarantee moves from structural
+to allowlist-enforced). Append a `decisions/2026-06-DD-gmail-selfhosted-mcp.md` capturing the
+three P0 conditions when committing — per the hermes-mail spec, not a quiet wire-in.
 
 ## 7. Verify (headless)
 
