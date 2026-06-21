@@ -264,3 +264,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-20T23:51:10] [P1] chairman escalation — auctus: 64 contacted leads are 8 days dark — cruise timed out; follow-up sequences not staged  Brief: JARVIS/wiki/raw/agents/chairman/2026-06-20-executive-brief.md
 [2026-06-20T23:51:17] [P1] chairman escalation — alt-ego: IG account status unconfirmed — Week-1 content package staged but zero posting until account is live  Brief: JARVIS/wiki/raw/agents/chairman/2026-06-20-executive-brief.md
 [2026-06-20T23:51:24] [P2] chairman escalation — jarvis: Vision agent failing 2 days straight + midas/pagani/bugatti/cruise/apex all timed out today — runner bug (-From flag passed to claude CLI at _runner.ps1:160)  Brief: JARVIS/wiki/raw/agents/chairman/2026-06-20-executive-brief.md
+[2026-06-20 23:52] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-06-20-executive-brief.md (turns=29, cost=$0.9711)
