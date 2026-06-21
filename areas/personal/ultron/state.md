@@ -1,1 +1,2 @@
 - 2026-06-18 09:39 | [Context from JARVIS/wiki/raw/agents/vision/2026-06-17-concurrency-models-thread | slug: context-from-jarviswikirawagentsvision2026-06-17
+- 2026-06-20 20:43 | Build mode — full autonomous build-loop. From the attached Mercedes RE gap resea | slug: build-mode-full-autonomous-build-loop-from-the-a

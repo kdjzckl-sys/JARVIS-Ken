@@ -1,0 +1,17 @@
+# Lease Concession Optimizer — dependencies
+#
+# Security note: pin to exact versions before client delivery.
+# After first install: pip freeze > requirements-lock.txt
+# Use requirements-lock.txt for reproducible deployments.
+#
+# Minimum-version floors listed here are tested baseline.
+# Do NOT use unpinned ranges (e.g. just "anthropic") in production.
+
+anthropic>=0.28.0
+streamlit>=1.30.0
+pydantic>=2.0.0
+python-dotenv>=1.0.0
+
+# Dev / testing — not needed in production image
+pytest>=7.4.0
+pytest-mock>=3.11.0

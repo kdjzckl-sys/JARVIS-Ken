@@ -26,7 +26,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki/raw/agents/midas/2026-05-21-cluely-variant-pack-founder-character.md",
+                "file": "wiki/raw/agents/mercedes/2026-05-20-real-estate.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -41,7 +41,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "2026-05-21-cluely-variant-pack-founder-character"
+              "title": "2026-05-20-real-estate"
             }
           }
         ],
@@ -216,9 +216,12 @@
       "bases:Create new base": false
     }
   },
-  "active": "ccae23807a3405c0",
+  "active": "4ca32c78318b6119",
   "lastOpenFiles": [
+    "wiki/raw/agents/vision/2026-06-20-postgres-security-definer-search-path-postgrest.md",
     "wiki/raw/agents/pagani/2026-06-20-altego-production-package-reel-c1-creator-kit.md",
+    "wiki/raw/agents/midas/2026-06-20-altego-faceless-archetype-reel.md",
+    "wiki/raw/agents/midas/2026-05-21-cluely-variant-pack-founder-character.md",
     "wiki/raw/agents/pagani",
     "wiki/raw/agents/midas/2026-06-20-8week-launch-engine-execution.md",
     "wiki/raw/agents/midas/2026-06-20-8week-launch-engine-execution.md.tmp.25260.dc35e954205d",
@@ -228,7 +231,6 @@
     "wiki/raw/agents/kenny/2026-06-20-markets-postclose.md",
     "wiki/raw/agents/kenny/2026-06-20-markets-post-close.md",
     "wiki/raw/agents/kenny/2026-06-20-markets-close.md",
-    "wiki/raw/agents/midas/2026-06-20-altego-faceless-archetype-reel.md",
     "wiki/raw/agents/kenny/2026-06-20-markets-preclose.md",
     "wiki/raw/agents/kenny/2026-06-20-precloserun.md",
     "wiki/raw/web/2026-06-20-finetuning-vision-language-action-models-requires-fewer-laye.md",
@@ -244,8 +246,6 @@
     "wiki/SETUP.md",
     "wiki/log.md",
     "wiki/index.md",
-    "wiki/Home.md",
-    "wiki/pages/concepts/llm-multi-turn-adversarial-robustness.md",
     "wiki/raw/agents/kenny/2026-06-18-markets-close.md.tmp.39956.49686dd56836",
     "wiki/raw/agents/kenny/2026-06-18-markets-midday.md.tmp.9912.e6eb5299bef4",
     "Untitled.canvas",

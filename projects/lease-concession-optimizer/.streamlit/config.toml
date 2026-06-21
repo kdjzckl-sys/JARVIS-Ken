@@ -1,0 +1,18 @@
+[server]
+headless = true
+port = 8501
+enableCORS = false
+# Streamlit's built-in CSRF protection — keep enabled
+enableXsrfProtection = true
+
+[browser]
+# Do not send usage stats to Streamlit
+gatherUsageStats = false
+
+[theme]
+base = "dark"
+primaryColor = "#3730a3"
+backgroundColor = "#0f1117"
+secondaryBackgroundColor = "#1a1d27"
+textColor = "#e8ecf4"
+font = "sans serif"
