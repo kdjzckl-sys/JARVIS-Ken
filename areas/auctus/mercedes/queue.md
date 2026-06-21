@@ -17,6 +17,11 @@
 > reality-grounded steers). Consumed entries get `# `-commented like any other.
 
 <!-- Rolls-steered industries land here. Empty until the first weekly steer. -->
+# REVIEWED 2026-06-21 (W25) by Rolls: NO new industries added. Binding constraint is
+#   pipeline ACTIVATION, not supply (outbound.json: 212 verified / 203 routed / 0 handed
+#   to lambo; 1 live deal stale today, 64 leads cold 8 days, 0 closes). Existing 3 entries
+#   reaffirmed — all still unworked or partially worked, and the lone converter (Stanton =
+#   dated-signal residential brokerage) is already captured by entry #3. STR still 0 BMW runs.
 Property management firms  [rolls 2026-06-20]
 Short-term rental (Airbnb/VRBO) management companies  [rolls 2026-06-20]
 Residential real estate brokerages — fresh-geo (NJ ex-Hudson + outer-ring NY; NOT Hudson/Manhattan)  [rolls 2026-06-20]
