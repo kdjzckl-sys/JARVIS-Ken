@@ -128,8 +128,17 @@ $prompt
 # --output-format json so we can parse token usage; --max-turns bounded by registry.
 # --dangerously-skip-permissions because the agent needs to write to JARVIS/wiki/
 # without interactive prompts.
+#
+# The prompt is piped via STDIN (below), NOT passed as `-p $prompt`. Agent prompt
+# templates embed literal CLI flags in their text (e.g. the Send-AgentDispatch
+# `-From "vision" -To "ultron"` instructions). As an argv element a long prompt
+# brushing the Windows ~32K command-line limit — or a prompt that arrives as a
+# string[] — gets splat-flattened so those embedded `-From`/`--max-turns` tokens
+# reach claude.exe as real options ("error: unknown option '-From'", observed
+# 2026-06-20 killing vision + others). STDIN removes both the length ceiling and
+# the flag-injection class entirely. Mirrors _autoresearch.ps1's claude call.
 $claudeArgs = @(
-    "-p", $prompt,
+    "-p",
     "--output-format", "json",
     "--max-turns", $entry.MaxTurns.ToString(),
     "--dangerously-skip-permissions"
@@ -157,7 +166,7 @@ for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
     $prevEAP = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
     try {
-        $rawOutput = & claude @claudeArgs 2>&1 | Out-String
+        $rawOutput = $prompt | & claude @claudeArgs 2>&1 | Out-String
         $finished = Get-Date
     } finally {
         $ErrorActionPreference = $prevEAP
