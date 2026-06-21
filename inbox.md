@@ -266,3 +266,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-20T23:51:24] [P2] chairman escalation — jarvis: Vision agent failing 2 days straight + midas/pagani/bugatti/cruise/apex all timed out today — runner bug (-From flag passed to claude CLI at _runner.ps1:160)  Brief: JARVIS/wiki/raw/agents/chairman/2026-06-20-executive-brief.md
 [2026-06-20 23:52] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-06-20-executive-brief.md (turns=29, cost=$0.9711)
 - [2026-06-21 09:49] feed-puller dropped 3 new clipping(s) into the triage queue
+[2026-06-21 09:54] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-21-weekend-monday-setup.md (turns=16, cost=$0.5881)
