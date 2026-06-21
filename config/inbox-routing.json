@@ -1,0 +1,34 @@
+{
+  "_comment": "Source of truth for JARVIS Gmail multi-inbox (Option B). Maps each purpose to the inbox/MCP-server that owns it. hermes-mail triages every inbox and replies (DRAFT ONLY) from the inbox that owns the thread. Edit HERE, never in agent prompts. See docs/gmail-multi-inbox-setup.md.",
+  "version": 1,
+  "updated": "2026-06-21",
+  "rules": {
+    "reply_from": "owning-inbox-of-thread",
+    "draft_only": true,
+    "send": "FORBIDDEN — no send verb in the hermes-mail allowlist (guardrail is the allowlist, not the OAuth scope)"
+  },
+  "inboxes": {
+    "gmail-personal": {
+      "address": "kdjzck.l@gmail.com",
+      "mcp_server": "gmail-personal",
+      "creds_dir": "%LOCALAPPDATA%\\jarvis\\gmail-mcp\\personal",
+      "purposes": ["personal"],
+      "read_by": ["hermes-mail"],
+      "drafts_by": ["hermes-mail"]
+    },
+    "gmail-business": {
+      "address": "kenneth.lionel73@gmail.com",
+      "mcp_server": "gmail-business",
+      "creds_dir": "%LOCALAPPDATA%\\jarvis\\gmail-mcp\\business",
+      "purposes": ["auctus", "alt-ego"],
+      "read_by": ["hermes-mail"],
+      "drafts_by": ["hermes-mail"],
+      "note": "ONE inbox serves both businesses for now. When Alt.Ego gets its own Gmail: add a gmail-altego instance + creds dir, move 'alt-ego' out of this purposes list into it, and flip purpose_to_inbox['alt-ego']. One-line change, no other code touched."
+    }
+  },
+  "purpose_to_inbox": {
+    "personal": "gmail-personal",
+    "auctus": "gmail-business",
+    "alt-ego": "gmail-business"
+  }
+}

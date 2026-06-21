@@ -1,8 +1,15 @@
 # Gmail multi-inbox for JARVIS (Option B) — setup runbook
 
-Connect 3 **separate personal Gmail accounts** (personal, Auctus, Alt.Ego) to JARVIS via
-self-hosted Gmail MCP servers, running **headless on a schedule**. One OAuth client serves
-all three accounts; each account is authorized once and stores its own refresh token.
+Connect Kenneth's **personal Gmail accounts** to JARVIS via self-hosted Gmail MCP servers,
+running **headless on a schedule**. One OAuth client serves all accounts; each is authorized
+once and stores its own refresh token.
+
+**Current accounts (2 — see `config/inbox-routing.json` for the source of truth):**
+- `gmail-personal` → `kdjzck.l@gmail.com` (personal)
+- `gmail-business` → `kenneth.lionel73@gmail.com` (Auctus + Alt.Ego, one shared inbox for now)
+
+When Alt.Ego gets its own inbox later, add a third instance — the routing map is built to make
+that a one-line change.
 
 **Server (Ultron-audited, verified 2026-06-21):** `@shinzolabs/gmail-mcp@1.7.4` (MIT).
 npm integrity `sha512-we7F+/K+Bhhh…0dp5A==`. GongRzhe (the popular 1.1k★ default) was
@@ -87,13 +94,12 @@ Target layout (outside the repo) — note the server uses `gcp-oauth.keys.json` 
 
 ```
 %LOCALAPPDATA%\jarvis\gmail-mcp\
-  personal\ gcp-oauth.keys.json   credentials.json   # personal@gmail
-  auctus\   gcp-oauth.keys.json   credentials.json   # Auctus gmail
-  altego\   gcp-oauth.keys.json   credentials.json   # Alt.Ego gmail
+  personal\ gcp-oauth.keys.json   credentials.json   # kdjzck.l@gmail.com
+  business\ gcp-oauth.keys.json   credentials.json   # kenneth.lionel73@gmail.com (Auctus + Alt.Ego)
 ```
 
 `gcp-oauth.keys.json` is a copy of the Step-3 `client_secret.json` in each folder (shared client,
-isolated token). Do Step 5 three times — once signed into each account.
+isolated token). Do Step 5 twice — once signed into each account.
 
 ## 6. Wire-up (JARVIS side — I do this after Steps 1–5 + a live `tools/list` verify)
 
@@ -116,14 +122,10 @@ check Ultron couldn't do without credentials and it's load-bearing.
         "MCP_CONFIG_DIR": "C:\\Users\\lionelke\\AppData\\Local\\jarvis\\gmail-mcp\\personal"
       }
     },
-    "gmail-auctus": { "command": "npx", "args": ["-y", "@shinzolabs/gmail-mcp@1.7.4"],
-      "env": { "GMAIL_OAUTH_PATH": "...\\auctus\\gcp-oauth.keys.json",
-               "GMAIL_CREDENTIALS_PATH": "...\\auctus\\credentials.json",
-               "MCP_CONFIG_DIR": "...\\auctus" } },
-    "gmail-altego": { "command": "npx", "args": ["-y", "@shinzolabs/gmail-mcp@1.7.4"],
-      "env": { "GMAIL_OAUTH_PATH": "...\\altego\\gcp-oauth.keys.json",
-               "GMAIL_CREDENTIALS_PATH": "...\\altego\\credentials.json",
-               "MCP_CONFIG_DIR": "...\\altego" } }
+    "gmail-business": { "command": "npx", "args": ["-y", "@shinzolabs/gmail-mcp@1.7.4"],
+      "env": { "GMAIL_OAUTH_PATH": "...\\business\\gcp-oauth.keys.json",
+               "GMAIL_CREDENTIALS_PATH": "...\\business\\credentials.json",
+               "MCP_CONFIG_DIR": "...\\business" } }
   }
 }
 ```
