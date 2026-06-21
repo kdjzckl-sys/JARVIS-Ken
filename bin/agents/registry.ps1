@@ -226,10 +226,37 @@ $global:JarvisAgentRegistry = @(
         MaxInputTokens = 500000
         MaxTurns       = 25
         Description    = "Alt. Ego chief of staff — QA + synthesize + steer the Alt. Ego fleet (bugatti/ferrari/midas/pagani); one weekly rollup."
+    },
+    # ── Executive layer. The Chairman sits ABOVE the chiefs (rolls/maybach) and
+    #    runs DAILY — it's the "decide what to work on" brain. Reads compass +
+    #    both businesses' north-star ramps + KPIs + the chiefs' rollups + the bus,
+    #    finds the gap to each ramp, and steers the fleet to close it (reorder
+    #    queues + dispatch gap-fillers between cron runs). No Autoresearch — it
+    #    produces an executive brief, not a scored research brief. Runs FIRST
+    #    (05:00) so its steer lands before the day's workers read their queues.
+    #    Dedicated $2/day sub-budget (carved out of the shared pool) so a cheap
+    #    daily planning pass neither starves the workers nor gets starved. Sonnet
+    #    — synthesis/steering, not deep research; ~5x cheaper than Opus.
+    @{
+        Agent          = "chairman"
+        TaskName       = "JARVIS-Agent-Chairman"
+        PromptTemplate = "chairman-daily.md"
+        Daily          = $true
+        At             = "05:00"
+        MaxInputTokens = 300000
+        MaxTurns       = 20
+        Model          = "claude-sonnet-4-6"
+        DailyBudgetUsd = 2.00
+        Description    = "Executive — daily gap-to-ramp read across Auctus + Alt. Ego; steers the fleet, escalates anomalies. Internal only."
     }
 )
 
-$global:JarvisDailyBudgetUsd = 10.00
+# Shared daily pool for agents WITHOUT their own DailyBudgetUsd. Raised 10 -> 30
+# (2026-06-20) when the Chairman autonomy layer went in — the fleet now runs a
+# daily executive pass + more frequent gap-fill dispatches. Kenny ($7) and the
+# Chairman ($2) are carved OUT of this pool (own sub-budgets); this $30 is what
+# every other agent draws down collectively per day. Hard stop in _runner.ps1.
+$global:JarvisDailyBudgetUsd = 30.00
 $global:JarvisRepoRoot = (Resolve-Path "$PSScriptRoot\..\..").Path
 
 # ─── Autoresearch improvement loop config ────────────────────────────────
