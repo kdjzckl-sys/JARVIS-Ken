@@ -143,6 +143,26 @@ def _resolve_hermes_home() -> str:
 # cap has headroom. It is a ceiling, not a wait — fast agents return immediately.
 _DISPATCH_TIMEOUT_S = 420
 
+# Per-agent Hermes timeout override (s). The flat 420s cap killed the heavy
+# Alt. Ego / research legs on 2026-06-20: bugatti's multi-source competitor
+# crawl and the ferrari->midas+pagani content chain each genuinely need more
+# than 7 minutes of tool-use. Light agents (aston/bmw/nissan/...) keep the
+# default. Mirrors _CLAUDE_TIMEOUT_FOR on the claude side. Still a ceiling per
+# pass, not a build-until-done loop — repeat work comes from the chain re-fires.
+_DISPATCH_TIMEOUT_FOR = {
+    "bugatti": 900,   # deep cross-realm competitor / VC web research
+    "mercedes": 900,  # industry gap + MBB-grade strategy research
+    "ferrari": 900,   # live competitor ingest + multimodal concepting
+    "midas": 720,     # 5-platform execution + per-shot gen prompts
+    "pagani": 720,    # per-shot image-gen URLs + EDL + Canva specs
+}
+
+
+def dispatch_timeout_for(codename: str) -> int:
+    """Hermes-engine subprocess timeout (s). Heavy research/content agents get
+    more headroom than the 420s default."""
+    return _DISPATCH_TIMEOUT_FOR.get(codename, _DISPATCH_TIMEOUT_S)
+
 
 # Model for the `claude -p` agent path (Wire-2 ultron audits etc). sonnet-4-6 is
 # strong enough for a real code audit at a fraction of opus cost; bump to
@@ -346,15 +366,16 @@ class SubagentClient:
             cwd=str(Path(os.environ.get("TEMP", "."))),
             env=sub_env,
         )
+        dispatch_timeout = dispatch_timeout_for(codename)
         try:
-            stdout, stderr = proc.communicate(timeout=_DISPATCH_TIMEOUT_S)
+            stdout, stderr = proc.communicate(timeout=dispatch_timeout)
         except subprocess.TimeoutExpired:
             _kill_proc_tree(proc.pid)
             try:
                 stdout, stderr = proc.communicate(timeout=15)
             except subprocess.TimeoutExpired:
                 stdout, stderr = "", ""
-            msg = f"timed out after {_DISPATCH_TIMEOUT_S}s"
+            msg = f"timed out after {dispatch_timeout}s"
             bus.set_agent_error(codename, msg)
             _emit_event({"type": "agent.error", "agent": codename, "correlationId": cid, "error": msg, "ts": _ms()})
             log.error("Subagent %s %s", codename, msg)

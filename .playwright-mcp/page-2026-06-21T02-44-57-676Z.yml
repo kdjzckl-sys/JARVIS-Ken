@@ -1,0 +1,324 @@
+- generic [active] [ref=e1]:
+  - generic:
+    - generic:
+      - link "Skip to main content" [ref=e2] [cursor=pointer]
+      - link "Accessibility help" [ref=e3] [cursor=pointer]:
+        - /url: https://support.google.com/websearch/answer/181196?hl=en
+  - generic [ref=e8]:
+    - search [ref=e9]:
+      - generic [ref=e11]:
+        - generic:
+          - generic:
+            - generic:
+              - img
+        - 'link "World Cup 2026: The Art of the Penalty Kick" [ref=e13] [cursor=pointer]':
+          - /url: https://www.google.com/webhp?hl=en&ictx=2&sa=X&ved=0ahUKEwi9jP-WqJeVAxWzrYkEHQc0As0QPQgK
+          - 'img "World Cup 2026: The Art of the Penalty Kick" [ref=e14]'
+        - generic [ref=e15]:
+          - generic [ref=e16]:
+            - combobox "Search" [ref=e19]: "\"sean purvis\" AI OS instagram agents \"sean purvis\" AI OS instagram agents"
+            - generic [ref=e20]:
+              - button "Clear" [ref=e22] [cursor=pointer]:
+                - img [ref=e24]
+              - generic [ref=e27]:
+                - button "Search by voice" [ref=e28] [cursor=pointer]:
+                  - img [ref=e29]
+                - button "Search by image" [ref=e31] [cursor=pointer]:
+                  - img [ref=e32]
+          - button "Search" [ref=e34] [cursor=pointer]:
+            - img [ref=e37]
+    - generic [ref=e39]:
+      - button "Settings" [ref=e41] [cursor=pointer]:
+        - img [ref=e44]
+      - button "Share" [ref=e47] [cursor=pointer]:
+        - img [ref=e51]
+      - generic [ref=e53]:
+        - button "Google apps" [ref=e55] [cursor=pointer]:
+          - img [ref=e56]
+        - link "Sign in" [ref=e60] [cursor=pointer]:
+          - /url: https://accounts.google.com/ServiceLogin?hl=en&passive=true&continue=https://www.google.com/search%3Fq%3D%2522sean%2Bpurvis%2522%2BAI%2BOS%2Binstagram%2Bagents%26sei%3DKFA3aqfQFqOHw8cPkMmP6Ac&ec=futura_srp_og_si_72236_p
+  - generic [ref=e62]:
+    - navigation [ref=e68]:
+      - generic [ref=e74]:
+        - list [ref=e75]:
+          - listitem [ref=e76]:
+            - link "AI Mode" [ref=e79] [cursor=pointer]:
+              - /url: /search?q=%22sean+purvis%22+AI+OS+instagram+agents&sca_esv=7903afab5d604657&udm=50&fbs=ABfTbFVyMZGZf1hfvX9uKjN_-G8c4u0nXx4bEIpwm1lnNH832QGGMdFXpDyzkQgEdtB8w9w-GD6PIjvNPpUnrx3WoOVI4UmWywGszZ-y8qyqhYBHj07eiAOvyIVJf6ihbzP6BdF_tcdkzWVQsRZ5Za6yprs1B0IsBkRgTyf3nG4YcRPeh4adt48ck55gjeV7-D-1iFKT2usc6vLZwObxga4gJawSwG8fjg&aep=1&ntc=1&sa=X&ved=2ahUKEwi9jP-WqJeVAxWzrYkEHQc0As0Q2J8OegQIEhAD
+              - generic [ref=e82]: AI Mode
+          - listitem [ref=e83]:
+            - link "All" [disabled] [ref=e84]:
+              - generic [ref=e86]: All
+          - listitem [ref=e87]:
+            - link "Images" [ref=e88] [cursor=pointer]:
+              - /url: /search?sca_esv=7903afab5d604657&udm=2&fbs=ABfTbFVyMZGZf1hfvX9uKjN_-G8c4u0nXx4bEIpwm1lnNH832QGGMdFXpDyzkQgEdtB8w9w-GD6PIjvNPpUnrx3WoOVI4UmWywGszZ-y8qyqhYBHj07eiAOvyIVJf6ihbzP6BdF_tcdkzWVQsRZ5Za6yprs1B0IsBkRgTyf3nG4YcRPeh4adt48ck55gjeV7-D-1iFKT2usc6vLZwObxga4gJawSwG8fjg&q=%22sean+purvis%22+AI+OS+instagram+agents&sa=X&ved=2ahUKEwi9jP-WqJeVAxWzrYkEHQc0As0QtKgLegQIGBAB
+              - generic [ref=e90]: Images
+          - listitem [ref=e91]:
+            - link "News" [ref=e92] [cursor=pointer]:
+              - /url: /search?sca_esv=7903afab5d604657&q=%22sean+purvis%22+AI+OS+instagram+agents&tbm=nws&source=lnms&fbs=ABfTbFVyMZGZf1hfvX9uKjN_-G8c4u0nXx4bEIpwm1lnNH832QGGMdFXpDyzkQgEdtB8w9w-GD6PIjvNPpUnrx3WoOVI4UmWywGszZ-y8qyqhYBHj07eiAOvyIVJf6ihbzP6BdF_tcdkzWVQsRZ5Za6yprs1B0IsBkRgTyf3nG4YcRPeh4adt48ck55gjeV7-D-1iFKT2usc6vLZwObxga4gJawSwG8fjg&sa=X&ved=2ahUKEwi9jP-WqJeVAxWzrYkEHQc0As0Q0pQJegQIFxAB
+              - generic [ref=e94]: News
+          - listitem [ref=e95]:
+            - link "Videos" [ref=e96] [cursor=pointer]:
+              - /url: /search?sca_esv=7903afab5d604657&udm=7&fbs=ABfTbFVyMZGZf1hfvX9uKjN_-G8c4u0nXx4bEIpwm1lnNH832QGGMdFXpDyzkQgEdtB8w9w-GD6PIjvNPpUnrx3WoOVI4UmWywGszZ-y8qyqhYBHj07eiAOvyIVJf6ihbzP6BdF_tcdkzWVQsRZ5Za6yprs1B0IsBkRgTyf3nG4YcRPeh4adt48ck55gjeV7-D-1iFKT2usc6vLZwObxga4gJawSwG8fjg&q=%22sean+purvis%22+AI+OS+instagram+agents&sa=X&ved=2ahUKEwi9jP-WqJeVAxWzrYkEHQc0As0QtKgLegQIFhAB
+              - generic [ref=e98]: Videos
+          - listitem [ref=e99]:
+            - link "Forums" [ref=e100] [cursor=pointer]:
+              - /url: /search?sca_esv=7903afab5d604657&udm=18&fbs=ABfTbFVyMZGZf1hfvX9uKjN_-G8c4u0nXx4bEIpwm1lnNH832QGGMdFXpDyzkQgEdtB8w9w-GD6PIjvNPpUnrx3WoOVI4UmWywGszZ-y8qyqhYBHj07eiAOvyIVJf6ihbzP6BdF_tcdkzWVQsRZ5Za6yprs1B0IsBkRgTyf3nG4YcRPeh4adt48ck55gjeV7-D-1iFKT2usc6vLZwObxga4gJawSwG8fjg&q=%22sean+purvis%22+AI+OS+instagram+agents&sa=X&ved=2ahUKEwi9jP-WqJeVAxWzrYkEHQc0As0Qs6gLegQIFRAB
+              - generic [ref=e102]: Forums
+          - listitem [ref=e103]:
+            - link "Short videos" [ref=e104] [cursor=pointer]:
+              - /url: /search?sca_esv=7903afab5d604657&udm=39&fbs=ABfTbFVyMZGZf1hfvX9uKjN_-G8c4u0nXx4bEIpwm1lnNH832QGGMdFXpDyzkQgEdtB8w9w-GD6PIjvNPpUnrx3WoOVI4UmWywGszZ-y8qyqhYBHj07eiAOvyIVJf6ihbzP6BdF_tcdkzWVQsRZ5Za6yprs1B0IsBkRgTyf3nG4YcRPeh4adt48ck55gjeV7-D-1iFKT2usc6vLZwObxga4gJawSwG8fjg&q=%22sean+purvis%22+AI+OS+instagram+agents&sa=X&ved=2ahUKEwi9jP-WqJeVAxWzrYkEHQc0As0Qs6gLegQIFBAB
+              - generic [ref=e106]: Short videos
+          - listitem [ref=e107]:
+            - button "More filters" [ref=e108] [cursor=pointer]:
+              - generic "More filters" [ref=e109]:
+                - generic [ref=e110]:
+                  - generic [ref=e111]: More
+                  - img [ref=e113]
+        - button "Tools" [ref=e116] [cursor=pointer]:
+          - generic [ref=e118]:
+            - generic [ref=e119]: Tools
+            - img [ref=e121]
+    - heading "Search Results" [level=1] [ref=e123]
+    - main [ref=e129]:
+      - generic [ref=e133]:
+        - generic [ref=e136]:
+          - heading "Web results" [level=2] [ref=e137]
+          - generic [ref=e138]:
+            - generic [ref=e141]:
+              - link "Sean Purvis (@seanpurvis.ai) Instagram · seanpurvis.ai 10.4K+ followers" [ref=e143] [cursor=pointer]:
+                - /url: https://www.instagram.com/seanpurvis.ai/
+                - heading "Sean Purvis (@seanpurvis.ai)" [level=3] [ref=e144]
+                - generic [ref=e150]:
+                  - generic [ref=e152]: Instagram · seanpurvis.ai
+                  - generic [ref=e154]: 10.4K+ followers
+              - button "About this result" [ref=e155] [cursor=pointer]:
+                - img [ref=e158]
+            - generic [ref=e161]:
+              - generic [ref=e162]:
+                - emphasis [ref=e163]: Sean Purvis
+                - text: . 10.9K followers. 53 following. Founder @sureflowsystems -I build ... Here
+                - emphasis [ref=e164]: is
+                - text: our 6
+                - emphasis [ref=e165]: Agent
+                - text: ", Agentic ..."
+              - link "Read more" [ref=e166] [cursor=pointer]:
+                - /url: https://www.instagram.com/seanpurvis.ai/#:~:text=Sean%20Purvis,Owners%20doing%20%2420k%2B%20%2F%20month
+            - link "\"sean purvis\" AI OS instagram agents images from www.instagram.com" [ref=e168] [cursor=pointer]:
+              - /url: https://www.instagram.com/seanpurvis.ai/
+            - generic [ref=e183]:
+              - text: "Missing: OS ‎| Show results with:"
+              - link "OS" [ref=e184] [cursor=pointer]:
+                - /url: /search?sca_esv=7903afab5d604657&q=%22sean+purvis%22+AI+%22OS%22+instagram+agents&sa=X&ved=2ahUKEwi9jP-WqJeVAxWzrYkEHQc0As0Q5t4CegQIIhAB
+        - generic [ref=e190]:
+          - generic [ref=e193]:
+            - link "Agentic Systems are the new wave in AI… Instagram · seanpurvis.ai 430+ likes · 1 month ago" [ref=e195] [cursor=pointer]:
+              - /url: https://www.instagram.com/reel/DYlggArxuPw/
+              - heading "Agentic Systems are the new wave in AI…" [level=3] [ref=e196]
+              - generic [ref=e202]:
+                - generic [ref=e204]: Instagram · seanpurvis.ai
+                - generic [ref=e206]: 430+ likes · 1 month ago
+            - button "About this result" [ref=e207] [cursor=pointer]:
+              - img [ref=e210]
+          - generic [ref=e212]:
+            - link "Agentic Systems are the new wave in AI… by Sean Purvis on Instagram. Play on Instagram. 2:25" [ref=e213] [cursor=pointer]:
+              - /url: https://www.instagram.com/reel/DYlggArxuPw/
+              - generic [ref=e215]:
+                - img [ref=e218]
+                - generic [ref=e222]: 2:25
+            - generic [ref=e224]: Automations $500 to $1500 AI Agents $1500 to $3000 Agentic Systems $5000 to $15000. Join Sean Purvis on Instagram. Sign up for Instagram · Sign ...
+        - generic [ref=e230]:
+          - generic [ref=e233]:
+            - link "Here is our 6 Agent, Agentic Growth System Instagram · seanpurvis.ai 4K+ likes · 3 weeks ago" [ref=e235] [cursor=pointer]:
+              - /url: https://www.instagram.com/reel/DY-gyTExtcv/
+              - heading "Here is our 6 Agent, Agentic Growth System" [level=3] [ref=e236]
+              - generic [ref=e242]:
+                - generic [ref=e244]: Instagram · seanpurvis.ai
+                - generic [ref=e246]: 4K+ likes · 3 weeks ago
+            - button "About this result" [ref=e247] [cursor=pointer]:
+              - img [ref=e250]
+          - generic [ref=e252]:
+            - link "Here is our 6 Agent, Agentic Growth System by Sean Purvis on Instagram. Play on Instagram. 1:14" [ref=e253] [cursor=pointer]:
+              - /url: https://www.instagram.com/reel/DY-gyTExtcv/
+              - generic [ref=e255]:
+                - img [ref=e258]
+                - generic [ref=e262]: 1:14
+            - generic [ref=e264]: WHY A WORSE PRODUCT IS CONVERTING BETTER THAN YOURS INTRODUCING AGENTIX AI AGENT ... Decide on option 1, 2, or 3. Join Sean Purvis on Instagram.
+        - generic [ref=e268]:
+          - generic [ref=e271]:
+            - link "Reel by Sean Purvis (@seanpurvis.ai) · May 5, 2026 Instagram · seanpurvis.ai 10+ likes · 1 month ago" [ref=e273] [cursor=pointer]:
+              - /url: https://www.instagram.com/p/DX-ePu8xusu/
+              - heading "Reel by Sean Purvis (@seanpurvis.ai) · May 5, 2026" [level=3] [ref=e274]
+              - generic [ref=e280]:
+                - generic [ref=e282]: Instagram · seanpurvis.ai
+                - generic [ref=e284]: 10+ likes · 1 month ago
+            - button "About this result" [ref=e285] [cursor=pointer]:
+              - img [ref=e288]
+          - generic [ref=e291]:
+            - generic [ref=e292]:
+              - text: This
+              - emphasis [ref=e293]: is
+              - text: the part of the
+              - emphasis [ref=e294]: AI agency
+              - text: space that nobody online
+              - emphasis [ref=e295]: is
+              - text: talking about. ... Join
+              - emphasis [ref=e296]: Sean Purvis
+              - text: "on"
+              - emphasis [ref=e297]: Instagram
+              - text: . Sign up for
+              - emphasis [ref=e298]: Instagram
+              - text: · Sign up ...
+            - link "Read more" [ref=e299] [cursor=pointer]:
+              - /url: https://www.instagram.com/p/DX-ePu8xusu/#:~:text=This%20is%20the%20part%20of,nobody%20online%20is%20talking%20about.&text=Join%20Sean%20Purvis%20on%20Instagram,Sign%20up%20%E2%80%A2%20Instagram
+        - generic [ref=e303]:
+          - generic [ref=e306]:
+            - link "Reel by Sean Purvis (@seanpurvis.ai) · April 29, 2026 Instagram https://www.instagram.com › Reels" [ref=e308] [cursor=pointer]:
+              - /url: https://www.instagram.com/p/DXslCmukcXe/?__d=1%E7%A9%BA%E5%A3%B3Bot%E7%A4%BE%E5%B7%A5%E5%BA%93%E2%9C%94%EF%B8%8F%2Bwanbila.com%2B%E9%BB%91%E7%A7%91%E6%8A%80%E6%9F%A5%E4%B8%80%E8%B5%B7%E5%BC%80%E6%88%BF%E4%BA%BA%E8%AE%B0%E5%BD%95%E9%A6%96%E9%80%89Space%E7%A4%BE%E5%B7%A5%E5%BA%93
+              - heading "Reel by Sean Purvis (@seanpurvis.ai) · April 29, 2026" [level=3] [ref=e309]
+              - generic [ref=e315]:
+                - generic [ref=e317]: Instagram
+                - generic [ref=e319]: https://www.instagram.com › Reels
+            - button "About this result" [ref=e320] [cursor=pointer]:
+              - img [ref=e323]
+          - generic [ref=e327]:
+            - text: This
+            - emphasis [ref=e328]: is
+            - text: the exact stack everyone in SF
+            - emphasis [ref=e329]: is
+            - text: using right now. A real
+            - emphasis [ref=e330]: AI agent
+            - text: in 2026 costs $20 in API credits. The same
+            - emphasis [ref=e331]: agent
+            - text: in 2023 was a $2M seed round, 8 ...
+        - generic [ref=e337]:
+          - generic [ref=e340]:
+            - link "Reel by Sean Purvis (@seanpurvis.ai) · May 27, 2026 Instagram · seanpurvis.ai 110+ likes · 3 weeks ago" [ref=e342] [cursor=pointer]:
+              - /url: https://www.instagram.com/reel/DY1KLxPRRG_/
+              - heading "Reel by Sean Purvis (@seanpurvis.ai) · May 27, 2026" [level=3] [ref=e343]
+              - generic [ref=e349]:
+                - generic [ref=e351]: Instagram · seanpurvis.ai
+                - generic [ref=e353]: 110+ likes · 3 weeks ago
+            - button "About this result" [ref=e354] [cursor=pointer]:
+              - img [ref=e357]
+          - generic [ref=e359]:
+            - link "Reel by Sean Purvis (@seanpurvis.ai) · May 27, 2026 by Sean Purvis on Instagram. Play on Instagram. 2:09" [ref=e360] [cursor=pointer]:
+              - /url: https://www.instagram.com/reel/DY1KLxPRRG_/
+              - generic [ref=e362]:
+                - img [ref=e365]
+                - generic [ref=e369]: 2:09
+            - generic [ref=e371]: The best AI agent harness out right now is Hermes, or you can use Claude, Code and Obsidian, sometimes that's revolving around these AI agents. ...
+        - generic [ref=e377]:
+          - generic [ref=e380]:
+            - link "comment “system”… Instagram · seanpurvis.ai 890+ likes · 2 weeks ago" [ref=e382] [cursor=pointer]:
+              - /url: https://www.instagram.com/reel/DZHSGzrxuYZ/
+              - heading "comment “system”…" [level=3] [ref=e383]
+              - generic [ref=e389]:
+                - generic [ref=e391]: Instagram · seanpurvis.ai
+                - generic [ref=e393]: 890+ likes · 2 weeks ago
+            - button "About this result" [ref=e394] [cursor=pointer]:
+              - img [ref=e397]
+          - generic [ref=e399]:
+            - link "comment “system”… by Sean Purvis on Instagram. Play on Instagram. 1:27" [ref=e400] [cursor=pointer]:
+              - /url: https://www.instagram.com/reel/DZHSGzrxuYZ/
+              - generic [ref=e402]:
+                - img [ref=e405]
+                - generic [ref=e409]: 1:27
+            - generic [ref=e411]: So the main difference between the AI partnership and the AI automation agency model is ... Join Sean Purvis on Instagram. Sign up for Instagram.
+        - generic [ref=e417]:
+          - generic [ref=e420]:
+            - link "Reel by Sean Purvis (@seanpurvis.ai) · May 29, 2026 Instagram · seanpurvis.ai 280+ likes · 3 weeks ago" [ref=e422] [cursor=pointer]:
+              - /url: https://www.instagram.com/reel/DY5-zU8RnXS/
+              - heading "Reel by Sean Purvis (@seanpurvis.ai) · May 29, 2026" [level=3] [ref=e423]
+              - generic [ref=e429]:
+                - generic [ref=e431]: Instagram · seanpurvis.ai
+                - generic [ref=e433]: 280+ likes · 3 weeks ago
+            - button "About this result" [ref=e434] [cursor=pointer]:
+              - img [ref=e437]
+          - generic [ref=e439]:
+            - link "Reel by Sean Purvis (@seanpurvis.ai) · May 29, 2026 by Sean Purvis on Instagram. Play on Instagram. 0:54" [ref=e440] [cursor=pointer]:
+              - /url: https://www.instagram.com/reel/DY5-zU8RnXS/
+              - generic [ref=e442]:
+                - img [ref=e445]
+                - generic [ref=e449]: 0:54
+            - generic [ref=e451]: Six specialized agents running 24-7. A CEO, a CMO, Having an agentic system made up of specialized AI agents that actually do work for you 24-7 ...
+        - generic [ref=e457]:
+          - generic [ref=e460]:
+            - link "comment “system” to learn more… Instagram · seanpurvis.ai 2 likes · 2 months ago" [ref=e462] [cursor=pointer]:
+              - /url: https://www.instagram.com/reel/DXTflLrDtl9/
+              - heading "comment “system” to learn more…" [level=3] [ref=e463]
+              - generic [ref=e469]:
+                - generic [ref=e471]: Instagram · seanpurvis.ai
+                - generic [ref=e473]: 2 likes · 2 months ago
+            - button "About this result" [ref=e474] [cursor=pointer]:
+              - img [ref=e477]
+          - generic [ref=e479]:
+            - link "comment “system” to learn more… by Sean Purvis on Instagram. Play on Instagram. 1:01" [ref=e480] [cursor=pointer]:
+              - /url: https://www.instagram.com/reel/DXTflLrDtl9/
+              - generic [ref=e482]:
+                - img [ref=e485]
+                - generic [ref=e489]: 1:01
+            - generic [ref=e491]: Comment “STRATEGY” to learn the AI offer that I have that's helping hundreds of agents ... Join Sean Purvis on Instagram. Sign up for Instagram.
+          - generic [ref=e493]:
+            - text: "Missing: OS ‎| Show results with:"
+            - link "OS" [ref=e494] [cursor=pointer]:
+              - /url: /search?sca_esv=7903afab5d604657&q=%22sean+purvis%22+AI+%22OS%22+instagram+agents&sa=X&ved=2ahUKEwi9jP-WqJeVAxWzrYkEHQc0As0Q5t4CegQIKBAR
+        - generic [ref=e500]:
+          - generic [ref=e503]:
+            - link "Reel by Sean Purvis (@seanpurvis.ai) · June 7, 2026 Instagram · seanpurvis.ai 50+ likes · 1 week ago" [ref=e505] [cursor=pointer]:
+              - /url: https://www.instagram.com/reel/DZReUOuxjpN/
+              - heading "Reel by Sean Purvis (@seanpurvis.ai) · June 7, 2026" [level=3] [ref=e506]
+              - generic [ref=e512]:
+                - generic [ref=e514]: Instagram · seanpurvis.ai
+                - generic [ref=e516]: 50+ likes · 1 week ago
+            - button "About this result" [ref=e517] [cursor=pointer]:
+              - img [ref=e520]
+          - generic [ref=e522]:
+            - link "Reel by Sean Purvis (@seanpurvis.ai) · June 7, 2026 by Sean Purvis on Instagram. Play on Instagram. 0:57" [ref=e523] [cursor=pointer]:
+              - /url: https://www.instagram.com/reel/DZReUOuxjpN/
+              - generic [ref=e525]:
+                - img [ref=e528]
+                - generic [ref=e532]: 0:57
+            - generic [ref=e534]: If you want a system like this built out and implemented for you, feel free to DM me. OCR. Sureflow Agentic OS ... Join Sean Purvis on Instagram.
+      - navigation [ref=e537]:
+        - heading "Page Navigation" [level=1] [ref=e538]
+        - text: "1"
+        - link "Page 2" [ref=e541] [cursor=pointer]:
+          - /url: /search?q=%22sean+purvis%22+AI+OS+instagram+agents&sca_esv=7903afab5d604657&ei=KFA3ar3YJbPbptQPh-iI6Aw&start=10&sa=N&sstk=AU9db-DN4wedLaRAttPYgoKJVz21QnIhb9tdGWSiL8AH_tYOHT1__oV7p-O1ibGdN_XB4tG2Id8vVDMb6XWy3lB98GWwBJMHZT892g&ved=2ahUKEwi9jP-WqJeVAxWzrYkEHQc0As0Q8tMDegQIJBAE
+          - text: "2"
+        - link "Page 3" [ref=e543] [cursor=pointer]:
+          - /url: /search?q=%22sean+purvis%22+AI+OS+instagram+agents&sca_esv=7903afab5d604657&ei=KFA3ar3YJbPbptQPh-iI6Aw&start=20&sa=N&sstk=AU9db-DN4wedLaRAttPYgoKJVz21QnIhb9tdGWSiL8AH_tYOHT1__oV7p-O1ibGdN_XB4tG2Id8vVDMb6XWy3lB98GWwBJMHZT892g&ved=2ahUKEwi9jP-WqJeVAxWzrYkEHQc0As0Q8tMDegQIJBAG
+          - text: "3"
+        - link "Page 4" [ref=e545] [cursor=pointer]:
+          - /url: /search?q=%22sean+purvis%22+AI+OS+instagram+agents&sca_esv=7903afab5d604657&ei=KFA3ar3YJbPbptQPh-iI6Aw&start=30&sa=N&sstk=AU9db-DN4wedLaRAttPYgoKJVz21QnIhb9tdGWSiL8AH_tYOHT1__oV7p-O1ibGdN_XB4tG2Id8vVDMb6XWy3lB98GWwBJMHZT892g&ved=2ahUKEwi9jP-WqJeVAxWzrYkEHQc0As0Q8tMDegQIJBAI
+          - text: "4"
+        - link "Page 5" [ref=e547] [cursor=pointer]:
+          - /url: /search?q=%22sean+purvis%22+AI+OS+instagram+agents&sca_esv=7903afab5d604657&ei=KFA3ar3YJbPbptQPh-iI6Aw&start=40&sa=N&sstk=AU9db-DN4wedLaRAttPYgoKJVz21QnIhb9tdGWSiL8AH_tYOHT1__oV7p-O1ibGdN_XB4tG2Id8vVDMb6XWy3lB98GWwBJMHZT892g&ved=2ahUKEwi9jP-WqJeVAxWzrYkEHQc0As0Q8tMDegQIJBAK
+          - text: "5"
+        - link "Page 6" [ref=e549] [cursor=pointer]:
+          - /url: /search?q=%22sean+purvis%22+AI+OS+instagram+agents&sca_esv=7903afab5d604657&ei=KFA3ar3YJbPbptQPh-iI6Aw&start=50&sa=N&sstk=AU9db-DN4wedLaRAttPYgoKJVz21QnIhb9tdGWSiL8AH_tYOHT1__oV7p-O1ibGdN_XB4tG2Id8vVDMb6XWy3lB98GWwBJMHZT892g&ved=2ahUKEwi9jP-WqJeVAxWzrYkEHQc0As0Q8tMDegQIJBAM
+          - text: "6"
+        - heading "Next" [level=2] [ref=e551]:
+          - link "Next" [ref=e552] [cursor=pointer]:
+            - /url: /search?q=%22sean+purvis%22+AI+OS+instagram+agents&sca_esv=7903afab5d604657&ei=KFA3ar3YJbPbptQPh-iI6Aw&start=10&sa=N&sstk=AU9db-DN4wedLaRAttPYgoKJVz21QnIhb9tdGWSiL8AH_tYOHT1__oV7p-O1ibGdN_XB4tG2Id8vVDMb6XWy3lB98GWwBJMHZT892g&ved=2ahUKEwi9jP-WqJeVAxWzrYkEHQc0As0Q8NMDegQIJBAO
+            - generic [ref=e554]: Next
+      - navigation
+    - contentinfo [ref=e555]:
+      - heading "Footer Links" [level=1] [ref=e556]
+      - generic [ref=e560]:
+        - generic [ref=e564]:
+          - button "07030, Hoboken, NJ - From your IP address" [ref=e566] [cursor=pointer]:
+            - generic [ref=e567]: 07030, Hoboken, NJ
+            - generic [ref=e569]:
+              - text: "-"
+              - generic [ref=e570]: From your IP address
+          - text: "-"
+          - button "Update location" [ref=e572] [cursor=pointer]: Update location
+        - generic [ref=e575]:
+          - link "Help" [ref=e576] [cursor=pointer]:
+            - /url: https://support.google.com/websearch/?p=ws_results_help&hl=en&fg=1
+          - link "Send feedback" [ref=e577] [cursor=pointer]:
+            - /url: "#"
+          - link "Privacy" [ref=e578] [cursor=pointer]:
+            - /url: https://policies.google.com/privacy?hl=en&fg=1
+          - link "Terms" [ref=e579] [cursor=pointer]:
+            - /url: https://policies.google.com/terms?hl=en&fg=1

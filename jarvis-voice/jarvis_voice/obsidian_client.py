@@ -124,12 +124,24 @@ class ObsidianClient:
         snippets = self.search(query, top_k=top_k)
         if not snippets:
             return ""
+        # Snippet paths are vault-root-relative (see _parse). The dispatch
+        # subprocess runs from a neutral cwd (%TEMP%, so CLAUDE.md never
+        # auto-injects), so a relative path would NOT resolve there — that was
+        # ferrari's "unable to access wiki/..." on 2026-06-20. Hand the agent
+        # the absolute path to READ, and keep the clean vault-relative path for
+        # the inline CITATION. No cwd dependency, security posture unchanged.
+        vault_root = self.vault_path.resolve()
         lines = [
-            "[Relevant context from JARVIS vault — cite paths inline when used]"
+            "[Relevant context from JARVIS vault — open the absolute (read:) path; "
+            "cite the vault-relative path inline when used]"
         ]
         for s in snippets:
             preview = s.text.strip()[:300]
-            lines.append(f"- {s.path}:{s.line} | {preview}")
+            sp = Path(s.path)
+            abs_path = (sp if sp.is_absolute() else vault_root / sp).resolve()
+            lines.append(
+                f"- {s.path}:{s.line} (read: {abs_path.as_posix()}) | {preview}"
+            )
         return "\n".join(lines)
 
     # ------------------------------------------------------------------
