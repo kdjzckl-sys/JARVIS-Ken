@@ -9,7 +9,8 @@ The Chairman's current cross-fleet focus. Updated on daily runs; read by the chi
 - North-star: qualified discovery calls/wk. Ramp: 1/day (~5/wk) by mid-July → 10/wk → 15/wk by mid-Oct.
 - **BMW mandate (effective 2026-06-23 Tuesday run):** PIVOT OFF net-new RE sourcing. Work cohort(s) Mercedes surfaces on Monday 06-23 (priority: mortgage lending → property management → short-term rental). The RE residential brokerage pool is logged as exhausted by BMW itself. Do not re-mine it.
 - **Backlog priority:** 50+ leads are in `contacted` as of 06-13 with zero follow-up signal. Working replies from this contacted batch is worth more than adding sourced leads. Dyno/Lambo focus here first.
-- **Stanton Company REALTORS:** In `meeting` stage as of 06-13. Follow-up was due 06-15. Escalated to Kenneth as P1.
+- **Stanton Company REALTORS:** At `proposal` stage. Last touch 06-16. Hits 5-day stale 06-21. Escalated to Kenneth as P1.
+- **64 stale contacted leads (batch 06-12/13):** Now 7-8 days dark. Need follow-up sequence. Post-reply conversion is 100% (Stanton) — reply volume is the constraint. Dispatch Dyno/Cruise or work manually.
 
 ## Alt. Ego
 - North-star: Instagram content reach/wk, from zero, toward summer/fall 2026 beta.
