@@ -41,3 +41,12 @@ queue/clippings/.watcher.log
 
 # Semantic-index build scratch logs (transient)
 jarvis-voice/_idx*
+
+# Gmail multi-inbox (Option B) — OAuth secrets NEVER touch the repo.
+# Canonical store is %LOCALAPPDATA%\jarvis\gmail\<account>\ (outside the tree).
+# Belt-and-suspenders in case anything lands in-repo by mistake.
+**/client_secret*.json
+**/credentials*.json
+**/token*.json
+**/gcp-oauth*.json
+gmail-creds/
