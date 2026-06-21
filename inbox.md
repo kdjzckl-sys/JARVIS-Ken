@@ -271,3 +271,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-21 09:57] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-21-markets-open.md (turns=23, cost=$1.2134)
 [2026-06-21 12:37] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-21-markets-midday.md (turns=8, cost=$1.4254)
 [2026-06-21 17:34] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-21-markets-postclose.md (turns=5, cost=$1.1345)
+[2026-06-21 17:38] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-21-markets-post-close.md (turns=14, cost=$1.6661)
