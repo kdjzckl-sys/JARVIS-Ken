@@ -295,3 +295,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-22 11:09] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-06-22-executive-brief.md (turns=29, cost=$0.9407)
 [2026-06-22 11:09] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-06-22-property-management.md (turns=8, cost=$2.1241)
 - [2026-06-22 05:30] Vision→Ultron (Wire 2): ssrf-confused-deputy-llm-browser-agents applies to jarvis (and alt-ego) — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-06-22-ssrf-confused-deputy-llm-browser-agents.md
+[2026-06-22 11:11] vision ran — JARVIS/wiki/raw/agents/vision/2026-06-22-ssrf-confused-deputy-llm-browser-agents.md (turns=13, cost=$2.7644)
