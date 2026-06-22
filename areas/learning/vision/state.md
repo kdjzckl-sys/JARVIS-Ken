@@ -20,3 +20,4 @@
 - 2026-06-15 — Hashing for passwords: bcrypt vs argon2id, work factors, and why fast hashes are the vuln → wiki/raw/agents/vision/2026-06-15-password-hashing-bcrypt-argon2id-work-factors.md (mode: concept)
 - 2026-06-16 — Public-key crypto applied: signatures vs encryption, what TLS actually negotiates in a handshake → wiki/raw/agents/vision/2026-06-16-public-key-crypto-signatures-vs-encryption-tls-handshake.md (mode: concept)
 - 2026-06-17 — Concurrency models compared: threads vs async/event-loop (Node, Python asyncio) — when each wins and the bugs each invites → wiki/raw/agents/vision/2026-06-17-concurrency-models-threads-vs-event-loop.md (mode: concept)
+- 2026-06-22 — SSRF and the confused-deputy problem in LLM-driven browser/tool agents (localhost/link-local/file:// surfaces, layered defenses) → wiki/raw/agents/vision/2026-06-22-ssrf-confused-deputy-llm-browser-agents.md (mode: concept)
