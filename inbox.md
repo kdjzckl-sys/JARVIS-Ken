@@ -285,3 +285,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
     6. **Browser smoke test**: magic-link login → onboarding → profile persists across reload; then `admin-drafts.html` → generate → publish → confirm course appears in Higher-Self. Then test Google login (after step 3).
    Open question still pending from maybach (id 20260621-183459-maybach-0): lock Brotherhood as the load-bearing beta differentiator (identity made social+provable) since Rosebud now owns the solo "know-yourself" axis — decide before finalizing beta scope.
 - [2026-06-21 20:00] feed-puller dropped 3 new clipping(s) into the triage queue
+[2026-06-21 21:14] spotter ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\spotter\2026-06-21T21-00-20.log) (turns=4, cost=$0.5224)
