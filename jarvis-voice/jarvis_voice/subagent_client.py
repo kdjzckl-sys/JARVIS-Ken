@@ -66,6 +66,9 @@ _BUSINESS_FOR = {
     "paddock": "auctus",
     "spark": "auctus",
     "maybach": "alt-ego",
+    # Executive layer — spans both businesses, so it owns a dedicated area
+    # (its cron run already writes areas/_chairman/state.md). claude-only.
+    "chairman": "_chairman",
 }
 
 
@@ -74,7 +77,7 @@ _BUSINESS_FOR = {
 # `claude -p --agent` engine. default_engine() routes them automatically; a bus
 # message may still override with an explicit "engine" field.
 _CLAUDE_ONLY_AGENTS = frozenset(
-    {"rolls", "maybach", "dyno", "cruise", "apex", "paddock", "spark", "spotter"}
+    {"rolls", "maybach", "chairman", "dyno", "cruise", "apex", "paddock", "spark", "spotter"}
 )
 
 # Per-agent tool grants for the claude engine. Default is read-only — research /
