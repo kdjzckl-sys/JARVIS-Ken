@@ -30,6 +30,10 @@
 - 2026-06-22 | jarvis | runtime-served (non-pinnable) skill instructions — agent-browser SKILL.md is a stub that fetches real instructions from a compiled binary at runtime | open | NO-GO this pass; SHA pin doesn't cover the payload. Revisit only via capture `skills get core --full` → audit text → pin binary SHA256
 - 2026-06-22 | jarvis | unverified native-binary download (agent-browser postinstall, no checksum/signature, TLS-only) | open | don't `npm i -g`; skill-copy path doesn't trigger postinstall — keep it that way. Same class as MCP npx supply-chain (2026-06-18)
 - 2026-06-22 | jarvis | SessionStart auto-injection hook (superpowers) elevates one skill's text to top-priority context every session | watch | content in-repo + benign; re-pin SHA on every superpowers upgrade — don't float past a reviewed hook
+- 2026-06-22 | jarvis | HTTP text channel auth fails OPEN — bearer token unset in both .env, _authorized() returns True on empty token; enabling ships shell/vault surface behind loopback-bind alone | open | P0; NO-GO until token set in both .env AND channel refuses to start tokenless. http.enabled currently false (safe at rest)
+- 2026-06-22 | jarvis | HTTP channel shell-no-confirm is accidental (on_confirm never wired) not designed; wiring voice confirm or confirm_before_run:false opens unconfirmed allowlisted shell to the phone | open | P1; pin _shell to voice-only channel regardless of confirm wiring. Same plumbing risk for sms/email channels — audit those next
+- 2026-06-22 | jarvis | /api/handle (no-login proxy holding token server-side) has no Origin/CSRF/preflight defense — hostile page on phone can fire side-effects (dispatch/vault-write) without reading reply | open | P1; enforce allowlisted Origin + forced-preflight custom header
+- 2026-06-22 | jarvis | tailnet=auth-boundary for a shell-capable surface is honor-system (Funnel-off + node-sharing both manual, single mistake = total compromise, no cockpit-level command auth behind it) | open | P1; add Tailscale ACL tag and/or a passphrase gate on the command path only (view can stay open)
 
 ## Ruled-out false positives
 
@@ -38,6 +42,8 @@
 
 - 2026-06-22 | jarvis (marketingskills) | exfil/auto-send in skill bodies | false-positive | curl recipes hit only public APIs (Reddit/HN/Bluesky/Google News RSS); every "don't auto-post" line keeps a human in the loop; CLIs read keys from env only, no hardcoded secrets, no phone-home
 - 2026-06-22 | jarvis (superpowers) | session-start hook exfil/file-access | false-positive | hook only cats its own in-repo SKILL.md and injects as context; no network, no access outside plugin dir. sync-to-codex rm -rf is maintainer-only, scoped to temp dirs, not in install path
+- 2026-06-22 | jarvis (http channel) | SSRF via proxied URL | false-positive | CHANNEL_URL is a server-env constant, never request-derived; only client-controlled field is {text} → JSON body, not URL. No redirect of proxy target possible
+- 2026-06-22 | jarvis (http channel) | token leak to browser bundle / timing attack on token compare | false-positive | token read server-side in route.ts only (no NEXT_PUBLIC, verified no bundle ref); hmac.compare_digest is constant-time; token never logged (only boolean set/none)
 
 ## Vision-informed watches (patterns worth an Ultron pass)
 

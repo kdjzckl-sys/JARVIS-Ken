@@ -750,6 +750,19 @@ Rules:
     def _shell(self, cmd: str) -> OrchestratorResult:
         if not self.shell_cfg.enabled:
             return OrchestratorResult("noop", "Shell is disabled, sir.", {})
+        # Shell is VOICE-ONLY. The text channels (HTTP cockpit, SMS, email) have
+        # no confirmation analog, so they must never reach the shell — regardless
+        # of whether voice confirmation (on_confirm) is wired. This pins the
+        # previously-accidental safety (confirm_fn=None → denied) into an explicit
+        # invariant, so wiring voice confirm later can't silently open the text
+        # path. [Ultron audit P1-3, 2026-06-22]
+        if self._current_channel != "voice":
+            log.warning("Refusing shell on channel=%s: %r", self._current_channel, cmd[:120])
+            return OrchestratorResult(
+                "noop",
+                "Shell commands are voice-only — I won't run that from a text channel.",
+                {},
+            )
         confirm_fn = None
         if self.shell_cfg.confirm_before_run and self.on_confirm is not None:
             confirm_fn = lambda: self.on_confirm(cmd)  # noqa: E731

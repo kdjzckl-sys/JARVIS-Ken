@@ -58,7 +58,9 @@ export function CommandBox() {
     try {
       const res = await fetch("/api/handle", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        // x-jarvis-cockpit forces a CORS preflight so a cross-origin page can't
+        // drive this route (CSRF defense — see the route handler).
+        headers: { "content-type": "application/json", "x-jarvis-cockpit": "1" },
         body: JSON.stringify({ text: t }),
       });
       const data = (await res.json()) as HandleResult;

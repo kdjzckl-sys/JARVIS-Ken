@@ -189,9 +189,10 @@ class HttpSettings:
     token_env (a shared secret in .env) as defense-in-depth.
     """
     enabled: bool
-    token_env: str                # env var holding the optional bearer token
+    token_env: str                # env var holding the bearer token
     host: str                     # bind host — keep 127.0.0.1
     port: int                     # bind port
+    allow_insecure_no_token: bool # opt-in to run tokenless (localhost dev only)
 
 
 @dataclass(frozen=True)
@@ -417,4 +418,5 @@ def _parse_http(raw: dict) -> HttpSettings:
         token_env=str(raw.get("token_env", "JARVIS_HTTP_TOKEN")),
         host=str(raw.get("host", "127.0.0.1")),
         port=int(raw.get("port", 8765)),
+        allow_insecure_no_token=bool(raw.get("allow_insecure_no_token", False)),
     )

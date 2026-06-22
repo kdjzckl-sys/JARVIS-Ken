@@ -67,11 +67,13 @@ class HttpChannel:
         token: str = "",
         host: str = "127.0.0.1",
         port: int = 8765,
+        allow_insecure_no_token: bool = False,
     ) -> None:
         self.orchestrator = orchestrator
         self.token = (token or "").strip()
         self.host = host
         self.port = int(port)
+        self.allow_insecure_no_token = bool(allow_insecure_no_token)
         self._server: Optional[ThreadingHTTPServer] = None
         self._thread: Optional[threading.Thread] = None
 
@@ -89,6 +91,21 @@ class HttpChannel:
             log.error(
                 "HTTP channel NOT starting: refusing non-loopback bind %r. "
                 "Keep http.host on 127.0.0.1.", self.host,
+            )
+            return
+        # Fail CLOSED when tokenless. The token gate fail-opens on an empty
+        # token (a localhost-dev convenience), but this surface drives shell +
+        # vault — and the loopback bind is no defense against the on-box cockpit
+        # proxy (the intended caller) or any co-resident process. So refuse to
+        # start with no token unless an operator explicitly opts into insecure
+        # mode. Converts "forgot the token" from silent-wide-open to won't-run.
+        # [Ultron audit P0-1, 2026-06-22]
+        if not self.token and not self.allow_insecure_no_token:
+            log.error(
+                "HTTP channel NOT starting: no token set and this surface drives "
+                "shell + vault. Set JARVIS_HTTP_TOKEN (and the matching value in "
+                "the cockpit env), or set http.allow_insecure_no_token: true for "
+                "localhost-only dev."
             )
             return
         handler = self._make_handler()
@@ -164,6 +181,12 @@ class HttpChannel:
                     log.warning("HTTP channel rejected: bad/absent bearer token.")
                     self._json(401, {"ok": False, "error": "unauthorized"})
                     return
+                # Require JSON content-type — rejects text/plain "simple requests"
+                # and trims the attack surface. [Ultron P2-2]
+                ctype = (self.headers.get("Content-Type") or "").split(";", 1)[0].strip().lower()
+                if ctype != "application/json":
+                    self._json(415, {"ok": False, "error": "content-type must be application/json"})
+                    return
                 try:
                     length = int(self.headers.get("Content-Length", 0))
                 except (TypeError, ValueError):
@@ -182,7 +205,9 @@ class HttpChannel:
                     self._json(400, {"ok": False, "error": "text is required"})
                     return
 
-                log.info("http <- %r", text[:120])
+                # Log length only — the utterance can carry vault-grade content
+                # (private notes, client info). Don't write it to disk. [Ultron P2-3]
+                log.info("http <- (%d chars)", len(text))
                 try:
                     result = channel.orchestrator.handle(text, channel="text")
                 except Exception:
@@ -213,6 +238,7 @@ def build_from_config(
     host: str,
     port: int,
     orchestrator: Orchestrator,
+    allow_insecure_no_token: bool = False,
 ) -> Optional[HttpChannel]:
     """Return an HttpChannel if enabled, else None."""
     if not enabled:
@@ -223,4 +249,5 @@ def build_from_config(
         token=token,
         host=host,
         port=port,
+        allow_insecure_no_token=allow_insecure_no_token,
     )

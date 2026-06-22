@@ -630,6 +630,7 @@ def main() -> int:
             host=cfg.http.host,
             port=cfg.http.port,
             orchestrator=orchestrator,
+            allow_insecure_no_token=cfg.http.allow_insecure_no_token,
         )
 
     if args.once:

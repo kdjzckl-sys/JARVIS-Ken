@@ -242,6 +242,9 @@ http:
   token_env: JARVIS_HTTP_TOKEN
   host: "127.0.0.1"              # keep loopback — the channel refuses other binds
   port: 8765
+  # Fail-closed: with no token set the channel refuses to start (it drives
+  # shell+vault). Only flip this true for throwaway localhost-only dev.
+  allow_insecure_no_token: false
 
 # ─────────────────────────────────────────────────────────────────────────
 # Acoustic echo cancellation via libspeexdsp (loaded via ctypes).

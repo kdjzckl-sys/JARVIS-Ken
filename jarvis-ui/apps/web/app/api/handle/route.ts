@@ -15,6 +15,9 @@ export const dynamic = "force-dynamic";
  */
 const CHANNEL_URL = process.env.JARVIS_HTTP_URL || "http://127.0.0.1:8765";
 const TOKEN = process.env.JARVIS_HTTP_TOKEN || "";
+// Optional: the exact cockpit origin (e.g. https://desktop-xxxx.tailnet.ts.net).
+// When set, requests carrying a different Origin are rejected.
+const ALLOWED_ORIGIN = process.env.JARVIS_COCKPIT_ORIGIN || "";
 
 // Orchestrator intents are usually fast, but a synchronous self-answer/recall
 // can take a few seconds. Cap so a hung daemon can't hold the request open.
@@ -25,6 +28,20 @@ interface HandleBody {
 }
 
 export async function POST(req: Request) {
+  // CSRF defense. This route holds the daemon token server-side and triggers
+  // shell-gated/vault side effects, so a hostile page the phone visits must not
+  // be able to drive it. Require a non-simple custom header (forces a CORS
+  // preflight that a cross-origin caller can't satisfy without our CORS
+  // headers, which we never send), and reject a mismatched Origin when one is
+  // configured. [Ultron audit P1-1, 2026-06-22]
+  if (req.headers.get("x-jarvis-cockpit") !== "1") {
+    return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 });
+  }
+  const origin = req.headers.get("origin");
+  if (ALLOWED_ORIGIN && origin && origin !== ALLOWED_ORIGIN) {
+    return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 });
+  }
+
   let body: HandleBody;
   try {
     body = (await req.json()) as HandleBody;
@@ -58,12 +75,18 @@ export async function POST(req: Request) {
     return NextResponse.json(data);
   } catch (err) {
     const aborted = err instanceof Error && err.name === "AbortError";
+    // Keep internal topology (the loopback URL, run-state hints) out of the
+    // client response; log the detail server-side only. [Ultron audit P2-4]
+    console.error(
+      `[api/handle] daemon call failed (${CHANNEL_URL}):`,
+      aborted ? "timeout" : err instanceof Error ? err.message : String(err),
+    );
     return NextResponse.json(
       {
         ok: false,
         error: aborted
           ? "JARVIS took too long to answer (timed out)."
-          : `JARVIS daemon unreachable at ${CHANNEL_URL} — is jarvis-voice running with http.enabled: true?`,
+          : "JARVIS is unavailable right now.",
       },
       { status: 502 },
     );

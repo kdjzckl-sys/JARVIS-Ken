@@ -307,3 +307,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-22 13:11] bugatti ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bugatti\2026-06-22T13-08-26.log) (turns=1, cost=$0)
 [2026-06-22 13:17] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-06-20-competitor-identity-intelligence.md (turns=10, cost=$1.827)
 [2026-06-22 15:04] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-22-markets-preclose.md (turns=3, cost=$1.1061)
+[2026-06-22 16:21] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-22-markets-close.md (turns=4, cost=$1.1933)
+[2026-06-22T16:25:39] [P0] ultron escalation — jarvis: HTTP text channel: bearer token UNSET in both .env — enabling ships a shell/vault orchestrator behind loopback-bind alone, auth fails open. NO-GO until fixed.  Brief: JARVIS/wiki/raw/agents/ultron/2026-06-22-jarvis-http-text-channel.md

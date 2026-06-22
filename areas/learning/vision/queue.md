@@ -22,6 +22,9 @@
 - MCP/npx supply-chain integrity: why a version pin without a hash-pinned lockfile still trusts the transitive tree at fetch time, and how lockfiles + pre-install close the runtime-fetch window  [ultron jarvis 2026-06-18 P2]
 - How to verify open-source repo provenance under naming-confusion / typosquat pressure — pinned-tag clones, commit verification, distinguishing canonical from copycat forks  [ultron other 2026-06-19 P1]
 - npm/Electron supply-chain attack surface at install time — install hooks (pre/post/prepare), git-submodule trust inheritance, and lockfile pinning (`npm ci` vs `npm install`)  [ultron other 2026-06-19 P1]
+- Fail-open vs fail-closed authentication on privileged local services — why a localhost bind is not an auth boundary against co-resident processes or a server-side proxy, and how to make optional auth fail closed when a surface is network-reachable  [ultron jarvis 2026-06-22 P0]
+- Channel-aware authorization in multi-entrypoint systems — when one handler (orchestrator) serves voice/text/SMS/email, how to make per-capability gates (shell, destructive ops) depend on the channel's trust level rather than a single global confirm flag that one entrypoint wires and others inherit  [ultron jarvis 2026-06-22 P1]
+- CSRF/SSRF on credential-less same-origin proxy routes — why a no-login proxy that holds a secret server-side is still drivable by a hostile page (side-effect-only attacks), and the Origin-check + forced-preflight custom-header pattern that closes it  [ultron jarvis 2026-06-22 P1]
 
 ## Security — directly hits Kenneth's stack
 # Supabase Row Level Security: how RLS is actually enforced, common policy bugs, and performance cost at scale  [done 2026-05-25]
