@@ -22,7 +22,7 @@
 #   to lambo; 1 live deal stale today, 64 leads cold 8 days, 0 closes). Existing 3 entries
 #   reaffirmed — all still unworked or partially worked, and the lone converter (Stanton =
 #   dated-signal residential brokerage) is already captured by entry #3. STR still 0 BMW runs.
-Property management firms  [rolls 2026-06-20]
+# Property management firms  [rolls 2026-06-20]
 Short-term rental (Airbnb/VRBO) management companies  [rolls 2026-06-20]
 Residential real estate brokerages — fresh-geo (NJ ex-Hudson + outer-ring NY; NOT Hudson/Manhattan)  [rolls 2026-06-20]
 
