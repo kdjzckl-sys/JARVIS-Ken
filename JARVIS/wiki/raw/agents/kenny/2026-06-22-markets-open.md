@@ -1,14 +1,16 @@
 ---
+title: Markets read — 2026-06-22 open
 date: 2026-06-22
 agent: kenny
 output_type: other
 data_freshness: 2026-06-22
+tags: [markets, terminal, open]
 session: open
 ---
 
 # Markets read — 2026-06-22 open
 
-_As of 11:04 ET._
+_As of 11:05 ET._
 
 ## Tape
 
