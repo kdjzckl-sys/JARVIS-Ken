@@ -582,7 +582,7 @@ def main() -> int:
         orchestrator=orchestrator,
     )
 
-    # SMS text channel — for a phone that can't run Telegram. Only spawned if
+    # SMS text channel — native Messages, zero app install. Only spawned if
     # enabled AND the Twilio creds are present in env. Inbound is a webhook, so
     # it also needs a public tunnel pointed at <host:port> and public_url set.
     sms_channel = None

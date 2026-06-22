@@ -9,7 +9,7 @@ allow-listed). So we shell out to:
 
     claude -p "<task>" --allowedTools <read-only connector tools…>
 
-and hand the text answer back to whatever channel asked (Telegram / voice).
+and hand the text answer back to whatever channel asked (text / voice).
 
 READ-ONLY BY DESIGN. The allow-list below contains only search / list / get tools —
 no send, no create, no delete. Write actions are Phase 3 and must sit behind a
@@ -64,7 +64,7 @@ _READONLY_TOOLS: tuple[str, ...] = (
 )
 
 # Prepended to every task so the sub-Claude answers like JARVIS on a phone:
-# real data only, terse, no markdown. The 4-line cap keeps Telegram/voice sane.
+# real data only, terse, no markdown. The 4-line cap keeps text/voice replies sane.
 _BRIEF_PREFIX = (
     "You are JARVIS reading Kenneth's own connected accounts (Gmail, Google "
     "Calendar, Google Drive, Microsoft 365, Spotify) to answer ONE question for "

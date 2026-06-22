@@ -1,12 +1,11 @@
 """Email text channel — IMAP poll inbound + SMTP outbound.
 
-Why this exists: the zero-cost, zero-new-service doorway for a phone that can't
-run Telegram. Every iPhone has native Mail; JARVIS watches a dedicated mailbox,
-routes each message through the same orchestrator the other channels use, and
-replies by email. No Twilio, no per-message cost, and — unlike the SMS webhook —
-no inbound exposure of the box: the daemon reaches OUT to IMAP/SMTP, nothing
-reaches in. stdlib only (imaplib / smtplib / email), same no-SDK ethos as the
-Telegram and SMS channels.
+Why this exists: the zero-cost, zero-new-service doorway via native Mail. Every
+iPhone has native Mail; JARVIS watches a dedicated mailbox, routes each message
+through the same orchestrator the other channels use, and replies by email. No
+Twilio, no per-message cost, and — unlike the SMS webhook — no inbound exposure
+of the box: the daemon reaches OUT to IMAP/SMTP, nothing reaches in. stdlib only
+(imaplib / smtplib / email), same no-SDK ethos as the SMS channel.
 
 Architecture (mirrors sms_channel.py, poll instead of webhook):
   - A background thread reconnects to IMAP each cycle, searches UNSEEN, and for

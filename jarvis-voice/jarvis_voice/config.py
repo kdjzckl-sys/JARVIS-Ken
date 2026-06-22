@@ -139,7 +139,7 @@ class AecSettings:
 
 @dataclass(frozen=True)
 class SmsSettings:
-    """Mobile text channel via Twilio SMS — for a phone that can't run Telegram.
+    """Mobile text channel via Twilio SMS — native Messages, zero app install.
 
     Disabled by default. To enable: create a Twilio account, buy a number, put
     TWILIO_ACCOUNT_SID + TWILIO_AUTH_TOKEN in .env, expose the daemon via a
@@ -159,7 +159,7 @@ class SmsSettings:
 @dataclass(frozen=True)
 class EmailSettings:
     """Mobile text channel via email (IMAP poll in, SMTP out). Zero-cost, no
-    new service, no inbound exposure — for a phone that can't run Telegram.
+    new service, no inbound exposure — native Mail, zero app install.
 
     Disabled by default. To enable: use a dedicated mailbox, create an app
     password (Gmail: needs 2FA), put it in .env, set the address + your sender

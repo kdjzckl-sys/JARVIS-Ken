@@ -1,12 +1,12 @@
 """SMS text channel — Twilio inbound webhook + REST outbound.
 
-Why this exists: Kenneth's second phone can't run Telegram (no app install),
-but every phone has native Messages. SMS reaches it with zero install. The
-orchestrator is channel-agnostic (`handle(channel="text", text_responder=...)`),
-so this is a second doorway into the exact same brain the Telegram channel uses.
+Why this exists: a phone can be reached over native Messages with zero app
+install. SMS does that. The orchestrator is channel-agnostic
+(`handle(channel="text", text_responder=...)`), so this is just another doorway
+into the exact same brain the other channels use.
 
-Architecture (mirrors text_channel.py, with one structural inversion):
-  - Telegram is OUTBOUND long-poll — the daemon reaches out, nothing reaches in.
+Architecture (one structural inversion vs the poll-based channels):
+  - The email channel is OUTBOUND poll — the daemon reaches out, nothing reaches in.
   - SMS is INBOUND webhook — Twilio POSTs to a public URL when a text arrives.
     That means a listening HTTP server AND a public tunnel (Cloudflare/ngrok),
     which is a new attack surface. Two gates defend it:
@@ -27,17 +27,17 @@ Architecture (mirrors text_channel.py, with one structural inversion):
     ~15s webhook timeout, so we NEVER run the orchestrator inline. We ack the
     webhook immediately with empty TwiML and run handle() on a worker thread;
     the real answer ships later via the REST API (outbound), exactly like the
-    Telegram channel's async text_responder.
+    other channels' async text_responder.
 
 No third-party Twilio SDK — the REST API is HTTPS+form-encoded and the webhook
-is plain HTTP, both reachable from stdlib (urllib + http.server). Same ethos as
-text_channel.py keeping python-telegram-bot out.
+is plain HTTP, both reachable from stdlib (urllib + http.server). Same
+stdlib-only, no-SDK ethos as the email channel.
 
 Limits (v1):
   - Read-only by inheritance: writes to accounts are still gated upstream
     (app_bridge allow-list). SMS adds no new write capability.
-  - Converse mode (decide / coach) refuses over text, same as Telegram.
-  - No MMS/photo ingest yet (Telegram owns the field-photo path).
+  - Converse mode (decide / coach) refuses over text, same as the other channels.
+  - No MMS/photo ingest yet.
 """
 from __future__ import annotations
 
@@ -355,7 +355,7 @@ class SmsChannel:
 
 def _format_reply(result) -> Optional[str]:
     """Pick the user-visible reply from an OrchestratorResult (spoken first,
-    then a voice-out script). Mirrors the Telegram channel's selection."""
+    then a voice-out script). Mirrors the other channels' selection."""
     if getattr(result, "spoken", ""):
         return result.spoken
     detail = getattr(result, "detail", None) or {}

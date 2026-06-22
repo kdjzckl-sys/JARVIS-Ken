@@ -2,7 +2,7 @@
 
 The web orb's satellite agents light up off a WebSocket bus fed by HTTP
 `POST /emit`. Dispatch happens here in jarvis-voice (SubagentClient → Hermes),
-across every channel — voice, Telegram, and the web orb's /respond — so this
+across every channel — voice, text, and the web orb's /respond — so this
 is the single place that knows when an agent starts, finishes, or errors.
 
 Fire-and-forget on a daemon thread: if the bus is offline (orb not open), the

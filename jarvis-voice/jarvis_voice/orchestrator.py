@@ -240,7 +240,7 @@ class Orchestrator:
         self._current_channel: str = "voice"
         # When a text channel dispatches an agent, completion comes back
         # async — store the channel's responder keyed by dispatch task so
-        # the on_done callback can route back to Telegram instead of TTS.
+        # the on_done callback can route back to the text channel instead of TTS.
         self._text_responders: dict[str, Callable[[str], None]] = {}
 
     @property

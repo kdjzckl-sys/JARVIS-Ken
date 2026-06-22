@@ -14,6 +14,6 @@ This folder lives inside your Obsidian vault. Easiest path: **Obsidian mobile** 
 ## Two honest caveats
 
 - **iPhone HEIC**: set Camera → Formats → **Most Compatible** (JPG), or Lambo may not be able to read the photo. HEIC support is not guaranteed.
-- **Photo OCR runs in Claude Code only** right now. Voice/Telegram photo upload is not wired yet (the runtime's image-dispatch path is a TODO). Text notes work on voice; pics need the `/dispatch lambo ingest` route until that bridge is built.
+- **Photo OCR runs in Claude Code only** right now. There's no phone photo-upload bridge (the runtime's image-dispatch path is a TODO). Text notes work on voice; pics need the `/dispatch lambo ingest` route — get them into this folder (e.g. via Obsidian mobile sync, above) until a capture bridge is built.
 
 Lambo will **flag anything it can't read cleanly** and ask — it never guesses a number off a blurry photo.

@@ -14,6 +14,6 @@ A deal enters the Auctus pipeline at `sourced` when you start working a [[bmw]] 
 ## Same caveats as the internship inbox
 
 - iPhone **HEIC** → set camera to Most Compatible (JPG).
-- **Photo OCR is Claude Code only** for now; voice/Telegram photo upload isn't wired yet.
+- **Photo OCR is Claude Code only** for now; there's no phone photo-upload bridge (drop photos into this folder manually, then `/dispatch lambo ingest`).
 
 Lambo flags unreadable captures rather than guessing.

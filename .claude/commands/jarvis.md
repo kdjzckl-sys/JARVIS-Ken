@@ -1,10 +1,10 @@
 ---
-description: Hit the jarvis-voice orchestrator over text from inside Claude Code. Same intent classifier as voice / Telegram — vault writes, agent dispatch, shell, self-answer.
+description: Hit the jarvis-voice orchestrator over text from inside Claude Code. Same intent classifier as voice / the text channels — vault writes, agent dispatch, shell, self-answer.
 ---
 
 # /jarvis [utterance]
 
-Send `utterance` through `jarvis-voice`'s orchestrator with `channel="text"`. Same routing as voice and Telegram: vault writes, agent dispatch, shell, self-answer. No audio fires.
+Send `utterance` through `jarvis-voice`'s orchestrator with `channel="text"`. Same routing as voice and the text channels: vault writes, agent dispatch, shell, self-answer. No audio fires.
 
 ## When to use
 
@@ -16,7 +16,7 @@ Send `utterance` through `jarvis-voice`'s orchestrator with `channel="text"`. Sa
 
 - For converse mode (`/decide`, `/coach`) — those are voice-loop primitives. Refuses cleanly over text.
 - For long-form research — use `/dispatch <agent>` directly instead; this command would just forward to it anyway.
-- When the daemon is running and you want async agent completions back — Telegram is the better channel; CLI exits before the agent finishes.
+- When the daemon is running and you want async agent completions back — a running text channel (email/SMS) is the better route; CLI exits before the agent finishes.
 
 ## Method
 
@@ -47,7 +47,7 @@ Send `utterance` through `jarvis-voice`'s orchestrator with `channel="text"`. Sa
 ## Tell Kenneth, in one line per outcome
 
 - vault_write → `Filed to <path>.`
-- dispatch    → `Dispatched <agent>. (Completion comes through the running daemon / Telegram, not here.)`
+- dispatch    → `Dispatched <agent>. (Completion comes through the running daemon / a text channel, not here.)`
 - shell       → `Ran <cmd> — exit <n>.` Then the first line of stdout if it carries signal.
 - self_answer → quote the answer.
 - speak_brief / speak_resume → print `detail.script` verbatim. No preamble.
@@ -59,4 +59,4 @@ Don't editorialize. The orchestrator already classified — your job is to surfa
 
 - Requires `jarvis-voice/config.yaml` to have `agents:` populated (the CLI guards against this — exits 2 with a clear message).
 - Hits the same API keys as the running daemon (Groq for the intent classifier, per-agent keys for dispatch).
-- Asynchronous dispatch completions are lost if no long-running daemon is up — for the readback, either keep the daemon running or use Telegram instead.
+- Asynchronous dispatch completions are lost if no long-running daemon is up — for the readback, either keep the daemon running or use a text channel (email/SMS) instead.

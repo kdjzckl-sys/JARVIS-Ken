@@ -20,7 +20,7 @@ Resilience:
     The Speaker facade catches that and falls back to its configured fallback
     backend (Piper). Net effect: online → ElevenLabs voice; offline or quota
     exhausted → JARVIS keeps talking on local Piper, never goes mute.
-  - No new dependency — raw urllib streaming, same as the Telegram channel.
+  - No new dependency — raw urllib streaming, same as the SMS/email channels.
     The `elevenlabs` SDK would buy us nothing for stream-and-play.
 
 Cost note: ElevenLabs bills per character. The free tier (~10k chars/mo) will

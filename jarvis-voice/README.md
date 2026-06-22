@@ -1,6 +1,6 @@
 # jarvis-voice
 
-Multi-channel JARVIS assistant for the vault. Voice is primary (wake word + spoken intent), Telegram is the mobile/off-desk text channel, and a CLI `--handle` flag lets Claude Code (or any shell) route through the same orchestrator. All three doorways share one orchestrator and one set of subagents.
+Multi-channel JARVIS assistant for the vault. Voice is primary (wake word + spoken intent), text channels (email, SMS) cover off-desk use, and a CLI `--handle` flag lets Claude Code (or any shell) route through the same orchestrator. Every doorway shares one orchestrator and one set of subagents.
 
 Say **"Hey Jarvis"** → JARVIS opens the cockpit, listens for an intent, and acts. Some intents speak back (morning brief, resume, decide, coach). Most stay silent — capture is a microphone, not a chatterbox.
 
@@ -139,15 +139,10 @@ One orchestrator, several doorways. Each call to `Orchestrator.handle()` carries
 | --- | --- | --- |
 | Voice (default) | "Hey Jarvis" → VAD-driven capture → orchestrator | At desk, hands free |
 | Email (IMAP/SMTP) | Poll → orchestrator (channel=`text`) | Zero-cost, no tunnel; ~20s latency |
-| SMS (Twilio) | Webhook → orchestrator (channel=`text`) | A phone that can't run a chat app; needs a tunnel |
-| Telegram (legacy) | Bot poll → orchestrator (channel=`text`) | Off by default; still wired |
+| SMS (Twilio) | Webhook → orchestrator (channel=`text`) | A phone using native Messages; needs a tunnel + costs money |
 | CLI | `python -m jarvis_voice.main --handle "<utterance>"` | Shell, Claude Code skill, scripts |
 
 The voice path drives the speaker directly. Text channels get all output through `result.spoken` / `result.detail.script` and ship it themselves; subagent dispatch completions ride a per-channel `text_responder` so the readback lands on the right destination after the call returns. Each channel allow-lists its senders; converse mode (decide/coach) is voice-only for now.
-
-### Telegram (legacy)
-
-Off by default but still wired. Create a bot via @BotFather, get your chat ID from @userinfobot, drop `TELEGRAM_BOT_TOKEN` in `.env`, set `telegram.enabled: true`, add your chat ID to `allowed_chat_ids`. Long-poll over stdlib HTTPS — no `python-telegram-bot` dep.
 
 ### CLI handle
 
@@ -157,17 +152,17 @@ python -m jarvis_voice.main --handle "mercedes research office REIT vacancies"
 # → stderr: agent completion readback when the dispatch returns
 ```
 
-Dispatched agents complete async — the CLI process exits before they finish. For the full reply, keep the long-running daemon up (so completions can route through Telegram or the speaker) instead of one-shotting via CLI.
+Dispatched agents complete async — the CLI process exits before they finish. For the full reply, keep the long-running daemon up (so completions can route through a text channel or the speaker) instead of one-shotting via CLI.
 
 ## Outbound notifications
 
-Off by default. When enabled (`notifier.enabled: true`), one cron job fires daily (default 09:00) and runs a set of vault checks — missing focus contract past a cutoff hour, compass refresh overdue, stale parked areas (>14 days), inbox piling up. If any check trips, the consolidated nudge ships out through `notifier.channels` (Telegram by default; `voice` for at-desk speech).
+Off by default. When enabled (`notifier.enabled: true`), one cron job fires daily (default 09:00) and runs a set of vault checks — missing focus contract past a cutoff hour, compass refresh overdue, stale parked areas (>14 days), inbox piling up. If any check trips, the consolidated nudge ships out through `notifier.channels` (`voice` for at-desk speech, or a configured text channel).
 
 If nothing trips, nothing is sent. No heartbeats.
 
 ## Architecture (one paragraph)
 
-`main.py` boots a tray icon, a `Speaker` (Piper primary), a `BriefingDaemon`, and optionally a `TelegramChannel` and a `Notifier`. The briefing daemon owns a `WakeWordListener` (continuous mic for "Hey Jarvis") and two `VadCapture` streams — one for post-wake intent capture and one for converse turns. Both end on trailing silence rather than a fixed timeout. On wake, audio is captured, transcribed by `faster-whisper`, and handed to `Orchestrator.handle(channel="voice")`. The Telegram poller runs in a background thread; inbound messages are allowlist-checked, then handed to the same orchestrator with `channel="text"`. The CLI `--handle` mode skips the audio stack entirely and instantiates only the orchestrator + subagent client. The orchestrator runs three classifiers in order: (1) voice-out matcher in `voice_commands.py` for morning-brief/resume/decide/coach/stop; (2) keyword fast-path for agent codenames and vault verbs; (3) Groq Llama 3.3 intent classifier for ambiguous utterances. Voice-out flows speak via `Speaker.say_with_barge_in()` — `PiperTTS._stream_pcm()` yields int16 chunks into `audio_out.AudioOut.play_stream()` while `BargeInDetector` watches mic RMS and stops playback if the user speaks over JARVIS. Decide/coach enter converse mode (`_ConverseSession`); `BriefingDaemon._run_converse_loop()` keeps capturing turns until the session ends. Scripts come from `briefs.py` (resume) and `briefing.py` (morning brief); decide/coach questions are composed turn-by-turn by the configured LLM.
+`main.py` boots a tray icon, a `Speaker` (Piper primary), a `BriefingDaemon`, and optionally the text channels (SMS / email). The briefing daemon owns a `WakeWordListener` (continuous mic for "Hey Jarvis") and two `VadCapture` streams — one for post-wake intent capture and one for converse turns. Both end on trailing silence rather than a fixed timeout. On wake, audio is captured, transcribed by `faster-whisper`, and handed to `Orchestrator.handle(channel="voice")`. Each text channel runs in a background thread; inbound messages are allowlist-checked, then handed to the same orchestrator with `channel="text"`. The CLI `--handle` mode skips the audio stack entirely and instantiates only the orchestrator + subagent client. The orchestrator runs three classifiers in order: (1) voice-out matcher in `voice_commands.py` for morning-brief/resume/decide/coach/stop; (2) keyword fast-path for agent codenames and vault verbs; (3) Groq Llama 3.3 intent classifier for ambiguous utterances. Voice-out flows speak via `Speaker.say_with_barge_in()` — `PiperTTS._stream_pcm()` yields int16 chunks into `audio_out.AudioOut.play_stream()` while `BargeInDetector` watches mic RMS and stops playback if the user speaks over JARVIS. Decide/coach enter converse mode (`_ConverseSession`); `BriefingDaemon._run_converse_loop()` keeps capturing turns until the session ends. Scripts come from `briefs.py` (resume) and `briefing.py` (morning brief); decide/coach questions are composed turn-by-turn by the configured LLM.
 
 ## Run on startup
 
