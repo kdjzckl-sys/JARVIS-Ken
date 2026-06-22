@@ -2,7 +2,7 @@
 source_id: 2026-06-22-claude-codes-extended-thinking-is-a-summary-not-authentic-th
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-06-22-claude-codes-extended-thinking-is-a-summary-not-authentic-th.md
 queued: 2026-06-22 11:05:22
-status: pending
+status: ingested
 ---
 
 # Brief: Claude Code's extended thinking is a summary, not authentic thinking
