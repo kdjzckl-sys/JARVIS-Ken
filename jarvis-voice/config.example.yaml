@@ -223,6 +223,27 @@ email:
   mailbox: INBOX
 
 # ─────────────────────────────────────────────────────────────────────────
+# HTTP — loopback doorway into the orchestrator. Powers the jarvis-ui cockpit's
+# command box (type to JARVIS), and via Tailscale + the cockpit, the same from a
+# phone browser. The cockpit's /api/handle route reaches this server-side on the
+# box; Tailscale exposes the cockpit (:3001), NEVER this port.
+#
+# Setup:
+#   1. Put a random secret as JARVIS_HTTP_TOKEN=<secret> in jarvis-voice/.env
+#      (the cockpit reads the same secret from its own env and adds it server-side)
+#   2. Set enabled: true
+#
+# Security: this can drive shell + vault writes (full orchestrator). It binds
+# 127.0.0.1 ONLY and refuses any other host — the loopback bind plus the token
+# are the two gates. Have Ultron audit before trusting it from the phone.
+# ─────────────────────────────────────────────────────────────────────────
+http:
+  enabled: false
+  token_env: JARVIS_HTTP_TOKEN
+  host: "127.0.0.1"              # keep loopback — the channel refuses other binds
+  port: 8765
+
+# ─────────────────────────────────────────────────────────────────────────
 # Acoustic echo cancellation via libspeexdsp (loaded via ctypes).
 #
 # Setup (Windows):

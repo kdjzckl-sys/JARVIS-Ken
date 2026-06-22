@@ -35,6 +35,7 @@ from .status_bus import get_bus
 from .subagent_client import AgentConfig as _AgentCfg, SubagentClient
 from .sms_channel import build_from_env as _build_sms
 from .email_channel import build_from_env as _build_email
+from .http_channel import build_from_config as _build_http
 from .agent_bus import AgentBusWatcher
 from .transcriber import Transcriber, make_transcriber
 from .vad_capture import VadCapture
@@ -616,6 +617,21 @@ def main() -> int:
             mailbox=cfg.email.mailbox,
         )
 
+    # HTTP text channel — loopback doorway into the orchestrator for the
+    # jarvis-ui cockpit's command box (the two-way "talk to JARVIS" path).
+    # Bound to 127.0.0.1; the cockpit reaches it server-side, Tailscale exposes
+    # the cockpit (:3001), not this port. Token (if set) is defense-in-depth.
+    http_channel = None
+    if cfg.http.enabled and orchestrator is not None:
+        import os as _os
+        http_channel = _build_http(
+            enabled=cfg.http.enabled,
+            token=(_os.environ.get(cfg.http.token_env) or "").strip(),
+            host=cfg.http.host,
+            port=cfg.http.port,
+            orchestrator=orchestrator,
+        )
+
     if args.once:
         log.info("--once mode: speaking a single briefing then exiting.")
         text = build_briefing(cfg.vault_path, cfg.briefing)
@@ -657,6 +673,8 @@ def main() -> int:
         sms_channel.start()
     if email_channel is not None:
         email_channel.start()
+    if http_channel is not None:
+        http_channel.start()
     log.info(
         "All daemons running. Say '%s' to wake. Voice commands: morning brief, "
         "resume <area>, decide <topic>, coach me, stop.",
@@ -685,6 +703,8 @@ def main() -> int:
             sms_channel.stop()
         if email_channel is not None:
             email_channel.stop()
+        if http_channel is not None:
+            http_channel.stop()
         speaker.shutdown()
         if aec is not None:
             aec.close()

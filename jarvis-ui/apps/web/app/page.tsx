@@ -1,6 +1,7 @@
 import { Header } from "@/components/Header";
 import { OrbStage } from "@/components/OrbStage";
 import { Transcript } from "@/components/Transcript";
+import { CommandBox } from "@/components/CommandBox";
 import { BetCard } from "@/components/BetCard";
 import { CalendarCard } from "@/components/CalendarCard";
 import { AgentNetwork } from "@/components/AgentNetwork";
@@ -70,6 +71,11 @@ export default async function Page() {
           <div className="flex flex-col gap-3">
             <BetCard bet={bet} />
             <SystemLine />
+          </div>
+          {/* Center: the two-way command box — type to JARVIS. Reachable from a
+              phone over Tailscale (same :3001 origin). */}
+          <div className="flex flex-1 justify-center">
+            <CommandBox />
           </div>
           {/* Right column, bottom-anchored: live inter-agent comms feed stacked
               above today's calendar. Docked in the lower-right corner so it

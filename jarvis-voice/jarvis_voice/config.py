@@ -179,6 +179,22 @@ class EmailSettings:
 
 
 @dataclass(frozen=True)
+class HttpSettings:
+    """Loopback HTTP doorway into the orchestrator — the two-way text path for
+    the jarvis-ui cockpit (and, over Tailscale, a phone browser).
+
+    Disabled by default. Bound to 127.0.0.1 ONLY: the cockpit's Next route
+    reaches it server-side from the same box, and Tailscale exposes the cockpit
+    (:3001), never this port. It can drive shell + vault writes, so set
+    token_env (a shared secret in .env) as defense-in-depth.
+    """
+    enabled: bool
+    token_env: str                # env var holding the optional bearer token
+    host: str                     # bind host — keep 127.0.0.1
+    port: int                     # bind port
+
+
+@dataclass(frozen=True)
 class Config:
     vault_path: Path
     wake_word: WakeWordConfig
@@ -194,6 +210,7 @@ class Config:
     shell: ShellSettings
     sms: SmsSettings
     email: EmailSettings
+    http: HttpSettings
     aec: AecSettings
 
 
@@ -293,6 +310,7 @@ def load_config(path: Path | str) -> Config:
         shell=_parse_shell(raw.get("shell", {})),
         sms=_parse_sms(raw.get("sms", {})),
         email=_parse_email(raw.get("email", {})),
+        http=_parse_http(raw.get("http", {})),
         aec=_parse_aec(raw.get("aec", {})),
     )
 
@@ -389,4 +407,14 @@ def _parse_email(raw: dict) -> EmailSettings:
         require_verified_sender=bool(raw.get("require_verified_sender", True)),
         poll_interval_s=int(raw.get("poll_interval_s", 20)),
         mailbox=str(raw.get("mailbox", "INBOX")),
+    )
+
+
+def _parse_http(raw: dict) -> HttpSettings:
+    raw = raw or {}
+    return HttpSettings(
+        enabled=bool(raw.get("enabled", False)),
+        token_env=str(raw.get("token_env", "JARVIS_HTTP_TOKEN")),
+        host=str(raw.get("host", "127.0.0.1")),
+        port=int(raw.get("port", 8765)),
     )
