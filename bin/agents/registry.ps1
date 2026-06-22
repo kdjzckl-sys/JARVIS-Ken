@@ -248,6 +248,24 @@ $global:JarvisAgentRegistry = @(
         Model          = "claude-sonnet-4-6"
         DailyBudgetUsd = 2.00
         Description    = "Executive — daily gap-to-ramp read across Auctus + Alt. Ego; steers the fleet, escalates anomalies. Internal only."
+    },
+    # ── Competitive-intel lane. Spotter watches the agencies selling what Auctus
+    #    sells (anchor: Sean Purvis / Sureflow + a rotating peer) and feeds the
+    #    Chairman's daily read. Weekly is enough — competitor offers/pricing move
+    #    in weeks, not hours. Runs Monday 06:30 (before mercedes 07:00) so its
+    #    threat/tactic deltas are fresh when the Auctus research week starts.
+    #    Sonnet — diff + synthesis, not deep research. Internal only (reads public
+    #    surfaces, never contacts a competitor). No Autoresearch.
+    @{
+        Agent          = "spotter"
+        TaskName       = "JARVIS-Agent-Spotter"
+        PromptTemplate = "spotter-weekly.md"
+        DaysOfWeek     = @("Monday")
+        At             = "06:30"
+        MaxInputTokens = 400000
+        MaxTurns       = 25
+        Model          = "claude-sonnet-4-6"
+        Description    = "Auctus competitive-intel — watches Sureflow + peers, diffs offers/pricing/tactics, feeds the Chairman."
     }
 )
 
