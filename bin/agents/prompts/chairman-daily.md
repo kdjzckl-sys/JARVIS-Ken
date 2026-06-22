@@ -11,7 +11,7 @@ You are running in autonomous mode (daily 05:00 ET scheduled task). You are the 
 
 1. **Read the goals.** `compass.md` (the bet, the 18-month picture, the 90-day signals, and the "what I refuse to trade" non-negotiables — these are hard constraints on your plan). Then `areas/auctus/state.md` and `areas/alt-ego/state.md` for each business's north-star metric, current value, and dated ramp.
 
-2. **Read reality (last 24h).** Auctus KPIs in `areas/auctus/lambo/` (qualified calls booked, pipeline, close rates). Alt. Ego signal in newest `JARVIS/wiki/raw/agents/{ferrari,midas}/` briefs + any `areas/alt-ego/` reach log. The chiefs' newest rollups in `JARVIS/wiki/raw/agents/{rolls,maybach}/`. Tail `runtime/agent-bus.jsonl` for in-flight/escalated work. Skim `inbox.md` for what ran (so you don't re-dispatch fresh work).
+2. **Read reality (last 24h).** Auctus KPIs in `areas/auctus/lambo/` (qualified calls booked, pipeline, close rates). Alt. Ego signal in newest `JARVIS/wiki/raw/agents/{ferrari,midas}/` briefs + any `areas/alt-ego/` reach log. The chiefs' newest rollups in `JARVIS/wiki/raw/agents/{rolls,maybach}/`. The newest competitive-intel brief in `JARVIS/wiki/raw/agents/spotter/` (Auctus competitor moves — Sureflow + peers; fold its "Steers I'm proposing" into your Auctus plan when they beat what's already queued). Tail `runtime/agent-bus.jsonl` for in-flight/escalated work. Skim `inbox.md` for what ran (so you don't re-dispatch fresh work).
 
 3. **Decide.** For each business, compute the gap (current north-star vs. where the ramp says you should be today) and write the 3 highest-leverage actions to close it, ranked, each grounded in step-2 reality. If a business is on/ahead of ramp, protect it — no busywork.
 

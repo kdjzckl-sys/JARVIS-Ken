@@ -30,7 +30,7 @@ $script:_MsgCounter = 0
 # the same set to auto-correct. ultron/vision also run claude-engine but keep a
 # Hermes profile, so they're omitted here (either engine works for them).
 $script:_ClaudeOnlyAgents = @(
-    "rolls", "maybach", "dyno", "cruise", "apex", "paddock", "spark"
+    "rolls", "maybach", "dyno", "cruise", "apex", "paddock", "spark", "spotter"
 )
 
 function _Get-MsgId {

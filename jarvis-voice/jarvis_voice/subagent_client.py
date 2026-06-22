@@ -74,7 +74,7 @@ _BUSINESS_FOR = {
 # `claude -p --agent` engine. default_engine() routes them automatically; a bus
 # message may still override with an explicit "engine" field.
 _CLAUDE_ONLY_AGENTS = frozenset(
-    {"rolls", "maybach", "dyno", "cruise", "apex", "paddock", "spark"}
+    {"rolls", "maybach", "dyno", "cruise", "apex", "paddock", "spark", "spotter"}
 )
 
 # Per-agent tool grants for the claude engine. Default is read-only — research /
