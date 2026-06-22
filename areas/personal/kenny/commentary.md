@@ -1,6 +1,6 @@
 # Markets read — 2026-06-22 open
 
-_As of 11:04 ET._
+_As of 11:05 ET._
 
 ## Tape
 
