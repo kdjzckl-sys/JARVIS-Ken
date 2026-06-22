@@ -13,6 +13,6 @@ Sean Purvis / Sureflow Automation — @seanpurvis.ai · sureflowautomation.com �
 
 ## Rotating peers (one per run)
 > Seed lane: done-for-you AI-automation / agentic-marketing agencies and solo operators selling installs, retainers, or rev-share to SMBs. Replace the research-pick lines below with named operators as Spotter sources them.
-research-pick: a YouTube/IG operator selling "AI employee / AI agency in a box" installs to local service businesses
+# research-pick: a YouTube/IG operator selling "AI employee / AI agency in a box" installs to local service businesses — SOURCED 2026-06-22: Lobo Brothers (@lvl_aiautomations / lobolabs.ai)
 research-pick: a LinkedIn operator selling done-for-you AI outbound (lead-gen + nurture) on a retainer + rev-share model
 research-pick: an n8n/Make-based automation agency productizing a single niche workflow (the closest delivery-cost competitor)
