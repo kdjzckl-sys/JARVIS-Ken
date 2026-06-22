@@ -184,10 +184,20 @@ for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
         try { $json = $jsonText | ConvertFrom-Json } catch { $json = $null }
     }
 
-    if ($json) { break }
+    # A transient server-side overload (529 / any 5xx) comes back as VALID JSON
+    # with is_error:true — so $json is truthy and the old `if ($json) break` took
+    # it as a finished run, leaving the agent with no brief (observed 2026-06-21
+    # killing spotter twice during an API overload). Treat it as retryable, same
+    # as empty/non-JSON output. The success path is unchanged: a non-error $json
+    # still breaks immediately.
+    $transientApiError = $json -and $json.is_error -and ($json.api_error_status -ge 500)
+    if ($json -and -not $transientApiError) { break }
     if ($attempt -lt $maxAttempts) {
-        Write-Host "$Agent attempt $attempt produced empty/non-JSON output — retrying in 20s..."
+        $why = if ($transientApiError) { "API $($json.api_error_status) overload" } else { "empty/non-JSON output" }
+        Write-Host "$Agent attempt ${attempt}: $why — retrying in 20s..."
         Start-Sleep -Seconds 20
+        # Don't carry the errored object into the next iteration's success check.
+        if ($transientApiError) { $json = $null }
     }
 }
 
