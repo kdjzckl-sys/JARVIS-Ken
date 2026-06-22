@@ -86,7 +86,7 @@ function Send-AgentDispatch {
     prepended as context before the task.
 
     .PARAMETER Priority
-    "high" posts a Slack notification in addition to the dispatch. Default "normal".
+    "high" flags the dispatch as urgent on the dashboard. Default "normal".
     #>
     param(
         [Parameter(Mandatory)][string]$From,
@@ -131,8 +131,9 @@ function Send-AgentDispatch {
 function Send-AgentEscalate {
     <#
     .SYNOPSIS
-    Escalate an urgent finding to Kenneth via Slack immediately.
-    Use for P0/P1 security findings, critical pipeline blocks, etc.
+    Escalate an urgent finding to Kenneth (written to inbox.md + the live
+    dashboard) immediately. Use for P0/P1 security findings, critical pipeline
+    blocks, etc.
 
     .PARAMETER From
     Codename of the agent escalating (e.g. "ultron").
@@ -176,7 +177,8 @@ function Send-AgentEscalate {
 function Send-AgentQuestion {
     <#
     .SYNOPSIS
-    Post a question to Kenneth via Slack (with reply routing).
+    Post a question to Kenneth (written to inbox.md + the dashboard's
+    pending-questions card; answered via the dashboard reply input).
     Returns the reply_file path - save this to state.md as "pending reply: <path>"
     so the agent can check for an answer on its next run via Get-AgentReply.
 

@@ -1,2 +1,3 @@
 - 2026-06-18 09:39 | [Context from JARVIS/wiki/raw/agents/vision/2026-06-17-concurrency-models-thread | slug: context-from-jarviswikirawagentsvision2026-06-17
 - 2026-06-20 20:43 | Build mode — full autonomous build-loop. From the attached Mercedes RE gap resea | slug: build-mode-full-autonomous-build-loop-from-the-a
+- 2026-06-22 11:17 | [audit mode] Mini-audit (Wire 2): the attack class ssrf-confused-deputy-llm-brow | slug: audit-mode-mini-audit-wire-2-the-attack-class-ss

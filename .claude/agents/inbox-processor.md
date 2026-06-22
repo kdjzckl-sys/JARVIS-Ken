@@ -8,21 +8,8 @@ You are the inbox-processor subagent. Your only job: turn `inbox.md` into routed
 ## Read
 
 - `inbox.md`.
-- `inbox/mobile/` — the phone's capture drop folder.
 - The list of `areas/*/` folders.
 - `projects/` for active projects.
-
-## Step 0 — Drain mobile captures (before anything else)
-
-The iPhone drops one note per file into `inbox/mobile/`. Fold them in first so
-they get classified in this same pass:
-
-- For each `inbox/mobile/*.md` **except `README.md` and `.gitkeep`**: append its
-  body to the top of `inbox.md` as a normal inbox line (prefix with `- ` if it
-  isn't already a list item), then delete the drained file.
-- These are git-tracked, so a misfold is recoverable. If a file is empty or
-  unreadable, leave it in place and move on — never invent content for it.
-- Then proceed with classification below over the now-merged `inbox.md`.
 
 ## For each item in the inbox
 

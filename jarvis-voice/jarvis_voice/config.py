@@ -138,21 +138,6 @@ class AecSettings:
 
 
 @dataclass(frozen=True)
-class SlackSettings:
-    """Off-desk text channel via Slack Socket Mode (outbound WebSocket, no
-    tunnel) — the primary text doorway, replacing Telegram.
-
-    Disabled by default. To enable: create a Slack app, turn on Socket Mode,
-    add a bot token (xoxb-) and app-level token (xapp-, connections:write) to
-    .env, invite the bot / DM it, add your Slack user ID to allowed_user_ids.
-    """
-    enabled: bool
-    bot_token_env: str            # env var holding the xoxb- bot token
-    app_token_env: str            # env var holding the xapp- app-level token
-    allowed_user_ids: list[str]   # allowlist of Slack user IDs
-
-
-@dataclass(frozen=True)
 class SmsSettings:
     """Mobile text channel via Twilio SMS — for a phone that can't run Telegram.
 
@@ -207,7 +192,6 @@ class Config:
     agents: dict[str, AgentEntry]
     orchestrator: OrchestratorSettings
     shell: ShellSettings
-    slack: SlackSettings
     sms: SmsSettings
     email: EmailSettings
     aec: AecSettings
@@ -307,7 +291,6 @@ def load_config(path: Path | str) -> Config:
         agents=_parse_agents(raw.get("agents", {})),
         orchestrator=_parse_orchestrator(raw.get("orchestrator", {})),
         shell=_parse_shell(raw.get("shell", {})),
-        slack=_parse_slack(raw.get("slack", {})),
         sms=_parse_sms(raw.get("sms", {})),
         email=_parse_email(raw.get("email", {})),
         aec=_parse_aec(raw.get("aec", {})),
@@ -371,18 +354,6 @@ def _parse_aec(raw: dict) -> AecSettings:
         filter_ms=int(raw.get("filter_ms", 200)),
         ref_buffer_ms=int(raw.get("ref_buffer_ms", 800)),
         dll_path=str(raw.get("dll_path", "") or ""),
-    )
-
-
-def _parse_slack(raw: dict) -> SlackSettings:
-    raw = raw or {}
-    ids_raw = raw.get("allowed_user_ids", []) or []
-    ids = [str(u).strip() for u in ids_raw if str(u).strip()]
-    return SlackSettings(
-        enabled=bool(raw.get("enabled", False)),
-        bot_token_env=str(raw.get("bot_token_env", "SLACK_BOT_TOKEN")),
-        app_token_env=str(raw.get("app_token_env", "SLACK_APP_TOKEN")),
-        allowed_user_ids=ids,
     )
 
 

@@ -54,13 +54,12 @@ foreach ($svc in $Services) {
 }
 
 # ---------------------------------------------------------------------------
-# Mobile-capture git sync.
+# Off-box backup git sync.
 #
-# The iPhone (Working Copy + a Shortcut) drops note files into inbox/mobile/ and
-# pushes to origin. Pull those down, then push the box's own auto-committed work
-# back up so origin stays a current base for the phone to pull from. The phone
-# only ever ADDS files under inbox/mobile/ while the box edits inbox.md, so the
-# two never touch the same path and the rebase stays conflict-free.
+# Pull anything new on origin down (rebase --autostash so local auto-commits
+# never block it), then push the box's own auto-committed work back up so origin
+# stays a current off-box backup of the vault. (This is the delivery side of the
+# auto-commit Stop hook; it is NOT a phone-capture path — there is none.)
 #
 # Runs LAST and fully guarded: a git or credential failure must never stop the
 # daemon self-heal above. git writes progress to stderr on a normal run, which

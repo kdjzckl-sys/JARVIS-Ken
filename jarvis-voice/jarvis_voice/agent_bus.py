@@ -4,10 +4,10 @@ Polls runtime/agent-bus.jsonl every `poll_interval_s` seconds and routes
 new messages:
 
   agent.dispatch  → dispatch_async to the target agent via Hermes
-  agent.escalate  → Slack broadcast + WebSocket event + status_bus update
-  agent.question  → Slack thread post + pending-questions/<id>.json
-                    Kenneth replies in the Slack thread; SlackChannel calls
-                    handle_slack_reply() which writes the reply to a file
+  agent.escalate  → inbox.md + WebSocket event + status_bus update
+  agent.question  → inbox.md + pending-questions/<id>.json
+                    Kenneth answers via the dashboard reply input
+                    (POST /api/agent-reply) which writes the reply to a file
                     the next agent run can read via Get-AgentReply.
 
 Cursor state is kept in runtime/agent-bus-cursor.json so the watcher
@@ -24,7 +24,6 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, Optional
 
 if TYPE_CHECKING:
-    from .slack_channel import SlackChannel
     from .subagent_client import SubagentClient
 
 log = logging.getLogger("jarvis_voice.agent_bus")
@@ -132,7 +131,6 @@ class AgentBusWatcher:
     def __init__(
         self,
         repo_root: Path,
-        slack_channel: Optional["SlackChannel"],
         subagent_client: Optional["SubagentClient"],
         poll_interval_s: float = _POLL_INTERVAL_S,
     ) -> None:
@@ -141,7 +139,6 @@ class AgentBusWatcher:
         self._cursor_file = self._repo_root / "runtime" / "agent-bus-cursor.json"
         self._replies_dir = self._repo_root / "runtime" / "agent-replies"
         self._pending_dir = self._repo_root / "runtime" / "pending-questions"
-        self._slack = slack_channel
         self._subagent = subagent_client
         self._poll = poll_interval_s
         self._stop_event = threading.Event()
@@ -216,8 +213,8 @@ class AgentBusWatcher:
         """Project the pending-questions/ directory onto status_bus.pending_questions.
 
         The directory is the single source of truth for open questions: an agent
-        creates <id>.json when it asks; the dashboard reply route (or a Slack
-        reply) deletes it once answered. status.json is written ONLY by Python's
+        creates <id>.json when it asks; the dashboard reply route deletes it
+        once answered. status.json is written ONLY by Python's
         StatusBus, so the dashboard list must be derived here rather than edited
         on disk by the Next.js route (which Python would clobber on its next
         flush). Running every tick also restores questions after a daemon
@@ -368,15 +365,11 @@ class AgentBusWatcher:
             "ts": int(time.time() * 1000),
         })
 
-        # Slack ping for high-priority dispatches.
-        if priority == "high" and self._slack is not None:
-            self._slack.broadcast(f"[dispatch] {from_} → {to}: {task[:120]}")
-
     def _handle_escalate(self, msg: dict[str, Any]) -> None:
         """Write urgent finding to inbox.md + WebSocket event + status_bus dashboard card.
 
-        Primary delivery is inbox.md (always works, no credentials). Slack is
-        an optional supplement when configured.
+        Delivery is inbox.md (always works, no credentials) plus the live
+        dashboard card.
         """
         from_ = msg.get("from", "agent")
         severity = msg.get("severity", "P?")
@@ -392,11 +385,6 @@ class AgentBusWatcher:
             f"Brief: {brief}"
         )
         self._append_inbox(inbox_line)
-
-        # Supplement: Slack if configured (no-op when tokens not set).
-        if self._slack is not None:
-            slack_text = f"*[{severity}] {from_} — {surface}*\n{headline}\nBrief: `{brief}`"
-            self._slack.broadcast(slack_text)
 
         # WebSocket event for live orb/dashboard reactivity.
         self._emit_event({
@@ -427,9 +415,8 @@ class AgentBusWatcher:
     def _handle_question(self, msg: dict[str, Any]) -> None:
         """Write agent question to inbox.md + status_bus; store reply routing state.
 
-        Primary delivery is inbox.md and the dashboard's pending_questions card.
+        Delivery is inbox.md and the dashboard's pending_questions card.
         Kenneth answers via the dashboard reply input → POST /api/agent-reply.
-        Slack is an optional supplement when configured.
         """
         from_ = msg.get("from", "agent")
         question = msg.get("question", "")
@@ -440,7 +427,7 @@ class AgentBusWatcher:
 
         # Path-traversal guard. reply_file comes from the bus message and is
         # attacker-influenceable (any agent that can append to the bus sets it).
-        # The downstream sinks (dashboard /api/agent-reply, Slack reply) write
+        # The downstream sink (dashboard /api/agent-reply) writes
         # Kenneth's answer text to this path, so an uncontained path is an
         # arbitrary-file-write. Reject anything outside runtime/agent-replies/.
         safe_reply = self._safe_reply_path(reply_file)
@@ -460,23 +447,12 @@ class AgentBusWatcher:
         )
         self._append_inbox(inbox_line)
 
-        # Supplement: Slack when configured.
-        if self._slack is not None:
-            slack_text = (
-                f"*[question from {from_}]*\n{question}"
-                f"\n_Reply via dashboard or Slack thread._\nBrief: `{brief}`"
-            )
-            thread_ts = self._post_question_slack(slack_text)
-        else:
-            thread_ts = None
-
-        # Store pending state for reply routing (dashboard or Slack thread).
+        # Store pending state for reply routing (dashboard reply input).
         pending = {
             "msg_id": msg_id,
             "from": from_,
             "question": question,
             "reply_file": reply_file,
-            "slack_thread_ts": thread_ts,
             "brief": brief,
             "ts": ts,
         }
@@ -497,50 +473,6 @@ class AgentBusWatcher:
                 "ts": ts,
             }
             bus.update(pending_questions=[entry] + current[:9])
-
-    # ------------------------------------------------------------------
-    # Slack reply routing (called from SlackChannel._on_request)
-    # ------------------------------------------------------------------
-
-    def handle_slack_reply(self, thread_ts: str, text: str) -> bool:
-        """Try to route a Slack thread reply to a pending question's reply_file.
-
-        Returns True if the reply was routed (caller should NOT pass to orchestrator),
-        False if no pending question matches this thread.
-        """
-        for pending_file in self._pending_dir.glob("*.json"):
-            try:
-                data = json.loads(pending_file.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
-                continue
-            if data.get("slack_thread_ts") == thread_ts:
-                # Re-check containment at the write sink (defense in depth — the
-                # pending file is on disk and could have been tampered with).
-                reply_file = self._safe_reply_path(data.get("reply_file", ""))
-                if reply_file is None:
-                    log.error("agent-bus: pending %s has unsafe reply_file — refusing write",
-                              pending_file.name)
-                    return False
-                reply_file.parent.mkdir(parents=True, exist_ok=True)
-                reply_file.write_text(text.strip(), encoding="utf-8")
-                log.info(
-                    "agent-bus: reply from Slack routed to %s (question from %s)",
-                    reply_file, data.get("from"),
-                )
-                pending_file.unlink(missing_ok=True)
-                # Ack back in Slack.
-                if self._slack is not None:
-                    self._slack.broadcast(
-                        f"Got it — routing your answer to {data.get('from', 'the agent')}."
-                    )
-                # Remove from status_bus pending list.
-                bus = self._get_status_bus()
-                if bus is not None:
-                    msg_id = data.get("msg_id", "")
-                    current = bus.snapshot().get("pending_questions", [])
-                    bus.update(pending_questions=[q for q in current if q.get("id") != msg_id])
-                return True
-        return False
 
     # ------------------------------------------------------------------
     # Helpers
@@ -586,29 +518,6 @@ class AgentBusWatcher:
                 f.write(prefix + line + "\n")
         except OSError:
             log.warning("agent-bus: failed to append to inbox.md")
-
-    def _post_question_slack(self, text: str) -> Optional[str]:
-        """Post to the Slack alerts channel (env JARVIS_ALERTS_CHANNEL) or DM.
-        Returns the message ts for thread reply detection."""
-        if self._slack is None or self._slack._web is None:
-            return None
-        alerts_channel = os.environ.get("JARVIS_ALERTS_CHANNEL", "").strip()
-        try:
-            if alerts_channel:
-                resp = self._slack._web.chat_postMessage(channel=alerts_channel, text=text)
-                return resp.get("ts")
-            else:
-                # Fall back to DM broadcast — ts not trackable across multiple DMs,
-                # so questions via DM won't get reply-routing. Log a warning.
-                log.warning(
-                    "JARVIS_ALERTS_CHANNEL not set — question posted as DM broadcast; "
-                    "Slack thread reply routing disabled for this question."
-                )
-                self._slack.broadcast(text)
-                return None
-        except Exception:
-            log.exception("agent-bus: failed to post question to Slack")
-            return None
 
     def _maybe_chain(self, upstream: str, result: Any) -> None:
         """Fire downstream agents in _CHAINS[upstream], passing the just-written

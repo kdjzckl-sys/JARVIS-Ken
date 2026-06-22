@@ -163,28 +163,6 @@ orchestrator:
   confirm_destructive: true
 
 # ─────────────────────────────────────────────────────────────────────────
-# Slack — off-desk text channel. Socket Mode: the app dials out over a
-# WebSocket, so no public webhook / tunnel needed.
-#
-# Setup:
-#   1. Create a Slack app (api.slack.com/apps → From scratch)
-#   2. Socket Mode → enable; generate an App-Level Token with connections:write
-#      → that's the xapp- token
-#   3. OAuth & Permissions → Bot Token Scopes: chat:write, im:history, im:read,
-#      im:write → Install to workspace → copy the xoxb- bot token
-#   4. Event Subscriptions → Subscribe to bot events: message.im
-#   5. Put SLACK_BOT_TOKEN=xoxb-… and SLACK_APP_TOKEN=xapp-… in jarvis-voice/.env
-#   6. DM the bot, find your Slack user ID (profile → ⋯ → Copy member ID),
-#      add it to allowed_user_ids; set enabled: true
-#   7. pip install slack_sdk   (the only channel that needs a dep)
-# ─────────────────────────────────────────────────────────────────────────
-slack:
-  enabled: false
-  bot_token_env: SLACK_BOT_TOKEN
-  app_token_env: SLACK_APP_TOKEN
-  allowed_user_ids: []           # your Slack user ID(s), e.g. ["U0123ABCD"]
-
-# ─────────────────────────────────────────────────────────────────────────
 # SMS — mobile text channel via Twilio. For a phone that can't run Telegram;
 # uses native Messages, no app install. Inbound is a webhook (not a poll), so
 # it needs a public tunnel pointing at host:port below.

@@ -22,7 +22,3 @@ fastembed>=0.8.0
 openai>=1.55.0
 python-dotenv>=1.0.1
 apscheduler>=3.10.4
-
-# Slack text channel (Socket Mode — outbound WebSocket, no tunnel). Only
-# needed if slack.enabled: true in config.yaml.
-slack_sdk>=3.27.0

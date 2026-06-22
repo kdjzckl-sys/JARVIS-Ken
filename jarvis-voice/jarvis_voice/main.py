@@ -33,7 +33,6 @@ from .scheduler import AgentScheduler
 from .speaker import Speaker
 from .status_bus import get_bus
 from .subagent_client import AgentConfig as _AgentCfg, SubagentClient
-from .slack_channel import build_from_env as _build_slack
 from .sms_channel import build_from_env as _build_sms
 from .email_channel import build_from_env as _build_email
 from .agent_bus import AgentBusWatcher
@@ -583,18 +582,6 @@ def main() -> int:
         orchestrator=orchestrator,
     )
 
-    # Slack text channel — primary off-desk doorway (replaces Telegram).
-    # Socket Mode: outbound WebSocket, no tunnel. Only spawned if enabled AND
-    # both Slack tokens are present in env.
-    slack_channel = None
-    if cfg.slack.enabled and orchestrator is not None:
-        slack_channel = _build_slack(
-            cfg.slack.bot_token_env,
-            cfg.slack.app_token_env,
-            cfg.slack.allowed_user_ids,
-            orchestrator,
-        )
-
     # SMS text channel — for a phone that can't run Telegram. Only spawned if
     # enabled AND the Twilio creds are present in env. Inbound is a webhook, so
     # it also needs a public tunnel pointed at <host:port> and public_url set.
@@ -656,21 +643,15 @@ def main() -> int:
         scheduled = agent_scheduler.start()
         if scheduled:
             log.info("Scheduled refreshes: %s", [(s.codename, s.cron) for s in scheduled])
-    if slack_channel is not None:
-        slack_channel.start()
 
     # Agent message bus — watches runtime/agent-bus.jsonl and routes cross-agent
-    # messages (dispatch, escalate, question/reply). Wired after slack_channel so
-    # it can hold a reference for Slack delivery.
+    # messages (dispatch, escalate, question/reply). Delivery is inbox.md + the
+    # live dashboard (no external channel).
     agent_bus_watcher = AgentBusWatcher(
         repo_root=repo_root,
-        slack_channel=slack_channel,
         subagent_client=subagent_client,
     )
     agent_bus_watcher.start()
-    # Back-ref so SlackChannel can route thread replies to the bus watcher.
-    if slack_channel is not None:
-        slack_channel._agent_bus_watcher = agent_bus_watcher
 
     if sms_channel is not None:
         sms_channel.start()
@@ -700,8 +681,6 @@ def main() -> int:
         agent_bus_watcher.stop()
         if agent_scheduler is not None:
             agent_scheduler.stop()
-        if slack_channel is not None:
-            slack_channel.stop()
         if sms_channel is not None:
             sms_channel.stop()
         if email_channel is not None:
