@@ -1,2 +1,4 @@
 - 2026-06-17 07:49 | Respond with exactly this one line and nothing else: SMOKE TEST OK - bus dispatc | slug: respond-with-exactly-this-one-line-and-nothing-e
 - 2026-06-18 10:06 | Respond with exactly one line: DISPATCH OK. No tools, no questions. | slug: respond-with-exactly-one-line-dispatch-ok-no-too
+- 2026-06-22 13:43 | write a response to the user about not being Canada | slug: write-a-response-to-the-user-about-not-being-can
+- 2026-06-22 14:31 | write a joke | slug: write-a-joke
