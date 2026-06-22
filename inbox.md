@@ -287,3 +287,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-06-21 20:00] feed-puller dropped 3 new clipping(s) into the triage queue
 [2026-06-21 21:14] spotter ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\spotter\2026-06-21T21-00-20.log) (turns=4, cost=$0.5224)
 [2026-06-21 21:18] spotter ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\spotter\2026-06-21T21-15-03.log) (turns=1, cost=$0.0016)
+- [2026-06-22 11:00] feed-puller dropped 4 new clipping(s) into the triage queue

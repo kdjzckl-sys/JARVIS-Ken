@@ -519,6 +519,10 @@ Abstract-only clip, narrow travel-assistant WTP domain, no live Kenneth thread; 
 - §4a connection check: source page links [[auctus-systems-and-ops]] (entity, one hop) ✓ and [[jarvis]] (entity, one hop) ✓. New concept stub [[llm-sycophancy]] links [[auctus-systems-and-ops]] + [[jarvis]] (both entities, one hop each) ✓. Both entity pages back-reference the source in frontmatter + Sources/Web research sections ✓. No orphans.
 - Auctus note: paper grounds two concrete Auctus deliverables — (a) build ambiguity-resolution steps into client AI workflows, (b) select/configure models for challenge-resistance. Neither requires the full paper to operationalize; the abstract is sufficient to frame the pitch.
 
+## [2026-06-22] skip | Claude Code's "extended thinking" is a summary, not authentic thinking — patrickmccanna.net
+
+Content-empty auto-clip — Web Clipper captured only the page title and the word "Comments", no article body. The underlying claim (Claude Code's extended-thinking output is a post-hoc summary, not authentic in-context reasoning) would touch [[jarvis]], but there is nothing to extract or ingest without article text. Re-clip from https://patrickmccanna.net/the-text-in-claude-codes-extended-thinking-output-is-not-authentic/ if the content is needed.
+
 ## [2026-06-19] skip | AutoPass: Evidence-Guided LLM Agents for Compiler Performance Tuning (arXiv:2606.20373)
 
 Compiler optimization for LLVM (x86-64 / ARM64) — outside every live Kenneth thread. The multi-agent framing doesn't transfer: the paper's contribution lives in compiler IR analysis and binary-performance feedback loops, not in dispatch design, memory, reasoning quality, or any axis the JARVIS cluster tracks. Force-linking to [[jarvis]] would be noise. Zero entity connection that isn't a stretch.
