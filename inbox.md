@@ -303,3 +303,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-22T11:16:47] [P1] ultron escalation — jarvis: playwright --blocked-origins: port-bearing localhost not blocked, CIDR entries dead, redirects bypass all filters (confirmed in coreBundle.js)  Brief: JARVIS/wiki/raw/agents/vision/2026-06-22-ssrf-confused-deputy-llm-browser-agents.md
 [2026-06-22T11:53:30] [P1] ultron escalation — jarvis: agent-browser NO-GO: real skill instructions live in a fetched binary (unauditable past the SHA pin) + native binary downloaded with no checksum/signature. marketingskills + superpowers are GO-with-fixes.  Brief: JARVIS/wiki/raw/agents/ultron/2026-06-22-skill-supply-chain.md
 [2026-06-22 12:36] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-22-markets-midday.md (turns=10, cost=$1.4793)
+[2026-06-22 13:08] bugatti ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bugatti\2026-06-22T12-59-55.log) (turns=5, cost=$1.4674)
+[2026-06-22 13:11] bugatti ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bugatti\2026-06-22T13-08-26.log) (turns=1, cost=$0)
