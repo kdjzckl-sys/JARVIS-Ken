@@ -26,7 +26,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki/raw/agents/extro/2026-06-22-quiet-scan-crm-empty-seed-drafts.md",
+                "file": "wiki/raw/agents/kenny/2026-06-22-markets-postclose.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -41,7 +41,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "2026-06-22-quiet-scan-crm-empty-seed-drafts"
+              "title": "2026-06-22-markets-postclose"
             }
           }
         ],
@@ -218,6 +218,12 @@
   },
   "active": "ccae23807a3405c0",
   "lastOpenFiles": [
+    "wiki/raw/agents/kenny/2026-06-23-markets-midday.md",
+    "wiki/raw/agents/kenny/2026-06-22-markets-preclose.md",
+    "wiki/raw/agents/kenny/markets-2026-06-19-post-close.md",
+    "wiki/raw/agents/spotter/2026-06-22-sureflow-baseline-ai-agency-in-a-box.md",
+    "wiki/raw/agents/ferrari/2026-06-22-creator-seeding-native-review-spec.md",
+    "wiki/raw/agents/extro/2026-06-22-quiet-scan-crm-empty-seed-drafts.md",
     "wiki/raw/agents/chairman/2026-06-22-executive-brief.md",
     "wiki/raw/agents/mercedes/2026-05-20-real-estate.md",
     "wiki/raw/agents/chairman/2026-06-20-executive-brief.md",
@@ -241,12 +247,6 @@
     "wiki/raw/web/2026-06-20-temporary-cloudflare-accounts-for-ai-agents.md",
     "wiki/raw/web/2026-06-20-ubisoft-co-founder-claude-guillemot-has-died-in-a-plane-cras.md",
     "wiki/raw/web/2026-06-20-us-scientist-john-jumper-to-leave-google-deepmind-for-anthro.md",
-    "wiki/raw/web/2026-06-20-agency-stole-bestselling-authors-book-used-ai-to-relaunch-as.md",
-    "wiki/raw/agents/ultron/2026-06-19-open-generative-ai-adoption.md",
-    "wiki/raw/agents/ferrari/2026-06-15-status-ai-cross-platform.md",
-    "wiki/raw/agents/bugatti/2026-05-20-angel-vc-founder-primer.md",
-    "wiki/raw/agents/bugatti/2026-06-13-alt-ego-watchlist-bootstrap.md",
-    "wiki/raw/agents/bugatti/2026-06-17-status-ai-deep-map.md",
     "wiki/raw/agents/kenny/2026-06-18-markets-close.md.tmp.39956.49686dd56836",
     "wiki/raw/agents/kenny/2026-06-18-markets-midday.md.tmp.9912.e6eb5299bef4",
     "Untitled.canvas",
