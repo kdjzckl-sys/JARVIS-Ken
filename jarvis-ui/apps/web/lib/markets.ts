@@ -270,22 +270,35 @@ export async function getNews(): Promise<{ items: NewsItem[]; deals: NewsItem[] 
 // ── Live TV (resolve each channel's current live video id) ─────────────────
 
 /**
- * Resolve the CURRENT live broadcast video id for each configured TV channel.
+ * Resolve the CURRENT live broadcast video id for a configured TV channel.
  *
- * Why: YouTube's `embed/live_stream?channel=<id>` form is deprecated and renders
- * "video unavailable". The working path is to embed the live broadcast's actual
- * video id — but that id rotates per stream session, so we resolve it live here
- * (server-side, cached) instead of hard-coding. We fetch the channel's /live
- * page with a consent cookie and pull the live video's id.
+ * Why this is non-trivial (verified 2026-06-23): YouTube's
+ * `embed/live_stream?channel=<id>` form is deprecated, and the live video's id
+ * rotates per session, so we resolve it from the channel's /live page. But
+ * YouTube now BOT-WALLS server-side requests to that page: it comes back ~1MB
+ * but stripped — the `<link rel="canonical">` is literally `href="undefined"`,
+ * and `videoDetails` / `og:url` / `embedUrl` are absent. The old
+ * "canonical, else first videoId" extraction therefore fell through to the FIRST
+ * bare `"videoId"`, which on the walled page is a sidebar RECOMMENDATION (an
+ * unrelated Last Week Tonight / Judge Judy clip), not the channel — so the wall
+ * showed the wrong video or blanked the box.
  *
- * Extraction is canonical-first: the `<link rel="canonical" .../watch?v=ID>` (and
- * its `videoDetails.videoId` twin) is the live broadcast itself, whereas the
- * first bare `"videoId"` on the ~1MB page can be a sidebar/recommended thumbnail.
- * A live marker (`hlsManifestUrl` or `"isLive":true`) must be present, else we
- * treat the channel as off-air rather than embedding a stale VOD. One retry +
- * an accept-language header keep transient bot/consent walls from blanking it.
+ * Two signals still survive the wall and pin the real broadcast:
+ *   1. FREQUENCY — the live video's id saturates the leftover player config, so
+ *      it is the MOST-frequent `"videoId"` on the page; a recommendation appears
+ *      only a handful of times.
+ *   2. OEMBED — `youtube.com/oembed` is NOT bot-walled and returns the
+ *      candidate's `author_url`. We require it to match the channel's configured
+ *      `liveAuthor` handle, so a leaked recommendation can never be embedded as
+ *      the channel's stream.
+ *
+ * Off-air guard: a genuinely-live page carries a live marker
+ * (`hlsManifestUrl` / `"isLive":true` / `"isLiveNow":true`). A /live page that
+ * has fallen back to a VOD or channel home does not — so no marker => off-air
+ * => null (the box shows the watch-link card, never a stale VOD). One retry + an
+ * accept-language header ride out transient walls.
  */
-async function fetchLiveVideoId(channelId: string): Promise<string | null> {
+async function fetchLiveVideoId(channelId: string, liveAuthor?: string): Promise<string | null> {
   for (let attempt = 0; attempt < 2; attempt++) {
     const ctrl = new AbortController();
     const t = setTimeout(() => ctrl.abort(), 8000);
@@ -300,18 +313,36 @@ async function fetchLiveVideoId(channelId: string): Promise<string | null> {
         cache: "no-store",
         signal: ctrl.signal,
       });
-      if (r.ok) {
-        const html = await r.text();
-        // Confirm it's actually broadcasting (vs the page falling back to a VOD).
-        if (/hlsManifestUrl/.test(html) || /"isLive":true/.test(html)) {
-          const canon = /<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})"/.exec(html);
-          if (canon) return canon[1];
-          const details = /"videoDetails":\{"videoId":"([A-Za-z0-9_-]{11})"/.exec(html);
-          if (details) return details[1];
-          const m = /"videoId":"([A-Za-z0-9_-]{11})"/.exec(html);
-          if (m) return m[1];
-        }
+      if (!r.ok) continue;
+      const html = await r.text();
+      // Off-air guard: no live marker => not broadcasting => don't embed a VOD.
+      if (!/hlsManifestUrl/.test(html) && !/"isLive(?:Now)?":true/.test(html)) continue;
+
+      // Rank every videoId by how often it appears; the live broadcast dominates.
+      const counts = new Map<string, number>();
+      const re = /"videoId":"([A-Za-z0-9_-]{11})"/g;
+      let mm: RegExpExecArray | null;
+      while ((mm = re.exec(html)) !== null) counts.set(mm[1], (counts.get(mm[1]) ?? 0) + 1);
+      const ranked = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => id);
+      if (ranked.length === 0) continue;
+
+      // No expected author configured => trust the dominant id (gate already passed).
+      if (!liveAuthor) return ranked[0];
+
+      // Verify the top few candidates (frequency order) against the channel's
+      // oembed author. A mismatch is skipped (it's a recommendation); only an
+      // author match is embedded. If oembed is unreachable for all of them, we
+      // degrade to the dominant id rather than blanking the box.
+      const want = liveAuthor.toLowerCase();
+      let oembedReachable = false;
+      for (const id of ranked.slice(0, 4)) {
+        const author = await fetchOembedAuthorHandle(id);
+        if (author === null) continue; // network/parse miss — not a mismatch
+        oembedReachable = true;
+        if (author === want) return id;
       }
+      if (!oembedReachable) return ranked[0];
+      // oembed worked but no candidate belongs to this channel => genuinely off-air.
     } catch {
       /* fall through to the retry */
     } finally {
@@ -319,6 +350,30 @@ async function fetchLiveVideoId(channelId: string): Promise<string | null> {
     }
   }
   return null;
+}
+
+/**
+ * A video's YouTube oembed author handle, lowercased (e.g. "@markets"), or null
+ * on any miss (network error, non-200, no handle). oembed is a small JSON
+ * endpoint that — unlike the /live HTML page — is not bot-walled server-side.
+ */
+async function fetchOembedAuthorHandle(videoId: string): Promise<string | null> {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 5000);
+  try {
+    const r = await fetch(
+      `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`,
+      { headers: { "user-agent": UA }, cache: "no-store", signal: ctrl.signal },
+    );
+    if (!r.ok) return null;
+    const j = (await r.json()) as { author_url?: string };
+    const m = j.author_url?.match(/@[A-Za-z0-9._-]+/);
+    return m ? m[0].toLowerCase() : null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(t);
+  }
 }
 
 /**
@@ -362,7 +417,7 @@ async function resolveLiveTv(): Promise<LiveChannel[]> {
   const channels = await mapLimit(TV_CHANNELS, 4, async (ch): Promise<LiveChannel> => {
     // kind "youtube" carries a channel id we resolve; anything else passes its
     // src through as a direct embed (none configured today, but kept honest).
-    let videoId = ch.kind === "youtube" ? await fetchLiveVideoId(ch.src) : null;
+    let videoId = ch.kind === "youtube" ? await fetchLiveVideoId(ch.src, ch.liveAuthor) : null;
     if (videoId) {
       lastGoodVid[ch.name] = { id: videoId, at: Date.now() };
       dirty = true;

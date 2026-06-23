@@ -213,6 +213,13 @@ export interface TvChannel {
   src: string;
   /** External watch URL — shown as a fallback link if the embed is blocked. */
   watch?: string;
+  /**
+   * Expected YouTube oembed author handle (e.g. "@markets") for kind=youtube.
+   * The live-id resolver verifies the candidate video's oembed author matches
+   * this before embedding, so a sidebar recommendation that leaks onto the
+   * bot-walled /live page can never be embedded as the channel's live stream.
+   */
+  liveAuthor?: string;
   note?: string;
 }
 
@@ -233,6 +240,7 @@ export const TV_CHANNELS: TvChannel[] = [
     kind: "youtube",
     src: "UCIALMKvObZNtJ6AmdCLP7Lg",
     watch: "https://www.youtube.com/@markets/live",
+    liveAuthor: "@markets",
   },
   {
     // CNBC's main channel runs an always-on 24/7 live stream ("CNBC Marathon")
@@ -243,6 +251,7 @@ export const TV_CHANNELS: TvChannel[] = [
     kind: "youtube",
     src: "UCvJJ_dzjViJCoLf5uKUTwoA",
     watch: "https://www.cnbc.com/live-tv/",
+    liveAuthor: "@CNBC",
   },
   {
     // id = canonical channel id, confirmed against the channel's own videos.xml
@@ -254,6 +263,7 @@ export const TV_CHANNELS: TvChannel[] = [
     kind: "youtube",
     src: "UCqoSrYgusd8ZddtMoWhjHYA",
     watch: "https://schwabnetwork.com/watch",
+    liveAuthor: "@SchwabNetwork",
   },
 ];
 
