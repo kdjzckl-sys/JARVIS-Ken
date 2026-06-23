@@ -278,17 +278,21 @@ export async function getNews(): Promise<{ items: NewsItem[]; deals: NewsItem[] 
  * (server-side, cached) instead of hard-coding. We fetch the channel's /live
  * page with a consent cookie and pull the live video's id.
  *
- * Live gate is STRICT: the only marker that means "broadcasting right now" is
- * `"isLiveNow":true` (inside the player's `liveBroadcastDetails`). The looser
- * `hlsManifestUrl` and `"isLive":true` both linger on an ENDED stream's VOD page
- * (and on YouTube's "confirm you're not a bot" wall), so trusting them embedded a
- * past video under a LIVE dot — exactly the bug this guards against.
+ * Live gate accepts a page as "broadcasting right now" when EITHER:
+ *   - `"isLiveNow":true` — the player microformat's definitive live flag, OR
+ *   - `hlsManifestUrl` present AND no `"isLiveNow":false` — the main player is an
+ *     HLS live stream and the page hasn't explicitly flagged the stream as ended.
+ * The `"isLiveNow":false` veto is what keeps an ENDED stream's VOD (which keeps its
+ * HLS url) from passing. We deliberately do NOT gate on a bare `"isLive":true`:
+ * that string also appears for a recommended live video in the sidebar, so on an
+ * off-air `/live` page (which redirects to the latest VOD) it would pass and embed
+ * that VOD as "live".
  *
  * Extraction is canonical-only: the `<link rel="canonical" .../watch?v=ID>` (or
  * its `videoDetails.videoId` twin) IS the live broadcast. We never fall back to a
  * bare `"videoId"` match — on the ~1MB page that grabs a sidebar/recommended
- * thumbnail. No isLiveNow → off-air (the box shows a watch-link card, not a stale
- * VOD). One retry + an accept-language header ride out transient consent walls.
+ * thumbnail (the actual past-video bug). A bot/consent wall returns null →
+ * off-air watch-link card. One retry + accept-language ride out consent walls.
  */
 async function fetchLiveVideoId(channelId: string): Promise<string | null> {
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -310,9 +314,13 @@ async function fetchLiveVideoId(channelId: string): Promise<string | null> {
         // A bot/consent wall or login-gated player carries no real broadcast — never
         // mine an id from it, or we embed a recommended (past) video as "live".
         if (/Sign in to confirm|"status":"LOGIN_REQUIRED"/.test(html)) return null;
-        // Only embed when the channel is broadcasting RIGHT NOW (isLiveNow:true),
-        // and only from the live player's own canonical id — never a bare videoId.
-        if (/"isLiveNow":true/.test(html)) {
+        // Broadcasting now? isLiveNow:true is definitive; else an HLS live player
+        // that hasn't been flagged ended. The isLiveNow:false veto blocks an ended
+        // stream's VOD (which retains its hlsManifestUrl).
+        const liveNow = /"isLiveNow":true/.test(html);
+        const endedFlag = /"isLiveNow":false/.test(html);
+        if (liveNow || (/hlsManifestUrl/.test(html) && !endedFlag)) {
+          // Canonical/videoDetails id ONLY — a bare "videoId" grabs a sidebar thumb.
           const canon = /<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})"/.exec(html);
           if (canon) return canon[1];
           const details = /"videoDetails":\{"videoId":"([A-Za-z0-9_-]{11})"/.exec(html);

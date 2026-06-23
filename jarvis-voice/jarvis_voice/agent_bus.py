@@ -86,6 +86,34 @@ _CHAINS: dict[str, list[dict[str, Any]]] = {
                  "routing record with a valid phone AND logged prior consent. No consent, no "
                  "message. Never auto-send. Write your brief."},
     ],
+    # ── EVALUATED 2026-06-23 (automation build) — three candidate chains were
+    #    reviewed and INTENTIONALLY NOT ADDED. Recorded here so they are not
+    #    re-litigated. No _CHAINS keys were added this pass.
+    #
+    #    1. bmw -> dyno : ALREADY WIRED above (the "bmw" key). Re-adding would
+    #       double-fire dyno and double-fire its entire cruise/apex/paddock/spark
+    #       subtree — chain dispatches have NO dedup. NO ACTION.
+    #
+    #    2. aston -> [cruise, apex] : DROPPED. Wiring aston's content brief into
+    #       the outreach drafters as a _CHAINS entry would (a) double-fire
+    #       cruise/apex (already children of dyno) with no dedup, so each would
+    #       draft twice per cycle from two contexts; and (b) add a SECOND headless
+    #       dispatch path to apex, a LinkedIn drafter — more surface for the
+    #       headless-LinkedIn hard-rule even though apex stays draft-only. Correct
+    #       implementation is NOT a bus chain: pass aston's best-hooks brief_path
+    #       into cruise/apex CONTEXT inside the auctus-outbound-pipeline.js
+    #       workflow, where ordering is controlled and there is exactly one
+    #       cruise/apex draft pass.
+    #
+    #    3. kenny -> ford : DROPPED (cadence foot-gun). _CHAINS keys on AGENT
+    #       NAME, not TaskName, and kenny fires SIX reads/market-day — a plain
+    #       "kenny" key would fire ford after every one of the 6 reads (6x/day
+    #       ford, blowing ford's intent + cost). Only the 17:30 post-close read
+    #       should ever chain, which requires a wall-clock-gated change in
+    #       _maybe_chain — out of scope for a pure _CHAINS edit. Leaving kenny
+    #       terminal (current state) is the recommendation. No hard-rule conflict,
+    #       but not worth the foot-gun until/unless Kenneth wants markets
+    #       compounding into the knowledge graph via a time-gated chain.
 }
 
 

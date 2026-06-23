@@ -266,6 +266,50 @@ $global:JarvisAgentRegistry = @(
         MaxTurns       = 25
         Model          = "claude-sonnet-4-6"
         Description    = "Auctus competitive-intel — watches Sureflow + peers, diffs offers/pricing/tactics, feeds the Chairman."
+    },
+    # ── NEW (build-not-activated 2026-06-23): added by automation build ──
+    #    These two entries are written but NOT yet registered — install-cron.ps1
+    #    has not been re-run. They become live Scheduled Tasks only on the next
+    #    install-cron.ps1 pass.
+    #
+    #    dyno — Auctus outbound orchestrator on a Tue/Thu cadence. Today dyno
+    #    fires ONLY when bmw completes (bmw->dyno bus chain), so leads sitting in
+    #    kanban stages 0-1 from prior weeks never get re-routed between bmw runs.
+    #    This cadence pass re-reads the deals kanban directly and re-routes the
+    #    stragglers. NO Autoresearch (orchestrator/router, not a scored research
+    #    brief — same as the chiefs). Draws the shared $30 pool. The bmw->dyno
+    #    chain still fires it on the weekly fresh batch — the two paths are
+    #    complementary (weekly batch vs cadence re-route of un-actioned leads).
+    @{
+        Agent          = "dyno"
+        TaskName       = "JARVIS-Agent-Dyno"
+        PromptTemplate = "dyno-cadence.md"
+        DaysOfWeek     = @("Tuesday", "Thursday")
+        At             = "06:30"
+        MaxInputTokens = 400000
+        MaxTurns       = 20
+        Description    = "Auctus outbound orchestrator — re-reads the deals kanban directly, re-verifies + re-routes un-actioned leads to channels. Draft-only; NEVER sends."
+    },
+    # ── chairman (SECOND TaskName) — daily morning aggregator at 06:00. Distinct
+    #    TaskName from JARVIS-Agent-Chairman (the 05:00 steer), which is allowed
+    #    (kenny carries six). Rolls overnight agent briefs into ONE ranked digest
+    #    so Kenneth wakes to a single note (keeps the main thread clean per
+    #    CLAUDE.md rules 3/4). Model/DailyBudgetUsd here are ADVISORY — the
+    #    first-chairman-entry-wins rule means the 05:00 entry's Model + $2 budget
+    #    govern; the $2 sub-budget is SHARED across both chairman fires/day, so
+    #    this is sized as a cheap single-call synthesis (MaxTurns 15) to stay
+    #    inside $2 total. NO Autoresearch (a digest, not a scored brief).
+    @{
+        Agent          = "chairman"
+        TaskName       = "JARVIS-Agent-Chairman-Digest"
+        PromptTemplate = "chairman-morning-digest.md"
+        Daily          = $true
+        At             = "06:00"
+        MaxInputTokens = 300000
+        MaxTurns       = 15
+        Model          = "claude-sonnet-4-6"
+        DailyBudgetUsd = 2.00
+        Description    = "Executive — morning aggregator: rolls up overnight agent briefs into one ranked digest. Internal only, no re-dispatch."
     }
 )
 
