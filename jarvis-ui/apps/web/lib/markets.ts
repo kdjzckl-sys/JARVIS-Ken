@@ -278,12 +278,17 @@ export async function getNews(): Promise<{ items: NewsItem[]; deals: NewsItem[] 
  * (server-side, cached) instead of hard-coding. We fetch the channel's /live
  * page with a consent cookie and pull the live video's id.
  *
- * Extraction is canonical-first: the `<link rel="canonical" .../watch?v=ID>` (and
- * its `videoDetails.videoId` twin) is the live broadcast itself, whereas the
- * first bare `"videoId"` on the ~1MB page can be a sidebar/recommended thumbnail.
- * A live marker (`hlsManifestUrl` or `"isLive":true`) must be present, else we
- * treat the channel as off-air rather than embedding a stale VOD. One retry +
- * an accept-language header keep transient bot/consent walls from blanking it.
+ * Live gate is STRICT: the only marker that means "broadcasting right now" is
+ * `"isLiveNow":true` (inside the player's `liveBroadcastDetails`). The looser
+ * `hlsManifestUrl` and `"isLive":true` both linger on an ENDED stream's VOD page
+ * (and on YouTube's "confirm you're not a bot" wall), so trusting them embedded a
+ * past video under a LIVE dot — exactly the bug this guards against.
+ *
+ * Extraction is canonical-only: the `<link rel="canonical" .../watch?v=ID>` (or
+ * its `videoDetails.videoId` twin) IS the live broadcast. We never fall back to a
+ * bare `"videoId"` match — on the ~1MB page that grabs a sidebar/recommended
+ * thumbnail. No isLiveNow → off-air (the box shows a watch-link card, not a stale
+ * VOD). One retry + an accept-language header ride out transient consent walls.
  */
 async function fetchLiveVideoId(channelId: string): Promise<string | null> {
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -302,14 +307,16 @@ async function fetchLiveVideoId(channelId: string): Promise<string | null> {
       });
       if (r.ok) {
         const html = await r.text();
-        // Confirm it's actually broadcasting (vs the page falling back to a VOD).
-        if (/hlsManifestUrl/.test(html) || /"isLive":true/.test(html)) {
+        // A bot/consent wall or login-gated player carries no real broadcast — never
+        // mine an id from it, or we embed a recommended (past) video as "live".
+        if (/Sign in to confirm|"status":"LOGIN_REQUIRED"/.test(html)) return null;
+        // Only embed when the channel is broadcasting RIGHT NOW (isLiveNow:true),
+        // and only from the live player's own canonical id — never a bare videoId.
+        if (/"isLiveNow":true/.test(html)) {
           const canon = /<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})"/.exec(html);
           if (canon) return canon[1];
           const details = /"videoDetails":\{"videoId":"([A-Za-z0-9_-]{11})"/.exec(html);
           if (details) return details[1];
-          const m = /"videoId":"([A-Za-z0-9_-]{11})"/.exec(html);
-          if (m) return m[1];
         }
       }
     } catch {
@@ -335,8 +342,13 @@ async function fetchLiveVideoId(channelId: string): Promise<string | null> {
  * past the stale window flips a box to the watch-link card.
  */
 const TV_TTL_MS = 30 * 60_000;
-const TV_STALE_MS = 24 * 60 * 60_000;
-const TV_STORE = join(tmpdir(), "jarvis-markets-tv.json");
+// Cap how long a banked id survives without a fresh live confirm. Was 24h, which
+// let a stream that has since ENDED keep embedding as "live" all day. 3h rides out
+// real resolve hiccups while bounding any dead-stream-as-live window.
+const TV_STALE_MS = 3 * 60 * 60_000;
+// v2: the old store may hold false-live ids minted by the previous loose guard —
+// a fresh filename discards them instead of serving them as stale-good.
+const TV_STORE = join(tmpdir(), "jarvis-markets-tv-v2.json");
 let tvCache: { at: number; channels: LiveChannel[] } | null = null;
 let tvInflight: Promise<LiveChannel[]> | null = null;
 
