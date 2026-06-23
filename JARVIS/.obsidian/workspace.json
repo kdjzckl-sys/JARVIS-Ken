@@ -26,7 +26,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki/raw/agents/mercedes/2026-05-20-real-estate.md",
+                "file": "wiki/raw/agents/chairman/2026-06-22-executive-brief.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -41,7 +41,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "2026-05-20-real-estate"
+              "title": "2026-06-22-executive-brief"
             }
           }
         ],
@@ -216,8 +216,9 @@
       "bases:Create new base": false
     }
   },
-  "active": "4ca32c78318b6119",
+  "active": "ccae23807a3405c0",
   "lastOpenFiles": [
+    "wiki/raw/agents/mercedes/2026-05-20-real-estate.md",
     "wiki/raw/agents/chairman/2026-06-20-executive-brief.md",
     "wiki/raw/agents/chairman",
     "wiki/raw/agents/vision/2026-06-20-postgres-security-definer-search-path-postgrest.md",
@@ -246,7 +247,6 @@
     "wiki/raw/agents/bugatti/2026-06-13-alt-ego-watchlist-bootstrap.md",
     "wiki/raw/agents/bugatti/2026-06-17-status-ai-deep-map.md",
     "wiki/SETUP.md",
-    "wiki/log.md",
     "wiki/raw/agents/kenny/2026-06-18-markets-close.md.tmp.39956.49686dd56836",
     "wiki/raw/agents/kenny/2026-06-18-markets-midday.md.tmp.9912.e6eb5299bef4",
     "Untitled.canvas",
