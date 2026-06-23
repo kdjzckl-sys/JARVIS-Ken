@@ -278,21 +278,12 @@ export async function getNews(): Promise<{ items: NewsItem[]; deals: NewsItem[] 
  * (server-side, cached) instead of hard-coding. We fetch the channel's /live
  * page with a consent cookie and pull the live video's id.
  *
- * Live gate accepts a page as "broadcasting right now" when EITHER:
- *   - `"isLiveNow":true` — the player microformat's definitive live flag, OR
- *   - `hlsManifestUrl` present AND no `"isLiveNow":false` — the main player is an
- *     HLS live stream and the page hasn't explicitly flagged the stream as ended.
- * The `"isLiveNow":false` veto is what keeps an ENDED stream's VOD (which keeps its
- * HLS url) from passing. We deliberately do NOT gate on a bare `"isLive":true`:
- * that string also appears for a recommended live video in the sidebar, so on an
- * off-air `/live` page (which redirects to the latest VOD) it would pass and embed
- * that VOD as "live".
- *
- * Extraction is canonical-only: the `<link rel="canonical" .../watch?v=ID>` (or
- * its `videoDetails.videoId` twin) IS the live broadcast. We never fall back to a
- * bare `"videoId"` match — on the ~1MB page that grabs a sidebar/recommended
- * thumbnail (the actual past-video bug). A bot/consent wall returns null →
- * off-air watch-link card. One retry + accept-language ride out consent walls.
+ * Extraction is canonical-first: the `<link rel="canonical" .../watch?v=ID>` (and
+ * its `videoDetails.videoId` twin) is the live broadcast itself, whereas the
+ * first bare `"videoId"` on the ~1MB page can be a sidebar/recommended thumbnail.
+ * A live marker (`hlsManifestUrl` or `"isLive":true`) must be present, else we
+ * treat the channel as off-air rather than embedding a stale VOD. One retry +
+ * an accept-language header keep transient bot/consent walls from blanking it.
  */
 async function fetchLiveVideoId(channelId: string): Promise<string | null> {
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -311,20 +302,14 @@ async function fetchLiveVideoId(channelId: string): Promise<string | null> {
       });
       if (r.ok) {
         const html = await r.text();
-        // A bot/consent wall or login-gated player carries no real broadcast — never
-        // mine an id from it, or we embed a recommended (past) video as "live".
-        if (/Sign in to confirm|"status":"LOGIN_REQUIRED"/.test(html)) return null;
-        // Broadcasting now? isLiveNow:true is definitive; else an HLS live player
-        // that hasn't been flagged ended. The isLiveNow:false veto blocks an ended
-        // stream's VOD (which retains its hlsManifestUrl).
-        const liveNow = /"isLiveNow":true/.test(html);
-        const endedFlag = /"isLiveNow":false/.test(html);
-        if (liveNow || (/hlsManifestUrl/.test(html) && !endedFlag)) {
-          // Canonical/videoDetails id ONLY — a bare "videoId" grabs a sidebar thumb.
+        // Confirm it's actually broadcasting (vs the page falling back to a VOD).
+        if (/hlsManifestUrl/.test(html) || /"isLive":true/.test(html)) {
           const canon = /<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})"/.exec(html);
           if (canon) return canon[1];
           const details = /"videoDetails":\{"videoId":"([A-Za-z0-9_-]{11})"/.exec(html);
           if (details) return details[1];
+          const m = /"videoId":"([A-Za-z0-9_-]{11})"/.exec(html);
+          if (m) return m[1];
         }
       }
     } catch {
@@ -350,13 +335,8 @@ async function fetchLiveVideoId(channelId: string): Promise<string | null> {
  * past the stale window flips a box to the watch-link card.
  */
 const TV_TTL_MS = 30 * 60_000;
-// Cap how long a banked id survives without a fresh live confirm. Was 24h, which
-// let a stream that has since ENDED keep embedding as "live" all day. 3h rides out
-// real resolve hiccups while bounding any dead-stream-as-live window.
-const TV_STALE_MS = 3 * 60 * 60_000;
-// v2: the old store may hold false-live ids minted by the previous loose guard —
-// a fresh filename discards them instead of serving them as stale-good.
-const TV_STORE = join(tmpdir(), "jarvis-markets-tv-v2.json");
+const TV_STALE_MS = 24 * 60 * 60_000;
+const TV_STORE = join(tmpdir(), "jarvis-markets-tv.json");
 let tvCache: { at: number; channels: LiveChannel[] } | null = null;
 let tvInflight: Promise<LiveChannel[]> | null = null;
 
