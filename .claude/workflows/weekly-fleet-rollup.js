@@ -1,101 +1,83 @@
 /**
- * weekly-fleet-rollup
+ * weekly-fleet-rollup  —  JARVIS Workflow-tool script
  * ---------------------------------------------------------------------------
- * On-demand weekly fleet rollup.
+ * On-demand weekly fleet rollup. Runs BOTH chiefs in parallel — rolls (Auctus:
+ * mercedes/bmw/aston/lambo) and maybach (Alt.Ego: bugatti/ferrari/midas/pagani)
+ * — each producing one weekly rollup, then hands both to chairman for a
+ * top-of-week synthesis: per-business top-3 themes + concrete queue reorders /
+ * gap-fill dispatches to close the gap to each north-star ramp.
  *
- * Runs BOTH chiefs in parallel — rolls (Auctus fleet: mercedes/bmw/aston/lambo)
- * and maybach (Alt.Ego fleet: bugatti/ferrari/midas/pagani) — each producing one
- * weekly rollup brief, then hands both rollups to chairman for a top-of-week
- * synthesis: per-business top-3 themes + the concrete queue reorders / gap-fill
- * dispatches needed to close the gap to each north-star ramp.
- *
- * This is the ON-DEMAND companion to the Sunday 18:00 (rolls) / 18:30 (maybach)
- * chief crons. Use it mid-week, or to recover a missed Sunday rollup.
+ * On-demand companion to the Sunday 18:00 (rolls) / 18:30 (maybach) chief crons.
+ * Use it mid-week, or to recover a missed Sunday rollup.
  *
  *   !!! DO NOT CRON-REGISTER THIS WORKFLOW. !!!
- * The two chiefs already run on Sunday cron. Scheduling this would double-run
- * them — the exact foot-gun the agent-bus map calls out. This is the manual
- * "do the rollup now" path only.
+ * The two chiefs already run on Sunday cron; scheduling this would double-run
+ * them — the exact foot-gun the agent-bus map calls out. Manual path only.
  *
- * Phases:
- *   1. parallel chief rollups   (rolls  ||  maybach)   <- true barrier
- *   2. chairman week-ahead synthesis (reads both rollups + both ramps)
+ * Draft-only: chairman is internal synthesis. Nothing sends, posts, or
+ * auto-publishes. No edits to compass.md / memory.md / decisions/.
  *
- * Draft-only: chairman is internal synthesis. No agent here sends, posts, or
- * auto-publishes anything. No edits to compass.md / memory.md / decisions/.
- *
- * Invoke:
- *   Workflow({ name: 'weekly-fleet-rollup', args: {} })
- *
- * Returns: { rolls_brief, maybach_brief, chairman_brief } — all three paths.
- * ---------------------------------------------------------------------------
+ * INVOCATION:
+ *   Workflow({ name: 'weekly-fleet-rollup' })
  */
 
 export const meta = {
   name: 'weekly-fleet-rollup',
   description: 'Rolls + Maybach chief rollups -> Chairman week-ahead',
   phases: [
-    'parallel chief rollups (rolls || maybach)',
-    'chairman week-ahead synthesis',
+    { title: 'chief-rollups', detail: 'rolls (Auctus) + maybach (Alt.Ego) in parallel' },
+    { title: 'week-ahead', detail: 'chairman synthesis across both rollups' },
   ],
-  args: {},
 };
 
-export default async function ({ agent, parallel, phase, log }) {
-  // ---- PHASE 1: parallel chief rollups (true barrier — both must land) ----
-  phase('parallel chief rollups');
-  log('Dispatching both chiefs in parallel: rolls (Auctus) + maybach (Alt.Ego)');
+const BRIEF = {
+  type: 'object',
+  properties: {
+    brief_path: { type: 'string', description: 'repo-relative path to the rollup this chief wrote' },
+    summary: { type: 'string', description: 'one-line summary of the rollup' },
+  },
+  required: ['brief_path', 'summary'],
+};
 
-  const [rolls, maybach] = await parallel([
-    agent(
-      'Autonomous mode. QA + synthesize + steer the Auctus fleet ' +
-        '(mercedes/bmw/aston/lambo) for the week just ended. ' +
-        'North-star: qualified discovery calls/week. ' +
-        'Produce one weekly rollup brief.',
-      { label: 'rolls', phase: 'parallel chief rollups', agentType: 'rolls', engine: 'claude' }
-    ),
-    agent(
-      'Autonomous mode. QA + synthesize + steer the Alt.Ego fleet ' +
-        '(bugatti/ferrari/midas/pagani) for the week just ended. ' +
-        'North-star: content reach/week. ' +
-        'Produce one weekly rollup brief.',
-      { label: 'maybach', phase: 'parallel chief rollups', agentType: 'maybach', engine: 'claude' }
-    ),
-  ]);
+// ── PHASE 1 — PARALLEL CHIEF ROLLUPS (barrier — both must land) ──────────────
+phase('chief-rollups');
+log('Dispatching both chiefs in parallel: rolls (Auctus) + maybach (Alt.Ego)');
 
-  log('Rolls rollup:   ' + rolls.brief_path);
-  log('Maybach rollup: ' + maybach.brief_path);
+const [rolls, maybach] = await parallel([
+  () => agent(
+    `Autonomous mode. QA + synthesize + steer the Auctus fleet (mercedes/bmw/aston/lambo) for the ` +
+      `week just ended. North-star: qualified discovery calls/week. Produce one weekly rollup brief ` +
+      `and return its path.`,
+    { label: 'rolls', phase: 'chief-rollups', agentType: 'rolls', schema: BRIEF }
+  ),
+  () => agent(
+    `Autonomous mode. QA + synthesize + steer the Alt.Ego fleet (bugatti/ferrari/midas/pagani) for ` +
+      `the week just ended. North-star: content reach/week. Produce one weekly rollup brief and ` +
+      `return its path.`,
+    { label: 'maybach', phase: 'chief-rollups', agentType: 'maybach', schema: BRIEF }
+  ),
+]);
+log(`Rolls rollup: ${rolls && rolls.brief_path} | Maybach rollup: ${maybach && maybach.brief_path}`);
 
-  // ---- PHASE 2: chairman week-ahead synthesis ----
-  phase('chairman week-ahead synthesis');
-  log('Handing both rollups to chairman for the week-ahead synthesis');
+// ── PHASE 2 — CHAIRMAN WEEK-AHEAD SYNTHESIS ─────────────────────────────────
+phase('week-ahead');
+log('Handing both rollups to chairman for the week-ahead synthesis');
 
-  const chairman = await agent(
-    'Read compass + the two ATTACHED chief rollups + both north-star ramps. ' +
-      'Primary rollup is attached as your context brief (Rolls / Auctus). ' +
-      'ALSO Read this second rollup (Maybach / Alt.Ego): ' +
-      maybach.brief_path +
-      '. ' +
-      'Produce the week-ahead: per business, the top 3 themes and the concrete ' +
-      'queue reorder / gap-fill dispatches to close the gap to ramp ' +
-      '(Auctus north-star = qualified discovery calls/week; ' +
-      'Alt.Ego north-star = content reach/week). ' +
-      'Internal only — draft-only, nothing sends or posts. ' +
-      'Do NOT edit compass.md / memory.md / decisions/.',
-    {
-      label: 'chairman',
-      phase: 'chairman week-ahead synthesis',
-      agentType: 'chairman',
-      engine: 'claude',
-      context_brief: rolls.brief_path,
-    }
-  );
+const chairman = await agent(
+  `Read compass.md + both north-star ramps + the TWO chief rollups in full — Rolls/Auctus: ` +
+    `${rolls && rolls.brief_path} ; Maybach/Alt.Ego: ${maybach && maybach.brief_path}. Produce the ` +
+    `week-ahead: per business, the top 3 themes and the concrete queue reorder / gap-fill dispatches ` +
+    `to close the gap to ramp (Auctus = qualified discovery calls/week; Alt.Ego = content reach/week). ` +
+    `Internal only — draft-only, nothing sends or posts. Do NOT edit compass.md / memory.md / ` +
+    `decisions/. Write your read and return its path.`,
+  { label: 'chairman', phase: 'week-ahead', agentType: 'chairman', schema: BRIEF }
+);
+log(`Chairman week-ahead: ${chairman && chairman.brief_path}`);
 
-  log('Chairman week-ahead: ' + chairman.brief_path);
-
-  return {
-    rolls_brief: rolls.brief_path,
-    maybach_brief: maybach.brief_path,
-    chairman_brief: chairman.brief_path,
-  };
-}
+return {
+  workflow: 'weekly-fleet-rollup',
+  draft_only: true,
+  rolls_brief: rolls && rolls.brief_path,
+  maybach_brief: maybach && maybach.brief_path,
+  chairman_brief: chairman && chairman.brief_path,
+};

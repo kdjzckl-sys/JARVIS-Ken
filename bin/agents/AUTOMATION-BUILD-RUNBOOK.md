@@ -6,7 +6,9 @@
 
 ## 1. Reusable workflow scripts
 
-Inert `.js` files under `C:/Users/lionelke/Downloads/JARVIS/claude/workflows/`. Nothing runs them on a schedule — they are on-demand, invoked by name from the main thread. All channel drafts are **draft-only**; apex/LinkedIn is a draft-only step that is explicitly **not** auto-sent and **not** headless-executed.
+Inert `.js` files under `C:/Users/lionelke/Downloads/JARVIS/.claude/workflows/`. Nothing runs them on a schedule — they are on-demand, invoked by name from the main thread. All channel drafts are **draft-only**; apex/LinkedIn is a draft-only step that is explicitly **not** auto-sent and **not** headless-executed.
+
+> **Post-build correction (2026-06-23):** the builders first wrote these to `claude/workflows/` (missing leading dot) and in a non-runnable API dialect (`export default function(ctx)`, `.brief_path` returns, unsupported `engine`/`context_brief` opts). Both fixed: files moved to `.claude/workflows/`, and every script rewritten to the real Workflow-tool API — top-level body, global `agent()/parallel()/phase()/log()`, a `{brief_path}` output schema threading paths forward, `parallel([() => agent(...)])` thunks, constraints folded into prompts. They now register as invocable skills and run as-is.
 
 | File | Name | What it does | Invocation |
 |------|------|--------------|------------|
