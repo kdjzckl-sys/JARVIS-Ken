@@ -185,6 +185,22 @@ export async function getQuotes(): Promise<Quote[]> {
   return mapLimit(ALL_INSTRUMENTS, 8, (inst) => resolve(inst, GROUP_OF.get(inst.key) ?? "", avKey, fredKey));
 }
 
+/**
+ * Resolve only a named subset of the watchlist — used by the "ask Kenny" route
+ * to ground an answer in the few instruments a question actually touches (plus a
+ * fixed market backdrop) without paying for the full 150-instrument sweep. Keys
+ * that don't match an instrument are silently ignored; order follows the
+ * watchlist, not the input.
+ */
+export async function getQuotesFor(keys: string[]): Promise<Quote[]> {
+  const want = new Set(keys);
+  const insts = ALL_INSTRUMENTS.filter((i) => want.has(i.key));
+  if (insts.length === 0) return [];
+  const avKey = process.env.ALPHAVANTAGE_API_KEY ?? "";
+  const fredKey = process.env.FRED_API_KEY ?? "";
+  return mapLimit(insts, 8, (inst) => resolve(inst, GROUP_OF.get(inst.key) ?? "", avKey, fredKey));
+}
+
 // ── News (RSS) ───────────────────────────────────────────────────────────
 
 function decodeEntities(s: string): string {
