@@ -19,7 +19,7 @@
 > findings). Consumed entries get `# `-commented like any other.
 
 # SSRF and the confused-deputy problem in LLM-driven browser/tool agents: how injected URLs reach localhost/link-local/file:// surfaces, and the layered defenses (origin allowlists vs OS-level egress control vs network isolation)  [ultron jarvis 2026-06-18 P1]  [done 2026-06-22]
-- MCP/npx supply-chain integrity: why a version pin without a hash-pinned lockfile still trusts the transitive tree at fetch time, and how lockfiles + pre-install close the runtime-fetch window  [ultron jarvis 2026-06-18 P2]
+# MCP/npx supply-chain integrity: why a version pin without a hash-pinned lockfile still trusts the transitive tree at fetch time, and how lockfiles + pre-install close the runtime-fetch window  [ultron jarvis 2026-06-18 P2]  [done 2026-06-24]
 - How to verify open-source repo provenance under naming-confusion / typosquat pressure — pinned-tag clones, commit verification, distinguishing canonical from copycat forks  [ultron other 2026-06-19 P1]
 - npm/Electron supply-chain attack surface at install time — install hooks (pre/post/prepare), git-submodule trust inheritance, and lockfile pinning (`npm ci` vs `npm install`)  [ultron other 2026-06-19 P1]
 - Fail-open vs fail-closed authentication on privileged local services — why a localhost bind is not an auth boundary against co-resident processes or a server-side proxy, and how to make optional auth fail closed when a surface is network-reachable  [ultron jarvis 2026-06-22 P0]
