@@ -71,3 +71,4 @@ date,company,event,from_stage,to_stage,acv,source,notes
 2026-06-16,Stanton Company REALTORS,stage-change,meeting,proposal,,bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50,via /pipeline board
 2026-06-20,Coldwell Banker Realty - Hoboken,stage-change,contacted,replied,,bmw:master,via /pipeline board
 2026-06-20,Coldwell Banker Realty - Hoboken,stage-change,replied,contacted,,bmw:master,via /pipeline board
+2026-06-24,Harper Management,stage-change,sourced,contacted,,bmw:2026-06-16-nj-ex-hudson-rentcontrol-pm,via /pipeline board
