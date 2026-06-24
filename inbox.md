@@ -323,3 +323,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-24 10:04] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-24-markets-open.md (turns=5, cost=$1.5274)
 
 [CLIP-REVIEW] UniDrive: A Unified Vision-Language and Grounding Framework for Interpretable Risk Understanding in Autonomous Driving -- guardrail (a): no entity link possible; autonomous driving domain has zero connection to any Kenneth live thread; [[autonomous-driving]] stub would be a cold orphan -- C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-06-24-unidrive-a-unified-vision-language-and-grounding-framework-f.md
+- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-06-24.md — overnight fleet rollup
