@@ -20,3 +20,4 @@ One line per run. Format: `YYYY-MM-DD | <campaign / topic> | platform | angle pi
 - 2026-06-20 18:31 | Content mode: produce 2 posts for Instagram and 2 for LinkedIn for Auctus, groun | slug: content-mode-produce-2-posts-for-instagram-and-2
 - 2026-06-20 18:58 | Produce 2 Instagram + 2 LinkedIn posts for Auctus grounded in persuasion psych f | slug: produce-2-instagram-2-linkedin-posts-for-auctus
 - 2026-06-20 19:08 | Produce 2 Instagram + 2 LinkedIn posts for Auctus grounded in persuasion psych f | slug: produce-2-instagram-2-linkedin-posts-for-auctus
+- 2026-06-24 10:00 | [Context from JARVIS/wiki/raw/agents/spotter/2026-06-22-sureflow-baseline-ai-age | slug: context-from-jarviswikirawagentsspotter2026-06-2
