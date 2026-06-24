@@ -8,6 +8,8 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-06-24] skip | Evaluating the Interpretability of Sparse Autoencoders with Concept Annotations (arXiv:2606.24716) — abstract-only, niche vision-ML topic (SAE feature extraction for CLIP/DINOv2), no live Kenneth thread, entity stubs would be cold dead-weight with no outbound wiki connections
+
 ## [2026-06-19] ingest | NRT-Bench: Multi-Turn Red-Teaming of LLM Agents in Safety-Critical Systems (arXiv:2606.20408)
 
 - Source: `raw/web/2026-06-19-llm-agent-safety-multi-turn-red-teaming-jailbreak-benchmarks.md`. arXiv cs.AI preprint, v1. Abstract only — full paper not clipped.
