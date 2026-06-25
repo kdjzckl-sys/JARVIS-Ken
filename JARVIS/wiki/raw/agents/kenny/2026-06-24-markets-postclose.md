@@ -1,9 +1,10 @@
 ---
 title: Markets read — 2026-06-24 post-close
+date: 2026-06-24
 agent: kenny
 output_type: other
 data_freshness: 2026-06-24
-session: postclose
+tags: [markets, post-close, terminal-read]
 ---
 
 # Markets read — 2026-06-24 post-close
@@ -12,45 +13,28 @@ _As of 21:04 ET._
 
 ## Tape
 
-Risk tone was mixed-to-defensive into the close — S&P 500 -0.10%, Nasdaq -0.43%, Dow the lone green flag at +0.35%, Russell 2000 near flat — then Micron's Q3 print detonated in after-hours and changed the narrative entirely. The single variable driving the day was the Fed's hawkish shadow: New Chair Warsh's June hold (funds rate held 3.50–3.75%) came with a dot plot that now embeds a 2026 hike, 9 of 18 dots pointing higher, September pricing jumping to ~70% probability. That's the macro ceiling pressing on duration and rate-sensitive growth; gold cratered through $4,000 and oil collapsed on US-Iran peace progress. The Micron print after-hours — $25.11 EPS vs. $20.20 est., Q4 guide $49–51B vs. $43.2B consensus — shifts tomorrow's open materially. The AI memory cycle is not slowing.
+MU delivered, and the binary resolved hard bull. The regular session closed mixed — SPX -0.10% to 7,358, Nasdaq -0.43% to 25,476, Dow +0.35% to 51,849 — grinding sideways all day in a holding pattern ahead of Micron at 4:30 PM. The session's own narrative (Brent pulling back, defensive rotation into industrials, Dow/NDX divergence) is almost irrelevant now. Micron's Q3 FY2026 print redefined the AI-memory supercycle: EPS $25.11 vs $20.39 est, revenue $41.5B (+346% YoY) vs $35.1B est, gross margin 84.9% record, Q4 guide $49–51B vs $43.2B consensus. MU surged 13.8% AH to ~$1,193.55. The $100B in disclosed customer agreements — HBM4 supply contracted to hyperscalers through 2027 — is not a quarterly beat; it is a structural demand confirmation. AMD, AVGO, TSM closed down 3–7% during the regular session on chip-contagion selling; all should gap up Thursday. The 48-hour binary the watchlist was set up around is now resolved. The next variable is May PCE Thursday 8:30 AM ET — that is what determines whether the MU-driven rally extends or gets capped by rate repricing.
 
 ## Moves that matter
 
-- **MU (Micron)** ~$1,197 AH (+14.1% from ~$1,049 close): Q3 EPS beat by 24%, Q4 revenue guide $49–51B vs. $43.2B est. — largest HBM beat of the cycle. Read-through is direct: data-center AI inference is absorbing DRAM at a rate Wall Street has been systematically undermodeling. Watch NVDA and AVGO for gap-open sympathy. (Yahoo Finance / CNBC, accessed 2026-06-24)
-- **GEV (GE Vernova)** $1,066 (+3.1%, YTD +58.7%): CNBC floor report from GEV's South Carolina plant — gas turbine pricing up ~300% over three years, order book sold out for years. Microsoft bought 7 turbines (~2.7GW) for Texas data-center complex. Electrification segment booked $2.4B in data-center equipment orders in Q1 alone — more than all of 2025. Power constraint is the real AI bottleneck story, and GEV is pricing like it. (TradingKey / 247WallSt, accessed 2026-06-24)
-- **Gold** ~$3,990/oz (-3%+ on the day, lowest since Nov 2025): Hawkish Fed repricing + DXY strength (DXY ~101.6, multi-month high) hit gold from both sides. Rate-hike probability surge removes the soft-landing bid; real-rate trajectory is the mechanism. (Trading Economics, accessed 2026-06-24)
-- **WTI Crude** ~$70.58/bbl (-3.6%): US-Iran peace talks advancing, Strait of Hormuz traffic normalizing, UAE exporting at ~85% of pre-war levels. Oil down ~40% from the wartime peak. War-premium bleed-out is now the dominant force — US crude inventories are at 1984 lows, but the geopolitical supply floor is falling faster. (FX Daily Report / EIA via search, accessed 2026-06-24)
-- **MRK (Merck)** ~$121.36: EC approval of Keytruda + Padcev combo plus Phase 3 tulisokibart data in ulcerative colitis. Pharma holding up while broader growth is under rate pressure — defensive rotation is a real factor this week. (TradingKey / CNBC, accessed 2026-06-24)
-- **NVDA** ~$200 (flat on the day): Holding the $200 line into Micron's number. AH the read-through is bullish — if HBM demand is structurally ahead of consensus, NVDA's compute adjacency to that demand (H100/H200 + Blackwell) gets re-rated. Watch the gap-open. (Investing.com / search, accessed 2026-06-24)
+- **MU** $1,048.51 close (-0.31%), $1,193.55 AH (+13.83%): Q3 revenue $41.5B, EPS $25.11, gross margin 84.9% (all records), Q4 guide $49–51B. $100B in HBM4 customer agreements on the earnings slides. Options had ~17% implied move priced; AH move matched it. This is the session's defining event. (Yahoo Finance / Investing.com, accessed 2026-06-24 21:04 ET)
+- **GEV** $1,057.65 (+2.19%): Power/grid bid on US government defense-priority designation for the power grid. Gas turbine prices +300% in three years on AI-datacenter demand. GridOS for Transmission dropped today. One-year return +103%; Bernstein $1,206 PT is the bull anchor. Valuation debate is live — but the demand floor is real. (Yahoo Finance, accessed 2026-06-24 21:04 ET)
+- **BLK** $982.60 (-3.22%): Private-credit redemption fear is the driver — withdrawal limits across large private-credit funds hitting listed asset managers broadly. Compounded by four rounds of headcount cuts in 18 months and $44.8M insider selling with zero insider buys. HPS integration friction is the structural overhang; this is not a one-day event. (TradingKey / Quiver Quant, accessed 2026-06-24 21:04 ET)
+- **MRK** $120.60 (+0.84%): Carrying the ATLAS-UC Phase 3 win (tulisokibart, UC — primary + key secondary endpoints met June 22) plus KEYTRUDA/WELIREG kidney cancer label expansion and CAPVAXIVE indication broadened. Pipeline-diversification-away-from-KEYTRUDA is the re-rating thesis ahead of the 2028 patent cliff. YTD +16.25%, 1Y +55%. Consensus PT $130.11. (Yahoo Finance / Merck.com, accessed 2026-06-24 21:04 ET)
+- **LLY** $1,113.10 (+0.54%): Quiet session. Mounjaro/Zepbound at ~60% US obesity/diabetes market share vs Novo's 39%. FY2026 revenue guide $82–85B, adj EPS $35.50–$37.00. One-year +44%; 52-week high $1,182. (Yahoo Finance, accessed 2026-06-24 21:04 ET)
+- **Rates + FX** — 10Y ~4.41%, 2Y ~4.16%, 30Y ~4.86%, 2s10s ~+25bps; DXY 101.61 (near 13-month high): Oil-driven disinflationary print compressed yields slightly, but long end sticky on fiscal supply. DXY strength compresses hyperscaler international revenue (MSFT, GOOGL, META all >40% ex-US). Gold $4,015 (-8% YTD), WTI $70.01 (-0.47%), Copper ~$6.10/lb — industrial demand signal confirming soft macro read-through. (TradingEconomics / Yahoo Finance, accessed 2026-06-24 21:04 ET)
 
 ## AI-infra basket
 
-GEV is the day's standout in the basket — the 300% turbine pricing surge and the Microsoft 2.7GW buy confirm the power-constraint thesis is not speculative. MU's AH print is the silicon catalyst: HBM3e absorption by hyperscalers is running well above buy-side models, which pulls forward the semiconductor capex and interconnect cycle for the rest of 2026. The networking/optical names (ANET, VRT, CRDO, COHR) and data-center REITs (DLR, EQIX) should catch a bid tomorrow if MU's after-hours holds — the capacity addition implied by the Q4 guide requires rack, cooling, interconnect, and real estate at scale. Qualcomm's $3.9B confirmed acquisition of Modular (MAX inference software, anti-CUDA positioning) is the structural subplot: the ecosystem fight around CUDA is now a funded M&A theme, not just open-source competition.
+Regular session broadly red — AMD -5.76%, AVGO -3.06%, TSM -6.69%, NVDA holding ~$200 range. Post-close picture is inverted by MU's print. The read-through cascade: NVDA (HBM customer, benefits from AI capex visibility), AMD (AI compute stack, faces most-favorable comp reset), TSM (fab throughput, directly exposed to DRAM/HBM upside), AVGO (custom silicon, was recently soft on guidance — MU's Q4 upside forces the market to question that softness). Power/grid (GEV +2.19%, ETN, PWR) held bid on the defense-priority designation. Alphabet's $4.75B Intersect Power acquisition is the hyperscaler capex signal of the week — vertical integration into ~3.6 GW solar+storage in TX/CA reduces utility-contract dependency and extends AI-compute power visibility to 2027+. DLR and EQIX quiet. HY credit spreads ~263bps OAS — still tight, but the private-credit redemption theme (BLK -3.22%) is one to watch for contagion into broader credit conditions.
 
 ## Deals & IPOs
 
-- **Qualcomm / Modular — confirmed $3.9B:** Officially closed June 24. QCOM acquires AI inference software company with direct CUDA-alternative ambition. Qualcomm issues up to 19.2M shares. Strategic logic: own the software abstraction layer so QCOM silicon can compete for inference workloads. NVDA read-through is mildly negative on the moat narrative, but CUDA's installed base is not a one-deal problem. (Bloomberg / TechStartups, accessed 2026-06-24)
-- **SpaceX post-IPO:** Shares have shed ~26% since debut, trading below $150. World's largest-ever IPO at $1.77T valuation is digesting hard. Lock-up dynamics and retail rotation the likely culprit — not a fundamental read on the business.
-- **Energy Fuels / VAC — $1.9B cash-and-stock:** Uranium/rare earth consolidation play; energy security + AI power demand underpins the thesis. Not a watchlist name but fits the AI-energy buildout macro.
+- **Alphabet / Intersect Power (~$4.75B)**: Clean-power developer with multiple GW of commissioned solar + storage. Hyperscaler vertical integration into power generation — bullish for the AI-power buildout thesis (GEV, ETN, PWR, VST) as demand-side confirmation; modestly bearish for pure-play power sellers who lose a counterparty to self-supply. (TheStreet / DealRoom, accessed 2026-06-24)
+- **SpaceX IPO**: Debuted June 12 as the largest public offering ever. xAI/SpaceX compute+satellite combination is the AI-infra megadeal context anchoring private-market AI valuations. Anthropic and OpenAI both have confidential IPO filings per market reports.
+- **Bending Spoons IPO roadshow**: Buy-and-rebuild roll-up (Eventbrite, Vimeo, WeTransfer, Evernote, AOL), targeting $1.62B at ~$19B valuation, early-July Nasdaq debut. Revenue +95% YoY to $1.31B in 2025. Pricing into a risk-off tape — watch whether the deal tightens or backs at the range midpoint. (PwC / DealRoom, accessed 2026-06-24)
+- **Global M&A pace**: On track for $4T in 2026, strongest since 2021, driven by AI/healthcare/energy. Megadeals (>$5B) now ~50% of total value. Volume down 34% H1; average deal size up ~4x. Concentration is the theme. (PwC / BCG, accessed 2026-06-24)
 
 ## The sensitivity
 
-The read flips on the September FOMC outcome. If August CPI (print Aug 13) comes in at +0.4% MoM or above — above the ~0.3% that keeps the hike at 50/50 — the 10Y breaks above 4.60% (currently ~4.45%), real rates reprice DXY higher, gold tests $3,800, and the tech multiple compression resumes hard. Conversely, a sub-0.2% print takes the hike off the table, collapses the dollar, reflates gold, and gives Nasdaq another 3–5% leg. MU's blowout after-hours gives the AI-infra basket a near-term floor regardless — but duration sensitivity governs the multiple on every growth name in the watchlist. That's the variable. Watch the August CPI print before any other catalyst.
-
----
-
-## Sources
-
-- [Stock Market Today June 24 2026 — TheStreet](https://www.thestreet.com/stock-market-today/stock-market-today-dow-jones-sp-500-nasdaq-updates-june-24-2026)
-- [Micron Q3 2026 Earnings — CNBC](https://www.cnbc.com/2026/06/24/micron-mu-earnings-report-q3-2026.html)
-- [Micron tops Q3 estimates — Yahoo Finance](https://finance.yahoo.com/technology/article/micron-to-report-third-quarter-earnings-amid-sky-high-demand-from-data-centers-113000152.html)
-- [MU Q3 Earnings Report — MarketBeat](https://www.marketbeat.com/earnings/reports/2026-6-24-micron-technology-inc-stock/)
-- [GEV moved +3.11% June 24 — TradingKey](https://www.tradingkey.com/news/market-movers/261988390-market-movers-gev-20260624)
-- [AI Bottleneck 300% Pricing Surge: GE Vernova — 247WallSt](https://247wallst.com/investing/2026/06/24/ai-bottleneck-leads-to-300-pricing-surge-is-ge-vernova-still-a-top-stock-to-buy/)
-- [Fed Holds Rates June 2026; Dot Plot Flips to Hike — StockTitan](https://www.stocktitan.net/articles/fed-rate-decision-june-17-2026)
-- [WTI Crude Oil Price Analysis June 24 2026 — FX Daily Report](https://fxdailyreport.com/wti-crude-oil-price-analysis-for-june-24-2026/)
-- [Gold Price — Trading Economics](https://tradingeconomics.com/commodity/gold)
-- [Qualcomm Confirms $3.9B Acquisition of Modular — Bloomberg](https://www.bloomberg.com/news/articles/2026-06-24/qualcomm-confirms-buying-modular-to-help-ai-market-push)
-- [Qualcomm Acquires Modular to Challenge CUDA — TechStartups](https://techstartups.com/2026/06/24/qualcomm-acquires-ai-startup-modular-in-4-billion-deal-to-challenge-nvidias-cuda-dominance/)
-- [US Treasury Yield Curve — Treasury.gov](https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics)
-- [10Y Treasury FRED — St. Louis Fed](https://fred.stlouisfed.org/series/DGS10)
+**May PCE (Thursday 8:30 AM ET)** is the flip. MU's print opens Thursday with the silicon basket gapping +3–6%, but the Fed-hike repricing (September hike probability running ~68%) is the ceiling on how far that goes. If PCE core prints 0.4%+ MoM, the 10Y breaks toward 4.65%, DXY pushes through 102, and growth multiples compress even as semis deliver earnings — the double-leg scenario where fundamentals are fine but the discount rate rises faster than estimates do. Directional magnitude: 10Y at 4.65% takes ~8% off NDX at current PEG ratios; at 4.80% it is 12–15%. The bull continuation: PCE 0.2% or softer, 10Y holds sub-4.50%, MU gap-up sustains into the close, and AMD/NVDA/TSM all recapture Tuesday's losses. Watch the 10Y 4.50% level as the intraday ceiling Thursday — above it and the MU rally fades; below it and the basket runs.
