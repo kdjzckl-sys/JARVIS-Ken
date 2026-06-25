@@ -1,0 +1,8 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - img "Alt. Ego" [ref=e4]
+    - generic [ref=e6]: Alt. Ego
+    - generic [ref=e7]: Know yourself · Build yourself · Prove yourself
+    - button "Begin Initiation" [ref=e8] [cursor=pointer]
+    - generic [ref=e9]: "— Approximate time: 20 minutes —"
+  - generic [ref=e10]: Saved
