@@ -3,9 +3,10 @@ title: Multi-Agent LLM Privacy
 type: concept
 created: 2026-06-16
 last_updated: 2026-06-16
-sources: [2026-06-16-agentleak-a-benchmark-for-internal-channel-privacy-leakage-i, 2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate]
-tags: [multi-agent, llm, privacy, security]
+sources: [2026-06-16-agentleak-a-benchmark-for-internal-channel-privacy-leakage-i, 2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate, 2026-06-24-privacy-preserving-rag-via-multi-agent-semantic-rewriting-ac]
+tags: [multi-agent, llm, privacy, security, rag]
 status: stub
+last_updated: 2026-06-24
 ---
 
 # Multi-Agent LLM Privacy

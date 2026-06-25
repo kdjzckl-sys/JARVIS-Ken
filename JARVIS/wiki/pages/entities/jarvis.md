@@ -2,8 +2,8 @@
 title: JARVIS (Kenneth's chief-of-staff system)
 type: entity
 created: 2026-05-20
-last_updated: 2026-06-19
-sources: [2026-05-20-ultron-jarvis-config-hygiene, 2026-05-20-extro-weekly-empty-state, 2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-15-generative-ai-for-managerial-decision-making-under-ambiguity, 2026-06-16-agentleak-a-benchmark-for-internal-channel-privacy-leakage-i, 2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-06-16-toolself-unifying-task-execution-and-self-reconfiguration-vi, 2026-06-17-branch-and-browse-efficient-and-controllable-web-exploration, 2026-06-17-causalt5k-diagnosing-refusal-and-failure-modes-in-trustworth, 2026-06-17-in-context-environments-induce-evaluation-awareness-in-langu, 2026-06-18-skillrevise-improving-llm-authored-agent-skills-via-trace-co, 2026-06-19-llm-agent-safety-multi-turn-red-teaming-jailbreak-benchmarks]
+last_updated: 2026-06-24
+sources: [2026-05-20-ultron-jarvis-config-hygiene, 2026-05-20-extro-weekly-empty-state, 2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-15-generative-ai-for-managerial-decision-making-under-ambiguity, 2026-06-16-agentleak-a-benchmark-for-internal-channel-privacy-leakage-i, 2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-06-16-toolself-unifying-task-execution-and-self-reconfiguration-vi, 2026-06-17-branch-and-browse-efficient-and-controllable-web-exploration, 2026-06-17-causalt5k-diagnosing-refusal-and-failure-modes-in-trustworth, 2026-06-17-in-context-environments-induce-evaluation-awareness-in-langu, 2026-06-18-skillrevise-improving-llm-authored-agent-skills-via-trace-co, 2026-06-19-llm-agent-safety-multi-turn-red-teaming-jailbreak-benchmarks, 2026-06-24-privacy-preserving-rag-via-multi-agent-semantic-rewriting-ac]
 tags: [jarvis, infrastructure, system, internal]
 status: draft
 ---

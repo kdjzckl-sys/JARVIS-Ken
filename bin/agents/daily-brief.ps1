@@ -58,7 +58,7 @@ if (-not $briefText -and (Test-Path $ChairmanWiki)) {
         Where-Object { $_.LastWriteTime -ge $cutoff } |
         Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if ($recent) {
-        $briefText = Get-Content $recent.FullName -Raw
+        $briefText = Get-Content $recent.FullName -Raw -Encoding UTF8
         $briefRel  = "JARVIS/wiki/raw/agents/chairman/$($recent.Name)"
     }
 }
@@ -68,7 +68,7 @@ if (-not $briefText -and (Test-Path $ChairmanRuntime)) {
         Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if ($json) {
         try {
-            $parsed = Get-Content $json.FullName -Raw | ConvertFrom-Json
+            $parsed = Get-Content $json.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
             if ($parsed.result) {
                 $briefText = $parsed.result
                 $briefRel  = "runtime/agents/chairman/$($json.Name) (fallback; wiki brief not found)"
@@ -82,7 +82,7 @@ $digestText = $null
 $digestRel  = $null
 $digestFile = Join-Path $ChairmanWiki "morning-digest-$Date.md"
 if (Test-Path $digestFile) {
-    $digestText = Get-Content $digestFile -Raw
+    $digestText = Get-Content $digestFile -Raw -Encoding UTF8
     $digestRel  = "JARVIS/wiki/raw/agents/chairman/morning-digest-$Date.md"
 }
 
@@ -200,7 +200,7 @@ $humanScaffold = @"
 "@
 
 if (Test-Path $DailyPath) {
-    $existing = Get-Content $DailyPath -Raw
+    $existing = Get-Content $DailyPath -Raw -Encoding UTF8
     if ($existing -match [regex]::Escape($START)) {
         $pattern = "(?s)$([regex]::Escape($START)).*?$([regex]::Escape($END))"
         $updated = [regex]::Replace($existing, $pattern, [System.Text.RegularExpressions.MatchEvaluator]{ param($m) $managed })
