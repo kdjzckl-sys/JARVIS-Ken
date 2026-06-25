@@ -8,6 +8,15 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-06-24] ingest | Privacy-Preserving RAG via Multi-Agent Semantic Rewriting (arXiv:2606.24623)
+
+- Source: `raw/web/2026-06-24-privacy-preserving-rag-via-multi-agent-semantic-rewriting-ac.md`. arXiv cs.AI preprint, v1. Abstract only — full paper not clipped.
+- New pages: `pages/sources/2026-06-24-privacy-preserving-rag-via-multi-agent-semantic-rewriting-ac` (source, draft); `pages/concepts/privacy-preserving-rag` (concept stub, founding source).
+- Touched: `[[jarvis]]` (added source to frontmatter + Sources section; 14→15 sources; `last_updated` bumped to 2026-06-24). `[[auctus-systems-and-ops]]` (added source to frontmatter + Web research section; 18→19 sources; `last_updated` bumped to 2026-06-24). `[[multi-agent-llm-privacy]]` (added source to frontmatter; added "Defense: retrieval-time sanitization" section + two-surface model framing; 2→3 sources; `last_updated` bumped to 2026-06-24). `index.md` updated (new source row, new concept row, [[jarvis]] and [[auctus-systems-and-ops]] descriptions updated to 15/19 sources + paper #12 mention).
+- Load-bearing claim: **Targeted information exposure in LLaMA-3-8B reduced from 144 instances to 1** via three-agent offline sanitization pipeline on ChatDoctor/Wiki-PII datasets (targeted attack setting). Zero online latency. BLEU-1 0.122 vs SAGE 0.117 — semantic fidelity marginally better than existing baseline. One source, abstract only — treat as preliminary.
+- §4a connection check: source page links [[jarvis]] (entity, one hop) ✓ and [[auctus-systems-and-ops]] (entity, one hop) ✓. New concept stub [[privacy-preserving-rag]] links [[jarvis]] + [[auctus-systems-and-ops]] (both entities, one hop each) ✓. Both entity pages back-reference the source in frontmatter + Sources/Web research sections ✓. No orphans.
+- Cluster note: this is paper #12 in the JARVIS multi-agent architecture cluster. Adds retrieval-time privacy sanitization as a 12th design axis. Pairs with [[multi-agent-llm-privacy]] (AgentLeak — inter-agent channel leakage at 68.8%) to complete a two-surface privacy model for RAG-augmented multi-agent systems: (1) retrieval-time leakage via malicious prompts eliciting PII from retrieved content; (2) channel leakage through inter-agent messages. Auctus implications: both surfaces apply to any RAG-based healthcare or RE client deliverable — add both to the delivery checklist.
+
 ## [2026-06-24] skip | Federal Reserve Board annual bank stress test 2026 — auto-clipper captured only the page title (repeated three times), no body content, no quantitative findings; nothing to write a source page from
 
 ## [2026-06-24] skip | UniDrive: A Unified Vision-Language and Grounding Framework for Interpretable Risk Understanding in Autonomous Driving (arXiv:2606.24759) — abstract-only, autonomous driving perception paper, zero connection to Kenneth's live threads (Auctus/Alt. Ego/PropSignal/finance/athletics/philosophy); guardrail (a) flagged: no entity link possible without fabricating relevance; [[autonomous-driving]] stub would be cold orphan
