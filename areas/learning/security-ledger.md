@@ -37,6 +37,7 @@
 - 2026-06-24 | propsignal | hardcoded committed credential (demo@propsignal.ai / known owner-role password in scripts/seed_test_user.py, burned into git history) | open | P1; delete the auth user from any project it ran against, move pw to required env, gate to dev-only. History rotation = account deletion, not file edit
 - 2026-06-24 | propsignal | RLS is sole tenant boundary for toggle/deleteSavedSearch (.eq(id) only, no org filter, not routed through _authorize_org_run) — migration 006 dj_modify policy IS correct but unverified-live | open | P2; verify rowsecurity=true + dj_modify present on prod DB AND add belt .eq(org_id). The two discovery writes that bypass the FastAPI authz gate
 - 2026-06-24 | propsignal | per-user rate limiter is single-process in-memory; effective limit = limit×worker_count if deploy scales past 1 uvicorn worker (partner-API budget protection silently weakens) | open | P2; pin --workers 1 + document as security constraint; Redis bucket store when scaling
+- 2026-06-24 | propsignal | member_role(uuid) still on authenticated EXECUTE RPC surface (advisor lint 0029) — no policy/frontend ref, only called internally by definer log_audit; migration 017 left it KEPT out of caution | open | P3; safe to add REVOKE EXECUTE ... FROM authenticated to 017 (idempotent; likely already a no-op since 008 revoked PUBLIC and nothing GRANTs it to authenticated). Verify prod proacl. Not a gate blocker
 
 ## Ruled-out false positives
 
