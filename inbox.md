@@ -17,10 +17,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 [DECIDE] **Alt. Ego Brotherhood positioning** — Maybach: Rosebud now owns solo "know-yourself" axis; proposed: lock Brotherhood as load-bearing beta differentiator (identity made social+provable), promoting it from "third world, later" to must-ship beta. Candidate `/compass refresh`. Answer at `runtime/agent-replies/20260621-183459-maybach-0.md`. Brief: `JARVIS/wiki/raw/agents/maybach/2026-06-21-altego-rollup.md`
 
-[DECIDE] **bugatti watchlist** — 5+ consecutive dead runs since 2026-05-23. Either seed `areas/alt-ego/bugatti/watchlist.md` (ready candidates from state.md: Finch persona layer, AI Dungeon Voyage, Rosebud, a16z mentor/coach pivot) OR kill the Wed/Sat schedule.
-
-[DECIDE] **ferrari queue** — 5+ consecutive dead runs since 2026-05-25. Either seed `areas/alt-ego/ferrari/queue.md` (seeds from state.md: Cluely cross-platform follow-up, consumer-AI competitive-landscape threats) OR kill the Mon/Thu schedule.
-
 ---
 
 [?] 2026-05-15 — "I need to reach 1 Million USD revenue in 2 weeks for Auctus Systems & Ops" (timeframe long past; likely aspirational voice note)

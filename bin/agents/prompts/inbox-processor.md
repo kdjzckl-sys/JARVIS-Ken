@@ -38,6 +38,7 @@ Two classes you do NOT move — leave them in `inbox.md`, tagged, for Kenneth:
 
 ## Constraints (HARD RULES)
 
+- **Never assert current system/operational state from old log lines.** Inbox lines are timestamped and often weeks stale. A May line like "bugatti watchlist empty" or "X failed" describes that moment, NOT today. Do NOT distill stale status/escalation lines into present-tense claims (e.g. "N consecutive dead runs", "schedule is broken"). If a status line is older than ~7 days, treat it as expired log noise and DELETE it; never promote it to a `[DECIDE]`/task as if it were live. You cannot see runtime logs — if you can't confirm a condition is current from the inbox alone, do not assert it.
 - Never invent a classification. Bias toward `[?]` over a wrong route — guessing violates the no-fabrication rule.
 - Never OVERWRITE a destination file — append only.
 - Do NOT edit `compass.md`, `memory.md`, or anything under `decisions/` — sacred per the standing brief.
