@@ -8,6 +8,8 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-06-24] skip | Federal Reserve Board annual bank stress test 2026 — auto-clipper captured only the page title (repeated three times), no body content, no quantitative findings; nothing to write a source page from
+
 ## [2026-06-24] skip | UniDrive: A Unified Vision-Language and Grounding Framework for Interpretable Risk Understanding in Autonomous Driving (arXiv:2606.24759) — abstract-only, autonomous driving perception paper, zero connection to Kenneth's live threads (Auctus/Alt. Ego/PropSignal/finance/athletics/philosophy); guardrail (a) flagged: no entity link possible without fabricating relevance; [[autonomous-driving]] stub would be cold orphan
 
 ## [2026-06-24] skip | Evaluating the Interpretability of Sparse Autoencoders with Concept Annotations (arXiv:2606.24716) — abstract-only, niche vision-ML topic (SAE feature extraction for CLIP/DINOv2), no live Kenneth thread, entity stubs would be cold dead-weight with no outbound wiki connections
