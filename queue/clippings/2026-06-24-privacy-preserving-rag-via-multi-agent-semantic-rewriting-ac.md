@@ -2,7 +2,7 @@
 source_id: 2026-06-24-privacy-preserving-rag-via-multi-agent-semantic-rewriting-ac
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-06-24-privacy-preserving-rag-via-multi-agent-semantic-rewriting-ac.md
 queued: 2026-06-24 21:12:27
-status: pending
+status: ingested
 ---
 
 # Brief: Privacy-Preserving RAG via Multi-Agent Semantic Rewriting

@@ -329,3 +329,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-24 21:13] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-24-markets-postclose.md (turns=10, cost=$1.4841)
 [2026-06-24 21:14] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-24-markets-postclose.md (turns=1, cost=$1.6526)
 [2026-06-24 21:15] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-24-markets-postclose.md (turns=7, cost=$0.3692)
+- [2026-06-24 21:12] clipping ingested (auto): **Privacy-Preserving RAG via Multi-Agent Semantic Rewriting: Achieving Confidentiality Without Compromising Contextual Fidelity**
