@@ -325,3 +325,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [CLIP-REVIEW] UniDrive: A Unified Vision-Language and Grounding Framework for Interpretable Risk Understanding in Autonomous Driving -- guardrail (a): no entity link possible; autonomous driving domain has zero connection to any Kenneth live thread; [[autonomous-driving]] stub would be a cold orphan -- C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-06-24-unidrive-a-unified-vision-language-and-grounding-framework-f.md
 - [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-06-24.md — overnight fleet rollup
 - [2026-06-24 21:02] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-06-24 21:08] clipping ingested (auto): **Federal Reserve Board's annual bank stress test confirms that large banks are well positioned to weather a severe recession and able to continue to lend to households and businesses**
