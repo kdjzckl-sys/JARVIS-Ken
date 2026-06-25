@@ -527,6 +527,8 @@ Abstract-only clip, narrow travel-assistant WTP domain, no live Kenneth thread; 
 
 Content-empty auto-clip — Web Clipper captured only the page title and the word "Comments", no article body. The underlying claim (Claude Code's extended-thinking output is a post-hoc summary, not authentic in-context reasoning) would touch [[jarvis]], but there is nothing to extract or ingest without article text. Re-clip from https://patrickmccanna.net/the-text-in-claude-codes-extended-thinking-output-is-not-authentic/ if the content is needed.
 
+## [2026-06-24] skip | Anthropic says Alibaba illicitly extracted Claude AI model capabilities (Reuters, 2026-06-24) — content-empty auto-clip; Web Clipper captured only the Hacker News wrapper (title + "Comments"), no article body. Would create [[anthropic]] + [[alibaba]] stubs with no anchor claims. Re-clip from https://www.reuters.com/world/china/anthropic-says-alibaba-illicitly-extracted-claude-ai-model-capabilities-2026-06-24/ if the content is needed.
+
 ## [2026-06-19] skip | AutoPass: Evidence-Guided LLM Agents for Compiler Performance Tuning (arXiv:2606.20373)
 
 Compiler optimization for LLVM (x86-64 / ARM64) — outside every live Kenneth thread. The multi-agent framing doesn't transfer: the paper's contribution lives in compiler IR analysis and binary-performance feedback loops, not in dispatch design, memory, reasoning quality, or any axis the JARVIS cluster tracks. Force-linking to [[jarvis]] would be noise. Zero entity connection that isn't a stretch.
