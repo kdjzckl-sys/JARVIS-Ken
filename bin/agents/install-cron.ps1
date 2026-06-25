@@ -69,6 +69,46 @@ foreach ($entry in $global:JarvisAgentRegistry) {
     Write-Host "Registered $TaskName  ($schedLabel)" -ForegroundColor Green
 }
 
+# --- Daily brief delivery task ---------------------------------------------
+#
+# NOT a claude-agent run -- a plain deterministic PS script that lands the
+# Chairman's 05:00 executive steer into journal/daily/<date>.md (the surface
+# Kenneth actually opens). Registered here so the whole schedule lives in one
+# auditable place. Fires at 05:45, after the Chairman's 05:00 run lands.
+$DailyBriefScript = Join-Path $RepoRoot "bin\agents\daily-brief.ps1"
+if (Test-Path $DailyBriefScript) {
+    $dbTask    = "JARVIS-Daily-Brief"
+    $dbTrigger = New-ScheduledTaskTrigger -Daily -At "05:45"
+    $dbAction  = New-ScheduledTaskAction `
+        -Execute "powershell.exe" `
+        -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$DailyBriefScript`"" `
+        -WorkingDirectory $RepoRoot
+    $dbSettings = New-ScheduledTaskSettingsSet `
+        -AllowStartIfOnBatteries `
+        -DontStopIfGoingOnBatteries `
+        -StartWhenAvailable `
+        -MultipleInstances IgnoreNew
+    $dbSettings.ExecutionTimeLimit = "PT10M"
+    $dbPrincipal = New-ScheduledTaskPrincipal `
+        -UserId $env:USERNAME `
+        -LogonType Interactive `
+        -RunLevel Limited
+
+    if (Get-ScheduledTask -TaskName $dbTask -ErrorAction SilentlyContinue) {
+        Unregister-ScheduledTask -TaskName $dbTask -Confirm:$false
+    }
+    Register-ScheduledTask `
+        -TaskName $dbTask `
+        -Action $dbAction `
+        -Trigger $dbTrigger `
+        -Settings $dbSettings `
+        -Principal $dbPrincipal `
+        -Description "Delivers the Chairman 05:00 executive steer into journal/daily/<date>.md. Deterministic, no LLM call." | Out-Null
+    Write-Host "Registered $dbTask  (daily @ 05:45)" -ForegroundColor Green
+} else {
+    Write-Host "Skipped JARVIS-Daily-Brief -- $DailyBriefScript not found." -ForegroundColor DarkGray
+}
+
 # ─── Autoresearch tasks (per-agent) ──────────────────────────────────────
 #
 # One task per agent tagged with an Autoresearch field in the registry. Each

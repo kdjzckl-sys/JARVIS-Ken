@@ -330,3 +330,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-24 21:14] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-24-markets-postclose.md (turns=1, cost=$1.6526)
 [2026-06-24 21:15] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-24-markets-postclose.md (turns=7, cost=$0.3692)
 - [2026-06-24 21:12] clipping ingested (auto): **Privacy-Preserving RAG via Multi-Agent Semantic Rewriting: Achieving Confidentiality Without Compromising Contextual Fidelity**
+[2026-06-24T22:32:55] [P1] ultron escalation — propsignal: Hardcoded demo owner credential (demo@propsignal.ai / known pw) committed in scripts/seed_test_user.py — delete the auth user before client link ships  Brief: JARVIS/wiki/raw/agents/ultron/2026-06-24-prop-signal-discovery-crm-audit.md

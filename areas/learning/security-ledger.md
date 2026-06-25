@@ -34,6 +34,9 @@
 - 2026-06-22 | jarvis | HTTP channel shell-no-confirm is accidental (on_confirm never wired) not designed; wiring voice confirm or confirm_before_run:false opens unconfirmed allowlisted shell to the phone | open | P1; pin _shell to voice-only channel regardless of confirm wiring. Same plumbing risk for sms/email channels — audit those next
 - 2026-06-22 | jarvis | /api/handle (no-login proxy holding token server-side) has no Origin/CSRF/preflight defense — hostile page on phone can fire side-effects (dispatch/vault-write) without reading reply | open | P1; enforce allowlisted Origin + forced-preflight custom header
 - 2026-06-22 | jarvis | tailnet=auth-boundary for a shell-capable surface is honor-system (Funnel-off + node-sharing both manual, single mistake = total compromise, no cockpit-level command auth behind it) | open | P1; add Tailscale ACL tag and/or a passphrase gate on the command path only (view can stay open)
+- 2026-06-24 | propsignal | hardcoded committed credential (demo@propsignal.ai / known owner-role password in scripts/seed_test_user.py, burned into git history) | open | P1; delete the auth user from any project it ran against, move pw to required env, gate to dev-only. History rotation = account deletion, not file edit
+- 2026-06-24 | propsignal | RLS is sole tenant boundary for toggle/deleteSavedSearch (.eq(id) only, no org filter, not routed through _authorize_org_run) — migration 006 dj_modify policy IS correct but unverified-live | open | P2; verify rowsecurity=true + dj_modify present on prod DB AND add belt .eq(org_id). The two discovery writes that bypass the FastAPI authz gate
+- 2026-06-24 | propsignal | per-user rate limiter is single-process in-memory; effective limit = limit×worker_count if deploy scales past 1 uvicorn worker (partner-API budget protection silently weakens) | open | P2; pin --workers 1 + document as security constraint; Redis bucket store when scaling
 
 ## Ruled-out false positives
 
