@@ -22,3 +22,13 @@ The outbound fleet (bmw → dyno → cruise/apex/paddock/spark, replies → lamb
 
 ## Recent context
 2026-06-20 — North-star set (qualified calls/wk) and ramp defined as part of the Chairman autonomy build.
+
+---
+_inbox-processor update 2026-06-24_
+
+## Open threads (added)
+- **[P0] Stanton Company REALTORS** — 8 days stale (last touch Jun 16), 3rd consecutive Chairman P0. Cruise sequences staged and awaiting send approval. Act today. Brief: `JARVIS/wiki/raw/agents/chairman/2026-06-24-executive-brief.md`
+- **64 contacted leads, 11-12 days cold** — Cruise follow-up sequences drafted and ready at `areas/auctus/cruise/2026-06-21-draft-approval-ready-cold-email-follow-up-sequen/brief.md`. Pipeline frozen until Kenneth approves batch send.
+
+## Recent context (added)
+2026-06-24 — Chairman flagged both Stanton (P0) and leads cold (P1) for the 3rd time. Sequences are staged; Kenneth is the only blocker.

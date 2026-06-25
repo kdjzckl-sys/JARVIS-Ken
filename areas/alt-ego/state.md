@@ -26,3 +26,14 @@ Pre-beta identity-intelligence platform (Astra = Know Yourself, Higher-Self = Bu
 
 ## Recent context
 2026-06-20 — North-star set (content reach/wk) and content engine direction confirmed as part of the Chairman autonomy build.
+
+---
+_inbox-processor update 2026-06-24_
+
+## Open threads (added)
+- **Alt. Ego 6-step deploy checklist** — code done; hands-only work remaining: (1) deploy `server/` (Vercel/Render) + host `alt-ego-app.html`, (2) set prod env vars (AUTH_MODE, SUPABASE_*, CORS_ORIGIN, CREDENTIAL_SIGNING_SECRET, ADMIN_TOKEN, ANTHROPIC_API_KEY, TRUST_PROXY_HOPS), (3) Supabase Auth: enable Google provider + set Site URL/Redirect URLs, (4) seed courses (`npm run seed:courses`), (5) schedule `npm run generate:course`, (6) browser smoke test. Repo: `C:\Users\lionelke\Downloads\Alt.-Ego-\`. Supabase: Alt-Ego (oinualxjxvyyysxypdfj). Aug 1 beta = ~38 days. Foundation milestone (account + cadence) due early July.
+- **Brotherhood positioning decision** (maybach question id: 20260621-183459-maybach-0) — Rosebud (Bessemer/Tim Ferriss-backed) now owns solo "know-yourself" axis; proposed: lock Brotherhood as load-bearing beta differentiator (identity made social+provable). Awaiting Kenneth's call. Answer at `runtime/agent-replies/20260621-183459-maybach-0.md`. Brief: `JARVIS/wiki/raw/agents/maybach/2026-06-21-altego-rollup.md`
+
+## Recent context (added)
+2026-06-22 — Deploy unblocked: demo→real login + Higher-Self course system code complete. All remaining work is Kenneth's hands-only (6 steps above).
+2026-06-24 — Chairman P1 (3rd flag): Aug 1 beta 38 days out; foundation milestone (account + cadence live) due early July; Brotherhood positioning unanswered 3 days.
