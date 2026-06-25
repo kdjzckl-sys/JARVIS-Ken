@@ -267,6 +267,25 @@ $global:JarvisAgentRegistry = @(
         Model          = "claude-sonnet-4-6"
         Description    = "Auctus competitive-intel — watches Sureflow + peers, diffs offers/pricing/tactics, feeds the Chairman."
     },
+    # ── Inbox hygiene lane. The inbox-processor drains inbox.md daily: deletes
+    #    auto-generated log noise (agent run notifications, SHELL-DENIED lines),
+    #    classifies human items, routes the confident ones to areas/projects/
+    #    research, and leaves only [?]/[DECIDE] for Kenneth. Fixes the "inbox is a
+    #    318-item graveyard" failure — /morning was the only thing that routed it,
+    #    and /morning is manual. Runs 06:15 (after the chairman digest, before the
+    #    07:00 workers). Sonnet — classification, not research. Draws shared pool.
+    #    NO Autoresearch (a routing pass, not a scored brief).
+    @{
+        Agent          = "inbox-processor"
+        TaskName       = "JARVIS-Agent-Inbox"
+        PromptTemplate = "inbox-processor.md"
+        Daily          = $true
+        At             = "06:15"
+        MaxInputTokens = 300000
+        MaxTurns       = 25
+        Model          = "claude-sonnet-4-6"
+        Description    = "Inbox hygiene — drains log noise, classifies + routes inbox.md items, leaves only [?]/[DECIDE]. Internal only; append-only; no re-dispatch."
+    },
     # ── NEW (build-not-activated 2026-06-23): added by automation build ──
     #    These two entries are written but NOT yet registered — install-cron.ps1
     #    has not been re-run. They become live Scheduled Tasks only on the next
