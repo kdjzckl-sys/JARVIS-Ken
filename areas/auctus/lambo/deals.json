@@ -1,6 +1,6 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-06-24",
+  "updated": "2026-06-26",
   "deals": [
     {
       "id": "bond-new-york",
@@ -20974,38 +20974,6 @@
         "email": "rstevenson@genesismedical.org or first.last@"
       },
       "notes": "CFO not CMO/COO — wedge needs to be framed in CFO language (recaptured-revenue per slot vs. no-show loss). 8+ offices north of Pittsburgh. Founded 1995. Practice Administrator title not surfaced — recommend phone-verify before send. · Signal: Self-describes as largest still independent primary care practice serving the Greater North Hills — defensive positioning vs. health-system rollup = ops-investment receptive · src: genesismedical.org + Western PA Healthcare News · BMW fit 4 / signal 2 / reach 3 · Pittsburgh, PA",
-      "created": "2026-06-24",
-      "updated": "2026-06-24"
-    },
-    {
-      "id": "mig-real-estate-marin-investment-group",
-      "title": "MIG Real Estate (Marin Investment Group)",
-      "subtitle": "Anthony Marin · Founder / Broker",
-      "stage": "sourced",
-      "acv": null,
-      "next_action": "Work / contact",
-      "next_touch": "",
-      "source": "bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50",
-      "priority": null,
-      "qual": {
-        "fit": 46,
-        "intent": 0,
-        "score": 46,
-        "band": "warm",
-        "checklist": {
-          "budget": false,
-          "authority": true,
-          "need": true,
-          "timeline": false
-        },
-        "disqualified": false,
-        "reason": ""
-      },
-      "channels": {
-        "email": "info@mig.properties",
-        "phone": "973-771-5170"
-      },
-      "notes": "single-source on DM (Anthony Marin from search - VERIFY). 'Technology-forward' = high AI-receptivity. DATED regulatory trigger. Net-new vs master. · Signal: Newark P.L. 2025 c.085 rent-control registration + self-billed 'technology-forward' Ironbound multifamily PM = the build that proves the positioning (2025-01-01) · src: Newark ordinance + mig.properties + expertise.com · BMW fit 5 / signal 4 / reach 4 · Newark, NJ",
       "created": "2026-06-24",
       "updated": "2026-06-24"
     }
