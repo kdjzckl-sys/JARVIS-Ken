@@ -2,7 +2,7 @@
 source_id: 2026-06-26-where-do-models-find-happiness-emotion-vectors-in-open-sourc
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-06-26-where-do-models-find-happiness-emotion-vectors-in-open-sourc.md
 queued: 2026-06-26 11:08:50
-status: pending
+status: ingested
 ---
 
 # Brief: Emotion Vectors Generalize Across Open LLMs
