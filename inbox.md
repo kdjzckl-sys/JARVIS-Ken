@@ -26,3 +26,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-05-24 — "[UNROUTED] park the auctus website work" (x2, stale May park commands — work has moved on)
 [?] 2026-05-30 — "like what's it called like exams ended I built Jarvis out basically." (voice fragment)
 [?] 2026-06-18 13:47–14:24 — ~60 ambient voice captures; appears to be background audio from graduation-related events (overheard family/classmate conversations, basketball, ceremony). No work intent. All noise — flag if any line has meaning Kenneth wants to recover.
+[2026-06-26T11:00:02] [P0] chairman escalation — auctus: Stanton Company REALTORS now 10 DAYS stale — deal may already be cold; last viable follow-up window is TODAY (2026-06-26)  Brief: JARVIS/wiki/raw/agents/chairman/2026-06-26-executive-brief.md
+[2026-06-26 11:00] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-06-26T10-43-26.log) (turns=1, cost=$0.5524)
+[2026-06-26 10:59] Vision→Ultron (Wire 2): repo-provenance-vs-typosquat-identity applies to jarvis, alt-ego — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-06-26-repo-provenance-vs-typosquat-identity.md
