@@ -1,8 +1,10 @@
 ---
-title: Markets read — 2026-06-26 open
-agent: kenny
 output_type: other
 data_freshness: 2026-06-26
+source: kenny-terminal
+session: open
+title: Markets read — 2026-06-26 open
+agent: kenny
 source_urls: ["https://www.thestreet.com/stock-market-today/stock-market-today-dow-jones-sp-500-nasdaq-updates-june-26-2026", "https://finance.yahoo.com/technology/live/tech-stocks-live-tech-sells-off-as-openai-weighs-delaying-ipo-until-2027-143422690.html", "https://www.tradingkey.com/analysis/stocks/us-stocks/261992650-openai-ipo-delayed-2027-softbank-ai-bet-valuation-test-stock-price-plummets-12-tradingkey", "https://finance.yahoo.com/markets/bonds/", "https://fred.stlouisfed.org/series/T10Y2Y", "https://stockanalysis.com/stocks/gev/", "https://finance.yahoo.com/quote/MU/", "https://finance.yahoo.com/quote/TSM/", "https://finance.yahoo.com/quote/AMD/", "https://stockanalysis.com/stocks/vst/", "https://finance.yahoo.com/quote/CEG/history/"]
 ---
 
