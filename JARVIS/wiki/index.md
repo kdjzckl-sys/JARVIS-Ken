@@ -147,6 +147,7 @@ _Ideas, frameworks, theories, methods, mental models._
 - [[mobility]] — mechanical capacity to move correctly under load; foundational not recovery (draft) (3 sources)
 - [[movement-patterns]] — 5-pattern integrative framework (squat/hinge/lunge/push/pull) as the unit of programming (draft) (1 source)
 - [[multi-agent-debate]] — multi-agent debate (MAD) architecture; core failure mode: homogeneous reasoning paths → majority-voting degeneracy without path diversity seeding; DynaDebate fix (path generation, process critique, verification agent); pairs with [[multi-agent-llm-privacy]] as the two-failure-mode model (stub) (1 source)
+- [[mcp-tool-poisoning]] — Tool Poisoning Attacks against MCP; single-tool baseline detectable by inspection; ShareLock (founding source) distributes malicious instructions as Shamir secret shares across multiple tool descriptions — information-theoretic secrecy per tool, >90% ASR; per-tool inspection insufficient in multi-tool environments; applies to JARVIS MCP stack + Auctus multi-agent builds (stub) (1 source)
 - [[multi-agent-llm-privacy]] — internal-channel leakage in multi-agent LLM systems; C2 (inter-agent messages, 68.8%) ≥ C1 (final output, 27.2%); output-only audits structurally miss most exposure; applies to JARVIS dispatch + Auctus multi-agent builds (stub) (2 sources)
 - [[muscle-fiber-types]] — slow-twitch vs fast-twitch; largely genetic; sport-fit implications (stub) (1 source)
 - [[philosophy]] — long-term reading thread (stub)

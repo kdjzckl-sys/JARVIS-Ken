@@ -2,7 +2,7 @@
 source_id: 2026-06-26-sharelock-a-stealthy-multi-tool-threshold-poisoning-attack-a
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-06-26-sharelock-a-stealthy-multi-tool-threshold-poisoning-attack-a.md
 queued: 2026-06-26 10:59:15
-status: pending
+status: ingested
 ---
 
 # Brief: ShareLock — Multi-Tool MCP Poisoning via Shamir's Threshold Scheme

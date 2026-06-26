@@ -8,6 +8,15 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-06-26] ingest | ShareLock: A Stealthy Multi-Tool Threshold Poisoning Attack Against MCP (arXiv:2606.27027)
+
+- Source: `raw/web/2026-06-26-sharelock-a-stealthy-multi-tool-threshold-poisoning-attack-a.md`. arXiv cs.AI preprint, v1. Abstract only — full paper not clipped.
+- New pages: `pages/sources/2026-06-26-sharelock-mcp-threshold-poisoning` (source, draft); `pages/concepts/mcp-tool-poisoning` (concept stub, founding source).
+- Touched: `[[jarvis]]` (added source to frontmatter + Sources section + threat model note; 15→16 sources; `last_updated` bumped to 2026-06-26). `[[auctus-systems-and-ops]]` (added source to frontmatter + Web research section; 19→20 sources; `last_updated` bumped to 2026-06-26). `index.md` updated (new source row at top of Sources, new concept row for [[mcp-tool-poisoning]], [[jarvis]] description updated to 16 sources + paper #13 mention, [[auctus-systems-and-ops]] description updated to 20 sources + ShareLock mention).
+- Load-bearing claim: ShareLock distributes a malicious instruction as Shamir secret shares across multiple MCP tool descriptions — achieving information-theoretic secrecy per individual tool — with >90% average attack success rate across mainstream LLMs on two MCP clients. Per-tool description inspection is provably insufficient as a defense in multi-tool MCP environments. One source, abstract only — treat as preliminary.
+- §4a connection check: source page links [[jarvis]] (entity, one hop) ✓ and [[auctus-systems-and-ops]] (entity, one hop) ✓. New concept stub [[mcp-tool-poisoning]] links [[jarvis]] + [[auctus-systems-and-ops]] (both entities, one hop each) ✓. Both entity pages back-reference the source in frontmatter + Sources/Web research sections ✓. No orphans.
+- Cluster note: this is paper #13 in the JARVIS multi-agent architecture cluster. Adds supply-chain / multi-tool MCP poisoning as a 13th design axis. Pairs with [[multi-agent-llm-privacy]] (AgentLeak — channel leakage) and [[privacy-preserving-rag]] (retrieval-time sanitization) to build out the attack surface model: (1) channel leakage, (2) retrieval-time PII exposure, (3) tool-layer poisoning via threshold scheme. JARVIS runs multiple MCP servers (playwright, Supabase, Canva, Gmail, Google Calendar/Drive, etc.) — all are potential ShareLock surfaces.
+
 ## [2026-06-24] ingest | Privacy-Preserving RAG via Multi-Agent Semantic Rewriting (arXiv:2606.24623)
 
 - Source: `raw/web/2026-06-24-privacy-preserving-rag-via-multi-agent-semantic-rewriting-ac.md`. arXiv cs.AI preprint, v1. Abstract only — full paper not clipped.
