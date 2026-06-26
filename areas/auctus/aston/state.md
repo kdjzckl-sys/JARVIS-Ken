@@ -21,3 +21,4 @@ One line per run. Format: `YYYY-MM-DD | <campaign / topic> | platform | angle pi
 - 2026-06-20 18:58 | Produce 2 Instagram + 2 LinkedIn posts for Auctus grounded in persuasion psych f | slug: produce-2-instagram-2-linkedin-posts-for-auctus
 - 2026-06-20 19:08 | Produce 2 Instagram + 2 LinkedIn posts for Auctus grounded in persuasion psych f | slug: produce-2-instagram-2-linkedin-posts-for-auctus
 - 2026-06-24 10:00 | [Context from JARVIS/wiki/raw/agents/spotter/2026-06-22-sureflow-baseline-ai-age | slug: context-from-jarviswikirawagentsspotter2026-06-2
+2026-06-26 | Property management 24/7 front door (FrontDesk + TriageLine bundle, from 06-22 Mercedes brief) | LinkedIn + Email | LinkedIn: Angle 1 the-2am-call (avoidance/loss); Email: conservative + assertive cold variants | slug: 2026-06-26-pm-247-front-door
