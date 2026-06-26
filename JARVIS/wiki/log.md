@@ -8,6 +8,14 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-06-26] ingest | Where Do Models Find Happiness? Emotion Vectors in Open-Source LLMs (arXiv:2606.26987)
+
+- Source: `raw/web/2026-06-26-where-do-models-find-happiness-emotion-vectors-in-open-sourc.md`. arXiv cs.AI preprint, v1. Abstract only — full paper not clipped. Open-source code and dataset available.
+- New pages: `pages/sources/2026-06-26-where-do-models-find-happiness-emotion-vectors-in-open-sourc` (source, draft); `pages/concepts/llm-emotion-vectors` (concept stub, founding source).
+- Touched: `[[jarvis]]` (added source to frontmatter + Sources section; 16→17 sources). `[[alt-ego]]` (added source to frontmatter + Sources section; 9→10 sources; `last_updated` bumped to 2026-06-26). `index.md` updated (new source row at top of Sources, new concept row for [[llm-emotion-vectors]], [[jarvis]] and [[alt-ego]] descriptions updated).
+- Load-bearing claim: valence geometry is architecture-general across LLMs (Apertus-8B r=0.76, Gemma-4-E4B r=0.83, approaching Claude's r=0.81); arousal encoding is corpus-sensitive and less architecture-stable. One source, abstract only — treat as preliminary.
+- §4a connection check: source page links [[jarvis]] (entity, one hop) ✓ and [[alt-ego]] (entity, one hop) ✓. New concept stub [[llm-emotion-vectors]] links [[jarvis]] + [[alt-ego]] (both entities, one hop each) ✓. Both entity pages back-reference source in frontmatter + Sources sections ✓. No orphans.
+
 ## [2026-06-26] ingest | ShareLock: A Stealthy Multi-Tool Threshold Poisoning Attack Against MCP (arXiv:2606.27027)
 
 - Source: `raw/web/2026-06-26-sharelock-a-stealthy-multi-tool-threshold-poisoning-attack-a.md`. arXiv cs.AI preprint, v1. Abstract only — full paper not clipped.

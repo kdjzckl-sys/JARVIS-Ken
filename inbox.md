@@ -37,3 +37,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-26 11:03] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-26-markets-open.md (turns=6, cost=$0.2916)
 [2026-06-26 11:03] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-26-markets-open.md (turns=7, cost=$1.7522)
 [2026-06-26 11:04] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-06-26-executive-brief.md (turns=36, cost=$1.195)
+[2026-06-26T11:12:13] [P1] ultron escalation — jarvis, alt-ego: npx -y @playwright/mcp@0.0.76 in .mcp.json runs on every session with no hash verification  Brief: JARVIS/wiki/raw/agents/vision/2026-06-26-repo-provenance-vs-typosquat-identity.md

@@ -2,8 +2,8 @@
 title: Alt. Ego
 type: entity
 created: 2026-05-18
-last_updated: 2026-06-16
-sources: [2026-05-18-waiting-for-motivation-rethink, 2026-05-19-cook-greuter-edt-summary, 2026-05-19-loevinger-ego-development-wiki, 2026-05-19-daniels-2018-enneagram-ego-development, 2026-05-20-bugatti-alt-ego-landscape-map, 2026-05-25-vision-supabase-row-level-security, 2026-05-26-vision-jwt-vs-sessions-supabase-nextjs, 2026-05-20-ford-girard-mimetic-theory, 2026-06-16-chatgpt-memory-export]
+last_updated: 2026-06-26
+sources: [2026-05-18-waiting-for-motivation-rethink, 2026-05-19-cook-greuter-edt-summary, 2026-05-19-loevinger-ego-development-wiki, 2026-05-19-daniels-2018-enneagram-ego-development, 2026-05-20-bugatti-alt-ego-landscape-map, 2026-05-25-vision-supabase-row-level-security, 2026-05-26-vision-jwt-vs-sessions-supabase-nextjs, 2026-05-20-ford-girard-mimetic-theory, 2026-06-16-chatgpt-memory-export, 2026-06-26-where-do-models-find-happiness-emotion-vectors-in-open-sourc]
 tags: [alt-ego, venture, product, identity-intelligence, ego-development]
 status: draft
 ---
@@ -160,6 +160,7 @@ Bugatti's first landscape map ingested 2026-05-20. Six entity stubs spun out ([[
 Non-agent sources (chats, clippings, manual notes) attaching to this page:
 
 - [[2026-06-16-chatgpt-memory-export]] — Kenneth's ChatGPT memory dump. Source of the `## Confirmed architecture` section above (three worlds, four-graph backbone, identity engine + reveal pipeline, pitch-deck economics, design/privacy/build principles). Confirmed by Kenneth 2026-06-16 — primary-source verified per §10 rule 5.
+- [[2026-06-26-where-do-models-find-happiness-emotion-vectors-in-open-sourc]] — arXiv preprint confirming emotion vectors (valence geometry) in open-weight LLMs and in Claude Sonnet 4.5. Relevant to Alt. Ego's Astra ("Know Yourself") world: the LLMs underlying the platform have documented emotion geometry (r=0.76–0.83 valence correlation). "Emotionally engaging" is one of the four empirical design constraints (Daniels 2018) — this paper grounds what that means mechanistically. See [[llm-emotion-vectors]].
 
 ## Related
 

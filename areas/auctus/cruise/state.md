@@ -1,1 +1,2 @@
 - 2026-06-21 10:27 | Draft approval-ready cold-email follow-up sequences for the 64 Auctus leads curr | slug: draft-approval-ready-cold-email-follow-up-sequen
+- 2026-06-26 11:05 | Draft approval-ready cold-email first-touch for the 28 mid-week-cadence Auctus l | slug: draft-approval-ready-cold-email-first-touch-for
