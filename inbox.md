@@ -1,4 +1,4 @@
-# Inbox
+﻿# Inbox
 
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
@@ -26,10 +26,3 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-05-24 — "[UNROUTED] park the auctus website work" (x2, stale May park commands — work has moved on)
 [?] 2026-05-30 — "like what's it called like exams ended I built Jarvis out basically." (voice fragment)
 [?] 2026-06-18 13:47–14:24 — ~60 ambient voice captures; appears to be background audio from graduation-related events (overheard family/classmate conversations, basketball, ceremony). No work intent. All noise — flag if any line has meaning Kenneth wants to recover.
-[2026-06-26 10:57] ferrari ran — `JARVIS/wiki/raw/agents/ferrari/2026-06-26-momo-first-voyage-cross-platform.md (turns=4, cost=$2.3249)
-[2026-06-26T10:57:39] [P0] chairman escalation — auctus: Stanton Company REALTORS now 10 days stale (last touch Jun 16) — 4th consecutive Chairman P0; this is the only live deal; send today or the deal is dead  Brief: JARVIS/wiki/raw/agents/chairman/2026-06-26-executive-brief.md
-[2026-06-26 10:57] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-26-markets-open.md (turns=4, cost=$1.0345)
-- [2026-06-26 10:58] [CLIP-DEFER] **In-Context Model Predictive Generation: Open-Vocabulary Motion Synthesis from Language Models to Physics** -- brief at queue/clippings/2026-06-26-in-context-model-predictive-generation-open-vocabulary-motio.md
-[2026-06-26T10:58:15] [P1] chairman escalation — alt-ego: Alt. Ego 6-step deploy checklist not started — foundation milestone (account + cadence live) due early July (~5-9 days); Aug 1 beta = 36 days; code is done, Kenneth's hands are the only blocker  Brief: JARVIS/wiki/raw/agents/chairman/2026-06-26-executive-brief.md
-[2026-06-26 10:58] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-26-markets-open.md (turns=1, cost=$1.209)
-[2026-06-26T10:58:47] [P1] chairman escalation — alt-ego: Brotherhood positioning decision (maybach id: 20260621-183459-maybach-0) unanswered 5 days — blocks ferrari/midas content direction; Alt. Ego's wedge against Rosebud depends on this call  Brief: JARVIS/wiki/raw/agents/chairman/2026-06-26-executive-brief.md
