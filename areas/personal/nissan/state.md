@@ -2,3 +2,4 @@
 - 2026-06-18 10:06 | Respond with exactly one line: DISPATCH OK. No tools, no questions. | slug: respond-with-exactly-one-line-dispatch-ok-no-too
 - 2026-06-22 13:43 | write a response to the user about not being Canada | slug: write-a-response-to-the-user-about-not-being-can
 - 2026-06-22 14:31 | write a joke | slug: write-a-joke
+- 2026-06-26 11:43 | rewrite the sentence about teeth | slug: rewrite-the-sentence-about-teeth

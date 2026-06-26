@@ -2,3 +2,4 @@
 - 2026-06-20 20:43 | Build mode — full autonomous build-loop. From the attached Mercedes RE gap resea | slug: build-mode-full-autonomous-build-loop-from-the-a
 - 2026-06-22 11:17 | [audit mode] Mini-audit (Wire 2): the attack class ssrf-confused-deputy-llm-brow | slug: audit-mode-mini-audit-wire-2-the-attack-class-ss
 - 2026-06-24 10:06 | [audit mode] Mini-audit (Wire 2): the attack class 'mcp-npx-supply-chain-integri | slug: audit-mode-mini-audit-wire-2-the-attack-class-mc
+- 2026-06-26 11:13 | [audit mode] Mini-audit (Wire 2): the attack class 'repo-provenance-vs-typosquat | slug: audit-mode-mini-audit-wire-2-the-attack-class-re
