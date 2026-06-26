@@ -31,3 +31,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-26 10:59] Vision→Ultron (Wire 2): repo-provenance-vs-typosquat-identity applies to jarvis, alt-ego — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-06-26-repo-provenance-vs-typosquat-identity.md
 [2026-06-26T11:01:11] [P1] chairman escalation — alt-ego: Brotherhood positioning question (maybach, 2026-06-21) unanswered 5 days — content calendar's wedge is architecturally unstable until you decide; /compass refresh candidate  Brief: JARVIS/wiki/raw/agents/chairman/2026-06-26-executive-brief.md
 [2026-06-26 11:01] vision ran — JARVIS/wiki/raw/agents/vision/2026-06-26-repo-provenance-vs-typosquat-identity.md (turns=10, cost=$3.122)
+[2026-06-26 11:02] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-26-markets-open.md (turns=5, cost=$1.7299)
