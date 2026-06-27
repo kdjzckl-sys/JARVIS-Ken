@@ -39,6 +39,12 @@ jarvis-voice/runtime/*
 # Clipping watcher log
 queue/clippings/.watcher.log
 
+# Goal-loop runtime artifacts — per-run logs, escalation notes, and the loop
+# configs goal-runner regenerates each run. Operational, not source.
+.loops/
+ESCALATION-*.md
+bin/loops/configs/*.loop.json
+
 # Semantic-index build scratch logs (transient)
 jarvis-voice/_idx*
 

@@ -1,22 +1,35 @@
 [auctus · board mode]
+## Pipeline Overview
+* 2 deals in the pipeline
+* 0 deals in the `won` stage
+* 0 deals in the `lost` stage
+* 2 deals in the `contacted` stage
 
-### Pipeline State
+## Deals
+### BOND New York
+* Stage: contacted
+* ACV: null
+* Next action: Work / contact
+* Next touch: 
+* Source: bmw:master
+* Priority: null
+* Qualification: warm (fit 46 / intent 0)
+* Channels: email (firstname.lastname@bondnewyork.com), phone ((212) 582-2009)
+* Notes: Self-described largest independent full-service NYC firm; co-founder Noah Freedman also principal broker; Brian Stern = Director of Operations (ops buyer). Headcount estimate (inference) from multi-office footprint. 810 Seventh Ave. · Signal: FARE Act (LL119, eff 6/11/2025) shifts broker-fee compliance to landlord side; DCWP enforcing 1400+ complaints/~50 summonses — largest indie NYC rental shop carries the heaviest rental-compliance retooling load · src: therealdeal.com/2023/02/15 + rebny.com FARE Act + thecity.nyc 2025-06-10 · BMW fit 5 / signal 4 / reach 4 · New York, NY
 
-| Deal ID | Title | Stage | ACV | Next Action | Next Touch | Source | Priority | Qual Score | Band |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| bond-new-york | BOND New York | contacted |  | Work / contact |  | bmw:master |  | 46 | warm |
-| core-real-estate | CORE Real Estate | contacted |  | Work / contact |  | bmw:master |  | 44 | warm |
+### CORE Real Estate
+* Stage: contacted
+* ACV: null
+* Next action: Work / contact
+* Next touch: 
+* Source: bmw:master
+* Priority: null
+* Qualification: warm (fit 44 / intent 0)
+* Channels: 
+* Notes: 
 
-### Needs Action
+## Approval Backlog
+* 92 staged outreaches (64 cold follow-ups + 28 new first-touch drafts from Cruise Jun-26 dispatch)
 
-Stanton Company REALTORS is at Proposal (10 days since last touch Jun 16)
-
-### Funnel Math
-
-* Volume by stage: contacted (19), proposal (1)
-* Reply rate: 0%
-* Meeting rate: 0%
-* Close rate: 0%
-* Leads-per-close: N/A
-* Pipeline value: $0
-* Won value: $0
+## Needs Action
+* Stanton Company REALTORS: 11 days since last touch (Jun 16) — flag prominently, 5th Chairman P0

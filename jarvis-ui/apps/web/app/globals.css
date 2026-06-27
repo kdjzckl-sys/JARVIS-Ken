@@ -3,15 +3,17 @@
 @tailwind utilities;
 
 :root {
-  --bg: #0a0e14;
-  --bg-raised: #0d1218;
-  --accent: #5eead4;
-  --accent-dim: #2dd4bf;
-  --accent-deep: #0d9488;
-  --accent-edge: rgba(94, 234, 212, 0.22);
-  --text: #e5e7eb;
-  --text-dim: rgba(229, 231, 235, 0.72);
-  --text-faint: rgba(229, 231, 235, 0.42);
+  /* Cinematic Minimal — near-black, one cool accent used sparingly, neutral
+     hairline borders (the key minimal move: borders read as structure, not chrome). */
+  --bg: #08090c;
+  --bg-raised: #0e1014;
+  --accent: #6ee7ff;
+  --accent-dim: #38bdf8;
+  --accent-deep: #0e7490;
+  --accent-edge: rgba(255, 255, 255, 0.07);
+  --text: #f0f1f3;
+  --text-dim: rgba(240, 241, 243, 0.60);
+  --text-faint: rgba(240, 241, 243, 0.36);
 }
 
 html,

@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { buildRollup } from "@/lib/rollup";
+import { GoalsBoard } from "@/components/dashboard/GoalsBoard";
 import type { AgentActivity } from "@/lib/agentsActivity";
 import type { KpiBoard } from "@/lib/kpis";
+import type { Goal } from "@/lib/goals";
 import type { VaultSearchResult } from "@/lib/vault";
 
 /** "2026-06-06 15:18" → "Jun 6, 15:18"; "2026-06-05" → "Jun 5". */
@@ -25,12 +27,15 @@ function fmt(ts: string | null): string {
 export function RollupClient({
   initialAgents,
   initialBoards,
+  initialGoals = [],
 }: {
   initialAgents: AgentActivity[];
   initialBoards: KpiBoard[];
+  initialGoals?: Goal[];
 }) {
   const [agents, setAgents] = useState(initialAgents);
   const [boards, setBoards] = useState(initialBoards);
+  const [goals, setGoals] = useState<Goal[]>(initialGoals);
 
   type Escalation = { id: string; from: string; severity: string; surface: string; headline: string; brief: string; ts: string };
   type PendingQuestion = { id: string; from: string; question: string; brief: string; ts: string };
@@ -43,10 +48,11 @@ export function RollupClient({
     let cancelled = false;
     const tick = async () => {
       try {
-        const [aRes, kRes, sRes] = await Promise.all([
+        const [aRes, kRes, sRes, gRes] = await Promise.all([
           fetch("/api/agents", { cache: "no-store" }),
           fetch("/api/kpis", { cache: "no-store" }),
           fetch("/api/status", { cache: "no-store" }),
+          fetch("/api/goals", { cache: "no-store" }),
         ]);
         if (aRes.ok) {
           const d = (await aRes.json()) as { agents?: AgentActivity[] };
@@ -55,6 +61,10 @@ export function RollupClient({
         if (kRes.ok) {
           const d = (await kRes.json()) as { boards?: KpiBoard[] };
           if (!cancelled && d.boards) setBoards(d.boards);
+        }
+        if (gRes.ok) {
+          const d = (await gRes.json()) as { goals?: Goal[] };
+          if (!cancelled && d.goals) setGoals(d.goals);
         }
         if (sRes.ok) {
           const d = (await sRes.json()) as { pending_escalations?: Escalation[]; pending_questions?: PendingQuestion[] };
@@ -118,11 +128,18 @@ export function RollupClient({
 
   return (
     <main className="flex h-screen w-screen flex-col overflow-hidden">
-      <header className="flex items-center justify-between px-8 py-4">
-        <h1 className="text-accent text-[18px] font-medium tracking-wide2 uppercase">
-          Agent Dashboards
+      <header className="flex items-center justify-between px-10 py-5">
+        <h1 className="text-[17px] font-medium tracking-tight text-[var(--text)]">
+          Command
+          <span className="ml-2 text-[var(--text-faint)]">· dashboards</span>
         </h1>
         <div className="flex items-baseline gap-4">
+          <Link
+            href="/learn"
+            className="text-[12px] uppercase tracking-wide2 text-[var(--text-dim)] hover:text-accent"
+          >
+            learn ›
+          </Link>
           <Link
             href="/markets"
             className="text-[12px] uppercase tracking-wide2 text-[var(--text-dim)] hover:text-accent"
@@ -145,6 +162,9 @@ export function RollupClient({
       </header>
 
       <section className="flex-1 overflow-y-auto px-8 pb-8">
+        {/* Goals — the morning lead: what the loops advanced overnight */}
+        <GoalsBoard goals={goals} />
+
         {/* Agent escalations */}
         {escalations.map((esc) => (
           <div key={esc.id} className="mb-3 flex flex-col gap-1 rounded-lg border border-red-500/60 bg-red-950/40 p-4">

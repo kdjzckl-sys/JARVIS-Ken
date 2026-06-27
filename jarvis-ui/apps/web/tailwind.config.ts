@@ -10,17 +10,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Theater base — near-black background, never pure black
+        // Cinematic Minimal base — deeper near-black, never pure black
         bg: {
-          DEFAULT: "#0a0e14",
-          raised: "#0d1218",
+          DEFAULT: "#08090c",
+          raised: "#0e1014",
         },
-        // Cyan/teal accent family — active state, header text, ring grid
+        // Cool accent, used sparingly; edge is a neutral hairline, not tinted
         accent: {
-          DEFAULT: "#5eead4",
-          dim: "#2dd4bf",
-          deep: "#0d9488",
-          edge: "rgba(94, 234, 212, 0.22)",
+          DEFAULT: "#6ee7ff",
+          dim: "#38bdf8",
+          deep: "#0e7490",
+          edge: "rgba(255, 255, 255, 0.07)",
         },
         // Agent brand colors — restrained saturation (kept in sync with config/agents.ts)
         agent: {
@@ -35,7 +35,8 @@ const config: Config = {
         mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       letterSpacing: {
-        wide2: "0.22em",
+        // Calmer than the old 0.22em terminal tracking — minimal, not shouty
+        wide2: "0.12em",
       },
       keyframes: {
         "ring-spin": {

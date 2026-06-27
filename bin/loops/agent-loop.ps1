@@ -133,10 +133,19 @@ function Build-Prompt($iter, $gateText) {
 
 function Run-Agent($prompt, $iter) {
   $iterLog = Join-Path $logDir "iter-$iter.jsonl"
-  $lines = & claude -p $prompt --output-format stream-json --verbose `
-            --permission-mode $PermMode --max-turns $MaxTurns --model $Model `
-            --settings $guardSettings `
-            2>&1 | Tee-Object -FilePath $iterLog
+  # Two things, both learned from _runner.ps1:
+  #  1. Pipe empty stdin ($null |) so claude.exe doesn't block 3s waiting on stdin
+  #     and emit "no stdin data received" to stderr.
+  #  2. Drop to Continue around the call: under $ErrorActionPreference='Stop', that
+  #     stderr warning merged via 2>&1 becomes a fatal NativeCommandError that kills
+  #     the iteration before the agent does any work (observed 2026-06-27 live test).
+  $prevEAP = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+  try {
+    $lines = $null | & claude -p $prompt --output-format stream-json --verbose `
+              --permission-mode $PermMode --max-turns $MaxTurns --model $Model `
+              --settings $guardSettings `
+              2>&1 | Tee-Object -FilePath $iterLog
+  } finally { $ErrorActionPreference = $prevEAP }
   $result = $null
   foreach ($l in $lines) {
     try { $o = $l | ConvertFrom-Json -ErrorAction Stop } catch { continue }

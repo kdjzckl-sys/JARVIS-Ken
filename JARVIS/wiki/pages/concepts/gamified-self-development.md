@@ -37,5 +37,6 @@ The product shape Alt. Ego should adopt — borrowed from [[finch]]'s gamified-v
 ## Related
 
 - [[alt-ego]] — venture; product shape
-- [[finch]] — owns the wedge in wellness
+- [[finch]] — owns the wedge in wellness (bootstrapped)
+- [[momo-first-voyage]] — 2nd funded entrant in the lane ($2.5M a16z speedrun seed, Dec 2025); same loop, VC-backed
 - [[2026-05-20-bugatti-alt-ego-landscape-map]] — primary source

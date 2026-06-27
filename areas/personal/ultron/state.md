@@ -3,3 +3,4 @@
 - 2026-06-22 11:17 | [audit mode] Mini-audit (Wire 2): the attack class ssrf-confused-deputy-llm-brow | slug: audit-mode-mini-audit-wire-2-the-attack-class-ss
 - 2026-06-24 10:06 | [audit mode] Mini-audit (Wire 2): the attack class 'mcp-npx-supply-chain-integri | slug: audit-mode-mini-audit-wire-2-the-attack-class-mc
 - 2026-06-26 11:13 | [audit mode] Mini-audit (Wire 2): the attack class 'repo-provenance-vs-typosquat | slug: audit-mode-mini-audit-wire-2-the-attack-class-re
+- 2026-06-27 15:15 | [audit mode] Mini-audit (Wire 2): the attack class 'npm/Electron install-time su | slug: audit-mode-mini-audit-wire-2-the-attack-class-np

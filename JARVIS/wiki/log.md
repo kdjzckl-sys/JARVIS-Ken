@@ -8,6 +8,17 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-06-27] skip | State Representation Matters in Deep Reinforcement Learning: Application to Energy Trading (arXiv:2606.27032) — niche energy-market RL study (Belgian day-ahead prices, pumped-storage hydro arbitrage, Double DQN); no live Kenneth thread; [[finance-career]] entity too shallow to anchor this domain without fabricating relevance; state-representation insight domain-locked to energy storage, does not transfer to JARVIS (LLM-based), Auctus (consulting), or Alt. Ego (self-development)
+
+## [2026-06-27] ingest | A Deterministic Control Plane for LLM Coding Agents (arXiv:2606.26924)
+
+- Source: `raw/web/2026-06-27-a-deterministic-control-plane-for-llm-coding-agents.md`. arXiv cs.AI preprint, v1. Abstract only — full paper not clipped.
+- New pages: `pages/sources/2026-06-27-a-deterministic-control-plane-for-llm-coding-agents` (source, draft); `pages/concepts/agent-config-governance` (concept stub, founding source).
+- Touched: `[[jarvis]]` (added source to frontmatter + Sources section + new adversary class note in threat model; 17→18 sources; `last_updated` bumped to 2026-06-27). `[[auctus-systems-and-ops]]` (added source to frontmatter + Web research section; 20→21 sources; `last_updated` bumped to 2026-06-27). `index.md` updated (new source row at top of Sources, new concept row for [[agent-config-governance]], [[jarvis]] description updated to 18 sources + paper #14 mention, [[auctus-systems-and-ops]] description updated to 21 sources + Rel(AI)Build mention).
+- Load-bearing claims: (1) **10.1% SHA-256 exact duplicate rate** across independent agent config repos (fork-adjusted; 75.5% of clone pairs cross org boundaries) — agent configs propagate as an unmanaged supply chain. (2) **<1% of agent configs declare permission boundaries** vs 33% of CI/CD workflows in the same sample — 33× governance gap. (3) Governance must be deterministic and tool-agnostic — not delegated to further LLM orchestration. One source, abstract only — treat as preliminary.
+- §4a connection check: source page links [[jarvis]] (entity, one hop) ✓ and [[auctus-systems-and-ops]] (entity, one hop) ✓. New concept stub [[agent-config-governance]] links [[jarvis]] + [[auctus-systems-and-ops]] (both entities, one hop each) ✓. Both entity pages back-reference source in frontmatter + Sources/Web research sections ✓. No orphans.
+- Cluster note: this is paper #14 in the JARVIS multi-agent architecture cluster. Adds agent config supply-chain governance as a 14th design axis. Pairs with [[mcp-tool-poisoning]] (ShareLock — tool-description layer) and [[llm-agent-skill-revision]] (SkillRevise — skill quality) to complete a config-layer picture: (1) skill quality (SkillRevise), (2) config integrity and supply-chain (Rel(AI)Build), (3) tool-layer poisoning (ShareLock). For Auctus, this completes a four-surface delivery checklist: (1) channel leakage (AgentLeak), (2) retrieval-time PII (privacy-preserving RAG), (3) MCP tool poisoning (ShareLock), (4) config supply chain (Rel(AI)Build).
+
 ## [2026-06-26] ingest | Where Do Models Find Happiness? Emotion Vectors in Open-Source LLMs (arXiv:2606.26987)
 
 - Source: `raw/web/2026-06-26-where-do-models-find-happiness-emotion-vectors-in-open-sourc.md`. arXiv cs.AI preprint, v1. Abstract only — full paper not clipped. Open-source code and dataset available.

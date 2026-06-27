@@ -1,6 +1,6 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-06-26",
+  "updated": "2026-06-27",
   "deals": [
     {
       "id": "bond-new-york",
@@ -18968,7 +18968,7 @@
       "title": "Stanton Company REALTORS",
       "subtitle": "Richard Stanton · 3rd-Generation Broker/Owner",
       "stage": "proposal",
-      "acv": null,
+      "acv": 6000,
       "next_action": "Work / contact",
       "next_touch": "",
       "source": "bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50",
@@ -18993,7 +18993,7 @@
       },
       "notes": "Independent since 1922. Office 973-746-1313; cell 917-536-8257=direct. Multi-source. Essex=master-light. NAME-ONLY (no firm-specific dated trigger). Net-new vs master. · Signal: name-only (no signal) - NAR/CPEA buyer-rep mandate (NJ eff Aug-2024) segment tailwind only · src: stantonrealtors.com + njmls.com + Yelp · BMW fit 5 / signal 2 / reach 5 · Montclair, NJ",
       "created": "2026-06-26",
-      "updated": "2026-06-26"
+      "updated": "2026-06-27"
     },
     {
       "id": "christina-gibbons-group",

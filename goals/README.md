@@ -1,0 +1,47 @@
+# Goals layer
+
+This is where Kenneth sets what the autonomous fleet grinds on. Each `*.md` file
+(other than this one) is ONE goal-stream the nightly goal-runner drives until its
+gate passes — or it stalls/caps and escalates. The HUD `/dash` front page reads
+these files to show overnight progress.
+
+**To change a goal:** edit the file (or tell JARVIS). That's the whole interface.
+
+## File format
+
+```
+# Goal: <one line — the outcome>
+owner: <agent codename>        # who the loop runs (must be a loopable agent)
+verify: <agent codename>       # optional QA/gate agent (e.g. ultron)
+gate: <how "done" is decided>  # a command that exits 0, OR "checklist" (all boxes checked)
+status: active | paused | blocked | done
+review: weekly | once          # weekly = re-opens its checklist each week
+- [ ] concrete objective
+- [x] done objective
+```
+
+## The honest rule (why some goals are NOT here)
+
+A loop can only "finish" a goal that has a machine-checkable **done**. Things only
+Kenneth can do are NOT loop-goals — the fleet preps and tracks around them, but it
+does not finish them. These live in Kenneth's task tool, not here:
+
+- **Booked appointments / closes** (Auctus + D2D) — fleet keeps the pipeline full
+  and drafts every touch; booking and closing are Kenneth's. Never auto-sends.
+- **D2D doors / DMs met / closes** — field work. Fleet builds territory lists +
+  scripts + funnel math; it cannot knock.
+- **Basketball / athleticism / dunk** — physical. Structuro architects the system.
+- **10% bodyfat / 160 lb** — training + nutrition execution is physical.
+- **Actual posting + follower growth** — Kenneth posts; the market grows the count.
+- **Actually learning the material** — loop builds the curriculum; mastery is his.
+- **Actually buying the car** — loop builds the dossier; the purchase is his.
+
+## Active goal-streams
+
+| File | Owner | Gate real? |
+|------|-------|-----------|
+| `auctus-pipeline.md`  | bmw → dyno     | YES — countable from deals.json |
+| `altego-content.md`   | ferrari → midas| YES — N concepts in drop folder |
+| `ultralearning.md`    | ford / vision  | YES — track checklist in wiki |
+| `mercedes-sl.md`      | kenny + ford   | YES — dossier exists |
+| `altego-beta.md`      | stark / ultron | **NO gate yet** — needs a smoke/lint check built before it can loop unattended |

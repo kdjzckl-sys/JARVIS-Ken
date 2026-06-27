@@ -36,5 +36,6 @@ Finch owns the **gamified self-development** wedge in the wellness vertical. If 
 ## Related
 
 - [[alt-ego]] — venture; primary watchlist target
+- [[momo-first-voyage]] — VC-funded ($2.5M, a16z speedrun) clone of Finch's loop, pointed at habit; the 2nd funded entrant in this lane
 - [[gamified-self-development]] — the wedge Finch owns
 - [[2026-05-20-bugatti-alt-ego-landscape-map]] — primary source

@@ -31,6 +31,22 @@ param(
 $ErrorActionPreference = "Stop"
 . "$PSScriptRoot\registry.ps1"
 
+# Append a line to a shared log/inbox file, tolerating transient file locks.
+# Batch triggers fire ~20 agents that all append to inbox.md / agent-usage.log at
+# once; a raw Add-Content under $ErrorActionPreference='Stop' throws on a lock
+# collision and — when that happens AFTER a successful research run — kills the
+# task with a non-zero exit and loses the usage accounting (observed 2026-06-27:
+# vision ran, brief + JSON saved, but no status=ok line and task exit 0x1). Retry
+# briefly; never let a logging hiccup fail an otherwise-successful run.
+function Add-LineSafe {
+    param([string]$Path, [string]$Value)
+    for ($i = 0; $i -lt 6; $i++) {
+        try { Add-Content -Path $Path -Value $Value -Encoding utf8 -ErrorAction Stop; return }
+        catch { Start-Sleep -Milliseconds (150 * ($i + 1)) }
+    }
+    Write-Host "WARN: could not append to $Path after retries: $Value"
+}
+
 # An agent may have multiple schedule entries (e.g. kenny runs six reads —
 # pre-market/open/midday/pre-close/close/post-close — each a distinct TaskName
 # but all firing `_runner.ps1 -Agent kenny`). Take the
@@ -96,8 +112,8 @@ if (-not $IgnoreBudget -and (Test-Path $UsageLog)) {
 
     if ($overBudget) {
         $skipMsg = "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] $Agent SKIPPED — daily budget `$$capLabel hit (today: `$$spentLabel)"
-        Add-Content -Path $InboxPath -Value $skipMsg -Encoding utf8
-        Add-Content -Path $UsageLog  -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=skipped reason=budget today_spend=$spentLabel" -Encoding utf8
+        Add-LineSafe -Path $InboxPath -Value $skipMsg
+        Add-LineSafe -Path $UsageLog  -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=skipped reason=budget today_spend=$spentLabel"
         Write-Host $skipMsg
         return
     }
@@ -209,8 +225,8 @@ if ($json) {
     $json | ConvertTo-Json -Depth 20 | Set-Content -Path $RunJson -Encoding utf8
 } else {
     $errMsg = "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] $Agent FAILED — non-JSON output (see $RunLog)"
-    Add-Content -Path $InboxPath -Value $errMsg -Encoding utf8
-    Add-Content -Path $UsageLog  -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=error reason=parse_failure cost_usd=0" -Encoding utf8
+    Add-LineSafe -Path $InboxPath -Value $errMsg
+    Add-LineSafe -Path $UsageLog  -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=error reason=parse_failure cost_usd=0"
     Write-Error "JSON parse failed for $Agent. Raw output saved to $RunLog."
 }
 
@@ -249,11 +265,13 @@ if (-not $briefPath -and $json.result -match "Brief landed at (\S+\.md)") {
 
 # ─── Notify ────────────────────────────────────────────────────────────────
 $briefLabel = if ($briefPath) { $briefPath } else { "(no wiki brief — see $RunLog)" }
-$inboxLine = "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] $Agent ran — $briefLabel (turns=$turns, cost=`$$([math]::Round($cost, 4)))"
-Add-Content -Path $InboxPath -Value $inboxLine -Encoding utf8
-
+# Write the durable usage accounting FIRST. The brief already succeeded; budget
+# tracking must not depend on the inbox write or the scoring step that follow.
 $usageLine = "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=ok cost_usd=$cost turns=$turns duration_ms=$([int]$durationMs) brief=$briefLabel"
-Add-Content -Path $UsageLog -Value $usageLine -Encoding utf8
+Add-LineSafe -Path $UsageLog -Value $usageLine
+
+$inboxLine = "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] $Agent ran — $briefLabel (turns=$turns, cost=`$$([math]::Round($cost, 4)))"
+Add-LineSafe -Path $InboxPath -Value $inboxLine
 
 Write-Host $inboxLine
 
@@ -272,5 +290,8 @@ $isMarketsRead = $briefPath -and ($briefPath -match '-markets-')
 
 if (-not $SkipScoring -and -not $isMarketsRead -and (Test-Path $ScoringRubric) -and (Test-Path $ScorerScript) -and $briefPath) {
     Write-Host "Scoring $Agent brief…"
-    & $ScorerScript -Agent $Agent -BriefRelativePath $briefPath -RunJsonPath $RunJson
+    # The run already succeeded and is logged above. A scorer error must not flip
+    # the task to a non-zero exit, so isolate it.
+    try { & $ScorerScript -Agent $Agent -BriefRelativePath $briefPath -RunJsonPath $RunJson }
+    catch { Write-Host "WARN: scoring failed for $Agent (run already logged ok): $_" }
 }
