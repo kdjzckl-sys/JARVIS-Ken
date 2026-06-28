@@ -8,9 +8,10 @@
  * loudly before any frames are produced.
  */
 import { spawnSync } from "node:child_process";
-import { readFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { resolveStills } from "./stills.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const [specArg, outArg] = process.argv.slice(2);
@@ -44,12 +45,22 @@ const base = path.basename(specPath).replace(/\.json$/i, "");
 const out = path.resolve(outArg ?? path.join(here, "out", `${base}.mp4`));
 mkdirSync(path.dirname(out), { recursive: true });
 
+// Bake any imagePrompt backgrounds into the spec before rendering (network
+// happens here, never during the render pass).
+const resolved = await resolveStills(spec, (m) => console.error(m));
+const tmpDir = path.join(here, "out", ".tmp");
+mkdirSync(tmpDir, { recursive: true });
+const propsPath = path.join(tmpDir, `${base}.resolved.json`);
+writeFileSync(propsPath, JSON.stringify(resolved));
+
 console.error(`[reels] rendering ${spec.brand} reel → ${out}`);
 const res = spawnSync(
   "npx",
-  ["remotion", "render", "src/index.ts", "PointsReel", out, `--props=${specPath}`],
+  ["remotion", "render", "src/index.ts", "PointsReel", out, `--props=${propsPath}`],
   { cwd: here, stdio: "inherit", shell: true },
 );
+
+try { rmSync(propsPath, { force: true }); } catch {}
 
 if (res.status === 0) {
   console.error(`[reels] done → ${out}`);

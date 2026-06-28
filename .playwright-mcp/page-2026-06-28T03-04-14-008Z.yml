@@ -1,0 +1,68 @@
+- main [ref=e2]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - heading "Learn" [level=1] [ref=e5]
+      - generic [ref=e6]: Finance Fundamentals
+    - generic [ref=e7]:
+      - button "learn" [ref=e8] [cursor=pointer]
+      - button "drill" [ref=e9] [cursor=pointer]
+      - button "stats" [ref=e10] [cursor=pointer]
+      - link "dash ›" [ref=e11] [cursor=pointer]:
+        - /url: /dash
+  - generic [ref=e12]:
+    - button "Finance Fundamentals" [ref=e13] [cursor=pointer]
+    - button "Arabic" [ref=e14] [cursor=pointer]
+    - button "+ new" [ref=e15] [cursor=pointer]
+  - generic [ref=e16]:
+    - generic [ref=e17]:
+      - text: retention
+      - generic [ref=e18]: 100%
+    - generic [ref=e19]: · 0d streak
+    - generic [ref=e20]: 8 due
+    - generic [ref=e21]: 0/9 learned
+  - generic [ref=e22]:
+    - generic [ref=e23]:
+      - generic [ref=e24]: skill tree — learn each, then review
+      - button "review all due (8) ›" [ref=e25] [cursor=pointer]
+    - button "○ Time value of money + compounding ← start here Learn › lesson ready · 2 due" [ref=e26] [cursor=pointer]:
+      - generic [ref=e27]: ○
+      - generic [ref=e29]:
+        - generic [ref=e30]: Time value of money + compounding
+        - generic [ref=e31]: ← start here
+      - generic [ref=e34]:
+        - generic [ref=e35]: Learn ›
+        - generic [ref=e36]: lesson ready · 2 due
+    - button "○ Market microstructure Learn › lesson ready · 2 due" [ref=e37] [cursor=pointer]:
+      - generic [ref=e38]: ○
+      - generic [ref=e41]: Market microstructure
+      - generic [ref=e44]:
+        - generic [ref=e45]: Learn ›
+        - generic [ref=e46]: lesson ready · 2 due
+    - button "◐ Fixed income Review › 11% · 2 due" [ref=e47] [cursor=pointer]:
+      - generic [ref=e48]: ◐
+      - generic [ref=e51]: Fixed income
+      - generic [ref=e55]:
+        - generic [ref=e56]: Review ›
+        - generic [ref=e57]: 11% · 2 due
+    - button "◌ Equities & valuation locked" [disabled] [ref=e58]:
+      - generic [ref=e59]: ◌
+      - generic [ref=e62]: Equities & valuation
+      - generic [ref=e64]: locked
+    - button "◌ Derivatives (options / futures / swaps) hardest locked" [disabled] [ref=e65]:
+      - generic [ref=e66]: ◌
+      - generic [ref=e68]:
+        - generic [ref=e69]: Derivatives (options / futures / swaps)
+        - generic [ref=e70]: hardest
+      - generic [ref=e72]: locked
+    - button "◌ FX locked" [disabled] [ref=e73]:
+      - generic [ref=e74]: ◌
+      - generic [ref=e77]: FX
+      - generic [ref=e79]: locked
+    - button "◌ Risk & portfolio theory locked" [disabled] [ref=e80]:
+      - generic [ref=e81]: ◌
+      - generic [ref=e84]: Risk & portfolio theory
+      - generic [ref=e86]: locked
+    - button "◌ Credit & structured products locked" [disabled] [ref=e87]:
+      - generic [ref=e88]: ◌
+      - generic [ref=e91]: Credit & structured products
+      - generic [ref=e93]: locked

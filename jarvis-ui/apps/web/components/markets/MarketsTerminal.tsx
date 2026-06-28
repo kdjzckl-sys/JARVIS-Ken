@@ -13,6 +13,7 @@ import { MacroRibbon } from "./MacroRibbon";
 import { CurveBreadth } from "./CurveBreadth";
 import { TickerDetail } from "./TickerDetail";
 import { TickerSearch } from "./TickerSearch";
+import { EarningsCalendar } from "./EarningsCalendar";
 
 /**
  * Kenny's Bloomberg Intelligence terminal. Server seeds the first paint with
@@ -156,6 +157,7 @@ export function MarketsTerminal({
           <div className="min-h-[28%] shrink-0">
             <CommentaryPanel />
           </div>
+          <EarningsCalendar onSelect={setDetail} />
           <DealsPanel deals={deals} ipos={ipos} pricedIpos={pricedIpos} />
         </div>
       </section>

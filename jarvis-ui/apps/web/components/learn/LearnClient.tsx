@@ -288,7 +288,11 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
             {lesson.loading ? (
               <p className="text-[13px] text-[var(--text-faint)]">Loading the lesson…</p>
             ) : lesson.html ? (
-              <article className={PROSE} dangerouslySetInnerHTML={{ __html: lesson.html }} />
+              <article
+                className={PROSE}
+                // eslint-disable-next-line react/no-danger
+                dangerouslySetInnerHTML={{ __html: lesson.html }}
+              />
             ) : (
               <div className="flex flex-col gap-3">
                 <p className="text-[14px] text-[var(--text)]">No written lesson for {lesson.name} yet.</p>

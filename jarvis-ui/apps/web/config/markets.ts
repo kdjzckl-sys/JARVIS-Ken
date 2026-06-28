@@ -412,6 +412,21 @@ export interface EarningsRow {
   surprisePct: number | null;
 }
 
+/** One scheduled earnings report on the forward calendar (Nasdaq, no key). */
+export interface EarningsEvent {
+  /** Report date, YYYY-MM-DD. */
+  date: string;
+  symbol: string;
+  name: string;
+  /** Session: before the open / after the close / unspecified. */
+  time: "bmo" | "amc" | "";
+  /** Consensus EPS forecast as a display string (e.g. "$3.28"), or null. */
+  epsForecast: string | null;
+  marketCap: number | null;
+  /** True when the ticker is on the terminal's watchlist. */
+  watch: boolean;
+}
+
 export interface Fundamentals {
   symbol: string;
   name: string | null;

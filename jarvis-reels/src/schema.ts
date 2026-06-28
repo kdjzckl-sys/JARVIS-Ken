@@ -13,7 +13,8 @@ export const reelSchema = z.object({
       z.object({
         text: z.string().min(1).describe("The card's main line."),
         sub: z.string().optional().describe("Optional smaller supporting line."),
-        image: z.string().optional().describe("Optional background still URL (e.g. a free Pollinations image)."),
+        image: z.string().optional().describe("Optional background still — a URL or a baked-in data: URI. Usually filled by the renderer from imagePrompt."),
+        imagePrompt: z.string().optional().describe("Optional text prompt for a free background still; render.mjs fetches it from Pollinations and bakes it into `image`."),
       }),
     )
     .min(1)

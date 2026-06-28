@@ -48,26 +48,25 @@ export function AgentFleetPanel() {
   const idle = agents.length - working - errored;
 
   return (
-    <div className="cmd-panel p-3">
-      <div className="mb-2 flex items-center justify-between">
+    <div className="cmd-panel p-2.5">
+      <div className="mb-1.5 flex items-center justify-between">
         <span className="cmd-head flex items-center gap-2">
           <span className="live-dot" /> AI Ops · Fleet
         </span>
-        <span className="text-[10px] tabular-nums text-[var(--text-dim)]">{agents.length} agents</span>
+        <span className="flex gap-2 text-[10px] uppercase tracking-wide2">
+          <span className="text-accent">{working} live</span>
+          <span className="text-[var(--text-faint)]">{idle} idle</span>
+          {errored > 0 && <span className="text-[var(--urgent)]">{errored} err</span>}
+        </span>
       </div>
-      <div className="mb-2 flex gap-3 text-[10px] uppercase tracking-wide2">
-        <span className="text-accent">{working} live</span>
-        <span className="text-[var(--text-faint)]">{idle} idle</span>
-        {errored > 0 && <span className="text-[var(--urgent)]">{errored} err</span>}
-      </div>
-      <div className="grid grid-cols-2 gap-x-3 gap-y-1">
+      <div className="grid grid-cols-3 gap-x-2 gap-y-0.5">
         {agents.map((a) => (
           <div key={a.codename} className="flex items-center gap-1.5 overflow-hidden">
             <span
               className="h-1.5 w-1.5 shrink-0 rounded-full"
               style={dotStyle(a.codename, a.state)}
             />
-            <span className="truncate text-[11px] text-[var(--text-dim)]">{a.label || a.codename}</span>
+            <span className="truncate text-[10px] text-[var(--text-dim)]">{a.label || a.codename}</span>
           </div>
         ))}
       </div>

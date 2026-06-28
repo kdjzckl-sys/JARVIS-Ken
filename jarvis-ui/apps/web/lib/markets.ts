@@ -27,6 +27,7 @@ import {
   NEWS_FEEDS,
   QUOTE_GROUPS,
   TV_CHANNELS,
+  type EarningsEvent,
   type EarningsRow,
   type Fundamentals,
   type Instrument,
@@ -582,6 +583,114 @@ export async function getIpos(): Promise<{ ipos: IpoItem[]; priced: IpoItem[] }>
   priced.sort((x, y) => (x.date > y.date ? -1 : x.date < y.date ? 1 : 0));
 
   return { ipos: ipos.slice(0, 20), priced: priced.slice(0, 20) };
+}
+
+// ── Earnings calendar (Nasdaq public API — no key) ─────────────────────────
+
+interface NasdaqEarnRow {
+  symbol?: string;
+  name?: string;
+  time?: string;
+  epsForecast?: string;
+  marketCap?: string;
+}
+
+/** "$60,568,279,650" → 60568279650; "" / junk → null. */
+function parseUsd(s: string | undefined): number | null {
+  if (!s) return null;
+  const n = Number(s.replace(/[$,\s]/g, ""));
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+/** Map Nasdaq's verbose session label to a compact code. */
+function normSession(t: string | undefined): "bmo" | "amc" | "" {
+  if (!t) return "";
+  if (/pre-?market|before/i.test(t)) return "bmo";
+  if (/after-?hours|after/i.test(t)) return "amc";
+  return "";
+}
+
+/** Fetch one day of Nasdaq's earnings calendar. Needs browser-ish headers. */
+async function fetchNasdaqEarnings(date: string): Promise<NasdaqEarnRow[]> {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 8000);
+  try {
+    const r = await fetch(`https://api.nasdaq.com/api/calendar/earnings?date=${date}`, {
+      headers: { "user-agent": UA, accept: "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.9" },
+      cache: "no-store",
+      signal: ctrl.signal,
+    });
+    if (!r.ok) return [];
+    const data = (await r.json()) as { data?: { rows?: NasdaqEarnRow[] } };
+    return data?.data?.rows ?? [];
+  } catch {
+    return [];
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+/**
+ * Forward earnings calendar — the next ~10 trading days from Nasdaq's public API
+ * (no key). To stay an S&T-desk read rather than a wall of micro-caps, a row is
+ * kept only if it's a large cap (≥ $10B) OR sits on the terminal's watchlist;
+ * watchlist names are flagged so the UI can star them. Grouped/sorted by date,
+ * then by market cap within a day.
+ */
+export async function getEarningsCalendar(): Promise<EarningsEvent[]> {
+  const MIN_CAP = 10e9;
+  // Watchlist = the plain-ticker equities in the config (same gate the tape
+  // uses to decide a row is clickable for the research drawer).
+  const watch = new Set(
+    ALL_INSTRUMENTS.map((i) => i.yahoo).filter((s): s is string => !!s && /^[A-Z]{1,5}$/.test(s)),
+  );
+
+  // The next 10 trading days (skip weekends), inclusive of today.
+  const days: string[] = [];
+  const d = new Date();
+  while (days.length < 10) {
+    const dow = d.getDay();
+    if (dow !== 0 && dow !== 6) {
+      days.push(
+        `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`,
+      );
+    }
+    d.setDate(d.getDate() + 1);
+  }
+
+  const perDay = await mapLimit(days, 4, (day) => fetchNasdaqEarnings(day));
+
+  const events: EarningsEvent[] = [];
+  perDay.forEach((rows, idx) => {
+    const date = days[idx];
+    const seen = new Set<string>();
+    for (const r of rows) {
+      const symbol = (r.symbol ?? "").trim().toUpperCase();
+      if (!symbol || seen.has(symbol)) continue;
+      const cap = parseUsd(r.marketCap);
+      const onWatch = watch.has(symbol);
+      if (!onWatch && (cap === null || cap < MIN_CAP)) continue;
+      seen.add(symbol);
+      events.push({
+        date,
+        symbol,
+        name: r.name ?? "",
+        time: normSession(r.time),
+        epsForecast: r.epsForecast?.trim() || null,
+        marketCap: cap,
+        watch: onWatch,
+      });
+    }
+  });
+
+  // Date ascending; within a date, watchlist first then market cap descending.
+  events.sort((a, b) => {
+    if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+    if (a.watch !== b.watch) return a.watch ? -1 : 1;
+    return (b.marketCap ?? 0) - (a.marketCap ?? 0);
+  });
+
+  return events.slice(0, 60);
 }
 
 // ── Macro / economic dashboard (FRED, with units transforms) ───────────────

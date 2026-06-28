@@ -61,28 +61,25 @@ export function MissionPanel() {
         {active.map((g) => {
           const pct = Math.round(g.progress * 100);
           return (
-            <div key={g.slug} className="cmd-panel px-3 py-2">
+            <div key={g.slug} className="cmd-panel px-2.5 py-1.5">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="truncate text-[12px] text-[var(--text)]">{label(g.slug)}</span>
-                <span className="shrink-0 text-[10px] tabular-nums text-accent">
-                  {g.done}/{g.total}
+                <span className="truncate text-[11px] text-[var(--text)]">{label(g.slug)}</span>
+                <span className="shrink-0 text-[10px] tabular-nums text-[var(--text-faint)]">
+                  {g.owner} · <span className="text-accent">{g.done}/{g.total}</span>
                 </span>
               </div>
               <div
-                className="mt-1.5 h-1 overflow-hidden rounded-full"
-                style={{ background: "rgba(34,211,238,0.12)" }}
+                className="mt-1 h-1 overflow-hidden rounded-full"
+                style={{ background: "rgba(232,179,74,0.12)" }}
               >
                 <div
                   className="h-full rounded-full transition-all"
                   style={{
                     width: `${pct}%`,
                     background: "var(--accent)",
-                    boxShadow: "0 0 8px var(--accent)",
+                    boxShadow: "0 0 7px var(--accent)",
                   }}
                 />
-              </div>
-              <div className="mt-1 text-[9px] uppercase tracking-wide2 text-[var(--text-faint)]">
-                {g.owner ?? "—"}
               </div>
             </div>
           );

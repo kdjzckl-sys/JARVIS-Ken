@@ -1,0 +1,10 @@
+{
+  "brand": "altego",
+  "hook": "You don't have a discipline problem. You have an identity problem.",
+  "cards": [
+    { "text": "You act like who you think you are.", "sub": "Change the self, the actions follow.", "imagePrompt": "lone figure standing on a dark mountain ridge at dawn, fog below, dramatic" },
+    { "text": "Most apps track what you do.", "sub": "None reveal who you are." }
+  ],
+  "outro": "Meet the version of you that was always there.",
+  "secondsPerCard": 2.6
+}

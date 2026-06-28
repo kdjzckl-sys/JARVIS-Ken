@@ -4,7 +4,6 @@ import { Transcript } from "@/components/Transcript";
 import { CommandBox } from "@/components/CommandBox";
 import { BetCard } from "@/components/BetCard";
 import { CalendarCard } from "@/components/CalendarCard";
-import { CommandCore } from "@/components/CommandCore";
 import { AgentCommsFeed } from "@/components/AgentCommsFeed";
 import { MissionPanel } from "@/components/MissionPanel";
 import { AgentFleetPanel } from "@/components/AgentFleetPanel";
@@ -12,6 +11,7 @@ import { TokenUsagePanel } from "@/components/TokenUsagePanel";
 import { AuctusPipelinePanel } from "@/components/AuctusPipelinePanel";
 import { MarketsPanel } from "@/components/MarketsPanel";
 import { LearningPanel } from "@/components/LearningPanel";
+import { ReelsPanel } from "@/components/ReelsPanel";
 import { Heartbeat } from "@/components/Heartbeat";
 import { HudFrame } from "@/components/HudFrame";
 import { SystemLine } from "@/components/SystemLine";
@@ -51,10 +51,8 @@ export default async function Page() {
           which pushed both off-center before. Header + footer now float on top
           (z-10) instead of stealing layout height from the stage. */}
       <div className="absolute inset-0 z-0">
-        {/* Just JARVIS in the core now — the orbiting agent orbs were removed per
+        {/* Just JARVIS in the core — agent orbs AND the reactor rings removed per
             Kenneth; agent identity lives in the AI OPS · FLEET panel instead. */}
-        {/* Arc-reactor rings framing the orb — the Command Bridge core. */}
-        <CommandCore />
         <div className="absolute inset-0 grid place-items-center">
           <OrbStage />
         </div>
@@ -91,9 +89,9 @@ export default async function Page() {
         {/* Dense 3-column mission control: AI OPS rail (left) · reactor/orb
             (center, shows through) · BUSINESS OPS rail (right). The orb stays the
             centerpiece in the gap between the two rails. */}
-        <div className="flex min-h-0 flex-1 items-stretch gap-4 px-6 pb-4 pt-2">
+        <div className="flex min-h-0 flex-1 items-stretch gap-3 px-5 pb-3 pt-1">
           {/* LEFT — AI OPS */}
-          <aside className="pointer-events-auto flex w-[320px] shrink-0 flex-col gap-3 overflow-y-auto pr-1">
+          <aside className="pointer-events-auto flex w-[300px] shrink-0 flex-col gap-2 overflow-hidden pr-1">
             <MissionPanel />
             <AgentFleetPanel />
             <TokenUsagePanel />
@@ -111,10 +109,11 @@ export default async function Page() {
 
           {/* RIGHT — BUSINESS OPS: pipeline / markets / learning, then comms +
               calendar + the bet, all in the command-panel kit. */}
-          <aside className="pointer-events-auto flex w-[320px] shrink-0 flex-col gap-3 overflow-y-auto pl-1">
+          <aside className="pointer-events-auto flex w-[300px] shrink-0 flex-col gap-2 overflow-hidden pl-1">
             <AuctusPipelinePanel />
             <MarketsPanel />
             <LearningPanel />
+            <ReelsPanel />
             <div className="cmd-panel p-3">
               <AgentCommsFeed />
             </div>

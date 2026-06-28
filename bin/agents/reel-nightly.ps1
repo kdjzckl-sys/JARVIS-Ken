@@ -1,0 +1,124 @@
+# reel-nightly.ps1 — overnight reel drafting, so a finished reel is waiting when
+# Kenneth wakes.
+#
+# THE LOOP (per brand):
+#   1. claude -p (headless) drafts ONE reel spec from the brand's live state —
+#      faceless, cinematic, on-voice — and writes it to a temp JSON.
+#   2. enqueue.mjs (deterministic) renders it with Remotion and drops it into
+#      areas/reels/queue/<id>/ with status "rendered".
+#   3. Kenneth reviews it in the /reels cockpit pane: approve → semi-manual post,
+#      or send feedback → another crack.
+#
+# SECURITY GATE — this script is GATED OFF by default. It runs agent-authored
+# React through Remotion and fetches remote stills; per CLAUDE.md §6 that surface
+# must clear an Ultron audit before it fires unattended. It will refuse to draft
+# until you pass -Activate (or set JARVIS_REELS_NIGHTLY=1). Until then it logs
+# what it WOULD do and exits clean. NOT live-tested end-to-end yet.
+#
+# Usage:
+#   pwsh -File bin/agents/reel-nightly.ps1                 # gated: dry preview, no drafting
+#   pwsh -File bin/agents/reel-nightly.ps1 -Activate       # actually draft + render
+#   pwsh -File bin/agents/reel-nightly.ps1 -Activate -Brands auctus
+
+[CmdletBinding()]
+param(
+    [ValidateSet("auctus", "altego")]
+    [string[]]$Brands = @("auctus", "altego"),
+    [switch]$Activate,
+    [int]$MaxTurns = 30
+)
+
+$ErrorActionPreference = "Stop"
+
+# Repo root = two levels up from bin/agents/.
+$RepoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$Enqueue  = Join-Path $RepoRoot "jarvis-reels\enqueue.mjs"
+$LogDir   = Join-Path $RepoRoot "runtime\reels"
+$Stamp    = Get-Date -Format "yyyy-MM-dd_HHmmss"
+if (-not (Test-Path $LogDir)) { New-Item -ItemType Directory -Path $LogDir -Force | Out-Null }
+$Log = Join-Path $LogDir "nightly-$Stamp.log"
+
+function Write-Log($msg) {
+    $line = "[{0}] {1}" -f (Get-Date -Format "HH:mm:ss"), $msg
+    Write-Host $line
+    Add-Content -Path $Log -Value $line
+}
+
+$gateOpen = $Activate -or ($env:JARVIS_REELS_NIGHTLY -eq "1")
+if (-not $gateOpen) {
+    Write-Log "GATED: reel-nightly is not activated (pending Ultron audit of the render surface)."
+    Write-Log "Would draft + render one reel for: $($Brands -join ', ')."
+    Write-Log "Activate with -Activate (or JARVIS_REELS_NIGHTLY=1) ONLY after Ultron clears it."
+    exit 0
+}
+
+# Per-brand drafting context. The agent reads live state, then writes a spec.
+$BrandCtx = @{
+    auctus = "areas/auctus/state.md. Voice: ops-exec, quantified, problem-first. Audience: small/mid-market operators."
+    altego = "areas/alt-ego/state.md AND areas/alt-ego/marketing-stack.md (the free-first, no-Higgsfield, faceless hard rules are BINDING) AND the reveal->plan->PROVE wedge. Audience: identity/self-development."
+}
+
+$failures = 0
+foreach ($brand in $Brands) {
+    Write-Log "drafting $brand reel ..."
+    $tempSpec = Join-Path ([System.IO.Path]::GetTempPath()) "reel-$brand-$Stamp.json"
+
+    $prompt = @"
+You are drafting ONE short-form vertical reel for the brand "$brand".
+
+Read $($BrandCtx[$brand]) Pick one timely, specific, on-wedge topic — not generic.
+
+Produce a reel spec that EXACTLY matches the schema in jarvis-reels/src/schema.ts:
+- brand: "$brand"
+- hook: the scroll-stopper, one line, <= ~9 words
+- cards: 1-6 items, each { text, sub?, imagePrompt? }. One idea per card. imagePrompt
+  is an optional free background still — a cinematic, dark, minimal SUBJECT only,
+  NO text in the image and NO real or recognizable human faces.
+- outro: closing line / CTA
+- caption: the post caption in Kenneth's voice
+- hashtags: 3-6, on-platform
+
+Rules: faceless, premium/cinematic/minimal, dark, finance-native and tight. No hype,
+no emoji spam, no Higgsfield, commercial-safe imagery only.
+
+WRITE the spec as raw JSON (no markdown fence) to this exact path, then STOP:
+  $tempSpec
+Do not render anything. Do not post anything. Output only a one-line confirmation.
+"@
+
+    $claudeArgs = @("-p", "--max-turns", $MaxTurns.ToString(), "--dangerously-skip-permissions")
+    $prevEAP = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        Push-Location $RepoRoot
+        $null = $prompt | & claude @claudeArgs 2>&1 | Out-String
+    } finally {
+        Pop-Location
+        $ErrorActionPreference = $prevEAP
+    }
+
+    if (-not (Test-Path $tempSpec)) {
+        Write-Log "  FAILED: agent did not write a spec for $brand"
+        $failures++
+        continue
+    }
+
+    Write-Log "  enqueue + render $brand ..."
+    Push-Location $RepoRoot
+    try {
+        $id = & node $Enqueue $tempSpec "--platforms=linkedin,instagram" 2>&1 | Select-Object -Last 1
+    } finally {
+        Pop-Location
+        Remove-Item $tempSpec -Force -ErrorAction SilentlyContinue
+    }
+
+    if ($LASTEXITCODE -eq 0) {
+        Write-Log "  queued $brand reel -> $id"
+    } else {
+        Write-Log "  FAILED: render/enqueue for $brand (exit $LASTEXITCODE)"
+        $failures++
+    }
+}
+
+Write-Log "done. $($Brands.Count - $failures)/$($Brands.Count) reels queued for review in the /reels pane."
+exit ([int]($failures -gt 0))

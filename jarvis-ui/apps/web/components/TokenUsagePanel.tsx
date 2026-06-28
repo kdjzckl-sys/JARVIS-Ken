@@ -35,26 +35,25 @@ export function TokenUsagePanel() {
   const max = Math.max(0.01, ...usage.perAgent.map((a) => a.cost));
 
   return (
-    <div className="cmd-panel p-3">
-      <div className="mb-2 flex items-center justify-between">
+    <div className="cmd-panel p-2.5">
+      <div className="mb-1 flex items-center justify-between">
         <span className="cmd-head flex items-center gap-2">
           <span className="live-dot" /> AI Ops · Spend
         </span>
-        <span className="text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">today</span>
-      </div>
-      <div className="mb-2 flex items-baseline gap-2">
-        <span
-          className="text-[22px] font-semibold tabular-nums text-accent"
-          style={{ textShadow: "0 0 14px rgba(232,179,74,0.35)" }}
-        >
-          ${usage.totalCost.toFixed(2)}
+        <span className="flex items-baseline gap-2">
+          <span
+            className="text-[15px] font-semibold tabular-nums text-accent"
+            style={{ textShadow: "0 0 12px rgba(232,179,74,0.35)" }}
+          >
+            ${usage.totalCost.toFixed(2)}
+          </span>
+          <span className="text-[9px] uppercase tracking-wide2 text-[var(--text-faint)]">
+            {usage.totalRuns} runs
+          </span>
         </span>
-        <span className="text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">
-          {usage.totalRuns} runs
-        </span>
       </div>
-      <div className="flex flex-col gap-1">
-        {usage.perAgent.map((a) => (
+      <div className="flex flex-col gap-0.5">
+        {usage.perAgent.slice(0, 4).map((a) => (
           <div key={a.agent} className="flex items-center gap-2">
             <span className="w-16 shrink-0 truncate text-[10px] uppercase tracking-wide2 text-[var(--text-dim)]">
               {a.agent}
