@@ -6,6 +6,7 @@ import { BetCard } from "@/components/BetCard";
 import { CalendarCard } from "@/components/CalendarCard";
 import { AgentNetwork } from "@/components/AgentNetwork";
 import { AgentCommsFeed } from "@/components/AgentCommsFeed";
+import { MissionPanel } from "@/components/MissionPanel";
 import { Heartbeat } from "@/components/Heartbeat";
 import { HudFrame } from "@/components/HudFrame";
 import { SystemLine } from "@/components/SystemLine";
@@ -61,6 +62,12 @@ export default async function Page() {
       <div className="pointer-events-none relative z-10 flex h-full flex-col">
         <div className="pointer-events-auto">
           <Header />
+        </div>
+
+        {/* Mission rail: the goals/command dashboard merged onto the orb screen,
+            docked top-left so the orb stays the centerpiece. */}
+        <div className="px-10 pt-4">
+          <MissionPanel />
         </div>
 
         <div className="flex-1" />
