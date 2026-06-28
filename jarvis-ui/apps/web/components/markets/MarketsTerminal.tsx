@@ -2,13 +2,17 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import type { IpoItem, LiveChannel, NewsItem, Quote } from "@/config/markets";
+import type { IpoItem, LiveChannel, MacroItem, NewsItem, Quote } from "@/config/markets";
 import { QuotesColumn } from "./QuotesColumn";
 import { NewsColumn } from "./NewsColumn";
 import { TvGrid } from "./TvGrid";
 import { DealsPanel } from "./DealsPanel";
 import { CommentaryPanel } from "./CommentaryPanel";
 import { AskKenny } from "./AskKenny";
+import { MacroRibbon } from "./MacroRibbon";
+import { CurveBreadth } from "./CurveBreadth";
+import { TickerDetail } from "./TickerDetail";
+import { TickerSearch } from "./TickerSearch";
 
 /**
  * Kenny's Bloomberg Intelligence terminal. Server seeds the first paint with
@@ -21,11 +25,13 @@ export function MarketsTerminal({
   initialNews,
   initialDeals,
   initialTv,
+  initialMacro,
 }: {
   initialQuotes: Quote[];
   initialNews: NewsItem[];
   initialDeals: NewsItem[];
   initialTv: LiveChannel[];
+  initialMacro: MacroItem[];
 }) {
   const [quotes, setQuotes] = useState(initialQuotes);
   const [news, setNews] = useState(initialNews);
@@ -33,6 +39,7 @@ export function MarketsTerminal({
   const [tv, setTv] = useState<LiveChannel[]>(initialTv);
   const [ipos, setIpos] = useState<IpoItem[]>([]);
   const [pricedIpos, setPricedIpos] = useState<IpoItem[]>([]);
+  const [detail, setDetail] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -104,6 +111,7 @@ export function MarketsTerminal({
           <span className="text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">Kenny</span>
         </div>
         <div className="flex items-baseline gap-4">
+          <TickerSearch onSelect={setDetail} />
           <Link href="/dash" className="text-[12px] uppercase tracking-wide2 text-[var(--text-dim)] hover:text-accent">
             dashboards ›
           </Link>
@@ -112,6 +120,9 @@ export function MarketsTerminal({
           </Link>
         </div>
       </header>
+
+      {/* Macro print board — the econ backdrop, FRED-sourced. */}
+      <MacroRibbon initial={initialMacro} />
 
       {/* THE MAIN ATTRACTION — live TV + radio video wall, full width. */}
       <section className="flex h-[58vh] shrink-0 flex-col px-6 pt-3 pb-2">
@@ -128,8 +139,9 @@ export function MarketsTerminal({
         className="grid flex-1 grid-cols-1 gap-px overflow-hidden border-t lg:grid-cols-[280px_1fr_340px]"
         style={{ borderColor: "var(--accent-edge)" }}
       >
-        <div className="overflow-y-auto border-r px-4 py-3" style={{ borderColor: "var(--accent-edge)" }}>
-          <QuotesColumn quotes={quotes} />
+        <div className="flex flex-col gap-4 overflow-y-auto border-r px-4 py-3" style={{ borderColor: "var(--accent-edge)" }}>
+          <CurveBreadth quotes={quotes} />
+          <QuotesColumn quotes={quotes} onSelect={setDetail} />
         </div>
 
         <div className="overflow-y-auto px-4 py-3">
@@ -147,6 +159,8 @@ export function MarketsTerminal({
           <DealsPanel deals={deals} ipos={ipos} pricedIpos={pricedIpos} />
         </div>
       </section>
+
+      <TickerDetail symbol={detail} onClose={() => setDetail(null)} />
     </main>
   );
 }

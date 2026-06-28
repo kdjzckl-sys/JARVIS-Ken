@@ -23,12 +23,16 @@ import {
   ALL_INSTRUMENTS,
   DEAL_KEYWORDS,
   DEALS_FEED,
+  MACRO_SERIES,
   NEWS_FEEDS,
   QUOTE_GROUPS,
   TV_CHANNELS,
+  type EarningsRow,
+  type Fundamentals,
   type Instrument,
   type IpoItem,
   type LiveChannel,
+  type MacroItem,
   type NewsItem,
   type Quote,
 } from "@/config/markets";
@@ -578,4 +582,236 @@ export async function getIpos(): Promise<{ ipos: IpoItem[]; priced: IpoItem[] }>
   priced.sort((x, y) => (x.date > y.date ? -1 : x.date < y.date ? 1 : 0));
 
   return { ipos: ipos.slice(0, 20), priced: priced.slice(0, 20) };
+}
+
+// ── Macro / economic dashboard (FRED, with units transforms) ───────────────
+
+/**
+ * Latest macro prints from FRED. Each series carries its own transform (YoY /
+ * MoM-change / level), applied server-side via FRED's `units` param so we read
+ * the desired figure straight off the newest observation — no client math.
+ *
+ * FRED is the only source here (its `units` transforms have no keyless
+ * equivalent), so with NO key every row resolves to null and the panel renders
+ * a "set FRED_API_KEY" hint rather than fabricating numbers. The fetch is a
+ * fixed-host GET with no user input — no injection surface.
+ */
+export async function getMacro(): Promise<MacroItem[]> {
+  const key = process.env.FRED_API_KEY ?? "";
+  const blank = (): MacroItem[] =>
+    MACRO_SERIES.map((s) => ({
+      key: s.key,
+      label: s.label,
+      hint: s.hint,
+      value: null,
+      prior: null,
+      unit: s.unit,
+      decimals: s.decimals,
+      good: s.good,
+      date: "",
+    }));
+  if (!key) return blank();
+
+  return mapLimit(MACRO_SERIES, 6, async (s): Promise<MacroItem> => {
+    const units = s.transform === "lin" ? "" : `&units=${s.transform}`;
+    const url =
+      `https://api.stlouisfed.org/fred/series/observations?series_id=${encodeURIComponent(s.fred)}` +
+      `&api_key=${key}&file_type=json&sort_order=desc&limit=16${units}`;
+    const data = await fetchJson<{ observations?: Array<{ date?: string; value?: string }> }>(url);
+    // FRED marks missing days with "." — keep only real numbers, newest first.
+    const obs = (data?.observations ?? []).filter((o) => Number.isFinite(Number(o.value)));
+    const scale = s.scale ?? 1;
+    const value = obs[0] ? Number(obs[0].value) / scale : null;
+    const prior = obs[1] ? Number(obs[1].value) / scale : null;
+    return {
+      key: s.key,
+      label: s.label,
+      hint: s.hint,
+      value,
+      prior,
+      unit: s.unit,
+      decimals: s.decimals,
+      good: s.good,
+      date: obs[0]?.date ?? "",
+    };
+  });
+}
+
+// ── Equity fundamentals + earnings (Yahoo quoteSummary, crumb-gated) ────────
+
+/**
+ * Yahoo locked quoteSummary behind a per-session crumb in 2023: a cookie from
+ * fc.yahoo.com plus a crumb token from /v1/test/getcrumb must ride on the
+ * request. We fetch the pair once and cache it ~30min (the crumb is stable for
+ * the session), so a burst of ticker lookups makes one handshake, not many.
+ */
+const CRUMB_TTL = 30 * 60_000;
+let crumbCache: { crumb: string; cookie: string; at: number } | null = null;
+
+async function getCrumb(): Promise<{ crumb: string; cookie: string } | null> {
+  if (crumbCache && Date.now() - crumbCache.at < CRUMB_TTL) return crumbCache;
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 8000);
+  try {
+    const r1 = await fetch("https://fc.yahoo.com", {
+      headers: { "user-agent": UA, accept: "text/html" },
+      redirect: "manual",
+      cache: "no-store",
+      signal: ctrl.signal,
+    });
+    // fc.yahoo.com returns a 404 page but sets the session cookies we need.
+    const setCookies = r1.headers.getSetCookie?.() ?? [];
+    const cookie = setCookies.map((c) => c.split(";")[0]).join("; ");
+    if (!cookie) return null;
+
+    const r2 = await fetch("https://query1.finance.yahoo.com/v1/test/getcrumb", {
+      headers: { "user-agent": UA, cookie, accept: "text/plain" },
+      cache: "no-store",
+      signal: ctrl.signal,
+    });
+    if (!r2.ok) return null;
+    const crumb = (await r2.text()).trim();
+    // A valid crumb is a short opaque token; reject anything HTML-ish or long.
+    if (!crumb || crumb.length > 24 || /[<>{}\s]/.test(crumb)) return null;
+    crumbCache = { crumb, cookie, at: Date.now() };
+    return crumbCache;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+/** Yahoo wraps numerics as { raw, fmt }; pull the raw number or null. */
+function raw(x: unknown): number | null {
+  const v = (x as { raw?: unknown } | null | undefined)?.raw;
+  return typeof v === "number" && Number.isFinite(v) ? v : null;
+}
+
+interface YahooModule {
+  [k: string]: unknown;
+}
+
+/**
+ * Fundamentals + recent earnings for one ticker (Yahoo quoteSummary). The
+ * symbol is the only user-controlled value on this path, so it is hard-sanitized
+ * to the charset a real ticker uses before it ever reaches the URL — no path or
+ * query injection is representable. On any failure (no crumb, bad symbol, Yahoo
+ * down) the shape returns fully-null with an `error` string; callers render the
+ * empty card rather than throwing.
+ */
+export async function getFundamentals(symbol: string): Promise<Fundamentals> {
+  const sym = symbol.toUpperCase().replace(/[^A-Z0-9.\-^=]/g, "").slice(0, 12);
+  const empty: Fundamentals = {
+    symbol: sym,
+    name: null,
+    price: null,
+    changePct: null,
+    marketCap: null,
+    trailingPE: null,
+    forwardPE: null,
+    dividendYield: null,
+    beta: null,
+    eps: null,
+    profitMargin: null,
+    revenue: null,
+    revenueGrowth: null,
+    grossMargin: null,
+    fiftyTwoWeekLow: null,
+    fiftyTwoWeekHigh: null,
+    targetMeanPrice: null,
+    recommendationKey: null,
+    nextEarningsDate: null,
+    earningsHistory: [],
+  };
+  if (!sym) return { ...empty, error: "no symbol" };
+
+  const c = await getCrumb();
+  if (!c) return { ...empty, error: "quote service unavailable" };
+
+  const modules = "price,summaryDetail,defaultKeyStatistics,financialData,calendarEvents,earningsHistory";
+  const url =
+    `https://query1.finance.yahoo.com/v10/finance/quoteSummary/${encodeURIComponent(sym)}` +
+    `?modules=${modules}&crumb=${encodeURIComponent(c.crumb)}`;
+
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 8000);
+  try {
+    const r = await fetch(url, {
+      headers: { "user-agent": UA, cookie: c.cookie, accept: "application/json" },
+      cache: "no-store",
+      signal: ctrl.signal,
+    });
+    if (!r.ok) return { ...empty, error: r.status === 404 ? "symbol not found" : "quote service error" };
+    const json = (await r.json()) as {
+      quoteSummary?: { result?: Array<Record<string, YahooModule>>; error?: { description?: string } };
+    };
+    const res = json.quoteSummary?.result?.[0];
+    if (!res) return { ...empty, error: "symbol not found" };
+
+    const price = (res.price ?? {}) as YahooModule;
+    const sd = (res.summaryDetail ?? {}) as YahooModule;
+    const ks = (res.defaultKeyStatistics ?? {}) as YahooModule;
+    const fd = (res.financialData ?? {}) as YahooModule;
+    const cal = (res.calendarEvents ?? {}) as YahooModule;
+    const eh = (res.earningsHistory ?? {}) as YahooModule;
+
+    const name =
+      (price.longName as string | undefined) ?? (price.shortName as string | undefined) ?? sym;
+
+    // Next earnings date — first entry of calendarEvents.earnings.earningsDate.
+    const earnDates = (cal.earnings as { earningsDate?: Array<{ fmt?: string }> } | undefined)?.earningsDate;
+    const nextEarningsDate = earnDates?.[0]?.fmt ?? null;
+
+    // Last 4 quarters of actual-vs-estimate, newest first.
+    const history = (eh.history as Array<Record<string, unknown>> | undefined) ?? [];
+    const earningsHistory: EarningsRow[] = history
+      .slice(-4)
+      .reverse()
+      .map((h) => {
+        const epsActual = raw(h.epsActual);
+        const epsEstimate = raw(h.epsEstimate);
+        const surprise = raw(h.surprisePercent);
+        return {
+          quarter: (h.quarter as { fmt?: string } | undefined)?.fmt ?? "",
+          epsActual,
+          epsEstimate,
+          // surprisePercent arrives as a ratio (0.05 = +5%); fall back to a
+          // computed surprise when the field is absent.
+          surprisePct:
+            surprise !== null
+              ? surprise * 100
+              : epsActual !== null && epsEstimate !== null && epsEstimate !== 0
+                ? ((epsActual - epsEstimate) / Math.abs(epsEstimate)) * 100
+                : null,
+        };
+      });
+
+    return {
+      symbol: sym,
+      name,
+      price: raw(price.regularMarketPrice),
+      changePct: raw(price.regularMarketChangePercent) !== null ? raw(price.regularMarketChangePercent)! * 100 : null,
+      marketCap: raw(sd.marketCap) ?? raw(price.marketCap),
+      trailingPE: raw(sd.trailingPE),
+      forwardPE: raw(sd.forwardPE) ?? raw(ks.forwardPE),
+      dividendYield: raw(sd.dividendYield) !== null ? raw(sd.dividendYield)! * 100 : null,
+      beta: raw(sd.beta) ?? raw(ks.beta),
+      eps: raw(ks.trailingEps),
+      profitMargin: raw(fd.profitMargins) !== null ? raw(fd.profitMargins)! * 100 : null,
+      revenue: raw(fd.totalRevenue),
+      revenueGrowth: raw(fd.revenueGrowth) !== null ? raw(fd.revenueGrowth)! * 100 : null,
+      grossMargin: raw(fd.grossMargins) !== null ? raw(fd.grossMargins)! * 100 : null,
+      fiftyTwoWeekLow: raw(sd.fiftyTwoWeekLow),
+      fiftyTwoWeekHigh: raw(sd.fiftyTwoWeekHigh),
+      targetMeanPrice: raw(fd.targetMeanPrice),
+      recommendationKey: (fd.recommendationKey as string | undefined) ?? null,
+      nextEarningsDate,
+      earningsHistory,
+    };
+  } catch {
+    return { ...empty, error: "quote service unavailable" };
+  } finally {
+    clearTimeout(t);
+  }
 }

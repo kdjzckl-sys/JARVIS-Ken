@@ -49,3 +49,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-06-27 15:11] clipping ingested (auto): **State Representation Matters in Deep Reinforcement Learning: Application to Energy Trading**[2026-06-27 16:15] kenny SKIPPED — daily budget $7 hit (today: $8.06430465)
 [2026-06-27 17:30] kenny SKIPPED — daily budget $7 hit (today: $8.06430465)
 - [2026-06-27 20:00] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-06-27 20:02] clipping ingested (auto): **Chai: Agentic Discovery of Cryptographic Misuse Vulnerabilities**

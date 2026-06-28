@@ -5,6 +5,7 @@ import { CommandBox } from "@/components/CommandBox";
 import { BetCard } from "@/components/BetCard";
 import { CalendarCard } from "@/components/CalendarCard";
 import { AgentNetwork } from "@/components/AgentNetwork";
+import { CommandCore } from "@/components/CommandCore";
 import { AgentCommsFeed } from "@/components/AgentCommsFeed";
 import { MissionPanel } from "@/components/MissionPanel";
 import { Heartbeat } from "@/components/Heartbeat";
@@ -49,6 +50,8 @@ export default async function Page() {
         {/* 3D agent network — full-viewport canvas behind the central orb.
             Replaces the prior CSS satellite ring (OrbitalAgents). */}
         <AgentNetwork />
+        {/* Arc-reactor rings framing the orb — the Command Bridge core. */}
+        <CommandCore />
         <div className="absolute inset-0 grid place-items-center">
           <OrbStage />
         </div>
@@ -56,6 +59,24 @@ export default async function Page() {
             in small 12px type so both lines stay readable without crowding the orb. */}
         <div className="absolute bottom-28 left-1/2 -translate-x-1/2">
           <Transcript />
+        </div>
+      </div>
+
+      {/* Command Bridge titles, centered over the core */}
+      <div className="pointer-events-none absolute left-1/2 top-7 z-10 -translate-x-1/2 text-center">
+        <div className="text-[9px] uppercase tracking-[0.34em] text-accent/70">
+          Kenneth · Enterprise
+        </div>
+        <div
+          className="mt-1 text-[19px] font-semibold uppercase tracking-[0.28em] text-[var(--text)]"
+          style={{ textShadow: "0 0 20px rgba(34,211,238,0.45)" }}
+        >
+          Command Bridge
+        </div>
+      </div>
+      <div className="pointer-events-none absolute left-1/2 top-[60%] z-10 -translate-x-1/2 text-center">
+        <div className="text-[11px] uppercase tracking-[0.3em] text-[var(--text-dim)]">
+          Neural Core
         </div>
       </div>
 

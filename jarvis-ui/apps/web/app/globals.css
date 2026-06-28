@@ -3,23 +3,30 @@
 @tailwind utilities;
 
 :root {
-  /* Cinematic Minimal — near-black, one cool accent used sparingly, neutral
-     hairline borders (the key minimal move: borders read as structure, not chrome). */
-  --bg: #08090c;
-  --bg-raised: #0e1014;
-  --accent: #6ee7ff;
+  /* Command Bridge — deep blue-black field, neon cyan + purple glow, glowing
+     panel edges. Mission-control density, Iron-Man arc-reactor core. */
+  --bg: #060814;
+  --bg-raised: rgba(16, 22, 42, 0.5);
+  --accent: #22d3ee;        /* neon cyan — headers, borders, active */
+  --accent-2: #a855f7;      /* neon purple — the reactor core */
   --accent-dim: #38bdf8;
   --accent-deep: #0e7490;
-  --accent-edge: rgba(255, 255, 255, 0.07);
-  --text: #f0f1f3;
-  --text-dim: rgba(240, 241, 243, 0.60);
-  --text-faint: rgba(240, 241, 243, 0.36);
+  --accent-edge: rgba(34, 211, 238, 0.22);
+  --text: #e8f0ff;
+  --text-dim: rgba(232, 240, 255, 0.62);
+  --text-faint: rgba(232, 240, 255, 0.38);
+  /* data-tile status ramp (todo / low / high / urgent) */
+  --ok: #34d399;
+  --low: #38bdf8;
+  --high: #fbbf24;
+  --urgent: #fb7185;
 }
 
 html,
 body {
   height: 100%;
-  background: var(--bg);
+  background:
+    radial-gradient(135% 100% at 50% -10%, #0c1330 0%, #070b1c 50%, #04050d 100%);
   color: var(--text);
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
@@ -29,6 +36,56 @@ body {
 
 body {
   overflow: hidden; /* single-screen, no scroll */
+}
+
+/* ── Command Bridge UI kit ─────────────────────────────────────────────── */
+
+/* Glowing glass panel — the building block of every OPS module. */
+.cmd-panel {
+  background: linear-gradient(180deg, rgba(18, 26, 52, 0.5), rgba(9, 13, 30, 0.55));
+  border: 1px solid var(--accent-edge);
+  border-radius: 10px;
+  box-shadow:
+    0 0 22px rgba(34, 211, 238, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(8px);
+}
+
+/* Section header label — uppercase, cyan, tracked. Pair with .live-dot. */
+.cmd-head {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Pulsing "live" status dot. */
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 8px var(--ok);
+  animation: live-blink 2.4s ease-in-out infinite;
+}
+@keyframes live-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* Arc-reactor concentric ring framing the central orb. */
+.reactor-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(168, 85, 247, 0.18);
+  box-shadow:
+    0 0 40px rgba(168, 85, 247, 0.12),
+    inset 0 0 50px rgba(34, 211, 238, 0.06);
+  pointer-events: none;
 }
 
 /* ── Orb ──────────────────────────────────────────────────────────────── */

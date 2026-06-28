@@ -12,20 +12,32 @@ active and fast. This command runs that loop and remembers what he keeps missing
 Pass a topic for ad-hoc (`/playground bond convexity`, `/playground Arabic verb roots`),
 or no arg to drill what's due in the deck + the current track's weak spots.
 
+This is **subject-agnostic** — finance, math, CS, a language, philosophy, psychology,
+business, anything. Don't assume finance. Every track is registered in
+`areas/learning/playground/tracks.json` and drilled in the `/learn` HUD as a skill tree.
+
 ## Read
 1. `compass.md`, then `memory.md` — calibrate to where Kenneth actually is and why a
    topic matters (S&T/finance target, the businesses, the languages he's chosen).
-2. `areas/learning/playground/deck.jsonl` — the spaced-rep deck. Cards with `due` <=
-   today are owed and come FIRST.
-3. `areas/learning/playground/weak-spots.md` — what he keeps missing. Bias the session here.
-4. `goals/ultralearning.md` — the `current_track` and its checklist, if no topic is given.
+2. `areas/learning/playground/tracks.json` — the track registry + each track's skill tree
+   (sub-skills, dependency order, hardest). The deck's `skill` tags must match keys here.
+3. `areas/learning/playground/deck.jsonl` — the spaced-rep deck. Cards with `due` <=
+   today are owed and come FIRST. Each card carries `track` and `skill`.
+4. `areas/learning/playground/weak-spots.md` — what he keeps missing. Bias the session here.
+5. `goals/ultralearning.md` — the `current_track` and its checklist, if no topic is given.
 
 ## Steps
-1. **Set up (5 sec).** If a topic was given, that's the focus. Else: pull due cards
-   from the deck + the top weak spots; if both empty, take the `current_track`.
-2. **Metalearn (only for a fresh topic, ~20 sec).** One tight pass: what the topic
-   actually is, the 2-3 sub-skills that matter most, and the ONE that's hardest —
-   that's where the drilling goes. Skip this for review sessions.
+1. **Set up (5 sec).** If a topic was given, that's the focus — map it to an existing
+   track in `tracks.json`, or treat it as a NEW track (see step 2). Else: first build any
+   track marked `"status":"seeding"` in `tracks.json` (Kenneth requested it from the HUD),
+   then pull due cards + top weak spots; if both empty, take the `current_track`.
+2. **Metalearn (only for a fresh/new topic, ~20 sec).** One tight pass: what the topic
+   actually is, the 2-3 sub-skills that matter most, and the ONE that's hardest — that's
+   where the drilling goes. For a NEW track, register it in `tracks.json`: a `track` slug,
+   `title`, `status:"active"`, and a `skills` array of 5–8 sub-skills in **dependency
+   order**, each with `prereqs` (keys of earlier skills) and `hardest:true` on the filter
+   skill. Write the human-readable map to `skill-map-<track>.md` too. Skip metalearn for
+   review sessions.
 3. **Explain (Feynman, ~90 sec).** First principles, plain language, no jargon without
    defining it, one concrete example. Short — the point is to get to retrieval fast.
 4. **Drill — ONE question at a time.** Make him recall, not recognize. Escalate
@@ -36,7 +48,9 @@ or no arg to drill what's due in the deck + the current track's weak spots.
    the assumption named? One line: what landed, what's wrong, the sharper answer. Then
    the follow-up a real expert would throw.
 6. **Persist every rep:**
-   - A question worth retaining → write/update a card in `deck.jsonl`.
+   - A question worth retaining → write/update a card in `deck.jsonl`. Always set `track`
+     and `skill` (a sub-skill key that exists in that track's `tracks.json` entry) — the
+     `skill` is what lights up the right node in the `/learn` skill tree.
    - **Missed** → `misses`++, lower `ease`, set `due` = tomorrow; add/refresh a line in
      `weak-spots.md` (`topic — the specific gap — last missed <date> (xN)`).
    - **Correct** → `reps`++, raise `ease`, set `due` = today + round(reps * ease) days;

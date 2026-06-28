@@ -51,6 +51,14 @@ const eq = (key: string, label: string): Instrument => ({
   yahoo: key,
 });
 
+/** Helper: a crypto pair on Yahoo (e.g. BTC-USD), keyed by its short symbol. */
+const crypto = (key: string, label: string): Instrument => ({
+  key,
+  label,
+  kind: "price",
+  yahoo: `${key}-USD`,
+});
+
 /**
  * The watchlist, in display order. Each group renders as a labelled block in
  * the left market column.
@@ -117,6 +125,18 @@ export const QUOTE_GROUPS: QuoteGroup[] = [
       { key: "WTI", label: "WTI Crude", kind: "price", yahoo: "CL=F" },
       { key: "BRENT", label: "Brent", kind: "price", yahoo: "BZ=F" },
       { key: "NATGAS", label: "Nat Gas", kind: "price", yahoo: "NG=F" },
+    ],
+  },
+  {
+    // 24/7 spot via Yahoo's crypto symbols (BTC-USD …) — no key.
+    title: "Crypto",
+    items: [
+      crypto("BTC", "Bitcoin"),
+      crypto("ETH", "Ethereum"),
+      crypto("SOL", "Solana"),
+      crypto("XRP", "XRP"),
+      crypto("BNB", "BNB"),
+      crypto("DOGE", "Dogecoin"),
     ],
   },
   {
@@ -313,4 +333,106 @@ export interface IpoItem {
   priceRange: string;
   shares: string;
   status: string;
+}
+
+// ── Macro / economic dashboard (FRED) ──────────────────────────────────────
+
+/**
+ * One macro print sourced from FRED. `transform` maps to FRED's `units` param:
+ *   pc1 → percent change from a year ago (YoY)
+ *   chg → change from prior observation (MoM / weekly delta)
+ *   lin → level, as reported
+ * `scale` divides the raw value before display (e.g. initial claims arrive in
+ * persons; scale 1000 shows them in thousands). `good` says which direction is
+ * risk-on for coloring the trend arrow ("up" green when rising, "down" green
+ * when falling, undefined = neutral grey).
+ */
+export interface MacroSeries {
+  key: string;
+  label: string;
+  fred: string;
+  transform: "pc1" | "chg" | "lin";
+  unit: string;
+  decimals: number;
+  hint?: string;
+  scale?: number;
+  good?: "up" | "down";
+}
+
+/** What an S&T desk actually watches — all free via FRED. */
+export const MACRO_SERIES: MacroSeries[] = [
+  { key: "CPI", label: "CPI", fred: "CPIAUCSL", transform: "pc1", unit: "%", decimals: 1, hint: "YoY", good: "down" },
+  { key: "COREPCE", label: "Core PCE", fred: "PCEPILFE", transform: "pc1", unit: "%", decimals: 1, hint: "YoY", good: "down" },
+  { key: "UNRATE", label: "Unemploy", fred: "UNRATE", transform: "lin", unit: "%", decimals: 1, hint: "rate", good: "down" },
+  { key: "NFP", label: "Payrolls", fred: "PAYEMS", transform: "chg", unit: "k", decimals: 0, hint: "MoM Δ", good: "up" },
+  { key: "GDP", label: "Real GDP", fred: "A191RL1Q225SBEA", transform: "lin", unit: "%", decimals: 1, hint: "QoQ ann", good: "up" },
+  { key: "FEDFUNDS", label: "Fed Funds", fred: "DFEDTARU", transform: "lin", unit: "%", decimals: 2, hint: "target hi" },
+  { key: "CLAIMS", label: "Init Claims", fred: "ICSA", transform: "lin", unit: "k", decimals: 0, hint: "weekly", scale: 1000, good: "down" },
+  { key: "RETAIL", label: "Retail Sales", fred: "RSAFS", transform: "pc1", unit: "%", decimals: 1, hint: "YoY", good: "up" },
+  { key: "REAL10Y", label: "10Y Real", fred: "DFII10", transform: "lin", unit: "%", decimals: 2, hint: "TIPS" },
+];
+
+export interface MacroItem {
+  key: string;
+  label: string;
+  hint?: string;
+  /** Latest value, already scaled for display. null when unresolved / no key. */
+  value: number | null;
+  /** Prior observation, for the trend arrow. */
+  prior: number | null;
+  unit: string;
+  decimals: number;
+  good?: "up" | "down";
+  /** Observation date (YYYY-MM-DD) of the latest value. */
+  date: string;
+}
+
+// ── Yield curve ────────────────────────────────────────────────────────────
+
+/**
+ * The UST tenors plotted on the curve, with their x-axis position in years.
+ * Values are read from the live `quotes` set (no extra fetch) by instrument key.
+ */
+export const CURVE_POINTS: { key: string; label: string; years: number }[] = [
+  { key: "UST3M", label: "3M", years: 0.25 },
+  { key: "UST2Y", label: "2Y", years: 2 },
+  { key: "UST5Y", label: "5Y", years: 5 },
+  { key: "UST10Y", label: "10Y", years: 10 },
+  { key: "UST30Y", label: "30Y", years: 30 },
+];
+
+// ── Equity fundamentals + earnings (Yahoo quoteSummary) ────────────────────
+
+export interface EarningsRow {
+  /** Fiscal quarter end (e.g. "2026-03-31"). */
+  quarter: string;
+  epsActual: number | null;
+  epsEstimate: number | null;
+  /** Surprise %, signed. null when either side is missing. */
+  surprisePct: number | null;
+}
+
+export interface Fundamentals {
+  symbol: string;
+  name: string | null;
+  price: number | null;
+  changePct: number | null;
+  marketCap: number | null;
+  trailingPE: number | null;
+  forwardPE: number | null;
+  dividendYield: number | null;
+  beta: number | null;
+  eps: number | null;
+  profitMargin: number | null;
+  revenue: number | null;
+  revenueGrowth: number | null;
+  grossMargin: number | null;
+  fiftyTwoWeekLow: number | null;
+  fiftyTwoWeekHigh: number | null;
+  targetMeanPrice: number | null;
+  recommendationKey: string | null;
+  nextEarningsDate: string | null;
+  earningsHistory: EarningsRow[];
+  /** Set when the quote service couldn't be reached / symbol not found. */
+  error?: string;
 }

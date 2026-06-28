@@ -10,17 +10,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Cinematic Minimal base — deeper near-black, never pure black
+        // Command Bridge base — deep blue-black
         bg: {
-          DEFAULT: "#08090c",
-          raised: "#0e1014",
+          DEFAULT: "#060814",
+          raised: "rgba(16, 22, 42, 0.5)",
         },
-        // Cool accent, used sparingly; edge is a neutral hairline, not tinted
+        // Neon cyan accent + purple reactor; edge glows cyan
         accent: {
-          DEFAULT: "#6ee7ff",
+          DEFAULT: "#22d3ee",
+          glow: "#a855f7",
           dim: "#38bdf8",
           deep: "#0e7490",
-          edge: "rgba(255, 255, 255, 0.07)",
+          edge: "rgba(34, 211, 238, 0.22)",
         },
         // Agent brand colors — restrained saturation (kept in sync with config/agents.ts)
         agent: {
