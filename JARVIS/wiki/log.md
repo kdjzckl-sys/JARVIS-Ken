@@ -8,6 +8,15 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-06-27] ingest | The Spec Growth Engine: Spec-Anchored, Code-Coupled, Drift-Enforced Architecture for AI-Assisted Software Development (arXiv:2606.27045)
+
+- Source: `raw/web/2026-06-27-the-spec-growth-engine-spec-anchored-code-coupled-drift-enfo.md`. arXiv cs.AI preprint, v1. Abstract only — full paper not clipped.
+- New pages: `pages/sources/2026-06-27-the-spec-growth-engine-spec-anchored-code-coupled-drift-enfo` (source, draft); `pages/concepts/spec-code-drift` (concept stub, founding source).
+- Touched: `[[jarvis]]` (added source to frontmatter + Sources section; 19→20 sources; `last_updated` already 2026-06-27). `[[auctus-systems-and-ops]]` (added source to frontmatter + Web research section — six-surface delivery checklist now complete; 22→23 sources; `last_updated` already 2026-06-27). `index.md` updated (new source row at top of Sources; new concept row for [[spec-code-drift]]; [[jarvis]] description updated to 20 sources + Spec Growth Engine note; [[auctus-systems-and-ops]] description updated to 23 sources + spec-code coupling surface).
+- Load-bearing claims: (1) **Silent spec-code drift** — code evolves faster than spec under AI-assisted development; divergence becomes invisible until costly to repair. (2) **Drift gate** — treating spec-code divergence as a blocking merge condition (not advisory) is the operational fix; same enforcement model as CI/CD red-build gate. (3) **Spine context assembler** scopes agent context to an ownership path, directly addressing context explosion without requiring full-repo reasoning. One source, abstract only — treat as preliminary.
+- §4a connection check: source page links [[jarvis]] (entity, one hop) ✓ and [[auctus-systems-and-ops]] (entity, one hop) ✓. New concept stub [[spec-code-drift]] links [[jarvis]] + [[auctus-systems-and-ops]] (both entities, one hop each) ✓. Both entity pages back-reference source in frontmatter + Sources/Web research sections ✓. No orphans.
+- Relationship note: sibling to [[agent-config-governance]] (Rel(AI)Build, arXiv:2606.26924). Together they form a two-surface governance layer for AI-assisted builds: (1) config supply chain + permissions; (2) spec-code coupling. For Auctus, adds a sixth surface to the delivery checklist (AgentLeak / channel leakage; privacy-preserving RAG / retrieval-time PII; ShareLock / tool poisoning; Rel(AI)Build / config supply chain; Chai / cryptographic misuse; Spec Growth Engine / spec-code coupling). Not numbered in the multi-agent cluster — this paper covers software development methodology, not multi-agent LLM architecture.
+
 ## [2026-06-27] ingest | Chai: Agentic Discovery of Cryptographic Misuse Vulnerabilities (arXiv:2606.26933)
 
 - Source: `raw/web/2026-06-27-chai-agentic-discovery-of-cryptographic-misuse-vulnerabiliti.md`. arXiv cs.AI preprint, v1. Abstract only — full paper not clipped.
