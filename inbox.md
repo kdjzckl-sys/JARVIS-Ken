@@ -50,3 +50,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-27 17:30] kenny SKIPPED — daily budget $7 hit (today: $8.06430465)
 - [2026-06-27 20:00] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-06-27 20:02] clipping ingested (auto): **Chai: Agentic Discovery of Cryptographic Misuse Vulnerabilities**
+- [2026-06-27 20:20] clipping ingested (auto): **GEOALIGN: Geometric Rollout Curation for Robust LLM Reinforcement Learning**

@@ -2,7 +2,7 @@
 source_id: 2026-06-27-geoalign-geometric-rollout-curation-for-robust-llm-reinforce
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-06-27-geoalign-geometric-rollout-curation-for-robust-llm-reinforce.md
 queued: 2026-06-27 20:20:22
-status: pending
+status: ingested
 ---
 
 **FLAGGED – schema access required**
