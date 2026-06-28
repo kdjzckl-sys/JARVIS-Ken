@@ -10,26 +10,26 @@ export function CommandCore() {
       {/* outer static halo */}
       <div
         className="reactor-ring"
-        style={{ width: "46vmin", height: "46vmin", borderColor: "rgba(168,85,247,0.14)" }}
+        style={{ width: "46vmin", height: "46vmin", borderColor: "rgba(232,179,74,0.12)" }}
       />
-      {/* cyan dashed ring, rotating */}
+      {/* gold dashed ring, rotating */}
       <div
         className="reactor-ring animate-ring-spin"
         style={{
           width: "36vmin",
           height: "36vmin",
           borderStyle: "dashed",
-          borderColor: "rgba(34,211,238,0.28)",
+          borderColor: "rgba(232,179,74,0.26)",
         }}
       />
-      {/* purple dashed ring, counter-rotating */}
+      {/* steel dashed ring, counter-rotating */}
       <div
         className="reactor-ring animate-ring-spin-rev"
         style={{
           width: "27vmin",
           height: "27vmin",
           borderStyle: "dashed",
-          borderColor: "rgba(168,85,247,0.30)",
+          borderColor: "rgba(92,113,133,0.32)",
         }}
       />
     </div>

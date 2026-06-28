@@ -10,18 +10,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Command Bridge base — deep blue-black
+        // Command Bridge - Bruce Wayne: matte black + gunmetal
         bg: {
-          DEFAULT: "#060814",
-          raised: "rgba(16, 22, 42, 0.5)",
+          DEFAULT: "#0a0a0d",
+          raised: "rgba(22, 23, 28, 0.55)",
         },
-        // Neon cyan accent + purple reactor; edge glows cyan
+        // Bat-gold accent + cold-steel secondary; edge glows gold
         accent: {
-          DEFAULT: "#22d3ee",
-          glow: "#a855f7",
-          dim: "#38bdf8",
-          deep: "#0e7490",
-          edge: "rgba(34, 211, 238, 0.22)",
+          DEFAULT: "#e8b34a",
+          glow: "#5c7185",
+          dim: "#c9962f",
+          deep: "#8a6a1e",
+          edge: "rgba(232, 179, 74, 0.18)",
         },
         // Agent brand colors — restrained saturation (kept in sync with config/agents.ts)
         agent: {

@@ -8,6 +8,8 @@ import { AgentNetwork } from "@/components/AgentNetwork";
 import { CommandCore } from "@/components/CommandCore";
 import { AgentCommsFeed } from "@/components/AgentCommsFeed";
 import { MissionPanel } from "@/components/MissionPanel";
+import { AgentFleetPanel } from "@/components/AgentFleetPanel";
+import { TokenUsagePanel } from "@/components/TokenUsagePanel";
 import { Heartbeat } from "@/components/Heartbeat";
 import { HudFrame } from "@/components/HudFrame";
 import { SystemLine } from "@/components/SystemLine";
@@ -69,7 +71,7 @@ export default async function Page() {
         </div>
         <div
           className="mt-1 text-[19px] font-semibold uppercase tracking-[0.28em] text-[var(--text)]"
-          style={{ textShadow: "0 0 20px rgba(34,211,238,0.45)" }}
+          style={{ textShadow: "0 0 20px rgba(232,179,74,0.40)" }}
         >
           Command Bridge
         </div>
@@ -85,35 +87,35 @@ export default async function Page() {
           <Header />
         </div>
 
-        {/* Mission rail: the goals/command dashboard merged onto the orb screen,
-            docked top-left so the orb stays the centerpiece. */}
-        <div className="px-10 pt-4">
-          <MissionPanel />
-        </div>
+        {/* Dense 3-column mission control: AI OPS rail (left) · reactor/orb
+            (center, shows through) · BUSINESS OPS rail (right). The orb stays the
+            centerpiece in the gap between the two rails. */}
+        <div className="flex min-h-0 flex-1 items-stretch gap-4 px-6 pb-4 pt-2">
+          {/* LEFT — AI OPS */}
+          <aside className="pointer-events-auto flex w-[320px] shrink-0 flex-col gap-3 overflow-y-auto pr-1">
+            <MissionPanel />
+            <AgentFleetPanel />
+            <TokenUsagePanel />
+          </aside>
 
-        <div className="flex-1" />
+          {/* CENTER — orb reactor behind; command rail anchored at the bottom */}
+          <div className="flex min-w-0 flex-1 flex-col items-center justify-end gap-3 pb-2">
+            <div className="pointer-events-auto">
+              <SystemLine />
+            </div>
+            <div className="pointer-events-auto w-full max-w-xl">
+              <CommandBox />
+            </div>
+          </div>
 
-        {/* Bottom rail: the bet + live system line (left) · today's calendar
-            (right). The system line ties the HUD to live agent state. */}
-        <footer className="pointer-events-auto flex items-end justify-between gap-8 px-10 py-6">
-          <div className="flex flex-col gap-3">
-            <BetCard bet={bet} />
-            <SystemLine />
-          </div>
-          {/* Center: the two-way command box — type to JARVIS. Reachable from a
-              phone over Tailscale (same :3001 origin). */}
-          <div className="flex flex-1 justify-center">
-            <CommandBox />
-          </div>
-          {/* Right column, bottom-anchored: live inter-agent comms feed stacked
-              above today's calendar. Docked in the lower-right corner so it
-              stays clear of the centered orb (a circle curves away from the
-              corner) instead of crossing it like a top-anchored panel did. */}
-          <div className="flex flex-col items-end gap-3">
+          {/* RIGHT — BUSINESS OPS (Auctus pipeline / markets / learning land here
+              next pass; comms + calendar + the bet anchor it now) */}
+          <aside className="pointer-events-auto flex w-[320px] shrink-0 flex-col gap-3 overflow-y-auto pl-1">
             <AgentCommsFeed />
             <CalendarCard events={events} />
-          </div>
-        </footer>
+            <BetCard bet={bet} />
+          </aside>
+        </div>
       </div>
     </main>
   );

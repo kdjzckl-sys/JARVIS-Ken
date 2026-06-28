@@ -8,6 +8,20 @@
         "--isolated",
         "--blocked-origins", "localhost;127.0.0.1;[::1];169.254.169.254;10.0.0.0/8;172.16.0.0/12;192.168.0.0/16"
       ]
+    },
+    "stripe": {
+      "command": "npx",
+      "args": ["-y", "@stripe/mcp@0.3.3"],
+      "env": {
+        "STRIPE_SECRET_KEY": "${STRIPE_SECRET_KEY}"
+      }
+    },
+    "calendly": {
+      "command": "node",
+      "args": ["C:/Users/lionelke/Downloads/JARVIS/jarvis-mcp-calendly/index.mjs"],
+      "env": {
+        "CALENDLY_TOKEN": "${CALENDLY_TOKEN}"
+      }
     }
   }
 }

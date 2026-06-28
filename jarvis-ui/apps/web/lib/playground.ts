@@ -308,8 +308,12 @@ function buildSkillTree(def: TrackDef, deck: Card[], today: string): {
     };
   });
 
-  // The tree points at the first unlocked, not-yet-mastered node in dep order.
-  const current = nodes.find((n) => n.state !== "locked" && n.state !== "mastered");
+  // The tree points at where you can actually put reps now: the earliest unlocked,
+  // not-yet-mastered node that HAS cards. Falls back to the earliest unlocked node
+  // (a brand-new track still highlights step 1, even before it's seeded).
+  const drillable = (n: SkillNode) => n.state !== "locked" && n.state !== "mastered";
+  const current =
+    nodes.find((n) => drillable(n) && n.cardCount > 0) ?? nodes.find(drillable);
   if (current) current.current = true;
 
   return { skills: nodes, currentSkillKey: current?.key ?? null };

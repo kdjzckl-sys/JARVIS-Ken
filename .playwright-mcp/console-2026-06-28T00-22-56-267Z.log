@@ -5,3 +5,27 @@
 [  114197ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/hot-reloader/pages/hot-reloader-pages.js:206
 [  115200ms] [LOG] [Fast Refresh] done in 1002ms @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/report-hmr-latency.js:13
 [  117467ms] [LOG] [Fast Refresh] done in 3271ms @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/report-hmr-latency.js:13
+[  141887ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/hot-reloader/pages/hot-reloader-pages.js:206
+[  144933ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/hot-reloader/pages/hot-reloader-pages.js:206
+[  145489ms] [LOG] [Fast Refresh] done in 557ms @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/report-hmr-latency.js:13
+[  148386ms] [LOG] [Fast Refresh] done in 3454ms @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/report-hmr-latency.js:13
+[  185752ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/hot-reloader/pages/hot-reloader-pages.js:206
+[  187801ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/hot-reloader/pages/hot-reloader-pages.js:206
+[  187988ms] [LOG] [Fast Refresh] done in 184ms @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/report-hmr-latency.js:13
+[  189477ms] [LOG] [Fast Refresh] done in 1675ms @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/report-hmr-latency.js:13
+[  199630ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/hot-reloader/pages/hot-reloader-pages.js:206
+[  201685ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/hot-reloader/pages/hot-reloader-pages.js:206
+[  201796ms] [LOG] [Fast Refresh] done in 111ms @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/report-hmr-latency.js:13
+[  202193ms] [LOG] [Fast Refresh] done in 508ms @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/report-hmr-latency.js:13
+[  211319ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/hot-reloader/pages/hot-reloader-pages.js:206
+[  213508ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/hot-reloader/pages/hot-reloader-pages.js:206
+[  213697ms] [LOG] [Fast Refresh] done in 188ms @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/report-hmr-latency.js:13
+[  214264ms] [LOG] [Fast Refresh] done in 755ms @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/report-hmr-latency.js:13
+[  227973ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/hot-reloader/pages/hot-reloader-pages.js:206
+[  229340ms] [LOG] [Fast Refresh] done in 1367ms @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/report-hmr-latency.js:13
+[  230295ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/hot-reloader/pages/hot-reloader-pages.js:206
+[  232331ms] [LOG] [Fast Refresh] done in 2036ms @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/report-hmr-latency.js:13
+[  243865ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/hot-reloader/pages/hot-reloader-pages.js:206
+[  244450ms] [LOG] [Fast Refresh] done in 585ms @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/report-hmr-latency.js:13
+[  250254ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/hot-reloader/pages/hot-reloader-pages.js:206
+[  250730ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/../../node_modules/next/dist/client/dev/hot-reloader/pages/hot-reloader-pages.js:206

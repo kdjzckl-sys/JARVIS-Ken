@@ -1,0 +1,15 @@
+{
+  "name": "jarvis-mcp-calendly",
+  "version": "0.1.0",
+  "private": true,
+  "description": "JARVIS Calendly MCP server — self-hosted, read-heavy stdio server over the Calendly REST API v2.",
+  "type": "module",
+  "main": "index.mjs",
+  "scripts": {
+    "start": "node index.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.12.1",
+    "zod": "3.23.8"
+  }
+}
