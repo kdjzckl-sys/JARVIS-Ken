@@ -17,6 +17,8 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 - §4a connection check: source page links [[jarvis]] (entity, one hop) ✓ and [[auctus-systems-and-ops]] (entity, one hop) ✓. New concept stub [[cryptographic-misuse]] links [[jarvis]] + [[auctus-systems-and-ops]] (both entities, one hop each) ✓. Both entity pages back-reference source in frontmatter + Sources/Web research sections ✓. [[supabase-auth-model]] concept links [[supabase]] (entity, one hop) ✓. No orphans.
 - Security thread note: not numbered in the multi-agent cluster (paper is about cryptographic misuse, not multi-agent architecture design axes). Added as a security-surface note alongside the ShareLock (MCP tool poisoning) and Rel(AI)Build (config supply chain) entries, expanding the Auctus delivery checklist from four surfaces to five.
 
+## [2026-06-27] skip | GEOALIGN: Geometric Rollout Curation for Robust LLM Reinforcement Learning (arXiv:2606.26917) — training-phase RL methodology; Kenneth builds on pre-trained LLMs and has no stake in training them; entire research cluster in this wiki is inference-time; no live thread; abstract-only; zero actionable signal
+
 ## [2026-06-27] skip | State Representation Matters in Deep Reinforcement Learning: Application to Energy Trading (arXiv:2606.27032) — niche energy-market RL study (Belgian day-ahead prices, pumped-storage hydro arbitrage, Double DQN); no live Kenneth thread; [[finance-career]] entity too shallow to anchor this domain without fabricating relevance; state-representation insight domain-locked to energy storage, does not transfer to JARVIS (LLM-based), Auctus (consulting), or Alt. Ego (self-development)
 
 ## [2026-06-27] ingest | A Deterministic Control Plane for LLM Coding Agents (arXiv:2606.26924)

@@ -1,0 +1,18 @@
+- main [ref=e2]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - heading "Learn" [level=1] [ref=e5]
+      - text: finance-fundamentals
+    - generic [ref=e6]:
+      - button "drill" [ref=e7]
+      - button "stats" [ref=e8]
+      - link "dash ›" [ref=e9] [cursor=pointer]:
+        - /url: /dash
+  - generic [ref=e11]:
+    - generic [ref=e12]:
+      - generic [ref=e13]: card 1 / 4
+      - generic [ref=e14]: missed 1× · reps 0
+    - generic [ref=e15]:
+      - paragraph [ref=e16]: If rates rise 1%, how does a bond with modified duration 7 move (approx)?
+      - paragraph [ref=e17]: Recall it, then reveal — retrieval is the point.
+      - button "Reveal answer" [ref=e19]
