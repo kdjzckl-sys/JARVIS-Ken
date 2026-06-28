@@ -3,8 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { PlaygroundState, Card, SkillNode } from "@/lib/playground";
+import { renderMarkdownSafe } from "../../lib/markdown.mjs";
 
 type Tab = "path" | "drill" | "stats";
+type Lesson = { key: string; name: string; html: string; loading: boolean; due: number; hasLesson: boolean };
 
 const NODE_GLYPH: Record<SkillNode["state"], string> = {
   mastered: "●",
@@ -13,22 +15,20 @@ const NODE_GLYPH: Record<SkillNode["state"], string> = {
   locked: "◌",
 };
 
+// Reuse the brief viewer's prose styling so lessons read like a real page.
+const PROSE =
+  "leading-relaxed text-[13px] text-[var(--text)] [&_h1]:mt-1 [&_h1]:mb-3 [&_h1]:text-[19px] [&_h1]:font-semibold [&_h2]:mt-5 [&_h2]:mb-2 [&_h2]:text-[14px] [&_h2]:font-semibold [&_h2]:text-accent [&_h3]:mt-3 [&_h3]:mb-1 [&_h3]:font-medium [&_p]:my-2.5 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1 [&_strong]:text-[var(--text)] [&_strong]:font-semibold [&_a]:text-accent [&_a]:underline [&_code]:rounded [&_code]:bg-white/5 [&_code]:px-1 [&_code]:text-[12px] [&_pre]:my-3 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:bg-white/5 [&_pre]:p-3 [&_pre]:text-[12px] [&_blockquote]:border-l-2 [&_blockquote]:border-white/20 [&_blockquote]:pl-3 [&_blockquote]:text-[var(--text-dim)] [&_table]:my-3 [&_table]:w-full [&_table]:border-collapse [&_th]:border [&_th]:border-white/10 [&_th]:px-2 [&_th]:py-1 [&_th]:text-left [&_td]:border [&_td]:border-white/10 [&_td]:px-2 [&_td]:py-1";
+
 function nodeColor(n: SkillNode): string {
   if (n.state === "mastered") return "var(--accent)";
   if (n.state === "locked") return "var(--text-faint)";
   return "var(--text-dim)";
 }
 
-function nodeLabel(n: SkillNode): string {
-  if (n.state === "locked") return "locked";
-  if (n.state === "mastered") return "mastered";
-  if (n.state === "available") return n.cardCount ? "ready" : "no cards yet";
-  return `${Math.round(n.mastery * 100)}%`;
-}
-
 export function LearnClient({ initial }: { initial: PlaygroundState }) {
   const [state, setState] = useState<PlaygroundState>(initial);
   const [tab, setTab] = useState<Tab>("path");
+  const [lesson, setLesson] = useState<Lesson | null>(null);
   const [drillSkill, setDrillSkill] = useState<string | null>(null);
   const [queue, setQueue] = useState<Card[]>([]);
   const [idx, setIdx] = useState(0);
@@ -42,6 +42,16 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
   const active = state.active;
   const seeding = active?.status === "seeding";
   const trackLabel = active?.title ?? state.currentTrack ?? "no track";
+  const skills = active?.skills ?? [];
+
+  function resetSession() {
+    setTab("path");
+    setLesson(null);
+    setDrillSkill(null);
+    setQueue([]);
+    setIdx(0);
+    setHits(0);
+  }
 
   async function loadTrack(track: string) {
     setSwitching(true);
@@ -55,11 +65,7 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
         const d = (await r.json()) as PlaygroundState & { ok: boolean };
         if (d.ok) {
           setState(d);
-          setTab("path");
-          setDrillSkill(null);
-          setQueue([]);
-          setIdx(0);
-          setHits(0);
+          resetSession();
         }
       }
     } catch {
@@ -82,11 +88,7 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
         const d = (await r.json()) as PlaygroundState & { ok: boolean };
         if (d.ok) {
           setState(d);
-          setTab("path");
-          setDrillSkill(null);
-          setQueue([]);
-          setIdx(0);
-          setHits(0);
+          resetSession();
         }
       }
     } catch {
@@ -110,9 +112,32 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
     }
   }
 
+  async function openLesson(n: SkillNode) {
+    if (!active) return;
+    setLesson({ key: n.key, name: n.name, html: "", loading: true, due: n.due, hasLesson: n.hasLesson });
+    try {
+      const r = await fetch(
+        `/api/playground/lesson?track=${encodeURIComponent(active.track)}&skill=${encodeURIComponent(n.key)}`,
+        { cache: "no-store" },
+      );
+      const d = (await r.json()) as { ok: boolean; markdown?: string };
+      const html = d.ok && d.markdown ? renderMarkdownSafe(d.markdown) : "";
+      setLesson((l) => (l && l.key === n.key ? { ...l, html, loading: false } : l));
+    } catch {
+      setLesson((l) => (l && l.key === n.key ? { ...l, html: "", loading: false } : l));
+    }
+  }
+
+  function nodeClick(n: SkillNode) {
+    if (n.state === "locked") return;
+    if (n.hasLesson) openLesson(n);
+    else if (n.due > 0) startDrill(n.key);
+  }
+
   function startDrill(skill: string | null) {
     const cards =
       skill === null ? state.dueCards : state.dueCards.filter((c) => (c.skill ?? null) === skill);
+    setLesson(null);
     setDrillSkill(skill);
     setQueue(cards);
     setIdx(0);
@@ -122,14 +147,14 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
   }
 
   async function grade(correct: boolean) {
-    const card = queue[idx];
-    if (!card || busy) return;
+    const c = queue[idx];
+    if (!c || busy) return;
     setBusy(true);
     try {
       await fetch("/api/playground/grade", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: card.id, correct }),
+        body: JSON.stringify({ id: c.id, correct }),
       });
     } catch {
       /* still advance — local pass */
@@ -139,17 +164,16 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
     setBusy(false);
     const nextIdx = idx + 1;
     setIdx(nextIdx);
-    if (nextIdx >= queue.length) void refresh(); // refresh tree/stats when the round ends
+    if (nextIdx >= queue.length) void refresh();
   }
 
   const card = queue[idx];
   const done = idx >= queue.length;
   const pct = Math.round(state.stats.retention * 100);
-  const skills = active?.skills ?? [];
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-3xl flex-col px-10 py-8">
-      <header className="mb-5 flex items-center justify-between">
+    <main className="mx-auto flex h-screen w-full max-w-3xl flex-col overflow-hidden px-10 py-8">
+      <header className="mb-5 flex shrink-0 items-center justify-between">
         <div className="flex items-baseline gap-3">
           <h1 className="text-[17px] font-medium tracking-tight text-[var(--text)]">Learn</h1>
           <span className="text-[12px] text-[var(--text-faint)]">{trackLabel}</span>
@@ -158,10 +182,13 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
           {(["path", "drill", "stats"] as Tab[]).map((t) => (
             <button
               key={t}
-              onClick={() => setTab(t)}
-              className={tab === t ? "text-accent" : "text-[var(--text-dim)] hover:text-accent"}
+              onClick={() => {
+                setLesson(null);
+                setTab(t);
+              }}
+              className={tab === t && !lesson ? "text-accent" : "text-[var(--text-dim)] hover:text-accent"}
             >
-              {t}
+              {t === "path" ? "learn" : t}
             </button>
           ))}
           <Link href="/dash" className="text-[var(--text-dim)] hover:text-accent">
@@ -171,7 +198,7 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
       </header>
 
       {/* track switcher */}
-      <div className="mb-4 flex flex-wrap items-center gap-2 text-[12px]">
+      <div className="mb-4 flex shrink-0 flex-wrap items-center gap-2 text-[12px]">
         {state.tracks.map((t) => {
           const on = t.track === active?.track;
           return (
@@ -206,8 +233,8 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
                   setNewText("");
                 }
               }}
-              placeholder="new subject — e.g. Arabic verb roots"
-              className="w-56 rounded-full border bg-transparent px-3 py-1 text-[12px] text-[var(--text)] outline-none"
+              placeholder="teach me something new — e.g. Arabic, statistics, philosophy"
+              className="w-64 rounded-full border bg-transparent px-3 py-1 text-[12px] text-[var(--text)] outline-none"
               style={{ borderColor: "var(--accent-edge)" }}
             />
             <button
@@ -230,7 +257,7 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
       </div>
 
       {/* progress strip — progress, not points */}
-      <div className="mb-6 flex items-center gap-5 text-[12px] text-[var(--text-dim)]">
+      <div className="mb-6 flex shrink-0 items-center gap-5 text-[12px] text-[var(--text-dim)]">
         <span className="tabular-nums">
           retention <span className="text-[var(--text)]">{pct}%</span>
         </span>
@@ -245,19 +272,63 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
         </span>
       </div>
 
-      {/* ---- seeding placeholder ---- */}
-      {seeding ? (
-        <section className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
+      {/* ---- lesson view (teach-first) takes over when open ---- */}
+      {lesson ? (
+        <section className="flex min-h-0 flex-1 flex-col">
+          <div className="mb-4 flex shrink-0 items-center justify-between">
+            <button onClick={() => setLesson(null)} className="text-[12px] text-[var(--text-dim)] hover:text-accent">
+              ‹ back to path
+            </button>
+            <span className="text-[11px] uppercase tracking-wide2 text-[var(--text-faint)]">lesson</span>
+          </div>
+          <div
+            className="min-h-0 flex-1 overflow-y-auto rounded-xl border p-8"
+            style={{ background: "var(--bg-raised)", borderColor: "var(--accent-edge)" }}
+          >
+            {lesson.loading ? (
+              <p className="text-[13px] text-[var(--text-faint)]">Loading the lesson…</p>
+            ) : lesson.html ? (
+              <article className={PROSE} dangerouslySetInnerHTML={{ __html: lesson.html }} />
+            ) : (
+              <div className="flex flex-col gap-3">
+                <p className="text-[14px] text-[var(--text)]">No written lesson for {lesson.name} yet.</p>
+                <p className="text-[12px] leading-relaxed text-[var(--text-faint)]">
+                  Tonight&apos;s loop writes one. To learn it now, run{" "}
+                  <span className="text-accent">/playground {lesson.name}</span> in Claude — the tutor
+                  explains it from first principles and takes your questions.
+                </p>
+              </div>
+            )}
+          </div>
+          <div className="mt-4 flex shrink-0 items-center justify-between">
+            <p className="text-[11px] text-[var(--text-faint)]">
+              Questions or want it deeper? Run{" "}
+              <span className="text-accent">/playground {lesson.name}</span> in Claude.
+            </p>
+            {lesson.due > 0 && (
+              <button
+                onClick={() => startDrill(lesson.key)}
+                className="rounded-lg border px-4 py-2 text-[12px] text-accent transition-colors hover:bg-[var(--accent)]/10"
+                style={{ borderColor: "var(--accent-edge)" }}
+              >
+                Got the idea — review it ({lesson.due}) ›
+              </button>
+            )}
+          </div>
+        </section>
+      ) : seeding ? (
+        /* ---- seeding placeholder ---- */
+        <section className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 text-center">
           <p className="text-[14px] text-[var(--text)]">Building “{active?.title}”.</p>
           <p className="max-w-md text-[12px] leading-relaxed text-[var(--text-faint)]">
-            Tonight&apos;s loop maps the skill tree and seeds the deck for this subject — it&apos;s
-            ready to drill by morning. Want it now? Run{" "}
+            Tonight&apos;s loop writes the lessons and maps the skill tree for this subject — it&apos;s
+            ready to learn by morning. Want it now? Run{" "}
             <span className="text-accent">/playground {active?.title}</span> in Claude.
           </p>
         </section>
       ) : tab === "path" ? (
-        /* ---- skill tree ---- */
-        <section className="flex flex-col gap-1.5">
+        /* ---- skill tree (learn each, then review) ---- */
+        <section className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto">
           {skills.length === 0 ? (
             <p className="text-[12px] text-[var(--text-faint)]">
               No skill map yet for this track. Run{" "}
@@ -267,21 +338,31 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
             <>
               <div className="mb-2 flex items-center justify-between">
                 <span className="text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">
-                  skill tree
+                  skill tree — learn each, then review
                 </span>
                 {state.stats.due > 0 && (
                   <button onClick={() => startDrill(null)} className="text-[11px] text-accent">
-                    drill all due ({state.stats.due}) ›
+                    review all due ({state.stats.due}) ›
                   </button>
                 )}
               </div>
               {skills.map((n) => {
-                const drillable = n.state !== "locked" && n.due > 0;
+                const clickable = n.state !== "locked" && (n.hasLesson || n.due > 0);
+                const action =
+                  n.state === "locked"
+                    ? null
+                    : n.hasLesson && !n.taught
+                      ? "Learn ›"
+                      : n.hasLesson
+                        ? "Review ›"
+                        : n.due > 0
+                          ? "Review ›"
+                          : null;
                 return (
                   <button
                     key={n.key}
-                    onClick={() => drillable && startDrill(n.key)}
-                    disabled={!drillable}
+                    onClick={() => nodeClick(n)}
+                    disabled={!clickable}
                     className="group flex items-center gap-3 rounded-lg border px-4 py-3 text-left transition-colors disabled:cursor-default"
                     style={{
                       background: n.current ? "var(--bg-raised)" : "transparent",
@@ -295,25 +376,21 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
                       <div className="flex items-baseline gap-2">
                         <span
                           className="truncate text-[14px]"
-                          style={{
-                            color:
-                              n.state === "locked" ? "var(--text-faint)" : "var(--text)",
-                          }}
+                          style={{ color: n.state === "locked" ? "var(--text-faint)" : "var(--text)" }}
                         >
                           {n.name}
                         </span>
                         {n.hardest && (
-                          <span className="text-[10px] uppercase tracking-wide2 text-[#f59e0b]">
-                            hardest
-                          </span>
+                          <span className="text-[10px] uppercase tracking-wide2 text-[#f59e0b]">hardest</span>
                         )}
                         {n.current && (
-                          <span className="text-[10px] uppercase tracking-wide2 text-accent">
-                            ← drilling
-                          </span>
+                          <span className="text-[10px] uppercase tracking-wide2 text-accent">← start here</span>
                         )}
                       </div>
-                      <div className="mt-1.5 h-1 overflow-hidden rounded-full" style={{ background: "var(--accent-edge)" }}>
+                      <div
+                        className="mt-1.5 h-1 overflow-hidden rounded-full"
+                        style={{ background: "var(--accent-edge)" }}
+                      >
                         <div
                           className="h-full rounded-full"
                           style={{
@@ -323,10 +400,23 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
                         />
                       </div>
                     </div>
-                    <span className="shrink-0 text-right text-[11px] tabular-nums text-[var(--text-faint)]">
-                      {nodeLabel(n)}
-                      {n.due > 0 && n.state !== "locked" && (
-                        <span className="ml-1 text-accent">· {n.due} due</span>
+                    <span className="shrink-0 text-right text-[11px] tabular-nums">
+                      {n.state === "locked" ? (
+                        <span className="text-[var(--text-faint)]">locked</span>
+                      ) : (
+                        <span className="flex flex-col items-end">
+                          {action && <span className="text-accent">{action}</span>}
+                          <span className="text-[var(--text-faint)]">
+                            {n.state === "mastered"
+                              ? "mastered"
+                              : n.taught
+                                ? `${Math.round(n.mastery * 100)}%`
+                                : n.hasLesson
+                                  ? "lesson ready"
+                                  : "soon"}
+                            {n.due > 0 ? ` · ${n.due} due` : ""}
+                          </span>
+                        </span>
                       )}
                     </span>
                   </button>
@@ -336,19 +426,19 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
           )}
         </section>
       ) : tab === "drill" ? (
-        /* ---- drill ---- */
-        <section className="flex flex-1 flex-col">
+        /* ---- review (drill what's been taught) ---- */
+        <section className="flex min-h-0 flex-1 flex-col overflow-y-auto">
           {!card || done ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
               <p className="text-[14px] text-[var(--text)]">
                 {queue.length === 0
-                  ? "Nothing queued — tap a skill on the path to drill it."
+                  ? "Nothing queued — open a skill on the path to learn it, then review."
                   : `Done — ${hits}/${queue.length} this round.`}
               </p>
               <p className="max-w-md text-[12px] leading-relaxed text-[var(--text-faint)]">
-                Tonight&apos;s loop builds more cards for{" "}
+                Reviewing locks in what the lesson taught. Tonight&apos;s loop adds more for{" "}
                 <span className="text-[var(--text-dim)]">{trackLabel}</span>, focused on what you
-                missed. For a new topic or a full explanation, run{" "}
+                missed. For a full explanation or a new subject, run{" "}
                 <span className="text-accent">/playground &lt;topic&gt;</span> in Claude.
               </p>
               <button onClick={() => setTab("path")} className="mt-1 text-[12px] text-accent">
@@ -360,7 +450,7 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
               <div className="mb-4 flex items-baseline justify-between text-[11px] text-[var(--text-faint)]">
                 <span className="uppercase tracking-wide2">
                   {drillSkill
-                    ? skills.find((s) => s.key === drillSkill)?.name ?? "drill"
+                    ? skills.find((s) => s.key === drillSkill)?.name ?? "review"
                     : "all due"}{" "}
                   · {idx + 1} / {queue.length}
                 </span>
@@ -379,7 +469,7 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
                   <p className="text-[15px] leading-relaxed text-[var(--text-dim)]">{card.a}</p>
                 ) : (
                   <p className="text-[13px] text-[var(--text-faint)]">
-                    Recall it, then reveal — retrieval is the point.
+                    Try to answer from the lesson, then reveal.
                   </p>
                 )}
 
@@ -400,7 +490,7 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
                         className="flex-1 rounded-lg border py-3 text-[13px] text-[#f59e0b] transition-colors hover:bg-[#f59e0b]/10 disabled:opacity-50"
                         style={{ borderColor: "rgba(245,158,11,0.35)" }}
                       >
-                        Missed
+                        Didn&apos;t have it
                       </button>
                       <button
                         onClick={() => grade(true)}
@@ -419,7 +509,7 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
         </section>
       ) : (
         /* ---- stats ---- */
-        <section className="flex flex-col gap-6">
+        <section className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto">
           <div className="grid grid-cols-4 gap-3">
             {[
               { label: "cards", value: state.stats.total },
@@ -432,12 +522,8 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
                 className="rounded-lg border p-4"
                 style={{ background: "var(--bg-raised)", borderColor: "var(--accent-edge)" }}
               >
-                <div className="text-[24px] font-medium tabular-nums text-[var(--text)]">
-                  {s.value}
-                </div>
-                <div className="text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">
-                  {s.label}
-                </div>
+                <div className="text-[24px] font-medium tabular-nums text-[var(--text)]">{s.value}</div>
+                <div className="text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">{s.label}</div>
               </div>
             ))}
           </div>
@@ -447,22 +533,15 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
               <span className="uppercase tracking-wide2 text-[var(--text-faint)]">retention</span>
               <span className="tabular-nums text-[var(--text-dim)]">{pct}%</span>
             </div>
-            <div
-              className="h-1.5 overflow-hidden rounded-full"
-              style={{ background: "var(--accent-edge)" }}
-            >
+            <div className="h-1.5 overflow-hidden rounded-full" style={{ background: "var(--accent-edge)" }}>
               <div className="h-full rounded-full" style={{ width: `${pct}%`, background: "var(--accent)" }} />
             </div>
           </div>
 
           <div>
-            <h2 className="mb-2 text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">
-              weak spots
-            </h2>
+            <h2 className="mb-2 text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">weak spots</h2>
             {state.weakSpots.length === 0 ? (
-              <p className="text-[12px] text-[var(--text-faint)]">
-                none logged yet — they appear as you miss cards.
-              </p>
+              <p className="text-[12px] text-[var(--text-faint)]">none logged yet — they appear as you miss cards.</p>
             ) : (
               <ul className="flex flex-col gap-1">
                 {state.weakSpots.map((w, i) => (
@@ -475,9 +554,7 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
           </div>
 
           <div>
-            <h2 className="mb-2 text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">
-              recent sessions
-            </h2>
+            <h2 className="mb-2 text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">recent sessions</h2>
             {state.recentSessions.length === 0 ? (
               <p className="text-[12px] text-[var(--text-faint)]">no sessions logged yet.</p>
             ) : (

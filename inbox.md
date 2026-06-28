@@ -51,3 +51,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-06-27 20:00] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-06-27 20:02] clipping ingested (auto): **Chai: Agentic Discovery of Cryptographic Misuse Vulnerabilities**
 - [2026-06-27 20:20] clipping ingested (auto): **GEOALIGN: Geometric Rollout Curation for Robust LLM Reinforcement Learning**
+- [2026-06-27 20:25] clipping ingested (auto): **The Spec Growth Engine: Spec-Anchored, Code-Coupled, Drift-Enforced Architecture for AI-Assisted Software Development**

@@ -1,0 +1,7 @@
+[     181ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[    2386ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[    3983ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:25630
+[    8897ms] [WARNING] ../../node_modules/onnxruntime-web/dist/ort.min.js
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/client/dev/hot-reloader/app/hot-reloader-app.js:241
+[    8897ms] [WARNING] ../../node_modules/onnxruntime-web/dist/ort.wasm.min.js
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/client/dev/hot-reloader/app/hot-reloader-app.js:241

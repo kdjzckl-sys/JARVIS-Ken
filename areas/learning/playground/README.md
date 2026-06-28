@@ -18,6 +18,13 @@ lets the overnight loop prep it. The `/learn` HUD renders it as a per-track skil
   draws and the order the loop seeds cards in. The HUD's "+ new" appends a `seeding`
   track here; the overnight loop builds its skill map + deck, then flips it to `active`.
 
+- `lessons/<track>/<skill>.md` — the taught lesson for each sub-skill. **Teach-first:**
+  the `/learn` HUD opens this when Kenneth taps a node, and drilling is the review-after
+  step. First-principles, plain language, a worked example, why it matters, a "you now
+  know" recap — written assuming near-zero prior knowledge. The `<skill>` filename matches
+  a skill `key` in `tracks.json`. The overnight loop writes a lesson before seeding any
+  card for that skill; `/playground <topic>` writes one too.
+
 - `deck.jsonl` — the spaced-repetition deck. One card per line:
   ```json
   {"id":"fin-001","track":"finance-fundamentals","skill":"fixed-income","q":"...","a":"...","due":"2026-06-28","reps":0,"misses":0,"ease":2.5,"added":"2026-06-27"}

@@ -4,8 +4,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { Goal } from "@/lib/goals";
 
+const TOKEN: Record<string, string> = { sl: "SL", altego: "Alt. Ego", ai: "AI" };
 function label(slug: string): string {
-  return slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  return slug
+    .split("-")
+    .map((w) => TOKEN[w] ?? w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
 }
 
 /**

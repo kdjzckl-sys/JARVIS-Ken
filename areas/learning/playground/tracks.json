@@ -5,14 +5,79 @@
     "status": "active",
     "created": "2026-06-27",
     "skills": [
-      { "key": "tvm", "name": "Time value of money + compounding", "prereqs": [], "hardest": false },
-      { "key": "microstructure", "name": "Market microstructure", "prereqs": [], "hardest": false },
-      { "key": "fixed-income", "name": "Fixed income", "prereqs": ["tvm"], "hardest": false },
-      { "key": "equities", "name": "Equities & valuation", "prereqs": ["tvm", "microstructure"], "hardest": false },
-      { "key": "derivatives", "name": "Derivatives (options / futures / swaps)", "prereqs": ["fixed-income", "equities"], "hardest": true },
-      { "key": "fx", "name": "FX", "prereqs": ["microstructure", "fixed-income"], "hardest": false },
-      { "key": "risk", "name": "Risk & portfolio theory", "prereqs": ["equities", "derivatives"], "hardest": false },
-      { "key": "credit", "name": "Credit & structured products", "prereqs": ["fixed-income", "derivatives"], "hardest": false }
+      {
+        "key": "tvm",
+        "name": "Time value of money + compounding",
+        "prereqs": [],
+        "hardest": false
+      },
+      {
+        "key": "microstructure",
+        "name": "Market microstructure",
+        "prereqs": [],
+        "hardest": false
+      },
+      {
+        "key": "fixed-income",
+        "name": "Fixed income",
+        "prereqs": [
+          "tvm"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "equities",
+        "name": "Equities & valuation",
+        "prereqs": [
+          "tvm",
+          "microstructure"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "derivatives",
+        "name": "Derivatives (options / futures / swaps)",
+        "prereqs": [
+          "fixed-income",
+          "equities"
+        ],
+        "hardest": true
+      },
+      {
+        "key": "fx",
+        "name": "FX",
+        "prereqs": [
+          "microstructure",
+          "fixed-income"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "risk",
+        "name": "Risk & portfolio theory",
+        "prereqs": [
+          "equities",
+          "derivatives"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "credit",
+        "name": "Credit & structured products",
+        "prereqs": [
+          "fixed-income",
+          "derivatives"
+        ],
+        "hardest": false
+      }
     ]
+  },
+  {
+    "track": "arabic",
+    "title": "Arabic",
+    "status": "seeding",
+    "created": "2026-06-28",
+    "skills": [],
+    "request": "Arabic"
   }
 ]

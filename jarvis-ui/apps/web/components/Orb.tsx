@@ -56,15 +56,15 @@ const MODES: Record<
 };
 
 /**
- * Single JARVIS blue. Every state uses this hue — what differentiates the
- * states is intensity, pulse rate, and motion (see MODES + STATE_INTENSITY),
- * not color. Agent palettes still override on dispatch.
+ * Single JARVIS hue. Every state uses this — what differentiates the states is
+ * intensity, pulse rate, and motion (see MODES + STATE_INTENSITY), not color.
+ * Bruce Wayne command bridge: warm bat-gold core (was cyan-blue #00B8FF).
  *   Tune-in-one-place:
- *     #00B8FF — current; bright cyan-blue
- *     #1FB6FF — slightly softer
- *     #00D4FF — closer to MCU HUD blue
+ *     #F2B34A — current; warm bat-gold
+ *     #E8B34A — the accent gold exactly
+ *     #FFC04D — brighter amber
  */
-const ORB_BLUE = "#00B8FF";
+const ORB_BLUE = "#F2B34A";
 
 /**
  * Per-state energy multiplier. Brightens or dims the orb without touching

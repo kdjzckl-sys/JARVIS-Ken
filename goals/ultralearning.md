@@ -6,21 +6,29 @@ status: active
 review: weekly
 current_track: finance-fundamentals
 
-The overnight loop PREPS the playground so Kenneth can learn fast the next day; the
-fast part (retrieval, drilling) happens when he runs `/playground` or opens `/learn`.
-The loop does NOT write passive pages — that's the slow thing. It builds the material
-that makes the daytime session instant and personalized to his gaps.
+**Teach first, then test.** Kenneth is at or near zero on most of these subjects — you
+cannot drill someone on what they were never taught. So for every skill the loop writes
+a **lesson** (`lessons/<track>/<skill>.md`) that teaches it from first principles BEFORE
+seeding any drill cards. The `/learn` HUD opens the lesson when he taps a node; drilling
+is the review-after-teaching step, not the front door. Hard grading still applies — but
+only on material the lesson has actually taught.
+
+The overnight loop PREPS the playground so Kenneth can learn the next day: it writes the
+lessons, then seeds gentle review cards for what each lesson taught. It builds the
+material that makes the daytime session instant and personalized to his gaps.
 
 This is **subject-agnostic**. Any track is fair game — finance, math, CS, a language,
 philosophy, psychology, business — not just finance. The registry of tracks lives in
 `areas/learning/playground/tracks.json`; `current_track` (above) is the one the loop
 preps next and the one `/learn` opens to by default.
 
-Each night, for `current_track`, the loop: extends the spaced-rep deck
-(`areas/learning/playground/deck.jsonl`, every card tagged with its `skill`), builds a
-drill for every open weak spot (`weak-spots.md`), and keeps the track's skill tree
-current in `tracks.json`. **Mastery is Kenneth's** — the loop cannot learn it for him;
-it loads the gym, he lifts.
+Each night, for `current_track`, the loop, in this order: (1) writes a lesson
+`lessons/<track>/<skill>.md` for every skill that lacks one (teach-first); (2) extends
+the spaced-rep deck (`areas/learning/playground/deck.jsonl`, every card tagged with its
+`skill`) with gentle review cards drawn from those lessons — start at recognition for a
+new skill, escalate to recall/production as he gains ground; (3) builds a drill for every
+open weak spot (`weak-spots.md`); (4) keeps the skill tree current in `tracks.json`.
+**Mastery is Kenneth's** — the loop cannot learn it for him; it loads the gym, he lifts.
 
 Reorder `current_track` + the queue freely — this is the "change my goals" surface. The
 `/learn` HUD writes `current_track` too: switching tracks there points tonight's prep at
@@ -33,9 +41,12 @@ fresh metalearn:
 1. Build its skill map: 5–8 sub-skills in **dependency order**, each with `prereqs` (keys
    of earlier skills) and `hardest: true` on the one that filters. Write the human copy
    to `skill-map-<track>.md` and the structured copy into that track's `skills` array.
-2. Seed ≥ 12 cards across the early sub-skills (foundations first), each with `track`,
-   `skill`, and ties to Kenneth's real work where it fits.
-3. Flip the track's `status` to `"active"`.
+2. **Write the lesson for each early sub-skill** to `lessons/<track>/<skill>.md` —
+   first-principles, plain language, one worked example, why it matters to Kenneth, and a
+   "you now know" recap. Assume near-zero prior knowledge. This is the teach-first step.
+3. Seed ≥ 12 gentle review cards across the early sub-skills (foundations first), each
+   with `track`, `skill`, drawn from what its lesson taught.
+4. Flip the track's `status` to `"active"`.
 A seeding track blocks nothing else — finish it, then continue with `current_track`.
 
 ## Queue (current_track first; reorder freely)
@@ -50,7 +61,8 @@ A seeding track blocks nothing else — finish it, then continue with `current_t
 ## Prep checklist (current track — re-seed when current_track changes)
 - [x] Skill map for the track exists in tracks.json (sub-skills, dependency order, hardest)
 - [ ] No `seeding` track left unbuilt in tracks.json
-- [ ] Deck holds >= 30 cards for this track, each tagged with its `skill`
+- [ ] Every sub-skill has a taught lesson in lessons/<track>/<skill>.md (teach-first)
+- [ ] Deck holds >= 30 cards for this track, each tagged with its `skill`, drawn from lessons
 - [ ] Every open weak spot in weak-spots.md has a drill card in the deck
 - [ ] The hardest sub-skill has extra drills (that's where the reps should land)
 - [ ] Each card ties back to Kenneth's real work so it sticks (markets / Auctus / Alt. Ego)

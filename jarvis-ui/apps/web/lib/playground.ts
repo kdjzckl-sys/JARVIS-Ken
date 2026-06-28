@@ -39,6 +39,8 @@ export type SkillNode = SkillDef & {
   due: number;
   state: SkillNodeState;
   current: boolean; // the one node the tree points you at right now
+  hasLesson: boolean; // a taught lesson exists for this skill (teach before test)
+  taught: boolean; // you've started drilling it (at least one rep)
 };
 
 export type TrackSummary = {
@@ -201,6 +203,40 @@ export async function requestNewTrack(subject: string): Promise<string | null> {
   return key;
 }
 
+/** Which skills in a track have a taught lesson file on disk. */
+async function lessonKeys(track: string): Promise<Set<string>> {
+  try {
+    const dir = path.join(playgroundDir(), "lessons", track);
+    const files = await fs.readdir(dir);
+    return new Set(
+      files.filter((f) => f.endsWith(".md")).map((f) => f.replace(/\.md$/, "")),
+    );
+  } catch {
+    return new Set();
+  }
+}
+
+/**
+ * Read a single taught lesson, sandboxed to the lessons dir. `track`/`skill` are
+ * slugs — strip anything that isn't slug-safe so neither can traverse out.
+ */
+export async function getLesson(
+  track: string,
+  skill: string,
+): Promise<string | null> {
+  const t = slugify(track);
+  const s = slugify(skill);
+  if (!t || !s) return null;
+  try {
+    return await fs.readFile(
+      path.join(playgroundDir(), "lessons", t, `${s}.md`),
+      "utf8",
+    );
+  } catch {
+    return null;
+  }
+}
+
 async function readLines(file: string, max: number, prefix: RegExp): Promise<string[]> {
   try {
     const raw = await fs.readFile(path.join(playgroundDir(), file), "utf8");
@@ -262,7 +298,12 @@ function cardScore(c: Card): number {
   return Math.max(0, Math.min(1, v));
 }
 
-function buildSkillTree(def: TrackDef, deck: Card[], today: string): {
+function buildSkillTree(
+  def: TrackDef,
+  deck: Card[],
+  today: string,
+  lessons: Set<string>,
+): {
   skills: SkillNode[];
   currentSkillKey: string | null;
 } {
@@ -305,15 +346,17 @@ function buildSkillTree(def: TrackDef, deck: Card[], today: string): {
       due: cards.filter((c) => c.due <= today).length,
       state,
       current: false,
+      hasLesson: lessons.has(s.key),
+      taught: cards.some((c) => c.reps > 0),
     };
   });
 
-  // The tree points at where you can actually put reps now: the earliest unlocked,
-  // not-yet-mastered node that HAS cards. Falls back to the earliest unlocked node
-  // (a brand-new track still highlights step 1, even before it's seeded).
-  const drillable = (n: SkillNode) => n.state !== "locked" && n.state !== "mastered";
-  const current =
-    nodes.find((n) => drillable(n) && n.cardCount > 0) ?? nodes.find(drillable);
+  // Teach-first: the tree points at the earliest unlocked, not-yet-mastered node
+  // that has SOMETHING TO DO — a lesson to learn or cards to drill. For a beginner
+  // with lessons written, that's lesson 1; it never points at an empty node.
+  const actionable = (n: SkillNode) =>
+    n.state !== "locked" && n.state !== "mastered" && (n.hasLesson || n.cardCount > 0);
+  const current = nodes.find(actionable) ?? nodes.find((n) => n.state !== "locked" && n.state !== "mastered");
   if (current) current.current = true;
 
   return { skills: nodes, currentSkillKey: current?.key ?? null };
@@ -348,7 +391,8 @@ export async function getPlaygroundState(requestedTrack?: string): Promise<Playg
   const weak = repped.filter((c) => c.misses > 0);
   const retention = repped.length ? 1 - weak.length / repped.length : 0;
 
-  const tree = activeDef ? buildSkillTree(activeDef, deck, today) : null;
+  const lessons = activeKey ? await lessonKeys(activeKey) : new Set<string>();
+  const tree = activeDef ? buildSkillTree(activeDef, deck, today, lessons) : null;
 
   const weakSpots = await readLines("weak-spots.md", 8, /^[A-Za-z0-9]/);
   const recentSessions = await readLines("log.md", 6, /^\d{4}-\d{2}-\d{2}/);

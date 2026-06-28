@@ -2,7 +2,7 @@
 source_id: 2026-06-27-the-spec-growth-engine-spec-anchored-code-coupled-drift-enfo
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-06-27-the-spec-growth-engine-spec-anchored-code-coupled-drift-enfo.md
 queued: 2026-06-27 20:25:59
-status: pending
+status: ingested
 ---
 
 # Brief: Spec-Anchored, Code-Coupled Drift Gates for AI Coding Agents

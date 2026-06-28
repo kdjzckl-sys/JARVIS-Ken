@@ -4,12 +4,14 @@ import { Transcript } from "@/components/Transcript";
 import { CommandBox } from "@/components/CommandBox";
 import { BetCard } from "@/components/BetCard";
 import { CalendarCard } from "@/components/CalendarCard";
-import { AgentNetwork } from "@/components/AgentNetwork";
 import { CommandCore } from "@/components/CommandCore";
 import { AgentCommsFeed } from "@/components/AgentCommsFeed";
 import { MissionPanel } from "@/components/MissionPanel";
 import { AgentFleetPanel } from "@/components/AgentFleetPanel";
 import { TokenUsagePanel } from "@/components/TokenUsagePanel";
+import { AuctusPipelinePanel } from "@/components/AuctusPipelinePanel";
+import { MarketsPanel } from "@/components/MarketsPanel";
+import { LearningPanel } from "@/components/LearningPanel";
 import { Heartbeat } from "@/components/Heartbeat";
 import { HudFrame } from "@/components/HudFrame";
 import { SystemLine } from "@/components/SystemLine";
@@ -49,9 +51,8 @@ export default async function Page() {
           which pushed both off-center before. Header + footer now float on top
           (z-10) instead of stealing layout height from the stage. */}
       <div className="absolute inset-0 z-0">
-        {/* 3D agent network — full-viewport canvas behind the central orb.
-            Replaces the prior CSS satellite ring (OrbitalAgents). */}
-        <AgentNetwork />
+        {/* Just JARVIS in the core now — the orbiting agent orbs were removed per
+            Kenneth; agent identity lives in the AI OPS · FLEET panel instead. */}
         {/* Arc-reactor rings framing the orb — the Command Bridge core. */}
         <CommandCore />
         <div className="absolute inset-0 grid place-items-center">
@@ -108,12 +109,21 @@ export default async function Page() {
             </div>
           </div>
 
-          {/* RIGHT — BUSINESS OPS (Auctus pipeline / markets / learning land here
-              next pass; comms + calendar + the bet anchor it now) */}
+          {/* RIGHT — BUSINESS OPS: pipeline / markets / learning, then comms +
+              calendar + the bet, all in the command-panel kit. */}
           <aside className="pointer-events-auto flex w-[320px] shrink-0 flex-col gap-3 overflow-y-auto pl-1">
-            <AgentCommsFeed />
-            <CalendarCard events={events} />
-            <BetCard bet={bet} />
+            <AuctusPipelinePanel />
+            <MarketsPanel />
+            <LearningPanel />
+            <div className="cmd-panel p-3">
+              <AgentCommsFeed />
+            </div>
+            <div className="cmd-panel p-3">
+              <CalendarCard events={events} />
+            </div>
+            <div className="cmd-panel p-3">
+              <BetCard bet={bet} />
+            </div>
           </aside>
         </div>
       </div>

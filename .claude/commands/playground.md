@@ -4,10 +4,14 @@ description: Learn anything fast — a tutor that explains once, then drills you
 
 # /playground [topic]
 
-A learning playground built for speed. Speed does NOT come from reading faster — it
-comes from the method: explain once, then make Kenneth *retrieve*, grade hard, give
-immediate feedback, and space the misses. Reading is passive and slow; retrieval is
-active and fast. This command runs that loop and remembers what he keeps missing.
+A learning playground built for speed. **Teach first, then test.** Kenneth is at or near
+zero on most subjects here — you cannot make someone retrieve what they were never taught.
+So for a topic he doesn't know, you TEACH it properly first (first principles, plain
+language, a worked example), then make him *retrieve*, grade hard, give immediate feedback,
+and space the misses. Retrieval is the fast part — but it only works on ground you've
+already laid. Calibrate to how much he already knows: lead with teaching when it's new,
+lead with drilling when he's just consolidating. This command runs that loop and remembers
+what he keeps missing.
 
 Pass a topic for ad-hoc (`/playground bond convexity`, `/playground Arabic verb roots`),
 or no arg to drill what's due in the deck + the current track's weak spots.
@@ -38,12 +42,19 @@ business, anything. Don't assume finance. Every track is registered in
    order**, each with `prereqs` (keys of earlier skills) and `hardest:true` on the filter
    skill. Write the human-readable map to `skill-map-<track>.md` too. Skip metalearn for
    review sessions.
-3. **Explain (Feynman, ~90 sec).** First principles, plain language, no jargon without
-   defining it, one concrete example. Short — the point is to get to retrieval fast.
-4. **Drill — ONE question at a time.** Make him recall, not recognize. Escalate
-   difficulty. For market/rate/earnings-sensitive questions, pull live first and grade
-   against today's actual market, cited (same bar as /grill). For languages, drill
-   production (translate/conjugate/use in a sentence), not just recognition.
+3. **Teach (the main event when it's new).** First principles, plain language, no jargon
+   without defining it, one concrete worked example, and why it matters to Kenneth. Go as
+   long as the topic needs — for something he doesn't know, this is most of the session,
+   not a 90-second throat-clear. Check understanding gently as you go ("does that land?"),
+   not with a graded quiz. **Write the lesson to disk** so the HUD can teach it too: save
+   the taught explanation to `areas/learning/playground/lessons/<track>/<skill>.md` (the
+   `<skill>` matches a skill key in `tracks.json`). If he's only consolidating known
+   material, keep this to a tight refresher and move to drilling.
+4. **Drill — ONE question at a time — only on what you've taught.** Start at recognition
+   for a brand-new skill, escalate to recall and then production as he gains ground. Never
+   test ground the lesson didn't cover. For market/rate/earnings-sensitive questions, pull
+   live first and grade against today's actual market, cited (same bar as /grill). For
+   languages, build up to production (translate/conjugate/use in a sentence).
 5. **Grade hard, immediate feedback.** Is the framework right, the number defensible,
    the assumption named? One line: what landed, what's wrong, the sharper answer. Then
    the follow-up a real expert would throw.

@@ -1,0 +1,43 @@
+import React from "react";
+import { Composition } from "remotion";
+import { PointsReel } from "./PointsReel";
+import {
+  reelSchema,
+  durationInFramesFor,
+  FPS,
+  WIDTH,
+  HEIGHT,
+  type ReelSpec,
+} from "./schema";
+
+const defaultSpec: ReelSpec = {
+  brand: "auctus",
+  hook: "Your team loses 9 hours a week to copy-paste.",
+  cards: [
+    { text: "Every quote re-typed by hand.", sub: "Same data, three systems." },
+    { text: "Follow-ups that never get sent.", sub: "The lead goes cold." },
+    { text: "A report nobody has time to build.", sub: "So the decision waits." },
+  ],
+  outro: "We wire the agent that does it while you sleep.",
+  secondsPerCard: 2.6,
+  caption: "",
+  hashtags: [],
+};
+
+export const RemotionRoot: React.FC = () => {
+  return (
+    <Composition
+      id="PointsReel"
+      component={PointsReel}
+      schema={reelSchema}
+      defaultProps={defaultSpec}
+      fps={FPS}
+      width={WIDTH}
+      height={HEIGHT}
+      durationInFrames={durationInFramesFor(defaultSpec)}
+      calculateMetadata={({ props }) => ({
+        durationInFrames: durationInFramesFor(props),
+      })}
+    />
+  );
+};

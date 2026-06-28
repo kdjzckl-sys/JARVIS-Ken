@@ -2,12 +2,16 @@
 
 import { useEffect, useState } from "react";
 import type { AgentActivity } from "@/lib/agentsActivity";
+import { AGENT_PALETTES } from "@/lib/agentPalette";
 
-const DOT: Record<string, string> = {
-  thinking: "var(--accent)",
-  error: "var(--urgent)",
-  idle: "rgba(233,231,225,0.28)",
-};
+/** Each agent keeps its own brand color on the dot (per Kenneth); state drives
+ *  brightness/glow. Error overrides to the urgent red. */
+function dotStyle(codename: string, state: string): React.CSSProperties {
+  if (state === "error") return { background: "var(--urgent)", boxShadow: "0 0 6px var(--urgent)" };
+  const core = AGENT_PALETTES[codename as keyof typeof AGENT_PALETTES]?.core ?? "#9aa0a6";
+  if (state === "thinking") return { background: core, boxShadow: `0 0 7px ${core}` };
+  return { background: core, opacity: 0.5 }; // idle — its color, dimmed
+}
 
 /**
  * AI OPS · FLEET — live status of the agent roster. Counts by state + a compact
@@ -61,10 +65,7 @@ export function AgentFleetPanel() {
           <div key={a.codename} className="flex items-center gap-1.5 overflow-hidden">
             <span
               className="h-1.5 w-1.5 shrink-0 rounded-full"
-              style={{
-                background: DOT[a.state] ?? DOT.idle,
-                boxShadow: a.state === "thinking" ? "0 0 6px var(--accent)" : undefined,
-              }}
+              style={dotStyle(a.codename, a.state)}
             />
             <span className="truncate text-[11px] text-[var(--text-dim)]">{a.label || a.codename}</span>
           </div>
