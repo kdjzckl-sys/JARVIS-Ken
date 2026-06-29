@@ -22,6 +22,14 @@
 #   to lambo; 1 live deal stale today, 64 leads cold 8 days, 0 closes). Existing 3 entries
 #   reaffirmed — all still unworked or partially worked, and the lone converter (Stanton =
 #   dated-signal residential brokerage) is already captured by entry #3. STR still 0 BMW runs.
+# REVIEWED 2026-06-29 (W26) by Rolls: NO new industries added. Discipline holds — constraint
+#   is still downstream of sourcing (610 sourced / 84 contacted / 1 proposal / 0 won). PM is
+#   now CONSUMED — Mercedes scanned it 06-22 + Aston wrote the PM front-door copy 06-26, so the
+#   research+copy links are done; what's MISSING is PM LEADS (BMW never ran a PM pass). Highest-
+#   return next move = a BMW PM lead-gen dispatch (issued this run), NOT a new Mercedes vertical.
+#   Close data still n=1 (Stanton advanced contacted→proposal); lone proven methodology (dated-
+#   signal residential) already lives in entry #3 below. NOTE: STR is now #-commented but has NO
+#   logged Mercedes scan and 0 BMW runs — flagged to Kenneth (not uncommented, per the rule).
 # Property management firms  [rolls 2026-06-20]
 # Short-term rental (Airbnb/VRBO) management companies  [rolls 2026-06-20]
 Residential real estate brokerages — fresh-geo (NJ ex-Hudson + outer-ring NY; NOT Hudson/Manhattan)  [rolls 2026-06-20]
