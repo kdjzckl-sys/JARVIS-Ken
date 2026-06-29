@@ -22,6 +22,7 @@ Gate counts leads with `channels.phone_verified == true` in early stages (the
 real work tonight instead of sitting green on raw volume.
 
 - [ ] 100 leads marked phone_verified (true direct-dial, main-lines killed)
+  <!-- progress 2026-06-29: 22/100 verified. Pass 1: parsed bmw notes for explicit "Direct"/"Direct dial" markers across 694 in-window leads. 22 confirmed direct-dial → phone_verified=true. 2 phones corrected to true direct (century-21-viewpoint-realty: 201-888-6632; vri-homes-bayonne-office: 800-531-2885). 1 killed (real-new-york: shared building line → phone_verified=false). Gate: 22/100 [SHORT]. Remaining: ~345 leads have phones but no direct-dial note — need enrichment/web lookup to verify. -->
 - [ ] Each verified lead has a drafted first touch (draft-only)
 - [ ] Each deduped + compliance/DNC clean
 - [ ] Stale leads (>21d untouched) flagged for refresh, not recounted
