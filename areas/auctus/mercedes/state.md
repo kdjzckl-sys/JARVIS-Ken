@@ -24,3 +24,4 @@ One line per run. Format: `YYYY-MM-DD | <industry / sub-segment> | top in-envelo
 - 2026-06-20 19:08 | Gap mode: research AI gaps in Real Estate — make-more, save-time, tooling. Flag  | slug: gap-mode-research-ai-gaps-in-real-estate-make-mo
 - 2026-06-22 | property management firms (SMB/lower-mid residential, 50–2,000 units) | top in-envelope gap: FrontDesk (24/7 after-hours leasing capture) | gap counts: make-more 5 / save-time 5 / tooling 2 | slug: property-management
 - 2026-06-26 15:47 | research on Chinese business relationships | slug: research-on-chinese-business-relationships
+- 2026-06-29 | short-term rental management (independent/regional STR operators, 25–500 units) | top in-envelope gap: NightDesk (24/7 after-hours guest support agent) | gap counts: make-more 3 / save-time 6 / tooling 3 | slug: str-management
