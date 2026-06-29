@@ -37,6 +37,7 @@ $proc = Start-Process -FilePath "node" -ArgumentList "server.js" -WorkingDirecto
         -WindowStyle Hidden -PassThru
 
 $healthy = $false; $detail = ""
+$extraChecks = @()
 try {
   for ($i = 0; $i -lt $BootTimeoutSec; $i++) {
     Start-Sleep 1
@@ -47,6 +48,36 @@ try {
     } catch { }
     if ($proc.HasExited) { $detail = "server exited early (code $($proc.ExitCode))"; break }
   }
+
+  # --- 3. /api/courses/health (catalog + scraper status) --------------------
+  if ($healthy) {
+    try {
+      $r2 = Invoke-WebRequest "http://localhost:$Port/api/courses/health" -UseBasicParsing -TimeoutSec 5
+      $j2 = $r2.Content | ConvertFrom-Json
+      if ($j2.ok -and $j2.catalog) {
+        $extraChecks += "courses/health=ok(catalog=$($j2.catalog.course_count))"
+      } else {
+        $healthy = $false; $detail = "/api/courses/health responded but ok=$($j2.ok)"
+      }
+    } catch {
+      $healthy = $false; $detail = "/api/courses/health threw: $_"
+    }
+  }
+
+  # --- 4. /api/native-courses/all (native course store accessible) ----------
+  if ($healthy) {
+    try {
+      $r3 = Invoke-WebRequest "http://localhost:$Port/api/native-courses/all" -UseBasicParsing -TimeoutSec 5
+      $j3 = $r3.Content | ConvertFrom-Json
+      if ($j3.ok) {
+        $extraChecks += "native-courses/all=ok(count=$($j3.count))"
+      } else {
+        $healthy = $false; $detail = "/api/native-courses/all responded but ok=$($j3.ok)"
+      }
+    } catch {
+      $healthy = $false; $detail = "/api/native-courses/all threw: $_"
+    }
+  }
 } finally {
   if ($proc -and -not $proc.HasExited) { Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue }
   # clean up any lingering listener on the port
@@ -55,9 +86,10 @@ try {
 }
 
 if ($healthy) {
-  Write-Output ("altego-smoke: OK - js clean, /api/health up ({0})" -f $detail)
+  $extra = if ($extraChecks.Count) { " | " + ($extraChecks -join " | ") } else { "" }
+  Write-Output ("altego-smoke: OK - js clean, /api/health up ({0}){1}" -f $detail, $extra)
   exit 0
 } else {
-  Write-Output ("altego-smoke: BOOT FAIL - /api/health never responded ({0})" -f $detail)
+  Write-Output ("altego-smoke: BOOT FAIL - {0}" -f $detail)
   exit 1
 }

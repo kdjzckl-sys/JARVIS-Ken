@@ -17,7 +17,7 @@ BREAK but not a bad-but-valid change. Kenneth scopes the weekly code task.
 
 ## Loop-doable this week (gated by smoke; these are the checklist)
 - [x] ultron writes an RLS-prep audit to the wiki: every Supabase table + the policy it needs before beta
-- [ ] Expand the smoke surface: add a couple of additive health/route checks (no behavior change)
+- [x] Expand the smoke surface: add a couple of additive health/route checks (no behavior change)
 - [ ] <Kenneth scopes one concrete, low-blast-radius code task here>
 
 ## Hands-only deploy - Kenneth's, NOT loopable (plain bullets so they don't gate)
