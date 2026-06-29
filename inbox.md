@@ -32,3 +32,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-05-30 — "like what's it called like exams ended I built Jarvis out basically." (voice fragment)
 [?] 2026-06-18 13:47–14:24 — ~60 ambient voice captures; appears to be background audio from graduation-related events (overheard family/classmate conversations, basketball, ceremony). No work intent. All noise — flag if any line has meaning Kenneth wants to recover.
 [2026-06-29 08:22] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-06-29T08-04-52.log) (turns=4, cost=$0.3717)
+[2026-06-29 08:23] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-06-29-str-management.md (turns=4, cost=$2.0764)
