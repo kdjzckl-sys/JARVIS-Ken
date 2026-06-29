@@ -17,6 +17,7 @@ ships each concept to posting-ready across IG / TikTok / YT Shorts.
 Drop folder: `areas/alt-ego/marketing-stack.md` queue + `JARVIS/wiki/raw/agents/midas/`.
 
 - [ ] >= 5 posting-ready concepts in the week's drop (gate; aim 7)
+  <!-- 2026-06-29: ferrari produced 7 concepts (areas/alt-ego/ferrari/2026-06-29-alt-ego-headline-rewrite-concepts.md). Gate still SHORT (1/5 files in wiki/raw/ within 7d). BLOCKER: guard.ps1 protects wiki/raw/ in agent-loop context — brief can't land in wiki/raw/agents/ferrari/ without Kenneth moving it manually or adjusting guard config (JARVIS_GUARD_PROTECTED env var or exempt the ferrari output path). Gate needs 4 more files in wiki/raw/agents/ferrari/ or wiki/raw/agents/midas/ within the 7-day window. -->
 - [ ] Each has hook + caption + shotlist + format
 - [ ] Each on-brand (dark / cinematic / faceless / finance-native)
 - [ ] Mix of formats, not 5 of the same template
