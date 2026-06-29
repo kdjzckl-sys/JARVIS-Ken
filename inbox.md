@@ -51,3 +51,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-29 08:34] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-06-29-executive-brief.md (turns=21, cost=$1.2681)
 [2026-06-29T08:38:56] [P0] ultron escalation — alt-ego: Three tables (credentials, course_completions, module_completions) have no migration and no RLS — credential-forgery via PostgREST anon key until fixed  Brief: JARVIS/wiki/raw/agents/ultron/2026-06-29-altego-rls-prep.md
 [2026-06-29 08:53] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-29-markets-premarket.md (turns=1, cost=$1.3912)
+[2026-06-29 09:05] ferrari ran — `wiki/raw/agents/ferrari/2026-06-29-skool-whop-community-proof-loop.md (turns=8, cost=$2.6697)
