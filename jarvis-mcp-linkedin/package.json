@@ -1,0 +1,16 @@
+{
+  "name": "jarvis-mcp-linkedin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "JARVIS LinkedIn MCP server — self-hosted, posts to Kenneth's own feed via the official UGC Posts API (w_member_social). Fail-safe: dry-run unless LINKEDIN_ALLOW_POST=1.",
+  "type": "module",
+  "main": "index.mjs",
+  "scripts": {
+    "start": "node index.mjs",
+    "get-token": "node get-token.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.12.1",
+    "zod": "3.23.8"
+  }
+}

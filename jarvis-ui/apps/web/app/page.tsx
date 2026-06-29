@@ -2,9 +2,6 @@ import { Header } from "@/components/Header";
 import { OrbStage } from "@/components/OrbStage";
 import { Transcript } from "@/components/Transcript";
 import { CommandBox } from "@/components/CommandBox";
-import { BetCard } from "@/components/BetCard";
-import { CalendarCard } from "@/components/CalendarCard";
-import { AgentCommsFeed } from "@/components/AgentCommsFeed";
 import { MissionPanel } from "@/components/MissionPanel";
 import { AgentFleetPanel } from "@/components/AgentFleetPanel";
 import { TokenUsagePanel } from "@/components/TokenUsagePanel";
@@ -15,23 +12,10 @@ import { ReelsPanel } from "@/components/ReelsPanel";
 import { Heartbeat } from "@/components/Heartbeat";
 import { HudFrame } from "@/components/HudFrame";
 import { SystemLine } from "@/components/SystemLine";
-import { parseBet, readCompass } from "@/lib/vault";
-import { listTodayEvents, type CalendarEvent } from "@/lib/calendar";
 
 export const dynamic = "force-dynamic";
 
-export default async function Page() {
-  const compass = await readCompass();
-  const bet = parseBet(compass);
-
-  let events: CalendarEvent[] = [];
-  try {
-    events = await listTodayEvents(3);
-  } catch {
-    // Calendar not configured yet — empty list renders "clear." which is the
-    // honest signal until the OAuth bootstrap is done.
-  }
-
+export default function Page() {
   return (
     <main className="relative h-screen w-screen overflow-hidden">
       {/* Vault reads + agent dispatch now run server-side through the local
@@ -107,22 +91,14 @@ export default async function Page() {
             </div>
           </div>
 
-          {/* RIGHT — BUSINESS OPS: pipeline / markets / learning, then comms +
-              calendar + the bet, all in the command-panel kit. */}
+          {/* RIGHT — BUSINESS OPS: pipeline / markets / learning / reels. Comms,
+              calendar, and the bet were dropped from the home screen (per Kenneth)
+              so the four ops panels fit without scrolling. */}
           <aside className="pointer-events-auto flex w-[300px] shrink-0 flex-col gap-2 overflow-hidden pl-1">
             <AuctusPipelinePanel />
             <MarketsPanel />
             <LearningPanel />
             <ReelsPanel />
-            <div className="cmd-panel p-3">
-              <AgentCommsFeed />
-            </div>
-            <div className="cmd-panel p-3">
-              <CalendarCard events={events} />
-            </div>
-            <div className="cmd-panel p-3">
-              <BetCard bet={bet} />
-            </div>
           </aside>
         </div>
       </div>

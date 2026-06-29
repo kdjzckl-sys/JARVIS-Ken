@@ -27,7 +27,7 @@ inherit them; nothing tracked.
 | **Calendar** | *same Google project* | runbook ready | rides on §Google |
 | **Drive** | *same Google project* | runbook ready | rides on §Google |
 | **Canva** | Canva developer OAuth app | not started | your Canva app (§Canva) |
-| **LinkedIn** | LinkedIn developer app | not started | app + product approval (§LinkedIn) |
+| **LinkedIn** | LinkedIn developer app | ✅ seam built (dry-run) | your app + product approval + token (`jarvis-mcp-linkedin/SETUP.md`) |
 | **Instagram** | Meta app + **FB Page** | blocked | you declined Facebook (§Instagram) |
 
 ---

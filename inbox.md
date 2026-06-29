@@ -52,3 +52,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-06-27 20:02] clipping ingested (auto): **Chai: Agentic Discovery of Cryptographic Misuse Vulnerabilities**
 - [2026-06-27 20:20] clipping ingested (auto): **GEOALIGN: Geometric Rollout Curation for Robust LLM Reinforcement Learning**
 - [2026-06-27 20:25] clipping ingested (auto): **The Spec Growth Engine: Spec-Anchored, Code-Coupled, Drift-Enforced Architecture for AI-Assisted Software Development**
+[2026-06-27T23:24:30] [P0] ultron escalation — jarvis (reel factory): reel-nightly.ps1 runs claude -p --dangerously-skip-permissions w/ full tools + inherited secrets, fed untrusted state files - prompt-injection to RCE as Kenneth. Cron must stay GATED until tools allowlisted + secrets scrubbed.  Brief: JARVIS/wiki/raw/agents/ultron/2026-06-27-reel-factory-and-mcp-connectors.md

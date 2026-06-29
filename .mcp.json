@@ -29,6 +29,14 @@
       "env": {
         "SUPABASE_ACCESS_TOKEN": "${SUPABASE_ACCESS_TOKEN}"
       }
+    },
+    "linkedin": {
+      "command": "node",
+      "args": ["C:/Users/lionelke/Downloads/JARVIS/jarvis-mcp-linkedin/index.mjs"],
+      "env": {
+        "LINKEDIN_ACCESS_TOKEN": "${LINKEDIN_ACCESS_TOKEN}",
+        "LINKEDIN_ALLOW_POST": "${LINKEDIN_ALLOW_POST}"
+      }
     }
   }
 }
