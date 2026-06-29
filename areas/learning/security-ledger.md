@@ -22,6 +22,10 @@
 > Ultron appends here for P1/P2 findings that need a future pass.
 > Ultron reads this before each new audit — skip re-flagging anything already tracked.
 
+- 2026-06-29 | alt-ego | missing migration + RLS (credentials, course_completions, module_completions) | open | P0; three tables have no DDL and no RLS — credential-forgery and PII-enumeration via PostgREST anon key until migration applied. Gate to beta restore.
+- 2026-06-29 | alt-ego | client-writable email field on profiles | open | P1; remove 'email' from WRITABLE list in profile.js — should mirror JWT claim only
+- 2026-06-29 | alt-ego | hexagon_snapshot in credentials exposed by any future public SELECT policy | open | P1; design constraint — never add public/anon SELECT on credentials; use view/RPC for public lookup if ever needed
+- 2026-06-29 | alt-ego | user_id type consistency (profiles=uuid, new tables=pending) | open | P2; resolved by migration using uuid for all; verify after apply
 - 2026-06-18 | jarvis | SSRF / confused-deputy (LLM browser → localhost control plane :8001/:8300/:3001) | open | playwright MCP dormant; needs --blocked-origins localhost + --isolated before any scheduled use
 - 2026-06-18 | jarvis | session reuse / persistent browser profile leak | open | never point a real-login user-data-dir at untrusted-URL jobs; use --isolated
 - 2026-06-18 | jarvis | MCP npx supply-chain (transitive tree unpinned despite version pin) | open | pre-install + lockfile-hash-pin instead of `npx -y` for scheduled invocations

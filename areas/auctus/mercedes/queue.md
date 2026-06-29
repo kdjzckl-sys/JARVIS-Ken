@@ -30,6 +30,11 @@
 #   Close data still n=1 (Stanton advanced contacted→proposal); lone proven methodology (dated-
 #   signal residential) already lives in entry #3 below. NOTE: STR is now #-commented but has NO
 #   logged Mercedes scan and 0 BMW runs — flagged to Kenneth (not uncommented, per the rule).
+# [chairman 2026-06-29] UPDATE: Mercedes DID run STR today at 08:23 — brief at
+#   JARVIS/wiki/raw/agents/mercedes/2026-06-29-str-management.md. STR now has its first research
+#   scan. BMW PM dispatch fired this Chairman run (bus confirmed). BMW STR cohort dispatch should
+#   follow AFTER BMW PM run completes — STR is the greenfield cohort with 0 BMW sourcing history.
+#   Rolls W26 note above predates the Mercedes STR scan; consider this the authoritative update.
 # Property management firms  [rolls 2026-06-20]
 # Short-term rental (Airbnb/VRBO) management companies  [rolls 2026-06-20]
 Residential real estate brokerages — fresh-geo (NJ ex-Hudson + outer-ring NY; NOT Hudson/Manhattan)  [rolls 2026-06-20]
