@@ -1,0 +1,10 @@
+{
+  "name": "jarvis-mcp-servers",
+  "private": true,
+  "description": "Locally-pinned MCP servers, launched via node to avoid the 7-9s npx cold-start tax. See docs/perf-sub300ms.md.",
+  "dependencies": {
+    "@playwright/mcp": "0.0.76",
+    "@stripe/mcp": "0.3.3",
+    "@supabase/mcp-server-supabase": "0.8.2"
+  }
+}
