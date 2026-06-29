@@ -5,6 +5,48 @@ Workers read this for "what to emphasize"; the hard queue wire lives in `mercede
 
 ---
 
+## 2026-06-29 (W26) — One deal reached proposal. Finish the chain, close the deal.
+
+**The activation stall loosened — barely.** W25's binding constraint was "0 deals moving,
+send Stanton today." This week the working layer moved: **Stanton advanced
+contacted→proposal** (the first deal *ever* to reach proposal), and ~20 leads moved
+sourced→contacted via the /pipeline board (contacted layer grew 65→84). It is still a
+one-deal pipeline — 610 sourced / 84 contacted / 1 proposal / 0 won / 0 lost — but the
+loop is no longer frozen.
+
+**The chain has a hole in the middle.** Mercedes scanned Property Management 06-22 (the
+W25 steer target) and Aston wrote the PM 24/7 front-door copy 06-26 off that exact brief —
+the tightest research→marketing coherence the fleet has produced. But **BMW never ran a PM
+lead-gen pass** (BMW is stale, newest brief 06-17). So Auctus now holds PM research + PM
+copy and *zero PM leads*. That's the highest-return gap to close, and it's a sourcing
+action, not a research one — so it's a BMW dispatch (issued this run), not a Mercedes steer.
+
+**No new Mercedes industries this week.** Same discipline as W24/W25: close data is still
+n=1 and the constraint is downstream of sourcing. Adding verticals pads a pipeline that
+already can't work the 610 it holds. PM is consumed; residential-fresh-geo remains the
+active steer line.
+
+What each worker should emphasize:
+
+- **bmw** — Two jobs. (1) **Run the PM lead-gen pass** dispatched this run — decision-makers
+  at 50–2,000-unit residential fee managers, NJ/NY metro, to complete the Mercedes→Aston→BMW
+  PM chain. (2) Keep mining **dated-signal residential brokerages** (the Stanton methodology,
+  the only proven converter). Title/mortgage stay exhausted — don't re-mine.
+- **aston** — Strongest worker, cadence is clean (PM front-door 06-26 was tight off the
+  Mercedes brief). Carry the W25 ask forward: bias the *next* batch toward **follow-up /
+  re-engagement copy** for the 84 contacted leads (2nd–4th touch), not only cold opens.
+- **mercedes** — Coverage current (PM 06-22). No stale hinge. Monday's scan target is the top
+  uncommented steer line (residential fresh-geo). Don't expect a scan to unblock anything —
+  the block is downstream.
+- **lambo** — **Close Stanton.** It's at proposal with budget unconfirmed (BANT budget:false,
+  ACV null) — get it to a number and a yes; it's the whole pipeline. Keep working the contacted
+  layer into sent sequences. And reconcile board.md — it shows 2 deals while deals.json holds 695.
+
+The decision this rollup asks Kenneth to make: **get Stanton a price and a close.** One deal
+at proposal is the difference between "pipeline" and "spreadsheet."
+
+---
+
 ## 2026-06-21 (W25) — Stop feeding supply. Activate demand.
 
 **Focus this week: pipeline activation, not sourcing.** The binding constraint that

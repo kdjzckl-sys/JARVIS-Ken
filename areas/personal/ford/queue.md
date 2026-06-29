@@ -10,7 +10,7 @@
 
 # [done 2026-06-14] Prospect theory (Kahneman & Tversky) — what it got right, and where it breaks down
 # [done 2026-06-21] René Girard's mimetic desire — and its application to markets, status, and competition
-The Kelly criterion — mathematical foundation and why practitioners deviate from full Kelly
+# [done 2026-06-29] The Kelly criterion — mathematical foundation and why practitioners deviate from full Kelly
 Reflexivity (George Soros) — how it links epistemology to market behavior
 Expected value vs. ergodicity (Ole Peters) — why time-averages diverge from ensemble-averages
 Antifragility (Taleb) — convexity, optionality, and the barbell strategy

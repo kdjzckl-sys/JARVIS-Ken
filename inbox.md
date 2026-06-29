@@ -34,3 +34,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-29 08:22] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-06-29T08-04-52.log) (turns=4, cost=$0.3717)
 [2026-06-29 08:23] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-06-29-str-management.md (turns=4, cost=$2.0764)
 [2026-06-29 08:24] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-29-markets-premarket.md (turns=7, cost=$1.149)
+[2026-06-29 08:27] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-29-markets-premarket.md (turns=4, cost=$1.4407)
+[2026-06-29 08:27] maybach ran — JARVIS/wiki/raw/agents/maybach/2026-06-29-altego-rollup.md (turns=15, cost=$1.7228)
+[2026-06-29 08:27] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-29-markets-premarket.md (turns=15, cost=$1.4617)
+[2026-06-29 08:27] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-29-markets-premarket.md (turns=4, cost=$0.4602)
