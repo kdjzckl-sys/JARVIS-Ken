@@ -19,6 +19,7 @@ BREAK but not a bad-but-valid change. Kenneth scopes the weekly code task.
 - [x] ultron writes an RLS-prep audit to the wiki: every Supabase table + the policy it needs before beta
 - [x] Expand the smoke surface: add a couple of additive health/route checks (no behavior change)
 - [ ] <Kenneth scopes one concrete, low-blast-radius code task here>
+  <!-- BLOCKED 2026-06-29: placeholder not filled in — Kenneth must replace this line with a concrete task before the loop can advance. Smoke gate is green (js clean, /api/health up, courses/health ok, native-courses ok). -->
 
 ## Hands-only deploy - Kenneth's, NOT loopable (plain bullets so they don't gate)
 - Deploy server/ (Vercel/Render) + host alt-ego-app.html
