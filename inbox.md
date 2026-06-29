@@ -38,3 +38,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-06-29 08:27] maybach ran — JARVIS/wiki/raw/agents/maybach/2026-06-29-altego-rollup.md (turns=15, cost=$1.7228)
 [2026-06-29 08:27] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-29-markets-premarket.md (turns=15, cost=$1.4617)
 [2026-06-29 08:27] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-06-29-markets-premarket.md (turns=4, cost=$0.4602)
+[2026-06-29 08:28] ford ran — `JARVIS/wiki/raw/agents/ford/2026-06-29-kelly-criterion-fractional.md (turns=6, cost=$2.476)
+[2026-06-29 08:28] rolls ran — JARVIS/wiki/raw/agents/rolls/2026-06-29-auctus-rollup.md (turns=28, cost=$2.3671)
+[2026-06-29 08:30] Vision→Ultron (Wire 2): fail-open-auth-local-services applies to jarvis — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-06-29-fail-open-auth-local-services.md
+[2026-06-29 08:29] vision ran — JARVIS/wiki/raw/agents/vision/2026-06-29-fail-open-auth-local-services.md (turns=12, cost=$2.5748)
