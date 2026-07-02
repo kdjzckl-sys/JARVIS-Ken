@@ -172,6 +172,11 @@ _DISPATCH_TIMEOUT_FOR = {
     "ferrari": 900,   # live competitor ingest + multimodal concepting
     "midas": 720,     # 5-platform execution + per-shot gen prompts
     "pagani": 720,    # per-shot image-gen URLs + EDL + Canva specs
+    "aston": 900,     # a multi-brief content run (e.g. the Chairman's 3 Spotter
+                      # angles on 2026-07-02) is real tool-use + drafting and blew
+                      # the flat 420s cap twice that morning. One brief finishes
+                      # inside 420s; a 3-brief dispatch needs the research-tier
+                      # headroom, same as its Auctus sibling mercedes.
 }
 
 

@@ -5,6 +5,7 @@ Web lookups on 6 next-tier leads (2026-06-29).
 Run once, then delete.
 """
 import json, sys, os
+from _atomic_json import write_json_atomic
 
 DEALS_PATH = os.path.join(os.path.dirname(__file__), '..', '..', '..', 'areas', 'auctus', 'lambo', 'deals.json')
 
@@ -56,8 +57,6 @@ for deal in data['deals']:
 print(f"phone_verified=true: {updated} leads ({phone_replaced} with phone replaced)")
 print(f"phone_verified=false (killed): {killed} leads")
 
-with open(DEALS_PATH, 'w', encoding='utf-8', newline='\n') as f:
-    json.dump(data, f, indent=2, ensure_ascii=False)
-    f.write('\n')
+write_json_atomic(DEALS_PATH, data)  # temp + os.replace — never a torn read
 
 print(f"Written: {DEALS_PATH}")

@@ -41,6 +41,10 @@ Preconditions fixed 2026-07-01 (were silently blocking this loop):
      (where agents write their briefs/records) is now allowed.
 
 - [ ] Every verified lead has a first-touch draft logged (`drafted` event, first-touch channel)
+      Progress 2026-07-02: 4/110 drafted. MNS Real Estate added this run (cruise).
+        → Andrew Barrocas, Founder & CEO; email abarrocas@mns.com; signal: FARE Act rental-compliance, Manhattan + Brooklyn rental/new-dev volume.
+      Blocked: 106 remaining leads need incremental drafting runs.
 - [ ] Each draft is in Kenneth's voice, approval-ready, nothing auto-sent
 - [ ] Each draft names the real decision-maker (no merge-field placeholders left blank)
-- [ ] Routing record for the batch exists at JARVIS/wiki/raw/agents/dyno/routing-<date>.md
+- [x] Routing record for the batch exists at JARVIS/wiki/raw/agents/dyno/routing-<date>.md
+      Done 2026-07-02: routing-2026-07-02.md created.

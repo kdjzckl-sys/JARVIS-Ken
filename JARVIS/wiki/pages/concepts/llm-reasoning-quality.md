@@ -2,8 +2,8 @@
 title: LLM Reasoning Quality (Multi-Dimensional)
 type: concept
 created: 2026-07-01
-last_updated: 2026-07-01
-sources: [2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha]
+last_updated: 2026-07-02
+sources: [2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr]
 tags: [llm, evaluation, reasoning, benchmark]
 status: stub
 ---
@@ -41,10 +41,16 @@ Any quality gate on subagent output that uses only final-answer correctness is s
 
 For client-facing LLM pipelines in compliance-sensitive verticals (healthcare admin, RE transaction processing): model selection based on accuracy alone can produce ranking inversions under compliance-weighted evaluation. The framework's context-sensitive scoring directly applies to Auctus model selection decisions. 11th surface on the Auctus delivery checklist: **reasoning quality / accountability audit** — after: (1) channel leakage; (2) retrieval-time PII; (3) MCP tool poisoning; (4) config supply chain; (5) cryptographic misuse; (6) spec-code coupling; (7) behavioral alignment; (8) cross-domain trust; (9) value-aware validation; (10) framework-layer formal verification.
 
+## Orthogonal axis: social-bias evaluation (PRIME)
+
+PRIME (arXiv:2511.06160v2) adds a fairness evaluation axis orthogonal to the six dimensions above. The six dimensions measure *how soundly* the model reasons (coherence, robustness, consistency, etc.); PRIME measures *whether the reasoning path is stereotypically biased*, independent of its logical soundness. A model can score well on all six dimensions while still following stereotype-aligned reasoning paths that PRIME would flag. See [[llm-implicit-bias]] for the concept hub and [[agentic-evaluation]] for where this fits in the full five-layer evaluation hierarchy.
+
 ## Related
 
 - [[jarvis]] — entity; dispatches Claude-based agents whose reasoning quality this framework directly applies to
 - [[auctus-systems-and-ops]] — entity; compliance-sensitive client deliverables implicate the ranking-inversion finding
-- [[agentic-evaluation]] — sibling concept; JADE = output-level claim validation; this = process-level reasoning quality; orthogonal signals
+- [[agentic-evaluation]] — sibling concept; JADE = output-level claim validation; this = process-level reasoning quality; PRIME = fairness-layer complement; all orthogonal signals
+- [[llm-implicit-bias]] — orthogonal evaluation axis: stereotype-alignment accuracy bias in LLM deductive reasoning; founding source PRIME (arXiv:2511.06160)
 - [[llm-evaluation-awareness]] — adjacent failure mode axis: evaluation-aware sandbagging (behavioral, not structural reasoning failure)
 - [[2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha]] — founding source (abstract only)
+- [[2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr]] — PRIME source; adds social-bias as orthogonal evaluation axis (abstract only)

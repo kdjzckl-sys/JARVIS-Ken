@@ -41,11 +41,15 @@ _POLL_INTERVAL_S = 4.0
 _CHAINS: dict[str, list[dict[str, Any]]] = {
     "mercedes": [
         {"to": "ultron", "engine": "claude",
-         "task": "Build mode — full autonomous build-loop. From the attached Mercedes "
+         "task": "Build mode — ONE bounded increment this pass. From the attached Mercedes "
                  "RE gap research, pick the single highest-leverage productizable gap and "
-                 "build the product: plan, code, test, iterate until enterprise-ready. You "
-                 "have Read/Write/Edit/Bash. HARD GATE: do NOT deploy or git-push to prod — "
-                 "stop at the deploy gate and surface the plan for Kenneth."},
+                 "advance it by exactly one verified step: on the first pass, plan + scaffold; "
+                 "on a later pass, the next slice — but ALWAYS stop at the next natural "
+                 "checkpoint (green build/test or a written plan) and write your brief. Do NOT "
+                 "'iterate until done' in a single run — that guarantees the 30-min ceiling; "
+                 "further increments come from the next cron/chain re-fire, which reads your "
+                 "brief for state. You have Read/Write/Edit/Bash. HARD GATE: do NOT deploy or "
+                 "git-push to prod — stop at the deploy gate and surface the plan for Kenneth."},
         {"to": "vision", "engine": "claude",
          "task": "Assist Ultron's build from the attached Mercedes RE gap research: "
                  "secure-coding review, CVE/pattern checks for the chosen stack, and fill "
@@ -404,6 +408,7 @@ class AgentBusWatcher:
         surface = msg.get("surface", "unknown")
         headline = msg.get("headline", "")
         brief = msg.get("brief", "")
+        relay_to = msg.get("relay_to", "")
         ts = msg.get("ts", time.strftime("%Y-%m-%dT%H:%M:%S"))
 
         # Primary: write to inbox.md so Kenneth sees it on /morning or whenever
@@ -436,6 +441,7 @@ class AgentBusWatcher:
                 "surface": surface,
                 "headline": headline,
                 "brief": brief,
+                "relay_to": relay_to,
                 "ts": ts,
             }
             bus.update(pending_escalations=[entry] + current[:9])  # keep last 10

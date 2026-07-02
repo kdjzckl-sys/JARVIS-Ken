@@ -2,8 +2,8 @@
 title: Agentic Evaluation
 type: concept
 created: 2026-06-16
-last_updated: 2026-07-01
-sources: [2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-01-replicatorbench-benchmarking-llm-agents-for-replicability-in, 2026-07-01-dont-gamble-gamble-analytical-framework-adrs]
+last_updated: 2026-07-02
+sources: [2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-01-replicatorbench-benchmarking-llm-agents-for-replicability-in, 2026-07-01-dont-gamble-gamble-analytical-framework-adrs, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de]
 tags: [ai-evaluation, benchmarking, multi-agent, quality-control]
 status: stub
 ---
@@ -70,14 +70,51 @@ Where JADE, the multi-dimensional framework, and ReplicatorBench evaluate *how w
 
 **Together with the other axes**: JADE gates whether output conclusions rest on non-refuted premises. The multi-dimensional framework gates whether the reasoning path is coherent and robust. ReplicatorBench identifies retrieval as the upstream capability bottleneck. GAMBLe identifies the component pairing (L_eff = A∘G) as the optimization-landscape determinant — a pre-evaluation configuration constraint that shapes what any of the evaluation layers can see. See [[adrs-component-selection]] for the concept hub.
 
+## PRIME: social-bias evaluation at the reasoning layer (arXiv:2511.06160)
+
+Where JADE evaluates whether output conclusions rest on non-refuted evidence, the multi-dimensional framework evaluates whether the reasoning process is coherent and robust, ReplicatorBench identifies retrieval as the upstream bottleneck, and GAMBLe identifies the component pairing as the optimization-landscape determinant — PRIME adds a social-fairness axis that none of the above capture:
+
+**Does the model's reasoning path follow social stereotypes rather than pure logic?**
+
+PRIME uses logic grid puzzles in three variants (stereotypical/anti-stereotypical/neutral) sharing identical logical structure. The sole variable is stereotype alignment. Finding: models reason more accurately when solutions align with stereotypical associations. The accuracy advantage is not in the final output text (which safety guardrails would catch) — it is in the deductive path the model follows.
+
+This creates a fifth layer in the evaluation hierarchy:
+1. JADE — do output conclusions rest on non-refuted premises? (evidence layer)
+2. Multi-dimensional framework — is the reasoning process coherent, robust, efficient? (process layer)
+3. ReplicatorBench — can the agent retrieve the data needed to reason? (retrieval layer)
+4. GAMBLe — is the generator-assessor pairing optimized for the task landscape? (configuration layer)
+5. **PRIME — is the reasoning path stereotypically biased, independent of its logical soundness?** (fairness layer)
+
+The fairness layer is orthogonal to all four above: a model can produce coherent, evidence-grounded, retrieval-capable, optimally-configured reasoning that is nevertheless systematically biased by social stereotypes. None of the prior layers detect this. See [[llm-implicit-bias]] for the concept hub.
+
+## GameDevBench: multimodal software development evaluation (arXiv:2602.11103)
+
+Where the five-layer hierarchy above addresses *how well* agents evaluate and reason, GameDevBench surfaces *where agents fail* in a multimodal software development domain prior benchmarks haven't reached.
+
+333 game development tasks — requiring navigation of large codebases while manipulating visual assets (shaders, sprites, animations) within a rendered scene — reveal a performance ceiling invisible in text-only or code-only benchmarks:
+
+- Best agent + method: **53.8%** task completion
+- Gameplay-oriented tasks: 51.4% success rate
+- 2D graphics tasks (higher multimodal complexity): **33.0%** — an 18pp gap driven by visual asset complexity
+
+Design finding: two simple image- and video-based feedback mechanisms consistently recover part of the gap (GPT-5.4: 41.1%→52.0%). Visual feedback closes a meaningful portion of the multimodal bottleneck without model changes.
+
+This adds a domain-capability dimension to the evaluation space: JADE / multi-dimensional reasoning quality / ReplicatorBench / GAMBLe / PRIME all evaluate *reasoning and output quality*; GameDevBench identifies a *domain-specific capability ceiling* where even well-reasoning agents fail because they lack visual grounding in multimodal software artifacts. Abstract only — treat findings as preliminary.
+
+Pairs with [[gui-agent-domain-bias]] (GUIDE, arXiv:2603.26266): both papers identify domain-specific visual context as a primary capability bottleneck; both propose inference-time remediation (visual feedback here; Video-RAG injection in GUIDE). See [[2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de]].
+
 ## Connections
 
 - [[jarvis]] — dispatch architecture this concept applies to
 - [[auctus-systems-and-ops]] — primary beneficiary for business-domain deliverables
 - [[llm-reasoning-quality]] — process-layer complement to JADE's output-layer claim gating; founding source arXiv:2605.24661
+- [[llm-implicit-bias]] — fairness-layer complement; PRIME founding source arXiv:2511.06160; orthogonal to the six-dimension process framework
 - [[multi-agent-llm-privacy]] — sibling failure-mode axis: inter-agent channel privacy
 - [[multi-agent-debate]] — sibling architectural layer: reasoning diversity
 - [[adrs-component-selection]] — ADRS component-selection concept hub; GAMBLe framework
 - [[agentic-rl-training]] — training-time complement: training paradigm > model scale (LiteResearcher); pairs with GAMBLe's inference-time finding
+- [[gui-agent-domain-bias]] — companion domain-capability finding; visual context bottleneck in GUI/computer-use agents; GUIDE's Video-RAG remediation parallels GameDevBench's visual feedback approach
 - [[2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha]] — founding source for the multi-dimensional reasoning quality framework
 - [[2026-07-01-dont-gamble-gamble-analytical-framework-adrs]] — founding source for ADRS component-selection framework
+- [[2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr]] — founding source for PRIME social-bias evaluation axis
+- [[2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de]] — GameDevBench founding source for multimodal software-dev capability evaluation

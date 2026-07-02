@@ -149,13 +149,20 @@ function Send-AgentEscalate {
 
     .PARAMETER Brief
     Repo-relative path to the agent brief containing the full finding.
+
+    .PARAMETER RelayTo
+    Optional. The agent codename(s) that should ACT on Kenneth's decision once he
+    answers this flag from the cockpit (comma-separated for several). Pre-fills the
+    target selector on the dashboard's answer box so a Chairman flag becomes a
+    one-tap dispatch. Omit if the flag is informational (no downstream action).
     #>
     param(
         [Parameter(Mandatory)][string]$From,
         [Parameter(Mandatory)][ValidateSet("P0","P1","P2")][string]$Severity,
         [Parameter(Mandatory)][string]$Surface,
         [Parameter(Mandatory)][string]$Headline,
-        [Parameter(Mandatory)][string]$Brief
+        [Parameter(Mandatory)][string]$Brief,
+        [string]$RelayTo = ""
     )
     $id = _Get-MsgId $From
     $ts = Get-Date -Format "yyyy-MM-ddTHH:mm:ss"
@@ -168,6 +175,7 @@ function Send-AgentEscalate {
         surface  = $Surface
         headline = $Headline
         brief    = $Brief
+        relay_to = $RelayTo
     }
     $json = $obj | ConvertTo-Json -Compress
     _Append-Bus $json
@@ -212,6 +220,74 @@ function Send-AgentQuestion {
     _Append-Bus $json
     Write-Host "[bus] question from $From - reply_file: $replyFile"
     return $replyFile
+}
+
+function Send-FlagAnswer {
+    <#
+    .SYNOPSIS
+    Answer a Chairman flag (escalation or question) from the CLI/voice and RELAY
+    the decision to the agent(s) that should act on it. The CLI twin of the
+    cockpit's /api/flag-answer route: it closes the passive question loop (writes
+    the reply file so the asking agent sees it on its next run) AND fires an
+    agent.dispatch to each target so the decision is acted on now — not on the
+    next cron.
+
+    .PARAMETER MsgId
+    The flag id (from inbox.md / the dashboard card). If it maps to a pending
+    question, its reply file is written and the pending entry cleared.
+
+    .PARAMETER Answer
+    Kenneth's decision text.
+
+    .PARAMETER To
+    One or more agent codenames to relay the decision to. Omit to record-only.
+
+    .PARAMETER Brief
+    Optional repo-relative brief path to pass as dispatch context.
+
+    .EXAMPLE
+    Send-FlagAnswer -MsgId "20260621-183459-maybach-0" `
+        -Answer "Yes — Brotherhood is the load-bearing beta differentiator." `
+        -To maybach,ferrari,midas
+    #>
+    param(
+        [Parameter(Mandatory)][string]$MsgId,
+        [Parameter(Mandatory)][string]$Answer,
+        [string[]]$To = @(),
+        [string]$Brief = ""
+    )
+    # 1. Close the passive question loop if this id is a pending question.
+    $replyFile = Join-Path $script:_RepliesDir "$MsgId.md"
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    try {
+        [System.IO.File]::WriteAllText($replyFile, $Answer, $utf8NoBom)
+    } catch {
+        Write-Warning "[_message.ps1] Could not write reply file $replyFile : $_"
+    }
+    $pendingFile = Join-Path $PSScriptRoot "..\..\runtime\pending-questions\$MsgId.json"
+    $pendingFile = [System.IO.Path]::GetFullPath($pendingFile)
+    if (Test-Path $pendingFile) { Remove-Item $pendingFile -Force -ErrorAction SilentlyContinue }
+
+    # 2. Relay to each target agent via a real dispatch.
+    $task = "[Kenneth's decision on flag $MsgId] $Answer`n`nAct on this now. This is " +
+            "Kenneth answering a Chairman flag — treat it as a direct instruction, execute " +
+            "your part, and write your brief. Do not re-ask; if ambiguous, make the smallest " +
+            "reasonable interpretation and note it."
+    foreach ($agent in $To) {
+        if ([string]::IsNullOrWhiteSpace($agent)) { continue }
+        Send-AgentDispatch -From "kenneth" -To $agent.Trim() -Task $task -ContextBrief $Brief -Priority "high"
+    }
+
+    # 3. Durable audit line.
+    $relayLabel = if ($To.Count) { "-> relayed to $($To -join ', ')" } else { "(recorded, no relay)" }
+    $inbox = Join-Path $PSScriptRoot "..\..\inbox.md"
+    $inbox = [System.IO.Path]::GetFullPath($inbox)
+    $ts = Get-Date -Format "yyyy-MM-ddTHH:mm:ss"
+    $short = if ($Answer.Length -gt 240) { $Answer.Substring(0, 240) } else { $Answer }
+    try {
+        [System.IO.File]::AppendAllText($inbox, "`n[$ts] [kenneth answered flag $MsgId] $relayLabel`: $short`n", $utf8NoBom)
+    } catch { }
+    Write-Host "[flag-answer] $MsgId $relayLabel"
 }
 
 function Get-AgentReply {

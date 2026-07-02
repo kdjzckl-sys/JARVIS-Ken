@@ -38,12 +38,18 @@ export function RollupClient({
   const [boards, setBoards] = useState(initialBoards);
   const [goals, setGoals] = useState<Goal[]>(initialGoals);
 
-  type Escalation = { id: string; from: string; severity: string; surface: string; headline: string; brief: string; ts: string };
+  type Escalation = { id: string; from: string; severity: string; surface: string; headline: string; brief: string; relay_to?: string; ts: string };
   type PendingQuestion = { id: string; from: string; question: string; brief: string; ts: string };
   const [escalations, setEscalations] = useState<Escalation[]>([]);
   const [pendingQuestions, setPendingQuestions] = useState<PendingQuestion[]>([]);
-  const [replyText, setReplyText] = useState<Record<string, string>>({});
-  const [replyStatus, setReplyStatus] = useState<Record<string, "idle" | "sending" | "sent">>({});
+  // Answer-a-flag state (shared by escalations + questions). answerText = the
+  // decision; answerTo = comma-separated agent codename(s) to relay it to.
+  const [answerText, setAnswerText] = useState<Record<string, string>>({});
+  const [answerTo, setAnswerTo] = useState<Record<string, string>>({});
+  const [answerStatus, setAnswerStatus] = useState<Record<string, "idle" | "sending" | "sent">>({});
+  // Escalations answered this session — filtered out of the poll so an answered
+  // flag card disappears (status.json keeps it in its last-10 until it ages out).
+  const [answeredIds, setAnsweredIds] = useState<Set<string>>(new Set());
 
   useEffect(() => {
     let cancelled = false;
@@ -86,20 +92,30 @@ export function RollupClient({
     };
   }, []);
 
-  async function sendReply(msgId: string) {
-    const text = replyText[msgId]?.trim();
+  // Answer a Chairman flag (escalation or question) and relay the decision to
+  // the named agent(s). One endpoint handles both: it closes the question loop
+  // (if any) AND fires an agent.dispatch carrying the answer. `kind` only drives
+  // the optimistic client cleanup.
+  async function submitAnswer(id: string, kind: "escalation" | "question") {
+    const text = answerText[id]?.trim();
     if (!text) return;
-    setReplyStatus((s) => ({ ...s, [msgId]: "sending" }));
+    const to = (answerTo[id] ?? "").trim(); // "" → recorded, no relay
+    setAnswerStatus((s) => ({ ...s, [id]: "sending" }));
     try {
-      await cockpitFetch("/api/agent-reply", {
+      const res = await cockpitFetch("/api/flag-answer", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ msg_id: msgId, text }),
+        body: JSON.stringify({ id, text, to }),
       });
-      setReplyStatus((s) => ({ ...s, [msgId]: "sent" }));
-      setPendingQuestions((qs) => qs.filter((q) => q.id !== msgId));
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setAnswerStatus((s) => ({ ...s, [id]: "sent" }));
+      if (kind === "question") {
+        setPendingQuestions((qs) => qs.filter((q) => q.id !== id));
+      } else {
+        setAnsweredIds((prev) => new Set(prev).add(id));
+      }
     } catch {
-      setReplyStatus((s) => ({ ...s, [msgId]: "idle" }));
+      setAnswerStatus((s) => ({ ...s, [id]: "idle" }));
     }
   }
 
@@ -166,8 +182,8 @@ export function RollupClient({
         {/* Goals — the morning lead: what the loops advanced overnight */}
         <GoalsBoard goals={goals} />
 
-        {/* Agent escalations */}
-        {escalations.map((esc) => (
+        {/* Agent escalations — answerable: type a decision + relay it to an agent */}
+        {escalations.filter((esc) => !answeredIds.has(esc.id)).map((esc) => (
           <div key={esc.id} className="mb-3 flex flex-col gap-1 rounded-lg border border-red-500/60 bg-red-950/40 p-4">
             <div className="flex items-baseline justify-between">
               <span className="text-[11px] font-semibold uppercase tracking-wide2 text-red-300">
@@ -177,10 +193,39 @@ export function RollupClient({
             </div>
             <span className="text-[12px] text-red-100">{esc.headline}</span>
             <span className="truncate text-[10px] text-red-400/70">Brief: {esc.brief}</span>
+            {answerStatus[esc.id] === "sent" ? (
+              <span className="mt-1 text-[11px] text-green-400">answered ✓ {answerTo[esc.id] ? `→ ${answerTo[esc.id]}` : ""}</span>
+            ) : (
+              <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+                <input
+                  type="text"
+                  value={answerText[esc.id] ?? ""}
+                  onChange={(e) => setAnswerText((r) => ({ ...r, [esc.id]: e.target.value }))}
+                  onKeyDown={(e) => e.key === "Enter" && submitAnswer(esc.id, "escalation")}
+                  placeholder="Your decision…"
+                  className="flex-1 rounded border border-red-500/50 bg-transparent px-2 py-1 text-[12px] text-red-50 placeholder-red-400/50 outline-none focus:border-red-300"
+                />
+                <input
+                  type="text"
+                  value={answerTo[esc.id] ?? esc.relay_to ?? ""}
+                  onChange={(e) => setAnswerTo((r) => ({ ...r, [esc.id]: e.target.value }))}
+                  onKeyDown={(e) => e.key === "Enter" && submitAnswer(esc.id, "escalation")}
+                  placeholder="relay to (agent)"
+                  className="w-full rounded border border-red-500/50 bg-transparent px-2 py-1 text-[12px] text-red-50 placeholder-red-400/50 outline-none focus:border-red-300 sm:w-40"
+                />
+                <button
+                  onClick={() => submitAnswer(esc.id, "escalation")}
+                  disabled={answerStatus[esc.id] === "sending"}
+                  className="rounded border border-red-400/70 px-3 py-1 text-[11px] uppercase tracking-wide2 text-red-100 disabled:opacity-50"
+                >
+                  {answerStatus[esc.id] === "sending" ? "…" : "answer + relay"}
+                </button>
+              </div>
+            )}
           </div>
         ))}
 
-        {/* Agent questions awaiting reply */}
+        {/* Agent questions awaiting reply — answering also relays to the asker */}
         {pendingQuestions.map((q) => (
           <div key={q.id} className="mb-3 rounded-lg border p-4" style={{ borderColor: "var(--accent-edge)", background: "var(--bg-raised)" }}>
             <div className="flex items-baseline justify-between mb-1">
@@ -188,26 +233,35 @@ export function RollupClient({
               <span className="text-[10px] text-[var(--text-faint)]">{fmt(q.ts)}</span>
             </div>
             <p className="text-[12px] text-[var(--text)] mb-2">{q.question}</p>
-            {replyStatus[q.id] === "sent" ? (
-              <span className="text-[11px] text-green-400">answered ✓</span>
+            {answerStatus[q.id] === "sent" ? (
+              <span className="text-[11px] text-green-400">answered ✓ {answerTo[q.id] ? `→ ${answerTo[q.id]}` : ""}</span>
             ) : (
-              <div className="flex gap-2">
+              <div className="flex flex-col gap-2 sm:flex-row">
                 <input
                   type="text"
-                  value={replyText[q.id] ?? ""}
-                  onChange={(e) => setReplyText((r) => ({ ...r, [q.id]: e.target.value }))}
-                  onKeyDown={(e) => e.key === "Enter" && sendReply(q.id)}
+                  value={answerText[q.id] ?? ""}
+                  onChange={(e) => setAnswerText((r) => ({ ...r, [q.id]: e.target.value }))}
+                  onKeyDown={(e) => e.key === "Enter" && submitAnswer(q.id, "question")}
                   placeholder="Your answer…"
                   className="flex-1 rounded border bg-transparent px-2 py-1 text-[12px] text-[var(--text)] placeholder-[var(--text-faint)] outline-none focus:border-accent"
                   style={{ borderColor: "var(--accent-edge)" }}
                 />
+                <input
+                  type="text"
+                  value={answerTo[q.id] ?? q.from ?? ""}
+                  onChange={(e) => setAnswerTo((r) => ({ ...r, [q.id]: e.target.value }))}
+                  onKeyDown={(e) => e.key === "Enter" && submitAnswer(q.id, "question")}
+                  placeholder="relay to (agent)"
+                  className="w-full rounded border bg-transparent px-2 py-1 text-[12px] text-[var(--text)] placeholder-[var(--text-faint)] outline-none focus:border-accent sm:w-40"
+                  style={{ borderColor: "var(--accent-edge)" }}
+                />
                 <button
-                  onClick={() => sendReply(q.id)}
-                  disabled={replyStatus[q.id] === "sending"}
+                  onClick={() => submitAnswer(q.id, "question")}
+                  disabled={answerStatus[q.id] === "sending"}
                   className="rounded px-3 py-1 text-[11px] uppercase tracking-wide2 text-accent border disabled:opacity-50"
                   style={{ borderColor: "var(--accent-edge)" }}
                 >
-                  {replyStatus[q.id] === "sending" ? "…" : "send"}
+                  {answerStatus[q.id] === "sending" ? "…" : "answer + relay"}
                 </button>
               </div>
             )}

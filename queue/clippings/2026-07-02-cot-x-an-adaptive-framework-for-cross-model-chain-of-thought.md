@@ -2,7 +2,7 @@
 source_id: 2026-07-02-cot-x-an-adaptive-framework-for-cross-model-chain-of-thought
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-07-02-cot-x-an-adaptive-framework-for-cross-model-chain-of-thought.md
 queued: 2026-07-02 10:38:32
-status: pending
+status: ingested
 ---
 
 # Brief: CoT-X: Cross-Model Chain-of-Thought Transfer & Optimization

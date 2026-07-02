@@ -56,6 +56,10 @@ const lastReconcile: Record<string, { moved: number }> = {};
 const lastVerifyMtime: Record<string, number> = {};
 const lastVerifyReconcile: Record<string, { applied: number }> = {};
 
+// Same idea for the log→notes reconcile (separate mtime cache).
+const lastNotesMtime: Record<string, number> = {};
+const lastNotesReconcile: Record<string, { applied: number }> = {};
+
 // Intent (0–50) implied by a deal's stage — how far it has actually moved.
 // Sourced = untouched; each step down the funnel is more engagement. Lambo's
 // baseline; Kenneth's slider edits override it (see the qual refresh guard).
@@ -126,6 +130,12 @@ function isMachineNote(s: string): boolean {
   });
 }
 
+/** A real, hand-typed note: non-empty and not purely BMW machine text. The thing
+ * worth durably logging — machine notes self-heal from the CSV, hand notes don't. */
+function isRealNote(s: string): boolean {
+  return Boolean((s || "").trim()) && !isMachineNote(s);
+}
+
 /** Coerce a parsed deal to the current schema, recomputing score/band defensively. */
 function normalizeDeal(raw: Partial<Deal>, key: PipelineKey): Deal {
   const cfg = PIPELINES[key];
@@ -162,26 +172,51 @@ function normalizeDeal(raw: Partial<Deal>, key: PipelineKey): Deal {
 }
 
 export async function readDeals(key: PipelineKey): Promise<DealsFile> {
-  try {
-    const text = await fs.readFile(dealsPath(key), "utf8");
-    // Strip a leading UTF-8 BOM before parsing. PowerShell writers (patch
-    // scripts, agent-run ConvertTo-Json) prepend one, and JSON.parse THROWS on
-    // it — which used to drop into the catch below, return an empty store, and
-    // make addSourcedDeals rebuild the whole pipeline from the BMW CSVs on the
-    // next read: every deal re-created (created reset to today) and every
-    // dyno-set `phone_verified` flag silently wiped. `leads.ts` already strips
-    // the BOM for CSVs; this is the same guard for the JSON store.
-    const clean = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
-    const parsed = JSON.parse(clean) as Partial<DealsFile>;
-    return {
-      pipeline: key,
-      updated: parsed.updated || "",
-      deals: (parsed.deals || []).map((d) => normalizeDeal(d, key)),
-    };
-  } catch {
-    // Absent or unparseable — surface an empty pipeline, never fabricate.
-    return emptyFile(key);
+  // A file that is PRESENT but unparseable is a torn/corrupt read, NOT an empty
+  // pipeline — and the two must never be conflated. If we returned emptyFile for
+  // a torn read, addSourcedDeals would see zero existing deals, treat all ~720
+  // BMW leads as net-new, and rebuild the whole store at `sourced` with `created`
+  // reset — wiping every contacted/proposal stage and note. That is exactly the
+  // "pipeline reset" bug. So: absent file → empty (legit first run); present-but-
+  // torn → retry a few times (a concurrent non-atomic write resolves in ms), and
+  // if it STILL won't parse, THROW so the caller aborts instead of rebuilding.
+  const p = dealsPath(key);
+  let lastErr: unknown;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    let text: string;
+    try {
+      text = await fs.readFile(p, "utf8");
+    } catch {
+      // Genuinely absent (ENOENT) or unreadable — surface an empty pipeline.
+      return emptyFile(key);
+    }
+    // A zero-length file is a write caught mid-truncate, not an empty store —
+    // treat it as a transient torn read and retry rather than rebuilding.
+    if (text.length > 0) {
+      // Strip a leading UTF-8 BOM before parsing. PowerShell writers (patch
+      // scripts, agent-run ConvertTo-Json) prepend one, and JSON.parse THROWS on
+      // it — the BOM guard `leads.ts` already applies to CSVs.
+      const clean = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+      try {
+        const parsed = JSON.parse(clean) as Partial<DealsFile>;
+        return {
+          pipeline: key,
+          updated: parsed.updated || "",
+          deals: (parsed.deals || []).map((d) => normalizeDeal(d, key)),
+        };
+      } catch (e) {
+        lastErr = e;
+      }
+    }
+    // Torn/empty read — brief backoff, then retry (the writer finishes fast).
+    await new Promise((r) => setTimeout(r, 25 * (attempt + 1)));
   }
+  // Present but still unparseable after retries — a real corruption. THROW so
+  // addSourcedDeals/ingest abort (they catch and keep the last good result)
+  // rather than silently rebuilding the pipeline from the CSVs.
+  throw new Error(
+    `readDeals(${key}): ${p} present but unparseable after retries — refusing to rebuild. ${String(lastErr)}`,
+  );
 }
 
 /** Normalized company key for joining log rows to deals — mirrors the board's
@@ -507,8 +542,20 @@ export async function readAllDeals(): Promise<Record<PipelineKey, DealsFile>> {
 async function writeDeals(key: PipelineKey, file: DealsFile): Promise<void> {
   file.pipeline = key;
   file.updated = today();
-  await fs.writeFile(dealsPath(key), JSON.stringify(file, null, 2) + "\n", "utf8");
+  // Atomic write: serialize to a temp file on the SAME directory, then rename
+  // over the target. `fs.rename` is atomic on a single volume, so a concurrent
+  // reader (the board poll, another agent) only ever sees the OLD file or the
+  // NEW file in full — never a half-written one. A plain writeFile here was the
+  // torn-read that let readDeals see a truncated file, throw, and (previously)
+  // trigger a full rebuild-from-CSV that flattened every stage. Unique-enough
+  // temp suffix via pid+counter (Date.now/random are unavailable in some runners).
+  const target = dealsPath(key);
+  const tmp = `${target}.tmp-${process.pid}-${writeSeq++}`;
+  const body = JSON.stringify(file, null, 2) + "\n";
+  await fs.writeFile(tmp, body, "utf8");
+  await fs.rename(tmp, target);
 }
+let writeSeq = 0;
 
 /** Quote a CSV cell if it contains a comma, quote, or newline. */
 function csvCell(v: string | number | null): string {
@@ -550,6 +597,110 @@ async function appendStageChange(
   await fs.appendFile(abs, prefix + row, "utf8");
 }
 
+/**
+ * Persist a deal's note to Lambo's append-only `log.csv` so it survives ANY
+ * future store rebuild — the same durability contract stages and phone_verified
+ * already have. A note lives ONLY in `deals.json`; BMW's CSVs carry the machine
+ * analyst note but never Kenneth's hand edits, so a torn/corrupt read that
+ * rebuilds the store used to wipe every hand note permanently. Logging each note
+ * change (including a deliberate clear → empty, so "latest wins" respects it) and
+ * replaying it in `reconcileNotesFromLog` makes the note recoverable.
+ *
+ * Row grammar reuses the standard 8 columns with event `note`; the full note
+ * text rides in the notes column (col 7). Embedded newlines are flattened to
+ * " · " first — the log is read line-by-line, so a literal newline inside a cell
+ * would split the row and corrupt the parse (a latent hazard the single-line
+ * stage/verify events never hit). The copy in `deals.json` keeps its original
+ * form; only the logged/restored copy is single-line.
+ */
+async function appendNoteEvent(key: PipelineKey, deal: Deal, note: string): Promise<void> {
+  if (!PIPELINES[key].logsToCsv) return;
+  const abs = path.join(getVaultPath(), REL[key].log);
+  const flat = note.replace(/\r?\n/g, " · ").trim();
+  const row =
+    [today(), csvCell(deal.title), "note", "", "", "", "", csvCell(flat)].join(",") + "\n";
+  let existing = "";
+  try {
+    existing = await fs.readFile(abs, "utf8");
+  } catch {
+    // No log yet — Lambo seeds the header on first run; we only append events.
+  }
+  const prefix = existing && !existing.endsWith("\n") ? "\n" : "";
+  await fs.appendFile(abs, prefix + row, "utf8");
+}
+
+/**
+ * Restore each deal's `notes` from the append-only `log.csv` — the durability
+ * twin of `reconcileStagesFromLog` / `reconcilePhoneVerifiedFromLog`. Replays the
+ * LATEST `note` event per company and applies it when the deal's current note is
+ * empty OR still machine-generated (BMW's auto text) — never clobbering a real
+ * hand note already sitting in the store. Because every note change is logged
+ * (including a clear to empty), "latest wins" means a deliberate clear is honored
+ * and a note lost to a rebuild is recovered. Forward-safe, idempotent, and
+ * mtime-cached; writes only when a note actually changed.
+ */
+export async function reconcileNotesFromLog(
+  key: PipelineKey,
+  force = false,
+): Promise<{ applied: number }> {
+  if (!PIPELINES[key].logsToCsv) return { applied: 0 };
+  const abs = path.join(getVaultPath(), REL[key].log);
+  let mt = 0;
+  try {
+    mt = (await fs.stat(abs)).mtimeMs;
+  } catch {
+    return { applied: 0 }; // no log yet — nothing to restore
+  }
+  if (!force && mt === (lastNotesMtime[key] ?? -1)) return lastNotesReconcile[key] ?? { applied: 0 };
+
+  let text: string;
+  try {
+    text = await fs.readFile(abs, "utf8");
+  } catch {
+    return { applied: 0 };
+  }
+
+  // Latest note per company (file order is chronological → last row wins).
+  const latest = new Map<string, { note: string; date: string }>();
+  const lines = text.split(/\r?\n/);
+  for (let i = 1; i < lines.length; i++) {
+    if (!lines[i].trim()) continue;
+    const cells = parseCsvLine(lines[i]);
+    if ((cells[2] || "").trim().toLowerCase() !== "note") continue;
+    const company = companyKey(cells[1] || "");
+    if (!company) continue;
+    const date = (cells[0] || "").trim();
+    const note = (cells[7] || "").trim();
+    const prev = latest.get(company);
+    if (!prev || date >= prev.date) latest.set(company, { note, date });
+  }
+  if (latest.size === 0) {
+    lastNotesMtime[key] = mt;
+    lastNotesReconcile[key] = { applied: 0 };
+    return { applied: 0 };
+  }
+
+  const file = await readDeals(key);
+  let applied = 0;
+  for (const d of file.deals) {
+    const logged = latest.get(companyKey(d.title));
+    if (!logged) continue;
+    // Only overwrite an empty or still-machine note — a real hand note present
+    // in the store is authoritative (and was itself logged, so it already
+    // matches the latest row). This is what keeps reconcile from clobbering a
+    // note the board holds while still restoring one a rebuild dropped.
+    const replaceable = !d.notes.trim() || isMachineNote(d.notes);
+    if (replaceable && logged.note !== d.notes) {
+      d.notes = logged.note;
+      applied++;
+    }
+  }
+  if (applied > 0) await writeDeals(key, file);
+  lastNotesMtime[key] = mt;
+  lastNotesReconcile[key] = { applied };
+  return { applied };
+}
+
 /** Move one deal to a new stage. Patches deals.json + (Auctus) logs the event. */
 export async function moveDeal(
   key: PipelineKey,
@@ -589,6 +740,11 @@ export async function addSourcedDeals(
   let added = 0;
   let skipped = 0;
   let enriched = 0;
+  // Engaged leads (contacted+) whose note changed this ingest — logged AFTER the
+  // write so even BMW's machine context on a contacted deal survives a rebuild
+  // (or BMW later dropping the row). Sourced leads are skipped: their note just
+  // re-derives from the CSV, so logging it would only bloat the audit trail.
+  const notesToLog: Deal[] = [];
   for (const inc of incoming) {
     const norm = normalizeDeal(inc, key);
     if (!norm.id) {
@@ -636,6 +792,7 @@ export async function addSourcedDeals(
       if (norm.notes && norm.notes !== existing.notes && isMachineNote(existing.notes)) {
         existing.notes = norm.notes;
         touched = true;
+        if (CONTACT_STAGES.has(existing.stage)) notesToLog.push(existing);
       }
       // Qualification: set Lambo's baseline — signal-aware Fit + BANT from BMW,
       // Intent from the deal's current stage — but ONLY while Kenneth hasn't
@@ -680,6 +837,12 @@ export async function addSourcedDeals(
     if (file.deals.length !== before) changed = true;
   }
   if (changed) await writeDeals(key, file);
+  // Durably record the refreshed notes for engaged leads (after the store write
+  // so a failed append never blocks the ingest). Latest-wins in the log, so a
+  // later hand edit via upsertDeal still supersedes this machine note.
+  for (const d of notesToLog) {
+    if (d.notes) await appendNoteEvent(key, d, d.notes);
+  }
   return { added, skipped, total: file.deals.length };
 }
 
@@ -717,17 +880,27 @@ export async function upsertDeal(key: PipelineKey, input: Partial<Deal>): Promis
 
   const idx = file.deals.findIndex((d) => d.id === incoming.id);
   let fromStage: string | null = null;
+  let priorNote = "";
   if (idx === -1) {
     incoming.created = incoming.created || today();
     file.deals.push(incoming);
   } else {
     fromStage = file.deals[idx].stage;
+    priorNote = file.deals[idx].notes || "";
     incoming.created = file.deals[idx].created || incoming.created;
     file.deals[idx] = incoming;
   }
   await writeDeals(key, file);
   if (fromStage !== null && fromStage !== incoming.stage) {
     await appendStageChange(key, incoming, fromStage, incoming.stage);
+  }
+  // Durably record a note change so it survives a future rebuild. Log when the
+  // note actually changed AND either side is a real (hand-typed) note — a clear
+  // of a hand note is logged too (empty text, "latest wins" honors the clear).
+  // Pure machine-note churn from re-ingest isn't logged here (that path is in
+  // addSourcedDeals, gated to engaged leads) so the log stays signal, not noise.
+  if (incoming.notes !== priorNote && (isRealNote(incoming.notes) || isRealNote(priorNote))) {
+    await appendNoteEvent(key, incoming, incoming.notes);
   }
   return incoming;
 }

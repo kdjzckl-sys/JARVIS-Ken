@@ -126,7 +126,16 @@ export async function ingestBmwLeads(
   if (!force && mt === lastMtime) return lastResult;
 
   const leads = await getAllBmwLeads();
-  const res = await addSourcedDeals("auctus", leads.map(leadToDeal));
+  let res;
+  try {
+    res = await addSourcedDeals("auctus", leads.map(leadToDeal));
+  } catch {
+    // readDeals now THROWS on a present-but-unparseable store rather than
+    // returning empty (which used to make this rebuild all leads at `sourced`
+    // and flatten every stage). Swallow it: keep the last good result and leave
+    // the mtime cache un-advanced so the next tick retries the ingest cleanly.
+    return lastResult;
+  }
   lastMtime = mt;
   lastResult = res;
   return res;
