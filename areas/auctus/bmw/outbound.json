@@ -1,18 +1,18 @@
 {
-  "updated": "2026-06-30T14:17:01.948Z",
+  "updated": "2026-07-02T14:36:15.026Z",
   "window": {
     "stages": [
       "sourced",
       "contacted"
     ],
-    "leads_in_window": 713
+    "leads_in_window": 720
   },
-  "verified": 212,
-  "blocked": 501,
+  "verified": 213,
+  "blocked": 507,
   "handed_to_lambo": 0,
   "routed": {
     "cruise": {
-      "count": 203,
+      "count": 204,
       "leads": [
         "bond-new-york",
         "core-real-estate",
@@ -8991,6 +8991,411 @@
       "blocked_reason": "icp"
     },
     {
+      "lead_id": "specialized-property-management",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "tverdov-housing",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "mccaw-property-management",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "cervelli-real-estate-property-mgmt",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "ashoka-lion",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "viking-residential",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "jwb-real-estate-capital",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "corsa-management",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "shamco-management-shamah-properties",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "real-property-management-charlotte",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "excalibur-homes",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "value-companies",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "hekemian-co",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "rho-residential",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "taylor-management",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "sureway-property-management",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "sgi-property-management",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "blue-crown-properties",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "rockwell-management-corporation",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "nj-standard-management",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "cms-property-management",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "homeriver-group-dfw-office",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "shamco-management-corp",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "universal-property-management",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "taylor-management-company",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "homeriver-group-dallas-fort-worth-office",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "rockwell-management-corp",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
       "lead_id": "national-integrity-title-agency",
       "checks": {
         "icp": "pass",
@@ -9297,21 +9702,6 @@
       ],
       "followup": false,
       "blocked_reason": null
-    },
-    {
-      "lead_id": "tverdov-housing",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
     },
     {
       "lead_id": "tower-management-service-lp",
@@ -9778,21 +10168,6 @@
       "blocked_reason": null
     },
     {
-      "lead_id": "rho-residential",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
       "lead_id": "realty-executives-elite-homes",
       "checks": {
         "icp": "pass",
@@ -9988,6 +10363,23 @@
     },
     {
       "lead_id": "mig-real-estate-marin-investment-group",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "stanton-company-realtors",
       "checks": {
         "icp": "pass",
         "email": "pass",
@@ -11022,298 +11414,13 @@
       ],
       "followup": false,
       "blocked_reason": null
-    },
-    {
-      "lead_id": "shamco-management-corp",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
-    },
-    {
-      "lead_id": "viking-residential",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
-    },
-    {
-      "lead_id": "jwb-real-estate-capital",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
-    },
-    {
-      "lead_id": "corsa-management",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
-    },
-    {
-      "lead_id": "universal-property-management",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
-    },
-    {
-      "lead_id": "excalibur-homes",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
-    },
-    {
-      "lead_id": "specialized-property-management",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
-    },
-    {
-      "lead_id": "hekemian-co",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
-    },
-    {
-      "lead_id": "taylor-management-company",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
-    },
-    {
-      "lead_id": "homeriver-group-dallas-fort-worth-office",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
-    },
-    {
-      "lead_id": "mccaw-property-management",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
-    },
-    {
-      "lead_id": "sureway-property-management",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
-    },
-    {
-      "lead_id": "sgi-property-management",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
-    },
-    {
-      "lead_id": "blue-crown-properties",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
-    },
-    {
-      "lead_id": "ashoka-lion",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
-    },
-    {
-      "lead_id": "real-property-management-charlotte",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
-    },
-    {
-      "lead_id": "nj-standard-management",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
-    },
-    {
-      "lead_id": "cms-property-management",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
-    },
-    {
-      "lead_id": "rockwell-management-corp",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
     }
   ],
   "_engine": {
     "mode": "heuristic-local",
     "blocked_reasons": {
-      "unreachable": 157,
-      "icp": 344
+      "unreachable": 155,
+      "icp": 352
     },
     "note": "Heuristic gate from deal channels/qual/notes — no live deliverability/identity/consent verification (needs enrichment). Nothing was sent."
   }

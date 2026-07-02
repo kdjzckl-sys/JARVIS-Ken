@@ -40,3 +40,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-07-01 16:30 | close read: SPX +0.80%/Nasdaq +1.50% H1 close; META +7.5% Compute cloud entry torches CRWV -12%; AMD/VRT/CRDO physical-layer bid; Warsh "prices too high" sent 10Y to 4.463% then market exhaled; NFP Thursday is the flip | slug: markets-close
 - 2026-07-01 17:30 | post-close read: NKE AH -3.6% on tariff-refund-inflated EPS beat + FY27 guide miss; WTI -2.1% to $68 on Iran peace + OPEC; Warsh Sintra "prices too high" reset easing timeline; NDX -0.80% vs DJIA flat; NFP Thursday is the single flip | slug: markets-postclose
 - 2026-07-01 19:22 | fours restart of the armor system and air interest | slug: fours-restart-of-the-armor-system-and-air-intere
+- 2026-07-02 10:33 | open read: NFP +57K miss flips rate-hike-relief — SPX +0.35%/7,509, 2Y -5bps/4.108%, gold $4,137 (+1.3%), META extends cloud-compute bid, KOSPI -7.9%/Korean chip contagion the buried risk, CPI July 10-11 is the flip | slug: markets-open
