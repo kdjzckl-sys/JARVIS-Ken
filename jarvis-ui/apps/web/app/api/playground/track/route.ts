@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getPlaygroundState, setCurrentTrack } from "@/lib/playground";
+import { requireCockpitRequest } from "@/lib/cockpitGuard";
 
 export const dynamic = "force-dynamic";
 
@@ -9,6 +10,10 @@ export const dynamic = "force-dynamic";
  * HUD is now showing. Returns the new state for that track.
  */
 export async function POST(req: Request) {
+  // CSRF: repoints current_track in goals/ultralearning.md. [Ultron audit] Guard first.
+  const blocked = requireCockpitRequest(req);
+  if (blocked) return blocked;
+
   try {
     const { track } = (await req.json()) as { track?: string };
     if (!track) {

@@ -1,0 +1,39 @@
+---
+title: Containment Verification
+type: concept
+created: 2026-07-01
+last_updated: 2026-07-01
+sources: [2026-07-01-containment-verification-ai-safety-guarantees-independent-of]
+tags: [ai-safety, formal-verification, agentic-frameworks]
+status: stub
+---
+
+# Containment Verification
+
+A formal AI safety paradigm that locates safety guarantees in the **agentic framework layer** rather than in the AI model. Founding source: arXiv:2605.09045 (abstract only — treat as preliminary).
+
+## Core idea
+
+Under *havoc oracle semantics*, the AI model is treated as an unconstrained oracle over a typed action space — no assumptions about model alignment or learned behavior required. A verified containment layer enforces a boundary policy for every action value the model can emit. For boundary-enforceable properties (expressed over modeled boundary events, action arguments, and state), forward-simulation refinement proves a universal guarantee, mechanized in Dafny.
+
+**Key property**: the guarantee is independent of alignment because it quantifies over the framework's action boundary, not model behavior. This makes it immune to the standard critique of model-level safety methods ("conditional on unverifiable properties of learned behavior").
+
+## Why this matters for the JARVIS cluster
+
+Paper #18 in the JARVIS multi-agent architecture cluster. Adds formal-verification of the agentic framework as the 18th design axis — the first axis that does not address a failure mode but instead provides a structural enforcement guarantee. All 17 prior papers in the cluster are either defensive (attack surfaces, failure modes) or evaluative (JADE, value alignment). Containment verification is the first *proof-bearing* entry.
+
+For [[jarvis]]: JARVIS's agentic dispatch layer is exactly the class of framework containment verification targets. If the dispatch boundary is formally verified, safety holds regardless of model alignment state.
+
+For [[auctus-systems-and-ops]]: any multi-agent client deliverable operates via an agentic framework. Containment verification is a tenth delivery checklist surface — the first one that is provably complete for boundary-enforceable properties rather than empirically validated.
+
+## Relationship to other concepts
+
+- **Pairs with [[value-alignment-multi-agent]]** (positive design via value conformance) and **[[llm-criminal-potential]]** (PRISON — intrinsic behavioral misalignment): containment verification provides a structural guarantee that holds even when model alignment fails; value alignment specifies what conformant behavior looks like; PRISON quantifies why model-level detection alone is insufficient (44% detection floor).
+- **Sibling to [[agent-config-governance]]** (Rel(AI)Build — config integrity) and **[[spec-code-drift]]** (drift gate): both address framework-layer discipline; containment verification adds the formal-proof layer above them.
+- **Addresses [[cross-domain-multi-agent-security]]**: cross-domain trust collapses when unified trust assumptions break at org boundaries; containment verification's boundary-policy approach is one path to a formal guarantee that doesn't depend on trusting the other party's model.
+
+## Connections
+
+- [[jarvis]] — direct application: JARVIS dispatch layer and action-boundary enforcement
+- [[auctus-systems-and-ops]] — tenth surface on Auctus multi-agent delivery checklist
+- [[pocketflow]] — the minimalist agentic LLM framework instantiated and verified in the founding source

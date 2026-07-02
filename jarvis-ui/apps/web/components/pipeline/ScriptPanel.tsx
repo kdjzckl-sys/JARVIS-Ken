@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Deal, PipelineKey } from "@/config/pipelines";
+import { cockpitFetch } from "@/lib/cockpitFetch";
 
 /**
  * Right-side drawer that shows Lambo's generated cold-call script for one deal.
@@ -35,7 +36,7 @@ export function ScriptPanel({
 
     const run = async () => {
       try {
-        const res = await fetch("/api/lambo/script", {
+        const res = await cockpitFetch("/api/lambo/script", {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ pipeline, id: deal.id }),

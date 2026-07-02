@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getVaultPath } from "@/lib/vault";
+import { requireCockpitRequest } from "@/lib/cockpitGuard";
 import fs from "node:fs/promises";
 import path from "node:path";
 
@@ -18,6 +19,11 @@ export const dynamic = "force-dynamic";
  *    (Python would clobber any edit on its next flush).
  */
 export async function POST(req: Request) {
+  // CSRF: writes Kenneth's reply to a runtime file + clears the pending question.
+  // [Ultron audit] Guard before any filesystem side effect.
+  const blocked = requireCockpitRequest(req);
+  if (blocked) return blocked;
+
   let body: { msg_id?: string; text?: string };
   try {
     body = (await req.json()) as { msg_id?: string; text?: string };

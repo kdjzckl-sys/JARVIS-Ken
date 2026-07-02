@@ -41,7 +41,9 @@ does not finish them. These live in Kenneth's task tool, not here:
 | File | Owner | Gate real? |
 |------|-------|-----------|
 | `auctus-pipeline.md`  | bmw → dyno     | YES — countable from deals.json |
-| `altego-content.md`   | ferrari → midas| YES — N concepts in drop folder |
+| `auctus-content.md`   | aston          | YES — N auctus reels in render queue/day |
+| `altego-content.md`   | ferrari → midas| YES — N altego reels in render queue/day |
 | `ultralearning.md`    | ford / vision  | YES — track checklist in wiki |
 | `mercedes-sl.md`      | kenny + ford   | YES — dossier exists |
 | `altego-beta.md`      | stark / ultron | **NO gate yet** — needs a smoke/lint check built before it can loop unattended |
+| `propsignal-enterprise.md` | stark / ultron | YES once P0-1 builds `propsignal-smoke.ps1` — reviewed sprint (Stark+Ultron), NOT overnight loop; deadline Fri 2026-07-03 |

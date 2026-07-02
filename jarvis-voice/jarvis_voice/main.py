@@ -649,13 +649,34 @@ def main() -> int:
     # blocks the wake word; recall degrades to keyword-only until it lands.
     def _reindex() -> None:
         try:
-            from .semantic_index import SemanticIndex
-            stats = SemanticIndex(repo_root / "JARVIS").build()
-            log.info("Semantic index refreshed: %s", stats)
+            if orchestrator is not None:
+                # Build AND warm the orchestrator's OWN retriever instance, so the
+                # first `recall` intent pays ~0 model-load (vs the ~8-12s cold
+                # fastembed load that otherwise ambushed the first query). One
+                # fastembed instance shared with request-time, not a throwaway.
+                stats = orchestrator.prewarm_recall()
+                log.info("Semantic index refreshed + recall pre-warmed: %s", stats)
+            else:
+                from .semantic_index import SemanticIndex
+                stats = SemanticIndex(repo_root / "JARVIS").build()
+                log.info("Semantic index refreshed: %s", stats)
         except Exception:  # noqa: BLE001 — best-effort; recall still works without it
             log.exception("Semantic index refresh failed; recall stays keyword-only.")
 
     threading.Thread(target=_reindex, name="semantic-reindex", daemon=True).start()
+
+    # Pre-warm Whisper concurrently with the reindex above so the first post-wake
+    # capture doesn't eat the ~12s cold model load. Daemon thread — never blocks
+    # the wake word; transcription degrades to "loads on first use" if it fails.
+    def _prewarm_whisper() -> None:
+        try:
+            if transcriber is not None and hasattr(transcriber, "warmup"):
+                transcriber.warmup()
+                log.info("Whisper transcriber pre-warmed.")
+        except Exception:  # noqa: BLE001 — best-effort; loads lazily on first capture
+            log.exception("Whisper pre-warm failed; loads lazily on first capture.")
+
+    threading.Thread(target=_prewarm_whisper, name="whisper-prewarm", daemon=True).start()
     if agent_scheduler is not None:
         scheduled = agent_scheduler.start()
         if scheduled:

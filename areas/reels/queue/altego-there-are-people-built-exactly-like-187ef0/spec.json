@@ -1,0 +1,31 @@
+{
+  "brand": "altego",
+  "hook": "There are people built exactly like you. Most never find each other.",
+  "cards": [
+    {
+      "text": "Brotherhood matches you to a House.",
+      "sub": "By your primary archetype. Your secondary. Your shadow.",
+      "imagePrompt": "constellation forming from scattered points dark cinematic minimal dramatic"
+    },
+    {
+      "text": "The match isn't a guess.",
+      "sub": "Your archetype score is computed first.",
+      "imagePrompt": "blueprint calculation dark cinematic minimal precision architecture"
+    },
+    {
+      "text": "Friction. Growth. Mission alignment.",
+      "sub": "Three signals. One House.",
+      "imagePrompt": "three beams of light converging dark minimal cinematic abstract"
+    }
+  ],
+  "outro": "The people made for the same fight. Brotherhood finds them.",
+  "secondsPerCard": 3.5,
+  "caption": "Most people build networks by proximity. Alt. Ego builds yours by architecture. → Alt. Ego",
+  "hashtags": [
+    "#brotherhood",
+    "#altego",
+    "#proveyourself",
+    "#accountability",
+    "#identityintelligence"
+  ]
+}

@@ -8,6 +8,7 @@ import type { AgentActivity } from "@/lib/agentsActivity";
 import type { KpiBoard } from "@/lib/kpis";
 import type { Goal } from "@/lib/goals";
 import type { VaultSearchResult } from "@/lib/vault";
+import { cockpitFetch } from "@/lib/cockpitFetch";
 
 /** "2026-06-06 15:18" → "Jun 6, 15:18"; "2026-06-05" → "Jun 5". */
 function fmt(ts: string | null): string {
@@ -90,7 +91,7 @@ export function RollupClient({
     if (!text) return;
     setReplyStatus((s) => ({ ...s, [msgId]: "sending" }));
     try {
-      await fetch("/api/agent-reply", {
+      await cockpitFetch("/api/agent-reply", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ msg_id: msgId, text }),

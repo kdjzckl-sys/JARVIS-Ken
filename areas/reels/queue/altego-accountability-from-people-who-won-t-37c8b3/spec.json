@@ -1,0 +1,31 @@
+{
+  "brand": "altego",
+  "hook": "Accountability from people who won't lie to you.",
+  "cards": [
+    {
+      "text": "Your friends support you.",
+      "sub": "They won't push back.",
+      "imagePrompt": "silhouettes in fog dark minimal cinematic dramatic"
+    },
+    {
+      "text": "Your followers watch you.",
+      "sub": "They don't know you.",
+      "imagePrompt": "social media screen glow fade dark abstract cinematic"
+    },
+    {
+      "text": "Brotherhood gives you a Council.",
+      "sub": "Matched by archetype. Aligned by mission.",
+      "imagePrompt": "round table council single overhead light dark dramatic cinematic"
+    }
+  ],
+  "outro": "The people who hold you to it. That's the rarest thing you'll ever build.",
+  "secondsPerCard": 2.8,
+  "caption": "Everyone wants accountability. Almost no one builds the structure that makes it real. → Alt. Ego",
+  "hashtags": [
+    "#accountability",
+    "#brotherhood",
+    "#altego",
+    "#proveyourself",
+    "#identityintelligence"
+  ]
+}

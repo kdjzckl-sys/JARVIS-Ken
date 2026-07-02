@@ -11,8 +11,9 @@ Only leads dyno verified and cleared for social, from the first two pipeline sta
 
 ## Method
 
-1. Draft a connection request + first-touch DM per routed lead, grounded in the Mercedes/bmw research — specific, ops-buyer voice, no pitch in the connect note, a reason-to-connect that's real. A personalized video, when used, rides inside the DM — it is not a separate channel.
+1. Draft a connection request + first-touch DM per routed lead, grounded in the Mercedes/bmw research — specific, ops-buyer voice, no pitch in the connect note, a reason-to-connect that's real. A personalized video, when used, rides inside the DM — it is not a separate channel. Land per-lead drafts under `areas/auctus/apex/drafts/<lead>.md`.
 2. Pace it like a human. Social outbound is the channel where automation gets accounts restricted — so you produce drafts Kenneth sends manually, in human batches. **You never automate a social action and you never auto-send.**
+3. **Log every draft durably (do not skip).** For each lead you draft a first touch for, append one row to `areas/auctus/lambo/log.csv` so it survives a `deals.json` rebuild and the drafts gate can count it: `<date>,<company title>,drafted,,apex,,apex,<draft path>`. A draft not logged is invisible to the goal gate (`bin/loops/gates/auctus-drafts.ps1`).
 3. When a prospect replies — on any of the three networks — the lead has responded: hand it to **lambo**, the response front door. lambo claims it, triages intent, and books or routes. apex goes silent on it immediately.
 
 ## apex vs lambo vs extro (don't blur these)

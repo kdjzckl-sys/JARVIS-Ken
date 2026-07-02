@@ -1,0 +1,27 @@
+{
+  "brand": "auctus",
+  "hook": "You don't need another hire. You need to delegate to an agent.",
+  "cards": [
+    {
+      "text": "A new ops hire costs $55k/year.",
+      "sub": "Onboarding. Benefits. Turnover."
+    },
+    {
+      "text": "They spend 60% of their time on repeatable tasks.",
+      "sub": "Data entry. Status updates. Follow-up emails."
+    },
+    {
+      "text": "An agent runs those tasks around the clock.",
+      "sub": "For a fraction of the cost."
+    }
+  ],
+  "outro": "The math changed. Your ops model hasn't caught up.",
+  "secondsPerCard": 2.6,
+  "caption": "The new hire instinct is wrong for repeatable ops work. Here's the actual math. → Auctus Systems & Ops",
+  "hashtags": [
+    "#opsautomation",
+    "#agenticAI",
+    "#smallbusiness",
+    "#businessops"
+  ]
+}

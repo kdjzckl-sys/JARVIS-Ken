@@ -1,0 +1,25 @@
+{
+  "brand": "altego",
+  "hook": "Most self-help is horizontal. Growth is vertical.",
+  "cards": [
+    {
+      "text": "A new skill is horizontal growth.",
+      "sub": "Same mind. New tool.",
+      "imagePrompt": "flat horizon line dark minimal clean cinematic abstract"
+    },
+    {
+      "text": "Vertical growth is a different mind.",
+      "sub": "New stage of meaning-making.",
+      "imagePrompt": "upward spiral staircase dark dramatic cinematic minimal light"
+    },
+    {
+      "text": "40+ hours to shift one stage.",
+      "sub": "That's the empirical number. Not a guess.",
+      "imagePrompt": "single beam of light ascending dark room minimal cinematic"
+    }
+  ],
+  "outro": "Alt. Ego builds the engine for vertical development. Not another personality quiz.",
+  "secondsPerCard": 2.8,
+  "caption": "The reason the same people keep reading self-help and not changing: the level of the tool matches the level of the problem. → Alt. Ego",
+  "hashtags": ["#personaldevelopment", "#altego", "#egodevelopment", "#growthmindset", "#identityintelligence"]
+}

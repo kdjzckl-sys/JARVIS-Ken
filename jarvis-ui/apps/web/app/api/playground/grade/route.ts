@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { gradeCard } from "@/lib/playground";
+import { requireCockpitRequest } from "@/lib/cockpitGuard";
 
 export const dynamic = "force-dynamic";
 
@@ -9,6 +10,10 @@ export const dynamic = "force-dynamic";
  * playground's memory, and it's what makes drilling actually stick.
  */
 export async function POST(req: Request) {
+  // CSRF: persists spaced-rep reschedule to deck.jsonl. [Ultron audit] Guard first.
+  const blocked = requireCockpitRequest(req);
+  if (blocked) return blocked;
+
   try {
     const { id, correct } = (await req.json()) as { id?: string; correct?: boolean };
     if (!id || typeof correct !== "boolean") {

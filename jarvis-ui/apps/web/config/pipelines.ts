@@ -48,6 +48,7 @@ export interface DealChannels {
   instagram?: string;
   referral?: string; // intro path and/or named mutuals — paddock's fuel
   sms_consent?: boolean; // logged TCPA consent — gates spark (a follow-up, never cold)
+  phone_verified?: boolean; // dyno confirmed a TRUE direct dial (not a main line) — the quality gate counts these
 }
 
 export interface Deal {

@@ -1,0 +1,28 @@
+{
+  "brand": "auctus",
+  "hook": "Your new client signed. They're waiting 6 days to feel like they're in good hands.",
+  "cards": [
+    {
+      "text": "Manual onboarding: intake → internal Slack → welcome email → portal setup → first check-in.",
+      "sub": "4 people. 1 client. None of them in sync."
+    },
+    {
+      "text": "The client experience is confusion, not confidence.",
+      "sub": "And they notice."
+    },
+    {
+      "text": "An agent runs the full handoff on day 1.",
+      "sub": "Welcome. Access. First touchpoint. All done."
+    }
+  ],
+  "outro": "First impressions close the next deal. Automate the handoff.",
+  "secondsPerCard": 2.6,
+  "caption": "Signed clients deserve a day-1 experience. Most businesses give them day-6. Here's the fix. → Auctus Systems & Ops",
+  "hashtags": [
+    "#clientonboarding",
+    "#opsautomation",
+    "#agenticAI",
+    "#realestate",
+    "#businessops"
+  ]
+}

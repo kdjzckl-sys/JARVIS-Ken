@@ -1,0 +1,13 @@
+{
+  "brand": "auctus",
+  "hook": "$4,200 a month in ops labor. The same work costs $200 in agents.",
+  "cards": [
+    { "text": "Data entry: 12 hrs/week.", "sub": "$1,400/mo at $25/hr." },
+    { "text": "Follow-up sequences: 8 hrs/week.", "sub": "$800/mo. All manual." },
+    { "text": "Status reporting: 10 hrs/week.", "sub": "$2,000/mo. Every single week." }
+  ],
+  "outro": "Agents don't call in sick. They don't forget. They don't need managing.",
+  "secondsPerCard": 2.8,
+  "caption": "This isn't a headcount conversation. It's a margin conversation. The ops labor math has changed. → Auctus Systems & Ops",
+  "hashtags": ["#agenticAI", "#opsautomation", "#smallbusiness", "#realestate"]
+}

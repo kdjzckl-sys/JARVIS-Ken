@@ -1,0 +1,13 @@
+{
+  "brand": "auctus",
+  "hook": "A deal slipped last quarter. Not the market. The follow-up gap.",
+  "cards": [
+    { "text": "Inquiry came in on a Friday.", "sub": "Response went out Tuesday." },
+    { "text": "Competitor replied in 4 hours.", "sub": "They closed it." },
+    { "text": "Speed of follow-up is the deal.", "sub": "Not the pitch. Not the price." }
+  ],
+  "outro": "We build the agent that replies before you open your laptop.",
+  "secondsPerCard": 2.6,
+  "caption": "The follow-up gap is invisible until you lose a deal to it. Most ops teams discover it too late. → Auctus Systems & Ops",
+  "hashtags": ["#realestate", "#agenticAI", "#opsautomation", "#businessgrowth"]
+}

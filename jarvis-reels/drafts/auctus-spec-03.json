@@ -1,0 +1,28 @@
+{
+  "brand": "auctus",
+  "hook": "Every morning you spend 45 minutes triaging emails you shouldn't be reading.",
+  "cards": [
+    {
+      "text": "Your inbox is not a priority list.",
+      "sub": "It's a waiting room where every message looks the same."
+    },
+    {
+      "text": "Inquiries. Follow-ups. Invoices. Updates. All in one pile.",
+      "sub": "None of them sorted. None of them handled."
+    },
+    {
+      "text": "An agent pre-sorts, flags the 2 things that need you, routes the rest.",
+      "sub": "Before you open your laptop."
+    }
+  ],
+  "outro": "Your morning should start with decisions. Not triage.",
+  "secondsPerCard": 2.6,
+  "caption": "The inbox is the tax on running a business manually. Auctus agents handle the sort so you handle the decisions. → Auctus Systems & Ops",
+  "hashtags": [
+    "#inboxzero",
+    "#opsautomation",
+    "#agenticAI",
+    "#executiveproductivity",
+    "#businessops"
+  ]
+}

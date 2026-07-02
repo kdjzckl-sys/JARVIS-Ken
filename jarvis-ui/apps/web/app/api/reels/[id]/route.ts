@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { safeId, updateReelStatus, type ReelStatus } from "@/lib/reels";
+import { requireCockpitRequest } from "@/lib/cockpitGuard";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +22,11 @@ const ACTION_TO_STATUS: Record<string, ReelStatus> = {
 };
 
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  // CSRF: this POST mutates reel review status. [Ultron audit P2] Same class as
+  // /api/dispatch — guard before doing anything.
+  const blocked = requireCockpitRequest(req);
+  if (blocked) return blocked;
+
   const { id } = await params;
   const clean = safeId(id);
   if (!clean) {

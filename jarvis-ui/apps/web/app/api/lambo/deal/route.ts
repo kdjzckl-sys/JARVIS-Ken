@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { upsertDeal, deleteDeal } from "@/lib/deals";
 import { isPipelineKey, type Deal } from "@/config/pipelines";
+import { requireCockpitRequest } from "@/lib/cockpitGuard";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +18,10 @@ interface DealBody {
  * fit+intent); `{ pipeline, delete: true, id }` removes it.
  */
 export async function POST(req: Request) {
+  // CSRF: create/edit/delete a deal (writes deals.json). [Ultron audit] Guard first.
+  const blocked = requireCockpitRequest(req);
+  if (blocked) return blocked;
+
   let body: DealBody;
   try {
     body = (await req.json()) as DealBody;

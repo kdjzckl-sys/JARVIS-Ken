@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { setPriority } from "@/lib/deals";
 import { isPipelineKey, coercePriority } from "@/config/pipelines";
+import { requireCockpitRequest } from "@/lib/cockpitGuard";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +17,10 @@ interface PriorityBody {
  * so nothing is written to `log.csv`). `{ pipeline, id, priority }`.
  */
 export async function POST(req: Request) {
+  // CSRF: mutates deals.json (priority flag). [Ultron audit] Guard first.
+  const blocked = requireCockpitRequest(req);
+  if (blocked) return blocked;
+
   let body: PriorityBody;
   try {
     body = (await req.json()) as PriorityBody;

@@ -1,0 +1,36 @@
+{
+  "brand": "altego",
+  "hook": "The life you're building is someone else's.",
+  "cards": [
+    {
+      "text": "You didn't choose your goals.",
+      "sub": "You inherited them.",
+      "imagePrompt": "mirror reflection fractured dark cinematic minimal abstract identity"
+    },
+    {
+      "text": "Ambition flows like water.",
+      "sub": "Downhill. Toward whatever is already moving.",
+      "imagePrompt": "dark water surface single ripple minimal cinematic abstract"
+    },
+    {
+      "text": "You can borrow a model.",
+      "sub": "Or you can compute your own.",
+      "imagePrompt": "two diverging paths dark forest minimal cinematic abstract light"
+    },
+    {
+      "text": "Most people optimize someone else's life.",
+      "sub": "Alt. Ego makes you a source, not a derivative.",
+      "imagePrompt": "single point of light in vast darkness cinematic minimal dramatic"
+    }
+  ],
+  "outro": "You are not what you want. You are what you want to want. Alt. Ego starts there.",
+  "secondsPerCard": 2.6,
+  "caption": "The hardest question isn't what do I want — it's where did that wanting come from. → Alt. Ego",
+  "hashtags": [
+    "#identityintelligence",
+    "#altego",
+    "#selfawareness",
+    "#knowyourself",
+    "#desire"
+  ]
+}

@@ -1,2 +1,3 @@
 - 2026-06-21 10:27 | Draft approval-ready cold-email follow-up sequences for the 64 Auctus leads curr | slug: draft-approval-ready-cold-email-follow-up-sequen
 - 2026-06-26 11:05 | Draft approval-ready cold-email first-touch for the 28 mid-week-cadence Auctus l | slug: draft-approval-ready-cold-email-first-touch-for
+- 2026-07-01 13:10 | PLUMBING TEST — keep it short (~one email, no research rabbit hole). Draft ONE a | slug: plumbing-test-keep-it-short-one-email-no-researc

@@ -1,0 +1,512 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - generic [ref=e5]: LS
+        - generic [ref=e6]:
+          - generic [ref=e7]: LeadSignal
+          - generic [ref=e8]: enterprise
+      - navigation [ref=e9]:
+        - link "Dashboard" [ref=e10] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e11]: ◈
+          - text: Dashboard
+        - link "Leads" [ref=e12] [cursor=pointer]:
+          - /url: /leads
+          - generic [ref=e13]: ≣
+          - text: Leads
+        - link "Enrich" [ref=e14] [cursor=pointer]:
+          - /url: /enrich
+          - generic [ref=e15]: ✦
+          - text: Enrich
+      - generic [ref=e17]:
+        - generic [ref=e18]: Monthly quota
+        - generic [ref=e19]: 50,000
+        - generic [ref=e20]: verified leads / mo
+    - main [ref=e21]:
+      - generic [ref=e22]:
+        - generic [ref=e23]:
+          - generic [ref=e24]:
+            - generic [ref=e25]: Pipeline
+            - heading "Leads" [level=1] [ref=e26]
+          - generic [ref=e28]: local backend
+        - generic [ref=e29]:
+          - generic [ref=e30]:
+            - generic [ref=e31]:
+              - textbox "Search company or contact" [ref=e32]
+              - generic: ⌕
+            - generic [ref=e33]:
+              - generic [ref=e34]: Status
+              - combobox "Status" [ref=e35]:
+                - option "All statuses" [selected]
+                - option "new"
+                - option "verified"
+                - option "contacted"
+                - option "qualified"
+                - option "exported"
+            - generic [ref=e36]:
+              - generic [ref=e37]: Verified
+              - combobox "Verified" [ref=e38]:
+                - option "Any phone" [selected]
+                - option "Phone verified"
+                - option "Unverified"
+            - generic [ref=e39]:
+              - generic [ref=e40]: Industry
+              - combobox "Industry" [ref=e41]:
+                - option "All industries" [selected]
+                - option "Construction"
+                - option "Financial Services"
+                - option "Healthcare"
+                - option "Hospitality"
+                - option "Logistics"
+                - option "Manufacturing"
+                - option "Professional Services"
+                - option "Real Estate"
+            - generic [ref=e42]:
+              - generic [ref=e43]:
+                - text: 52,000
+                - generic [ref=e44]: of 52,000
+              - link "Export CSV" [ref=e45] [cursor=pointer]:
+                - /url: /api/leads/export?page=1&pageSize=100&sort=score&dir=desc
+          - generic [ref=e46]:
+            - button "Select all on page" [ref=e47] [cursor=pointer]
+            - button "Decision-maker" [ref=e50] [cursor=pointer]: Decision-maker
+            - button "Company" [ref=e52] [cursor=pointer]: Company
+            - generic [ref=e53]: Phone
+            - generic [ref=e54]: Email
+            - button "Industry" [ref=e56] [cursor=pointer]: Industry
+            - generic [ref=e57]: Location
+            - button "Score ↓" [ref=e59] [cursor=pointer]
+            - button "Status" [ref=e61] [cursor=pointer]: Status
+          - generic [ref=e63]:
+            - generic [ref=e64]:
+              - button "Select Matthew Ramirez" [ref=e65] [cursor=pointer]
+              - generic [ref=e67]:
+                - link "Matthew Ramirez" [ref=e68] [cursor=pointer]:
+                  - /url: /leads/ld_qc6wlb_5s
+                - generic [ref=e69]: Fleet Manager
+              - generic [ref=e70]: Transit Supply Co.
+              - generic [ref=e71]:
+                - generic [ref=e72]: +1 (206) 858-6970
+                - generic "Verified · 89% confidence" [ref=e73]: verified
+              - generic [ref=e75]:
+                - generic [ref=e76]: matthew.ramirez@transitsupp.com
+                - generic "Verified · 97% confidence" [ref=e77]: verified
+              - generic [ref=e79]: Logistics
+              - generic [ref=e80]: Miami, FL
+              - generic [ref=e81]: "100"
+              - generic [ref=e83]: exported
+            - generic [ref=e84]:
+              - button "Select Ashley Lee" [ref=e85] [cursor=pointer]
+              - generic [ref=e87]:
+                - link "Ashley Lee" [ref=e88] [cursor=pointer]:
+                  - /url: /leads/ld_qc6w7u_fp
+                - generic [ref=e89]: COO
+              - generic [ref=e90]: Titan Precision Industries
+              - generic [ref=e91]:
+                - generic [ref=e92]: +1 (617) 860-5031
+                - generic "Verified · 83% confidence" [ref=e93]: verified
+              - generic [ref=e95]:
+                - generic [ref=e96]: ashley.lee@titanindu.com
+                - generic "Verified · 83% confidence" [ref=e97]: verified
+              - generic [ref=e99]: Manufacturing
+              - generic [ref=e100]: Salt Lake City, UT
+              - generic [ref=e101]: "100"
+              - generic [ref=e103]: verified
+            - generic [ref=e104]:
+              - button "Select Mary Jackson" [ref=e105] [cursor=pointer]
+              - generic [ref=e107]:
+                - link "Mary Jackson" [ref=e108] [cursor=pointer]:
+                  - /url: /leads/ld_qc6wa3_g4
+                - generic [ref=e109]: Managing Director
+              - generic [ref=e110]: Brightwater Partners
+              - generic [ref=e111]:
+                - generic [ref=e112]: +1 (201) 782-9374
+                - generic "Verified · 97% confidence" [ref=e113]: verified
+              - generic [ref=e115]:
+                - generic [ref=e116]: mary.jackson@brightwaterpart.com
+                - generic "Verified · 86% confidence" [ref=e117]: verified
+              - generic [ref=e119]: Financial Services
+              - generic [ref=e120]: Austin, TX
+              - generic [ref=e121]: "100"
+              - generic [ref=e123]: qualified
+            - generic [ref=e124]:
+              - button "Select Brian Torres" [ref=e125] [cursor=pointer]
+              - generic [ref=e127]:
+                - link "Brian Torres" [ref=e128] [cursor=pointer]:
+                  - /url: /leads/ld_qc6w5n_kk
+                - generic [ref=e129]: VP Manufacturing
+              - generic [ref=e130]: Atlas Industries
+              - generic [ref=e131]:
+                - generic [ref=e132]: +1 (214) 942-8833
+                - generic "Verified · 92% confidence" [ref=e133]: verified
+              - generic [ref=e135]:
+                - generic [ref=e136]: brian.torres@atlasindu.com
+                - generic "Verified · 99% confidence" [ref=e137]: verified
+              - generic [ref=e139]: Manufacturing
+              - generic [ref=e140]: Portland, OR
+              - generic [ref=e141]: "100"
+              - generic [ref=e143]: new
+            - generic [ref=e144]:
+              - button "Select George Patel" [ref=e145] [cursor=pointer]
+              - generic [ref=e147]:
+                - link "George Patel" [ref=e148] [cursor=pointer]:
+                  - /url: /leads/ld_qc6wgz_ng
+                - generic [ref=e149]: Principal Broker
+              - generic [ref=e150]: Hearth Group
+              - generic [ref=e151]:
+                - generic [ref=e152]: +1 (412) 891-3451
+                - generic "Verified · 88% confidence" [ref=e153]: verified
+              - generic [ref=e155]:
+                - generic [ref=e156]: george.patel@hearthgrou.com
+                - generic "Verified · 93% confidence" [ref=e157]: verified
+              - generic [ref=e159]: Real Estate
+              - generic [ref=e160]: Boston, MA
+              - generic [ref=e161]: "100"
+              - generic [ref=e163]: contacted
+            - generic [ref=e164]:
+              - button "Select Diego Johnson" [ref=e165] [cursor=pointer]
+              - generic [ref=e167]:
+                - link "Diego Johnson" [ref=e168] [cursor=pointer]:
+                  - /url: /leads/ld_qc6wbu_p1
+                - generic [ref=e169]: Director of Operations
+              - generic [ref=e170]: Verano Verano Group
+              - generic [ref=e171]:
+                - generic [ref=e172]: +1 (617) 653-0478
+                - generic "Verified · 90% confidence" [ref=e173]: verified
+              - generic [ref=e175]:
+                - generic [ref=e176]: diego.johnson@veranogrou.com
+                - generic "Verified · 81% confidence" [ref=e177]: verified
+              - generic [ref=e179]: Hospitality
+              - generic [ref=e180]: Columbus, OH
+              - generic [ref=e181]: "100"
+              - generic [ref=e183]: new
+            - generic [ref=e184]:
+              - button "Select Lisa Moore" [ref=e185] [cursor=pointer]
+              - generic [ref=e187]:
+                - link "Lisa Moore" [ref=e188] [cursor=pointer]:
+                  - /url: /leads/ld_qc6we6_r5
+                - generic [ref=e189]: VP Revenue
+              - generic [ref=e190]: Crescent Hotels
+              - generic [ref=e191]:
+                - generic [ref=e192]: +1 (408) 569-4528
+                - generic "Verified · 84% confidence" [ref=e193]: verified
+              - generic [ref=e195]:
+                - generic [ref=e196]: lisa.moore@crescenthote.com
+                - generic "Verified · 92% confidence" [ref=e197]: verified
+              - generic [ref=e199]: Hospitality
+              - generic [ref=e200]: Indianapolis, IN
+              - generic [ref=e201]: "100"
+              - generic [ref=e203]: qualified
+            - generic [ref=e204]:
+              - button "Select Melissa Clark" [ref=e205] [cursor=pointer]
+              - generic [ref=e207]:
+                - link "Melissa Clark" [ref=e208] [cursor=pointer]:
+                  - /url: /leads/ld_qc6vuk_sz
+                - generic [ref=e209]: Principal Broker
+              - generic [ref=e210]: Hearth Meridian Brokers
+              - generic [ref=e211]:
+                - generic [ref=e212]: +1 (206) 606-6971
+                - generic "Verified · 84% confidence" [ref=e213]: verified
+              - generic [ref=e215]:
+                - generic [ref=e216]: melissa.clark@hearthbrok.com
+                - generic "Verified · 93% confidence" [ref=e217]: verified
+              - generic [ref=e219]: Real Estate
+              - generic [ref=e220]: Jacksonville, FL
+              - generic [ref=e221]: "100"
+              - generic [ref=e223]: verified
+            - generic [ref=e224]:
+              - button "Select Carol Okafor" [ref=e225] [cursor=pointer]
+              - generic [ref=e227]:
+                - link "Carol Okafor" [ref=e228] [cursor=pointer]:
+                  - /url: /leads/ld_qc6vt0_tn
+                - generic [ref=e229]: Director of Logistics
+              - generic [ref=e230]: Forward Distribution
+              - generic [ref=e231]:
+                - generic [ref=e232]: +1 (816) 387-2655
+                - generic "Verified · 94% confidence" [ref=e233]: verified
+              - generic [ref=e235]:
+                - generic [ref=e236]: carol.okafor@forwarddist.com
+                - generic "Verified · 95% confidence" [ref=e237]: verified
+              - generic [ref=e239]: Logistics
+              - generic [ref=e240]: Newark, NJ
+              - generic [ref=e241]: "100"
+              - generic [ref=e243]: new
+            - generic [ref=e244]:
+              - button "Select Steven Novak" [ref=e245] [cursor=pointer]
+              - generic [ref=e247]:
+                - link "Steven Novak" [ref=e248] [cursor=pointer]:
+                  - /url: /leads/ld_qc6vw4_uz
+                - generic [ref=e249]: Operations Manager
+              - generic [ref=e250]: Atlas Systems
+              - generic [ref=e251]:
+                - generic [ref=e252]: +1 (904) 954-2180
+                - generic "Verified · 98% confidence" [ref=e253]: verified
+              - generic [ref=e255]:
+                - generic [ref=e256]: steven.novak@atlassyst.com
+                - generic "Verified · 85% confidence" [ref=e257]: verified
+              - generic [ref=e259]: Manufacturing
+              - generic [ref=e260]: Houston, TX
+              - generic [ref=e261]: "100"
+              - generic [ref=e263]: new
+            - generic [ref=e264]:
+              - button "Select George Perez" [ref=e265] [cursor=pointer]
+              - generic [ref=e267]:
+                - link "George Perez" [ref=e268] [cursor=pointer]:
+                  - /url: /leads/ld_qc6vve_vp
+                - generic [ref=e269]: Director of Operations
+              - generic [ref=e270]: Driftwood Driftwood Hotels
+              - generic [ref=e271]:
+                - generic [ref=e272]: +1 (214) 450-8339
+                - generic "Verified · 87% confidence" [ref=e273]: verified
+              - generic [ref=e275]:
+                - generic [ref=e276]: george.perez@driftwoodhote.com
+                - generic "Verified · 96% confidence" [ref=e277]: verified
+              - generic [ref=e279]: Hospitality
+              - generic [ref=e280]: Dallas, TX
+              - generic [ref=e281]: "100"
+              - generic [ref=e283]: verified
+            - generic [ref=e284]:
+              - button "Select Thomas Jackson" [ref=e285] [cursor=pointer]
+              - generic [ref=e287]:
+                - link "Thomas Jackson" [ref=e288] [cursor=pointer]:
+                  - /url: /leads/ld_qc6w3d_11y
+                - generic [ref=e289]: Principal Broker
+              - generic [ref=e290]: Harbor Realty
+              - generic [ref=e291]:
+                - generic [ref=e292]: +1 (305) 439-3392
+                - generic "Verified · 84% confidence" [ref=e293]: verified
+              - generic [ref=e295]:
+                - generic [ref=e296]: thomas.jackson@harborreal.com
+                - generic "Verified · 80% confidence" [ref=e297]: verified
+              - generic [ref=e299]: Real Estate
+              - generic [ref=e300]: Cincinnati, OH
+              - generic [ref=e301]: "100"
+              - generic [ref=e303]: contacted
+            - generic [ref=e304]:
+              - button "Select Diego Ramirez" [ref=e305] [cursor=pointer]
+              - generic [ref=e307]:
+                - link "Diego Ramirez" [ref=e308] [cursor=pointer]:
+                  - /url: /leads/ld_qc6vzs_15j
+                - generic [ref=e309]: VP Manufacturing
+              - generic [ref=e310]: Apex Fabrication
+              - generic [ref=e311]:
+                - generic [ref=e312]: +1 (214) 539-0454
+                - generic "Verified · 93% confidence" [ref=e313]: verified
+              - generic [ref=e315]:
+                - generic [ref=e316]: diego.ramirez@apexfabr.com
+                - generic "Verified · 89% confidence" [ref=e317]: verified
+              - generic [ref=e319]: Manufacturing
+              - generic [ref=e320]: Minneapolis, MN
+              - generic [ref=e321]: "100"
+              - generic [ref=e323]: new
+            - generic [ref=e324]:
+              - button "Select Steven Perez" [ref=e325] [cursor=pointer]
+              - generic [ref=e327]:
+                - link "Steven Perez" [ref=e328] [cursor=pointer]:
+                  - /url: /leads/ld_qc6vgi_19p
+                - generic [ref=e329]: Practice Lead
+              - generic [ref=e330]: Pinnacle Partners
+              - generic [ref=e331]:
+                - generic [ref=e332]: +1 (305) 257-2268
+                - generic "Verified · 94% confidence" [ref=e333]: verified
+              - generic [ref=e335]:
+                - generic [ref=e336]: steven.perez@pinnaclepart.com
+                - generic "Verified · 80% confidence" [ref=e337]: verified
+              - generic [ref=e339]: Professional Services
+              - generic [ref=e340]: San Diego, CA
+              - generic [ref=e341]: "100"
+              - generic [ref=e343]: new
+            - generic [ref=e344]:
+              - button "Select Joseph Baker" [ref=e345] [cursor=pointer]
+              - generic [ref=e347]:
+                - link "Joseph Baker" [ref=e348] [cursor=pointer]:
+                  - /url: /leads/ld_qc6vh2_1a1
+                - generic [ref=e349]: VP Manufacturing
+              - generic [ref=e350]: Forge Systems
+              - generic [ref=e351]:
+                - generic [ref=e352]: +1 (512) 787-2151
+                - generic "Verified · 95% confidence" [ref=e353]: verified
+              - generic [ref=e355]:
+                - generic [ref=e356]: joseph.baker@forgesyst.com
+                - generic "Verified · 97% confidence" [ref=e357]: verified
+              - generic [ref=e359]: Manufacturing
+              - generic [ref=e360]: Portland, OR
+              - generic [ref=e361]: "100"
+              - generic [ref=e363]: new
+            - generic [ref=e364]:
+              - button "Select David Clark" [ref=e365] [cursor=pointer]
+              - generic [ref=e367]:
+                - link "David Clark" [ref=e368] [cursor=pointer]:
+                  - /url: /leads/ld_qc6vb7_1bg
+                - generic [ref=e369]: Practice Lead
+              - generic [ref=e370]: Ridgeway Sterling Advisory
+              - generic [ref=e371]:
+                - generic [ref=e372]: +1 (973) 804-6864
+                - generic "Verified · 96% confidence" [ref=e373]: verified
+              - generic [ref=e375]:
+                - generic [ref=e376]: david.clark@ridgewayadvi.com
+                - generic "Verified · 92% confidence" [ref=e377]: verified
+              - generic [ref=e379]: Professional Services
+              - generic [ref=e380]: San Jose, CA
+              - generic [ref=e381]: "100"
+              - generic [ref=e383]: new
+            - generic [ref=e384]:
+              - button "Select Kevin Brown" [ref=e385] [cursor=pointer]
+              - generic [ref=e387]:
+                - link "Kevin Brown" [ref=e388] [cursor=pointer]:
+                  - /url: /leads/ld_qc6vbn_1bw
+                - generic [ref=e389]: VP Operations
+              - generic [ref=e390]: Boulder Foundation Contracting
+              - generic [ref=e391]:
+                - generic [ref=e392]: +1 (212) 227-0331
+                - generic "Verified · 86% confidence" [ref=e393]: verified
+              - generic [ref=e395]:
+                - generic [ref=e396]: kevin.brown@bouldercont.com
+                - generic "Verified · 92% confidence" [ref=e397]: verified
+              - generic [ref=e399]: Construction
+              - generic [ref=e400]: Cincinnati, OH
+              - generic [ref=e401]: "100"
+              - generic [ref=e403]: verified
+            - generic [ref=e404]:
+              - button "Select Sofia Williams" [ref=e405] [cursor=pointer]
+              - generic [ref=e407]:
+                - link "Sofia Williams" [ref=e408] [cursor=pointer]:
+                  - /url: /leads/ld_qc6ve5_1c2
+                - generic [ref=e409]: Regional Manager
+              - generic [ref=e410]: Lantern Group
+              - generic [ref=e411]:
+                - generic [ref=e412]: +1 (303) 555-2105
+                - generic "Verified · 93% confidence" [ref=e413]: verified
+              - generic [ref=e415]:
+                - generic [ref=e416]: sofia.williams@lanterngrou.com
+                - generic "Verified · 98% confidence" [ref=e417]: verified
+              - generic [ref=e419]: Hospitality
+              - generic [ref=e420]: Denver, CO
+              - generic [ref=e421]: "100"
+              - generic [ref=e423]: verified
+            - generic [ref=e424]:
+              - button "Select Ethan Jones" [ref=e425] [cursor=pointer]
+              - generic [ref=e427]:
+                - link "Ethan Jones" [ref=e428] [cursor=pointer]:
+                  - /url: /leads/ld_qc6vof_1gw
+                - generic [ref=e429]: Managing Director
+              - generic [ref=e430]: Liberty Capital
+              - generic [ref=e431]:
+                - generic [ref=e432]: +1 (312) 914-0605
+                - generic "Verified · 94% confidence" [ref=e433]: verified
+              - generic [ref=e435]:
+                - generic [ref=e436]: ethan.jones@libertycapi.com
+                - generic "Verified · 92% confidence" [ref=e437]: verified
+              - generic [ref=e439]: Financial Services
+              - generic [ref=e440]: Philadelphia, PA
+              - generic [ref=e441]: "100"
+              - generic [ref=e443]: new
+            - generic [ref=e444]:
+              - button "Select Richard Baker" [ref=e445] [cursor=pointer]
+              - generic [ref=e447]:
+                - link "Richard Baker" [ref=e448] [cursor=pointer]:
+                  - /url: /leads/ld_qc6v81_1tq
+                - generic [ref=e449]: Supply Chain Lead
+              - generic [ref=e450]: Relay Logistics
+              - generic [ref=e451]:
+                - generic [ref=e452]: +1 (415) 227-0825
+                - generic "Verified · 86% confidence" [ref=e453]: verified
+              - generic [ref=e455]:
+                - generic [ref=e456]: richard.baker@relaylogi.com
+                - generic "Verified · 97% confidence" [ref=e457]: verified
+              - generic [ref=e459]: Logistics
+              - generic [ref=e460]: New York, NY
+              - generic [ref=e461]: "100"
+              - generic [ref=e463]: contacted
+            - generic [ref=e464]:
+              - button "Select Robert Garcia" [ref=e465] [cursor=pointer]
+              - generic [ref=e467]:
+                - link "Robert Garcia" [ref=e468] [cursor=pointer]:
+                  - /url: /leads/ld_qc6v4w_1vz
+                - generic [ref=e469]: GM
+              - generic [ref=e470]: Mason Development
+              - generic [ref=e471]:
+                - generic [ref=e472]: +1 (816) 201-1757
+                - generic "Verified · 90% confidence" [ref=e473]: verified
+              - generic [ref=e475]:
+                - generic [ref=e476]: robert.garcia@masondeve.com
+                - generic "Verified · 91% confidence" [ref=e477]: verified
+              - generic [ref=e479]: Construction
+              - generic [ref=e480]: Houston, TX
+              - generic [ref=e481]: "100"
+              - generic [ref=e483]: new
+            - generic [ref=e484]:
+              - button "Select Joseph Haddad" [ref=e485] [cursor=pointer]
+              - generic [ref=e487]:
+                - link "Joseph Haddad" [ref=e488] [cursor=pointer]:
+                  - /url: /leads/ld_qc6v4q_1x1
+                - generic [ref=e489]: Head of Operations
+              - generic [ref=e490]: Westgate Partners
+              - generic [ref=e491]:
+                - generic [ref=e492]: +1 (704) 368-3525
+                - generic "Verified · 90% confidence" [ref=e493]: verified
+              - generic [ref=e495]:
+                - generic [ref=e496]: joseph.haddad@westgatepart.com
+                - generic "Verified · 92% confidence" [ref=e497]: verified
+              - generic [ref=e499]: Financial Services
+              - generic [ref=e500]: Jacksonville, FL
+              - generic [ref=e501]: "100"
+              - generic [ref=e503]: new
+            - generic [ref=e504]:
+              - button "Select Sofia Nelson" [ref=e505] [cursor=pointer]
+              - generic [ref=e507]:
+                - link "Sofia Nelson" [ref=e508] [cursor=pointer]:
+                  - /url: /leads/ld_qc6v6f_1yw
+                - generic [ref=e509]: Supply Chain Lead
+              - generic [ref=e510]: Ironline Transport
+              - generic [ref=e511]:
+                - generic [ref=e512]: +1 (614) 323-7060
+                - generic "Verified · 85% confidence" [ref=e513]: verified
+              - generic [ref=e515]:
+                - generic [ref=e516]: sofia.nelson@ironlinetran.com
+                - generic "Verified · 89% confidence" [ref=e517]: verified
+              - generic [ref=e519]: Logistics
+              - generic [ref=e520]: Nashville, TN
+              - generic [ref=e521]: "100"
+              - generic [ref=e523]: new
+            - generic [ref=e524]:
+              - button "Select Melissa Davis" [ref=e525] [cursor=pointer]
+              - generic [ref=e527]:
+                - link "Melissa Davis" [ref=e528] [cursor=pointer]:
+                  - /url: /leads/ld_qc6ubb_2fs
+                - generic [ref=e529]: GM
+              - generic [ref=e530]: Hammerhead Builders
+              - generic [ref=e531]:
+                - generic [ref=e532]: +1 (206) 808-6867
+                - generic "Verified · 99% confidence" [ref=e533]: verified
+              - generic [ref=e535]:
+                - generic [ref=e536]: melissa.davis@hammerheadbuil.com
+                - generic "Verified · 87% confidence" [ref=e537]: verified
+              - generic [ref=e539]: Construction
+              - generic [ref=e540]: Austin, TX
+              - generic [ref=e541]: "100"
+              - generic [ref=e543]: new
+            - generic [ref=e544]:
+              - button "Select Richard Sanchez" [ref=e545] [cursor=pointer]
+              - generic [ref=e547]:
+                - link "Richard Sanchez" [ref=e548] [cursor=pointer]:
+                  - /url: /leads/ld_qc6uae_2gp
+                - generic [ref=e549]: Principal
+              - generic [ref=e550]: Ridgeway Advisory
+              - generic [ref=e551]:
+                - generic [ref=e552]: +1 (619) 617-9055
+                - generic "Verified · 92% confidence" [ref=e553]: verified
+              - generic [ref=e555]:
+                - generic [ref=e556]: richard.sanchez@ridgewayadvi.com
+                - generic "Verified · 82% confidence" [ref=e557]: verified
+              - generic [ref=e559]: Professional Services
+              - generic [ref=e560]: Chicago, IL
+              - generic [ref=e561]: "100"
+              - generic [ref=e563]: new
+          - generic [ref=e564]:
+            - generic [ref=e565]: page 1 / 520
+            - generic [ref=e566]:
+              - button "← Prev" [disabled] [ref=e567]
+              - button "Next →" [ref=e568] [cursor=pointer]
+  - alert [ref=e569]

@@ -2,16 +2,16 @@
   "$schema": "https://json.schemastore.org/mcp.json",
   "mcpServers": {
     "playwright": {
-      "command": "npx",
+      "command": "node",
       "args": [
-        "-y", "@playwright/mcp@0.0.76",
+        "C:/Users/lionelke/Downloads/JARVIS/mcp-servers/node_modules/@playwright/mcp/cli.js",
         "--isolated",
         "--blocked-origins", "localhost;127.0.0.1;[::1];169.254.169.254;10.0.0.0/8;172.16.0.0/12;192.168.0.0/16"
       ]
     },
     "stripe": {
-      "command": "npx",
-      "args": ["-y", "@stripe/mcp@0.3.3"],
+      "command": "node",
+      "args": ["C:/Users/lionelke/Downloads/JARVIS/mcp-servers/node_modules/@stripe/mcp/dist/index.js"],
       "env": {
         "STRIPE_SECRET_KEY": "${STRIPE_SECRET_KEY}"
       }
@@ -24,8 +24,8 @@
       }
     },
     "supabase": {
-      "command": "npx",
-      "args": ["-y", "@supabase/mcp-server-supabase@0.8.2", "--read-only"],
+      "command": "node",
+      "args": ["C:/Users/lionelke/Downloads/JARVIS/mcp-servers/node_modules/@supabase/mcp-server-supabase/dist/transports/stdio.js", "--read-only"],
       "env": {
         "SUPABASE_ACCESS_TOKEN": "${SUPABASE_ACCESS_TOKEN}"
       }

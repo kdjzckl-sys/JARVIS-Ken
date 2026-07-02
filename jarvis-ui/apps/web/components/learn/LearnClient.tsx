@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import type { PlaygroundState, Card, SkillNode } from "@/lib/playground";
 import { renderMarkdownSafe } from "../../lib/markdown.mjs";
+import { cockpitFetch } from "@/lib/cockpitFetch";
 
 type Tab = "path" | "drill" | "stats";
 type Lesson = { key: string; name: string; html: string; loading: boolean; due: number; hasLesson: boolean };
@@ -56,7 +57,7 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
   async function loadTrack(track: string) {
     setSwitching(true);
     try {
-      const r = await fetch("/api/playground/track", {
+      const r = await cockpitFetch("/api/playground/track", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ track }),
@@ -79,7 +80,7 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
     if (!subject) return;
     setSwitching(true);
     try {
-      const r = await fetch("/api/playground/new-track", {
+      const r = await cockpitFetch("/api/playground/new-track", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ subject }),
@@ -151,7 +152,7 @@ export function LearnClient({ initial }: { initial: PlaygroundState }) {
     if (!c || busy) return;
     setBusy(true);
     try {
-      await fetch("/api/playground/grade", {
+      await cockpitFetch("/api/playground/grade", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id: c.id, correct }),

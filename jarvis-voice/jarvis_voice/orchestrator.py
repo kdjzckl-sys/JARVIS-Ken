@@ -235,13 +235,27 @@ class Orchestrator:
         self._bus = get_bus()
         self._converse: Optional[_ConverseSession] = None
         # Transient: which channel is the in-flight handle() call from.
-        # Set at handle() entry, reset in _finalize. Lets internal helpers
-        # decide whether to drive the local speaker or stay quiet.
+        # Set at handle() entry, reset in the finally block. Lets internal
+        # helpers decide whether to drive the local speaker or stay quiet.
+        #
+        # NOT a security boundary. This is shared mutable state across every
+        # channel's worker thread, so it is unsafe for any authorization
+        # decision (it can be clobbered between check and use — TOCTOU). The
+        # shell privilege gate reads the per-request `channel` ARGUMENT threaded
+        # through handle()->_llm_path()->_shell() instead. Uses here are limited
+        # to benign speaker routing where a stale read is at worst cosmetic.
+        # [Ultron P0, 2026-06-30]
         self._current_channel: str = "voice"
         # When a text channel dispatches an agent, completion comes back
         # async — store the channel's responder keyed by dispatch task so
         # the on_done callback can route back to the text channel instead of TTS.
         self._text_responders: dict[str, Callable[[str], None]] = {}
+
+    def prewarm_recall(self) -> dict:
+        """Build + warm the recall index on the orchestrator's OWN retriever
+        instance, so the first `recall` intent pays ~0 model-load latency.
+        Doubles as the boot reindex — one fastembed instance, not two."""
+        return self._obsidian.prewarm()
 
     @property
     def in_converse(self) -> bool:
@@ -293,7 +307,14 @@ class Orchestrator:
             # Stage 2 — LLM intent classifier
             if self.cfg.intent_mode in ("llm", "hybrid"):
                 try:
-                    slow = self._llm_path(utterance, text_responder=text_responder)
+                    # Thread the request's channel down the privileged path as
+                    # an explicit argument bound to THIS call's stack frame — not
+                    # via self._current_channel, which a concurrent handle() on
+                    # another channel's worker thread can overwrite between the
+                    # auth check and the shell exec (TOCTOU). [Ultron P0, 2026-06-30]
+                    slow = self._llm_path(
+                        utterance, channel=channel, text_responder=text_responder,
+                    )
                     if slow is not None:
                         return self._finalize(slow)
                 except Exception:
@@ -550,6 +571,7 @@ Return JSON only."""
         self,
         utterance: str,
         *,
+        channel: str,
         text_responder: Optional[Callable[[str], None]] = None,
     ) -> Optional[OrchestratorResult]:
         key = os.environ.get(self.cfg.intent_api_key_env)
@@ -584,7 +606,7 @@ Return JSON only."""
         if action == "shell":
             cmd = (data.get("command") or "").strip()
             if cmd:
-                return self._shell(cmd)
+                return self._shell(cmd, channel=channel)
 
         if action == "recall":
             query = (data.get("query") or utterance).strip()
@@ -747,7 +769,7 @@ Rules:
             "browser", spoken, {"thing": thing, "site": site, "url": url, "opened": ok},
         )
 
-    def _shell(self, cmd: str) -> OrchestratorResult:
+    def _shell(self, cmd: str, *, channel: str) -> OrchestratorResult:
         if not self.shell_cfg.enabled:
             return OrchestratorResult("noop", "Shell is disabled, sir.", {})
         # Shell is VOICE-ONLY. The text channels (HTTP cockpit, SMS, email) have
@@ -756,8 +778,19 @@ Rules:
         # previously-accidental safety (confirm_fn=None → denied) into an explicit
         # invariant, so wiring voice confirm later can't silently open the text
         # path. [Ultron audit P1-3, 2026-06-22]
-        if self._current_channel != "voice":
-            log.warning("Refusing shell on channel=%s: %r", self._current_channel, cmd[:120])
+        #
+        # The authority is the `channel` ARGUMENT — bound to the originating
+        # handle() call's stack frame and passed down the chain — NOT
+        # self._current_channel. That instance var is shared across every
+        # channel's worker thread; reading it here re-opened a TOCTOU window
+        # where a concurrent voice handle() (or the finally-block reset to
+        # "voice") could flip it to "voice" between a text request entering and
+        # this gate firing, letting the text channel borrow shell authority.
+        # Reading the per-request arg makes the gate evaluate the SAME channel
+        # that initiated the command. Fail-closed: anything not exactly "voice"
+        # (unknown/empty/text/sms/email) is denied. [Ultron P0, 2026-06-30]
+        if channel != "voice":
+            log.warning("Refusing shell on channel=%s: %r", channel, cmd[:120])
             return OrchestratorResult(
                 "noop",
                 "Shell commands are voice-only — I won't run that from a text channel.",

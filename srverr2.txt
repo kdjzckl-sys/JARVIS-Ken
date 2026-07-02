@@ -1,0 +1,2 @@
+  ⚠ CORS_ORIGIN is "*" — every origin is allowed. Acceptable for LOCAL DEV ONLY. Set an explicit allowlist before deploy.
+  ⚠ No API key set — LLM endpoints will return errors. Copy .env.example → .env and fill in your key.

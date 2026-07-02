@@ -24,8 +24,8 @@ param(
   [string]$Only,                                   # run one goal slug (filename without .md)
   [string]$GoalsDir,
   [string]$RepoRoot,
-  [int]$MaxItersPerGoal = 6,
-  [double]$MaxUsdPerGoal = 3.0,
+  [int]$MaxItersPerGoal = 12,
+  [double]$MaxUsdPerGoal = 8.0,
   [string]$Model = "claude-sonnet-4-6"
 )
 $ErrorActionPreference = "Stop"

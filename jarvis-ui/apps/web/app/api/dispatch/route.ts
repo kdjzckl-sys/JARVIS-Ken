@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { AGENT_CODENAMES, type AgentCodename } from "@/config/agents";
+import { requireCockpitRequest } from "@/lib/cockpitGuard";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +27,13 @@ interface DispatchBody {
  * so the UI lights up.
  */
 export async function POST(req: Request) {
+  // CSRF: this route fires an agent.dispatched side effect on the loopback bus.
+  // Its authority is its network position, so a hostile tailnet page must not be
+  // able to drive it. Forced-preflight custom header + fail-closed Origin.
+  // [Ultron audit P0] — guard first, before touching the body.
+  const blocked = requireCockpitRequest(req);
+  if (blocked) return blocked;
+
   let body: DispatchBody;
   try {
     body = (await req.json()) as DispatchBody;

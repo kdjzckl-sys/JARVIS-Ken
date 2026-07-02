@@ -1,0 +1,28 @@
+{
+  "brand": "auctus",
+  "hook": "Your project manager sends the same status update to 4 clients every Friday.",
+  "cards": [
+    {
+      "text": "Copy. Paste. Edit the name. Resend.",
+      "sub": "15 projects × 52 weeks = 40+ hours a year on one email."
+    },
+    {
+      "text": "That's a person's time. Spent on formatting.",
+      "sub": "Not on the work that actually moves the project."
+    },
+    {
+      "text": "An agent pulls the data and sends it. Your PM reviews the flags.",
+      "sub": "Everything routine is handled. Nothing important slips."
+    }
+  ],
+  "outro": "The work isn't the bottleneck. The manual glue between it is.",
+  "secondsPerCard": 2.6,
+  "caption": "Status updates are the hidden tax on every project-based business. Here's what ops automation eliminates. → Auctus Systems & Ops",
+  "hashtags": [
+    "#projectmanagement",
+    "#opsautomation",
+    "#constructionbusiness",
+    "#agenticAI",
+    "#smallbusiness"
+  ]
+}

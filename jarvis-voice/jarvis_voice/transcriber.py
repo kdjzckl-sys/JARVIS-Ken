@@ -15,6 +15,10 @@ from .config import WhisperConfig
 class Transcriber(Protocol):
     def transcribe(self, audio: np.ndarray, sample_rate: int) -> str: ...
 
+    def warmup(self) -> None:
+        """Eagerly load the model so the first transcribe() pays ~0 latency."""
+        ...
+
 
 def make_transcriber(cfg: WhisperConfig) -> Transcriber:
     if cfg.backend == "faster-whisper":
@@ -26,6 +30,12 @@ class FasterWhisperTranscriber:
     def __init__(self, cfg: WhisperConfig) -> None:
         self._cfg = cfg
         self._model = None
+
+    def warmup(self) -> None:
+        """Load the model now (idempotent). Called from a boot background thread
+        so the first post-wake capture doesn't eat the ~12s cold load."""
+        if self._model is None:
+            self._load()
 
     def _load(self):
         from faster_whisper import WhisperModel

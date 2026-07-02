@@ -2,8 +2,8 @@
 title: Finance Career
 type: entity
 created: 2026-05-20
-last_updated: 2026-05-20
-sources: []
+last_updated: 2026-07-01
+sources: [2026-07-01-prospect-theory-behavior-from-bellman-optimality-in-mdps-wit]
 tags: [career, finance, sales-and-trading, asset-management, life-area]
 status: stub
 ---
@@ -23,10 +23,20 @@ Role in Kenneth's thesis: long-term career rail running parallel to the two vent
 ## Frameworks and concepts indexed under this entity
 
 - [[sales-and-trading]] — the target role family
+- [[prospect-theory]] — Kahneman-Tversky; S-shaped value, loss aversion, reflection effect; foundational behavioral finance for S&T
+- [[markov-decision-processes]] — formal framework; structural derivation of prospect-theory signatures from Bellman optimality
+
+## Behavioral finance
+
+First source ingested 2026-07-01: arXiv:2606.00970 ([[2026-07-01-prospect-theory-behavior-from-bellman-optimality-in-mdps-wit]]).
+
+**Key insight**: prospect-theory signatures (S-shaped value function, λ* > 1, reflection-effect policy reversal) emerge from Bellman optimality when an MDP contains catastrophic absorbing states — no utility curvature or framing dependence required. The mechanism is the boundary condition imposed by the catastrophic absorber. Verified across 495 configurations; closed-form for asymptotic loss-aversion plateau λ̄ = f(p, r, β) at R² = 0.999.
+
+S&T relevance: the behavioral account (Kahneman-Tversky, 1979) and the structural-control account (this paper) are now complementary explanations of the same market anomalies. Understanding the structural derivation clarifies when prospect-theory-like behavior is rational (agents facing catastrophic states) vs. a genuine cognitive bias (probability weighting, framing) — distinction matters for positioning and hedging strategy.
 
 ## Sources fed in so far
 
-_(none yet — first finance-career source will land here)_
+- [[2026-07-01-prospect-theory-behavior-from-bellman-optimality-in-mdps-wit]] — arXiv preprint; structural derivation of prospect-theory signatures from Bellman optimality + catastrophic absorbing states; behavioral finance core concept; abstract only.
 
 ## Related
 

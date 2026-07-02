@@ -20,6 +20,7 @@ import {
 } from "@/config/pipelines";
 import type { OutboundReport } from "@/lib/outbound";
 import type { DeliverabilityReport } from "@/lib/deliverability";
+import { cockpitFetch } from "@/lib/cockpitFetch";
 
 type Store = Record<PipelineKey, DealsFile>;
 
@@ -195,7 +196,7 @@ export function PipelineClient({ initial }: { initial: Store }) {
     }));
     busy.current = true;
     try {
-      const res = await fetch("/api/lambo/move", {
+      const res = await cockpitFetch("/api/lambo/move", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ pipeline: key, id, toStage }),
@@ -222,7 +223,7 @@ export function PipelineClient({ initial }: { initial: Store }) {
     }));
     busy.current = true;
     try {
-      const res = await fetch("/api/lambo/priority", {
+      const res = await cockpitFetch("/api/lambo/priority", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ pipeline: key, id, priority }),
@@ -241,7 +242,7 @@ export function PipelineClient({ initial }: { initial: Store }) {
     const key = active;
     busy.current = true;
     try {
-      const res = await fetch("/api/lambo/deal", {
+      const res = await cockpitFetch("/api/lambo/deal", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ pipeline: key, deal }),
@@ -258,7 +259,7 @@ export function PipelineClient({ initial }: { initial: Store }) {
     const key = active;
     busy.current = true;
     try {
-      await fetch("/api/lambo/deal", {
+      await cockpitFetch("/api/lambo/deal", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ pipeline: key, delete: true, id }),
@@ -276,7 +277,7 @@ export function PipelineClient({ initial }: { initial: Store }) {
     if (running) return;
     setRunning(true);
     try {
-      await fetch("/api/outbound/run?business=auctus", { method: "POST" });
+      await cockpitFetch("/api/outbound/run?business=auctus", { method: "POST" });
       const res = await fetch("/api/outbound?business=auctus", { cache: "no-store" });
       if (res.ok) {
         const data = (await res.json()) as {

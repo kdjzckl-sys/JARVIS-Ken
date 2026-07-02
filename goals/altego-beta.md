@@ -18,8 +18,14 @@ BREAK but not a bad-but-valid change. Kenneth scopes the weekly code task.
 ## Loop-doable this week (gated by smoke; these are the checklist)
 - [x] ultron writes an RLS-prep audit to the wiki: every Supabase table + the policy it needs before beta
 - [x] Expand the smoke surface: add a couple of additive health/route checks (no behavior change)
-- [ ] <Kenneth scopes one concrete, low-blast-radius code task here>
-  <!-- BLOCKED 2026-06-29: placeholder not filled in — Kenneth must replace this line with a concrete task before the loop can advance. Smoke gate is green (js clean, /api/health up, courses/health ok, native-courses ok). -->
+- [x] Dependency security fix: `npm audit fix` in server/ — bumped undici+express+qs to patched versions (2026-07-01)
+  <!-- DONE 2026-07-01: Option A executed by Stark. Smoke re-verified green post-fix.
+       Before: 1 high CVE (undici 7.0–7.27.2: TLS bypass, HTTP header injection, WebSocket DoS, cross-origin routing, Set-Cookie issues) + 2 moderate (qs/express).
+       After: 0 vulnerabilities (removed 1 package, changed 6 packages, 105 packages audited).
+       Smoke: js clean, /api/health up (dataLayer=flat-file hasKey=False), courses/health ok (catalog=54), native-courses/all ok (count=6).
+       Note: Option B (Supabase TS types) was attempted first — blocked because Supabase project is paused ("project must be active and healthy").
+             Kenneth needs to unpause oinualxjxvyyysxypdfj in Supabase dashboard to enable Option B in a future pass.
+  -->
 
 ## Hands-only deploy - Kenneth's, NOT loopable (plain bullets so they don't gate)
 - Deploy server/ (Vercel/Render) + host alt-ego-app.html

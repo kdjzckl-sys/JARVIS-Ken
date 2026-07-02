@@ -1,0 +1,28 @@
+{
+  "brand": "auctus",
+  "hook": "You close the call. Then you spend 2 hours writing the proposal.",
+  "cards": [
+    {
+      "text": "Most ops execs still write proposals by hand.",
+      "sub": "Formatting. Pricing. Chasing internal sign-off."
+    },
+    {
+      "text": "An agent drafts it in 4 minutes from your call notes.",
+      "sub": "Right structure. Right numbers. Your voice."
+    },
+    {
+      "text": "You review in 90 seconds. You send. You move on.",
+      "sub": "Same hour. Not next morning."
+    }
+  ],
+  "outro": "Your close rate isn't the bottleneck. Your turnaround is.",
+  "secondsPerCard": 2.6,
+  "caption": "The 2-hour proposal kills momentum. Here's what ops automation does to the gap. → Auctus Systems & Ops",
+  "hashtags": [
+    "#opsautomation",
+    "#salescycle",
+    "#smallbusiness",
+    "#agenticAI",
+    "#businessgrowth"
+  ]
+}

@@ -45,7 +45,7 @@ export function MissionPanel() {
   if (active.length === 0) return null;
 
   return (
-    <div className="pointer-events-auto w-[320px]">
+    <div className="pointer-events-auto flex w-full min-h-0 shrink flex-col">
       <div className="mb-2 flex items-center justify-between">
         <span className="cmd-head flex items-center gap-2">
           <span className="live-dot" /> AI Ops · Mission
@@ -57,7 +57,10 @@ export function MissionPanel() {
           dash ›
         </Link>
       </div>
-      <div className="flex flex-col gap-2">
+      {/* Goals are the only unbounded list in the rail. Cap it so a long goal
+          set scrolls HERE instead of pushing the Fleet (all 16 agents) and
+          Spend panels off the bottom of the rail. */}
+      <div className="flex max-h-[38vh] flex-col gap-2 overflow-y-auto rail-scroll pr-1">
         {active.map((g) => {
           const pct = Math.round(g.progress * 100);
           return (

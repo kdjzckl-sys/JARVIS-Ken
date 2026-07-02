@@ -48,7 +48,7 @@ export function AgentFleetPanel() {
   const idle = agents.length - working - errored;
 
   return (
-    <div className="cmd-panel p-2.5">
+    <div className="cmd-panel shrink-0 p-2.5">
       <div className="mb-1.5 flex items-center justify-between">
         <span className="cmd-head flex items-center gap-2">
           <span className="live-dot" /> AI Ops · Fleet

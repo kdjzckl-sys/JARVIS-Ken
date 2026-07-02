@@ -50,7 +50,13 @@ mkdirSync(path.dirname(out), { recursive: true });
 const resolved = await resolveStills(spec, (m) => console.error(m));
 const tmpDir = path.join(here, "out", ".tmp");
 mkdirSync(tmpDir, { recursive: true });
-const propsPath = path.join(tmpDir, `${base}.resolved.json`);
+// Unique per render. Every queued reel's spec file is named "spec.json", so
+// `base` collides across renders; a shared temp path means one batch render's
+// post-render rmSync wipes a sibling's props file mid-parse, and Remotion fails
+// with "neither valid JSON nor a file path". The pid+timestamp suffix isolates
+// concurrent renders so a 5-reel batch doesn't flake one out. (Observed live
+// 2026-06-29.)
+const propsPath = path.join(tmpDir, `${base}.${process.pid}.${Date.now().toString(36)}.resolved.json`);
 writeFileSync(propsPath, JSON.stringify(resolved));
 
 console.error(`[reels] rendering ${spec.brand} reel → ${out}`);

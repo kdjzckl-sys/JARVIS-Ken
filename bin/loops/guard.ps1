@@ -21,10 +21,19 @@ $path  = $in.tool_input.file_path
 $cmd   = $in.tool_input.command
 
 # Paths that must never be written by the loop. Override via env (semicolon-separated).
+# NOTE: wiki/raw is protected per-subdir, NOT wholesale. `wiki/raw/agents/<agent>/`
+# is where subagents are SUPPOSED to write their briefs + records (e.g. dyno's
+# per-lead routing record) — blocking all of wiki/raw/ silently killed dyno's
+# routing record in the outbound loop. Only the human/clipper immutable sources
+# (web/chats/manual) are protected.
 $protected = if ($env:JARVIS_GUARD_PROTECTED) {
   $env:JARVIS_GUARD_PROTECTED -split ';' | Where-Object { $_ }
 } else {
-  @('compass.md', 'wiki/raw/', 'wiki\raw\', 'decisions/', 'decisions\', '.env')
+  @('compass.md',
+    'wiki/raw/web', 'wiki\raw\web',
+    'wiki/raw/chats', 'wiki\raw\chats',
+    'wiki/raw/manual', 'wiki\raw\manual',
+    'decisions/', 'decisions\', '.env')
 }
 
 function Deny($msg) { [Console]::Error.WriteLine("BLOCKED by guard.ps1: $msg"); exit 2 }

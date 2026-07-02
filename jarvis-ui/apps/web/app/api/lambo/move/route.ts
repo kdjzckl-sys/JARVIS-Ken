@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { moveDeal } from "@/lib/deals";
 import { isPipelineKey } from "@/config/pipelines";
+import { requireCockpitRequest } from "@/lib/cockpitGuard";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +17,10 @@ interface MoveBody {
  * counts stay derivable from the append-only log.
  */
 export async function POST(req: Request) {
+  // CSRF: mutates deals.json + log.csv. [Ultron audit] Guard first.
+  const blocked = requireCockpitRequest(req);
+  if (blocked) return blocked;
+
   let body: MoveBody;
   try {
     body = (await req.json()) as MoveBody;

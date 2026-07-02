@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { Reel, ReelStatus, Brand } from "@/lib/reels";
 import { qrSvg } from "@/lib/qr";
+import { cockpitFetch } from "@/lib/cockpitFetch";
 
 // Brand palette — matches the renderer (jarvis-reels/src/schema.ts).
 const BRAND_COLOR: Record<Brand, string> = {
@@ -95,7 +96,7 @@ export function ReelsClient({ initial }: { initial: Reel[] }) {
     setBusy(true);
     setError(null);
     try {
-      const r = await fetch(`/api/reels/${selected.id}`, {
+      const r = await cockpitFetch(`/api/reels/${selected.id}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(

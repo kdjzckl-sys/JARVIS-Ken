@@ -1,0 +1,28 @@
+{
+  "brand": "auctus",
+  "hook": "Every lead your team can't follow up within 2 hours is already talking to a competitor.",
+  "cards": [
+    {
+      "text": "Speed-to-lead wins more deals than price.",
+      "sub": "Buyers contact 3 vendors. First real response wins."
+    },
+    {
+      "text": "Most small businesses take 24–48 hours. Or forget.",
+      "sub": "Not because they don't care. Because they're buried."
+    },
+    {
+      "text": "An agent follows up in 90 seconds. Every time. No exceptions.",
+      "sub": "Personalized. On-brand. Ready to book the call."
+    }
+  ],
+  "outro": "You're not losing on price. You're losing on response time.",
+  "secondsPerCard": 2.6,
+  "caption": "The fastest response wins the deal — not the best pitch deck. Auctus agents fix the gap your team can't close manually. → Auctus Systems & Ops",
+  "hashtags": [
+    "#speedtolead",
+    "#opsautomation",
+    "#agenticAI",
+    "#salescycle",
+    "#smallbusiness"
+  ]
+}

@@ -74,6 +74,24 @@ class HybridRetriever:
         fused = _rrf_fuse([kw_hits, sem_hits])
         return [snip for snip, _score in fused][:top_k]
 
+    def prewarm(self) -> dict:
+        """Build (incrementally) and load the semantic index on THIS instance so
+        the first real recall query pays ~0 model-load latency.
+
+        The fastembed model + index-vectors load is ~8-12s cold on this box;
+        doing it here, in a boot background thread, means the request-time
+        retriever is already resident when Kenneth first asks JARVIS to recall.
+        Returns the build stats dict. Soft-fails to keyword-only on error.
+        """
+        stats = self._sem.build()
+        # build() may not leave the model/vectors resident for search(); one
+        # throwaway query forces both into memory on this exact instance.
+        try:
+            self._sem.search("warmup", top_k=1)
+        except Exception:  # noqa: BLE001 — best-effort warm; recall still works
+            pass
+        return stats
+
     def context_block(self, query: str, *, top_k: int = 5) -> str:
         """Format fused snippets for direct injection into an LLM prompt.
 

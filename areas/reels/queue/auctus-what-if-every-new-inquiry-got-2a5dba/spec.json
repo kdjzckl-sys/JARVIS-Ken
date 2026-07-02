@@ -1,0 +1,27 @@
+{
+  "brand": "auctus",
+  "hook": "What if every new inquiry got a real response in 90 seconds. Always.",
+  "cards": [
+    {
+      "text": "Right now: it sits until someone checks email.",
+      "sub": "Could be hours. Could be tomorrow."
+    },
+    {
+      "text": "The lead researches your competitor while they wait.",
+      "sub": "By the time you reply, the conversation is over."
+    },
+    {
+      "text": "The agent responds, qualifies, and books the call.",
+      "sub": "You wake up to a full calendar."
+    }
+  ],
+  "outro": "Speed wins the ops game. The agent doesn't sleep.",
+  "secondsPerCard": 2.6,
+  "caption": "Most deals don't die at the close. They die at the first response. → Auctus Systems & Ops",
+  "hashtags": [
+    "#agenticAI",
+    "#opsautomation",
+    "#businessgrowth",
+    "#realestate"
+  ]
+}

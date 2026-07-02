@@ -298,3 +298,24 @@ body {
   text-shadow: 0 0 8px #ff5050;
 }
 
+/* Thin, unobtrusive scrollbar for the AI-OPS rail. Only appears when the panel
+   stack is taller than the viewport (many active goals); otherwise invisible so
+   the cockpit still reads as a single fitted screen. */
+.rail-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(232, 179, 74, 0.35) transparent;
+}
+.rail-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.rail-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.rail-scroll::-webkit-scrollbar-thumb {
+  background: rgba(232, 179, 74, 0.3);
+  border-radius: 3px;
+}
+.rail-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(232, 179, 74, 0.55);
+}
+

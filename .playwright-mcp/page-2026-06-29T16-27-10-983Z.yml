@@ -1,0 +1,25 @@
+- main [ref=e2]:
+  - generic:
+    - generic: Kenneth · Enterprise
+    - generic: Command Bridge
+  - generic:
+    - generic: Neural Core
+  - generic:
+    - generic [ref=e7]:
+      - generic [ref=e8]: JARVIS
+      - generic [ref=e9]:
+        - link "agents" [ref=e10] [cursor=pointer]:
+          - /url: /dash
+        - generic [ref=e11]: synced
+        - button "Mute audio" [ref=e13] [cursor=pointer]: ●
+    - generic:
+      - complementary [ref=e14]
+      - generic:
+        - generic [ref=e16]:
+          - generic [ref=e18]: 16 agents · all idle
+          - generic [ref=e19]: · bus offline
+        - generic [ref=e22]:
+          - textbox "Talk to JARVIS" [ref=e23]:
+            - /placeholder: talk to JARVIS…
+          - button "send" [disabled] [ref=e24]
+      - complementary [ref=e25]

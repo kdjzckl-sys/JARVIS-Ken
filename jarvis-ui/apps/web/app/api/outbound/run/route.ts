@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { runDyno } from "@/lib/dyno";
+import { requireCockpitRequest } from "@/lib/cockpitGuard";
 
 export const dynamic = "force-dynamic";
 
@@ -11,6 +12,10 @@ export const dynamic = "force-dynamic";
  * after this resolves to pick up the fresh counts and per-card verdicts.
  */
 export async function POST(req: Request) {
+  // CSRF: re-runs dyno and rewrites outbound.json. [Ultron audit] Guard first.
+  const blocked = requireCockpitRequest(req);
+  if (blocked) return blocked;
+
   const business = new URL(req.url).searchParams.get("business") || "auctus";
   try {
     const result = await runDyno(business);

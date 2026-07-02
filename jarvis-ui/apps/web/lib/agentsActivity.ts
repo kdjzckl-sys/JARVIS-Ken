@@ -1,6 +1,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { getVaultPath } from "./vault";
+import { cached } from "./cache";
 import {
   AGENTS,
   AGENT_CODENAMES,
@@ -129,12 +130,16 @@ interface StatusFile {
 }
 
 async function readStatus(): Promise<StatusFile> {
-  const p = path.join(getVaultPath(), "jarvis-voice", "runtime", "status.json");
-  try {
-    return JSON.parse(await fs.readFile(p, "utf8")) as StatusFile;
-  } catch {
-    return {};
-  }
+  // Shared by getAgentsActivity AND /api/status — cache so the two don't each
+  // re-read status.json on every 4s poll tick.
+  return cached("status.json", 1500, async () => {
+    const p = path.join(getVaultPath(), "jarvis-voice", "runtime", "status.json");
+    try {
+      return JSON.parse(await fs.readFile(p, "utf8")) as StatusFile;
+    } catch {
+      return {};
+    }
+  });
 }
 
 function normState(raw: string | undefined): AgentState {
@@ -142,6 +147,14 @@ function normState(raw: string | undefined): AgentState {
 }
 
 export async function getAgentsActivity(
+  business?: Business,
+): Promise<AgentActivity[]> {
+  return cached(`agents:${business ?? "all"}`, 2000, () =>
+    computeAgentsActivity(business),
+  );
+}
+
+async function computeAgentsActivity(
   business?: Business,
 ): Promise<AgentActivity[]> {
   const status = await readStatus();

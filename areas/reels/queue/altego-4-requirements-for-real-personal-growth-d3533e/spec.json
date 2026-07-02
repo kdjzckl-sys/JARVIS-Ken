@@ -1,0 +1,41 @@
+{
+  "brand": "altego",
+  "hook": "4 requirements for real personal growth. Most apps hit 2.",
+  "cards": [
+    {
+      "text": "1. Structurally disequilibrating.",
+      "sub": "It has to challenge the frame you think inside.",
+      "imagePrompt": "cracked glass dark abstract cinematic minimal light fractures"
+    },
+    {
+      "text": "2. Personally salient.",
+      "sub": "About you. Not a generic framework.",
+      "imagePrompt": "single spotlight on a figure dark stage minimal cinematic"
+    },
+    {
+      "text": "3. Interpersonal.",
+      "sub": "Real humans. Not just prompts.",
+      "imagePrompt": "two silhouettes facing each other dark fog minimal cinematic"
+    },
+    {
+      "text": "4. Emotionally engaging.",
+      "sub": "Felt — not just understood.",
+      "imagePrompt": "resonant wave pattern dark minimal cinematic abstract energy"
+    },
+    {
+      "text": "This is the empirical checklist.",
+      "sub": "50 years of adult development research.",
+      "imagePrompt": "dense text dissolving to clarity dark cinematic minimal abstract"
+    }
+  ],
+  "outro": "Alt. Ego is built against this checklist. Not vibes.",
+  "secondsPerCard": 2.5,
+  "caption": "Researchers identified what actually moves people. Four things. Most self-help apps hit one. → Alt. Ego",
+  "hashtags": [
+    "#personaldevelopment",
+    "#altego",
+    "#identityintelligence",
+    "#growthmindset",
+    "#selfimprovement"
+  ]
+}

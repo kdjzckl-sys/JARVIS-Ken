@@ -1,2 +1,3 @@
 - 2026-06-06 15:18 | philosophy of gratitude | slug: philosophy-of-gratitude
 - 2026-06-14 09:00 | prospect theory (Kahneman & Tversky) | slug: prospect-theory
+- 2026-06-29 10:39 | intersection | slug: intersection

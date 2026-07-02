@@ -48,6 +48,16 @@ bin/loops/configs/*.loop.json
 # Semantic-index build scratch logs (transient)
 jarvis-voice/_idx*
 
+# Node dependencies — regenerable from package.json/lockfile, never versioned.
+# Covers mcp-servers/ (locally-pinned MCP servers) and any other JS subproject.
+**/node_modules/
+
+# Graphify knowledge-graph export — machine-generated from the codebase, lands
+# in the Obsidian vault for browsing but is fully regenerable. Kept out of git so
+# the per-turn auto-commit hook never commits the extracted graph into history
+# (Ultron audit 2026-07-01, P2-2). Obsidian reads it from disk regardless.
+**/graphify-out/
+
 # Gmail multi-inbox (Option B) — OAuth secrets NEVER touch the repo.
 # Canonical store is %LOCALAPPDATA%\jarvis\gmail\<account>\ (outside the tree).
 # Belt-and-suspenders in case anything lands in-repo by mistake.

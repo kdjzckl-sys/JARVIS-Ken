@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
-import { readDealsWithActivity, readAllDeals, reconcileStagesFromLog } from "@/lib/deals";
+import {
+  readDealsWithActivity,
+  readAllDeals,
+  reconcileStagesFromLog,
+  reconcilePhoneVerifiedFromLog,
+} from "@/lib/deals";
 import { ingestBmwLeads } from "@/lib/bmwIngest";
 import { isPipelineKey } from "@/config/pipelines";
 
@@ -20,6 +25,8 @@ export async function GET(req: Request) {
   await Promise.all([
     reconcileStagesFromLog("auctus").catch(() => {}),
     reconcileStagesFromLog("internships").catch(() => {}),
+    reconcilePhoneVerifiedFromLog("auctus").catch(() => {}),
+    reconcilePhoneVerifiedFromLog("internships").catch(() => {}),
   ]);
   const pipeline = new URL(req.url).searchParams.get("pipeline");
   if (pipeline) {

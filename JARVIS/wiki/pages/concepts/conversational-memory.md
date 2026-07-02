@@ -3,7 +3,7 @@ title: Conversational Memory
 type: concept
 created: 2026-06-15
 last_updated: 2026-06-15
-sources: [2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for]
+sources: [2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-30-optimization-dynamics-imprint-semantic-specificity-in-contra]
 tags: [llm, retrieval, memory, jarvis]
 status: stub
 last_updated: 2026-06-16
@@ -32,10 +32,17 @@ LoCoMo result: 54%+ F1, +7.75% over SOTA, –70% token cost. Abstract only — l
 
 **Relationship to verbatim-chunk rule:** E-mem's "uncompressed memory contexts" converge with the verbatim-chunk finding — both reject lossy distillation as a preprocessing step. E-mem extends one step further: not just preserve verbatim text, but have agents reason locally within activated segments rather than retrieve everything at once. If JARVIS ever scales to multi-agent dispatch with dedicated memory agents, E-mem is the reference architecture.
 
+## Embedding norm semantics (2026-06-30-optimization-dynamics-imprint-semantic-specificity-in-contra)
+
+Contrastive embedding models (like fastembed, which JARVIS uses for semantic retrieval) are paired with cosine similarity, which discards norms. A 2026-06-30 arXiv preprint (arXiv:2606.30625) formally derives that those discarded norms encode semantic specificity, token frequency, and human uncertainty as a training byproduct — not noise. Norms can serve as a "free" retrieval calibration signal without retraining.
+
+**Relationship to verbatim-chunk rule:** additive and orthogonal. The verbatim-chunk finding governs what to store (raw text, not distilled facts). This paper governs an unused signal in the existing embeddings (norms, currently discarded by cosine similarity). Both improvements can be applied simultaneously.
+
 ## TODO sources
 
 - Primary benchmarks: LoCoMo and LongMemEval-S papers (for benchmark methodology).
 - Concurrent work on "near-verbatim, provenance-preserving units" mentioned in abstract.
+- Full text of arXiv:2606.30625 — abstract only ingested; analytic formula derivation needed.
 
 ## Related
 

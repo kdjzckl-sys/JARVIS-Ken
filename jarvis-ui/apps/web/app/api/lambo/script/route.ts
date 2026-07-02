@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { readDealsWithActivity } from "@/lib/deals";
 import { getAllBmwLeads, type Lead } from "@/lib/leads";
 import { PIPELINES, isPipelineKey, type Deal, type PipelineKey } from "@/config/pipelines";
+import { requireCockpitRequest } from "@/lib/cockpitGuard";
 
 export const dynamic = "force-dynamic";
 
@@ -198,6 +199,11 @@ const SYSTEM_PROMPT = [
  * { ok, script } — the client renders `script` as text, never as HTML.
  */
 export async function POST(req: Request) {
+  // CSRF: spends the server-held NVIDIA key to generate a script. No state write,
+  // but guard fail-safe so a hostile tailnet page can't burn credits. [Ultron audit]
+  const blocked = requireCockpitRequest(req);
+  if (blocked) return blocked;
+
   let body: ScriptBody;
   try {
     body = (await req.json()) as ScriptBody;

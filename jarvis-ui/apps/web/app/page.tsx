@@ -1,5 +1,5 @@
 import { Header } from "@/components/Header";
-import { OrbStage } from "@/components/OrbStage";
+import { OrbStageLazy } from "@/components/OrbStageLazy";
 import { Transcript } from "@/components/Transcript";
 import { CommandBox } from "@/components/CommandBox";
 import { MissionPanel } from "@/components/MissionPanel";
@@ -38,7 +38,7 @@ export default function Page() {
         {/* Just JARVIS in the core — agent orbs AND the reactor rings removed per
             Kenneth; agent identity lives in the AI OPS · FLEET panel instead. */}
         <div className="absolute inset-0 grid place-items-center">
-          <OrbStage />
+          <OrbStageLazy />
         </div>
         {/* Live speech-to-text transcript — anchored just above the footer rail,
             in small 12px type so both lines stay readable without crowding the orb. */}
@@ -74,8 +74,12 @@ export default function Page() {
             (center, shows through) · BUSINESS OPS rail (right). The orb stays the
             centerpiece in the gap between the two rails. */}
         <div className="flex min-h-0 flex-1 items-stretch gap-3 px-5 pb-3 pt-1">
-          {/* LEFT — AI OPS */}
-          <aside className="pointer-events-auto flex w-[300px] shrink-0 flex-col gap-2 overflow-hidden pr-1">
+          {/* LEFT — AI OPS. min-h-0 + overflow-y-auto so a tall stack (many
+              active goals pushing the Fleet/Spend panels) scrolls instead of
+              being silently clipped by the rail — every agent stays reachable.
+              The Fleet panel is shrink-0 so the full 16-agent roster is never
+              the thing that gets compressed. */}
+          <aside className="pointer-events-auto flex w-[300px] shrink-0 flex-col gap-2 min-h-0 overflow-y-auto overflow-x-hidden pr-1 rail-scroll">
             <MissionPanel />
             <AgentFleetPanel />
             <TokenUsagePanel />

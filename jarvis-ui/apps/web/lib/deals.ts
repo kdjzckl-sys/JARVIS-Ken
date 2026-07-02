@@ -52,6 +52,10 @@ function stageIndex(key: PipelineKey, stage: string): number {
 const lastLogMtime: Record<string, number> = {};
 const lastReconcile: Record<string, { moved: number }> = {};
 
+// Same idea for the log→phone_verified reconcile (separate mtime cache).
+const lastVerifyMtime: Record<string, number> = {};
+const lastVerifyReconcile: Record<string, { applied: number }> = {};
+
 // Intent (0–50) implied by a deal's stage — how far it has actually moved.
 // Sourced = untouched; each step down the funnel is more engagement. Lambo's
 // baseline; Kenneth's slider edits override it (see the qual refresh guard).
@@ -90,6 +94,11 @@ function normChannels(raw: unknown): DealChannels | undefined {
     if (typeof v === "string" && v.trim()) c[k] = v.trim();
   }
   if (r.sms_consent === true) c.sms_consent = true;
+  // dyno's verification flag — NOT a string handle, so it's not in the loop above.
+  // It must survive the read/write round-trip: the auctus-pipeline gate counts
+  // phone_verified leads, so dropping it here silently wipes dyno's work and the
+  // goal can never reach its target.
+  if (r.phone_verified === true) c.phone_verified = true;
   return Object.keys(c).length ? c : undefined;
 }
 
@@ -155,7 +164,15 @@ function normalizeDeal(raw: Partial<Deal>, key: PipelineKey): Deal {
 export async function readDeals(key: PipelineKey): Promise<DealsFile> {
   try {
     const text = await fs.readFile(dealsPath(key), "utf8");
-    const parsed = JSON.parse(text) as Partial<DealsFile>;
+    // Strip a leading UTF-8 BOM before parsing. PowerShell writers (patch
+    // scripts, agent-run ConvertTo-Json) prepend one, and JSON.parse THROWS on
+    // it — which used to drop into the catch below, return an empty store, and
+    // make addSourcedDeals rebuild the whole pipeline from the BMW CSVs on the
+    // next read: every deal re-created (created reset to today) and every
+    // dyno-set `phone_verified` flag silently wiped. `leads.ts` already strips
+    // the BOM for CSVs; this is the same guard for the JSON store.
+    const clean = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+    const parsed = JSON.parse(clean) as Partial<DealsFile>;
     return {
       pipeline: key,
       updated: parsed.updated || "",
@@ -387,6 +404,98 @@ export async function reconcileStagesFromLog(
   return { moved };
 }
 
+/**
+ * Restore each deal's `channels.phone_verified` from the append-only `log.csv` —
+ * the same durability pattern as `reconcileStagesFromLog`, for dyno's direct-dial
+ * verification. `phone_verified` is the one piece of dyno's work that lives ONLY
+ * in `deals.json` (BMW's CSVs never carry it), so any store rebuild — a BOM'd
+ * write, a re-source, a corrupt file — used to wipe it permanently. Persisting it
+ * as a `phone-verified` / `phone-unverified` event and replaying it here makes it
+ * survive any rebuild, exactly like stage history.
+ *
+ * Log grammar (reuses the standard row `date,company,event,from,to,acv,src,note`):
+ *   - `phone-verified`   → set channels.phone_verified = true. If the `to` cell
+ *                          (cells[4]) holds a phone, it's the corrected direct
+ *                          line — apply it too (verification often fixes the number).
+ *   - `phone-unverified` → set channels.phone_verified = false (a confirmed
+ *                          company main-line, killed from the verified count).
+ * Latest event per company wins (file order is chronological). Idempotent +
+ * mtime-cached; writes only when a flag/phone actually changed.
+ */
+export async function reconcilePhoneVerifiedFromLog(
+  key: PipelineKey,
+  force = false,
+): Promise<{ applied: number }> {
+  if (!PIPELINES[key].logsToCsv) return { applied: 0 };
+  const abs = path.join(getVaultPath(), REL[key].log);
+  let mt = 0;
+  try {
+    mt = (await fs.stat(abs)).mtimeMs;
+  } catch {
+    return { applied: 0 }; // no log yet — nothing to restore
+  }
+  if (!force && mt === (lastVerifyMtime[key] ?? -1)) return lastVerifyReconcile[key] ?? { applied: 0 };
+
+  let text: string;
+  try {
+    text = await fs.readFile(abs, "utf8");
+  } catch {
+    return { applied: 0 };
+  }
+
+  // Latest verify decision per company (verified true/false + optional corrected phone).
+  const latest = new Map<string, { verified: boolean; phone: string; date: string }>();
+  const lines = text.split(/\r?\n/);
+  for (let i = 1; i < lines.length; i++) {
+    if (!lines[i].trim()) continue;
+    const cells = parseCsvLine(lines[i]);
+    const event = (cells[2] || "").trim().toLowerCase();
+    if (event !== "phone-verified" && event !== "phone-unverified") continue;
+    const company = companyKey(cells[1] || "");
+    if (!company) continue;
+    const date = (cells[0] || "").trim();
+    const phone = (cells[4] || "").trim();
+    const prev = latest.get(company);
+    if (!prev || date >= prev.date)
+      latest.set(company, { verified: event === "phone-verified", phone, date });
+  }
+  if (latest.size === 0) {
+    lastVerifyMtime[key] = mt;
+    lastVerifyReconcile[key] = { applied: 0 };
+    return { applied: 0 };
+  }
+
+  const file = await readDeals(key);
+  let applied = 0;
+  for (const d of file.deals) {
+    const decision = latest.get(companyKey(d.title));
+    if (!decision) continue;
+    const ch: DealChannels = { ...(d.channels ?? {}) };
+    let changed = false;
+    if (decision.verified) {
+      if (ch.phone_verified !== true) {
+        ch.phone_verified = true;
+        changed = true;
+      }
+      if (decision.phone && ch.phone !== decision.phone) {
+        ch.phone = decision.phone;
+        changed = true;
+      }
+    } else if (ch.phone_verified === true) {
+      delete ch.phone_verified;
+      changed = true;
+    }
+    if (changed) {
+      d.channels = Object.keys(ch).length ? ch : undefined;
+      applied++;
+    }
+  }
+  if (applied > 0) await writeDeals(key, file);
+  lastVerifyMtime[key] = mt;
+  lastVerifyReconcile[key] = { applied };
+  return { applied };
+}
+
 export async function readAllDeals(): Promise<Record<PipelineKey, DealsFile>> {
   const [auctus, internships] = await Promise.all([
     readDealsWithActivity("auctus"),
@@ -496,10 +605,19 @@ export async function addSourcedDeals(
       let touched = false;
       // Channels: sync to BMW's current handles (phone/email/social/referral) —
       // add what it lacked AND correct stale ones (e.g. a company LinkedIn page
-      // swapped for the DM's `/in/` profile).
-      if (norm.channels && JSON.stringify(norm.channels) !== JSON.stringify(existing.channels)) {
-        existing.channels = norm.channels;
-        touched = true;
+      // swapped for the DM's `/in/` profile). But NEVER let a BMW re-ingest wipe
+      // dyno's verification: `phone_verified` (and `sms_consent`) are owned by
+      // dyno/consent, not BMW, so they don't appear in `norm.channels`. Carry
+      // them forward from the existing deal so refreshing BMW handles can't
+      // silently clear a confirmed direct-dial or a logged SMS consent.
+      if (norm.channels) {
+        const merged: DealChannels = { ...norm.channels };
+        if (existing.channels?.phone_verified === true) merged.phone_verified = true;
+        if (existing.channels?.sms_consent === true) merged.sms_consent = true;
+        if (JSON.stringify(merged) !== JSON.stringify(existing.channels)) {
+          existing.channels = merged;
+          touched = true;
+        }
       }
       // Contact: extend a bare DM name with the title BMW carries ("Name · Title")
       // — but only when the new subtitle is the existing one plus more, so a

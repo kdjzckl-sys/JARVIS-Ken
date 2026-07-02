@@ -4,6 +4,7 @@ import { getVaultPath } from "./vault";
 import { readDealsWithActivity } from "./deals";
 import { ingestBmwLeads } from "./bmwIngest";
 import { PIPELINES, type PipelineKey, type DealsFile } from "@/config/pipelines";
+import { cached } from "./cache";
 
 /**
  * Reader for Lambo's KPI boards. Lambo owns the computation — it regenerates
@@ -137,10 +138,12 @@ async function readBoard(
 
 /** All KPI boards that exist on disk, in declared order. */
 export async function getKpiBoards(): Promise<KpiBoard[]> {
-  const boards = await Promise.all(
-    BOARDS.map((b) => readBoard(b.key, b.rel, b.fallbackTitle)),
-  );
-  return boards.filter((b): b is KpiBoard => b !== null);
+  return cached("kpiBoards", 3000, async () => {
+    const boards = await Promise.all(
+      BOARDS.map((b) => readBoard(b.key, b.rel, b.fallbackTitle)),
+    );
+    return boards.filter((b): b is KpiBoard => b !== null);
+  });
 }
 
 /** Compact money: $4.5k / $12k / $850. */

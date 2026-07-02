@@ -80,26 +80,40 @@ _CLAUDE_ONLY_AGENTS = frozenset(
     {"rolls", "maybach", "chairman", "dyno", "cruise", "apex", "paddock", "spark", "spotter"}
 )
 
-# Per-agent tool grants for the claude engine. Default is read-only — research /
-# audit / draft agents return their brief as text (written by _write_brief), so
-# they never need filesystem writes. ultron + vision are the exception: the
-# autonomous build-loop has to create and modify real code, so they get
-# Write/Edit. The deploy gate is enforced by prompt ("stop before deploy"), not
-# tool removal — Bash is required for tests/build regardless.
+# Per-agent tool grants for the claude engine. Default is read-only — pure
+# research / audit agents return their brief as text (written by _write_brief),
+# so they never need filesystem writes.
+#
+# Two families are the exception:
+#   - ultron + vision: the autonomous build-loop creates and modifies real code.
+#   - the OUTBOUND family (dyno + the channel drafters): their deliverable IS a
+#     file on disk. dyno writes its per-lead routing record to
+#     wiki/raw/agents/dyno/ and updates outbound.json; cruise/apex/paddock/spark
+#     write per-lead first-touch drafts to areas/auctus/<channel>/ and append the
+#     durable `drafted` event to log.csv. Without Write/Edit those writes were
+#     silently blocked ("Write is blocked" in the 06-26 cruise run) and the whole
+#     draft loop produced nothing on disk. draft-only is NOT enforced by removing
+#     Write — there is no send tool; the send verb stays Kenneth's. (Standing
+#     decision: outbound agents need full tools.)
 _CLAUDE_READONLY_TOOLS = "Read Grep Glob Bash"
 _CLAUDE_BUILD_TOOLS = "Read Grep Glob Bash Write Edit"
+_OUTBOUND_AGENTS = ("dyno", "cruise", "apex", "paddock", "spark")
 _CLAUDE_TOOLS_FOR = {
     "ultron": _CLAUDE_BUILD_TOOLS,
     "vision": _CLAUDE_BUILD_TOOLS,
+    **{a: _CLAUDE_BUILD_TOOLS for a in _OUTBOUND_AGENTS},
 }
 
 # Per-agent claude-engine timeout override. A write-enabled build pass (ultron/
 # vision) needs far more than the 10-min default to plan→code→test, so give it
-# 30 min. Still a ceiling per pass, not a full build-until-done loop — repeated
-# passes come from the weekly cron + chain re-fires.
+# 30 min. The outbound agents are just as heavy — dyno verifying + routing a full
+# lead batch, or cruise drafting per-DM sequences, timed out at the 600s default
+# (observed 2026-06-30), so they get the same 30-min ceiling. Still a ceiling per
+# pass, not a build-until-done loop — repeated passes come from cron + chain re-fires.
 _CLAUDE_TIMEOUT_FOR = {
     "ultron": 1800,
     "vision": 1800,
+    **{a: 1800 for a in _OUTBOUND_AGENTS},
 }
 
 

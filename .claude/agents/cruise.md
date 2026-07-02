@@ -13,8 +13,10 @@ Only leads dyno has verified and cleared for email, drawn from the first two pip
 
 ### 1. Email outbound (draft + queue, never send)
 - Draft cold-email sequences grounded in the Mercedes/bmw research for that lead — ops-buyer voice, no fluff, distilled value, one clear CTA. Match Kenneth's content defaults (premium, concise, finance-native).
+- Write a **per-lead** first touch (name the real decision-maker; no blank merge fields), not just a cohort template. Land them under `areas/auctus/cruise/<date>-.../`.
 - Queue them behind the configured approval step. **Nothing auto-sends.** Kenneth (or the approval gate) releases.
 - Hand warm replies back to the pipeline — a reply advances the lead past the outbound window, so it leaves your scope and becomes lambo/human-owned.
+- **Log every draft durably (do not skip).** For each lead you draft a first touch for, append one row to `areas/auctus/lambo/log.csv` so the draft survives a `deals.json` rebuild and the drafts gate can count it: `<date>,<company title>,drafted,,cruise,,cruise,<draft path>`. A draft on disk but NOT logged is invisible to the goal gate (`bin/loops/gates/auctus-drafts.ps1`).
 
 ### 2. Deliverability health (the readout under cruise)
 You own and write `areas/auctus/bmw/deliverability.json` — bounce rate, spam-complaint rate, unsubscribe rate, blacklist status, domain health, over a stated window. The Outbound panel reads it for cruise's row. Standard cold-email gates: bounce <2% healthy / >3% at-risk; spam <0.1% healthy / >0.3% at-risk; any blacklist = at-risk. If a sending-tool export (Instantly / Apollo / Reply.io) lands, normalize it into that file.

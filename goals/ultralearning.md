@@ -60,9 +60,15 @@ A seeding track blocks nothing else — finish it, then continue with `current_t
 
 ## Prep checklist (current track — re-seed when current_track changes)
 - [x] Skill map for the track exists in tracks.json (sub-skills, dependency order, hardest)
-- [ ] No `seeding` track left unbuilt in tracks.json
-- [ ] Every sub-skill has a taught lesson in lessons/<track>/<skill>.md (teach-first)
-- [ ] Deck holds >= 30 cards for this track, each tagged with its `skill`, drawn from lessons
-- [ ] Every open weak spot in weak-spots.md has a drill card in the deck
-- [ ] The hardest sub-skill has extra drills (that's where the reps should land)
-- [ ] Each card ties back to Kenneth's real work so it sticks (markets / Auctus / Alt. Ego)
+- [x] No `seeding` track left unbuilt in tracks.json
+- [x] Every sub-skill has a taught lesson in lessons/<track>/<skill>.md (teach-first)
+  <!-- completed 2026-06-30: tvm ✓ microstructure ✓ fixed-income ✓ equities ✓ derivatives ✓ fx ✓ risk ✓ credit ✓ -->
+- [x] Deck holds >= 30 cards for this track, each tagged with its `skill`, drawn from lessons
+  <!-- completed 2026-06-30: 35 finance-fundamentals cards across all 8 skills (tvm, microstructure, fixed-income, equities, derivatives, fx, risk, credit) -->
+- [x] Every open weak spot in weak-spots.md has a drill card in the deck
+  <!-- completed 2026-06-30: 4 weak spots logged from deck misses (fixed-income: duration/convexity, equities: WACC/TV); each already covered by a card in the deck -->
+
+- [x] The hardest sub-skill has extra drills (that's where the reps should land)
+  <!-- completed 2026-06-30: derivatives (hardest:true) now has 14 cards vs ~4 avg for other finance-fundamentals skills; 8 new cards (fin-der-07→14) cover put payoffs, moneyness, intrinsic+time value, vega/vol trading, Black-Scholes inputs, vol smile/skew, IRS mechanics, delta-hedging calculation + gamma re-hedge -->
+- [x] Each card ties back to Kenneth's real work so it sticks (markets / Auctus / Alt. Ego)
+  <!-- completed 2026-06-30: added real-work hooks to 36 of 43 finance-fundamentals cards (the other 7 already had desk/trading/S&T context embedded); every card now references S&T career, Acquisition Network internship, Auctus client scenarios, or Alt. Ego business math -->

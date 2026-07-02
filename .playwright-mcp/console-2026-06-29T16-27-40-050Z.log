@@ -1,0 +1,145 @@
+[    6407ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:25630
+[    7380ms] [WARNING] ../../node_modules/onnxruntime-web/dist/ort.min.js
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/client/dev/hot-reloader/app/hot-reloader-app.js:241
+[    7381ms] [WARNING] ../../node_modules/onnxruntime-web/dist/ort.wasm.min.js
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/client/dev/hot-reloader/app/hot-reloader-app.js:241
+[    9589ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[   12962ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[   16843ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[   21459ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[   32669ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[   41619ms] [WARNING] WebSocket connection to 'ws://localhost:8300/' failed: WebSocket is closed before the connection is established. @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:255
+[   43045ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[   44873ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[   48164ms] [LOG] VAD | debug > initializing vad @ webpack-internal:///(app-pages-browser)/../../node_modules/@ricky0123/vad-web/dist/logging.js:4
+[   48166ms] [LOG] VAD | debug > initializing vad @ webpack-internal:///(app-pages-browser)/../../node_modules/@ricky0123/vad-web/dist/logging.js:4
+[   48258ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[   50555ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[   52634ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[   59358ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[   61521ms] [LOG] VAD | debug > vad is initialized @ webpack-internal:///(app-pages-browser)/../../node_modules/@ricky0123/vad-web/dist/logging.js:4
+[   61522ms] [LOG] VAD | debug > vad is initialized @ webpack-internal:///(app-pages-browser)/../../node_modules/@ricky0123/vad-web/dist/logging.js:4
+[   61524ms] [LOG] VAD | debug > initializing micVAD @ webpack-internal:///(app-pages-browser)/../../node_modules/@ricky0123/vad-web/dist/logging.js:4
+[   61581ms] [LOG] VAD | debug > initializing micVAD @ webpack-internal:///(app-pages-browser)/../../node_modules/@ricky0123/vad-web/dist/logging.js:4
+[   61617ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[   65115ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[   99709ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/client/dev/hot-reloader/app/hot-reloader-app.js:196
+[   99894ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[   99913ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  110569ms] [WARNING] ../../node_modules/onnxruntime-web/dist/ort.min.js
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../node_modules/onnxruntime-web/dist/ort.min.js
+../../node_modules/@ricky0123/vad-web/dist/non-real-time-vad.js
+../../node_modules/@ricky0123/vad-web/dist/index.js
+./hooks/useVoiceCapture.ts
+./components/OrbStage.tsx
+./components/OrbStageLazy.tsx @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/client/dev/hot-reloader/app/hot-reloader-app.js:241
+[  110577ms] [WARNING] ../../node_modules/onnxruntime-web/dist/ort.wasm.min.js
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../node_modules/onnxruntime-web/dist/ort.wasm.min.js
+../../node_modules/@ricky0123/vad-web/dist/real-time-vad.js
+../../node_modules/@ricky0123/vad-web/dist/index.js
+./hooks/useVoiceCapture.ts
+./components/OrbStage.tsx
+./components/OrbStageLazy.tsx @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/client/dev/hot-reloader/app/hot-reloader-app.js:241
+[  110579ms] [LOG] [Fast Refresh] done in 10871ms @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/client/dev/report-hmr-latency.js:13
+[  119598ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  119599ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  122953ms] [WARNING] ../../node_modules/onnxruntime-web/dist/ort.min.js
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/client/dev/hot-reloader/app/hot-reloader-app.js:241
+[  122964ms] [WARNING] ../../node_modules/onnxruntime-web/dist/ort.wasm.min.js
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/client/dev/hot-reloader/app/hot-reloader-app.js:241
+[  123453ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/client/dev/hot-reloader/app/hot-reloader-app.js:196
+[  137536ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  137539ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  141900ms] [WARNING] ../../node_modules/onnxruntime-web/dist/ort.min.js
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../node_modules/onnxruntime-web/dist/ort.min.js
+../../node_modules/@ricky0123/vad-web/dist/non-real-time-vad.js
+../../node_modules/@ricky0123/vad-web/dist/index.js
+./hooks/useVoiceCapture.ts
+./components/OrbStage.tsx
+./components/OrbStageLazy.tsx @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/client/dev/hot-reloader/app/hot-reloader-app.js:241
+[  141901ms] [WARNING] ../../node_modules/onnxruntime-web/dist/ort.wasm.min.js
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../node_modules/onnxruntime-web/dist/ort.wasm.min.js
+../../node_modules/@ricky0123/vad-web/dist/real-time-vad.js
+../../node_modules/@ricky0123/vad-web/dist/index.js
+./hooks/useVoiceCapture.ts
+./components/OrbStage.tsx
+./components/OrbStageLazy.tsx @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/client/dev/hot-reloader/app/hot-reloader-app.js:241
+[  142540ms] [LOG] [Fast Refresh] done in 19087ms @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/client/dev/report-hmr-latency.js:13
+[  145474ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  147150ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  152958ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  155002ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  163349ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  166596ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  186292ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  215451ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  267315ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  317298ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/client/dev/hot-reloader/app/hot-reloader-app.js:196
+[  324592ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  324649ms] [WARNING] ../../node_modules/onnxruntime-web/dist/ort.min.js
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../node_modules/onnxruntime-web/dist/ort.min.js
+../../node_modules/@ricky0123/vad-web/dist/non-real-time-vad.js
+../../node_modules/@ricky0123/vad-web/dist/index.js
+./hooks/useVoiceCapture.ts
+./components/OrbStage.tsx
+./components/OrbStageLazy.tsx @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/client/dev/hot-reloader/app/hot-reloader-app.js:241
+[  324650ms] [WARNING] ../../node_modules/onnxruntime-web/dist/ort.wasm.min.js
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../node_modules/onnxruntime-web/dist/ort.wasm.min.js
+../../node_modules/@ricky0123/vad-web/dist/real-time-vad.js
+../../node_modules/@ricky0123/vad-web/dist/index.js
+./hooks/useVoiceCapture.ts
+./components/OrbStage.tsx
+./components/OrbStageLazy.tsx @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/client/dev/hot-reloader/app/hot-reloader-app.js:241
+[  327826ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  332151ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/client/dev/hot-reloader/app/hot-reloader-app.js:196
+[  407721ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  407774ms] [WARNING] ../../node_modules/onnxruntime-web/dist/ort.min.js
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../node_modules/onnxruntime-web/dist/ort.min.js
+../../node_modules/@ricky0123/vad-web/dist/non-real-time-vad.js
+../../node_modules/@ricky0123/vad-web/dist/index.js
+./hooks/useVoiceCapture.ts
+./components/OrbStage.tsx
+./components/OrbStageLazy.tsx @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/client/dev/hot-reloader/app/hot-reloader-app.js:241
+[  407777ms] [WARNING] ../../node_modules/onnxruntime-web/dist/ort.wasm.min.js
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../node_modules/onnxruntime-web/dist/ort.wasm.min.js
+../../node_modules/@ricky0123/vad-web/dist/real-time-vad.js
+../../node_modules/@ricky0123/vad-web/dist/index.js
+./hooks/useVoiceCapture.ts
+./components/OrbStage.tsx
+./components/OrbStageLazy.tsx @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/client/dev/hot-reloader/app/hot-reloader-app.js:241
+[  407782ms] [LOG] [Fast Refresh] done in 75629ms @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/client/dev/report-hmr-latency.js:13
+[  407802ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/client/dev/hot-reloader/app/hot-reloader-app.js:196
+[  407830ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  415192ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  417247ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  422772ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  425111ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  430170ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  432667ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  438032ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  440907ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[  445942ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82

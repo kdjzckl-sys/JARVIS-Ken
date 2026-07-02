@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { renderMarkdownSafe } from "../../lib/markdown.mjs";
+import { cockpitFetch } from "@/lib/cockpitFetch";
 
 /**
  * "Ask Kenny" — the learn-more box on the markets terminal. Kenneth types
@@ -36,7 +37,7 @@ export function AskKenny() {
     setQuestion("");
 
     try {
-      const r = await fetch("/api/markets/ask", {
+      const r = await cockpitFetch("/api/markets/ask", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ question: q }),

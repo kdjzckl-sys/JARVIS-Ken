@@ -3,3 +3,5 @@
 - 2026-06-22 13:43 | write a response to the user about not being Canada | slug: write-a-response-to-the-user-about-not-being-can
 - 2026-06-22 14:31 | write a joke | slug: write-a-joke
 - 2026-06-26 11:43 | rewrite the sentence about teeth | slug: rewrite-the-sentence-about-teeth
+- 2026-06-29 12:18 | develop the premise of an idea | slug: develop-the-premise-of-an-idea
+- 2026-06-29 13:02 | write five emails, one for Uncle Kingston | slug: write-five-emails-one-for-uncle-kingston

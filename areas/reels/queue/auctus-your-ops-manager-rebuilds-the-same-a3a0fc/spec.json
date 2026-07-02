@@ -1,0 +1,27 @@
+{
+  "brand": "auctus",
+  "hook": "Your ops manager rebuilds the same report every Monday morning.",
+  "cards": [
+    {
+      "text": "Pull from three systems.",
+      "sub": "Format it. Email it. Wait for feedback."
+    },
+    {
+      "text": "Next Monday, same thing.",
+      "sub": "Since Q3 2023."
+    },
+    {
+      "text": "That's 200 hours a year on a report.",
+      "sub": "An agent does it overnight."
+    }
+  ],
+  "outro": "We automate the Monday report so your team works on what actually moves the business.",
+  "secondsPerCard": 2.6,
+  "caption": "Repeatable doesn't mean it should be manual. Your best people are too expensive to spend on copy-paste. → Auctus Systems & Ops",
+  "hashtags": [
+    "#opsautomation",
+    "#agenticAI",
+    "#businessops",
+    "#productivity"
+  ]
+}

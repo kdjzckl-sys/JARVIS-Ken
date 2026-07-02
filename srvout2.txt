@@ -1,0 +1,12 @@
+Alt. Ego backend listening on http://localhost:3098
+  Provider: anthropic
+  Model:    claude-haiku-4-5-20251001
+  Has key:  false
+  Courses:  GET /api/courses/all · /platform/:id · /health · POST /reload
+  Native:   GET /api/native-courses/all · /course/:slug · /match · POST /reload
+  Progress: POST /api/native-courses/:slug/module/:moduleId/submit · GET /:slug/progress
+  Creds:    POST /api/credentials/mint · GET /verify · /list · /:id · /cert/:id
+  Geocode:  GET /api/geocode?q=
+  Profile:  GET /api/profile · PUT /api/profile
+  Cred sig: configured
+  Data:     flat-file (local dev fallback)

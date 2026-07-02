@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getPlaygroundState, requestNewTrack } from "@/lib/playground";
+import { requireCockpitRequest } from "@/lib/cockpitGuard";
 
 export const dynamic = "force-dynamic";
 
@@ -9,6 +10,10 @@ export const dynamic = "force-dynamic";
  * Until then the HUD shows the track as "building". Returns the new state.
  */
 export async function POST(req: Request) {
+  // CSRF: registers a new track + points the overnight loop at it. [Ultron audit] Guard first.
+  const blocked = requireCockpitRequest(req);
+  if (blocked) return blocked;
+
   try {
     const { subject } = (await req.json()) as { subject?: string };
     if (!subject || !subject.trim()) {

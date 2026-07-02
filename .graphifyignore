@@ -1,0 +1,65 @@
+# .graphifyignore — keeps the crown jewels out of any graphify extraction.
+# Honored with gitignore last-match-wins semantics (detect.py). Belt-and-suspenders
+# on top of scoping the build input to code directories: code is AST-only (no
+# egress), but docs/markdown/json would hit the cloud LLM semantic pass — so the
+# sensitive corpus is excluded outright. (Ultron supply-chain audit, 2026-07-01, P1.)
+
+# --- Crown jewels: never ship to a semantic-extraction LLM ---
+areas/learning/security-ledger.md
+decisions/
+memory.md
+compass.md
+areas/**/*.json
+areas/**/deals.json
+inbox.md
+
+# --- Secrets / credentials (defense in depth over .gitignore) ---
+**/.env
+**/.env.*
+**/client_secret*.json
+**/credentials*.json
+**/token*.json
+**/gcp-oauth*.json
+
+# --- Non-code corpus that would trigger the LLM doc pass ---
+# The JARVIS second brain + journal are knowledge, not code — exclude from graphs.
+JARVIS/wiki/
+journal/
+goals/
+areas/
+
+# --- Doc/data/image types: force a pure-AST CODE graph (no cloud semantic pass) ---
+# Code (.ts/.tsx/.js/.mjs/.py/.ps1/.css/.json) is parsed locally by tree-sitter.
+# Docs/data/images are what trigger graphify's cloud LLM semantic-extraction pass,
+# so excluding them keeps the whole build offline + zero-egress. (Ultron P1.)
+*.md
+*.mdx
+*.qmd
+*.rst
+*.txt
+*.pdf
+*.html
+*.htm
+*.yaml
+*.yml
+*.docx
+*.xlsx
+*.csv
+*.jsonl
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.ico
+*.webp
+
+# --- Regenerable / vendored ---
+**/node_modules/
+**/graphify-out/
+**/.next/
+**/dist/
+**/build/
+**/.git/
+runtime/
+JARVIS/.obsidian/

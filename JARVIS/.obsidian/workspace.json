@@ -8,25 +8,12 @@
         "type": "tabs",
         "children": [
           {
-            "id": "b30a1e787db6adf2",
-            "type": "leaf",
-            "state": {
-              "type": "bases",
-              "state": {
-                "file": "Untitled.base",
-                "viewName": "Table"
-              },
-              "icon": "lucide-table",
-              "title": "Untitled"
-            }
-          },
-          {
-            "id": "ccae23807a3405c0",
+            "id": "d67956720d37fc96",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki/raw/agents/kenny/2026-06-22-markets-postclose.md",
+                "file": "wiki/raw/agents/structuro/2026-05-29-athlete-who-trains.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -41,7 +28,17 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "2026-06-22-markets-postclose"
+              "title": "2026-05-29-athlete-who-trains"
+            }
+          },
+          {
+            "id": "5b7c0b8c2158b413",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
             }
           }
         ],
@@ -216,44 +213,45 @@
       "bases:Create new base": false
     }
   },
-  "active": "ccae23807a3405c0",
+  "active": "5b7c0b8c2158b413",
   "lastOpenFiles": [
-    "wiki/raw/agents/kenny/2026-06-23-markets-midday.md",
-    "wiki/raw/agents/kenny/2026-06-22-markets-preclose.md",
-    "wiki/raw/agents/kenny/markets-2026-06-19-post-close.md",
-    "wiki/raw/agents/spotter/2026-06-22-sureflow-baseline-ai-agency-in-a-box.md",
-    "wiki/raw/agents/ferrari/2026-06-22-creator-seeding-native-review-spec.md",
-    "wiki/raw/agents/extro/2026-06-22-quiet-scan-crm-empty-seed-drafts.md",
-    "wiki/raw/agents/chairman/2026-06-22-executive-brief.md",
-    "wiki/raw/agents/mercedes/2026-05-20-real-estate.md",
-    "wiki/raw/agents/chairman/2026-06-20-executive-brief.md",
-    "wiki/raw/agents/chairman",
-    "wiki/raw/agents/vision/2026-06-20-postgres-security-definer-search-path-postgrest.md",
-    "wiki/raw/agents/pagani/2026-06-20-altego-production-package-reel-c1-creator-kit.md",
-    "wiki/raw/agents/midas/2026-06-20-altego-faceless-archetype-reel.md",
-    "wiki/raw/agents/midas/2026-05-21-cluely-variant-pack-founder-character.md",
-    "wiki/raw/agents/pagani",
-    "wiki/raw/agents/midas/2026-06-20-8week-launch-engine-execution.md",
-    "wiki/raw/agents/midas/2026-06-20-8week-launch-engine-execution.md.tmp.25260.dc35e954205d",
-    "wiki/raw/agents/aston/2026-06-20-re-ops-4piece-ig-linkedin.md",
-    "wiki/raw/agents/ferrari/2026-06-20-alt-ego-8week-launch-engine.md",
-    "wiki/raw/agents/bugatti/2026-06-20-competitor-identity-intelligence.md",
-    "wiki/raw/agents/kenny/2026-06-20-markets-postclose.md",
-    "wiki/raw/agents/kenny/2026-06-20-markets-post-close.md",
-    "wiki/raw/agents/kenny/2026-06-20-markets-close.md",
-    "wiki/raw/agents/kenny/2026-06-20-markets-preclose.md",
-    "wiki/raw/agents/kenny/2026-06-20-precloserun.md",
-    "wiki/raw/web/2026-06-20-finetuning-vision-language-action-models-requires-fewer-laye.md",
-    "wiki/raw/web/2026-06-20-temporary-cloudflare-accounts-for-ai-agents.md",
-    "wiki/raw/web/2026-06-20-ubisoft-co-founder-claude-guillemot-has-died-in-a-plane-cras.md",
-    "wiki/raw/web/2026-06-20-us-scientist-john-jumper-to-leave-google-deepmind-for-anthro.md",
-    "wiki/raw/agents/kenny/2026-06-18-markets-close.md.tmp.39956.49686dd56836",
-    "wiki/raw/agents/kenny/2026-06-18-markets-midday.md.tmp.9912.e6eb5299bef4",
+    "wiki/raw/agents/structuro/2026-05-29-athlete-who-trains.md",
+    "wiki/raw/agents/kenny/2026-07-01-markets-postclose.md",
+    "wiki/raw/agents/midas/2026-07-01-altego-reel-production.md",
+    "wiki/raw/agents/ultron/2026-07-01-jarvis-cockpit-csrf-hardening.md",
+    "wiki/raw/agents/ultron/2026-07-01-jarvis-cockpit-csrf-hardening.md.tmp.36996.d9b93e00c998",
+    "wiki/raw/agents/aston/2026-07-01-auctus-build-demo-listicle-batch.md",
+    "Untitled 1.base",
     "Untitled.canvas",
     "Untitled.base",
-    "wiki/raw/agents/maybach",
-    "wiki/raw/agents/vision/2026-06-16-alt-ego-production-readiness-standard.md.tmp.27240.fa3be0f62295",
-    "wiki/index.md.tmp.23704.73ba59237d9d",
-    "wiki/index.md.tmp.23704.884577d8213d"
+    "graphify-out/_COMMUNITY_Community 0.md",
+    "graphify-out/obsidian/graph.canvas",
+    "graphify-out/obsidian/_COMMUNITY_Community 201.md",
+    "graphify-out/obsidian/_COMMUNITY_Community 45.md",
+    "graphify-out/obsidian/_COMMUNITY_Community 168.md",
+    "graphify-out/obsidian/_COMMUNITY_Community 53.md",
+    "graphify-out/obsidian/_COMMUNITY_Community 21.md",
+    "graphify-out/obsidian/_COMMUNITY_Community 167.md",
+    "graphify-out/obsidian/_COMMUNITY_Community 166.md",
+    "graphify-out/obsidian/_COMMUNITY_Community 76.md",
+    "graphify-out/obsidian/_COMMUNITY_Community 9.md",
+    "graphify-out/obsidian/_COMMUNITY_Community 200.md",
+    "graphify-out/obsidian/_COMMUNITY_Community 25.md",
+    "graphify-out/obsidian/_COMMUNITY_Community 165.md",
+    "graphify-out/obsidian/_COMMUNITY_Community 199.md",
+    "graphify-out/obsidian/_COMMUNITY_Community 131.md",
+    "graphify-out/obsidian/_COMMUNITY_Community 164.md",
+    "graphify-out/obsidian/_COMMUNITY_Community 44.md",
+    "graphify-out/obsidian/_COMMUNITY_Community 98.md",
+    "graphify-out/obsidian/_COMMUNITY_Community 66.md",
+    "graphify-out/obsidian/_COMMUNITY_Community 4.md",
+    "graphify-out/obsidian/_COMMUNITY_Community 24.md",
+    "graphify-out/obsidian",
+    "graphify-out/graph.html",
+    "wiki/index.md.tmp.13724.34cafb52135f",
+    "wiki/index.md.tmp.13724.a12b34c5eb01",
+    "wiki/raw/agents/chairman",
+    "wiki/raw/agents/pagani",
+    "wiki/raw/agents/midas/2026-06-20-8week-launch-engine-execution.md.tmp.25260.dc35e954205d"
   ]
 }

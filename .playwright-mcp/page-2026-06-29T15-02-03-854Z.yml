@@ -1,0 +1,159 @@
+- generic [active] [ref=e1]:
+  - button "Skip to content" [ref=e2] [cursor=pointer]:
+    - generic [ref=e3]: Skip to content
+  - navigation [ref=e5]:
+    - generic [ref=e6]:
+      - link "CarGurus Logo Homepage Link" [ref=e7] [cursor=pointer]:
+        - /url: https://www.cargurus.com/
+        - img "CarGurus Logo Homepage Link" [ref=e8]
+      - menubar [ref=e19]:
+        - menuitem "Buy" [ref=e20] [cursor=pointer]:
+          - generic [ref=e21]: Buy
+        - menuitem "Sell" [ref=e22] [cursor=pointer]:
+          - generic [ref=e23]: Sell
+        - menuitem "Finance" [ref=e24] [cursor=pointer]:
+          - generic [ref=e25]: Finance
+        - menuitem "Research" [ref=e26] [cursor=pointer]:
+          - generic [ref=e27]: Research
+        - menuitem "Ask Guru" [ref=e29] [cursor=pointer]:
+          - generic "Ask Guru" [ref=e30]:
+            - generic [ref=e31]: Ask
+            - img [ref=e33]
+      - menu [ref=e41]:
+        - menuitem "Saved Cars" [ref=e42]:
+          - generic [ref=e43]:
+            - link "Saved Cars" [ref=e45] [cursor=pointer]:
+              - /url: /Cars/inventorylisting/mySaved.action?pid=sl_navbar
+              - img [ref=e46]: 
+            - tooltip:
+              - text: Saved cars & searches
+              - generic:
+                - img
+        - menuitem "Sign in / Register" [ref=e48]:
+          - link "Sign in / Register" [ref=e49] [cursor=pointer]:
+            - /url: /Cars/sso/login?redirectUrl=%2FCars%2Fnew%2Fnl_New_Mercedes-Benz-SL-Class-d84
+            - generic [ref=e50]: Sign in / Register
+          - text: 
+  - main [ref=e51]:
+    - navigation:
+      - navigation "Breadcrumbs"
+    - generic [ref=e52]:
+      - generic [ref=e54]:
+        - heading "Looks like you're lost on" [level=1] [ref=e55]
+        - paragraph [ref=e56]: Find your way to a great deal on your next car—no GPS required.
+        - link "Head Home" [ref=e58] [cursor=pointer]:
+          - /url: /
+      - generic [ref=e61]:
+        - heading "We take the guesswork out" [level=2] [ref=e63]
+        - generic [ref=e64]:
+          - generic [ref=e65]:
+            - generic [ref=e71]:
+              - heading "Know the real deal" [level=4] [ref=e72]
+              - paragraph [ref=e73]: Our algorithm rates just 30% of cars a good or great deal.
+            - generic [ref=e79]:
+              - heading "Finance in advance" [level=4] [ref=e80]
+              - paragraph [ref=e81]: View personalized, real rates before you even talk to a dealer.
+            - generic [ref=e87]:
+              - heading "See the details that matter" [level=4] [ref=e88]
+              - paragraph [ref=e89]: Accident history, price drops, days on lot… find it all here.
+          - paragraph [ref=e91]: Finance in Advance is a product of CarGurus, Inc. Subject to final agreement between you & dealership. Financing not completed on site. Pre-qualification and rates subject to your acceptance and satisfaction of terms and conditions of participating lender.
+  - generic [ref=e94]:
+    - generic [ref=e95]:
+      - banner [ref=e96]: Connect with us
+      - generic [ref=e97]:
+        - link "Facebook" [ref=e98] [cursor=pointer]:
+          - /url: https://www.facebook.com/cargurus/
+          - img [ref=e99]
+        - link "X" [ref=e101] [cursor=pointer]:
+          - /url: https://www.x.com/cargurus/
+          - img [ref=e102]
+        - link "YouTube" [ref=e104] [cursor=pointer]:
+          - /url: https://www.youtube.com/cargurus
+          - img [ref=e105]
+        - link "Instagram" [ref=e107] [cursor=pointer]:
+          - /url: https://www.instagram.com/cargurus/
+          - img [ref=e108]
+        - link "Linkedin" [ref=e110] [cursor=pointer]:
+          - /url: https://www.linkedin.com/company/cargurus
+          - img [ref=e111]
+        - link "TikTok" [ref=e113] [cursor=pointer]:
+          - /url: https://www.tiktok.com/@cargurus
+          - img [ref=e114]
+    - generic [ref=e117]:
+      - banner [ref=e118]: Download our app
+      - generic [ref=e119]:
+        - link "Download on the App Store" [ref=e120] [cursor=pointer]:
+          - /url: https://itunes.apple.com/us/app/cargurus/id814517475?ls=1
+          - img "Download on the App Store" [ref=e121]
+        - link "Get it on Google Play" [ref=e122] [cursor=pointer]:
+          - /url: https://cargurus.onelink.me/B6Vh/ca40db53
+          - img "Get it on Google Play" [ref=e123]
+  - contentinfo [ref=e124]:
+    - generic [ref=e125]:
+      - generic [ref=e127]:
+        - generic [ref=e128]:
+          - heading "Company" [level=4] [ref=e129]
+          - list [ref=e130]:
+            - listitem [ref=e131]:
+              - link "About CarGurus" [ref=e132] [cursor=pointer]:
+                - /url: /about/cargurus
+            - listitem [ref=e133]:
+              - link "Our team" [ref=e134] [cursor=pointer]:
+                - /url: /about/our-team
+            - listitem [ref=e135]:
+              - link "Press" [ref=e136] [cursor=pointer]:
+                - /url: /about/press
+            - listitem [ref=e137]:
+              - link "Investor relations" [ref=e138] [cursor=pointer]:
+                - /url: https://investors.cargurus.com/
+            - listitem [ref=e139]:
+              - link "Price trends" [ref=e140] [cursor=pointer]:
+                - /url: /research/price-trends
+            - listitem [ref=e141]:
+              - link "Careers" [ref=e142] [cursor=pointer]:
+                - /url: https://careers.cargurus.com/us/en
+            - listitem [ref=e143]:
+              - link "Advertise with CarGurus" [ref=e144] [cursor=pointer]:
+                - /url: https://insights.cargurus.com/advertise-with-cargurus
+        - generic [ref=e145]:
+          - heading "For dealers" [level=4] [ref=e146]
+          - list [ref=e147]:
+            - listitem [ref=e148]:
+              - link "Dealer signup" [ref=e149] [cursor=pointer]:
+                - /url: https://dealers.cargurus.com/?utm_source=ConsumerWebsite&utm_medium=Footer&utm_campaign=ConsumerWebsiteFooterDealerSignupUSJan2026&pid=footerLink
+            - listitem [ref=e150]:
+              - link "Dealer resources" [ref=e151] [cursor=pointer]:
+                - /url: https://dealers.cargurus.com/?utm_source=ConsumerWebsite&utm_medium=Footer&utm_campaign=ConsumerWebsiteFooterDealerResourcesUSJan2026&pid=footerLink2
+        - generic [ref=e152]:
+          - heading "Terms" [level=4] [ref=e153]
+          - list [ref=e154]:
+            - listitem [ref=e155]:
+              - link "Terms of use" [ref=e156] [cursor=pointer]:
+                - /url: /about/terms-of-use
+            - listitem [ref=e157]:
+              - link "Privacy policy" [ref=e158] [cursor=pointer]:
+                - /url: /about/privacy-policy
+            - listitem [ref=e159]:
+              - button "Your privacy rights" [ref=e160] [cursor=pointer]
+            - listitem [ref=e161]:
+              - link "Interest-based ads" [ref=e162] [cursor=pointer]:
+                - /url: /about/interest-based-ads
+            - listitem [ref=e163]:
+              - link "Security" [ref=e164] [cursor=pointer]:
+                - /url: /about/security
+        - generic [ref=e165]:
+          - heading "Help" [level=4] [ref=e166]
+          - list [ref=e167]:
+            - listitem [ref=e168]:
+              - link "Help center" [ref=e169] [cursor=pointer]:
+                - /url: https://cargurus.helpscoutdocs.com/
+            - listitem [ref=e170]:
+              - link "Contact us" [ref=e171] [cursor=pointer]:
+                - /url: /about/contact-us
+      - link "Click for the BBB Business Review of this Auto Listing Service in Cambridge MA" [ref=e175] [cursor=pointer]:
+        - /url: https://www.bbb.org/us/ma/cambridge/profile/auto-listing-service/cargurus-inc-0021-139181#sealclick
+        - img "Click for the BBB Business Review of this Auto Listing Service in Cambridge MA" [ref=e176]
+      - button "United States (EN)" [ref=e180] [cursor=pointer]:
+        - text: United States (EN)
+        - img [ref=e182]
+      - paragraph [ref=e186]: © 2026 CarGurus, Inc., All Rights Reserved.

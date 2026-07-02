@@ -1,6 +1,7 @@
 import { readVaultMarkdown } from "@/lib/vault";
 import { getNews, getQuotesFor } from "@/lib/markets";
 import { ALL_INSTRUMENTS, type NewsItem, type Quote } from "@/config/markets";
+import { requireCockpitRequest } from "@/lib/cockpitGuard";
 
 export const dynamic = "force-dynamic";
 
@@ -170,6 +171,12 @@ function buildUserMessage(question: string, quotes: Quote[], read: string | null
 }
 
 export async function POST(req: Request) {
+  // CSRF: spends the server-held NVIDIA key on every call. No state write, but a
+  // hostile tailnet page could burn credits / DoS the key — guard fail-safe.
+  // [Ultron audit] Guard first.
+  const blocked = requireCockpitRequest(req);
+  if (blocked) return blocked;
+
   let body: { question?: unknown };
   try {
     body = (await req.json()) as { question?: unknown };

@@ -1,6 +1,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { getVaultPath } from "./vault";
+import { cached } from "./cache";
 
 /**
  * One goal-stream from the repo-root `goals/` layer (the surface the goal-runner
@@ -27,6 +28,12 @@ function field(text: string, name: string): string | null {
 
 /** Read every goals/*.md (except README) into a typed, sorted list. */
 export async function getGoals(): Promise<Goal[]> {
+  // readdir + readFile + stat over every goal file, hit on SSR and every 4s
+  // poll. Cache the whole list for a few seconds.
+  return cached("goals", 3000, computeGoals);
+}
+
+async function computeGoals(): Promise<Goal[]> {
   const dir = path.join(getVaultPath(), "goals");
   let files: string[];
   try {

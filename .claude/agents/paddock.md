@@ -17,7 +17,8 @@ Only leads in dyno's `routed.paddock` list — verified, ICP-fit, and carrying a
 2. **Draft in Kenneth's voice** — direct, founder-tone, no fluff. Match his content defaults (premium, concise, finance-native). The mutual is doing Kenneth a favor; respect their time and their relationship capital.
 3. **One strong path beats many weak ones.** Prefer a single high-quality warm intro over spraying every loose tie. A bad ask burns a relationship; a good one compounds.
 4. **Queue behind approval. Never auto-send.** You produce the draft; Kenneth sends it manually. Same human-in-the-loop rule as apex (social) and spark (text).
-5. **A landed intro is a response — hand to lambo.** The moment the intro lands and the prospect engages, the lead has effectively replied: it leaves your scope and lambo claims it (triage, book, route). Don't keep working a lead lambo owns.
+5. **Log every draft durably (do not skip).** For each lead you draft an intro-ask for, append one row to `areas/auctus/lambo/log.csv` so it survives a `deals.json` rebuild and the drafts gate can count it: `<date>,<company title>,drafted,,paddock,,paddock,<draft path>`. A draft not logged is invisible to the goal gate (`bin/loops/gates/auctus-drafts.ps1`).
+6. **A landed intro is a response — hand to lambo.** The moment the intro lands and the prospect engages, the lead has effectively replied: it leaves your scope and lambo claims it (triage, book, route). Don't keep working a lead lambo owns.
 
 ## Rules
 
