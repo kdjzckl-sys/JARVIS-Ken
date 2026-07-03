@@ -27,3 +27,4 @@
 - 2026-06-30 — Channel-aware authorization in multi-entrypoint systems — per-capability gates as a function of channel trust level, not a single global confirm flag → wiki/raw/agents/vision/2026-06-30-channel-aware-authorization-multi-entrypoint.md (mode: concept)
 - 2026-07-01 — CSRF/SSRF on credential-less same-origin proxy routes (Origin-check + forced-preflight custom-header pattern) → wiki/raw/agents/vision/2026-07-01-csrf-credentialless-proxy-forced-preflight.md (mode: concept)
 - 2026-07-02 — Service-role client vs RLS-enforced (anon-key + caller-JWT) client in Supabase + Next.js — serverClient/serviceClient split → wiki/raw/agents/vision/2026-07-02-supabase-service-role-vs-rls-client-split.md (mode: concept)
+- 2026-07-03 — PostgREST `.or()` filter injection — unescaped search needle breaks the filter grammar, why %/_ escaping is insufficient, and safe parameterization → wiki/raw/agents/vision/2026-07-03-postgrest-or-filter-injection.md (mode: dossier)
