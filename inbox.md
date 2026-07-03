@@ -54,3 +54,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-07-03 14:24] clipping ingested (auto): **Conformal Policy Control**[2026-07-03 14:39] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-03-markets-preclose.md (turns=8, cost=$1.6053)
 [2026-07-03 14:40] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-03-markets-close-2.md (turns=10, cost=$1.8232)
 [2026-07-03 14:42] vision ran — JARVIS/wiki/raw/agents/vision/2026-07-03-postgrest-or-filter-injection.md (turns=21, cost=$4.837)
+- [2026-07-03 14:41] clipping ingested (auto): **OmniGAIA: Towards Native Omni-Modal AI Agents**

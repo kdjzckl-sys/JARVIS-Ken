@@ -2,7 +2,7 @@
 source_id: 2026-07-03-omnigaia-towards-native-omni-modal-ai-agents
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-07-03-omnigaia-towards-native-omni-modal-ai-agents.md
 queued: 2026-07-03 14:41:20
-status: pending
+status: ingested
 ---
 
 # Brief: OmniGAIA – Omni-Modal Agent Evaluation & Training
