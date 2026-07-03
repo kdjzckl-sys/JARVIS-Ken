@@ -2,8 +2,8 @@
 title: Agentic Evaluation
 type: concept
 created: 2026-06-16
-last_updated: 2026-07-02
-sources: [2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-01-replicatorbench-benchmarking-llm-agents-for-replicability-in, 2026-07-01-dont-gamble-gamble-analytical-framework-adrs, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de]
+last_updated: 2026-07-03
+sources: [2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-01-replicatorbench-benchmarking-llm-agents-for-replicability-in, 2026-07-01-dont-gamble-gamble-analytical-framework-adrs, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de, 2026-07-03-omnigaia-towards-native-omni-modal-ai-agents]
 tags: [ai-evaluation, benchmarking, multi-agent, quality-control]
 status: stub
 ---
@@ -103,6 +103,22 @@ This adds a domain-capability dimension to the evaluation space: JADE / multi-di
 
 Pairs with [[gui-agent-domain-bias]] (GUIDE, arXiv:2603.26266): both papers identify domain-specific visual context as a primary capability bottleneck; both propose inference-time remediation (visual feedback here; Video-RAG injection in GUIDE). See [[2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de]].
 
+## OmniGAIA: omni-modal reasoning + tool execution evaluation (arXiv:2602.22897)
+
+Where the six-layer hierarchy above (JADE / multi-dimensional reasoning quality / ReplicatorBench / GAMBLe / PRIME / GameDevBench) addresses *how well agents evaluate and reason in text and 2D visual domains*, OmniGAIA extends the frontier to the full omni-modal stack — video + audio + image + language, simultaneously, with multi-turn tool execution.
+
+**The benchmark gap this fills:** current evaluation benchmarks measure reasoning quality, output evidence-grounding, retrieval capability, component-pairing, social bias, and visual software capability — all in settings where the primary input is text or vision-language. OmniGAIA benchmarks the capability that none of these address: does the agent maintain coherent cross-modal reasoning (video ↔ audio ↔ image) while executing multi-step tool calls in a single task?
+
+**OmniGAIA construction:** "omni-modal event graph" approach synthesizes complex multi-hop queries from real-world data, requiring cross-modal reasoning and external tool integration. Each query demands the agent simultaneously draw on video, audio, and image content — none of the prior six evaluation layers test this.
+
+**OmniAtlas agent:** native omni-modal foundation agent trained on:
+1. Hindsight-guided tree exploration — synthesizes training trajectories via exploratory search with retrospective labeling
+2. OmniDPO — fine-grained error correction on multi-modal trajectories
+
+Demonstrates that open-source model tool-use can be materially improved in the omni-modal setting. Abstract only — quantitative benchmark numbers not in clipping.
+
+This extends the evaluation hierarchy to a **seventh dimension — omni-modal capability evaluation** (does the agent handle video+audio+image simultaneously alongside tool use?). Unlike the prior six layers (which are evaluation methodology layers), this is a *capability domain* layer: an agent can pass all six evaluation quality layers in text/vision tasks and still fail at omni-modal benchmarks because the underlying capability doesn't exist in bi-modal-only models. See [[omni-modal-agents]] for the concept hub.
+
 ## Connections
 
 - [[jarvis]] — dispatch architecture this concept applies to
@@ -114,7 +130,9 @@ Pairs with [[gui-agent-domain-bias]] (GUIDE, arXiv:2603.26266): both papers iden
 - [[adrs-component-selection]] — ADRS component-selection concept hub; GAMBLe framework
 - [[agentic-rl-training]] — training-time complement: training paradigm > model scale (LiteResearcher); pairs with GAMBLe's inference-time finding
 - [[gui-agent-domain-bias]] — companion domain-capability finding; visual context bottleneck in GUI/computer-use agents; GUIDE's Video-RAG remediation parallels GameDevBench's visual feedback approach
+- [[omni-modal-agents]] — concept hub for unified video+audio+image+language agents; OmniGAIA is the founding source for omni-modal evaluation
 - [[2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha]] — founding source for the multi-dimensional reasoning quality framework
 - [[2026-07-01-dont-gamble-gamble-analytical-framework-adrs]] — founding source for ADRS component-selection framework
 - [[2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr]] — founding source for PRIME social-bias evaluation axis
 - [[2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de]] — GameDevBench founding source for multimodal software-dev capability evaluation
+- [[2026-07-03-omnigaia-towards-native-omni-modal-ai-agents]] — OmniGAIA founding source for omni-modal evaluation axis
