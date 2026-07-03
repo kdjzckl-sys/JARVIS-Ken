@@ -7,3 +7,4 @@
 - 2026-06-30 10:10 | [audit mode] Mini-audit (Wire 2): the attack class channel-aware-authorization-m | slug: audit-mode-mini-audit-wire-2-the-attack-class-ch
 - 2026-07-01 11:10 | [audit mode] Mini-audit (Wire 2): the attack class 'CSRF on credential-less same | slug: audit-mode-mini-audit-wire-2-the-attack-class-cs
 - 2026-07-03 14:40 | [audit mode] BOUNDED retry of the Jul-2 service-role/RLS audit that timed out at | slug: audit-mode-bounded-retry-of-the-jul-2-service-ro
+- 2026-07-03 14:51 | [audit mode] Mini-audit (Wire 2): the attack class 'postgrest-or-filter-injectio | slug: audit-mode-mini-audit-wire-2-the-attack-class-po

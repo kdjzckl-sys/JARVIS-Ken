@@ -8,6 +8,11 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-07-03] skip | AI saves about 3% of your hours, and almost none of it reaches the money
+
+- Source: `raw/web/2026-07-03-ai-saves-about-3-of-your-hours-and-almost-none-of-it-reaches.md`. Auto-clipped HN listing (auto-feed tag). Article body not captured — content is title + "Comments" only. No claims extractable.
+- Reason: Failed capture. Re-clip the actual study at okaneland.com/study/ai-productivity-roi-at-work/ to ingest.
+
 ## [2026-07-03] ingest | OmniGAIA: Towards Native Omni-Modal AI Agents (arXiv:2602.22897)
 
 - Source: `raw/web/2026-07-03-omnigaia-towards-native-omni-modal-ai-agents.md`. arXiv cs.AI preprint, v3 (replace). Abstract only — full paper not clipped. Auto-clipped from arXiv cs.AI feed.
