@@ -51,4 +51,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-07-03 14:37] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-07-03-executive-brief.md (turns=33, cost=$1.2258)
 [2026-07-03 14:37] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-03-markets-preclose.md (turns=6, cost=$1.5762)
 [2026-07-03 14:38] Vision→Ultron (Wire 2): postgrest-or-filter-injection applies to auctus (leadgen-enterprise + PropSignal) — consider a focused mini-audit for this injection class. Brief: JARVIS/wiki/raw/agents/vision/2026-07-03-postgrest-or-filter-injection.md
-- [2026-07-03 14:24] clipping ingested (auto): **Conformal Policy Control**
+- [2026-07-03 14:24] clipping ingested (auto): **Conformal Policy Control**[2026-07-03 14:39] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-03-markets-preclose.md (turns=8, cost=$1.6053)
