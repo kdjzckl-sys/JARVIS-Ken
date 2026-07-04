@@ -76,11 +76,19 @@ public registries). Honest physics kept on record: sourcing + email verify are f
 and free; **phone `verified` degrades to format/heuristic** without a paid lookup — the provider
 seam is KEPT so a single paid key can later upgrade phone-verification only, without touching the loop.
 Owner stark, gate ultron (SSRF on outbound fetch of untrusted URLs is a real surface — hard gate).
-- [ ] **P2-1 NativeProvider** `lib/providers/native.ts` implementing `LeadProvider` — free public discovery
+<!-- PROGRESS 2026-07-03 (Stark build, agent watchdog-stalled at the finalize step AFTER writing+committing;
+JARVIS verified on disk + ran the authoritative gate). Branch `native-sourcing-engine` (commit 84934cf).
+Smoke gate = GO (tsc/lint/build/boot all green; warnings benign: next-lint deprecation + supabase realtime
+Edge-Runtime import-trace, both pre-existing). Files: lib/providers/{native,discovery,extract}.ts,
+lib/net/{safeFetch,politeness}.ts, real lib/verify/{email,phone}.ts, lib/providers/index.ts (default mock->native).
+Discovery legs proven working: OSM/Overpass (real leads for location-mapped categories) + Mojeek SERP fallback;
+0-result cases = honest free-sourcing physics for B2B-abstract categories, upgradable via the paid seam.
+P2-1..P2-4 verified by JARVIS; P2-5 left for Ultron (the gate decides). -->
+- [x] **P2-1 NativeProvider** `lib/providers/native.ts` implementing `LeadProvider` — free public discovery
       (search → company sites → public registries), dedupe, no key required. Registry default flips `mock`→`native`.
-- [ ] **P2-2 Real email verify** `lib/verify/email.ts` — MX lookup + SMTP RCPT probe + disposable/catch-all detection (free).
-- [ ] **P2-3 Honest phone validate** `lib/verify/phone.ts` — libphonenumber format + region + DNC-shape; `verified` only on strong signal, documented downgrade.
-- [ ] **P2-4 Enrich loop persists to Supabase** — `/api/enrich` writes new `leads` + append-only `lead_events`, org-scoped via serverClient/RLS (not preview-only).
+- [x] **P2-2 Real email verify** `lib/verify/email.ts` — MX lookup + SMTP RCPT probe + disposable/catch-all detection (free).
+- [x] **P2-3 Honest phone validate** `lib/verify/phone.ts` — libphonenumber format + region + DNC-shape; `verified` only on strong signal, documented downgrade.
+- [x] **P2-4 Enrich loop persists to Supabase** — `/api/enrich` writes new `leads` + append-only `lead_events`, org-scoped via serverClient/RLS (not preview-only).
 - [ ] **P2-5 Ultron gate** — SSRF allowlist/private-IP deny on outbound fetch, robots/politeness, RLS on the new writes, secrets. Hard gate before done.
 
 ## P1
