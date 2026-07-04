@@ -2,7 +2,7 @@
 source_id: 2026-07-03-working-paper-towards-a-category-theoretic-comparative-frame
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-07-03-working-paper-towards-a-category-theoretic-comparative-frame.md
 queued: 2026-07-03 20:23:30
-status: pending
+status: ingested
 ---
 
 # Brief: Category Theory as Formal Foundation for AGI Architecture Comparison

@@ -68,6 +68,21 @@ GHSA cleared). PG-5 is NOT Stark's to close — needs the provisioned project + 
       <!-- Project PROVISIONED: `leadgen-enterprise` ref `ixjjtdpfktrqjckmyptw` (us-east-1, $0/mo, org dcfxkaazlulrghujfxla). Migrations 0001+0002 applied. Seeded 2 tenants: Northwind Capital Partners `0d2be44f-b8b7-4a6a-bc89-e493b2204bea` (50,000 leads, 66.1% phone-verified) + Meridian Growth Advisors `80002044-50b2-4337-99cc-ef692faccb58` (2,000). `get_advisors` security = NO errors (RLS on everywhere), 3 WARN lints (pg_trgm in public; current_org_id/bootstrap_org SECURITY DEFINER execute grants) handed to Ultron to adjudicate. Ultron dispatched for live cross-tenant isolation test → brief `wiki/raw/agents/ultron/2026-07-01-leadgen-enterprise-pg5.md`.
   Env for cloud demo: URL `https://ixjjtdpfktrqjckmyptw.supabase.co`, anon key `eyJhbGci...SQao` (legacy anon, public by design) or publishable `sb_publishable_J7UI8aWif5nu7wUWU3VBoA_Xw_rO7P6`; set `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_ANON_KEY` + `LEADS_BACKEND=supabase` and REBUILD (anon key inlined at build). NOTE: cloud requires login (magic-link); a fresh signup bootstraps an EMPTY new org — to demo Northwind's 50k on cloud, repoint Kenneth's profile.org_id to the Northwind id after his first sign-in. Local backend stays the friction-free demo surface. -->
 
+## P2 — Native sourcing engine (replaces Apollo-default; Kenneth 2026-07-03)
+Kenneth's call: the Rev Engine loop must be **self-sourcing — no Apollo, no paid data broker**,
+and persist to Supabase. Chosen model = **self-owned engine**: no paid brokers, but the engine
+may hit FREE public endpoints it fully controls (web search, company sites, MX/SMTP email verify,
+public registries). Honest physics kept on record: sourcing + email verify are fully self-ownable
+and free; **phone `verified` degrades to format/heuristic** without a paid lookup — the provider
+seam is KEPT so a single paid key can later upgrade phone-verification only, without touching the loop.
+Owner stark, gate ultron (SSRF on outbound fetch of untrusted URLs is a real surface — hard gate).
+- [ ] **P2-1 NativeProvider** `lib/providers/native.ts` implementing `LeadProvider` — free public discovery
+      (search → company sites → public registries), dedupe, no key required. Registry default flips `mock`→`native`.
+- [ ] **P2-2 Real email verify** `lib/verify/email.ts` — MX lookup + SMTP RCPT probe + disposable/catch-all detection (free).
+- [ ] **P2-3 Honest phone validate** `lib/verify/phone.ts` — libphonenumber format + region + DNC-shape; `verified` only on strong signal, documented downgrade.
+- [ ] **P2-4 Enrich loop persists to Supabase** — `/api/enrich` writes new `leads` + append-only `lead_events`, org-scoped via serverClient/RLS (not preview-only).
+- [ ] **P2-5 Ultron gate** — SSRF allowlist/private-IP deny on outbound fetch, robots/politeness, RLS on the new writes, secrets. Hard gate before done.
+
 ## P1
 - [x] Auth (Supabase magic-link) + first-login org bootstrap — BUILT under PG-2 (was the only unbuilt SPEC item; now done + RLS-certified). Local demo stays open (no login) when `LEADS_BACKEND` != supabase.
 - [x] `/enrich` page — live mock enrichment run end-to-end (`app/enrich/*`, `app/api/enrich/route.ts`).

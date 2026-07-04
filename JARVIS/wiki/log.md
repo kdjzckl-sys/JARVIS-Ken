@@ -8,6 +8,15 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-07-03] ingest | Working Paper: Towards a Category-theoretic Comparative Framework for AGI (arXiv:2603.28906)
+
+- Source: `raw/web/2026-07-03-working-paper-towards-a-category-theoretic-comparative-frame.md`. arXiv cs.AI position paper, v4 (replace). Abstract only — full paper not clipped. Auto-clipped from arXiv cs.AI feed.
+- New pages: `pages/sources/2026-07-03-working-paper-towards-a-category-theoretic-comparative-frame.md` (source, draft); `pages/concepts/agi-architecture-comparison.md` (concept stub, founding source).
+- Touched: `[[jarvis]]` (added source to frontmatter + Sources section; 41→42 sources; paper #32 note; category-theoretic AGI architecture comparison — formal taxonomy for comparing RL/Universal AI/Active Inference/CRL/SBL, theoretical background only; `last_updated` unchanged — already 2026-07-03). `[[auctus-systems-and-ops]]` (added source to frontmatter + Web research section — theoretical background context for multi-agent architecture scoping; 41→42 sources). `index.md` updated (new source row at top of Sources section; new concept row [[agi-architecture-comparison]] in Concepts section; [[jarvis]] description updated to 42 sources + paper #32 note; [[auctus-systems-and-ops]] description updated to 42 sources + AGI architecture taxonomy note).
+- Load-bearing claim: no empirical results — position paper only. Central claim is "Category Theory and AGI will have a very symbiotic relation" (asserted, not demonstrated). Not load-bearing for any Auctus delivery checklist surface or JARVIS design decision.
+- §4a connection check: source page links [[jarvis]] (entity, one hop) ✓ and [[auctus-systems-and-ops]] (entity, one hop) ✓. New concept stub [[agi-architecture-comparison]] links [[jarvis]] + [[auctus-systems-and-ops]] (both entities, one hop each) ✓. Both entity pages back-reference source in frontmatter + Sources/Web research sections ✓. No orphans.
+- Cluster note: paper #32 in the JARVIS multi-agent architecture cluster. The first paper addressing **formal AGI architecture taxonomy** — distinct from all 31 prior papers which address runtime properties (safety, evaluation quality, execution reliability, capability ceilings). A position paper, abstract only, no empirical results. Ingested because it fits the cluster pattern and opens a new wiki lens (architecture comparison as a formal problem), not because it has actionable findings.
+
 ## [2026-07-03] ingest | PreScience: A Dataset and Benchmark for Scientific Forecasting (arXiv:2602.20459)
 
 - Source: `raw/web/2026-07-03-prescience-a-dataset-and-benchmark-for-scientific-forecastin.md`. arXiv cs.AI preprint, v2 (replace). Abstract only — full paper not clipped. Auto-clipped from arXiv cs.AI feed. Allen AI (allenai).
