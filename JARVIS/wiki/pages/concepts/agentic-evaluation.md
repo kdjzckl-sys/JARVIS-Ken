@@ -3,7 +3,7 @@ title: Agentic Evaluation
 type: concept
 created: 2026-06-16
 last_updated: 2026-07-03
-sources: [2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-01-replicatorbench-benchmarking-llm-agents-for-replicability-in, 2026-07-01-dont-gamble-gamble-analytical-framework-adrs, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de, 2026-07-03-omnigaia-towards-native-omni-modal-ai-agents]
+sources: [2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-01-replicatorbench-benchmarking-llm-agents-for-replicability-in, 2026-07-01-dont-gamble-gamble-analytical-framework-adrs, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de, 2026-07-03-omnigaia-towards-native-omni-modal-ai-agents, 2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf]
 tags: [ai-evaluation, benchmarking, multi-agent, quality-control]
 status: stub
 ---
@@ -119,6 +119,18 @@ Demonstrates that open-source model tool-use can be materially improved in the o
 
 This extends the evaluation hierarchy to a **seventh dimension — omni-modal capability evaluation** (does the agent handle video+audio+image simultaneously alongside tool use?). Unlike the prior six layers (which are evaluation methodology layers), this is a *capability domain* layer: an agent can pass all six evaluation quality layers in text/vision tasks and still fail at omni-modal benchmarks because the underlying capability doesn't exist in bi-modal-only models. See [[omni-modal-agents]] for the concept hub.
 
+## BRIDGE: human-time-anchored psychometric calibration (arXiv:2602.07267)
+
+Where the seven-layer hierarchy above (JADE / multi-dimensional reasoning quality / ReplicatorBench / GAMBLe / PRIME / GameDevBench / OmniGAIA) evaluates *how well agents perform and reason*, BRIDGE asks a different question: **what does a benchmark score mean in human terms?**
+
+The problem: benchmark accuracy (e.g., 71% on GAIA) is not directly interpretable as an effort metric — it doesn't say how hard the tasks are for a human. BRIDGE solves this via a two-parameter logistic Item Response Theory (2-PL IRT) model that jointly estimates latent task difficulty and model capability from model response patterns across benchmarks.
+
+**Key result**: latent task difficulty varies **linearly with log(human task completion time)**. This log-linear anchor converts the learned latent scale into a human-interpretable effort scale — and enables human task completion time to be predicted for any new benchmark from model performance alone, without additional human annotation.
+
+**METR reproduction**: BRIDGE independently reproduces METR's exponential scaling result: the 50% solvable task horizon doubles approximately every 6 months. This adds a second source and a different methodology to a widely-cited frontier-capability extrapolation claim.
+
+This adds an **eighth dimension to the evaluation hierarchy** — distinct from all seven prior layers: BRIDGE is not an evaluation *quality* layer (JADE/PRIME), nor a capability *domain* layer (GameDevBench/OmniGAIA), nor a *retrieval/configuration* layer (ReplicatorBench/GAMBLe). It is a **calibration layer**: translating the dimensionless latent scale of benchmark difficulty into a physically interpretable unit (human minutes). Abstract only — treat as preliminary. See [[human-task-horizon]] for the concept hub.
+
 ## Connections
 
 - [[jarvis]] — dispatch architecture this concept applies to
@@ -131,8 +143,10 @@ This extends the evaluation hierarchy to a **seventh dimension — omni-modal ca
 - [[agentic-rl-training]] — training-time complement: training paradigm > model scale (LiteResearcher); pairs with GAMBLe's inference-time finding
 - [[gui-agent-domain-bias]] — companion domain-capability finding; visual context bottleneck in GUI/computer-use agents; GUIDE's Video-RAG remediation parallels GameDevBench's visual feedback approach
 - [[omni-modal-agents]] — concept hub for unified video+audio+image+language agents; OmniGAIA is the founding source for omni-modal evaluation
+- [[human-task-horizon]] — BRIDGE founding concept; 50% solvable task horizon doubling rate
 - [[2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha]] — founding source for the multi-dimensional reasoning quality framework
 - [[2026-07-01-dont-gamble-gamble-analytical-framework-adrs]] — founding source for ADRS component-selection framework
 - [[2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr]] — founding source for PRIME social-bias evaluation axis
 - [[2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de]] — GameDevBench founding source for multimodal software-dev capability evaluation
 - [[2026-07-03-omnigaia-towards-native-omni-modal-ai-agents]] — OmniGAIA founding source for omni-modal evaluation axis
+- [[2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf]] — BRIDGE founding source for human-time-anchored psychometric calibration

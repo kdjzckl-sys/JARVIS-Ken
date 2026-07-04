@@ -2,7 +2,7 @@
 source_id: 2026-07-03-a-dual-helix-governance-approach-towards-reliable-agentic-ar
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-07-03-a-dual-helix-governance-approach-towards-reliable-agentic-ar.md
 queued: 2026-07-03 20:01:18
-status: pending
+status: ingested
 ---
 
 I need to grant permission to read the wiki files to complete INGEST execution. The brief analysis is complete, but I need to read the current index and log to properly append my updates.
