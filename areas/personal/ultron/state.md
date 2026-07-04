@@ -8,3 +8,4 @@
 - 2026-07-01 11:10 | [audit mode] Mini-audit (Wire 2): the attack class 'CSRF on credential-less same | slug: audit-mode-mini-audit-wire-2-the-attack-class-cs
 - 2026-07-03 14:40 | [audit mode] BOUNDED retry of the Jul-2 service-role/RLS audit that timed out at | slug: audit-mode-bounded-retry-of-the-jul-2-service-ro
 - 2026-07-03 14:51 | [audit mode] Mini-audit (Wire 2): the attack class 'postgrest-or-filter-injectio | slug: audit-mode-mini-audit-wire-2-the-attack-class-po
+- 2026-07-04 11:28 | [build mode] Kenneth's instruction (2026-07-03 flag 20260703-050001): 'Ok fix th | slug: build-mode-kenneths-instruction-2026-07-03-flag
