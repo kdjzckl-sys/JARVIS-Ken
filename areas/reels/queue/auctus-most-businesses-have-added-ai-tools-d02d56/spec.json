@@ -1,0 +1,28 @@
+{
+  "brand": "auctus",
+  "hook": "Most businesses have added AI tools. Almost none have integrated them into how work actually gets done.",
+  "cards": [
+    {
+      "text": "Tools added. Workflows unchanged.",
+      "sub": "AI sits beside your ops, not inside them."
+    },
+    {
+      "text": "Manual handoffs still run the show.",
+      "sub": "The people haven't been replaced. The process hasn't either."
+    },
+    {
+      "text": "Integration is the gap. Not adoption.",
+      "sub": "The businesses that gain are the ones that wire it in."
+    }
+  ],
+  "outro": "We build the systems that close the gap between AI and execution.",
+  "secondsPerCard": 2.6,
+  "caption": "AI adoption is up. AI integration is not. There's a difference — and it's where most of the value gets left. → Auctus Systems & Ops",
+  "hashtags": [
+    "#AIintegration",
+    "#opsautomation",
+    "#agenticAI",
+    "#smallbusiness",
+    "#executionmatters"
+  ]
+}

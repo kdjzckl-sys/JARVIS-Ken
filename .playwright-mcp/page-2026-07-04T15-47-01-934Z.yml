@@ -1,0 +1,263 @@
+- generic [ref=e11]:
+  - generic [ref=e13]:
+    - link "Instagram" [ref=e16] [cursor=pointer]:
+      - /url: /
+      - img "Instagram" [ref=e19]
+    - generic [ref=e24]:
+      - link "Log In" [ref=e26] [cursor=pointer]:
+        - /url: /accounts/login/?next=%2Fauctussystemsandops%2Fp%2FDWxHZOykZe3%2F&source=desktop_nav
+      - link "Sign Up" [ref=e28] [cursor=pointer]:
+        - /url: /accounts/emailsignup/
+  - main [ref=e29]:
+    - dialog [ref=e34]:
+      - generic [ref=e35]:
+        - button "Close" [ref=e37] [cursor=pointer]:
+          - img "Close" [ref=e39]
+        - generic [ref=e43]:
+          - generic [ref=e44]:
+            - link "auctussystemsandops's profile picture" [ref=e46] [cursor=pointer]:
+              - img "auctussystemsandops's profile picture" [ref=e47]
+            - generic [ref=e49]:
+              - generic [ref=e50]: Never miss a post from auctussystemsandops
+              - generic [ref=e52]: Sign up for Instagram to stay in the loop.
+          - generic [ref=e53]:
+            - link "Sign up" [ref=e56] [cursor=pointer]:
+              - /url: /accounts/emailsignup/
+            - link "Log in" [ref=e59] [cursor=pointer]:
+              - /url: /accounts/login/?source=desktop_dynamic_landing_dialog
+    - generic [ref=e60]:
+      - generic [ref=e62]:
+        - img "Photo by Auctus Systems & Ops on April 05, 2026. May be an image of poster." [ref=e68]
+        - generic [ref=e71]:
+          - generic [ref=e73]:
+            - link "auctussystemsandops's profile picture" [ref=e75] [cursor=pointer]:
+              - img "auctussystemsandops's profile picture" [ref=e76]
+            - generic [ref=e79]:
+              - link "auctussystemsandops" [ref=e82] [cursor=pointer]:
+                - /url: /auctussystemsandops/
+                - generic [ref=e85]: auctussystemsandops
+              - generic [ref=e86]:
+                - generic [ref=e88]: •
+                - button "Follow" [ref=e89] [cursor=pointer]
+            - button "More options" [ref=e92] [cursor=pointer]:
+              - img "More options" [ref=e95]
+          - separator [ref=e99]
+          - generic [ref=e101]:
+            - generic [ref=e103]:
+              - link "auctussystemsandops's profile picture" [ref=e105] [cursor=pointer]:
+                - /url: /auctussystemsandops/
+                - img "auctussystemsandops's profile picture" [ref=e106]
+              - generic [ref=e110]:
+                - generic [ref=e111]:
+                  - link "auctussystemsandops" [ref=e112] [cursor=pointer]:
+                    - /url: /auctussystemsandops/
+                    - generic [ref=e115]: auctussystemsandops
+                  - time [ref=e117]: 12w
+                - generic [ref=e118]:
+                  - text: The M&A market is not defined by a lack of opportunities, but by a lack of visibility into the right ones.
+                  - text: Widely marketed deals attract the most competition, while higher-quality opportunities are often identified earlier and remain less visible.
+                  - text: At Auctus Systems & Ops, we design systems that improve access to these opportunities and structure them into a more consistent pipeline.
+            - button "Load more comments" [ref=e120] [cursor=pointer]:
+              - img "Load more comments" [ref=e122]
+            - generic [ref=e126]:
+              - heading "No comments yet." [level=2] [ref=e128]
+              - generic [ref=e130]: Start the conversation.
+          - generic [ref=e131]:
+            - generic [ref=e132]:
+              - generic [ref=e133]:
+                - button "Like" [ref=e136] [cursor=pointer]:
+                  - img "Like" [ref=e139]
+                - button "2" [ref=e141] [cursor=pointer]
+                - button "Comment" [ref=e143] [cursor=pointer]:
+                  - img "Comment" [ref=e145]
+                - button "Share" [ref=e147] [cursor=pointer]:
+                  - img "Share" [ref=e148]
+              - button "Save" [ref=e152] [cursor=pointer]:
+                - img "Save" [ref=e154]
+            - link "April 5" [ref=e158] [cursor=pointer]:
+              - /url: /auctussystemsandops/p/DWxHZOykZe3/
+              - time [ref=e160]: April 5
+          - generic [ref=e165]:
+            - link "Log in" [ref=e166] [cursor=pointer]:
+              - /url: /accounts/login/?next=%2Fauctussystemsandops%2Fp%2FDWxHZOykZe3%2F&source=post_comment_input
+            - text: to like or comment.
+      - separator [ref=e168]
+      - generic [ref=e169]:
+        - generic [ref=e171]:
+          - text: More posts from
+          - link "auctussystemsandops" [ref=e172] [cursor=pointer]:
+            - /url: /auctussystemsandops/
+        - generic [ref=e175]:
+          - generic [ref=e176]:
+            - link "Carousel" [ref=e178] [cursor=pointer]:
+              - /url: /auctussystemsandops/p/DWyxpj-lRPh/
+              - generic:
+                - generic:
+                  - generic:
+                    - img "Carousel"
+            - link "Carousel" [ref=e183] [cursor=pointer]:
+              - /url: /auctussystemsandops/p/DWxIYGekbjG/
+              - generic:
+                - generic:
+                  - generic:
+                    - img "Carousel"
+            - link "Carousel" [ref=e188] [cursor=pointer]:
+              - /url: /auctussystemsandops/p/DWxF6BzkVYO/
+              - generic:
+                - generic:
+                  - generic:
+                    - img "Carousel"
+          - generic [ref=e192]:
+            - link "Carousel" [ref=e194] [cursor=pointer]:
+              - /url: /auctussystemsandops/p/DWxEA9Vkcun/
+              - generic:
+                - generic:
+                  - generic:
+                    - img "Carousel"
+            - link "Carousel" [ref=e199] [cursor=pointer]:
+              - /url: /auctussystemsandops/p/DWmrSH_kQYf/
+              - generic:
+                - generic:
+                  - generic:
+                    - img "Carousel"
+            - link "Carousel" [ref=e204] [cursor=pointer]:
+              - /url: /auctussystemsandops/p/DWmmcTAEd8b/
+              - generic:
+                - generic:
+                  - generic:
+                    - img "Carousel"
+          - generic [ref=e208]:
+            - link "Carousel" [ref=e210] [cursor=pointer]:
+              - /url: /auctussystemsandops/p/DWhLX1-kYRM/
+              - generic:
+                - generic:
+                  - generic:
+                    - img "Carousel"
+            - link "Carousel" [ref=e215] [cursor=pointer]:
+              - /url: /auctussystemsandops/p/DWe-2UDkXFX/
+              - generic:
+                - generic:
+                  - generic:
+                    - img "Carousel"
+            - link "Carousel" [ref=e220] [cursor=pointer]:
+              - /url: /auctussystemsandops/p/DWc8TuYDDjX/
+              - generic:
+                - generic:
+                  - generic:
+                    - img "Carousel"
+        - generic [ref=e224]:
+          - link "See more posts" [ref=e226] [cursor=pointer]:
+            - /url: /auctussystemsandops/
+            - generic [ref=e227]: See more posts
+          - separator [ref=e228]
+  - contentinfo [ref=e229]:
+    - generic [ref=e230]:
+      - generic [ref=e232]:
+        - link "Meta" [ref=e234] [cursor=pointer]:
+          - /url: https://about.meta.com/
+          - generic [ref=e235]: Meta
+        - link "About" [ref=e237] [cursor=pointer]:
+          - /url: https://about.instagram.com/
+          - generic [ref=e238]: About
+        - link "Blog" [ref=e240] [cursor=pointer]:
+          - /url: https://about.instagram.com/blog/
+          - generic [ref=e241]: Blog
+        - link "Jobs" [ref=e243] [cursor=pointer]:
+          - /url: https://about.instagram.com/about-us/careers
+          - generic [ref=e244]: Jobs
+        - link "Help" [ref=e246] [cursor=pointer]:
+          - /url: https://help.instagram.com/
+          - generic [ref=e247]: Help
+        - link "API" [ref=e249] [cursor=pointer]:
+          - /url: https://developers.facebook.com/docs/instagram
+          - generic [ref=e250]: API
+        - link "Privacy" [ref=e252] [cursor=pointer]:
+          - /url: /legal/privacy/
+          - generic [ref=e253]: Privacy
+        - link "Consumer Health Privacy" [ref=e255] [cursor=pointer]:
+          - /url: /legal/privacy/health_privacy_policy/
+          - generic [ref=e256]: Consumer Health Privacy
+        - link "Terms" [ref=e258] [cursor=pointer]:
+          - /url: /legal/terms/
+          - generic [ref=e259]: Terms
+        - link "Locations" [ref=e261] [cursor=pointer]:
+          - /url: /explore/locations/
+          - generic [ref=e262]: Locations
+        - link "Popular" [ref=e264] [cursor=pointer]:
+          - /url: /popular/
+          - generic [ref=e265]: Popular
+        - link "Instagram Lite" [ref=e267] [cursor=pointer]:
+          - /url: /web/lite/
+          - generic [ref=e268]: Instagram Lite
+        - link "Meta AI" [ref=e270] [cursor=pointer]:
+          - /url: https://www.meta.ai/?utm_source=foa_web_footer
+          - generic [ref=e271]: Meta AI
+        - link "Threads" [ref=e273] [cursor=pointer]:
+          - /url: https://www.threads.com/
+          - generic [ref=e274]: Threads
+        - link "Contact Uploading & Non-Users" [ref=e276] [cursor=pointer]:
+          - /url: https://www.facebook.com/help/instagram/261704639352628
+          - generic [ref=e277]: Contact Uploading & Non-Users
+        - link "Meta Verified" [ref=e279] [cursor=pointer]:
+          - /url: /accounts/meta_verified/?entrypoint=web_footer
+          - generic [ref=e280]: Meta Verified
+      - generic [ref=e281]:
+        - generic [ref=e282] [cursor=pointer]:
+          - generic [ref=e283]:
+            - generic [ref=e284]: English
+            - img "Down chevron icon" [ref=e287]
+          - combobox "Switch Display Language" [ref=e289]:
+            - option "Afrikaans"
+            - option "العربية"
+            - option "Čeština"
+            - option "Dansk"
+            - option "Deutsch"
+            - option "Ελληνικά"
+            - option "English" [selected]
+            - option "English (UK)"
+            - option "Español (España)"
+            - option "Español"
+            - option "فارسی"
+            - option "Suomi"
+            - option "Français"
+            - option "עברית"
+            - option "Bahasa Indonesia"
+            - option "Italiano"
+            - option "日本語"
+            - option "한국어"
+            - option "Bahasa Melayu"
+            - option "Norsk"
+            - option "Nederlands"
+            - option "Polski"
+            - option "Português (Brasil)"
+            - option "Português (Portugal)"
+            - option "Русский"
+            - option "Svenska"
+            - option "ภาษาไทย"
+            - option "Filipino"
+            - option "Türkçe"
+            - option "中文(简体)"
+            - option "中文(台灣)"
+            - option "বাংলা"
+            - option "ગુજરાતી"
+            - option "हिन्दी"
+            - option "Hrvatski"
+            - option "Magyar"
+            - option "ಕನ್ನಡ"
+            - option "മലയാളം"
+            - option "मराठी"
+            - option "नेपाली"
+            - option "ਪੰਜਾਬੀ"
+            - option "සිංහල"
+            - option "Slovenčina"
+            - option "தமிழ்"
+            - option "తెలుగు"
+            - option "اردو"
+            - option "Tiếng Việt"
+            - option "中文(香港)"
+            - option "Български"
+            - option "Français (Canada)"
+            - option "Română"
+            - option "Српски"
+            - option "Українська"
+        - generic [ref=e291]: © 2026 Instagram from Meta

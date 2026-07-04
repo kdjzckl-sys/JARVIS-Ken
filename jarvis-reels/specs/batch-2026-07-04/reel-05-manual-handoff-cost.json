@@ -1,0 +1,13 @@
+{
+  "brand": "auctus",
+  "hook": "Every manual handoff in your ops is a decision point that costs a person. It doesn't have to.",
+  "cards": [
+    { "text": "Data re-entered. Emails chased. Reports rebuilt.", "sub": "The same work, three times, by three people." },
+    { "text": "Each handoff is a delay and a risk.", "sub": "Things get dropped when humans are the routing layer." },
+    { "text": "The work still gets done. The system absorbs it.", "sub": "Your team stops being the queue." }
+  ],
+  "outro": "We wire the agents that handle the handoffs while your team handles the work that actually matters.",
+  "secondsPerCard": 2.6,
+  "caption": "Most ops teams aren't inefficient. They're running processes that were never designed to scale. We redesign them. → Auctus Systems & Ops",
+  "hashtags": ["#opsautomation", "#agenticAI", "#workflowautomation", "#smallbusiness", "#AItools"]
+}

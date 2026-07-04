@@ -1,0 +1,13 @@
+{
+  "brand": "auctus",
+  "hook": "Ops buyers aren't worried about growth. They're worried about certainty.",
+  "cards": [
+    { "text": "Will this close on time?", "sub": "Will the team execute without being managed?" },
+    { "text": "Growth is the goal. Certainty is the ask.", "sub": "Every decision is really about reducing risk." },
+    { "text": "Systems make execution predictable.", "sub": "Certainty is a design problem." }
+  ],
+  "outro": "We build systems that make execution clear, reliable, and repeatable.",
+  "secondsPerCard": 2.6,
+  "caption": "The most common question we hear from operators isn't 'how do we grow?' It's 'how do we make sure this actually works?' → Auctus Systems & Ops",
+  "hashtags": ["#opsautomation", "#businesssystems", "#agenticAI", "#execution", "#smallbusiness"]
+}
