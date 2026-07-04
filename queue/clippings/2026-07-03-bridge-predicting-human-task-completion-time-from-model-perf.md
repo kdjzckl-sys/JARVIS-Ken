@@ -2,7 +2,7 @@
 source_id: 2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf.md
 queued: 2026-07-03 20:07:25
-status: pending
+status: ingested
 ---
 
 # Brief: BRIDGE — Predicting Human Task Completion From Model Performance
