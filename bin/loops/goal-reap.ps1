@@ -60,9 +60,23 @@ foreach ($f in $files) {
 
   $forcing = ($Force -and $Only -and $slug -eq $Only)
 
-  # Already retired (done/complete) — leave it.
+  # Marked done/complete but STILL sitting in goals/ (finished, not yet archived).
+  # The glob is goals/*.md non-recursive, so anything matched here is in the active
+  # dir — sweep it to goals/done/ so it stops cluttering the dir + HUD. No gate check:
+  # it was already declared done (by Kenneth or an earlier reap). Stamp completed: if
+  # missing. -Force is unnecessary for these; they archive on any -Apply.
   if (($status -eq 'done' -or $status -eq 'complete') -and -not $forcing) {
-    Write-Output ("[already] {0,-22} status=$status" -f $slug); continue
+    if (-not $Apply) {
+      Write-Output ("[WOULD-ARCHIVE] {0,-16} status=$status -> goals/done/" -f $slug); $retired++; continue
+    }
+    if ($text -notmatch '(?m)^completed:\s*.+$') {
+      $text = [regex]::Replace($text, '(?m)^(status:\s*.+)$', "`$1`r`ncompleted: $today", 1)
+    }
+    if (-not (Test-Path $doneDir)) { New-Item -ItemType Directory -Path $doneDir | Out-Null }
+    $dest = Join-Path $doneDir $f.Name
+    [System.IO.File]::WriteAllText($dest, $text, (New-Object System.Text.UTF8Encoding($false)))
+    Remove-Item -LiteralPath $f.FullName -Force
+    Write-Output ("[ARCHIVED] {0,-21} status=$status | goals/done/{1}" -f $slug, $f.Name); $retired++; continue
   }
   # Green-sweep only auto-retires ACTIVE goals (matches the runner's notion of
   # "live"); a paused/blocked goal was set aside deliberately. -Force overrides.
