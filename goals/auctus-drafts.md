@@ -41,9 +41,12 @@ Preconditions fixed 2026-07-01 (were silently blocking this loop):
      (where agents write their briefs/records) is now allowed.
 
 - [ ] Every verified lead has a first-touch draft logged (`drafted` event, first-touch channel)
-      Progress 2026-07-02: 4/110 drafted. MNS Real Estate added this run (cruise).
-        → Andrew Barrocas, Founder & CEO; email abarrocas@mns.com; signal: FARE Act rental-compliance, Manhattan + Brooklyn rental/new-dev volume.
-      Blocked: 106 remaining leads need incremental drafting runs.
+      Progress 2026-07-04: 47/109 drafted. HQM Loans (High Quality Mortgage) added this run (cruise).
+        → John V. Fornino, Owner/President; email jfornino@hqmloans.com; signal: Gap 8 LO Intake Concierge — multi-LO 1003-intake + doc-chase automation, Fairfield NJ.
+      Note: 3 leads at queue front (Sloane Square NYC, Mirador Real Estate, Coleman Real Estate) have
+        `firstname@<domain>` placeholder emails — blocked until email resolved (bmw enrichment needed).
+      Blocked: 62 remaining leads need incremental drafting runs.
+      Prior progress 2026-07-02: 46/110 drafted (batch run by cruise/apex agents).
 - [ ] Each draft is in Kenneth's voice, approval-ready, nothing auto-sent
 - [ ] Each draft names the real decision-maker (no merge-field placeholders left blank)
 - [x] Routing record for the batch exists at JARVIS/wiki/raw/agents/dyno/routing-<date>.md
