@@ -1,0 +1,31 @@
+{
+  "brand": "auctus",
+  "hook": "THE BOTTLENECK ISN'T WHERE YOU THINK IT IS.",
+  "cards": [
+    {
+      "text": "Operators point to the slowest department.",
+      "sub": "The real constraint is always upstream.",
+      "imagePrompt": "dark cinematic pipeline blocked obstruction minimal abstract black flow pressure"
+    },
+    {
+      "text": "You can't fix a systems problem by optimizing one node.",
+      "sub": "Adding headcount to a broken process scales the problem.",
+      "imagePrompt": "dark cinematic pressure point structure tension minimal abstract dark node"
+    },
+    {
+      "text": "Diagnose the constraint before you allocate the resource.",
+      "sub": "Most teams skip the diagnosis.",
+      "imagePrompt": "dark cinematic diagnostic precision scan minimal abstract black white x-ray"
+    }
+  ],
+  "outro": "Fix the system first. Then scale it.",
+  "secondsPerCard": 3,
+  "caption": "Every business has a constraint. Most are solving the symptom. → Auctus Systems & Ops",
+  "hashtags": [
+    "#opsautomation",
+    "#businessstrategy",
+    "#agenticAI",
+    "#smallbusiness",
+    "#operationalexcellence"
+  ]
+}

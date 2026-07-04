@@ -1,0 +1,31 @@
+{
+  "brand": "auctus",
+  "hook": "MOST BUSINESSES DON'T LOSE OPPORTUNITIES.",
+  "cards": [
+    {
+      "text": "They fail to capture them.",
+      "sub": "The deal was real. The follow-through wasn't.",
+      "imagePrompt": "dark cinematic open hand release gravity fall minimal abstract dark void"
+    },
+    {
+      "text": "Lead came in. Call wasn't booked. Proposal came late.",
+      "sub": "Nothing broken. Just slow.",
+      "imagePrompt": "dark cinematic hourglass time draining minimal abstract black precision"
+    },
+    {
+      "text": "Speed in ops isn't urgency. It's architecture.",
+      "sub": "Systems that respond before you think to.",
+      "imagePrompt": "dark cinematic precision mechanism trigger minimal abstract black motion"
+    }
+  ],
+  "outro": "The opportunity is always there. The question is who captures it first.",
+  "secondsPerCard": 3,
+  "caption": "The deal didn't walk away. You just didn't move fast enough. → Auctus Systems & Ops",
+  "hashtags": [
+    "#speedtolead",
+    "#opsautomation",
+    "#agenticAI",
+    "#realestate",
+    "#salescycle"
+  ]
+}

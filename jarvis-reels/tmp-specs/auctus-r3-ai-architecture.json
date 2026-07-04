@@ -1,0 +1,31 @@
+{
+  "brand": "auctus",
+  "hook": "EVERY OPERATOR HAS ACCESS TO THE SAME AI.",
+  "cards": [
+    {
+      "text": "Same models. Same tools. Same price.",
+      "sub": "The technology is not the moat.",
+      "imagePrompt": "dark cinematic identical grid elements parity rows minimal abstract dark precision"
+    },
+    {
+      "text": "The advantage is workflow.",
+      "sub": "How it's deployed. What it's connected to. What it triggers.",
+      "imagePrompt": "dark cinematic connected nodes network flow minimal abstract black precision architecture"
+    },
+    {
+      "text": "Most businesses use AI the way they used email in 2005.",
+      "sub": "A tool. Not infrastructure.",
+      "imagePrompt": "dark cinematic legacy vs modern contrast infrastructure minimal abstract dark technical"
+    }
+  ],
+  "outro": "The gap isn't access. It's architecture.",
+  "secondsPerCard": 3,
+  "caption": "ChatGPT access is table stakes. What separates operators is what they've built around it. → Auctus Systems & Ops",
+  "hashtags": [
+    "#agenticAI",
+    "#opsautomation",
+    "#aitools",
+    "#businessops",
+    "#smallbusiness"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "brand": "auctus",
+  "hook": "YOUR CLIENTS AREN'T PAYING FOR YOUR SERVICE.",
+  "cards": [
+    {
+      "text": "They're paying to stop worrying.",
+      "sub": "Certainty is the product. Everything else is delivery.",
+      "imagePrompt": "dark cinematic single light source calm minimal abstract black white clarity"
+    },
+    {
+      "text": "Most firms optimize for output. Not confidence.",
+      "sub": "Deliverables don't retain clients. Clarity does.",
+      "imagePrompt": "dark cinematic balance scale weight precision minimal abstract black geometry"
+    },
+    {
+      "text": "The firms that keep clients longest remove the most uncertainty.",
+      "sub": "Not the most friction.",
+      "imagePrompt": "dark cinematic void horizon depth minimal abstract clean black line"
+    }
+  ],
+  "outro": "Certainty is the real deliverable.",
+  "secondsPerCard": 3,
+  "caption": "Clients don't churn because the work was bad. They churn because they weren't sure it was working. → Auctus Systems & Ops",
+  "hashtags": [
+    "#clientretention",
+    "#opsautomation",
+    "#agenticAI",
+    "#realestate",
+    "#businessops"
+  ]
+}
