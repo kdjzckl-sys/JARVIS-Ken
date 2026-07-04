@@ -20,6 +20,30 @@ review: weekly | once          # weekly = re-opens its checklist each week
 - [x] done objective
 ```
 
+## Retiring a done goal (check it off / remove it)
+
+When a goal's loop is finished, retire it so it stops re-evaluating every night and
+drops off the HUD. `bin\loops\goal-reap.ps1` does this — it stamps `status: done` +
+`completed: <date>` and moves the file to `goals/done/` (both the goal-runner and the
+HUD read `goals/` non-recursively, so archived goals vanish from the active set).
+
+```
+# see what's finished and would be retired (dry-run, no changes):
+powershell -NoProfile -ExecutionPolicy Bypass -File bin\loops\goal-reap.ps1
+
+# retire every goal whose gate is green:
+powershell ... -File bin\loops\goal-reap.ps1 -Apply
+
+# manually check one off even if its gate isn't green (parked on your hands, e.g. keys):
+powershell ... -File bin\loops\goal-reap.ps1 -Only propsignal-enterprise -Force -Apply
+```
+
+Auto-retire only fires on `status: active` goals whose gate is truly green — it uses
+the SAME gate check as the runner (shared `bin\loops\lib\goals-lib.ps1`), so the two
+never disagree. `-Force` (requires `-Only`) is the manual override for goals that are
+"done" in your head but blocked on something only you can do. Archived goals live in
+`goals/done/` if you ever need to reopen one (move it back + set `status: active`).
+
 ## The honest rule (why some goals are NOT here)
 
 A loop can only "finish" a goal that has a machine-checkable **done**. Things only

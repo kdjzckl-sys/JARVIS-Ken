@@ -177,6 +177,17 @@ _DISPATCH_TIMEOUT_FOR = {
                       # the flat 420s cap twice that morning. One brief finishes
                       # inside 420s; a 3-brief dispatch needs the research-tier
                       # headroom, same as its Auctus sibling mercedes.
+    "vision": 1800,   # deep security/CS research: wiki -> primary sources (RFCs,
+                      # CVE DBs, source) -> triangulate -> brief. Its daily cron
+                      # (claude path, 1800s) runs 6-24 min routinely; a manual/bus
+                      # dispatch defaults to Hermes and was guillotined at 420s
+                      # (kenneth's 2026-07-03 15:09 dispatch, "timed out after 420s").
+                      # Match the claude-side 1800s ceiling so both paths agree.
+    "ford": 1800,     # same deep-research profile (personal researcher): web ->
+                      # primary sources -> triangulate -> brief. Same 420s trap.
+    "kenny": 1800,    # quant + live multi-source market pulls (Bloomberg/WSJ/
+                      # Yahoo/Reuters/FT/CNBC/Fed) then step-by-step modeling;
+                      # same research-tier headroom.
 }
 
 

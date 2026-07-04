@@ -65,3 +65,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-07-03 20:15] clipping ingested (auto): **PreScience: A Dataset and Benchmark for Scientific Forecasting**
 [2026-07-03T20:24:59] [kenneth answered flag 20260703-prodsmoke-0] (recorded, no relay): Prod-build smoke check of the flag-answer route. Recorded only, no relay.
 - [2026-07-03 20:23] clipping ingested (auto): **Working Paper: Towards a Category-theoretic Comparative Framework for Artificial General Intelligence**
+[2026-07-03T20:40:58] [kenneth answered flag 20260703-050000-chairman-0] (recorded, no relay): Ok how can we get the posts live and the formating of them has to change. It needs to look at the IG account and adjust the reels & post to them
+[2026-07-03T20:42:07] [kenneth answered flag 20260703-050001-chairman-1] (recorded, no relay): What do I need to do & how can we protect the tables
+[2026-07-03T20:42:59] [kenneth answered flag 20260703-050002-chairman-2] (recorded, no relay): ok proceed with them
+[2026-07-03T20:43:15] [kenneth answered flag 20260703-050003-chairman-3] (recorded, no relay): ok continue with that
