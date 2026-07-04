@@ -21,6 +21,7 @@
 [CmdletBinding()]
 param(
   [switch]$Live,
+  [switch]$Reap,                                   # after the drive loop, retire finished (review:once) goals via goal-reap -Apply
   [string]$Only,                                   # run one goal slug (filename without .md)
   [string]$GoalsDir,
   [string]$RepoRoot,
@@ -105,6 +106,19 @@ foreach ($f in $files) {
   [System.IO.File]::WriteAllText($cfgPath, ($cfg | ConvertTo-Json -Depth 8), (New-Object System.Text.UTF8Encoding($false)))
   Write-Output ("[LIVE] {0,-18} owner={1} -> agent-loop ({2} iters / `$$MaxUsdPerGoal)" -f $slug, $owner, $MaxItersPerGoal)
   & powershell -NoProfile -ExecutionPolicy Bypass -File $AgentLoop -ConfigPath $cfgPath -ProjectDir $RepoRoot
+}
+
+# Auto-retire finished goals in the same pass. Only under -Live -Reap (a dry-run
+# runner must never mutate the goals dir). goal-reap re-checks each gate through the
+# shared lib and only retires active + review:once + green goals; recurring goals
+# are safe. Runs as a child process so its file moves are cleanly isolated.
+if ($Reap -and $Live) {
+  Write-Output ("-" * 70)
+  Write-Output "auto-reap: retiring finished (review:once) goals ..."
+  $reapArgs = @('-NoProfile','-ExecutionPolicy','Bypass','-File', (Join-Path $scriptDir 'goal-reap.ps1'),
+                '-Apply','-RepoRoot', $RepoRoot, '-GoalsDir', $GoalsDir)
+  if ($Only) { $reapArgs += @('-Only', $Only) }
+  & powershell.exe @reapArgs
 }
 
 Write-Output ("-" * 70)

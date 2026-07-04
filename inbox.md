@@ -70,3 +70,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-07-03T20:42:59] [kenneth answered flag 20260703-050002-chairman-2] (recorded, no relay): ok proceed with them
 [2026-07-03T20:43:15] [kenneth answered flag 20260703-050003-chairman-3] (recorded, no relay): ok continue with that
 [2026-07-03T20:49:56] [kenneth answered flag 20260703-prodsmoke-2] (recorded, no relay): Detached prod server smoke check, recorded only.
+[2026-07-03T20:52:48] [kenneth answered flag 20260703-050004-chairman-4] (recorded, no relay): so the brotherhood tab, is about connecting with like minded one. The house will stay the same. For inner circle you can invite your friends to it, and post on the feed space to build your score as a member of the community, network with pe
+[2026-07-03T20:53:16] [kenneth answered flag 20260703-050001-chairman-1] (recorded, no relay): Ok fix these things & get back to me
+[2026-07-03T20:53:38] [kenneth answered flag 20260703-050000-chairman-0] (recorded, no relay): Ok I'll do that but the reel formating and content creation has to change before that

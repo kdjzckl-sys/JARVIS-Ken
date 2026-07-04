@@ -20,7 +20,7 @@ $trigger = New-ScheduledTaskTrigger -Daily -At $At
 
 $action = New-ScheduledTaskAction `
     -Execute "powershell.exe" `
-    -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$Runner`" -Live" `
+    -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$Runner`" -Live -Reap" `
     -WorkingDirectory $RepoRoot
 
 $settings = New-ScheduledTaskSettingsSet `

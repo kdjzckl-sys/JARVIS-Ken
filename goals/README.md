@@ -38,11 +38,18 @@ powershell ... -File bin\loops\goal-reap.ps1 -Apply
 powershell ... -File bin\loops\goal-reap.ps1 -Only propsignal-enterprise -Force -Apply
 ```
 
-Auto-retire only fires on `status: active` goals whose gate is truly green — it uses
-the SAME gate check as the runner (shared `bin\loops\lib\goals-lib.ps1`), so the two
-never disagree. `-Force` (requires `-Only`) is the manual override for goals that are
-"done" in your head but blocked on something only you can do. Archived goals live in
-`goals/done/` if you ever need to reopen one (move it back + set `status: active`).
+Auto-retire only fires on `status: active` **`review: once`** goals whose gate is truly
+green — `review: weekly` streams are recurring (they re-open weekly) and are NEVER
+auto-reaped. It uses the SAME gate check as the runner (shared
+`bin\loops\lib\goals-lib.ps1`), so the two never disagree. `-Force` (requires `-Only`)
+is the manual override for goals that are "done" in your head but blocked on something
+only you can do. Archived goals live in `goals/done/` if you ever need to reopen one
+(move it back + set `status: active`).
+
+**This runs nightly automatically.** The `JARVIS-Goal-Runner` task (daily 02:00) runs
+`goal-runner.ps1 -Live -Reap` — it drives every active goal toward its gate, then reaps
+any `review: once` goal that crossed the line in the same pass. You never have to run
+`goal-reap` by hand unless you want to force-retire a parked goal early.
 
 ## The honest rule (why some goals are NOT here)
 
