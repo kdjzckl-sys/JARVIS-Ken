@@ -43,3 +43,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-06-18 13:47-14:24 -- ~60 ambient voice captures; appears to be background audio from graduation-related events (overheard family/classmate conversations, basketball, ceremony). No work intent. All noise -- flag if any line has meaning Kenneth wants to recover.
 [2026-07-04 11:13] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-07-04T11-05-14.log) (turns=11, cost=$0.6068)
 [2026-07-04 11:13] bugatti ran — `JARVIS/wiki/raw/agents/bugatti/2026-07-04-status-ai-encroachment-recheck.md (turns=8, cost=$2.2874)
+[2026-07-04 11:15] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-04-markets-postclose.md (turns=6, cost=$1.308)
