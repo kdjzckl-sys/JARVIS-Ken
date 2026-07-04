@@ -69,6 +69,13 @@ foreach ($f in $files) {
   if ($status -ne 'active' -and -not $forcing) {
     Write-Output ("[keep]    {0,-22} status=$status (not active; -Force to retire)" -f $slug); continue
   }
+  # NEVER auto-retire a recurring goal: `review: weekly` re-opens its checklist
+  # each week, so a momentary green does not mean done. Only `review: once` is
+  # one-and-done and sweep-eligible. -Force still overrides (manual check-off).
+  $review = Get-Field $text 'review'
+  if ($review -ne 'once' -and -not $forcing) {
+    Write-Output ("[keep]    {0,-22} recurring (review=$review); -Force to retire" -f $slug); continue
+  }
 
   if ($forcing) {
     $green = $true; $why = 'FORCED (manual check-off)'
