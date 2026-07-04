@@ -72,6 +72,15 @@ foreach ($svc in $Services) {
 $prevEAP = $ErrorActionPreference
 $ErrorActionPreference = "Continue"
 try {
+    # Another git writer (the auto-commit Stop hook, or manual work) may be
+    # mid-operation. Fetching/rebasing concurrently races FETCH_HEAD and the
+    # index -- the failure mode that both produces "Cannot rebase onto multiple
+    # branches" and can leave a stale index.lock that blocks later commits. If a
+    # git op is in flight, skip this tick; the next one (<=5 min) retries.
+    if (Test-Path (Join-Path $RepoRoot ".git\index.lock")) {
+        Write-WatchdogLog "SKIP git-sync - index.lock present (another git op in flight)"
+        return
+    }
     $before  = (& git -C $RepoRoot rev-parse HEAD 2>$null)
     $pullOut = (& git -C $RepoRoot pull --rebase --autostash origin main 2>&1)
     if ($LASTEXITCODE -ne 0) {
