@@ -1,1 +1,2 @@
 - 2026-06-20 15:45 | get in the robot | slug: get-in-the-robot
+- 2026-07-04 12:09 | coach | slug: coach
