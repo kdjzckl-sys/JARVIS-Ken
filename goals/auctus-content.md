@@ -30,7 +30,7 @@ license-clean animate); no watermarked / non-commercial free tiers on published
 output.
 
 - [x] >= 5 auctus reels in today's render queue (gate; this is the daily bar)
-- [ ] Each mined from / consistent with @auctussystemsandops (real posts, real pains)
+- [x] Each mined from / consistent with @auctussystemsandops (real posts, real pains)
 - [ ] Each on-brand (dark / cinematic / finance-native, ops-exec audience)
 - [ ] Mix of formats + hooks, not 5 of the same template
 - [ ] Yesterday's review-pane feedback fed back into today's hooks

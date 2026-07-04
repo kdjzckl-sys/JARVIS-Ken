@@ -1,0 +1,28 @@
+{
+  "brand": "auctus",
+  "hook": "Your pipeline isn't losing deals at close. It's losing them at capture.",
+  "cards": [
+    {
+      "text": "Leads arrive. Nobody tracks them.",
+      "sub": "Follow-up depends on whoever remembers."
+    },
+    {
+      "text": "Fragmented systems, limited visibility.",
+      "sub": "The opportunity was there. The structure wasn't."
+    },
+    {
+      "text": "Most missed revenue is upstream.",
+      "sub": "The close was never the problem."
+    }
+  ],
+  "outro": "We design systems that capture every opportunity before it becomes a miss.",
+  "secondsPerCard": 2.6,
+  "caption": "Opportunity loss is usually labeled an execution problem. It almost always starts earlier — at capture. → Auctus Systems & Ops",
+  "hashtags": [
+    "#CRM",
+    "#pipelinemanagement",
+    "#opsautomation",
+    "#agenticAI",
+    "#businesssystems"
+  ]
+}

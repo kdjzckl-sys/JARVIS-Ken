@@ -1,0 +1,28 @@
+{
+  "brand": "auctus",
+  "hook": "Off-market real estate moves faster than your inbox. Most firms never see it coming.",
+  "cards": [
+    {
+      "text": "Listed deals attract the most competition.",
+      "sub": "By the time it's posted, the edge is gone."
+    },
+    {
+      "text": "Higher-quality opportunities surface earlier.",
+      "sub": "And go to whoever has the right pipeline."
+    },
+    {
+      "text": "Visibility is the constraint. Not capital.",
+      "sub": "The deal was always there."
+    }
+  ],
+  "outro": "We build systems that give real estate firms earlier access and a structured deal pipeline.",
+  "secondsPerCard": 2.6,
+  "caption": "Real estate opportunities are available. Access to the right ones is not. The firms that win are the ones that see the deal before the listing. → Auctus Systems & Ops",
+  "hashtags": [
+    "#realestate",
+    "#offmarket",
+    "#dealflow",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

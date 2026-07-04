@@ -224,3 +224,4 @@
 {"id": "2026-07-04T11:38:18-watcher-result", "ts": "2026-07-04T11:38:18", "from": "_watcher", "type": "agent.dispatch_result", "for_id": "2026-07-04T11:35:54-chain:ferrari-pagani", "to": "pagani", "status": "dispatched", "detail": ""}
 {"id": "2026-07-04T11:38:29-watcher-result", "ts": "2026-07-04T11:38:29", "from": "_watcher", "type": "agent.dispatch_result", "for_id": "2026-07-04T11:35:54-chain:ferrari-midas", "to": "midas", "status": "dispatched", "detail": ""}
 {"id": "2026-07-04T11:43:09-watcher-result", "ts": "2026-07-04T11:43:09", "from": "_watcher", "type": "agent.dispatch_result", "for_id": "20260704-chairman-midas-0", "to": "midas", "status": "dispatched", "detail": ""}
+{"id": "2026-07-04T11:49:19-watcher-result", "ts": "2026-07-04T11:49:19", "from": "_watcher", "type": "agent.dispatch_result", "for_id": "20260704-chairman-aston-0", "to": "aston", "status": "dispatched", "detail": ""}
