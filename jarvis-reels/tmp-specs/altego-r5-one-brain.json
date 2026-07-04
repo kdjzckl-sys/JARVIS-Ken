@@ -1,0 +1,36 @@
+{
+  "brand": "altego",
+  "hook": "Alt. Ego isn't three apps. It's one identity graph.",
+  "cards": [
+    {
+      "text": "Know Yourself. Build Yourself. Prove Yourself.",
+      "sub": "Three worlds. One substrate.",
+      "imagePrompt": "dark cinematic three converging lines single point minimal abstract black"
+    },
+    {
+      "text": "Identity Graph. Capability Graph.",
+      "sub": "Commitment Graph. Social Graph.",
+      "imagePrompt": "dark cinematic four-node graph connected minimal abstract black lines"
+    },
+    {
+      "text": "Every action in every world feeds the same model.",
+      "sub": "The system deepens. You don't start over.",
+      "imagePrompt": "dark cinematic layered depth rings minimal abstract black light center"
+    },
+    {
+      "text": "Most apps fragment you.",
+      "sub": "Alt. Ego integrates you.",
+      "imagePrompt": "dark cinematic shattered pieces converging whole minimal abstract black"
+    }
+  ],
+  "outro": "Four graphs. Three worlds. One person. That's the architecture.",
+  "secondsPerCard": 3.2,
+  "caption": "Most self-dev tools give you a new app for every goal. Alt. Ego is one graph that builds as you do. → Alt. Ego",
+  "hashtags": [
+    "#altego",
+    "#identityintelligence",
+    "#knowyourself",
+    "#selfdev",
+    "#identitygraph"
+  ]
+}

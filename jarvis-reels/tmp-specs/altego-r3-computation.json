@@ -1,0 +1,41 @@
+{
+  "brand": "altego",
+  "hook": "Your identity is not a conversation. It's a computation.",
+  "cards": [
+    {
+      "text": "Every AI self-discovery app:",
+      "sub": "Asks questions. Reflects your words back. Calls it insight.",
+      "imagePrompt": "dark cinematic mirror reflection fractured minimal black abstract"
+    },
+    {
+      "text": "That's a mirror.",
+      "sub": "Not a diagnosis.",
+      "imagePrompt": "dark cinematic glass pane crack minimal abstract black"
+    },
+    {
+      "text": "Alt. Ego's engineering rule:",
+      "sub": "System computes. LLM explains.",
+      "imagePrompt": "dark cinematic circuit board minimal abstract black light trace"
+    },
+    {
+      "text": "Origin-signal extraction. Archetype scoring. Pathway naming.",
+      "sub": "Deterministic. Not conversational.",
+      "imagePrompt": "dark cinematic data flow graph minimal abstract black nodes"
+    },
+    {
+      "text": "The LLM doesn't decide who you are.",
+      "sub": "It narrates what the system already computed.",
+      "imagePrompt": "dark cinematic single terminal cursor minimal abstract black light"
+    }
+  ],
+  "outro": "Your identity isn't up for debate. It's a data structure. Time to read it.",
+  "secondsPerCard": 3.0,
+  "caption": "Most AI self-discovery is a mirror. Alt. Ego is a diagnostic. System computes. LLM explains. → Alt. Ego",
+  "hashtags": [
+    "#identityintelligence",
+    "#altego",
+    "#aiidentity",
+    "#selfknowledge",
+    "#knowyourself"
+  ]
+}

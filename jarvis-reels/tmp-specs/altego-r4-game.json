@@ -1,0 +1,36 @@
+{
+  "brand": "altego",
+  "hook": "The best self-development app feels like a game.",
+  "cards": [
+    {
+      "text": "Duolingo monthly churn:",
+      "sub": "47% in 2020. 28% in 2025.",
+      "imagePrompt": "dark cinematic line chart descending minimal abstract black graph"
+    },
+    {
+      "text": "They didn't fix their content.",
+      "sub": "They fixed the loop.",
+      "imagePrompt": "dark cinematic loop circle minimal abstract black motion"
+    },
+    {
+      "text": "Streak. Mascot. Leaderboard. Social pressure.",
+      "sub": "None of it is about language. All of it drives return.",
+      "imagePrompt": "dark cinematic flame streak minimal abstract black light ember"
+    },
+    {
+      "text": "The mechanism IS the product.",
+      "sub": "The best self-dev apps know this.",
+      "imagePrompt": "dark cinematic gears interlocking minimal abstract black mechanical"
+    }
+  ],
+  "outro": "Identity work shouldn't feel like work. Alt. Ego is a game. The prize is who you become.",
+  "secondsPerCard": 2.6,
+  "caption": "Duolingo didn't win on content. They won on architecture. Alt. Ego is building the same thing for identity. → Alt. Ego",
+  "hashtags": [
+    "#altego",
+    "#gamification",
+    "#selfdev",
+    "#identityintelligence",
+    "#growthmindset"
+  ]
+}
