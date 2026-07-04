@@ -38,41 +38,9 @@ $RepoRoot  = (Resolve-Path $RepoRoot).Path
 if (-not $GoalsDir)  { $GoalsDir  = Join-Path $RepoRoot 'goals' }
 $AgentLoop = Join-Path $scriptDir "agent-loop.ps1"
 
-function Get-Field([string]$text, [string]$name) {
-  $m = [regex]::Match($text, "(?m)^$name`:\s*(.+?)\s*$")
-  if ($m.Success) { return $m.Groups[1].Value.Trim() } else { return $null }
-}
-
-function Test-Gate([string]$text, [string]$file) {
-  # Returns @{ mode; green; detail }
-  $gateLine = Get-Field $text 'gate'
-  # checklist mode
-  if (-not $gateLine -or $gateLine -match '^checklist') {
-    $unchecked = ([regex]::Matches($text, '(?m)^\s*-\s*\[\s\]')).Count
-    return @{ mode='checklist'; green=($unchecked -eq 0); detail="$unchecked unchecked box(es)" }
-  }
-  # command mode: extract between the first pair of backticks
-  $cm = [regex]::Match($gateLine, '`([^`]+)`')
-  if (-not $cm.Success) { return @{ mode='cmd'; green=$false; detail="unparseable gate: $gateLine" } }
-  $cmd = $cm.Groups[1].Value
-  Push-Location $RepoRoot
-  # A failing gate command (non-zero exit, missing file, stderr) must mean "not
-  # green" — NOT crash the whole runner. Drop to Continue so NativeCommandError
-  # under Stop can't abort, and treat any failure as short.
-  $prev = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-  try { $out = & cmd /c $cmd 2>&1 | Out-String; $code = $LASTEXITCODE }
-  catch { $out = "$_"; $code = 1 }
-  finally { $ErrorActionPreference = $prev; Pop-Location }
-  $detail = ($out.Trim() -replace '\s+',' ')
-  # require_checklist:true -> done needs the cmd gate AND no unchecked boxes, so the
-  # dry-run report matches the live path (which sets requirePlanComplete).
-  $reqField = Get-Field $text 'require_checklist'
-  if ($reqField -and ($reqField -match '^(true|yes|1)$')) {
-    $unchecked = ([regex]::Matches($text, '(?m)^\s*-\s*\[\s\]')).Count
-    return @{ mode='cmd+list'; green=(($code -eq 0) -and ($unchecked -eq 0)); detail="$detail | $unchecked unchecked" }
-  }
-  return @{ mode='cmd'; green=($code -eq 0); detail=$detail }
-}
+# Get-Field + Test-Gate live in the shared lib so goal-reap.ps1 evaluates "done"
+# byte-identically. Test-Gate reads $RepoRoot from this scope (defined above).
+. (Join-Path $scriptDir 'lib\goals-lib.ps1')
 
 $files = Get-ChildItem -Path $GoalsDir -Filter '*.md' -File | Where-Object { $_.Name -ne 'README.md' }
 if ($Only) { $files = $files | Where-Object { $_.BaseName -eq $Only } }
