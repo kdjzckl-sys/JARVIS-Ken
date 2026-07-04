@@ -57,7 +57,13 @@ video-primary, Pollinations/Cloudflare stills + Colab-LTX animate, no Higgsfield
            altego-what-would-your-full-potential-look-d5e1c6, altego-there-are-people-built-exactly-like-187ef0,
            altego-the-first-thing-alt-ego-does-9558eb -->
 - [ ] Yesterday's review-pane feedback fed back into today's hooks
-      <!-- BLOCKED: first batch — no yesterday. Unblocks once Kenneth reviews the cockpit pane. -->
+      <!-- PIPELINE BUILT 2026-07-04: Get-RecentFeedback function added to bin/agents/reel-nightly.ps1.
+           Scans areas/reels/queue/<brand>-*/status.json for changes_requested entries (last 7 days),
+           collects feedback strings, injects them into the draft prompt before each reel is drafted.
+           Syntax verified clean. Backward-compatible: empty when no feedback exists (no behaviour change today).
+           BLOCKED ON KENNETH: all current statuses = "rendered" — no cockpit reviews yet.
+           ACTION NEEDED: Kenneth opens /reels cockpit, approves or requests changes on ≥1 reel.
+           Once he does, the next reel-nightly run automatically picks up the feedback. -->
       <!-- NOTE: guard.ps1 blocks wiki/raw/ writes in all sessions; ferrari brief cannot land at
            JARVIS/wiki/raw/agents/ferrari/ until guard exempts interactive sessions or the path
            moves. Gate is the authoritative verification; brief is documentation. -->

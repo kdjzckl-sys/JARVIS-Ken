@@ -58,16 +58,54 @@ $BrandCtx = @{
     altego = "areas/alt-ego/state.md AND areas/alt-ego/marketing-stack.md (the free-first, no-Higgsfield, faceless hard rules are BINDING) AND the reveal->plan->PROVE wedge. Audience: identity/self-development."
 }
 
+# Read any cockpit feedback from the past 7 days (changes_requested entries).
+# Returns a formatted string of feedback bullets, or empty string if none.
+function Get-RecentFeedback {
+    param([string]$Brand, [string]$QueueDir)
+    $cutoff = (Get-Date).AddDays(-7)
+    $bullets = @()
+    $dirs = Get-ChildItem -Path $QueueDir -Directory -Filter "$Brand-*" -ErrorAction SilentlyContinue
+    foreach ($d in $dirs) {
+        $sf = Join-Path $d.FullName "status.json"
+        if (-not (Test-Path $sf)) { continue }
+        try {
+            $s = Get-Content $sf -Raw | ConvertFrom-Json
+        } catch { continue }
+        if ($s.status -ne "changes_requested") { continue }
+        if (-not $s.feedback) { continue }
+        # Parse updatedAt to filter by recency
+        $updated = $null
+        try { $updated = [datetime]::Parse($s.updatedAt) } catch { $updated = $cutoff }
+        if ($updated -lt $cutoff) { continue }
+        $title = if ($s.title) { $s.title } else { $d.Name }
+        $bullets += "- Reel `"$title`": $($s.feedback)"
+    }
+    return ($bullets -join "`n")
+}
+
+$QueueDir = Join-Path $RepoRoot "areas\reels\queue"
+
 $failures = 0
 foreach ($brand in $Brands) {
     Write-Log "drafting $brand reel ..."
     $tempSpec = Join-Path ([System.IO.Path]::GetTempPath()) "reel-$brand-$Stamp.json"
 
+    # Pull cockpit feedback (may be empty on the first run)
+    $feedbackCtx = Get-RecentFeedback -Brand $brand -QueueDir $QueueDir
+    $feedbackBlock = if ($feedbackCtx) {
+        @"
+
+FEEDBACK FROM KENNETH'S REVIEW PANE (last 7 days — incorporate into hook + card choices):
+$feedbackCtx
+Apply this feedback: adjust hook framing, card depth, or format as directed. Do NOT repeat a hook structure Kenneth already flagged.
+"@
+    } else { "" }
+
     $prompt = @"
 You are drafting ONE short-form vertical reel for the brand "$brand".
 
 Read $($BrandCtx[$brand]) Pick one timely, specific, on-wedge topic — not generic.
-
+$feedbackBlock
 Produce a reel spec that EXACTLY matches the schema in jarvis-reels/src/schema.ts:
 - brand: "$brand"
 - hook: the scroll-stopper, one line, <= ~9 words
