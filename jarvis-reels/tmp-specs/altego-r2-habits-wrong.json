@@ -1,0 +1,36 @@
+{
+  "brand": "altego",
+  "hook": "You're building habits wrong.",
+  "cards": [
+    {
+      "text": "You set the goal.",
+      "sub": "Track the streak. Miss a day. Quit.",
+      "imagePrompt": "dark cinematic broken chain minimal abstract black shattered"
+    },
+    {
+      "text": "The goal was the wrong anchor.",
+      "sub": "Identity is the right one.",
+      "imagePrompt": "dark cinematic anchor deep water minimal abstract black"
+    },
+    {
+      "text": "You don't build a reading habit.",
+      "sub": "You decide you are a reader.",
+      "imagePrompt": "dark cinematic single book open light page minimal black"
+    },
+    {
+      "text": "A habit is a vote for the person you're becoming.",
+      "sub": "— James Clear",
+      "imagePrompt": "dark cinematic ballot box single light point minimal abstract black"
+    }
+  ],
+  "outro": "Alt. Ego doesn't track what you do. It tracks who you're becoming.",
+  "secondsPerCard": 2.5,
+  "caption": "The system works. The anchor doesn't. Identity first, habits follow. → Alt. Ego",
+  "hashtags": [
+    "#identitybasedhabits",
+    "#altego",
+    "#habitbuilding",
+    "#selfdev",
+    "#atomichabits"
+  ]
+}
