@@ -1,0 +1,41 @@
+{
+  "brand": "altego",
+  "hook": "Every identity app made the same mistake.",
+  "cards": [
+    {
+      "text": "They gave you better models to imitate.",
+      "sub": "And called it identity development.",
+      "imagePrompt": "dark cinematic mirror labyrinth reflections copies cascade minimal abstract dark"
+    },
+    {
+      "text": "Girard's insight:",
+      "sub": "We don't know what to want. So we copy the people around us.",
+      "imagePrompt": "dark cinematic mimetic arrows graph influence minimal black abstract network"
+    },
+    {
+      "text": "Model-substitution.",
+      "sub": "Give users inspiring figures to emulate. Same mimetic mechanism — different costume.",
+      "imagePrompt": "dark cinematic silhouette copies cascade shadow minimal abstract dark monochrome"
+    },
+    {
+      "text": "Mimetic-awareness.",
+      "sub": "Teach users to see they're mimicking in the first place.",
+      "imagePrompt": "dark cinematic mirror shatter awareness break minimal black abstract light"
+    },
+    {
+      "text": "Most identity apps are model-substitution.",
+      "sub": "Alt. Ego is built for mimetic-awareness.",
+      "imagePrompt": "dark cinematic single standing figure no reflection minimal identity black"
+    }
+  ],
+  "outro": "You can't build a real identity from borrowed desire. Alt. Ego surfaces yours.",
+  "secondsPerCard": 2.8,
+  "caption": "The distinction most 'identity' products never make — and why it matters. → Alt. Ego",
+  "hashtags": [
+    "#altego",
+    "#identity",
+    "#selfawareness",
+    "#mimetictheory",
+    "#identityintelligence"
+  ]
+}
