@@ -41,11 +41,14 @@ Preconditions fixed 2026-07-01 (were silently blocking this loop):
      (where agents write their briefs/records) is now allowed.
 
 - [ ] Every verified lead has a first-touch draft logged (`drafted` event, first-touch channel)
-      Progress 2026-07-04: 49/110 drafted. RVN Management LLC added this run (cruise).
+      Progress 2026-07-04: 50/110 drafted. Hauss & Dwell Real Estate added this run (cruise).
+        → Julio Gallardo, Broker/Founder; email info@haussdwell.com (role inbox); signal: TIER-1 — job posting
+          explicitly describes "AI-driven lead gen" = self-qualified AI buyer; back-office break window as agents added.
+      Prior run 2026-07-04: 49/110 — RVN Management LLC (cruise).
         → Richard LaBarbiera, Principal/Owner; email info@rvnmanagement.com; signal: Gap 1 (Leasing Concierge) + Gap 3 (Work-Order Triage) — family-owned Bergen County PM; sister co RVN Enterprises feeding new units into portfolio, Hackensack NJ.
       Note: 3 leads at queue front (Sloane Square NYC, Mirador Real Estate, Coleman Real Estate) have
         `firstname@<domain>` placeholder emails — blocked until email resolved (bmw enrichment needed).
-      Blocked: 61 remaining leads need incremental drafting runs.
+      Blocked: 60 remaining leads need incremental drafting runs.
       Prior progress 2026-07-02: 46/110 drafted (batch run by cruise/apex agents).
 - [ ] Each draft is in Kenneth's voice, approval-ready, nothing auto-sent
 - [ ] Each draft names the real decision-maker (no merge-field placeholders left blank)
