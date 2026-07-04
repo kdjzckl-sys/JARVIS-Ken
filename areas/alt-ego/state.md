@@ -37,3 +37,13 @@ _inbox-processor update 2026-06-24_
 ## Recent context (added)
 2026-06-22 — Deploy unblocked: demo→real login + Higher-Self course system code complete. All remaining work is Kenneth's hands-only (6 steps above).
 2026-06-24 — Chairman P1 (3rd flag): Aug 1 beta 38 days out; foundation milestone (account + cadence live) due early July; Brotherhood positioning unanswered 3 days.
+
+---
+_inbox-processor update 2026-07-04_
+
+## Open threads (added)
+- **Brotherhood definition (from Kenneth, Jul 3 — NOT YET RELAYED)** — Kenneth answered the Brotherhood flag via cockpit but relay was not connected. His answer: "Brotherhood is about connecting with like-minded ones. The house will stay the same. For inner circle you can invite your friends to it, and post on the feed space to build your score as a member of the community, network with people." Write this to `runtime/agent-replies/20260621-183459-maybach-0.md` and dispatch to Midas — this IS the Brotherhood spec; Week-2 content is blocked on it.
+- **Reel formatting direction (from Kenneth, Jul 3 — NOT YET RELAYED)** — Kenneth: "the formatting of them has to change. It needs to look at the IG account and adjust the reels & posts to them" and "the reel formatting and content creation has to change before posting." Ferrari/Midas must audit the live IG account style before the next reel batch; current format is rejected.
+
+## Recent context (added)
+2026-07-04 — Kenneth answered multiple Chairman flags via cockpit (Jul 3) but relay was broken; Brotherhood spec + reel direction extracted from log lines and must be manually dispatched to Ferrari/Midas.
