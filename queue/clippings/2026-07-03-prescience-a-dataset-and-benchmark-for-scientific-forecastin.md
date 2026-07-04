@@ -2,7 +2,7 @@
 source_id: 2026-07-03-prescience-a-dataset-and-benchmark-for-scientific-forecastin
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-07-03-prescience-a-dataset-and-benchmark-for-scientific-forecastin.md
 queued: 2026-07-03 20:15:13
-status: pending
+status: ingested
 ---
 
 # Brief: PreScience — Scientific Forecasting Benchmark
