@@ -69,3 +69,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-07-03T20:42:07] [kenneth answered flag 20260703-050001-chairman-1] (recorded, no relay): What do I need to do & how can we protect the tables
 [2026-07-03T20:42:59] [kenneth answered flag 20260703-050002-chairman-2] (recorded, no relay): ok proceed with them
 [2026-07-03T20:43:15] [kenneth answered flag 20260703-050003-chairman-3] (recorded, no relay): ok continue with that
+[2026-07-03T20:49:56] [kenneth answered flag 20260703-prodsmoke-2] (recorded, no relay): Detached prod server smoke check, recorded only.
