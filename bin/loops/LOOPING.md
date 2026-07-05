@@ -104,6 +104,27 @@ autopilot; a loose rubric produces confidently-mediocre copy faster. The gate is
 artifact, empty file, judge error, or unparseable score all exit 1, so a loop never goes green on
 ambiguity. Write the rubric as carefully as you'd write a test.
 
+### Self-improving loops (the lessons ledger)
+
+An eval loop climbs to a *fixed* bar; a **self-improving** loop makes the bar-climbing get easier
+over time because the agent's craft compounds. The mechanism is a **lessons ledger**
+(`lessons/<agent>.md`): a short, capped list of concrete, evidence-tagged rules the agent reads as a
+hard constraint before every draft, so it stands on prior craft instead of relearning it.
+
+- **Read side (nightly, guaranteed):** the agent is told — in its loop prompt (standalone config) and
+  in the goal body (goal-runner path) — to read `lessons/<agent>.md` first and obey every lesson.
+- **Write side (`reflect.ps1`, weekly):** after a winning post, the reflector distills **at most one**
+  new, non-duplicate, ASCII lesson (with its evidence) and prepends it; the ledger is capped at 12.
+  Fail-safe + saturation-aware: on a CLI error, thin output, a dup, or genuinely nothing new it writes
+  **nothing** and exits 0. `reflect-content.ps1` drives it across all content loops; the
+  `JARVIS-Content-Reflect` task runs it Sunday 04:00.
+
+**The limit, stated plainly:** with no ground truth (which posts actually booked calls), the reflector
+is the same model family that judged — it distills what the **judge** rewards, not what the **market**
+rewards. That's accumulated craft and consistency, *not* proven ROI. When real post performance exists,
+log it as a `[GT]` lesson: those are defined to override any conflicting judge-taste lesson. Until then,
+review the ledger like a human editor — prune anything that stops being true.
+
 ---
 
 ## Which agents to loop — and which not to

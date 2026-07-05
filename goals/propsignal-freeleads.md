@@ -57,9 +57,13 @@ free source carries no listing status, mark it gate-degraded like county_arcgis 
       is_configured()=True keyless; discover()=[]; enrich() attaches census_market_points+census_context
       to raw_metadata. Optional CENSUS_API_KEY for rate boost only. Registered in registry.py.
       9 offline fixture assertions pass, suite exits 0. Branch: feat/free-leads-and-ui, commit d042ddc.
-- [ ] **FRED market-context enricher** — keyless-degradable market multiplier (rates/housing series) feeding
+- [x] **FRED market-context enricher** — keyless-degradable market multiplier (rates/housing series) feeding
       `scoring.py` urgency/market factors. If it needs a free FRED key it stays OPTIONAL (absent = neutral
       multiplier, never blocks). Fixture tested.
+      Done: connectors/fred.py pulls MORTGAGE30US + FEDFUNDS; absent FRED_API_KEY -> fred_market_points=0
+      (neutral, never blocks). market_multiplier_from_fred() delta -2 to +4 based on rate environment.
+      Registered in registry.py (tier bronze, keyless-degradable). 13 new fixture assertions in
+      test_keyless_connectors.py pass; full suite exits 0. Branch: feat/free-leads-and-ui, commit 0db3ae4.
 - [ ] **Wire real path end-to-end** — new connectors selectable by `discovery_planner`; `/leads/find` +
       `/discovery/run` return REAL rows from at least one keyless connector with no keys set; gate-degraded
       flags correct; `ingest` dedup (APN then normalized address) + RentCast gate + scoring + insert all run.
