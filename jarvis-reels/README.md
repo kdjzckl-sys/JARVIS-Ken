@@ -14,26 +14,54 @@ authoritative shape and `specs/` for examples.
 ```json
 {
   "brand": "auctus | altego",
+  "template": "points | stat | quote",
   "hook": "the scroll-stopper opening line",
-  "cards": [
-    { "text": "one idea", "sub": "optional supporting line", "image": "optional still URL" }
+
+  "cards": [                                 // template: points
+    { "text": "one idea", "sub": "optional supporting line", "imagePrompt": "optional free still" }
   ],
+  "stat":  { "value": "9 hours", "label": "what it means", "source": "optional" },   // template: stat
+  "quote": { "text": "the POV line", "attribution": "optional byline" },              // template: quote
+
   "outro": "closing line / CTA",
+  "kicker": "optional persistent bottom tag (handle / category)",
   "secondsPerCard": 2.6,
+  "music": "brand | none",
   "caption": "(for the posting step — ignored by the renderer)",
   "hashtags": ["#..."]
 }
 ```
 
-`cards` is 1–6 items. `image` is an optional background still (e.g. a free
-Pollinations URL — see task #2). Brand picks the palette + wordmark; both are
-dark / premium-minimal per Kenneth's locked visual defaults.
+**Three templates**, one schema — `template` picks the layout (defaults to
+`points` if omitted, so old specs still render):
+
+- `points` — numbered listicle cards (1–6). Uses `cards`.
+- `stat` — one big-number punch. Uses `stat` (`value` + `label`).
+- `quote` — a quote / POV line. Uses `quote` (`text` + `attribution`).
+
+Brand picks palette + wordmark **+ display font**: Auctus renders in **Fraunces**
+(editorial serif), Alt. Ego in **Space Grotesk** (technical grotesk); both use
+**Inter** for subs/kickers. Fonts are bundled locally (`public/fonts/`) and loaded
+race-free, so no frame renders in a fallback face.
+
+**Audio** (`music: "brand"`, the default): a brand-mood ambient bed spans the reel
+with soft head/tail fades, and a subtle riser hits each scene transition. Beds live
+in `public/audio/` (synthesized on-box with ffmpeg — free, no licensing). Set
+`music: "none"` for a silent render. Drop a licensed track in later by swapping the
+bed file.
+
+**Transitions**: scenes fade-and-slide through a persistent background (a clean
+dip between cards) rather than hard-cutting. `image`/`imagePrompt` stills crossfade
+with a slow Ken-Burns push. `imagePrompt` on a card / stat / quote is baked to a
+free Pollinations still before render (see `stills.mjs`); fail-soft to the gradient.
 
 ## Render one
 
 ```bash
-node render.mjs specs/sample-auctus.json            # → out/sample-auctus.mp4
-node render.mjs specs/sample-altego.json out/x.mp4  # explicit output path
+node render.mjs specs/sample-auctus.json             # points  → out/sample-auctus.mp4
+node render.mjs specs/sample-auctus-stat.json         # stat
+node render.mjs specs/sample-altego-quote.json        # quote
+node render.mjs specs/sample-altego.json out/x.mp4    # explicit output path
 ```
 
 Output is 1080×1920 H.264 MP4 — what LinkedIn and Instagram both accept directly.

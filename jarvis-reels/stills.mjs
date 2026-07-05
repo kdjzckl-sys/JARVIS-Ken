@@ -50,23 +50,34 @@ async function fetchAsDataUri(url, timeoutMs = 45000) {
   }
 }
 
+/** Populate `.image` on any object carrying an `.imagePrompt` (and no image). */
+async function resolveOne(obj, tag, log) {
+  if (!obj || obj.image || !obj.imagePrompt) return;
+  log(`[stills] ${tag}: generating "${obj.imagePrompt.slice(0, 48)}…"`);
+  const uri = await fetchAsDataUri(pollinationsUrl(obj.imagePrompt));
+  if (uri) {
+    obj.image = uri;
+    log(`[stills] ${tag}: ok (${Math.round(uri.length / 1024)} KB)`);
+  } else {
+    log(`[stills] ${tag}: failed — falling back to gradient`);
+  }
+}
+
 /**
- * Returns a deep-ish copy of the spec with `image` populated for any card that
- * has an `imagePrompt` and no explicit image. Never throws.
+ * Returns a deep-ish copy of the spec with `image` populated for any card /
+ * stat / quote that has an `imagePrompt` and no explicit image. Never throws.
  */
 export async function resolveStills(spec, log = () => {}) {
-  const out = { ...spec, cards: (spec.cards ?? []).map((c) => ({ ...c })) };
+  const out = {
+    ...spec,
+    cards: (spec.cards ?? []).map((c) => ({ ...c })),
+    stat: spec.stat ? { ...spec.stat } : spec.stat,
+    quote: spec.quote ? { ...spec.quote } : spec.quote,
+  };
   for (let i = 0; i < out.cards.length; i++) {
-    const card = out.cards[i];
-    if (card.image || !card.imagePrompt) continue;
-    log(`[stills] card ${i + 1}: generating "${card.imagePrompt.slice(0, 48)}…"`);
-    const uri = await fetchAsDataUri(pollinationsUrl(card.imagePrompt));
-    if (uri) {
-      card.image = uri;
-      log(`[stills] card ${i + 1}: ok (${Math.round(uri.length / 1024)} KB)`);
-    } else {
-      log(`[stills] card ${i + 1}: failed — falling back to gradient`);
-    }
+    await resolveOne(out.cards[i], `card ${i + 1}`, log);
   }
+  await resolveOne(out.stat, "stat", log);
+  await resolveOne(out.quote, "quote", log);
   return out;
 }

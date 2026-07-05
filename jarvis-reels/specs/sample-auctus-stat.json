@@ -1,0 +1,15 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Most ops teams aren't slow.",
+  "stat": {
+    "value": "9 hours",
+    "label": "a week, lost to copy-paste between systems.",
+    "source": "Per rep — before we automate it."
+  },
+  "outro": "We wire the agent that gives them back.",
+  "kicker": "Auctus Systems & Ops",
+  "music": "brand",
+  "caption": "Your team isn't slow. They're buried in work software should be doing. Here's the 9 hours we give back. → Auctus Systems & Ops",
+  "hashtags": ["#AI", "#opsautomation", "#smallbusiness", "#agenticAI"]
+}

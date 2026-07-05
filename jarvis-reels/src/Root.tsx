@@ -1,6 +1,6 @@
 import React from "react";
 import { Composition } from "remotion";
-import { PointsReel } from "./PointsReel";
+import { Reel } from "./Reel";
 import {
   reelSchema,
   durationInFramesFor,
@@ -12,6 +12,7 @@ import {
 
 const defaultSpec: ReelSpec = {
   brand: "auctus",
+  template: "points",
   hook: "Your team loses 9 hours a week to copy-paste.",
   cards: [
     { text: "Every quote re-typed by hand.", sub: "Same data, three systems." },
@@ -20,6 +21,7 @@ const defaultSpec: ReelSpec = {
   ],
   outro: "We wire the agent that does it while you sleep.",
   secondsPerCard: 2.6,
+  music: "brand",
   caption: "",
   hashtags: [],
 };
@@ -28,14 +30,14 @@ export const RemotionRoot: React.FC = () => {
   return (
     <Composition
       id="PointsReel"
-      component={PointsReel}
+      component={Reel}
       schema={reelSchema}
       defaultProps={defaultSpec}
       fps={FPS}
       width={WIDTH}
       height={HEIGHT}
       durationInFrames={durationInFramesFor(defaultSpec)}
-      calculateMetadata={({ props }) => ({
+      calculateMetadata={({ props }: { props: ReelSpec }) => ({
         durationInFrames: durationInFramesFor(props),
       })}
     />

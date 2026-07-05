@@ -34,11 +34,26 @@ try {
   console.error(`spec is not valid JSON: ${e.message}`);
   process.exit(2);
 }
-for (const field of ["brand", "hook", "cards", "outro"]) {
+for (const field of ["brand", "hook", "outro"]) {
   if (spec[field] == null) {
     console.error(`spec missing required field: ${field}`);
     process.exit(2);
   }
+}
+// Template-specific payload (defaults to "points").
+const template = spec.template ?? "points";
+const fail = (msg) => {
+  console.error(`spec invalid for template "${template}": ${msg}`);
+  process.exit(2);
+};
+if (template === "points") {
+  if (!Array.isArray(spec.cards) || spec.cards.length < 1) fail("needs a non-empty `cards` array");
+} else if (template === "stat") {
+  if (!spec.stat?.value || !spec.stat?.label) fail("needs `stat.value` and `stat.label`");
+} else if (template === "quote") {
+  if (!spec.quote?.text) fail("needs `quote.text`");
+} else {
+  fail("unknown template (use points | stat | quote)");
 }
 
 const base = path.basename(specPath).replace(/\.json$/i, "");

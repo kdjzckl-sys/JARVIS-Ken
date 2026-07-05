@@ -1,0 +1,77 @@
+import React from "react";
+import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
+import {
+  FPS,
+  INTRO_SECONDS,
+  OUTRO_SECONDS,
+  STAT_SECONDS,
+  QUOTE_SECONDS,
+  type ReelSpec,
+} from "./schema";
+import { Background, Chrome, AudioBed, TransitionSfx } from "./shared";
+import { Intro, Outro, PointsCard, StatScene, QuoteScene } from "./templates";
+import { ensureFonts } from "./fonts";
+
+// Kick off font loading at module eval so the render is held until the faces
+// are ready (no first-frame flash in the fallback font).
+ensureFonts();
+
+type Scene = { d: number; node: React.ReactNode };
+
+/**
+ * Reel — the single composition. Dispatches on `spec.template`, lays the scenes
+ * on a shared timeline over a persistent background, and layers chrome + audio.
+ * Registered under the id "PointsReel" for renderer back-compat.
+ */
+export const Reel: React.FC<ReelSpec> = (spec) => {
+  const { durationInFrames } = useVideoConfig();
+  const frame = useCurrentFrame();
+  const progress = frame / durationInFrames;
+
+  const introF = Math.round(INTRO_SECONDS * FPS);
+
+  // Body scenes per template.
+  const body: Scene[] = [];
+  if (spec.template === "stat") {
+    const d = Math.round(STAT_SECONDS * FPS);
+    body.push({ d, node: <StatScene spec={spec} durationInFrames={d} /> });
+  } else if (spec.template === "quote") {
+    const d = Math.round(QUOTE_SECONDS * FPS);
+    body.push({ d, node: <QuoteScene spec={spec} durationInFrames={d} /> });
+  } else {
+    const cardF = Math.round((spec.secondsPerCard ?? 2.6) * FPS);
+    (spec.cards ?? []).forEach((card, i) =>
+      body.push({ d: cardF, node: <PointsCard spec={spec} card={card} index={i} durationInFrames={cardF} /> }),
+    );
+  }
+
+  const bodyF = body.reduce((n, s) => n + s.d, 0);
+  // Absorb rounding into the outro so the scene track fills the composition exactly.
+  const outroF = Math.max(Math.round(OUTRO_SECONDS * FPS), durationInFrames - introF - bodyF);
+
+  const scenes: Scene[] = [
+    { d: introF, node: <Intro spec={spec} durationInFrames={introF} /> },
+    ...body,
+    { d: outroF, node: <Outro spec={spec} durationInFrames={outroF} /> },
+  ];
+
+  const withAudio = spec.music !== "none";
+  let cursor = 0;
+  return (
+    <AbsoluteFill>
+      <Background brand={spec.brand} />
+      {scenes.map((s, i) => {
+        const from = cursor;
+        cursor += s.d;
+        return (
+          <Sequence key={i} from={from} durationInFrames={s.d}>
+            {i > 0 && withAudio ? <TransitionSfx /> : null}
+            {s.node}
+          </Sequence>
+        );
+      })}
+      <Chrome brand={spec.brand} progress={progress} kicker={spec.kicker} />
+      {withAudio ? <AudioBed brand={spec.brand} totalFrames={durationInFrames} /> : null}
+    </AbsoluteFill>
+  );
+};
