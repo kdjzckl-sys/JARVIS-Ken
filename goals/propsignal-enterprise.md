@@ -3,8 +3,13 @@ owner: stark
 verify: ultron
 gate: cmd `powershell -NoProfile -ExecutionPolicy Bypass -File bin/loops/gates/propsignal-smoke.ps1` exits 0
 require_checklist: true
-status: active
+status: blocked
 review: once
+<!-- BLOCKED 2026-07-05 (JARVIS): all code done; the ONE open box (P1 live-connector) is
+Kenneth-blocked on a partner API key, not code. It re-dispatched Stark 24 no-op rounds. Set
+to `blocked` so the nightly goal-runner stops burning tokens; flip back to `active` the moment
+a connector key lands in .streamlit/secrets.toml. Free-leads/UI work moved to goals/propsignal-freeleads.md. -->
+
 
 Repo: `C:\Users\lionelke\Downloads\Prop-Signal-AI` (the DASH repo — NOT the space-name
 `Prop Signal AI`, which is the dead Streamlit version). Stack: Next.js App Router (`web/`)
