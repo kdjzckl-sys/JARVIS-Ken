@@ -37,10 +37,12 @@ free source carries no listing status, mark it gate-degraded like county_arcgis 
 - Do not regress the offline Python security suite or the existing RLS/org-isolation guarantees.
 
 ## Checklist (all code-only; NOTHING waits on Kenneth)
-- [ ] **County assessor/recorder ArcGIS — expand coverage** — add 3-5 more counties beyond Maricopa to
+- [x] **County assessor/recorder ArcGIS — expand coverage** — add 3-5 more counties beyond Maricopa to
       `connectors/county_arcgis.py`'s `_COUNTIES` + `_FIELD_MAP` (research public ArcGIS parcel/recorder
       REST servers; each county is a bespoke field map). Keyless. `supported_counties()` reflects them.
       Fixture-parse tested in `scripts/test_keyless_connectors.py`.
+      Done: Pima AZ, King WA, Harris TX, Miami-Dade FL added (5 total). test_keyless_connectors.py
+      created; all 24 fixture assertions pass, exit 0. Branch: feat/free-leads-and-ui, commit cfb6d42.
 - [ ] **Socrata open-data connector** — `connectors/socrata.py` implementing `BaseConnector`. Keyless
       (optional `SOCRATA_APP_TOKEN` for higher rate only). Pull genuinely-free distress datasets published
       on Socrata/data.gov portals (foreclosure filings, tax-delinquency lists, code-violation / vacant-

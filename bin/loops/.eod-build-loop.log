@@ -9,3 +9,9 @@
 [2026-07-05 15:30:01] --- driving goal: propsignal-freeleads
     goal-runner LIVE | 1 goal(s) | repo C:\Users\lionelke\Downloads\JARVIS
     ----------------------------------------------------------------------
+    [LIVE] propsignal-freeleads owner=stark -> agent-loop (6 iters / $5)
+    
+    [stark] loop  caps: 6 iters / $5 / 30 turns  perm=bypassPermissions  gate:  checks
+    seed gate: 1/ failing
+    
+    [stark] === iteration 1 ===
