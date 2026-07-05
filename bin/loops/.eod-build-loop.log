@@ -15,3 +15,6 @@
     seed gate: 1/ failing
     
     [stark] === iteration 1 ===
+    [stark] iter 1: 0/ failing | $1.19 | turns=32
+    
+    [stark] === iteration 2 ===
