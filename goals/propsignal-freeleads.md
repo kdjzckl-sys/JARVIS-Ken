@@ -50,9 +50,13 @@ free source carries no listing status, mark it gate-degraded like county_arcgis 
       in registry.py (tier bronze, keyless). Gate-degraded (no MLS status). Fixture-parse tested.
       Done: 3 datasets (Chicago vacant buildings, NYC HPD violations, Philadelphia L&I violations).
       All 34 offline fixture assertions pass, exit 0. Registered + gate-degraded. Branch: feat/free-leads-and-ui, commit 04a124f.
-- [ ] **Census ACS context connector/enricher** — `connectors/census_acs.py` (keyless, api.census.gov ACS
+- [x] **Census ACS context connector/enricher** — `connectors/census_acs.py` (keyless, api.census.gov ACS
       is free/keyless for modest use). Provides absentee/vacancy/tenure CONTEXT that feeds scoring, not a
       standalone discovery signal — wire as a scoring multiplier/enricher. Fixture tested.
+      Done: CensusACS enricher with state-level vacancy+owner-occ rates → market_points_from_context().
+      is_configured()=True keyless; discover()=[]; enrich() attaches census_market_points+census_context
+      to raw_metadata. Optional CENSUS_API_KEY for rate boost only. Registered in registry.py.
+      9 offline fixture assertions pass, suite exits 0. Branch: feat/free-leads-and-ui, commit d042ddc.
 - [ ] **FRED market-context enricher** — keyless-degradable market multiplier (rates/housing series) feeding
       `scoring.py` urgency/market factors. If it needs a free FRED key it stays OPTIONAL (absent = neutral
       multiplier, never blocks). Fixture tested.
