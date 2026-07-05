@@ -24,3 +24,11 @@
     [stark] iter 3: 0/ failing | $3.91 | turns=35
     
     [stark] === iteration 4 ===
+    [stark] iter 4: 0/ failing | $5.09 | turns=30
+    [stark] stopped: cost_cap | iter 4/6 | spent $5.09 | logs: C:\Users\lionelke\Downloads\JARVIS\.loops\stark\20260705-170840
+    
+    [stark] STOPPED (cost_cap). See ESCALATION-stark.md
+    ----------------------------------------------------------------------
+    goal-runner done.
+[2026-07-05 17:50:16] --- goal propsignal-freeleads pass returned (exit 0)
+[2026-07-05 17:50:16] EOD build pass END
