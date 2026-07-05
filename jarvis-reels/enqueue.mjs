@@ -43,12 +43,25 @@ try {
   console.error(`spec is not valid JSON: ${e.message}`);
   process.exit(2);
 }
-for (const f of ["brand", "hook", "cards", "outro"]) {
+for (const f of ["brand", "hook", "outro"]) {
   if (spec[f] == null) { console.error(`spec missing required field: ${f}`); process.exit(2); }
 }
 if (!["auctus", "altego"].includes(spec.brand)) {
   console.error(`spec.brand must be "auctus" or "altego" (got ${JSON.stringify(spec.brand)})`);
   process.exit(2);
+}
+// Template-specific payload (defaults to "points"). render.mjs re-checks this,
+// but validating here means a bad spec never even creates a queue folder.
+const template = spec.template ?? "points";
+const failTpl = (msg) => { console.error(`spec invalid for template "${template}": ${msg}`); process.exit(2); };
+if (template === "points") {
+  if (!Array.isArray(spec.cards) || spec.cards.length < 1) failTpl("needs a non-empty `cards` array");
+} else if (template === "stat") {
+  if (!spec.stat?.value || !spec.stat?.label) failTpl("needs `stat.value` and `stat.label`");
+} else if (template === "quote") {
+  if (!spec.quote?.text) failTpl("needs `quote.text`");
+} else {
+  failTpl("unknown template (use points | stat | quote)");
 }
 
 function slugify(s) {
@@ -77,6 +90,7 @@ const status = {
   slug,
   title: titleArg || spec.hook,
   brand: spec.brand,
+  template,
   platforms: platformsArg ? platformsArg.split(",").map((s) => s.trim()).filter(Boolean) : ["linkedin", "instagram"],
   status: res.status === 0 ? "rendered" : "render_failed",
   caption: spec.caption ?? "",

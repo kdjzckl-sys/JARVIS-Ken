@@ -25,14 +25,27 @@ folder, status — so the output is deterministic, not hand-assembled.
 ## Steps
 
 1. Resolve brand + topic. If brand is missing, infer from the topic or ask once. If topic is thin or off-wedge, push back before drafting weak content.
-2. Dispatch the brand's agent (aston, or ferrari→midas) with the **spec contract**: emit ONLY a JSON object matching `jarvis-reels/src/schema.ts` —
+2. **Pick the template**, then dispatch the brand's agent (aston, or ferrari→midas) with the **spec contract**: emit ONLY a JSON object matching `jarvis-reels/src/schema.ts`. There are three templates — choose the one the topic actually wants, don't default to `points` out of habit:
+   - **`points`** — a list of related beats (problems, steps, reasons). The workhorse. Use when the idea is 2–4 parallel points.
+   - **`stat`** — one number that lands hard (a cost, a multiple, a loss). Use when a single figure IS the hook. Best-in-class for Auctus ROI/waste framings.
+   - **`quote`** — one POV/belief line held on screen. Use for identity/philosophy beats — Alt. Ego's native shape.
+
+   Common fields (all templates):
    - `brand`: "auctus" | "altego"
-   - `hook`: the scroll-stopper (one line, ≤ ~9 words)
-   - `cards`: 1–6 items, each `{ text, sub?, imagePrompt? }` — one idea per card; `imagePrompt` is an optional free background still (cinematic/dark/minimal subject, no text in the image, no real people's faces)
+   - `template`: "points" | "stat" | "quote"
+   - `hook`: the scroll-stopper (one line, ≤ ~9 words) — shown first on every template
    - `outro`: closing line / CTA
+   - `kicker` (optional): a short persistent bottom tag — a handle, category, or the venture name (e.g. `"Auctus Systems & Ops"`, `"Astra · Higher-Self · Brotherhood"`). Keep it short; it rides under every scene.
    - `caption`: the post caption in Kenneth's voice
    - `hashtags`: 3–6, on-platform
-   Honor the stack rules: faceless, no Higgsfield, commercial-safe. Copy is finance-native and tight — no hype, no emoji-spam.
+   - `music` (optional, default `"brand"`): leave default for a scored reel; set `"none"` only if Kenneth asked for silent.
+
+   Template-specific payload — include ONLY the one for your chosen `template`:
+   - `points` → `cards`: 1–4 items (max 6), each `{ text, sub?, imagePrompt? }` — one idea per card. Don't pad; 3 tight cards beat 6 loose ones.
+   - `stat` → `stat`: `{ value, label, source? }` — `value` is the big figure/phrase (e.g. `"9 hours"`, `"3×"`); `label` is what it means; `source` is an optional small attribution.
+   - `quote` → `quote`: `{ text, attribution? }` — `text` is the line; `attribution` is who/what (e.g. `"Alt. Ego"`).
+
+   `imagePrompt` (on any card / stat / quote) is an optional free background still — cinematic/dark/minimal subject, **no text in the image, no real people's faces**; it's baked to a Pollinations still before render, fail-soft to the brand gradient. Honor the stack rules: faceless, no Higgsfield, commercial-safe. Copy is finance-native and tight — no hype, no emoji-spam. Typography is set by the template (Auctus = Fraunces serif, Alt. Ego = Space Grotesk) — don't fight it in copy.
 3. Save the spec to a temp file and enqueue + render it:
    ```bash
    node jarvis-reels/enqueue.mjs <spec.json> --platforms=linkedin,instagram
