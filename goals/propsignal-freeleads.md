@@ -43,11 +43,13 @@ free source carries no listing status, mark it gate-degraded like county_arcgis 
       Fixture-parse tested in `scripts/test_keyless_connectors.py`.
       Done: Pima AZ, King WA, Harris TX, Miami-Dade FL added (5 total). test_keyless_connectors.py
       created; all 24 fixture assertions pass, exit 0. Branch: feat/free-leads-and-ui, commit cfb6d42.
-- [ ] **Socrata open-data connector** — `connectors/socrata.py` implementing `BaseConnector`. Keyless
+- [x] **Socrata open-data connector** — `connectors/socrata.py` implementing `BaseConnector`. Keyless
       (optional `SOCRATA_APP_TOKEN` for higher rate only). Pull genuinely-free distress datasets published
       on Socrata/data.gov portals (foreclosure filings, tax-delinquency lists, code-violation / vacant-
       registry datasets — research which cities/counties publish them). Offset/limit PAGINATION. Register
       in registry.py (tier bronze, keyless). Gate-degraded (no MLS status). Fixture-parse tested.
+      Done: 3 datasets (Chicago vacant buildings, NYC HPD violations, Philadelphia L&I violations).
+      All 34 offline fixture assertions pass, exit 0. Registered + gate-degraded. Branch: feat/free-leads-and-ui, commit 04a124f.
 - [ ] **Census ACS context connector/enricher** — `connectors/census_acs.py` (keyless, api.census.gov ACS
       is free/keyless for modest use). Provides absentee/vacancy/tenure CONTEXT that feeds scoring, not a
       standalone discovery signal — wire as a scoring multiplier/enricher. Fixture tested.

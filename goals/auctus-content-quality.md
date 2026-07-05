@@ -1,0 +1,32 @@
+# Goal: one publish-ready Auctus post that clears the quality bar, fresh every day
+owner: aston
+verify: rolls
+gate: cmd `powershell -NoProfile -ExecutionPolicy Bypass -File bin/loops/gates/eval-gate.ps1 -Artifact areas/content/auctus/drafts/post.md -Rubric bin/loops/rubrics/aston-content.rubric.json -Model sonnet -MaxAgeHours 20` exits 0
+status: active
+review: daily
+
+This is the **eval-driven** sibling of `auctus-content.md`. That goal governs reel
+*supply* (a windowed count — 5 in the queue). This one governs written-post
+*quality*: a single LinkedIn/email post that a judge model scores >= 82/100 on
+`bin/loops/rubrics/aston-content.rubric.json` (hook / specificity / psychology /
+voice / cta). The loop rewrites against its own weakest criterion until it clears
+the bar — so "done" means a post that survived the rubric, not a post that merely
+got written.
+
+**How the loop runs (unattended, nightly at 02:00 via JARVIS-Goal-Runner):**
+1. aston writes ONE post to `areas/content/auctus/drafts/post.md` (overwrite it).
+2. The eval gate judges it. Below 82 -> the scorecard comes back as `{gate}` and
+   aston fixes the specific weak criterion next iteration.
+3. `-MaxAgeHours 20` means yesterday's green post is stale by tonight's run, so a
+   fresh post is produced every day instead of the gate staying green forever.
+
+**Grounding:** mine the live **@auctussystemsandops** — real posts, captions, and
+the pains that already landed there. Ground every claim in the real Auctus offer
+(agentic ops automation for small/mid-market businesses); illustrative "one client"
+framing only, never a fabricated client name or invented stat. On-brand = direct,
+quantitative, finance-native, no hype, no emoji spam, no AI tells.
+
+**NEVER auto-posts and NEVER auto-DMs** — this drafts to the review path only.
+Kenneth reads `areas/content/auctus/drafts/post.md` and posts manually.
+
+- [ ] A post at `areas/content/auctus/drafts/post.md` that scores >= 82 on the rubric (gate; the daily bar)

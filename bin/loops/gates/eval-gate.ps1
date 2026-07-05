@@ -29,7 +29,8 @@ param(
   [int]$Threshold = 0,                                 # 0 => use the rubric's own threshold
   [string]$Model = "sonnet",                           # judge model: opus | sonnet | haiku
   [int]$MaxChars = 16000,                              # cap artifact chars fed to the judge (cost bound)
-  [string]$JudgePersona = ""                           # optional: ".claude/agents/<x>.md" lens for the judge
+  [string]$JudgePersona = "",                          # optional: ".claude/agents/<x>.md" lens for the judge
+  [int]$MaxAgeHours = 0                                # 0 = off; >0 => a stale artifact fails (forces fresh output on daily loops)
 )
 $ErrorActionPreference = "Stop"
 
@@ -47,6 +48,16 @@ try {
   }
 } catch { Fail "no artifact matched '$Artifact' ($_)" }
 if (-not $item) { Fail "no artifact matched '$Artifact'" }
+
+# Freshness bound: on a daily loop, yesterday's green post must not keep the gate
+# green forever. If the newest artifact is older than MaxAgeHours, it's stale ->
+# fail -> the loop writes a fresh one. Off (0) for one-shot/standalone runs.
+if ($MaxAgeHours -gt 0) {
+  $ageH = ((Get-Date) - $item.LastWriteTime).TotalHours
+  if ($ageH -gt $MaxAgeHours) {
+    Fail ("artifact is stale ({0:N1}h old > {1}h): {2}" -f $ageH, $MaxAgeHours, $item.Name)
+  }
+}
 
 $content = (Get-Content -LiteralPath $item.FullName -Raw -ErrorAction SilentlyContinue)
 if ([string]::IsNullOrWhiteSpace($content)) { Fail "artifact is empty: $($item.FullName)" }
