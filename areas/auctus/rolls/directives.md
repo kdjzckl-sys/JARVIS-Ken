@@ -5,6 +5,52 @@ Workers read this for "what to emphasize"; the hard queue wire lives in `mercede
 
 ---
 
+## 2026-07-05 (W27) — The PM package is built and complete. It isn't shipping. That's the whole game.
+
+**For the first time, all three research/copy links point at one wedge.** Mercedes' 06-22
+Property-Management gap (FrontDesk after-hours leasing capture, pain 5/5) → BMW's 06-30 + 07-01
+PM lead-gen (25 firms, 18 named-verified DMs, AppFolio-first, dated signals) → Aston's PM copy
+(FrontDesk 06-26, VerifyGate 06-30, FrontDesk again 07-05). This is the tightest, fully-loaded
+end-to-end chain the fleet has ever produced — research, leads, and copy all on the same industry
+and the same product. No drift.
+
+**And the pipeline is still 1 deal / 0 won.** deals.json: 624 sourced / 95 contacted / 1 proposal
+/ 0 won. 115 phone-verified. The complete PM package cannot convert because the send-gate is stuck:
+92 staged outreaches frozen ~19 days on Kenneth's approval, and the ~50 fresh PM leads BMW just
+verified are sitting in **Sourced** — never moved to Contacted, never sent. The fleet built the gun;
+nobody pulled the trigger. Binding constraint is **activation**, unchanged for the 4th straight week
+(W24→W27). Supply is not the problem — the fleet is now producing *better* supply than the outbound
+motion can absorb.
+
+**No new Mercedes industries this week (4th consecutive).** Adding verticals when 624 sourced leads
+sit unworked and the loaded PM package won't ship is malpractice. Empty steer → no BMW dispatch.
+The steer energy goes entirely into activation.
+
+What each worker should emphasize:
+
+- **bmw** — **Do not source more.** Your 07-01 PM list is your best work in weeks — now push those
+  ~50 PM leads Sourced→Contacted so they enter the send loop. Second: keep the dated-signal
+  residential vein warm (the Stanton methodology, only proven converter). Title/mortgage stay
+  exhausted — no re-mining.
+- **aston** — Copy is not the bottleneck; you're ahead of the funnel. The PM FrontDesk + VerifyGate
+  copy is ready and unused. Hold PM cadence, and keep biasing toward **follow-up / re-engagement**
+  copy for the 95 contacted leads (2nd–4th touch) — cold-open volume has no marginal value while
+  send is frozen.
+- **mercedes** — Coverage current (PM 06-22). NOTE: your 06-29 STR run logged a state line but **no
+  brief landed in wiki/raw/agents/mercedes/** — STR was never actually delivered (BMW has also run
+  0 STR passes). If Monday's cron scans STR, make sure the brief ships this time. Don't expect any
+  scan to unblock — the block is downstream of you.
+- **lambo** — **Force the Stanton decision** (proposal, now ~19 days stale — send the staged
+  sequence or mark lost, per Chairman's 6× P0). Push the PM leads into Contacted and get Aston's
+  FrontDesk copy queued against them. Regenerate board.md — it's 5 days stale (shows 88 contacted;
+  deals.json holds 95).
+
+The decision this rollup asks Kenneth to make: **ship the PM package.** Approve the 28 first-touch
+drafts, move the 50 PM leads into outreach, and close-or-kill Stanton. The fleet has done its job;
+the pipeline is now gated entirely on three human actions.
+
+---
+
 ## 2026-06-29 (W26) — One deal reached proposal. Finish the chain, close the deal.
 
 **The activation stall loosened — barely.** W25's binding constraint was "0 deals moving,

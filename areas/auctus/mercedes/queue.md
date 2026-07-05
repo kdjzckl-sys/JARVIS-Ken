@@ -39,6 +39,15 @@
 # [chairman 2026-06-30] STR has 0 Mercedes scans (Jun 29 claim was fabricated). When the
 #   Residential fresh-geo run completes (today's Monday cron), STR is the next unworked vertical.
 #   Uncomment the STR line below to restore it as the next scan target after fresh-geo.
+# REVIEWED 2026-07-05 (W27) by Rolls: NO new industries added (4th consecutive week). The fleet
+#   built a COMPLETE, coherent Property-Management package this week — Mercedes PM gap (06-22) +
+#   BMW 25 verified PM leads (06-30/07-01, 18 named DMs) + Aston PM FrontDesk/VerifyGate copy
+#   (06-26/06-30/07-05) — the tightest end-to-end chain the fleet has ever produced. Yet the
+#   pipeline is still 1 deal / 0 won (624 sourced / 95 contacted / 1 proposal). Binding constraint
+#   is ACTIVATION, not supply: the ~50 fresh PM leads sit in Sourced (never contacted) and 92 staged
+#   outreaches are frozen ~19d on Kenneth's approval. Adding verticals pads an unworkable backlog.
+#   Empty steer this run → NO BMW dispatch (same as W25). STR flag persists: Mercedes' 06-29 STR
+#   state line has NO brief file — STR was never actually delivered (0 BMW STR runs either).
 # Property management firms  [rolls 2026-06-20]
 # Short-term rental (Airbnb/VRBO) management companies  [rolls 2026-06-20]
 Residential real estate brokerages — fresh-geo (NJ ex-Hudson + outer-ring NY; NOT Hudson/Manhattan)  [rolls 2026-06-20]
