@@ -95,7 +95,21 @@ $ErrorActionPreference = $prev
 
 $lesson = ($out.Trim() -split "`n" | Where-Object { $_.Trim() } | Select-Object -Last 1)
 if (-not $lesson) { NoOp "reflector returned nothing" }
-$lesson = $lesson.Trim() -replace '^\s*-\s*','' -replace '^\[[^\]]*\]\s*',''   # strip stray bullet/date
+# Force ASCII (PS 5.1 mangles smart quotes / dashes / arrows on round-trip; the
+# ledger is re-read and re-written every run, so one non-ASCII char compounds).
+function ToAscii([string]$s) {
+  # Build the offending code points at runtime so THIS script stays pure ASCII
+  # (a non-ASCII literal here would itself mangle when PS 5.1 reads the file).
+  $s = $s.Replace([char]0x2019, "'").Replace([char]0x2018, "'").Replace([char]0x201B, "'")
+  $s = $s.Replace([char]0x201C, '"').Replace([char]0x201D, '"')
+  $s = $s.Replace([char]0x2014, '-').Replace([char]0x2013, '-')
+  $s = $s.Replace([string][char]0x2192, '->').Replace([string][char]0x2026, '...')
+  return ($s -replace '[^\x20-\x7E]', '')   # drop anything still non-ASCII
+}
+$lesson = $lesson.Trim() -replace '\*\*',''                       # drop markdown bold
+$lesson = $lesson -replace '^\s*-\s*','' -replace '^\[[^\]]*\]\s*',''             # stray bullet/date
+$lesson = $lesson -replace '(?i)^\s*(new\s+lesson|lesson)\s*[:\-]\s*',''          # "New lesson:" preamble
+$lesson = (ToAscii $lesson).Trim()
 if ($lesson -match '^\s*NONE\s*$') { NoOp "reflector found no new lesson" }
 # Reject CLI/API error strings leaking in as a "lesson" (e.g. a turn-cap message).
 if ($lesson -match '(?i)^(error|api error|reached max turns|rate limit|overloaded|execution error|request failed)') {
