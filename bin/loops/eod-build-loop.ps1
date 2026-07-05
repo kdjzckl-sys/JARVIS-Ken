@@ -41,14 +41,21 @@ try {
   Log ("EOD build pass START | caps: {0} iters / `${1} per goal | goals: {2}" -f $MaxItersPerGoal, $MaxUsdPerGoal, ($goals -join ', '))
   foreach ($g in $goals) {
     Log ("--- driving goal: {0}" -f $g)
+    # PS 5.1 trap: under EAP=Stop, a child's benign native stderr line (e.g. "next lint is
+    # deprecated", npm notices) becomes a terminating NativeCommandError and would kill the
+    # pass. Drop to Continue and redirect ALL streams to the log at the process level (*>>)
+    # so native stderr is just logged text, never an ErrorRecord. Judge by exit code only.
+    $prev = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
     try {
       & powershell -NoProfile -ExecutionPolicy Bypass -File $runner `
         -Live -Only $g -RepoRoot $repoRoot `
-        -MaxItersPerGoal $MaxItersPerGoal -MaxUsdPerGoal $MaxUsdPerGoal 2>&1 |
-        ForEach-Object { Add-Content -Path $log -Value ("    " + $_) -Encoding Ascii }
+        -MaxItersPerGoal $MaxItersPerGoal -MaxUsdPerGoal $MaxUsdPerGoal *>> $log
       Log ("--- goal {0} pass returned (exit {1})" -f $g, $LASTEXITCODE)
     } catch {
       Log ("--- goal {0} ERRORED: {1}" -f $g, $_.Exception.Message)
+    } finally {
+      $ErrorActionPreference = $prev
     }
   }
   Log "EOD build pass END"
