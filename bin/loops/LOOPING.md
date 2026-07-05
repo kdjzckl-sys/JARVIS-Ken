@@ -85,6 +85,24 @@ The one field that makes or breaks a loop is `gate`. Three archetypes:
 | **Code** | tests / typecheck / build pass | ultron building a feature (`ultron.loop.json`) |
 | **Count + quality** | a validator hits a quota with no defects | bmw filling a qualified-leads quota *(scope 2)* |
 | **Queue drain** | the work queue is empty | inbox-processor clearing inbox.md *(scope 2)* |
+| **Eval-driven** | an LLM-judge scores the artifact ≥ threshold on a weighted rubric | aston writing a post (`aston-content.eval.loop.json`) |
+
+### Eval-driven loops (the judge gate)
+
+The first three archetypes need a machine fact — a command that exits 0. Taste, copy, and
+strategy don't have one, which is why the section below used to say "do not loop aston/ferrari/nissan."
+That's now false. `gates/eval-gate.ps1` is the fourth gate: it hands the freshest artifact plus a
+weighted **rubric** (`rubrics/*.rubric.json`, template in `templates/rubric.template.json`) to a
+judge model via headless `claude -p`, scores each criterion 0–100, weights them, and exits 0 only
+above the threshold. The scorecard it prints (`score=87.7/82 [hook=85 specificity=92 …]`) is
+substituted into `{gate}` next iteration, so the writer agent revises against its own weakest
+criterion — a real self-improving loop, not a word-count check.
+
+The honest caveat still holds, just relocated: an eval loop multiplies **exactly what the rubric
+measures**. A sharp rubric (concrete "90 vs 60 vs 30" guides, right weights) produces sharp copy on
+autopilot; a loose rubric produces confidently-mediocre copy faster. The gate is fail-closed — no
+artifact, empty file, judge error, or unparseable score all exit 1, so a loop never goes green on
+ambiguity. Write the rubric as carefully as you'd write a test.
 
 ---
 
@@ -98,8 +116,12 @@ The one field that makes or breaks a loop is `gate`. Three archetypes:
 - **mercedes / bugatti** — research, *partially*. Gate on structure (required sections, ≥N sources),
   not insight quality. Loop the scaffolding, review the thinking.
 
-**Do NOT loop unattended** (no honest machine gate — output is judgment or taste):
-- **aston, ferrari, nissan** — copy/strategy/voice. A gate would measure word count, not persuasion.
+**Loop behind an EVAL gate** (judgment/taste — no machine fact, but a rubric works):
+- **aston, ferrari, nissan** — copy/strategy/voice. Use `eval-gate.ps1` + a `*.rubric.json`.
+  `aston-content.eval.loop.json` is the reference. The rubric IS the gate — sharpen it, don't loop
+  a loose one. Still Kenneth-in-the-loop at publish (nothing auto-posts).
+
+**Do NOT loop unattended** (looping is the wrong tool regardless of gate):
 - **extro** — LinkedIn relationships. Looping outreach gets accounts banned. Stays manual.
 - **rolls / maybach** — chief-of-staff synthesis. They judge other agents; they're the reviewer.
 

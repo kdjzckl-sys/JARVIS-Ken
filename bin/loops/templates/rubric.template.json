@@ -1,0 +1,11 @@
+{
+  "_comment": "Rubric contract for eval-gate.ps1 (the eval-driven-loop primitive). The gate hands the freshest artifact + these criteria to a judge model, scores each 0-100, weights them, and passes only at/above 'threshold'. Sharpen the criteria: the loop multiplies exactly what you measure here. weight is relative (any positive number). guide is the rubric line the judge scores against - be concrete about what 90 vs 60 vs 30 looks like.",
+  "context": "One line telling the judge what this artifact IS and who it's for. Optional but sharpens scoring.",
+  "threshold": 82,
+  "criteria": [
+    { "name": "hook",        "weight": 3, "guide": "First line stops the scroll for an ops-heavy exec. 90=cannot not read on; 60=generic; 30=corporate throat-clearing." },
+    { "name": "specificity", "weight": 3, "guide": "Concrete numbers/mechanisms, no vague 'leverage AI'. 90=quantified + falsifiable; 30=buzzwords." },
+    { "name": "voice",       "weight": 2, "guide": "Kenneth's founder tone: direct, no filler, no AI tells, no 'great question'/emoji-spam. 30=reads AI-generated." },
+    { "name": "cta",         "weight": 2, "guide": "One clear next step matched to funnel stage; not needy, not absent." }
+  ]
+}

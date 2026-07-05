@@ -1,0 +1,133 @@
+# eval-gate.ps1 - LLM-judge rubric gate. The "eval-driven loop" primitive.
+#
+# The rest of bin/loops/gates/*.ps1 are BINARY gates: a command exits 0 or 1
+# (typecheck, boot smoke, lead validator). That works when "done" is a fact.
+# It does NOT work for taste/copy/strategy output - LOOPING.md deliberately
+# refused to loop aston/ferrari/nissan for exactly this reason.
+#
+# This gate closes that hole. It hands the freshest artifact + a weighted rubric
+# to a judge model (headless `claude -p`), gets a 0-100 score per criterion,
+# computes the weighted total, and exits 0 ONLY when it clears the threshold.
+# That turns a judgment agent into a loopable one WITHOUT lying about "done":
+# the loop now multiplies whatever the rubric measures, so the rubric is the
+# contract - write it sharp.
+#
+# FAIL-CLOSED: no artifact, empty content, judge error, or unparseable score all
+# exit 1. A loop should never go green on ambiguity (JARVIS rule: no fabrication).
+#
+# PS 5.1 / ASCII-only, to match the other gates.
+#
+# Standalone:
+#   powershell -NoProfile -ExecutionPolicy Bypass -File eval-gate.ps1 `
+#     -Artifact "C:\path\to\drafts\*.md" -Rubric ".\rubrics\aston-content.rubric.json" -Threshold 82
+#
+# As a loop gate (in a *.loop.json "gate" array), the cmd is that same line.
+[CmdletBinding()]
+param(
+  [Parameter(Mandatory = $true)] [string]$Artifact,   # file, dir, or glob; newest match is judged
+  [Parameter(Mandatory = $true)] [string]$Rubric,     # path to a rubric json (see rubric.template.json)
+  [int]$Threshold = 0,                                 # 0 => use the rubric's own threshold
+  [string]$Model = "sonnet",                           # judge model: opus | sonnet | haiku
+  [int]$MaxChars = 16000,                              # cap artifact chars fed to the judge (cost bound)
+  [string]$JudgePersona = ""                           # optional: ".claude/agents/<x>.md" lens for the judge
+)
+$ErrorActionPreference = "Stop"
+
+function Fail([string]$msg) { Write-Output ("eval-gate: FAIL - {0}" -f $msg); exit 1 }
+
+# --- 1. Resolve the freshest artifact --------------------------------------
+$item = $null
+try {
+  if (Test-Path -LiteralPath $Artifact -PathType Container) {
+    $item = Get-ChildItem -LiteralPath $Artifact -File -Recurse -ErrorAction Stop |
+            Sort-Object LastWriteTime -Descending | Select-Object -First 1
+  } else {
+    $item = Get-ChildItem -Path $Artifact -File -ErrorAction Stop |
+            Sort-Object LastWriteTime -Descending | Select-Object -First 1
+  }
+} catch { Fail "no artifact matched '$Artifact' ($_)" }
+if (-not $item) { Fail "no artifact matched '$Artifact'" }
+
+$content = (Get-Content -LiteralPath $item.FullName -Raw -ErrorAction SilentlyContinue)
+if ([string]::IsNullOrWhiteSpace($content)) { Fail "artifact is empty: $($item.FullName)" }
+if ($content.Length -gt $MaxChars) { $content = $content.Substring(0, $MaxChars) + "`n...[truncated]" }
+
+# --- 2. Load + validate the rubric -----------------------------------------
+if (-not (Test-Path -LiteralPath $Rubric)) { Fail "rubric not found: $Rubric" }
+try {
+  $raw = Get-Content -LiteralPath $Rubric -Raw
+  $raw = $raw -replace "^\xEF\xBB\xBF", ""   # strip UTF-8 BOM (PS-written json)
+  $rb = $raw | ConvertFrom-Json
+} catch { Fail "rubric is not valid json: $_" }
+if (-not $rb.criteria -or @($rb.criteria).Count -eq 0) { Fail "rubric has no criteria[]" }
+$thr = if ($Threshold -gt 0) { $Threshold } elseif ($rb.threshold) { [int]$rb.threshold } else { 80 }
+
+$critLines = foreach ($c in $rb.criteria) {
+  $w = if ($c.weight) { $c.weight } else { 1 }
+  "- {0} (weight {1}): {2}" -f $c.name, $w, $c.guide
+}
+$critBlock = ($critLines -join "`n")
+$names = @($rb.criteria | ForEach-Object { $_.name })
+
+# --- 3. Build the judge prompt ---------------------------------------------
+$personaLine = if ($JudgePersona) {
+  "Adopt the evaluation lens of the $JudgePersona subagent. "
+} else { "" }
+$ctx = if ($rb.context) { "Context for this artifact: " + $rb.context + "`n`n" } else { "" }
+
+$prompt = @"
+You are a strict, impartial evaluator. ${personaLine}Score the ARTIFACT below against each rubric criterion from 0 to 100 (100 = excellent, 60 = mediocre, below 40 = unacceptable). Be harsh: reserve 90+ for genuinely excellent work. Judge only what is present; do not reward intent.
+
+${ctx}RUBRIC CRITERIA:
+$critBlock
+
+ARTIFACT (between the fences):
+<<<ARTIFACT
+$content
+ARTIFACT
+
+Respond with ONLY a single JSON object, no prose, no code fences, in exactly this shape:
+{"scores":[$([string]::Join(",", ($names | ForEach-Object { '{"name":"' + $_ + '","score":<0-100>}' })))],"verdict":"<one sentence: the single biggest reason for the score>"}
+"@
+
+# --- 4. Invoke the judge (headless, single-shot, no tools) ------------------
+$judgeOut = ""
+$prev = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+try {
+  $judgeOut = $null | & claude -p $prompt --output-format text `
+                --permission-mode bypassPermissions --max-turns 1 --model $Model 2>&1 | Out-String
+} catch {
+  $ErrorActionPreference = $prev; Fail "judge invocation threw: $_"
+}
+$ErrorActionPreference = $prev
+if ([string]::IsNullOrWhiteSpace($judgeOut)) { Fail "judge returned nothing (model=$Model)" }
+
+# --- 5. Parse the judge's JSON ---------------------------------------------
+$m = [regex]::Match($judgeOut, '(?s)\{.*\}')
+if (-not $m.Success) { Fail ("judge output had no json:`n{0}" -f $judgeOut.Trim()) }
+try { $res = $m.Value | ConvertFrom-Json } catch { Fail ("judge json unparseable: {0}" -f $m.Value) }
+if (-not $res.scores) { Fail "judge json had no scores[]" }
+
+# --- 6. Weighted total + scorecard -----------------------------------------
+$scoreByName = @{}
+foreach ($s in $res.scores) { $scoreByName[$s.name] = [double]$s.score }
+$weightSum = 0.0; $acc = 0.0; $chips = @()
+foreach ($c in $rb.criteria) {
+  $w = if ($c.weight) { [double]$c.weight } else { 1.0 }
+  if (-not $scoreByName.ContainsKey($c.name)) { Fail "judge skipped criterion '$($c.name)'" }
+  $sc = $scoreByName[$c.name]
+  $weightSum += $w; $acc += ($w * $sc)
+  $chips += ("{0}={1}" -f $c.name, [math]::Round($sc))
+}
+if ($weightSum -le 0) { Fail "total weight is zero" }
+$total = [math]::Round($acc / $weightSum, 1)
+$verdict = if ($res.verdict) { $res.verdict } else { "" }
+$card = "score=$total/$thr [" + ($chips -join " ") + "]"
+
+if ($total -ge $thr) {
+  Write-Output ("eval-gate: PASS - {0} :: {1} | {2}" -f $card, $verdict, $item.Name)
+  exit 0
+} else {
+  Write-Output ("eval-gate: BELOW BAR - {0} :: {1} | {2}" -f $card, $verdict, $item.Name)
+  exit 1
+}
