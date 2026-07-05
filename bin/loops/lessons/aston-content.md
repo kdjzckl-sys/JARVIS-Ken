@@ -1,0 +1,19 @@
+# Lessons: aston Auctus content
+
+The self-improvement ledger for the eval-driven aston content loop. aston reads
+this before every draft and treats each lesson as a HARD CONSTRAINT. reflect.ps1
+appends new lessons distilled from winning posts (newest first, capped at 12).
+
+Every lesson must be concrete and falsifiable and carry its evidence (the score
+delta that proves it). Vague lessons ("write better hooks") are worthless - they
+don't constrain the next draft. Kenneth prunes anything that stops being true.
+
+Ground-truth caveat: until real post performance (which posts booked calls) feeds
+back, these lessons are what the JUDGE rewards, not what the MARKET rewards. A
+lesson tagged [GT] came from real outcomes and OVERRIDES a judge-taste lesson it
+conflicts with. None are [GT] yet - that seam is open.
+
+## Lessons (newest first)
+- [2026-07-05] Open line 1 with a hard number (a dollar figure or an hour count), not a benefit claim. Evidence: quantified hook scored hook=85; the vague-benefit "leverage AI to unlock synergies" opener scored hook=8.
+- [2026-07-05] Ban abstraction nouns ("leverage", "synergies", "solutions", "cutting-edge"); name the concrete mechanism instead. Evidence: buzzword copy scored specificity=3 / voice=2; concrete-mechanism copy scored specificity=92 / voice=88.
+- [2026-07-05] Reframe the buyer's problem by renaming it ("you have a seam problem, not a staffing problem") before pitching the fix - it lifts hook and psychology together. Evidence: the reframe post cleared the 82 bar on the first revision after the flat version fell short.

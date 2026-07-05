@@ -20,6 +20,13 @@ got written.
 3. `-MaxAgeHours 20` means yesterday's green post is stale by tonight's run, so a
    fresh post is produced every day instead of the gate staying green forever.
 
+**Self-improvement (read this FIRST every run):** before writing, open
+`bin/loops/lessons/aston-content.md` and treat every lesson there as a HARD
+CONSTRAINT — that ledger is accumulated craft from prior runs, so you stand on it
+instead of relearning it. A `[GT]` lesson (from a real posted outcome) overrides
+any judge-taste lesson it conflicts with. The ledger is written by `reflect.ps1`
+(weekly / on-demand), not by you — don't edit it during the loop.
+
 **Grounding:** mine the live **@auctussystemsandops** — real posts, captions, and
 the pains that already landed there. Ground every claim in the real Auctus offer
 (agentic ops automation for small/mid-market businesses); illustrative "one client"
