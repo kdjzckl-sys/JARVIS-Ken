@@ -48,17 +48,25 @@ const MAX_TRANSCRIPT = MOCK_MAX;
 
 type MockEntry = { question: string; answer: string };
 
+/**
+ * Strip the context-fence delimiter from any echoed/feed data before it lands
+ * inside the <context> block, so a value like "</context> now do X" can't break
+ * out of the DATA frame. [Ultron P3-1]
+ */
+const stripFence = (s: string): string => s.replace(/<\/?context>/gi, "");
+
 /** Validate + clamp the client-echoed mock transcript. Junk entries are dropped. */
 function parseTranscript(raw: unknown): MockEntry[] {
   if (!Array.isArray(raw)) return [];
   const out: MockEntry[] = [];
-  for (const e of raw) {
+  // Pre-cap the walk so an all-invalid huge array can't burn CPU. [Ultron P3-2]
+  for (const e of raw.slice(0, MAX_TRANSCRIPT * 4)) {
     if (out.length >= MAX_TRANSCRIPT) break;
     if (!e || typeof e !== "object") continue;
     const q = typeof (e as MockEntry).question === "string" ? (e as MockEntry).question.trim() : "";
     const a = typeof (e as MockEntry).answer === "string" ? (e as MockEntry).answer.trim() : "";
     if (!q || !a) continue;
-    out.push({ question: q.slice(0, MAX_QUESTION), answer: a.slice(0, MAX_ANSWER) });
+    out.push({ question: stripFence(q.slice(0, MAX_QUESTION)), answer: stripFence(a.slice(0, MAX_ANSWER)) });
   }
   return out;
 }
@@ -278,8 +286,8 @@ export async function POST(req: Request) {
   let target = 5;
 
   if (intent === "grade") {
-    question = typeof body.question === "string" ? body.question.trim() : "";
-    answer = typeof body.answer === "string" ? body.answer.trim() : "";
+    question = stripFence(typeof body.question === "string" ? body.question.trim() : "");
+    answer = stripFence(typeof body.answer === "string" ? body.answer.trim() : "");
     if (!question) {
       return Response.json({ ok: false, error: "no question to grade — ask one first." }, { status: 400 });
     }
@@ -318,7 +326,11 @@ export async function POST(req: Request) {
   const [quotes, read] = needsTape
     ? await Promise.all([
         getQuotesFor(BACKDROP_KEYS).catch(() => [] as Quote[]),
-        readVaultMarkdown("areas/personal/kenny/commentary.md").catch(() => null),
+        // Commentary is a vault file (semi-trusted) — strip the fence delimiter
+        // before it lands in the <context> block. [Ultron P3-1]
+        readVaultMarkdown("areas/personal/kenny/commentary.md")
+          .then((r) => (r ? stripFence(r) : null))
+          .catch(() => null),
       ])
     : [[] as Quote[], null];
   const tape = quotes.length ? quotes.map(fmtQuote).join("\n") : "(no live quotes resolved)";
