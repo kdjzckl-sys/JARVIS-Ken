@@ -39,7 +39,7 @@ free path (documented; the paid Twilio seam is kept but unwired). No fabricated 
 - [x] **Shared paginate + source config** — `config/sources.ts` (per-source enable flag + per-source
       soft quota) threaded into `discoverCandidates`; a `paginate()` helper in `lib/net/` that walks
       offset/cursor pages under the shared FetchBudget. Wire the existing OSM/Mojeek legs to read the toggle.
-- [ ] **SEC EDGAR leg** — `lib/providers/sources/edgar.ts`. Keyless. Use company_tickers.json +
+- [x] **SEC EDGAR leg** — `lib/providers/sources/edgar.ts`. Keyless. Use company_tickers.json +
       the submissions API (`data.sec.gov/submissions/CIK##########.json`) + EDGAR full-text search
       (`efts.sec.gov/LATEST/search-index?q=`), paginated. Emit Candidates (company + officers named in
       filings as decision-makers + filing-header business address/phone). Honest UA. Fixture-parse tested.
