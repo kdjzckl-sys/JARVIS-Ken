@@ -96,11 +96,12 @@ free source carries no listing status, mark it gate-degraded like county_arcgis 
       to token literals (PipelineBoard stageColor, kanban STAGE_COLOR/TIER_BAR, activity TONE map). Fixed
       RailNav --bg-elev→var(--bg). Added .select-dark utility + a.tab display fix to globals.css. TypeScript
       clean + next build EXIT 0, 22 pages. Branch: feat/free-leads-and-ui, commit 1d064c5.
-- [ ] **Ultron audit** — new keyless connectors reviewed for SSRF + untrusted-response handling; no RLS/
+- [x] **Ultron audit** — new keyless connectors reviewed for SSRF + untrusted-response handling; no RLS/
       org-isolation regression; secrets clean. Verdict GO in a brief under `wiki/raw/agents/ultron/`.
       (Loopable — Ultron runs it.)
-      BLOCK 2026-07-05: Stark dispatched Ultron agent but the call was interrupted by Kenneth. Stark cannot
-      self-certify security. Next loop iteration: retry the Ultron agent dispatch to resume.
+      Done: GO — 0 P0, 0 P1, 0 P2. Three P3 hygiene notes (follow_redirects=True on enrichers, FRED key
+      in error log string, maricopa_az fixture gap) — none blocking. Brief at
+      JARVIS/wiki/raw/agents/ultron/propsignal-freeleads-audit-2026-07-05.md. Verified 2026-07-05.
 
 ## Kenneth's hands — NOT loopable (plain bullets; do NOT make these checkboxes)
 - Nothing is required for the keyless engine or the UI redo. Everything above ships $0, no signup.
