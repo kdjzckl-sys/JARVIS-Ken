@@ -57,7 +57,7 @@ The entire loop lives or dies on whether people *want to post this card*. Design
 **Format:** 9:16 Story-native (primary share surface) + a 4:5 feed cut. Dark, cinematic, minimal, finance-native restraint. Screenshot-perfect *without* the app frame (people will screenshot, so the bare card must stand alone).
 
 **Elements (5, in order):**
-1. **Archetype name** — the identity claim, large. *(taxonomy comes from the real Astra engine — see §4; do not ship invented names as canon.)*
+1. **House + Archetype name** — the identity claim, large. House-forward (§4a). Drawn from the locked 12-archetype engine taxonomy — never invented.
 2. **Cinematic archetype visual** — a symbolic, faceless emblem/scene generated for the archetype (Pollinations/FLUX-schnell, commercial-safe). Never the user's face. This is what makes it *cinematic* not *quiz-cheap*.
 3. **The hard truth** — one line that makes the user feel *seen* ("You don't lack discipline. You lack a self worth being disciplined for."). This is the revelation that triggers the share.
 4. **The shadow** — one line naming what holds this archetype back. **This is the credibility lever** — a card that only flatters reads as a horoscope (Barnum effect) and cheapens the brand. A little discomfort = it feels real = it gets posted *and believed*.
@@ -67,15 +67,45 @@ The entire loop lives or dies on whether people *want to post this card*. Design
 
 ---
 
-## 4. The reveal mechanism (input → archetype)
+## 4. The reveal mechanism (input → archetype) — TAXONOMY LOCKED
 
-**Input — keep it trivial (the Nano-Banana lesson):** 60–120 seconds. A short set of sharp forced-choice + 2 open prompts, evocative not clinical (Astra voice, not a personality test). No signup wall *before* the result — friction before the payoff kills the loop.
+**The taxonomy is decided — it's the real Astra engine, not a marketing invention.** The reveal card MUST output the same 12 archetypes the beta product ships, or the free reveal and the app are two different products (fatal for an identity brand). Canonical source of truth: `Alt.-Ego-/alt-ego-app.html` → `const ARCHETYPES` (line ~7104) + `SHADOWS` (~7239). Locked reference below (§4a).
 
-**Engine:** Claude-backed interpretation mapping answers → the archetype + the four card lines, grounded in Astra's real basis (ego-development / Daniels 2018 / mimetic-theory / archetype matching per the product). 
+**What the reveal outputs (per the engine):** a `primary` archetype, a `secondary` (modulates the primary; never the primary's own shadow), and a `shadow` archetype — plus the primary's **House** + **house motto**, its **pathway** (the becoming arc), and an **`edtBand`** ego-development stage (Forming / Consolidating / Integrated, per Cook-Greuter/Daniels ego-development theory).
 
-> **Do not fabricate the taxonomy.** The canonical archetype set is defined by the real Astra engine / Kenneth — this spec builds the *loop around* that output, it does not invent the psychology. For prototyping, use a clearly-labeled placeholder set (e.g. "The Architect / The Flame / The Sentinel / The Seeker …") and swap in the real taxonomy before any public launch. Shipping invented archetypes as canon violates the no-fabrication rule and the "is this real or vibes" objection in the Alt. Ego profile.
+**Input — keep the *public* reveal trivial (the Nano-Banana lesson):** the in-app engine seeds from birth intake (date/time/place → mock chart → trait-graph prior) **then** 8 free-text prompts (`ENGINE.PHASE2_PROMPTS`). For the *public* loop, **run the prompt-only path** — a subset of the 8 language prompts, no birth intake. Reasons: (a) birth time/place is high friction and kills the loop; (b) the astrology framing collides with the "sounds culty / is this real or vibes" objection for a cold, finance-native audience. Same 12-archetype output, lighter door. Birth intake becomes an optional depth step *inside* beta.
 
-**Honesty gate:** the reveal must feel *specific and slightly uncomfortable*, not universally flattering. Generic = Barnum = dead loop. The shadow line (§3.4) is the defense.
+**Engine:** Claude-backed interpretation mapping the prompt answers → primary/secondary/shadow + the card lines, using the engine's own essence/shadow_watch/pathway copy as the grounding (below) so the card language matches the app verbatim.
+
+**Honesty gate:** the reveal must feel *specific and slightly uncomfortable*, not universally flattering. Generic = Barnum = dead loop. Each archetype already ships a bespoke **shadow_watch** line (§4a) — use it; it's the credibility defense (§3.4).
+
+---
+
+## 4a. Canonical archetype taxonomy (LOCKED — mirror of the Astra engine)
+
+12 archetypes. Each has a **shadow** (its failure mode under pressure), a **pathway** (the becoming arc), and a **House** (the tribal/social unit — this is the Brotherhood bridge, §7). Do not add, rename, or drop archetypes here without changing the engine — this table mirrors code.
+
+| Archetype | Essence (one-line) | Shadow | Pathway | House | Motto |
+|---|---|---|---|---|---|
+| **Sovereign** | Quiet authority; builds order where there was none | The Tyrant | The Builder | Iron Throne | Govern yourself first. |
+| **Sage** | Drawn to the truth beneath the surface; understanding is power | The Cynic | The Seeker | Open Eye | See clearly. Speak truly. |
+| **Warrior** | Moves forward when others freeze; difficulty is its form | The Destroyer | The Forged | Standing Spear | Carry the weight. |
+| **Creator** | Sees what isn't there yet; the world feels incomplete until given form | The Perfectionist | The Maker | First Mark | Make it real. |
+| **Magician** | Senses how systems behave and bends them precisely | The Manipulator | The Architect | Hidden Lever | Transform the rules. |
+| **Lover** | Feels the world in high resolution; connection is the point | The Addict | The Devoted | Open Heart | Devote without dissolving. |
+| **Explorer** | Belongs to the road, not the destination; stillness feels dangerous | The Lost Wanderer | The Free | Long Road | Move toward what calls. |
+| **Rebel** | Sees the cage others don't; loyal to truth, not order | The Outlaw | The Disrupter | Broken Crown | Burn what shouldn't stand. |
+| **Caregiver** | Holds others up; strength felt, not announced | The Martyr | The Steward | Steady Hand | Hold without breaking. |
+| **Hero** | Rises when called; discipline as a practice actually done | The Striver | The Ascendant | Rising Sun | Rise. Again. Now. |
+| **Innocent** | Believes the world can be good; a clarity cynics envy | The Naive | The Pure | First Light | Stay open. Stay strong. |
+| **Jester** | Sees the absurdity and makes it bearable; levity as intelligence | The Fool | The Light | Glass Mirror | Laugh and see clearly. |
+
+**Card mapping (which fields go on the shareable):**
+- **Hero element = House + Archetype.** Lead the card with the **House** ("House of the Iron Throne") — it's the more postable, tribal, status object *and* the natural Brotherhood on-ramp (Houses are already the social unit in-app, with live member counts). The archetype name sits under it.
+- **Hard truth line** ← derived from the archetype `essence`.
+- **Shadow line** ← the archetype's `shadow` + its `shadow_watch` copy (the credibility beat).
+- **Becoming line** ← the `pathway` + `pathway_line`.
+- **Keep OFF the public card:** `edtBand` (ego-development *stage* reads as a "level"/ranking — too internal and faintly judgmental for a public share). Reserve it for the in-app/waitlist profile. Secondary archetype is optional on the card (adds nuance, costs simplicity) — A/B it.
 
 ---
 
@@ -144,7 +174,7 @@ The loop needs a first cohort. Ferrari/Midas seed it with reveal content that sh
 
 1. **Faceless holds — and helps.** The card is face-free by design (no user photo, no synthetic founder). On-brand *and* a lower share barrier.
 2. **Premium, not quiz-cheap.** The cinematic card + the shadow-truth line are what separate this from a BuzzFeed quiz. If it reads as a personality test, it cheapens the brand and hands Rosebud the premium lane — kill it and redesign.
-3. **No fabricated psychology.** Archetype taxonomy + interpretation come from the real Astra engine/Kenneth. Placeholder archetypes must be labeled as such and swapped before public launch.
+3. **No fabricated psychology — taxonomy is locked to the engine (§4a).** The reveal outputs the same 12 archetypes / shadows / Houses the app ships, using the engine's own copy. Never invent, rename, or add an archetype in marketing; if the engine's taxonomy changes, this doc changes with it. The free reveal and the beta product must be the *same* system.
 4. **Privacy is the trust gate.** Sensitive introspective data → minimize, consent, RLS, Ultron-audited before public. A trust breach here poisons an *identity* brand more than most.
 5. **Never auto-post.** Users share their own card; the brand account publishes seeds manually (org rule).
 6. **Commercial-safe visuals.** FLUX.1-schnell / LTX only on anything published (marketing-stack rule).
@@ -162,7 +192,9 @@ The loop needs a first cohort. Ferrari/Midas seed it with reveal content that sh
 ---
 
 ## Decisions Kenneth owns before build
-1. **Archetype taxonomy** — the real Astra set + the mapping logic (blocks the reveal engine).
-2. **How deep is the free reveal** — just the card, or a paragraph? (Deeper = better share, more product given away pre-beta.)
-3. **Email-gate placement** — before the card (more emails, lower completion) or after (higher completion, fewer emails). *Recommend: after the card, gate only the "full profile."*
-4. **v1 surface** — standalone reveal page now, or wait and build it into the app at beta. *Recommend: standalone page now — the loop is the acquisition engine the north-star needs before beta.*
+1. ~~**Archetype taxonomy**~~ — **DECIDED (2026-07-05): locked to the engine's 12-archetype system** (§4a). No open question; it mirrors `alt-ego-app.html`.
+2. **Public-reveal input** — confirm the prompt-only path (no birth intake) for the cold funnel. *Recommend: yes — birth data is friction + culty-read risk; same archetype output.*
+3. **How deep is the free reveal** — just the card, or a paragraph? (Deeper = better share, more product given away pre-beta.)
+4. **Email-gate placement** — before the card (more emails, lower completion) or after (higher completion, fewer emails). *Recommend: after the card, gate only the "full profile."*
+5. **v1 surface** — standalone reveal page now, or wait and build it into the app at beta. *Recommend: standalone page now — the loop is the acquisition engine the north-star needs before beta.*
+6. **Card lead unit** — House-forward (recommended, tribal + Brotherhood bridge) vs archetype-forward. *Recommend: House-forward.*
