@@ -121,9 +121,23 @@ hard constraint before every draft, so it stands on prior craft instead of relea
 
 **The limit, stated plainly:** with no ground truth (which posts actually booked calls), the reflector
 is the same model family that judged — it distills what the **judge** rewards, not what the **market**
-rewards. That's accumulated craft and consistency, *not* proven ROI. When real post performance exists,
-log it as a `[GT]` lesson: those are defined to override any conflicting judge-taste lesson. Until then,
-review the ledger like a human editor — prune anything that stops being true.
+rewards. That's accumulated craft and consistency, *not* proven ROI. Until then, review the ledger like
+a human editor — prune anything that stops being true.
+
+### Ground truth (making improvement track booked calls)
+
+The `[GT]` seam closes that gap. `log-post.ps1` records posts that actually went live and what they
+produced (`performance.jsonl`, BOM-less, updated only via the helper — never hand-edited, per the
+deals.json BOM bug). Attribution is the coined CTA keyword ("Reply 'seam'"), so an inbound reply maps
+back to its post. `reflect-gt.ps1` then contrasts call-bookers against zero-call duds and writes
+`[GT]`-tagged lessons that **override** judge-taste lessons — but only above a minimum sample
+(`MinWinners`/`MinDuds`, default 2 each); below that it no-ops, because two posts aren't a pattern.
+The Sunday `JARVIS-Content-Reflect` pass runs the judge-taste reflector, then the ground-truth
+reflector, then prints which posted pieces still need an outcome logged. The loop is only as honest as
+the outcomes Kenneth feeds it — the pending-list nudge exists so a dead log gets noticed.
+
+**Flow:** post → `log-post.ps1 register` → (days later) `log-post.ps1 outcome -Id <id> -Calls <n>` →
+Sunday reflect turns it into `[GT]` lessons aston obeys on the next draft.
 
 ---
 

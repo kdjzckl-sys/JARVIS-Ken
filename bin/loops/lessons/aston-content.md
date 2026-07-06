@@ -8,10 +8,13 @@ Every lesson must be concrete and falsifiable and carry its evidence (the score
 delta that proves it). Vague lessons ("write better hooks") are worthless - they
 don't constrain the next draft. Kenneth prunes anything that stops being true.
 
-Ground-truth caveat: until real post performance (which posts booked calls) feeds
-back, these lessons are what the JUDGE rewards, not what the MARKET rewards. A
-lesson tagged [GT] came from real outcomes and OVERRIDES a judge-taste lesson it
-conflicts with. None are [GT] yet - that seam is open.
+Ground truth: a [GT]-tagged lesson came from REAL outcomes (booked calls), not the
+judge - it OVERRIDES any judge-taste lesson it conflicts with. [GT] lessons are
+written by reflect-gt.ps1 from the performance log. To feed it: when you post a
+draft, run `log-post.ps1 register`; a few days later `log-post.ps1 outcome -Id <id>
+-Calls <n>`. The Sunday reflect pass turns those outcomes into [GT] lessons and
+reminds you which posts still need an outcome logged. No [GT] lessons yet - the log
+is empty until you post + log the first ones.
 
 ## Lessons (newest first)
 - [2026-07-05] Pair a false diagnosis against the real one in one contrastive beat ("They thought they had a staffing problem. They had a seam problem.") to relabel the reader's pain. It shifts blame from their people to the system, which lets the copy stay blunt (e.g. "$18-an-hour data entry") without insulting their team - a distinct lever from the quantified hook. Evidence: the winning post's line 3 + CTA echo the coined label ("Reply 'seam'").

@@ -59,7 +59,12 @@ if ($bound) {
 # failed build is visible.
 if (-not (Test-Path (Join-Path $web '.next\BUILD_ID'))) {
   Log "no complete build (BUILD_ID missing), running next build"
-  & $node $next build 2>&1 | Out-File -FilePath $log -Append -Encoding ascii
+  # next resolves its project (app/ or pages/) from the CWD, so the build MUST
+  # run inside apps\web — not the scheduled task's jarvis-ui root working dir,
+  # which has neither and fails "Couldn't find any pages or app directory".
+  Push-Location $web
+  try { & $node $next build 2>&1 | Out-File -FilePath $log -Append -Encoding ascii }
+  finally { Pop-Location }
   if (-not (Test-Path (Join-Path $web '.next\BUILD_ID'))) {
     Log "FATAL next build did not produce BUILD_ID, aborting"
     exit 1

@@ -36,7 +36,7 @@ free path (documented; the paid Twilio seam is kept but unwired). No fabricated 
   pages, Socrata offset/limit) via a shared `paginate()` helper — bounded by the run FetchBudget.
 
 ## Checklist (all code-only; NOTHING here waits on Kenneth — see "Kenneth's hands" below)
-- [ ] **Shared paginate + source config** — `config/sources.ts` (per-source enable flag + per-source
+- [x] **Shared paginate + source config** — `config/sources.ts` (per-source enable flag + per-source
       soft quota) threaded into `discoverCandidates`; a `paginate()` helper in `lib/net/` that walks
       offset/cursor pages under the shared FetchBudget. Wire the existing OSM/Mojeek legs to read the toggle.
 - [ ] **SEC EDGAR leg** — `lib/providers/sources/edgar.ts`. Keyless. Use company_tickers.json +

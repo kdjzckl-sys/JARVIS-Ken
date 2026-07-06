@@ -9,6 +9,7 @@ import { TvGrid } from "./TvGrid";
 import { DealsPanel } from "./DealsPanel";
 import { CommentaryPanel } from "./CommentaryPanel";
 import { AskKenny } from "./AskKenny";
+import { IbPrep } from "./IbPrep";
 import { MacroRibbon } from "./MacroRibbon";
 import { CurveBreadth } from "./CurveBreadth";
 import { TickerDetail } from "./TickerDetail";
@@ -153,6 +154,9 @@ export function MarketsTerminal({
         <div className="flex flex-col gap-4 overflow-y-auto border-l px-4 py-3" style={{ borderColor: "var(--accent-edge)" }}>
           <div className="shrink-0 border-b pb-4" style={{ borderColor: "var(--accent-edge)" }}>
             <AskKenny />
+          </div>
+          <div className="shrink-0 border-b pb-4" style={{ borderColor: "var(--accent-edge)" }}>
+            <IbPrep />
           </div>
           <div className="min-h-[28%] shrink-0">
             <CommentaryPanel />

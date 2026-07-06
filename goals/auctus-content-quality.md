@@ -36,4 +36,15 @@ quantitative, finance-native, no hype, no emoji spam, no AI tells.
 **NEVER auto-posts and NEVER auto-DMs** — this drafts to the review path only.
 Kenneth reads `areas/content/auctus/drafts/post.md` and posts manually.
 
+**Closing the loop against reality (Kenneth's 20-second habit):** when Kenneth
+posts one of these, he runs `bin/loops/log-post.ps1 register` (snapshots it, assigns
+an id, extracts the CTA keyword). A few days later, `log-post.ps1 outcome -Id <id>
+-Calls <n>` records what it produced — booked calls being the north-star. The Sunday
+`JARVIS-Content-Reflect` pass runs `reflect-gt.ps1`, which distills posts that booked
+calls vs. posts that didn't into `[GT]` lessons that OVERRIDE judge-taste lessons in
+the ledger — and lists any posted piece still missing an outcome. Attribution is the
+CTA keyword ("Reply 'seam'"), so inbound replies map back to the post that earned them.
+Until real outcomes are logged, this loop improves against the judge's taste, not the
+market's — logging is what makes it track booked calls.
+
 - [ ] A post at `areas/content/auctus/drafts/post.md` that scores >= 82 on the rubric (gate; the daily bar)

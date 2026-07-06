@@ -43,7 +43,14 @@ function Invoke-Bin([string]$Bin, [string[]]$BinArgs) {
   Push-Location $AppDir
   $prev = $ErrorActionPreference
   $ErrorActionPreference = "Continue"
-  try { & $exe @BinArgs; return ($LASTEXITCODE -eq 0) }
+  try {
+    # Swallow child stderr INSIDE the gate (2>&1 -> host writes). If it escapes, agent-loop's
+    # `cmd /c <gate> *> log` turns a benign notice (e.g. "next lint is deprecated") into a
+    # terminating NativeCommandError that kills the seed-gate step before any iteration runs.
+    & $exe @BinArgs 2>&1 | ForEach-Object { Write-Host ("    " + $_) }
+    $code = $LASTEXITCODE
+    return ($code -eq 0)
+  }
   finally { $ErrorActionPreference = $prev; Pop-Location }
 }
 

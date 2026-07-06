@@ -64,24 +64,43 @@ free source carries no listing status, mark it gate-degraded like county_arcgis 
       (neutral, never blocks). market_multiplier_from_fred() delta -2 to +4 based on rate environment.
       Registered in registry.py (tier bronze, keyless-degradable). 13 new fixture assertions in
       test_keyless_connectors.py pass; full suite exits 0. Branch: feat/free-leads-and-ui, commit 0db3ae4.
-- [ ] **Wire real path end-to-end** — new connectors selectable by `discovery_planner`; `/leads/find` +
+- [x] **Wire real path end-to-end** — new connectors selectable by `discovery_planner`; `/leads/find` +
       `/discovery/run` return REAL rows from at least one keyless connector with no keys set; gate-degraded
       flags correct; `ingest` dedup (APN then normalized address) + RentCast gate + scoring + insert all run.
-- [ ] **Keyless-connector test** — `scripts/test_keyless_connectors.py`: for each new connector assert
+      Done: added _ENRICHER_ONLY={"census_acs","fred"} to discovery_planner so county_arcgis (keyless, real
+      discover()) is picked over enricher-only connectors; gate_degraded in /partners + /discovery/run now
+      driven by _GATE_DEGRADED (covers socrata too). Live verified: planner->county_arcgis; connector returns
+      3 real rows zero-key; test_keyless_connectors.py exits 0 (56 assertions). Branch: feat/free-leads-and-ui,
+      commit 0da7e43.
+- [x] **Keyless-connector test** — `scripts/test_keyless_connectors.py`: for each new connector assert
       `is_configured()` is True with a clean env, and `.discover()` parses a bundled fixture into well-formed
       `RawLead`s. Deterministic + offline (an optional live probe may WARN, never FAIL). This is what the gate
       runs (step 8) — it must exit 0.
-- [ ] **Frontend redo — /feed + /leads** — rework `web/app/(app)/feed/*` + `web/app/(app)/leads/*` to
+      Done: 56 offline fixture assertions pass, exit 0. All 4 connectors (county_arcgis, socrata, census_acs,
+      fred) verified is_configured()=True with clean env; fixtures parse to well-formed RawLeads. Live probes
+      warn-only as designed. Verified 2026-07-05.
+- [x] **Frontend redo — /feed + /leads** — rework `web/app/(app)/feed/*` + `web/app/(app)/leads/*` to
       Kenneth's visual defaults: premium / cinematic / minimal, dark theme, ultra-concise finance-native copy,
       NO AI-slop. Keep the REAL `/leads/find` path (LeadFinder already uses it). Must `next build` green +
       typecheck + lint clean. (A smoke gate can't judge taste — build-green is the machine bar; Ultron/Kenneth
       eyeball the aesthetic.)
-- [ ] **Frontend redo — shell + CRM/pipeline** — bring `RailNav`, `/crm`, `/leads/kanban` into one coherent
+      Done: verbose lede → inline 4-metric serif strip (active · Tier A · pipeline · win rate); cut
+      patronising LeadFinder paragraph + trailing hint sentence; compressed all empty/error states to 1-liners;
+      thinned SavedSearches footer. TypeScript clean + `next build` EXIT 0, 22 pages. Branch:
+      feat/free-leads-and-ui, commit 53b3375.
+- [x] **Frontend redo — shell + CRM/pipeline** — bring `RailNav`, `/crm`, `/leads/kanban` into one coherent
       premium system (spacing, type scale, motion restraint). Consistent tokens in `web/app/globals.css`.
       Build green.
+      Done: CrmNav tab strip (Contacts/Pipeline/Integrations) added to /crm + /crm/pipeline. Fixed all
+      white-bg dark-theme regressions (StageSelect, kanban tier badge). Aligned all hardcoded hex colors
+      to token literals (PipelineBoard stageColor, kanban STAGE_COLOR/TIER_BAR, activity TONE map). Fixed
+      RailNav --bg-elev→var(--bg). Added .select-dark utility + a.tab display fix to globals.css. TypeScript
+      clean + next build EXIT 0, 22 pages. Branch: feat/free-leads-and-ui, commit 1d064c5.
 - [ ] **Ultron audit** — new keyless connectors reviewed for SSRF + untrusted-response handling; no RLS/
       org-isolation regression; secrets clean. Verdict GO in a brief under `wiki/raw/agents/ultron/`.
       (Loopable — Ultron runs it.)
+      BLOCK 2026-07-05: Stark dispatched Ultron agent but the call was interrupted by Kenneth. Stark cannot
+      self-certify security. Next loop iteration: retry the Ultron agent dispatch to resume.
 
 ## Kenneth's hands — NOT loopable (plain bullets; do NOT make these checkboxes)
 - Nothing is required for the keyless engine or the UI redo. Everything above ships $0, no signup.
