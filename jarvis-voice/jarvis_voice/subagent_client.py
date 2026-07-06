@@ -271,6 +271,41 @@ def _slug(s: str, max_len: int = 48) -> str:
     return s[:max_len].rstrip("-") or "untitled"
 
 
+def _recover_leaked_tool_call(text: str) -> str:
+    """Render a leaked tool-call blob as prose.
+
+    llama-via-Hermes agents have no real tool-calling in the `-z` text path.
+    When such an agent wants to "call" a tool (e.g. `clarify` to ask a
+    follow-up), it emits a JSON-ish function-call blob as raw text instead of
+    a proper tool invocation — often malformed. Left alone, that blob lands
+    verbatim in brief.md and gets read aloud by TTS ("Bolt is done. {"type":
+    "function"...}"). Detect that leak and surface the human-facing content —
+    the question and any choices — as readable text. Non-leak text is returned
+    unchanged.
+    """
+    stripped = text.strip()
+    # Only treat the WHOLE payload as a leak (starts with `{`), so prose that
+    # merely quotes JSON is left untouched.
+    if not stripped.startswith("{") or '"function"' not in stripped:
+        return text
+    name_m = re.search(r'"name"\s*:\s*"(\w+)"', stripped)
+    if not name_m:
+        return text
+    q_m = re.search(r'"question"\s*:\s*"((?:[^"\\]|\\.)*)"', stripped)
+    choices_m = re.search(r'"choices"\s*:\s*\[([^\]]*)\]', stripped)
+    lines: list[str] = []
+    if q_m:
+        lines.append(q_m.group(1).strip())
+    else:
+        # No obvious question field — fall back to naming the attempted call
+        # rather than dumping raw JSON.
+        lines.append(f"(agent tried to call `{name_m.group(1)}` — needs input)")
+    if choices_m:
+        opts = re.findall(r'"((?:[^"\\]|\\.)*)"', choices_m.group(1))
+        lines.extend(f"- {o.strip()}" for o in opts if o.strip())
+    return "\n".join(lines)
+
+
 def _resolve_hermes_exe() -> str:
     """Find the Hermes launcher. Prefer PATH, fall back to default install dir."""
     on_path = shutil.which("hermes")
@@ -428,6 +463,11 @@ class SubagentClient:
             bus.set_agent_error(codename, "empty response")
             _emit_event({"type": "agent.error", "agent": codename, "correlationId": cid, "error": "empty response", "ts": _ms()})
             raise RuntimeError(f"{codename} returned empty response. stderr: {err}")
+
+        # A Hermes-profile agent with no real tool-calling may emit a JSON
+        # function-call blob (e.g. `clarify`) as raw text. Render it as prose so
+        # it doesn't land verbatim in the brief or get read aloud by TTS.
+        text = _recover_leaked_tool_call(text)
 
         elapsed = (_dt.datetime.now() - t0).total_seconds()
         slug = _slug(task)
