@@ -41,27 +41,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-05-24 -- "[UNROUTED] park the auctus website work" (x2, stale May park commands -- work has moved on)
 [?] 2026-05-30 -- "like what's it called like exams ended I built Jarvis out basically." (voice fragment)
 [?] 2026-06-18 13:47-14:24 -- ~60 ambient voice captures; appears to be background audio from graduation-related events (overheard family/classmate conversations, basketball, ceremony). No work intent. All noise -- flag if any line has meaning Kenneth wants to recover.
-[2026-07-04 11:13] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-07-04T11-05-14.log) (turns=11, cost=$0.6068)
-[2026-07-04 11:13] bugatti ran — `JARVIS/wiki/raw/agents/bugatti/2026-07-04-status-ai-encroachment-recheck.md (turns=8, cost=$2.2874)
-[2026-07-04 11:15] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-04-markets-postclose.md (turns=6, cost=$1.308)
-[2026-07-04 11:15] vision ran — JARVIS/wiki/raw/agents/vision/2026-07-04-rls-execute-security-definer-linter.md (turns=9, cost=$2.27)
-[2026-07-04T05:00:00] [P1] chairman escalation — alt-ego: Both Jul-15 ramps formally unreachable (11d, 0 sends, 0 posts) -- propose /compass refresh: Auctus 2 calls/wk by Jul-31, Alt.Ego 1k reach/wk by Jul-22  Brief: JARVIS/wiki/raw/agents/chairman/2026-07-04-executive-brief.md
-[2026-07-04T05:00:00] [P1] chairman escalation — alt-ego: Ultron RLS bounded retry ran inline Jul 3 -- gate status UNKNOWN; Kenneth must confirm credentials/course_completions/module_completions RLS before starting 6-step deploy checklist  Brief: JARVIS/wiki/raw/agents/ultron/2026-06-29-altego-rls-prep.md
-[2026-07-04T05:00:00] [P1] chairman escalation — alt-ego: Brotherhood positioning 13d unanswered -- Ferrari 4-beat prove-ritual model is the spec; answer runtime/agent-replies/20260621-183459-maybach-0.md unlocks Midas Week-2 content  Brief: JARVIS/wiki/raw/agents/ferrari/2026-07-02-prove-ritual-decode.md
-[2026-07-04 11:16] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-07-04-executive-brief.md (turns=20, cost=$0.8886)
-[2026-07-04 11:18] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-07-04-executive-brief.md (turns=21, cost=$1.0579)
-[2026-07-04 11:20] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-04-markets-midday.md (turns=6, cost=$1.6689)
-[2026-07-04 12:42] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-04-markets-midday.md (turns=5, cost=$1.7922)
-[2026-07-04 15:09] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-04-markets-preclose.md (turns=5, cost=$1.4521)
-[2026-07-04 16:20] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-04-markets-close.md (turns=4, cost=$0.9875)
-[2026-07-04 22:02] kenny SKIPPED — daily budget $7 hit (today: $7.20859685)
-- [2026-07-05 13:57] feed-puller dropped 2 new clipping(s) into the triage queue
-[2026-07-05 15:12] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-05-markets-preclose.md (turns=6, cost=$1.8996)
-[2026-07-05 16:05] aston ran — JARVIS/wiki/raw/agents/aston/2026-07-05-pm-frontdesk-afterhours-leasing.md (turns=5, cost=$1.8092)
-[2026-07-05 16:05] autoresearch improved aston: 15/20 -> 19/20 (1 iters, $1.81)
-[2026-07-05 16:26] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-05-markets-close.md (turns=5, cost=$1.8582)
-[2026-07-05 17:36] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-05-markets-postclose.md (turns=7, cost=$1.3264)
-[2026-07-05 18:04] rolls ran — JARVIS/wiki/raw/agents/rolls/2026-07-05-auctus-rollup.md (turns=23, cost=$2.2079)
-- [2026-07-05 20:12] feed-puller dropped 3 new clipping(s) into the triage queue
-- [2026-07-05 21:19] one line status please
-- [2026-07-06 09:35] feed-puller dropped 5 new clipping(s) into the triage queue
+[?] 2026-07-05 21:19 -- "one line status please" (voice capture; no context for what status was being requested)
