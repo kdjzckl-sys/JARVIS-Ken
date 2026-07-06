@@ -50,7 +50,7 @@
 #   state line has NO brief file — STR was never actually delivered (0 BMW STR runs either).
 # Property management firms  [rolls 2026-06-20]
 # Short-term rental (Airbnb/VRBO) management companies  [rolls 2026-06-20]
-Residential real estate brokerages — fresh-geo (NJ ex-Hudson + outer-ring NY; NOT Hudson/Manhattan)  [rolls 2026-06-20]
+# Residential real estate brokerages — fresh-geo (NJ ex-Hudson + outer-ring NY; NOT Hudson/Manhattan)  [rolls 2026-06-20]  (consumed 2026-07-06)
 
 # Mortgage lending / loan origination
 # Property management firms  (promoted into Rolls-steer block 2026-06-20)
