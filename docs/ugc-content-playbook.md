@@ -1,6 +1,6 @@
 # UGC Content Playbook — Auctus & Alt. Ego
 
-**What this is:** a repeatable system that turns content from guessing into a testable science — profile the product, decode what already works, generate at volume with psychology-loaded prompts, test cheaply, scale the winners. Synthesized from five reels (nextbysophie, olivermerrick_, im_akhilpaladugu, buildwithneej/syntaix.ai) and mapped onto the agents and free stack you already run.
+**What this is:** a repeatable system that turns content from guessing into a testable science — profile the product, decode what already works, generate at volume with psychology-loaded prompts, test cheaply, scale the winners. Originally synthesized from five reels; **widened 2026-07-05** to the top-~100 AI-content-stack posts/reels (two research sweeps, ~100+ pieces/tools across IG/TikTok/YT/X/LinkedIn) — this added Stage 0 (AI-native formats), anchor-atomization, and the build-in-public pillar. Mapped onto the agents and free stack you already run.
 
 **Owner:** Aston (Auctus) / Ferrari → Midas → Pagani (Alt. Ego). Prompts are compressed per `jarvis-voice/prompt-optimizer` — copy-paste ready, minimal tokens, intent intact.
 
@@ -18,24 +18,39 @@ The reels blur two things that must stay separate:
 A UGC avatar is a stock AI presenter — it does **not** impersonate you, so it passes the "no synthetic founder" gate. But it is not cinematic, so it does not go on the organic feed. Lane B exists to find winning **angles/hooks cheaply**, then the proven hook graduates into Lane A cinematic content or into a paid ad. Keep them separate or you dilute the brand.
 
 **Where each business leans (Kenneth's call, 2026-07-01):**
-- **Auctus — Lane A only. No avatar UGC.** B2B ops is a high-consideration sale to a skeptical broker-owner; an AI talking-head reads as low-trust and cheapens the offer. Auctus stays founder-authority + cinematic + case-study/ROI content on LinkedIn/IG.
+- **Auctus — Lane A only. No avatar UGC.** B2B ops is a high-consideration sale to a skeptical broker-owner; an AI talking-head reads as low-trust and cheapens the offer. Auctus stays founder-authority + cinematic + case-study/ROI content on LinkedIn/IG. **2026 sweep additions:** (1) primary pillar is **build-in-public / system-as-content** (§4a) — proof beats polish for this buyer; (2) shift format weight to **LinkedIn document/carousels** — highest-ER B2B format (~6.6%) — built on a **Problem→Solution→Result** frame; (3) **kill the AI-pattern tell** — recognizable AI writing gets ~**47% less organic reach** (Aston drafts the research/first pass, Kenneth's real numbers + voice go on top, always); (4) post from **Kenneth's personal profile, not an Auctus company page** — founder profiles out-reach company pages **5–10x**; (5) optimize LinkedIn text for **dwell time** (short lines, curiosity fold, one idea per line), keep external **links in the first comment** not the body.
 - **Alt. Ego — Lane B is on (makeugc.ai).** Consumer-app UGC-avatar ads are the dominant paid format for exactly this buyer, so use them for **paid-ad hook-testing** — but never on the organic grid, and **test avatar creative *against* cinematic ad creative** rather than assuming it wins (a cheesy avatar can still nick the premium positioning).
 
 ---
 
 ## 1. The operating system
 
-Five stages. Every piece of content flows through them:
+Six stages (a Stage 0 was added in the 2026-07-05 rewrite — see §1a). Every piece of content flows through them:
 
 ```
-1. PROFILE   → Advanced Context Profile (JSON)   — strategic alignment, once per brand
-2. DECODE    → Apify + Gemini competitor teardown — what already works, refreshed weekly
-3. GENERATE  → concept → hook → script prompts    — psychology baked in, daily
-4. TEST      → $1 avatar variants + organic A/B   — cheap volume, emotion brackets
-5. SCALE     → winning angle → cinematic/paid      — double down on data, kill losers
+0. AI-NATIVE  → formats only possible with AI     — top-of-funnel novelty, faceless (§1a)
+1. PROFILE    → Advanced Context Profile (JSON)    — strategic alignment, once per brand
+2. DECODE     → Apify + Gemini competitor teardown — what already works, refreshed weekly
+3. GENERATE   → capture 1 anchor → atomize into 20 — psychology baked in, daily (§4)
+4. TEST       → $1 avatar variants + organic A/B   — cheap volume, emotion brackets
+5. SCALE      → winning angle → cinematic/paid      — double down on data, kill losers
 ```
 
 The point (nextbysophie): you can now test **any avatar × any environment × any script** to find winning angles for a dollar. The point (olivermerrick): AI doesn't replace strategy, it makes good strategy faster. Both are true — Stage 1 is the strategy, Stages 3–5 are the speed.
+
+**What the top-~100 sweep changed (2026-07-05):** the genre moved past "AI-assisted polished content." Three shifts are now baked into the stages above — (a) a **Stage 0 AI-native lane** for content that's *only possible with AI* and out-scrolls polished content; (b) Stage 3 flipped from "prompt 30 posts" to **capture 1 founder anchor → AI-atomize into 20 hook-first clips** (this *strengthens* the voice gate — the anchor is real Kenneth); (c) the **meta-format** — "watch me build the machine" — now out-performs the machine's output, and becomes Auctus's primary pillar (§4a).
+
+---
+
+## 1a. Stage 0 — the AI-native format lane (new, 2026-07-05)
+
+The rest of this playbook optimizes AI to make *normal* content faster. Stage 0 is the opposite: content that **couldn't exist without AI**, which the algorithm rewards *because* it's novel/uncanny. It's pure top-of-funnel, 100% faceless/generatable on the free stack, and it passes every gate (no founder, no talking-head). Three sub-formats, each with the Alt. Ego cinematic inversion (Auctus generally skips Stage 0 — its lever is §4a proof, not novelty):
+
+1. **Impossible-reveal** *(vs the food-ASMR gimmick).* One uncanny sensory action + one satisfying payoff — but cinematic and on-brand: a shattering mask, a forming statue, an identity-object assembling. The weirdness *is* the hook; no narration. Free-stack build: Pollinations/FLUX start frame → Colab-LTX motion. (Note: sound-on impossible-ASMR wants native audio — a documented gap, §marketing-stack; the silent cinematic version still works.)
+2. **One-prompt self-transformation growth loop** *(the Nano-Banana pattern, inverted).* Ship a single prompt whose output people want to post **of themselves** — "drop your answers → meet your higher-self archetype avatar." The shareable artifact recruits the next user and the waitlist. **The artifact is the ad**, not the post. This is a growth loop disguised as a trend — the highest-leverage Stage-0 play for Alt. Ego.
+3. **Consistent-character faceless host.** A recurring archetype "guide" character across the grid — cinematic, faceless, on-brand, and now technically near-trivial. Free-stack caveat: true multi-image character consistency is a noted gap; approximate with a locked prompt + fixed seed until/unless a paid image path is ever scoped.
+
+**Rule:** Stage 0 pieces still take the Stage-1 profile as context (a random uncanny clip that says nothing about the brand is just noise). Novelty earns the scroll-stop; the profile makes it *yours*.
 
 ---
 
@@ -170,9 +185,18 @@ Ferrari runs this Mon on rotating Alt. Ego comps (Rosebud, Cal AI, Status AI, Mo
 
 ---
 
-## 4. Stage 3 — The generation prompt library
+## 4. Stage 3 — Generation: capture 1 anchor, atomize into 20
 
-Three core prompts (nextbysophie's concept→hook→script) + Oliver's seven-prompt strategy system. All compressed. **Every prompt takes the Stage-1 profile + Stage-2 patterns as context** — that's what bakes in the psychology.
+**The 2026 shift (Opus/Submagic pattern):** the pros no longer *prompt* 30 posts — they **record one long founder-captured anchor asset** (a 20–45 min talk, walkthrough, or riff) and machine-cut it into **20+ hook-first vertical clips**, each opening on its own peak. This flips the volume problem and, importantly, *strengthens* the voice gate: the anchor is real Kenneth speaking; only the **cutting** is automated. Prompt-generation (below) still runs — for pure-generated Stage-0 pieces and for scripting the anchor — but atomization is now the primary volume engine.
+
+```
+ANCHOR (1 founder-captured asset/week)  →  AI/manual cut into 20+ clips
+   each clip: cold-open on its own hook  →  karaoke captions + auto-zoom  →  per-platform CTA
+```
+
+**Free-stack note:** the paid tools (Opus Clip, Submagic) do this with a virality score; on the free stack **CapCut free** does the caption/beat-sync/cut manually — slower, $0, no new tool. Rank clips by hand against the §8 hook/completion signals. Keep the anchor real; never synthesize the founder.
+
+Below is the prompt library for the *generated* pieces and for scripting the anchor. Three core prompts (nextbysophie's concept→hook→script) + Oliver's seven-prompt strategy system. All compressed. **Every prompt takes the Stage-1 profile + Stage-2 patterns as context** — that's what bakes in the psychology.
 
 ### 3.1 Concept generator
 
@@ -217,15 +241,31 @@ Run in sequence; each feeds the next. Compressed:
 
 ---
 
+## 4a. The build-in-public pillar — "the system is the content" (Auctus PRIMARY)
+
+The single biggest meta-shift in the sweep (Nate Herk, ~800K subs; Sabrina Ramonov): **"watch me build the machine" out-performs the machine's output.** Documenting the *system* is higher-status, more shareable, and doubles as lead-gen. For Auctus this is the primary pillar — proof-of-capability beats a cinematic reel for a skeptical broker-owner, because it's *proof, not marketing*.
+
+**Auctus format (Lane A, founder-authority):**
+- **Screen-record the real agent pipelines** Kenneth actually runs — an intake→triage→follow-up→report automation — walked node-by-node.
+- **Flash a real client ROI number** on screen (21x speed-to-lead, "26% of transaction time is admin," $55/slow-lead).
+- **Give away the workflow map / template for a comment or email** → route to a scoped audit.
+- **Or the greenscreen variant:** react to a known ops/AI framework as the backdrop, layer Auctus's real client math on top (borrowed authority + authentic specifics).
+
+**Why it wins:** for a high-consideration B2B sale, showing the literal machine run is the highest-trust content there is, and it's cheap (screen-record, no cinematic render). It also naturally dodges the ~47% LinkedIn AI-pattern reach penalty — the numbers and voice are real (see §8 Auctus lane).
+
+**Alt. Ego version** exists but is secondary: the "agent-swarm / near-future self" thesis narrative (Greg Isenberg pattern) — paint the higher-self the audience secretly wants, make it feel inevitable. Sells the vision, not the tool.
+
+---
+
 ## 5. Stage 4 — AI UGC production (Lane B)
 
 **Alt. Ego only** — Auctus does not use avatar UGC (see §0). For **paid-ad hook-testing** only. The nextbysophie workflow:
 
 1. Script from 3.3 **with emotion brackets**.
 2. **makeugc.ai → Nova 2.0 model.** Pick avatar + environment.
-3. Generate. ~**$1/video** → you can pump volume and iterate daily.
-4. Test **avatar × environment × script** combinations to isolate what moves the metric.
-5. Winning angle → graduate to a cinematic Lane-A piece or scale as a paid ad.
+3. Generate. ~**$1/video** → the sweep shows the genre standard is now **~40 hook variants/week, not a handful** (Arcads runs ~100K assets/mo). Treat hooks as a *portfolio*: batch 40, kill 38, keep 2.
+4. Test **avatar × environment × script** combinations to isolate what moves the metric — but the win is the **hook**, not the video: graduate the winning *hook* into a cinematic Lane-A piece or a paid ad.
+5. **Keep the guardrail:** test avatar *against* cinematic ad creative. The test is "which hook wins," **not** "avatar wins" — a cheesy avatar can still nick Alt. Ego's premium positioning, so a hook that only wins on a cheap avatar may not survive the graduation to Lane A.
 
 **Guardrails (JARVIS rules apply):**
 - Avatar is a stock AI presenter, **never a synthetic Kenneth** (voice/face gate holds).
@@ -280,6 +320,8 @@ Turn "did it go viral" into a measured loop. Benchmarks are the ones Ferrari alr
 
 **Decision rule:** kill anything below the completion floor after enough views; scale the hook (not the whole video) that wins on DM/CTA. Test cheap in Lane B, produce expensive in Lane A only for proven angles.
 
+**Auctus lane (B2B, different scoreboard):** the metrics above are Alt. Ego-flavored (completion, DM inflow, Brotherhood intent). For Auctus, the signals that matter are **carousel swipe-through / dwell time** (LinkedIn's ranking signal, not likes), **profile-view → connection-request lift** off Kenneth's personal profile, **"comment AUDIT"-type intent replies**, and the only one that pays — **scoped audits booked**. Watch the AI-pattern reach penalty as a *negative* signal: a sudden reach drop on a post usually means the AI tell slipped through — rewrite in Kenneth's voice with real numbers.
+
 ---
 
 ## 9. Guardrails (non-negotiable)
@@ -293,4 +335,4 @@ Turn "did it go viral" into a measured loop. Benchmarks are the ones Ferrari alr
 
 ---
 
-*Sources: reels by nextbysophie, olivermerrick_, im_akhilpaladugu, buildwithneej/syntaix.ai. Prompts compressed per `jarvis-voice/prompt-optimizer`. Grounded in `areas/alt-ego/marketing-stack.md`, Ferrari + Aston run logs, and the JARVIS capability router.*
+*Sources: original 5 reels (nextbysophie, olivermerrick_, im_akhilpaladugu, buildwithneej/syntaix.ai) + the 2026-07-05 top-~100 sweep (Ferrari format decode + Aston tool/B2B landscape, ~100+ cited pieces/tools: @impossibleais, Nano Banana, Opus Clip, Nate Herk/n8n, Alex Prompter, Arcads, Sabrina Ramonov, Greg Isenberg, a16z Top-100 Mar 2026, Windmill LinkedIn 2026, and others). New patterns logged to `areas/alt-ego/pattern-library.jsonl` (16 rows) + `areas/auctus/pattern-library.jsonl` (11 rows). Prompts compressed per `jarvis-voice/prompt-optimizer`. Grounded in `areas/alt-ego/marketing-stack.md`, Ferrari + Aston run logs, and the JARVIS capability router. Engagement figures in the sweep are press/aggregate estimates (platform direct-fetch is walled), flagged as such in the pattern rows.*

@@ -28,6 +28,10 @@ Recipe: **start frame → animate → retarget → finish.** Ranked for *marketi
 
 **Default free path: Colab + LTX-Video.** Pagani produces the start frame + exact LTX prompt + the notebook; you run the cell and drop the clip back.
 
+> **Native-audio gap (2026 note):** the frontier has moved to *one-pass native audio* — **Veo 3.1 / Kling 3 / Seedance 2** generate visual + ambient + dialogue in a single pass, and native audio is now a bigger differentiator than visual quality (it's what makes impossible-ASMR and sound-on formats land). Our free stack (LTX / Wan) is **silent-motion only** — this is a capability we deliberately accept to stay free (like the character-consistency gap above). If a specific format *requires* native audio, that's the boundary where a paid exception would be scoped — not adopted by default.
+>
+> **License holds:** stay on **Wan 2.2 (Apache-2.0)** — Wan 2.5's license is contested/likely gated-premium, treat as unconfirmed. And **no Sora** — OpenAI is discontinuing it (web/app Apr 2026, API Sep 2026); never build on it.
+
 ---
 
 ## Tier 1 — PRIMARY: Image (free, agent-drivable) — *Higgsfield replacement*
@@ -37,9 +41,12 @@ Recipe: **start frame → animate → retarget → finish.** Ranked for *marketi
 | **Pollinations.ai** ← new primary | ✅ free, unlimited | ❌ no key | ✅ plain HTTP GET (`image.pollinations.ai/prompt/...`) | FLUX-backed; agents curl it directly, no auth. The simplest agent-driven image path. |
 | **Cloudflare Workers AI** | ✅ ~230 FLUX-schnell/day | ✅ free token | ✅ REST API | Higher quality/volume; FLUX.1-schnell (Apache, commercial-safe). Best when Pollinations quality isn't enough. |
 | **Hugging Face Inference** | ✅ free tier | ✅ free token | ✅ REST/SDK | FLUX.1-schnell / SD3.5 / SDXL; rate-limited, niche-model access. |
-| **Google Gemini API (AI Studio)** | ✅ free tier | ✅ free key | ✅ REST/SDK | Imagen / Gemini image; generous free tier. Check commercial terms per model. |
+| **Google Gemini API (AI Studio)** | ✅ free tier | ✅ free key | ✅ REST/SDK | Imagen / Gemini image; generous free tier. Check commercial terms per model — free tier trains on your inputs (route anything sensitive through a paid account). |
+| **Ideogram** ← the *text-in-image* specialist | ✅ 10/day free | ✅ free key | ✅ API | Renders **legible text inside images** better than any free option — the exact thing Pollinations/FLUX-schnell fumble. Use for stat cards, quote slides, ROI/case-study numbers. Closes the one real image gap. *(Documented; add the free key when you need it.)* |
 
-**Default: Pollinations** for agent-driven start frames + quick stills (no key, no limit), **Cloudflare Workers AI** when you need FLUX-schnell quality/commercial-clean output. Stick to **FLUX.1-schnell** (Apache-2.0) for anything published; avoid FLUX.1-dev for commercial.
+**Default: Pollinations** for agent-driven start frames + quick stills (no key, no limit), **Cloudflare Workers AI** when you need FLUX-schnell quality/commercial-clean output, **Ideogram** when the image must contain *readable text*. Stick to **FLUX.1-schnell** (Apache-2.0) for anything published; avoid FLUX.1-dev for commercial.
+
+> **Character consistency (gap note):** the current breakout faceless format is a *recurring consistent character* (an archetype "guide") across the grid — now trivial with Nano Banana / Flux character-consistency. Our free stack (Pollinations/FLUX-schnell) can approximate via a locked prompt + seed, but true multi-image character consistency is a capability we're *choosing* to leave on the table to stay free. Note it; don't pay to close it yet.
 
 > Still no *unlimited local* image engine without a GPU — but Pollinations (unlimited, no key) effectively fills that gap over the network for free.
 
@@ -47,7 +54,9 @@ Recipe: **start frame → animate → retarget → finish.** Ranked for *marketi
 
 ## Tier 2 — SECONDARY: Audio (free)
 
-- **Piper TTS** — local, CPU, free, no GPU. VO beds on this box.
+- **Kokoro-82M** ← new default VO (Apache-2.0, 82M params, **runs on CPU**, faster-than-realtime, 54 voices). A straight quality upgrade over Piper on this GPU-less box — still $0, still local, still commercial-safe. *(Documented; wire before it replaces Piper as default — see "Documented, not yet wired" below.)*
+- **Piper TTS** — local, CPU, free, no GPU. Current VO bed; kept as fallback once Kokoro lands.
+- **Chatterbox** — MIT, zero-shot cloning from ~5s, **beat ElevenLabs in a blind test (65.3% vs 24.5%)**. Needs a GPU → runs headless on HF/Colab like the LTX path. The premium free option for expressive VO past the ElevenLabs free cap. *(No synthetic-founder cloning — narration voices only, per the voice gate.)*
 - **ElevenLabs free tier** (10k chars/mo) for higher-quality VO when needed.
 - **Music:** YouTube Audio Library, Pixabay, free-to-use libraries (commercial-cleared). Never lift trending audio for founder-character pieces (voice gate).
 
@@ -64,6 +73,22 @@ Recipe: **start frame → animate → retarget → finish.** Ranked for *marketi
 
 - **Images:** agents call **Pollinations** directly (Bash `curl` / WebFetch — no key, no MCP needed). Cloudflare/HF/Google need a free key stored once; the agent then hits the REST endpoint.
 - **Video:** still a **manual free-surface step** (Colab-LTX or a free UI). Agents produce the start frame + exact prompt + which surface; they never claim an auto-export.
+
+---
+
+## Documented, not yet wired (free upgrades, Ultron-gated before live)
+
+Captured from the top-~100 AI-content-stack sweep (2026-07-05). All **free** — the decision was to document now and wire later, each behind an Ultron gate, not to stand them up this pass.
+
+| Upgrade | Layer | Displaces / adds | Gate note |
+|---|---|---|---|
+| **Kokoro-82M** | Audio | replaces Piper as default VO | pin version, verify source (supply-chain) |
+| **Chatterbox** | Audio | premium VO past ElevenLabs free cap (HF/Colab) | supply-chain audit; narration only, no founder clone |
+| **Ideogram** | Image | text-in-image stills (stat/quote/ROI cards) | free key hygiene |
+| **Postiz (self-host)** | Distribution/analytics | draft-staging + analytics; **review-queue only, never LinkedIn auto-publish** | holds every social OAuth token → highest-priority gate |
+| **n8n (self-host)** | Orchestration | formalizes the Apify→Gemini decode loop (Stage 2) | holds keys/webhooks → secrets + supply-chain review |
+
+**Do NOT wire without:** a Kenneth key/OAuth where needed + an Ultron audit. Postiz and n8n are servers (real attack surface), not just tools. Manual-publish rule holds regardless.
 
 ---
 
