@@ -48,8 +48,8 @@ export function InterviewDesk() {
           style={{ borderColor: "var(--accent-edge)", background: "var(--bg-raised)" }}
         >
           <p className="mb-4 text-[12px] leading-relaxed text-[var(--text-dim)]">
-            The Wolf grades to a real superday — technically right <em>and</em> sold with conviction. Drill one rep at a
-            time, or run a full mock interview and get a hire / no-hire debrief at the end.
+            Graded to a real superday — technically right <em>and</em> clearly delivered. Drill one rep at a time, or
+            run a full mock interview and get a hire / no-hire debrief at the end.
           </p>
           <InterviewConsole />
         </div>

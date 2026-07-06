@@ -38,6 +38,12 @@ export function Header() {
         >
           agents
         </Link>
+        <Link
+          href="/interview"
+          className="text-text-dim hover:text-accent transition-colors"
+        >
+          interview
+        </Link>
         <span suppressHydrationWarning>{date}</span>
         <span suppressHydrationWarning>{time}</span>
         <span className="flex items-center gap-2">
