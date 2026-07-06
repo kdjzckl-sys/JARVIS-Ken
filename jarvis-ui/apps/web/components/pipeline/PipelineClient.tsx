@@ -247,11 +247,19 @@ export function PipelineClient({ initial }: { initial: Store }) {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ pipeline: key, deal }),
       });
-      const data = (await res.json()) as { ok: boolean; deal?: Deal };
-      if (data.ok && data.deal) replaceDeal(key, data.deal);
+      const data = (await res.json().catch(() => ({ ok: false }))) as { ok: boolean; deal?: Deal };
+      // A failed save (server 500 on a contended write, 403 from the CSRF guard,
+      // a network drop) must NOT close the drawer as if it worked — that is how a
+      // dropped write reads as "my notes didn't save". Throw so the editor keeps
+      // the drawer open with the note intact and shows the failure; only a real
+      // success closes it.
+      if (!res.ok || !data.ok || !data.deal) {
+        throw new Error(`save failed (${res.status})`);
+      }
+      replaceDeal(key, data.deal);
+      setEditing(null);
     } finally {
       busy.current = false;
-      setEditing(null);
     }
   }
 

@@ -1,0 +1,20 @@
+[    5933ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:25630
+[    6893ms] [WARNING] ../../node_modules/onnxruntime-web/dist/ort.min.js
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/client/dev/hot-reloader/app/hot-reloader-app.js:241
+[    6894ms] [WARNING] ../../node_modules/onnxruntime-web/dist/ort.wasm.min.js
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted @ webpack-internal:///(app-pages-browser)/../../node_modules/next/dist/client/dev/hot-reloader/app/hot-reloader-app.js:241
+[    9058ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[   12324ms] [WARNING] WebSocket connection to 'ws://localhost:8300/' failed: WebSocket is closed before the connection is established. @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:255
+[   13183ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[   13270ms] [LOG] VAD | debug > initializing vad @ webpack-internal:///(app-pages-browser)/../../node_modules/@ricky0123/vad-web/dist/logging.js:4
+[   13271ms] [LOG] VAD | debug > initializing vad @ webpack-internal:///(app-pages-browser)/../../node_modules/@ricky0123/vad-web/dist/logging.js:4
+[   14659ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[   17823ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[   19853ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[   24323ms] [LOG] VAD | debug > vad is initialized @ webpack-internal:///(app-pages-browser)/../../node_modules/@ricky0123/vad-web/dist/logging.js:4
+[   24324ms] [LOG] VAD | debug > vad is initialized @ webpack-internal:///(app-pages-browser)/../../node_modules/@ricky0123/vad-web/dist/logging.js:4
+[   24326ms] [LOG] VAD | debug > initializing micVAD @ webpack-internal:///(app-pages-browser)/../../node_modules/@ricky0123/vad-web/dist/logging.js:4
+[   24329ms] [LOG] VAD | debug > initializing micVAD @ webpack-internal:///(app-pages-browser)/../../node_modules/@ricky0123/vad-web/dist/logging.js:4
+[   24346ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[   24521ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82
+[   29225ms] [ERROR] WebSocket connection to 'ws://localhost:8300/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(app-pages-browser)/./hooks/useAgentEvents.ts:82

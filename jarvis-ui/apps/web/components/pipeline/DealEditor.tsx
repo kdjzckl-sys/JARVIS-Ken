@@ -53,6 +53,7 @@ export function DealEditor({
   const cfg = PIPELINES[pipeline];
   const [d, setD] = useState<Deal>(deal);
   const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const isNew = deal.id === "";
 
   useEffect(() => setD(deal), [deal]);
@@ -70,8 +71,17 @@ export function DealEditor({
   async function handleSave() {
     if (!d.title.trim()) return;
     setSaving(true);
-    await onSave({ ...d, qual: { ...d.qual, score, band } });
-    setSaving(false);
+    setSaveError(null);
+    try {
+      // onSave resolves only on a confirmed server write and throws otherwise —
+      // so a dropped save keeps the drawer open with the typed note intact rather
+      // than closing as if it persisted.
+      await onSave({ ...d, qual: { ...d.qual, score, band } });
+    } catch {
+      setSaveError("Save failed — your note is still here. Try again.");
+    } finally {
+      setSaving(false);
+    }
   }
 
   const inputCls =
@@ -290,6 +300,12 @@ export function DealEditor({
             onChange={(e) => patch({ notes: e.target.value })}
           />
         </label>
+
+        {saveError ? (
+          <p className="text-[11px]" style={{ color: "#fb7185" }}>
+            {saveError}
+          </p>
+        ) : null}
 
         <div className="mt-auto flex items-center justify-between gap-2 pt-2">
           {!isNew ? (

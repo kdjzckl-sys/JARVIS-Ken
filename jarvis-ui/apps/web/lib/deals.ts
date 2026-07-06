@@ -549,13 +549,51 @@ async function writeDeals(key: PipelineKey, file: DealsFile): Promise<void> {
   // torn-read that let readDeals see a truncated file, throw, and (previously)
   // trigger a full rebuild-from-CSV that flattened every stage. Unique-enough
   // temp suffix via pid+counter (Date.now/random are unavailable in some runners).
+  //
+  // WINDOWS HAZARD: unlike POSIX, `fs.rename` over an open destination throws a
+  // sharing violation (EPERM / EACCES / EBUSY) whenever ANOTHER process has the
+  // target open — and on this box `deals.json` is under constant concurrent
+  // access (the board polls every 6s and each poll runs ingest + reconciles that
+  // open it, plus the goal-runner and agents write it too). A single failed
+  // rename used to throw straight out of upsertDeal, 500 the save, orphan the
+  // temp file, and silently drop the note the user just typed. So the rename now
+  // RETRIES with backoff on those transient sharing violations, and cleans up its
+  // temp on total failure instead of leaving an orphan behind.
   const target = dealsPath(key);
   const tmp = `${target}.tmp-${process.pid}-${writeSeq++}`;
   const body = JSON.stringify(file, null, 2) + "\n";
   await fs.writeFile(tmp, body, "utf8");
-  await fs.rename(tmp, target);
+  try {
+    await renameWithRetry(tmp, target);
+  } catch (e) {
+    await fs.unlink(tmp).catch(() => {}); // never leave an orphaned temp behind
+    throw e;
+  }
 }
 let writeSeq = 0;
+
+// Windows sharing-violation codes: a concurrent open handle on the destination
+// makes rename fail transiently until that handle closes. Retrying clears it.
+const RENAME_RETRY_CODES = new Set(["EPERM", "EACCES", "EBUSY", "EEXIST", "ENOTEMPTY"]);
+
+/** `fs.rename` with backoff on Windows sharing violations. Total wait ≈ 1.5s
+ * across attempts — long enough to outlast a 6s-poll reader's brief open, short
+ * enough not to stall the save. Re-throws the last error if it never clears. */
+async function renameWithRetry(tmp: string, target: string): Promise<void> {
+  let lastErr: unknown;
+  for (let attempt = 0; attempt < 10; attempt++) {
+    try {
+      await fs.rename(tmp, target);
+      return;
+    } catch (e) {
+      const code = (e as NodeJS.ErrnoException).code || "";
+      if (!RENAME_RETRY_CODES.has(code)) throw e; // a real error, not contention
+      lastErr = e;
+      await new Promise((r) => setTimeout(r, 20 * (attempt + 1)));
+    }
+  }
+  throw lastErr;
+}
 
 /** Quote a CSV cell if it contains a comma, quote, or newline. */
 function csvCell(v: string | number | null): string {
@@ -890,17 +928,21 @@ export async function upsertDeal(key: PipelineKey, input: Partial<Deal>): Promis
     incoming.created = file.deals[idx].created || incoming.created;
     file.deals[idx] = incoming;
   }
+  // Durably record a note change to the append-only log BEFORE the deals.json
+  // write. The log append (fs.appendFile) is far more reliable than the store
+  // write (fs.rename, which loses races on Windows — see writeDeals), so
+  // logging first guarantees the note survives even if the store write is
+  // dropped: reconcileNotesFromLog restores it into deals.json on the next read.
+  // Log when the note actually changed AND either side is a real (hand-typed)
+  // note — a clear of a hand note is logged too (empty text, "latest wins" honors
+  // the clear). Pure machine-note churn from re-ingest isn't logged here (that
+  // path is in addSourcedDeals, gated to engaged leads) so the log stays signal.
+  if (incoming.notes !== priorNote && (isRealNote(incoming.notes) || isRealNote(priorNote))) {
+    await appendNoteEvent(key, incoming, incoming.notes);
+  }
   await writeDeals(key, file);
   if (fromStage !== null && fromStage !== incoming.stage) {
     await appendStageChange(key, incoming, fromStage, incoming.stage);
-  }
-  // Durably record a note change so it survives a future rebuild. Log when the
-  // note actually changed AND either side is a real (hand-typed) note — a clear
-  // of a hand note is logged too (empty text, "latest wins" honors the clear).
-  // Pure machine-note churn from re-ingest isn't logged here (that path is in
-  // addSourcedDeals, gated to engaged leads) so the log stays signal, not noise.
-  if (incoming.notes !== priorNote && (isRealNote(incoming.notes) || isRealNote(priorNote))) {
-    await appendNoteEvent(key, incoming, incoming.notes);
   }
   return incoming;
 }
