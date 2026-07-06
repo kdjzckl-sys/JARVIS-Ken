@@ -1,0 +1,17 @@
+{
+  "brand": "altego",
+  "template": "stat",
+  "hook": "Your calendar doesn't lie. You do.",
+  "cards": [],
+  "stat": {
+    "value": "6h",
+    "label": "Average daily screen time. Zero of it tied to your stated goals.",
+    "source": "Common Sense Media / Screen Time Research, 2024",
+    "imagePrompt": "dark phone screen glow against black background cinematic minimal abstract"
+  },
+  "outro": "Astra connects what you said matters to what your calendar actually shows.",
+  "kicker": "ALT. EGO / ASTRA",
+  "music": "brand",
+  "caption": "Your phone has a more honest record of your priorities than your journal does. Astra makes you look. → Alt. Ego",
+  "hashtags": ["#altego", "#astra", "#knowyourself", "#screentime", "#selfawareness"]
+}

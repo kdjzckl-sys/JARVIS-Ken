@@ -15,4 +15,11 @@ Sean Purvis / Sureflow Automation — @seanpurvis.ai · sureflowautomation.com �
 > Seed lane: done-for-you AI-automation / agentic-marketing agencies and solo operators selling installs, retainers, or rev-share to SMBs. Replace the research-pick lines below with named operators as Spotter sources them.
 # research-pick: a YouTube/IG operator selling "AI employee / AI agency in a box" installs to local service businesses — SOURCED 2026-06-22: Lobo Brothers (@lvl_aiautomations / lobolabs.ai)
 # research-pick: a LinkedIn operator selling done-for-you AI outbound (lead-gen + nurture) on a retainer + rev-share model — SOURCED 2026-06-29: Cleverly (cleverly.co)
-research-pick: an n8n/Make-based automation agency productizing a single niche workflow (the closest delivery-cost competitor) — SOURCED 2026-07-01: Nick Saraev / LeftClick (@nicksaraev, nicksaraev.com) — 400K+ YT subs, official n8n Creator, content-to-inbound flywheel; partial content-decode this run, full offer/pricing decode next rotation
+# research-pick: an n8n/Make-based automation agency productizing a single niche workflow (the closest delivery-cost competitor) — SOURCED 2026-07-01: Nick Saraev / LeftClick (@nicksaraev, nicksaraev.com) — 400K+ YT subs, official n8n Creator, content-to-inbound flywheel; full offer/pricing decode completed 2026-07-06
+
+## Auto-refilled 2026-07-06
+Jordan Platten / Affluent.co (@JordanPlatten, affluent.co) — YouTube/LinkedIn agency builder; Affluent Agency runs DFY social media + AI tools; Affluent Academy 4,500+ members; operator and educator in the agency space
+Ravi Abuvala / Scaling With Systems (@raviabuvala, raviabuvala.com) — DFY client acquisition + business systems for service businesses; 60K+ subscribers; offers done-for-you scaling systems
+Artisan AI (artisan.co) — AI BDR "Ava" / AI employees for DFY outbound sales automation; $250/mo+; $35M raised; Jordan Belfort partnership
+Liam Ottley / Morningside AI (@liamottley, morningside.ai) — DFY AI agent builds for businesses; 200K+ YouTube subs teaching AI automation agency building; hands-on delivery agency
+Vendasta (vendasta.com) — AI Workforce + white-label DFY digital services platform for local businesses through agency partners; 250+ rebrandable services

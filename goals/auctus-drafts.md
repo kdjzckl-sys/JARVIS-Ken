@@ -41,14 +41,20 @@ Preconditions fixed 2026-07-01 (were silently blocking this loop):
      (where agents write their briefs/records) is now allowed.
 
 - [ ] Every verified lead has a first-touch draft logged (`drafted` event, first-touch channel)
-      Progress 2026-07-04: 50/110 drafted. Hauss & Dwell Real Estate added this run (cruise).
-        → Julio Gallardo, Broker/Founder; email info@haussdwell.com (role inbox); signal: TIER-1 — job posting
-          explicitly describes "AI-driven lead gen" = self-qualified AI buyer; back-office break window as agents added.
-      Prior run 2026-07-04: 49/110 — RVN Management LLC (cruise).
-        → Richard LaBarbiera, Principal/Owner; email info@rvnmanagement.com; signal: Gap 1 (Leasing Concierge) + Gap 3 (Work-Order Triage) — family-owned Bergen County PM; sister co RVN Enterprises feeding new units into portfolio, Hackensack NJ.
-      Note: 3 leads at queue front (Sloane Square NYC, Mirador Real Estate, Coleman Real Estate) have
-        `firstname@<domain>` placeholder emails — blocked until email resolved (bmw enrichment needed).
-      Blocked: 60 remaining leads need incremental drafting runs.
+      Progress 2026-07-06: 55/110 drafted. EXIT Realty Urban Living added this run (cruise).
+        → Sunil Chillar, Broker / Owner; email success@joinexitrealtyurbanliving.com (recruiting
+          inbox, owner-monitored on single-operator shop — flagged CONDITIONAL in brief for Kenneth);
+          signal: TIER-1 two live recruiting funnels (joinexitrealtyurbanliving.com + dexsellsre.com/career);
+          EXIT 10/7/5 model; headcount growth = scaling back-office; BMW fit 5 / signal 4 / reach 5.
+          Draft: areas/auctus/cruise/2026-07-06-exit-realty-urban-living/brief.md
+      Prior run 2026-07-06: 54/110 — Coldwell Banker Realty - Hoboken added (cruise); Jill Biggs.
+      Note: 2 leads at queue front still blocked (Sloane Square NYC, Coleman Real Estate) —
+        `firstname@<domain>` placeholder emails with no personal email in notes; bmw enrichment needed.
+      Note: Mid-Realty Inc — no email on file (phone only); needs enrichment before cruise can draft.
+      Blocked: 55 remaining leads need incremental drafting runs.
+      Prior run 2026-07-06: 53/110 — Mirador Real Estate added (cruise); Karla Saladino, karla@miradorny.com.
+      Prior run 2026-07-06: 52/110 — PM cohort batch (Viza PM + Mile Square PM added).
+      Prior run 2026-07-04: 50/110 — Hauss & Dwell Real Estate + RVN Management LLC (cruise).
       Prior progress 2026-07-02: 46/110 drafted (batch run by cruise/apex agents).
 - [ ] Each draft is in Kenneth's voice, approval-ready, nothing auto-sent
 - [ ] Each draft names the real decision-maker (no merge-field placeholders left blank)

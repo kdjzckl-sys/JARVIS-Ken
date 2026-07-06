@@ -1,0 +1,33 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "4 line items in your ops budget paying humans to do what software should.",
+  "cards": [
+    {
+      "text": "Manual data entry: 12 hrs/week.",
+      "sub": "$1,800–$2,400/mo at your team's rate."
+    },
+    {
+      "text": "Follow-up sequences: 8 hrs/week.",
+      "sub": "$1,200/mo. Still getting dropped."
+    },
+    {
+      "text": "Status updates to clients: 10 hrs/week.",
+      "sub": "$1,500–$2,000/mo of a good hire's time."
+    },
+    {
+      "text": "Proposal drafts after close: 6 hrs/week.",
+      "sub": "$900/mo. Kills momentum every time."
+    }
+  ],
+  "outro": "The math changed. The ops stack hasn't.",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "Not an AI pitch. A margin conversation. → Auctus Systems & Ops",
+  "hashtags": [
+    "#opsautomation",
+    "#agenticAI",
+    "#smallbusiness",
+    "#businessops",
+    "#realestate"
+  ]
+}

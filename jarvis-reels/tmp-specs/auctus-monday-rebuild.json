@@ -1,0 +1,31 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "5 things your team rebuilds from scratch every Monday. That agents handle automatically.",
+  "cards": [
+    {
+      "text": "The pipeline status report.",
+      "sub": "Same format. Same data. Every week."
+    },
+    {
+      "text": "The follow-up list.",
+      "sub": "Manually pulled. Already out of date by Tuesday."
+    },
+    {
+      "text": "The proposal draft.",
+      "sub": "Copy-pasted. Edited for 90 minutes. Sent late."
+    },
+    {
+      "text": "The client onboarding checklist.",
+      "sub": "Recreated per client. Still missing something."
+    },
+    {
+      "text": "The CRM update.",
+      "sub": "Backfilled on Friday. Forgotten by the next call."
+    }
+  ],
+  "outro": "Repeatable doesn't mean it should be manual.",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "Your best people are too expensive to spend on copy-paste. → Auctus Systems & Ops",
+  "hashtags": ["#opsautomation", "#agenticAI", "#businessops", "#productivity", "#smallbusiness"]
+}

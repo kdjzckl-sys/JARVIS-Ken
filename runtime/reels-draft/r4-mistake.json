@@ -1,0 +1,33 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "You've been optimizing the wrong metric.",
+  "cards": [
+    {
+      "text": "You track: reps, pages read, hours logged.",
+      "sub": "All horizontal signals.",
+      "imagePrompt": "ascending bar chart dark background cinematic minimal no faces"
+    },
+    {
+      "text": "You don't track: how you interpret failure.",
+      "sub": "How you hold contradiction. How your meaning-making changes under pressure.",
+      "imagePrompt": "shattered mirror reflecting single light source dark cinematic minimal"
+    },
+    {
+      "text": "Under 20h of structured development moves nothing.",
+      "sub": "40–50h is the measured threshold for stage advancement. (Daniels, 2018)",
+      "imagePrompt": "timer in darkness cinematic minimal abstract no faces"
+    },
+    {
+      "text": "You can read 100 books and not move one stage.",
+      "sub": "Content is not development.",
+      "imagePrompt": "stack of books dissolving into darkness cinematic minimal abstract"
+    }
+  ],
+  "outro": "Alt. Ego tracks what actually moves.",
+  "kicker": "ALT. EGO",
+  "secondsPerCard": 3.0,
+  "music": "brand",
+  "caption": "Stage development has a dose-response curve. You can't hack it with volume. → Alt. Ego",
+  "hashtags": ["#altego", "#verticaldevelopment", "#egodevelopment", "#selfmastery", "#identity"]
+}

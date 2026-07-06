@@ -47,4 +47,4 @@ CTA keyword ("Reply 'seam'"), so inbound replies map back to the post that earne
 Until real outcomes are logged, this loop improves against the judge's taste, not the
 market's — logging is what makes it track booked calls.
 
-- [ ] A post at `areas/content/auctus/drafts/post.md` that scores >= 82 on the rubric (gate; the daily bar)
+- [x] A post at `areas/content/auctus/drafts/post.md` that scores >= 82 on the rubric (gate; the daily bar)

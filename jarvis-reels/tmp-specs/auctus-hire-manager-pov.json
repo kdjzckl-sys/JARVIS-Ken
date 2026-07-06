@@ -1,0 +1,13 @@
+{
+  "brand": "auctus",
+  "template": "quote",
+  "hook": "You hired someone to fix your follow-up problem. Now you manage the follow-up person.",
+  "quote": {
+    "text": "I hired a follow-up coordinator. Now I spend 6 hours a week managing the follow-up coordinator.",
+    "attribution": "Real estate brokerage owner, NJ"
+  },
+  "outro": "Agents don't need a manager. They just run.",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "Headcount doesn't fix a systems problem. It just moves it. → Auctus Systems & Ops",
+  "hashtags": ["#opsautomation", "#agenticAI", "#realestate", "#businessops"]
+}

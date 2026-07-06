@@ -39,7 +39,19 @@ export function ensureFonts(): void {
   if (loaded || typeof document === "undefined") return;
   loaded = true;
   for (const f of FACES) {
-    const handle = delayRender(`load-font-${f.family}`);
+    // Give Remotion 60s; our own 25s fallback fires first so we always
+    // call continueRender before Remotion's kill (observed: FontFace.load()
+    // hangs on some frames on this Windows box, causing the default 28s timeout).
+    const handle = delayRender(`load-font-${f.family}`, {
+      timeoutInMilliseconds: 60000,
+    });
+    let released = false;
+    const release = () => {
+      if (released) return;
+      released = true;
+      continueRender(handle);
+    };
+    const fallback = setTimeout(release, 25000);
     const face = new FontFace(
       f.family,
       `url(${staticFile(f.file)}) format('woff2')`,
@@ -48,10 +60,14 @@ export function ensureFonts(): void {
     face
       .load()
       .then((ff) => {
+        clearTimeout(fallback);
         // FontFaceSet.add is present at runtime; the DOM lib typing omits it.
         (document.fonts as unknown as { add(f: FontFace): void }).add(ff);
-        continueRender(handle);
+        release();
       })
-      .catch(() => continueRender(handle));
+      .catch(() => {
+        clearTimeout(fallback);
+        release();
+      });
   }
 }

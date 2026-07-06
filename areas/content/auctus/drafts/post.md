@@ -1,13 +1,11 @@
-A client's team was re-keying every order into three systems — CRM, invoicing, fulfillment. Same data, typed three times. We clocked it at 14 hours a week.
+$150 supply order. Three days to approve it.
 
-They thought they had a staffing problem. They had a seam problem.
+Not because the team was unreliable. Because the rule was never written. Every decision -- supply orders, maintenance quotes, vendor renewals -- defaulted to one inbox.
 
-Nobody buys bad software. They buy good tools that never learned to talk — so people become the integration layer, hand-stitching the gaps while errors creep in on the 40th retyped address of the day.
+They thought they had a people problem. They had a routing problem.
 
-That's the quiet leak: your highest-paid staff doing $18-an-hour data entry, every week, indefinitely.
+We set the threshold: sub-$500 to the team lead, sub-$2k to the ops manager, four-figure decisions to the owner. That $150 order now clears in under two hours.
 
-We closed that seam in three weeks. No platform migration, no rip-and-replace. The order gets entered once and lands everywhere it needs to. Those 14 hours went back to work that actually bills.
+Nobody needed more discipline. They needed a routing table.
 
-If your people are the glue between your own systems, that's the leak worth plugging.
-
-Reply "seam" and I'll map where yours are.
+Reply "routing" and I'll map your approval stack.

@@ -1,0 +1,18 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your new lead reached out 4 hours ago. They've already talked to a competitor.",
+  "stat": {
+    "value": "4 hrs",
+    "label": "The average internal response time. The window that loses deals before they start."
+  },
+  "outro": "Agents respond in 90 seconds. Every inbound. Every time.",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "Speed to lead is your cheapest competitive edge. Most businesses give it away for free. → Auctus Systems & Ops",
+  "hashtags": [
+    "#speedtolead",
+    "#agenticAI",
+    "#realestate",
+    "#opsautomation"
+  ]
+}

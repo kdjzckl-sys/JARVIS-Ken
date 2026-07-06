@@ -110,9 +110,23 @@ _CLAUDE_TOOLS_FOR = {
 # lead batch, or cruise drafting per-DM sequences, timed out at the 600s default
 # (observed 2026-06-30), so they get the same 30-min ceiling. Still a ceiling per
 # pass, not a build-until-done loop — repeated passes come from cron + chain re-fires.
+#
+# The research/content agents carry a Hermes-path override in _DISPATCH_TIMEOUT_FOR
+# but are dispatched on the claude engine by the Chairman's daily prompt (explicit
+# engine="claude"), where they fell through to the 600s default and got killed
+# (bugatti's Habitica deep-map, 2026-07-06 "timed out after 600s"). Mirror their
+# Hermes ceiling here so both engines agree — same principle as vision/ford/kenny.
 _CLAUDE_TIMEOUT_FOR = {
     "ultron": 1800,
     "vision": 1800,
+    "bugatti": 900,   # deep cross-realm competitor research — match its Hermes 900s
+    "mercedes": 900,  # industry gap + MBB-grade strategy research
+    "ferrari": 900,   # live competitor ingest + multimodal concepting
+    "aston": 900,     # multi-brief content run
+    "midas": 720,     # 5-platform execution + per-shot gen prompts
+    "pagani": 720,    # per-shot image-gen URLs + EDL + Canva specs
+    "ford": 1800,     # deep personal research
+    "kenny": 1800,    # quant + live multi-source market pulls
     **{a: 1800 for a in _OUTBOUND_AGENTS},
 }
 

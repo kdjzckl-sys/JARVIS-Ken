@@ -25,4 +25,3 @@ One line per run. Format: `YYYY-MM-DD | <industry / sub-segment> | top in-envelo
 - 2026-06-22 | property management firms (SMB/lower-mid residential, 50–2,000 units) | top in-envelope gap: FrontDesk (24/7 after-hours leasing capture) | gap counts: make-more 5 / save-time 5 / tooling 2 | slug: property-management
 - 2026-06-26 15:47 | research on Chinese business relationships | slug: research-on-chinese-business-relationships
 - 2026-06-29 | short-term rental management (independent/regional STR operators, 25–500 units) | top in-envelope gap: NightDesk (24/7 after-hours guest support agent) | gap counts: make-more 3 / save-time 6 / tooling 3 | slug: str-management
-- 2026-07-06 | residential real estate brokerages (NJ ex-Hudson + outer-ring NY, not Hudson/Manhattan) | top in-envelope gap: Instant Responder + Buyer Onboard (speed-to-lead + post-settlement buyer-agency intake) | gap counts: make-more 5 / save-time 4 / tooling 4 | slug: resi-brokerage-njny

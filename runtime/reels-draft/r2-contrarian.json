@@ -1,0 +1,33 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "A quiz doesn't build you. Neither does a chatbot.",
+  "cards": [
+    {
+      "text": "Effective development is structurally disequilibrating.",
+      "sub": "It presents what your current paradigm can't absorb.",
+      "imagePrompt": "cracked glass refracting single beam of light dark cinematic minimal"
+    },
+    {
+      "text": "It's personally salient — about you, not categories.",
+      "sub": "Not a type. Your specific architecture.",
+      "imagePrompt": "single fingerprint glowing dark cinematic minimal abstract"
+    },
+    {
+      "text": "It's interpersonal — real humans, not just AI.",
+      "sub": "AI-chat hits 2 of 4 conditions. The gap is intentional in most apps.",
+      "imagePrompt": "two silhouettes facing each other dark atmospheric cinematic minimal"
+    },
+    {
+      "text": "Alt. Ego is designed for all 4.",
+      "sub": "Astra for salience. Higher-Self for challenge. Brotherhood for the human layer.",
+      "imagePrompt": "three glowing nodes connected dark cinematic minimal abstract"
+    }
+  ],
+  "outro": "4 conditions. Most apps meet one.",
+  "kicker": "ALT. EGO",
+  "secondsPerCard": 2.6,
+  "music": "brand",
+  "caption": "The science of vertical development has 4 requirements (Manners et al., Daniels 2018). Most self-development apps meet one. → Alt. Ego",
+  "hashtags": ["#altego", "#personaldevelopment", "#identityintelligence", "#selfawareness", "#psychology"]
+}

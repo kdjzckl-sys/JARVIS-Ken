@@ -43,4 +43,32 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-06-18 13:47-14:24 -- ~60 ambient voice captures; appears to be background audio from graduation-related events (overheard family/classmate conversations, basketball, ceremony). No work intent. All noise -- flag if any line has meaning Kenneth wants to recover.
 [?] 2026-07-05 21:19 -- "one line status please" (voice capture; no context for what status was being requested)
 [2026-07-06 10:07] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-07-06T09-34-25.log) (turns=2, cost=$0.5263)
-[2026-07-06 10:08] extro ran — JARVIS/wiki/raw/agents/extro/2026-07-06-quiet-sweep-crm-empty-fifth-pass-change-the-ask.md (turns=4, cost=$1.4696)
+[2026-07-06 10:11] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-07-06-resi-brokerage-njny.md (turns=6, cost=$2.1926)
+[2026-07-06 10:13] ferrari ran — `JARVIS/wiki/raw/agents/ferrari/2026-07-06-habitica-cross-platform.md (turns=6, cost=$2.8324)
+[2026-07-06T10:13:39] [P1] chairman escalation — alt-ego: Write-block killing ferrari+midas saves -- grant Write/Edit to alt-ego loop agents in subagent_client.py (same fix as outbound agents); 2 runs lost this week  Brief: JARVIS/wiki/raw/agents/chairman/2026-07-06-executive-brief.md
+[2026-07-06T10:13:39] [P1] chairman escalation — alt-ego: IG account status UNKNOWN + format reference missing -- north-star channel frozen; confirm live handle and provide 2-3 ref accounts for ferrari to audit (WebFetch/WebSearch must be enabled)  Brief: JARVIS/wiki/raw/agents/chairman/2026-07-06-executive-brief.md
+[2026-07-06 06:30] spotter auto-refilled peer queue (+5, 8/20) — added: Jordan Platten/Affluent.co, Ravi Abuvala/Scaling With Systems, Artisan AI, Liam Ottley/Morningside AI, Vendasta
+[2026-07-06T10:13:39] [P1] chairman escalation — auctus: 28 first-touch cruise drafts (Jun-26 batch) now 11 days old -- approve TODAY; Kenneth is already in pipeline mode; chain this with the active session  Brief: JARVIS/wiki/raw/agents/chairman/2026-07-06-executive-brief.md
+[2026-07-06T05:00:00] [P1] chairman escalation — auctus: Cruise send batch approval needed: 77+ staged drafts (28 first-touch Jun-26, 49 straggler Jul-2, 3 new Jul-4 dyno HQM/RVN/Hauss) sitting idle; cruise surfaced the full send manifest Jul 4 at 12:03 -- approve and send today  Brief: areas/auctus/cruise/state.md
+[2026-07-06T05:00:00] [P1] chairman escalation — auctus: Aston PM FrontDesk post ready to ship: Jul 5 brief has a posting-ready LinkedIn post (62% of leasing calls land after hours, 21x speed-to-lead ROI) plus 2 email variants -- 5-minute post starts the inbound flywheel  Brief: JARVIS/wiki/raw/agents/aston/2026-07-04-auctussystemsandops-account-decode.md
+[2026-07-06T05:00:00] [P1] chairman escalation — alt-ego: IG account unconfirmed + Write-block eating execution output: (a) Kenneth must confirm live handle or set up account -- ferrari fabricated a 120K-view account in Jul 4 audit because WebFetch was blocked; (b) ferrari and midas Jul 4 Write-blocked outputs never saved -- grant Write+WebFetch to alt-ego loop agents to stop losing execution hours  Brief: JARVIS/wiki/raw/agents/maybach/2026-07-05-altego-rollup.md
+[2026-07-06T05:00:00] [P1] chairman escalation — alt-ego: Alt. Ego deploy gate still unresolved: Ultron dispatched Jul 4 to write 3 RLS migrations (credentials/course_completions/module_completions) -- outcome unknown, cannot confirm gate-green; 6-step deploy checklist still not started, now 7d past absolute deadline  Brief: JARVIS/wiki/raw/agents/ultron/2026-06-29-altego-rls-prep.md
+[2026-07-06T05:00:00] [P1] chairman escalation — auctus: Compass refresh still pending: proposed Jul 4 (Auctus 2 calls/wk by Jul-31, Alt.Ego 1k reach/wk by Jul-22); original Jul-15 targets are unreachable; run /compass refresh to reset and give the fleet accurate targets to aim at  Brief: JARVIS/wiki/raw/agents/chairman/2026-07-04-executive-brief.md
+[2026-07-06 10:14] Vision→Ultron (Wire 2): code-tool-data-egress-boundaries applies to jarvis (also alt-ego/auctus) — consider a focused mini-audit: does the per-turn auto-commit Stop hook force-add gitignored paths, and are egress-tool output dirs + crown-jewels (security-ledger.md, deals.json, decisions/, memory.md, .env*) excluded? Brief: JARVIS/wiki/raw/agents/vision/2026-07-06-code-tool-data-egress-boundaries.md
+[2026-07-06 10:15] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-07-06-executive-brief.md (turns=33, cost=$1.131)
+[2026-07-06 10:16] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-06-markets-open.md (turns=4, cost=$1.3689)
+[2026-07-06 10:17] vision ran — JARVIS/wiki/raw/agents/vision/2026-07-06-code-tool-data-egress-boundaries.md (turns=15, cost=$3.9156)
+[2026-07-06 10:19] spotter ran — JARVIS/wiki/raw/agents/spotter/2026-07-06-sureflow-diff-nick-saraev-full-offer-decode.md (turns=22, cost=$1.9306)
+[2026-07-06 10:19] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-07-06-executive-brief.md (turns=21, cost=$1.4326)
+[2026-07-06 10:21] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-06-markets-open.md (turns=7, cost=$2.1221)
+[2026-07-06T12:07:17] [kenneth answered flag 2026-07-06T10:13:39-chairman-0] → relayed to ferrari, midas: Get Stark agent on this to fix the loops
+[2026-07-06T12:08:54] [kenneth answered flag 2026-07-06T10:13:39-chairman-1] (recorded, no relay): Just post the reels to the dashboard and I’ll manually upload them
+[2026-07-06T12:08:57] [kenneth answered flag 2026-07-06T10:13:39-chairman-2] (recorded, no relay): Ok send them to the inbox
+[2026-07-06T12:09:04] [kenneth answered flag 20260706-050000-chairman-0] (recorded, no relay): Let me read them, post them in the vault
+[2026-07-06T12:09:16] [kenneth answered flag 20260706-050001-chairman-1] (recorded, no relay): Ok let me see the post in the reel dashboard
+[2026-07-06T12:09:33] [kenneth answered flag 20260706-050002-chairman-2] (recorded, no relay): I thought we scraped the instagram mcp
+[2026-07-06T12:09:51] [kenneth answered flag 20260706-050003-chairman-3] (recorded, no relay): Keep this as a reminder in the dashboard
+[2026-07-06T12:10:08] [kenneth answered flag 20260706-050004-chairman-4] (recorded, no relay): Ok I have one possible appointment this week
+[2026-07-06 14:09] aston ran — JARVIS/wiki/raw/agents/aston/2026-07-06-auctus-pm-frontdesk-outreach.md (turns=6, cost=$1.9227)
+[2026-07-06 14:10] autoresearch improved aston: 17/20 -> 19/20 (1 iters, $1.92)
+[2026-07-06 14:10] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-06-markets-midday.md (turns=4, cost=$1.5094)

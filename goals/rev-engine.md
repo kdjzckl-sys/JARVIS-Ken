@@ -43,11 +43,11 @@ free path (documented; the paid Twilio seam is kept but unwired). No fabricated 
       the submissions API (`data.sec.gov/submissions/CIK##########.json`) + EDGAR full-text search
       (`efts.sec.gov/LATEST/search-index?q=`), paginated. Emit Candidates (company + officers named in
       filings as decision-makers + filing-header business address/phone). Honest UA. Fixture-parse tested.
-- [ ] **State SoS registry leg** — `lib/providers/sources/sos.ts`. A pluggable PER-STATE map (like
+- [x] **State SoS registry leg** — `lib/providers/sources/sos.ts`. A pluggable PER-STATE map (like
       county_arcgis's per-county map) starting with 2-3 states that publish genuinely FREE open-data /
       bulk business-registry endpoints (research which; Socrata/data.gov-hosted registries are the
       cleanest). Paginate. Mark states with no contact fields as enrichment-only. Fixture-parse tested.
-- [ ] **domainindex leg (crt.sh)** — `lib/providers/sources/domainindex.ts`. Keyless. Query crt.sh
+- [x] **domainindex leg (crt.sh)** — `lib/providers/sources/domainindex.ts`. Keyless. Query crt.sh
       (Certificate Transparency, free JSON) by industry/keyword to enumerate company domains, dedupe to
       registrable domain, hand each to the existing `crawlSite()` for contact extraction. Paginated/bounded.
 - [ ] **Hosting/tech enrichment ("who-uses-datacenter")** — `lib/providers/enrich/hosting.ts`. Keyless.

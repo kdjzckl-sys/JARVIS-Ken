@@ -1,0 +1,18 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your ops manager's Monday morning. 3 hours before they do the work they were hired for.",
+  "stat": {
+    "value": "3 hrs",
+    "label": "Lost every Monday — status reports, inbox triage, manual updates. Before the real work starts."
+  },
+  "outro": "Agents run the Monday morning. Your manager runs the business.",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "The Monday tax is real. Most businesses don't see it because everyone's too busy paying it. → Auctus Systems & Ops",
+  "hashtags": [
+    "#opsautomation",
+    "#agenticAI",
+    "#businessops",
+    "#smallbusiness"
+  ]
+}

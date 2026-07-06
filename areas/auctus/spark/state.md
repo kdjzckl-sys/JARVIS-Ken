@@ -1,2 +1,4 @@
 - 2026-06-20 21:24 | Draft compliant SMS follow-ups ONLY for dyno-cleared leads in the attached routi | slug: draft-compliant-sms-follow-ups-only-for-dyno-cle
 - 2026-07-02 12:19 | Draft compliant SMS follow-ups ONLY for dyno-cleared leads in the attached routi | slug: draft-compliant-sms-follow-ups-only-for-dyno-cle
+- 2026-07-06 | Draft compliant SMS follow-ups — routed.spark=0, no consent field in per_lead, zero drafts produced | slug: 2026-07-06-draft-compliant-sms-follow-ups-only-for-dyno-cle
+- 2026-07-06 11:05 | Draft compliant SMS follow-ups ONLY for dyno-cleared leads in the attached routi | slug: draft-compliant-sms-follow-ups-only-for-dyno-cle
