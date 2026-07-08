@@ -96,11 +96,31 @@ _CLAUDE_ONLY_AGENTS = frozenset(
 #     Write — there is no send tool; the send verb stays Kenneth's. (Standing
 #     decision: outbound agents need full tools.)
 _CLAUDE_READONLY_TOOLS = "Read Grep Glob Bash"
+_CLAUDE_RESEARCH_TOOLS = "Read Grep Glob Bash WebSearch WebFetch"
 _CLAUDE_BUILD_TOOLS = "Read Grep Glob Bash Write Edit"
+_CLAUDE_BUILD_WEB_TOOLS = "Read Grep Glob Bash Write Edit WebSearch WebFetch"
 _OUTBOUND_AGENTS = ("dyno", "cruise", "apex", "paddock", "spark")
+
+# Web-research / content agents. Their entire job is LIVE web research —
+# competitor scans, market data, litreviews, fundraising signals. The Chairman's
+# and Maybach's daily prompts dispatch them on the claude engine (engine="claude"),
+# where — with no entry here — they fell through to _CLAUDE_READONLY_TOOLS, which
+# has NO WebSearch/WebFetch. So every web call the agent made was permission-denied
+# and it spun in a deny-retry loop making zero progress until the subprocess
+# timeout guillotined it. This is what "bugatti keeps timing out" actually was:
+# the 2026-07-06 Habitica deep-map logged 22 WebSearch/WebFetch permission denials,
+# wrote no brief, and was killed at the ceiling (600s, then 900s after the timeout
+# was raised — proving the ceiling was never the problem). Granting web here lets
+# them run; briefs still return as text (persisted by _write_brief), so no Write.
+_CLAUDE_RESEARCH_AGENTS = (
+    "bugatti", "mercedes", "ferrari", "aston", "ford", "kenny", "spotter", "midas", "pagani",
+)
 _CLAUDE_TOOLS_FOR = {
-    "ultron": _CLAUDE_BUILD_TOOLS,
-    "vision": _CLAUDE_BUILD_TOOLS,
+    # ultron (CVE lookups) + vision (RFCs/advisories) research the web too — give
+    # the build family web on top of Write/Edit.
+    "ultron": _CLAUDE_BUILD_WEB_TOOLS,
+    "vision": _CLAUDE_BUILD_WEB_TOOLS,
+    **{a: _CLAUDE_RESEARCH_TOOLS for a in _CLAUDE_RESEARCH_AGENTS},
     **{a: _CLAUDE_BUILD_TOOLS for a in _OUTBOUND_AGENTS},
 }
 
@@ -123,6 +143,7 @@ _CLAUDE_TIMEOUT_FOR = {
     "mercedes": 900,  # industry gap + MBB-grade strategy research
     "ferrari": 900,   # live competitor ingest + multimodal concepting
     "aston": 900,     # multi-brief content run
+    "spotter": 900,   # competitor web scan (claude-only) — now web-enabled, same tier
     "midas": 720,     # 5-platform execution + per-shot gen prompts
     "pagani": 720,    # per-shot image-gen URLs + EDL + Canva specs
     "ford": 1800,     # deep personal research

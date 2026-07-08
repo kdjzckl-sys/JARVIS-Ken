@@ -2,8 +2,8 @@
 title: Agentic Evaluation
 type: concept
 created: 2026-06-16
-last_updated: 2026-07-03
-sources: [2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-01-replicatorbench-benchmarking-llm-agents-for-replicability-in, 2026-07-01-dont-gamble-gamble-analytical-framework-adrs, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de, 2026-07-03-omnigaia-towards-native-omni-modal-ai-agents, 2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf, 2026-07-03-prescience-a-dataset-and-benchmark-for-scientific-forecastin]
+last_updated: 2026-07-08
+sources: [2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-01-replicatorbench-benchmarking-llm-agents-for-replicability-in, 2026-07-01-dont-gamble-gamble-analytical-framework-adrs, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de, 2026-07-03-omnigaia-towards-native-omni-modal-ai-agents, 2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf, 2026-07-03-prescience-a-dataset-and-benchmark-for-scientific-forecastin, 2026-07-08-data-analysis-in-the-wild-benchmarking-large-language-models]
 tags: [ai-evaluation, benchmarking, multi-agent, quality-control]
 status: stub
 ---
@@ -150,6 +150,23 @@ Baselines span heuristics, embedding methods, frontier LLMs, and agentic systems
 
 This extends the evaluation hierarchy to a **ninth dimension — scientific research forecasting capability** (can the agent predict what research will emerge next, and generate research that matches human diversity/novelty standards?). Unlike the prior eight layers (which evaluate reasoning quality, retrieval, bias, capability ceilings, and calibration in existing task domains), this axis evaluates a *generative-forecasting* capability: does the agent's output lie in the same distribution as future human research? The diversity/novelty deficit finding is the practical answer for current systems: no. Abstract only — quantitative numbers not in clipping; treat as preliminary. See [[prescience]] for the dataset entity.
 
+## DataGovBench: real-world data analysis evaluation (arXiv:2607.06482)
+
+Where the nine-layer hierarchy above (JADE / multi-dimensional reasoning quality / ReplicatorBench / GAMBLe / PRIME / GameDevBench / OmniGAIA / BRIDGE / PreScience) addresses reasoning quality, retrieval capability, social bias, capability domains, calibration, and generative-forecasting capability — DataGovBench addresses a distinct failure mode: **do LLMs perform real-world data analysis on large, multi-tabular datasets?**
+
+The benchmark gap this fills: existing benchmarks focus on fact retrieval from small, single tables. They miss the three characteristics that define real-world analytics:
+1. **Large multi-tabular datasets** — multiple related tables, not isolated small tables
+2. **External knowledge integration** — answering questions requires combining table content with outside domain knowledge
+3. **Exploratory insight discovery** — generating expert-level findings proactively, not answering predefined retrieval queries
+
+**DataGovBench construction:** benchmark derived from governmental open data — a domain-authentic, externally-sourced evaluation surface. Two tasks:
+- **Table QA** — complex decomposable questions requiring textual answers or visualizations
+- **Table Insight** — exploratory data analysis producing expert-level findings (generative, not retrieval-based)
+
+**Key result**: "significant performance gaps across both tasks" — current LLM-based systems "remain far from satisfying the demands of real-world data analytics." Tested SOTA LLMs both with and without agentic frameworks. Abstract only — quantitative numbers not in clipping.
+
+This extends the evaluation hierarchy to a **tenth dimension — real-world data analysis evaluation** (can the agent handle large multi-tabular datasets with external knowledge integration and exploratory insight generation?). Unlike the prior nine layers (which evaluate reasoning quality, retrieval bottlenecks, social bias, multimodal capability, calibration, and research-forecasting capacity), this axis evaluates a *data analytics capability*: does the agent perform the kind of data analysis that actually appears in real business and government workflows? The structural deficit — not just low accuracy but fundamental failure modes around multi-tabular navigation, knowledge integration, and exploratory discovery — is the practical answer for current systems. Abstract only — treat as preliminary. See [[datagov-bench]] for the benchmark entity.
+
 ## Connections
 
 - [[jarvis]] — dispatch architecture this concept applies to
@@ -164,6 +181,7 @@ This extends the evaluation hierarchy to a **ninth dimension — scientific rese
 - [[omni-modal-agents]] — concept hub for unified video+audio+image+language agents; OmniGAIA is the founding source for omni-modal evaluation
 - [[human-task-horizon]] — BRIDGE founding concept; 50% solvable task horizon doubling rate
 - [[prescience]] — Allen AI dataset/benchmark; founding source for scientific research forecasting evaluation axis
+- [[datagov-bench]] — benchmark entity; DataGovBench founding source for real-world data analysis evaluation axis
 - [[2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha]] — founding source for the multi-dimensional reasoning quality framework
 - [[2026-07-01-dont-gamble-gamble-analytical-framework-adrs]] — founding source for ADRS component-selection framework
 - [[2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr]] — founding source for PRIME social-bias evaluation axis
@@ -171,3 +189,4 @@ This extends the evaluation hierarchy to a **ninth dimension — scientific rese
 - [[2026-07-03-omnigaia-towards-native-omni-modal-ai-agents]] — OmniGAIA founding source for omni-modal evaluation axis
 - [[2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf]] — BRIDGE founding source for human-time-anchored psychometric calibration
 - [[2026-07-03-prescience-a-dataset-and-benchmark-for-scientific-forecastin]] — PreScience founding source for scientific research forecasting evaluation axis
+- [[2026-07-08-data-analysis-in-the-wild-benchmarking-large-language-models]] — DataGovBench founding source for real-world data analysis evaluation axis

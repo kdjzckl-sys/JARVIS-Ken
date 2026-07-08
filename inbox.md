@@ -72,3 +72,10 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-07-06 14:09] aston ran — JARVIS/wiki/raw/agents/aston/2026-07-06-auctus-pm-frontdesk-outreach.md (turns=6, cost=$1.9227)
 [2026-07-06 14:10] autoresearch improved aston: 17/20 -> 19/20 (1 iters, $1.92)
 [2026-07-06 14:10] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-06-markets-midday.md (turns=4, cost=$1.5094)
+[2026-07-06 15:10] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-06-markets-preclose.md (turns=3, cost=$1.3407)
+[2026-07-06 17:08] kenny ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-07-06T16-42-12.log) (turns=20, cost=$1.7711)
+[2026-07-06 17:30] kenny SKIPPED — daily budget $7 hit (today: $8.11210675)
+[2026-07-07 15:10] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-07-markets-preclose.md (turns=10, cost=$1.6118)
+[2026-07-07 16:24] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-07-markets-close.md (turns=5, cost=$1.6106)
+[2026-07-07 17:38] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-07-markets-postclose.md (turns=11, cost=$1.5769)
+- [2026-07-08 10:23] feed-puller dropped 5 new clipping(s) into the triage queue

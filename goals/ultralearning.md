@@ -4,7 +4,7 @@ verify: vision
 gate: checklist
 status: active
 review: weekly
-current_track: finance-fundamentals
+current_track: tamil
 
 **Teach first, then test.** Kenneth is at or near zero on most of these subjects — you
 cannot drill someone on what they were never taught. So for every skill the loop writes

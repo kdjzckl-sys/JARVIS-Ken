@@ -5,14 +5,71 @@
     "status": "active",
     "created": "2026-06-27",
     "skills": [
-      { "key": "tvm", "name": "Time value of money + compounding", "prereqs": [], "hardest": false },
-      { "key": "microstructure", "name": "Market microstructure", "prereqs": [], "hardest": false },
-      { "key": "fixed-income", "name": "Fixed income", "prereqs": ["tvm"], "hardest": false },
-      { "key": "equities", "name": "Equities & valuation", "prereqs": ["tvm", "microstructure"], "hardest": false },
-      { "key": "derivatives", "name": "Derivatives (options / futures / swaps)", "prereqs": ["fixed-income", "equities"], "hardest": true },
-      { "key": "fx", "name": "FX", "prereqs": ["microstructure", "fixed-income"], "hardest": false },
-      { "key": "risk", "name": "Risk & portfolio theory", "prereqs": ["equities", "derivatives"], "hardest": false },
-      { "key": "credit", "name": "Credit & structured products", "prereqs": ["fixed-income", "derivatives"], "hardest": false }
+      {
+        "key": "tvm",
+        "name": "Time value of money + compounding",
+        "prereqs": [],
+        "hardest": false
+      },
+      {
+        "key": "microstructure",
+        "name": "Market microstructure",
+        "prereqs": [],
+        "hardest": false
+      },
+      {
+        "key": "fixed-income",
+        "name": "Fixed income",
+        "prereqs": [
+          "tvm"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "equities",
+        "name": "Equities & valuation",
+        "prereqs": [
+          "tvm",
+          "microstructure"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "derivatives",
+        "name": "Derivatives (options / futures / swaps)",
+        "prereqs": [
+          "fixed-income",
+          "equities"
+        ],
+        "hardest": true
+      },
+      {
+        "key": "fx",
+        "name": "FX",
+        "prereqs": [
+          "microstructure",
+          "fixed-income"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "risk",
+        "name": "Risk & portfolio theory",
+        "prereqs": [
+          "equities",
+          "derivatives"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "credit",
+        "name": "Credit & structured products",
+        "prereqs": [
+          "fixed-income",
+          "derivatives"
+        ],
+        "hardest": false
+      }
     ]
   },
   {
@@ -22,14 +79,77 @@
     "created": "2026-06-28",
     "request": "Arabic",
     "skills": [
-      { "key": "script", "name": "The Arabic script", "prereqs": [], "hardest": false },
-      { "key": "sounds", "name": "Sounds & vowels", "prereqs": ["script"], "hardest": false },
-      { "key": "greetings", "name": "Greetings & survival phrases", "prereqs": ["sounds"], "hardest": false },
-      { "key": "pronouns", "name": "Pronouns & the nominal sentence", "prereqs": ["sounds"], "hardest": false },
-      { "key": "nouns", "name": "Nouns: gender & \"the\"", "prereqs": ["pronouns"], "hardest": false },
-      { "key": "numbers", "name": "Numbers 1–10", "prereqs": ["sounds"], "hardest": false },
-      { "key": "roots-verbs", "name": "Roots & the present tense", "prereqs": ["nouns", "pronouns"], "hardest": true },
-      { "key": "everyday-vocab", "name": "Everyday vocabulary", "prereqs": ["nouns"], "hardest": false }
+      {
+        "key": "script",
+        "name": "The Arabic script",
+        "prereqs": [],
+        "hardest": false
+      },
+      {
+        "key": "sounds",
+        "name": "Sounds & vowels",
+        "prereqs": [
+          "script"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "greetings",
+        "name": "Greetings & survival phrases",
+        "prereqs": [
+          "sounds"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "pronouns",
+        "name": "Pronouns & the nominal sentence",
+        "prereqs": [
+          "sounds"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "nouns",
+        "name": "Nouns: gender & \"the\"",
+        "prereqs": [
+          "pronouns"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "numbers",
+        "name": "Numbers 1–10",
+        "prereqs": [
+          "sounds"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "roots-verbs",
+        "name": "Roots & the present tense",
+        "prereqs": [
+          "nouns",
+          "pronouns"
+        ],
+        "hardest": true
+      },
+      {
+        "key": "everyday-vocab",
+        "name": "Everyday vocabulary",
+        "prereqs": [
+          "nouns"
+        ],
+        "hardest": false
+      }
     ]
+  },
+  {
+    "track": "tamil",
+    "title": "Tamil",
+    "status": "seeding",
+    "created": "2026-07-06",
+    "skills": [],
+    "request": "Tamil"
   }
 ]

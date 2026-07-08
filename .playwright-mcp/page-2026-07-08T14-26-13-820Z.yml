@@ -1,0 +1,136 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic:
+      - generic: Kenneth · Enterprise
+      - generic: Command Bridge
+    - generic:
+      - generic: Neural Core
+    - generic:
+      - generic [ref=e7]:
+        - generic [ref=e8]: JARVIS
+        - generic [ref=e9]:
+          - link "agents" [ref=e10] [cursor=pointer]:
+            - /url: /dash
+          - link "interview" [ref=e11] [cursor=pointer]:
+            - /url: /interview
+          - generic [ref=e12]: WED, JUL 8, 2026
+          - generic [ref=e13]: 10:26:13
+          - generic [ref=e14]: synced
+          - button "Mute audio" [ref=e16] [cursor=pointer]: ●
+      - generic:
+        - complementary [ref=e17]:
+          - generic [ref=e18]:
+            - generic [ref=e19]:
+              - generic [ref=e20]: AI Ops · Mission
+              - link "dash ›" [ref=e22] [cursor=pointer]:
+                - /url: /dash
+            - generic [ref=e23]:
+              - generic [ref=e25]:
+                - generic [ref=e26]: Auctus Pipeline
+                - generic [ref=e27]:
+                  - text: dyno ·
+                  - generic [ref=e28]: 1/5
+              - generic [ref=e32]:
+                - generic [ref=e33]: Auctus Drafts
+                - generic [ref=e34]:
+                  - text: dyno ·
+                  - generic [ref=e35]: 1/4
+              - generic [ref=e39]:
+                - generic [ref=e40]: Rev Engine
+                - generic [ref=e41]:
+                  - text: stark ·
+                  - generic [ref=e42]: 4/11
+              - generic [ref=e46]:
+                - generic [ref=e47]: Auctus Content
+                - generic [ref=e48]:
+                  - text: aston ·
+                  - generic [ref=e49]: 3/5
+              - generic [ref=e53]:
+                - generic [ref=e54]: Alt. Ego Content
+                - generic [ref=e55]:
+                  - text: ferrari ·
+                  - generic [ref=e56]: 4/5
+              - generic [ref=e60]:
+                - generic [ref=e61]: Alt. Ego Beta
+                - generic [ref=e62]:
+                  - text: stark ·
+                  - generic [ref=e63]: 3/3
+              - generic [ref=e67]:
+                - generic [ref=e68]: Auctus Content Quality
+                - generic [ref=e69]:
+                  - text: aston ·
+                  - generic [ref=e70]: 1/1
+              - generic [ref=e74]:
+                - generic [ref=e75]: Propsignal Freeleads
+                - generic [ref=e76]:
+                  - text: stark ·
+                  - generic [ref=e77]: 9/9
+              - generic [ref=e81]:
+                - generic [ref=e82]: Ultralearning
+                - generic [ref=e83]:
+                  - text: ford ·
+                  - generic [ref=e84]: 7/7
+          - generic [ref=e87]:
+            - generic [ref=e88]:
+              - generic [ref=e89]: AI Ops · Fleet
+              - generic [ref=e91]:
+                - generic [ref=e92]: 0 live
+                - generic [ref=e93]: 16 idle
+            - generic [ref=e94]:
+              - generic [ref=e97]: Mercedes
+              - generic [ref=e100]: BMW
+              - generic [ref=e103]: Aston
+              - generic [ref=e106]: Lambo
+              - generic [ref=e109]: Bugatti
+              - generic [ref=e112]: Ferrari
+              - generic [ref=e115]: Midas
+              - generic [ref=e118]: Pagani
+              - generic [ref=e121]: Extro
+              - generic [ref=e124]: Ford
+              - generic [ref=e127]: Kenny
+              - generic [ref=e130]: Nissan
+              - generic [ref=e133]: Ultron
+              - generic [ref=e136]: Vision
+              - generic [ref=e139]: Structuro
+              - generic [ref=e142]: Bolt
+        - generic:
+          - generic [ref=e144]:
+            - generic [ref=e146]: 16 agents · all idle
+            - generic [ref=e147]: · bus offline
+          - generic [ref=e150]:
+            - textbox "Talk to JARVIS" [ref=e151]:
+              - /placeholder: talk to JARVIS…
+            - button "send" [disabled] [ref=e152]
+        - complementary [ref=e153]:
+          - generic [ref=e154]:
+            - generic [ref=e155]:
+              - generic [ref=e156]: Ops · Markets
+              - link "terminal ›" [ref=e158] [cursor=pointer]:
+                - /url: /markets
+            - generic [ref=e159]:
+              - generic [ref=e160]:
+                - generic [ref=e161]: S&P 500
+                - generic [ref=e162]:
+                  - generic [ref=e163]: "7468"
+                  - generic [ref=e164]: "-0.47%"
+              - generic [ref=e165]:
+                - generic [ref=e166]: Nasdaq Comp
+                - generic [ref=e167]:
+                  - generic [ref=e168]: "25749"
+                  - generic [ref=e169]: "-0.27%"
+              - generic [ref=e170]:
+                - generic [ref=e171]: Dow Jones
+                - generic [ref=e172]:
+                  - generic [ref=e173]: "52351"
+                  - generic [ref=e174]: "-1.09%"
+              - generic [ref=e175]:
+                - generic [ref=e176]: Russell 2000
+                - generic [ref=e177]:
+                  - generic [ref=e178]: "2964"
+                  - generic [ref=e179]: "-0.63%"
+              - generic [ref=e180]:
+                - generic [ref=e181]: VIX
+                - generic [ref=e182]:
+                  - generic [ref=e183]: "17.29"
+                  - generic [ref=e184]: +7.19%
+  - alert [ref=e185]
