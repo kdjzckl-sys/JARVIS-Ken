@@ -23,10 +23,10 @@ $script:_RepliesDir = [System.IO.Path]::GetFullPath($script:_RepliesDir)
 $script:_MsgCounter = 0
 
 # Profile-less agents: chiefs of staff + the outbound channel team exist ONLY as
-# Claude-Code agent defs (.claude/agents/<code>.md) — they have NO Hermes profile
+# Claude-Code agent defs (.claude/agents/<code>.md) -- they have NO Hermes profile
 # under ~/.hermes/profiles/. Dispatching them on the "hermes" engine is dead on
 # arrival ("Unknown agent"). This list MUST stay in sync with
-# jarvis_voice.subagent_client._CLAUDE_ONLY_AGENTS — the daemon-side router uses
+# jarvis_voice.subagent_client._CLAUDE_ONLY_AGENTS -- the daemon-side router uses
 # the same set to auto-correct. ultron/vision also run claude-engine but keep a
 # Hermes profile, so they're omitted here (either engine works for them).
 $script:_ClaudeOnlyAgents = @(
@@ -229,7 +229,7 @@ function Send-FlagAnswer {
     the decision to the agent(s) that should act on it. The CLI twin of the
     cockpit's /api/flag-answer route: it closes the passive question loop (writes
     the reply file so the asking agent sees it on its next run) AND fires an
-    agent.dispatch to each target so the decision is acted on now — not on the
+    agent.dispatch to each target so the decision is acted on now -- not on the
     next cron.
 
     .PARAMETER MsgId
@@ -247,7 +247,7 @@ function Send-FlagAnswer {
 
     .EXAMPLE
     Send-FlagAnswer -MsgId "20260621-183459-maybach-0" `
-        -Answer "Yes — Brotherhood is the load-bearing beta differentiator." `
+        -Answer "Yes -- Brotherhood is the load-bearing beta differentiator." `
         -To maybach,ferrari,midas
     #>
     param(
@@ -270,7 +270,7 @@ function Send-FlagAnswer {
 
     # 2. Relay to each target agent via a real dispatch.
     $task = "[Kenneth's decision on flag $MsgId] $Answer`n`nAct on this now. This is " +
-            "Kenneth answering a Chairman flag — treat it as a direct instruction, execute " +
+            "Kenneth answering a Chairman flag -- treat it as a direct instruction, execute " +
             "your part, and write your brief. Do not re-ask; if ambiguous, make the smallest " +
             "reasonable interpretation and note it."
     foreach ($agent in $To) {
