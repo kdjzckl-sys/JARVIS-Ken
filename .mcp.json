@@ -41,6 +41,10 @@
     "vercel": {
       "type": "http",
       "url": "https://mcp.vercel.com/alt-ego/wow-cockpit"
+    },
+    "neon": {
+      "type": "http",
+      "url": "https://mcp.neon.tech/mcp"
     }
   }
 }
