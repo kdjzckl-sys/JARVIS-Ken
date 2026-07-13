@@ -1,5 +1,5 @@
 ---
-description: Fan a task out to one or more subagents (Mercedes / Aston / Bugatti / Ferrari / Midas / Ultron / Extro) in parallel.
+description: Fan a task out to one or more subagents (Mercedes / Aston / Bugatti / Ferrari / Midas / Ultron / Extro / Bolt) in parallel.
 ---
 
 # /dispatch [agent[,agent…]] [task]
@@ -15,6 +15,7 @@ Fire one or more of JARVIS's domain subagents on a task. Use this when the work 
 - **midas**    — Alt. Ego marketing execution (subagent to ferrari). Five modes: variant, calendar, launch, community, postmortem. Takes a Ferrari concept and ships it as posting-ready content across IG/TikTok/YT/X/Reddit. Never automates — Kenneth posts manually.
 - **ultron**   — Security + secure coding. Audit mode (pre-deploy gate, writes brief) and build mode (inline pair coding, no brief). Covers Auctus, Alt. Ego, JARVIS, personal infra.
 - **extro**    — LinkedIn 1:1 networking. Draft mode (drafts, inline), CRM mode (contact file ops), weekly mode (writes brief). Never automates LinkedIn — Kenneth sends manually.
+- **bolt**     — Athletic performance coach. Programs + progresses gym (high/low-CNS), basketball skill dev, sprints, and vertical/dunk work, plus recomp nutrition. Five modes: program / session / progress / nutrition / skill. Grounds in Kenneth's real stats + prior sessions; periodizes competing goals. Writes one brief per run.
 
 ## Syntax
 
@@ -25,6 +26,8 @@ Fire one or more of JARVIS's domain subagents on a task. Use this when the work 
 - `/dispatch midas ship the variant pack from ferrari/2026-05-20-cluely-cross-platform`
 - `/dispatch ultron audit Alt. Ego Supabase RLS policies before beta`
 - `/dispatch extro weekly review of S&T network — who's overdue`
+- `/dispatch bolt program a recomp block — 170→160, high/low-CNS gym + hoops + sprints`
+- `/dispatch bolt session what do I train today, legs fried from yesterday`
 
 If multiple agents are named, dispatch in parallel — don't serialize unless one's output is genuinely an input to the next.
 

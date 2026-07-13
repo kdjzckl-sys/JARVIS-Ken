@@ -1,0 +1,13 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "60.8% of leasing calls go unanswered. That's not a staffing problem. That's a systems gap.",
+  "stat": {
+    "value": "60.8%",
+    "label": "Of leasing inquiry calls at the average property management firm go unanswered — not because the team is lazy, but because the system isn't built to catch after-hours volume."
+  },
+  "outro": "A line that answers every call the moment it rings closes that gap. No new hires.",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "The vacancy isn't waiting for your team to catch up. → Auctus Systems & Ops",
+  "hashtags": ["#propertymanagement", "#agenticAI", "#realestate", "#opsautomation"]
+}

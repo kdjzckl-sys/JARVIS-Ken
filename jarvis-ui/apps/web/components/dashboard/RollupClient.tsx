@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { buildRollup } from "@/lib/rollup";
 import { GoalsBoard } from "@/components/dashboard/GoalsBoard";
@@ -50,6 +50,20 @@ export function RollupClient({
   // Escalations answered this session — filtered out of the poll so an answered
   // flag card disappears (status.json keeps it in its last-10 until it ages out).
   const [answeredIds, setAnsweredIds] = useState<Set<string>>(new Set());
+
+  // Immediate goals re-fetch — called by GoalsBoard right after a create/assign/
+  // remove/run so the card reflects the mutation without waiting for the 4s tick.
+  const refreshGoals = useCallback(async () => {
+    try {
+      const r = await fetch("/api/goals", { cache: "no-store" });
+      if (r.ok) {
+        const d = (await r.json()) as { goals?: Goal[] };
+        if (d.goals) setGoals(d.goals);
+      }
+    } catch {
+      /* keep last good snapshot */
+    }
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -180,7 +194,7 @@ export function RollupClient({
 
       <section className="flex-1 overflow-y-auto px-8 pb-8">
         {/* Goals — the morning lead: what the loops advanced overnight */}
-        <GoalsBoard goals={goals} />
+        <GoalsBoard goals={goals} onChanged={refreshGoals} />
 
         {/* Agent escalations — answerable: type a decision + relay it to an agent */}
         {escalations.filter((esc) => !answeredIds.has(esc.id)).map((esc) => (

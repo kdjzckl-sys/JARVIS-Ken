@@ -1,0 +1,29 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "You can't fake a higher stage of development",
+  "cards": [
+    {
+      "text": "Most quizzes: answer prompts, get a type, feel seen for a day.",
+      "imagePrompt": "dark cinematic overhead view of scattered paper sheets with handwritten sentence fragments, shallow depth of field, desaturated palette"
+    },
+    {
+      "text": "WUSCT works differently. You complete sentence stems. The structure of your answers maps your actual meaning-making stage — not how you want to appear.",
+      "imagePrompt": "dark cinematic close-up of a pen resting on blank paper, single angled studio light, minimal dark composition"
+    },
+    {
+      "text": "You can fake being lower than your stage. You cannot fake being higher. The structure gives you away.",
+      "sub": "That asymmetry is why it's useful.",
+      "imagePrompt": "dark abstract two-tone gradient split diagonally, left side cool blue-black, right side electric violet, cinematic minimal"
+    }
+  ],
+  "outro": "Save this · read it again. Waitlist in bio.",
+  "secondsPerCard": 3.2,
+  "caption": "You can't fake a higher stage of development.\nEvery sentence you complete exposes the structure of your meaning-making — not the version you want to present. That's the gap Alt. Ego closes.\n→ Waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#identityintelligence",
+    "#egodevelopment",
+    "#verticaldev"
+  ]
+}

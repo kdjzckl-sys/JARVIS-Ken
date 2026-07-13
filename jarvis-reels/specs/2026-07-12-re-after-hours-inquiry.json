@@ -1,0 +1,14 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "Your leasing agent left at 5pm. The inquiry came in at 6:42.",
+  "cards": [
+    { "text": "Called back Thursday at 9am.", "sub": "They signed somewhere else Wednesday night." },
+    { "text": "Saturday form submitted. Read Monday.", "sub": "Unit was re-listed with a competitor." },
+    { "text": "Tour request needed 3 confirmations.", "sub": "No one ran it. Slot sat empty." }
+  ],
+  "outro": "An agent that catches the 6:42 inquiry and books the tour before you clock in. No new hire.",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "Every hour the office is dark is a renter making their decision. → Auctus Systems & Ops",
+  "hashtags": ["#realestate", "#propertymanagement", "#opsautomation", "#agenticAI"]
+}

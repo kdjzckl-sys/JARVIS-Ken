@@ -1,0 +1,23 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "Society built you to stop at Stage 4",
+  "cards": [
+    {
+      "text": "Conscientious. Achiever. Goal-oriented. Stage 4 is where modern institutions want you — and most people stay.",
+      "imagePrompt": "dark cinematic wide shot of a glass corporate tower at night, cold blue tones, single illuminated floor, minimal"
+    },
+    {
+      "text": "Schools reward it. Corporations promote it. Social scripts reinforce it. ~80% of adults plateau here — not from lack of effort, but because nothing is pushing them further.",
+      "imagePrompt": "dark cinematic aerial view of identical suburban houses arranged in a perfect grid, desaturated, flat light"
+    },
+    {
+      "text": "Postconventional development — Stage 5 and beyond — is where the frame itself changes. That's the move most apps aren't designed for.",
+      "imagePrompt": "dark cinematic close-up of a cracked glass surface with electric violet light breaking through the fractures, minimal"
+    }
+  ],
+  "outro": "Save this · and decide. Waitlist in bio.",
+  "secondsPerCard": 3.0,
+  "caption": "Society built you to stop at Stage 4.\n80% of adults plateau at Achiever — not from lack of effort, but because nothing in their environment was designed to push them further. Alt. Ego is.\n→ Waitlist in bio.",
+  "hashtags": ["#altego", "#egodevelopment", "#verticaldev", "#identityintelligence"]
+}

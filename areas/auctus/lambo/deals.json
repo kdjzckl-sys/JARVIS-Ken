@@ -1,6 +1,6 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-07-08",
+  "updated": "2026-07-12",
   "deals": [
     {
       "id": "bond-new-york",
@@ -323,7 +323,7 @@
       },
       "channels": {
         "email": "firstname@bohemiarealtygroup.com",
-        "phone": "917-496-5154",
+        "phone": "(212) 663-6215",
         "linkedin": "linkedin.com/in/sarahsaltzberg",
         "phone_verified": true
       },
@@ -357,7 +357,7 @@
       },
       "channels": {
         "email": "firstname@levelgroup.com",
-        "phone": "917-604-6034",
+        "phone": "212-994-9965",
         "linkedin": "linkedin.com/in/linklarry",
         "phone_verified": true
       },
@@ -424,7 +424,7 @@
       },
       "channels": {
         "email": "firstname@miradorny.com",
-        "phone": "347-657-3416",
+        "phone": "(212) 248-3333",
         "phone_verified": true
       },
       "notes": "Office 212-248-3333, Saladino mobile 347-657-3416, karla@miradorny.com. Owner/developer rep + PM = ops-heavy. Multi-source confirmed. Â· Signal: FARE Act + owner/developer-rep + property-management mix = compliance and transaction-coordination across rentals, sales, and managed units Â· src: rebny.com FARE Act + miradorrealestate.com Â· BMW fit 5 / signal 3 / reach 5 Â· New York, NY",
@@ -469,7 +469,7 @@
       "id": "exr",
       "title": "EXR",
       "subtitle": "Mario Faggiano Â· Co-Founder / Principal Broker",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -491,13 +491,13 @@
       },
       "channels": {
         "email": "firstname@exrny.com",
-        "phone": "603-787-5205",
+        "phone": "212-991-8983",
         "linkedin": "linkedin.com/in/mario-faggiano-a2b5b11a",
         "phone_verified": true
       },
-      "notes": "Co-founders Mario Faggiano + John Le Vine + Sam Rubin. Main line 212-991-8983; Faggiano mobile 603-787-5205. Founded 2014. Brooklyn HQ, NYC-wide. Â· Signal: FARE Act rental-compliance retooling â€” Brooklyn-fastest-growing rental/sales shop with Manhattan reach Â· src: rebny.com FARE Act + commercialobserver.com 2018 + exrny.com Â· BMW fit 4 / signal 2 / reach 4 Â· Brooklyn, NY",
+      "notes": "Co-founders Mario Faggiano + John Le Vine + Sam Rubin. Main line 212-991-8983; Faggiano mobile 603-787-5205. Founded 2014. Brooklyn HQ, NYC-wide. Â· Signal: FARE Act rental-compliance retooling â€” Brooklyn-fastest-growing rental/sales shop with Manhattan reach Â· src: rebny.com FARE Act + commercialobserver.com 2018 + exrny.com Â· BMW fit 4 / signal 2 / reach 4 Â· Brooklyn, NY\n\nWrong number ",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-10"
     },
     {
       "id": "coleman-real-estate",
@@ -525,7 +525,7 @@
       },
       "channels": {
         "email": "firstname@colemanrealestate.com",
-        "phone": "917-494-7209",
+        "phone": "212-677-4040",
         "phone_verified": true
       },
       "notes": "Office 212-677-4040, Coleman mobile 917-494-7209. Owner-broker = DM. Luxury boutique. Â· Signal: Highest median sale price (~$7M) among top-25 NYC firms, median +400% YoY (2025 TRD) â€” luxury micro-shop scaling deal value Â· src: therealdeal.com/data/new-york/2026 independent-brokerages Â· BMW fit 5 / signal 3 / reach 5 Â· New York, NY",
@@ -985,7 +985,7 @@
       },
       "channels": {
         "email": "firstinitiallastname@ontrackrealty.com",
-        "phone": "732-261-7650",
+        "phone": "(732) 549-9000",
         "linkedin": "https://www.linkedin.com/in/sanjeevaneja",
         "phone_verified": true
       },
@@ -1084,7 +1084,7 @@
       },
       "channels": {
         "email": "firstinitiallastname@defelicerealtygroup.com",
-        "phone": "732-400-4821",
+        "phone": "(732) 920-0900",
         "linkedin": "https://www.linkedin.com/in/carol-defelice-1563a412/",
         "phone_verified": true
       },
@@ -1185,7 +1185,7 @@
       },
       "channels": {
         "email": "firstinitiallastname@coastaltitleagency.com",
-        "phone": "908-216-7885",
+        "phone": "(732) 431-1099",
         "linkedin": "https://www.linkedin.com/in/robert-agel-9013b64b/",
         "phone_verified": true
       },
@@ -1393,7 +1393,7 @@
       "id": "allied-title-llc",
       "title": "Allied Title LLC",
       "subtitle": "Mark Young Â· Principal / President",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -1417,9 +1417,9 @@
         "email": "firstinitiallastname@allied-title.com",
         "phone": "(908) 879-2222"
       },
-      "notes": "Gap 6/7/17. Morris (HQ Chester). 25-100 employees (LinkedIn). Mark Young Principal/President (D&B) with staff page at allied-title.com/personnel/mark-young. Company LI page (DM named here). NET-NEW. Â· Signal: FinCEN reporting rule appeal live (eff. Mar 1 2026, vacated Mar 19 2026) â€” multi-state title agency (NJ/NY/PA) with heavy entity-buyer exposure Â· BMW fit 4 / signal 3 / reach 3 Â· Chester, NJ",
+      "notes": "Gap 6/7/17. Morris (HQ Chester). 25-100 employees (LinkedIn). Mark Young Principal/President (D&B) with staff page at allied-title.com/personnel/mark-young. Company LI page (DM named here). NET-NEW. Â· Signal: FinCEN reporting rule appeal live (eff. Mar 1 2026, vacated Mar 19 2026) â€” multi-state title agency (NJ/NY/PA) with heavy entity-buyer exposure Â· BMW fit 4 / signal 3 / reach 3 Â· Chester, NJ \n\nWrong number ",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-10"
     },
     {
       "id": "kika-abstract-llc",
@@ -1476,8 +1476,8 @@
           "need": true,
           "timeline": true
         },
-        "disqualified": false,
-        "reason": ""
+        "disqualified": true,
+        "reason": "no budget small team"
       },
       "channels": {
         "email": "firstname@cornerstonetitleagency.com",
@@ -1487,7 +1487,7 @@
       },
       "notes": "Gap 6. Sussex (NJ-metro edge). ~3 staff, women-owned, 21 yrs. Owner Jeanette Fierro = single DM. Person-level LI. NET-NEW. Â· Signal: FinCEN reporting rule appeal live (eff. Mar 1 2026, vacated Mar 19 2026) â€” small NJ title shop is default reporter on entity/all-cash deals Â· BMW fit 4 / signal 2 / reach 4 Â· Newton, NJ",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-10"
     },
     {
       "id": "monarch-title-agency-inc",
@@ -1543,8 +1543,8 @@
           "need": true,
           "timeline": true
         },
-        "disqualified": false,
-        "reason": ""
+        "disqualified": true,
+        "reason": "Small team, no budget"
       },
       "channels": {
         "email": "firstinitiallastname@reliantlandservices.com",
@@ -1554,7 +1554,7 @@
       },
       "notes": "Gap 6/7/17. Gloucester (South Jersey, geo edge). 5 staff. Founder/CEO Frank Semiraglio personally runs underwriting+settlement = single DM. Person-level LI. NET-NEW. Â· Signal: FinCEN reporting rule appeal live (eff. Mar 1 2026, vacated Mar 19 2026) â€” founder owns underwriting + settlement, the exact function the rule burdens Â· BMW fit 4 / signal 2 / reach 4 Â· Sewell, NJ",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-10"
     },
     {
       "id": "bond-street-mortgage-llc",
@@ -1582,7 +1582,7 @@
       },
       "channels": {
         "email": "firstinitiallastname@bondstreetmtg.com",
-        "phone": "201-523-0026",
+        "phone": "(201) 740-6363",
         "linkedin": "https://www.linkedin.com/in/jamesmdipiazza/",
         "phone_verified": true
       },
@@ -1693,7 +1693,7 @@
       "id": "sutton-equity-sutton-property-management",
       "title": "Sutton Equity / Sutton Property Management",
       "subtitle": "Steven J. Sutton Â· Principal",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -1718,9 +1718,9 @@
         "phone": "(201) 996-1900",
         "linkedin": "https://www.linkedin.com/in/steven-sutton-16a9a71b4/"
       },
-      "notes": "Gap 1 (Leasing Concierge) + Gap 3 (Work-Order Triage) + Gap 14 (Rent-Setter). Bergen/Essex (Hackensack + South Orange). Family-owned, Fannie/Freddie-approved PM. DMs: Steven J. Sutton (person LI), Jesse Sutton (acquirer). NET-NEW. Â· Signal: Jesse Sutton's Sutton Equity acquired The VUE Hackensack (295 Polifly Rd, 78 luxury units) for $36M Apr 2022 â€” first Class-A core+ buy, scaling NJ multifamily ops Â· BMW fit 4 / signal 3 / reach 3 Â· Hackensack, NJ",
+      "notes": "Gap 1 (Leasing Concierge) + Gap 3 (Work-Order Triage) + Gap 14 (Rent-Setter). Bergen/Essex (Hackensack + South Orange). Family-owned, Fannie/Freddie-approved PM. DMs: Steven J. Sutton (person LI), Jesse Sutton (acquirer). NET-NEW. Â· Signal: Jesse Sutton's Sutton Equity acquired The VUE Hackensack (295 Polifly Rd, 78 luxury units) for $36M Apr 2022 â€” first Class-A core+ buy, scaling NJ multifamily ops Â· BMW fit 4 / signal 3 / reach 3 Â· Hackensack, NJ \n\nWent to voicemail, left voicemail ",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-10"
     },
     {
       "id": "rvn-management-llc",
@@ -1824,7 +1824,7 @@
       "id": "allstate-title-agency-llc",
       "title": "Allstate Title Agency LLC",
       "subtitle": "Odette Siggelakis-Andrew Â· Owner / President",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -1850,9 +1850,9 @@
         "linkedin": "https://www.linkedin.com/in/odette-siggelakis-andrew-b529b822",
         "phone_verified": true
       },
-      "notes": "Gap 6/7/17. Ocean (also East Brunswick/Middlesex via sister East Coast Title). Owner/President Odette Siggelakis-Andrew (49 yrs) = single DM; settlement agent Debra Rivas. Person-level LI. NET-NEW. Â· Signal: FinCEN reporting rule appeal live (eff. Mar 1 2026, vacated Mar 19 2026) â€” owner runs settlement (the default-reporter function) personally Â· BMW fit 4 / signal 2 / reach 4 Â· Manahawkin, NJ",
+      "notes": "Gap 6/7/17. Ocean (also East Brunswick/Middlesex via sister East Coast Title). Owner/President Odette Siggelakis-Andrew (49 yrs) = single DM; settlement agent Debra Rivas. Person-level LI. NET-NEW. Â· Signal: FinCEN reporting rule appeal live (eff. Mar 1 2026, vacated Mar 19 2026) â€” owner runs settlement (the default-reporter function) personally Â· BMW fit 4 / signal 2 / reach 4 Â· Manahawkin, NJ \n\nWrong number ",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-10"
     },
     {
       "id": "gem-abstracting-llc",
@@ -2012,7 +2012,7 @@
       },
       "channels": {
         "email": "info@haussdwell.com",
-        "phone": "551-372-0078",
+        "phone": "201-877-5815",
         "phone_verified": true
       },
       "notes": "50 Harrison St Ste 205 Hoboken 07030. Tech-forward + active recruiting double-signal. Strongest warm-buyer profile on the list. Â· Signal: TIER-1: Live JOB TODAY posting (Mar 2026) actively hiring buy-side + list-side agents; job copy self-describes \"blends modern technology and AI-driven lead generation\" = self-qualified AI buyer + headcount growth = back-office break window (2026-03) Â· src: https://jobtoday.com/us/job/real-estate-agent-rgzKKl Â· BMW fit 5 / signal 5 / reach 5 Â· Hoboken, NJ",
@@ -2045,7 +2045,7 @@
       },
       "channels": {
         "email": "hiring@hudsondigsrealty.com",
-        "phone": "201-749-2056",
+        "phone": "703-217-1659",
         "linkedin": "https://www.linkedin.com/in/michaeldibi/",
         "phone_verified": true
       },
@@ -2239,7 +2239,7 @@
         "reason": ""
       },
       "channels": {
-        "phone": "201-602-7222",
+        "phone": "201-991-5719",
         "phone_verified": true
       },
       "notes": "572 Kearny Ave Kearny 07032. Phone 201-991-5719. 50+ agents independent = Broker Back Office sweet spot; owner=BoR=budget; actively recruiting. Â· Signal: TIER-1: Live careers page (midrealty.com/careers) + \"recently hired new employees\" + \"expanding\" + open confidential-interview invite for active agents = headcount growth at a 50+ agent independent (2026-Q1) Â· src: https://midrealty.com/careers/ Â· BMW fit 5 / signal 4 / reach 5 Â· Kearny, NJ",
@@ -3207,7 +3207,7 @@
       "id": "great-realty",
       "title": "Great Realty",
       "subtitle": "Fernando Tafur Â· Owner / Broker",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -3233,7 +3233,7 @@
       },
       "notes": "North Bergen. Brokerage side (mortgage dual-license noted prior). Owner-operator. Phone needs verify. Â· Signal: Bilingual NB office sales+rentals+loan-mod; NB rent-leveling + buyer-rep exposure; immigrant-community rental volume (2026) Â· src: https://greatrealty1.com/ Â· BMW fit 4 / signal 3 / reach 4 Â· North Bergen, NJ \n\nWrong number",
       "created": "2026-06-30",
-      "updated": "2026-07-08"
+      "updated": "2026-07-10"
     },
     {
       "id": "scarpato-real-estate",
@@ -3420,7 +3420,7 @@
       "id": "swensen-heights-realty-inc",
       "title": "Swensen Heights Realty Inc",
       "subtitle": "(no DM identified) Â· Broker of Record",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -3444,9 +3444,9 @@
         "email": "info@swensenheightsrealty.com",
         "phone": "253-3346"
       },
-      "notes": "253 Central Ave JC 07307. PM in service mix = JC rent-reg calendar exposure. BoR via DOBI. Â· Signal: DOUBLE-WEDGE + CALENDAR: Heights JC firm w/ PM in service mix = JC Mar 3 registration + penalty-ordinance exposure on managed units (2026-03-03) Â· src: https://hudson.rdeskbw.com/Office/SWENSENHEIGHTSREALTYINC-123346 Â· BMW fit 4 / signal 3 / reach 3 Â· Jersey City, NJ",
+      "notes": "253 Central Ave JC 07307. PM in service mix = JC rent-reg calendar exposure. BoR via DOBI. Â· Signal: DOUBLE-WEDGE + CALENDAR: Heights JC firm w/ PM in service mix = JC Mar 3 registration + penalty-ordinance exposure on managed units (2026-03-03) Â· src: https://hudson.rdeskbw.com/Office/SWENSENHEIGHTSREALTYINC-123346 Â· BMW fit 4 / signal 3 / reach 3 Â· Jersey City, NJ \n\nWrong number ",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-10"
     },
     {
       "id": "charles-b-swensen-llc-cb-swensen-realty",
@@ -5648,7 +5648,7 @@
       "id": "ruiz-realty-llc",
       "title": "Ruiz Realty LLC",
       "subtitle": "(no DM identified) Â· Broker / Owner",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -5673,9 +5673,9 @@
         "phone": "201-362-0566",
         "phone_verified": true
       },
-      "notes": "221 60th St WNY. Phone 201-362-0566. Email verified. Owner-operator. Â· Signal: WNY residential+commercial independent; WNY rent-leveling + buyer-rep on rental volume (2026) Â· src: https://www.facebook.com/RuizBrokerage/ Â· BMW fit 4 / signal 2 / reach 4 Â· West New York, NJ",
+      "notes": "221 60th St WNY. Phone 201-362-0566. Email verified. Owner-operator. Â· Signal: WNY residential+commercial independent; WNY rent-leveling + buyer-rep on rental volume (2026) Â· src: https://www.facebook.com/RuizBrokerage/ Â· BMW fit 4 / signal 2 / reach 4 Â· West New York, NJ \n\nWrong number ",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-10"
     },
     {
       "id": "hernandez-realty",
@@ -6094,7 +6094,7 @@
       "id": "coccia-realty-better-homes-gardens-kearny-second-location",
       "title": "Coccia Realty (Better Homes & Gardens) - Kearny second location",
       "subtitle": "Jan R. Kwapniewski Â· President / Owner",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -6119,9 +6119,9 @@
         "phone": "201-997-7000",
         "phone_verified": true
       },
-      "notes": "Secondary office - same DM. Do not double-count owner. Â· Signal: Same owner as primary Coccia row; multi-location BHGRE; buyer-rep mandate (2026) Â· src: https://cocciarealty.com/ Â· BMW fit 4 / signal 2 / reach 4 Â· Kearny, NJ",
+      "notes": "Secondary office - same DM. Do not double-count owner. Â· Signal: Same owner as primary Coccia row; multi-location BHGRE; buyer-rep mandate (2026) Â· src: https://cocciarealty.com/ Â· BMW fit 4 / signal 2 / reach 4 Â· Kearny, NJ  \n\n\nSpoke to gk, not interested",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-10"
     },
     {
       "id": "skye-management",
@@ -6784,7 +6784,7 @@
       },
       "channels": {
         "email": "jill.biggs@cbrealty.com",
-        "phone": "973-495-6038",
+        "phone": "201-798-3300",
         "phone_verified": true
       },
       "notes": "331 Washington St Hoboken HQ. Direct via Jill Biggs Group public site (jillbiggs.com). OVERLAP: 2026-05-20 entity-level - this is the named DM. Â· Signal: RealTrends Top 30 Mega Team US 2025 + #1 CB team NJ; $3B+ lifetime $/6000+ closed transactions; Markets Hoboken JC Union City Weehawken Bayonne WNY North Bergen Â· src: https://www.thejillbiggsgroup.com/ Â· BMW fit 5 / signal 5 / reach 5 Â· Hoboken, NJ",
@@ -8634,7 +8634,7 @@
         "reason": ""
       },
       "channels": {
-        "phone": "917-355-1329",
+        "phone": "201-431-7677",
         "phone_verified": true
       },
       "notes": "Mark direct cell 917-355-1329 if office unanswered | phone_source: company website + Hoboken Girl Â· Signal: SERHANT transition = back-office rebuild Â· src: https://www.trompeterrealestate.com/contactus/ Â· Jersey City NJ 07302, NJ",
@@ -8855,7 +8855,7 @@
         "reason": ""
       },
       "channels": {
-        "phone": "201-888-6632",
+        "phone": "201-332-6300",
         "linkedin": "https://www.linkedin.com/in/carla-von-byrden-852b179/",
         "phone_verified": true
       },
@@ -9481,7 +9481,7 @@
         "reason": ""
       },
       "channels": {
-        "phone": "800-531-2885",
+        "phone": "732-264-9511",
         "phone_verified": true
       },
       "notes": "Yelp + NJMLS; Larry direct 800-531-2885 | phone_source: Yelp + NJMLS Â· Signal: Independent owner-broker Â· src: https://vrihomes.com/ Â· Bayonne NJ 07002, NJ",
@@ -9735,7 +9735,7 @@
         "reason": ""
       },
       "channels": {
-        "phone": "973-715-4254",
+        "phone": "973-268-4000",
         "phone_verified": true
       },
       "notes": "Al Silva cell 973-715-4254; office main listed | phone_source: Yelp + RealEst-US Â· Signal: Harrison TOD residential Â· src: https://www.eliterealtyharrison.com/ Â· Harrison NJ 07029, NJ",
@@ -18562,7 +18562,7 @@
       "id": "enterprise-search-abstract-inc",
       "title": "Enterprise Search & Abstract Inc.",
       "subtitle": "Darlene Amato Â· Principal / Abstractor (DOBI registrant)",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -18587,9 +18587,9 @@
         "linkedin": "https://www.linkedin.com/in/darlene-amato-26000880/",
         "phone_verified": true
       },
-      "notes": "Woodbury NJ, Gloucester Co. CORROBORATED firm liveness: enterprisesearchandabstract.com + Yelp(Apr-2026) + FB + D&B + CMac. DM title 'Abstractor' per LinkedIn = registrant role; for a 1-4-person shop abstractor-of-record = owner/principal (inferred). Open: 'Saw the shop's active into spring - for a 1-4-person abstract desk the FinCEN setup + status comms is the cheapest headcount you'll add.' Â· Signal: FS-DATED: domain WHOIS last-changed 2025-09-29 (renewal window open; expiry 2026-09-28) + Yelp Updated April 2026 = active into spring 2026; owner-operator micro abstract shop = clean 'no IT team' Gap 6 buyer Â· BMW fit 4 / signal 4 / reach 3 Â· Woodbury, NJ",
+      "notes": "Woodbury NJ, Gloucester Co. CORROBORATED firm liveness: enterprisesearchandabstract.com + Yelp(Apr-2026) + FB + D&B + CMac. DM title 'Abstractor' per LinkedIn = registrant role; for a 1-4-person shop abstractor-of-record = owner/principal (inferred). Open: 'Saw the shop's active into spring - for a 1-4-person abstract desk the FinCEN setup + status comms is the cheapest headcount you'll add.' Â· Signal: FS-DATED: domain WHOIS last-changed 2025-09-29 (renewal window open; expiry 2026-09-28) + Yelp Updated April 2026 = active into spring 2026; owner-operator micro abstract shop = clean 'no IT team' Gap 6 buyer Â· BMW fit 4 / signal 4 / reach 3 Â· Woodbury, NJ \nsearches@enterpriseabs.com email this ",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-10"
     },
     {
       "id": "ensure-title-hudson-american-abstract-llc",
@@ -18690,7 +18690,7 @@
       "id": "platinum-abstract-company-llc",
       "title": "Platinum Abstract Company LLC",
       "subtitle": "Marnie Clauss Â· Office Manager / Licensed NJ-PA Title Producer",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -18714,9 +18714,9 @@
         "email": "admin@platinumtitlenj.com",
         "phone": "856-797-3535"
       },
-      "notes": "SWAPPED IN (replaces Monmouth Searcher). Camden Co, 16 N Centre St Merchantville. DM Marnie Clauss (Office Mgr + licensed NJ/PA title producer, 18+ yrs) CONFIRMED; Dominic Natale Director of Sales is secondary. IGNORE Alignable's 'Walt Zimolong' ownership attribution = directory artifact. Re-confirm phone 856-797-3535 + the FB post year on platinumabstractus.com/contact-us before send. Open: 'A small shop doing it all carries the whole closing-comms load on a couple of desks - the status concierge keeps every buyer in the loop without adding a coordinator.' Â· Signal: FS-DATED: Yelp business profile Updated May 2026 (liveness) + Facebook 'Congratulations on your new home!' closing post 'May 8' (year unconfirmed) = active closing flow spring 2026; small NJ+PA shop 'we may be SMALL but we do it ALL' = no-IT-team Gap 6/17 buyer Â· BMW fit 4 / signal 4 / reach 3 Â· Merchantville, NJ",
+      "notes": "SWAPPED IN (replaces Monmouth Searcher). Camden Co, 16 N Centre St Merchantville. DM Marnie Clauss (Office Mgr + licensed NJ/PA title producer, 18+ yrs) CONFIRMED; Dominic Natale Director of Sales is secondary. IGNORE Alignable's 'Walt Zimolong' ownership attribution = directory artifact. Re-confirm phone 856-797-3535 + the FB post year on platinumabstractus.com/contact-us before send. Open: 'A small shop doing it all carries the whole closing-comms load on a couple of desks - the status concierge keeps every buyer in the loop without adding a coordinator.' Â· Signal: FS-DATED: Yelp business profile Updated May 2026 (liveness) + Facebook 'Congratulations on your new home!' closing post 'May 8' (year unconfirmed) = active closing flow spring 2026; small NJ+PA shop 'we may be SMALL but we do it ALL' = no-IT-team Gap 6/17 buyer Â· BMW fit 4 / signal 4 / reach 3 Â· Merchantville, NJ\nSpoke to gk, passing message along to Marnie.",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-10"
     },
     {
       "id": "ams-mortgage-services-inc",
@@ -18809,7 +18809,7 @@
       },
       "channels": {
         "email": "independenceabst@aol.com",
-        "phone": "732-299-2787",
+        "phone": "732-431-1223",
         "phone_verified": true
       },
       "notes": "All-21-county searcher, 24-48hr SLA = deep examiner desk for Gap 6. Careers page is generic/evergreen (no enumerable dated opening). Operating email independenceabst@aol.com (VERIFIED, real) - an aol.com address is itself the no-IT-team tell. DOBI contact 732-299-2787 (Perveev direct) fallback; main 732-431-1223. Liveness CONFIRMED. Open: 'Saw you're recruiting searchers - on a 24-48hr all-21-county SLA, examiner desk-time is the constraint; worth seeing what assist tooling does to that SLA before you add a head.' Â· Signal: FS-undated: live evergreen careers page recruiting searchers + firm operating email is an aol.com address (independenceabst@aol.com) = genuine no-modern-IT tell on a 24-48hr all-21-county SLA shop = examiner desk-time is the constraint Â· BMW fit 5 / signal 3 / reach 4 Â· Freehold, NJ",
@@ -18937,7 +18937,7 @@
         "reason": ""
       },
       "channels": {
-        "phone": "856-812-3942",
+        "phone": "856-514-2263",
         "phone_verified": true
       },
       "notes": "Founded 1997, Salem Co, residential+commercial. CORROBORATED firm liveness: uniontitlegroup.com + Instagram(active @uniontitle) + FB + LinkedIn co page. DM single-source (DOBI registrant Michael Dineen); alt Meghan Dineen (family shop). The Discover Pennsville Feature Friday is Dec-2024 = stale, demoted to context not signal. Phone 856-514-2263 (cell 856-812-3942 alt). Open: 'A residential+commercial family shop carries two workflows on one desk - the concierge keeps both sides' clients in the loop without adding a coordinator.' Â· Signal: FS-undated: family shop since 1997 (Michael + Meghan Dineen) residential+commercial = two workflows on one desk; site stale (last Wayback capture 2024-12-19) but active Instagram @uniontitle = social-active/web-stale split. NOTE: Discover Pennsville 'Feature Friday' spotlight is dated 2024-12-13 (stale - NOT a current trigger) Â· BMW fit 4 / signal 2 / reach 3 Â· Pennsville, NJ",
@@ -19141,7 +19141,7 @@
       "id": "tarvin-realtors",
       "title": "Tarvin Realtors",
       "subtitle": "Everett Roy Tarvin II Â· Owner / Broker",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -19166,9 +19166,9 @@
         "phone": "(201) 444-0690",
         "linkedin": "linkedin.com/in/tarvinrealtors"
       },
-      "notes": "37 W Ridgewood Ave, Ridgewood 07450. Founder Roy Tarvin (Realtor Emeritus); E. Roy Tarvin II on team. Market-leading volume. Bergen. Net-new vs master. Â· Signal: Highest listing/sales volume in Ridgewood market + covers East Rutherford/Passaic-corridor rentals under new rent-control ordinance = Deal Desk + Landlord-Ops dual wedge (2025-09-22) Â· src: tarvinrealtors.com + Passaic ordinance + Yelp Â· BMW fit 4 / signal 3 / reach 4 Â· Ridgewood, NJ",
+      "notes": "37 W Ridgewood Ave, Ridgewood 07450. Founder Roy Tarvin (Realtor Emeritus); E. Roy Tarvin II on team. Market-leading volume. Bergen. Net-new vs master. Â· Signal: Highest listing/sales volume in Ridgewood market + covers East Rutherford/Passaic-corridor rentals under new rent-control ordinance = Deal Desk + Landlord-Ops dual wedge (2025-09-22) Â· src: tarvinrealtors.com + Passaic ordinance + Yelp Â· BMW fit 4 / signal 3 / reach 4 Â· Ridgewood, NJ \n\nEmail them, the email is on their website ",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-10"
     },
     {
       "id": "rho-residential",
@@ -19271,7 +19271,7 @@
       "id": "r2m-realty-ready-to-move",
       "title": "R2M Realty (Ready to Move)",
       "subtitle": "Kenyatta Jones-Arietta Â· Broker/Owner & Founder",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -19295,9 +19295,9 @@
         "email": "info@ready2mov.com",
         "phone": "845-358-2000"
       },
-      "notes": "Founder/owner Kenyatta Jones-Arietta (NY/NJ/CT/MI licensed). DATED 2nd-office signal. Serves Bergen NJ. office line. Rockland=NOT in master. Net-new vs master. Â· Signal: Opened 2nd Rockland office (Pearl River) = multi-county expansion; serves Rockland/Westchester/Bergen NJ; double compliance overhead per deal = Deal Desk (2020-10-01) Â· src: rcbizjournal.com + ready2mov.com + LoopNet Â· BMW fit 4 / signal 3 / reach 4 Â· Nyack, NY",
+      "notes": "Founder/owner Kenyatta Jones-Arietta (NY/NJ/CT/MI licensed). DATED 2nd-office signal. Serves Bergen NJ. office line. Rockland=NOT in master. Net-new vs master. Â· Signal: Opened 2nd Rockland office (Pearl River) = multi-county expansion; serves Rockland/Westchester/Bergen NJ; double compliance overhead per deal = Deal Desk (2020-10-01) Â· src: rcbizjournal.com + ready2mov.com + LoopNet Â· BMW fit 4 / signal 3 / reach 4 Â· Nyack, NY\n\nSpoke to Patricia gk, gave info to her, Kenyatta is in a meeting will call me back",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-10"
     },
     {
       "id": "signature-realty-nj-llc",
@@ -19656,7 +19656,7 @@
       "id": "christina-gibbons-group",
       "title": "Christina Gibbons Group",
       "subtitle": "Christina Gibbons Â· CEO & Broker (team principal)",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -19681,9 +19681,9 @@
         "phone": "917-837-8853",
         "phone_verified": true
       },
-      "notes": "Christie's-affiliated high-volume TEAM (team-lead=DM). Direct 917-837-8853. NAME-ONLY (volume is fit not a dated event). Net-new vs master. Â· Signal: name-only (no signal) - $240M 2025 single-team volume = extreme volume/head; buyer-rep segment tailwind Â· src: christinagibbonsgroup.com Â· BMW fit 4 / signal 2 / reach 5 Â· Ridgewood, NJ",
+      "notes": "Christie's-affiliated high-volume TEAM (team-lead=DM). Direct 917-837-8853. NAME-ONLY (volume is fit not a dated event). Net-new vs master. Â· Signal: name-only (no signal) - $240M 2025 single-team volume = extreme volume/head; buyer-rep segment tailwind Â· src: christinagibbonsgroup.com Â· BMW fit 4 / signal 2 / reach 5 Â· Ridgewood, NJ \n\ncall another time or email them ",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-10"
     },
     {
       "id": "bertelsen-realty-management-co",
@@ -19948,7 +19948,7 @@
       "id": "daunno-realty-services-llc",
       "title": "Daunno Realty Services LLC",
       "subtitle": "Rudolph 'Rudy' Daunno III Â· President / Broker of Record / Owner",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -19972,9 +19972,9 @@
         "phone": "(732) 388-7775",
         "linkedin": "linkedin.com/in/brandon-daunno-4b238b28"
       },
-      "notes": "Owner Rudy Daunno III (BoR); brother Brandon=CFO (ops buyer, LinkedIn). Multi-source. Independently owned. Union=master-light. NAME-ONLY. Net-new vs master. Â· Signal: name-only (no signal) - independent Union/Monmouth/Ocean multi-office; buyer-rep segment tailwind Â· src: daunnorealty.com + njrealestatesales.com Â· BMW fit 4 / signal 2 / reach 4 Â· Clark, NJ",
+      "notes": "Owner Rudy Daunno III (BoR); brother Brandon=CFO (ops buyer, LinkedIn). Multi-source. Independently owned. Union=master-light. NAME-ONLY. Net-new vs master. Â· Signal: name-only (no signal) - independent Union/Monmouth/Ocean multi-office; buyer-rep segment tailwind Â· src: daunnorealty.com + njrealestatesales.com Â· BMW fit 4 / signal 2 / reach 4 Â· Clark, NJ \n\nnot in service number ",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-10"
     },
     {
       "id": "davis-realtors-davis-realty-group",
@@ -20800,38 +20800,6 @@
       "updated": "2026-06-30"
     },
     {
-      "id": "r2m-realty-inc-ready-to-move",
-      "title": "R2M Realty, Inc. (Ready to Move)",
-      "subtitle": "Kenyatta Jones-Arietta Â· Broker/Owner & Founder",
-      "stage": "sourced",
-      "acv": null,
-      "next_action": "Work / contact",
-      "next_touch": "",
-      "source": "bmw:2026-06-05-nj-nymetro-re-expansion-50",
-      "priority": null,
-      "qual": {
-        "fit": 38,
-        "intent": 0,
-        "score": 38,
-        "band": "cold",
-        "checklist": {
-          "budget": false,
-          "authority": true,
-          "need": true,
-          "timeline": true
-        },
-        "disqualified": false,
-        "reason": ""
-      },
-      "channels": {
-        "email": "info@ready2mov.com",
-        "phone": "845-358-2000"
-      },
-      "notes": "Founder/owner Kenyatta Jones-Arietta (NY/NJ/CT/MI licensed). Multi-source. Serves Bergen NJ = in-region. office line. Rockland=NOT in master. Â· Signal: Opened 2nd Rockland office (Pearl River) = expansion; serves Rockland/Westchester/Bergen NJ; Who's Who Luxury member; NAR/CPEA buyer-rep written-agreement mandate (NJ eff Aug-2024; NJMLS $250 noncompliance fine) - per-deal compliance paperwork = Deal Desk / Compliance Co-Pilot wedge (2020-10-01) Â· src: ready2mov.com + loopnet + zoominfo + rcbizjournal Â· BMW fit 4 / signal 3 / reach 4 Â· Nyack, NY",
-      "created": "2026-06-30",
-      "updated": "2026-06-30"
-    },
-    {
       "id": "kza-realty-group-inc",
       "title": "KZA Realty Group, Inc.",
       "subtitle": "Kathy Zamechansky Â· Owner & President",
@@ -21084,7 +21052,7 @@
       },
       "channels": {
         "email": "aramos@qmgllc.com",
-        "phone": "862-213-5084",
+        "phone": "(914) 368-7122",
         "phone_verified": true
       },
       "notes": "NET-NEW. 777 Passaic Ave Ste 360, Clifton. Company NMLS #979266 / branch NMLS #2510227. LO bench: Claudia Gutierrez + Waldry Marte Sr LOs, Elthon Gonzalez, Nicole Nunez Baez, Walaa Youssef. 914 area code = branch main line not Ramos direct; verify NJ direct. Entry: Gap 8 Â· Signal: Fully-staffed 6-LO independent branch still running individual LO intake = the per-LO leak Gap 8 closes Â· src: https://qmgllc.com/location/clifton/ Â· BMW fit 4 / signal 2 / reach 3 Â· Clifton, NJ",
@@ -21314,37 +21282,6 @@
       "updated": "2026-06-30"
     },
     {
-      "id": "medical-clinic-of-houston-llp",
-      "title": "Medical Clinic of Houston, LLP",
-      "subtitle": "Karen C. Rainey JD CMPE Â· Executive Administrator",
-      "stage": "sourced",
-      "acv": null,
-      "next_action": "Work / contact",
-      "next_touch": "",
-      "source": "bmw:2026-05-19-healthcare-front-office",
-      "priority": null,
-      "qual": {
-        "fit": 46,
-        "intent": 0,
-        "score": 46,
-        "band": "warm",
-        "checklist": {
-          "budget": false,
-          "authority": true,
-          "need": true,
-          "timeline": false
-        },
-        "disqualified": false,
-        "reason": ""
-      },
-      "channels": {
-        "email": "first.last@mchllp.com or krainey@mchllp.com"
-      },
-      "notes": "Single location (1701 Sunset Blvd) â€” Sunset Clinic. EHR is Epic (MyChart) which weakens the Waitlist Filler integration story; lead with Intake Pre-Fill instead. Secondary: Juan Villarreal (Director of Operations); Stuart Akeson (Director of Finance); Henry Kuczynski (Controller); Dr. Christopher Finnila (Managing Partner). Â· Signal: Public spokesperson for tech-vendor adoption (DocbookMD secure communications; Concierge Choice Physicians membership add-on). Independent since 1968. Â· src: mchllp.com press releases Â· BMW fit 5 / signal 3 / reach 5 Â· Houston, TX",
-      "created": "2026-06-30",
-      "updated": "2026-06-30"
-    },
-    {
       "id": "metropolitan-family-health-network",
       "title": "Metropolitan Family Health Network",
       "subtitle": "Scott Carey, MSW MS Â· Chief Operating Officer",
@@ -21439,37 +21376,6 @@
       "updated": "2026-06-30"
     },
     {
-      "id": "associatesmd-medical-group",
-      "title": "AssociatesMD Medical Group",
-      "subtitle": "Felipe Lafratta Â· Chief Executive Officer",
-      "stage": "sourced",
-      "acv": null,
-      "next_action": "Work / contact",
-      "next_touch": "",
-      "source": "bmw:2026-05-19-healthcare-front-office",
-      "priority": null,
-      "qual": {
-        "fit": 38,
-        "intent": 0,
-        "score": 38,
-        "band": "cold",
-        "checklist": {
-          "budget": false,
-          "authority": true,
-          "need": true,
-          "timeline": false
-        },
-        "disqualified": false,
-        "reason": ""
-      },
-      "channels": {
-        "email": "first.last@associatesmd.com"
-      },
-      "notes": "CEO direct buy â€” pitch the cost-per-recaptured-visit math at 120k patient base. Specialties: primary care + cardiology + neurology + podiatry + urgent care. Top of size envelope; verify no recent PE acquisition before outreach. Â· Signal: 40+ clinicians in 18 Broward County locations serving 120k+ patients; founded 2007 = mature ops; Plantation HQ Â· src: associatesmd.com/about + PitchBook Â· BMW fit 4 / signal 3 / reach 4 Â· Plantation, FL",
-      "created": "2026-06-30",
-      "updated": "2026-06-30"
-    },
-    {
       "id": "alliance-community-healthcare",
       "title": "Alliance Community Healthcare",
       "subtitle": "Marilyn Cintron Â· Chief Executive Officer",
@@ -21532,37 +21438,6 @@
       "updated": "2026-06-30"
     },
     {
-      "id": "physicians-primary-care-of-southwest-florida",
-      "title": "Physicians' Primary Care of Southwest Florida",
-      "subtitle": "Jon Burdzy DO CPE FAAFP Â· Managing Partner / Managing Physician",
-      "stage": "sourced",
-      "acv": null,
-      "next_action": "Work / contact",
-      "next_touch": "",
-      "source": "bmw:2026-05-19-healthcare-front-office",
-      "priority": null,
-      "qual": {
-        "fit": 38,
-        "intent": 0,
-        "score": 38,
-        "band": "cold",
-        "checklist": {
-          "budget": false,
-          "authority": true,
-          "need": true,
-          "timeline": false
-        },
-        "disqualified": false,
-        "reason": ""
-      },
-      "channels": {
-        "email": "(no DM-titled admin identified — physician-led)"
-      },
-      "notes": "Physician DM = longer call but no titled admin to route around. Secondary: Dr. Mary Yankaskas (oversees clinical ops + financial aspects). Lead with EHR-fit pitch. Â· Signal: Confirmed eClinicalWorks EHR via Healow patient portal = exact integration fit for Mercedes Waitlist Filler. 4 locations Fort Myers/Cape Coral/Estero/Lehigh Acres. Independent since 1996. Â· src: ppcswfl.com + capecorallivingmagazine.com Â· BMW fit 4 / signal 4 / reach 3 Â· Fort Myers, FL",
-      "created": "2026-06-30",
-      "updated": "2026-06-30"
-    },
-    {
       "id": "completecare-health-network",
       "title": "CompleteCare Health Network",
       "subtitle": "James Curtis Edwards Â· Chief Executive Officer",
@@ -21621,37 +21496,6 @@
         "email": "first.last@mfhcnj.org"
       },
       "notes": "Pure-fit Mercedes archetype: small FQHC where ops AND budget collapse to one role. Administration page returned 403 â€” phone-verify a Director of Operations before send. Â· Signal: 15+ years healthcare management experience; smaller FQHC where CEO controls <$10k buys directly Â· src: nj.gov FQHC list + theorg.com Â· BMW fit 5 / signal 2 / reach 4 Â· Long Branch, NJ",
-      "created": "2026-06-30",
-      "updated": "2026-06-30"
-    },
-    {
-      "id": "genesis-medical-associates-inc",
-      "title": "Genesis Medical Associates, Inc.",
-      "subtitle": "Rich Stevenson Â· Chief Financial Officer",
-      "stage": "sourced",
-      "acv": null,
-      "next_action": "Work / contact",
-      "next_touch": "",
-      "source": "bmw:2026-05-19-healthcare-front-office",
-      "priority": null,
-      "qual": {
-        "fit": 34,
-        "intent": 0,
-        "score": 34,
-        "band": "cold",
-        "checklist": {
-          "budget": false,
-          "authority": true,
-          "need": true,
-          "timeline": false
-        },
-        "disqualified": false,
-        "reason": ""
-      },
-      "channels": {
-        "email": "rstevenson@genesismedical.org or first.last@"
-      },
-      "notes": "CFO not CMO/COO â€” wedge needs to be framed in CFO language (recaptured-revenue per slot vs. no-show loss). 8+ offices north of Pittsburgh. Founded 1995. Practice Administrator title not surfaced â€” recommend phone-verify before send. Â· Signal: Self-describes as largest still independent primary care practice serving the Greater North Hills â€” defensive positioning vs. health-system rollup = ops-investment receptive Â· src: genesismedical.org + Western PA Healthcare News Â· BMW fit 4 / signal 2 / reach 3 Â· Pittsburgh, PA",
       "created": "2026-06-30",
       "updated": "2026-06-30"
     },
@@ -21822,6 +21666,1449 @@
       "notes": "",
       "created": "2026-07-01",
       "updated": "2026-07-01"
+    },
+    {
+      "id": "nyc-mobile-auto-detailing",
+      "title": "NYC Mobile Auto Detailing",
+      "subtitle": "",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-08-wow-ny-automotive",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": false,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "info@nycmobileautodetailing.com",
+        "phone": "212-335-0390"
+      },
+      "notes": "",
+      "created": "2026-07-08",
+      "updated": "2026-07-08"
+    },
+    {
+      "id": "barrys-auto-body",
+      "title": "Barry's Auto Body",
+      "subtitle": "",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-08-wow-ny-automotive",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": false,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "barrysautobody@gmail.com",
+        "phone": "718-948-8585"
+      },
+      "notes": "",
+      "created": "2026-07-08",
+      "updated": "2026-07-08"
+    },
+    {
+      "id": "jerry-son-auto-service",
+      "title": "Jerry & Son Auto Service",
+      "subtitle": "",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-08-wow-ny-automotive",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": false,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "718-822-9102"
+      },
+      "notes": "",
+      "created": "2026-07-08",
+      "updated": "2026-07-08"
+    },
+    {
+      "id": "diamond-finish-detailing",
+      "title": "Diamond Finish Detailing",
+      "subtitle": "",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-08-wow-ny-automotive",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": false,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "516-574-9683"
+      },
+      "notes": "",
+      "created": "2026-07-08",
+      "updated": "2026-07-08"
+    },
+    {
+      "id": "deluxe-detailing-nyc",
+      "title": "Deluxe Detailing NYC",
+      "subtitle": "",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-08-wow-ny-automotive",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": false,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "Mike@DeluxeDetailingNyc.com",
+        "phone": "516-712-7104"
+      },
+      "notes": "",
+      "created": "2026-07-08",
+      "updated": "2026-07-08"
+    },
+    {
+      "id": "elite-motorsports",
+      "title": "Elite Motorsports",
+      "subtitle": "",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-08-wow-ny-automotive",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": false,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "sales@elitemotorsport.net",
+        "phone": "631-775-6634"
+      },
+      "notes": "",
+      "created": "2026-07-08",
+      "updated": "2026-07-08"
+    },
+    {
+      "id": "johnnys-auto-body",
+      "title": "Johnny's Auto Body",
+      "subtitle": "",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-08-wow-ny-automotive",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": false,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "info@johnnysautobody.com",
+        "phone": "718-442-7786"
+      },
+      "notes": "",
+      "created": "2026-07-08",
+      "updated": "2026-07-08"
+    },
+    {
+      "id": "exclusive-auto-detailing-coating",
+      "title": "Exclusive Auto Detailing & Coating",
+      "subtitle": "",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-08-wow-ny-automotive",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": false,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "845-204-9940"
+      },
+      "notes": "",
+      "created": "2026-07-08",
+      "updated": "2026-07-08"
+    },
+    {
+      "id": "essential-auto-care",
+      "title": "Essential Auto Care",
+      "subtitle": "",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-08-wow-ny-automotive",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": false,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "718-301-6313"
+      },
+      "notes": "",
+      "created": "2026-07-08",
+      "updated": "2026-07-08"
+    },
+    {
+      "id": "westchester-ave-carwash-and-lube",
+      "title": "Westchester Ave Carwash and Lube",
+      "subtitle": "",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-08-wow-ny-automotive",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": false,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "718-842-2185"
+      },
+      "notes": "",
+      "created": "2026-07-08",
+      "updated": "2026-07-08"
+    },
+    {
+      "id": "li-car-guys",
+      "title": "LI Car Guys",
+      "subtitle": "",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-08-wow-ny-automotive",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": false,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "631-459-6760"
+      },
+      "notes": "",
+      "created": "2026-07-08",
+      "updated": "2026-07-08"
+    },
+    {
+      "id": "lit-long-island-tire",
+      "title": "LIT Long Island Tire",
+      "subtitle": "",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-08-wow-ny-automotive",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": false,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "litire389@gmail.com",
+        "phone": "516-855-8473"
+      },
+      "notes": "",
+      "created": "2026-07-08",
+      "updated": "2026-07-08"
+    },
+    {
+      "id": "pips-auto-detailing",
+      "title": "Pip's Auto Detailing",
+      "subtitle": "",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-08-wow-ny-automotive",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": false,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "347-675-1535"
+      },
+      "notes": "",
+      "created": "2026-07-08",
+      "updated": "2026-07-08"
+    },
+    {
+      "id": "salerno-service-station",
+      "title": "Salerno Service Station",
+      "subtitle": "",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-08-wow-ny-automotive",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": false,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "SalernoSS1959@gmail.com",
+        "phone": "800-558-8093"
+      },
+      "notes": "",
+      "created": "2026-07-08",
+      "updated": "2026-07-08"
+    },
+    {
+      "id": "d-h-auto-body",
+      "title": "D & H Auto Body",
+      "subtitle": "",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-08-wow-ny-automotive",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": false,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "718-847-7722"
+      },
+      "notes": "",
+      "created": "2026-07-08",
+      "updated": "2026-07-08"
+    },
+    {
+      "id": "chris-breezy-customs",
+      "title": "Chris Breezy Customs",
+      "subtitle": "",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-08-wow-ny-automotive",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": false,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "914-315-6344"
+      },
+      "notes": "",
+      "created": "2026-07-08",
+      "updated": "2026-07-08"
+    },
+    {
+      "id": "ks-detailing-ceramic-coating",
+      "title": "KS Detailing & Ceramic Coating",
+      "subtitle": "",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-08-wow-ny-automotive",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": false,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "info@ksdetailing.com",
+        "phone": "516-260-0555"
+      },
+      "notes": "",
+      "created": "2026-07-08",
+      "updated": "2026-07-08"
+    },
+    {
+      "id": "yp-auto-detail",
+      "title": "YP Auto Detail",
+      "subtitle": "",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-08-wow-ny-automotive",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": false,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "yp.autodetail@gmail.com",
+        "phone": "516-325-5866"
+      },
+      "notes": "",
+      "created": "2026-07-08",
+      "updated": "2026-07-08"
+    },
+    {
+      "id": "perrys-auto-detailing",
+      "title": "Perry's Auto Detailing",
+      "subtitle": "",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-08-wow-ny-automotive",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": false,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "845-242-5135"
+      },
+      "notes": "",
+      "created": "2026-07-08",
+      "updated": "2026-07-08"
+    },
+    {
+      "id": "fresh-details",
+      "title": "Fresh Details",
+      "subtitle": "",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-08-wow-ny-automotive",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": false,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "DouglasP@freshdetails.net",
+        "phone": "845-393-1116"
+      },
+      "notes": "",
+      "created": "2026-07-08",
+      "updated": "2026-07-08"
+    },
+    {
+      "id": "shore-view-property-management",
+      "title": "Shore View Property Management",
+      "subtitle": "Brian Johnson · Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-08-property-management-targets-netnew",
+      "priority": null,
+      "qual": {
+        "fit": 30,
+        "intent": 0,
+        "score": 30,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "brian@shoreviewpm.com",
+        "phone": "732-642-6285"
+      },
+      "notes": "Monmouth/Ocean NJ; duplexes + small apartment buildings + SFR (verify at/above 50-unit floor). Co-owner Phil Bertole 732-814-7338 (verified-direct mobile). Both mobiles text-enabled = best reach. No signal. · Signal: name-only (no dated signal); growing-portfolio language only · src: shoreviewpm.com team page; EMACC chamber · BMW fit 3 / signal 1 / reach 5 · Wall Township, NJ",
+      "created": "2026-07-10",
+      "updated": "2026-07-10"
+    },
+    {
+      "id": "r2m-realty-inc-ready-to-move",
+      "title": "R2M Realty, Inc. (Ready to Move)",
+      "subtitle": "Kenyatta Jones-Arietta · Broker/Owner & Founder",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-06-05-nj-nymetro-re-expansion-50",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "info@ready2mov.com",
+        "phone": "845-358-2000"
+      },
+      "notes": "Founder/owner Kenyatta Jones-Arietta (NY/NJ/CT/MI licensed). Multi-source. Serves Bergen NJ = in-region. office line. Rockland=NOT in master. · Signal: Opened 2nd Rockland office (Pearl River) = expansion; serves Rockland/Westchester/Bergen NJ; Who's Who Luxury member; NAR/CPEA buyer-rep written-agreement mandate (NJ eff Aug-2024; NJMLS $250 noncompliance fine) - per-deal compliance paperwork = Deal Desk / Compliance Co-Pilot wedge (2020-10-01) · src: ready2mov.com + loopnet + zoominfo + rcbizjournal · BMW fit 4 / signal 3 / reach 4 · Nyack, NY",
+      "created": "2026-07-10",
+      "updated": "2026-07-10"
+    },
+    {
+      "id": "mem-property-management",
+      "title": "MEM Property Management",
+      "subtitle": "Martin Laderman · President / Founder",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "martin.laderman@memproperty.com",
+        "linkedin": "https://www.linkedin.com/in/martinladerman/"
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "advanced-property-management-inc",
+      "title": "Advanced Property Management Inc",
+      "subtitle": "Katherine Bankuti · Principal contact (owner title unconfirmed - FLAG)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "association-advisors-new-jersey",
+      "title": "Association Advisors New Jersey",
+      "subtitle": "James Bertan · Owner (co-DM: Christopher Antonacci Managing Partner)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "cabrera-property-management",
+      "title": "Cabrera Property Management",
+      "subtitle": "Don Cabrera · Principal / Broker-Associate (CMCA)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "connection-property-management-of-nj",
+      "title": "Connection Property Management of NJ",
+      "subtitle": "Brian Menchel · Property Manager (owner name not published - FLAG, DM is senior PM not owner)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "westchester-property-management-group-inc",
+      "title": "Westchester Property Management Group Inc",
+      "subtitle": "John T. Lamorte · President / CEO (ops alt: Ronald Joy Dir of Property Mgmt ext 127)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "brooklyn-property-managers",
+      "title": "Brooklyn Property Managers",
+      "subtitle": "Glenn Sorensen · President / Founder (ops alt: Felipe Mejia Operations Manager)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "brownstone-property-group",
+      "title": "Brownstone Property Group",
+      "subtitle": "Anne Darer · Chief Operating Officer / Managing Broker",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "linkedin": "https://www.linkedin.com/in/anne-darer/"
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "leiter-property-management",
+      "title": "Leiter Property Management",
+      "subtitle": "David Leiter · Founder (current lead: Diane Roman - FLAG which seat is DM)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "denali-property-management-inc",
+      "title": "Denali Property Management Inc",
+      "subtitle": "Joe Guido · Owner / CEO (SINGLE-SOURCE LinkedIn; not confirmed on firm site - FLAG)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "linkedin": "https://www.linkedin.com/in/joe-guido-24b95516/"
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "blue-hill-realty",
+      "title": "Blue Hill Realty",
+      "subtitle": "Josh Pfeifer · Principal (SINGLE-SOURCE; name not on owners page - FLAG)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "silverman",
+      "title": "Silverman",
+      "subtitle": "Vanessa Imme · Director of Leasing (FLAG: PE/development parent - possible in-house tech)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "citiside-property-management",
+      "title": "Citiside Property Management",
+      "subtitle": "Johnny Voyles · Founder / Managing Broker",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "linkedin": "https://www.linkedin.com/in/johnny-voyles-131bb213"
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "carolinas-dynamic-realty",
+      "title": "Carolinas Dynamic Realty",
+      "subtitle": "Matthew VanHoughton Sr RMP · Broker / Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "linkedin": "https://www.linkedin.com/in/vanhoughton/"
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "out-fast-property-management-llc",
+      "title": "Out Fast Property Management LLC",
+      "subtitle": "Jeremy Kloter · Founder / Broker (USMC vet)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "linkedin": "https://www.linkedin.com/in/jeremykloter"
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "service-star-realty",
+      "title": "Service Star Realty",
+      "subtitle": "Dora Pinter RMP/MPM/CRPM · Co-Owner (designated broker: David Swaim)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "linkedin": "https://www.linkedin.com/in/dora-pinter-95678772/"
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "t-h-realty-services-inc",
+      "title": "T&H Realty Services Inc",
+      "subtitle": "Jeremy Tallman · CEO / Managing Broker",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "linkedin": "https://www.linkedin.com/in/jeremytallman/"
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "peak-property-management",
+      "title": "Peak Property Management",
+      "subtitle": "Stephen Glover · CEO / Principal Broker",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "linkedin": "https://www.linkedin.com/in/stephen-glover-9bb69645/"
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "ackley-florida-property-management-inc",
+      "title": "Ackley Florida Property Management Inc",
+      "subtitle": "Rajia Ackley · CEO / Founder",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "linkedin": "https://www.linkedin.com/in/rajia-ackley-b27a9920/"
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "maxfield-property-management-crmc",
+      "title": "Maxfield Property Management CRMC",
+      "subtitle": "Derek Seal MPM/RMP/CRMC · Owner / Designated Broker",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "linkedin": "https://www.linkedin.com/in/derekseal/"
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "kerr-properties-inc",
+      "title": "Kerr Properties Inc",
+      "subtitle": "W. Sean Kerr MPM/RMP · President / Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "linkedin": "https://www.linkedin.com/in/w-sean-kerr-mpm-rmp-0386837/"
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "colorado-realty-and-property-management-inc",
+      "title": "Colorado Realty and Property Management Inc",
+      "subtitle": "Taylor Haas MPM · President / Managing Broker",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "linkedin": "https://www.linkedin.com/in/taylor-haas-3720b5138/"
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "alarca-realty",
+      "title": "Alarca Realty",
+      "subtitle": "Robert (Bob) Abbott · Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "linkedin": "https://www.linkedin.com/in/bob-abbott-35754a4/"
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "foursquare-property-management",
+      "title": "Foursquare Property Management",
+      "subtitle": "Ahmad Zein · Owner / Property Manager",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "linkedin": "https://www.linkedin.com/in/ahmad-zein-2b34979/"
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "bryant-properties-llc",
+      "title": "Bryant Properties LLC",
+      "subtitle": "Larry Bryant MPM/RMP · Owner / Broker",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-11-property-management-target-list",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "linkedin": "https://www.linkedin.com/in/larry-bryant-mpm-rmp-63a25364/"
+      },
+      "notes": "",
+      "created": "2026-07-12",
+      "updated": "2026-07-12"
     }
   ]
 }

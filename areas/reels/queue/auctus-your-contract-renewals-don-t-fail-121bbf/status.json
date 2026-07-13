@@ -3,12 +3,11 @@
   "slug": "your-contract-renewals-don-t-fail",
   "title": "Your contract renewals don't fail at negotiation. They fail at the 60-day check nobody ran.",
   "brand": "auctus",
-  "template": "stat",
   "platforms": [
     "linkedin",
     "instagram"
   ],
-  "status": "rendered",
+  "status": "changes_requested",
   "caption": "Client churn isn't a relationship problem. It's a timing problem. → Auctus Systems & Ops",
   "hashtags": [
     "#clientretention",
@@ -18,5 +17,6 @@
     "#businessops"
   ],
   "createdAt": "2026-07-08T16:28:33.855Z",
-  "updatedAt": "2026-07-08T16:28:33.855Z"
+  "updatedAt": "2026-07-08T23:56:09.769Z",
+  "feedback": "Animations is too fast, improve hook and content. Focus on what value Auctus brings to Real Estate companies mainly but you can branch out into other industries."
 }

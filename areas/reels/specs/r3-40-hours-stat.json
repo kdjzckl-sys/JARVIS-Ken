@@ -1,0 +1,14 @@
+{
+  "brand": "altego",
+  "template": "stat",
+  "hook": "40 hours. That's what the research found.",
+  "stat": {
+    "value": "40h",
+    "label": "Minimum structured engagement for measurable ego-stage growth. Sub-20h: statistically flat.",
+    "source": "Daniels et al. (2018), WUSCT pre/post, n=123",
+    "imagePrompt": "dark cinematic data bar threshold 40 hours research minimal abstract black precision"
+  },
+  "outro": "Save this · do the math. Waitlist in bio.",
+  "caption": "40 hours is the research floor for measurable ego-stage growth. A 5-minute journaling app can't honestly make that claim.\n→ Alt. Ego is built for the long game. Waitlist in bio.",
+  "hashtags": ["#altego", "#egodevelopment", "#verticaldev", "#identityintelligence", "#knowyourself"]
+}

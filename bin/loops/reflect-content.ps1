@@ -21,7 +21,21 @@ $Loops = @(
      rubric   = "bin\loops\rubrics\aston-content.rubric.json"
      ledger   = "bin\loops\lessons\aston-content.md"
      store    = "areas\content\auctus\performance.jsonl" }
-  # @{ agent = "ferrari"; artifact = "..."; rubric = "..."; ledger = "..."; store = "..." }
+  @{ agent = "ford"
+     artifact = "areas\content\research\drafts\brief.md"
+     rubric   = "bin\loops\rubrics\research-quality.rubric.json"
+     ledger   = "bin\loops\lessons\ford-research.md"
+     store    = "areas\content\research\performance.jsonl" }
+  @{ agent = "nissan"
+     artifact = "areas\content\nissan\drafts\draft.md"
+     rubric   = "bin\loops\rubrics\nissan-draft.rubric.json"
+     ledger   = "bin\loops\lessons\nissan-draft.md"
+     store    = "areas\content\nissan\performance.jsonl" }
+  @{ agent = "ferrari"
+     artifact = "areas\content\altego\drafts\post.md"
+     rubric   = "bin\loops\rubrics\ferrari-content.rubric.json"
+     ledger   = "bin\loops\lessons\ferrari-content.md"
+     store    = "areas\content\altego\performance.jsonl" }
 )
 
 Push-Location $RepoRoot

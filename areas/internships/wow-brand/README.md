@@ -54,31 +54,58 @@ call books them. Nothing auto-sends — every email + call script is drafted for
 - **retail** — clothing boutiques, specialty retail, restaurants/cafés/bakeries, salons/barbershops, gyms/fitness
 - **services** — HVAC, plumbing, electrical, landscaping, cleaning, contractors, movers, pest control, roofing
 
-## The cockpit (work the queue)
+## The cockpit (work the queue) — 24/7, Supabase-backed
+
+**Always on.** The `WOW-Cockpit` scheduled task runs the server at every logon and restarts it on
+failure, so **http://localhost:3037** is up 24/7. Register / re-register it with:
 
 ```
-powershell -NoProfile -ExecutionPolicy Bypass -File bin\wow-cockpit.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File bin\install-wow-cockpit-cron.ps1
 ```
 
-Opens `http://localhost:3037` — a local, zero-dependency dark cockpit (`bin/wow-cockpit.js`
-serves `bin/wow-cockpit.html`) that reads the live `leads.csv` + `outreach/` files:
+(add `-Boot` from an **admin** shell to also start it at boot, before login). To just launch it
+once by hand: `bin\wow-cockpit.ps1`.
+
+The cockpit (`bin/wow-cockpit.js`, zero-dependency Node, serves `bin/wow-cockpit.html`) reads the
+**Supabase** store (`wow_leads`) over PostgREST and serves each lead's outreach from `outreach/`
+on disk (fallback if `outreach_md` isn't stored in Supabase):
 
 - Filter/search the queue by vertical, work-status, confidence.
 - Click a lead → its hook, tap-to-call phone (`tel:`), copy-email/IG buttons, the drafted
   invite (email or IG DM) and the phone-booking script — each with a **Copy** button.
-- Set work-status **New → Contacted → Booked → Dead** and log a call note. Every change is
-  appended to `worklog.csv` (durable — a nightly rebuild replays it, so call progress is
-  never wiped) and mirrored into `leads.csv`.
+- Set work-status **New → Contacted → Booked → Dead** and log a call note → persisted to Supabase
+  (`wow_leads.work`/`note` + a `wow_worklog` audit row). Writes are **column-scoped**: the cockpit
+  can change only `work`/`note`, never business/phone/hook (enforced by RLS + column grants).
 
 Draft-only: the cockpit opens `tel:`/`mailto:`/Instagram and copies text — it never sends.
 The gate's `status` (sourced/packaged) is separate from cockpit `work` state; working a lead
 never un-packages it.
 
-## The loop
+**Config:** `areas/internships/wow-brand/.env.local` (gitignored) — `SUPABASE_URL` + publishable
+key are set; drop in a `SUPABASE_SERVICE_KEY` to enable the nightly loader push + full hardening.
 
-`goals/wow-podcast-outbound.md` is the goal file the nightly goal-runner drives. Gate:
-`bin/loops/gates/wow-podcast-outbound.ps1` — green when ≥ Target leads are fully **packaged**
-(verified owner + phone + email + hook + a drafted `outreach/` file), deduped by phone.
+## The nightly chain (auto-refill)
+
+`bin/agents/wow-nightly.ps1` runs the whole pipeline deterministically every night via the
+**WOW-Nightly** scheduled task (daily 01:30):
+
+```
+build exclusion list from Supabase  →  source NY-NEW (claude -p, bmw prompt, per vertical)
+  →  wow-merge.py  →  package (claude -p, cruise prompt)  →  wow-merge.py
+  →  load to Supabase (wow-supabase.js, upsert)  →  gate + Supabase total
+```
+
+- **Supabase is the accumulator** — each night sources businesses NOT already in `wow_leads`
+  (the exclusion list), so the pool grows; `leads.csv` is just that night's batch.
+- **Load needs the service key.** Without `SUPABASE_SERVICE_KEY` in `.env.local`, the chain still
+  sources + packages (staged locally, served by the cockpit's disk fallback) and logs a clear SKIP.
+  Add the key and the nightly push goes live — no other change.
+- Register / re-register: `powershell -File bin\agents\install-wow-nightly-cron.ps1`.
+  Test the spine without spending agents: `... bin\agents\wow-nightly.ps1 -DryRun`.
+  Logs land in `runtime/wow/nightly-<stamp>.log`.
+
+`goals/wow-podcast-outbound.md` is `paused` (this task is the driver, not the goal-runner). Gate:
+`bin/loops/gates/wow-podcast-outbound.ps1` — the local batch checkpoint the chain reports.
 
 ## Hard rules
 

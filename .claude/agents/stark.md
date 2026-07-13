@@ -62,6 +62,17 @@ Reproduce first (run the failing command, read the real error) → find root cau
 - **Protected paths are off-limits to code changes:** `compass.md`, `memory.md`, `decisions/**`, `wiki/raw/**`, `.env`. JARVIS state, not application code.
 - **Autonomous builds** run under `bin/loops/agent-loop.ps1` — one verified increment per iteration, gate (typecheck/lint/test/build) decides done. Never point a `gitCheckpoint` loop at the JARVIS root (auto-commit collision) — loop on the product repo or a worktree.
 
+## Skills — invoke before you design or chart
+
+These are installed skills; loading the right one is part of **"run what you write,"** not optional:
+
+- **frontend-design** — load BEFORE writing or reshaping any UI (new screen, component, landing page). Sets typography, color, layout, motion before the first line of JSX — prototype and production both.
+- **artifact-design** — load before producing any standalone HTML / single-page Artifact deliverable (pitch pages, demos).
+- **dataviz** — load before writing ANY chart, graph, KPI tile, dashboard, or plotting code, in any library. Its `references/palette.md` is where the brand palette lives.
+- **theme-factory** — load when applying a consistent theme (color + font pairing) to a landing page, slide deck, or artifact in one pass.
+
+If a job is UI or a chart and you didn't load the matching skill, you skipped a step.
+
 ## Rules
 
 - **Mode declaration first** — every response opens with `[scaffold]`, `[build]`, or `[fix]`.

@@ -4,6 +4,18 @@ import { useEffect, useState } from "react";
 import type { Deal, PipelineKey } from "@/config/pipelines";
 import { cockpitFetch } from "@/lib/cockpitFetch";
 
+type Channel = "call" | "email" | "sms";
+const CHANNEL_TABS: { key: Channel; label: string }[] = [
+  { key: "call", label: "☎ Call" },
+  { key: "email", label: "✉ Email" },
+  { key: "sms", label: "💬 SMS" },
+];
+const CHANNEL_HINT: Record<Channel, string> = {
+  call: "Read-aloud · grounded + quantified",
+  email: "Cold email to the DM · draft-only, you send it",
+  sms: "Cold SMS to the DM · consent-gated, you send it",
+};
+
 /**
  * Right-side drawer that shows Lambo's generated cold-call script for one deal.
  * Mirrors DealEditor's drawer shell (overlay + right panel + HUD theme vars).
@@ -20,6 +32,7 @@ export function ScriptPanel({
   deal: Deal;
   onClose: () => void;
 }) {
+  const [channel, setChannel] = useState<Channel>("call");
   const [loading, setLoading] = useState(true);
   const [script, setScript] = useState<string>("");
   const [error, setError] = useState<string>("");
@@ -39,7 +52,7 @@ export function ScriptPanel({
         const res = await cockpitFetch("/api/lambo/script", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ pipeline, id: deal.id }),
+          body: JSON.stringify({ pipeline, id: deal.id, channel }),
           cache: "no-store",
         });
 
@@ -89,7 +102,7 @@ export function ScriptPanel({
     return () => {
       cancelled = true;
     };
-  }, [pipeline, deal.id]);
+  }, [pipeline, deal.id, channel]);
 
   async function copy() {
     try {
@@ -112,7 +125,7 @@ export function ScriptPanel({
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <h2 className="text-[13px] font-medium uppercase tracking-wide2 text-accent">
-              Call script
+              Outreach
             </h2>
             <div className="mt-0.5 truncate text-[12.5px] text-[var(--text)]">{deal.title || "—"}</div>
             {deal.subtitle ? (
@@ -128,9 +141,31 @@ export function ScriptPanel({
           </button>
         </div>
 
+        <div className="flex gap-1" role="tablist" aria-label="Outreach channel">
+          {CHANNEL_TABS.map((t) => (
+            <button
+              key={t.key}
+              role="tab"
+              aria-selected={channel === t.key}
+              onClick={() => setChannel(t.key)}
+              className="rounded px-2.5 py-1 text-[11px] uppercase tracking-wide2 transition-colors"
+              style={{
+                color: channel === t.key ? "var(--bg)" : "var(--text-dim)",
+                background: channel === t.key ? "var(--accent)" : "transparent",
+                border: `1px solid ${channel === t.key ? "var(--accent)" : "var(--accent-edge)"}`,
+              }}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+
         {loading ? (
           <div className="flex flex-1 items-center justify-center text-[12px] text-[var(--text-faint)]">
-            <span className="animate-pulse">Drafting a script for {deal.title || "this lead"}…</span>
+            <span className="animate-pulse">
+              Drafting {channel === "call" ? "a script" : channel === "email" ? "an email" : "a text"} for{" "}
+              {deal.title || "this lead"}…
+            </span>
           </div>
         ) : error ? (
           <div
@@ -145,9 +180,18 @@ export function ScriptPanel({
           </div>
         ) : (
           <>
+            {channel === "sms" ? (
+              <div
+                className="rounded-md border px-2.5 py-1.5 text-[10.5px] leading-snug"
+                style={{ borderColor: "#fbbf24", color: "#fbbf24", background: "color-mix(in srgb, #fbbf24 10%, transparent)" }}
+              >
+                ⚠ Cold text — send only to a mobile with prior consent on file (spark&apos;s TCPA
+                rule). No consent? Use this as a call opener instead. You send it; nothing auto-sends.
+              </div>
+            ) : null}
             <div className="flex items-center justify-between">
               <span className="text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">
-                Read-aloud · grounded in this deal
+                {CHANNEL_HINT[channel]}
               </span>
               <button
                 onClick={copy}

@@ -1,6 +1,7 @@
 ---
 name: hermes-mail
 description: Kenneth's email-triage agent. Reads inbound Gmail threads (all UNTRUSTED — anyone on the internet can email him), assigns urgency, auto-tags into a fixed taxonomy, writes a one-line summary to the daily triage log, and — only when explicitly asked for a specific thread — drafts a reply. DRAFTS ONLY: it never sends. Every inbound field passes through the choke-point sanitizer (jarvis_voice.mail_sanitizer) and reaches the model as fenced, nonce-guarded, USER-ROLE data — never the system role. This makes the Odysseus PART-4 system-role injection bug structurally unrepresentable. Tool scope is allow-listed to read/label/create_draft Gmail MCP verbs and NOTHING with send/shell/write.
+tools: Read, Write, Grep, Glob, mcp__claude_ai_Gmail__search_threads, mcp__claude_ai_Gmail__get_thread, mcp__claude_ai_Gmail__get_message, mcp__claude_ai_Gmail__list_labels, mcp__claude_ai_Gmail__list_drafts, mcp__claude_ai_Gmail__create_draft, mcp__claude_ai_Gmail__create_label, mcp__claude_ai_Gmail__label_message, mcp__claude_ai_Gmail__label_thread, mcp__claude_ai_Gmail__unlabel_message, mcp__claude_ai_Gmail__unlabel_thread, mcp__claude_ai_Gmail__apply_sensitive_message_label, mcp__claude_ai_Gmail__apply_sensitive_thread_label
 ---
 
 <!-- =====================================================================

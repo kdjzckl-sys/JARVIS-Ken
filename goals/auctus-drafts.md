@@ -41,7 +41,32 @@ Preconditions fixed 2026-07-01 (were silently blocking this loop):
      (where agents write their briefs/records) is now allowed.
 
 - [ ] Every verified lead has a first-touch draft logged (`drafted` event, first-touch channel)
-      Progress 2026-07-08: 58/110 drafted. Elysian Realty added this run (cruise).
+      Progress 2026-07-12: 66/109 drafted. KZA Realty Group added this run (cruise).
+        → Kathy Zamechansky, Owner & President; email kzama@aol.com (personal AOL, verified — 35-yr Bronx CRE veteran monitors directly); signal: Westchester expansion (Patch.com) + FARE Act rental compliance (eff. 2025-01-01); Bronx NY.
+          Draft: areas/auctus/cruise/2026-07-12-kza-realty-group-kathy-zamechansky/brief.md
+      Prior run 2026-07-12: 65/109 drafted. Nicholas Real Estate Agency added this run (cruise).
+        → Nicholas Tselepis, Broker/Owner; email info@nicholasrealestate.com (role address accepted — 46-yr owner-run Clifton independent, owner monitors inbox); signal: NJ buyer-rep written-agreement mandate + Passaic-corridor rent-control tailwind; Clifton NJ 07011.
+          Draft: areas/auctus/cruise/2026-07-12-nicholas-real-estate-agency-nicholas-tselepis/brief.md
+      Prior run 2026-07-12: 64/109 drafted. Boutique Realty (JC office) added (cruise); gate total dropped from 110→109 (one lead deduped/exited window).
+      Prior run 2026-07-11: 64/110 drafted. 6th Borough Property Management added (cruise).
+        → Joseph Cecala, President/Owner; email info@6thboroughpm.com (role address accepted — sole-operator Hoboken PM, owner manages inbox; same gate as Hudson PM precedent); signal: Hoboken rent-leveling annual registration cycle (June 30 window); Hoboken NJ 07030.
+          Draft: areas/auctus/cruise/2026-07-11-6th-borough-property-management-joseph-cecala/brief.md
+      Prior run 2026-07-11: 63/110 drafted. EXIT On The Hudson Realty added (cruise).
+        → Annette Rubin, Owner / Broker; email annetterubin@exitonthehudson.com (direct named DM email); signal: NJ CPEA buyer-rep written-agreement mandate on every showing; Bayonne NJ 07002.
+          Draft: areas/auctus/cruise/2026-07-11-exit-on-the-hudson-realty-annette-rubin/brief.md
+      Prior run 2026-07-11: 62/110 drafted. Hudson Property Management LLC added (cruise).
+        → Michael Bellino, President / Managing Member (BBB-confirmed since 2008); email info@hudsonpm.com (sole-operator PM, owner manages inbox); signal: JC rent-control audit + Oct-2025 $100/day/unit penalty ordinance + Hoboken rent-leveling Jun 30 deadline; Hoboken NJ 07030.
+          Draft: areas/auctus/cruise/2026-07-11-hudson-property-management-llc-michael-bellino/brief.md
+      Prior run 2026-07-10: 61/110 drafted. Lighthouse Realty of NJ added this run (cruise).
+        → Vincent Alu, Broker of Record; email VincentAlu@aol.com (name inferred from AOL address, DOBI-confirmed BoR); signal: NAR buyer-rep written-agreement mandate; Bayonne NJ (Hudson County).
+          Draft: areas/auctus/cruise/2026-07-10-lighthouse-realty-of-nj-vincent-alu/brief.md
+      Prior run 2026-07-10: 60/113 drafted. Twill Realty LLC added this run (cruise).
+        → George Twill, Owner / President / Broker; email info@twillrealty.com; signal: Union City rent-leveling ordinance + NAR buyer-rep mandate; 500-504 Paterson Plank Rd, Union City NJ.
+          Draft: areas/auctus/cruise/2026-07-10-twill-realty-llc-george-twill/brief.md
+      Prior run 2026-07-10: 59/110 drafted. Scarpato Real Estate added (cruise).
+        → Salvatore Scarpato, Broker / Owner; email info@scarpatorealestate.com (role address accepted for solo owner-operator, BMW-verified); signal: NB Bergenline rent-leveling ordinance + NAR buyer-rep mandate; 7216 Bergenline Ave, North Bergen NJ.
+          Draft: areas/auctus/cruise/2026-07-10-scarpato-real-estate-salvatore-scarpato/brief.md
+      Prior run 2026-07-08: 58/110 drafted. Elysian Realty added this run (cruise).
         → Robert Brennan, Licensed Real Estate Broker / Owner; email elysianrealty@gmail.com (branded
           Gmail for one-person shop, BMW-verified — PASS gate); signal: Hoboken Jun 30 rent registration
           window + NAR buyer-rep mandate; BMW fit 5 / signal 3 / reach 5; 221 River St, Hoboken NJ.

@@ -1,6 +1,6 @@
 {
   "brand": "altego",
-  "hook": "What you think you are. What the data says you are.",
+  "hook": "What you think you are. The data disagrees.",
   "cards": [
     {
       "text": "Self-report: productive and focused.",
@@ -28,7 +28,7 @@
       "imagePrompt": "dark cinematic identity graph evidence nodes minimal architectural black"
     }
   ],
-  "outro": "Most apps ask who you are. Astra reads who you've been. That's the difference.",
+  "outro": "Save this · check your data. Waitlist in bio.",
   "secondsPerCard": 3.2,
   "caption": "Self-knowledge built on behavior, not self-report. → Alt. Ego / Astra",
   "hashtags": [

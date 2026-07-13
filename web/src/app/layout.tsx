@@ -10,6 +10,13 @@ export const metadata: Metadata = {
   description: "Kenneth's personal chief of staff.",
 };
 
+// Every page reads live, mutable state (compass, inbox, journal, memory) through
+// the supabase-js SDK, which Next can't detect as a dynamic data source — so it
+// would otherwise try to statically prerender them at build time (baking a stale
+// snapshot into HTML, and fanning out one render worker per CPU). This cockpit is
+// server-rendered per request; inherited by every nested route.
+export const dynamic = "force-dynamic";
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">

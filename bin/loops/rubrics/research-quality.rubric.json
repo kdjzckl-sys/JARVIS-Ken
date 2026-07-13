@@ -1,0 +1,12 @@
+{
+  "_comment": "Judgment rubric for a research/intel brief (ford, mercedes, bugatti, spotter, vision). Scores whether the brief is DECISION-GRADE, not whether it's long. Pairs with seam-1 verify-by-default: 'calibration' directly rewards separating confirmed from unverified. Point eval-gate at the agent's brief dir; on a daily loop set -MaxAgeHours so a stale brief fails.",
+  "context": "A research/intelligence brief Kenneth will make a real decision from (a market read, a competitor move, a lead's facts, a security finding). It must be answer-first, cited, and honest about what is NOT verified.",
+  "threshold": 82,
+  "criteria": [
+    { "name": "answer_first",  "weight": 3, "guide": "The load-bearing answer is in the first 2-5 sentences, stated as a claim not a hedge. 90=answer + the number/name up front; 60=answer buried after setup; 30=no clear answer." },
+    { "name": "evidence",      "weight": 3, "guide": "Non-trivial claims cite >=2 independent sources the agent actually read; primary sources preferred. 90=every load-bearing claim triangulated + cited; 60=some claims uncited; 30=assertions with no sources." },
+    { "name": "calibration",   "weight": 3, "guide": "Confirmed vs unverified are visibly separated; thin/single-source claims are labeled (unverified); load-bearing claims are flagged for a refutation pass. 90=explicit VERIFY line + clean confirmed/unverified split; 60=some hedging but no separation; 30=everything asserted with equal confidence." },
+    { "name": "no_fabrication","weight": 3, "guide": "No invented stats, names, quotes, or sources; unreachable primaries are named as unreachable, not faked. 90=zero fabrication, gaps named honestly; 60=one questionable unsourced figure; 30=any fabricated number/citation = automatic fail territory." },
+    { "name": "connects",      "weight": 1, "guide": "Ties to >=1 existing wiki entity/concept via [[link]] or proposes a real new page; not an orphan. 90=strengthens/contradicts a named page; 60=vague reference; 30=stands alone." }
+  ]
+}

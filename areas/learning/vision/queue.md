@@ -18,6 +18,12 @@
 > 50-topic lifetime cap (the cap bounds the auto-generated syllabus, not real
 > findings). Consumed entries get `# `-commented like any other.
 
+# Supabase authorization layering — GRANT vs column-GRANT vs RLS policy composition, and why a server-side-only tool should be service-key-only (anon revoked) rather than lean on a `USING(true)` policy backed only by a column grant.  [ultron wow-brand-supabase-cockpit 2026-07-08 P2]  [done 2026-07-10]
+
+# Lethal-trifecta isolation for account-scoped remote MCPs — when a tool grants full-account access with no read-only knob (e.g. Vercel MCP reading all project env vars), how to contain it: scoped URLs, limited-member OAuth identity vs owner, and never co-locating it with untrusted-content ingestion in the same agent session.  [ultron vercel-mcp-gate 2026-07-08 P1]  [done 2026-07-11]
+
+Safe post-auth redirect validation — why `new URL(userInput, origin)` is NOT an origin constraint (protocol-relative `//evil.com` and absolute URLs escape it), and the correct allowlist: accept only a single-leading-slash relative path, plus how a wildcard in the Supabase Auth redirect list widens it.  [ultron wow-cockpit-vercel-app 2026-07-08 P2]
+
 # Entitlement vs authorization as distinct server-side gates in a two-service (Next BFF + Python engine) architecture — why the paywall must be re-enforced at the privileged engine and not only the BFF, and how CORS is not an authz boundary for non-browser callers.  [ultron other 2026-06-29 P2]
 # Defense-in-depth for capability tokens: when a hashed-at-rest secret is also the value passed to the verifier and is readable by the holder via RLS — when does hashing actually buy you anything, and the raw-token-in / hash-stored / never-select-the-hash pattern.  [ultron other 2026-06-29 P3]
 
@@ -62,3 +68,5 @@
 ## DevSecOps
 Dependency supply-chain security: lockfile integrity, Dependabot, and the npm/pip attack surface
 CI/CD secrets and the risks of running untrusted code in your pipeline (relevant to JARVIS's scheduled agents + hooks)
+- 2026-07-11 | Rev Engine funnel | Deterministic source-grounding post-check as prompt-injection containment for untrusted web content fed to an LLM extraction step (model output only accepted if its claimed evidence is a literal substring of source). Reusable when Alt. Ego extracts persona data from user-supplied text.
+- 2026-07-12 | Rev Engine Neon backend | App-level multi-tenancy on raw Postgres (no RLS): the null-tenant path MUST fail closed, not fall back to a shared DEFAULT_ORG_ID. resolveOrgId should throw on null when auth is required; the default belongs only behind an explicit single-tenant flag. Directly relevant when Alt. Ego / any Neon-backed surface adds per-request org auth.

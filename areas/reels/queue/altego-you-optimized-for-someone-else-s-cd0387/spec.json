@@ -1,0 +1,36 @@
+{
+  "brand": "altego",
+  "hook": "You optimized for someone else's blueprint.",
+  "cards": [
+    {
+      "text": "Mimetic desire: you want what others want.",
+      "sub": "René Girard mapped it in 1961. Most self-development is optimization for a blueprint you copied — not built.",
+      "imagePrompt": "dark cinematic blueprint paper shadow copy minimal abstract black lines architecture"
+    },
+    {
+      "text": "Horizontal growth: better at the wrong model.",
+      "sub": "More skills. More achievement. More optimization. You get better at being who the system wanted.",
+      "imagePrompt": "dark cinematic flat horizontal plane optimization minimal abstract black geometric"
+    },
+    {
+      "text": "The Achiever plateau is mimetic by design.",
+      "sub": "Highly functional. Goal-driven. Optimized — for a version of success you inherited.",
+      "imagePrompt": "dark cinematic ceiling plateau structure minimal abstract black architectural gradient"
+    },
+    {
+      "text": "Alt. Ego runs the computation the other way.",
+      "sub": "Not what the system selected for. What your identity actually maps to.",
+      "imagePrompt": "dark cinematic reverse direction identity computation map minimal abstract black violet"
+    }
+  ],
+  "outro": "Save this · map your own. Waitlist in bio.",
+  "secondsPerCard": 3.2,
+  "caption": "You optimized for someone else's blueprint.\nMost self-development is mimetic — copying a version of success you didn't design.\n→ Alt. Ego computes from your actual identity graph. Waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#identityintelligence",
+    "#egodevelopment",
+    "#verticaldev",
+    "#selfdevelopment"
+  ]
+}

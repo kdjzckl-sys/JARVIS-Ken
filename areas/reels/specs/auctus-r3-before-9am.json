@@ -1,0 +1,31 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "5 revenue events that happened before 9am. None of them are in a report.",
+  "cards": [
+    {
+      "text": "The 9pm inquiry hit voicemail.",
+      "sub": "Renter moved on. No record of the call."
+    },
+    {
+      "text": "The Saturday showing request went unanswered.",
+      "sub": "Unit rented elsewhere by Monday noon."
+    },
+    {
+      "text": "The stale counteroffer went cold.",
+      "sub": "Buyer went quiet. No follow-up trigger fired."
+    },
+    {
+      "text": "The earnest money deadline was missed by 12 hours.",
+      "sub": "Flagged in an email thread. Nobody caught it."
+    },
+    {
+      "text": "The referral follow-up didn't go out.",
+      "sub": "Client closed 8 months ago. They listed with Zillow."
+    }
+  ],
+  "outro": "These don't show up in the deal report. They show up in Q4 revenue.",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "The highest-cost ops failures are the ones you can't see. → Auctus Systems & Ops",
+  "hashtags": ["#realestate", "#opsautomation", "#agenticAI", "#brokerage"]
+}

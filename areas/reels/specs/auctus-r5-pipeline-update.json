@@ -1,0 +1,13 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "3 hours to pull a pipeline update. 12 minutes after agents handle the pull.",
+  "stat": {
+    "value": "3 hrs",
+    "label": "Estimated weekly time spent by brokerage ops pulling and formatting deal-status updates manually. With agents running the data pull and formatting, the same deliverable takes 12 minutes of review."
+  },
+  "outro": "Your ops team didn't get faster. The work changed.",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "That's not a productivity win. That's what an agentic ops layer looks like in practice. → Auctus Systems & Ops",
+  "hashtags": ["#opsautomation", "#agenticAI", "#brokerage", "#businessops"]
+}

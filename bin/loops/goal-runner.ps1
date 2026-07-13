@@ -96,7 +96,10 @@ foreach ($f in $files) {
     maxUsd         = $MaxUsdPerGoal
     gitCheckpoint  = $false                        # auto-commit Stop hook handles commits
     requirePlanComplete = $requirePlan             # done = gate green (+ checklist if required)
-    promptTemplate = "Act as the {agent} subagent (see .claude/agents/{agent}.md). Read {goalFile} " +
+    promptTemplate = "Act as the {agent} subagent (see .claude/agents/{agent}.md). " +
+                     "FIRST, if they exist, read your lessons ledgers bin/loops/lessons/$slug.md and " +
+                     "bin/loops/lessons/$owner-content.md and APPLY them - they are hard-won rules from " +
+                     "past runs; do not relearn what they already teach. Then read {goalFile} " +
                      "(the goal + its checklist). Latest gate (authoritative): {gate}. Make ONE verified " +
                      "increment toward the FIRST unchecked objective, confirm it yourself, check that box " +
                      "off in {goalFile} only if it is truly done, then stop. Never auto-send anything. " +

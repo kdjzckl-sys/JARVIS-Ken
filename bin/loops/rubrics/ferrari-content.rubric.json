@@ -1,0 +1,12 @@
+{
+  "_comment": "Judgment rubric for Alt. Ego content (ferrari / midas / pagani) — the Alt. Ego mirror of aston-content.rubric.json. Scores a short-form social post/caption for the persona / self-development brand, judged on stop-power and growth-loop fit, not on length.",
+  "context": "A short-form post/caption for Alt. Ego (identity-intelligence / gamified self-development: Astra, Higher-Self, Brotherhood) across IG / TikTok / YT Shorts / X / Reddit. Faceless, premium, cinematic; speaks to someone building themselves, never hype for hype's sake.",
+  "threshold": 82,
+  "criteria": [
+    { "name": "hook",         "weight": 3, "guide": "First line/frame stops the scroll for the target viewer. 90=cannot-not-watch tension or identity-hit; 60=generic opener; 30=throat-clearing." },
+    { "name": "format_fit",   "weight": 2, "guide": "Shape fits the platform's native form (Shorts pacing, Reddit norms, X brevity). 90=platform-native; 60=cross-posted feel; 30=wrong form for the channel." },
+    { "name": "growth_loop",  "weight": 2, "guide": "Has a reason to share/save/follow — a loop mechanic, not a dead-end post. 90=clear share/save trigger tied to identity; 60=mild; 30=no reason to spread." },
+    { "name": "voice",        "weight": 2, "guide": "Premium, cinematic, faceless; speaks to self-becoming without cringe or guru hype. 90=on-brand and sharp; 60=generic motivational; 30=hype slop or AI tells." },
+    { "name": "payoff",       "weight": 1, "guide": "Delivers a real idea/tension, not just an aesthetic. 90=one genuine insight or turn; 60=thin; 30=empty vibe." }
+  ]
+}

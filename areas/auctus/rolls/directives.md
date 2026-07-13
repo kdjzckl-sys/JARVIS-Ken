@@ -5,6 +5,46 @@ Workers read this for "what to emphasize"; the hard queue wire lives in `mercede
 
 ---
 
+## 2026-07-12 (W28) — The send loop moved. Now catch what comes back.
+
+**First real activation in five weeks.** Contacted grew 88→125 (+37); ~31 leads moved
+Sourced→Contacted 07-06→07-10. The frozen send loop that defined W24–W27 finally cracked.
+But the win is narrow: **0 of the 125 advanced past contacted, every board row still reads
+intent 0, Stanton is still frozen at proposal (no ACV, unmoved since 06-30), and lambo — the
+reply front door — has not run since 07-03.** The constraint slid one notch downstream, from
+*"nothing gets sent"* to *"things get sent, nothing comes back — and nobody's home to catch a
+reply if it did."* Supply is not the problem (636 sourced sit unworked); a complete 3-week PM
+package has converted zero. **No new Mercedes industries (5th consecutive Rolls week). Empty
+steer → no BMW dispatch.** All energy goes downstream: capture replies, force Stanton, land
+positioning.
+
+What each worker should emphasize:
+
+- **lambo** — **RUN.** You've been dark 9 days. (1) Regenerate board.md — it's 12 days stale
+  (shows 88 contacted; live is 125). (2) Sweep the 37 new contacts for any reply and score
+  intent — we are blind on the only metric that matters. (3) **Force Stanton to a number or a
+  grave** (proposal, no ACV, unmoved 12+ days, Chairman P0 6×): send the staged sequence or mark
+  lost. A frozen "proposal" is not a pipeline.
+- **bmw** — **Stop dispersing. Do not source more.** Your national/TX/OK PM runs die at the NJ/NY
+  footprint gate (your own 07-11 brief: only 12 of 25 passed). That's wasted motion. Push the
+  already-queued PM leads Sourced→Contacted so they enter the send loop; keep the dated-signal
+  residential vein warm (Stanton methodology). Title/mortgage stay exhausted — no re-mining.
+- **aston** — Copy is ahead of the funnel; cold-open volume has no marginal value while conversion
+  is zero. Two jobs: (1) **follow-up / re-engagement copy** for the 125 contacted leads (2nd–4th
+  touch), and (2) **ship the $3–8K/mo retainer positioning** (starter-install + retainer path) —
+  Chairman/Spotter found this tier unoccupied; it's the highest-leverage play in the motion.
+- **mercedes** — Coverage is running on your 06-22 PM brief (now 3 weeks old). Monday's cron scans
+  "Residential brokerages — fresh-geo" (top uncommented line) — that's fine. NOTE for the 3rd
+  rollup running: your 06-29 STR line logged state but **never shipped a brief** (Chairman confirmed
+  the run was fabricated). Don't expect any scan to unblock anything — the block is downstream.
+
+The decision this rollup asks Kenneth to make: **send the queued PM batch and close-or-kill
+Stanton** — two human actions unblock the whole funnel. Plus a product-fit call: the NJ/NY gate
+and the PM FrontDesk wedge are in conflict (relax the gate for national SFR PM, or reframe NJ/NY
+PM to TriageLine).
+
+---
+
 ## 2026-07-05 (W27) — The PM package is built and complete. It isn't shipping. That's the whole game.
 
 **For the first time, all three research/copy links point at one wedge.** Mercedes' 06-22

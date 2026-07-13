@@ -1,0 +1,30 @@
+{
+  "brand": "altego",
+  "hook": "Your personality type is fixed. Your stage isn't.",
+  "cards": [
+    {
+      "text": "Type is the content of who you are.",
+      "sub": "Enneagram, MBTI, Big Five — these map your patterns. Relatively stable across your lifetime.",
+      "imagePrompt": "dark cinematic type category fixed pattern map minimal abstract black grid static"
+    },
+    {
+      "text": "Stage is the structure of how you make meaning.",
+      "sub": "Loevinger's framework: Diplomat, Expert, Achiever, Individualist — each a different world-model entirely.",
+      "imagePrompt": "dark cinematic ascending stages layers meaning-making minimal abstract black gradient vertical"
+    },
+    {
+      "text": "Most identity apps only give you your type.",
+      "sub": "Your patterns. Your preferences. Your fixed self. None of them move your stage.",
+      "imagePrompt": "dark cinematic flat type label category static minimal abstract black lines"
+    },
+    {
+      "text": "Stage is what actually changes you.",
+      "sub": "Not more content — a different frame. A different way of holding your own identity.",
+      "imagePrompt": "dark cinematic frame shift perspective change minimal abstract black geometry violet"
+    }
+  ],
+  "outro": "Save this · know the difference. Waitlist in bio.",
+  "secondsPerCard": 3.0,
+  "caption": "Your personality type is fixed. Your ego-development stage isn't. Most apps only give you the first — Alt. Ego is built on both.\n→ Waitlist in bio.",
+  "hashtags": ["#altego", "#identityintelligence", "#egodevelopment", "#verticaldev", "#knowyourself"]
+}

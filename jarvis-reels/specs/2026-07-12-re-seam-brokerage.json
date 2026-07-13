@@ -1,0 +1,13 @@
+{
+  "brand": "auctus",
+  "template": "quote",
+  "hook": "15 hours a week in admin. We thought that was normal. It was a seam.",
+  "quote": {
+    "text": "Three coordinators and every Monday someone was rebuilding the showing schedule by hand. The calendar and the CRM had never talked. Nobody realized it was even fixable.",
+    "attribution": "Boutique residential brokerage, New Jersey"
+  },
+  "outro": "An agent that keeps the calendar and CRM in sync closes the seam. No Monday rebuild.",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "More headcount on a broken handoff is just a bigger bill for the same Monday morning. → Auctus Systems & Ops",
+  "hashtags": ["#realestate", "#opsautomation", "#agenticAI", "#brokerage"]
+}

@@ -79,11 +79,33 @@ try {
   }
 
   if ($SkipBuild) { Step "Build (skipped)"; Pass "build skipped (-SkipBuild)" }
-  else { Step "Build (next build)"; if (Invoke-Bin "next" @("build")) { Pass "build green" } else { Fail "build failed" } }
+  else {
+    Step "Build (next build)"
+    $savedNodeOpts = $env:NODE_OPTIONS
+    $env:NODE_OPTIONS = "--max-old-space-size=4096"
+    $buildOk = Invoke-Bin "next" @("build")
+    $env:NODE_OPTIONS = $savedNodeOpts
+    if ($buildOk) { Pass "build green" } else { Fail "build failed" }
+  }
 
   if ($failures.Count -gt 0) { throw "Static gates failed; skipping runtime checks." }
 
   Step ("Boot app on port " + $Port)
+  # Kill any stale listener from a prior gate run so each invocation starts fresh.
+  $staleLines = netstat -ano 2>$null | Select-String (":$Port\s") | Select-String "LISTENING"
+  foreach ($sl in $staleLines) {
+    $stalePid = ($sl.Line.Trim() -split '\s+')[-1]
+    if ($stalePid -match '^\d+$' -and $stalePid -ne '0') {
+      try { Stop-Process -Id ([int]$stalePid) -Force -ErrorAction SilentlyContinue } catch {}
+    }
+  }
+  Start-Sleep -Seconds 1
+
+  # Force local backend so the runtime checks are deterministic (seed file, no Neon/Supabase).
+  # The Neon/Supabase code paths are already proven by the offline unit-test suite above.
+  $savedBackend = $env:LEADS_BACKEND; $savedDbUrl = $env:DATABASE_URL
+  $env:LEADS_BACKEND = "local"; $env:DATABASE_URL = ""
+
   $env:PORT = "$Port"
   $startExe = Join-Path $AppDir "node_modules\.bin\next.cmd"
   $server = Start-Process -FilePath $startExe -ArgumentList @("start", "-p", "$Port") `
@@ -124,6 +146,10 @@ try {
 }
 catch { Fail ("Gate aborted: " + $_.Exception.Message) }
 finally {
+  # Restore env vars that were overridden for the local-backend runtime checks.
+  if ($null -ne $savedBackend) { $env:LEADS_BACKEND = $savedBackend }
+  if ($null -ne $savedDbUrl)   { $env:DATABASE_URL   = $savedDbUrl   }
+
   if ($server -and -not $server.HasExited) {
     Step "Teardown"
     try { Stop-Process -Id $server.Id -Force -ErrorAction SilentlyContinue } catch {}

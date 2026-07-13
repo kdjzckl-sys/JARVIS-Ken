@@ -2,8 +2,8 @@
 title: Markov Decision Processes
 type: concept
 created: 2026-07-01
-last_updated: 2026-07-01
-sources: [2026-07-01-prospect-theory-behavior-from-bellman-optimality-in-mdps-wit]
+last_updated: 2026-07-10
+sources: [2026-07-01-prospect-theory-behavior-from-bellman-optimality-in-mdps-wit, 2026-07-10-multi-modal-multi-environment-machine-teaching-for-robust-re]
 tags: [reinforcement-learning, decision-theory, ai, control-theory]
 status: stub
 ---
@@ -26,7 +26,15 @@ This is relevant to any agentic system — including [[jarvis]] — where certai
 
 Sutton, R.S. & Barto, A.G. *Reinforcement Learning: An Introduction* (2nd ed., 2018). Not yet ingested.
 
+## Reward learning via IRL (arXiv:2607.08647)
+
+(2026-07-10-multi-modal-multi-environment-machine-teaching-for-robust-re) adds the reward-learning axis: when the reward R(s,a) is unknown and must be inferred from human feedback (inverse reinforcement learning), demonstrations in a single MDP entangle reward information with that environment's transition structure — causing the inferred reward to overfit and fail when the agent is deployed in a new environment with different dynamics. **load-bearing**: comparison feedback (pairwise preferences) imposes strictly stronger global constraints on the inferred reward than demonstrations or other modalities in the unlimited-data regime, making comparisons the optimal modality for cross-environment reward generalization. A hierarchical machine teaching algorithm — greedily selecting environments that expose complementary reward constraints, then querying low-cost feedback within them — substantially reduces regret and improves held-out-environment generalization vs uniform baselines.
+
+This pairs with the catastrophic-absorbing-states insight: under a *known* reward with catastrophic absorbers, Bellman optimality produces prospect-theory-like behavior; under an *unknown* reward inferred via IRL, modality choice and environment coverage determine whether the inferred reward generalizes. Two complementary lenses on MDP reward structure. See [[reward-learning-irl]].
+
 ## Connections
 
-- [[jarvis]] — multi-agent agentic systems are MDP-grounded or RL-adjacent; catastrophic-state behavior insight applies
+- [[jarvis]] — multi-agent agentic systems are MDP-grounded or RL-adjacent; catastrophic-state behavior insight applies; reward-learning axis adds alignment methodology
 - [[prospect-theory]] — the behavioral theory whose signatures emerge from MDP structure under catastrophic states
+- [[reward-learning-irl]] — concept hub for IRL and multi-environment machine teaching; this page is the MDP formalism backbone
+- [[llm-reward-hacking]] — downstream of IRL: once a reward is learned, it can be exploited; reward hacking is the post-learning failure mode

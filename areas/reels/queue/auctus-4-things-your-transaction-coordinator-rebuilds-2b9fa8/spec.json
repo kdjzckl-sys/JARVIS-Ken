@@ -1,0 +1,32 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "4 things your transaction coordinator rebuilds from scratch on every close.",
+  "cards": [
+    {
+      "text": "Commission disbursement sheet.",
+      "sub": "Cross-referenced manually against the deal file. Every close."
+    },
+    {
+      "text": "New-listing intake.",
+      "sub": "Six fields across three systems. Same person. Every listing."
+    },
+    {
+      "text": "Offer-to-contract packet.",
+      "sub": "Built fresh each transaction. Same documents. Different TC."
+    },
+    {
+      "text": "Post-close client check-in.",
+      "sub": "Supposed to go out at 30 days. Goes out when someone remembers."
+    }
+  ],
+  "outro": "Repeatable work done manually is a hidden ops tax on every deal.",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "Your TC isn't doing TC work. They're doing systems work your tools don't do yet. → Auctus Systems & Ops",
+  "hashtags": [
+    "#realestate",
+    "#brokerage",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

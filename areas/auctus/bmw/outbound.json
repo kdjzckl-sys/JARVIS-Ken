@@ -1,18 +1,18 @@
 {
-  "updated": "2026-07-08T14:44:04.729Z",
+  "updated": "2026-07-10T15:44:27.286Z",
   "window": {
     "stages": [
       "sourced",
       "contacted"
     ],
-    "leads_in_window": 719
+    "leads_in_window": 736
   },
-  "verified": 212,
-  "blocked": 507,
+  "verified": 207,
+  "blocked": 529,
   "handed_to_lambo": 0,
   "routed": {
     "cruise": {
-      "count": 203,
+      "count": 198,
       "leads": [
         "bond-new-york",
         "core-real-estate",
@@ -58,16 +58,16 @@
         "commonwealth-title-monmouth-agency-inc",
         "allied-title-llc",
         "kika-abstract-llc",
-        "cornerstone-abstract-title-agency",
         "monarch-title-agency-inc",
-        "reliant-land-services-llc",
         "bond-street-mortgage-llc",
         "faze-one-funding-llc",
-        "block-financial-resources-llc"
+        "block-financial-resources-llc",
+        "hqm-loans-high-quality-mortgage",
+        "sutton-equity-sutton-property-management"
       ]
     },
     "apex": {
-      "count": 67,
+      "count": 65,
       "leads": [
         "core-real-estate",
         "the-modlin-group",
@@ -93,8 +93,6 @@
         "gemini-abstract-llc",
         "essex-abstracting-associates-llc",
         "kika-abstract-llc",
-        "cornerstone-abstract-title-agency",
-        "reliant-land-services-llc",
         "bond-street-mortgage-llc",
         "faze-one-funding-llc",
         "block-financial-resources-llc",
@@ -118,7 +116,9 @@
         "mig-real-estate",
         "salem-oak-title-agency-inc",
         "enterprise-search-abstract-inc",
-        "ams-mortgage-services-inc"
+        "ams-mortgage-services-inc",
+        "presidential-title-agency-inc",
+        "bmg-abstracting-llc"
       ]
     },
     "paddock": {
@@ -906,20 +906,17 @@
     {
       "lead_id": "cornerstone-abstract-title-agency",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "pass",
         "phone": "pass",
         "social": "pass",
         "compliance": "pass"
       },
       "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise",
-        "apex"
-      ],
+      "verified": false,
+      "channels": [],
       "followup": false,
-      "blocked_reason": null
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "monarch-title-agency-inc",
@@ -941,20 +938,17 @@
     {
       "lead_id": "reliant-land-services-llc",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "pass",
         "phone": "pass",
         "social": "pass",
         "compliance": "pass"
       },
       "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise",
-        "apex"
-      ],
+      "verified": false,
+      "channels": [],
       "followup": false,
-      "blocked_reason": null
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "bond-street-mortgage-llc",
@@ -10846,23 +10840,6 @@
       "blocked_reason": "unreachable"
     },
     {
-      "lead_id": "r2m-realty-inc-ready-to-move",
-      "checks": {
-        "icp": "pass",
-        "email": "pass",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
       "lead_id": "kza-realty-group-inc",
       "checks": {
         "icp": "pass",
@@ -11121,23 +11098,6 @@
       "blocked_reason": null
     },
     {
-      "lead_id": "medical-clinic-of-houston-llp",
-      "checks": {
-        "icp": "pass",
-        "email": "pass",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
       "lead_id": "metropolitan-family-health-network",
       "checks": {
         "icp": "pass",
@@ -11190,23 +11150,6 @@
       "blocked_reason": null
     },
     {
-      "lead_id": "associatesmd-medical-group",
-      "checks": {
-        "icp": "pass",
-        "email": "pass",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
       "lead_id": "alliance-community-healthcare",
       "checks": {
         "icp": "pass",
@@ -11241,23 +11184,6 @@
       "blocked_reason": null
     },
     {
-      "lead_id": "physicians-primary-care-of-southwest-florida",
-      "checks": {
-        "icp": "pass",
-        "email": "pass",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
       "lead_id": "completecare-health-network",
       "checks": {
         "icp": "pass",
@@ -11276,23 +11202,6 @@
     },
     {
       "lead_id": "monmouth-family-health-center",
-      "checks": {
-        "icp": "pass",
-        "email": "pass",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "genesis-medical-associates-inc",
       "checks": {
         "icp": "pass",
         "email": "pass",
@@ -11397,13 +11306,347 @@
       "channels": [],
       "followup": false,
       "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "nyc-mobile-auto-detailing",
+      "checks": {
+        "icp": "fail",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "barrys-auto-body",
+      "checks": {
+        "icp": "fail",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "jerry-son-auto-service",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "diamond-finish-detailing",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "deluxe-detailing-nyc",
+      "checks": {
+        "icp": "fail",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "elite-motorsports",
+      "checks": {
+        "icp": "fail",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "johnnys-auto-body",
+      "checks": {
+        "icp": "fail",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "exclusive-auto-detailing-coating",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "essential-auto-care",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "westchester-ave-carwash-and-lube",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "li-car-guys",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "lit-long-island-tire",
+      "checks": {
+        "icp": "fail",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "pips-auto-detailing",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "salerno-service-station",
+      "checks": {
+        "icp": "fail",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "d-h-auto-body",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "chris-breezy-customs",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "ks-detailing-ceramic-coating",
+      "checks": {
+        "icp": "fail",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "yp-auto-detail",
+      "checks": {
+        "icp": "fail",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "perrys-auto-detailing",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "fresh-details",
+      "checks": {
+        "icp": "fail",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "shore-view-property-management",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "r2m-realty-inc-ready-to-move",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
     }
   ],
   "_engine": {
     "mode": "heuristic-local",
     "blocked_reasons": {
-      "unreachable": 155,
-      "icp": 352
+      "icp": 374,
+      "unreachable": 155
     },
     "note": "Heuristic gate from deal channels/qual/notes — no live deliverability/identity/consent verification (needs enrichment). Nothing was sent."
   }

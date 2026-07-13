@@ -3,12 +3,16 @@ owner: stark
 verify: ultron
 gate: cmd `powershell -NoProfile -ExecutionPolicy Bypass -File bin/loops/gates/propsignal-smoke.ps1` exits 0
 require_checklist: true
-status: blocked
+status: active
 review: once
-<!-- BLOCKED 2026-07-05 (JARVIS): all code done; the ONE open box (P1 live-connector) is
-Kenneth-blocked on a partner API key, not code. It re-dispatched Stark 24 no-op rounds. Set
-to `blocked` so the nightly goal-runner stops burning tokens; flip back to `active` the moment
-a connector key lands in .streamlit/secrets.toml. Free-leads/UI work moved to goals/propsignal-freeleads.md. -->
+<!-- REOPENED 2026-07-12 (JARVIS, Kenneth directive): the P0 security shell (auth/email/billing)
+is done. This loop now drives the ENTERPRISE-UX + LIVE-LEADS sprint (§P2 below) — all loopable
+code, none of it key-blocked. The old 24-round HALT was the connector key; that is now UNBLOCKED
+via a keyless gov-data path (Vision brief 2026-07-12-propsignal-rentcast-free-alternative.md), so
+the connector work is code again, not Kenneth's-hands. Only the RentCast FREE-tier key (listing-
+status gate) + Stripe/Resend keys remain Kenneth's-hands (§Kenneth's hands). Run model unchanged:
+auth/billing/secrets surfaces = reviewed Stark+Ultron sprints; UI/search/map/CRM/enterprise-shell
+= loop-safe. Ultron (verify) gates every new outbound surface (the gov-data connector). -->
 
 
 Repo: `C:\Users\lionelke\Downloads\Prop-Signal-AI` (the DASH repo — NOT the space-name
@@ -114,3 +118,53 @@ provider, DNS) per `DEPLOY.md`. See `goals/README.md` "honest rule".
   - Add any available key to `.streamlit/secrets.toml`, then re-run the smoke gate: `powershell -File bin/loops/gates/propsignal-smoke.ps1`. Exit 0 on step 8 (at least 1 connector live + no drift) = P1 checkbox can be checked.
 - Friday deploy per `DEPLOY.md` + `deploy/SETUP_FIRST_DEPLOY.md`: prod env vars, Supabase Auth
   provider + Site/Redirect URLs, confirm migration 013 (domain allowlist) applied, DNS, smoke test.
+
+## P2 — Enterprise UX + live-leads sprint (2026-07-12, Kenneth directive) — THE ACTIVE WORK
+This is now the loop's job. Smoke gate stays green every increment; each box is checked only when
+the fix is real and verified in the running app (not just typechecks). No AI-slop copy anywhere —
+enterprise-grade, luxury/professional tone, finance-native restraint. Ground truth for "live leads"
+= the loop-sourced leads (propsignal-freeleads + this engine), NOT demo/seed rows.
+
+- [ ] **De-slop ALL UI copy** — remove every "AI"-flavored placeholder/marketing-slop string across
+      the app (buttons, empty states, tooltips, headers). Audit `web/` for "AI", "powered by",
+      "magic", "reporting" placeholders; rewrite to concrete, operator-grade labels.
+- [ ] **Luxury/enterprise reskin** — premium, professional, dark, finance-native. Typography +
+      spacing + component polish so it reads as an enterprise SaaS, not a demo. Keep it consistent
+      across every route (dashboard, discover, explore, CRM, source library, settings).
+- [ ] **Search bar → real searches** — clicking a suggestion runs an ACTUAL search, not a dead
+      prompt. Fix the placeholder: the explore/lead search says **"Enter what leads you want"**
+      (NOT "enter reporting" / "enter a query"). Suggestions are executable, not decorative.
+- [ ] **Explore AI-planner works** — generates a real plan from the prompt and the suggestions it
+      offers actually resolve to a plan + lead pull. Today it does nothing; make it functional end-to-end.
+- [ ] **Discover works** — suggestions find leads and Discover can pull leads (via the gov-data /
+      free connector below). Same for the **Source library** and **Saved searches** — each must
+      behave as expected (save, list, re-run), not just render.
+- [ ] **Map loads on-site** — replace the broken/partial map so it fully loads and renders in the
+      live app (leads/territory plotted). Pick a maptile path that works without a paid key.
+- [ ] **CRM upgrade** — beyond the current CRM: per-contact **last-touch date**, **notes from prior
+      interactions**, and an **interaction history/timeline**. Wire to the existing CRM schema
+      (`web/app/(app)/crm/...`); add columns/migration only if needed (Ultron gates schema/RLS).
+- [ ] **Activity bar shows real signal** — surface actual searches run + lead-count fluctuations
+      over time, not a static/fake bar.
+- [ ] **Settings polish** — make the settings page presentable/enterprise-grade (Kenneth adds the
+      real integrations; this box is layout/UX only).
+- [ ] **Free gov-data connector (replaces paid RentCast for details/enrichment)** — build
+      `connectors/parcel_gov.py` (BaseConnector, state-routed ArcGIS/Socrata REST → RawLead, populate
+      `apn`) + thin `connectors/census.py` + `connectors/hud_fmr.py` enrichers, per Vision brief
+      `wiki/raw/agents/vision/2026-07-12-propsignal-rentcast-free-alternative.md`. Port the SSRF-guard
+      + per-host throttle (mirror saas-lead-gen `safeFetch`/politeness). Value/rent = **labeled
+      benchmark** (last sale + assessed + ACS/HPI), NEVER called "AVM". Keys via `_config.get_secret`.
+      Ultron gates this new outbound surface before it lands. NJ owner-name is Daniel's-Law redacted
+      in the statewide composite — document the gap, don't fake it.
+- [ ] **Purge the 44 seed leads (verify-first)** — PropSignal must run on live loop-sourced leads
+      only. Query the Supabase leads table, CONFIRM the 44 are old/seed/demo rows (not real
+      loop-sourced leads) BEFORE deleting, then remove them so the enterprise view shows only live
+      leads. If any of the 44 look real, STOP and flag Kenneth — do not blind-delete.
+- [ ] **Convert to enterprise product (retire demo mode)** — no demo path; the app is a live
+      enterprise product running on real loop-sourced leads. Remove/guard any remaining demo-mode
+      seams so a real org logs in and sees live leads sourced by the loops.
+
+<!-- The ONE remaining Kenneth's-hands item for connectors: RentCast FREE 50/mo key for the live
+     listing-status EXCLUSION gate ONLY (no free substitute for near-real-time MLS status — Vision
+     brief gap #1). Everything else on the connector path is now loopable via free gov data. -->
+

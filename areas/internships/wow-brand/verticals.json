@@ -1,0 +1,55 @@
+{
+  "_comment": "Canonical WOW Brand podcast-guest vertical taxonomy — SINGLE SOURCE OF TRUTH. The cockpit filters, the nightly sourcing chain (wow-nightly.ps1), and the ICP all read/mirror this. `slug` is the exact string written to wow_leads.vertical; `terms` seed the bmw source prompt. Add a vertical here and it appears in the cockpit dropdown automatically (local reads this file via /api/verticals; the Vercel app mirrors it in src/lib/verticals.ts).",
+  "groups": [
+    {
+      "group": "Auto & Trades",
+      "verticals": [
+        { "slug": "automotive", "label": "Automotive", "terms": "car washes, auto repair, detailing, tire, body shops, mechanics" },
+        { "slug": "services", "label": "Home & Trade Services", "terms": "HVAC, plumbing, electrical, landscaping, cleaning, contractors, movers, pest control, roofing" }
+      ]
+    },
+    {
+      "group": "Retail & Personal Care",
+      "verticals": [
+        { "slug": "retail", "label": "Retail / Personal Care", "terms": "specialty retail, salons, barbers, spas, gyms & fitness studios, bookshops, bakeries" }
+      ]
+    },
+    {
+      "group": "Fashion & Beauty",
+      "verticals": [
+        { "slug": "fashion", "label": "Beauty & Fashion", "terms": "apparel boutiques, independent fashion designers, beauty & cosmetics brands, skincare labels" },
+        { "slug": "footwear", "label": "Shoes / Footwear", "terms": "shoe boutiques, sneaker shops, custom & handmade footwear makers" },
+        { "slug": "handbags", "label": "Handbags & Leather", "terms": "handbag designers, leather-goods makers, bag & accessory boutiques" },
+        { "slug": "eyewear", "label": "Sunglasses / Eyewear", "terms": "eyewear boutiques, sunglass brands, independent opticians with a house label" }
+      ]
+    },
+    {
+      "group": "Jewelry & Fragrance",
+      "verticals": [
+        { "slug": "jewelry", "label": "Jewelry", "terms": "fine & costume jewelers, jewelry designers, goldsmiths, bespoke jewelry ateliers" },
+        { "slug": "watches", "label": "Watches", "terms": "watch dealers, independent watchmakers, vintage & pre-owned watch shops" },
+        { "slug": "perfume", "label": "Perfume & Fragrance", "terms": "independent perfumers, niche fragrance houses, apothecaries & scent studios" }
+      ]
+    },
+    {
+      "group": "Gifts & Paper",
+      "verticals": [
+        { "slug": "giftware", "label": "Trinkets & Gifts", "terms": "gift shops, curio & novelty stores, home-trinket & tchotchke boutiques" },
+        { "slug": "stationery", "label": "Stationery & Paper", "terms": "stationery shops, letterpress & print studios, paper-goods makers" }
+      ]
+    },
+    {
+      "group": "Food & Drink",
+      "verticals": [
+        { "slug": "cafe", "label": "Cafes & Coffee", "terms": "coffee shops, cafes, specialty roasters, tea houses, dessert bars" },
+        { "slug": "hospitality", "label": "Restaurants & Bars", "terms": "owner-run restaurants, bars, cocktail lounges, wine bars, breweries" }
+      ]
+    },
+    {
+      "group": "Founders",
+      "verticals": [
+        { "slug": "founder", "label": "Entrepreneurs / Disruptors", "terms": "founders of disruptive or fast-growing businesses in ANY industry — a bold origin story, a category-breaking model, or visible momentum worth a podcast segment" }
+      ]
+    }
+  ]
+}

@@ -24,6 +24,7 @@
   header h1{margin:0;font-size:15px;font-weight:600;letter-spacing:.3px}
   header h1 b{color:var(--gold);font-weight:700}
   header .sub{color:var(--faint);font-size:12px;margin-left:10px;font-weight:400}
+  header .sub .ro{color:var(--amber);font-weight:600}
   .stats{display:flex;align-items:center;gap:18px}
   .stat{text-align:right;line-height:1.1}
   .stat .n{font-size:18px;font-weight:700}
@@ -128,10 +129,7 @@
   <section class="list">
     <div class="filters">
       <input id="q" placeholder="Search business, owner, hook…" autocomplete="off">
-      <select id="fVert"><option value="">All verticals</option>
-        <option value="automotive">Automotive</option>
-        <option value="retail">Retail / Food</option>
-        <option value="services">Services</option></select>
+      <select id="fVert"><option value="">All verticals</option></select>
       <select id="fWork"><option value="">All status</option>
         <option value="new">New</option><option value="contacted">Contacted</option>
         <option value="booked">Booked</option><option value="dead">Dead</option></select>
@@ -149,14 +147,46 @@
 </main>
 
 <script>
-let LEADS = [], SEL = null;
+let LEADS = [], SEL = null, CFG = {canWrite:true, region:'NY'}, VLABEL = {};
 const $ = s => document.querySelector(s);
 const esc = s => (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const vlabel = v => VLABEL[v] || v || '';
+
+// Build the vertical filter from the canonical taxonomy (/api/verticals), plus any
+// slug present in the data but not in the taxonomy (under "Other"), so no lead hides.
+async function buildVerticalFilter(){
+  let tax = {groups:[]};
+  try{ tax = await (await fetch('/api/verticals')).json(); }catch(e){}
+  const sel = $('#fVert'); if(!sel) return;
+  const cur = sel.value, seen = new Set();
+  VLABEL = {};
+  let html = '<option value="">All verticals</option>';
+  for(const g of (tax.groups||[])){
+    html += `<optgroup label="${esc(g.group)}">`;
+    for(const v of (g.verticals||[])){
+      seen.add(v.slug); VLABEL[v.slug] = v.label;
+      html += `<option value="${esc(v.slug)}">${esc(v.label)}</option>`;
+    }
+    html += '</optgroup>';
+  }
+  const extra = [...new Set(LEADS.map(l=>l.vertical).filter(v=>v && !seen.has(v)))].sort();
+  if(extra.length){
+    html += '<optgroup label="Other">';
+    for(const v of extra) html += `<option value="${esc(v)}">${esc(v)}</option>`;
+    html += '</optgroup>';
+  }
+  sel.innerHTML = html; sel.value = cur;
+}
 
 async function load(){
-  LEADS = await (await fetch('/api/leads')).json();
+  try{ CFG = await (await fetch('/api/config')).json(); }catch(e){}
+  const r = await fetch('/api/leads'); const data = await r.json();
+  if(!r.ok){ $('#rows').innerHTML = `<div style="padding:24px;color:var(--red)">${esc(data.error||'load failed')}</div>`; return; }
+  LEADS = data;
+  await buildVerticalFilter();
   renderStats(); renderList();
-  $('#sub').textContent = LEADS.length + ' verified NJ/NY owners';
+  $('#sub').innerHTML = LEADS.length + ' verified ' + esc(CFG.region||'') + ' owners'
+    + (CFG.canWrite ? '' : ' <span class="ro">· READ-ONLY — add SUPABASE_SERVICE_KEY to mark status</span>');
 }
 function counts(){
   const c={new:0,contacted:0,booked:0,dead:0};
@@ -193,7 +223,7 @@ function renderList(){
       <div class="who"><div class="biz">${esc(l.business)}</div>
         <div class="own">${esc(l.owner)}${l.city?' · '+esc(l.city):''}</div></div>
       <div class="tags">
-        <span class="chip v">${esc(l.vertical)}</span>
+        <span class="chip v">${esc(vlabel(l.vertical))}</span>
         ${cf?`<span class="chip ${cf==='high'?'high':'med'}">${cf}</span>`:''}
         <span class="dot ${l.work}" title="${l.work}"></span></div>
     </div>`;
@@ -236,7 +266,7 @@ async function openLead(slug){
       <div class="biz">${esc(l.business)}</div>
       <div class="own">${esc(l.owner)}${l.title?' — '+esc(l.title):''}${l.city?' · '+esc(l.city):''}</div>
       <div class="meta">
-        <span class="chip v">${esc(l.vertical)}</span>
+        <span class="chip v">${esc(vlabel(l.vertical))}</span>
         ${cf?`<span class="chip ${cf==='high'?'high':'med'}">${cf} confidence</span>`:''}
         <span class="channel">${o.channel}</span>
         ${l.ig_followers?`<span class="chip">IG ${esc(l.ig_followers)}</span>`:''}
@@ -246,7 +276,7 @@ async function openLead(slug){
       <div class="contact">
         ${l.phone?`<a class="cbtn call" href="${phoneHref}"><span><small>Call</small><br>${esc(l.phone)}</span></a>`:''}
         ${l.email?`<button class="cbtn" data-copy="${esc(l.email)}"><span><small>Email · copy</small><br>${esc(l.email)}</span></button>`:''}
-        ${ig?`<a class="cbtn" href="https://instagram.com/${ig}" target="_blank"><span><small>Instagram</small><br>@${ig}</span></a>`:''}
+        ${ig?`<a class="cbtn" href="https://instagram.com/${encodeURIComponent(ig)}" target="_blank" rel="noopener noreferrer"><span><small>Instagram</small><br>@${esc(ig)}</span></a>`:''}
       </div>
 
       <div class="block hook"><h3>The hook</h3><div class="txt">${esc(l.hook)}</div></div>
@@ -288,20 +318,24 @@ function copy(text, el){
   });
 }
 async function setWork(l,w){
+  if(!CFG.canWrite) return flashSaved('read-only — add service key');
   l.work=w;
   await post({slug:l.slug, phone:l.phone, work:w, note:l.note||''});
   renderStats(); openLead(l.slug); flashSaved();
 }
 async function saveNote(l){
+  if(!CFG.canWrite) return;
   l.note=$('#note').value;
   await post({slug:l.slug, phone:l.phone, work:l.work, note:l.note});
   flashSaved();
 }
-function flashSaved(){ const s=$('#saved'); if(!s)return; s.classList.add('show');
-  setTimeout(()=>s.classList.remove('show'),1200); }
+function flashSaved(msg){ const s=$('#saved'); if(!s)return;
+  s.textContent = msg || 'saved ✓'; s.style.color = msg ? 'var(--amber)' : 'var(--green)';
+  s.classList.add('show'); setTimeout(()=>s.classList.remove('show'),1400); }
 async function post(body){
-  await fetch('/api/work',{method:'POST',headers:{'content-type':'application/json'},
+  const r = await fetch('/api/work',{method:'POST',headers:{'content-type':'application/json'},
     body:JSON.stringify(body)});
+  if(r.status===403){ CFG.canWrite=false; flashSaved('read-only — add service key'); }
 }
 
 ['q','fVert','fWork','fConf'].forEach(id=>$('#'+id).addEventListener('input',renderList));

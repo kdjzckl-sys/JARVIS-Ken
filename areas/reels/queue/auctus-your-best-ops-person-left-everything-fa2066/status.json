@@ -3,12 +3,11 @@
   "slug": "your-best-ops-person-left-everything",
   "title": "Your best ops person left. Everything they knew walked out with them.",
   "brand": "auctus",
-  "template": "quote",
   "platforms": [
     "linkedin",
     "instagram"
   ],
-  "status": "rendered",
+  "status": "changes_requested",
   "caption": "The biggest ops risk isn't your software. It's the process that lives only in one person's head. → Auctus Systems & Ops",
   "hashtags": [
     "#opsautomation",
@@ -18,5 +17,6 @@
     "#smallbusiness"
   ],
   "createdAt": "2026-07-08T16:25:49.038Z",
-  "updatedAt": "2026-07-08T16:25:49.038Z"
+  "updatedAt": "2026-07-08T23:58:16.862Z",
+  "feedback": "Animations is too fast, improve hook and content. Focus on what value Auctus brings to Real Estate companies mainly but you can branch out into other industries. Too many words"
 }

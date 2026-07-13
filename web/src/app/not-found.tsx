@@ -8,7 +8,7 @@ export default function NotFound() {
         Not here.
       </h1>
       <p className="text-sm text-text-muted">
-        Either it doesn't exist yet, or you haven't written it.
+        Either it doesn&apos;t exist yet, or you haven&apos;t written it.
       </p>
       <Link
         href="/"

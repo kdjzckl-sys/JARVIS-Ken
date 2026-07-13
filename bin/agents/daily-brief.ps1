@@ -77,6 +77,19 @@ if (-not $briefText -and (Test-Path $ChairmanRuntime)) {
     }
 }
 
+# --- 1b. Loop health (what fired / what died overnight) ----------------------
+# Deterministic health line from bin/loops/loop-health.ps1 (reads the scheduler).
+# Best-effort: if it fails, the brief still ships without the health block.
+$healthMd = $null
+try {
+    $healthScript = Join-Path $RepoRoot "bin\loops\loop-health.ps1"
+    if (Test-Path $healthScript) {
+        $healthMd = (& powershell -NoProfile -ExecutionPolicy Bypass -File $healthScript -Markdown 2>$null |
+                     Where-Object { $_ -notmatch '^loop-health:' }) -join "`n"
+        if ([string]::IsNullOrWhiteSpace($healthMd)) { $healthMd = $null }
+    }
+} catch { $healthMd = $null }
+
 # --- 2. Load the morning digest (markets/personal lines) ---------------------
 $digestText = $null
 $digestRel  = $null
@@ -175,6 +188,12 @@ if (-not $briefText) {
     }
 }
 
+if ($healthMd) {
+    [void]$sb.AppendLine("## Loop health")
+    [void]$sb.AppendLine($healthMd)
+    [void]$sb.AppendLine("")
+}
+
 [void]$sb.AppendLine("## Open loops")
 [void]$sb.AppendLine("- Inbox: $inboxPending item(s) pending ``/morning`` routing.")
 if ($digestNeeds) {
@@ -184,6 +203,20 @@ if ($digestNeeds) {
 }
 [void]$sb.AppendLine($END)
 $managed = $sb.ToString().TrimEnd()
+
+# --- 4b. No-stomp guard ------------------------------------------------------
+# If we found NO brief this run but today's note already holds a REAL brief (a
+# prior run delivered it), do not overwrite it with the "no brief found"
+# placeholder. This kills the ordering race where daily-brief fires before the
+# Chairman finishes -- exactly what happened on the 2026-07-08 batch-wake pileup.
+if (-not $briefText -and (Test-Path $DailyPath)) {
+    $cur = Get-Content $DailyPath -Raw -Encoding UTF8
+    $m = [regex]::Match($cur, "(?s)$([regex]::Escape($START))(.*?)$([regex]::Escape($END))")
+    if ($m.Success -and (($m.Groups[1].Value -match 'Chairman steer') -or ($m.Groups[1].Value -match '(?m)^\s*1\.\s+\S'))) {
+        Write-Host "daily-brief: no brief this run, but today's note already holds one -- preserving it (no stomp)."
+        exit 0
+    }
+}
 
 # --- 5. Write / update the daily note ----------------------------------------
 # Human-owned sections live OUTSIDE the managed block and are never touched on

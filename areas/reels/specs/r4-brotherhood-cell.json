@@ -1,0 +1,30 @@
+{
+  "brand": "altego",
+  "hook": "Your Brotherhood isn't a group chat. It's a cell.",
+  "cards": [
+    {
+      "text": "Most accountability is passive observation.",
+      "sub": "A Slack channel. A shared note. Watching someone else post wins while you scroll.",
+      "imagePrompt": "dark cinematic passive crowd distant observation minimal abstract black shadow"
+    },
+    {
+      "text": "Brotherhood is a social accountability cell.",
+      "sub": "A feed. A score. A network. Inner circle is invite-only — your people, your standard.",
+      "imagePrompt": "dark cinematic tight inner circle structure minimal abstract black architectural violet"
+    },
+    {
+      "text": "You post proof. Not content.",
+      "sub": "Kept commitments. On-time or late. The feed is a ledger — not a highlight reel.",
+      "imagePrompt": "dark cinematic ledger record commitment proof minimal abstract black grid precision"
+    },
+    {
+      "text": "Your score is built from what you did.",
+      "sub": "Not what you said. Not what you posted. What you actually completed.",
+      "imagePrompt": "dark cinematic score metric completion data minimal abstract precision black violet"
+    }
+  ],
+  "outro": "Save this · hold the standard. Waitlist in bio.",
+  "secondsPerCard": 2.8,
+  "caption": "Brotherhood isn't a group chat. It's a social accountability cell — feed, score, network — built on kept commitments, not content.\n→ Waitlist in bio.",
+  "hashtags": ["#altego", "#identityintelligence", "#accountability", "#brotherhood", "#knowyourself"]
+}

@@ -121,7 +121,7 @@ export default async function CadencePage() {
               <CardBody>
                 <p className="text-sm text-text">{cadence.bufferWhen}</p>
                 <p className="mt-2 text-xs text-text-muted">
-                  If a buffer is empty, it's empty. Don't fill it.
+                  If a buffer is empty, it&apos;s empty. Don&apos;t fill it.
                 </p>
               </CardBody>
             </Card>

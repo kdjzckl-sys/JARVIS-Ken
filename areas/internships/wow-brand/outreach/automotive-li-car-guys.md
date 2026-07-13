@@ -1,29 +1,23 @@
-LI Car Guys | Joe (Owner/Founder) | Holbrook, NY | 631-459-6760 | IG @licarguys | confidence: med
+LI Car Guys | Joe (Owner/Founder) | Holbrook, NY | 631-459-6760 | IG @licarguys (~14K) | confidence: med
 
-**Hook:** Grew from solo mobile-detailing routes in 2016 into a full protection shop with 14K IG followers — built entirely on repeat customers and referrals
+**The hook:** Grew from solo mobile-detailing routes in 2016 into a full protection shop with ~14K IG — built entirely on repeat customers and referrals.
 
 ## Invite
 
-**IG DM (no email published)**
+IG DM (no email published)
 
-Joe — going from solo mobile routes in 2016 to a full protection shop with 14K followers, built entirely on repeat business and referrals, is exactly the kind of story we like to feature.
-
-I'm with WOW Brand — we run a podcast for small-business owners. I'd love to have you on as a guest. It's a free feature to promote LI Car Guys: you tell the mobile-to-shop growth story and how you built it on word of mouth, and you keep the clips to post to your 14K here.
-
-No pitch, nothing to buy. Open to a quick 10-min call to see if it fits? Reply here or send a good number.
+Joe — from solo mobile routes in 2016 to a full protection shop with 14K here, built entirely on repeat customers and referrals. Growing with zero paid ads is the story I'm after. I'm Kenneth with WOW Brand — we run a podcast featuring NY small-business owners. I'd like to have you on as a guest. It's a free feature that promotes LI Car Guys; we spotlight you and you keep the episode plus clips to post. No cost, nothing to sell. Open to a quick 10-min call to pick a taping time?
 
 ## Phone follow-up script
 
-Hi Joe, it's [name] from WOW Brand — I messaged LI Car Guys on Instagram about featuring you on our podcast. Catch you at an okay time?
+Opener: "Hi, is this Joe? Kenneth with WOW Brand — I DM'd about our small-business podcast. Calling because growing from solo mobile routes to a 14K protection shop on referrals alone is exactly the kind of founder story our audience wants."
 
-Here's the ask: I want you on the show. Building from solo mobile routes in 2016 to a full protection shop with a 14K following, entirely on repeat customers and referrals — that's a story our audience of owners wants to hear, because word-of-mouth growth is the holy grail.
+Ask: "I'd love to book you for a taping. It's free — a guest feature that puts LI Car Guys in front of our listeners, and you keep the full episode and clips for your own IG."
 
-What it is: a free guest feature. We record a conversation, and you get the video and clips to promote the shop to your following. Nothing to sell you.
+Objection — "No time": "I hear you, the shop runs on you. It's one session, 30-40 minutes, remote works fine, and we handle all editing. You just talk about how you built it."
 
-[If "no time"] Get it — a busy shop and a big following keep you moving. It's one session, 30-40 minutes, remote if easier, scheduled around your slow window. You pick it.
+Objection — "Why me": "Because growing on referrals and repeat customers instead of ad spend is a playbook people want, and you clearly get content — you built 14K yourself. More pro-cut clips is just fuel for what you already do well."
 
-[If "why me"] Because building a 14K brand purely on referrals is exactly the playbook other owners want. That's you.
-
-Can we pencil a taping for next week — Tuesday or Thursday? I'll send details and a hold to your best email.
+Close: "Let's lock a window. Give me a weekday and a time block next week and I'll hold it — Tuesday or Thursday work?"
 
 > Draft only — a human sends the invite and makes the call. Verify the phone before dialing.

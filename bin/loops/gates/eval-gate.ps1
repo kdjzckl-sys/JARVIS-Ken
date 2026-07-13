@@ -102,15 +102,30 @@ Respond with ONLY a single JSON object, no prose, no code fences, in exactly thi
 "@
 
 # --- 4. Invoke the judge (headless, single-shot, no tools) ------------------
+# Pipe the prompt via STDIN, not as a CLI arg. PS 5.1's native-command argument
+# quoting mangles any embedded double-quote, which truncated the artifact at its
+# first " before the judge saw it (silent garbage scores on any quoted content -
+# research briefs, emails, code). Reading the prompt from stdin sidesteps it.
 $judgeOut = ""
 $prev = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+# Pipe UTF-8, not the console codepage (default ~Windows-1252). Without this, PS 5.1
+# mangles multibyte chars (em-dashes, smart quotes, arrows - all over Kenneth's copy)
+# on the way to the judge, corrupting the very content being scored.
+$prevOut = [Console]::OutputEncoding; $prevIn = [Console]::InputEncoding
 try {
-  $judgeOut = $null | & claude -p $prompt --output-format text `
+  $utf8 = New-Object System.Text.UTF8Encoding($false)
+  [Console]::OutputEncoding = $utf8; [Console]::InputEncoding = $utf8
+} catch {}
+try {
+  $judgeOut = $prompt | & claude -p --output-format text `
                 --permission-mode bypassPermissions --max-turns 1 --model $Model 2>&1 | Out-String
 } catch {
-  $ErrorActionPreference = $prev; Fail "judge invocation threw: $_"
+  $ErrorActionPreference = $prev
+  try { [Console]::OutputEncoding = $prevOut; [Console]::InputEncoding = $prevIn } catch {}
+  Fail "judge invocation threw: $_"
 }
 $ErrorActionPreference = $prev
+try { [Console]::OutputEncoding = $prevOut; [Console]::InputEncoding = $prevIn } catch {}
 if ([string]::IsNullOrWhiteSpace($judgeOut)) { Fail "judge returned nothing (model=$Model)" }
 
 # --- 5. Parse the judge's JSON ---------------------------------------------

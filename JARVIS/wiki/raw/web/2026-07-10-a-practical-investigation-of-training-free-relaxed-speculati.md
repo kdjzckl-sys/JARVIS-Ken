@@ -1,0 +1,18 @@
+---
+title: "A Practical Investigation of Training-free Relaxed Speculative Decoding"
+source: "https://arxiv.org/abs/2607.08690"
+author:
+published:
+created: 2026-07-10
+description:
+tags:
+  - "clippings"
+  - "auto-feed"
+---
+
+## A Practical Investigation of Training-free Relaxed Speculative Decoding
+
+_Auto-clipped from arXiv cs.AI (ai-research). Source: https://arxiv.org/abs/2607.08690_
+
+arXiv:2607.08690v1 Announce Type: cross 
+Abstract: Speculative decoding accelerates sampling from an autoregressive LLM by using a faster auxiliary model to draft tokens which are then verified in parallel by the LLM. Standard speculative decoding is lossless: its rejection and resampling steps exactly preserve the LLM's sampling distribution. Recent work argues that relaxing this strict guarantee can yield further speed-ups, controlled capability-speed trade-offs, or even capability gains. We practically investigate training-free relaxed speculative decoding techniques, unify existing approaches within a shared framework, benchmark them on contemporary settings, and distil takeaways and empirical findings for practitioners. Important takeaways include: relaxation can require considerable capability evaluation unlike lossless speculative decoding, and many relaxed approaches rely on a drafter that is a good language model, making them unsuited for lightweight dedicated multi-token-prediction drafters.

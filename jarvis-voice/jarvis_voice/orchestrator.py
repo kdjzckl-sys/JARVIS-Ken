@@ -25,6 +25,7 @@ from urllib.parse import quote_plus, urlsplit
 from openai import OpenAI
 
 from . import voice_commands as vc
+from . import goals_write
 from .briefs import (
     build_morning_brief,
     build_resume_brief,
@@ -164,6 +165,46 @@ _INTERROGATIVES = (
     "wheres", "whether", "if", "did", "do", "does", "is", "are",
 )
 
+# ── Goal / loop management by voice ───────────────────────────────────────────
+# "create a goal for stark to ship the onboarding flow", "assign the reels goal
+# to ferrari", "run the auctus pipeline goal", "remove the rev engine loop",
+# "what goals are active". A goal IS a loop here (the nightly goal-runner turns
+# each goals/<slug>.md into a loop), so "goal" and "loop" are interchangeable.
+_GOAL_KW = r"(?:goal|loop)"
+_GOAL_CREATE_RE = re.compile(
+    r"^\s*(?:create|add|make|set\s+up)\s+(?:a\s+|an\s+|the\s+)?(?:new\s+)?" + _GOAL_KW
+    + r"(?:\s+for\s+(?P<agent>[a-z][a-z-]+))?"
+    + r"(?:\s+(?:to|that|:)\s+|\s+)(?P<outcome>.+?)\s*[.!?]*\s*$",
+    re.IGNORECASE,
+)
+_GOAL_ASSIGN_RE = re.compile(
+    r"^\s*(?:assign|reassign|move|hand)\s+(?:the\s+)?(?P<ref>.+?)\s+" + _GOAL_KW
+    + r"\s+(?:over\s+)?to\s+(?P<agent>[a-z][a-z-]+)\s*[.!?]*\s*$",
+    re.IGNORECASE,
+)
+_GOAL_PUTON_RE = re.compile(
+    r"^\s*(?:put|get)\s+(?P<agent>[a-z][a-z-]+)\s+on\s+(?:the\s+)?(?P<ref>.+?)\s+" + _GOAL_KW
+    + r"\s*[.!?]*\s*$",
+    re.IGNORECASE,
+)
+_GOAL_REMOVE_RE = re.compile(
+    r"^\s*(?:remove|delete|archive|retire|drop|kill)\s+(?:the\s+)?(?P<ref>.+?)\s+" + _GOAL_KW
+    + r"\s*[.!?]*\s*$",
+    re.IGNORECASE,
+)
+_GOAL_RUN_RE = re.compile(
+    r"^\s*(?:run|start|kick\s+off|trigger|fire)\s+(?:the\s+)?(?P<ref>.+?)\s+" + _GOAL_KW
+    + r"(?:\s+now)?\s*[.!?]*\s*$",
+    re.IGNORECASE,
+)
+_GOAL_LIST_RE = re.compile(
+    r"^\s*(?:list|show(?:\s+me)?|what(?:'?s| is| are)?|how\s+many)\s+"
+    r"(?:my\s+|the\s+|are\s+(?:my|the)\s+)?(?:active\s+|current\s+)?(?:goals|loops)\b.*$",
+    re.IGNORECASE,
+)
+# Cheap gate: only run the goal regexes when "goal"/"loop" is actually present.
+_GOAL_KW_HINT = re.compile(r"\b(?:goals?|loops?)\b", re.IGNORECASE)
+
 
 @dataclass(frozen=True)
 class OrchestratorConfig:
@@ -185,8 +226,8 @@ class ShellSettings:
 @dataclass
 class OrchestratorResult:
     action: str               # "self_answer" | "vault_write" | "shell" | "dispatch" | "recall" | "noop" |
-                              # "speak_brief" | "speak_resume" | "converse_start" |
-                              # "converse_continue" | "converse_end" | "interrupt"
+                              # "goal_write" | "goal_list" | "speak_brief" | "speak_resume" |
+                              # "converse_start" | "converse_continue" | "converse_end" | "interrupt"
     spoken: str               # what TTS should say (may be empty for fire-and-forget)
     detail: dict              # action-specific payload
 
@@ -472,6 +513,121 @@ class Orchestrator:
     # Stage 1 — keyword
     # ────────────────────────────────────────────────────────────────────
 
+    # ────────────────────────────────────────────────────────────────────
+    # Goal / loop management
+    # ────────────────────────────────────────────────────────────────────
+
+    def _goal_command(self, utterance: str) -> Optional[OrchestratorResult]:
+        """Create / assign / run / remove / list goals by voice. Writes goal files
+        directly (goals_write) — the same shape the cockpit and goal-runner use.
+        Returns None if the utterance isn't a goal command (fall through)."""
+        repo = self.repo_root
+
+        # LIST — "what goals are active", "list my loops"
+        if _GOAL_LIST_RE.match(utterance):
+            try:
+                goals = [g for g in goals_write.list_goals(repo) if g["status"] != "done"]
+            except Exception:
+                return OrchestratorResult("goal_list", "I couldn't read the goals, sir.", {})
+            if not goals:
+                return OrchestratorResult("goal_list", "No active goals right now, sir.", {})
+            parts = [
+                f"{g['title']} — {g['owner'] or 'unassigned'}, {g['done']} of {g['total']} done"
+                for g in goals[:6]
+            ]
+            more = "" if len(goals) <= 6 else f", and {len(goals) - 6} more"
+            spoken = f"{len(goals)} active " + ("goal" if len(goals) == 1 else "goals") + ": " + "; ".join(parts) + more + "."
+            return OrchestratorResult("goal_list", spoken, {"goals": goals})
+
+        # CREATE — "create a goal for <agent> to <outcome>"
+        m = _GOAL_CREATE_RE.match(utterance)
+        if m:
+            agent = (m.group("agent") or "").lower().strip()
+            outcome = (m.group("outcome") or "").strip().strip(" .,!?:;")
+            if not agent:
+                return OrchestratorResult(
+                    "goal_write",
+                    "Which agent should own it, sir? Say, for example, 'create a goal for stark to…'.",
+                    {},
+                )
+            if not outcome:
+                return OrchestratorResult("goal_write", "What's the goal, sir?", {})
+            try:
+                slug = goals_write.create_goal(repo, title=outcome, owner=agent)
+            except goals_write.GoalError as e:
+                return OrchestratorResult("goal_write", str(e), {})
+            except Exception:
+                return OrchestratorResult("goal_write", "I couldn't create that goal, sir.", {})
+            return OrchestratorResult(
+                "goal_write",
+                f"Done, sir. New goal for {agent}: {outcome}.",
+                {"op": "create", "slug": slug, "owner": agent},
+            )
+
+        # ASSIGN — "assign the <ref> goal to <agent>" / "put <agent> on the <ref> goal"
+        m = _GOAL_ASSIGN_RE.match(utterance) or _GOAL_PUTON_RE.match(utterance)
+        if m:
+            agent = (m.group("agent") or "").lower().strip()
+            ref = (m.group("ref") or "").strip()
+            slug, cands = goals_write.find_goal(repo, ref)
+            if slug is None:
+                return OrchestratorResult("goal_write", self._goal_not_found(ref, cands), {})
+            try:
+                goals_write.assign_goal(repo, slug, agent)
+            except goals_write.GoalError as e:
+                return OrchestratorResult("goal_write", str(e), {})
+            except Exception:
+                return OrchestratorResult("goal_write", "I couldn't reassign that goal, sir.", {})
+            return OrchestratorResult(
+                "goal_write", f"Reassigned {slug} to {agent}, sir.",
+                {"op": "assign", "slug": slug, "owner": agent},
+            )
+
+        # RUN — "run the <ref> goal now"
+        m = _GOAL_RUN_RE.match(utterance)
+        if m:
+            ref = (m.group("ref") or "").strip()
+            slug, cands = goals_write.find_goal(repo, ref)
+            if slug is None:
+                return OrchestratorResult("goal_write", self._goal_not_found(ref, cands), {})
+            try:
+                goals_write.run_goal(repo, slug)
+            except goals_write.GoalError as e:
+                return OrchestratorResult("goal_write", str(e), {})
+            except Exception:
+                return OrchestratorResult("goal_write", "I couldn't start that loop, sir.", {})
+            return OrchestratorResult(
+                "goal_write", f"Running the {slug} loop now, sir.",
+                {"op": "run", "slug": slug},
+            )
+
+        # REMOVE — "remove the <ref> goal"
+        m = _GOAL_REMOVE_RE.match(utterance)
+        if m:
+            ref = (m.group("ref") or "").strip()
+            slug, cands = goals_write.find_goal(repo, ref)
+            if slug is None:
+                return OrchestratorResult("goal_write", self._goal_not_found(ref, cands), {})
+            try:
+                goals_write.remove_goal(repo, slug)
+            except goals_write.GoalError as e:
+                return OrchestratorResult("goal_write", str(e), {})
+            except Exception:
+                return OrchestratorResult("goal_write", "I couldn't remove that goal, sir.", {})
+            return OrchestratorResult(
+                "goal_write", f"Archived the {slug} goal, sir. It's in goals/done if you want it back.",
+                {"op": "remove", "slug": slug},
+            )
+
+        return None
+
+    @staticmethod
+    def _goal_not_found(ref: str, candidates: list[str]) -> str:
+        if candidates:
+            names = ", ".join(candidates[:4])
+            return f"Which one, sir — {names}?"
+        return f"I couldn't find a goal matching {ref}, sir."
+
     def _keyword_path(
         self,
         utterance: str,
@@ -480,6 +636,13 @@ class Orchestrator:
     ) -> Optional[OrchestratorResult]:
         lower = utterance.lower()
         first = lower.split(" ", 1)[0] if lower else ""
+
+        # Goal / loop management — create, assign, run, remove, list. Runs FIRST
+        # so "create a goal for stark…" is never misread as a note or a dispatch.
+        if _GOAL_KW_HINT.search(lower):
+            goal = self._goal_command(utterance)
+            if goal is not None:
+                return goal
 
         # "pull up <thing> [on <site>]" → open a browser tab. Deterministic,
         # before the agent/vault paths so it never gets misrouted to a note.

@@ -3,12 +3,11 @@
   "slug": "if-you-re-the-only-person",
   "title": "If you're the only person who can close a new client, your ops has a single point of failure.",
   "brand": "auctus",
-  "template": "points",
   "platforms": [
     "linkedin",
     "instagram"
   ],
-  "status": "rendered",
+  "status": "changes_requested",
   "caption": "The smartest ops problem isn't efficiency. It's dependency. → Auctus Systems & Ops",
   "hashtags": [
     "#opsautomation",
@@ -18,5 +17,6 @@
     "#smallbusiness"
   ],
   "createdAt": "2026-07-08T16:26:56.154Z",
-  "updatedAt": "2026-07-08T16:26:56.154Z"
+  "updatedAt": "2026-07-08T23:57:47.067Z",
+  "feedback": "Okay I like this one, Keep it straight to the point slow the animations slow and quantify what Auctus can do in this matter."
 }

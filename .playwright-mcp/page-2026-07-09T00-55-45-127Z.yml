@@ -1,0 +1,201 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - link "Alt. Ego — home" [ref=e3] [cursor=pointer]:
+      - /url: "#top"
+      - img "Alt. Ego symbol" [ref=e4]
+      - generic [ref=e6]: Alt. Ego
+    - list [ref=e7]:
+      - listitem [ref=e8]:
+        - link "Worlds" [ref=e9] [cursor=pointer]:
+          - /url: "#worlds"
+      - listitem [ref=e10]:
+        - link "The Loop" [ref=e11] [cursor=pointer]:
+          - /url: "#loop"
+      - listitem [ref=e12]:
+        - link "Brotherhood" [ref=e13] [cursor=pointer]:
+          - /url: "#brotherhood"
+    - link "Request Access" [ref=e14] [cursor=pointer]:
+      - /url: "#access"
+  - generic [ref=e15]:
+    - generic [ref=e16]:
+      - generic [ref=e17]: Identity Intelligence
+      - heading "Know yourself. Build yourself. Prove it with others." [level=1] [ref=e18]:
+        - generic [ref=e19]: Know yourself.
+        - generic [ref=e20]: Build yourself.
+        - generic [ref=e21]: Prove it with others.
+      - paragraph [ref=e22]: Quizzes reveal you, then walk away. Alt. Ego computes who you actually are, builds the exact person you're becoming, and binds it to people who make it real. One self — three worlds.
+      - generic [ref=e23]:
+        - link "Request Access" [ref=e24] [cursor=pointer]:
+          - /url: "#access"
+        - link "See how it works" [ref=e25] [cursor=pointer]:
+          - /url: "#worlds"
+    - generic [ref=e26]: Enter the field
+  - generic [ref=e28]:
+    - generic [ref=e29]:
+      - generic [ref=e31]: 01 · THE GAP
+      - generic [ref=e34]: The problem
+      - heading "Self-help grows you sideways." [level=2] [ref=e35]:
+        - text: Self-help grows you
+        - emphasis [ref=e36]: sideways.
+      - paragraph [ref=e37]: Every tool hands you a fragment and a dead end — a read with no build, a plan no one witnesses, motion with no destination. Insight is where they stop. It's where you actually get stuck.
+    - generic [ref=e38]:
+      - generic [ref=e39]:
+        - generic [ref=e40]: / 01
+        - paragraph [ref=e41]: A quiz reveals you — then abandons you.
+      - generic [ref=e42]:
+        - generic [ref=e43]: / 02
+        - paragraph [ref=e44]: A book informs you — but can't build you.
+      - generic [ref=e45]:
+        - generic [ref=e46]: / 03
+        - paragraph [ref=e47]: A chatbot answers you — but can't develop you.
+      - generic [ref=e48]:
+        - generic [ref=e49]: / 04
+        - paragraph [ref=e50]: A tracker counts you — but doesn't know you.
+      - generic [ref=e51]:
+        - generic [ref=e52]: / 05
+        - paragraph [ref=e53]: A group gathers you — but won't hold you.
+    - generic [ref=e54]:
+      - generic [ref=e55]: — The master law —
+      - paragraph [ref=e56]: One system. Three worlds. Not three apps you juggle — three rooms of one self, sharing one brain.
+  - generic [ref=e60]:
+    - generic [ref=e61]:
+      - generic [ref=e63]: 02 · ARCHITECTURE
+      - generic [ref=e66]: The three worlds
+      - heading "Three worlds. One field of becoming." [level=2] [ref=e67]:
+        - text: Three worlds.
+        - text: One
+        - emphasis [ref=e68]: field of becoming.
+    - generic [ref=e69]:
+      - generic [ref=e70]:
+        - img [ref=e72]
+        - generic [ref=e84]:
+          - generic [ref=e85]: World I
+          - generic [ref=e86]: Astra
+        - heading "Astra" [level=3] [ref=e87]
+        - paragraph [ref=e88]: Your identity, computed — not guessed.
+        - paragraph [ref=e89]: "\"What is actually happening inside me — and who am I becoming?\""
+        - list [ref=e90]:
+          - listitem [ref=e91]: Archetype engine
+          - listitem [ref=e92]: Shadow map
+          - listitem [ref=e93]: Pattern read
+          - listitem [ref=e94]: Private AI mentor
+      - generic [ref=e95]:
+        - img [ref=e97]
+        - generic [ref=e108]:
+          - generic [ref=e109]: World II
+          - generic [ref=e110]: Higher-Self
+        - heading "Higher-Self" [level=3] [ref=e111]
+        - paragraph [ref=e112]: The exact person you're becoming, turned into a plan.
+        - paragraph [ref=e113]: "\"What do I actually do next to grow — and by when?\""
+        - list [ref=e114]:
+          - listitem [ref=e115]: Personal pathways
+          - listitem [ref=e116]: The Power Hexagon
+          - listitem [ref=e117]: Body & skill systems
+          - listitem [ref=e118]: 30 / 90-day trajectory
+      - generic [ref=e119]:
+        - img [ref=e121]
+        - generic [ref=e133]:
+          - generic [ref=e134]: World III
+          - generic [ref=e135]: Brotherhood
+        - heading "Brotherhood" [level=3] [ref=e136]
+        - paragraph [ref=e137]: Growth no one witnesses isn't real.
+        - paragraph [ref=e138]: "\"Who's building with me — and who makes it count?\""
+        - list [ref=e139]:
+          - listitem [ref=e140]: Houses & Inner Circle
+          - listitem [ref=e141]: The proof Feed
+          - listitem [ref=e142]: Standing & score
+          - listitem [ref=e143]: Council & mentorship
+  - generic [ref=e147]:
+    - generic [ref=e148]:
+      - generic [ref=e150]: 03 · THE LOOP
+      - generic [ref=e153]: The transformation loop
+      - heading "The worlds don't sit still." [level=2] [ref=e154]:
+        - text: The worlds
+        - emphasis [ref=e155]: don't sit still.
+      - paragraph [ref=e156]: Every insight becomes a plan. Every plan becomes a promise. Every promise refines who you are. The read gets sharper each time around.
+    - generic [ref=e157]:
+      - generic [ref=e158]:
+        - generic [ref=e159]: Step 01
+        - heading "Astra maps" [level=4] [ref=e160]
+        - paragraph [ref=e161]: Identity, archetype, shadow, pattern — read from how you actually behave, not what you say.
+        - generic [ref=e162]: →
+      - generic [ref=e163]:
+        - generic [ref=e164]: Step 02
+        - heading "Higher-Self builds" [level=4] [ref=e165]
+        - paragraph [ref=e166]: "The read becomes a pathway: training, skills, hobbies, and a 90-day line to walk."
+        - generic [ref=e167]: →
+      - generic [ref=e168]:
+        - generic [ref=e169]: Step 03
+        - heading "Brotherhood binds" [level=4] [ref=e170]
+        - paragraph [ref=e171]: The plan becomes a visible promise — witnessed by your House, scored on follow-through.
+        - generic [ref=e172]: ↺
+      - generic [ref=e173]:
+        - generic [ref=e174]: Step 04
+        - heading "Astra re-reads" [level=4] [ref=e175]
+        - paragraph [ref=e176]: Behavior under pressure feeds back. The read sharpens. The loop tightens around who you're becoming.
+  - generic [ref=e180]:
+    - generic [ref=e181]:
+      - generic [ref=e183]: 04 · THE DIFFERENCE
+      - generic [ref=e186]: Why Brotherhood
+      - heading "Anyone can know themselves alone. Almost no one can prove it." [level=2] [ref=e187]:
+        - text: Anyone can know themselves alone.
+        - text: Almost no one can
+        - emphasis [ref=e188]: prove it.
+      - paragraph [ref=e189]: This is where Alt. Ego splits from every journal, quiz, and chatbot. Here, identity stops being private and becomes social — and provable. You don't post a highlight reel. You post the receipts.
+    - generic [ref=e190]:
+      - generic [ref=e191]:
+        - generic [ref=e192]: Houses
+        - heading "A tribe built like you" [level=3] [ref=e193]
+        - paragraph [ref=e194]: You're placed in a House of people who share your archetype and growth environment — matched by who you are, not where you live. The House stays your home base.
+      - generic [ref=e195]:
+        - generic [ref=e196]: Inner Circle
+        - heading "Invite your own people" [level=3] [ref=e197]
+        - paragraph [ref=e198]: Pull your friends into a private circle — small, high-trust, accountable to each other by name. This is where the real pressure and the real support live.
+      - generic [ref=e199]:
+        - generic [ref=e200]: The Feed
+        - heading "Post proof, not vanity" [level=3] [ref=e201]
+        - paragraph [ref=e202]: Wins, missions, follow-through — every real move you make posts to the feed and builds your standing. The system rewards signal over expression, action over aesthetics.
+      - generic [ref=e203]:
+        - generic [ref=e204]: Standing
+        - heading "A score you can't fake" [level=3] [ref=e205]
+        - paragraph [ref=e206]: Your score comes from what you actually do — reliability, recovery, service — never from posting frequency or optics. Status here is earned in follow-through.
+      - generic [ref=e207]:
+        - generic [ref=e208]: Network
+        - heading "The people who make it real become the network you keep" [level=3] [ref=e209]
+        - paragraph [ref=e210]: Meet, mentor, and get mentored across Houses and Council. Accountability turns into relationships, and relationships turn into a network that outlasts any single goal — the whole point of proving it with others.
+    - paragraph [ref=e211]:
+      - text: A promise you make in private is a wish. A promise you make in front of your House is a
+      - emphasis [ref=e212]: debt.
+  - paragraph [ref=e215]:
+    - text: You don't need another app.
+    - text: You need a system that helps you know,
+    - text: that helps you build,
+    - text: and that holds you while you prove it.
+  - generic [ref=e217]:
+    - heading "The reveal opens in waves. Get in the first one." [level=2] [ref=e218]:
+      - text: The reveal opens in waves.
+      - emphasis [ref=e219]: Get in the first one.
+    - paragraph [ref=e220]: Alt. Ego is pre-beta. Leave your email to hold a place in the first wave — the worlds open to you as they come online. No noise, no spam.
+    - generic [ref=e221]:
+      - textbox "Email address" [ref=e222]:
+        - /placeholder: your.email@field.com
+      - button "Request" [ref=e223] [cursor=pointer]
+    - status [ref=e224]
+    - generic [ref=e225]: — By invitation. Quietly. —
+  - contentinfo [ref=e226]:
+    - generic [ref=e227]:
+      - generic [ref=e228]: Alt. Ego
+      - list [ref=e229]:
+        - listitem [ref=e230]:
+          - link "Top" [ref=e231] [cursor=pointer]:
+            - /url: "#top"
+        - listitem [ref=e232]:
+          - link "Privacy" [ref=e233] [cursor=pointer]:
+            - /url: "#"
+        - listitem [ref=e234]:
+          - link "Terms" [ref=e235] [cursor=pointer]:
+            - /url: "#"
+        - listitem [ref=e236]:
+          - link "Contact" [ref=e237] [cursor=pointer]:
+            - /url: "#"
+      - generic [ref=e238]: © 2026 — A Universe of Becoming

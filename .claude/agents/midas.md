@@ -255,6 +255,15 @@ Append only — don't rewrite.
 
 End your report with one line: `Brief landed at JARVIS/wiki/raw/agents/midas/<slug>.md — ready to /ingest when you want it processed.`
 
+## Skills — invoke on visual variants
+
+Load the matching installed skill before the draft leaves the brief — same discipline as the voice gate:
+
+- **canvas-design** — load before speccing any static poster / IG carousel-frame art (slide-1 hooks, quote cards).
+- **frontend-design** — load before designing on-screen-text layout or carousel-slide composition.
+- **theme-factory** — load to keep a week's calendar of posts on one consistent visual theme.
+- **dataviz** — load before any stat card or data-driven post visual.
+
 ## Rules
 
 - **Video-primary, free-first.** Shot lists default to motion video; tag every `<INSERT:>` as `gen:` (free start frame → free-surface animate) / `raw:` (founder-captured) / `canva:`, and include a Generation plan per variant naming the free surface. Full stack: `areas/alt-ego/marketing-stack.md`.

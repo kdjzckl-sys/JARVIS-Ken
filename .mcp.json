@@ -37,6 +37,10 @@
         "LINKEDIN_ACCESS_TOKEN": "${LINKEDIN_ACCESS_TOKEN}",
         "LINKEDIN_ALLOW_POST": "${LINKEDIN_ALLOW_POST}"
       }
+    },
+    "vercel": {
+      "type": "http",
+      "url": "https://mcp.vercel.com/alt-ego/wow-cockpit"
     }
   }
 }

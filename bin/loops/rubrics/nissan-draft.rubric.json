@@ -1,0 +1,11 @@
+{
+  "_comment": "Judgment rubric for a nissan draft (email / doc / pitch section written in Kenneth's voice). nissan output is transient and shipped externally, so the bar is 'send-ready in Kenneth's voice', not 'stored well'. Judge the newest draft in the working dir.",
+  "context": "A high-stakes piece of writing drafted in Kenneth's voice for an external reader (an email, a doc section, a pitch paragraph). Kenneth is a direct, quantitative founder — no filler, no apologies, no AI tells.",
+  "threshold": 82,
+  "criteria": [
+    { "name": "voice",       "weight": 3, "guide": "Direct founder tone: numbers over vibes, no filler, no apologies, no 'great question', no emoji spam, no AI tells. 90=indistinguishable from Kenneth; 60=competent but generic; 30=reads AI-generated." },
+    { "name": "clarity",     "weight": 3, "guide": "One clear point per paragraph; the ask/takeaway is unmissable; no hedging mush. 90=skimmable, the reader knows exactly what's wanted; 60=has to be re-read; 30=buried or rambling." },
+    { "name": "fit_to_stakes","weight": 2, "guide": "Register matches the stakes and the relationship (cold vs warm, junior vs MD). 90=perfectly calibrated; 60=slightly off register; 30=tone-deaf to the reader." },
+    { "name": "concision",   "weight": 2, "guide": "Every sentence earns its place; cut 20% and it gets worse, not better. 90=tight; 60=some padding; 30=bloated." }
+  ]
+}

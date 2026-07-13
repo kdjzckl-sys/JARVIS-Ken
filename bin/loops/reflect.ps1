@@ -24,7 +24,8 @@
 [CmdletBinding()]
 param(
   [Parameter(Mandatory = $true)] [string]$Artifact,  # the artifact that PASSED (file/dir/glob; newest wins)
-  [Parameter(Mandatory = $true)] [string]$Rubric,    # same rubric the eval gate used
+  [string]$Rubric,                                   # taste rubric the eval gate used (OPTIONAL; omit for
+                                                     # operational loops with no taste gate - pipeline/drafts)
   [Parameter(Mandatory = $true)] [string]$Ledger,    # the lessons markdown file (created if absent)
   [string]$Model = "sonnet",
   [int]$MaxChars = 16000,
@@ -47,11 +48,23 @@ if ([string]::IsNullOrWhiteSpace($content)) { NoOp "artifact empty" }
 if ($content.Length -gt $MaxChars) { $content = $content.Substring(0, $MaxChars) }
 
 # --- 2. Rubric criteria (context for the reflector) ------------------------
+# With a rubric, the reflector distills what the rubric rewards (taste loops).
+# Without one, it distills a durable OPERATIONAL lesson from the winning run
+# (pipeline/drafts loops) - what method/decision made this increment land.
 $critBlock = ""
-try {
-  $rb = ((Get-Content -LiteralPath $Rubric -Raw) -replace "^\xEF\xBB\xBF","") | ConvertFrom-Json
-  $critBlock = ($rb.criteria | ForEach-Object { "- {0}: {1}" -f $_.name, $_.guide }) -join "`n"
-} catch { NoOp "rubric unreadable: $_" }
+if ($Rubric) {
+  try {
+    $rb = ((Get-Content -LiteralPath $Rubric -Raw) -replace "^\xEF\xBB\xBF","") | ConvertFrom-Json
+    $critBlock = ($rb.criteria | ForEach-Object { "- {0}: {1}" -f $_.name, $_.guide }) -join "`n"
+  } catch { NoOp "rubric unreadable: $_" }
+} else {
+  $critBlock = @"
+(No taste rubric - this is an operational loop.) Judge the artifact on whether it
+advanced the loop's real-world goal: correctness, verifiability, and reusability
+of the method. A good lesson names a concrete decision or technique that made this
+increment succeed and would speed or de-risk the next one.
+"@
+}
 
 # --- 3. Existing lessons (dedup source + header split) ----------------------
 $headerLines = @(); $bullets = @()

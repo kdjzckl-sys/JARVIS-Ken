@@ -3,12 +3,11 @@
   "slug": "you-re-the-only-person-who",
   "title": "You're the only person who can approve the proposal. So it waits. Every time.",
   "brand": "auctus",
-  "template": "stat",
   "platforms": [
     "linkedin",
     "instagram"
   ],
-  "status": "rendered",
+  "status": "changes_requested",
   "caption": "The bottleneck isn't your team. It's the approval step that still runs through you. → Auctus Systems & Ops",
   "hashtags": [
     "#opsautomation",
@@ -18,5 +17,6 @@
     "#scalingup"
   ],
   "createdAt": "2026-07-08T16:24:56.195Z",
-  "updatedAt": "2026-07-08T16:24:56.195Z"
+  "updatedAt": "2026-07-09T15:53:22.865Z",
+  "feedback": "I like this, but changing the word so Auctus is positioned differently"
 }

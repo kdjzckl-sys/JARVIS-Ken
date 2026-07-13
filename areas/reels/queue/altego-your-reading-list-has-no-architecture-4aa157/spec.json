@@ -1,0 +1,28 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "Your reading list has no architecture",
+  "cards": [
+    {
+      "text": "You read what looks interesting. You watch what comes up next. You consume — but nothing accumulates into actual development.",
+      "imagePrompt": "dark cinematic shot of stacked unread books with dust motes suspended in a single beam of light, minimal composition"
+    },
+    {
+      "text": "Real development needs a map: who you are, where you're going, what fills the gap. Most self-education skips all three.",
+      "imagePrompt": "dark cinematic overhead view of a blank white paper with a single ink line drawn vertically, minimal contrast"
+    },
+    {
+      "text": "Alt. Ego's Higher-Self world ingests your archetype and development profile, then builds your actual curriculum — not a recommended list. A mapped path.",
+      "imagePrompt": "dark cinematic low-angle corridor shot with receding electric violet light points, shallow depth of field, minimal"
+    }
+  ],
+  "outro": "Save this · build yours. Waitlist in bio.",
+  "secondsPerCard": 3,
+  "caption": "Your reading list has no architecture.\nConsuming is not developing. Higher-Self maps your archetype and profile to a tailored curriculum — so what you study is aimed at who you're becoming.\n→ Waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#identityintelligence",
+    "#knowyourself",
+    "#egodevelopment"
+  ]
+}

@@ -1,141 +1,133 @@
 #!/usr/bin/env node
 /**
- * WOW Brand — Guest-Queue cockpit (zero dependencies).
+ * WOW Brand — Guest-Queue cockpit (Supabase-backed, zero dependencies).
  *
  *   node bin/wow-cockpit.js [port]        (default 3037, binds 127.0.0.1 only)
  *
- * Serves bin/wow-cockpit.html and a tiny JSON API over the live engine files:
- *   GET  /api/leads            -> leads.csv as JSON (+ latest note from worklog)
- *   GET  /api/outreach?slug=   -> outreach/<slug>.md
- *   POST /api/work {slug,phone,work,note}
- *        -> appends areas/internships/wow-brand/worklog.csv (DURABLE — survives a
- *           full leads.csv rebuild; wow-merge.py replays it) AND updates the work
- *           column in leads.csv so the change shows immediately.
+ * The live store is Supabase (project "wow-brand"). Config comes from
+ *   areas/internships/wow-brand/.env.local  (gitignored):
+ *     SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY (read), SUPABASE_SERVICE_KEY (write).
  *
- * Draft-only tool: it never sends email/DMs — it opens tel:/mailto:/instagram and
- * copies text for a human to send.
+ * Reads use the service key if present, else the publishable key (RLS = SELECT only).
+ * Writes require the service key. Without it the cockpit is READ-ONLY and says so.
+ *
+ * API:  GET /api/config  -> {canWrite, region, ref}
+ *       GET /api/leads   -> wow_leads as JSON
+ *       GET /api/outreach?slug= -> that lead's outreach_md
+ *       POST /api/work {slug,phone,work,note} -> PATCH wow_leads + INSERT wow_worklog
+ *
+ * Draft-only: opens tel:/mailto:/instagram + copies text; never sends.
  */
 const http = require('http');
 const fs   = require('fs');
 const path = require('path');
 const url  = require('url');
 
-const ROOT  = path.resolve(__dirname, '..');
-const AREA  = path.join(ROOT, 'areas', 'internships', 'wow-brand');
-const LEADS = path.join(AREA, 'leads.csv');
-const WORKLOG = path.join(AREA, 'worklog.csv');
-const OUTDIR = path.join(AREA, 'outreach');
-const PAGE  = path.join(__dirname, 'wow-cockpit.html');
-const PORT  = parseInt(process.argv[2] || process.env.WOW_PORT || '3037', 10);
+const AREA = path.resolve(__dirname, '..', 'areas', 'internships', 'wow-brand');
+const PAGE = path.join(__dirname, 'wow-cockpit.html');
+const PORT = parseInt(process.argv[2] || process.env.WOW_PORT || '3037', 10);
 
-// ---- minimal RFC4180 CSV ----
-function parseCSV(text){
-  const rows=[]; let f='',row=[],q=false;
-  for(let i=0;i<text.length;i++){
-    const c=text[i];
-    if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
-    else { if(c==='"')q=true; else if(c===','){row.push(f);f='';}
-      else if(c==='\r'){} else if(c==='\n'){row.push(f);rows.push(row);row=[];f='';}
-      else f+=c; }
+// ---- config ----
+function loadEnv(){
+  const f = path.join(AREA, '.env.local'); const out = {};
+  if (fs.existsSync(f)) for (const ln of fs.readFileSync(f,'utf8').split(/\r?\n/)){
+    const m = ln.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/); if (m && !ln.trim().startsWith('#')) out[m[1]] = m[2].trim();
   }
-  if(f.length||row.length){row.push(f);rows.push(row);}
-  return rows;
+  return out;
 }
-function csvField(v){
-  v=(v==null?'':String(v));
-  return /[",\n\r]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v;
-}
-function toObjects(rows){
-  const h=rows[0]||[]; return rows.slice(1).filter(r=>r.length>1)
-    .map(r=>{const o={};h.forEach((k,i)=>o[k]=r[i]!=null?r[i]:'');return o;});
-}
-function readCSV(file){
-  if(!fs.existsSync(file)) return {header:[],objs:[]};
-  const rows=parseCSV(fs.readFileSync(file,'utf8').replace(/^﻿/,''));
-  return {header:rows[0]||[], objs:toObjects(rows)};
-}
-function writeCSVAtomic(file,header,objs){
-  const lines=[header.map(csvField).join(',')]
-    .concat(objs.map(o=>header.map(k=>csvField(o[k])).join(',')));
-  const tmp=file+'.tmp';
-  fs.writeFileSync(tmp, lines.join('\r\n')+'\r\n', 'utf8');   // no BOM
-  // Windows can throw EPERM/EBUSY on rename under a concurrent read — retry briefly.
-  for(let a=0;a<6;a++){
-    try{ fs.renameSync(tmp,file); return; }
-    catch(e){ if(a===5){ try{fs.unlinkSync(tmp);}catch(_){} throw e; }
-      const t=Date.now()+40; while(Date.now()<t){} }
-  }
-}
-const digits = s => (s||'').replace(/[^0-9]/g,'');
+const ENV = loadEnv();
+const SB_URL = (ENV.SUPABASE_URL||'').replace(/\/$/,'');
+// Reads + writes both use the service key if present, else the publishable key.
+// The DB grants anon UPDATE only on (work, note) + INSERT on wow_worklog, so the
+// publishable key is enough to work the queue; the service key is optional hardening.
+const READ_KEY  = ENV.SUPABASE_SERVICE_KEY || ENV.SUPABASE_PUBLISHABLE_KEY || '';
+const WRITE_KEY = ENV.SUPABASE_SERVICE_KEY || ENV.SUPABASE_PUBLISHABLE_KEY || '';
+const REF = SB_URL.replace(/^https:\/\//,'').split('.')[0] || '';
+const CAN_WRITE = !!WRITE_KEY;
 
-// latest note (and work) per phone from the append-only worklog
-function worklogLatest(){
-  const {objs}=readCSV(WORKLOG); const m={};
-  for(const r of objs){ const d=digits(r.phone); if(d) m[d]={work:r.work||'',note:r.note||''}; }
-  return m;
+function sbHeaders(key, extra){
+  return Object.assign({ apikey:key, authorization:'Bearer '+key,
+    'content-type':'application/json' }, extra||{});
 }
-function appendWorklog(entry){
-  const head='timestamp,phone,slug,work,note';
-  const line=[entry.timestamp,entry.phone,entry.slug,entry.work,entry.note].map(csvField).join(',');
-  if(!fs.existsSync(WORKLOG)) fs.writeFileSync(WORKLOG, head+'\r\n', 'utf8');
-  fs.appendFileSync(WORKLOG, line+'\r\n', 'utf8');
+async function sb(method, pathq, key, body, prefer){
+  const h = sbHeaders(key, prefer?{prefer}:null);
+  const r = await fetch(SB_URL+'/rest/v1'+pathq, {method, headers:h,
+    body: body!=null?JSON.stringify(body):undefined});
+  const txt = await r.text();
+  if(!r.ok) throw new Error('supabase '+r.status+': '+txt.slice(0,300));
+  return txt ? JSON.parse(txt) : null;
 }
 
 function safeSlug(s){ return /^[a-z0-9\-]+$/i.test(s||''); }
 function send(res,code,type,body){ res.writeHead(code,{'content-type':type}); res.end(body); }
+function json(res,code,obj){ send(res,code,'application/json',JSON.stringify(obj)); }
 
-const server=http.createServer((req,res)=>{
-  const u=url.parse(req.url,true);
+const server = http.createServer(async (req,res)=>{
+  const u = url.parse(req.url,true);
   try{
-    if(req.method==='GET' && u.pathname==='/'){
+    if(req.method==='GET' && u.pathname==='/')
       return send(res,200,'text/html; charset=utf-8', fs.readFileSync(PAGE));
+
+    // Canonical vertical taxonomy (single source of truth). Static local file,
+    // so it works even when Supabase isn't configured — served before the guard.
+    if(req.method==='GET' && u.pathname==='/api/verticals'){
+      try{
+        const f = path.join(AREA,'verticals.json');
+        if(fs.existsSync(f)) return send(res,200,'application/json; charset=utf-8', fs.readFileSync(f,'utf8'));
+      }catch(e){}
+      return json(res,200,{groups:[]});
     }
+
+    if(!SB_URL || !READ_KEY)
+      return json(res,500,{error:'Supabase not configured — set SUPABASE_URL + a key in areas/internships/wow-brand/.env.local'});
+
+    if(req.method==='GET' && u.pathname==='/api/config')
+      return json(res,200,{canWrite:CAN_WRITE, region:'NY', ref:REF});
+
     if(req.method==='GET' && u.pathname==='/api/leads'){
-      const {objs}=readCSV(LEADS); const wl=worklogLatest();
-      const out=objs.map(o=>({
-        rank:+o.rank||0, business:o.business, owner:o.owner, title:o.title,
-        phone:o.phone, email:o.email, ig_handle:o.ig_handle, ig_followers:o.ig_followers,
-        city:o.city, vertical:o.vertical, hook:o.hook, confidence:o.confidence,
-        status:o.status, work:o.work||'new', slug:o.outreach_slug, source:o.source,
-        note:(wl[digits(o.phone)]||{}).note||'',
-      }));
-      return send(res,200,'application/json', JSON.stringify(out));
+      const rows = await sb('GET','/wow_leads?select=rank,business,owner,title,phone,email,ig_handle,ig_followers,city,vertical,hook,confidence,status,work,outreach_slug,note&order=rank.asc', READ_KEY);
+      return json(res,200, rows.map(o=>({
+        rank:o.rank||0, business:o.business, owner:o.owner, title:o.title, phone:o.phone,
+        email:o.email, ig_handle:o.ig_handle, ig_followers:o.ig_followers, city:o.city,
+        vertical:o.vertical, hook:o.hook, confidence:o.confidence, status:o.status,
+        work:o.work||'new', slug:o.outreach_slug, note:o.note||'' })));
     }
+
     if(req.method==='GET' && u.pathname==='/api/outreach'){
-      const slug=u.query.slug;
-      if(!safeSlug(slug)) return send(res,400,'text/plain','bad slug');
-      const f=path.join(OUTDIR, slug+'.md');
-      if(!fs.existsSync(f)) return send(res,404,'text/plain','not found');
-      return send(res,200,'text/markdown; charset=utf-8', fs.readFileSync(f));
+      const slug=u.query.slug; if(!safeSlug(slug)) return send(res,400,'text/plain','bad slug');
+      const rows = await sb('GET','/wow_leads?select=outreach_md&outreach_slug=eq.'+encodeURIComponent(slug), READ_KEY);
+      if(!rows.length) return send(res,404,'text/plain','not found');
+      let md = rows[0].outreach_md;
+      // Supabase-first; fall back to the local draft file if outreach_md isn't stored.
+      if(!md){ const f=path.join(AREA,'outreach',slug+'.md'); if(fs.existsSync(f)) md=fs.readFileSync(f,'utf8'); }
+      return send(res,200,'text/markdown; charset=utf-8', md||'');
     }
+
     if(req.method==='POST' && u.pathname==='/api/work'){
-      let b=''; req.on('data',d=>b+=d); req.on('end',()=>{
-        let p; try{p=JSON.parse(b||'{}');}catch(e){return send(res,400,'text/plain','bad json');}
-        const work=String(p.work||'').toLowerCase();
-        if(!['new','contacted','booked','dead'].includes(work))
-          return send(res,400,'text/plain','bad work');
-        if(!safeSlug(p.slug)) return send(res,400,'text/plain','bad slug');
-        // 1) durable append
-        appendWorklog({timestamp:new Date().toISOString(), phone:p.phone||'',
-          slug:p.slug, work, note:p.note||''});
-        // 2) reflect into leads.csv immediately (best effort)
+      let b=''; req.on('data',d=>b+=d); req.on('end',async()=>{
         try{
-          const {header,objs}=readCSV(LEADS);
-          if(header.includes('work')){
-            const row=objs.find(o=>o.outreach_slug===p.slug);
-            if(row){ row.work=work; writeCSVAtomic(LEADS,header,objs); }
-          }
-        }catch(e){ /* worklog already has it; merge will reconcile */ }
-        return send(res,200,'application/json','{"ok":true}');
+          if(!CAN_WRITE) return json(res,403,{error:'read-only', needServiceKey:true});
+          let p; try{p=JSON.parse(b||'{}');}catch(e){return json(res,400,{error:'bad json'});}
+          const work=String(p.work||'').toLowerCase();
+          if(!['new','contacted','booked','dead'].includes(work)) return json(res,400,{error:'bad work'});
+          if(!safeSlug(p.slug)) return json(res,400,{error:'bad slug'});
+          await sb('PATCH','/wow_leads?outreach_slug=eq.'+encodeURIComponent(p.slug), WRITE_KEY,
+            {work, note:p.note||''});
+          await sb('POST','/wow_worklog', WRITE_KEY,
+            {phone:p.phone||'', slug:p.slug, work, note:p.note||''});
+          return json(res,200,{ok:true});
+        }catch(e){ return json(res,500,{error:e.message}); }
       });
       return;
     }
     send(res,404,'text/plain','not found');
-  }catch(e){ send(res,500,'text/plain','error: '+e.message); }
+  }catch(e){ json(res,500,{error:e.message}); }
 });
 
 server.listen(PORT,'127.0.0.1',()=>{
   console.log('WOW Brand cockpit  ->  http://localhost:'+PORT);
-  console.log('  leads:', LEADS);
+  console.log('  supabase :', SB_URL || '(not configured)', REF?('['+REF+']'):'');
+  const km = ENV.SUPABASE_SERVICE_KEY ? 'service key' : (ENV.SUPABASE_PUBLISHABLE_KEY ? 'publishable key (scoped: work/note only)' : 'no key');
+  console.log('  mode     :', CAN_WRITE ? ('read-write via '+km) : 'READ-ONLY (no key in .env.local)');
   console.log('  ctrl-c to stop');
 });

@@ -1,0 +1,1 @@
+An app to help people with their trauma, past, and figuring themselves in the present with the use of an AI therapist

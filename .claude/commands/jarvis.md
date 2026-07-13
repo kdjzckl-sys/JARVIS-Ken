@@ -39,6 +39,8 @@ Send `utterance` through `jarvis-voice`'s orchestrator with `channel="text"`. Sa
    - `dispatch` — `detail.agent` + `detail.task`. Agent runs async after the CLI exits; completion lands in the running daemon (if any) — Kenneth won't see the readback through this channel.
    - `shell` — `detail.result` has stdout/stderr/exit. Surface a one-liner.
    - `self_answer` — `spoken` is the reply. Quote it.
+   - `goal_write` — a goals/loops mutation. `detail.op` ∈ create | assign | run | remove and `detail.slug` is the goal. `spoken` confirms it. (e.g. "create a goal for stark to…", "assign the reels goal to ferrari", "run the auctus pipeline goal", "remove the rev engine loop".)
+   - `goal_list` — `detail.goals` is the active goal list; `spoken` reads it back.
    - `speak_brief` / `speak_resume` — `detail.script` is the full briefing text. Print it.
    - `noop` — `spoken` explains why (e.g., "Converse mode is voice-only for now").
 

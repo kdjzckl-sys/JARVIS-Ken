@@ -91,7 +91,7 @@ export default async function TodayPage() {
           <p className="text-sm text-text-muted">
             If your brain brings up an{" "}
             <span className="text-text">OFF</span> item, you open this file,
-            confirm it's parked, and let it go. Don't negotiate with the
+            confirm it&apos;s parked, and let it go. Don&apos;t negotiate with the
             background tabs.
           </p>
         </CardBody>

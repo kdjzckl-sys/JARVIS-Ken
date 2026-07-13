@@ -1,29 +1,23 @@
-Chris Breezy Customs | Chris Breezy (Owner/Founder) | Mamaroneck, NY | 914-315-6344 | IG @chrisbreezycustoms | confidence: med
+Chris Breezy Customs | Chris Breezy (Owner) | Mamaroneck (Westchester), NY | 914-315-6344 | IG @chrisbreezycustoms | confidence: med
 
-**Hook:** Solo-founder detailing and customization shop that became a Westchester go-to for PPF, ceramic and wraps, serving Westchester, the Bronx and into Fairfield County CT
+**The hook:** Solo-founder detailing/customization shop that became a Westchester PPF, ceramic and wrap go-to across Westchester, the Bronx and Fairfield CT.
 
 ## Invite
 
-**IG DM (no email published)**
+IG DM (no email published)
 
-Chris — building a solo shop into the Westchester go-to for PPF, ceramic and wraps, and stretching your reach from the Bronx into Fairfield County, is exactly the kind of story we like to feature.
-
-I'm with WOW Brand — we run a podcast for small-business owners. I'd love to have you on as a guest. It's a free feature to promote Chris Breezy Customs: you tell the solo-founder-to-regional-name story and how you built the PPF and wrap side, and you keep the clips to post here.
-
-No pitch, nothing to buy. Open to a quick 10-min call to see if it fits? Reply here or send a good number.
+Chris — you built Chris Breezy Customs solo into the PPF, ceramic and wrap name people cross Westchester, the Bronx and Fairfield for. Doing that as a one-person founder is the story I'm after. I'm Kenneth with WOW Brand — we run a podcast featuring NY small-business owners. I'd like to have you on as a guest. It's a free feature that promotes the shop; we spotlight Chris Breezy Customs and you keep the episode plus clips to post. No cost, nothing to sell. Open to a quick 10-min call to pick a taping time?
 
 ## Phone follow-up script
 
-Hi Chris, it's [name] from WOW Brand — I messaged Chris Breezy Customs on Instagram about featuring you on our podcast. Catch you at an okay time?
+Opener: "Hi, is this Chris? Kenneth with WOW Brand — I sent a DM about our small-business podcast. Calling because building a customization shop solo into a three-county go-to for PPF and wraps is exactly the kind of founder story our audience wants."
 
-Here's the ask: I want you on the show. Going solo to becoming the Westchester go-to for PPF, ceramic and wraps across three regions — that's a builder's story, and our audience of owners wants to hear how you did it.
+Ask: "I'd love to book you for a taping. It's free — a guest feature that puts Chris Breezy Customs in front of our listeners, and you keep the full episode and clips for your own IG."
 
-What it is: a free guest feature. We record a conversation, and you get the video and clips to promote the shop. Nothing to sell you.
+Objection — "No time": "I get it, solo means every job is on you. It's one session, 30-40 minutes, and we'll do it by video around your schedule. All editing's handled — you just talk about the builds."
 
-[If "no time"] Get it — a one-person shop means you're on the clock all day. It's one session, 30-40 minutes, remote if easier, scheduled around your slow window. You pick it.
+Objection — "Why me": "Because most one-person shops stay local, and you pulled customers across state lines on reputation alone. That's a real story, and the clips are premium build content you can put straight on your feed."
 
-[If "why me"] Because a solo founder who became a regional name in a competitive space is exactly the kind of guest listeners connect with. That's you.
-
-Can we pencil a taping for next week — Tuesday or Thursday? I'll send details and a hold to your best email.
+Close: "Quick thing — I want to make sure I have your name right for the intro, since Chris Breezy is your brand. What should we call you on air? And let's lock a slot — Tuesday or Thursday next week, which works?"
 
 > Draft only — a human sends the invite and makes the call. Verify the phone before dialing.

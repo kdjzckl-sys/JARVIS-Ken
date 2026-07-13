@@ -3,12 +3,11 @@
   "slug": "you-lost-the-bid-on-turnaround",
   "title": "You lost the bid on turnaround, not price. The other firm responded in 2 days.",
   "brand": "auctus",
-  "template": "quote",
   "platforms": [
     "linkedin",
     "instagram"
   ],
-  "status": "rendered",
+  "status": "changes_requested",
   "caption": "Construction bids don't die at price. They die at the hand-off between field notes, sub-pricing, and owner review. → Auctus Systems & Ops",
   "hashtags": [
     "#construction",
@@ -18,5 +17,6 @@
     "#businessops"
   ],
   "createdAt": "2026-07-08T16:27:43.634Z",
-  "updatedAt": "2026-07-08T16:27:43.634Z"
+  "updatedAt": "2026-07-08T23:56:29.700Z",
+  "feedback": "Animations is too fast, improve hook and content. Focus on what value Auctus brings to Real Estate companies mainly but you can branch out into other industries"
 }

@@ -2,8 +2,8 @@
 title: Finance Career
 type: entity
 created: 2026-05-20
-last_updated: 2026-07-01
-sources: [2026-07-01-prospect-theory-behavior-from-bellman-optimality-in-mdps-wit]
+last_updated: 2026-07-08
+sources: [2026-07-01-prospect-theory-behavior-from-bellman-optimality-in-mdps-wit, 2026-07-08-fomc-minutes-june-2026]
 tags: [career, finance, sales-and-trading, asset-management, life-area]
 status: stub
 ---
@@ -37,9 +37,11 @@ S&T relevance: the behavioral account (Kahneman-Tversky, 1979) and the structura
 ## Sources fed in so far
 
 - [[2026-07-01-prospect-theory-behavior-from-bellman-optimality-in-mdps-wit]] — arXiv preprint; structural derivation of prospect-theory signatures from Bellman optimality + catastrophic absorbing states; behavioral finance core concept; abstract only.
+- [[2026-07-08-fomc-minutes-june-2026]] — June 2026 FOMC minutes: hawkish hold at 3½–3¾%, easing bias removed, inflation re-accelerating in the staff May estimate, near-even rate-path split. Live macro input for the S&T track; feeds [[kenny]]. Attaches to the new [[federal-reserve]] hub.
 
 ## Related
 
 - [[kenneth]] — the operator
+- [[federal-reserve]] — macro / monetary-policy hub feeding this track
 - [[philosophy-domain]] / [[psychology]] — feed market reasoning over the long term
 - [[auctus-systems-and-ops]] — cashflow business running in parallel

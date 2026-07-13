@@ -1,0 +1,13 @@
+{
+  "brand": "auctus",
+  "template": "quote",
+  "hook": "Two bids lost last quarter. Both on turnaround, not price.",
+  "quote": {
+    "text": "We had the lowest number on the table twice. Lost both because the final package took five days. Field notes, sub pricing, and the owner summary were all in different places. Now an agent assembles the package the day the estimate closes.",
+    "attribution": "General contractor, northern New Jersey"
+  },
+  "outro": "Bid package from scattered to shipped same-day. No new estimator.",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "Construction bids don't die at price. They die at the handoff. → Auctus Systems & Ops",
+  "hashtags": ["#construction", "#opsautomation", "#agenticAI", "#bidmanagement"]
+}

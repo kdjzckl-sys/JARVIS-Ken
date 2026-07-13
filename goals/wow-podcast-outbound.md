@@ -2,8 +2,12 @@
 owner: bmw
 verify: dyno
 gate: cmd `powershell -NoProfile -ExecutionPolicy Bypass -File bin/loops/gates/wow-podcast-outbound.ps1 -Target 40` exits 0
-status: active
+status: paused
 review: weekly
+driver: WOW-Nightly scheduled task (bin/agents/wow-nightly.ps1, daily 01:30) — NOT the goal-runner.
+        This goal is `paused` so the 02:00 goal-runner doesn't also drive bmw on it. The full chain
+        (source NY-new → merge → package → load Supabase) runs deterministically in wow-nightly.ps1;
+        the gate above is the local batch checkpoint it reports.
 
 Kenneth's D2D/outbound internship at **WOW Brand** — a company running an in-house podcast for
 business owners + entrepreneurs. The team acquires guests by cold email + cold call + IG DM,
@@ -15,8 +19,14 @@ team's job (see README "Hard rules"); the loop fills the funnel and drafts every
 The "sale" is a **free guest feature** (exposure for the owner's business), NOT a service pitch.
 Personalization is built around *why this owner would be a great guest*.
 
-Engine home: `areas/internships/wow-brand/`. Master store: `leads.csv`. Verticals: automotive,
-retail, services (NJ/NY metro, all).
+Engine home: `areas/internships/wow-brand/`. Live store: **Supabase** (project `wow-brand`,
+`chjcmezyezlwuoteaicx`) — the cockpit at localhost:3037 reads/writes it. `leads.csv` is the local
+pipeline artifact the gate reads. Region: **NY only** (NYC + Long Island + Westchester + Hudson
+Valley; NJ archived to `archive-nj/`). Verticals: automotive, retail, services.
+
+Loader: `bin/wow-supabase.js` pushes packaged leads into Supabase (upsert by slug; never touches
+work/note). It needs a **service_role key** in `.env.local` — until that's added, newly-sourced
+leads stay local and don't auto-land in Supabase.
 
 Loop behavior:
 1. **bmw** sources verified NJ/NY SMB owners per vertical → `leads-<vertical>.csv`

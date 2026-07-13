@@ -1,0 +1,18 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "4 hours every week. Your TC rebuilds the pipeline update by hand.",
+  "stat": {
+    "value": "4 hrs/wk",
+    "label": "What a transaction coordinator spends compiling the weekly deal update — three systems, reformatted by hand, emailed to eight agents. Out of date by Friday afternoon."
+  },
+  "outro": "An agent that auto-compiles the pipeline and pushes it before 8am. No manual pull.",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "The pipeline update should tell your team where to focus — not cost four hours to build. → Auctus Systems & Ops",
+  "hashtags": [
+    "#realestate",
+    "#opsautomation",
+    "#agenticAI",
+    "#brokerage"
+  ]
+}

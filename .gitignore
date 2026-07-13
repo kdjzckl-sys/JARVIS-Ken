@@ -44,6 +44,7 @@ queue/clippings/.watcher.log
 .loops/
 ESCALATION-*.md
 bin/loops/configs/*.loop.json
+runtime/goal-locks/
 
 # Semantic-index build scratch logs (transient)
 jarvis-voice/_idx*
@@ -66,3 +67,10 @@ jarvis-voice/_idx*
 **/token*.json
 **/gcp-oauth*.json
 gmail-creds/
+
+# Vendored official Claude skills (anthropics/skills) — SKILL.md + small assets
+# (themes/) are tracked; heavy binaries (canvas fonts ~5.6M, showcase PDFs) stay
+# local, are re-fetchable from the source repo, and are kept out of the per-turn
+# auto-commit. Restore with: git clone --depth 1 https://github.com/anthropics/skills
+.claude/skills/**/canvas-fonts/
+.claude/skills/**/*.pdf

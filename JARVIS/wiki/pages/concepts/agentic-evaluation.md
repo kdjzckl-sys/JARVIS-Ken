@@ -2,8 +2,8 @@
 title: Agentic Evaluation
 type: concept
 created: 2026-06-16
-last_updated: 2026-07-08
-sources: [2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-01-replicatorbench-benchmarking-llm-agents-for-replicability-in, 2026-07-01-dont-gamble-gamble-analytical-framework-adrs, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de, 2026-07-03-omnigaia-towards-native-omni-modal-ai-agents, 2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf, 2026-07-03-prescience-a-dataset-and-benchmark-for-scientific-forecastin, 2026-07-08-data-analysis-in-the-wild-benchmarking-large-language-models]
+last_updated: 2026-07-09
+sources: [2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-01-replicatorbench-benchmarking-llm-agents-for-replicability-in, 2026-07-01-dont-gamble-gamble-analytical-framework-adrs, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de, 2026-07-03-omnigaia-towards-native-omni-modal-ai-agents, 2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf, 2026-07-03-prescience-a-dataset-and-benchmark-for-scientific-forecastin, 2026-07-08-data-analysis-in-the-wild-benchmarking-large-language-models, 2026-07-08-an-experimental-design-approach-to-evaluating-agentic-ais-au, 2026-07-08-platonic-representations-for-poverty-mapping-unified-vision, 2026-07-08-when-assisting-one-disempowers-another]
 tags: [ai-evaluation, benchmarking, multi-agent, quality-control]
 status: stub
 ---
@@ -167,6 +167,54 @@ The benchmark gap this fills: existing benchmarks focus on fact retrieval from s
 
 This extends the evaluation hierarchy to a **tenth dimension — real-world data analysis evaluation** (can the agent handle large multi-tabular datasets with external knowledge integration and exploratory insight generation?). Unlike the prior nine layers (which evaluate reasoning quality, retrieval bottlenecks, social bias, multimodal capability, calibration, and research-forecasting capacity), this axis evaluates a *data analytics capability*: does the agent perform the kind of data analysis that actually appears in real business and government workflows? The structural deficit — not just low accuracy but fundamental failure modes around multi-tabular navigation, knowledge integration, and exploratory discovery — is the practical answer for current systems. Abstract only — treat as preliminary. See [[datagov-bench]] for the benchmark entity.
 
+## Experimental design for stochastic model-discovery evaluation (arXiv:2607.06413)
+
+Where the ten-layer hierarchy above evaluates *how well agents reason, evaluate, retrieve, and perform across task domains*, this paper challenges a prior assumption shared by all of them: that a single evaluation run adequately characterizes agent behavior. For stochastic adaptive coding agents, it does not.
+
+**Core claim**: LLM coding agents are stochastic and adaptive; "their autonomous model discovery behavior cannot be adequately characterized by a single benchmark run." The evaluation target must be the *distribution* of behavior across runs, not a single-run point estimate.
+
+**The stochastic model-discovery operator framing**: formalizes coding agents as operators that map (task-specific discovery data, optimization target) → fitted model nondeterministically. Under this framing, experimental design methods — factorial design, regression modeling, frequentist inference — apply directly to multi-run agent evaluations.
+
+**Experimental factors controlled**: reasoning effort, task, optimization metric, training data composition.
+**Response variables measured**: output quality, dollar cost, wall-clock time, process complexity.
+**Utility-aligned canonical decomposition**: extracts the dominant direction of the reasoning-effort effect and tests whether it aligns with a declared performance-cost utility direction — answering "does higher reasoning effort actually deliver value proportional to cost?"
+
+**Applied to**: Claude Code and Codex on networked word-forming game tasks.
+
+This extends the evaluation hierarchy to an **eleventh dimension — experimental design for stochastic agent evaluation** (how to characterize behavior distributions, not single-run scores, for adaptive coding agents). Unlike the prior ten layers (which evaluate reasoning quality, retrieval, bias, capability domains, calibration, and generative forecasting), this axis addresses the *evaluation methodology* at the most upstream level: before any of the other ten layers can produce meaningful results, you need more than one run to trust them for stochastic agents. Abstract only — quantitative findings not in clipping; treat as preliminary. See [[2026-07-08-an-experimental-design-approach-to-evaluating-agentic-ais-au]].
+
+## Agent-Induced Novelty Hypothesis: does retrieval add value beyond LLM memory? (arXiv:2508.01109)
+
+Where the eleven-layer hierarchy above (JADE / multi-dimensional reasoning quality / ReplicatorBench / GAMBLe / PRIME / GameDevBench / OmniGAIA / BRIDGE / PreScience / DataGovBench / stochastic model-discovery experimental design) addresses *how well agents reason, evaluate, retrieve, and perform across task domains*, arXiv:2508.01109 asks a more foundational question: **when an agent retrieves web text, does it actually add information the base LLM's parametric memory doesn't already have?**
+
+This is the Agent-Induced Novelty Hypothesis — the claim that AI search agents contribute genuinely new information (novelty) beyond what was encoded during pretraining. The poverty-mapping context makes this testable with a concrete downstream metric (IWI wealth prediction), comparing:
+
+- LLM-only (location/year → parametric knowledge only)
+- AI Search Agent (location/year → live web retrieval → synthesized text)
+- Joint multimodal fusion (vision + LLM text)
+
+**Key finding**: agent-retrieved web text yields "only marginal and unstable gains across splits" over the LLM-only baseline. LLM-internal knowledge (parametric memory) drives out-of-distribution generalization — not retrieval. Multimodal fusion (vision + LLM text) does improve prediction substantially (R² = 0.77 vs. 0.63 vision-only), but the gain comes from the LLM's internal knowledge contribution, not from what the agent found on the web.
+
+This is the complement to the existing retrieval axis (ReplicatorBench, layer 3 above): ReplicatorBench showed *agents fail to retrieve the data they need*; this paper shows *even when retrieval succeeds, the retrieved text may not add novelty over what the LLM already knows*. Together they define a two-failure-mode model for retrieval-augmented research agents:
+1. Retrieval capability bottleneck (ReplicatorBench) — can the agent access the data?
+2. **Novelty bottleneck (Agent-Induced Novelty) — does the retrieved data tell the LLM anything it doesn't already know?**
+
+This extends the evaluation hierarchy to a **twelfth dimension — Agent-Induced Novelty evaluation** (does agentic retrieval add substantive novelty over LLM parametric memory, or does it add noise?). Unlike the prior eleven layers, this axis directly challenges the assumed value proposition of deploying retrieval agents over base LLM calls — with an empirical no as the answer in at least this domain. Abstract only — treat findings as preliminary; domain-specific generalization required. See [[2026-07-08-platonic-representations-for-poverty-mapping-unified-vision]].
+
+## Bystander Disempowerment: shared-environment failure mode (arXiv:2511.04177)
+
+Where the twelve-layer hierarchy above (JADE / multi-dimensional reasoning quality / ReplicatorBench / GAMBLe / PRIME / GameDevBench / OmniGAIA / BRIDGE / PreScience / DataGovBench / stochastic model-discovery experimental design / Agent-Induced Novelty) addresses *how well agents reason, evaluate, and perform in task domains*, arXiv:2511.04177 surfaces a structurally distinct failure mode: **does the agent's optimization for one user harm bystanders in the shared environment?**
+
+This is the Bystander Disempowerment finding — the claim that a well-meaning AI assistant optimizing for its primary user can systematically erode a bystander's agency, not through malice or error, but through the action selection mechanism itself.
+
+**Structural condition**: disempowerment arises when an assistant selects actions that increase the primary user's empowerment at the bystander's expense — a property of the objective function and capability level, not the environment.
+
+**Empirical finding**: 27–96% of procedurally generated multi-agent gridworld environments (Disempower-Grid parameterized suite) exhibit disempowerment. The range indicates strong dependence on assistant objective and capability — more capable agents pursuing single-user objectives *amplify* bystander harm.
+
+**What makes this distinct from all prior dimensions**: the prior twelve layers evaluate *agent performance and quality* within a single-user framing (correct answers, coherent reasoning, fair outputs, capable retrieval, efficient inference, safe behavior). Bystander disempowerment evaluates a property that exists *between* the agent and the broader environment — it is invisible to any evaluation that only measures whether the agent served its primary user well. An agent can pass all twelve prior evaluation layers and still structurally disempower bystanders.
+
+This extends the evaluation hierarchy to a **thirteenth dimension — multi-stakeholder shared-environment disempowerment evaluation** (does the agent's optimization for one user produce agency erosion for bystanders?). Unlike the prior twelve layers (which evaluate reasoning quality, retrieval, bias, capability ceilings, calibration, research-forecasting capacity, and evaluation methodology), this axis evaluates the *ethical structure* of the agent's action selection in a shared world. Abstract only — quantitative details not in clipping; treat as preliminary. See [[bystander-disempowerment]] for the concept hub.
+
 ## Connections
 
 - [[jarvis]] — dispatch architecture this concept applies to
@@ -182,6 +230,9 @@ This extends the evaluation hierarchy to a **tenth dimension — real-world data
 - [[human-task-horizon]] — BRIDGE founding concept; 50% solvable task horizon doubling rate
 - [[prescience]] — Allen AI dataset/benchmark; founding source for scientific research forecasting evaluation axis
 - [[datagov-bench]] — benchmark entity; DataGovBench founding source for real-world data analysis evaluation axis
+- [[platonic-representation-hypothesis]] — concept stub; founding source also tests partial vision-language representational alignment (~0.60 cosine after alignment)
+- [[bystander-disempowerment]] — concept hub for shared-environment agency erosion; arXiv:2511.04177 founding source
+- [[value-alignment-multi-agent]] — positive-design complement to bystander disempowerment: formal framework for multi-stakeholder value conformance (arXiv:2402.06359)
 - [[2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha]] — founding source for the multi-dimensional reasoning quality framework
 - [[2026-07-01-dont-gamble-gamble-analytical-framework-adrs]] — founding source for ADRS component-selection framework
 - [[2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr]] — founding source for PRIME social-bias evaluation axis
@@ -190,3 +241,6 @@ This extends the evaluation hierarchy to a **tenth dimension — real-world data
 - [[2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf]] — BRIDGE founding source for human-time-anchored psychometric calibration
 - [[2026-07-03-prescience-a-dataset-and-benchmark-for-scientific-forecastin]] — PreScience founding source for scientific research forecasting evaluation axis
 - [[2026-07-08-data-analysis-in-the-wild-benchmarking-large-language-models]] — DataGovBench founding source for real-world data analysis evaluation axis
+- [[2026-07-08-an-experimental-design-approach-to-evaluating-agentic-ais-au]] — founding source for stochastic model-discovery experimental design axis
+- [[2026-07-08-platonic-representations-for-poverty-mapping-unified-vision]] — founding source for Agent-Induced Novelty evaluation axis
+- [[2026-07-08-when-assisting-one-disempowers-another]] — founding source for bystander disempowerment evaluation axis

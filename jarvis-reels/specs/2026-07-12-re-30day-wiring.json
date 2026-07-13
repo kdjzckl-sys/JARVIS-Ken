@@ -1,0 +1,15 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "What Auctus wires into a 10-agent brokerage in 30 days.",
+  "cards": [
+    { "text": "Inquiry router.", "sub": "Every inbound lead to the right agent in 90 seconds, 24/7." },
+    { "text": "Follow-up sequencer.", "sub": "5-touch cadence on every cold lead. No manual scheduling." },
+    { "text": "Daily pipeline digest.", "sub": "Deal summary to the broker before 8am. No manual pull." },
+    { "text": "Lease renewal alert.", "sub": "60-day warning on every expiry. No spreadsheet to watch." }
+  ],
+  "outro": "30 days to wire it. Then it runs.",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "This is the ops layer that works when you're not looking. → Auctus Systems & Ops",
+  "hashtags": ["#realestate", "#opsautomation", "#agenticAI", "#smallbusiness"]
+}

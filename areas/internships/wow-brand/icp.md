@@ -15,11 +15,23 @@ with a *story the audience wants* and a *reason to say yes to exposure*.
   location), an award or press mention, an unusual origin story, a distinctive niche, a strong
   community angle, visible growth. The hook IS the personalization — no hook, weak invite.
 
-## Verticals (NJ/NY metro)
+## Verticals (NY metro)
 
-Sales/retail shops, clothing, automotive, repairs, car washes, restaurants/food, personal care
-(salons/barbers/spas), fitness, and home/trade services (HVAC, plumbing, electrical, landscaping,
-contractors, movers). Anything owner-led with a story.
+The canonical, machine-readable list lives in `verticals.json` (single source of truth — the
+cockpit filter, the nightly sourcing chain, and this doc all read/mirror it). Grouped:
+
+- **Auto & Trades** — automotive (repair, detailing, car washes, body shops); home & trade services
+  (HVAC, plumbing, electrical, landscaping, cleaning, contractors, movers).
+- **Retail & Personal Care** — specialty retail, salons/barbers/spas, fitness, bookshops, bakeries.
+- **Fashion & Beauty** — apparel & beauty brands, shoes/footwear, handbags & leather, sunglasses/eyewear.
+- **Jewelry & Fragrance** — jewelers & jewelry designers, watches/horology, perfume & fragrance houses.
+- **Gifts & Paper** — trinkets & gift shops, stationery & paper goods.
+- **Food & Drink** — cafes & coffee, restaurants & bars.
+- **Founders** — entrepreneurs / disruptors in ANY industry with a bold origin story or breakout momentum.
+
+Anything owner-led with a story. The premium/lifestyle + founder groups skew toward brand-builders who
+already value exposure — a warmer yes for a podcast feature. Adding a vertical is a one-line edit to
+`verticals.json`; it then appears in the cockpit dropdown automatically.
 
 ## What makes a strong guest (ranking signals)
 

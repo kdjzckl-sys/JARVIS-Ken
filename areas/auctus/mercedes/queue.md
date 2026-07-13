@@ -17,6 +17,8 @@
 > reality-grounded steers). Consumed entries get `# `-commented like any other.
 
 <!-- Rolls-steered industries land here. Empty until the first weekly steer. -->
+# [chairman 2026-07-10] REVIEWED (W28, 5th consecutive week). NO new industries added. Binding constraint is still ACTIVATION not supply: 719 leads in window, 212 verified, 203 routed to cruise, 0 handed to lambo, 0 calls booked. Adding verticals pads an unworkable backlog. Aston consultant-mode positioning sprint dispatched today (4-play: call rename to AI workflow audit, architecture reframe to 15-agent OS, 90-day guarantee, starter install tier) — highest-leverage gap in the Auctus motion now, not more lead supply. PM cohort remains the standing outbound target; content (Jul 8+10 aston briefs) and leads (25 from Jul 1 BMW run) are complete and waiting on Kenneth's send approval.
+# [chairman 2026-07-11] REVIEWED (W29, 6th consecutive week). NO new industries added. Same constraint. Cruise queued PM batch Jul-10 (approved-queue.md confirmed); Kenneth's cockpit send is the final gate. Aston 4-play positioning re-dispatched (3rd attempt) — consultant mode only. No supply additions until first send fires.
 # [chairman 2026-07-08] INTEL NOTE (no new industry added — constraint still activation, not supply). Spotter Jul-6 brief identified a mid-market retainer GAP ($3–8K/mo) unoccupied by any peer in coverage (Cleverly = $397/mo floor; Sureflow = $1–1.5K/mo; LeftClick = $5K+ project, not retainer). Auctus can own this tier. Aston is drafting the offer architecture (starter install + retainer path) this run. BMW standing priority: push the 50 PM-verified leads from Sourced into Contacted — they were pulled by dyno Jul-6 but the Sourced count (613) vs Contacted (106) gap suggests they haven't fully moved. Continue PM cohort as highest-value outbound target.
 # REVIEWED 2026-06-21 (W25) by Rolls: NO new industries added. Binding constraint is
 #   pipeline ACTIVATION, not supply (outbound.json: 212 verified / 203 routed / 0 handed
@@ -49,6 +51,16 @@
 #   outreaches are frozen ~19d on Kenneth's approval. Adding verticals pads an unworkable backlog.
 #   Empty steer this run → NO BMW dispatch (same as W25). STR flag persists: Mercedes' 06-29 STR
 #   state line has NO brief file — STR was never actually delivered (0 BMW STR runs either).
+# REVIEWED 2026-07-12 (W28) by Rolls: NO new industries added (5th consecutive Rolls week;
+#   Chairman held W28/W29 too). The send loop FINALLY moved — contacted 88→125 (+37, first real
+#   activation since W24) — but 0 advanced past contacted, every row still intent 0, Stanton still
+#   frozen at proposal (no ACV, unmoved since 06-30), and lambo (reply front door) dark since 07-03.
+#   Constraint slid one notch downstream: from "nothing sends" to "things send, nothing comes back."
+#   Fix is conversion + reply-handling, NOT supply. 636 sourced sit unworked; a complete 3-week PM
+#   package has converted zero. Empty steer this run → NO BMW dispatch. Two structural cracks flagged
+#   to Kenneth (both Kenneth-decisions, not queue entries): (1) NJ/NY gate starves PM of its best-fit
+#   national-SFR targets, leaving HOA/condo NJ/NY PM that wants TriageLine not FrontDesk; (2) Chairman/
+#   Spotter's unoccupied $3–8K/mo retainer tier — Aston positioning sprint is the highest-leverage move.
 # Property management firms  [rolls 2026-06-20]
 # Short-term rental (Airbnb/VRBO) management companies  [rolls 2026-06-20]
 Residential real estate brokerages — fresh-geo (NJ ex-Hudson + outer-ring NY; NOT Hudson/Manhattan)  [rolls 2026-06-20]

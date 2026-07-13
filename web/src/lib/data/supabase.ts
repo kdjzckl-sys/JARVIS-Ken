@@ -24,13 +24,11 @@ import type {
   WeeklyReview,
 } from "./types";
 
+// NOTE: keep as a single string literal. supabase-js infers the row type from
+// the literal select string; a concatenated (`+`) expression widens to `string`
+// and forces the client's error-fallback type, which breaks the result casts.
 const DECISION_COLS =
-  "slug, date, status, topic, " +
-  "theCall:the_call, options, costsBuys:costs_buys, " +
-  "gutKenneth:gut_kenneth, gutJarvis:gut_jarvis, " +
-  "theChoice:the_choice, " +
-  "whatWouldChangeOurMind:what_would_change_our_mind, " +
-  "supersedesSlug:supersedes_slug";
+  "slug, date, status, topic, theCall:the_call, options, costsBuys:costs_buys, gutKenneth:gut_kenneth, gutJarvis:gut_jarvis, theChoice:the_choice, whatWouldChangeOurMind:what_would_change_our_mind, supersedesSlug:supersedes_slug";
 
 const COMPASS_COLS =
   "id, quarter, refreshedAt:refreshed_at, " +
@@ -165,8 +163,7 @@ export async function listInbox(): Promise<InboxItem[]> {
   const { data, error } = await db
     .from("inbox_items")
     .select(
-      "id, text, createdAt:created_at, classification, status, " +
-        "routedTo:routed_to",
+      "id, text, createdAt:created_at, classification, status, routedTo:routed_to",
     )
     .eq("status", "open")
     .order("created_at", { ascending: false });
@@ -180,8 +177,7 @@ export async function captureToInbox(text: string): Promise<InboxItem> {
     .from("inbox_items")
     .insert({ text })
     .select(
-      "id, text, createdAt:created_at, classification, status, " +
-        "routedTo:routed_to",
+      "id, text, createdAt:created_at, classification, status, routedTo:routed_to",
     )
     .single();
   if (error) throw error;

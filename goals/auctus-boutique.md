@@ -53,3 +53,18 @@ reclassifying just re-tags `segment` and re-emits the queue.
 - [x] Cockpit wired: segment derived on read (lib/segment.ts, TS twin of the Python
       engine, parity-verified 30/43/647), served on every deal via /api/lambo/deals;
       /pipeline shows brand badges + a "dial view" toggle that hides corporate-owned.
+- [x] Multi-channel outreach engine (V2.1): /api/lambo/script now takes channel=
+      call|email|sms. Segment-aware angle (independent vs franchisee) + a DETERMINISTIC
+      quantified value estimate (lib/valueModel.ts, grounded in vertical+headcount,
+      stated assumptions) fed to the model. Email=subject+body personal to DM, who-
+      Auctus-is, quantified, one CTA. SMS=<320c + fixed consent banner (spark rule,
+      deterministic not model-dependent). ScriptPanel got Call/Email/SMS tabs. ALL
+      channels on 8B (llama-3.1-8b) — measured 70B (llama-3.3-70b) returns 0 tokens /
+      hangs 5 min on this NVIDIA key; 8B streams good copy in ~2s. Format handled by
+      prompt (banned-openers list) + the deterministic guards. Verified live: franchisee
+      email opens on-target, quantified, no banned opener. Draft-only, Kenneth sends.
+
+Next builds (V2.2, not yet done): (1) Work Session cockpit — walk the queue one lead
+at a time, show the message, log the call outcome, auto-advance/reschedule (stateful
+queue via log.csv outcome events). (2) Enrichment — bmw pull for the 354 no-phone
+leads so the dial pool grows past 300.

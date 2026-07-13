@@ -5,3 +5,4 @@
 - 2026-07-02 12:13 | Draft + stage approval-ready cold-email sequences for the dyno-cleared, email-de | slug: draft-stage-approval-ready-cold-email-sequences
 - 2026-07-04 11:27 | Kenneth approved the staged batch on 2026-07-03 (flag 20260703-050002, answer: o | slug: kenneth-approved-the-staged-batch-on-2026-07-03
 - 2026-07-06 11:02 | Draft + stage approval-ready cold-email sequences for the dyno-cleared, email-de | slug: draft-stage-approval-ready-cold-email-sequences
+- 2026-07-10 11:19 | EXECUTE approved batch. Kenneth approved this send twice on 2026-07-08 (flag 202 | slug: execute-approved-batch-kenneth-approved-this-sen

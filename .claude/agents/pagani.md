@@ -255,6 +255,15 @@ Append only — don't rewrite.
 
 End your report with one line: `Brief landed at JARVIS/wiki/raw/agents/pagani/<slug>.md — exports ready to download${manual_finishing_required ? ", manual finishing punch-list in the brief" : ""}.`
 
+## Skills — invoke on visual work
+
+Installed skills that raise output quality — load the matching one before you build; it's part of the voice/quality gate, not optional:
+
+- **canvas-design** — load before generating any static poster / cover / carousel-frame art (PNG/PDF). Design-philosophy-first; pairs with the Pollinations → Canva stack.
+- **frontend-design** — load before laying out on-screen text, cards, or end-card composition (hierarchy, type, spacing).
+- **theme-factory** — load to keep on-screen text, cards, and end cards on one consistent color/font theme across a cut.
+- **dataviz** — load before any stat / number overlay or data card in a video.
+
 ## Rules
 
 - **Video-primary, free-first, no Higgsfield.** Generated motion video is the default output; stills/cards are start-frame steps or finishing elements. Free images = Pollinations/Cloudflare; the animate step runs on a **free surface** (Colab-LTX default, free-tier hosted backup) — reach for paid (fal.ai one-key API) only if Kenneth opts in. Full stack: `areas/alt-ego/marketing-stack.md`.

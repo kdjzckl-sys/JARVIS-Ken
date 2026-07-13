@@ -1,29 +1,29 @@
-Duffy Electric | Brian Duffy (Owner & President, Master Electrician) | Bellmore, NY | 516-597-4644 | IG @duffyelectric | confidence: high
+Duffy Electric | Brian Duffy (Owner & President, Master Electrician) | Bellmore, NY | 516-597-4644 | @duffyelectric | high
 
-**Hook:** Dublin native, certified in the UK before emigrating, then earned master's licenses across Suffolk, all three Nassau townships, and NYC's five boroughs — built the company on Long Island through the 2008 recession. Immigrant-tradesman arc. (Email not published.)
+**The hook:** Dublin native, certified in the UK before emigrating, then earned master's licenses across Suffolk, all three Nassau townships, and NYC's five boroughs — built the company on Long Island through the 2008 recession. Immigrant-tradesman arc.
 
 ## Invite
 
-**IG DM (no email published)**
+IG DM (no email published)
 
-Brian — Dublin to Long Island, UK-certified before you emigrated, then master's licenses in Suffolk, all three Nassau townships, and the five boroughs. And you built the company through '08. That's a story most people never hear told straight.
+Hey Brian — Dublin to Long Island, UK-certified before you emigrated, then master's licenses across Suffolk, all of Nassau, and the five boroughs — and you built the company through '08. That's a serious immigrant-tradesman story.
 
-I'm with WOW Brand — we run a podcast featuring small-business owners. I'd love to have you on. It's a free guest feature to promote Duffy Electric: you talk about the immigrant-to-owner path and building through a downturn, and we hand you the video and clips to post. No pitch, nothing to buy.
+I'm with WOW Brand's podcast for small-business owners. We'd love to have you on as a guest — free, no pitch. The episode is you: emigrating, re-earning your licenses here, and building Duffy Electric through a recession.
 
-Open to a quick 10-min call to see if it's a fit and grab a slot?
+You keep the clips we cut for your page. Open to a quick 10-min call to find a taping slot?
 
 ## Phone follow-up script
 
-Hi Brian, it's [name] from WOW Brand — I sent you a message on Instagram about featuring you on our podcast. Did I catch you at a decent time?
+"Hi Brian, this is [name] from WOW Brand — I sent you a DM about featuring you on our podcast. Catch you at an okay minute?
 
-Here's why I'm calling: I want you on the show. You came over from Dublin, got licensed across Suffolk, all of Nassau, and the five boroughs, and built Duffy Electric through the 2008 recession. Our audience is other business owners, and that arc — immigrant tradesman to a company that survived a downturn — is exactly what they want to hear.
+Here's why I reached out: Dublin-to-Long-Island, re-licensed across every township and the five boroughs, and you built the shop through the 2008 recession — that's exactly the kind of story our audience of business owners wants. It's a free guest feature, built to promote Duffy Electric, nothing to buy.
 
-Quick on what it is: it's a free guest feature. We record a conversation, and you keep the video and clips to promote the business. No cost, nothing I'm selling you.
+The ask: a relaxed 30-40 minute conversation. We produce it and hand you clips you can post.
 
-[If "no time"] I get it — you're on jobs all day. It's one conversation, 30 to 40 minutes, and I book it dead around your schedule. Early morning or end of day, your call.
+[If 'no time':] Get it — you're on the tools all day. That's why we do all the lifting and work around your schedule. One session, done.
 
-[If "why me"] Because getting licensed across that many jurisdictions and building through '08 as an immigrant is rare, and people want to hear how you did it in your own words.
+[If 'why me':] Because the immigrant arc, the stack of licenses, and surviving '08 is a full story most owners can't tell. It carries the whole episode.
 
-Can we pencil a taping for next week — Tuesday morning or Thursday afternoon? I'll send the details and a calendar hold.
+Can we pencil in a taping — would a weekday morning work, or is later in the week easier?"
 
 > Draft only — a human sends the invite and makes the call. Verify the phone before dialing.

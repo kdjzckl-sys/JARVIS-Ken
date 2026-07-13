@@ -1,29 +1,29 @@
-AP HVAC | Peter Ujkaj (Owner) | Ridgewood (Queens), NY | 718-550-3237 | IG @aphvacinc | confidence: med
+AP HVAC | Peter Ujkaj (Owner) | Ridgewood (Queens), NY | 718-550-3237 | @aphvacinc | med
 
-**Hook:** Albanian-American owner-operator who built a ~6K-follower Instagram (biggest social of the trades set); certified Daikin dealer, 20+ years, NYC multifamily/commercial HVAC. (Surname single-source; email not published.)
+**The hook:** Albanian-American owner-operator who built a ~6K-follower Instagram (biggest social of the trades set); certified Daikin dealer, 20+ years, NYC multifamily/commercial HVAC. (Surname single-source; email not published.)
 
 ## Invite
 
-**IG DM (no email published)**
+IG DM (no email published)
 
-Peter — 20-plus years in NYC multifamily and commercial HVAC, a Daikin dealer, and you've built the biggest trades following we've seen, all off real work. That mix of an Albanian-American owner-operator story and someone who clearly gets content is exactly why the show would fit.
+Hey Peter — you've built the biggest social following of any trades owner I've come across (~6K), on top of 20+ years and certified Daikin work across NYC multifamily and commercial. Clearly you get the value of showing your story.
 
-I'm with WOW Brand — we run a podcast for small-business owners. I'd love to have you on. It's a free guest feature to promote AP HVAC: you talk about building the business and the audience, and we hand you the video and clips to post on @aphvacinc. No pitch, nothing to buy.
+I'm with WOW Brand's podcast for small-business owners. We'd love to have you on as a guest — free, no pitch. The episode is you: the Albanian-American owner-operator arc, 20 years in NYC HVAC, and how you built a following most trades never do.
 
-Open to a quick 10-min call to see if it's a fit and grab a slot?
+You keep every clip we cut — more fuel for the page you've already grown. Open to a quick 10-min call to lock a slot?
 
 ## Phone follow-up script
 
-Hi Peter, it's [name] from WOW Brand — I sent you a message on Instagram about featuring you on our podcast. Did I catch you okay?
+"Hi Peter, this is [name] from WOW Brand — I sent you a DM about featuring you on our podcast. Catch you at an okay minute?
 
-Here's why I'm calling: I want you on the show. You've built AP HVAC over 20-plus years in NYC commercial and multifamily, you're a Daikin dealer, and you've grown the biggest social following of anyone in the trades we've talked to. Our audience is other business owners, and your story plus how you built that audience is exactly what they want to hear.
+Here's why I reached out: you've done what almost no trades owner has — 20+ years in NYC HVAC and a real Instagram following on top of it. That's exactly the story our audience of business owners wants. It's a free guest feature, built to promote AP HVAC, nothing to buy.
 
-Quick on what it is: it's a free guest feature. We record a conversation, and you keep the video and clips to promote AP HVAC. No cost, nothing I'm selling you — and you already know how to run with content.
+The ask: a relaxed 30-40 minute conversation. We produce it and hand you clips you can post — and you clearly already know how to use them.
 
-[If "no time"] I hear you — NYC HVAC doesn't slow down. It's one conversation, 30 to 40 minutes, and I book it around your schedule. Early morning before the first building, or after you wrap?
+[If 'no time':] Get it — commercial HVAC keeps you moving. That's why we handle everything and work around you. One session, done.
 
-[If "why me"] Because 20 years in NYC HVAC plus the audience you've built is a rare combination, and this is a bigger stage for the same thing you already do well.
+[If 'why me':] Because the owner-operator arc plus the fact that you built a following is a combination most owners don't have. It makes the episode — and feeds your channel.
 
-Can we pencil a taping for next week — Tuesday morning or Thursday afternoon? I'll send details and a calendar hold.
+Can we set a taping window — would a weekday work, morning or afternoon?"
 
 > Draft only — a human sends the invite and makes the call. Verify the phone before dialing.

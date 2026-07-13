@@ -29,8 +29,12 @@ if ($jsCode -ne 0) {
 
 # --- 2. Boot smoke (dev mode, throwaway port, never production) -------------
 # Free the port if a prior run left it bound.
-$bound = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue
-if ($bound) { Stop-Process -Id $bound.OwningProcess -Force -ErrorAction SilentlyContinue; Start-Sleep 1 }
+# Use netstat instead of Get-NetTCPConnection (that cmdlet hangs on some Windows builds).
+$netstatLine = netstat -ano 2>$null | Select-String ":$Port\s.*LISTENING"
+if ($netstatLine) {
+  $pid_ = ($netstatLine -split '\s+' | Select-Object -Last 1).Trim()
+  if ($pid_ -match '^\d+$') { Stop-Process -Id ([int]$pid_) -Force -ErrorAction SilentlyContinue; Start-Sleep 1 }
+}
 
 $env:PORT = "$Port"; $env:NODE_ENV = "development"; $env:SERVE_STATIC = "0"
 $proc = Start-Process -FilePath "node" -ArgumentList "server.js" -WorkingDirectory $server `
@@ -80,9 +84,12 @@ try {
   }
 } finally {
   if ($proc -and -not $proc.HasExited) { Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue }
-  # clean up any lingering listener on the port
-  $b2 = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue
-  if ($b2) { Stop-Process -Id $b2.OwningProcess -Force -ErrorAction SilentlyContinue }
+  # clean up any lingering listener on the port (netstat, not Get-NetTCPConnection which hangs)
+  $nb = netstat -ano 2>$null | Select-String ":$Port\s.*LISTENING"
+  if ($nb) {
+    $pid2 = ($nb -split '\s+' | Select-Object -Last 1).Trim()
+    if ($pid2 -match '^\d+$') { Stop-Process -Id ([int]$pid2) -Force -ErrorAction SilentlyContinue }
+  }
 }
 
 if ($healthy) {

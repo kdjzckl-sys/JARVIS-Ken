@@ -1,6 +1,6 @@
 {
   "brand": "altego",
-  "hook": "There are people built exactly like you. Most never find each other.",
+  "hook": "There are people built exactly like you.",
   "cards": [
     {
       "text": "Brotherhood matches you to a House.",
@@ -18,7 +18,7 @@
       "imagePrompt": "three beams of light converging dark minimal cinematic abstract"
     }
   ],
-  "outro": "The people made for the same fight. Brotherhood finds them.",
+  "outro": "Save this · find yours. Waitlist in bio.",
   "secondsPerCard": 3.5,
   "caption": "Most people build networks by proximity. Alt. Ego builds yours by architecture. → Alt. Ego",
   "hashtags": [

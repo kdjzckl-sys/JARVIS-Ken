@@ -1,0 +1,30 @@
+{
+  "brand": "altego",
+  "hook": "Self-knowledge isn't journaling. It's computation.",
+  "cards": [
+    {
+      "text": "Most identity apps give you content.",
+      "sub": "Prompts. Reflections. Mood logs. The output is more content — not a model of you.",
+      "imagePrompt": "dark cinematic content overflow noise signal contrast minimal abstract black digital"
+    },
+    {
+      "text": "Alt. Ego runs a deterministic identity engine.",
+      "sub": "Phase 1: origin-signal extraction. Phase 2: archetype and pathway analysis. Not a vibe — a computation.",
+      "imagePrompt": "dark cinematic computation graph nodes precision identity minimal abstract black violet"
+    },
+    {
+      "text": "System computes. LLM explains.",
+      "sub": "The LLM doesn't decide who you are. The identity engine does. The LLM only narrates.",
+      "imagePrompt": "dark cinematic algorithm deterministic path minimal abstract black geometric separation"
+    },
+    {
+      "text": "The reveal is a real data output.",
+      "sub": "Archetype score cards. Pathway naming. Persistent profile. Computed from your actual signals.",
+      "imagePrompt": "dark cinematic data reveal identity profile output minimal abstract precision black"
+    }
+  ],
+  "outro": "Save this · understand the difference. Waitlist in bio.",
+  "secondsPerCard": 3.0,
+  "caption": "Self-knowledge isn't journaling. It's computation.\nMost apps give you prompts. Alt. Ego builds a deterministic identity graph from your signals.\n→ Waitlist in bio.",
+  "hashtags": ["#altego", "#identityintelligence", "#knowyourself", "#egodevelopment", "#selfdevelopment"]
+}

@@ -1,11 +1,11 @@
-6 days to return a bid. The job went to someone who took 2.
+6.2 hours per physician per day on admin. Not charts. Not patients. Paperwork.
 
-Not because the estimator was slow. Because the quote moved through 4 inboxes: field notes, spreadsheet, sub-pricing email chain, owner review.
+They thought they had an intake problem. They had a routing problem.
 
-They thought they had a staffing problem. They had a hand-off problem.
+Every prior auth, referral, and insurance callback lands in one pile. The front desk triages by gut feel. Half those requests sit 24 hours before anyone routes them — not because the team is slow, because nothing routes itself.
 
-We mapped the four steps, wired the sub-pricing pull to one form, cut owner review to one checkmark. Turnaround dropped from 6 days to 2.5.
+We built one agent for a 4-physician group: categorizes the request type, auto-submits to the right payer portal, flags only the denials for a human. Physician admin time dropped from 6.2 hours to under 90 minutes.
 
-You're not losing bids on price. You're losing them on time.
+You're not buried in paperwork because your team is failing. You're buried because there's no path between the request and the person who handles it.
 
-Reply "bid" and I'll map your quote workflow.
+Reply "auth" and I'll map where your intake stalls.

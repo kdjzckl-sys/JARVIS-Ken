@@ -24,6 +24,59 @@ function num(v: string): number {
 }
 
 /**
+ * Geographic footprint gate — Auctus sells only into New Jersey and New York
+ * (Kenneth, 2026-07-10). A BMW lead positively resolved to any other US state is
+ * blocked from the pipeline HERE, at the single CSV→Lambo intake chokepoint
+ * (`addSourcedDeals` has no other caller), so an out-of-footprint CSV dropped in
+ * the BMW folder — an OK / TX / FL property-management run, a national healthcare
+ * export — can never reach the board.
+ *
+ * The rule is "drop CONFIRMED out-of-state", NOT "keep only explicit NJ/NY":
+ * plenty of legitimate local leads carry a blank `hq_state` (the WOW NYC-automotive
+ * rows, several NJ property managers) and one real NJ lead even mis-parses its
+ * state column as "enterprise". Rejecting every blank/ambiguous row would wrongly
+ * strip ~47 real NJ/NY shops. So a lead is KEPT when its state resolves to NJ, NY,
+ * or nothing; it is DROPPED only when we can positively read a different US state
+ * from the structured `hq_state` field (or a "City, ST" tag in the city cell).
+ */
+const FOOTPRINT = new Set(["NJ", "NY"]);
+const US_STATES = new Set([
+  "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID", "IL",
+  "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT",
+  "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI",
+  "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY", "DC",
+]);
+
+/** The last real-US-state token in a "…, ST" blob, uppercased; "" if none. */
+function stateTagIn(text: string): string {
+  const matches = [...(text || "").matchAll(/,\s*([A-Za-z]{2})\b/g)];
+  for (let i = matches.length - 1; i >= 0; i--) {
+    const st = matches[i][1].toUpperCase();
+    if (US_STATES.has(st)) return st;
+  }
+  return "";
+}
+
+/**
+ * Resolve a lead's US state: the structured `hq_state` when it's a valid state
+ * code, else a "City, ST" tag parsed from the city cell. Returns "" when no state
+ * can be positively read (that lead is kept — see the FOOTPRINT note). Free-text
+ * `notes` is deliberately NOT scanned — a stray "…vs Austin, TX market" line would
+ * mis-drop an NJ lead, and every real out-of-state row carries a clean `hq_state`.
+ */
+function resolveState(l: Lead): string {
+  const hq = (l.hqState || "").trim().toUpperCase();
+  if (US_STATES.has(hq)) return hq;
+  return stateTagIn(l.hqCity);
+}
+
+/** True unless the lead is positively resolved to a non-NJ/NY US state. */
+function inFootprint(l: Lead): boolean {
+  const st = resolveState(l);
+  return st === "" || FOOTPRINT.has(st);
+}
+
+/**
  * Build the outbound channel block dyno routes on from a BMW lead. Each handle
  * is additive — present only when BMW actually found it — so a sparse lead just
  * drops the channels it lacks. Phone is captured for lambo's warm calls, not as
@@ -126,9 +179,16 @@ export async function ingestBmwLeads(
   if (!force && mt === lastMtime) return lastResult;
 
   const leads = await getAllBmwLeads();
+  // NJ/NY-only footprint: block confirmed out-of-state leads before they enter
+  // the pipeline (see the FOOTPRINT note above).
+  const eligible = leads.filter(inFootprint);
+  const dropped = leads.length - eligible.length;
+  if (dropped > 0) {
+    console.warn(`[bmwIngest] geo gate dropped ${dropped} out-of-footprint lead(s) (non-NJ/NY)`);
+  }
   let res;
   try {
-    res = await addSourcedDeals("auctus", leads.map(leadToDeal));
+    res = await addSourcedDeals("auctus", eligible.map(leadToDeal));
   } catch {
     // readDeals now THROWS on a present-but-unparseable store rather than
     // returning empty (which used to make this rebuild all leads at `sourced`
