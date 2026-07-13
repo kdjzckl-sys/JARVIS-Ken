@@ -16,13 +16,43 @@ const DOW_FULL = [
   "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday",
 ] as const;
 
+export type Intensity = "high" | "moderate" | "low";
+export const INTENSITIES: Intensity[] = ["high", "moderate", "low"];
+
+/** The three readiness-scaled versions of today's session, when Bolt has baked
+ *  them into the block. Each value is the markdown body for that intensity. */
+export interface WorkoutVariants {
+  high: string | null;
+  moderate: string | null;
+  low: string | null;
+}
+
+/** One row of the weekly training log (areas/health/training-log.csv). */
+export interface LogEntry {
+  date: string; // YYYY-MM-DD
+  day: string; // Mon..Sun
+  intensity: Intensity;
+  block: string; // brief slug the session came from
+}
+
 export interface TodayWorkout {
   dayFull: string;
   dayAbbr: string;
   date: string; // local YYYY-MM-DD
   phase: string;
+  /** The prescribed CNS tag for today from the template (HIGH/MOD/LOW), if the
+   *  day header carries one. Used to pre-select the matching variant button. */
+  prescribed: Intensity | null;
+  /** Three readiness-scaled options, when the block bakes them in. Null when the
+   *  current block predates the variant format — fall back to sectionMarkdown. */
+  variants: WorkoutVariants | null;
+  /** The whole day section, used when variants are absent (legacy blocks). */
   sectionMarkdown: string | null;
   briefRel: string | null;
+  /** Slug of the current block (for stamping the log). */
+  blockSlug: string | null;
+  /** This week's logged sessions, Mon..Sun for the ISO week containing `now`. */
+  week: (LogEntry | null)[];
 }
 
 async function readFileOrNull(p: string): Promise<string | null> {
@@ -84,12 +114,122 @@ function extractDaySection(brief: string, abbr: string): string | null {
   return text || null;
 }
 
+/** Read the CNS tag off a day header line (`**Mon — HIGH CNS.** ...`). OFF/rest
+ *  days map to "low". Returns null when the header carries no tag. */
+function prescribedFromHeader(daySection: string | null): Intensity | null {
+  if (!daySection) return null;
+  const first = daySection.split(/\r?\n/, 1)[0].toUpperCase();
+  if (/\bHIGH\b/.test(first)) return "high";
+  if (/\bMOD(ERATE)?\b/.test(first)) return "moderate";
+  if (/\b(LOW|OFF|REST)\b/.test(first)) return "low";
+  return null;
+}
+
+/** Split a day section into its `### High` / `### Moderate` / `### Low`
+ *  readiness variants. Returns null when the section carries no such headers
+ *  (legacy single-session blocks). Header matching is case-insensitive and
+ *  tolerates "Mod" for "Moderate". */
+function parseVariants(daySection: string | null): WorkoutVariants | null {
+  if (!daySection) return null;
+  const lines = daySection.split(/\r?\n/);
+  const buckets: Record<Intensity, string[]> = { high: [], moderate: [], low: [] };
+  let current: Intensity | null = null;
+  let found = false;
+  for (const l of lines) {
+    const h = l.match(/^\s*###\s+(high|mod(?:erate)?|low)\b/i);
+    if (h) {
+      const key = h[1].toLowerCase();
+      current = key.startsWith("mod") ? "moderate" : (key as Intensity);
+      found = true;
+      continue; // drop the header line itself; the buttons label the intensity
+    }
+    if (current) buckets[current].push(l);
+  }
+  if (!found) return null;
+  const trim = (a: string[]): string | null => {
+    const t = a.join("\n").trim();
+    return t || null;
+  };
+  return { high: trim(buckets.high), moderate: trim(buckets.moderate), low: trim(buckets.low) };
+}
+
+const LOG_REL = path.join("areas", "health", "training-log.csv");
+
+/** Monday-of-week (local) for the ISO-style week containing `d`. Week runs
+ *  Mon..Sun to match Bolt's template. */
+function mondayOf(d: Date): Date {
+  const copy = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const dow = copy.getDay(); // 0=Sun..6=Sat
+  const delta = dow === 0 ? -6 : 1 - dow; // back up to Monday
+  copy.setDate(copy.getDate() + delta);
+  return copy;
+}
+
+function ymd(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+/** Parse the append-only training-log.csv into a date->entry map. Tolerates a
+ *  header row, blank lines, and quoted block slugs. Never throws. */
+async function readLogEntries(root: string): Promise<Map<string, LogEntry>> {
+  const raw = await readFileOrNull(path.join(root, LOG_REL));
+  const map = new Map<string, LogEntry>();
+  if (!raw) return map;
+  for (const line of raw.split(/\r?\n/)) {
+    const t = line.trim();
+    if (!t || /^date\s*,/i.test(t)) continue;
+    // date,day,intensity,block  — block may be quoted and contain commas.
+    const m = t.match(/^([0-9]{4}-[0-9]{2}-[0-9]{2}),\s*([A-Za-z]{3}),\s*(high|moderate|low),\s*(.*)$/i);
+    if (!m) continue;
+    const block = m[4].trim().replace(/^"(.*)"$/, "$1");
+    // Last write wins for a given date (a re-pick overrides an earlier one).
+    map.set(m[1], {
+      date: m[1],
+      day: m[2],
+      intensity: m[3].toLowerCase() as Intensity,
+      block,
+    });
+  }
+  return map;
+}
+
+/** The current Mon..Sun week's log rows, aligned to weekday slots (index 0=Mon).
+ *  A slot is null when nothing was logged that day. */
+export async function readWeek(now: Date = new Date()): Promise<(LogEntry | null)[]> {
+  const root = getVaultPath();
+  const entries = await readLogEntries(root);
+  const mon = mondayOf(now);
+  const out: (LogEntry | null)[] = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+    out.push(entries.get(ymd(d)) ?? null);
+  }
+  return out;
+}
+
+/**
+ * Append (or override) today's picked session in the training log. Append-only:
+ * a re-pick writes a new row rather than mutating an old one, and readLogEntries'
+ * last-write-wins collapses same-day rows. Vault-scoped; creates the file with a
+ * header on first write.
+ */
+export async function appendLogEntry(entry: LogEntry): Promise<void> {
+  const root = getVaultPath();
+  const abs = path.join(root, LOG_REL);
+  const existing = await readFileOrNull(abs);
+  const header = "date,day,intensity,block\n";
+  const block = /[",\n]/.test(entry.block) ? `"${entry.block.replace(/"/g, '""')}"` : entry.block;
+  const row = `${entry.date},${entry.day},${entry.intensity},${block}\n`;
+  const body = existing ? (existing.endsWith("\n") ? existing : existing + "\n") + row : header + row;
+  await fs.writeFile(abs, body, "utf8");
+}
+
 export async function getTodayWorkout(now: Date = new Date()): Promise<TodayWorkout> {
   const root = getVaultPath();
   const idx = now.getDay();
   const dayAbbr = DOW_ABBR[idx];
   const dayFull = DOW_FULL[idx];
-  const date = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  const date = ymd(now);
 
   const briefRel = await resolveCurrentBriefRel(root);
   let sectionMarkdown: string | null = null;
@@ -102,5 +242,24 @@ export async function getTodayWorkout(now: Date = new Date()): Promise<TodayWork
       if (pm) phase = pm[1];
     }
   }
-  return { dayFull, dayAbbr, date, phase, sectionMarkdown, briefRel };
+
+  const blockSlug = briefRel
+    ? path.basename(briefRel).replace(/\.md$/i, "")
+    : null;
+  const variants = parseVariants(sectionMarkdown);
+  const prescribed = prescribedFromHeader(sectionMarkdown);
+  const week = await readWeek(now);
+
+  return {
+    dayFull,
+    dayAbbr,
+    date,
+    phase,
+    prescribed,
+    variants,
+    sectionMarkdown,
+    briefRel,
+    blockSlug,
+    week,
+  };
 }

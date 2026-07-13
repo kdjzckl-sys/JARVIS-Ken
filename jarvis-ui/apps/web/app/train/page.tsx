@@ -1,31 +1,33 @@
 import Link from "next/link";
-import { getTodayWorkout } from "@/lib/workout";
+import { getTodayWorkout, type Intensity } from "@/lib/workout";
 import { renderMarkdownSafe } from "@/lib/markdown.mjs";
+import { TrainClient } from "./TrainClient";
 
 // Recompute on every request so the session is always today's, even if the box
 // was asleep at the 5am file-writer's fire. Read-only, server-side.
 export const dynamic = "force-dynamic";
 
-// Same markdown-prose styling the /brief viewer uses, tuned a touch larger for
-// phone reading.
-const PROSE =
-  "brief-prose text-[14px] leading-relaxed text-[var(--text)] " +
-  "[&_h1]:mt-4 [&_h1]:mb-2 [&_h1]:text-[16px] [&_h1]:font-semibold " +
-  "[&_h2]:mt-4 [&_h2]:mb-2 [&_h2]:text-[14px] [&_h2]:font-semibold " +
-  "[&_h3]:mt-3 [&_h3]:mb-1 [&_h3]:font-medium [&_p]:my-2 " +
-  "[&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 " +
-  "[&_li]:my-1 [&_a]:text-accent [&_a]:underline [&_strong]:text-[var(--text)] " +
-  "[&_code]:rounded [&_code]:bg-white/5 [&_code]:px-1 " +
-  "[&_pre]:my-2 [&_pre]:overflow-x-auto [&_pre]:rounded [&_pre]:bg-white/5 [&_pre]:p-3 " +
-  "[&_blockquote]:border-l-2 [&_blockquote]:border-white/20 [&_blockquote]:pl-3 [&_blockquote]:text-[var(--text-dim)]";
-
 export default async function TrainPage() {
   const w = await getTodayWorkout();
-  const body =
+
+  // Render each intensity's markdown to safe HTML on the SERVER (keeps the
+  // renderer off the client bundle and the trusted-render path unchanged). The
+  // client component only toggles which pre-rendered block is shown + logs.
+  const render = (md: string | null): string | null =>
+    md ? renderMarkdownSafe(md) : null;
+
+  const variantHtml: Record<Intensity, string | null> = {
+    high: render(w.variants?.high ?? null),
+    moderate: render(w.variants?.moderate ?? null),
+    low: render(w.variants?.low ?? null),
+  };
+
+  const fallbackMd =
     w.sectionMarkdown ??
     (w.briefRel
       ? `No session found for **${w.dayFull}** in the current block.`
-      : "No training block found yet. Run `/dispatch bolt program ...` to build one.");
+      : "No training block found yet. Run `/dispatch bolt program …` to build one.");
+  const fallbackHtml = renderMarkdownSafe(fallbackMd);
 
   return (
     <main className="min-h-screen w-full overflow-x-hidden">
@@ -49,13 +51,14 @@ export default async function TrainPage() {
           {w.dayFull} <span className="text-[var(--text-faint)]">· {w.date}</span>
         </h1>
 
-        <article
-          className={PROSE}
-          // renderMarkdownSafe escapes the source and emits only a fixed safe-tag
-          // whitelist (no raw author HTML reaches the DOM) — same trusted path the
-          // /brief viewer uses. See lib/markdown.mjs + the 2026-06-09 Odysseus audit.
-          // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: renderMarkdownSafe(body) }}
+        <TrainClient
+          date={w.date}
+          dayAbbr={w.dayAbbr}
+          variantHtml={variantHtml}
+          fallbackHtml={fallbackHtml}
+          prescribed={w.prescribed}
+          blockSlug={w.blockSlug}
+          initialWeek={w.week}
         />
 
         <div className="mt-6 rounded border border-white/10 bg-white/5 p-3 text-[12px] leading-relaxed text-[var(--text-dim)]">

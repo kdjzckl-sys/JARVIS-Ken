@@ -1,8 +1,8 @@
 # Training — living plan & log
 
 Owner area: **health** · Coach agent: **bolt** (`/dispatch bolt`)
-Current block: `JARVIS/wiki/raw/agents/bolt/2026-07-11-recomp-aesthetic-power-revision.md`
-Superseded: `JARVIS/wiki/raw/agents/bolt/2026-07-11-recomp-hybrid-baseline.md` (baseline — history)
+Current block: `JARVIS/wiki/raw/agents/bolt/2026-07-13-recomp-aesthetic-power-variants.md`
+Superseded: `JARVIS/wiki/raw/agents/bolt/2026-07-11-recomp-aesthetic-power-revision.md` (same block, pre-variant format — history); `JARVIS/wiki/raw/agents/bolt/2026-07-11-recomp-hybrid-baseline.md` (baseline — history)
 
 This file is JARVIS attention state — the *living* view bolt programs against. bolt writes the durable program briefs to the wiki; this file holds current stats, the block at a glance, and the log Kenneth updates. bolt reads it every run for continuity.
 
@@ -45,3 +45,7 @@ Adjustment: losing >0.75 lb/wk → +150 kcal carbs; stalled 2+ wk → −150.
 <!-- Kenneth logs here: date | bodyweight | session | key loads / notes. bolt reads this on /dispatch bolt progress. Do not fabricate entries. -->
 
 _(empty — first entries go here)_
+
+### Readiness-variant log (auto)
+
+The cockpit **/train** tab writes which High/Moderate/Low variant Kenneth picked each day to `training-log.csv` (`date,day,intensity,block`). bolt reads that CSV on `progress` mode for autoregulation (a run of Low days = under-recovering; Highs holding = room to progress). The tab does the logging; bolt only reads it. For the three tap-to-pick options to appear, the current block must be programmed in the variant format (each training day carries `### High` / `### Moderate` / `### Low`) — re-run `/dispatch bolt program` to regenerate this block in that format.
