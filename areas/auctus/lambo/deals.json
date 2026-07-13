@@ -1,6 +1,6 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-07-12",
+  "updated": "2026-07-13",
   "deals": [
     {
       "id": "bond-new-york",
@@ -734,7 +734,7 @@
       "id": "top-vine-mortgage-services-llc",
       "title": "Top Vine Mortgage Services LLC",
       "subtitle": "Vincent \"Vinnie\" Cervo Â· President / Owner / Managing Partner",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -759,9 +759,9 @@
         "phone": "(844) 545-9251",
         "linkedin": "https://www.linkedin.com/in/vinnie-cervo-b6b2a827"
       },
-      "notes": "Gap 8 (LO Intake Concierge). Somerset (Watchung/Martinsville HQ). Co-owners Vinnie Cervo (Pres/Owner, NMLS 229568) + Tom Pasckvale. Person-level LI confirmed. NET-NEW. Â· Signal: Independent broker shop licensed NJ/NY/PA/CT/FL/VA, Managing-Partner-led (Cervo + Tom Pasckvale), multi-state LO footprint = 1003-intake + document-chase pain compounds across state lines Â· BMW fit 4 / signal 2 / reach 3 Â· Watchung, NJ",
+      "notes": "Gap 8 (LO Intake Concierge). Somerset (Watchung/Martinsville HQ). Co-owners Vinnie Cervo (Pres/Owner, NMLS 229568) + Tom Pasckvale. Person-level LI confirmed. NET-NEW. Â· Signal: Independent broker shop licensed NJ/NY/PA/CT/FL/VA, Managing-Partner-led (Cervo + Tom Pasckvale), multi-state LO footprint = 1003-intake + document-chase pain compounds across state lines Â· BMW fit 4 / signal 2 / reach 3 Â· Watchung, NJ \n\nNot interested",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-13"
     },
     {
       "id": "brightwire-loans-llc",
@@ -832,7 +832,7 @@
       "id": "bms-apartment-management",
       "title": "BMS Apartment Management",
       "subtitle": "Jeanne Bermudez Â· President",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -857,9 +857,9 @@
         "phone": "(908) 876-8350",
         "linkedin": "https://www.linkedin.com/in/jeanne-bermudez-20199925/"
       },
-      "notes": "Gap 1 (Leasing Concierge) + Gap 3 (Work-Order Triage). Morris (Long Valley HQ; ops across Monmouth/Middlesex). Pres Jeanne Bermudez (ex-AION/Home Properties regional mgr) person-LI confirmed; founder John Sims. HEADCOUNT 55 at ceiling â€” confirm ops-vs-onsite split before heavy push. NET-NEW. Â· Signal: Manages 2,500+ residential apartments across 6 communities (NJ/NY/PA) with 55 staff; lease-up + on-site leasing/maintenance/rent-collection ops handled in-house = leasing-concierge + work-order-triage fit Â· src: https://www.zoominfo.com/c/bms-apartment-management/1326807901 Â· BMW fit 4 / signal 2 / reach 3 Â· Long Valley, NJ",
+      "notes": "Gap 1 (Leasing Concierge) + Gap 3 (Work-Order Triage). Morris (Long Valley HQ; ops across Monmouth/Middlesex). Pres Jeanne Bermudez (ex-AION/Home Properties regional mgr) person-LI confirmed; founder John Sims. HEADCOUNT 55 at ceiling â€” confirm ops-vs-onsite split before heavy push. NET-NEW. Â· Signal: Manages 2,500+ residential apartments across 6 communities (NJ/NY/PA) with 55 staff; lease-up + on-site leasing/maintenance/rent-collection ops handled in-house = leasing-concierge + work-order-triage fit Â· src: https://www.zoominfo.com/c/bms-apartment-management/1326807901 Â· BMW fit 4 / signal 2 / reach 3 Â· Long Valley, NJ \n\nIn house, everything is handled",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-13"
     },
     {
       "id": "resources-real-estate-llc",
@@ -1029,7 +1029,7 @@
       "id": "glen-kelly-real-estate-llc",
       "title": "Glen Kelly Real Estate LLC",
       "subtitle": "Glen Kelly Â· Broker-Owner",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -1054,15 +1054,15 @@
         "phone": "(732) 244-0567",
         "linkedin": "https://www.linkedin.com/in/glen-kelly-realtor"
       },
-      "notes": "Gap 2 (Deal Desk) + Gap 4 (Compliance Co-Pilot). Ocean (Toms River HQ; Brick/Lacey). Broker-Owner Glen Kelly (CRS). LI URL inferred (confirm exact slug before send). name-only (no dated signal). NET-NEW. Â· Signal: Independent owner-operated brokerage (2 offices Toms River + Lacey, 30+ yrs) team-based luxury-waterfront + Ocean-County volume â€” owner-broker runs back office personally = deal-desk relief Â· src: https://www.glenkelly.com/brick-nj Â· BMW fit 4 / signal 1 / reach 3 Â· Toms River, NJ",
+      "notes": "Gap 2 (Deal Desk) + Gap 4 (Compliance Co-Pilot). Ocean (Toms River HQ; Brick/Lacey). Broker-Owner Glen Kelly (CRS). LI URL inferred (confirm exact slug before send). name-only (no dated signal). NET-NEW. Â· Signal: Independent owner-operated brokerage (2 offices Toms River + Lacey, 30+ yrs) team-based luxury-waterfront + Ocean-County volume â€” owner-broker runs back office personally = deal-desk relief Â· src: https://www.glenkelly.com/brick-nj Â· BMW fit 4 / signal 1 / reach 3 Â· Toms River, NJ \n\nLeft voicemail, dialed twice",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-13"
     },
     {
       "id": "defelice-realty-group-llc",
       "title": "DeFelice Realty Group LLC",
       "subtitle": "Carol DeFelice Â· Broker / Owner",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -1088,15 +1088,15 @@
         "linkedin": "https://www.linkedin.com/in/carol-defelice-1563a412/",
         "phone_verified": true
       },
-      "notes": "Gap 2 (Deal Desk) + Gap 4 (Compliance Co-Pilot). Ocean (Brick/Toms River). Broker/Owner Carol DeFelice (cell 732-400-4821) person-LI confirmed; John DeFelice on team. name-only (no dated signal). NET-NEW. Â· Signal: Boutique family-culture brokerage (Ocean/Monmouth, waterfront Point Pleasant/Lavallette) â€” small owner-led team scaling = deal-desk + compliance back office before they add agents Â· src: https://defelicerealtygroup.com/ Â· BMW fit 4 / signal 1 / reach 3 Â· Brick, NJ",
+      "notes": "Gap 2 (Deal Desk) + Gap 4 (Compliance Co-Pilot). Ocean (Brick/Toms River). Broker/Owner Carol DeFelice (cell 732-400-4821) person-LI confirmed; John DeFelice on team. name-only (no dated signal). NET-NEW. Â· Signal: Boutique family-culture brokerage (Ocean/Monmouth, waterfront Point Pleasant/Lavallette) â€” small owner-led team scaling = deal-desk + compliance back office before they add agents Â· src: https://defelicerealtygroup.com/ Â· BMW fit 4 / signal 1 / reach 3 Â· Brick, NJ\n\nDialed twice, couldn't get a hold of her",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-13"
     },
     {
       "id": "dwell-realty-corp",
       "title": "Dwell Realty Corp",
       "subtitle": "Miriam Lebovits Â· Broker of Record / Owner",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -1122,9 +1122,9 @@
         "linkedin": "https://www.linkedin.com/in/dwell-realty-5b253551/",
         "phone_verified": true
       },
-      "notes": "Gap 2 (Deal Desk) + Gap 4 (Compliance Co-Pilot). Essex (Nutley, 641 Franklin Ave). BoR/Owner Miriam Lebovits = single DM (ZoomInfo m***@dwellrealtynj.com). NJMLS office #2485. name-only (no dated signal). NET-NEW. Â· Signal: Boutique brokerage founded by ex-Keller-Williams top producer (8 yrs) Miriam Lebovits, serving Passaic/Clifton/Nutley North-Jersey + commercial â€” founder-led growth phase = deal-desk + compliance fit Â· src: https://dwellrealtynj.com/ Â· BMW fit 4 / signal 1 / reach 3 Â· Nutley, NJ",
+      "notes": "Gap 2 (Deal Desk) + Gap 4 (Compliance Co-Pilot). Essex (Nutley, 641 Franklin Ave). BoR/Owner Miriam Lebovits = single DM (ZoomInfo m***@dwellrealtynj.com). NJMLS office #2485. name-only (no dated signal). NET-NEW. Â· Signal: Boutique brokerage founded by ex-Keller-Williams top producer (8 yrs) Miriam Lebovits, serving Passaic/Clifton/Nutley North-Jersey + commercial â€” founder-led growth phase = deal-desk + compliance fit Â· src: https://dwellrealtynj.com/ Â· BMW fit 4 / signal 1 / reach 3 Â· Nutley, NJ \n\nEmail Miriam",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-13"
     },
     {
       "id": "action-title-research-llc",
@@ -1493,7 +1493,7 @@
       "id": "monarch-title-agency-inc",
       "title": "Monarch Title Agency Inc",
       "subtitle": "Linda Barlow Â· Owner",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -1518,9 +1518,9 @@
         "phone": "(609) 586-9911",
         "phone_verified": true
       },
-      "notes": "Gap 6/17. Mercer (Hamilton). 6 employees. Owner Linda Barlow = single DM. Company LI page (DM named here). NET-NEW. Â· Signal: FinCEN reporting rule appeal live (eff. Mar 1 2026, vacated Mar 19 2026) â€” Mercer-area title shop carries entity/all-cash reporting default Â· BMW fit 4 / signal 2 / reach 3 Â· Hamilton, NJ",
+      "notes": "Gap 6/17. Mercer (Hamilton). 6 employees. Owner Linda Barlow = single DM. Company LI page (DM named here). NET-NEW. Â· Signal: FinCEN reporting rule appeal live (eff. Mar 1 2026, vacated Mar 19 2026) â€” Mercer-area title shop carries entity/all-cash reporting default Â· BMW fit 4 / signal 2 / reach 3 Â· Hamilton, NJ \n\nCall at a later time or email her",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-13"
     },
     {
       "id": "reliant-land-services-llc",
@@ -1560,7 +1560,7 @@
       "id": "bond-street-mortgage-llc",
       "title": "Bond Street Mortgage LLC",
       "subtitle": "James M. Di Piazza Â· Chief Executive Officer",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -1586,15 +1586,15 @@
         "linkedin": "https://www.linkedin.com/in/jamesmdipiazza/",
         "phone_verified": true
       },
-      "notes": "Gap 8 (LO Intake Concierge). Bergen (Paramus HQ). CEO/founder James M. Di Piazza, 25+ yrs. Person-level LI. NOTE: LinkedIn headcount band 51-200 is at/over the staff ceiling â€” many are commission LOs not ops staff; confirm ops-team size before a heavy push. NET-NEW. Â· Signal: Multi-state mortgage shop scaling LO headcount (LinkedIn 51-200, up from broker-shop roots, founded 2009) â€” LO-intake/document-chase pain compounds with growth Â· src: https://www.linkedin.com/company/bond-street-mortgage-llc Â· BMW fit 4 / signal 2 / reach 3 Â· Paramus, NJ",
+      "notes": "Gap 8 (LO Intake Concierge). Bergen (Paramus HQ). CEO/founder James M. Di Piazza, 25+ yrs. Person-level LI. NOTE: LinkedIn headcount band 51-200 is at/over the staff ceiling â€” many are commission LOs not ops staff; confirm ops-team size before a heavy push. NET-NEW. Â· Signal: Multi-state mortgage shop scaling LO headcount (LinkedIn 51-200, up from broker-shop roots, founded 2009) â€” LO-intake/document-chase pain compounds with growth Â· src: https://www.linkedin.com/company/bond-street-mortgage-llc Â· BMW fit 4 / signal 2 / reach 3 Â· Paramus, NJ \n\nSpoke to Don gk, very nice. Call him tmr, he's in the office tmr",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-13"
     },
     {
       "id": "faze-one-funding-llc",
       "title": "Faze One Funding LLC",
       "subtitle": "Faisal Jabbour Â· President",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -1619,15 +1619,15 @@
         "phone": "(914) 358-9300",
         "linkedin": "https://www.linkedin.com/in/faisal-jabbour-7a00b23/"
       },
-      "notes": "Gap 8 (LO Intake Concierge). NY-metro (Scarsdale HQ, NJ-licensed). President Faisal 'Faze' Jabbour + VP Sam Hattar. 1-10 employees (ZoomInfo). Person-level LI. NET-NEW. Â· Signal: Small independent broker shop (1-10) licensed NJ/NY/CT/FL â€” acute 1003-intake + document-chase pain with a thin back office Â· src: https://www.linkedin.com/company/faze-one-funding-llc Â· BMW fit 4 / signal 1 / reach 3 Â· Scarsdale, NY",
+      "notes": "Gap 8 (LO Intake Concierge). NY-metro (Scarsdale HQ, NJ-licensed). President Faisal 'Faze' Jabbour + VP Sam Hattar. 1-10 employees (ZoomInfo). Person-level LI. NET-NEW. Â· Signal: Small independent broker shop (1-10) licensed NJ/NY/CT/FL â€” acute 1003-intake + document-chase pain with a thin back office Â· src: https://www.linkedin.com/company/faze-one-funding-llc Â· BMW fit 4 / signal 1 / reach 3 Â· Scarsdale, NY \n\nnot interested I'm assuming since he hung up on me",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-13"
     },
     {
       "id": "block-financial-resources-llc",
       "title": "Block Financial Resources LLC",
       "subtitle": "Sean Bloch Â· Founder / Principal Broker",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -1652,9 +1652,9 @@
         "phone": "(212) 845-9870",
         "linkedin": "https://www.linkedin.com/in/seanbloch"
       },
-      "notes": "Gap 8. NY-metro (NMLS 132830; Bergen County NJ market presence). Founder Sean Bloch (NMLS 102992) = single DM. Person-level LI. 2-10 employees (LinkedIn). NET-NEW. Â· Signal: Independent broker shop (2-10, founded 2008) licensed NY/NJ/CT/FL, ranked among Bergen County's top brokers â€” lean back office = LO-intake automation fit Â· src: https://www.linkedin.com/company/block-financial-resources-llc-nmls-id-132830 Â· BMW fit 4 / signal 1 / reach 3 Â· Hawthorne, NY",
+      "notes": "Gap 8. NY-metro (NMLS 132830; Bergen County NJ market presence). Founder Sean Bloch (NMLS 102992) = single DM. Person-level LI. 2-10 employees (LinkedIn). NET-NEW. Â· Signal: Independent broker shop (2-10, founded 2008) licensed NY/NJ/CT/FL, ranked among Bergen County's top brokers â€” lean back office = LO-intake automation fit Â· src: https://www.linkedin.com/company/block-financial-resources-llc-nmls-id-132830 Â· BMW fit 4 / signal 1 / reach 3 Â· Hawthorne, NY \n\nNot in service number ",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-13"
     },
     {
       "id": "hqm-loans-high-quality-mortgage",
@@ -1726,7 +1726,7 @@
       "id": "rvn-management-llc",
       "title": "RVN Management LLC",
       "subtitle": "Richard LaBarbiera Â· Principal / Owner",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -1751,9 +1751,9 @@
         "phone": "(201) 845-9999",
         "phone_verified": true
       },
-      "notes": "Gap 1/3/14. Bergen (Hackensack/Paramus). Family-owned (Richard LaBarbiera Sr/Jr). Company LI page (DM named here). NET-NEW. Â· Signal: Bergen-County multifamily-focused PM, sister co RVN Enterprises (30+ yr family construction/dev) feeding new units into management â€” growing door count = work-order/leasing triage need Â· src: https://www.linkedin.com/company/rvn-management-llc Â· BMW fit 4 / signal 2 / reach 3 Â· Hackensack, NJ",
+      "notes": "Gap 1/3/14. Bergen (Hackensack/Paramus). Family-owned (Richard LaBarbiera Sr/Jr). Company LI page (DM named here). NET-NEW. Â· Signal: Bergen-County multifamily-focused PM, sister co RVN Enterprises (30+ yr family construction/dev) feeding new units into management â€” growing door count = work-order/leasing triage need Â· src: https://www.linkedin.com/company/rvn-management-llc Â· BMW fit 4 / signal 2 / reach 3 Â· Hackensack, NJ \n\nNo one picked up, dial twice and kept ringing endlessly",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-13"
     },
     {
       "id": "russo-real-estate",
@@ -1792,7 +1792,7 @@
       "id": "special-properties-brook-hollow-group-inc",
       "title": "Special Properties (Brook Hollow Group Inc)",
       "subtitle": "Jerry DeCrosta Â· Broker of Record",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -1816,9 +1816,9 @@
         "email": "firstinitiallastname@specialproperties.com",
         "phone": "(201) 934-9300"
       },
-      "notes": "Gap 2/4. Bergen (Saddle River). Broker of Record Jerry DeCrosta (since 1978); founder/Marketing Dir Vicki Gaily. Single-office boutique. Company LI page (DMs named here). NET-NEW. Â· Signal: Single-office boutique luxury brokerage (founded 1992) competing with Sotheby's/Compass on high-touch service â€” transaction-compliance + deal-desk automation is the differentiator Â· src: https://www.specialproperties.com/company-profile/special-properties/ Â· BMW fit 4 / signal 2 / reach 3 Â· Saddle River, NJ",
+      "notes": "Gap 2/4. Bergen (Saddle River). Broker of Record Jerry DeCrosta (since 1978); founder/Marketing Dir Vicki Gaily. Single-office boutique. Company LI page (DMs named here). NET-NEW. Â· Signal: Single-office boutique luxury brokerage (founded 1992) competing with Sotheby's/Compass on high-touch service â€” transaction-compliance + deal-desk automation is the differentiator Â· src: https://www.specialproperties.com/company-profile/special-properties/ Â· BMW fit 4 / signal 2 / reach 3 Â· Saddle River, NJ \n\nNot in service number",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-13"
     },
     {
       "id": "allstate-title-agency-llc",
@@ -1858,7 +1858,7 @@
       "id": "gem-abstracting-llc",
       "title": "G.E.M. Abstracting LLC",
       "subtitle": "Joseph Iadanza Â· President",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -1883,15 +1883,15 @@
         "phone": "(973) 691-0010",
         "linkedin": "https://www.linkedin.com/in/joseph-iadanza-11241a76/"
       },
-      "notes": "Gap 6. Morris (Budd Lake). President Joseph Iadanza = single DM. Person-level LI (verify role on profile). NET-NEW. Â· Signal: FinCEN reporting rule appeal live (eff. Mar 1 2026, vacated Mar 19 2026) â€” small Morris-County abstractor carries entity/all-cash reporting default Â· BMW fit 4 / signal 2 / reach 3 Â· Budd Lake, NJ",
+      "notes": "Gap 6. Morris (Budd Lake). President Joseph Iadanza = single DM. Person-level LI (verify role on profile). NET-NEW. Â· Signal: FinCEN reporting rule appeal live (eff. Mar 1 2026, vacated Mar 19 2026) â€” small Morris-County abstractor carries entity/all-cash reporting default Â· BMW fit 4 / signal 2 / reach 3 Â· Budd Lake, NJ \n\nNot in service number",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-13"
     },
     {
       "id": "varnnin-services-inc",
       "title": "Varnnin Services Inc",
       "subtitle": "Jay Krish Â· Owner",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -1917,15 +1917,15 @@
         "linkedin": "https://www.linkedin.com/in/jay-k-0522497",
         "phone_verified": true
       },
-      "notes": "Gap 6 (Title Examiner Assist â€” pure search/abstract shop). Middlesex (South Plainfield). Owner Jay Krish (Jay K). Person-level LI. NET-NEW. Â· Signal: FinCEN reporting rule appeal live (eff. Mar 1 2026, vacated Mar 19 2026) â€” title-abstract + tax-research vendor sits upstream of the burdened settlement agent Â· BMW fit 4 / signal 2 / reach 3 Â· South Plainfield, NJ",
+      "notes": "Gap 6 (Title Examiner Assist â€” pure search/abstract shop). Middlesex (South Plainfield). Owner Jay Krish (Jay K). Person-level LI. NET-NEW. Â· Signal: FinCEN reporting rule appeal live (eff. Mar 1 2026, vacated Mar 19 2026) â€” title-abstract + tax-research vendor sits upstream of the burdened settlement agent Â· BMW fit 4 / signal 2 / reach 3 Â· South Plainfield, NJ\n\nno one picked up dialed twice, endless ringing",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-13"
     },
     {
       "id": "elite-county-abstract-llc",
       "title": "Elite County Abstract LLC",
       "subtitle": "Jill Conine Â· President",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -1950,9 +1950,9 @@
         "phone": "(732) 451-1010",
         "linkedin": "https://www.linkedin.com/in/jill-conine-10237383/"
       },
-      "notes": "Gap 6. Ocean (Brick). President Jill Conine = single DM. Person-level LI. NET-NEW. Â· Signal: FinCEN reporting rule appeal live (eff. Mar 1 2026, vacated Mar 19 2026) â€” small Ocean-County abstractor is default reporter on entity/all-cash NJ deals Â· BMW fit 4 / signal 2 / reach 3 Â· Brick, NJ",
+      "notes": "Gap 6. Ocean (Brick). President Jill Conine = single DM. Person-level LI. NET-NEW. Â· Signal: FinCEN reporting rule appeal live (eff. Mar 1 2026, vacated Mar 19 2026) â€” small Ocean-County abstractor is default reporter on entity/all-cash NJ deals Â· BMW fit 4 / signal 2 / reach 3 Â· Brick, NJ\n\nNot in service number ",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-13"
     },
     {
       "id": "harrison-realty",
@@ -21030,7 +21030,7 @@
       "id": "quintessential-mortgage-group-llc",
       "title": "Quintessential Mortgage Group LLC",
       "subtitle": "Ashley Ramos Â· Branch Manager",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -21055,9 +21055,9 @@
         "phone": "(914) 368-7122",
         "phone_verified": true
       },
-      "notes": "NET-NEW. 777 Passaic Ave Ste 360, Clifton. Company NMLS #979266 / branch NMLS #2510227. LO bench: Claudia Gutierrez + Waldry Marte Sr LOs, Elthon Gonzalez, Nicole Nunez Baez, Walaa Youssef. 914 area code = branch main line not Ramos direct; verify NJ direct. Entry: Gap 8 Â· Signal: Fully-staffed 6-LO independent branch still running individual LO intake = the per-LO leak Gap 8 closes Â· src: https://qmgllc.com/location/clifton/ Â· BMW fit 4 / signal 2 / reach 3 Â· Clifton, NJ",
+      "notes": "NET-NEW. 777 Passaic Ave Ste 360, Clifton. Company NMLS #979266 / branch NMLS #2510227. LO bench: Claudia Gutierrez + Waldry Marte Sr LOs, Elthon Gonzalez, Nicole Nunez Baez, Walaa Youssef. 914 area code = branch main line not Ramos direct; verify NJ direct. Entry: Gap 8 Â· Signal: Fully-staffed 6-LO independent branch still running individual LO intake = the per-LO leak Gap 8 closes Â· src: https://qmgllc.com/location/clifton/ Â· BMW fit 4 / signal 2 / reach 3 Â· Clifton, NJ \n\nWent to voicemail, dialed twice",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-13"
     },
     {
       "id": "investment-title",
@@ -22333,7 +22333,7 @@
       "id": "r2m-realty-inc-ready-to-move",
       "title": "R2M Realty, Inc. (Ready to Move)",
       "subtitle": "Kenyatta Jones-Arietta · Broker/Owner & Founder",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -22357,9 +22357,9 @@
         "email": "info@ready2mov.com",
         "phone": "845-358-2000"
       },
-      "notes": "Founder/owner Kenyatta Jones-Arietta (NY/NJ/CT/MI licensed). Multi-source. Serves Bergen NJ = in-region. office line. Rockland=NOT in master. · Signal: Opened 2nd Rockland office (Pearl River) = expansion; serves Rockland/Westchester/Bergen NJ; Who's Who Luxury member; NAR/CPEA buyer-rep written-agreement mandate (NJ eff Aug-2024; NJMLS $250 noncompliance fine) - per-deal compliance paperwork = Deal Desk / Compliance Co-Pilot wedge (2020-10-01) · src: ready2mov.com + loopnet + zoominfo + rcbizjournal · BMW fit 4 / signal 3 / reach 4 · Nyack, NY",
+      "notes": "Founder/owner Kenyatta Jones-Arietta (NY/NJ/CT/MI licensed). Multi-source. Serves Bergen NJ = in-region. office line. Rockland=NOT in master. · Signal: Opened 2nd Rockland office (Pearl River) = expansion; serves Rockland/Westchester/Bergen NJ; Who's Who Luxury member; NAR/CPEA buyer-rep written-agreement mandate (NJ eff Aug-2024; NJMLS $250 noncompliance fine) - per-deal compliance paperwork = Deal Desk / Compliance Co-Pilot wedge (2020-10-01) · src: ready2mov.com + loopnet + zoominfo + rcbizjournal · BMW fit 4 / signal 3 / reach 4 · Nyack, NY \n\nPassing message to Kenyatta",
       "created": "2026-07-10",
-      "updated": "2026-07-10"
+      "updated": "2026-07-13"
     },
     {
       "id": "mem-property-management",
@@ -22742,7 +22742,7 @@
       "id": "carolinas-dynamic-realty",
       "title": "Carolinas Dynamic Realty",
       "subtitle": "Matthew VanHoughton Sr RMP · Broker / Owner",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -22750,8 +22750,8 @@
       "priority": null,
       "qual": {
         "fit": 0,
-        "intent": 0,
-        "score": 0,
+        "intent": 12,
+        "score": 12,
         "band": "cold",
         "checklist": {
           "budget": false,

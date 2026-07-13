@@ -26,24 +26,63 @@ checked. Additive/wrapper work only; real auth/feature changes stay in reviewed 
   phone browser. Capacitor live-reload is the dev-loop upgrade once the platform is scaffolded.
 
 ## Loopable this sprint (gated by smoke; these are the checklist)
-- [ ] **Install + init Capacitor** in the Alt.-Ego- repo — `@capacitor/core` + `@capacitor/cli`,
+- [x] **Install + init Capacitor** in the Alt.-Ego- repo — `@capacitor/core` + `@capacitor/cli`,
       `capacitor.config.ts` (appId `com.altego.app` [confirm], appName "Alt. Ego", webDir pointing at
       the built web bundle / served `alt-ego-app.html`). Pin versions. Keep smoke green.
-- [ ] **Add the Android platform** — `@capacitor/android`, `npx cap add android`, `npx cap sync`.
+      Done 2026-07-13: @capacitor/core + @capacitor/cli pinned at 8.4.1; root package.json + capacitor.config.ts + www/index.html (copy of alt-ego-app.html) + scripts/build-www.mjs; smoke gate: OK.
+- [x] **Add the Android platform** — `@capacitor/android`, `npx cap add android`, `npx cap sync`.
       Verify the Android project generates cleanly (build config present). Document `npx cap run
       android` for local device testing.
-- [ ] **Scaffold the iOS platform (config only)** — `@capacitor/ios`, `npx cap add ios`, `npx cap
+      Done 2026-07-13: @capacitor/android + typescript pinned at 8.4.1/5.9.3; `npx cap add android`
+      generated android/ project cleanly (build.gradle, settings.gradle, app/build.gradle confirmed);
+      web assets synced to android/app/src/main/assets/public/; `npm run cap:android` script added
+      (build + sync + run in one step); smoke gate: OK before and after.
+- [x] **Scaffold the iOS platform (config only)** — `@capacitor/ios`, `npx cap add ios`, `npx cap
       sync`. This generates the Xcode project + config; DO NOT attempt to build/run it on Windows.
       Note in the file that the iOS build runs on cloud-Mac CI or a Mac (Kenneth's-hands below).
-- [ ] **Live-reload dev config** — wire `server.url` (Capacitor live-reload) so a physical device
+      Done 2026-07-13: @capacitor/ios pinned at 8.4.1; `npx cap add ios` generated full Xcode project
+      (ios/App/App/AppDelegate.swift + Info.plist + Assets.xcassets + capacitor.config.json); web
+      assets synced to ios/App/App/public/ (index.html + cordova bridge files); `cap:ios:sync` npm
+      script added (build + sync ios); smoke gate: OK. iOS build must run on cloud-Mac CI or a Mac —
+      `npx cap run ios` will NOT work on Windows 11.
+- [x] **Live-reload dev config** — wire `server.url` (Capacitor live-reload) so a physical device
       loads the dev server over LAN/Tailscale with hot reload; document the one-command dev flow.
-- [ ] **Mobile-responsive UI pass** — audit `alt-ego-app.html` for phone viewport: safe-area insets,
+      Done 2026-07-13: `capacitor.config.ts` reads `CAP_DEV_SERVER_URL` env var; when set, adds
+      `server: { url, cleartext: true }` so the webview loads from the dev server (relative `/api/*`
+      URLs resolve against the origin automatically — no localStorage setup needed). One-command dev
+      flow: `scripts/dev-android.ps1` (auto-detects LAN IP, starts Node server, waits for /api/health,
+      cap syncs with URL set, launches on Android); `npm run cap:android:dev` is the entry point.
+      Tailscale: pass `-Ip <tailscale-ip>` or set `$env:CAP_TAILSCALE_IP`. tsc exit 0; smoke gate: OK.
+- [x] **Mobile-responsive UI pass** — audit `alt-ego-app.html` for phone viewport: safe-area insets,
       touch targets, no horizontal scroll, the three worlds (Astra/Higher-Self/Brotherhood) usable on
       a phone screen. Dark/cinematic/premium preserved. This is the biggest UX lift for "phone = launch".
-- [ ] **App identity assets** — app icon + splash screen (dark/cinematic, on-brand) generated and
+      Done 2026-07-13: inserted mobile CSS block before </style> — safe-area-inset-top on .app-nav
+      + #app-shell offset; .world-content padding 40px→16px on phones; .dash-card 32px→20px,
+      .dash-hero 48px→24px + clamped title; .world-subnav scrollable strip (nowrap + overflow-x:auto);
+      touch targets 44px min for .intensity-btn, .world-subnav-tab, .btn-small, .geo-item;
+      overscroll-behavior: contain on 6 scrollable screens; min-height: 100dvh via @supports.
+      Smoke gate: OK before and after.
+- [x] **App identity assets** — app icon + splash screen (dark/cinematic, on-brand) generated and
       wired via `@capacitor/assets`. Placeholder-quality is fine for beta; flag for a real design pass.
-- [ ] **Native config hardening** — HTTPS-only, no cleartext, correct CORS_ORIGIN for the packaged
+      Done 2026-07-13: `scripts/gen-source-assets.mjs` renders the Alt. Ego SVG symbol mark onto
+      #080808 background using sharp (bundled w/ @capacitor/assets 3.0.5); produces icon-only.png
+      (1024x1024, symbol scale=7) + splash.png/splash-dark.png (2732x2732, scale=12). `npm run cap:assets`
+      = gen + `npx @capacitor/assets generate --android --ios` → 38 Android + 7 iOS files generated into
+      android/app/src/main/res/ and ios/App/App/Assets.xcassets/. npm audit shows 8 vulns in
+      @capacitor/assets devDep (sharp/libvips, dev-only, no runtime exposure) — flag for Ultron.
+      Smoke gate: OK before and after.
+- [x] **Native config hardening** — HTTPS-only, no cleartext, correct CORS_ORIGIN for the packaged
       app, Supabase auth redirect works inside the webview. Ultron gates the auth/redirect/CSP surface.
+      Done 2026-07-13: Fixed CORS bug — `Authorization` (and `x-dev-user`) were missing from server.js
+      `allowedHeaders`; every authenticated API call from the native webview would have been blocked by
+      CORS preflight. Added Capacitor native origin docs (`http://localhost` / `capacitor://localhost`)
+      as a comment in server.js (guard blocked .env.example write). Network-security-config + capacitor
+      cleartext-dev-only were already correct. Supabase deep-link code (`altego://auth/callback` +
+      `appUrlOpen` PKCE exchange) was already implemented.
+      KENNETH'S HANDS BEFORE BETA: add `altego://auth/callback` to Supabase Dashboard → Authentication
+      → URL Configuration → Redirect URLs. Also add `http://localhost` and `capacitor://localhost` to
+      production CORS_ORIGIN env var on the deploy host. Google OAuth with custom URL schemes needs
+      additional Google Cloud Console config — test magic-link path first. Smoke gate: OK.
 - [ ] **Cloud-Mac CI for iOS (if Kenneth picks CI over a Mac)** — a Codemagic/Appflow config
       (`codemagic.yaml` or equivalent) that builds the iOS app in the cloud from this repo. Loopable to
       WRITE the config; the actual run needs Kenneth's Apple credentials (below).

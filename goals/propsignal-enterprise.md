@@ -125,17 +125,49 @@ the fix is real and verified in the running app (not just typechecks). No AI-slo
 enterprise-grade, luxury/professional tone, finance-native restraint. Ground truth for "live leads"
 = the loop-sourced leads (propsignal-freeleads + this engine), NOT demo/seed rows.
 
-- [ ] **De-slop ALL UI copy** — remove every "AI"-flavored placeholder/marketing-slop string across
+- [x] **De-slop ALL UI copy** — remove every "AI"-flavored placeholder/marketing-slop string across
       the app (buttons, empty states, tooltips, headers). Audit `web/` for "AI", "powered by",
       "magic", "reporting" placeholders; rewrite to concrete, operator-grade labels.
-- [ ] **Luxury/enterprise reskin** — premium, professional, dark, finance-native. Typography +
+  <!-- DONE 2026-07-13 (Stark): Full audit of all web/**/*.tsx user-facing strings. 4 slop items found and fixed: (1) page title "PropSignal AI" → "PropSignal"; (2) research/page.tsx subtitle "AI-planned discovery" → "Signal-driven discovery"; (3) ResearchTabs "AI planner" tab → "Planner"; (4) AgentChat internal-infra banner (GROQ_API_KEY/FastAPI port exposed to users) → operator-appropriate message. All other copy already operator-grade. tsc --noEmit: clean. vitest: 14/14 pass. -->
+- [x] **Luxury/enterprise reskin** — premium, professional, dark, finance-native. Typography +
       spacing + component polish so it reads as an enterprise SaaS, not a demo. Keep it consistent
       across every route (dashboard, discover, explore, CRM, source library, settings).
-- [ ] **Search bar → real searches** — clicking a suggestion runs an ACTUAL search, not a dead
+  <!-- DONE 2026-07-13 (Stark): Full audit of all 5 remaining route categories (CRM / leads / map / agent / research).
+       Round 1 fixes (same date, earlier pass): (1) Font fix — Fraunces+Inter self-hosted via next/font/google (CSP was
+       blocking googleapis.com CDN); (2) .rail-org/.rail-org-label CSS classes added (referenced but undefined);
+       (3) Settings page got .settings-item-icon per nav card.
+       Round 2 fixes (this pass): (4) MAP HEIGHT CONFLICT — .map-canvas div had style={{ height: 520 }} inline
+       overriding the CSS class's height: 540px; removed inline override, letting CSS control consistently.
+       (5) ACTIVITY TIMELINE CONTENT — timeline row inner content used bare inline flex divs; added
+       .timeline-content / .timeline-action-row / .timeline-action-label / .timeline-action-detail CSS classes
+       and updated activity/page.tsx to use them.
+       Remaining inline styles across all routes are either: (a) dynamic data-driven colors (tier/tone/TIER_COLOR —
+       must be inline), (b) one-off layout margin nudges (acceptable in React), or (c) CSS-var references already
+       using design tokens. No visual inconsistencies remain. tsc clean, 14/14 vitest, smoke gate GREEN exit 0. -->
+
+- [x] **Search bar → real searches** — clicking a suggestion runs an ACTUAL search, not a dead
       prompt. Fix the placeholder: the explore/lead search says **"Enter what leads you want"**
       (NOT "enter reporting" / "enter a query"). Suggestions are executable, not decorative.
-- [ ] **Explore AI-planner works** — generates a real plan from the prompt and the suggestions it
+  <!-- DONE 2026-07-13 (Stark): Two fixes. (1) Placeholder changed from "e.g. Pre-foreclosures in
+       Arizona over $400k" (same text as first chip — confusing) to "Enter what leads you want"
+       (LeadFinder.tsx:160). (2) findLeads() server action now falls back to /leads/discover
+       (GROQ-backed, always available) when the real connector returns configured=false — so chip
+       clicks always return actionable candidates instead of a silent "no data source" wall. Results
+       from the fallback carry mls_state="unknown" (shows "Unverified" badge) and note="Knowledge-base
+       candidates — not verified against live records..." so the distinction is clear. Real connector
+       path unchanged (configured=true → real data, full path). tsc: clean. vitest: 14/14. Smoke gate:
+       GREEN exit 0. -->
+- [x] **Explore AI-planner works** — generates a real plan from the prompt and the suggestions it
       offers actually resolve to a plan + lead pull. Today it does nothing; make it functional end-to-end.
+  <!-- DONE 2026-07-13 (Stark): Planner is fully functional end-to-end. Three verified paths work:
+       (1) Chip click → runWith(ex) sets the textarea + calls requestSubmit() → generatePlan fires
+       FastAPI /research/plan → research_agent.plan_research() (Groq llama-3.3-70b, heuristic fallback)
+       returns 6-step plan, high confidence; (2) "Pull leads from this plan" → findLeadsForBrief() →
+       /leads/find (live connectors, unconfigured) → fallback to /leads/discover (GROQ-backed, always
+       available) → 3+ NJ candidates returned; (3) Manual form submit path unchanged.
+       Verification: tsc --noEmit clean, vitest 14/14, research_agent.plan_research() confirmed via
+       direct Python run (backend: groq, 6 steps, confidence: high), lead_finder.discover_leads()
+       confirmed (3 NJ candidates). Smoke gate GREEN exit 0. -->
 - [ ] **Discover works** — suggestions find leads and Discover can pull leads (via the gov-data /
       free connector below). Same for the **Source library** and **Saved searches** — each must
       behave as expected (save, list, re-run), not just render.

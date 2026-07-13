@@ -87,3 +87,11 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-07-12T18:36:23] [QUESTION from maybach] Alt. Ego's entire execution half (midas + pagani) has been idle 11+ days waiting on one call: does the live IG account exist, what is the handle, and which 2-3 reference accounts should the reel format match -- or should the fleet stop holding and ship the X + Reddit cuts (which need no IG format) while you stand it up?  (id: 20260712-183623-maybach-0 — answer via dashboard or: write reply to runtime/agent-replies/20260712-183623-maybach-0.md)  Brief: JARVIS/wiki/raw/agents/maybach/2026-07-12-altego-rollup.md
 [2026-07-12 18:36] maybach ran — JARVIS/wiki/raw/agents/maybach/2026-07-12-altego-rollup.md (turns=15, cost=$2.0818)
 - [2026-07-12 20:00] feed-puller dropped 5 new clipping(s) into the triage queue
+[2026-07-13 09:57] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-13-markets-open.md (turns=5, cost=$1.2768)
+[2026-07-13 10:04] extro ran — JARVIS/wiki/raw/agents/extro/2026-07-13-reconnect-sweep-crm-empty-sixth-pass.md (turns=4, cost=$1.3148)
+[2026-07-13 11:25] aston ran — JARVIS/wiki/raw/agents/aston/2026-07-13-pm-frontdesk-afterhours-capture.md (turns=6, cost=$1.6887)
+[2026-07-13 11:26] autoresearch improved aston: 16/20 -> 19/20 (1 iters, $1.69)
+[2026-07-13 12:41] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-13-markets-midday.md (turns=6, cost=$1.2702)
+[2026-07-13 15:11] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-13-markets-preclose.md (turns=6, cost=$1.5309)
+[2026-07-13 16:24] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-13-markets-close.md (turns=4, cost=$1.4629)
+[2026-07-13 17:49] kenny ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-07-13T17-45-18.log) (turns=1, cost=$0)

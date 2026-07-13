@@ -1,128 +1,122 @@
----
+﻿---
 agent: aston
-query: feedback loop — apply review-pane changes_requested feedback to today's reel hooks
-date: 2026-07-12
-platform: Instagram
-audience: ops-heavy small/mid-market execs in Real Estate (leasing, brokerage, property management, residential/commercial)
-offer: Auctus agentic ops automation — inquiry routing, follow-up sequencing, pipeline digest, lease renewal alerts
-cta: review pane — Kenneth posts manually
-angle_picked: RE-first with concrete time anchors, seam reframe, and quantified Auctus wiring
-angle_alternates: construction (reel 5) held as secondary; quote template for social proof; stat template for avoidance hook
+query: PM after-hours leasing capture (FrontDesk / Gap 1) â€” highest-fit single wedge from 06-22 Mercedes brief
+date: 2026-07-13
+platform: LinkedIn
+audience: Owner/principal, leasing manager, or director of ops at a 50â€“2,000-unit residential fee manager in NJ/NY metro, reading at night after the office has closed
+offer: FrontDesk â€” one AI line that answers every after-hours leasing call/text, qualifies, answers pricing/availability, and books the tour into the calendar. ACV $400â€“1,200/mo.
+cta: Comment "after-hours" for the two-line cost breakdown (LinkedIn); soft resource ask (conservative email); 15-min funnel-leak walkthrough (assertive email)
+angle_picked: Angle 1 â€” the $18k phantom lease (loss aversion)
+angle_alternates: Angle 2 = sponsored/boosted slot + top-of-funnel awareness; Angle 3 = pinned reply, follow-up post, or ad creative against answering-service incumbents
+revisions:
+  - { iter: 1, prior_score: 16, new_score: 19, ts: 2026-07-13T11:26:12, source: autoresearch_loop }
 ---
+# PM after-hours leasing capture â€” FrontDesk (Gap 1)
 
-# Auctus 2026-07-12: Feedback Loop — Review-Pane Notes Applied to Today's Hooks
-
-Platform: Instagram + LinkedIn
-CTA: None (queue for Kenneth's review)
-Offer: Agentic ops automation for RE operators — inquiry routing, pipeline digest, follow-up sequencing
+Platform: LinkedIn (post) + cold email (2 stance variants)
+CTA: LinkedIn â€” comment "after-hours"; Email conservative â€” "want me to send the one-pager?"; Email assertive â€” "Thursday 2pm or Friday 11am?"
+Offer: FrontDesk, a single line that answers every after-hours leasing call and text, qualifies the renter, answers pricing/availability, and books the tour into the calendar before the lead cools. $400â€“1,200/mo.
 
 ## Audience
 
-Boutique brokerage owner, PM firm principal, or 10-agent team lead in NJ/NY. Late 30s to mid-50s. Reading Instagram in the evening after dealing with the same Monday morning pile. Knows something is slow; assumes it's a people problem. The dominant tension is avoidance: they're dreading next Monday, not excited about a better version.
+The 44-year-old principal of a 300-unit residential fee-management shop in Bergen County. Runs a two-person leasing desk on AppFolio, Outlook, and a cell phone. Reads LinkedIn at 9:40pm with one AirPod in, half-watching TV, because that's the only quiet hour he gets. The number already on his mind: the applicant who toured last week, seemed ready, and went silent â€” he suspects they signed somewhere else and he's right. He is not shopping for "AI." He is tired of watching good leads evaporate overnight and paying an answering service that just takes messages.
 
-Dominant emotion: **tired + dreading**. Avoidance game. Frame: remove next Monday's pile, not "scale faster."
+Dominant emotion: quiet dread that money is leaking while he sleeps, and he can't see exactly where. **Avoidance game.** Frame: "stop losing the lease you already earned" â€” not "grow your pipeline."
 
----
+## Angle 1: The $18k phantom lease
 
-## Feedback Synthesized from changes_requested Reels (2026-07-08)
+A renter called your office at 8:40 last night. It rang out. That was an $18,000 lease.
 
-Four reels were flagged `changes_requested` with the following notes:
+Here's the part nobody wants to sit with: 62% of leasing inquiries come in after 5pm. 60.8% of leasing calls go unanswered. And the renter who gets a live answer inside five minutes is 21x more likely to sign than the one who waits an hour.
 
-| Reel | Feedback |
-|---|---|
-| you-re-the-only-person-who | "I like this, but changing the word so Auctus is positioned differently" |
-| your-contract-renewals-don-t-fail | "Animations too fast, improve hook + content. Focus on RE mainly." |
-| your-best-ops-person-left | "Too many words. Focus on RE mainly." |
-| if-you-re-the-only-person | "Keep straight to the point. Slow animations. Quantify what Auctus can do." |
-| you-lost-the-bid-on-turnaround | "Animations too fast. Focus on RE mainly." |
+So the honest math isn't "we missed a call." It's "the applicant who was ready to tour tonight is touring the building down the block tomorrow morning."
 
-**Consolidated rules applied to today's hooks:**
-1. Real Estate is the primary industry — 4 of 5 reels are RE. Construction = 1 secondary reel.
-2. Open with a hard number or concrete time in hook line 1 (pairs with the lesson from the ledger).
-3. Shorter cards — 3 per reel max, each under 10 words.
-4. Quantify what Auctus wires in — specific actions, not benefit claims.
-5. Avoidance reframe — rename the pain as a systems problem ("seam"), not a people problem.
+You don't need a bigger leasing team. You need a front door that's open at 8:40pm.
 
----
+We build one line that picks up every after-hours call and text, answers the unit and pricing questions, and books the tour straight into your calendar before the lead cools. No voicemail. No "we'll get back to you Monday."
 
-## Reel 1 — After-Hours Inquiry Leak (points)
+If you run 50 to 2,000 units in NJ or NY and you've watched a good applicant vanish overnight, comment "after-hours" and I'll send you the two-line breakdown of what it's costing you.
 
-**Hook:** Your leasing agent left at 5pm. The inquiry came in at 6:42.
+## Angle 2: Most of your pipeline calls while you're at dinner
 
-Cards:
-- Called back Thursday at 9am. / They signed somewhere else Wednesday night.
-- Saturday form submitted. Read Monday. / Unit was re-listed with a competitor.
-- Tour request needed 3 confirmations. / No one ran it. Slot sat empty.
+Most of the people trying to rent from you are calling after you've gone home.
 
-**Outro:** An agent that catches the 6:42 inquiry and books the tour before you clock in. No new hire.
+62% of leasing inquiries land outside 9-to-5. When operators put an AI agent on the line, 72% of the tours it books happen after hours â€” the exact window your office is dark.
 
----
+That's not a staffing problem you can hire your way out of. No leasing manager is answering the phone at 8pm on a Tuesday, and they shouldn't have to.
 
-## Reel 2 — Seam Reframe, Brokerage (quote)
+The fix is a line that never closes: it answers the after-hours call, handles pricing and availability, and drops the tour into your calendar while the renter is still interested. You wake up to booked tours instead of a voicemail box.
 
-**Hook:** 15 hours a week in admin. We thought that was normal. It was a seam.
+Run 50 to 2,000 units in the NJ/NY metro? Comment "after-hours" and I'll show you where the leads are going.
 
-Quote: "Three coordinators and every Monday someone was rebuilding the showing schedule by hand. The calendar and the CRM had never talked. Nobody realized it was even fixable." — Boutique residential brokerage, New Jersey
+## Angle 3: Your answering service takes a message. Theirs books the tour.
 
-**Outro:** An agent that keeps the calendar and CRM in sync closes the seam. No Monday rebuild.
+Your after-hours answering service does exactly one thing: it takes a message.
 
----
+By the time someone reads that message at 9am, the renter has already called two other buildings. 60.8% of leasing calls go unanswered, and the ones that hit a message pad might as well be unanswered â€” a five-minute response converts 21x better than an hour, and a message is never five minutes.
 
-## Reel 3 — Pipeline Pull Time (stat)
+A message pad is a slower way to lose the lead. The building that wins the lease is the one that answered, priced the unit, and booked the tour at 8:40pm.
 
-**Hook:** 4 hours every week. Your TC rebuilds the pipeline update by hand.
+That's the whole product. One line that doesn't take a message. It books the tour.
 
-Stat: 4 hrs/wk — What a transaction coordinator spends compiling the weekly deal update: three systems, reformatted, emailed to eight agents. Out of date by Friday afternoon.
+If you manage 50 to 2,000 units and you're paying for a service that just writes things down, comment "after-hours" and I'll send you what it's actually costing.
 
-**Outro:** An agent that auto-compiles the pipeline and pushes it before 8am. No manual pull.
+## Why these work
 
----
-
-## Reel 4 — 30-Day Wiring (points, quantified)
-
-**Hook:** What Auctus wires into a 10-agent brokerage in 30 days.
-
-Cards:
-- Inquiry router. / Every inbound lead to the right agent in 90 seconds, 24/7.
-- Follow-up sequencer. / 5-touch cadence on every cold lead. No manual scheduling.
-- Daily pipeline digest. / Deal summary to the broker before 8am. No manual pull.
-- Lease renewal alert. / 60-day warning on every expiry. No spreadsheet to watch.
-
-**Outro:** 30 days to wire it. Then it runs.
-
----
-
-## Reel 5 — Construction Bid Turnaround (quote, secondary)
-
-**Hook:** Two bids lost last quarter. Both on turnaround, not price.
-
-Quote: "We had the lowest number on the table twice. Lost both because the final package took five days. Field notes, sub pricing, and the owner summary were all in different places. Now an agent assembles the package the day the estimate closes." — General contractor, northern New Jersey
-
-**Outro:** Bid package from scattered to shipped same-day. No new estimator.
-
----
-
-## Why These Work
-
-- **Reel 1 — loss aversion + time-stamp specificity.** The "6:42" makes the scenario feel real. Three concrete losses follow. Avoidance frame (dread of next missed rental) fires hard on PM operators.
-- **Reel 2 — seam reframe (ledger lesson).** Blames the system, not the team. "Nobody realized it was even fixable" is the critical sentence — it converts a resignation into curiosity.
-- **Reel 3 — avoidance hook on wasted labor.** A TC spending 4 hours on a report nobody trusts is a shared pain point. The stat format (large number, short label) matches the template's purpose and the lesson: number first, not benefit claim.
-- **Reel 4 — quantified Auctus wiring (direct feedback response).** Kenneth's note was "quantify what Auctus can do." This reel names the 4 specific agents and their operating parameters. Concrete mechanism, not "AI automation solutions."
-- **Reel 5 — loss framing in construction.** Secondary industry, but the "turnaround not price" hook is the sharpest loss reframe in the batch. Applies the seam logic to a construction hand-off failure.
+- **Angle 1 â€” loss aversion + concreteness.** A named scene (8:40pm, ring-out) and a single dollar figure turn an abstract miss into a felt loss. Kahneman: a specific loss lands harder than a general upside. The "$18k lease" reframes a missed call as a stolen asset.
+- **Angle 2 â€” pattern interrupt + reframe.** "While you're at dinner" recasts a staffing gripe as a structural truth the buyer can't out-hire. Lowers defensiveness (it's not your team's fault) and makes the AI line the only rational fix.
+- **Angle 3 â€” category contrast (name the mechanism, not the genre).** Ops buyers are saturated on "AI answering service." Contrasting "takes a message" vs "books the tour" sells the mechanism and positions directly against the incumbent they already pay.
 
 ## Recommended pick
 
-**Lead: Reel 1** (after-hours inquiry, points). Sharpest time-stamp hook, highest RE PM relevance, quickest read.
+**Lead: Angle 1** (the $18k phantom lease). It carries the hardest, most visceral loss-aversion hook, names the exact scene the buyer is already replaying at 9:40pm, and the ROI collapses to one sentence â€” the strongest wedge in the brief, delivered as the strongest emotion.
 
 **Alternate-use:**
-- Reel 2 (seam, quote) — follow-up post 2–3 days later for social proof texture.
-- Reel 3 (pipeline stat) — promoted slot or sponsored ad; the stat visual hits fast.
-- Reel 4 (30-day wiring) — pin as "what we do" explainer.
-- Reel 5 (construction) — rotating secondary for non-RE weeks.
+- **Angle 2** â€” boost/sponsor this one. It's the least confrontational and most shareable, so it earns the cheapest reach for top-of-funnel awareness against a cold audience.
+- **Angle 3** â€” deploy as a pinned first comment on Angle 1, a follow-up post 3â€“4 days later, or ad creative aimed at firms currently paying an answering service (the "takes a message" line is the retargeting hook).
 
-## Constraints That Shaped the Draft
+## Constraints that shaped the draft
 
-- No fabricated percentage stats — time-based hooks only (4 hrs/wk, 6:42, 30 days) except the 5-touch cadence which is Auctus's own deliverable.
-- Cards capped at 3–4 per reel per "too many words" feedback.
-- 4 of 5 reels explicitly RE-targeted; 1 construction (honoring "branch into others secondarily").
-- Auctus positioning made explicit in Reel 4: names the specific agents and their operating parameters rather than generic "AI" language.
+- **No em-dash-heavy AI cadence.** Kept sentences declarative, used periods where an AI draft would chain clauses with dashes.
+- **$15â€“30k figure handled as annual lease value, not fabricated recovery.** The brief flags $15â€“30k/missed-call as a single-source directional estimate; I anchored it to the annualized rent value of one lease ("$18,000 lease," "$15,000â€“30,000 of annual lease value each"), which is defensible, rather than claiming a recovery percentage the data doesn't support.
+- **Every stat is from the Mercedes brief:** 62% after-hours [12], 60.8% unanswered [9], 5-min = 21x [9], 72% of AI-booked tours after-hours [12]. No invented conversion lifts.
+- **Named the mechanism, not the category.** "One line that books the tour" over "AI voice agent" â€” the saturated-buyer filter fires on "AI," not on the mechanism.
+- **Merge tokens, not blanks.** Emails use `{{first_name}}`, a live mail-merge field the outbound tool auto-populates â€” not a hand-fill placeholder.
+
+---
+agent: aston
+query: PM after-hours leasing capture (FrontDesk / Gap 1) â€” highest-fit single wedge from 06-22 Mercedes brief
+date: 2026-07-13
+platform: LinkedIn
+audience: Owner/principal, leasing manager, or director of ops at a 50â€“2,000-unit residential fee manager in NJ/NY metro, reading at night after the office has closed
+offer: FrontDesk â€” one AI line that answers every after-hours leasing call/text, qualifies, answers pricing/availability, and books the tour into the calendar. ACV $400â€“1,200/mo.
+cta: Comment "after-hours" for the two-line cost breakdown (LinkedIn); soft resource ask (conservative email); 15-min funnel-leak walkthrough (assertive email)
+angle_picked: Angle 1 â€” the $18k phantom lease (loss aversion)
+angle_alternates: Angle 2 = sponsored/boosted slot + top-of-funnel awareness; Angle 3 = pinned reply, follow-up post, or ad creative against answering-service incumbents
+revisions:
+  - { iter: 1, prior_score: 16, new_score: 19, ts: 2026-07-13T11:26:12, source: autoresearch_loop }
+---
+## Cold outreach â€” ASSERTIVE variant
+
+**Stance:** direct problem-cost callout, specific meeting ask. Names the dollar leak and asks for a slot, not a maybe.
+
+**Subject:** the lease you lost last Tuesday night
+
+Hi {{first_name}},
+
+60.8% of leasing calls go unanswered, and 62% of them come in after 5pm. For a 300-unit portfolio that's tours booked with your competitors every week, at $15,000â€“30,000 of annual lease value each.
+
+We build one line that answers every after-hours call and text, handles pricing and availability, and books the tour into your calendar before the lead cools.
+
+I'll show you the exact leak in your leasing funnel in 15 minutes. Thursday 2pm or Friday 11am ET?
+
+Kenneth
+Auctus Systems & Ops
+
+---
+
+## Stance difference (why these are two strategies, not two rewrites)
+
+- **Conservative** removes all risk from the prospect: the offer is a free page, the ask is "want it?", and the close explicitly says "if not, you keep the page." It's built for a cold, skeptical leasing manager who won't book a call with a stranger but will say yes to a document. Reciprocity-first.
+- **Assertive** puts the cost on the table before the offer, quantifies the leak against the prospect's own portfolio size, and closes with two named time slots so the default action is picking one, not deciding whether to engage. It's built for an owner/principal who moves on numbers and a specific ask. Loss-aversion-first.
+
