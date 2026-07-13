@@ -1,0 +1,13 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your contract renewals don't fail at negotiation. They fail at the 60-day check nobody ran.",
+  "stat": {
+    "value": "60 days",
+    "label": "The renewal window most ops teams miss — when the client is still yours to keep, before they've started looking."
+  },
+  "outro": "Automated renewal sequences fire at 90 days and 60 days. Every contract. No exceptions.",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "Client churn isn't a relationship problem. It's a timing problem. → Auctus Systems & Ops",
+  "hashtags": ["#clientretention", "#opsautomation", "#agenticAI", "#contractmanagement", "#businessops"]
+}

@@ -1,0 +1,19 @@
+{
+  "brand": "auctus",
+  "template": "quote",
+  "hook": "You lost the bid on turnaround, not price. The other firm responded in 2 days.",
+  "quote": {
+    "text": "We had the better number. We had the better team. We lost because it took us six days to return the bid and they came back in two. The client told us afterward.",
+    "attribution": "GC owner, NJ"
+  },
+  "outro": "The quote that moves fastest wins. Not the one that's cheapest.",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "Construction bids don't die at price. They die at the hand-off between field notes, sub-pricing, and owner review. → Auctus Systems & Ops",
+  "hashtags": [
+    "#construction",
+    "#opsautomation",
+    "#agenticAI",
+    "#bidmanagement",
+    "#businessops"
+  ]
+}

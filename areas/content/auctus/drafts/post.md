@@ -1,11 +1,11 @@
-$150 supply order. Three days to approve it.
+6 days to return a bid. The job went to someone who took 2.
 
-Not because the team was unreliable. Because the rule was never written. Every decision -- supply orders, maintenance quotes, vendor renewals -- defaulted to one inbox.
+Not because the estimator was slow. Because the quote moved through 4 inboxes: field notes, spreadsheet, sub-pricing email chain, owner review.
 
-They thought they had a people problem. They had a routing problem.
+They thought they had a staffing problem. They had a hand-off problem.
 
-We set the threshold: sub-$500 to the team lead, sub-$2k to the ops manager, four-figure decisions to the owner. That $150 order now clears in under two hours.
+We mapped the four steps, wired the sub-pricing pull to one form, cut owner review to one checkmark. Turnaround dropped from 6 days to 2.5.
 
-Nobody needed more discipline. They needed a routing table.
+You're not losing bids on price. You're losing them on time.
 
-Reply "routing" and I'll map your approval stack.
+Reply "bid" and I'll map your quote workflow.

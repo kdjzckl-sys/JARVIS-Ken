@@ -1,0 +1,27 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "If you're the only person who can close a new client, your ops has a single point of failure.",
+  "cards": [
+    {
+      "text": "The proposal only you know how to price.",
+      "sub": "Your team finishes the draft. Then it waits for you."
+    },
+    {
+      "text": "The client relationship only you manage.",
+      "sub": "One trip and nobody knows where the account stands."
+    },
+    {
+      "text": "The vendor terms only you negotiated.",
+      "sub": "New hire starts. Spends two weeks learning what you could have documented."
+    },
+    {
+      "text": "The intake process that lives in your head.",
+      "sub": "Every new client starts from scratch. Same questions. Same gaps."
+    }
+  ],
+  "outro": "Agentic workflows systematize what's in your head. So the business scales without you.",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "The smartest ops problem isn't efficiency. It's dependency. → Auctus Systems & Ops",
+  "hashtags": ["#opsautomation", "#agenticAI", "#businessgrowth", "#scalingup", "#smallbusiness"]
+}

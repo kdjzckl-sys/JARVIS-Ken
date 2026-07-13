@@ -41,17 +41,18 @@ Preconditions fixed 2026-07-01 (were silently blocking this loop):
      (where agents write their briefs/records) is now allowed.
 
 - [ ] Every verified lead has a first-touch draft logged (`drafted` event, first-touch channel)
-      Progress 2026-07-06: 55/110 drafted. EXIT Realty Urban Living added this run (cruise).
-        → Sunil Chillar, Broker / Owner; email success@joinexitrealtyurbanliving.com (recruiting
-          inbox, owner-monitored on single-operator shop — flagged CONDITIONAL in brief for Kenneth);
-          signal: TIER-1 two live recruiting funnels (joinexitrealtyurbanliving.com + dexsellsre.com/career);
-          EXIT 10/7/5 model; headcount growth = scaling back-office; BMW fit 5 / signal 4 / reach 5.
-          Draft: areas/auctus/cruise/2026-07-06-exit-realty-urban-living/brief.md
+      Progress 2026-07-08: 58/110 drafted. Elysian Realty added this run (cruise).
+        → Robert Brennan, Licensed Real Estate Broker / Owner; email elysianrealty@gmail.com (branded
+          Gmail for one-person shop, BMW-verified — PASS gate); signal: Hoboken Jun 30 rent registration
+          window + NAR buyer-rep mandate; BMW fit 5 / signal 3 / reach 5; 221 River St, Hoboken NJ.
+          Draft: areas/auctus/cruise/2026-07-08-elysian-realty-robert-brennan/brief.md
+      Prior run 2026-07-08: 57/110 — Coccia Realty Inc (Better Homes & Gardens) added (cruise); Jan Kwapniewski.
+      Prior run 2026-07-08: 56/110 — Rosa Agency Inc (Neno-Rosa) added (cruise); Augusto Neno.
+      Prior run 2026-07-06: 55/110 — EXIT Realty Urban Living added (cruise); Sunil Chillar.
       Prior run 2026-07-06: 54/110 — Coldwell Banker Realty - Hoboken added (cruise); Jill Biggs.
-      Note: 2 leads at queue front still blocked (Sloane Square NYC, Coleman Real Estate) —
-        `firstname@<domain>` placeholder emails with no personal email in notes; bmw enrichment needed.
-      Note: Mid-Realty Inc — no email on file (phone only); needs enrichment before cruise can draft.
-      Blocked: 55 remaining leads need incremental drafting runs.
+      Note: 3 leads at queue front still blocked (Sloane Square NYC, Coleman Real Estate, Mid-Realty Inc) —
+        placeholder emails or phone-only; bmw enrichment needed.
+      Blocked: 53 remaining leads need incremental drafting runs.
       Prior run 2026-07-06: 53/110 — Mirador Real Estate added (cruise); Karla Saladino, karla@miradorny.com.
       Prior run 2026-07-06: 52/110 — PM cohort batch (Viza PM + Mile Square PM added).
       Prior run 2026-07-04: 50/110 — Hauss & Dwell Real Estate + RVN Management LLC (cruise).

@@ -17,6 +17,7 @@
 > reality-grounded steers). Consumed entries get `# `-commented like any other.
 
 <!-- Rolls-steered industries land here. Empty until the first weekly steer. -->
+# [chairman 2026-07-08] INTEL NOTE (no new industry added — constraint still activation, not supply). Spotter Jul-6 brief identified a mid-market retainer GAP ($3–8K/mo) unoccupied by any peer in coverage (Cleverly = $397/mo floor; Sureflow = $1–1.5K/mo; LeftClick = $5K+ project, not retainer). Auctus can own this tier. Aston is drafting the offer architecture (starter install + retainer path) this run. BMW standing priority: push the 50 PM-verified leads from Sourced into Contacted — they were pulled by dyno Jul-6 but the Sourced count (613) vs Contacted (106) gap suggests they haven't fully moved. Continue PM cohort as highest-value outbound target.
 # REVIEWED 2026-06-21 (W25) by Rolls: NO new industries added. Binding constraint is
 #   pipeline ACTIVATION, not supply (outbound.json: 212 verified / 203 routed / 0 handed
 #   to lambo; 1 live deal stale today, 64 leads cold 8 days, 0 closes). Existing 3 entries

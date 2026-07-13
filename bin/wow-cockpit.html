@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WOW Brand · Guest Queue</title>
+<style>
+  :root{
+    --bg:#0a0c0f; --panel:#12151a; --panel2:#171b21; --line:#242a33;
+    --ink:#e8ebf0; --muted:#8b95a3; --faint:#5b6473;
+    --gold:#d8b06a; --gold-dim:#8a7440;
+    --blue:#6ea8fe; --green:#5cc98b; --red:#e8736b; --amber:#e0b24a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:var(--bg);color:var(--ink);
+    font:14px/1.5 "Segoe UI",-apple-system,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+  header{display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:14px 22px;border-bottom:1px solid var(--line);background:var(--panel)}
+  header h1{margin:0;font-size:15px;font-weight:600;letter-spacing:.3px}
+  header h1 b{color:var(--gold);font-weight:700}
+  header .sub{color:var(--faint);font-size:12px;margin-left:10px;font-weight:400}
+  .stats{display:flex;align-items:center;gap:18px}
+  .stat{text-align:right;line-height:1.1}
+  .stat .n{font-size:18px;font-weight:700}
+  .stat .l{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+  .stat.contacted .n{color:var(--blue)} .stat.booked .n{color:var(--green)}
+  .stat.dead .n{color:var(--red)} .stat.new .n{color:var(--ink)}
+  .bar{width:170px;height:6px;border-radius:4px;background:var(--panel2);overflow:hidden;
+    display:flex;border:1px solid var(--line)}
+  .bar i{display:block;height:100%}
+  .bar .b-booked{background:var(--green)} .bar .b-contacted{background:var(--blue)}
+  .bar .b-dead{background:var(--red)}
+
+  main{display:grid;grid-template-columns:minmax(360px,1.1fr) 1.4fr;
+    height:calc(100vh - 55px)}
+  .list{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line);
+    background:var(--panel)}
+  .filters input,.filters select{background:var(--panel2);border:1px solid var(--line);
+    color:var(--ink);border-radius:7px;padding:7px 9px;font-size:12.5px}
+  .filters input{flex:1;min-width:120px}
+  .filters select{color:var(--muted)}
+  .rows{overflow-y:auto;flex:1}
+  .row{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid #1b2027;
+    cursor:pointer}
+  .row:hover{background:var(--panel)}
+  .row.sel{background:var(--panel2);box-shadow:inset 3px 0 0 var(--gold)}
+  .row .rank{color:var(--faint);font-size:11px;width:22px;flex:none;text-align:right}
+  .row .who{flex:1;min-width:0}
+  .row .biz{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .own{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .tags{display:flex;gap:5px;flex:none;align-items:center}
+
+  .chip{font-size:10px;padding:2px 7px;border-radius:20px;border:1px solid var(--line);
+    color:var(--muted);white-space:nowrap;text-transform:capitalize}
+  .chip.v{background:#1a1e25}
+  .chip.high{color:var(--green);border-color:#2c4636}
+  .chip.med{color:var(--amber);border-color:#4a3f22}
+  .dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--faint)}
+  .dot.contacted{background:var(--blue)} .dot.booked{background:var(--green)}
+  .dot.dead{background:var(--red)} .dot.new{background:var(--faint)}
+
+  .detail{overflow-y:auto;padding:0}
+  .empty{height:100%;display:flex;align-items:center;justify-content:center;
+    color:var(--faint);flex-direction:column;gap:8px;text-align:center;padding:40px}
+  .empty svg{opacity:.4}
+  .d-head{padding:22px 26px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+  .d-head .biz{font-size:22px;font-weight:700;letter-spacing:.2px}
+  .d-head .own{color:var(--muted);margin-top:3px}
+  .d-head .meta{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+  .d-body{padding:20px 26px 60px}
+
+  .contact{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+  .cbtn{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);
+    border:1px solid var(--line);border-radius:9px;padding:9px 13px;font-size:13px}
+  .cbtn.call{background:linear-gradient(180deg,#2a2416,#1c1a12);border-color:var(--gold-dim);
+    color:var(--gold);font-weight:600}
+  .cbtn.call:hover{border-color:var(--gold)}
+  .cbtn small{color:var(--faint);font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+  .cbtn:hover{border-color:#3a424e}
+
+  .block{background:var(--panel);border:1px solid var(--line);border-radius:11px;
+    padding:16px 18px;margin-bottom:16px}
+  .block h3{margin:0 0 10px;font-size:11px;text-transform:uppercase;letter-spacing:.8px;
+    color:var(--muted);font-weight:600;display:flex;align-items:center;justify-content:space-between}
+  .copy{font-size:11px;color:var(--gold);border:1px solid var(--gold-dim);border-radius:6px;
+    padding:3px 9px;text-transform:none;letter-spacing:0}
+  .copy:hover{background:#211d12}
+  .copy.ok{color:var(--green);border-color:#2c4636}
+  .hook{background:linear-gradient(180deg,#1a1710,#141821);border-color:var(--gold-dim)}
+  .hook .txt{color:#e9dcc0;font-size:13.5px}
+  .otext{white-space:pre-wrap;font-size:13.5px;color:var(--ink)}
+  .otext .subj{color:var(--gold);font-weight:600}
+  .channel{font-size:11px;color:var(--blue);border:1px solid #26364d;border-radius:6px;
+    padding:2px 8px;background:#131a26}
+
+  .work{position:sticky;bottom:0;background:linear-gradient(180deg,rgba(10,12,15,0),var(--bg) 22px);
+    padding-top:8px;margin-top:6px}
+  .wbtns{display:flex;gap:8px;margin-bottom:10px}
+  .wbtn{flex:1;padding:10px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);
+    color:var(--muted);font-weight:600;font-size:13px;text-align:center;transition:.12s}
+  .wbtn:hover{border-color:#3a424e;color:var(--ink)}
+  .wbtn.on.new{background:#2a2f38;color:var(--ink);border-color:#3a424e}
+  .wbtn.on.contacted{background:#16273f;color:var(--blue);border-color:#2c4a6e}
+  .wbtn.on.booked{background:#123322;color:var(--green);border-color:#2c5c40}
+  .wbtn.on.dead{background:#331616;color:var(--red);border-color:#5c2c2c}
+  .note{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);
+    border-radius:9px;padding:10px 12px;font:inherit;resize:vertical;min-height:44px}
+  .saved{font-size:11px;color:var(--green);margin-left:8px;opacity:0;transition:.2s}
+  .saved.show{opacity:1}
+
+  @media(max-width:820px){ main{grid-template-columns:1fr;height:auto}
+    .list{border-right:none;border-bottom:1px solid var(--line);max-height:45vh}
+    .detail{min-height:55vh} .stats .bar{display:none} }
+</style>
+</head>
+<body>
+<header>
+  <h1>WOW Brand <b>· Guest Queue</b><span class="sub" id="sub"></span></h1>
+  <div class="stats" id="stats"></div>
+</header>
+<main>
+  <section class="list">
+    <div class="filters">
+      <input id="q" placeholder="Search business, owner, hook…" autocomplete="off">
+      <select id="fVert"><option value="">All verticals</option>
+        <option value="automotive">Automotive</option>
+        <option value="retail">Retail / Food</option>
+        <option value="services">Services</option></select>
+      <select id="fWork"><option value="">All status</option>
+        <option value="new">New</option><option value="contacted">Contacted</option>
+        <option value="booked">Booked</option><option value="dead">Dead</option></select>
+      <select id="fConf"><option value="">Any conf.</option>
+        <option value="high">High</option><option value="med">Med</option></select>
+    </div>
+    <div class="rows" id="rows"></div>
+  </section>
+  <aside class="detail" id="detail">
+    <div class="empty">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v18M3 8h18M6 21h12a2 2 0 0 0 2-2V7l-4-4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2z"/></svg>
+      <div>Pick a lead to see the invite + call script.</div>
+    </div>
+  </aside>
+</main>
+
+<script>
+let LEADS = [], SEL = null;
+const $ = s => document.querySelector(s);
+const esc = s => (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+async function load(){
+  LEADS = await (await fetch('/api/leads')).json();
+  renderStats(); renderList();
+  $('#sub').textContent = LEADS.length + ' verified NJ/NY owners';
+}
+function counts(){
+  const c={new:0,contacted:0,booked:0,dead:0};
+  LEADS.forEach(l=>{c[l.work]=(c[l.work]||0)+1});
+  return c;
+}
+function renderStats(){
+  const c=counts(), t=LEADS.length;
+  const pct=x=>t?(x/t*100).toFixed(1):0;
+  $('#stats').innerHTML =
+    `<div class="stat new"><div class="n">${c.new}</div><div class="l">New</div></div>
+     <div class="stat contacted"><div class="n">${c.contacted}</div><div class="l">Contacted</div></div>
+     <div class="stat booked"><div class="n">${c.booked}</div><div class="l">Booked</div></div>
+     <div class="stat dead"><div class="n">${c.dead}</div><div class="l">Dead</div></div>
+     <div class="bar" title="${c.booked} booked / ${c.contacted} contacted / ${c.dead} dead of ${t}">
+       <i class="b-booked" style="width:${pct(c.booked)}%"></i>
+       <i class="b-contacted" style="width:${pct(c.contacted)}%"></i>
+       <i class="b-dead" style="width:${pct(c.dead)}%"></i></div>`;
+}
+function pass(l){
+  const q=$('#q').value.toLowerCase().trim();
+  if($('#fVert').value && l.vertical!==$('#fVert').value) return false;
+  if($('#fWork').value && l.work!==$('#fWork').value) return false;
+  if($('#fConf').value && (l.confidence||'').toLowerCase()!==$('#fConf').value) return false;
+  if(q && !(`${l.business} ${l.owner} ${l.hook} ${l.city}`.toLowerCase().includes(q))) return false;
+  return true;
+}
+function renderList(){
+  const rows=LEADS.filter(pass);
+  $('#rows').innerHTML = rows.map(l=>{
+    const cf=(l.confidence||'').toLowerCase();
+    return `<div class="row ${SEL===l.slug?'sel':''}" data-slug="${l.slug}">
+      <div class="rank">${l.rank}</div>
+      <div class="who"><div class="biz">${esc(l.business)}</div>
+        <div class="own">${esc(l.owner)}${l.city?' · '+esc(l.city):''}</div></div>
+      <div class="tags">
+        <span class="chip v">${esc(l.vertical)}</span>
+        ${cf?`<span class="chip ${cf==='high'?'high':'med'}">${cf}</span>`:''}
+        <span class="dot ${l.work}" title="${l.work}"></span></div>
+    </div>`;
+  }).join('') || `<div style="padding:24px;color:var(--faint)">No leads match.</div>`;
+  document.querySelectorAll('.row').forEach(r=>r.onclick=()=>openLead(r.dataset.slug));
+}
+
+function splitOutreach(md){
+  // returns {top, channel, invite, script}
+  const lines = md.split('\n');
+  const secs = {top:[], invite:[], script:[]};
+  let cur='top', channel='';
+  for(const ln of lines){
+    const m = ln.match(/^##\s+(.*)/);
+    if(m){ cur = /invite/i.test(m[1])?'invite': /script|phone|follow/i.test(m[1])?'script':'top'; continue; }
+    if(/IG DM/i.test(ln) && cur==='invite' && !channel) channel='Instagram DM';
+    if(/^\*\*IG DM/i.test(ln)){ channel='Instagram DM'; continue; }
+    if(/Subject:/i.test(ln) && !channel) channel='Email';
+    secs[cur].push(ln);
+  }
+  const clean=a=>a.join('\n').replace(/^\n+|\n+$/g,'').replace(/^>\s?Draft only.*$/gm,'').trim();
+  return {top:clean(secs.top), invite:clean(secs.invite), script:clean(secs.script),
+          channel: channel || 'Phone-first'};
+}
+function fmtInvite(t){
+  return esc(t).replace(/^(Subject:.*)$/m,'<span class="subj">$1</span>')
+               .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+}
+
+async function openLead(slug){
+  SEL=slug; renderList();
+  const l=LEADS.find(x=>x.slug===slug); if(!l) return;
+  const md = await (await fetch('/api/outreach?slug='+encodeURIComponent(slug))).text();
+  const o = splitOutreach(md);
+  const cf=(l.confidence||'').toLowerCase();
+  const phoneHref='tel:'+(l.phone||'').replace(/[^0-9+]/g,'');
+  const ig=(l.ig_handle||'').replace(/^@/,'');
+  $('#detail').innerHTML = `
+    <div class="d-head">
+      <div class="biz">${esc(l.business)}</div>
+      <div class="own">${esc(l.owner)}${l.title?' — '+esc(l.title):''}${l.city?' · '+esc(l.city):''}</div>
+      <div class="meta">
+        <span class="chip v">${esc(l.vertical)}</span>
+        ${cf?`<span class="chip ${cf==='high'?'high':'med'}">${cf} confidence</span>`:''}
+        <span class="channel">${o.channel}</span>
+        ${l.ig_followers?`<span class="chip">IG ${esc(l.ig_followers)}</span>`:''}
+      </div>
+    </div>
+    <div class="d-body">
+      <div class="contact">
+        ${l.phone?`<a class="cbtn call" href="${phoneHref}"><span><small>Call</small><br>${esc(l.phone)}</span></a>`:''}
+        ${l.email?`<button class="cbtn" data-copy="${esc(l.email)}"><span><small>Email · copy</small><br>${esc(l.email)}</span></button>`:''}
+        ${ig?`<a class="cbtn" href="https://instagram.com/${ig}" target="_blank"><span><small>Instagram</small><br>@${ig}</span></a>`:''}
+      </div>
+
+      <div class="block hook"><h3>The hook</h3><div class="txt">${esc(l.hook)}</div></div>
+
+      ${o.invite?`<div class="block"><h3>Invite · ${o.channel}
+        <button class="copy" data-copytext>Copy</button></h3>
+        <div class="otext" data-src>${fmtInvite(o.invite)}</div></div>`:''}
+
+      ${o.script?`<div class="block"><h3>Phone follow-up script
+        <button class="copy" data-copytext>Copy</button></h3>
+        <div class="otext" data-src>${esc(o.script)}</div></div>`:''}
+
+      <div class="work">
+        <div class="wbtns">
+          ${['new','contacted','booked','dead'].map(w=>
+            `<button class="wbtn ${w} ${l.work===w?'on':''}" data-work="${w}">${w[0].toUpperCase()+w.slice(1)}</button>`).join('')}
+        </div>
+        <textarea class="note" id="note" placeholder="Call notes — outcome, callback time, objections…">${esc(l.note||'')}</textarea>
+        <span class="saved" id="saved">saved ✓</span>
+      </div>
+    </div>`;
+
+  // copy contact fields
+  $('#detail').querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy,b.querySelector('small')));
+  // copy invite / script (copies the sibling .otext raw text)
+  $('#detail').querySelectorAll('[data-copytext]').forEach(b=>b.onclick=()=>{
+    const src=b.closest('.block').querySelector('[data-src]');
+    copy(src.innerText, b);
+  });
+  $('#detail').querySelectorAll('[data-work]').forEach(b=>b.onclick=()=>setWork(l,b.dataset.work));
+  $('#note').onblur=()=>saveNote(l);
+}
+
+function copy(text, el){
+  navigator.clipboard.writeText(text).then(()=>{
+    if(!el) return; const t=el.textContent, ok=el.classList;
+    el.textContent='Copied ✓'; ok.add('ok');
+    setTimeout(()=>{el.textContent=t; ok.remove('ok')},1200);
+  });
+}
+async function setWork(l,w){
+  l.work=w;
+  await post({slug:l.slug, phone:l.phone, work:w, note:l.note||''});
+  renderStats(); openLead(l.slug); flashSaved();
+}
+async function saveNote(l){
+  l.note=$('#note').value;
+  await post({slug:l.slug, phone:l.phone, work:l.work, note:l.note});
+  flashSaved();
+}
+function flashSaved(){ const s=$('#saved'); if(!s)return; s.classList.add('show');
+  setTimeout(()=>s.classList.remove('show'),1200); }
+async function post(body){
+  await fetch('/api/work',{method:'POST',headers:{'content-type':'application/json'},
+    body:JSON.stringify(body)});
+}
+
+['q','fVert','fWork','fConf'].forEach(id=>$('#'+id).addEventListener('input',renderList));
+load();
+</script>
+</body>
+</html>

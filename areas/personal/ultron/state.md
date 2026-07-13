@@ -10,3 +10,4 @@
 - 2026-07-03 14:51 | [audit mode] Mini-audit (Wire 2): the attack class 'postgrest-or-filter-injectio | slug: audit-mode-mini-audit-wire-2-the-attack-class-po
 - 2026-07-04 11:28 | [build mode] Kenneth's instruction (2026-07-03 flag 20260703-050001): 'Ok fix th | slug: build-mode-kenneths-instruction-2026-07-03-flag
 - 2026-07-06 10:52 | [audit mode] Mini-audit (Wire 2): the attack class 'code-tool-data-egress-bounda | slug: audit-mode-mini-audit-wire-2-the-attack-class-co
+- 2026-07-08 11:01 | [audit mode] Mini-audit (Wire 2): the attack class 'ipv6-transition-ssrf-blockli | slug: audit-mode-mini-audit-wire-2-the-attack-class-ip

@@ -73,6 +73,10 @@ export function PipelineClient({ initial }: { initial: Store }) {
   const [deliverability, setDeliverability] = useState<DeliverabilityReport | null>(null);
   const [obLoading, setObLoading] = useState(true); // first outbound fetch → skeletons
   const [channelFilter, setChannelFilter] = useState<OutboundChannelKey | null>(null);
+  // Dial view (Auctus): hide corporate-owned offices — off-target for Auctus, so
+  // the board defaults to the clean dial pool (independents + franchisees). Toggle
+  // to reveal them (they render flagged in rose).
+  const [hideCorporate, setHideCorporate] = useState(true);
   const [running, setRunning] = useState(false); // Run Dyno in flight
   const busy = useRef(false); // suppress poll-merge during edit/save
   // Last JSON seen per poll — skip setState when a tick brings nothing new, so an
@@ -308,18 +312,29 @@ export function PipelineClient({ initial }: { initial: Store }) {
 
   const cfg = PIPELINES[active];
   const rawFile = store[active];
+  const auctusActive = active === "auctus";
 
-  // Name search: filter by company/contact/source so the board shows only
-  // matching leads across every stage. Case-insensitive substring match.
+  // Corporate-owned offices hidden from the Auctus dial view (see hideCorporate).
+  const corporateHidden = auctusActive
+    ? rawFile.deals.filter((d) => d.segment === "corporate").length
+    : 0;
+
+  // Board filter: name search (company/contact/source, case-insensitive substring)
+  // AND the dial-view corporate hide. Applied together so the board shows only
+  // dialable, matching leads across every stage.
   const q = query.trim().toLowerCase();
-  const file = q
-    ? {
-        ...rawFile,
-        deals: rawFile.deals.filter((d) =>
-          [d.title, d.subtitle, d.source].some((f) => f?.toLowerCase().includes(q)),
-        ),
-      }
-    : rawFile;
+  const dropCorporate = auctusActive && hideCorporate;
+  const file =
+    q || dropCorporate
+      ? {
+          ...rawFile,
+          deals: rawFile.deals.filter((d) => {
+            if (dropCorporate && d.segment === "corporate") return false;
+            if (q && ![d.title, d.subtitle, d.source].some((f) => f?.toLowerCase().includes(q))) return false;
+            return true;
+          }),
+        }
+      : rawFile;
   const stats = summarize(file, active);
 
   // Strip metrics come from the FULL pipeline (not the search filter) so the
@@ -397,6 +412,24 @@ export function PipelineClient({ initial }: { initial: Store }) {
               </button>
             ) : null}
           </div>
+          {auctusActive && corporateHidden > 0 ? (
+            <button
+              onClick={() => setHideCorporate((v) => !v)}
+              className="rounded px-2 py-1 text-[10px] uppercase tracking-wide2 transition-colors"
+              title={
+                hideCorporate
+                  ? `${corporateHidden} corporate-owned offices hidden (off-target). Click to show them, flagged.`
+                  : `Showing ${corporateHidden} corporate-owned offices (flagged in rose). Click to hide.`
+              }
+              style={{
+                color: hideCorporate ? "var(--accent)" : "var(--text-faint)",
+                border: `1px solid ${hideCorporate ? "var(--accent-edge)" : "var(--accent-edge)"}`,
+                background: hideCorporate ? "color-mix(in srgb, var(--accent) 10%, transparent)" : "transparent",
+              }}
+            >
+              {hideCorporate ? `dial view · −${corporateHidden} corp` : `showing corp`}
+            </button>
+          ) : null}
           <span className="tabular-nums">{stats.open} open</span>
           <span className="tabular-nums" style={{ color: stats.hot > 0 ? "#fb7185" : undefined }}>
             {stats.hot} hot

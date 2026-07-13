@@ -231,11 +231,30 @@ function DealCardImpl({
             />
           </div>
           <div className="min-w-0">
-            <div
-              className="truncate text-[12.5px] font-medium text-[var(--text)]"
-              style={dq ? { textDecoration: "line-through" } : undefined}
-            >
-              {deal.title || "—"}
+            <div className="flex items-center gap-1.5">
+              <span
+                className="truncate text-[12.5px] font-medium text-[var(--text)]"
+                style={dq ? { textDecoration: "line-through" } : undefined}
+              >
+                {deal.title || "—"}
+              </span>
+              {deal.segment === "franchisee" ? (
+                <span
+                  className="shrink-0 rounded px-1 py-px text-[8.5px] font-semibold uppercase leading-none tracking-wide"
+                  style={{ color: "#fbbf24", background: "color-mix(in srgb, #fbbf24 14%, transparent)" }}
+                  title={`Franchisee-owned (${deal.brand}) — independently owned under a brand license. Kept in the dial pool.`}
+                >
+                  {deal.brand || "franchise"}
+                </span>
+              ) : deal.segment === "corporate" ? (
+                <span
+                  className="shrink-0 rounded px-1 py-px text-[8.5px] font-semibold uppercase leading-none tracking-wide"
+                  style={{ color: "#fb7185", background: "color-mix(in srgb, #fb7185 14%, transparent)" }}
+                  title={`Corporate-owned (${deal.brand}) — company runs the office (central ops/procurement). Off-target for Auctus.`}
+                >
+                  corp · {deal.brand}
+                </span>
+              ) : null}
             </div>
             {deal.subtitle ? (
               <div className="truncate text-[10.5px] text-[var(--text-faint)]">{deal.subtitle}</div>

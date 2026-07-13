@@ -1,6 +1,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { getVaultPath } from "./vault";
+import { segmentOf } from "./segment";
 import {
   PIPELINES,
   scoreOf,
@@ -362,6 +363,23 @@ function withActivity(file: DealsFile, activity: Map<string, Activity>): DealsFi
 }
 
 /**
+ * Overlay the derived ownership segment (Auctus only) — the same read-time,
+ * never-persisted pattern as withActivity. Corporate-owned offices are flagged so
+ * the board can hide them from the dial view; franchisee offices carry their brand.
+ * A no-op for non-Auctus pipelines (segment stays undefined).
+ */
+function withSegment(file: DealsFile): DealsFile {
+  if (file.pipeline !== "auctus") return file;
+  return {
+    ...file,
+    deals: file.deals.map((d) => {
+      const { segment, brand } = segmentOf(d);
+      return { ...d, segment, brand };
+    }),
+  };
+}
+
+/**
  * Like `readDeals`, but enriches each deal with Lambo's log-derived KPIs
  * (`touchpoints`, `last_contacted`) for display. Use for the board's read path;
  * the write paths (move/upsert/priority) stay on the bare `readDeals` so these
@@ -369,7 +387,7 @@ function withActivity(file: DealsFile, activity: Map<string, Activity>): DealsFi
  */
 export async function readDealsWithActivity(key: PipelineKey): Promise<DealsFile> {
   const [file, activity] = await Promise.all([readDeals(key), readActivity(key)]);
-  return withActivity(file, activity);
+  return withSegment(withActivity(file, activity));
 }
 
 /**

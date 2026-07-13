@@ -76,6 +76,15 @@ export interface Deal {
    */
   touchpoints?: number;
   last_contacted?: string; // YYYY-MM-DD or ""
+  /**
+   * Derived, display-only — ownership segment (Auctus real estate). Computed on
+   * read from the brand name (see lib/segment.ts), attached to the API response
+   * like touchpoints, NEVER persisted to deals.json. `corporate` = company-owned
+   * (hidden from the dial view by default); `franchisee` = independently owned
+   * under a brand license (kept, `brand` names it); `independent` = unbranded.
+   */
+  segment?: "corporate" | "franchisee" | "independent";
+  brand?: string; // franchise brand when segment === "franchisee"/"corporate", else ""
 }
 
 export interface DealsFile {

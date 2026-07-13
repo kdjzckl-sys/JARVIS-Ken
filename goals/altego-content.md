@@ -61,9 +61,51 @@ video-primary, Pollinations/Cloudflare stills + Colab-LTX animate, no Higgsfield
            Scans areas/reels/queue/<brand>-*/status.json for changes_requested entries (last 7 days),
            collects feedback strings, injects them into the draft prompt before each reel is drafted.
            Syntax verified clean. Backward-compatible: empty when no feedback exists (no behaviour change today).
-           BLOCKED ON KENNETH: all current statuses = "rendered" — no cockpit reviews yet.
-           ACTION NEEDED: Kenneth opens /reels cockpit, approves or requests changes on ≥1 reel.
-           Once he does, the next reel-nightly run automatically picks up the feedback. -->
+           BLOCKED ON KENNETH (cockpit path): all current statuses = "rendered" as of 2026-07-08 —
+           no cockpit reviews yet. Once Kenneth reviews a reel in /reels cockpit with changes_requested,
+           the next reel-nightly run automatically picks up the feedback.
+           INCREMENT 2026-07-08 (ferrari): Kenneth's Jul 3 format feedback was already analyzed
+           (Jul 4 brief blocked on dontAsk permissions). Written today to areas/alt-ego/ig-format-spec.md
+           (hook timing, caption structure, CTA, explicit rejects, Brotherhood spec). Wired into
+           reel-nightly.ps1 BrandCtx (altego) — every future reel draft now reads this format spec.
+           This routes Kenneth's flag-channel feedback into hooks without requiring cockpit reviews.
+           VERIFIED 2026-07-08 (ferrari): queue audit confirms ALL 17 altego reels are status="rendered";
+           zero "changes_requested" entries exist. Get-RecentFeedback works correctly but has nothing to
+           inject. ig-format-spec.md wiring in BrandCtx confirmed present at reel-nightly.ps1 line 58.
+           STILL NEEDED for the checkbox: Kenneth uses the /reels cockpit to approve or request changes
+           on ≥1 reel, so the review-pane pipeline gets at least one real exercise.
+           ALSO BLOCKED: IG format audit gate (ferrari queue, chairman 2026-07-08) — Kenneth must
+           confirm the live IG handle before the live account format audit can run. handle still an open
+           thread in areas/alt-ego/state.md as of 2026-07-08.
+           ACTIONS FOR KENNETH: (1) Open /reels cockpit and set ≥1 reel to "request changes" with any
+           feedback note → the next reel-nightly -Activate run will pick it up automatically. (2) Confirm
+           the Alt. Ego IG handle (check areas/alt-ego/state.md open threads) → unblocks the IG format
+           audit (top of ferrari queue). Both are hands-only; no code work remains on Ferrari's side.
+           AUDIT 2026-07-08 run 3 (ferrari): all 18 altego spec.json files read and checked against
+           ig-format-spec.md. Findings ranked by severity:
+           1. SYSTEMATIC OUTRO VIOLATION (18/18 reels): every reel uses a brand-statement outro
+              ("Alt. Ego is built against this checklist. Not vibes." etc.) instead of the spec's
+              required "Save this · [one-word action]. Waitlist in bio." format. All 18 need re-render.
+           2. CAPTION WRONG-PATTERN (4 reels open with research attribution — spec's explicit reject):
+              - altego-80-of-adults: "Loevinger's research ran for 50 years" (verbatim spec example)
+              - altego-4-requirements: "Researchers identified what actually moves people."
+              - altego-a-quiz: "The science of vertical development has 4 requirements (Manners et al.)"
+              - altego-chatgpt: "Empirically: vertical development requires 4 conditions."
+           3. MASS-GENERIC HASHTAGS (5 reels — spec explicitly rejects these):
+              - altego-4-requirements: #personaldevelopment, #growthmindset, #selfimprovement
+              - altego-books: #selfimprovement
+              - altego-every-self-help: #personalgrowth
+              - altego-most-self-development: #growth, #selfmastery
+              - altego-most-self-help: #personaldevelopment, #growthmindset
+           4. HOOK OVER 9 WORDS (4 reels): altego-there-are-people (13w),
+              altego-what-would-your-full-potential (13w), altego-what-you-think-you-are (12w),
+              altego-you-can-fake (12w).
+           5. CAPTION TOO SHORT (4 reels under 65 chars): altego-your-identity (54),
+              altego-the-first-thing (59), altego-what-would (64), altego-what-you-think (71).
+           START HERE (Kenneth): review altego-80-of-adults-stop-developing-the-46474a first —
+           its caption ("Loevinger's research ran for 50 years") is verbatim the spec's canonical
+           wrong-pattern example, AND its outro is a brand statement not save-bait. Two concrete
+           feedback points in one cockpit review → the pipeline gets its first real exercise. -->
       <!-- NOTE: guard.ps1 blocks wiki/raw/ writes in all sessions; ferrari brief cannot land at
            JARVIS/wiki/raw/agents/ferrari/ until guard exempts interactive sessions or the path
            moves. Gate is the authoritative verification; brief is documentation. -->

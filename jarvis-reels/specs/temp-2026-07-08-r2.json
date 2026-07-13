@@ -1,0 +1,13 @@
+{
+  "brand": "auctus",
+  "template": "quote",
+  "hook": "Your best ops person left. Everything they knew walked out with them.",
+  "quote": {
+    "text": "We lost our operations manager in March. She knew the vendor relationships, the client quirks, the intake sequence. Three months later we're still reconstructing what she had in her head.",
+    "attribution": "Commercial PM firm, NJ"
+  },
+  "outro": "Documented processes don't quit. Agents run them the same way every time.",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "The biggest ops risk isn't your software. It's the process that lives only in one person's head. → Auctus Systems & Ops",
+  "hashtags": ["#opsautomation", "#agenticAI", "#businessops", "#staffturnover", "#smallbusiness"]
+}

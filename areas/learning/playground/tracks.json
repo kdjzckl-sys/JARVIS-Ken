@@ -147,9 +147,74 @@
   {
     "track": "tamil",
     "title": "Tamil",
-    "status": "seeding",
+    "status": "active",
     "created": "2026-07-06",
-    "skills": [],
-    "request": "Tamil"
+    "request": "Tamil",
+    "note": "Kenneth is conversational (spoken) but cannot read/write the script. Track = LITERACY, not language acquisition. Skip greetings/survival vocab; lead with the writing system, formalize spoken grammar underneath.",
+    "skills": [
+      {
+        "key": "script-overview",
+        "name": "How the Tamil writing system works",
+        "prereqs": [],
+        "hardest": false
+      },
+      {
+        "key": "vowels",
+        "name": "Vowels (uyir eluttu) — the 12",
+        "prereqs": [
+          "script-overview"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "consonants",
+        "name": "Consonants (mei eluttu) — the 18 + pulli",
+        "prereqs": [
+          "script-overview"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "uyirmei",
+        "name": "Composite letters (consonant + vowel)",
+        "prereqs": [
+          "vowels",
+          "consonants"
+        ],
+        "hardest": true
+      },
+      {
+        "key": "reading-words",
+        "name": "Reading real words you already know by ear",
+        "prereqs": [
+          "uyirmei"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "writing",
+        "name": "Writing & spelling",
+        "prereqs": [
+          "uyirmei"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "grantha-numbers",
+        "name": "Grantha letters & Tamil numerals",
+        "prereqs": [
+          "consonants"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "grammar-formalize",
+        "name": "Formalizing spoken grammar (cases, tense, spoken vs written)",
+        "prereqs": [
+          "reading-words"
+        ],
+        "hardest": false
+      }
+    ]
   }
 ]

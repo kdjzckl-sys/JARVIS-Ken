@@ -55,7 +55,7 @@ if (-not $gateOpen) {
 # Per-brand drafting context. The agent reads live state, then writes a spec.
 $BrandCtx = @{
     auctus = "areas/auctus/state.md. Voice: ops-exec, quantified, problem-first. Audience: small/mid-market operators."
-    altego = "areas/alt-ego/state.md AND areas/alt-ego/marketing-stack.md (the free-first, no-Higgsfield, faceless hard rules are BINDING) AND the reveal->plan->PROVE wedge. Audience: identity/self-development."
+    altego = "areas/alt-ego/state.md AND areas/alt-ego/marketing-stack.md (the free-first, no-Higgsfield, faceless hard rules are BINDING) AND areas/alt-ego/ig-format-spec.md (IG format rules — hook timing, caption structure, CTA, and explicit rejects — ALL ARE BINDING) AND the reveal->plan->PROVE wedge. Audience: identity/self-development."
 }
 
 # Read any cockpit feedback from the past 7 days (changes_requested entries).

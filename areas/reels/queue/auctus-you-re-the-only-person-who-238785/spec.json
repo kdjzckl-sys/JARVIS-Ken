@@ -1,0 +1,19 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "You're the only person who can approve the proposal. So it waits. Every time.",
+  "stat": {
+    "value": "2–3 days",
+    "label": "Average time a proposal sits in the owner's queue after the team finishes. Before the client hears anything."
+  },
+  "outro": "Agents route approvals. Owners review what needs them — nothing else.",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "The bottleneck isn't your team. It's the approval step that still runs through you. → Auctus Systems & Ops",
+  "hashtags": [
+    "#opsautomation",
+    "#agenticAI",
+    "#smallbusiness",
+    "#businessops",
+    "#scalingup"
+  ]
+}

@@ -50,10 +50,10 @@ free path (documented; the paid Twilio seam is kept but unwired). No fabricated 
 - [x] **domainindex leg (crt.sh)** — `lib/providers/sources/domainindex.ts`. Keyless. Query crt.sh
       (Certificate Transparency, free JSON) by industry/keyword to enumerate company domains, dedupe to
       registrable domain, hand each to the existing `crawlSite()` for contact extraction. Paginated/bounded.
-- [ ] **Hosting/tech enrichment ("who-uses-datacenter")** — `lib/providers/enrich/hosting.ts`. Keyless.
+- [x] **Hosting/tech enrichment ("who-uses-datacenter")** — `lib/providers/enrich/hosting.ts`. Keyless.
       Given a lead domain, enrich firmographics via DNS + response-header/HTML fingerprint (datacenter/host,
       obvious tech markers) — no paid BuiltWith. Attaches to a lead; never blocks it. Fixture tested.
-- [ ] **Google Maps new-openings leg** — `lib/providers/sources/maps.ts`. HONEST ToS note in the file
+- [x] **Google Maps new-openings leg** — `lib/providers/sources/maps.ts`. HONEST ToS note in the file
       header (scraping Google Maps is ToS-gray). Prefer OSM `opening_date`/recent-node heuristics first;
       the Maps path is best-effort, robots-respecting, politeness-bounded, and DEGRADES to `[]` on block —
       never throws, never retries aggressively. Ultron gates this leg specifically.
