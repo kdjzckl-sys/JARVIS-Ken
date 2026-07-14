@@ -267,6 +267,27 @@ $global:JarvisAgentRegistry = @(
         Model          = "claude-sonnet-4-6"
         Description    = "Auctus competitive-intel — watches Sureflow + peers, diffs offers/pricing/tactics, feeds the Chairman."
     },
+    # ── Investment & venture scouting lane. Berkshire hunts asymmetric, durable,
+    #    under-owned opportunities across four lanes (uncreated markets to build /
+    #    high-margin businesses to acquire / under-the-radar equities / the
+    #    hold-forever portfolio) and tracks them FOREVER in a watchlist +
+    #    append-only portfolio ledger. Weekly is right — investment theses compound
+    #    over quarters, not hours; the value is durable tracking, not a live feed.
+    #    Runs Saturday 08:00 (after bugatti 07:00), giving Kenneth a scout brief to
+    #    mull over the weekend. Its top find surfaces as one line in the Chairman's
+    #    06:00 daily digest. No Model override — this drives money decisions, so it
+    #    inherits the strong default model. Draws the shared $30 pool. NO
+    #    Autoresearch (a deep weekly origination pass, not a sharpened-brief loop).
+    @{
+        Agent          = "berkshire"
+        TaskName       = "JARVIS-Agent-Berkshire"
+        PromptTemplate = "berkshire-weekly.md"
+        DaysOfWeek     = @("Saturday")
+        At             = "08:00"
+        MaxInputTokens = 500000
+        MaxTurns       = 30
+        Description    = "Investment & venture scout — hunts uncreated markets / high-margin businesses / under-radar equities / hold-forever portfolio; tracks forever. Origination + tracking only, never executes."
+    },
     # ── Inbox hygiene lane. The inbox-processor drains inbox.md daily: deletes
     #    auto-generated log noise (agent run notifications, SHELL-DENIED lines),
     #    classifies human items, routes the confident ones to areas/projects/
@@ -329,6 +350,28 @@ $global:JarvisAgentRegistry = @(
         Model          = "claude-sonnet-4-6"
         DailyBudgetUsd = 2.00
         Description    = "Executive — morning aggregator: rolls up overnight agent briefs into one ranked digest. Internal only, no re-dispatch."
+    },
+    # ── Knowledge-review lane. `learned` runs the /learned weekly knowledge review
+    #    autonomously so it happens CONSISTENTLY (the manual command was the only
+    #    trigger, and it persisted nothing — the review evaporated each week). This
+    #    run appends a permanent block to journal/learned/ledger.md — the forever
+    #    record of whether Kenneth's second brain is compounding toward the thesis
+    #    (philosophy/psychology/finance), not just accumulating. Runs Sunday 19:00,
+    #    after the week's ingests + the chiefs' rollups (rolls 18:00 / maybach 18:30)
+    #    so it captures the full week. It writes to journal/, not the wiki agents dir,
+    #    so the runner logs "(no wiki brief)" — expected, not a failure. Sonnet — a
+    #    read-and-synthesize review, not research. Draws the shared pool. NO
+    #    Autoresearch (nothing to score; the ledger append IS the deliverable).
+    @{
+        Agent          = "learned"
+        TaskName       = "JARVIS-Learned-Weekly"
+        PromptTemplate = "learned-weekly.md"
+        DaysOfWeek     = @("Sunday")
+        At             = "19:00"
+        MaxInputTokens = 300000
+        MaxTurns       = 15
+        Model          = "claude-sonnet-4-6"
+        Description    = "Knowledge review — weekly /learned pass; appends the permanent knowledge-review entry to journal/learned/ledger.md. Internal only; append-only; no pages/ writes."
     }
 )
 

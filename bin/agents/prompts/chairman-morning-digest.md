@@ -8,14 +8,14 @@ The overnight fleet (mercedes / bmw / aston / bugatti / ferrari / midas / pagani
 
 1. Enumerate every brief `.md` under `JARVIS/wiki/raw/agents/*/` modified in the last ~18 hours. Use Bash/glob, e.g.:
    `find JARVIS/wiki/raw/agents -type f -name '*.md' -mmin -1080`
-   Cover these agent folders: mercedes, bmw, aston, bugatti, ferrari, midas, pagani, ford, kenny, vision, spotter, dyno, cruise, apex, paddock, spark.
+   Cover these agent folders: mercedes, bmw, aston, bugatti, ferrari, midas, pagani, ford, kenny, vision, spotter, berkshire, dyno, cruise, apex, paddock, spark.
 
 2. For each fresh brief, READ it and extract the 1-2 highest-signal deltas (what actually changed, or what is newly actionable). Skip stale or empty files. Do NOT invent content for agents that produced nothing — just omit them.
 
 3. Produce ONE digest, sectioned by business:
    - `## Auctus` (research/outbound — rank by: qualified calls/week)
    - `## Alt.Ego` (content/build — rank by: content reach/week)
-   - `## Personal + Markets` (ford / kenny / vision)
+   - `## Personal + Markets` (ford / kenny / vision / berkshire — for berkshire, surface only `high-conviction` finds and any Lane-4 portfolio move; skip `watch`-level noise)
    Each item is ONE line. Within each section, rank by north-star relevance (the metric named for that section). Lead with the items that move the north-star most.
 
 4. End with a 3-line section:
