@@ -182,8 +182,20 @@ enterprise-grade, luxury/professional tone, finance-native restraint. Ground tru
        research/actions.ts createSavedSearch() now checks planHasFeature("scheduledDiscovery") before
        FastAPI call, closing the billing bypass that let free users create saved searches via /research
        while /leads blocked them. tsc: clean. vitest: 14/14. Smoke gate: GREEN exit 0. -->
-- [ ] **Map loads on-site** — replace the broken/partial map so it fully loads and renders in the
+- [x] **Map loads on-site** — replace the broken/partial map so it fully loads and renders in the
       live app (leads/territory plotted). Pick a maptile path that works without a paid key.
+  <!-- DONE 2026-07-14 (Stark): Root cause — CITY_COORDS had 13 cities (all TX/FL/GA/etc.), every
+       NJ/NY lead resolved to null and was silently dropped; 0 markers ever appeared. Two files changed.
+       (1) web/lib/geo.ts: added COUNTY_COORDS covering all 21 NJ counties + 12 NY counties/boroughs;
+       expanded CITY_COORDS with 27 NJ + 8 NY cities; updated coordsFor(county, state, city, seed)
+       to try county first (wider 0.12° jitter for county spread) then city fallback; strips "County"
+       suffix so "Bergen County" == "Bergen". (2) web/app/(app)/map/MapView.tsx: geocoding now uses
+       lead.county + lead.state (DB-sourced fields, always populated by connectors) as primary key
+       instead of parsing city from property_address; added hasFitRef + fitBounds() on first non-empty
+       plot so viewport auto-zooms to where the leads actually are (NJ/NY); default center changed
+       from continental US (zoom 3.4) to NJ/NY metro (-74.2, 40.7, zoom 8). OSM raster tiles and
+       MapLibre unchanged — already tokenless/CSP-clean. Added web/__tests__/geo.test.ts (7 tests).
+       tsc: clean. vitest: 21/21 (was 14). Smoke gate: GREEN exit 0. -->
 - [ ] **CRM upgrade** — beyond the current CRM: per-contact **last-touch date**, **notes from prior
       interactions**, and an **interaction history/timeline**. Wire to the existing CRM schema
       (`web/app/(app)/crm/...`); add columns/migration only if needed (Ultron gates schema/RLS).
