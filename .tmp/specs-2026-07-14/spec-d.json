@@ -1,0 +1,29 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "Your circle. Matched by your archetype.",
+  "cards": [
+    {
+      "text": "Brotherhood doesn't ask what your goals are. It reads your archetype — primary, secondary, shadow — and matches you to your House.",
+      "imagePrompt": "dark cinematic mobile UI mockup, Brotherhood world House-matching screen, archetype compatibility cards arranged in dark grid layout, deep charcoal background with purple-amber accent glow, premium product reveal aesthetic, no faces"
+    },
+    {
+      "text": "Your Inner Circle is people who match where you're going — not where you've been. The AI runs the matchmaking. You run the accountability.",
+      "imagePrompt": "dark premium mobile interface, Brotherhood Inner Circle screen showing matched member profiles as dark cards with archetype compatibility scores, minimal cinematic UI, no faces"
+    },
+    {
+      "text": "A feed. A score. A network — built on real alignment, not proximity.",
+      "sub": "This is what Brotherhood looks like.",
+      "imagePrompt": "dark cinematic product close-up, Brotherhood feed and score dashboard on mobile screen, posts and member scores in sleek dark UI, luxury minimal aesthetic, no faces"
+    }
+  ],
+  "outro": "Save this · and decide. Waitlist in bio.",
+  "secondsPerCard": 3.5,
+  "caption": "Your circle isn't built on shared goals. It's matched by who you are.\nBrotherhood AI-matches you to your House by primary, secondary, and shadow archetype.\n→ Waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#identityintelligence",
+    "#egodevelopment",
+    "#verticaldev"
+  ]
+}

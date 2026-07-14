@@ -1,0 +1,28 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "Your calendar doesn't know who you are.",
+  "cards": [
+    {
+      "text": "You schedule around tasks. Astra schedules around your identity — calendar, screen time, and network calls filtered through your archetype profile.",
+      "imagePrompt": "dark cinematic mobile UI mockup, Astra world dashboard screen, calendar grid overlaid with identity-aware color tagging, deep charcoal background, ambient blue accent glow, premium product reveal aesthetic, no faces"
+    },
+    {
+      "text": "Meetings that drain you versus ones that build you. Astra knows the difference — because it knows your type.",
+      "imagePrompt": "dark premium mobile interface, Astra efficiency readout screen showing meeting-quality indicators per archetype, minimal dark UI, glowing metric bars, cinematic product shot, no faces"
+    },
+    {
+      "text": "Daily alignment. Not hustle. The world optimized for who you actually are.",
+      "imagePrompt": "dark cinematic product close-up, Astra daily alignment summary card on mobile screen, archetype label at top, clean efficiency metrics below, luxury minimal dark aesthetic, no faces"
+    }
+  ],
+  "outro": "Save this · and decide. Waitlist in bio.",
+  "secondsPerCard": 3.2,
+  "caption": "You optimize your day. Astra aligns it to your archetype.\nCalendar, screen time, networking — filtered through your identity profile.\n→ Alt. Ego, waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#identityintelligence",
+    "#knowyourself",
+    "#selfdevelopment"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "Generic books don't build specific people.",
+  "cards": [
+    {
+      "text": "Higher-Self ingests your Alt. Ego profile — archetype, career trajectory, identified gaps — and builds a ranked curriculum from it.",
+      "imagePrompt": "dark cinematic mobile UI mockup, Higher-Self world curriculum engine screen, book and resource cards ranked by archetype-fit score, dark charcoal background, amber accent glow, premium product reveal aesthetic, no faces"
+    },
+    {
+      "text": "Books, podcasts, audiobooks, courses — all sourced and ranked for your specific profile. Not the average. Yours.",
+      "imagePrompt": "dark premium mobile app screen, Higher-Self resource ingestion UI, categorized course tracks displayed as sleek dark cards with metadata, cinematic minimal product shot, no faces"
+    },
+    {
+      "text": "The power hexagon tracks your trajectory: knowledge, skill, health, network, finance, mindset — scored against your archetype ceiling.",
+      "imagePrompt": "dark cinematic mobile screen showing power hexagon visualization, six-axis chart in minimal amber-on-dark palette, real-time scoring, elegant product reveal shot, no faces"
+    },
+    {
+      "text": "This is what building yourself actually looks like. Higher-Self. Alt. Ego.",
+      "imagePrompt": "cinematic product reveal angle, Alt. Ego app showing Higher-Self build dashboard on dark screen surface, ambient dark studio lighting, no faces"
+    }
+  ],
+  "outro": "Save this · read it again. Waitlist in bio.",
+  "secondsPerCard": 3.0,
+  "caption": "A reading list built for the average. Your curriculum isn't.\nHigher-Self ingests your archetype and builds a ranked course map from your actual profile.\n→ Waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#identityintelligence",
+    "#selfdevelopment",
+    "#egodevelopment"
+  ]
+}
