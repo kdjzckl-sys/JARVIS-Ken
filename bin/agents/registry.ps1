@@ -98,7 +98,7 @@ $global:JarvisAgentRegistry = @(
         At             = "09:00"
         MaxInputTokens = 400000
         MaxTurns       = 25
-        Autoresearch   = @{ Mode = "247" }
+        Autoresearch   = @{ Mode = "window" }   # usage cut 2026-07-14: 247->window (all-day ~8 fires -> 2 overnight). Personal research isn't time-sensitive. Revert to "247" to restore.
         Description    = "Personal research — next litreview topic from areas/personal/ford/queue.md."
     },
     # ── Kenny runs SIX reads a market day. All fire `_runner.ps1 -Agent kenny`
@@ -200,7 +200,7 @@ $global:JarvisAgentRegistry = @(
         At             = "05:30"
         MaxInputTokens = 400000
         MaxTurns       = 25
-        Autoresearch   = @{ Mode = "247" }
+        Autoresearch   = @{ Mode = "window" }   # usage cut 2026-07-14: 247->window (all-day ~8 fires -> 2 overnight). Security learning isn't time-sensitive. Revert to "247" to restore.
         Description    = "Security + coding learning — next topic from areas/learning/vision/queue.md. Proactive counterpart to Ultron."
     },
     # ── Chief-of-staff layer. These sit ABOVE the worker agents: each reviews +
