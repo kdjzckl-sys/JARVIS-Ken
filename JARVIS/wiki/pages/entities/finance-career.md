@@ -2,8 +2,8 @@
 title: Finance Career
 type: entity
 created: 2026-05-20
-last_updated: 2026-07-08
-sources: [2026-07-01-prospect-theory-behavior-from-bellman-optimality-in-mdps-wit, 2026-07-08-fomc-minutes-june-2026]
+last_updated: 2026-07-14
+sources: [2026-07-01-prospect-theory-behavior-from-bellman-optimality-in-mdps-wit, 2026-07-08-fomc-minutes-june-2026, 2026-07-14-berkshire-winmark-fire-safety-rollup]
 tags: [career, finance, sales-and-trading, asset-management, life-area]
 status: stub
 ---
@@ -38,6 +38,11 @@ S&T relevance: the behavioral account (Kahneman-Tversky, 1979) and the structura
 
 - [[2026-07-01-prospect-theory-behavior-from-bellman-optimality-in-mdps-wit]] — arXiv preprint; structural derivation of prospect-theory signatures from Bellman optimality + catastrophic absorbing states; behavioral finance core concept; abstract only.
 - [[2026-07-08-fomc-minutes-june-2026]] — June 2026 FOMC minutes: hawkish hold at 3½–3¾%, easing bias removed, inflation re-accelerating in the staff May estimate, near-even rate-path split. Live macro input for the S&T track; feeds [[kenny]]. Attaches to the new [[federal-reserve]] hub.
+- [[2026-07-14-berkshire-winmark-fire-safety-rollup]] — first [[berkshire]] investment-scout brief. Establishes this entity as the hub for Kenneth's investing / portfolio web (distinct from the operating-business webs under [[auctus-systems-and-ops]] / [[alt-ego]]). Surfaced [[winmark]] (Lane-3 watch) and the [[margin-of-safety]] discipline that governs the whole lane.
+
+## Investing / portfolio (Berkshire scout feed)
+
+The [[berkshire]] agent (weekly investment & venture scout) hangs its briefs here. Its job: originate asymmetric, moat-bearing, under-owned opportunities and track them toward a hold-for-life portfolio — always judged by [[margin-of-safety]]. First tracked name: [[winmark]]. The durable portfolio ledger lives in JARVIS at `areas/personal/berkshire/portfolio-ledger.md` (append-only), not in the wiki.
 
 ## Related
 
