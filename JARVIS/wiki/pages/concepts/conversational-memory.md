@@ -3,7 +3,7 @@ title: Conversational Memory
 type: concept
 created: 2026-06-15
 last_updated: 2026-06-15
-sources: [2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-30-optimization-dynamics-imprint-semantic-specificity-in-contra]
+sources: [2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-30-optimization-dynamics-imprint-semantic-specificity-in-contra, 2026-07-14-ragu-a-multi-step-graphrag-engine-with-a-compact-domain-adap]
 tags: [llm, retrieval, memory, jarvis]
 status: stub
 last_updated: 2026-06-16
@@ -37,6 +37,16 @@ LoCoMo result: 54%+ F1, +7.75% over SOTA, –70% token cost. Abstract only — l
 Contrastive embedding models (like fastembed, which JARVIS uses for semantic retrieval) are paired with cosine similarity, which discards norms. A 2026-06-30 arXiv preprint (arXiv:2606.30625) formally derives that those discarded norms encode semantic specificity, token frequency, and human uncertainty as a training byproduct — not noise. Norms can serve as a "free" retrieval calibration signal without retraining.
 
 **Relationship to verbatim-chunk rule:** additive and orthogonal. The verbatim-chunk finding governs what to store (raw text, not distilled facts). This paper governs an unused signal in the existing embeddings (norms, currently discarded by cosine similarity). Both improvements can be applied simultaneously.
+
+## GraphRAG: structured graph retrieval (2026-07-14-ragu-a-multi-step-graphrag-engine-with-a-compact-domain-adap)
+
+A third architecture alongside verbatim chunks and E-mem: Knowledge Graph Retrieval-Augmented Generation. Rather than retrieving raw text segments or holding uncompressed episodic contexts, GraphRAG constructs a typed entity-relationship graph from source documents and retrieves via graph traversal + community detection. See [[graphrag]].
+
+**Relationship to verbatim-chunk rule:** additive, not competing. Graph traversal finds multi-hop entity-linked evidence that flat vector-index retrieval misses (e.g., "patient X appears in doc A and regulation B — surface both"). Verbatim chunks find exact-match and near-match text. Neither replaces the other; they cover different retrieval failure modes.
+
+**Relationship to E-mem:** E-mem preserves context fidelity within episodic segments; GraphRAG extracts and de-noises entities across documents. They are orthogonal layers — a production system could use all three.
+
+RAGU (arXiv:2607.11683) is pip-installable, MIT-licensed, single-GPU — the lowest deployment barrier of any architecture documented here.
 
 ## TODO sources
 
