@@ -1,18 +1,18 @@
 {
-  "updated": "2026-07-10T15:44:27.286Z",
+  "updated": "2026-07-14T16:36:51.796Z",
   "window": {
     "stages": [
       "sourced",
       "contacted"
     ],
-    "leads_in_window": 736
+    "leads_in_window": 782
   },
-  "verified": 207,
-  "blocked": 529,
+  "verified": 218,
+  "blocked": 564,
   "handed_to_lambo": 0,
   "routed": {
     "cruise": {
-      "count": 198,
+      "count": 202,
       "leads": [
         "bond-new-york",
         "core-real-estate",
@@ -67,7 +67,7 @@
       ]
     },
     "apex": {
-      "count": 65,
+      "count": 71,
       "leads": [
         "core-real-estate",
         "the-modlin-group",
@@ -113,12 +113,12 @@
         "corner-property-management",
         "engel-volkers-hoboken-jersey-city",
         "harper-management",
-        "mig-real-estate",
         "salem-oak-title-agency-inc",
         "enterprise-search-abstract-inc",
         "ams-mortgage-services-inc",
         "presidential-title-agency-inc",
-        "bmg-abstracting-llc"
+        "bmg-abstracting-llc",
+        "unify-real-estate-team"
       ]
     },
     "paddock": {
@@ -9563,14 +9563,13 @@
         "icp": "pass",
         "email": "pass",
         "phone": "pass",
-        "social": "pass",
+        "social": "fail",
         "compliance": "pass"
       },
       "referral": false,
       "verified": true,
       "channels": [
-        "cruise",
-        "apex"
+        "cruise"
       ],
       "followup": false,
       "blocked_reason": null
@@ -11640,13 +11639,725 @@
       ],
       "followup": false,
       "blocked_reason": null
+    },
+    {
+      "lead_id": "mem-property-management",
+      "checks": {
+        "icp": "fail",
+        "email": "pass",
+        "phone": "fail",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "advanced-property-management-inc",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "association-advisors-new-jersey",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "cabrera-property-management",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "connection-property-management-of-nj",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "westchester-property-management-group-inc",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "brooklyn-property-managers",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "brownstone-property-group",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "leiter-property-management",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "denali-property-management-inc",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "blue-hill-realty",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "silverman",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "citiside-property-management",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "carolinas-dynamic-realty",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "out-fast-property-management-llc",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "service-star-realty",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "t-h-realty-services-inc",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "peak-property-management",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "ackley-florida-property-management-inc",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "maxfield-property-management-crmc",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "kerr-properties-inc",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "colorado-realty-and-property-management-inc",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "alarca-realty",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "foursquare-property-management",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "bryant-properties-llc",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "zona-properties",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "hudson-property-services",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "all-island-property-options",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "lette-management-group",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "sterling-property-solutions",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "tishler-realty-group",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "invictus-management",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "veno-properties",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "keyrenter-north-jersey",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "stevens-property-management",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "essential-property-management",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "carollo-management",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "rondinelli-real-estate",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "true-management",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "landlord-management",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "gateway-arms-realty",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "richmond-property-management",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "horizon-management",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "ewc-property-management",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "realty-performance-group",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "citadel-property-management",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
     }
   ],
   "_engine": {
     "mode": "heuristic-local",
     "blocked_reasons": {
-      "icp": 374,
-      "unreachable": 155
+      "icp": 399,
+      "unreachable": 165
     },
     "note": "Heuristic gate from deal channels/qual/notes — no live deliverability/identity/consent verification (needs enrichment). Nothing was sent."
   }
