@@ -1,0 +1,28 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "Three worlds. One brain. No app does this.",
+  "cards": [
+    {
+      "text": "Astra — Know Yourself. Higher-Self — Build Yourself. Brotherhood — Prove Yourself. Three separate surfaces, each with its own world.",
+      "imagePrompt": "dark cinematic three-panel mobile UI layout — Astra in cool blue, Higher-Self in warm amber, Brotherhood in deep violet, all panels on black background, distinct and minimal"
+    },
+    {
+      "text": "Underneath all three: one shared identity model. Identity Graph. Capability Graph. Commitment Graph. Social Graph. Four graphs. One picture of you.",
+      "imagePrompt": "dark cinematic abstract visualization of four interconnected graph layers glowing on a black mobile screen — electric connection lines between nodes across layers, deep elegant UI"
+    },
+    {
+      "text": "When Astra learns something new about you, Higher-Self and Brotherhood already know. The worlds talk. Most apps don't.",
+      "imagePrompt": "dark cinematic phone screen showing a unified Alt. Ego profile view — all three world icons feeding into one central identity snapshot, data flowing inward, dark minimal UI"
+    }
+  ],
+  "outro": "Save this · and connect. Waitlist in bio.",
+  "secondsPerCard": 2.8,
+  "caption": "Three worlds. One brain. No app does this.\nAstra, Higher-Self, Brotherhood run on one shared identity model — four graphs, one picture of you. When one world learns something, all three already know.\n→ Waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#identityintelligence",
+    "#egodevelopment",
+    "#knowyourself"
+  ]
+}
