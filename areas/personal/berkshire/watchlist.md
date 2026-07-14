@@ -26,5 +26,8 @@ The running universe for the investment & venture scouting lane. Two parts: **St
 
 ## Tracked finds
 
-_Empty — the first berkshire run populates this. Format per line:_
+_Format per line:_
 `- [Lane N] <name / ticker> — <one-line thesis> — added YYYY-MM-DD — status: watch | research-deeper | high-conviction | in-portfolio | dropped(<reason>)`
+
+- [Lane 3] WINA / Winmark Corp — asset-light resale-franchise royalty machine (~96% gross / ~62% op margin), forever-hold archetype but ~34x at top of range with decelerating growth + negative-equity leverage = no margin of safety yet; watch for a pullback to high-20s P/E — added 2026-07-14 — status: research-deeper
+- [Lane 2] Commercial fire & life-safety inspection (ITM) roll-up — code-mandated recurring revenue, fragmented aging-owner operators, licensing + route-density moat; ideal host for the Auctus AI-ops layer (acquire-and-improve). Economics unverified pending BizBuySell/FDD scan — added 2026-07-14 — status: watch
