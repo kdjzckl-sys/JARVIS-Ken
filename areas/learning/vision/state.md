@@ -33,3 +33,4 @@
 - 2026-07-08 — IPv6 transition-mechanism address formats as SSRF deny-list bypass vectors → wiki/raw/agents/vision/2026-07-08-ipv6-transition-ssrf-blocklist.md (mode: dossier)
 - 2026-07-10 — Supabase authorization layering (GRANT vs column-GRANT vs RLS composition) — wiki/raw/agents/vision/2026-07-10-supabase-authorization-layering-grant-rls-composition.md (mode: concept)
 - 2026-07-11 — Lethal-trifecta isolation for account-scoped remote MCPs (Vercel MCP: scoped URLs, limited-member OAuth identity, no untrusted-content co-location) → wiki/raw/agents/vision/2026-07-11-lethal-trifecta-account-scoped-mcp-isolation.md (mode: dossier)
+- 2026-07-14 — Safe post-auth redirect validation (open redirect on /auth/callback?next=) → wiki/raw/agents/vision/2026-07-14-safe-redirect-validation.md (mode: concept)

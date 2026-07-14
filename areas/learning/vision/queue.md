@@ -22,7 +22,7 @@
 
 # Lethal-trifecta isolation for account-scoped remote MCPs — when a tool grants full-account access with no read-only knob (e.g. Vercel MCP reading all project env vars), how to contain it: scoped URLs, limited-member OAuth identity vs owner, and never co-locating it with untrusted-content ingestion in the same agent session.  [ultron vercel-mcp-gate 2026-07-08 P1]  [done 2026-07-11]
 
-Safe post-auth redirect validation — why `new URL(userInput, origin)` is NOT an origin constraint (protocol-relative `//evil.com` and absolute URLs escape it), and the correct allowlist: accept only a single-leading-slash relative path, plus how a wildcard in the Supabase Auth redirect list widens it.  [ultron wow-cockpit-vercel-app 2026-07-08 P2]
+# Safe post-auth redirect validation — why `new URL(userInput, origin)` is NOT an origin constraint (protocol-relative `//evil.com` and absolute URLs escape it), and the correct allowlist: accept only a single-leading-slash relative path, plus how a wildcard in the Supabase Auth redirect list widens it.  [ultron wow-cockpit-vercel-app 2026-07-08 P2]  [done 2026-07-14]
 
 # Entitlement vs authorization as distinct server-side gates in a two-service (Next BFF + Python engine) architecture — why the paywall must be re-enforced at the privileged engine and not only the BFF, and how CORS is not an authz boundary for non-browser callers.  [ultron other 2026-06-29 P2]
 # Defense-in-depth for capability tokens: when a hashed-at-rest secret is also the value passed to the verifier and is readable by the holder via RLS — when does hashing actually buy you anything, and the raw-token-in / hash-stored / never-select-the-hash pattern.  [ultron other 2026-06-29 P3]
