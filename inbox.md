@@ -28,6 +28,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P2] **Supabase service-role vs RLS client split audit** — Vision→Ultron: service-role client silently bypassing RLS on user-facing read paths; applies to auctus (leadgen-enterprise) + alt-ego + jarvis. Mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-07-02-supabase-service-role-vs-rls-client-split.md`
 - [P2] **PostgREST OR-filter injection** — Vision→Ultron: OR-filter injection class applies to auctus (leadgen-enterprise + PropSignal); focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-07-03-postgrest-or-filter-injection.md`
 - [P2] **Supabase authorization-layering audit** — Vision→Ultron (Jul 10): USING(true) policy relied on as a control / anon over-privilege on a server-side-only surface applies to alt-ego + jarvis; focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-07-10-supabase-authorization-layering-grant-rls-composition.md`
+- [P2] **Lethal-trifecta account-scoped MCP isolation** — Vision→Ultron (Jul 11): Vercel MCP grant + daemon/loop/scraper sessions exposes jarvis + alt-ego/auctus prod secrets in Vercel-readable env — focused mini-audit needed for this class. Brief: `JARVIS/wiki/raw/agents/vision/2026-07-11-lethal-trifecta-account-scoped-mcp-isolation.md`
 
 ---
 
@@ -36,6 +37,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [DECIDE] **AV driver-state paper clip** — Clipper flagged: "Risk-Aware Selective Multimodal Driver Monitoring" has zero connection to any existing entity; cannot satisfy §4a without fabricating a link. Discard the raw file or keep as a standalone reference? File: `JARVIS/wiki/raw/web/2026-06-27-risk-aware-selective-multimodal-driver-monitoring-with-drive.md`
 
 [DECIDE] **LeVo 2 clipping (AI music/song generation)** — Clipper could not connect to any existing entity. Ingest as standalone reference or discard? Brief: `queue/clippings/2026-06-30-levo-2-stable-and-melodious-song-generation-via-hierarchical.md`
+
+[DECIDE] **Alt. Ego IG account + fleet unblock** — Maybach (Jul 12): does the live IG account exist and what is the handle? Name 2-3 reference accounts for reel format match — or instruct the fleet to ship X + Reddit cuts now (no IG format needed) while you stand it up. Fleet (midas + pagani) has been idle 11+ days on this one call. Answer: `runtime/agent-replies/20260712-183623-maybach-0.md`. Brief: `JARVIS/wiki/raw/agents/maybach/2026-07-12-altego-rollup.md`
 
 ---
 
@@ -47,52 +50,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-05-30 -- "like what's it called like exams ended I built Jarvis out basically." (voice fragment)
 [?] 2026-06-18 13:47-14:24 -- ~60 ambient voice captures; appears to be background audio from graduation-related events (overheard family/classmate conversations, basketball, ceremony). No work intent. All noise -- flag if any line has meaning Kenneth wants to recover.
 [?] 2026-07-05 21:19 -- "one line status please" (voice capture; no context for what status was being requested)
-[2026-07-11 11:30] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-07-11T11-13-04.log) (turns=2, cost=$0.576)
-[2026-07-11 11:33] aston ran — JARVIS/wiki/raw/agents/aston/2026-07-11-auctus-pm-frontdesk-outreach.md (turns=6, cost=$1.8848)
-[2026-07-11 11:33] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-07-11-habitica-full-deep-map.md (turns=9, cost=$2.3398)
-[2026-07-11T11:33:21] [P1] chairman escalation — alt-ego: Bugatti write-block exact fix known: add wiki/raw/agents/bugatti/ to write allowlist — 5-minute config change unblocks ALL bugatti output  Brief: JARVIS/wiki/raw/agents/chairman/2026-07-11-executive-brief.md
-[2026-07-11 11:33] Vision→Ultron (Wire 2): lethal-trifecta-account-scoped-mcp-isolation applies to jarvis (Vercel MCP grant + daemon/loop/scraper sessions), and to alt-ego/auctus prod secrets sitting in Vercel-readable env — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-07-11-lethal-trifecta-account-scoped-mcp-isolation.md
-[2026-07-11 11:33] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-11-markets-midday.md (turns=12, cost=$1.0108)
-[2026-07-11T11:34:02] [P1] chairman escalation — alt-ego: IG handle still unconfirmed — 11 days to Jul-22 checkpoint; confirm handle + name 2-3 reference accounts TODAY or target is formally written off  Brief: JARVIS/wiki/raw/agents/chairman/2026-07-11-executive-brief.md
-[2026-07-11T11:34:57] [P1] chairman escalation — auctus: Cruise PM batch queued and staged Jul-10 — Kenneth final send trigger needed in cockpit; 20 days to Jul-31 call target, 0 sends so far  Brief: JARVIS/wiki/raw/agents/chairman/2026-07-11-executive-brief.md
-[2026-07-11 11:35] vision ran — JARVIS/wiki/raw/agents/vision/2026-07-11-lethal-trifecta-account-scoped-mcp-isolation.md (turns=12, cost=$3.4875)
-[2026-07-11 11:35] autoresearch improved aston: 17/20 -> 19/20 (1 iters, $1.88)
-[2026-07-11 11:36] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-11-markets-open.md (turns=6, cost=$1.3425)
-[2026-07-11T11:37:24] [P0] chairman escalation — alt-ego: IG handle unconfirmed week 4 — Jul-22 reach checkpoint (11 days) is BROKEN at zero; Kenneth must confirm handle + name 2-3 reference accounts today  Brief: JARVIS/wiki/raw/agents/chairman/2026-07-11-executive-brief.md
-[2026-07-11T11:37:37] [P1] chairman escalation — auctus: PM FrontDesk sequences staged in cockpit awaiting Kenneth's send-click — approve to activate the first outbound sends of the pipeline  Brief: JARVIS/wiki/raw/agents/chairman/2026-07-11-executive-brief.md
-[2026-07-11T11:37:47] [P1] chairman escalation — auctus: BMW filed leads outside NJ/NY footprint gate (Oklahoma, TX DFW/Houston, Austin/SA) on 2026-07-10 — quarantine decision required before these reach dyno  Brief: JARVIS/wiki/raw/agents/chairman/2026-07-11-executive-brief.md
-[2026-07-11 11:38] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-07-11-executive-brief.md (turns=33, cost=$1.4124)
-[2026-07-11 11:42] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-07-11-executive-brief.md (turns=21, cost=$1.483)
-[2026-07-11 11:49] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-07-11-property-management-target-list.md (turns=7, cost=$13.0771)
-[2026-07-11 12:41] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-11-markets-midday.md (turns=6, cost=$1.4729)
-[2026-07-11 15:11] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-11-markets-preclose.md (turns=4, cost=$1.5631)
-[2026-07-11 16:23] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-11-markets-close.md (turns=3, cost=$1.3376)
-[2026-07-11 17:38] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-11-markets-postclose.md (turns=9, cost=$1.5626)
-- [2026-07-11 20:00] feed-puller dropped 3 new clipping(s) into the triage queue
-- [2026-07-11 20:01] clipping ingested (auto): **Stop Telling Me to Ask an LLM**
-[2026-07-11T22:46:40] [kenneth answered flag 20260711-113747-chairman-0] (recorded, no relay): only NJ/NY for now
-[2026-07-11T22:46:50] [kenneth answered flag 20260711-113737-chairman-0] (recorded, no relay): yes continue
-[2026-07-11T22:47:12] [kenneth answered flag 20260711-113724-chairman-0] (recorded, no relay): I'll be pusing the reels to the instagram manually
-[2026-07-11T22:47:30] [kenneth answered flag 20260711-113457-chairman-0] (recorded, no relay): ok ill fix it soon
-[2026-07-11T22:47:52] [kenneth answered flag 20260711-113402-chairman-0] (recorded, no relay): I'll fix it
-[2026-07-11T22:48:16] [kenneth answered flag 20260710-110219-chairman-0] (recorded, no relay): Fix that issue immediately
-[2026-07-11T22:48:38] [kenneth answered flag 20260710-110223-chairman-0] (recorded, no relay): i'll push the instagram reeels manually
-[2026-07-11T22:48:50] [kenneth answered flag 20260710-110540-chairman-0] (recorded, no relay): I'll push the instagram reels manually
-[2026-07-11T22:49:19] [kenneth answered flag 20260711-113321-chairman-0] (recorded, no relay): ok fix the write block for bugatti
-[2026-07-11T23:58:42] [kenneth answered flag 20260711-113747-chairman-0] (recorded, no relay): yes quartinie
-[2026-07-12 15:08] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-12-markets-preclose.md (turns=6, cost=$1.4093)
-[2026-07-12 16:22] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-12-markets-close.md (turns=7, cost=$1.4792)
-[2026-07-12 17:37] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-12-markets-postclose.md (turns=3, cost=$1.3468)
-[2026-07-12 18:05] rolls ran — JARVIS/wiki/raw/agents/rolls/2026-07-12-auctus-rollup.md (turns=17, cost=$1.8539)
-[2026-07-12T18:36:23] [QUESTION from maybach] Alt. Ego's entire execution half (midas + pagani) has been idle 11+ days waiting on one call: does the live IG account exist, what is the handle, and which 2-3 reference accounts should the reel format match -- or should the fleet stop holding and ship the X + Reddit cuts (which need no IG format) while you stand it up?  (id: 20260712-183623-maybach-0 — answer via dashboard or: write reply to runtime/agent-replies/20260712-183623-maybach-0.md)  Brief: JARVIS/wiki/raw/agents/maybach/2026-07-12-altego-rollup.md
-[2026-07-12 18:36] maybach ran — JARVIS/wiki/raw/agents/maybach/2026-07-12-altego-rollup.md (turns=15, cost=$2.0818)
-- [2026-07-12 20:00] feed-puller dropped 5 new clipping(s) into the triage queue
-[2026-07-13 09:57] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-13-markets-open.md (turns=5, cost=$1.2768)
-[2026-07-13 10:04] extro ran — JARVIS/wiki/raw/agents/extro/2026-07-13-reconnect-sweep-crm-empty-sixth-pass.md (turns=4, cost=$1.3148)
-[2026-07-13 11:25] aston ran — JARVIS/wiki/raw/agents/aston/2026-07-13-pm-frontdesk-afterhours-capture.md (turns=6, cost=$1.6887)
-[2026-07-13 11:26] autoresearch improved aston: 16/20 -> 19/20 (1 iters, $1.69)
-[2026-07-13 12:41] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-13-markets-midday.md (turns=6, cost=$1.2702)
-[2026-07-13 15:11] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-13-markets-preclose.md (turns=6, cost=$1.5309)
-[2026-07-13 16:24] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-13-markets-close.md (turns=4, cost=$1.4629)
-[2026-07-13 17:49] kenny ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-07-13T17-45-18.log) (turns=1, cost=$0)
-[2026-07-14 00:19] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-07-13-video-authenticity-build-status.md (turns=6, cost=$2.7204)
+- [2026-07-14 09:44] feed-puller dropped 5 new clipping(s) into the triage queue
