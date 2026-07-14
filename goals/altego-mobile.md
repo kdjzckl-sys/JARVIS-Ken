@@ -83,9 +83,17 @@ checked. Additive/wrapper work only; real auth/feature changes stay in reviewed 
       → URL Configuration → Redirect URLs. Also add `http://localhost` and `capacitor://localhost` to
       production CORS_ORIGIN env var on the deploy host. Google OAuth with custom URL schemes needs
       additional Google Cloud Console config — test magic-link path first. Smoke gate: OK.
-- [ ] **Cloud-Mac CI for iOS (if Kenneth picks CI over a Mac)** — a Codemagic/Appflow config
+- [x] **Cloud-Mac CI for iOS (if Kenneth picks CI over a Mac)** — a Codemagic/Appflow config
       (`codemagic.yaml` or equivalent) that builds the iOS app in the cloud from this repo. Loopable to
       WRITE the config; the actual run needs Kenneth's Apple credentials (below).
+      Done 2026-07-14: `codemagic.yaml` written at repo root. Two workflows — `ios-testflight` (pushes
+      IPA to TestFlight on every push to `main`) and `ios-adhoc` (ad-hoc sideload for device testing
+      without TestFlight). Both use Codemagic automatic code signing via App Store Connect API key
+      (env vars: APP_STORE_CONNECT_KEY_IDENTIFIER / ISSUER_ID / PRIVATE_KEY). No Pods/CocoaPods —
+      pure SPM, so `--project ios/App/App.xcodeproj` with no workspace. Node 20 + `npm ci` →
+      `npm run build` (www/) → `npx cap sync ios` → fetch signing files → `xcode-project build-ipa`.
+      Setup checklist + all required env var names documented in the file header.
+      Smoke gate: OK before and after (no server code touched).
 - [ ] **Ultron mobile audit** — packaged-app attack surface (webview config, deep links, secrets not
       shipped in the bundle, Supabase keys are anon-only + RLS-backed). GO in a wiki/raw/agents/ultron/ brief.
 
