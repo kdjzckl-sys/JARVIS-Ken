@@ -121,6 +121,7 @@ For every ingest, derive entity links from both:
 1. **Agent-of-origin** (if applicable — hardcoded in §7a):
    - `mercedes` / `bmw` / `aston` → `[[auctus-systems-and-ops]]`
    - `bugatti` / `ferrari` / `midas` → `[[alt-ego]]`
+   - `berkshire` → `[[finance-career]]` (Kenneth's investing / portfolio web — a domain hub, not a venture; kept deliberately separate from the two operating-business webs)
    - `deep` / web clippings / manual notes / chats — no automatic venture hub. Derive entirely from content.
 
 2. **Content**: read the source and list every named company, product, organization, book, software, dataset, or venture it discusses. Those are entities. If no entity page exists yet, create a stub before completing the ingest — never leave a dangling link, but also never drop the link because the target doesn't exist.
@@ -203,6 +204,7 @@ Subagent briefs split into two webs by which venture they serve. **This is enfor
 | `bugatti` | Alt. Ego research (startup + VC landscape, competitor moves) | Alt. Ego | `[[alt-ego]]` |
 | `ferrari` | Alt. Ego marketing (Instagram, GTM theory) | Alt. Ego | `[[alt-ego]]` |
 | `midas` | Alt. Ego marketing execution (subagent to ferrari — variants, calendar, launch, community, post-mortem) | Alt. Ego | `[[alt-ego]]` |
+| `berkshire` | Investment & venture scouting (equities, businesses, markets, hold-forever portfolio) | Personal investing | `[[finance-career]]` |
 | `deep` / `researcher` | Generic web research, no venture tie | — | Link only what the content actually touches. |
 
 What "MUST link" means in practice:
