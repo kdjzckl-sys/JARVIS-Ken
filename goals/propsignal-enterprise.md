@@ -168,9 +168,20 @@ enterprise-grade, luxury/professional tone, finance-native restraint. Ground tru
        Verification: tsc --noEmit clean, vitest 14/14, research_agent.plan_research() confirmed via
        direct Python run (backend: groq, 6 steps, confidence: high), lead_finder.discover_leads()
        confirmed (3 NJ candidates). Smoke gate GREEN exit 0. -->
-- [ ] **Discover works** — suggestions find leads and Discover can pull leads (via the gov-data /
+- [x] **Discover works** — suggestions find leads and Discover can pull leads (via the gov-data /
       free connector below). Same for the **Source library** and **Saved searches** — each must
       behave as expected (save, list, re-run), not just render.
+  <!-- DONE 2026-07-14 (Stark): Four fixes shipped. (1) Source library static fallback: Library
+       component now uses STATIC_SOURCES (26 entries, mirroring research_sources.py) + STATIC_COVERAGE
+       when FastAPI is down, instead of a hard error — shows a faint "reference catalog" note. (2)
+       Saved searches Run Now: SavedSearches component gained runNow() + per-job state; "Run now"
+       button calls runDiscovery() with the job's stored params and shows inserted/excluded/deduped
+       inline. (3) toggleJob/deleteJob org defense-in-depth: added orgOfDiscoveryJob() helper in
+       research/actions.ts (mirrors leads/actions.ts orgOfSavedSearch) — writes now stamp the
+       server-resolved org_id, consistent with CRM pattern. (4) Plan gate on createSavedSearch:
+       research/actions.ts createSavedSearch() now checks planHasFeature("scheduledDiscovery") before
+       FastAPI call, closing the billing bypass that let free users create saved searches via /research
+       while /leads blocked them. tsc: clean. vitest: 14/14. Smoke gate: GREEN exit 0. -->
 - [ ] **Map loads on-site** — replace the broken/partial map so it fully loads and renders in the
       live app (leads/territory plotted). Pick a maptile path that works without a paid key.
 - [ ] **CRM upgrade** — beyond the current CRM: per-contact **last-touch date**, **notes from prior
