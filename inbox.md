@@ -51,3 +51,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-06-18 13:47-14:24 -- ~60 ambient voice captures; appears to be background audio from graduation-related events (overheard family/classmate conversations, basketball, ceremony). No work intent. All noise -- flag if any line has meaning Kenneth wants to recover.
 [?] 2026-07-05 21:19 -- "one line status please" (voice capture; no context for what status was being requested)
 - [2026-07-14 09:44] feed-puller dropped 5 new clipping(s) into the triage queue
+[2026-07-14T09:48:03] [P1] chairman escalation — alt-ego: Midas write-block unconfirmed fixed: Kenneth said ok-fix-it Jul-11; midas still dark 11 days with no durable briefs landing — verify write allowlist includes wiki/raw/agents/midas/ before next midas dispatch  Brief: JARVIS/wiki/raw/agents/maybach/2026-07-12-altego-rollup.md
