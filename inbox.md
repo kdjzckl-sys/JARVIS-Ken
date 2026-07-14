@@ -70,3 +70,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-07-14T11:47:16] [kenneth answered flag 20260714-095001-chairman-0] (recorded, no relay): I'll get on that
 [2026-07-14T11:48:01] [kenneth answered flag 20260714-094803-chairman-0] (recorded, no relay): please fix it so its not in the dark add write to allowlist for everything
 [2026-07-14T11:48:52] [kenneth answered flag 20260714-094711-chairman-0] (recorded, no relay): ok I'll touch base on that tomorrow morning just push all the warm leads to the top of the contacted list in the piepline
+[2026-07-14T11:51:05] [kenneth answered flag 20260714-094620-chairman-0] (recorded, no relay): ok, but i want to start local and then expand
+[2026-07-14T11:52:25] [kenneth answered flag 20260714-094511-chairman-0] (recorded, no relay): Ok just make sure all the reels are go to go and i'll figure out a way how to give access to my ig for it. But see if you can access it in the browser
+[2026-07-14T11:53:53] [kenneth answered flag 20260712-183623-maybach-0] (recorded, no relay): ok the Ig account exists, @altdotego that is the handle, review the notes that the marketing agents have on the startups they're following

@@ -93,7 +93,7 @@ v1 proved the engine sources + dedupes + exports. V2 raises it to a **standing v
 reps can trust and pull from on demand. Same hard rules above (SSRF-guard every fetch, no fabricated
 leads, commit-local-never-push). Smoke gate `rev-engine-smoke.ps1` stays exit 0 every increment.
 
-- [ ] **2,000 VERIFIED leads/day target** — the batch loop (`scripts/loop.ts` + `config/segments.ts`)
+- [x] **2,000 VERIFIED leads/day target** — the batch loop (`scripts/loop.ts` + `config/segments.ts`)
       runs on a schedule and accumulates ≥2,000 leads/day that pass the FULL verification gate (real
       email + real phone + identity match; evidence-gated, zero hallucinated). Source volume above
       2k is fine — the 2k floor is the *verified* count. HONEST PHYSICS: if free sources + the ≥1s/host
