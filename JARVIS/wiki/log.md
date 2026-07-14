@@ -8,6 +8,14 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-07-14] ingest | Proof of Care in the Age of A.I. (Jacob Filipp, 2026-07-13)
+
+- Source: `raw/web/2026-07-14-proof-of-care-in-the-age-of-a-i.md`. Personal essay by Jacob Filipp (jacobfilipp.com, 2026-07-13). Raw clip captured title + "Comments" only — article fetched directly via WebFetch for this ingest. No new concept or entity stubs required; source connects to existing [[alt-ego]] and [[cognitive-offloading]].
+- New pages: `pages/sources/2026-07-14-proof-of-care-in-the-age-of-ai.md` (source, draft).
+- Touched: `[[cognitive-offloading]]` (added source to frontmatter, 1→2 sources; added second failure-mode — trust-signal collapse — as a distinct axis alongside the Brown competence-transfer gap; `last_updated` 2026-07-08→2026-07-14). `[[alt-ego]]` (added source to frontmatter, 12→13 sources; added entry to ## Sources section grounding the social/trust dimension of the anti-offloading wedge). `index.md` updated (new source row at top of Sources for this clipping; [[cognitive-offloading]] and [[alt-ego]] index entries unchanged — count/category correct).
+- §4a connection check: source page links [[alt-ego]] (entity, one hop) ✓ and [[cognitive-offloading]] (concept → links [[alt-ego]] entity) ✓. [[alt-ego]] entity page back-references source in frontmatter + ## Sources section ✓. No orphans.
+- Note: this is a speculative personal essay — no empirical data, no citations. No claim tagged load-bearing on the source page. The trust-signal-collapse thesis is a useful framing lens; the escalating-commitment taxonomy (tattoos → bodily modification → psychedelic ritual) is extrapolated from first principles, not observed behavior. The competence-transfer gap (Brown) remains the only evidenced claim in [[cognitive-offloading]].
+
 ## [2026-07-11] skip | Stop Telling Me to Ask an LLM — empty clip; web clipper captured title + "Comments" only, no article body; ingesting on a title alone is fabrication
 
 ## [2026-07-10] ingest | WebSwarm: Recursive Multi-Agent Orchestration for Deep-and-Wide Web Search (arXiv:2607.08662)

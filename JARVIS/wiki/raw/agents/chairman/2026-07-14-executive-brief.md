@@ -3,11 +3,12 @@ agent: chairman
 date: 2026-07-14
 type: executive-brief
 auctus_north_star: "qualified discovery calls / week → 2/wk by Jul-31 (17 days)"
-auctus_current: "0 calls/wk; 125 contacted, 0 advanced past contacted, 0 intent > 0"
-altego_north_star: "content reach / week → 1k/wk by Jul-22 (8 days)"
-altego_current: "0 reach; IG handle unconfirmed; midas/pagani dark 11+/22 days"
+auctus_current: "0 calls/wk; 125 contacted, 0 advanced, 0 intent > 0; Stanton 44 days at proposal"
+altego_north_star: "content reach / week → 1k/wk by Jul-22 (8 days, BROKEN)"
+altego_current: "0 reach; IG handle unconfirmed week 4; 0 posts live"
 entities: ["Auctus Systems & Ops", "Alt-Ego"]
 tags: [chairman, executive-brief, auctus, alt-ego]
+run_note: "Two-phase run: 09:43 (lambo dispatch + IG P0 escalate) + completion pass (aston/ferrari/midas dispatch + Cruise/Stanton P1 escalate + brief finalize)"
 ---
 
 # Chairman executive brief — 2026-07-14
