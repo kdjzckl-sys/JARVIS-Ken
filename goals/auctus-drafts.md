@@ -41,7 +41,10 @@ Preconditions fixed 2026-07-01 (were silently blocking this loop):
      (where agents write their briefs/records) is now allowed.
 
 - [ ] Every verified lead has a first-touch draft logged (`drafted` event, first-touch channel)
-      Progress 2026-07-12: 66/109 drafted. KZA Realty Group added this run (cruise).
+      Progress 2026-07-14: 69/110 drafted. The Property Shop Inc added this run (cruise).
+        → Vicky Sucato, Owner/Broker; email vickysucato@aol.com (personal AOL, D&B-confirmed DM); signal: NAR/NJ buyer-rep written-agreement mandate hitting a 2-person mixed res+commercial desk; Bayonne NJ 07002.
+          Draft: areas/auctus/cruise/2026-07-14-the-property-shop-inc-vicky-sucato/brief.md
+      Prior run 2026-07-12: 66/109 drafted. KZA Realty Group added this run (cruise).
         → Kathy Zamechansky, Owner & President; email kzama@aol.com (personal AOL, verified — 35-yr Bronx CRE veteran monitors directly); signal: Westchester expansion (Patch.com) + FARE Act rental compliance (eff. 2025-01-01); Bronx NY.
           Draft: areas/auctus/cruise/2026-07-12-kza-realty-group-kathy-zamechansky/brief.md
       Prior run 2026-07-12: 65/109 drafted. Nicholas Real Estate Agency added this run (cruise).
