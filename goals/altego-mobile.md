@@ -100,6 +100,13 @@ checked. Additive/wrapper work only; real auth/feature changes stay in reviewed 
       P1 new: android:autoVerify=false — any installed app can intercept altego:// callbacks; fix = App Links (HTTPS + assetlinks.json, S-effort).
       Carry-forward P0 (2026-06-29): credentials/course_completions/module_completions need confirmed RLS before beta.
       Everything else clean: PKCE, admin guard, CORS, JWT auth, service-role key isolation, cleartext config, Helmet, www/ bundle boundary.
+      2026-07-14 (Stark): P1-1 FIXED — AndroidManifest.xml updated: HTTPS App Links intent filter added with
+      android:autoVerify="true" pointing at https://app.altego.com/auth/callback; explicit autoVerify=false
+      removed from altego:// filter (now dev-only fallback with comment). ANDROID_APP_LINKS_SETUP.md created
+      at repo root with full activation checklist (fingerprint → assetlinks.json → Supabase redirect URL →
+      CORS_ORIGIN). Smoke gate: OK before and after. REMAINING BETA BLOCKER: P0 carry-forward —
+      credentials/course_completions/module_completions RLS not yet confirmed in production Supabase
+      (project oinualxjxvyyysxypdfj). Kenneth must apply migrations + run get_advisors to confirm 0 lints.
 
 ## Kenneth's hands — NOT loopable (plain bullets so they don't gate)
 - **iOS build path decision:** cloud-Mac CI (Codemagic/Appflow/EAS free tier — no Mac needed) OR buy/

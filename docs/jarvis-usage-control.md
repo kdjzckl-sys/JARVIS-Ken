@@ -19,7 +19,17 @@ One place to see and manage everything that spends Claude tokens — projects, l
 | **Daily-Brief** | `JARVIS-Daily-Brief` | Daily 05:45 | deterministic PS (no LLM) | — | ~$0 |
 | **Interactive** | — | Kenneth-driven | Claude Code sessions + `/dispatch` | Opus | variable |
 
-**Theoretical ceiling ≈ $150–180/night ≈ $4.5–5.4k/mo.** Actual is materially lower — most loops converge before their iter cap, most autoresearch stops at its daily budget, many goals no-op when nothing changed. But the ceiling is the number that determines how fast a usage window drains, so every dial below targets the ceiling.
+**Theoretical ceiling ≈ $150–180/night ≈ $4.5–5.4k/mo — but measured reality is far lower, and the shape matters more than the number.**
+
+A dry-run of the goal-runner shows the key fact: **most nightly goals are already gate-green and no-op at ~$0.** On a representative night only ~3 of the 14 goals (all Auctus) were SHORT and actually spent; the rest were green. Goals are *self-limiting* — they cost nothing when there's nothing to do.
+
+So the real recurring burn is the stuff that fires **unconditionally**, regardless of whether there's new work:
+
+1. **Autoresearch** — every 120 min, all night, ~12–15 agents, whether or not there's fresh signal. Bounded only by the $3/agent/day cap. This is the **largest unconditional spend** and the highest-value cut.
+2. **The 3–6 genuinely-short goals** — dominated by the **5 overlapping Auctus loops** (content, content-quality, drafts, pipeline, boutique), several churning every night.
+3. **Reflect-All** on whatever ran.
+
+**Corollary:** pausing "dormant" goals barely helps — they're already green and free. The cut targets are (1) autoresearch cadence and (2) Auctus loop redundancy, not the goal list.
 
 ---
 
@@ -56,30 +66,29 @@ One place to see and manage everything that spends Claude tokens — projects, l
 
 ## The dials (which knob cuts what)
 
-Ordered by leverage on the burn rate:
+Ordered by leverage on the *measured* burn rate (unconditional spend first):
 
-1. **Cadence — the #1 lever.** 14 goals firing *every* night is the biggest ceiling. Not every project is hot. Tier them:
-   - **HOT** (nightly): the 2–3 projects with active daily progress.
-   - **WARM** (2×/week): steady but not daily.
-   - **COLD** (paused): blocked, dormant, or done. Move the goal to `goals/done/` or gate it out of goal-runner.
-   Moving half the goals off nightly cadence cuts the goal-runner ceiling ~40–50% with zero quality loss on what's actually moving.
-2. **`maxIters` right-sizing.** Default 12 is a ceiling many loops never need. Content/draft/pipeline loops usually converge in 5–7. Dropping the default to 8 caps the tail without touching convergent runs.
-3. **Model routing.** Content/draft/pipeline on Sonnet is correct. The Opus spend — the 4 eval loops (judges) and ultron (25/$15) — is **not** part of the nightly goal-runner: evals fire as the quality gate on their content loop, ultron is on-demand. So Opus isn't a standing nightly burn; leave it. The one thing to watch: if you ever add ultron/eval loops to `goals/`, they'd start firing nightly at Opus rates — keep them out.
-4. **Autoresearch refire interval.** `RefireEveryMinutes = 120` across ~12–15 agents. Widening to 180–240 min roughly halves the fire count; research freshness overnight barely changes. Per-agent `$3/day` budget already caps the worst case.
-5. **Reflect cadence.** Reflect-All @ 03:30 runs per-loop-that-ran. If loops go to tiered cadence, reflect naturally shrinks with them.
-6. **Prompt caching (already partial).** `claude -p` auto-caches the stable prefix (CLAUDE.md 2.1k tok + the one loaded agent file + goal file). Biggest agent files — lambo 7.9k, pagani 5.7k, bmw 5.5k, ultron 5.0k — are the prefix tax per dispatch of that agent; trimming them helps but is behavior-changing, do it per-agent via `/token`.
+1. **Autoresearch cadence — the #1 real lever.** It fires every 120 min all night across ~12–15 agents whether or not there's new signal — the largest unconditional spend. Two knobs: widen `RefireEveryMinutes` 120→180/240 (fewer fires/night, overnight freshness barely changes), and/or trim *which* agents autoresearch (synthesis agents like rolls/maybach/chairman don't need to research every night). Both in `bin/agents/registry.ps1`.
+2. **Auctus loop redundancy.** 5 Auctus loops (content, content-quality, drafts, pipeline, boutique) — several SHORT and spending every night on overlapping work. Collapsing to 2 (a content loop + a pipeline loop) cuts the largest chunk of *actual* goal spend. Business-priority call.
+3. **`maxIters` right-sizing.** Default 12 is a ceiling the SHORT loops run toward. Content/draft loops usually converge in 5–7. Dropping the default to 8 caps the tail on exactly the loops that spend.
+4. **Cadence tier (WARM), now available.** `goal-runner` reads a `cadence:` frontmatter field: absent/`nightly` = every night (default); `weekly:Mon,Thu` = only those days. Use it to move steady-but-not-daily projects to 2–3×/week. *Note: this is a secondary lever — green goals are already free, so tiering only helps for goals that actually spend on the nights they'd otherwise fire.* COLD stays `status: paused`.
+5. **Reflect cadence.** Reflect-All @ 03:30 runs per-loop-that-ran; shrinks automatically as the above cut what runs. Could also move to alternate nights.
+6. **Opus routing — leave it.** The 4 eval loops (judges) and ultron (25/$15) are **not** in the nightly goal-runner — evals gate their content loop, ultron is on-demand. Opus is not a standing nightly burn. Just keep ultron/eval loops out of `goals/`.
+7. **Prompt caching (already partial).** `claude -p` auto-caches the stable prefix (CLAUDE.md 2.1k tok + the one loaded agent file + goal file). Biggest agent files — lambo 7.9k, pagani 5.7k, bmw 5.5k, ultron 5.0k — are the prefix tax per dispatch of that agent; trim per-agent via `/token`, behavior-changing.
 
 ---
 
 ## Cut menu (pick a tier, then apply)
 
-| Tier | Changes | Est. ceiling cut |
-|---|---|---|
-| **Conservative** | Pause altego-mobile (blocked, needs cloud-Mac). Widen autoresearch 120→180 min. | ~15–20% |
-| **Balanced** | Conservative + tier goals (HOT nightly / WARM 2×wk / COLD paused) + drop default `maxIters` 12→8. | ~40–50% |
-| **Aggressive** | Balanced + collapse the 5 Auctus loops into 2 (content+pipeline) + autoresearch 120→240 + reflect to alternate nights. | ~55–65% |
+Targets *actual* spend (autoresearch + short goals), not the ceiling:
 
-Every change is reversible (loop configs + cron cadence are declared in-repo). None touch output *quality* on the projects that are actually moving — they cut the tail, the redundancy, and the dormant firing.
+| Tier | Changes | Est. actual cut |
+|---|---|---|
+| **Conservative** | Autoresearch refire 120→180 min. Drop default loop `maxIters` 12→8. | ~20–30% |
+| **Balanced** | Conservative + drop autoresearch for the 3 synthesis agents (rolls/maybach/chairman → weekly, not every 2h) + collapse the 5 Auctus loops to 2. | ~40–55% |
+| **Aggressive** | Balanced + autoresearch 120→240 + reflect to alternate nights + WARM-tier the non-cashflow projects (altego/ultralearning → 2–3×/week via `cadence:`). | ~55–65% |
+
+Every change is reversible (loop configs, `registry.ps1`, and goal frontmatter are declared in-repo). None touch output *quality* on the cashflow projects that are actively moving — they cut the unconditional research churn, the Auctus redundancy, and the iter tail.
 
 ---
 

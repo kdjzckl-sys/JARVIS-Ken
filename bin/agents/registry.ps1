@@ -401,7 +401,7 @@ $global:JarvisAutoresearchConfig = @{
     #   247 mode    → fires all day (24h) on the same interval.
     WindowStart         = "00:00"
     WindowDurationHours = 6
-    RefireEveryMinutes  = 120
+    RefireEveryMinutes  = 180   # usage cut 2026-07-14: 120->180 (3 fires/night -> 2). Overnight freshness ~unchanged; -33% autoresearch fires. Revert to 120 to restore.
 
     # Global ceiling per FIRE. Hard stop the loop when hit.
     PerFireBudgetUsd    = 10.00

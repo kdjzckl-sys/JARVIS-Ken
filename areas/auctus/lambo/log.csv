@@ -609,3 +609,5 @@ date,company,event,from_stage,to_stage,acv,source,notes
 2026-07-14,BMG Abstracting LLC,stage-change,sourced,contacted,,bmw:2026-06-09-nj-title-mortgage-registry,via /pipeline board
 2026-07-14,SKNJ Realty LLC,note,,,,,"NJMLS Broker-Owner record (primary). single-source; office line. NAME-ONLY. Net-new vs master. Â· Signal: name-only (no signal) - buyer-rep segment tailwind; Korean-market Fort Lee independent Â· src: njmls.com agent#3421 Â· BMW fit 4 / signal 2 / reach 4 Â· Fort Lee, NJ ·  · Not interested, one man army"
 2026-07-14,SKNJ Realty LLC,stage-change,sourced,contacted,,bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50,via /pipeline board
+2026-07-14,Zona Properties,note,,,,,"Owner-operated since 1984; owner email published (verified). No AI leasing agent. Dead-center band and fit. · Signal: Specializes in 1-100 unit buildings plus single-family homes - exactly the after-hours leasing-call profile; owner answers the phone · src: zonaproperties.com (2026) · BMW fit 5 / signal 3 / reach 5 · Rochester, NY ·  · Email him"
+2026-07-14,Zona Properties,stage-change,sourced,contacted,,bmw:2026-07-14-njny-residential-pm-frontdesk,via /pipeline board
