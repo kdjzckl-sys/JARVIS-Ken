@@ -63,3 +63,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-07-14 09:49] clipping ingested (auto): **Proof of Care in the Age of A.I**[2026-07-14 09:57] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-14-markets-open.md (turns=5, cost=$1.2554)
 [2026-07-14 09:59] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-14-markets-open.md (turns=11, cost=$1.6454)
 [2026-07-14 10:00] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-07-14-njny-residential-pm-frontdesk.md (turns=6, cost=$6.3434)
+- [2026-07-14 09:55] clipping ingested (auto): **RAGU: A Multi-Step GraphRAG Engine with a Compact Domain-Adapted LLM**

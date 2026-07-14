@@ -2,7 +2,7 @@
 source_id: 2026-07-14-ragu-a-multi-step-graphrag-engine-with-a-compact-domain-adap
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-07-14-ragu-a-multi-step-graphrag-engine-with-a-compact-domain-adap.md
 queued: 2026-07-14 09:55:31
-status: pending
+status: ingested
 ---
 
 # Brief: RAGU: Multi-Step GraphRAG with Compact Domain-Adapted LLM
