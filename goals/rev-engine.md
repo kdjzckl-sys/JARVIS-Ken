@@ -100,11 +100,14 @@ leads, commit-local-never-push). Smoke gate `rev-engine-smoke.ps1` stays exit 0 
       politeness cap can't reach 2k/day verified, the loop reports the real achievable number and the
       binding constraint — it NEVER pads or fabricates to hit the target. Track daily-verified vs 2k
       in the loop ledger; surface it in the smoke output.
-- [ ] **LinkedIn verification leg wired + running** — finish/wire the LinkedIn identity+role
+- [x] **LinkedIn verification leg wired + running** — finish/wire the LinkedIn identity+role
       verification into the verify stage so a lead's decision-maker + company are confirmed against a
       real LinkedIn presence (not just format-valid). Plug in as a verify step (mirror the existing
       verifier structure), SSRF-guarded, politeness-bounded, degrades to `unverified` on block — never
       throws, never fabricates a match. This is the quality lift that makes "verified" mean real.
+      — Primary (grounded): URLs the business published on its own site. Fallback (SERP-resolved):
+      `lib/verify/funnel/linkedin-serp.ts` — Mojeek query, no LinkedIn egress, carried unverified.
+      Gate: PASS (2026-07-14).
 - [ ] **In-app on-demand prompt box** — a prompt box in the Rev Engine UI where a rep types what leads
       they want ("plumbers in Bergen County NJ, 10+ employees") and the LLM pulls matching leads at
       that instant through the same verified pipeline. Wire it to the batch/enrich API; results land
