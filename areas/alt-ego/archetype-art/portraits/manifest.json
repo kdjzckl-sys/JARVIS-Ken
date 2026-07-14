@@ -1,0 +1,68 @@
+{
+  "aesthetic": "hybrid PS1-form / premium cinematic grade",
+  "spine": "low-poly PlayStation 1 3D model, faceted polygonal geometry, PSX demake, retro 32-bit vertex-shaded render, visible flat polygons, dithered textures, but rendered with a premium cinematic dark color grade, volumetric fog, matte, faceless silhouette figure, no visible face, tarot-card composition, centered emblem, moody",
+  "model": "flux",
+  "size": "768x1152",
+  "archetypes": {
+    "sovereign": {
+      "file": "portraits/sovereign.jpg",
+      "seed": 11,
+      "prompt": "a crowned faceless silhouette on an obsidian polygonal throne, iron and slate palette with amber rim light. Govern yourself first. low-poly PlayStation 1 3D model, faceted polygonal geometry, PSX demake, retro 32-bit vertex-shaded render, visible flat polygons, dithered textures, but rendered with a premium cinematic dark color grade, volumetric fog, matte, faceless silhouette figure, no visible face, tarot-card composition, centered emblem, moody"
+    },
+    "sage": {
+      "file": "portraits/sage.jpg",
+      "seed": 23,
+      "prompt": "a hooded low-poly figure holding a single glowing lantern-eye over still black water, cold teal-blue palette. See clearly speak truly. low-poly PlayStation 1 3D model, faceted polygonal geometry, PSX demake, retro 32-bit vertex-shaded render, visible flat polygons, dithered textures, but rendered with a premium cinematic dark color grade, volumetric fog, matte, faceless silhouette figure, no visible face, tarot-card composition, centered emblem, moody"
+    },
+    "warrior": {
+      "file": "portraits/warrior.jpg",
+      "seed": 31,
+      "prompt": "an armored polygonal figure gripping a spear planted into cracked ground, carrying weight, rust-steel and amber palette. Carry the weight. low-poly PlayStation 1 3D model, faceted polygonal geometry, PSX demake, retro 32-bit vertex-shaded render, visible flat polygons, dithered textures, but rendered with a premium cinematic dark color grade, volumetric fog, matte, faceless silhouette figure, no visible face, tarot-card composition, centered emblem, moody"
+    },
+    "creator": {
+      "file": "portraits/creator.jpg",
+      "seed": 37,
+      "prompt": "a faceless figure drawing a glowing form out of dark void, an unfinished polygonal statue, white-and-gold on black. Make it real. low-poly PlayStation 1 3D model, faceted polygonal geometry, PSX demake, retro 32-bit vertex-shaded render, visible flat polygons, dithered textures, but rendered with a premium cinematic dark color grade, volumetric fog, matte, faceless silhouette figure, no visible face, tarot-card composition, centered emblem, moody"
+    },
+    "magician": {
+      "file": "portraits/magician.jpg",
+      "seed": 41,
+      "prompt": "a faceless figure at a lattice of glowing threads and hidden levers, bending a geometric system, deep violet and amber palette. Transform the rules. low-poly PlayStation 1 3D model, faceted polygonal geometry, PSX demake, retro 32-bit vertex-shaded render, visible flat polygons, dithered textures, but rendered with a premium cinematic dark color grade, volumetric fog, matte, faceless silhouette figure, no visible face, tarot-card composition, centered emblem, moody"
+    },
+    "lover": {
+      "file": "portraits/lover.jpg",
+      "seed": 47,
+      "prompt": "two low-poly silhouettes drawn toward a single heart of light, high feeling, crimson-and-rose on dark teal. Devote without dissolving. low-poly PlayStation 1 3D model, faceted polygonal geometry, PSX demake, retro 32-bit vertex-shaded render, visible flat polygons, dithered textures, but rendered with a premium cinematic dark color grade, volumetric fog, matte, faceless silhouette figure, no visible face, tarot-card composition, centered emblem, moody"
+    },
+    "explorer": {
+      "file": "portraits/explorer.jpg",
+      "seed": 53,
+      "prompt": "a lone polygonal figure walking an endless road toward a distant horizon, amber dust and cold sky palette. Move toward what calls. low-poly PlayStation 1 3D model, faceted polygonal geometry, PSX demake, retro 32-bit vertex-shaded render, visible flat polygons, dithered textures, but rendered with a premium cinematic dark color grade, volumetric fog, matte, faceless silhouette figure, no visible face, tarot-card composition, centered emblem, moody"
+    },
+    "rebel": {
+      "file": "portraits/rebel.jpg",
+      "seed": 59,
+      "prompt": "a faceless figure with a shattered polygonal crown breaking through a cracking wall, red-and-black on ash grey. Burn what should not stand. low-poly PlayStation 1 3D model, faceted polygonal geometry, PSX demake, retro 32-bit vertex-shaded render, visible flat polygons, dithered textures, but rendered with a premium cinematic dark color grade, volumetric fog, matte, faceless silhouette figure, no visible face, tarot-card composition, centered emblem, moody"
+    },
+    "caregiver": {
+      "file": "portraits/caregiver.jpg",
+      "seed": 61,
+      "prompt": "a low-poly figure sheltering a small flame in cupped hands, steady, warm amber glow against deep shadow. Hold without breaking. low-poly PlayStation 1 3D model, faceted polygonal geometry, PSX demake, retro 32-bit vertex-shaded render, visible flat polygons, dithered textures, but rendered with a premium cinematic dark color grade, volumetric fog, matte, faceless silhouette figure, no visible face, tarot-card composition, centered emblem, moody"
+    },
+    "hero": {
+      "file": "portraits/hero.jpg",
+      "seed": 67,
+      "prompt": "a faceless figure ascending polygonal stairs toward a rising sun, gold light breaking dark fog. Rise again now. low-poly PlayStation 1 3D model, faceted polygonal geometry, PSX demake, retro 32-bit vertex-shaded render, visible flat polygons, dithered textures, but rendered with a premium cinematic dark color grade, volumetric fog, matte, faceless silhouette figure, no visible face, tarot-card composition, centered emblem, moody"
+    },
+    "innocent": {
+      "file": "portraits/innocent.jpg",
+      "seed": 71,
+      "prompt": "a low-poly figure stepping into first dawn light, open and unguarded, pale white-gold on soft dark. Stay open stay strong. low-poly PlayStation 1 3D model, faceted polygonal geometry, PSX demake, retro 32-bit vertex-shaded render, visible flat polygons, dithered textures, but rendered with a premium cinematic dark color grade, volumetric fog, matte, faceless silhouette figure, no visible face, tarot-card composition, centered emblem, moody"
+    },
+    "jester": {
+      "file": "portraits/jester.jpg",
+      "seed": 73,
+      "prompt": "a masked polygonal figure holding a cracked mirror-mask, wry levity, glass-green and amber on black. Laugh and see clearly. low-poly PlayStation 1 3D model, faceted polygonal geometry, PSX demake, retro 32-bit vertex-shaded render, visible flat polygons, dithered textures, but rendered with a premium cinematic dark color grade, volumetric fog, matte, faceless silhouette figure, no visible face, tarot-card composition, centered emblem, moody"
+    }
+  }
+}

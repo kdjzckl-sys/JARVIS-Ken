@@ -150,6 +150,32 @@ if (Test-Path $InboxPath) {
     $inboxPending = (Get-Content $InboxPath | Where-Object { $_ -match '^\s*-\s' -or $_ -match '^\[' }).Count
 }
 
+# --- 3b. Recent work (what JARVIS built / fixed / debugged lately) -----------
+# Surfaces JARVIS-authored session summaries from journal/worklog.md dated within
+# the lookback window, so the first brief of the day tells Kenneth what's moved.
+# Deterministic, no LLM. Newest dates first.
+$recentWork = $null
+$worklogPath = Join-Path $RepoRoot "journal\worklog.md"
+if (Test-Path $worklogPath) {
+    try {
+        $wl  = Get-Content $worklogPath -Raw -Encoding UTF8
+        $cut = (Get-Date $Date).AddDays(-3)
+        $blocks = [regex]::Matches($wl, '(?ms)^##[ \t]+(\d{4}-\d{2}-\d{2})[ \t]*\r?$(.*?)(?=^##[ \t]+\d{4}-\d{2}-\d{2}[ \t]*\r?$|\z)')
+        $keep = New-Object System.Collections.Generic.List[string]
+        foreach ($b in $blocks) {
+            $d = [datetime]::MinValue
+            if ([datetime]::TryParseExact($b.Groups[1].Value, 'yyyy-MM-dd', $null, [Globalization.DateTimeStyles]::None, [ref]$d)) {
+                if ($d -ge $cut) {
+                    $keep.Add("**$($b.Groups[1].Value)**")
+                    $keep.Add($b.Groups[2].Value.Trim())
+                    $keep.Add("")
+                }
+            }
+        }
+        if ($keep.Count -gt 0) { $recentWork = (($keep -join "`n").TrimEnd()) }
+    } catch { $recentWork = $null }
+}
+
 # --- 4. Compose the managed block --------------------------------------------
 $sb = New-Object System.Text.StringBuilder
 [void]$sb.AppendLine($START)
@@ -191,6 +217,12 @@ if (-not $briefText) {
 if ($healthMd) {
     [void]$sb.AppendLine("## Loop health")
     [void]$sb.AppendLine($healthMd)
+    [void]$sb.AppendLine("")
+}
+
+if ($recentWork) {
+    [void]$sb.AppendLine("## Recent work")
+    [void]$sb.AppendLine($recentWork)
     [void]$sb.AppendLine("")
 }
 

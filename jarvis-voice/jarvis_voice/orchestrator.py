@@ -17,6 +17,7 @@ import json
 import logging
 import os
 import re
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Optional
@@ -291,6 +292,15 @@ class Orchestrator:
         # async — store the channel's responder keyed by dispatch task so
         # the on_done callback can route back to the text channel instead of TTS.
         self._text_responders: dict[str, Callable[[str], None]] = {}
+        # First-JARVIS-of-the-day morning brief. On the first user turn of a new
+        # calendar day the brief is spoken/prepended ahead of the normal answer,
+        # so Kenneth hears the day's steer the moment he fires JARVIS without
+        # having to ask. Fires exactly once/day, persisted across daemon
+        # restarts by a marker file; the lock keeps concurrent channel worker
+        # threads from double-firing. Fully soft — any failure just skips it.
+        self._brief_marker = repo_root / "runtime" / "last-brief-served.txt"
+        self._brief_lock = threading.Lock()
+        self._pending_auto_brief: Optional[str] = None
 
     def prewarm_recall(self) -> dict:
         """Build + warm the recall index on the orchestrator's OWN retriever
@@ -326,6 +336,7 @@ class Orchestrator:
         """
         utterance = utterance.strip()
         self._current_channel = channel
+        self._maybe_prime_auto_brief()
         self._bus.update(main="thinking", last_utterance=utterance)
         log.info("orchestrator <- %r (channel=%s)", utterance[:120], channel)
 
@@ -365,6 +376,32 @@ class Orchestrator:
             return self._finalize(self._vault_write(utterance, mode="quick"))
         finally:
             self._current_channel = "voice"
+
+    def _maybe_prime_auto_brief(self) -> None:
+        """First user turn of a new calendar day → build the morning brief and
+        stash it so _finalize prepends it to whatever we answer. Fires once/day
+        (persisted via the marker file), soft-fails to nothing on any error, and
+        never fires mid-converse (that's a locked turn-taking session)."""
+        if self._converse is not None:
+            return
+        try:
+            today = _dt.date.today().isoformat()
+            with self._brief_lock:
+                try:
+                    served = self._brief_marker.read_text(encoding="utf-8").strip()
+                except Exception:
+                    served = ""
+                if served == today:
+                    return
+                # Claim the day BEFORE the (slow) build so a concurrent worker
+                # thread on another channel can't also fire the brief.
+                self._brief_marker.parent.mkdir(parents=True, exist_ok=True)
+                self._brief_marker.write_text(today, encoding="utf-8")
+            script = build_morning_brief(self.vault_path, self.briefing_cfg)
+            if script and script.strip():
+                self._pending_auto_brief = script.strip()
+        except Exception:
+            log.exception("auto morning-brief prime failed; skipping.")
 
     # ────────────────────────────────────────────────────────────────────
     # Voice-out path
@@ -1049,6 +1086,23 @@ Rules:
     # ────────────────────────────────────────────────────────────────────
 
     def _finalize(self, result: OrchestratorResult) -> OrchestratorResult:
+        # First-of-day: front-load the morning brief onto this turn's answer.
+        # If Kenneth's very first utterance WAS "give me the brief" we'd double
+        # it, so consume-and-skip when the action is already speak_brief. Never
+        # attach to a bare interrupt/stop.
+        if self._pending_auto_brief is not None:
+            brief = self._pending_auto_brief
+            self._pending_auto_brief = None
+            if result.action not in ("speak_brief", "interrupt"):
+                preface = "Good morning, sir. Today's brief.\n\n" + brief
+                if self._current_channel == "voice":
+                    # Speak the brief first; the normal ack still speaks below.
+                    self.speaker.say_with_barge_in(preface)
+                else:
+                    combined = (preface + "\n\n" + result.spoken).strip() if result.spoken else preface
+                    result = OrchestratorResult(
+                        result.action, combined, {**result.detail, "auto_brief": brief},
+                    )
         bus_state = "listening" if self._converse is not None else "idle"
         self._bus.update(
             main=bus_state,
