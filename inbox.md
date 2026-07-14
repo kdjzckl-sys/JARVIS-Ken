@@ -65,3 +65,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-07-14 10:00] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-07-14-njny-residential-pm-frontdesk.md (turns=6, cost=$6.3434)
 - [2026-07-14 09:55] clipping ingested (auto): **RAGU: A Multi-Step GraphRAG Engine with a Compact Domain-Adapted LLM**
 [2026-07-14T10:25:12] [P1] ultron escalation — alt-ego: Android intent-filter unverified; auth callback interceptable by any installed app  Brief: JARVIS/wiki/raw/agents/ultron/altego-mobile-audit-2026-07-14.md
+[2026-07-14T11:46:40] [kenneth answered flag 20260714-102512-ultron-0] (recorded, no relay): yes also do android development after the ios development is done
+[2026-07-14T11:47:05] [kenneth answered flag 20260714-095005-chairman-0] (recorded, no relay): I'll email him today or call him, I sent him email yesterday
+[2026-07-14T11:47:16] [kenneth answered flag 20260714-095001-chairman-0] (recorded, no relay): I'll get on that
+[2026-07-14T11:48:01] [kenneth answered flag 20260714-094803-chairman-0] (recorded, no relay): please fix it so its not in the dark add write to allowlist for everything
+[2026-07-14T11:48:52] [kenneth answered flag 20260714-094711-chairman-0] (recorded, no relay): ok I'll touch base on that tomorrow morning just push all the warm leads to the top of the contacted list in the piepline

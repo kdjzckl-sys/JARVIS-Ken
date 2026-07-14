@@ -196,9 +196,20 @@ enterprise-grade, luxury/professional tone, finance-native restraint. Ground tru
        from continental US (zoom 3.4) to NJ/NY metro (-74.2, 40.7, zoom 8). OSM raster tiles and
        MapLibre unchanged — already tokenless/CSP-clean. Added web/__tests__/geo.test.ts (7 tests).
        tsc: clean. vitest: 21/21 (was 14). Smoke gate: GREEN exit 0. -->
-- [ ] **CRM upgrade** — beyond the current CRM: per-contact **last-touch date**, **notes from prior
+- [x] **CRM upgrade** — beyond the current CRM: per-contact **last-touch date**, **notes from prior
       interactions**, and an **interaction history/timeline**. Wire to the existing CRM schema
       (`web/app/(app)/crm/...`); add columns/migration only if needed (Ultron gates schema/RLS).
+  <!-- DONE 2026-07-14 (Stark): Three changes, no new migration (all existing schema). (1) CRM list
+       page (crm/page.tsx): secondary query fetches max-activity-ts per contact (RLS-scoped, limit
+       2000), merged in-memory, contacts now sorted by last-touch desc; new "Last touch" column
+       shows formatted date or "—". (2) Contact detail page header: subtitle now appends
+       "Last touch <date>" derived from most-recent activity ts. (3) ContactTabs.tsx: (a) added
+       "Notes" tab — contact-level notes textarea, saves via new updateContactNotes server action
+       (actions.ts) which resolves org_id from the parent contact row, RLS crm_contacts_update
+       enforces; (b) Timeline now merges activities + appointments into one chronologically sorted
+       list (timestamp desc) instead of rendering them in two separate blocks. Activity type now
+       includes ts: string; Appt type includes starts_at: string. tsc: clean. vitest: 21/21.
+       Smoke gate: GREEN exit 0. -->
 - [ ] **Activity bar shows real signal** — surface actual searches run + lead-count fluctuations
       over time, not a static/fake bar.
 - [ ] **Settings polish** — make the settings page presentable/enterprise-grade (Kenneth adds the
