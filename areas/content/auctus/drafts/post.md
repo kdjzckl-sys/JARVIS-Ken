@@ -1,11 +1,11 @@
-6.2 hours per physician per day on admin. Not charts. Not patients. Paperwork.
+14 hours. That's how long new buyer inquiries sat before an agent picked them up.
 
-They thought they had an intake problem. They had a routing problem.
+The broker thought she had a staffing problem. She had a handoff problem.
 
-Every prior auth, referral, and insurance callback lands in one pile. The front desk triages by gut feel. Half those requests sit 24 hours before anyone routes them — not because the team is slow, because nothing routes itself.
+Every inquiry hitting the CRM during a showing, an open house, or a client call goes cold in the queue. Agents aren't ignoring them — they're unavailable exactly when buyer intent is highest. By the time anyone responds, that buyer has already toured with a competitor.
 
-We built one agent for a 4-physician group: categorizes the request type, auto-submits to the right payer portal, flags only the denials for a human. Physician admin time dropped from 6.2 hours to under 90 minutes.
+We built one agent for a 9-agent brokerage: picks up new inquiries within 90 seconds, qualifies budget and timeline on the spot, drops a confirmed showing directly into the agent's calendar. Agents now come back from showings to booked appointments, not voicemails.
 
-You're not buried in paperwork because your team is failing. You're buried because there's no path between the request and the person who handles it.
+You're not losing buyers because your team isn't good enough. You're losing them in the gap between first click and first call.
 
-Reply "auth" and I'll map where your intake stalls.
+Reply "lag" and I'll map where your handoffs stall.
