@@ -1,0 +1,33 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "9 hours. That's what Monday costs before you touch a single paying client.",
+  "cards": [
+    {
+      "text": "Status update emails: 2 hours.",
+      "sub": "Your team asked questions you already answered Friday."
+    },
+    {
+      "text": "Pipeline review rebuild: 90 minutes.",
+      "sub": "Same spreadsheet. Different week."
+    },
+    {
+      "text": "Intake from the weekend: 2 hours.",
+      "sub": "Leads, inquiries, follow-ups — all manual, all urgent."
+    },
+    {
+      "text": "Scheduling and reschedules: 45 minutes.",
+      "sub": "Three back-and-forth chains for one meeting."
+    }
+  ],
+  "outro": "What kills the most of your Monday morning? Name the exact task in the comments — I'll tell you which one to cut first. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "Monday is your most expensive day. What task eats the most of it before noon? Comment it. (//workflow)",
+  "hashtags": [
+    "#opsautomation",
+    "#agenticAI",
+    "#businessops",
+    "#smallbusiness",
+    "#productivity"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$15,000 per missed inquiry. That's the cost of a one-hour callback in your pipeline.",
+  "stat": {
+    "value": "$15k",
+    "label": "per missed inquiry. Your team responded in 4 hours."
+  },
+  "outro": "What inquiry type waits longest before your team responds? Comment the exact step that delays it — I'll show you the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "Every delayed response is revenue leaving the building. What slows your team's first touch? Comment the step. (//workflow)",
+  "hashtags": ["#opsautomation", "#agenticAI", "#businessops", "#realestate", "#salesops"]
+}

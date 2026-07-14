@@ -1,0 +1,27 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "4 deals your ops dropped in the 2 hours after close.",
+  "cards": [
+    {
+      "text": "The signed contract sat in an inbox for 6 hours.",
+      "sub": "Onboarding delayed. Client assumed you weren't ready."
+    },
+    {
+      "text": "The follow-up task was never created.",
+      "sub": "Won the deal. Lost the relationship."
+    },
+    {
+      "text": "The invoice was 11 days behind the work.",
+      "sub": "Cash flow hit. You paid your team before you billed."
+    },
+    {
+      "text": "The kickoff call wasn't booked for 4 days.",
+      "sub": "Client went quiet. You spent 2 hours chasing."
+    }
+  ],
+  "outro": "What's the step that falls through the seam right after a win? Comment the exact task — I'll show you the fix. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "The worst ops leaks happen right after you win. Which one do you see most? Comment the exact step. (//workflow)",
+  "hashtags": ["#opsautomation", "#agenticAI", "#businessops", "#realestate", "#workflow"]
+}

@@ -1,0 +1,12 @@
+{
+  "brand": "auctus",
+  "template": "quote",
+  "hook": "$18,000. That was the 9pm call nobody picked up.",
+  "quote": {
+    "text": "We thought we had a staffing problem. We had a seam problem — the hand-off nobody owned."
+  },
+  "outro": "What's the hand-off in your ops that nobody owns? Comment the exact workflow — serious replies get a build from us. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "The biggest ops leaks are usually the seams nobody named. What's yours? Comment the workflow. (//workflow)",
+  "hashtags": ["#opsautomation", "#agenticAI", "#businessops", "#realestate", "#workflow"]
+}

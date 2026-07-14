@@ -1,0 +1,13 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$2,100 a month your team spends rebuilding the same 3 reports.",
+  "stat": {
+    "value": "$2,100/mo",
+    "label": "rebuilding reports that reset every single Monday."
+  },
+  "outro": "What's the report your team rebuilds from scratch every week? Comment the exact task below — I'll show you where the seam is. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "One recurring task is costing more than you think. What workflow does your team rebuild every week? Comment it below.",
+  "hashtags": ["#opsautomation", "#agenticAI", "#businessops", "#smallbusiness", "#workflow"]
+}

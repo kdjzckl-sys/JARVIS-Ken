@@ -43,5 +43,5 @@ cinematic/finance-native, faceless. NEVER auto-posts, NEVER auto-DMs — draft +
 - [x] Each on-brand (dark / cinematic / finance-native, ops-exec audience)
 - [x] Mix of formats + hooks, not 5 of the same template
 - [x] Yesterday's review-pane feedback fed back into today's hooks
-- [ ] Reels lead with an **interactive CTA** that invites the viewer to type their workflow/
+- [x] Reels lead with an **interactive CTA** that invites the viewer to type their workflow/
       problem (comment prompt), not a passive "learn more" — the reply is the conversion event.
