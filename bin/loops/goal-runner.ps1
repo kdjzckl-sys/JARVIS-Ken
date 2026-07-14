@@ -64,6 +64,23 @@ foreach ($f in $files) {
     Write-Output ("[skip] {0,-18} no owner field" -f $slug); continue
   }
 
+  # Cadence gate (usage control): absent or 'nightly'/'daily' => fires every night
+  # (backward compatible). 'weekly:Mon,Thu' => fires only on listed weekdays. This
+  # is the WARM tier — move steady-but-not-daily goals off nightly without pausing
+  # them (COLD = status != active). See docs/jarvis-usage-control.md.
+  $cadence = Get-Field $text 'cadence'
+  if ($cadence -and $cadence -notmatch '^(nightly|daily)$') {
+    $wm = [regex]::Match($cadence, '^\s*weekly:\s*(.+)$')
+    if ($wm.Success) {
+      $today = (Get-Date).DayOfWeek.ToString().Substring(0,3).ToLower()   # mon,tue,...
+      $days  = @($wm.Groups[1].Value -split '[,\s]+' | Where-Object { $_ } |
+                 ForEach-Object { $_.Substring(0, [Math]::Min(3, $_.Length)).ToLower() })
+      if ($today -notin $days) {
+        Write-Output ("[skip] {0,-18} cadence={1} (today={2})" -f $slug, $cadence, $today); continue
+      }
+    }
+  }
+
   $gate = Test-Gate $text $f.FullName
   if ($gate.green) {
     Write-Output ("[green] {0,-18} owner={1,-9} gate OK -> nothing to do | {2}" -f $slug, $owner, $gate.detail)

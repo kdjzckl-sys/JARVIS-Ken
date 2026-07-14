@@ -94,8 +94,12 @@ checked. Additive/wrapper work only; real auth/feature changes stay in reviewed 
       `npm run build` (www/) → `npx cap sync ios` → fetch signing files → `xcode-project build-ipa`.
       Setup checklist + all required env var names documented in the file header.
       Smoke gate: OK before and after (no server code touched).
-- [ ] **Ultron mobile audit** — packaged-app attack surface (webview config, deep links, secrets not
+- [x] **Ultron mobile audit** — packaged-app attack surface (webview config, deep links, secrets not
       shipped in the bundle, Supabase keys are anon-only + RLS-backed). GO in a wiki/raw/agents/ultron/ brief.
+      Done 2026-07-14: brief at wiki/raw/agents/ultron/altego-mobile-audit-2026-07-14.md. Verdict: CONDITIONAL NO-GO.
+      P1 new: android:autoVerify=false — any installed app can intercept altego:// callbacks; fix = App Links (HTTPS + assetlinks.json, S-effort).
+      Carry-forward P0 (2026-06-29): credentials/course_completions/module_completions need confirmed RLS before beta.
+      Everything else clean: PKCE, admin guard, CORS, JWT auth, service-role key isolation, cleartext config, Helmet, www/ bundle boundary.
 
 ## Kenneth's hands — NOT loopable (plain bullets so they don't gate)
 - **iOS build path decision:** cloud-Mac CI (Codemagic/Appflow/EAS free tier — no Mac needed) OR buy/
