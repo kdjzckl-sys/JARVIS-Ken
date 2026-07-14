@@ -113,8 +113,9 @@ leads, commit-local-never-push). Smoke gate `rev-engine-smoke.ps1` stays exit 0 
       that instant through the same verified pipeline. Wire it to the batch/enrich API; results land
       verified, deduped against the standing DB. Rate-limited + fail-closed.
       — Verified 2026-07-14: PromptBox.tsx (UI) + /api/enrich/prompt/route.ts (auth+rate-limit+funnel+dedupe+persist) + lib/leads/prompt-parse.ts (NL→params); gate PASS.
-- [ ] **De-slop the UI** — remove all AI-slop copy; enterprise/professional, finance-native tone.
+- [x] **De-slop the UI** — remove all AI-slop copy; enterprise/professional, finance-native tone.
       Same bar as PropSignal: concrete operator labels, no "AI-powered" filler, no dead placeholders.
+      — Verified 2026-07-14: removed "fill the quota" (x2), "Set your ICP", "Sample of verified pulls", "Interpreted as:", "Leads to pull", loose provider labels, "Rev Engine org · live". Smoke gate PASS.
 - [ ] **Ultron re-audit (V2 surfaces)** — LinkedIn verify leg + the on-demand prompt-box API (new
       untrusted input surface) reviewed for SSRF/injection/leak; verified-count integrity re-checked
       (no path can mark an unverified lead verified). GO recorded in a brief under `wiki/raw/agents/ultron/`.
