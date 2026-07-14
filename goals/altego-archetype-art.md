@@ -33,3 +33,15 @@ North-star this serves: **the Astra Identity Card is the growth loop** (`areas/a
 - [ ] Ultron gate: re-render the publish set on **Cloudflare FLUX.1-schnell (Apache, commercial-safe)** —
       the current 12 are DRAFTS on Pollinations/FLUX (validated aesthetic + pipeline), NOT publish-cleared
 - [ ] Wired into the Astra Reveal card (`astra-reveal-loop.md` §3 element 2) as the visual source (Stark + Pagani)
+
+## Remaining = BOTH blocked on Kenneth (checked 2026-07-14, cannot auto-finish — honest)
+1. **Commercial-safe re-render** — needs a free image key on file. NONE present: no Cloudflare token
+   (`CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN`) and no `~/.hf_token`. **ACTION:** add ONE free key —
+   Cloudflare Workers AI *or* HuggingFace Inference — then I re-render all 12 + the fusion on FLUX.1-schnell
+   (Apache) and check the Ultron box. Until then the 12 stay draft-tier (fine for internal / concept, not publish).
+2. **Card wiring** — the standalone Astra Reveal page is Phase-1 DESIGN, not built (`astra-reveal-loop.md` §9);
+   the engine (`const ARCHETYPES`) lives in `Alt.-Ego-/alt-ego-app.html`. Wiring these portraits into a live
+   Identity-Card render is a Stark **product build** carrying the identity-data **privacy gate** (§10.4) —
+   a scoped, Ultron-gated feature, NOT a fire-and-forget dispatch. **ACTION:** greenlight it as its own build
+   (say "build the Astra card render") and I'll put Stark on it against the app, landing reviewable + gated.
+   The integration contract is already done: `portraits/manifest.json` + `fusion/fusion-recipe.md`.
