@@ -2,8 +2,14 @@
 owner: dyno
 verify: dyno
 gate: cmd `powershell -NoProfile -ExecutionPolicy Bypass -File bin/loops/gates/boutique-queue.ps1 -Apply -Target 200 -VerifiedTarget 100` exits 0
-status: active
+status: retired
 review: weekly
+
+<!-- RETIRED 2026-07-14 as an LLM loop (usage control). The cold-call queue is maintained
+     DETERMINISTICALLY (no model) by JARVIS-Auctus-Boutique-Filter @ 01:15, which runs the
+     same gate (boutique-queue.ps1 -Apply) nightly. Running it as a goal-runner LLM loop on
+     top was pure double-work. The queue keeps updating; only the redundant model loop is gone. -->
+
 
 North-star this serves: **Auctus to $20k/mo.** V2 refinement (2026-07-08): Auctus
 sells to INDEPENDENTLY-OWNED real estate shops. Exclusion rule is OWNERSHIP, not

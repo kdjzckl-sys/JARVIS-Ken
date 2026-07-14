@@ -2,8 +2,13 @@
 owner: dyno
 verify: dyno
 gate: cmd `powershell -NoProfile -ExecutionPolicy Bypass -File bin/loops/gates/auctus-drafts.ps1` exits 0
-status: active
+status: absorbed
 review: weekly
+
+<!-- ABSORBED 2026-07-14 into goals/auctus-pipeline.md (usage control — the two were an
+     upstream→downstream chain; now one loop with a combined gate). This file is kept in
+     goals/done/ for its per-lead draft history; the live work continues under auctus-pipeline. -->
+
 
 North-star this serves: **Auctus to $20k/mo.** Downstream of `goals/auctus-pipeline.md`
 (the verified-100 gate, now green at 109/100). Verification proved *who is reachable*;
