@@ -41,7 +41,10 @@ Preconditions fixed 2026-07-01 (were silently blocking this loop):
      (where agents write their briefs/records) is now allowed.
 
 - [ ] Every verified lead has a first-touch draft logged (`drafted` event, first-touch channel)
-      Progress 2026-07-14: 69/110 drafted. The Property Shop Inc added this run (cruise).
+      Progress 2026-07-14: 70/110 drafted. Landmark Title Agency Inc added this run (cruise).
+        → Ralph C. Bisesi, President/Founder; email info@landmarktitleagency.com (role address accepted — sole founder-run Hoboken title shop, owner monitors inbox); signal: FinCEN RRE rule vacated Mar 19 2026 (DOJ appeal live), Hoboken LLC/investor transaction density = above-average reporting surface; Hoboken NJ 07030.
+          Draft: areas/auctus/cruise/2026-07-14-landmark-title-agency-inc-ralph-bisesi/brief.md
+      Prior run 2026-07-14: 69/110 drafted. The Property Shop Inc added (cruise).
         → Vicky Sucato, Owner/Broker; email vickysucato@aol.com (personal AOL, D&B-confirmed DM); signal: NAR/NJ buyer-rep written-agreement mandate hitting a 2-person mixed res+commercial desk; Bayonne NJ 07002.
           Draft: areas/auctus/cruise/2026-07-14-the-property-shop-inc-vicky-sucato/brief.md
       Prior run 2026-07-12: 66/109 drafted. KZA Realty Group added this run (cruise).
@@ -78,9 +81,8 @@ Preconditions fixed 2026-07-01 (were silently blocking this loop):
       Prior run 2026-07-08: 56/110 — Rosa Agency Inc (Neno-Rosa) added (cruise); Augusto Neno.
       Prior run 2026-07-06: 55/110 — EXIT Realty Urban Living added (cruise); Sunil Chillar.
       Prior run 2026-07-06: 54/110 — Coldwell Banker Realty - Hoboken added (cruise); Jill Biggs.
-      Note: 3 leads at queue front still blocked (Sloane Square NYC, Coleman Real Estate, Mid-Realty Inc) —
-        placeholder emails or phone-only; bmw enrichment needed.
-      Blocked: 53 remaining leads need incremental drafting runs.
+      Note: Queue front blocked leads — placeholder/no-email: Sloane Square NYC (firstname@), Coleman Real Estate (firstname@), Mid-Realty Inc (no email), plus 31 additional phone-only leads. Of 40 remaining undrafted, only 6 have a real email besides Landmark (all title agencies with pattern-matched/guessed emails, not usable — need bmw enrichment to unlock). 34 blocked; bmw enrichment is the unlock.
+      Blocked: 40 remaining leads need incremental drafting runs; most blocked on missing email.
       Prior run 2026-07-06: 53/110 — Mirador Real Estate added (cruise); Karla Saladino, karla@miradorny.com.
       Prior run 2026-07-06: 52/110 — PM cohort batch (Viza PM + Mile Square PM added).
       Prior run 2026-07-04: 50/110 — Hauss & Dwell Real Estate + RVN Management LLC (cruise).
