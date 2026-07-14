@@ -1,0 +1,32 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "Three worlds. One identity. Alt. Ego.",
+  "cards": [
+    {
+      "text": "Astra: Know Yourself. The identity reveal — origin signals extracted, archetype computed, pathway named.",
+      "imagePrompt": "dark cinematic product reveal, Astra world screen on mobile device at angle, glowing archetype reveal card illuminated on dark screen, luxury Apple product aesthetic, studio lighting, no faces"
+    },
+    {
+      "text": "Higher-Self: Build Yourself. Your archetype drives a ranked curriculum — books, courses, skills — built for your specific trajectory.",
+      "imagePrompt": "dark cinematic product close-up, Higher-Self world curriculum dashboard on mobile screen, ranked resource cards in minimal dark UI, amber glow accent, product reveal lighting, no faces"
+    },
+    {
+      "text": "Brotherhood: Prove Yourself. AI-matched Inner Circle, house membership, feed, and score — accountability from people built like you.",
+      "imagePrompt": "dark cinematic mobile product shot, Brotherhood world matching and feed screen, archetype-matched profiles in elegant dark card layout, purple-amber glow accents, no faces"
+    },
+    {
+      "text": "One system. Four graphs. Three surfaces. You haven't seen an identity platform do this.",
+      "imagePrompt": "cinematic alt ego full platform reveal, split-screen showing all three worlds on dark mobile screens side by side, premium product campaign aesthetic, dramatic dark studio lighting, no faces"
+    }
+  ],
+  "outro": "Save this · read it again. Waitlist in bio.",
+  "secondsPerCard": 2.8,
+  "caption": "One system. Three worlds. Know yourself, build yourself, prove yourself.\nAstra reveals you. Higher-Self trains you. Brotherhood tests you. This is Alt. Ego.\n→ Waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#identityintelligence",
+    "#egodevelopment",
+    "#knowyourself"
+  ]
+}
