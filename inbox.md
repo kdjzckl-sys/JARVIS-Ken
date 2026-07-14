@@ -57,3 +57,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-07-14T09:50:05] [P1] chairman escalation — auctus: Stanton 44 days at proposal, no ACV, no movement -- close or kill today; zombie deal blocking conversion read  Brief: JARVIS/wiki/raw/agents/rolls/2026-07-12-auctus-rollup.md
 [2026-07-14 09:50] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-07-14-executive-brief.md (turns=28, cost=$1.0512)
 [2026-07-14 09:50] vision ran — JARVIS/wiki/raw/agents/vision/2026-07-14-safe-redirect-validation.md (turns=11, cost=$2.6398)
+[2026-07-14 09:51] aston ran — JARVIS/wiki/raw/agents/aston/2026-07-14-pm-frontdesk-leasing-front-door.md (turns=6, cost=$1.5505)
