@@ -4,7 +4,7 @@
   "private": true,
   "description": "JARVIS reel factory — Remotion vertical-reel templates rendered headless on-box from an agent-authored spec. Free, GPU-free, brand-themed (Auctus + Alt. Ego).",
   "scripts": {
-    "studio": "remotion studio src/index.ts",
+    "studio": "remotion studio src/index.ts --port 3006",
     "render": "node render.mjs"
   },
   "dependencies": {

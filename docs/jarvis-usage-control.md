@@ -64,7 +64,7 @@ Ordered by leverage on the burn rate:
    - **COLD** (paused): blocked, dormant, or done. Move the goal to `goals/done/` or gate it out of goal-runner.
    Moving half the goals off nightly cadence cuts the goal-runner ceiling ~40–50% with zero quality loss on what's actually moving.
 2. **`maxIters` right-sizing.** Default 12 is a ceiling many loops never need. Content/draft/pipeline loops usually converge in 5–7. Dropping the default to 8 caps the tail without touching convergent runs.
-3. **Model routing.** Content/draft/pipeline on Sonnet is correct. The premium spend is the 4 Opus eval loops (justified — they're judges) and **ultron @ Opus/25/$15**. Ultron as a standing nightly loop is the one clear over-spend — make it event-triggered (fires after a build/ship, not every night).
+3. **Model routing.** Content/draft/pipeline on Sonnet is correct. The Opus spend — the 4 eval loops (judges) and ultron (25/$15) — is **not** part of the nightly goal-runner: evals fire as the quality gate on their content loop, ultron is on-demand. So Opus isn't a standing nightly burn; leave it. The one thing to watch: if you ever add ultron/eval loops to `goals/`, they'd start firing nightly at Opus rates — keep them out.
 4. **Autoresearch refire interval.** `RefireEveryMinutes = 120` across ~12–15 agents. Widening to 180–240 min roughly halves the fire count; research freshness overnight barely changes. Per-agent `$3/day` budget already caps the worst case.
 5. **Reflect cadence.** Reflect-All @ 03:30 runs per-loop-that-ran. If loops go to tiered cadence, reflect naturally shrinks with them.
 6. **Prompt caching (already partial).** `claude -p` auto-caches the stable prefix (CLAUDE.md 2.1k tok + the one loaded agent file + goal file). Biggest agent files — lambo 7.9k, pagani 5.7k, bmw 5.5k, ultron 5.0k — are the prefix tax per dispatch of that agent; trimming them helps but is behavior-changing, do it per-agent via `/token`.
@@ -75,7 +75,7 @@ Ordered by leverage on the burn rate:
 
 | Tier | Changes | Est. ceiling cut |
 |---|---|---|
-| **Conservative** | Pause altego-mobile (blocked). Make ultron event-triggered. Widen autoresearch 120→180 min. | ~15–20% |
+| **Conservative** | Pause altego-mobile (blocked, needs cloud-Mac). Widen autoresearch 120→180 min. | ~15–20% |
 | **Balanced** | Conservative + tier goals (HOT nightly / WARM 2×wk / COLD paused) + drop default `maxIters` 12→8. | ~40–50% |
 | **Aggressive** | Balanced + collapse the 5 Auctus loops into 2 (content+pipeline) + autoresearch 120→240 + reflect to alternate nights. | ~55–65% |
 
