@@ -1,26 +1,59 @@
 {
-    "generated":  "2026-07-13T23:42:10",
+    "generated":  "2026-07-14T09:38:37",
     "summary":  {
                     "total":  44,
-                    "ok":  5,
-                    "failed":  null,
-                    "killed":  2,
+                    "ok":  7,
+                    "failed":  4,
+                    "killed":  null,
                     "stale":  0,
-                    "never":  33,
-                    "running":  3,
+                    "never":  18,
+                    "running":  14,
                     "idle":  0
                 },
-    "attention":  35,
+    "attention":  22,
     "loops":  [
                   {
-                      "name":  "JARVIS-Daily-Workout",
+                      "name":  "JARVIS-Autoresearch-Aston",
                       "status":  "failed",
-                      "code":  4294901760,
-                      "label":  "abnormal exit (0xFFFF0000)",
-                      "lastRun":  "2026-07-12T12:46:56",
-                      "nextRun":  "2026-07-14T05:00:00",
-                      "ranAgoHrs":  34.9,
-                      "cadenceHrs":  40.2,
+                      "code":  2147946720,
+                      "label":  "error 0x800710E0",
+                      "lastRun":  "2026-07-14T09:36:57",
+                      "nextRun":  "2026-07-15T00:03:00",
+                      "ranAgoHrs":  0,
+                      "cadenceHrs":  14.4,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JARVIS-Autoresearch-Ferrari",
+                      "status":  "failed",
+                      "code":  2147946720,
+                      "label":  "error 0x800710E0",
+                      "lastRun":  "2026-07-14T09:36:57",
+                      "nextRun":  "2026-07-15T00:12:00",
+                      "ranAgoHrs":  0,
+                      "cadenceHrs":  14.6,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JARVIS-Autoresearch-Kenny",
+                      "status":  "failed",
+                      "code":  2147946720,
+                      "label":  "error 0x800710E0",
+                      "lastRun":  "2026-07-14T09:36:57",
+                      "nextRun":  "2026-07-14T10:21:00",
+                      "ranAgoHrs":  0,
+                      "cadenceHrs":  0.7,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JARVIS-Autoresearch-Vision",
+                      "status":  "failed",
+                      "code":  2147946720,
+                      "label":  "error 0x800710E0",
+                      "lastRun":  "2026-07-14T09:36:55",
+                      "nextRun":  "2026-07-14T10:24:00",
+                      "ranAgoHrs":  0,
+                      "cadenceHrs":  0.8,
                       "stale":  false
                   },
                   {
@@ -30,19 +63,8 @@
                       "label":  "process terminated (0x40010004)",
                       "lastRun":  "2026-07-05T22:59:01",
                       "nextRun":  null,
-                      "ranAgoHrs":  192.7,
+                      "ranAgoHrs":  202.7,
                       "cadenceHrs":  null,
-                      "stale":  false
-                  },
-                  {
-                      "name":  "JARVIS-Goal-Runner",
-                      "status":  "killed",
-                      "code":  267014,
-                      "label":  "terminated by user",
-                      "lastRun":  "2026-07-12T02:00:01",
-                      "nextRun":  "2026-07-14T02:00:00",
-                      "ranAgoHrs":  45.7,
-                      "cadenceHrs":  48,
                       "stale":  false
                   },
                   {
@@ -51,7 +73,7 @@
                       "code":  267011,
                       "label":  "has never run",
                       "lastRun":  null,
-                      "nextRun":  "2026-07-14T08:00:00",
+                      "nextRun":  "2026-07-17T08:00:00",
                       "ranAgoHrs":  null,
                       "cadenceHrs":  null,
                       "stale":  false
@@ -68,17 +90,6 @@
                       "stale":  false
                   },
                   {
-                      "name":  "JARVIS-Agent-Bmw",
-                      "status":  "never",
-                      "code":  267011,
-                      "label":  "has never run",
-                      "lastRun":  null,
-                      "nextRun":  "2026-07-14T06:00:00",
-                      "ranAgoHrs":  null,
-                      "cadenceHrs":  null,
-                      "stale":  false
-                  },
-                  {
                       "name":  "JARVIS-Agent-Bugatti",
                       "status":  "never",
                       "code":  267011,
@@ -90,34 +101,12 @@
                       "stale":  false
                   },
                   {
-                      "name":  "JARVIS-Agent-Chairman",
-                      "status":  "never",
-                      "code":  267011,
-                      "label":  "has never run",
-                      "lastRun":  null,
-                      "nextRun":  "2026-07-14T05:00:00",
-                      "ranAgoHrs":  null,
-                      "cadenceHrs":  null,
-                      "stale":  false
-                  },
-                  {
-                      "name":  "JARVIS-Agent-Chairman-Digest",
-                      "status":  "never",
-                      "code":  267011,
-                      "label":  "has never run",
-                      "lastRun":  null,
-                      "nextRun":  "2026-07-14T06:00:00",
-                      "ranAgoHrs":  null,
-                      "cadenceHrs":  null,
-                      "stale":  false
-                  },
-                  {
                       "name":  "JARVIS-Agent-Dyno",
                       "status":  "never",
                       "code":  267011,
                       "label":  "has never run",
                       "lastRun":  null,
-                      "nextRun":  "2026-07-14T06:30:00",
+                      "nextRun":  "2026-07-16T06:30:00",
                       "ranAgoHrs":  null,
                       "cadenceHrs":  null,
                       "stale":  false
@@ -156,23 +145,12 @@
                       "stale":  false
                   },
                   {
-                      "name":  "JARVIS-Agent-Inbox",
-                      "status":  "never",
-                      "code":  267011,
-                      "label":  "has never run",
-                      "lastRun":  null,
-                      "nextRun":  "2026-07-14T06:15:00",
-                      "ranAgoHrs":  null,
-                      "cadenceHrs":  null,
-                      "stale":  false
-                  },
-                  {
                       "name":  "JARVIS-Agent-Kenny",
                       "status":  "never",
                       "code":  267011,
                       "label":  "has never run",
                       "lastRun":  null,
-                      "nextRun":  "2026-07-14T08:45:00",
+                      "nextRun":  "2026-07-15T08:45:00",
                       "ranAgoHrs":  null,
                       "cadenceHrs":  null,
                       "stale":  false
@@ -277,127 +255,6 @@
                       "stale":  false
                   },
                   {
-                      "name":  "JARVIS-Agent-Vision",
-                      "status":  "never",
-                      "code":  267011,
-                      "label":  "has never run",
-                      "lastRun":  null,
-                      "nextRun":  "2026-07-14T05:30:00",
-                      "ranAgoHrs":  null,
-                      "cadenceHrs":  null,
-                      "stale":  false
-                  },
-                  {
-                      "name":  "JARVIS-Autoresearch-Aston",
-                      "status":  "never",
-                      "code":  267011,
-                      "label":  "has never run",
-                      "lastRun":  null,
-                      "nextRun":  "2026-07-14T00:03:00",
-                      "ranAgoHrs":  null,
-                      "cadenceHrs":  null,
-                      "stale":  false
-                  },
-                  {
-                      "name":  "JARVIS-Autoresearch-Bmw",
-                      "status":  "never",
-                      "code":  267011,
-                      "label":  "has never run",
-                      "lastRun":  null,
-                      "nextRun":  "2026-07-14T00:06:00",
-                      "ranAgoHrs":  null,
-                      "cadenceHrs":  null,
-                      "stale":  false
-                  },
-                  {
-                      "name":  "JARVIS-Autoresearch-Bugatti",
-                      "status":  "never",
-                      "code":  267011,
-                      "label":  "has never run",
-                      "lastRun":  null,
-                      "nextRun":  "2026-07-14T00:09:00",
-                      "ranAgoHrs":  null,
-                      "cadenceHrs":  null,
-                      "stale":  false
-                  },
-                  {
-                      "name":  "JARVIS-Autoresearch-Ferrari",
-                      "status":  "never",
-                      "code":  267011,
-                      "label":  "has never run",
-                      "lastRun":  null,
-                      "nextRun":  "2026-07-14T00:12:00",
-                      "ranAgoHrs":  null,
-                      "cadenceHrs":  null,
-                      "stale":  false
-                  },
-                  {
-                      "name":  "JARVIS-Autoresearch-Ford",
-                      "status":  "never",
-                      "code":  267011,
-                      "label":  "has never run",
-                      "lastRun":  null,
-                      "nextRun":  "2026-07-14T00:18:00",
-                      "ranAgoHrs":  null,
-                      "cadenceHrs":  null,
-                      "stale":  false
-                  },
-                  {
-                      "name":  "JARVIS-Autoresearch-Kenny",
-                      "status":  "never",
-                      "code":  267011,
-                      "label":  "has never run",
-                      "lastRun":  null,
-                      "nextRun":  "2026-07-14T00:21:00",
-                      "ranAgoHrs":  null,
-                      "cadenceHrs":  null,
-                      "stale":  false
-                  },
-                  {
-                      "name":  "JARVIS-Autoresearch-Mercedes",
-                      "status":  "never",
-                      "code":  267011,
-                      "label":  "has never run",
-                      "lastRun":  null,
-                      "nextRun":  "2026-07-14T00:00:00",
-                      "ranAgoHrs":  null,
-                      "cadenceHrs":  null,
-                      "stale":  false
-                  },
-                  {
-                      "name":  "JARVIS-Autoresearch-Midas",
-                      "status":  "never",
-                      "code":  267011,
-                      "label":  "has never run",
-                      "lastRun":  null,
-                      "nextRun":  "2026-07-14T00:15:00",
-                      "ranAgoHrs":  null,
-                      "cadenceHrs":  null,
-                      "stale":  false
-                  },
-                  {
-                      "name":  "JARVIS-Autoresearch-Vision",
-                      "status":  "never",
-                      "code":  267011,
-                      "label":  "has never run",
-                      "lastRun":  null,
-                      "nextRun":  "2026-07-14T00:24:00",
-                      "ranAgoHrs":  null,
-                      "cadenceHrs":  null,
-                      "stale":  false
-                  },
-                  {
-                      "name":  "JARVIS-Daily-Brief",
-                      "status":  "never",
-                      "code":  267011,
-                      "label":  "has never run",
-                      "lastRun":  null,
-                      "nextRun":  "2026-07-14T05:45:00",
-                      "ranAgoHrs":  null,
-                      "cadenceHrs":  null,
-                      "stale":  false
-                  },
-                  {
                       "name":  "JARVIS-Learned-Weekly",
                       "status":  "never",
                       "code":  267011,
@@ -409,14 +266,124 @@
                       "stale":  false
                   },
                   {
+                      "name":  "JARVIS-Agent-Bmw",
+                      "status":  "running",
+                      "code":  267009,
+                      "label":  "currently running",
+                      "lastRun":  "2026-07-14T06:21:04",
+                      "nextRun":  "2026-07-21T06:00:00",
+                      "ranAgoHrs":  3.3,
+                      "cadenceHrs":  167.6,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JARVIS-Agent-Chairman",
+                      "status":  "running",
+                      "code":  267009,
+                      "label":  "currently running",
+                      "lastRun":  "2026-07-14T06:21:04",
+                      "nextRun":  "2026-07-15T05:00:00",
+                      "ranAgoHrs":  3.3,
+                      "cadenceHrs":  22.6,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JARVIS-Agent-Chairman-Digest",
+                      "status":  "running",
+                      "code":  267009,
+                      "label":  "currently running",
+                      "lastRun":  "2026-07-14T06:21:04",
+                      "nextRun":  "2026-07-15T06:00:00",
+                      "ranAgoHrs":  3.3,
+                      "cadenceHrs":  23.6,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JARVIS-Agent-Inbox",
+                      "status":  "running",
+                      "code":  267009,
+                      "label":  "currently running",
+                      "lastRun":  "2026-07-14T06:21:04",
+                      "nextRun":  "2026-07-15T06:15:00",
+                      "ranAgoHrs":  3.3,
+                      "cadenceHrs":  23.9,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JARVIS-Agent-Vision",
+                      "status":  "running",
+                      "code":  267009,
+                      "label":  "currently running",
+                      "lastRun":  "2026-07-14T06:21:04",
+                      "nextRun":  "2026-07-15T05:30:00",
+                      "ranAgoHrs":  3.3,
+                      "cadenceHrs":  23.1,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JARVIS-Autoresearch-Ford",
+                      "status":  "running",
+                      "code":  267009,
+                      "label":  "currently running",
+                      "lastRun":  "2026-07-14T09:37:15",
+                      "nextRun":  "2026-07-14T10:18:00",
+                      "ranAgoHrs":  0,
+                      "cadenceHrs":  0.7,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JARVIS-Autoresearch-Mercedes",
+                      "status":  "running",
+                      "code":  267009,
+                      "label":  "currently running",
+                      "lastRun":  "2026-07-14T09:36:58",
+                      "nextRun":  "2026-07-15T00:00:00",
+                      "ranAgoHrs":  0,
+                      "cadenceHrs":  14.4,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JARVIS-Autoresearch-Midas",
+                      "status":  "running",
+                      "code":  267009,
+                      "label":  "currently running",
+                      "lastRun":  "2026-07-14T09:36:57",
+                      "nextRun":  "2026-07-15T00:15:00",
+                      "ranAgoHrs":  0,
+                      "cadenceHrs":  14.6,
+                      "stale":  false
+                  },
+                  {
                       "name":  "JARVIS-ClippingWatcher",
                       "status":  "running",
                       "code":  267009,
                       "label":  "currently running",
                       "lastRun":  "2026-07-13T09:22:18",
                       "nextRun":  null,
-                      "ranAgoHrs":  14.3,
+                      "ranAgoHrs":  24.3,
                       "cadenceHrs":  null,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JARVIS-Daily-Brief",
+                      "status":  "running",
+                      "code":  267009,
+                      "label":  "currently running",
+                      "lastRun":  "2026-07-14T06:21:04",
+                      "nextRun":  "2026-07-15T05:45:00",
+                      "ranAgoHrs":  3.3,
+                      "cadenceHrs":  23.4,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JARVIS-Goal-Runner",
+                      "status":  "running",
+                      "code":  267009,
+                      "label":  "currently running",
+                      "lastRun":  "2026-07-14T06:21:03",
+                      "nextRun":  "2026-07-15T02:00:00",
+                      "ranAgoHrs":  3.3,
+                      "cadenceHrs":  19.6,
                       "stale":  false
                   },
                   {
@@ -426,7 +393,7 @@
                       "label":  "currently running",
                       "lastRun":  "2026-07-13T09:22:18",
                       "nextRun":  null,
-                      "ranAgoHrs":  14.3,
+                      "ranAgoHrs":  24.3,
                       "cadenceHrs":  null,
                       "stale":  false
                   },
@@ -437,8 +404,19 @@
                       "label":  "currently running",
                       "lastRun":  "2026-07-13T09:22:18",
                       "nextRun":  null,
-                      "ranAgoHrs":  14.3,
+                      "ranAgoHrs":  24.3,
                       "cadenceHrs":  null,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JarvisWatchdog",
+                      "status":  "running",
+                      "code":  267009,
+                      "label":  "currently running",
+                      "lastRun":  "2026-07-14T06:21:02",
+                      "nextRun":  "2026-07-14T09:40:16",
+                      "ranAgoHrs":  3.3,
+                      "cadenceHrs":  3.3,
                       "stale":  false
                   },
                   {
@@ -446,10 +424,32 @@
                       "status":  "ok",
                       "code":  0,
                       "label":  "success",
-                      "lastRun":  "2026-07-12T01:15:01",
-                      "nextRun":  "2026-07-14T01:15:00",
-                      "ranAgoHrs":  46.5,
-                      "cadenceHrs":  48,
+                      "lastRun":  "2026-07-14T06:21:03",
+                      "nextRun":  "2026-07-15T01:15:00",
+                      "ranAgoHrs":  3.3,
+                      "cadenceHrs":  18.9,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JARVIS-Autoresearch-Bmw",
+                      "status":  "ok",
+                      "code":  0,
+                      "label":  "success",
+                      "lastRun":  "2026-07-14T09:36:57",
+                      "nextRun":  "2026-07-15T00:06:00",
+                      "ranAgoHrs":  0,
+                      "cadenceHrs":  14.5,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JARVIS-Autoresearch-Bugatti",
+                      "status":  "ok",
+                      "code":  0,
+                      "label":  "success",
+                      "lastRun":  "2026-07-14T09:36:57",
+                      "nextRun":  "2026-07-15T00:09:00",
+                      "ranAgoHrs":  0,
+                      "cadenceHrs":  14.5,
                       "stale":  false
                   },
                   {
@@ -459,7 +459,7 @@
                       "label":  "success",
                       "lastRun":  "2026-07-13T09:22:49",
                       "nextRun":  null,
-                      "ranAgoHrs":  14.3,
+                      "ranAgoHrs":  24.3,
                       "cadenceHrs":  null,
                       "stale":  false
                   },
@@ -470,8 +470,19 @@
                       "label":  "success",
                       "lastRun":  "2026-07-12T04:00:01",
                       "nextRun":  "2026-07-19T04:00:00",
-                      "ranAgoHrs":  43.7,
+                      "ranAgoHrs":  53.6,
                       "cadenceHrs":  168,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JARVIS-Daily-Workout",
+                      "status":  "ok",
+                      "code":  0,
+                      "label":  "success",
+                      "lastRun":  "2026-07-14T06:21:02",
+                      "nextRun":  "2026-07-15T05:00:00",
+                      "ranAgoHrs":  3.3,
+                      "cadenceHrs":  22.6,
                       "stale":  false
                   },
                   {
@@ -480,20 +491,9 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-07-13T20:40:28",
-                      "nextRun":  "2026-07-14T08:00:00",
-                      "ranAgoHrs":  3,
-                      "cadenceHrs":  11.3,
-                      "stale":  false
-                  },
-                  {
-                      "name":  "JarvisWatchdog",
-                      "status":  "ok",
-                      "code":  0,
-                      "label":  "success",
-                      "lastRun":  "2026-07-13T23:40:17",
-                      "nextRun":  "2026-07-13T23:45:16",
-                      "ranAgoHrs":  0,
-                      "cadenceHrs":  0.1,
+                      "nextRun":  "2026-07-14T20:00:00",
+                      "ranAgoHrs":  13,
+                      "cadenceHrs":  23.3,
                       "stale":  false
                   }
               ]
