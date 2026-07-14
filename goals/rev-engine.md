@@ -108,10 +108,11 @@ leads, commit-local-never-push). Smoke gate `rev-engine-smoke.ps1` stays exit 0 
       — Primary (grounded): URLs the business published on its own site. Fallback (SERP-resolved):
       `lib/verify/funnel/linkedin-serp.ts` — Mojeek query, no LinkedIn egress, carried unverified.
       Gate: PASS (2026-07-14).
-- [ ] **In-app on-demand prompt box** — a prompt box in the Rev Engine UI where a rep types what leads
+- [x] **In-app on-demand prompt box** — a prompt box in the Rev Engine UI where a rep types what leads
       they want ("plumbers in Bergen County NJ, 10+ employees") and the LLM pulls matching leads at
       that instant through the same verified pipeline. Wire it to the batch/enrich API; results land
       verified, deduped against the standing DB. Rate-limited + fail-closed.
+      — Verified 2026-07-14: PromptBox.tsx (UI) + /api/enrich/prompt/route.ts (auth+rate-limit+funnel+dedupe+persist) + lib/leads/prompt-parse.ts (NL→params); gate PASS.
 - [ ] **De-slop the UI** — remove all AI-slop copy; enterprise/professional, finance-native tone.
       Same bar as PropSignal: concrete operator labels, no "AI-powered" filler, no dead placeholders.
 - [ ] **Ultron re-audit (V2 surfaces)** — LinkedIn verify leg + the on-demand prompt-box API (new
