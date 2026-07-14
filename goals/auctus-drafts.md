@@ -41,7 +41,10 @@ Preconditions fixed 2026-07-01 (were silently blocking this loop):
      (where agents write their briefs/records) is now allowed.
 
 - [ ] Every verified lead has a first-touch draft logged (`drafted` event, first-touch channel)
-      Progress 2026-07-14: 70/110 drafted. Landmark Title Agency Inc added this run (cruise).
+      Progress 2026-07-14: 71/110 drafted. Heritage Financial Corporation added this run (apex).
+        → Tina Shah, Founder/CEO; LinkedIn https://www.linkedin.com/in/tina-shah-97a79256/ (confirmed via getheritageloans.com/team); signal: independent JC boutique mortgage broker with lean LO team = Gap 8 intake-automation buyer; Jersey City NJ 07307.
+          Draft: areas/auctus/apex/2026-07-14-heritage-financial-corporation-tina-shah/brief.md
+      Prior run 2026-07-14: 70/110 drafted. Landmark Title Agency Inc added this run (cruise).
         → Ralph C. Bisesi, President/Founder; email info@landmarktitleagency.com (role address accepted — sole founder-run Hoboken title shop, owner monitors inbox); signal: FinCEN RRE rule vacated Mar 19 2026 (DOJ appeal live), Hoboken LLC/investor transaction density = above-average reporting surface; Hoboken NJ 07030.
           Draft: areas/auctus/cruise/2026-07-14-landmark-title-agency-inc-ralph-bisesi/brief.md
       Prior run 2026-07-14: 69/110 drafted. The Property Shop Inc added (cruise).
@@ -81,8 +84,8 @@ Preconditions fixed 2026-07-01 (were silently blocking this loop):
       Prior run 2026-07-08: 56/110 — Rosa Agency Inc (Neno-Rosa) added (cruise); Augusto Neno.
       Prior run 2026-07-06: 55/110 — EXIT Realty Urban Living added (cruise); Sunil Chillar.
       Prior run 2026-07-06: 54/110 — Coldwell Banker Realty - Hoboken added (cruise); Jill Biggs.
-      Note: Queue front blocked leads — placeholder/no-email: Sloane Square NYC (firstname@), Coleman Real Estate (firstname@), Mid-Realty Inc (no email), plus 31 additional phone-only leads. Of 40 remaining undrafted, only 6 have a real email besides Landmark (all title agencies with pattern-matched/guessed emails, not usable — need bmw enrichment to unlock). 34 blocked; bmw enrichment is the unlock.
-      Blocked: 40 remaining leads need incremental drafting runs; most blocked on missing email.
+      Note: Queue front blocked leads — placeholder/no-email: Sloane Square NYC (firstname@), Coleman Real Estate (firstname@), Mid-Realty Inc (no email), plus additional phone-only leads. Of 39 remaining undrafted: 2 have LinkedIn (Boutique Realty Hoboken office / lana-walsh-falcicchio; Century 21 Viewpoint Realty / carla-von-byrden) → apex-draftable next; 6 have pattern-matched/guessed emails (title agencies, not usable); 31 blocked phone-only → need bmw enrichment to unlock.
+      Blocked: 39 remaining leads. Next apex targets: Boutique Realty (Hoboken office) and Century 21 Viewpoint Realty. bmw enrichment is the unlock for the 31 phone-only leads.
       Prior run 2026-07-06: 53/110 — Mirador Real Estate added (cruise); Karla Saladino, karla@miradorny.com.
       Prior run 2026-07-06: 52/110 — PM cohort batch (Viza PM + Mile Square PM added).
       Prior run 2026-07-04: 50/110 — Hauss & Dwell Real Estate + RVN Management LLC (cruise).
