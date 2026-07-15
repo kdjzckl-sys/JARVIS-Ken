@@ -19979,7 +19979,7 @@
       "id": "davis-realtors-davis-realty-group",
       "title": "Davis Realtors (Davis Realty Group)",
       "subtitle": "Stuart Davis Â· Broker-Owner / Broker of Record",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -20003,9 +20003,9 @@
         "email": "info@davisrealtors.net",
         "phone": "732-254-6700"
       },
-      "notes": "Owner Stuart Davis (BoR), 2nd-gen. LeadingRE member. Multi-source. Middlesex=master-light. office line. NAME-ONLY. Net-new vs master. Â· Signal: name-only (no signal) - 'NJ's premier independent brokerage' East Brunswick(Middlesex)+Asbury Park(Monmouth); buyer-rep segment tailwind Â· src: davisrealtors.net + LeadingRE + BBB Â· BMW fit 4 / signal 2 / reach 4 Â· East Brunswick, NJ",
+      "notes": "Owner Stuart Davis (BoR), 2nd-gen. LeadingRE member. Multi-source. Middlesex=master-light. office line. NAME-ONLY. Net-new vs master. Â· Signal: name-only (no signal) - 'NJ's premier independent brokerage' East Brunswick(Middlesex)+Asbury Park(Monmouth); buyer-rep segment tailwind Â· src: davisrealtors.net + LeadingRE + BBB Â· BMW fit 4 / signal 2 / reach 4 Â· East Brunswick, NJ \n\nSpoke to Stuart, who told me to talk to Johnathan Benawit who is in the office on July 20, 2026. ",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-07-15"
     },
     {
       "id": "nj-elite-group-realtors-investors",
@@ -20669,38 +20669,6 @@
         "phone": "(201) 935-7600"
       },
       "notes": "Commercial Deal-Desk variant. Rutherford Bergen independent. office line. single-source. Â· Signal: Bergen commercial advisory independent - commercial Deal-Desk variant (2026-06-05) Â· src: web/njmls listing Â· BMW fit 3 / signal 2 / reach 4 Â· Rutherford, NJ",
-      "created": "2026-06-30",
-      "updated": "2026-06-30"
-    },
-    {
-      "id": "davis-realtors-davis-realty-group-inc",
-      "title": "Davis Realtors (Davis Realty Group, Inc.)",
-      "subtitle": "Stuart Davis Â· Broker-Owner / Broker of Record",
-      "stage": "sourced",
-      "acv": null,
-      "next_action": "Work / contact",
-      "next_touch": "",
-      "source": "bmw:2026-06-05-nj-nymetro-re-expansion-50",
-      "priority": null,
-      "qual": {
-        "fit": 36,
-        "intent": 0,
-        "score": 36,
-        "band": "cold",
-        "checklist": {
-          "budget": false,
-          "authority": true,
-          "need": true,
-          "timeline": true
-        },
-        "disqualified": false,
-        "reason": ""
-      },
-      "channels": {
-        "email": "info@davisrealtors.net",
-        "phone": "732-254-6700"
-      },
-      "notes": "Owner Stuart Davis (BoR), 2nd-gen (mother Rollie Davis founded). LeadingRE member. Multi-source. Middlesex=master-light. office line. Â· Signal: 'NJ's premier independent brokerage'; offices East Brunswick (Middlesex)+Asbury Park (Monmouth); NAR/CPEA buyer-rep written-agreement mandate (NJ eff Aug-2024; NJMLS $250 noncompliance fine) - per-deal compliance paperwork = Deal Desk / Compliance Co-Pilot wedge (2026-06-05) Â· src: davisrealtors.net + leadingre.com + bbb.org Â· BMW fit 4 / signal 2 / reach 4 Â· East Brunswick, NJ",
       "created": "2026-06-30",
       "updated": "2026-06-30"
     },
