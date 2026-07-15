@@ -58,3 +58,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-07-15 10:22] vision ran — JARVIS/wiki/raw/agents/vision/2026-07-15-dependency-supply-chain-lockfile-scanners.md (turns=13, cost=$3.118)
 - [2026-07-15 10:15] clipping ingested (auto): **NeSy-Route: A Neuro-Symbolic Benchmark for Constrained Route Planning in Remote Sensing**[2026-07-15 10:22] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-15-markets-open.md (turns=6, cost=$1.685)
 [2026-07-15 10:23] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-15-markets-open.md (turns=5, cost=$1.4944)
+- [2026-07-15 10:22] clipping ingested (auto): **Show HN: Grepathy – Claude made a decision nobody approved**
+- [2026-07-15 10:25] [CLIP-DEFER] **From Controlled to the Wild: Evaluation of Pentesting Agents for the Real-World** -- brief at queue/clippings/2026-07-15-from-controlled-to-the-wild-evaluation-of-pentesting-agents.md
