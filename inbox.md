@@ -75,3 +75,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-07-14T11:53:53] [kenneth answered flag 20260712-183623-maybach-0] (recorded, no relay): ok the Ig account exists, @altdotego that is the handle, review the notes that the marketing agents have on the startups they're following
 [2026-07-14 12:39] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-14-markets-midday.md (turns=11, cost=$1.4304)
 [2026-07-14 17:06] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-14-markets-close.md (turns=6, cost=$1.3633)
+[2026-07-14 17:09] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-14-markets-postclose.md (turns=3, cost=$1.5027)
+- [2026-07-15 10:08] feed-puller dropped 5 new clipping(s) into the triage queue

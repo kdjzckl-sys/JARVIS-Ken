@@ -137,11 +137,11 @@ rank,company,contact,phone,email,linkedin,stage,score,band,phone_verified,segmen
 136,Riverfront Realty Corp,Carolyn Criscitiello · Owner / Broker,201-868-2828,info@riverfrontrealty.com,,contacted,44,warm,False,independent,,"Guttenberg, NJ",bmw:master
 137,Presidential Title Agency Inc.,Cynthia M. Carlamere · Owner (David F. Carlamere = President),856-232-1900,,https://www.linkedin.com/in/cindy-carlamere-b9966132/,contacted,44,warm,False,independent,,"Blackwood, NJ",bmw:2026-06-09-nj-title-mortgage-registry
 138,Greater Realty Management,Mark Greenfeld · Founder & CEO,973-373-1116,,,contacted,44,warm,False,independent,,"Irvington, NJ",bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50
-139,Hudson Property Services,Matthew Cave · Owner,845-345-4477,,https://www.linkedin.com/in/matthewacave/,sourced,44,warm,False,independent,,"Poughkeepsie, NY",bmw:2026-07-14-njny-residential-pm-frontdesk
-140,All Island Property Options,Jason Romaniello · Owner,631-565-7899,,,sourced,44,warm,False,independent,,"Manorville, NY",bmw:2026-07-14-njny-residential-pm-frontdesk
-141,Lette Management Group,Nicolette Viscusi · Owner/Operator,518-952-0991,leads@lettegrp.com,,sourced,44,warm,False,independent,,"Rotterdam, NY",bmw:2026-07-14-njny-residential-pm-frontdesk
-142,Tishler Realty Group,Aaron Tishler · Owner/Broker,732-739-0007,,,sourced,44,warm,False,independent,,"Hazlet, NJ",bmw:2026-07-14-njny-residential-pm-frontdesk
-143,Keyrenter North Jersey,Ayelet Wiedermann · Owner (franchisee),201-242-2423,,,sourced,44,warm,False,independent,,"Clifton, NJ",bmw:2026-07-14-njny-residential-pm-frontdesk
+139,Hudson Property Services,Matthew Cave · Owner,845-345-4477,,https://www.linkedin.com/in/matthewacave/,contacted,44,warm,False,independent,,,bmw:2026-07-14-njny-residential-pm-frontdesk
+140,All Island Property Options,Jason Romaniello · Owner,631-565-7899,,,contacted,44,warm,False,independent,,,bmw:2026-07-14-njny-residential-pm-frontdesk
+141,Lette Management Group,Nicolette Viscusi · Owner/Operator,518-952-0991,leads@lettegrp.com,,contacted,44,warm,False,independent,,,bmw:2026-07-14-njny-residential-pm-frontdesk
+142,Tishler Realty Group,Aaron Tishler · Owner/Broker,732-739-0007,,,contacted,44,warm,False,independent,,,bmw:2026-07-14-njny-residential-pm-frontdesk
+143,Keyrenter North Jersey,Ayelet Wiedermann · Owner (franchisee),201-242-2423,,,contacted,44,warm,False,independent,,,bmw:2026-07-14-njny-residential-pm-frontdesk
 144,REAL New York,Louis Adler · Co-Founder / Co-CEO / Principal,(212) 688-1000,firstname@realnyproperties.com,linkedin.com/in/louis-adler,contacted,42,warm,False,independent,,"New York, NY",bmw:master
 145,Mortgage Xpress LLC,Paris Petritsis III · Co-Founder / CEO / Owner,(973) 363-3630,firstname@mtgx.loan,,contacted,42,warm,False,independent,,"Parsippany, NJ",bmw:master
 146,Fox & Foxx Realty,Robert Foxx · Co-Founder / Principal Broker,(732) 486-3444,firstinitiallastname@foxandfoxxrealty.com,,contacted,42,warm,False,independent,,"Edison, NJ",bmw:master
@@ -149,7 +149,7 @@ rank,company,contact,phone,email,linkedin,stage,score,band,phone_verified,segmen
 148,Southern United Title Agency LLC,Rene't Kondras · Principal (DOBI registrant),856-810-0880,info@southernunitedtitle.com,,contacted,42,warm,False,independent,,"Marlton, NJ",bmw:2026-06-09-nj-title-mortgage-registry
 149,MyNY Real Estate,Joseph T. Hamdan · Principal / Broker,(718) 921-3100,,,contacted,42,warm,False,independent,,"Brooklyn, NY",bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50
 150,Unify Real Estate Team,Peter Boutros · Co-Founder / Team Leader,(201) 831-7697,,linkedin.com/in/peter-boutros,contacted,42,warm,False,independent,,"Fanwood, NJ",bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50
-151,Sterling Property Solutions,Linda Einfrank · President & Founder,914-355-3277,,,sourced,42,warm,False,independent,,"White Plains, NY",bmw:2026-07-14-njny-residential-pm-frontdesk
+151,Sterling Property Solutions,Linda Einfrank · President & Founder,914-355-3277,,,contacted,42,warm,False,independent,,,bmw:2026-07-14-njny-residential-pm-frontdesk
 152,Invictus Management,Christopher Cartelli · Owner,914-358-5055,,https://www.linkedin.com/in/christopher-cartelli-28a3322a/,sourced,42,warm,False,independent,,"Hartsdale, NY",bmw:2026-07-14-njny-residential-pm-frontdesk
 153,Stevens Property Management,Bruce Stevens · Founder & CEO,845-520-9577,,https://www.linkedin.com/in/bruce-stevens-b3935924/,sourced,42,warm,False,independent,,"New Paltz, NY",bmw:2026-07-14-njny-residential-pm-frontdesk
 154,Oxford Title Services Inc,Tamara J. Desmond · President,(908) 526-8545,firstinitiallastname@oxfordtitle.com,,contacted,40,warm,False,independent,,,bmw:master

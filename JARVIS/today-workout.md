@@ -1,22 +1,22 @@
 ﻿# Today's Workout
 
-JARVIS -- Training for Tuesday, 2026-07-14  (cut phase)
+JARVIS -- Training for Wednesday, 2026-07-15  (cut phase)
 
-**Tue** -- planned: MODERATE
+**Wed** -- planned: LOW CNS (recovery valve -- keep light)
 ### High
-- **Sprints first, fresh:** acceleration 6-8×20-30m, full recovery (~2-3 min).
-- **Upper strength:** incline bench or weighted dip 4×5, weighted pull-up 4×5 (cue wide grip / drive elbows down-and-back for lat width), OHP 3×6-8, chest-supported or DB row 3×8-10. All @ RPE 7-8.
-- **Upper-back + delt + arm finisher (8-10 min):** lateral raise 3×12-15 (lean-away / cable, constant tension), face pull 2×15-20, biceps 2×10-12.
-- Heavy ball-handling + arsenal: tween-cross-tween into pull-up/stepback, hesi pull-up. Weak-hand 2-ball series.
+- **Court-heavy skill:** P&R reads, driving into traffic, floater/euro finishing, rip-through → pull-up mid, 1v1 stepback creation.
+- **Lower hypertrophy/tempo (never grind):** leg press 3×12-15, walking lunge 3×12/leg, leg curl 3×12-15 @ RPE 7-8, controlled tempo.
+- **Core block (anti-extension + direct):** ab-wheel or long-lever plank 3×8-12 / 30-45s, hanging leg raise 3×10-15, dead-bug 2×10/side.
+- Weak-hand 2-ball series.
 ### Moderate
-- **Sprints trimmed:** 4-5×20m accel, full recovery -- quality over count.
-- **Upper strength, top sets dropped:** incline press 3×6 @ RPE 7, pull-up 3×6, OHP 3×8. Cut the row (rear delt/face pull covers upper back).
-- **Finisher trimmed:** lateral raise 3×12-15 + face pull 2×15. Drop the biceps.
-- Ball-handling + weak-hand 2-ball series.
+- Court skill block (as above, ~30 min).
+- **Lower hypertrophy trimmed:** leg press 3×12 + leg curl 3×12 only -- drop the walking lunge.
+- **Core trimmed:** plank 3×30s + hanging leg raise 3×12.
+- Weak-hand 2-ball series.
 ### Low
-- **No sprints.** Skill day: arsenal reps at walk-through pace + weak-hand 2-ball series 15 min.
-- Easy upper pump only: lateral raise 3×15-20 + band face pull 3×20. Nothing heavy, no pressing to fatigue.
-- Thoracic + shoulder mobility 10 min.
+- **Pure recovery/skill valve.** Court skill at low intensity + weak-hand 2-ball series 15 min.
+- Core only, unloaded: dead-bug 2×10/side + 2×30s plank. No leg work.
+- 15 min mobility (hips/ankles/T-spine). This is the mid-week valve -- keep it genuinely easy.
 
 --
 Daily non-negotiable: weak-hand 2-ball series FIRST on every court day.
