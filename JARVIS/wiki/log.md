@@ -8,6 +8,15 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-07-15] ingest | Measurement Risk in Supervised Financial NLP: Rubric and Metric Sensitivity on JF-ICR (arXiv:2604.27374)
+
+- Source: `raw/web/2026-07-15-measurement-risk-in-supervised-financial-nlp-rubric-and-metr.md`. arXiv cs.AI preprint, v2 (replace). Abstract only — full paper not clipped. Auto-clipped from arXiv cs.AI feed 2026-07-15.
+- New pages: `pages/sources/2026-07-15-measurement-risk-in-supervised-financial-nlp-rubric-and-metr.md` (source, draft); `pages/concepts/supervised-financial-nlp.md` (concept stub, founding source).
+- Touched: `[[finance-career]]` (added source to frontmatter, 3→4 sources; new ## AI in Finance / Financial NLP section on benchmark measurement risk + metric-identifiability audit + S&T relevance; `last_updated` 2026-07-14→2026-07-15). `index.md` updated (new source row at top of Sources; new concept row [[supervised-financial-nlp]] in alphabetical position after [[supabase-rls]]; [[finance-career]] description updated to 4 sources + supervised-financial-nlp note).
+- Load-bearing claims: **"Rubric wording materially changes model-assigned labels: R2–R3 agreement ranges from 70.0% to 83.4%"** — gold labels in supervised financial NLP benchmarks are not objective; the evaluation ruler requires governance. Within-one accuracy and worst-class accuracy are non-identifiable under the JF-ICR class distribution; exact accuracy, macro-F1, and weighted κ are the identifiable subset. Abstract only — quantitative findings preliminary until full paper reviewed.
+- §4a connection check: source page links [[finance-career]] (entity, one hop) ✓. New concept stub [[supervised-financial-nlp]] links [[finance-career]] (entity, one hop) ✓. [[finance-career]] entity page back-references source in frontmatter + ## Sources fed in so far section ✓. No orphans.
+- Note: NOT in the JARVIS multi-agent cluster (paper is about financial NLP benchmarking, not agent architecture). First source specifically addressing AI applied to financial language tasks — opens a new wiki thread parallel to the macro/S&T track already anchored under [[finance-career]].
+
 ## [2026-07-14] ingest | RAGU: A Multi-Step GraphRAG Engine with a Compact Domain-Adapted LLM (arXiv:2607.11683)
 
 - Source: `raw/web/2026-07-14-ragu-a-multi-step-graphrag-engine-with-a-compact-domain-adap.md`. arXiv cs.AI preprint, v1. Abstract only — full paper not clipped. Auto-clipped from arXiv cs.AI feed 2026-07-14. Open-source MIT; pip-installable (`pip install graph_ragu`); single GPU; Meno-Lite-0.1 model on HuggingFace.
