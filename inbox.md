@@ -57,3 +57,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-07-15 10:22] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-07-15T10-11-45.log) (turns=16, cost=$1.1831)
 [2026-07-15 10:22] vision ran — JARVIS/wiki/raw/agents/vision/2026-07-15-dependency-supply-chain-lockfile-scanners.md (turns=13, cost=$3.118)
 - [2026-07-15 10:15] clipping ingested (auto): **NeSy-Route: A Neuro-Symbolic Benchmark for Constrained Route Planning in Remote Sensing**[2026-07-15 10:22] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-15-markets-open.md (turns=6, cost=$1.685)
+[2026-07-15 10:23] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-15-markets-open.md (turns=5, cost=$1.4944)

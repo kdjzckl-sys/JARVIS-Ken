@@ -8,6 +8,12 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-07-15] skip | Show HN: Grepathy – Claude made a decision nobody approved
+
+- Source: `raw/web/2026-07-15-show-hn-grepathy-claude-made-a-decision-nobody-approved.md`. Auto-clipped HN "Show HN" thread pointing to https://github.com/evansjp/grepathy.
+- Reason: clipping body is empty — auto-clipper captured only the thread title and the word "Comments"; no article text, no claims, nothing to evaluate or ingest.
+- No pages written.
+
 ## [2026-07-15] ingest | NeSy-Route: A Neuro-Symbolic Benchmark for Constrained Route Planning in Remote Sensing (arXiv:2603.16307)
 
 - Source: `raw/web/2026-07-15-nesy-route-a-neuro-symbolic-benchmark-for-constrained-route.md`. arXiv cs.AI preprint, v2 (replace). Abstract only — full paper not clipped. Auto-clipped from arXiv cs.AI feed 2026-07-15.
