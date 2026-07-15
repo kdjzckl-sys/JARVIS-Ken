@@ -60,3 +60,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-07-15 10:23] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-15-markets-open.md (turns=5, cost=$1.4944)
 - [2026-07-15 10:22] clipping ingested (auto): **Show HN: Grepathy – Claude made a decision nobody approved**
 - [2026-07-15 10:25] [CLIP-DEFER] **From Controlled to the Wild: Evaluation of Pentesting Agents for the Real-World** -- brief at queue/clippings/2026-07-15-from-controlled-to-the-wild-evaluation-of-pentesting-agents.md[2026-07-15 10:29] bmw ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bmw\2026-07-15T10-13-26.log) (turns=4, cost=$8.0453)
+- [2026-07-15 10:27] clipping ingested (auto): **PalmClaw: A Native On-Device Agent Framework for Mobile Phones**
