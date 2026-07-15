@@ -2,7 +2,7 @@
 source_id: 2026-07-15-nesy-route-a-neuro-symbolic-benchmark-for-constrained-route
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-07-15-nesy-route-a-neuro-symbolic-benchmark-for-constrained-route.md
 queued: 2026-07-15 10:15:58
-status: pending
+status: ingested
 ---
 
 # Brief: NeSy-Route — Remote Sensing Route Planning Benchmark
