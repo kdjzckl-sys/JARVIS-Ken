@@ -8,6 +8,15 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-07-15] ingest | PalmClaw: A Native On-Device Agent Framework for Mobile Phones (arXiv:2607.13027)
+
+- Source: `raw/web/2026-07-15-palmclaw-a-native-on-device-agent-framework-for-mobile-phone.md`. arXiv cs.AI preprint, v1. Abstract only — full paper not clipped. Open-source at github.com/ModalityDance/PalmClaw. Auto-clipped from arXiv cs.AI feed 2026-07-15.
+- New pages: `pages/sources/2026-07-15-palmclaw-a-native-on-device-agent-framework-for-mobile-phone.md` (source, draft); `pages/concepts/on-device-mobile-agents.md` (concept stub, founding source).
+- Touched: `[[jarvis]]` (added source to frontmatter, 51→52 sources; new paper #42 entry in Sources section; execution-boundary parallel to [[containment-verification]] noted). `[[auctus-systems-and-ops]]` (added source to frontmatter, 51→52 sources; new entry in Web research section; mobile field-side client deliverable design pattern noted). `index.md` updated (new source row at top of Sources; new concept row [[on-device-mobile-agents]] in alphabetical position after [[omni-modal-agents]]).
+- Load-bearing claims: **"11.5% relative improvement in task success and a 94.9% reduction in completion time over the strongest baseline"** — achieved by replacing GUI-action chains with native device-tool calls carrying explicit execution boundaries. Abstract only — task domain, dataset, baseline identity not specified; treat as directionally strong until full paper reviewed.
+- §4a connection check: source page links [[jarvis]] (entity, one hop) ✓ and [[auctus-systems-and-ops]] (entity, one hop) ✓. New concept stub [[on-device-mobile-agents]] links [[jarvis]] (entity) ✓ and [[auctus-systems-and-ops]] (entity) ✓. Both entity pages back-reference source in frontmatter + Sources/Web-research sections ✓. No orphans.
+- Cluster note: paper #42 in the JARVIS multi-agent cluster. First entry specifically addressing **native on-device mobile agent execution** — distinct from all prior papers (which cover evaluation, security, governance, web search, code generation, reward learning, etc.). The execution-boundary construct (typed tool signatures + explicit scope + structured results) is the conceptual bridge to [[containment-verification]] (arXiv:2605.09045, paper #18), which enforces the same boundary principle at the agentic framework layer via formal deductive proof rather than API typing. Does NOT add a new Auctus delivery checklist surface (capability design technique, not security/governance).
+
 ## [2026-07-15] skip | Show HN: Grepathy – Claude made a decision nobody approved
 
 - Source: `raw/web/2026-07-15-show-hn-grepathy-claude-made-a-decision-nobody-approved.md`. Auto-clipped HN "Show HN" thread pointing to https://github.com/evansjp/grepathy.
