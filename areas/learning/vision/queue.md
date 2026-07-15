@@ -66,7 +66,7 @@
 # Concurrency models compared: threads vs async/event-loop (Node, Python asyncio) — when each wins and the bugs each invites  [done 2026-06-17]
 
 ## DevSecOps
-Dependency supply-chain security: lockfile integrity, Dependabot, and the npm/pip attack surface
+# Dependency supply-chain security: lockfile integrity, Dependabot, and the npm/pip attack surface  [done 2026-07-15]
 CI/CD secrets and the risks of running untrusted code in your pipeline (relevant to JARVIS's scheduled agents + hooks)
 - 2026-07-11 | Rev Engine funnel | Deterministic source-grounding post-check as prompt-injection containment for untrusted web content fed to an LLM extraction step (model output only accepted if its claimed evidence is a literal substring of source). Reusable when Alt. Ego extracts persona data from user-supplied text.
 - 2026-07-12 | Rev Engine Neon backend | App-level multi-tenancy on raw Postgres (no RLS): the null-tenant path MUST fail closed, not fall back to a shared DEFAULT_ORG_ID. resolveOrgId should throw on null when auth is required; the default belongs only behind an explicit single-tenant flag. Directly relevant when Alt. Ego / any Neon-backed surface adds per-request org auth.

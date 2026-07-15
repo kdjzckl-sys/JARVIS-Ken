@@ -8,6 +8,15 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-07-15] ingest | NeSy-Route: A Neuro-Symbolic Benchmark for Constrained Route Planning in Remote Sensing (arXiv:2603.16307)
+
+- Source: `raw/web/2026-07-15-nesy-route-a-neuro-symbolic-benchmark-for-constrained-route.md`. arXiv cs.AI preprint, v2 (replace). Abstract only — full paper not clipped. Auto-clipped from arXiv cs.AI feed 2026-07-15.
+- New pages: `pages/sources/2026-07-15-nesy-route-a-neuro-symbolic-benchmark-for-constrained-route.md` (source, draft); `pages/concepts/neuro-symbolic-planning.md` (concept stub, founding source).
+- Touched: `[[agentic-evaluation]]` (added source to frontmatter, 13→14 sources; new §NeSy-Route 14th dimension section — MLLM planning capability under spatial constraints; two new Connections entries; `last_updated` unchanged). `[[jarvis]]` (added source to frontmatter, 50→51 sources; new paper #41 entry in Sources section). `[[auctus-systems-and-ops]]` (added source to frontmatter, 50→51 sources; new paper #41 entry in web sources section). `index.md` updated (new source row at top of Sources; new concept row [[neuro-symbolic-planning]] in alphabetical position after [[named-ops-manager-tell]]).
+- Load-bearing claims: **"Existing MLLMs show significant deficiencies in perception and planning capabilities"** — 10,821-task benchmark with provably optimal reference solutions; three-level hierarchical evaluation decomposes failure into perception / reasoning / planning. Abstract only — numeric details preliminary.
+- §4a connection check: source page links [[jarvis]] (entity, one hop) ✓ and [[auctus-systems-and-ops]] (entity, one hop) ✓. New concept stub [[neuro-symbolic-planning]] links [[jarvis]] (entity) ✓ and [[auctus-systems-and-ops]] (entity) ✓. Both entity pages back-reference source in frontmatter + Sources sections ✓. No orphans.
+- Cluster note: paper #41 in the JARVIS multi-agent cluster. First entry specifically addressing **MLLM planning capability** — distinct from prior papers covering reasoning quality, retrieval, code generation, web search, multimodal understanding, etc. The neuro-symbolic methodology (provably optimal task generation via semantic masks + heuristic search) and the three-level hierarchical evaluation protocol (perception/reasoning/planning as separable failure modes) are both new to the wiki. Adds 14th dimension to [[agentic-evaluation]]. Domain is remote sensing / geospatial — tangential to Kenneth's verticals, but the evaluation methodology and planning capability finding generalize.
+
 ## [2026-07-15] ingest | Measurement Risk in Supervised Financial NLP: Rubric and Metric Sensitivity on JF-ICR (arXiv:2604.27374)
 
 - Source: `raw/web/2026-07-15-measurement-risk-in-supervised-financial-nlp-rubric-and-metr.md`. arXiv cs.AI preprint, v2 (replace). Abstract only — full paper not clipped. Auto-clipped from arXiv cs.AI feed 2026-07-15.

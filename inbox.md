@@ -29,6 +29,12 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P2] **PostgREST OR-filter injection** — Vision→Ultron: OR-filter injection class applies to auctus (leadgen-enterprise + PropSignal); focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-07-03-postgrest-or-filter-injection.md`
 - [P2] **Supabase authorization-layering audit** — Vision→Ultron (Jul 10): USING(true) policy relied on as a control / anon over-privilege on a server-side-only surface applies to alt-ego + jarvis; focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-07-10-supabase-authorization-layering-grant-rls-composition.md`
 - [P2] **Lethal-trifecta account-scoped MCP isolation** — Vision→Ultron (Jul 11): Vercel MCP grant + daemon/loop/scraper sessions exposes jarvis + alt-ego/auctus prod secrets in Vercel-readable env — focused mini-audit needed for this class. Brief: `JARVIS/wiki/raw/agents/vision/2026-07-11-lethal-trifecta-account-scoped-mcp-isolation.md`
+- [P2] **Safe-redirect-validation (open redirect on auth callback)** — Vision→Ultron (Jul 14): `?next=` / `redirectTo` on auth callbacks unvalidated in alt-ego + jarvis; focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-07-14-safe-redirect-validation.md`
+- [P1] **Alt. Ego: Android intent-filter unverified** — Ultron (Jul 14): auth callback interceptable by any installed app. Android dev confirmed to proceed after iOS. Brief: `JARVIS/wiki/raw/agents/ultron/altego-mobile-audit-2026-07-14.md`
+- [P1] **Alt. Ego: Midas write-block unconfirmed fixed** — Chairman (Jul 15): 13 days dark, Brotherhood Week-2 brief still zero output. Verify wiki/raw/agents/midas/ is in write allowlist before next dispatch. Brief: `JARVIS/wiki/raw/agents/chairman/2026-07-15-executive-brief.md`
+- [P1] **Auctus: Aston positioning sprint 4 failures** — Chairman (Jul 15): Aston ran content-mode Jul 8/10/11/14, never delivered the 4 strategic positioning deliverables. Kenneth to make the changes directly (one afternoon). Brief: `JARVIS/wiki/raw/agents/chairman/2026-07-15-executive-brief.md`
+- [P1] **Auctus: cold-call queue fresh — call NOW** — Chairman (Jul 15): lambo refreshed queue with 25+ warm phone-verified NJ/NY leads. One booking = Auctus north-star from 0→1. Brief: `JARVIS/wiki/raw/agents/chairman/2026-07-15-executive-brief.md`
+- [P2] **Dependency supply-chain / lockfile scanners** — Vision→Ultron (Jul 15): lockfile integrity scanning not in place for jarvis / alt-ego / auctus; focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-07-15-dependency-supply-chain-lockfile-scanners.md`
 
 ---
 
@@ -37,8 +43,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [DECIDE] **AV driver-state paper clip** — Clipper flagged: "Risk-Aware Selective Multimodal Driver Monitoring" has zero connection to any existing entity; cannot satisfy §4a without fabricating a link. Discard the raw file or keep as a standalone reference? File: `JARVIS/wiki/raw/web/2026-06-27-risk-aware-selective-multimodal-driver-monitoring-with-drive.md`
 
 [DECIDE] **LeVo 2 clipping (AI music/song generation)** — Clipper could not connect to any existing entity. Ingest as standalone reference or discard? Brief: `queue/clippings/2026-06-30-levo-2-stable-and-melodious-song-generation-via-hierarchical.md`
-
-[DECIDE] **Alt. Ego IG account + fleet unblock** — Maybach (Jul 12): does the live IG account exist and what is the handle? Name 2-3 reference accounts for reel format match — or instruct the fleet to ship X + Reddit cuts now (no IG format needed) while you stand it up. Fleet (midas + pagani) has been idle 11+ days on this one call. Answer: `runtime/agent-replies/20260712-183623-maybach-0.md`. Brief: `JARVIS/wiki/raw/agents/maybach/2026-07-12-altego-rollup.md`
 
 ---
 
@@ -50,36 +54,3 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-05-30 -- "like what's it called like exams ended I built Jarvis out basically." (voice fragment)
 [?] 2026-06-18 13:47-14:24 -- ~60 ambient voice captures; appears to be background audio from graduation-related events (overheard family/classmate conversations, basketball, ceremony). No work intent. All noise -- flag if any line has meaning Kenneth wants to recover.
 [?] 2026-07-05 21:19 -- "one line status please" (voice capture; no context for what status was being requested)
-- [2026-07-14 09:44] feed-puller dropped 5 new clipping(s) into the triage queue
-[2026-07-14T09:48:03] [P1] chairman escalation — alt-ego: Midas write-block unconfirmed fixed: Kenneth said ok-fix-it Jul-11; midas still dark 11 days with no durable briefs landing — verify write allowlist includes wiki/raw/agents/midas/ before next midas dispatch  Brief: JARVIS/wiki/raw/agents/maybach/2026-07-12-altego-rollup.md
-[2026-07-14T09:50:01] [P1] chairman escalation — auctus: Cruise PM batch staged in cockpit -- Kenneth send-click still the only gate; 17 days to Jul-31 call target  Brief: JARVIS/wiki/raw/agents/rolls/2026-07-12-auctus-rollup.md
-[2026-07-14 09:41] Vision→Ultron (Wire 2): safe-redirect-validation (open redirect on auth callback ?next= / redirectTo) applies to alt-ego, jarvis — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-07-14-safe-redirect-validation.md
-[2026-07-14T09:50:05] [P1] chairman escalation — auctus: Stanton 44 days at proposal, no ACV, no movement -- close or kill today; zombie deal blocking conversion read  Brief: JARVIS/wiki/raw/agents/rolls/2026-07-12-auctus-rollup.md
-[2026-07-14 09:50] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-07-14-executive-brief.md (turns=28, cost=$1.0512)
-[2026-07-14 09:50] vision ran — JARVIS/wiki/raw/agents/vision/2026-07-14-safe-redirect-validation.md (turns=11, cost=$2.6398)
-[2026-07-14 09:51] aston ran — JARVIS/wiki/raw/agents/aston/2026-07-14-pm-frontdesk-leasing-front-door.md (turns=6, cost=$1.5505)
-[2026-07-14 09:53] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-07-14-0952.md (turns=17, cost=$1.8754)
-[2026-07-14 09:54] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-07-14-executive-brief.md (turns=21, cost=$1.3205)
-- [2026-07-14 09:49] clipping ingested (auto): **Proof of Care in the Age of A.I**[2026-07-14 09:57] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-14-markets-open.md (turns=5, cost=$1.2554)
-[2026-07-14 09:59] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-14-markets-open.md (turns=11, cost=$1.6454)
-[2026-07-14 10:00] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-07-14-njny-residential-pm-frontdesk.md (turns=6, cost=$6.3434)
-- [2026-07-14 09:55] clipping ingested (auto): **RAGU: A Multi-Step GraphRAG Engine with a Compact Domain-Adapted LLM**
-[2026-07-14T10:25:12] [P1] ultron escalation — alt-ego: Android intent-filter unverified; auth callback interceptable by any installed app  Brief: JARVIS/wiki/raw/agents/ultron/altego-mobile-audit-2026-07-14.md
-[2026-07-14T11:46:40] [kenneth answered flag 20260714-102512-ultron-0] (recorded, no relay): yes also do android development after the ios development is done
-[2026-07-14T11:47:05] [kenneth answered flag 20260714-095005-chairman-0] (recorded, no relay): I'll email him today or call him, I sent him email yesterday
-[2026-07-14T11:47:16] [kenneth answered flag 20260714-095001-chairman-0] (recorded, no relay): I'll get on that
-[2026-07-14T11:48:01] [kenneth answered flag 20260714-094803-chairman-0] (recorded, no relay): please fix it so its not in the dark add write to allowlist for everything
-[2026-07-14T11:48:52] [kenneth answered flag 20260714-094711-chairman-0] (recorded, no relay): ok I'll touch base on that tomorrow morning just push all the warm leads to the top of the contacted list in the piepline
-[2026-07-14T11:51:05] [kenneth answered flag 20260714-094620-chairman-0] (recorded, no relay): ok, but i want to start local and then expand
-[2026-07-14T11:52:25] [kenneth answered flag 20260714-094511-chairman-0] (recorded, no relay): Ok just make sure all the reels are go to go and i'll figure out a way how to give access to my ig for it. But see if you can access it in the browser
-[2026-07-14T11:53:53] [kenneth answered flag 20260712-183623-maybach-0] (recorded, no relay): ok the Ig account exists, @altdotego that is the handle, review the notes that the marketing agents have on the startups they're following
-[2026-07-14 12:39] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-14-markets-midday.md (turns=11, cost=$1.4304)
-[2026-07-14 17:06] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-14-markets-close.md (turns=6, cost=$1.3633)
-[2026-07-14 17:09] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-14-markets-postclose.md (turns=3, cost=$1.5027)
-- [2026-07-15 10:08] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-07-15 10:09] clipping ingested (auto): **Measurement Risk in Supervised Financial NLP: Rubric and Metric Sensitivity on JF-ICR**
-[2026-07-15T10:17:25] [P0] chairman escalation — alt-ego: IG handle unconfirmed week 4 — Jul-22 is 7 days away at zero reach; confirm handle + 2-3 reference accounts TODAY  Brief: JARVIS/wiki/raw/agents/chairman/2026-07-15-executive-brief.md
-[2026-07-15T10:17:36] [P1] chairman escalation — auctus: Aston positioning sprint 4 fails (Jul-8/10/11/14) — all content-mode, never the 4 deliverables; propose Kenneth makes these changes directly (one afternoon)  Brief: JARVIS/wiki/raw/agents/chairman/2026-07-15-executive-brief.md
-[2026-07-15T10:17:48] [P1] chairman escalation — auctus: Cold-call queue refreshed 10:11 AM today by lambo (25+ warm phone-verified NJ/NY leads) — make calls NOW; one booking = Auctus north-star from 0 to 1  Brief: JARVIS/wiki/raw/agents/chairman/2026-07-15-executive-brief.md
-[2026-07-15T10:17:59] [P1] chairman escalation — alt-ego: Midas write-block unconfirmed fixed — 13 days dark, Brotherhood Week-2 brief still zero output; verify wiki/raw/agents/midas/ is in write allowlist before next dispatch  Brief: JARVIS/wiki/raw/agents/chairman/2026-07-15-executive-brief.md
-[2026-07-15 10:19] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-15-markets-open.md (turns=11, cost=$1.5364)
