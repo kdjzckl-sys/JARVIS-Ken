@@ -8,6 +8,15 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-07-15] ingest | Rethinking Reward Models for Multi-Domain Test-Time Scaling (arXiv:2510.00492)
+
+- Source: `raw/web/2026-07-15-rethinking-reward-models-for-multi-domain-test-time-scaling.md`. arXiv cs.AI preprint, v3 (replace). Abstract only — full paper not clipped. Code publicly available at https://github.com/db-Lee/Multi-RM. Auto-clipped from arXiv cs.AI feed 2026-07-15.
+- New pages: `pages/sources/2026-07-15-rethinking-reward-models-for-multi-domain-test-time-scaling.md` (source, draft); `pages/concepts/reward-model-variants.md` (concept stub, founding source — dORM / dPRM / gORM / gPRM taxonomy and cross-domain performance ordering).
+- Touched: `[[jarvis]]` (added source to frontmatter, 52→53 sources; new paper #43 entry in Sources section; gORM as quality-gate default noted; `last_updated` 2026-07-10→2026-07-15). `[[auctus-systems-and-ops]]` (added source to frontmatter, 52→53 sources; new paper #43 entry in Web research section; JADE-gate implication for multi-domain LLM-as-judge noted; `last_updated` 2026-07-10→2026-07-15). `index.md` updated (new source row at top of Sources; new concept row [[reward-model-variants]] after [[reward-learning-irl]]).
+- Load-bearing claims: **"gORM is the most robust, yielding significant and consistent gains across every tested domain"** (14 domains); **stepwise aggregation compounds errors as reasoning length increases** (gPRM failure mechanism). Abstract only — domain list and baseline identities not specified; treat as directionally strong until full paper reviewed.
+- §4a connection check: source page links [[jarvis]] (entity, one hop) ✓ and [[auctus-systems-and-ops]] (entity, one hop) ✓. New concept stub [[reward-model-variants]] links [[jarvis]] (entity) ✓ and [[auctus-systems-and-ops]] (entity) ✓. Both entity pages back-reference source in frontmatter + Sources/Web-research sections ✓. No orphans.
+- Cluster note: paper #43 in the JARVIS multi-agent cluster. First entry specifically addressing **reward model architecture for inference-time verification** (test-time scaling). Distinct from the two existing reward-related entries: [[llm-reward-hacking]] (training-time DPO conservatism paradox — Goodhart gap) and [[reward-learning-irl]] (upstream reward function learning from IRL). Together the three define the reward lifecycle: learn (IRL) → select architecture (this paper) → conservatism-calibrate deployment (reward hacking). Does NOT add a new Auctus delivery checklist surface (verification architecture design insight, not security/governance) — but directly refines the JADE output-quality gate's model-selection guidance for multi-domain contexts.
+
 ## [2026-07-15] ingest | PalmClaw: A Native On-Device Agent Framework for Mobile Phones (arXiv:2607.13027)
 
 - Source: `raw/web/2026-07-15-palmclaw-a-native-on-device-agent-framework-for-mobile-phone.md`. arXiv cs.AI preprint, v1. Abstract only — full paper not clipped. Open-source at github.com/ModalityDance/PalmClaw. Auto-clipped from arXiv cs.AI feed 2026-07-15.
