@@ -2,7 +2,7 @@
 source_id: 2026-07-15-measurement-risk-in-supervised-financial-nlp-rubric-and-metr
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-07-15-measurement-risk-in-supervised-financial-nlp-rubric-and-metr.md
 queued: 2026-07-15 10:09:45
-status: pending
+status: ingested
 ---
 
 # Brief: Measurement Risk in Supervised Financial NLP

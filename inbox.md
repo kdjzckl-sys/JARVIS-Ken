@@ -77,3 +77,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-07-14 17:06] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-14-markets-close.md (turns=6, cost=$1.3633)
 [2026-07-14 17:09] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-14-markets-postclose.md (turns=3, cost=$1.5027)
 - [2026-07-15 10:08] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-07-15 10:09] clipping ingested (auto): **Measurement Risk in Supervised Financial NLP: Rubric and Metric Sensitivity on JF-ICR**
+[2026-07-15T10:17:25] [P0] chairman escalation — alt-ego: IG handle unconfirmed week 4 — Jul-22 is 7 days away at zero reach; confirm handle + 2-3 reference accounts TODAY  Brief: JARVIS/wiki/raw/agents/chairman/2026-07-15-executive-brief.md
+[2026-07-15T10:17:36] [P1] chairman escalation — auctus: Aston positioning sprint 4 fails (Jul-8/10/11/14) — all content-mode, never the 4 deliverables; propose Kenneth makes these changes directly (one afternoon)  Brief: JARVIS/wiki/raw/agents/chairman/2026-07-15-executive-brief.md
+[2026-07-15T10:17:48] [P1] chairman escalation — auctus: Cold-call queue refreshed 10:11 AM today by lambo (25+ warm phone-verified NJ/NY leads) — make calls NOW; one booking = Auctus north-star from 0 to 1  Brief: JARVIS/wiki/raw/agents/chairman/2026-07-15-executive-brief.md
+[2026-07-15T10:17:59] [P1] chairman escalation — alt-ego: Midas write-block unconfirmed fixed — 13 days dark, Brotherhood Week-2 brief still zero output; verify wiki/raw/agents/midas/ is in write allowlist before next dispatch  Brief: JARVIS/wiki/raw/agents/chairman/2026-07-15-executive-brief.md
