@@ -42,8 +42,8 @@ _inbox-processor update 2026-06-24_
 _inbox-processor update 2026-07-04_
 
 ## Open threads (added)
-- **Brotherhood definition (from Kenneth, Jul 3 — NOT YET RELAYED)** — Kenneth answered the Brotherhood flag via cockpit but relay was not connected. His answer: "Brotherhood is about connecting with like-minded ones. The house will stay the same. For inner circle you can invite your friends to it, and post on the feed space to build your score as a member of the community, network with people." Write this to `runtime/agent-replies/20260621-183459-maybach-0.md` and dispatch to Midas — this IS the Brotherhood spec; Week-2 content is blocked on it.
-- **Reel formatting direction (from Kenneth, Jul 3 — NOT YET RELAYED)** — Kenneth: "the formatting of them has to change. It needs to look at the IG account and adjust the reels & posts to them" and "the reel formatting and content creation has to change before posting." Ferrari/Midas must audit the live IG account style before the next reel batch; current format is rejected.
+- **Brotherhood definition (from Kenneth, Jul 3 — RELAYED 2026-07-15)** — Kenneth's spec written to `runtime/agent-replies/20260621-183459-maybach-0.md` (was garbled/empty until now) and dispatched to Midas as the authoritative Brotherhood spec (connection-first; Houses persist; Inner Circle = invite friends; Feed = post to build community score + network). Midas reconciling the prior Prove/verified-proof decodes under it + drafting Week-2 content.
+- **Reel formatting direction (from Kenneth, Jul 3 — RELAYED 2026-07-15)** — dispatched to Ferrari: current format rejected; adjust to the live IG before the next batch. Ferrari doing the handle-independent work (enforced format checklist from `ig-format-spec.md` + violation pass for Midas) and isolating the live-account style-match as BLOCKED on one input — **Kenneth must confirm the live IG handle** (still open; escalated Jul-11).
 
 ## Recent context (added)
 2026-07-04 — Kenneth answered multiple Chairman flags via cockpit (Jul 3) but relay was broken; Brotherhood spec + reel direction extracted from log lines and must be manually dispatched to Ferrari/Midas.
