@@ -2,7 +2,7 @@
 source_id: 2026-07-15-rethinking-reward-models-for-multi-domain-test-time-scaling
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-07-15-rethinking-reward-models-for-multi-domain-test-time-scaling.md
 queued: 2026-07-15 10:32:54
-status: pending
+status: ingested
 ---
 
 # Brief: Rethinking Reward Models for Multi-Domain Test-Time Scaling
