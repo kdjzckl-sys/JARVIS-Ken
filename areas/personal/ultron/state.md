@@ -13,3 +13,4 @@
 - 2026-07-08 11:01 | [audit mode] Mini-audit (Wire 2): the attack class 'ipv6-transition-ssrf-blockli | slug: audit-mode-mini-audit-wire-2-the-attack-class-ip
 - 2026-07-10 11:12 | [audit mode] Mini-audit (Wire 2): the attack class 'supabase-authorization-layer | slug: audit-mode-mini-audit-wire-2-the-attack-class-su
 - 2026-07-14 09:54 | [audit mode] Mini-audit (Wire 2): the attack class 'safe-redirect-validation' (o | slug: audit-mode-mini-audit-wire-2-the-attack-class-sa
+- 2026-07-15 10:27 | [audit mode] Mini-audit (Wire 2): the attack class 'dependency-supply-chain-lock | slug: audit-mode-mini-audit-wire-2-the-attack-class-de
