@@ -7,3 +7,4 @@
 - 2026-07-06 11:02 | Draft + stage approval-ready cold-email sequences for the dyno-cleared, email-de | slug: draft-stage-approval-ready-cold-email-sequences
 - 2026-07-10 11:19 | EXECUTE approved batch. Kenneth approved this send twice on 2026-07-08 (flag 202 | slug: execute-approved-batch-kenneth-approved-this-sen
 - 2026-07-14 10:02 | Mid-week cadence batch: draft approval-ready first-touch cold emails (Kenneth vo | slug: mid-week-cadence-batch-draft-approval-ready-firs
+- 2026-07-16 06:44 | Mid-week cadence batch: draft approval-ready first-touch cold emails (Kenneth vo | slug: mid-week-cadence-batch-draft-approval-ready-firs
