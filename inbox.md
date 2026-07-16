@@ -66,3 +66,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-07-15 16:29] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-15-markets-close.md (turns=8, cost=$3.3117)
 [2026-07-15 17:30] kenny SKIPPED — daily budget $7 hit (today: $12.14790815)
 - [2026-07-15 20:00] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-07-15 20:03] clipping ingested (auto): **LLM Networking with MikroTik**
