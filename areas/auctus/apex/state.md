@@ -1,3 +1,4 @@
 - 2026-07-02 12:06 | Stage LinkedIn connection-request + first-touch DM drafts for 79 dyno-cleared le | slug: stage-linkedin-connection-request-first-touch-dm
 - 2026-07-02 12:17 | Draft human-paced connection requests + first-touch DMs for the dyno-cleared, so | slug: draft-human-paced-connection-requests-first-touc
 - 2026-07-06 10:59 | Draft human-paced connection requests + first-touch DMs for the dyno-cleared, so | slug: draft-human-paced-connection-requests-first-touc
+- 2026-07-16 06:49 | Mid-week cadence batch: draft human-paced connection requests + first-touch DMs  | slug: mid-week-cadence-batch-draft-human-paced-connect
