@@ -67,3 +67,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-07-15 17:30] kenny SKIPPED — daily budget $7 hit (today: $12.14790815)
 - [2026-07-15 20:00] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-07-15 20:03] clipping ingested (auto): **LLM Networking with MikroTik**[2026-07-16 06:24] chairman ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\chairman\2026-07-16T06-19-51.log) (turns=1, cost=$0)
+[2026-07-16 06:39] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-07-16-0630.md (turns=13, cost=$1.8711)
