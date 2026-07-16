@@ -2,7 +2,7 @@
 source_id: 2026-07-16-from-reward-hack-activations-to-agentic-risk-states-context
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-07-16-from-reward-hack-activations-to-agentic-risk-states-context.md
 queued: 2026-07-16 08:15:29
-status: pending
+status: ingested
 ---
 
 # Brief: Context-Calibrated Safety Monitoring for LLM Agents
