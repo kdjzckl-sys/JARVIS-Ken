@@ -2,8 +2,8 @@
 title: Agentic Evaluation
 type: concept
 created: 2026-06-16
-last_updated: 2026-07-09
-sources: [2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-01-replicatorbench-benchmarking-llm-agents-for-replicability-in, 2026-07-01-dont-gamble-gamble-analytical-framework-adrs, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de, 2026-07-03-omnigaia-towards-native-omni-modal-ai-agents, 2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf, 2026-07-03-prescience-a-dataset-and-benchmark-for-scientific-forecastin, 2026-07-08-data-analysis-in-the-wild-benchmarking-large-language-models, 2026-07-08-an-experimental-design-approach-to-evaluating-agentic-ais-au, 2026-07-08-platonic-representations-for-poverty-mapping-unified-vision, 2026-07-08-when-assisting-one-disempowers-another, 2026-07-15-nesy-route-a-neuro-symbolic-benchmark-for-constrained-route]
+last_updated: 2026-07-16
+sources: [2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-01-replicatorbench-benchmarking-llm-agents-for-replicability-in, 2026-07-01-dont-gamble-gamble-analytical-framework-adrs, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de, 2026-07-03-omnigaia-towards-native-omni-modal-ai-agents, 2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf, 2026-07-03-prescience-a-dataset-and-benchmark-for-scientific-forecastin, 2026-07-08-data-analysis-in-the-wild-benchmarking-large-language-models, 2026-07-08-an-experimental-design-approach-to-evaluating-agentic-ais-au, 2026-07-08-platonic-representations-for-poverty-mapping-unified-vision, 2026-07-08-when-assisting-one-disempowers-another, 2026-07-15-nesy-route-a-neuro-symbolic-benchmark-for-constrained-route, 2026-07-16-discovering-ordinary-differential-equations-with-llm-based-q]
 tags: [ai-evaluation, benchmarking, multi-agent, quality-control]
 status: stub
 ---
@@ -234,6 +234,28 @@ The triple decomposition supports fine-grained failure attribution: an agent can
 
 This extends the evaluation hierarchy to a **fourteenth dimension — MLLM planning capability under spatial constraints** (can the agent produce a valid constrained route in a geospatial environment?). Unlike the prior thirteen layers (which evaluate reasoning quality, retrieval, bias, capability ceilings, calibration, generative forecasting, data analysis, evaluation methodology, agent-induced novelty, and multi-stakeholder impact), this axis evaluates a generative spatial planning capability — producing a valid constrained path, not classifying or retrieving. Abstract only; treat as preliminary. See [[neuro-symbolic-planning]] for the concept hub and methodology.
 
+## DoLQ: LLM-as-domain-expert hybrid qualitative+quantitative evaluation (arXiv:2605.07323)
+
+Where the fourteen-layer hierarchy above (JADE / multi-dimensional reasoning quality / ReplicatorBench / GAMBLe / PRIME / GameDevBench / OmniGAIA / BRIDGE / PreScience / DataGovBench / stochastic model-discovery experimental design / Agent-Induced Novelty / Bystander Disempowerment / NeSy-Route) addresses *how well agents reason, evaluate, retrieve, and perform across task domains*, DoLQ surfaces a structurally distinct evaluation design pattern from scientific machine learning: **combining qualitative domain-knowledge judgment with quantitative accuracy scoring inside a multi-agent iterative loop**.
+
+**The pattern DoLQ instantiates:**
+
+Standard symbolic regression treats ODE discovery as a purely quantitative optimization problem — minimize numerical fit error across observational data. DoLQ inserts an LLM Scientist Agent that evaluates candidates on *both* axes simultaneously:
+- **Qualitative axis**: does the candidate equation respect physical plausibility and domain knowledge (e.g., dimensionality, conservation laws, expected functional forms)?
+- **Quantitative axis**: does the parameter-optimized candidate fit the observational data accurately?
+
+The Scientist Agent synthesizes both evaluations and steers the Sampler's next proposal — creating a feedback loop where qualitative domain constraints and quantitative fitness co-guide search.
+
+**What makes this distinct from prior evaluation layers:**
+
+All prior layers in the hierarchy evaluate AI agent *outputs* from the outside (JADE: are conclusions evidence-grounded? PRIME: is reasoning stereotypically biased? NeSy-Route: can the agent plan under constraints?). DoLQ's Scientist Agent is evaluating *candidate scientific equations from the inside* of a discovery pipeline. The methodological contribution is the *hybrid evaluation pattern* — fusing expert domain knowledge (qualitative) with numerical accuracy (quantitative) into a single iterative judge, not the evaluation of AI systems per se.
+
+**Relevance to JARVIS cluster:**
+
+For any JARVIS or Auctus multi-agent QA chain where a domain-expert evaluation layer must coexist with a numerical or formal fitness criterion, the DoLQ Scientist Agent pattern is the relevant design input: qualitative domain-knowledge judgment + quantitative accuracy scoring → synthesized signal → steer proposer. This is structurally analogous to JADE's evidence-dependency gating (logical premise validity gates output conclusions) but at the *proposal-generation* layer rather than the *output-validation* layer.
+
+**Cluster position:** paper #45 in the JARVIS multi-agent cluster. Abstract only — treat findings as preliminary. See [[2026-07-16-discovering-ordinary-differential-equations-with-llm-based-q]].
+
 ## Connections
 
 - [[jarvis]] — dispatch architecture this concept applies to
@@ -265,3 +287,4 @@ This extends the evaluation hierarchy to a **fourteenth dimension — MLLM plann
 - [[2026-07-08-when-assisting-one-disempowers-another]] — founding source for bystander disempowerment evaluation axis
 - [[neuro-symbolic-planning]] — concept hub for neuro-symbolic planning methodology; three-level hierarchical decomposition (perception/reasoning/planning); NeSy-Route is the founding source
 - [[2026-07-15-nesy-route-a-neuro-symbolic-benchmark-for-constrained-route]] — NeSy-Route founding source for MLLM planning capability evaluation axis
+- [[2026-07-16-discovering-ordinary-differential-equations-with-llm-based-q]] — DoLQ founding source for LLM-as-domain-expert hybrid qualitative+quantitative evaluation design pattern

@@ -2,7 +2,7 @@
 source_id: 2026-07-16-a-causal-model-of-theory-of-mind-in-conflict-for-artificial
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-07-16-a-causal-model-of-theory-of-mind-in-conflict-for-artificial.md
 queued: 2026-07-16 08:01:00
-status: pending
+status: ingested
 ---
 
 # Brief: Causal Model of Theory of Mind in Conflict for AI
