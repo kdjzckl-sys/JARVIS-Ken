@@ -2,7 +2,7 @@
 source_id: 2026-07-16-discovering-ordinary-differential-equations-with-llm-based-q
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-07-16-discovering-ordinary-differential-equations-with-llm-based-q.md
 queued: 2026-07-16 08:08:14
-status: pending
+status: ingested
 ---
 
 # Brief: DoLQ – Multi-Agent LLM Evaluation for Differential Equation Discovery

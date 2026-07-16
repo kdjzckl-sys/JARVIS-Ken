@@ -70,3 +70,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-07-16 06:39] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-07-16-0630.md (turns=13, cost=$1.8711)
 - [2026-07-16 08:00] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-07-16 08:01] clipping ingested (auto): **A Causal Model of Theory of Mind in Conflict for Artificial Intelligence**
+- [2026-07-16 08:08] clipping ingested (auto): **Discovering Ordinary Differential Equations with LLM-Based Qualitative and Quantitative Evaluation**

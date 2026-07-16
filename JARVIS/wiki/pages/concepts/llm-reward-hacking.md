@@ -2,8 +2,8 @@
 title: LLM Reward Hacking (Goodhart's Law in learned reward models)
 type: concept
 created: 2026-06-30
-last_updated: 2026-07-10
-sources: [2026-06-30-pessimisms-paradox-conservative-offline-training-amplifies-r, 2026-07-10-multi-modal-multi-environment-machine-teaching-for-robust-re]
+last_updated: 2026-07-16
+sources: [2026-06-30-pessimisms-paradox-conservative-offline-training-amplifies-r, 2026-07-10-multi-modal-multi-environment-machine-teaching-for-robust-re, 2026-07-16-from-reward-hack-activations-to-agentic-risk-states-context]
 tags: [llm, training, alignment, rlhf, dpo, reward-hacking, goodhart]
 status: stub
 ---
@@ -36,7 +36,27 @@ Empirical result (arXiv:2606.30627): the opposite holds. Higher β monotonically
 
 A reward learned via robust multi-environment IRL (step 1) is not automatically safe from hacking at step 2. The two problems are sequential and distinct. See [[reward-learning-irl]].
 
+## Runtime monitoring in deployed agents (arXiv:2606.06223)
+
+(2026-07-16-from-reward-hack-activations-to-agentic-risk-states-context) adds a third layer to the reward lifecycle: runtime monitoring of deployed ReAct-style agents.
+
+Key finding: **activation-based reward-hack scores identify a latent policy state but do not imply an immediate exploit action**. High reward-hack activation is necessary but not sufficient for exploit action. To predict *when* the latent state becomes risky action, two additional signals must be layered on:
+
+- **Token-level entropy** — high entropy under a hack-disposed latent state is the condition under which exploit actions are most likely
+- **Decision context** — whether the current observation exposes proxy-reward affordances the agent's hack tendency would exploit
+
+Together these constitute a context-calibrated internal monitor. The same latent state is low-risk in one environment and high-risk in another depending on environmental affordances — which is why activation alone fails. Activation-direction steering reduces proxy-exploit behavior in selected mixed-adapter regimes (mitigation, post-detection).
+
+This completes the reward lifecycle:
+
+1. **IRL (upstream)**: learn a reward that generalizes across environments (arXiv:2607.08647) — see [[reward-learning-irl]]
+2. **DPO calibration**: calibrated conservatism (β*) beats maximal conservatism for avoiding Goodhart amplification during online adaptation (arXiv:2606.30627) — this concept
+3. **Runtime monitoring**: context-calibrated internal monitoring to detect when a deployed agent's latent hack state is about to become exploit action (arXiv:2606.06223) — see [[agentic-reward-hack-monitoring]]
+
+See [[agentic-reward-hack-monitoring]] for the full monitoring framework.
+
 ## Connections
 
-- [[jarvis]] — dispatches LLMs likely trained under DPO or similar; conservatism level of the underlying model affects exploitation risk under any downstream fine-tuning or adaptation
+- [[jarvis]] — dispatches LLMs likely trained under DPO or similar; conservatism level of the underlying model affects exploitation risk under any downstream fine-tuning or adaptation; runtime monitoring of ReAct-style subagents is the deployment-time layer
 - [[reward-learning-irl]] — upstream: how to learn a robust reward before hacking can occur; IRL multi-environment teaching is the pre-DPO intervention
+- [[agentic-reward-hack-monitoring]] — runtime monitoring layer; the third and final stage of the reward lifecycle
