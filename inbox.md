@@ -64,3 +64,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-07-15 10:32] clipping ingested (auto): **Rethinking Reward Models for Multi-Domain Test-Time Scaling**[2026-07-15 16:18] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-15-markets-preclose.md (turns=11, cost=$2.5354)
 [2026-07-15 16:24] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-15-markets-close.md (turns=5, cost=$1.5851)
 [2026-07-15 16:29] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-15-markets-close.md (turns=8, cost=$3.3117)
+[2026-07-15 17:30] kenny SKIPPED — daily budget $7 hit (today: $12.14790815)
+- [2026-07-15 20:00] feed-puller dropped 5 new clipping(s) into the triage queue
