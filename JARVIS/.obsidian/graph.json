@@ -8,21 +8,35 @@
   "collapse-color-groups": false,
   "colorGroups": [
     {
-      "query": "file:index.md OR file:legend.md OR path:wiki/pages/syntheses OR path:wiki/raw/agents/chairman",
+      "query": "file:index.md OR file:legend.md OR path:wiki/raw/agents/chairman OR tag:#compass",
       "color": {
         "a": 1,
         "rgb": 16106776
       }
     },
     {
-      "query": "path:wiki/pages -path:wiki/pages/syntheses",
+      "query": "tag:#auctus OR path:wiki/raw/agents/mercedes OR path:wiki/raw/agents/bmw OR path:wiki/raw/agents/aston OR path:wiki/raw/agents/rolls OR path:wiki/raw/agents/cruise OR path:wiki/raw/agents/dyno OR path:wiki/raw/agents/spotter",
       "color": {
         "a": 1,
         "rgb": 5020415
       }
     },
     {
-      "query": "path:wiki/raw -path:wiki/raw/agents/chairman",
+      "query": "tag:#alt-ego OR path:wiki/raw/agents/bugatti OR path:wiki/raw/agents/ferrari OR path:wiki/raw/agents/midas OR path:wiki/raw/agents/pagani OR path:wiki/raw/agents/maybach",
+      "color": {
+        "a": 1,
+        "rgb": 15026253
+      }
+    },
+    {
+      "query": "tag:#training OR tag:#nutrition OR tag:#philosophy OR tag:#psychology OR tag:#network OR path:wiki/raw/agents/berkshire OR path:wiki/raw/agents/bolt OR path:wiki/raw/agents/ford OR path:wiki/raw/agents/kenny OR path:wiki/raw/agents/structuro OR path:wiki/raw/agents/ultron OR path:wiki/raw/agents/vision OR path:wiki/raw/agents/extro",
+      "color": {
+        "a": 1,
+        "rgb": 4046443
+      }
+    },
+    {
+      "query": "path:wiki/raw/web OR path:wiki/raw/manual OR path:wiki/raw/chats OR path:wiki/raw/agents/hermes-mail",
       "color": {
         "a": 1,
         "rgb": 7041664

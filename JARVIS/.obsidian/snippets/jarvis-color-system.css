@@ -2,33 +2,34 @@
    JARVIS COLOR SYSTEM
    Vault root = JARVIS/ (the wiki). The only vault.
 
-   Three primaries, one grey. Nothing else.
+   One color per lane. Nothing else is colored.
 
-     YELLOW  act from it   - index, legend, syntheses, chairman
-     BLUE    know it       - finished pages in wiki/pages/
-     GREY    not done yet  - raw input in wiki/raw/
-     RED     fix it        - unfiled notes sitting at the vault root
+     YELLOW  Command    - chairman, index, legend
+     BLUE    Auctus     - the cashflow business
+     RED     Alt. Ego   - the big bet
+     GREEN   Personal   - self, money, network, learning
+     GREY    Unfiled    - raw clips, plumbing, anything with no lane
 
-   The color encodes WHERE a note is in the pipeline (raw -> page ->
-   synthesis), not which agent or domain produced it. One axis, three
-   colors, no decoration. Key: legend.md
+   Key: legend.md
    ============================================================ */
 
 .theme-dark,
 .theme-light {
-  --jc-yellow: #F5C518;
-  --jc-blue:   #4C9AFF;
-  --jc-red:    #E5484D;
-  --jc-grey:   #6B7280;
+  --jc-command:  #F5C518;  /* yellow */
+  --jc-auctus:   #4C9AFF;  /* blue   */
+  --jc-altego:   #E5484D;  /* red    */
+  --jc-personal: #3DBE6B;  /* green  */
+  --jc-none:     #6B7280;  /* grey   */
   --jc-stripe: 3px;
 }
 
-/* Light theme: same three primaries, darkened to hold contrast on white */
+/* Light theme: same four, darkened to hold contrast on white */
 .theme-light {
-  --jc-yellow: #A67C00;
-  --jc-blue:   #1565C0;
-  --jc-red:    #C62828;
-  --jc-grey:   #9CA3AF;
+  --jc-command:  #A67C00;
+  --jc-auctus:   #1565C0;
+  --jc-altego:   #C62828;
+  --jc-personal: #1B7F3F;
+  --jc-none:     #9CA3AF;
 }
 
 /* ------------------------------------------------------------
@@ -39,71 +40,127 @@
 .nav-folder-title[data-path] .tree-item-inner { font-weight: 600; }
 
 /* ============================================================
-   YELLOW - act from it
-   ============================================================ */
-
-.nav-file-title[data-path="wiki/index.md"] .tree-item-inner,
-.nav-file-title[data-path="legend.md"] .tree-item-inner,
-.nav-folder-title[data-path="wiki/pages/syntheses"] .tree-item-inner,
-.nav-file-title[data-path^="wiki/pages/syntheses/"] .tree-item-inner,
-.nav-folder-title[data-path="wiki/raw/agents/chairman"] .tree-item-inner {
-  color: var(--jc-yellow);
-  font-weight: 700;
-  font-style: normal;
-}
-.nav-folder-title[data-path="wiki/pages/syntheses"],
-.nav-folder-title[data-path="wiki/raw/agents/chairman"] { border-left-color: var(--jc-yellow); }
-
-/* ============================================================
-   BLUE - finished knowledge
-   ============================================================ */
-
-.nav-folder-title[data-path="wiki/pages"] .tree-item-inner,
-.nav-folder-title[data-path="wiki/pages/sources"] .tree-item-inner,
-.nav-folder-title[data-path="wiki/pages/concepts"] .tree-item-inner,
-.nav-folder-title[data-path="wiki/pages/entities"] .tree-item-inner,
-.nav-folder-title[data-path="wiki/pages/people"] .tree-item-inner,
-.nav-file-title[data-path^="wiki/pages/sources/"] .tree-item-inner,
-.nav-file-title[data-path^="wiki/pages/concepts/"] .tree-item-inner,
-.nav-file-title[data-path^="wiki/pages/entities/"] .tree-item-inner,
-.nav-file-title[data-path^="wiki/pages/people/"] .tree-item-inner {
-  color: var(--jc-blue);
-}
-.nav-folder-title[data-path="wiki/pages"],
-.nav-folder-title[data-path="wiki/pages/sources"],
-.nav-folder-title[data-path="wiki/pages/concepts"],
-.nav-folder-title[data-path="wiki/pages/entities"],
-.nav-folder-title[data-path="wiki/pages/people"] { border-left-color: var(--jc-blue); }
-
-/* ============================================================
-   GREY - raw, unprocessed. Italic so it reads as unfinished.
+   DEFAULT: no lane. Raw input is grey + italic - it should read
+   as unfinished. Lane colors below override it.
    ============================================================ */
 
 .nav-folder-title[data-path="wiki/raw"] .tree-item-inner,
 .nav-folder-title[data-path^="wiki/raw/"] .tree-item-inner,
 .nav-file-title[data-path^="wiki/raw/"] .tree-item-inner {
-  color: var(--jc-grey);
+  color: var(--jc-none);
   font-style: italic;
 }
 .nav-folder-title[data-path="wiki/raw"],
-.nav-folder-title[data-path^="wiki/raw/"] { border-left-color: var(--jc-grey); }
-
-/* chairman is the one exception inside raw - re-assert it after the block above */
-.nav-folder-title[data-path="wiki/raw/agents/chairman"] .tree-item-inner {
-  color: var(--jc-yellow);
-  font-style: normal;
-}
+.nav-folder-title[data-path^="wiki/raw/"] { border-left-color: var(--jc-none); }
 
 /* ============================================================
-   RED - needs action. Loose notes at the vault root, unfiled.
+   YELLOW - Command
+   ============================================================ */
+
+.nav-file-title[data-path="wiki/index.md"] .tree-item-inner,
+.nav-file-title[data-path="legend.md"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/chairman"] .tree-item-inner {
+  color: var(--jc-command);
+  font-weight: 700;
+  font-style: normal;
+}
+.nav-folder-title[data-path="wiki/raw/agents/chairman"] { border-left-color: var(--jc-command); }
+
+/* ============================================================
+   BLUE - Auctus
+   ============================================================ */
+
+.nav-folder-title[data-path="wiki/raw/agents/mercedes"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/bmw"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/aston"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/rolls"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/cruise"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/dyno"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/spotter"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/lambo"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/apex"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/paddock"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/spark"] .tree-item-inner {
+  color: var(--jc-auctus);
+  font-style: normal;
+}
+.nav-folder-title[data-path="wiki/raw/agents/mercedes"],
+.nav-folder-title[data-path="wiki/raw/agents/bmw"],
+.nav-folder-title[data-path="wiki/raw/agents/aston"],
+.nav-folder-title[data-path="wiki/raw/agents/rolls"],
+.nav-folder-title[data-path="wiki/raw/agents/cruise"],
+.nav-folder-title[data-path="wiki/raw/agents/dyno"],
+.nav-folder-title[data-path="wiki/raw/agents/spotter"],
+.nav-folder-title[data-path="wiki/raw/agents/lambo"],
+.nav-folder-title[data-path="wiki/raw/agents/apex"],
+.nav-folder-title[data-path="wiki/raw/agents/paddock"],
+.nav-folder-title[data-path="wiki/raw/agents/spark"] { border-left-color: var(--jc-auctus); }
+
+/* ============================================================
+   RED - Alt. Ego
+   ============================================================ */
+
+.nav-folder-title[data-path="wiki/raw/agents/bugatti"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/ferrari"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/midas"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/pagani"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/maybach"] .tree-item-inner {
+  color: var(--jc-altego);
+  font-style: normal;
+}
+.nav-folder-title[data-path="wiki/raw/agents/bugatti"],
+.nav-folder-title[data-path="wiki/raw/agents/ferrari"],
+.nav-folder-title[data-path="wiki/raw/agents/midas"],
+.nav-folder-title[data-path="wiki/raw/agents/pagani"],
+.nav-folder-title[data-path="wiki/raw/agents/maybach"] { border-left-color: var(--jc-altego); }
+
+/* ============================================================
+   GREEN - Personal (self, money, network, learning)
+   ============================================================ */
+
+.nav-folder-title[data-path="wiki/raw/agents/berkshire"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/bolt"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/ford"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/kenny"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/structuro"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/ultron"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/vision"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/nissan"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/extro"] .tree-item-inner {
+  color: var(--jc-personal);
+  font-style: normal;
+}
+.nav-folder-title[data-path="wiki/raw/agents/berkshire"],
+.nav-folder-title[data-path="wiki/raw/agents/bolt"],
+.nav-folder-title[data-path="wiki/raw/agents/ford"],
+.nav-folder-title[data-path="wiki/raw/agents/kenny"],
+.nav-folder-title[data-path="wiki/raw/agents/structuro"],
+.nav-folder-title[data-path="wiki/raw/agents/ultron"],
+.nav-folder-title[data-path="wiki/raw/agents/vision"],
+.nav-folder-title[data-path="wiki/raw/agents/nissan"],
+.nav-folder-title[data-path="wiki/raw/agents/extro"] { border-left-color: var(--jc-personal); }
+
+/* ============================================================
+   wiki/pages/ - left uncolored on purpose.
+   A page's lane lives in its TAGS, not its path, so the file
+   explorer can't know it. Graph view colors pages by tag; here
+   they stay default text = finished, lane-agnostic.
+   ============================================================ */
+
+/* ============================================================
+   Loose notes at the vault root - no folder, no lane. Grey +
+   dashed underline until they're filed.
    ============================================================ */
 
 .nav-file-title[data-path$=".md"]:not([data-path*="/"]):not([data-path="legend.md"]) .tree-item-inner {
-  color: var(--jc-red);
+  color: var(--jc-none);
+  text-decoration: underline dashed;
+  text-underline-offset: 3px;
 }
 
 /* ============================================================
-   TAGS - neutral pill, no per-tag color
+   TAGS - the lane tags carry their lane color. Everything else
+   stays default.
    ============================================================ */
 
 a.tag {
@@ -111,19 +168,11 @@ a.tag {
   border-radius: 4px;
   padding: 0 5px;
   background: transparent;
-  color: var(--jc-blue);
 }
-a.tag[href="#superseded"] {
-  color: var(--jc-grey);
-  text-decoration: line-through;
-}
-
-/* ============================================================
-   HEADINGS - yellow, blue, then default. Structure without noise.
-   ============================================================ */
-
-.markdown-preview-view h1, .markdown-source-view.mod-cm6 .HyperMD-header-1 { color: var(--jc-yellow); }
-.markdown-preview-view h2, .markdown-source-view.mod-cm6 .HyperMD-header-2 { color: var(--jc-blue); }
+a.tag[href="#auctus"]    { color: var(--jc-auctus); }
+a.tag[href="#alt-ego"]   { color: var(--jc-altego); }
+a.tag[href="#compass"]   { color: var(--jc-command); }
+a.tag[href="#superseded"]{ color: var(--jc-none); text-decoration: line-through; }
 
 /* ============================================================
    LEGEND SWATCHES - used by legend.md
@@ -137,7 +186,8 @@ a.tag[href="#superseded"] {
   margin-right: 0.45em;
   vertical-align: -1px;
 }
-.jc-y { background: var(--jc-yellow); }
-.jc-b { background: var(--jc-blue); }
-.jc-r { background: var(--jc-red); }
-.jc-g { background: var(--jc-grey); }
+.jc-y { background: var(--jc-command); }
+.jc-b { background: var(--jc-auctus); }
+.jc-r { background: var(--jc-altego); }
+.jc-g { background: var(--jc-personal); }
+.jc-n { background: var(--jc-none); }

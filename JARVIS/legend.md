@@ -1,34 +1,43 @@
 # Legend
 
-Three primaries and a grey. The color tells you **where a note sits in the pipeline** — raw → page → synthesis — not which agent wrote it.
+One color per lane. Four colors and a grey — nothing else is colored.
 
 | | | |
 |---|---|---|
-| <span class="jc-sw jc-y"></span> | **Yellow** | Act from it |
-| <span class="jc-sw jc-b"></span> | **Blue** | Know it |
-| <span class="jc-sw jc-g"></span> | **Grey** | Not done yet |
-| <span class="jc-sw jc-r"></span> | **Red** | Fix it |
+| <span class="jc-sw jc-y"></span> | **Yellow** | Command — chairman, `index.md`, this file |
+| <span class="jc-sw jc-b"></span> | **Blue** | Auctus — the cashflow business |
+| <span class="jc-sw jc-r"></span> | **Red** | Alt. Ego — the big bet |
+| <span class="jc-sw jc-g"></span> | **Green** | Personal — self, money, network, learning |
+| <span class="jc-sw jc-n"></span> | **Grey** | No lane — raw clips, plumbing, unfiled |
 
 ---
 
-**Yellow — act from it.** `index.md`, this file, `wiki/pages/syntheses/`, and `raw/agents/chairman/`. The top of the stack: the things you read to make a decision, not to learn a fact.
+## Where the lanes show up
 
-Syntheses is at **0 notes** against 215 pages. Nothing has been resolved into a thesis yet — that gap is meant to be visible. `/synthesize` closes it.
+**In the file explorer** — on the agent folders under `wiki/raw/agents/`, because the path is the only place the lane is written down:
 
-**Blue — know it.** Everything in `wiki/pages/`: sources (87), concepts (88), entities (34), people (6). Finished, cited, linked. The type is in the folder name; it doesn't need its own color too.
+- Blue: mercedes, bmw, aston, rolls, cruise, dyno, spotter
+- Red: bugatti, ferrari, midas, pagani, maybach
+- Green: kenny, berkshire, bolt, ford, structuro, ultron, vision, extro
+- Yellow: chairman
+- Grey: hermes-mail, and all of `raw/web`, `raw/manual`, `raw/chats`
 
-**Grey, italic — not done yet.** All of `wiki/raw/` (517): agent briefs, web clips, chats, manual notes. Input, not output. It should look unfinished, because it is.
+**In graph view** — on everything, including pages, because the graph can match on tags. A page tagged `#auctus` turns blue, `#alt-ego` turns red, `#training` / `#philosophy` / `#network` turn green. That's where you see the whole vault split by lane at once.
 
-**Red — fix it.** Loose `.md` files sitting at the vault root with no folder — right now `AI Therapy App.md`, `Chaos Tracker.md`, `today-workout.md`. Ingest them into `wiki/pages/` or move them to `wiki/raw/manual/` and the red goes away.
+## Two deliberate gaps
 
----
+**`wiki/pages/` is uncolored in the explorer.** A page's lane lives in its tags, not its path, so the file tree genuinely can't know it — coloring it would be guessing. Pages read as plain white: finished, lane-agnostic. Use the graph, or search `tag:#auctus`, when you want them split.
 
-Tags render as blue outlined pills; `#superseded` goes grey with a strike-through. H1 yellow, H2 blue, everything below stays default.
+**A page tagged with two lanes gets one color.** Whichever group matches first wins. If that starts mattering, the fix is a `lane:` frontmatter field, not more colors.
+
+## Unfiled
+
+Loose `.md` files at the vault root — `AI Therapy App.md`, `Chaos Tracker.md`, `today-workout.md` — render grey with a dashed underline. No folder, no lane. Ingest them into `wiki/pages/` or move them to `wiki/raw/manual/`.
 
 ## Changing it
 
-Four hex values at the top of `.obsidian/snippets/jarvis-color-system.css` drive everything — change one and every rule using it follows. Graph groups: Settings → Graph view → Groups (three groups, same colors). Obsidian must be **closed** when editing `graph.json` directly, or it overwrites on exit.
+Five hex values at the top of `.obsidian/snippets/jarvis-color-system.css`. Change one and every rule using it follows. Graph groups: Settings → Graph view → Groups. Obsidian must be **closed** when editing `graph.json` directly, or it overwrites on exit.
 
 ## One vault
 
-The vault root is `JARVIS/` — `wiki/` and this file. The rest of the repo (`areas/`, `journal/`, `goals/`, `decisions/`) is JARVIS attention state, handled in Claude Code, deliberately not in Obsidian. A `.obsidian/` appearing at the repo root means the whole repo got opened as a second vault by accident; it's gitignored, delete it.
+Vault root is `JARVIS/` — `wiki/` and this file. The rest of the repo (`areas/`, `journal/`, `goals/`, `decisions/`) is JARVIS attention state, handled in Claude Code, deliberately not in Obsidian. A `.obsidian/` at the repo root means the whole repo got opened as a second vault by accident; it's gitignored, delete it.
