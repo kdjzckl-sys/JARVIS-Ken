@@ -1,1 +1,25 @@
-{}
+{
+  "userIgnoreFilters": [
+    ".claude/",
+    ".github/",
+    ".vscode/",
+    ".tmp/",
+    ".playwright-mcp/",
+    "bin/",
+    "config/",
+    "mcp-servers/",
+    "jarvis-mcp/",
+    "jarvis-mcp-calendly/",
+    "jarvis-mcp-linkedin/",
+    "jarvis-reels/",
+    "jarvis-tts/",
+    "jarvis-ui/",
+    "jarvis-ui-legacy/",
+    "jarvis-voice/",
+    "web/",
+    "runtime/",
+    "node_modules/"
+  ],
+  "showUnsupportedFiles": false,
+  "alwaysUpdateLinks": true
+}

@@ -1,0 +1,386 @@
+/* ============================================================
+   JARVIS COLOR SYSTEM
+   One hue = one lane. See legend.md at the vault root.
+
+   Warm / saturated  -> work you own (areas, goals, decisions)
+   Cool / cyan       -> knowledge (wiki pages)
+   Gold              -> command deck (sacred: compass, memory, today)
+   Slate / dim       -> infrastructure + raw material (recessive on purpose)
+   ============================================================ */
+
+.theme-dark,
+.theme-light {
+  /* command layer */
+  --jc-command:     #FFD23F;  /* compass, memory, today, inbox, _chairman */
+  --jc-money:       #FDE047;  /* finances */
+
+  /* time + intake */
+  --jc-journal:     #3B82F6;  /* journal/ - daily, weekly, learned */
+  --jc-queue:       #7DD3FC;  /* queue/ - clippings waiting on ingest */
+
+  /* commitment */
+  --jc-goals:       #EF4444;  /* goals/ */
+  --jc-decisions:   #F0568C;  /* decisions/ - append-only record */
+
+  /* the two bets */
+  --jc-auctus:      #14B8A6;  /* areas/auctus - cashflow business */
+  --jc-altego:      #A855F7;  /* areas/alt-ego - the big bet */
+  --jc-content:     #C084FC;  /* areas/content, areas/reels - output arm */
+
+  /* career + people */
+  --jc-career:      #FB923C;  /* areas/internships */
+  --jc-network:     #EC4899;  /* areas/network */
+
+  /* self */
+  --jc-self:        #A3E635;  /* health, training, nutrition, personal, family */
+  --jc-learning:    #22C55E;  /* learning, lessons, school, clubs */
+
+  /* knowledge layer (wiki) */
+  --jc-sources:     #0EA5E9;
+  --jc-concepts:    #22D3EE;
+  --jc-entities:    #67E8F9;
+  --jc-people:      #818CF8;
+  --jc-syntheses:   #F1F5F9;  /* rarest + highest value - deliberately brightest */
+  --jc-raw:         #64748B;  /* unprocessed, should look unfinished */
+
+  /* system */
+  --jc-infra:       #94A3B8;  /* bin, runtime, config, docs, projects, jarvis-* */
+  --jc-misfile:     #FB7185;  /* root-level wiki/ = mis-filed briefs, fix these */
+
+  --jc-stripe: 3px;
+}
+
+/* Light theme: same hues, darkened so they hold contrast on white */
+.theme-light {
+  --jc-command:   #B98900;
+  --jc-money:     #A16207;
+  --jc-journal:   #1D4ED8;
+  --jc-queue:     #0284C7;
+  --jc-goals:     #DC2626;
+  --jc-decisions: #BE123C;
+  --jc-auctus:    #0F766E;
+  --jc-altego:    #7E22CE;
+  --jc-content:   #9333EA;
+  --jc-career:    #C2410C;
+  --jc-network:   #BE185D;
+  --jc-self:      #4D7C0F;
+  --jc-learning:  #15803D;
+  --jc-sources:   #0369A1;
+  --jc-concepts:  #0E7490;
+  --jc-entities:  #155E75;
+  --jc-people:    #4338CA;
+  --jc-syntheses: #0F172A;
+  --jc-raw:       #94A3B8;
+  --jc-infra:     #64748B;
+  --jc-misfile:   #E11D48;
+}
+
+/* ------------------------------------------------------------
+   MECHANICS
+   Folder rows get a left stripe + bold colored label.
+   Every file underneath inherits the lane color, slightly softened.
+   ------------------------------------------------------------ */
+
+.nav-folder-title[data-path] {
+  border-left: var(--jc-stripe) solid transparent;
+}
+
+.nav-folder-title[data-path] .tree-item-inner {
+  font-weight: 600;
+}
+
+/* helper: applied by every lane block below */
+.nav-folder-title.jc-lane { border-left-color: var(--jc-lane); }
+
+/* ============================================================
+   LANE ASSIGNMENTS
+   ============================================================ */
+
+/* --- COMMAND DECK: the files that steer everything else ------ */
+.nav-file-title[data-path="compass.md"] .tree-item-inner,
+.nav-file-title[data-path="memory.md"] .tree-item-inner,
+.nav-file-title[data-path="today.md"] .tree-item-inner,
+.nav-file-title[data-path="inbox.md"] .tree-item-inner,
+.nav-file-title[data-path="legend.md"] .tree-item-inner,
+.nav-folder-title[data-path="areas/_chairman"] .tree-item-inner,
+.nav-file-title[data-path^="areas/_chairman/"] .tree-item-inner {
+  color: var(--jc-command);
+  font-weight: 700;
+}
+.nav-folder-title[data-path="areas/_chairman"] { border-left-color: var(--jc-command); }
+
+/* compass is sacred - mark it */
+.nav-file-title[data-path="compass.md"] .tree-item-inner::after {
+  content: " \25C6";
+  opacity: 0.7;
+}
+
+/* --- MONEY --------------------------------------------------- */
+.nav-folder-title[data-path="areas/finances"] .tree-item-inner,
+.nav-file-title[data-path^="areas/finances/"] .tree-item-inner { color: var(--jc-money); }
+.nav-folder-title[data-path="areas/finances"] { border-left-color: var(--jc-money); }
+
+/* --- TIME: journal ------------------------------------------- */
+.nav-folder-title[data-path="journal"] .tree-item-inner,
+.nav-folder-title[data-path^="journal/"] .tree-item-inner,
+.nav-file-title[data-path^="journal/"] .tree-item-inner { color: var(--jc-journal); }
+.nav-folder-title[data-path="journal"],
+.nav-folder-title[data-path^="journal/"] { border-left-color: var(--jc-journal); }
+
+/* --- INTAKE: queue / clippings ------------------------------- */
+.nav-folder-title[data-path="queue"] .tree-item-inner,
+.nav-folder-title[data-path^="queue/"] .tree-item-inner,
+.nav-file-title[data-path^="queue/"] .tree-item-inner { color: var(--jc-queue); }
+.nav-folder-title[data-path="queue"],
+.nav-folder-title[data-path^="queue/"] { border-left-color: var(--jc-queue); }
+
+/* --- COMMITMENT: goals --------------------------------------- */
+.nav-folder-title[data-path="goals"] .tree-item-inner,
+.nav-folder-title[data-path^="goals/"] .tree-item-inner,
+.nav-file-title[data-path^="goals/"] .tree-item-inner { color: var(--jc-goals); }
+.nav-folder-title[data-path="goals"],
+.nav-folder-title[data-path^="goals/"] { border-left-color: var(--jc-goals); }
+
+/* retired goals fade back */
+.nav-file-title[data-path^="goals/done/"] .tree-item-inner { opacity: 0.45; }
+
+/* --- COMMITMENT: decisions (append-only) --------------------- */
+.nav-folder-title[data-path="decisions"] .tree-item-inner,
+.nav-file-title[data-path^="decisions/"] .tree-item-inner { color: var(--jc-decisions); }
+.nav-folder-title[data-path="decisions"] { border-left-color: var(--jc-decisions); }
+
+/* --- AUCTUS -------------------------------------------------- */
+.nav-folder-title[data-path="areas/auctus"] .tree-item-inner,
+.nav-folder-title[data-path^="areas/auctus/"] .tree-item-inner,
+.nav-file-title[data-path^="areas/auctus/"] .tree-item-inner { color: var(--jc-auctus); }
+.nav-folder-title[data-path="areas/auctus"],
+.nav-folder-title[data-path^="areas/auctus/"] { border-left-color: var(--jc-auctus); }
+
+/* --- ALT. EGO ------------------------------------------------ */
+.nav-folder-title[data-path="areas/alt-ego"] .tree-item-inner,
+.nav-folder-title[data-path^="areas/alt-ego/"] .tree-item-inner,
+.nav-file-title[data-path^="areas/alt-ego/"] .tree-item-inner { color: var(--jc-altego); }
+.nav-folder-title[data-path="areas/alt-ego"],
+.nav-folder-title[data-path^="areas/alt-ego/"] { border-left-color: var(--jc-altego); }
+
+/* --- CONTENT / REELS (output arm of both bets) --------------- */
+.nav-folder-title[data-path="areas/content"] .tree-item-inner,
+.nav-file-title[data-path^="areas/content/"] .tree-item-inner,
+.nav-folder-title[data-path="areas/reels"] .tree-item-inner,
+.nav-file-title[data-path^="areas/reels/"] .tree-item-inner { color: var(--jc-content); }
+.nav-folder-title[data-path="areas/content"],
+.nav-folder-title[data-path="areas/reels"] { border-left-color: var(--jc-content); }
+
+/* --- CAREER: internships ------------------------------------- */
+.nav-folder-title[data-path="areas/internships"] .tree-item-inner,
+.nav-folder-title[data-path^="areas/internships/"] .tree-item-inner,
+.nav-file-title[data-path^="areas/internships/"] .tree-item-inner { color: var(--jc-career); }
+.nav-folder-title[data-path="areas/internships"],
+.nav-folder-title[data-path^="areas/internships/"] { border-left-color: var(--jc-career); }
+
+/* --- NETWORK ------------------------------------------------- */
+.nav-folder-title[data-path="areas/network"] .tree-item-inner,
+.nav-file-title[data-path^="areas/network/"] .tree-item-inner { color: var(--jc-network); }
+.nav-folder-title[data-path="areas/network"] { border-left-color: var(--jc-network); }
+
+/* --- SELF: body + personal ----------------------------------- */
+.nav-folder-title[data-path="areas/health"] .tree-item-inner,
+.nav-file-title[data-path^="areas/health/"] .tree-item-inner,
+.nav-folder-title[data-path="areas/training"] .tree-item-inner,
+.nav-file-title[data-path^="areas/training/"] .tree-item-inner,
+.nav-folder-title[data-path="areas/nutrition"] .tree-item-inner,
+.nav-file-title[data-path^="areas/nutrition/"] .tree-item-inner,
+.nav-folder-title[data-path="areas/family"] .tree-item-inner,
+.nav-file-title[data-path^="areas/family/"] .tree-item-inner,
+.nav-folder-title[data-path="areas/personal"] .tree-item-inner,
+.nav-folder-title[data-path^="areas/personal/"] .tree-item-inner,
+.nav-file-title[data-path^="areas/personal/"] .tree-item-inner { color: var(--jc-self); }
+.nav-folder-title[data-path="areas/health"],
+.nav-folder-title[data-path="areas/training"],
+.nav-folder-title[data-path="areas/nutrition"],
+.nav-folder-title[data-path="areas/family"],
+.nav-folder-title[data-path="areas/personal"],
+.nav-folder-title[data-path^="areas/personal/"] { border-left-color: var(--jc-self); }
+
+/* --- LEARNING ------------------------------------------------ */
+.nav-folder-title[data-path="areas/learning"] .tree-item-inner,
+.nav-folder-title[data-path^="areas/learning/"] .tree-item-inner,
+.nav-file-title[data-path^="areas/learning/"] .tree-item-inner,
+.nav-folder-title[data-path="areas/school"] .tree-item-inner,
+.nav-file-title[data-path^="areas/school/"] .tree-item-inner,
+.nav-folder-title[data-path="areas/clubs"] .tree-item-inner,
+.nav-file-title[data-path^="areas/clubs/"] .tree-item-inner,
+.nav-folder-title[data-path="lessons"] .tree-item-inner,
+.nav-folder-title[data-path^="lessons/"] .tree-item-inner,
+.nav-file-title[data-path^="lessons/"] .tree-item-inner { color: var(--jc-learning); }
+.nav-folder-title[data-path="areas/learning"],
+.nav-folder-title[data-path^="areas/learning/"],
+.nav-folder-title[data-path="areas/school"],
+.nav-folder-title[data-path="areas/clubs"],
+.nav-folder-title[data-path="lessons"],
+.nav-folder-title[data-path^="lessons/"] { border-left-color: var(--jc-learning); }
+
+/* ============================================================
+   KNOWLEDGE LAYER - JARVIS/wiki
+   ============================================================ */
+
+.nav-folder-title[data-path="JARVIS/wiki/pages/sources"] .tree-item-inner,
+.nav-file-title[data-path^="JARVIS/wiki/pages/sources/"] .tree-item-inner { color: var(--jc-sources); }
+.nav-folder-title[data-path="JARVIS/wiki/pages/sources"] { border-left-color: var(--jc-sources); }
+
+.nav-folder-title[data-path="JARVIS/wiki/pages/concepts"] .tree-item-inner,
+.nav-file-title[data-path^="JARVIS/wiki/pages/concepts/"] .tree-item-inner { color: var(--jc-concepts); }
+.nav-folder-title[data-path="JARVIS/wiki/pages/concepts"] { border-left-color: var(--jc-concepts); }
+
+.nav-folder-title[data-path="JARVIS/wiki/pages/entities"] .tree-item-inner,
+.nav-file-title[data-path^="JARVIS/wiki/pages/entities/"] .tree-item-inner { color: var(--jc-entities); }
+.nav-folder-title[data-path="JARVIS/wiki/pages/entities"] { border-left-color: var(--jc-entities); }
+
+.nav-folder-title[data-path="JARVIS/wiki/pages/people"] .tree-item-inner,
+.nav-file-title[data-path^="JARVIS/wiki/pages/people/"] .tree-item-inner { color: var(--jc-people); }
+.nav-folder-title[data-path="JARVIS/wiki/pages/people"] { border-left-color: var(--jc-people); }
+
+.nav-folder-title[data-path="JARVIS/wiki/pages/syntheses"] .tree-item-inner,
+.nav-file-title[data-path^="JARVIS/wiki/pages/syntheses/"] .tree-item-inner {
+  color: var(--jc-syntheses);
+  font-weight: 600;
+}
+.nav-folder-title[data-path="JARVIS/wiki/pages/syntheses"] { border-left-color: var(--jc-syntheses); }
+
+/* raw = unprocessed input. Recessive by design - it should read as "not done yet". */
+.nav-folder-title[data-path="JARVIS/wiki/raw"] .tree-item-inner,
+.nav-folder-title[data-path^="JARVIS/wiki/raw/"] .tree-item-inner,
+.nav-file-title[data-path^="JARVIS/wiki/raw/"] .tree-item-inner {
+  color: var(--jc-raw);
+  font-style: italic;
+}
+.nav-folder-title[data-path="JARVIS/wiki/raw"],
+.nav-folder-title[data-path^="JARVIS/wiki/raw/"] { border-left-color: var(--jc-raw); }
+
+/* ============================================================
+   SYSTEM / INFRA - present but quiet
+   ============================================================ */
+
+.nav-folder-title[data-path="bin"] .tree-item-inner,
+.nav-file-title[data-path^="bin/"] .tree-item-inner,
+.nav-folder-title[data-path="docs"] .tree-item-inner,
+.nav-file-title[data-path^="docs/"] .tree-item-inner,
+.nav-folder-title[data-path="config"] .tree-item-inner,
+.nav-folder-title[data-path="runtime"] .tree-item-inner,
+.nav-file-title[data-path^="runtime/"] .tree-item-inner,
+.nav-folder-title[data-path="projects"] .tree-item-inner,
+.nav-file-title[data-path^="projects/"] .tree-item-inner,
+.nav-folder-title[data-path="research"] .tree-item-inner,
+.nav-folder-title[data-path="compass_archive"] .tree-item-inner,
+.nav-file-title[data-path^="compass_archive/"] .tree-item-inner,
+.nav-folder-title[data-path="areas/jarvis-ui"] .tree-item-inner,
+.nav-file-title[data-path^="areas/jarvis-ui/"] .tree-item-inner,
+.nav-folder-title[data-path="areas/jarvis-voice"] .tree-item-inner,
+.nav-file-title[data-path^="areas/jarvis-voice/"] .tree-item-inner,
+.nav-folder-title[data-path^="jarvis-"] .tree-item-inner,
+.nav-folder-title[data-path="web"] .tree-item-inner,
+.nav-folder-title[data-path="mcp-servers"] .tree-item-inner,
+.nav-folder-title[data-path=".claude"] .tree-item-inner {
+  color: var(--jc-infra);
+}
+.nav-folder-title[data-path="bin"],
+.nav-folder-title[data-path="docs"],
+.nav-folder-title[data-path="config"],
+.nav-folder-title[data-path="runtime"],
+.nav-folder-title[data-path="projects"],
+.nav-folder-title[data-path="research"],
+.nav-folder-title[data-path="compass_archive"],
+.nav-folder-title[data-path="areas/jarvis-ui"],
+.nav-folder-title[data-path="areas/jarvis-voice"],
+.nav-folder-title[data-path^="jarvis-"],
+.nav-folder-title[data-path="web"],
+.nav-folder-title[data-path="mcp-servers"],
+.nav-folder-title[data-path=".claude"] { border-left-color: var(--jc-infra); }
+
+/* Root-level wiki/ is the known mis-file bug: dispatch briefs landing outside
+   the Obsidian vault. Flagged loud on purpose - relocate to JARVIS/wiki/. */
+.nav-folder-title[data-path="wiki"] .tree-item-inner,
+.nav-file-title[data-path^="wiki/"] .tree-item-inner { color: var(--jc-misfile); }
+.nav-folder-title[data-path="wiki"] { border-left-color: var(--jc-misfile); }
+.nav-folder-title[data-path="wiki"] .tree-item-inner::after {
+  content: " \2014 mis-filed, move to JARVIS/wiki/";
+  font-size: 0.75em;
+  opacity: 0.65;
+  font-weight: 400;
+}
+
+/* excluded (infra) files stay legible instead of near-invisible */
+.nav-file-title.is-user-ignored,
+.nav-folder-title.is-user-ignored { opacity: 0.5; }
+
+/* ============================================================
+   TAG COLORS - reading view + rendered tags
+   ============================================================ */
+
+a.tag[href="#auctus"]      { color: var(--jc-auctus);   border-color: var(--jc-auctus); }
+a.tag[href="#alt-ego"]     { color: var(--jc-altego);   border-color: var(--jc-altego); }
+a.tag[href="#jarvis"]      { color: var(--jc-infra);    border-color: var(--jc-infra); }
+a.tag[href="#security"]    { color: var(--jc-goals);    border-color: var(--jc-goals); }
+a.tag[href="#training"],
+a.tag[href="#nutrition"]   { color: var(--jc-self);     border-color: var(--jc-self); }
+a.tag[href="#network"],
+a.tag[href="#extro"]       { color: var(--jc-network);  border-color: var(--jc-network); }
+a.tag[href="#philosophy"],
+a.tag[href="#psychology"]  { color: var(--jc-learning); border-color: var(--jc-learning); }
+a.tag[href="#compass"]     { color: var(--jc-command);  border-color: var(--jc-command); }
+a.tag[href="#real-estate"],
+a.tag[href="#lead-gen"]    { color: var(--jc-auctus);   border-color: var(--jc-auctus); }
+a.tag[href="#superseded"] {
+  color: var(--jc-raw);
+  border-color: var(--jc-raw);
+  text-decoration: line-through;
+}
+
+a.tag {
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 0 5px;
+  background: transparent;
+}
+
+/* ============================================================
+   HEADINGS - consistent hierarchy across every note
+   ============================================================ */
+
+.markdown-preview-view h1, .markdown-source-view.mod-cm6 .HyperMD-header-1 { color: var(--jc-command); }
+.markdown-preview-view h2, .markdown-source-view.mod-cm6 .HyperMD-header-2 { color: var(--jc-sources); }
+.markdown-preview-view h3, .markdown-source-view.mod-cm6 .HyperMD-header-3 { color: var(--jc-concepts); }
+
+/* ============================================================
+   LEGEND SWATCHES - used by legend.md
+   ============================================================ */
+
+.jc-sw {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  border-radius: 3px;
+  margin-right: 0.45em;
+  vertical-align: -1px;
+}
+.jc-command   { background: var(--jc-command); }
+.jc-money     { background: var(--jc-money); }
+.jc-journal   { background: var(--jc-journal); }
+.jc-queue     { background: var(--jc-queue); }
+.jc-goals     { background: var(--jc-goals); }
+.jc-decisions { background: var(--jc-decisions); }
+.jc-auctus    { background: var(--jc-auctus); }
+.jc-altego    { background: var(--jc-altego); }
+.jc-contentc  { background: var(--jc-content); }
+.jc-career    { background: var(--jc-career); }
+.jc-network   { background: var(--jc-network); }
+.jc-self      { background: var(--jc-self); }
+.jc-learning  { background: var(--jc-learning); }
+.jc-sources   { background: var(--jc-sources); }
+.jc-concepts  { background: var(--jc-concepts); }
+.jc-entities  { background: var(--jc-entities); }
+.jc-people    { background: var(--jc-people); }
+.jc-syntheses { background: var(--jc-syntheses); }
+.jc-raw       { background: var(--jc-raw); }
+.jc-infra     { background: var(--jc-infra); }
+.jc-misfile   { background: var(--jc-misfile); }

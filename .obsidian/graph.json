@@ -2,11 +2,92 @@
   "collapse-filter": false,
   "search": "",
   "showTags": true,
-  "showAttachments": true,
+  "showAttachments": false,
   "hideUnresolved": false,
   "showOrphans": true,
-  "collapse-color-groups": true,
-  "colorGroups": [],
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "file:compass.md OR file:memory.md OR file:today.md OR file:inbox.md OR file:legend.md OR path:areas/_chairman",
+      "color": { "a": 1, "rgb": 16765503 }
+    },
+    {
+      "query": "path:areas/finances",
+      "color": { "a": 1, "rgb": 16638023 }
+    },
+    {
+      "query": "path:journal/",
+      "color": { "a": 1, "rgb": 3900150 }
+    },
+    {
+      "query": "path:queue/",
+      "color": { "a": 1, "rgb": 8246268 }
+    },
+    {
+      "query": "path:goals/",
+      "color": { "a": 1, "rgb": 15680580 }
+    },
+    {
+      "query": "path:decisions/",
+      "color": { "a": 1, "rgb": 15750796 }
+    },
+    {
+      "query": "path:areas/auctus",
+      "color": { "a": 1, "rgb": 1357990 }
+    },
+    {
+      "query": "path:areas/alt-ego",
+      "color": { "a": 1, "rgb": 11032055 }
+    },
+    {
+      "query": "path:areas/content OR path:areas/reels",
+      "color": { "a": 1, "rgb": 12616956 }
+    },
+    {
+      "query": "path:areas/internships",
+      "color": { "a": 1, "rgb": 16486972 }
+    },
+    {
+      "query": "path:areas/network",
+      "color": { "a": 1, "rgb": 15485081 }
+    },
+    {
+      "query": "path:areas/health OR path:areas/training OR path:areas/nutrition OR path:areas/personal OR path:areas/family",
+      "color": { "a": 1, "rgb": 10741301 }
+    },
+    {
+      "query": "path:areas/learning OR path:areas/school OR path:areas/clubs OR path:lessons/",
+      "color": { "a": 1, "rgb": 2278750 }
+    },
+    {
+      "query": "path:wiki/pages/sources",
+      "color": { "a": 1, "rgb": 959977 }
+    },
+    {
+      "query": "path:wiki/pages/concepts",
+      "color": { "a": 1, "rgb": 2282478 }
+    },
+    {
+      "query": "path:wiki/pages/entities",
+      "color": { "a": 1, "rgb": 6809849 }
+    },
+    {
+      "query": "path:wiki/pages/people",
+      "color": { "a": 1, "rgb": 8490232 }
+    },
+    {
+      "query": "path:wiki/pages/syntheses",
+      "color": { "a": 1, "rgb": 15857145 }
+    },
+    {
+      "query": "path:wiki/raw",
+      "color": { "a": 1, "rgb": 6583435 }
+    },
+    {
+      "query": "path:bin/ OR path:docs/ OR path:runtime/ OR path:projects/ OR path:areas/jarvis-",
+      "color": { "a": 1, "rgb": 9741240 }
+    }
+  ],
   "collapse-display": false,
   "showArrow": false,
   "textFadeMultiplier": 0,

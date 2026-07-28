@@ -5,49 +5,35 @@
   "showAttachments": false,
   "hideUnresolved": false,
   "showOrphans": true,
-  "collapse-color-groups": true,
+  "collapse-color-groups": false,
   "colorGroups": [
     {
-      "query": "path:wiki/pages/entities  path:wiki/pages/entities  ",
-      "color": {
-        "a": 1,
-        "rgb": 14701138
-      }
+      "query": "path:wiki/pages/sources",
+      "color": { "a": 1, "rgb": 959977 }
     },
     {
-      "query": "path:wiki/pages/syntheses  ",
-      "color": {
-        "a": 1,
-        "rgb": 14725458
-      }
+      "query": "path:wiki/pages/concepts",
+      "color": { "a": 1, "rgb": 2282478 }
     },
     {
-      "query": "path:wiki/pages/concepts  ",
-      "color": {
-        "a": 1,
-        "rgb": 65378
-      }
+      "query": "path:wiki/pages/entities",
+      "color": { "a": 1, "rgb": 6809849 }
     },
     {
-      "query": "path:wiki/pages/people  ",
-      "color": {
-        "a": 1,
-        "rgb": 16743168
-      }
+      "query": "path:wiki/pages/people",
+      "color": { "a": 1, "rgb": 8490232 }
     },
     {
-      "query": "path:wiki/pages/sources  ",
-      "color": {
-        "a": 1,
-        "rgb": 46079
-      }
+      "query": "path:wiki/pages/syntheses",
+      "color": { "a": 1, "rgb": 15857145 }
     },
     {
-      "query": "path:Clippings  ",
-      "color": {
-        "a": 1,
-        "rgb": 5419488
-      }
+      "query": "path:wiki/raw",
+      "color": { "a": 1, "rgb": 6583435 }
+    },
+    {
+      "query": "path:Clippings",
+      "color": { "a": 1, "rgb": 8246268 }
     }
   ],
   "collapse-display": true,

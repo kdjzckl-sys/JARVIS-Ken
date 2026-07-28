@@ -1,0 +1,79 @@
+/* ============================================================
+   JARVIS COLOR SYSTEM - wiki-only vault
+   Mirrors the knowledge-layer colors from the root JARVIS vault
+   so the wiki reads identically whichever vault you open.
+   Full legend: legend.md in the root vault.
+   ============================================================ */
+
+.theme-dark,
+.theme-light {
+  --jc-sources:   #0EA5E9;
+  --jc-concepts:  #22D3EE;
+  --jc-entities:  #67E8F9;
+  --jc-people:    #818CF8;
+  --jc-syntheses: #F1F5F9;
+  --jc-raw:       #64748B;
+  --jc-queue:     #7DD3FC;
+  --jc-stripe: 3px;
+}
+
+.theme-light {
+  --jc-sources:   #0369A1;
+  --jc-concepts:  #0E7490;
+  --jc-entities:  #155E75;
+  --jc-people:    #4338CA;
+  --jc-syntheses: #0F172A;
+  --jc-raw:       #94A3B8;
+  --jc-queue:     #0284C7;
+}
+
+.nav-folder-title[data-path] { border-left: var(--jc-stripe) solid transparent; }
+.nav-folder-title[data-path] .tree-item-inner { font-weight: 600; }
+
+.nav-folder-title[data-path="wiki/pages/sources"] .tree-item-inner,
+.nav-file-title[data-path^="wiki/pages/sources/"] .tree-item-inner { color: var(--jc-sources); }
+.nav-folder-title[data-path="wiki/pages/sources"] { border-left-color: var(--jc-sources); }
+
+.nav-folder-title[data-path="wiki/pages/concepts"] .tree-item-inner,
+.nav-file-title[data-path^="wiki/pages/concepts/"] .tree-item-inner { color: var(--jc-concepts); }
+.nav-folder-title[data-path="wiki/pages/concepts"] { border-left-color: var(--jc-concepts); }
+
+.nav-folder-title[data-path="wiki/pages/entities"] .tree-item-inner,
+.nav-file-title[data-path^="wiki/pages/entities/"] .tree-item-inner { color: var(--jc-entities); }
+.nav-folder-title[data-path="wiki/pages/entities"] { border-left-color: var(--jc-entities); }
+
+.nav-folder-title[data-path="wiki/pages/people"] .tree-item-inner,
+.nav-file-title[data-path^="wiki/pages/people/"] .tree-item-inner { color: var(--jc-people); }
+.nav-folder-title[data-path="wiki/pages/people"] { border-left-color: var(--jc-people); }
+
+.nav-folder-title[data-path="wiki/pages/syntheses"] .tree-item-inner,
+.nav-file-title[data-path^="wiki/pages/syntheses/"] .tree-item-inner {
+  color: var(--jc-syntheses);
+  font-weight: 600;
+}
+.nav-folder-title[data-path="wiki/pages/syntheses"] { border-left-color: var(--jc-syntheses); }
+
+.nav-folder-title[data-path="wiki/raw"] .tree-item-inner,
+.nav-folder-title[data-path^="wiki/raw/"] .tree-item-inner,
+.nav-file-title[data-path^="wiki/raw/"] .tree-item-inner {
+  color: var(--jc-raw);
+  font-style: italic;
+}
+.nav-folder-title[data-path="wiki/raw"],
+.nav-folder-title[data-path^="wiki/raw/"] { border-left-color: var(--jc-raw); }
+
+.nav-folder-title[data-path="Clippings"] .tree-item-inner,
+.nav-file-title[data-path^="Clippings/"] .tree-item-inner { color: var(--jc-queue); }
+.nav-folder-title[data-path="Clippings"] { border-left-color: var(--jc-queue); }
+
+a.tag {
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 0 5px;
+  background: transparent;
+}
+a.tag[href="#superseded"] {
+  color: var(--jc-raw);
+  border-color: var(--jc-raw);
+  text-decoration: line-through;
+}
