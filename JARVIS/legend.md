@@ -1,63 +1,34 @@
-# Legend — vault color system
+# Legend
 
-This vault is `JARVIS/` — the wiki, and the only Obsidian vault. One hue, one lane: the color tells you what a file *is* before you read its name, in the file explorer and in graph view.
+Three primaries and a grey. The color tells you **where a note sits in the pipeline** — raw → page → synthesis — not which agent wrote it.
 
-Colors come from the `jarvis-color-system` snippet (Settings → Appearance → CSS snippets) and Settings → Graph view → Groups. Both are on.
-
----
-
-## The rule
-
-| Reads as | Means |
-|---|---|
-| **Cool cyan** | Finished knowledge — a page in `wiki/pages/` |
-| **Grey italic** | Raw, unprocessed input — `wiki/raw/` |
-| **Domain hue** | Which lane a brief belongs to — the agent folders inside `wiki/raw/agents/` |
-| **Gold** | The way in — `index.md`, `legend.md`, chairman |
+| | | |
+|---|---|---|
+| <span class="jc-sw jc-y"></span> | **Yellow** | Act from it |
+| <span class="jc-sw jc-b"></span> | **Blue** | Know it |
+| <span class="jc-sw jc-g"></span> | **Grey** | Not done yet |
+| <span class="jc-sw jc-r"></span> | **Red** | Fix it |
 
 ---
 
-## Finished pages — `wiki/pages/` · 215 total
+**Yellow — act from it.** `index.md`, this file, `wiki/pages/syntheses/`, and `raw/agents/chairman/`. The top of the stack: the things you read to make a decision, not to learn a fact.
 
-<span class="jc-sw jc-c-sources"></span> **Sky — `sources/` · 87.** What was said, with a citation.
-<span class="jc-sw jc-c-concepts"></span> **Cyan — `concepts/` · 88.** Ideas, frameworks, mental models.
-<span class="jc-sw jc-c-entities"></span> **Pale cyan — `entities/` · 34.** Companies, products, institutions.
-<span class="jc-sw jc-c-people"></span> **Indigo — `people/` · 6.** Humans. Deliberately off the cyan ramp so a person never reads as a company.
-<span class="jc-sw jc-c-syntheses"></span> **Near-white, bold — `syntheses/` · 0.** The rarest and highest-value page type, so it gets the brightest color. An empty syntheses folder against 215 pages means nothing has been resolved into a thesis yet. That gap is now visible every time you open the vault. `/synthesize` closes it.
+Syntheses is at **0 notes** against 215 pages. Nothing has been resolved into a thesis yet — that gap is meant to be visible. `/synthesize` closes it.
 
----
+**Blue — know it.** Everything in `wiki/pages/`: sources (87), concepts (88), entities (34), people (6). Finished, cited, linked. The type is in the folder name; it doesn't need its own color too.
 
-## Raw input — `wiki/raw/` · 517 total
+**Grey, italic — not done yet.** All of `wiki/raw/` (517): agent briefs, web clips, chats, manual notes. Input, not output. It should look unfinished, because it is.
 
-<span class="jc-sw jc-c-raw"></span> Everything here renders **grey and italic**. It's input, not output — it should look unfinished, because it is. `wiki/raw/web/` (198 clips), `manual/`, `chats/`.
-
-Agent brief folders under `raw/agents/` (316 briefs) break the grey and carry their domain color, so the biggest folder in the vault stays navigable:
-
-<span class="jc-sw jc-c-command"></span> **Gold — chairman.** The daily executive read.
-<span class="jc-sw jc-c-auctus"></span> **Teal — Auctus.** mercedes, bmw, aston, rolls, cruise, dyno, spotter.
-<span class="jc-sw jc-c-altego"></span> **Violet — Alt. Ego.** bugatti, ferrari, midas, pagani, maybach.
-<span class="jc-sw jc-c-self"></span> **Lime — personal.** berkshire, bolt, ford, kenny (105 briefs, the largest), structuro, ultron, vision.
-<span class="jc-sw jc-c-network"></span> **Pink — extro.** Relationships.
-<span class="jc-sw jc-c-infra"></span> **Slate — hermes-mail.** Plumbing.
+**Red — fix it.** Loose `.md` files sitting at the vault root with no folder — right now `AI Therapy App.md`, `Chaos Tracker.md`, `today-workout.md`. Ingest them into `wiki/pages/` or move them to `wiki/raw/manual/` and the red goes away.
 
 ---
 
-## Unfiled
+Tags render as blue outlined pills; `#superseded` goes grey with a strike-through. H1 yellow, H2 blue, everything below stays default.
 
-Loose `.md` files sitting at the vault root — currently `AI Therapy App.md`, `Chaos Tracker.md`, `today-workout.md` — render **rose with a dashed underline**. They have no home yet. Either ingest them into `wiki/pages/` or move them into `wiki/raw/manual/`. The dashed underline disappears once they're filed.
+## Changing it
 
-## Tags
+Four hex values at the top of `.obsidian/snippets/jarvis-color-system.css` drive everything — change one and every rule using it follows. Graph groups: Settings → Graph view → Groups (three groups, same colors). Obsidian must be **closed** when editing `graph.json` directly, or it overwrites on exit.
 
-Rendered tags are outlined in their lane color: `#auctus` / `#real-estate` / `#lead-gen` teal, `#alt-ego` violet, `#training` / `#nutrition` lime, `#network` / `#extro` pink, `#philosophy` / `#psychology` cyan, `#compass` gold, `#jarvis` / `#security` / `#infrastructure` slate. `#superseded` renders grey with a strike-through.
+## One vault
 
-## Headings
-
-H1 gold, H2 sky, H3 cyan — the same hierarchy in every note, so structure is readable without reading words.
-
----
-
-## Notes
-
-- **One vault.** The vault root is `JARVIS/`, which holds `wiki/` and this file. The rest of the repo — `areas/`, `journal/`, `goals/`, `decisions/` — is JARVIS attention state, read and written by Claude Code, not browsed in Obsidian. That split is by design: the wiki owns long-lived knowledge, JARVIS owns short-lived attention.
-- **If a `.obsidian/` folder appears at the repo root**, the whole repo got opened as a second vault by accident. It's gitignored; delete it.
-- **Changing colors:** every value is a CSS variable at the top of `.obsidian/snippets/jarvis-color-system.css`. Change one variable and every rule using it follows. Graph groups live in Settings → Graph view → Groups.
+The vault root is `JARVIS/` — `wiki/` and this file. The rest of the repo (`areas/`, `journal/`, `goals/`, `decisions/`) is JARVIS attention state, handled in Claude Code, deliberately not in Obsidian. A `.obsidian/` appearing at the repo root means the whole repo got opened as a second vault by accident; it's gitignored, delete it.

@@ -1,4 +1,4 @@
-﻿# Today's Workout
+# Today's Workout
 
 JARVIS -- Training for Thursday, 2026-07-16  (cut phase)
 

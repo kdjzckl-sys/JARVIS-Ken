@@ -212,8 +212,11 @@
       "bases:Create new base": false
     }
   },
-  "active": "4ca32c78318b6119",
+  "active": "d67956720d37fc96",
   "lastOpenFiles": [
+    "Chaos Tracker.md",
+    "AI Therapy App.md",
+    "today-workout.md",
     "wiki/raw/web/2026-07-06-show-hn-agent-draw-an-agent-draws-while-you-talk-built-on-tl.md",
     "wiki/raw/web/2026-07-12-automation-without-understanding.md",
     "wiki/raw/web/2026-07-12-migrating-a-production-ai-agent-to-gpt-5-6-2-2x-faster-27-ch.md",
@@ -227,11 +230,9 @@
     "wiki/raw/agents/kenny/2026-07-12-markets-close.md.tmp.40152.11cb28e6c5c5",
     "wiki/raw/agents/kenny/2026-07-12-markets-preclose.md",
     "wiki/raw/agents/ultron/2026-07-11-rev-engine-funnel.md.tmp.3516.1d2acbfa4fd2",
-    "AI Therapy App.md",
     "wiki/raw/agents/aston/2026-07-12-auctus-feedback-loop-re-hooks.md",
     "wiki/raw/agents/ultron/2026-07-11-rev-engine-neon-backend.md",
     "Untitled.canvas",
-    "today-workout.md",
     "Untitled 1.base",
     "wiki/raw/agents/structuro/2026-05-29-athlete-who-trains.md",
     "Untitled.base",
@@ -246,7 +247,6 @@
     "wiki/raw/web/2026-07-03-learning-based-multi-agent-race-strategies-in-formula-1.md",
     "wiki/raw/web/2026-07-03-claude-please-stop-trying-to-memorize-random-crap.md",
     "wiki/raw/web/2026-07-03-ai-saves-about-3-of-your-hours-and-almost-none-of-it-reaches.md",
-    "wiki/raw/agents/kenny/2026-07-01-markets-postclose.md",
     "wiki/raw/agents/ultron/2026-07-01-jarvis-cockpit-csrf-hardening.md.tmp.36996.d9b93e00c998",
     "graphify-out/obsidian/graph.canvas",
     "graphify-out/obsidian",
