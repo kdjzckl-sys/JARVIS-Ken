@@ -1,34 +1,82 @@
 /* ============================================================
-   JARVIS COLOR SYSTEM - wiki-only vault
-   Mirrors the knowledge-layer colors from the root JARVIS vault
-   so the wiki reads identically whichever vault you open.
-   Full legend: legend.md in the root vault.
+   JARVIS COLOR SYSTEM
+   Vault root = JARVIS/ (the wiki). This is the only vault.
+   One hue = one lane. Full key: legend.md at the vault root.
+
+   Cool cyan  -> finished knowledge (wiki/pages)
+   Grey italic-> raw, unprocessed input (wiki/raw)
+   Domain hue -> which agent produced a brief (wiki/raw/agents/*)
    ============================================================ */
 
 .theme-dark,
 .theme-light {
-  --jc-sources:   #0EA5E9;
-  --jc-concepts:  #22D3EE;
-  --jc-entities:  #67E8F9;
-  --jc-people:    #818CF8;
-  --jc-syntheses: #F1F5F9;
-  --jc-raw:       #64748B;
-  --jc-queue:     #7DD3FC;
+  /* knowledge layer - finished pages */
+  --jc-sources:   #0EA5E9;  /* what was said, with a citation */
+  --jc-concepts:  #22D3EE;  /* ideas, frameworks, mental models */
+  --jc-entities:  #67E8F9;  /* companies, products, institutions */
+  --jc-people:    #818CF8;  /* humans */
+  --jc-syntheses: #F1F5F9;  /* rarest + highest value - brightest on purpose */
+  --jc-index:     #FFD23F;  /* index.md, the way in */
+  --jc-unfiled:   #FB7185;  /* loose notes at the vault root - file or ingest */
+
+  /* raw layer */
+  --jc-raw:       #64748B;  /* unprocessed - should look unfinished */
+
+  /* domain hues, used on agent folders inside raw/ */
+  --jc-command:   #FFD23F;  /* chairman */
+  --jc-auctus:    #14B8A6;  /* cashflow business */
+  --jc-altego:    #A855F7;  /* the big bet */
+  --jc-self:      #A3E635;  /* personal agent lane */
+  --jc-network:   #EC4899;  /* relationships */
+  --jc-infra:     #94A3B8;  /* plumbing */
+
   --jc-stripe: 3px;
 }
 
+/* Light theme: same hues, darkened to hold contrast on white */
 .theme-light {
   --jc-sources:   #0369A1;
   --jc-concepts:  #0E7490;
   --jc-entities:  #155E75;
   --jc-people:    #4338CA;
   --jc-syntheses: #0F172A;
+  --jc-index:     #B98900;
+  --jc-unfiled:   #E11D48;
   --jc-raw:       #94A3B8;
-  --jc-queue:     #0284C7;
+  --jc-command:   #B98900;
+  --jc-auctus:    #0F766E;
+  --jc-altego:    #7E22CE;
+  --jc-self:      #4D7C0F;
+  --jc-network:   #BE185D;
+  --jc-infra:     #64748B;
 }
+
+/* ------------------------------------------------------------
+   MECHANICS
+   Folder rows get a left stripe + bold colored label.
+   Files underneath inherit their lane color.
+   ------------------------------------------------------------ */
 
 .nav-folder-title[data-path] { border-left: var(--jc-stripe) solid transparent; }
 .nav-folder-title[data-path] .tree-item-inner { font-weight: 600; }
+
+/* ============================================================
+   KNOWLEDGE LAYER - wiki/pages
+   ============================================================ */
+
+.nav-file-title[data-path="wiki/index.md"] .tree-item-inner,
+.nav-file-title[data-path="legend.md"] .tree-item-inner {
+  color: var(--jc-index);
+  font-weight: 700;
+}
+
+/* Loose notes sitting at the vault root (no folder in their path) are unfiled.
+   Dashed underline so they nag until they're ingested or moved into wiki/. */
+.nav-file-title[data-path$=".md"]:not([data-path*="/"]):not([data-path="legend.md"]) .tree-item-inner {
+  color: var(--jc-unfiled);
+  text-decoration: underline dashed;
+  text-underline-offset: 3px;
+}
 
 .nav-folder-title[data-path="wiki/pages/sources"] .tree-item-inner,
 .nav-file-title[data-path^="wiki/pages/sources/"] .tree-item-inner { color: var(--jc-sources); }
@@ -53,6 +101,11 @@
 }
 .nav-folder-title[data-path="wiki/pages/syntheses"] { border-left-color: var(--jc-syntheses); }
 
+/* ============================================================
+   RAW LAYER - wiki/raw
+   Grey + italic across the board: this is input, not output.
+   ============================================================ */
+
 .nav-folder-title[data-path="wiki/raw"] .tree-item-inner,
 .nav-folder-title[data-path^="wiki/raw/"] .tree-item-inner,
 .nav-file-title[data-path^="wiki/raw/"] .tree-item-inner {
@@ -62,9 +115,88 @@
 .nav-folder-title[data-path="wiki/raw"],
 .nav-folder-title[data-path^="wiki/raw/"] { border-left-color: var(--jc-raw); }
 
-.nav-folder-title[data-path="Clippings"] .tree-item-inner,
-.nav-file-title[data-path^="Clippings/"] .tree-item-inner { color: var(--jc-queue); }
-.nav-folder-title[data-path="Clippings"] { border-left-color: var(--jc-queue); }
+/* ------------------------------------------------------------
+   ...except agent folders, which carry their domain color so
+   316 briefs stay navigable. Files inside stay grey italic.
+   These rules come after the block above, so they win.
+   ------------------------------------------------------------ */
+
+/* command */
+.nav-folder-title[data-path="wiki/raw/agents/chairman"] .tree-item-inner {
+  color: var(--jc-command); font-style: normal;
+}
+.nav-folder-title[data-path="wiki/raw/agents/chairman"] { border-left-color: var(--jc-command); }
+
+/* Auctus lane */
+.nav-folder-title[data-path="wiki/raw/agents/mercedes"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/bmw"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/aston"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/rolls"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/cruise"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/dyno"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/spotter"] .tree-item-inner {
+  color: var(--jc-auctus); font-style: normal;
+}
+.nav-folder-title[data-path="wiki/raw/agents/mercedes"],
+.nav-folder-title[data-path="wiki/raw/agents/bmw"],
+.nav-folder-title[data-path="wiki/raw/agents/aston"],
+.nav-folder-title[data-path="wiki/raw/agents/rolls"],
+.nav-folder-title[data-path="wiki/raw/agents/cruise"],
+.nav-folder-title[data-path="wiki/raw/agents/dyno"],
+.nav-folder-title[data-path="wiki/raw/agents/spotter"] { border-left-color: var(--jc-auctus); }
+
+/* Alt. Ego lane */
+.nav-folder-title[data-path="wiki/raw/agents/bugatti"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/ferrari"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/midas"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/pagani"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/maybach"] .tree-item-inner {
+  color: var(--jc-altego); font-style: normal;
+}
+.nav-folder-title[data-path="wiki/raw/agents/bugatti"],
+.nav-folder-title[data-path="wiki/raw/agents/ferrari"],
+.nav-folder-title[data-path="wiki/raw/agents/midas"],
+.nav-folder-title[data-path="wiki/raw/agents/pagani"],
+.nav-folder-title[data-path="wiki/raw/agents/maybach"] { border-left-color: var(--jc-altego); }
+
+/* personal lane */
+.nav-folder-title[data-path="wiki/raw/agents/berkshire"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/bolt"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/ford"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/kenny"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/structuro"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/ultron"] .tree-item-inner,
+.nav-folder-title[data-path="wiki/raw/agents/vision"] .tree-item-inner {
+  color: var(--jc-self); font-style: normal;
+}
+.nav-folder-title[data-path="wiki/raw/agents/berkshire"],
+.nav-folder-title[data-path="wiki/raw/agents/bolt"],
+.nav-folder-title[data-path="wiki/raw/agents/ford"],
+.nav-folder-title[data-path="wiki/raw/agents/kenny"],
+.nav-folder-title[data-path="wiki/raw/agents/structuro"],
+.nav-folder-title[data-path="wiki/raw/agents/ultron"],
+.nav-folder-title[data-path="wiki/raw/agents/vision"] { border-left-color: var(--jc-self); }
+
+/* relationships */
+.nav-folder-title[data-path="wiki/raw/agents/extro"] .tree-item-inner {
+  color: var(--jc-network); font-style: normal;
+}
+.nav-folder-title[data-path="wiki/raw/agents/extro"] { border-left-color: var(--jc-network); }
+
+/* plumbing */
+.nav-folder-title[data-path="wiki/raw/agents/hermes-mail"] .tree-item-inner {
+  color: var(--jc-infra); font-style: normal;
+}
+.nav-folder-title[data-path="wiki/raw/agents/hermes-mail"] { border-left-color: var(--jc-infra); }
+
+/* clipped articles + hand-saved notes keep the raw grey, but get a stripe */
+.nav-folder-title[data-path="wiki/raw/web"],
+.nav-folder-title[data-path="wiki/raw/manual"],
+.nav-folder-title[data-path="wiki/raw/chats"] { border-left-color: var(--jc-raw); }
+
+/* ============================================================
+   TAGS - reading view
+   ============================================================ */
 
 a.tag {
   border: 1px solid currentColor;
@@ -72,8 +204,53 @@ a.tag {
   padding: 0 5px;
   background: transparent;
 }
-a.tag[href="#superseded"] {
-  color: var(--jc-raw);
-  border-color: var(--jc-raw);
-  text-decoration: line-through;
+
+a.tag[href="#auctus"],
+a.tag[href="#real-estate"],
+a.tag[href="#lead-gen"]     { color: var(--jc-auctus); }
+a.tag[href="#alt-ego"]      { color: var(--jc-altego); }
+a.tag[href="#training"],
+a.tag[href="#nutrition"]    { color: var(--jc-self); }
+a.tag[href="#network"],
+a.tag[href="#extro"]        { color: var(--jc-network); }
+a.tag[href="#philosophy"],
+a.tag[href="#psychology"]   { color: var(--jc-concepts); }
+a.tag[href="#compass"]      { color: var(--jc-command); }
+a.tag[href="#jarvis"],
+a.tag[href="#security"],
+a.tag[href="#infrastructure"] { color: var(--jc-infra); }
+a.tag[href="#superseded"]   { color: var(--jc-raw); text-decoration: line-through; }
+
+/* ============================================================
+   HEADINGS - same hierarchy in every note
+   ============================================================ */
+
+.markdown-preview-view h1, .markdown-source-view.mod-cm6 .HyperMD-header-1 { color: var(--jc-index); }
+.markdown-preview-view h2, .markdown-source-view.mod-cm6 .HyperMD-header-2 { color: var(--jc-sources); }
+.markdown-preview-view h3, .markdown-source-view.mod-cm6 .HyperMD-header-3 { color: var(--jc-concepts); }
+
+/* ============================================================
+   LEGEND SWATCHES - used by legend.md
+   ============================================================ */
+
+.jc-sw {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  border-radius: 3px;
+  margin-right: 0.45em;
+  vertical-align: -1px;
 }
+.jc-c-sources   { background: var(--jc-sources); }
+.jc-c-concepts  { background: var(--jc-concepts); }
+.jc-c-entities  { background: var(--jc-entities); }
+.jc-c-people    { background: var(--jc-people); }
+.jc-c-syntheses { background: var(--jc-syntheses); }
+.jc-c-raw       { background: var(--jc-raw); }
+.jc-c-index     { background: var(--jc-index); }
+.jc-c-command   { background: var(--jc-command); }
+.jc-c-auctus    { background: var(--jc-auctus); }
+.jc-c-altego    { background: var(--jc-altego); }
+.jc-c-self      { background: var(--jc-self); }
+.jc-c-network   { background: var(--jc-network); }
+.jc-c-infra     { background: var(--jc-infra); }

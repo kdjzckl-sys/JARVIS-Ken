@@ -8,6 +8,10 @@
   "collapse-color-groups": false,
   "colorGroups": [
     {
+      "query": "file:index.md OR file:legend.md",
+      "color": { "a": 1, "rgb": 16765503 }
+    },
+    {
       "query": "path:wiki/pages/sources",
       "color": { "a": 1, "rgb": 959977 }
     },
@@ -28,7 +32,31 @@
       "color": { "a": 1, "rgb": 15857145 }
     },
     {
-      "query": "path:wiki/raw",
+      "query": "path:wiki/raw/agents/chairman",
+      "color": { "a": 1, "rgb": 16765503 }
+    },
+    {
+      "query": "path:wiki/raw/agents/mercedes OR path:wiki/raw/agents/bmw OR path:wiki/raw/agents/aston OR path:wiki/raw/agents/rolls OR path:wiki/raw/agents/cruise OR path:wiki/raw/agents/dyno OR path:wiki/raw/agents/spotter",
+      "color": { "a": 1, "rgb": 1357990 }
+    },
+    {
+      "query": "path:wiki/raw/agents/bugatti OR path:wiki/raw/agents/ferrari OR path:wiki/raw/agents/midas OR path:wiki/raw/agents/pagani OR path:wiki/raw/agents/maybach",
+      "color": { "a": 1, "rgb": 11032055 }
+    },
+    {
+      "query": "path:wiki/raw/agents/berkshire OR path:wiki/raw/agents/bolt OR path:wiki/raw/agents/ford OR path:wiki/raw/agents/kenny OR path:wiki/raw/agents/structuro OR path:wiki/raw/agents/ultron OR path:wiki/raw/agents/vision",
+      "color": { "a": 1, "rgb": 10741301 }
+    },
+    {
+      "query": "path:wiki/raw/agents/extro",
+      "color": { "a": 1, "rgb": 15485081 }
+    },
+    {
+      "query": "path:wiki/raw/agents/hermes-mail",
+      "color": { "a": 1, "rgb": 9741240 }
+    },
+    {
+      "query": "path:wiki/raw -path:wiki/raw/agents",
       "color": { "a": 1, "rgb": 6583435 }
     },
     {

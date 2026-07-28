@@ -74,3 +74,9 @@ gmail-creds/
 # auto-commit. Restore with: git clone --depth 1 https://github.com/anthropics/skills
 .claude/skills/**/canvas-fonts/
 .claude/skills/**/*.pdf
+
+# Single Obsidian vault: JARVIS/ (the wiki). A .obsidian at the REPO ROOT means
+# the whole repo was opened as a second vault by accident - ignore it so the
+# per-turn auto-commit hook never re-adds it. Anchored, so JARVIS/.obsidian/
+# (the real, tracked vault config) is unaffected.
+/.obsidian/
