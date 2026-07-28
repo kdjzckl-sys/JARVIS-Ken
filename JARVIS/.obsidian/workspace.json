@@ -11,24 +11,10 @@
             "id": "d67956720d37fc96",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "AI Therapy App.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "AI Therapy App"
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
             }
           },
           {
@@ -226,10 +212,10 @@
       "bases:Create new base": false
     }
   },
-  "active": "4ca32c78318b6119",
+  "active": "d67956720d37fc96",
   "lastOpenFiles": [
-    "today-workout.md",
     "AI Therapy App.md",
+    "today-workout.md",
     "Chaos Tracker.md",
     "wiki/raw/web/2026-07-06-show-hn-agent-draw-an-agent-draws-while-you-talk-built-on-tl.md",
     "wiki/raw/web/2026-07-12-automation-without-understanding.md",
