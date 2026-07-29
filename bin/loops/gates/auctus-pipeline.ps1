@@ -21,9 +21,13 @@ param(
   [switch]$VerifiedOnly,
   # When set, a lead counts only if it carries ALL THREE of Kenneth's required
   # fields (2026-07-29): business name + a named owner + a dialable phone.
-  # This is the VOLUME measure for the Apollo lane — deterministic, no LLM, so it
-  # scales past the hand-verified-100 quality bar. `subtitle` holds the decision
-  # maker as "Name - Title", so a non-empty subtitle means a named human.
+  # Deterministic, no LLM. `subtitle` holds the decision maker as "Name - Title",
+  # so a non-empty subtitle means a named human.
+  #
+  # NOTE (Kenneth, 2026-07-29): this gate measures the AUCTUS pipeline only.
+  # Apollo belongs to the Rev Engine (separate repo, saas-lead-gen-enterprise)
+  # and does NOT feed deals.json. Do not re-couple them — they are different
+  # businesses with different sourcing lanes.
   [switch]$RequireOwner
 )
 $ErrorActionPreference = "Stop"
