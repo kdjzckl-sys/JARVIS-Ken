@@ -17,6 +17,34 @@
 > reality-grounded steers). Consumed entries get `# `-commented like any other.
 
 <!-- Rolls-steered industries land here. Empty until the first weekly steer. -->
+NY outer-ring residential brokerage — Fair Housing Ledger / DOS first-contact disclosure (Nassau, Suffolk, Westchester, Rockland, Orange, Putnam)  [rolls 2026-07-29]
+
+# REVIEWED 2026-07-29 (W31) by Rolls: ONE entry added (above) — and it is NOT a net-new
+#   vertical. 6th consecutive week with no new vertical opened. It is the unbuilt half of the
+#   wedge the fleet opened 07-28: Mercedes's own brief recommends running Gap 5 (Fair Housing
+#   Ledger) as a parallel NY track into Nassau/Suffolk — different state, different regulation,
+#   SAME buyer title, and by Mercedes's assessment the strongest cold-open in the brief (the
+#   DOS/AG post-Newsday enforcement history is public and names Long Island). BMW already
+#   shipped 14 NY-HQ rows + holds ~124 in-band Suffolk firms as a standing pre-qualified queue;
+#   Aston has written ONLY the NJ CCO copy, so the NY track has research + leads and no copy.
+#   Without this entry the block would be fully consumed and Monday's cron falls through to
+#   "Commercial real estate brokerages" — different buyer, different geo, disconnected from the
+#   live wedge, opened while 656 sourced leads sit unworked. Concentrate, don't scatter.
+#   FLEET (all fresh 07-28, first output after the 07-16→07-28 blackout): tightest chain ever
+#   produced — Mercedes Gap 1 TownDesk -> BMW 31 verified leads on that exact cohort -> Aston
+#   copy on that exact gap, same day, zero drift, and Aston honored Mercedes's VERIFY flags
+#   unprompted. Pipeline unchanged where it counts: 814 tracked / 656 sourced / 157 contacted /
+#   1 proposal / 0 won; every row still intent 0 and ACV null; Stanton 29d unmoved at proposal.
+#   Close-rate data is n=0, so this steer is grounded in lead quality + chain coherence, NOT in
+#   what closes — stated plainly rather than manufacturing a ranking.
+#   NEW BINDING CONSTRAINT (changed this week): PRIORITIZATION, not activation. The work-rank
+#   engine weights stage over fit, so the 31 fresh verified-direct-dial brokerage leads sit at
+#   ranks 109-176 in cold-call-queue.csv behind mined-out Hudson/Manhattan rows with intent 0.
+#   Best lead the fleet has ever produced (Carole McCann, fit5/sig5/reach5) is at rank 109.
+#   BMW dispatched this run — narrow signal-only pass over the 11 already-shipped Suffolk rows
+#   (BMW's own logged next step). NOT a fresh lead-gen pass: BMW swept this cohort 07-28 and a
+#   re-run would be double-spend. STR flagged 5th consecutive week (still 0 scans, 0 BMW runs,
+#   commented but never actually consumed — not uncommented, per the rule).
 # [chairman 2026-07-10] REVIEWED (W28, 5th consecutive week). NO new industries added. Binding constraint is still ACTIVATION not supply: 719 leads in window, 212 verified, 203 routed to cruise, 0 handed to lambo, 0 calls booked. Adding verticals pads an unworkable backlog. Aston consultant-mode positioning sprint dispatched today (4-play: call rename to AI workflow audit, architecture reframe to 15-agent OS, 90-day guarantee, starter install tier) — highest-leverage gap in the Auctus motion now, not more lead supply. PM cohort remains the standing outbound target; content (Jul 8+10 aston briefs) and leads (25 from Jul 1 BMW run) are complete and waiting on Kenneth's send approval.
 # [chairman 2026-07-14] REVIEWED (W30, 7th consecutive week). NO new industries added. Constraint unchanged: 125 contacted, 0 intent > 0, 0 calls. Lambo dispatched today (09:43 earlier run) — board regen + reply sweep on 37 new contacts + intent scoring on 125. Cruise PM batch still staged; Kenneth's send-click is the only gate. Aston 4-play positioning re-dispatched (4th attempt). No supply additions until lambo catches a reply.
 # [chairman 2026-07-11] REVIEWED (W29, 6th consecutive week). NO new industries added. Same constraint. Cruise queued PM batch Jul-10 (approved-queue.md confirmed); Kenneth's cockpit send is the final gate. Aston 4-play positioning re-dispatched (3rd attempt) — consultant mode only. No supply additions until first send fires.

@@ -54,32 +54,12 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-05-30 -- "like what's it called like exams ended I built Jarvis out basically." (voice fragment)
 [?] 2026-06-18 13:47-14:24 -- ~60 ambient voice captures; appears to be background audio from graduation-related events (overheard family/classmate conversations, basketball, ceremony). No work intent. All noise -- flag if any line has meaning Kenneth wants to recover.
 [?] 2026-07-05 21:19 -- "one line status please" (voice capture; no context for what status was being requested)
-[2026-07-15 10:22] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-07-15T10-11-45.log) (turns=16, cost=$1.1831)
-[2026-07-15 10:22] vision ran — JARVIS/wiki/raw/agents/vision/2026-07-15-dependency-supply-chain-lockfile-scanners.md (turns=13, cost=$3.118)
-- [2026-07-15 10:15] clipping ingested (auto): **NeSy-Route: A Neuro-Symbolic Benchmark for Constrained Route Planning in Remote Sensing**[2026-07-15 10:22] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-15-markets-open.md (turns=6, cost=$1.685)
-[2026-07-15 10:23] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-15-markets-open.md (turns=5, cost=$1.4944)
-- [2026-07-15 10:22] clipping ingested (auto): **Show HN: Grepathy – Claude made a decision nobody approved**
-- [2026-07-15 10:25] [CLIP-DEFER] **From Controlled to the Wild: Evaluation of Pentesting Agents for the Real-World** -- brief at queue/clippings/2026-07-15-from-controlled-to-the-wild-evaluation-of-pentesting-agents.md[2026-07-15 10:29] bmw ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bmw\2026-07-15T10-13-26.log) (turns=4, cost=$8.0453)
-- [2026-07-15 10:27] clipping ingested (auto): **PalmClaw: A Native On-Device Agent Framework for Mobile Phones**
-- [2026-07-15 10:32] clipping ingested (auto): **Rethinking Reward Models for Multi-Domain Test-Time Scaling**[2026-07-15 16:18] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-15-markets-preclose.md (turns=11, cost=$2.5354)
-[2026-07-15 16:24] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-15-markets-close.md (turns=5, cost=$1.5851)
-[2026-07-15 16:29] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-15-markets-close.md (turns=8, cost=$3.3117)
-[2026-07-15 17:30] kenny SKIPPED — daily budget $7 hit (today: $12.14790815)
-- [2026-07-15 20:00] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-07-15 20:03] clipping ingested (auto): **LLM Networking with MikroTik**[2026-07-16 06:24] chairman ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\chairman\2026-07-16T06-19-51.log) (turns=1, cost=$0)
-[2026-07-16 06:39] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-07-16-0630.md (turns=13, cost=$1.8711)
-- [2026-07-16 08:00] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-07-16 08:01] clipping ingested (auto): **A Causal Model of Theory of Mind in Conflict for Artificial Intelligence**
-- [2026-07-16 08:08] clipping ingested (auto): **Discovering Ordinary Differential Equations with LLM-Based Qualitative and Quantitative Evaluation**
-- [2026-07-16 08:15] clipping ingested (auto): **From Reward-Hack Activations to Agentic Risk States: Context-Calibrated Mechanistic Monitoring in LLM Agents**[2026-07-28 15:34] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-28-markets-preclose-2.md (turns=11, cost=$1.4701)
-[2026-07-28 15:37] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-28-markets-preclose-2.md (turns=4, cost=$1.8057)
-[2026-07-28 16:11] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-06-22-property-management.md (turns=13, cost=$6.1171)
-[2026-07-28 16:28] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-28-markets-close.md (turns=5, cost=$1.6315)
-- [2026-07-28 21:15] feed-puller dropped 5 new clipping(s) into the triage queue
-[2026-07-28 21:30] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-28-markets-postclose.md (turns=7, cost=$1.8903)
-[2026-07-28 22:47] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-28-markets-postclose-2.md (turns=10, cost=$1.1394)
-[2026-07-28 22:49] spotter ran — JARVIS/wiki/raw/agents/spotter/2026-07-28-sureflow-diff-jordan-platten-affluent.md (turns=7, cost=$1.6224)
-[2026-07-28 22:55] bugatti agent failed to register (Agent tool: "agent type bugatti not found") — root cause is NOT CRLF as previously logged: 9 agent files had an unquoted ": " inside the YAML `description:` value, which breaks frontmatter parsing (belfort, bugatti, chairman, dyno, hermes-mail, lambo, pagani, pirate, spark). Fixed by single-quoting the description in all 9; all 32 agent files now parse clean. Takes effect on next session / daemon restart. This run completed via general-purpose with bugatti brief inlined. NOTE: pirate broke TODAY at 21:49 from an edit that added a colon — any future agent-description edit can silently re-break registration.
-[2026-07-28 23:05] mercedes weekly ran — resi brokerage FRESH-GEO (NJ ex-Hudson + outer-ring NY) → JARVIS/wiki/raw/agents/mercedes/2026-07-28-resi-brokerage-fresh-geo.md. 16 gaps, wedge = NJ Closing Desk (TownDesk+Review Clock+Flood Filer) $3-5k/mo. OPEN: 3 VERIFY flags at top of brief — the NJ graduated transfer-fee cliff (entire-sale-price, not increment) is load-bearing for outbound copy; run verify-claims before aston drafts against it.
-[2026-07-28 22:57] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-07-28-resi-brokerage-fresh-geo.md (turns=9, cost=$4.9473)
-[2026-07-28 22:58] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-07-28-verification-layer-cohort-sweep.md (turns=20, cost=$5.0914)
+[2026-07-29 00:12] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-07-29T00-06-57.log) (turns=7, cost=$0.8475)
+[2026-07-29 00:13] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-07-29-0630.md (turns=16, cost=$2.2727)
+- [2026-07-29 00:13] clipping ingested (auto): **Regulating for AI Legitimacy**[2026-07-29 00:20] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-07-29-cold-start-eight-verified-colloquium-vein.md (turns=9, cost=$4.6284)
+- [2026-07-29 00:20] clipping ingested (auto): **Stress-Testing EEG Foundation Models for Clinical Decoding: Dataset Identity and Targeted Negative Controls**[2026-07-29 00:20] rolls ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\rolls\2026-07-29T00-20-48.log) (turns=1, cost=$0)
+[2026-07-29 00:21] maybach ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\maybach\2026-07-29T00-20-49.log) (turns=1, cost=$0)
+[2026-07-29 00:21] chairman ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\chairman\2026-07-29T00-21-11.log) (turns=1, cost=$0)
+- [2026-07-29 00:21] clipping ingested (auto): **UNIFUSION: Adapting Autoregressive Language Models into Discrete Diffusion under a Unified Reverse-Rate Objective**[2026-07-29 00:21] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-07-28-njny-boutique-brokerage-towndesk.md (turns=6, cost=$25.0642)
+[2026-07-29 00:22] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-07-28-njny-boutique-brokerage-towndesk.md (turns=1, cost=$122.1615)
+[2026-07-29 09:39] bugatti SKIPPED — daily budget $30 hit (today: $161.0046688)

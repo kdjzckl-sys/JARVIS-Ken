@@ -325,6 +325,26 @@ export const SUPPORT_AGENTS: Record<string, SupportAgentDef> = {
   "inbox-processor": { codename: "inbox-processor", business: "personal", role: "inbox routing", color: "#8a8f98", label: "Inbox" },
 };
 
+/**
+ * HIDDEN FROM THE FLEET UI — agents that stay fully dispatchable but do not
+ * render in the AI Ops · Fleet panel or the per-business dashboard cards.
+ *
+ * These are background plumbing, not agents Kenneth steers: they fire on their
+ * own cron/watcher and there is never a decision to make from seeing their dot.
+ * Showing them just costs rows in a bounded, scrolling grid.
+ *
+ * This is DISPLAY-ONLY. It deliberately does NOT touch `lib/fleet.ts`, which
+ * feeds the goal-owner dropdown and server-side owner validation — every agent
+ * here remains a valid goal owner and a valid `/dispatch` target. To bring one
+ * back into the panel, delete its line.
+ */
+export const HIDDEN_FROM_FLEET: ReadonlySet<string> = new Set([
+  "spotter",          // competitive intel — weekly cron, output is a brief
+  "clipper",          // wiki ingestion — fires on clipping arrival
+  "hermes-mail",      // email triage — scheduled, draft-only
+  "inbox-processor",  // inbox routing — scheduled
+]);
+
 /** Display metadata for EVERY agent — orb roster + support roster, one lookup. */
 export const ALL_AGENT_META: Record<string, SupportAgentDef> = {
   ...Object.fromEntries(

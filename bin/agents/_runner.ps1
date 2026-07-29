@@ -206,7 +206,17 @@ for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
     # killing spotter twice during an API overload). Treat it as retryable, same
     # as empty/non-JSON output. The success path is unchanged: a non-error $json
     # still breaks immediately.
-    $transientApiError = $json -and $json.is_error -and ($json.api_error_status -ge 500)
+    #
+    # 429 splits in two and the difference matters. A plain rate-limit clears on
+    # its own and is worth retrying. A monthly SPEND limit will not clear for
+    # days — retrying just burns wall clock before failing anyway, so it is
+    # terminal. Distinguish on the message body (observed 2026-07-29: the
+    # catch-up sweep exhausted the monthly limit and rolls/maybach/chairman each
+    # 429'd; all three were recorded as status=ok because nothing below this
+    # point checked is_error at all).
+    $isSpendLimit = $json -and $json.is_error -and ($json.result -match 'spend limit|usage limit')
+    $transientApiError = $json -and $json.is_error -and -not $isSpendLimit -and
+                         ($json.api_error_status -ge 500 -or $json.api_error_status -eq 429)
     if ($json -and -not $transientApiError) { break }
     if ($attempt -lt $maxAttempts) {
         $why = if ($transientApiError) { "API $($json.api_error_status) overload" } else { "empty/non-JSON output" }
@@ -228,6 +238,24 @@ if ($json) {
     Add-LineSafe -Path $InboxPath -Value $errMsg
     Add-LineSafe -Path $UsageLog  -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=error reason=parse_failure cost_usd=0"
     Write-Error "JSON parse failed for $Agent. Raw output saved to $RunLog."
+}
+
+# ─── Hard failure gate ─────────────────────────────────────────────────────
+# The CLI returns subtype:"success" even on an API error, so `is_error` is the
+# ONLY trustworthy signal. Without this gate a 429/4xx fell straight through to
+# the status=ok line below with cost_usd=0 and no brief — a false green that
+# made a dead run indistinguishable from a cheap one in agent-usage.log, and
+# let the sweep report 18/19 clean when three agents had produced nothing.
+# Fail loudly here instead.
+if ($json.is_error) {
+    $apiStatus = if ($json.api_error_status) { $json.api_error_status } else { "unknown" }
+    $reason    = if ($json.result) { ($json.result -replace '\s+', ' ').Trim() } else { $json.terminal_reason }
+    Add-LineSafe -Path $UsageLog  -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=error reason=api_$apiStatus cost_usd=0 detail=`"$reason`""
+    # ${} around the name is required, not cosmetic: PowerShell reads "$apiStatus:"
+    # as a scope/drive-qualified variable and fails to parse the whole file.
+    Add-LineSafe -Path $InboxPath -Value "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] $Agent FAILED — API ${apiStatus}: $reason"
+    Write-Error "$Agent failed with API ${apiStatus}: $reason"
+    exit 1
 }
 
 # Field names — claude CLI JSON shape:

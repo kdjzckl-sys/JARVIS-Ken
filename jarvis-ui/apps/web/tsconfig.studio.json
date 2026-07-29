@@ -1,0 +1,25 @@
+{
+  // Scoped typecheck for the /studio surface.
+  //
+  // WHY THIS EXISTS: a full-project `tsc --noEmit` OOMs on this box (observed
+  // 2026-07-28 with ~1.3-2.1 GB free: exit 134, "Ineffective mark-compacts near
+  // heap limit", zero diagnostics printed). A killed checker that prints nothing
+  // is indistinguishable from a clean one unless you read the exit code — which
+  // is exactly how a real TS2367 in lib/studio/profile.ts reached a build.
+  //
+  // This config narrows the program to the studio files + their imports so the
+  // check actually completes in the available memory. It is a SUBSET check: it
+  // proves the studio surface typechecks, NOT that the whole app does. Run the
+  // full `tsc --noEmit` (or `next build`, which typechecks) when the box is free.
+  "extends": "./tsconfig.json",
+  "include": [
+    "next-env.d.ts",
+    "lib/studio/**/*.ts",
+    "lib/vault.ts",
+    "lib/cache.ts",
+    "app/api/studio/**/*.ts",
+    "app/studio/**/*.tsx",
+    "components/studio/**/*.tsx"
+  ],
+  "exclude": ["node_modules", ".next"]
+}

@@ -63,29 +63,55 @@ foreach ($wave in $waves) {
         continue
     }
 
-    $jobs = @()
+    # Start-Job + Stop-Job is NOT sufficient here. Stop-Job kills the PowerShell
+    # job wrapper but orphans the `claude -p` process it spawned, which keeps
+    # running and keeps billing. On 2026-07-28 bmw was "stopped" at the 40m
+    # timeout and went on to log $122.16 -- 71% of the entire sweep -- which
+    # exhausted the monthly spend limit and 429'd the whole chiefs+chairman
+    # layer for the rest of the run. Track real PIDs and tree-kill (taskkill /T)
+    # so the child `claude` process dies with its parent.
+    $running = @()
     foreach ($agent in $wave.Agents) {
-        $jobs += Start-Job -Name "sweep-$agent" -ScriptBlock {
-            param($runner, $agent)
-            $out = & powershell -NoProfile -ExecutionPolicy Bypass -File $runner -Agent $agent -IgnoreBudget 2>&1
-            [pscustomobject]@{ Agent = $agent; Exit = $LASTEXITCODE; Tail = ($out | Select-Object -Last 6) -join " | " }
-        } -ArgumentList $Runner, $agent
+        $outFile = Join-Path $env:TEMP "sweep-$agent.out"
+        $errFile = Join-Path $env:TEMP "sweep-$agent.err"
+        $p = Start-Process -FilePath "powershell" `
+            -ArgumentList @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $Runner, "-Agent", $agent, "-IgnoreBudget") `
+            -PassThru -NoNewWindow -RedirectStandardOutput $outFile -RedirectStandardError $errFile
+        $running += [pscustomobject]@{ Agent = $agent; Proc = $p; Out = $outFile; Err = $errFile }
     }
 
-    $done = Wait-Job -Job $jobs -Timeout ($TimeoutMinutes * 60)
+    $deadline = (Get-Date).AddMinutes($TimeoutMinutes)
+    while ((Get-Date) -lt $deadline -and ($running | Where-Object { -not $_.Proc.HasExited })) {
+        Start-Sleep -Seconds 5
+    }
 
-    foreach ($j in $jobs) {
-        if ($j.State -eq "Running") {
-            Write-Sweep "  TIMEOUT agent=$($j.Name -replace '^sweep-','') after ${TimeoutMinutes}m -- stopping"
-            Stop-Job -Job $j -ErrorAction SilentlyContinue
-            $results += [pscustomobject]@{ Agent = ($j.Name -replace '^sweep-',''); Status = "timeout" }
+    foreach ($r in $running) {
+        if (-not $r.Proc.HasExited) {
+            Write-Sweep "  TIMEOUT agent=$($r.Agent) after ${TimeoutMinutes}m -- killing tree pid=$($r.Proc.Id)"
+            # /T takes the descendants with it -- that is the entire point. Without
+            # /T the `claude -p` child survives the kill and keeps spending.
+            & taskkill /PID $r.Proc.Id /T /F 2>&1 | Out-Null
+            $results += [pscustomobject]@{ Agent = $r.Agent; Status = "timeout" }
         } else {
-            $r = Receive-Job -Job $j -ErrorAction SilentlyContinue
-            $st = if ($r.Exit -eq 0) { "ok" } else { "fail(exit=$($r.Exit))" }
+            $r.Proc.WaitForExit()   # returns immediately; makes ExitCode readable
+            $code = $r.Proc.ExitCode
+            $st = if ($code -eq 0) { "ok" } else { "fail(exit=$code)" }
             Write-Sweep "  done agent=$($r.Agent) status=$st"
+            # On failure the reason is in the captured streams, and those files are
+            # about to be deleted -- fold the tail into the sweep log first.
+            if ($code -ne 0) {
+                foreach ($f in @($r.Err, $r.Out)) {
+                    if (Test-Path $f) {
+                        Get-Content $f -Tail 6 -ErrorAction SilentlyContinue |
+                            ForEach-Object { if ($_.Trim()) { Write-Sweep "    | $_" } }
+                    }
+                }
+            }
             $results += [pscustomobject]@{ Agent = $r.Agent; Status = $st }
         }
-        Remove-Job -Job $j -Force -ErrorAction SilentlyContinue
+        foreach ($f in @($r.Out, $r.Err)) {
+            Remove-Item $f -Force -ErrorAction SilentlyContinue
+        }
     }
 
     Write-Sweep "wave_end name=$($wave.Name)"

@@ -27,6 +27,7 @@ import { promises as fs } from "fs";
 import { execFile } from "child_process";
 import { promisify } from "util";
 import path from "path";
+import { fileURLToPath } from "url";
 
 const execFileAsync = promisify(execFile);
 
@@ -34,8 +35,11 @@ const execFileAsync = promisify(execFile);
 
 const TOKEN    = process.env.JARVIS_MCP_TOKEN ?? "";
 const PORT     = Number(process.env.JARVIS_MCP_PORT ?? "3333");
+// fileURLToPath, not URL.pathname: on Windows the latter yields "/C:/Users/..."
+// and path.resolve turns that leading slash into "C:\C:\Users\..." — a root that
+// doesn't exist, which silently breaks every vault tool below.
 const REPO_ROOT = process.env.JARVIS_REPO_ROOT ??
-  path.resolve(new URL(".", import.meta.url).pathname, "..");
+  path.resolve(fileURLToPath(new URL(".", import.meta.url)), "..");
 
 if (!TOKEN) {
   console.error("JARVIS_MCP_TOKEN is required. Set it in .env");

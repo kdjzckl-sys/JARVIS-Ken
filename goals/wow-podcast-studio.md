@@ -3,8 +3,16 @@ owner: stark
 verify: ultron
 gate: cmd `powershell -NoProfile -ExecutionPolicy Bypass -File bin/loops/gates/wow-podcast-studio-smoke.ps1` exits 0
 require_checklist: true
-status: active
+status: paused
 review: once
+
+<!-- REDIRECTED 2026-07-28 (Kenneth: "the video editing for wow brand instead create that for me"):
+     PAUSED, not cancelled. The engine is 8/9 done on wow-cockpit branch feat/podcast-studio and stays
+     there untouched; only the Ultron audit was outstanding. The capability now serves Kenneth's own
+     brands via jarvis-ui /studio (goals/studio-content-engine.md). Paused so the overnight loop stops
+     spending iterations on a WOW deliverable Kenneth redirected. See
+     decisions/2026-07-28-studio-redirect-wow-to-kenneth.md. To resume: set status: active. -->
+
 
 Repo: `C:\Users\lionelke\Downloads\wow-cockpit` (the go-forward Next.js wow-cockpit — NOT the
 local `bin/wow-cockpit.js` cockpit, and NOT inside JARVIS). Work on a NEW branch

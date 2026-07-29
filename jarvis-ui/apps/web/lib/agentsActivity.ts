@@ -7,6 +7,7 @@ import {
   AGENT_CODENAMES,
   BUSINESSES,
   BUSINESS_LABELS,
+  HIDDEN_FROM_FLEET,
   type Business,
 } from "@/config/agents";
 import { getFleetAgents } from "./fleet";
@@ -187,6 +188,11 @@ async function computeRoster(): Promise<string[]> {
     codes = [...AGENT_CODENAMES];
   }
   if (codes.length === 0) codes = [...AGENT_CODENAMES];
+
+  // Display-only suppression of background plumbing (see HIDDEN_FROM_FLEET).
+  // Applied HERE, not in lib/fleet.ts, so these agents stay valid goal owners
+  // and valid /dispatch targets — they just don't spend a row in the panel.
+  codes = codes.filter((c) => !HIDDEN_FROM_FLEET.has(c));
 
   const orbOrder = new Map(AGENT_CODENAMES.map((c, i) => [c as string, i]));
   return codes.slice().sort((a, b) => {

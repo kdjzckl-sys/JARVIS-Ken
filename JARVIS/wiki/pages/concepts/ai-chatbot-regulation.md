@@ -2,8 +2,8 @@
 title: AI chatbot regulation (companion / character / mental-health)
 type: concept
 created: 2026-05-20
-last_updated: 2026-05-20
-sources: [2026-05-20-bugatti-alt-ego-landscape-map]
+last_updated: 2026-07-28
+sources: [2026-05-20-bugatti-alt-ego-landscape-map, 2026-07-28-regulating-for-ai-legitimacy]
 tags: [alt-ego, regulation, consumer-ai, compliance]
 status: stub
 ---
@@ -59,9 +59,24 @@ The Bugatti brief frames it tighter: *"Positioning discipline matters more than 
 
 > "California SB 243 implementation guidance (effective Jan 1, 2026). Legal disclosure language, age-verification requirements, and 'companion chatbot' definition specifically. The definitional boundary determines whether Alt. Ego falls inside or outside the regulation."
 
+## Legitimacy-theory layer (added 2026-07-28)
+
+The enumerated statutes above answer *what* is regulated. The paper [[2026-07-28-regulating-for-ai-legitimacy]] (arXiv:2607.24391) answers *why* — the underlying regulatory objective is **sociological legitimacy**: the belief among those subject to AI power that it is exercised rightfully. Performance and safety (alignment) do not produce that belief.
+
+Social media proved the concept: platforms delivered enormous metric gains and still triggered a legitimacy crisis because publics questioned who authorized a handful of firms to set the rules of speech, visibility, and knowledge. AI companion and identity platforms face the same structural risk.
+
+The three portable regulatory principles from that paper bear on Alt. Ego specifically:
+- **Integration** — seat AI identity-rule-setting in venues users already treat as authoritative (not just an opaque proprietary model)
+- **Familiarity** — present identity conclusions and reasoning in locally credible forms
+- **Contestation** — guarantee users a credible second look at their identity profile, with real remedies if they dispute it
+
+"Thin legality" (privacy disclosures, age gates) buys some recognition — but invites legitimacy-washing if the form (disclosure) drifts from practice (black-box outcome). "Thick legality" requires public authorship of the rules that bind. See [[ai-governance-legitimacy]] for the full framework.
+
 ## Related
 
 - [[alt-ego]] — venture; positioning constraint
 - [[character-ai]] — canonical regulated target
 - [[replika]] — canonical regulated target
-- [[2026-05-20-bugatti-alt-ego-landscape-map]] — primary source
+- [[ai-governance-legitimacy]] — legitimacy-theory framework explaining why this regulation exists
+- [[2026-05-20-bugatti-alt-ego-landscape-map]] — primary source (enumerated statutes)
+- [[2026-07-28-regulating-for-ai-legitimacy]] — legitimacy-theory layer source

@@ -1,0 +1,107 @@
+---
+name: Vina (Tailor) Reddy
+network: s-and-t
+role: Associate, COO team — US Wealth Advisory, BlackRock
+firm: BlackRock
+how_met: school
+status: cold
+sourced: 2026-07-28
+first_touch: ""
+planned_first_touch: 2026-07-30
+last_touch: ""
+next_touch: 2026-07-30
+priority: high
+pirate_overlap: true
+source_urls:
+  - https://advancement.shu.edu/about/alumni-board.html
+  - https://www.shu.edu/business/capital-markets-colloquium.html
+---
+
+# Vina (Tailor) Reddy
+
+## Gate fields
+
+| Field | Value |
+|---|---|
+| Full name | Vina (Tailor) Reddy |
+| Current firm | BlackRock |
+| Current seat | Associate on the COO team, US Wealth Advisory |
+| Why-them | She is a Seton Hall '17 grad who **sits on the SHU Alumni Board and came back to campus to speak on 2026-02-11** at the Jim & Judy O'Brien Capital Markets Colloquium. She has already publicly opted in to talking to Seton Hall students — the single highest reply-probability contact in the recruiting network. |
+| Source URL | advancement.shu.edu/about/alumni-board.html + shu.edu/business/capital-markets-colloquium.html (both retrieved 2026-07-28) |
+
+## Why this person matters
+
+Nine years out, not thirty. She still remembers what the path from Seton Hall
+into a top-tier asset manager actually looked like, at the level of detail that
+matters — which internships counted, what the resume looked like, who she
+talked to. An MD's version of that story is compressed into uselessness; hers
+isn't.
+
+She is not in a markets seat — US Wealth Advisory COO is a business-management
+role, not investing. **Kenneth should say that out loud rather than pretend the
+fit is closer than it is.** The value here is the Seton-Hall-to-BlackRock
+mechanism, not the desk.
+
+**The trade.** She sits on the alumni board and speaks at the colloquium, which
+means she has already decided that time spent on SHU students is time well
+spent. Kenneth's give is being a student worth that time: prepared, specific,
+brief, and honest about what he's actually asking.
+
+## Cadence
+
+`s-and-t` — 4–8 weeks. But she is warm-ish (shared school, public willingness),
+so a reply is likely and this may convert to a real relationship fast.
+
+## ⚠ pirate overlap
+
+Vina Reddy is a prime `pirate` target for a Hall Street Fund speaker invite —
+alumni board member who already speaks on campus. **Do not let both asks land
+inside the same 4-week window.** Extro's 1:1 career ask goes first (2026-07-30);
+if pirate wants her for a fund event, that ask waits until after 2026-09-01 and
+gets logged in both CRMs.
+
+## Touchpoints
+
+- 2026-07-28 — Sourced by extro from the SHU Alumni Board roster, cross-confirmed against the Feb 2026 colloquium speaker list. No contact yet.
+
+## Draft — first touch (LinkedIn connection note, send 2026-07-30)
+
+**Channel:** LinkedIn connection request with note. **291 characters** (limit 300).
+
+> Vina — Stillman '29, Math Finance, 3.9. Saw you on the Feb colloquium agenda for the Women in Wealth panel. I'm aimed at markets, not wealth, but you're the closest Seton-Hall-to-BlackRock path I can find. Open to 15 min the week of Aug 17 to ask three questions about how you got that seat?
+
+**Note on honesty:** "Saw you on the Feb colloquium agenda" is exactly true —
+Kenneth found the published agenda. It does **not** claim he attended. Do not
+upgrade this to "I was at your panel" unless he actually was.
+
+**Trade check:** a 15-minute ask to an alumni-board member who speaks to
+students is a fair trade — this is the population where a time ask is
+appropriate on touch one. The ask is time-boxed, dated, and scoped to three
+questions so she knows exactly what she's agreeing to.
+
+## Follow-up trigger
+
+**If she accepts but doesn't reply by 2026-08-10**, send one DM (≤100 words):
+
+> Vina — thanks for connecting. Making the ask easier: the three questions are
+> (1) what did your resume look like the year you got the BlackRock offer,
+> (2) which Stillman things actually mattered and which didn't, and (3) if you
+> were a sophomore aiming at a markets seat instead of wealth, what would you
+> do differently in the next twelve months. Any 15 minutes the week of Aug 17
+> or Aug 24. If it's easier to just type the answers, that works too.
+
+**If no accept at all by 2026-08-20** — do not re-request. Next touch
+2026-09-08, first week of the semester, with a different and better hook: a
+campus event or the Hall Street Fund. A rejected connection request re-sent is
+the fastest way to get marked as spam.
+
+**If she replies and they talk:** the 24-hour rule applies — thank-you within
+one day referencing one specific thing she said, then next touch 6 weeks later
+with an update on something she suggested, not a new ask.
+
+## Notes
+
+- Seton Hall class of 2017. Panel topic was "Women in Wealth: Your Career, Your
+  Story, Your Path?" — she shared it with Ashley Stamboulian (also BlackRock).
+- Her role is on the **COO team**, i.e. business management. If Kenneth wants a
+  BlackRock investing seat, she is the door, not the room.

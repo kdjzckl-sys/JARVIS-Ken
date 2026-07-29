@@ -38,6 +38,13 @@
         "LINKEDIN_ALLOW_POST": "${LINKEDIN_ALLOW_POST}"
       }
     },
+    "jarvis": {
+      "type": "http",
+      "url": "http://127.0.0.1:3333/",
+      "headers": {
+        "Authorization": "Bearer ${JARVIS_MCP_TOKEN}"
+      }
+    },
     "vercel": {
       "type": "http",
       "url": "https://mcp.vercel.com/alt-ego/wow-cockpit"

@@ -168,3 +168,70 @@ What each worker should emphasize:
 
 The decision this rollup is asking Kenneth to make: **send.** Stanton is the whole
 pipeline right now and it goes stale today.
+
+---
+
+## 2026-07-29 (W31) — The chain finally works. Now stop burying its output.
+
+**Focus this week: prioritization, not activation.** For six straight weeks the binding
+constraint was activation — nothing sent. It sent. Contacted went 125 → 157. Zero came
+back. The constraint has moved one notch again, and this time it is upstream of the call
+rather than downstream: **the right leads are not on top of the queue.**
+
+The fleet returned from the 07-16 → 07-28 blackout and produced the tightest chain in its
+history in a single day — Mercedes Gap 1 (TownDesk) → BMW 31 verified NJ/NY brokerage leads
+on that exact cohort → Aston copy on that exact gap, with Aston honoring Mercedes's VERIFY
+flags unprompted. Then `cold-call-queue.csv` sorted those 31 leads to **ranks 109–176**,
+behind 108 rows led by Hoboken, Jersey City and Manhattan — the geography Mercedes formally
+excluded as mined-out and that has converted zero in six weeks. The rank engine weights
+stage over fit, so a stale `contacted` row at `intent 0` outranks a fresh `sourced` row at
+fit 5 / signal 5 / reach 5. Carole McCann — HGAR REALTOR of the Year, four-source
+corroborated, direct dial published — is at **rank 109**. Kenneth calls top-down. He will
+never reach her.
+
+**One entry added to the Mercedes queue, and it is not a new vertical** (6th consecutive
+week without opening one). The NY outer-ring / Fair Housing Ledger track is the unbuilt half
+of the wedge the fleet opened yesterday: Mercedes recommended it by name, BMW already shipped
+14 NY-HQ rows and holds ~124 in-band Suffolk firms, and Aston has written only the NJ copy.
+The alternative was letting Monday's cron fall through to Commercial real estate brokerages —
+a different buyer in a different geography, opened while 656 sourced leads sit unworked.
+
+**Close-rate data is still n=0.** Six weeks of calling has produced no conversion signal, so
+nothing below is ranked by what closes. It is ranked by lead quality and chain coherence, and
+I would rather say that than manufacture a number.
+
+What each worker should emphasize:
+
+- **bmw** — Do NOT run a fresh brokerage sweep; you swept this cohort 07-28 and a re-run is
+  double-spend. Two things instead. (1) The narrow signal pass dispatched this run: the 11
+  Suffolk rows shipped with signals "UNKNOWN not absent" — HGAR/LIBOR/NCJAR rosters and
+  local press give a dated why-now per row. (2) Build the **NJ REC/DOBI license-registry
+  screen** you named as your own next unlock. Your method correction this week is the most
+  valuable thing the fleet produced: board rosters are the best *dated-signal* source and a
+  systematically *biased discovery* source (board-director firms came back at 3, 1 and 5
+  licensees); the state registry is the correct universe-builder. Apply that to the eight NJ
+  counties. Keep shipping the honest funnel math — 25 requested / 31 shipped without padding,
+  with 11 duplicates caught against 784 prior companies, is the bar now.
+- **aston** — The NY track has research and leads and **no copy**. Write the Fair Housing
+  Ledger open for the Nassau/Suffolk broker of record: DOS first-substantive-contact
+  disclosure, no exemptions, §175.29 office/branch/website display, and enforcement that is
+  public and named. Mercedes rates it the strongest cold-open in the brief and you have not
+  touched it. Second: the McCann and Joyce openings deserve named first-touch drafts, not
+  generic cohort copy — both carry a dated, specific, verifiable trigger. Keep honoring the
+  VERIFY flags; excluding the transfer-fee cliff arithmetic this week was correct and it is
+  the chain policing itself without a human in the loop.
+- **mercedes** — Coverage is current and deep (fresh-geo 07-28 plus a PM revision same day).
+  Monday scans the NY outer-ring / Fair Housing Ledger track. Two standing debts: close the
+  load-bearing VERIFY flag (the graduated transfer-fee "entire sale price" cliff, against
+  N.J.S.A. 46:15-7.2 — it is the most quotable line you have written and it is currently
+  inference), and count the CCO towns. That count is the actual TAM of the recommended wedge
+  and the brief guesses at it.
+- **lambo** — Dark 26 days; `board.md` is 29 days stale and reports 88 contacted against an
+  actual 157. Regen the board from `deals.json`, run a reply sweep across all 157 contacted
+  rows so `intent` stops reading 0 by default rather than by measurement, and put a price and
+  a date on Stanton. Check whether your cron survived the 07-28 restore — the other three
+  workers clearly did.
+
+The decision this rollup is asking Kenneth to make: **re-rank the queue, then call McCann and
+Joyce.** The fleet has done its job. The two warmest openings Auctus has ever had are sitting
+at ranks 109 and 116 behind a dead cohort, with the copy already written.

@@ -23770,6 +23770,994 @@
       "notes": "Owner Stuart Davis (BoR), 2nd-gen (mother Rollie Davis founded). LeadingRE member. Multi-source. Middlesex=master-light. office line. · Signal: 'NJ's premier independent brokerage'; offices East Brunswick (Middlesex)+Asbury Park (Monmouth); NAR/CPEA buyer-rep written-agreement mandate (NJ eff Aug-2024; NJMLS $250 noncompliance fine) - per-deal compliance paperwork = Deal Desk / Compliance Co-Pilot wedge (2026-06-05) · src: davisrealtors.net + leadingre.com + bbb.org · BMW fit 4 / signal 2 / reach 4 · East Brunswick, NJ",
       "created": "2026-07-15",
       "updated": "2026-07-15"
+    },
+    {
+      "id": "hudson-heritage-realty-inc",
+      "title": "Hudson Heritage Realty, Inc.",
+      "subtitle": "Carole M. McCann · Licensed Real Estate Broker (founder/owner, est. 1991)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 50,
+        "intent": 0,
+        "score": 50,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "Carole@HudsonHeritageRealty.com",
+        "phone": "845-656-1651",
+        "linkedin": "https://www.linkedin.com/in/carole-mccann-a351277/"
+      },
+      "notes": "Strongest lead in batch. 4-source corroboration: firm agents page + NY DOS license 109930920 + HGAR board directory + HGAR news. Direct dial is published on the HGAR board directory; main line 845-497-7717. NY wedge = Gap 5 Fair Housing Ledger; Orange County village-level CO/permit fragmentation is the TownDesk analog. No in-house tech team. · Signal: Named HGAR REALTOR of the Year and installed as 2026 HGAR Regional Director - Orange; article dated 2026-02-02, installation 2026-01-29 · BMW fit 5 / signal 5 / reach 5 · Washingtonville, NY",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "joyce-realty-corp",
+      "title": "Joyce Realty Corp",
+      "subtitle": "Kevin P. Joyce · President and Principal Broker",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 48,
+        "intent": 0,
+        "score": 48,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "914-393-0100",
+        "linkedin": "https://www.linkedin.com/in/kevin-joyce-59a48624"
+      },
+      "notes": "Freshest operational trigger in the batch: new office plus two businesses (brokerage + mortgage) to re-integrate. Main line 845-735-7100. NO EMAIL FOUND - do NOT use pete.sambets@randrealty.com, that is a competitor address left on a stale Joyce-branded page. Serves NY / Hudson Valley / Northern NJ so both TownDesk and Fair Housing Ledger apply to one buyer. · Signal: Relocated HQ after 34 years at the prior location together with affiliated QuestStar Mortgage; Joyce quoted 'positioning our companies for the next phase of growth'. Article dated 2026-01-29 · BMW fit 5 / signal 5 / reach 4 · Pearl River, NY",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "homequest-realty-group-llc",
+      "title": "HomeQuest Realty Group, LLC",
+      "subtitle": "Rachele Jeanlouis · Broker of Record and Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 46,
+        "intent": 0,
+        "score": 46,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "rachelejeanlouis@homequestgrp.com",
+        "phone": "908-392-4644"
+      },
+      "notes": "Direct dial published on her own roster profile; main line 973-337-5170. Firm email pattern confirmed as first+last@homequestgrp.com and finitial+last@. CAVEAT: Todd Seward does not appear on HomeQuest's own 18-person roster - NCJAR is the only source of the firm tie; confirm on the call. DM name is single-source (firm site). NO PERSONAL LINKEDIN FOUND. Founded 2018. Essex County = 22 municipalities for TownDesk. · Signal: Firm holds the NCJAR 2026 Secretary/Treasurer seat - Todd Seward listed as HomeQuest Realty Group on NCJAR's published 2026 leadership roster (2026 term) · src: https://members.ncjar.com/ncjar2026leadership · BMW fit 5 / signal 4 / reach 4 · West Orange, NJ",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "mission-realty",
+      "title": "Mission Realty",
+      "subtitle": "Amy Werner · Broker/Managing Partner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 44,
+        "intent": 0,
+        "score": 44,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "info@myrealestatemission.com",
+        "phone": "201-359-5843",
+        "linkedin": "https://www.linkedin.com/in/amy-werner-a9307b1a/"
+      },
+      "notes": "Best-corroborated firm in the Bergen set: roster page + about page + BOTH principals' personal LinkedIn profiles published. Second DM = Ronald Pruiksma, Broker Owner, direct 201-835-4193, https://www.linkedin.com/in/ronpruiksma/. Main line 201-891-8200. Already invests in content marketing = receptive to tooling. Bergen = 70 municipalities, the densest TownDesk case in the footprint. · Signal: name-only (no dated signal) - no hire, opening, or board event found. Liveness strong: blog posts dated through 2026-07-15 including a Bergen County price-trend piece · src: https://www.missionrealestatenj.com/agents/ · BMW fit 5 / signal 2 / reach 5 · Wyckoff, NJ",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "q-home-sales",
+      "title": "Q Home Sales",
+      "subtitle": "Kayla Wiederman · Broker/Office Manager, New Jersey Broker",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 42,
+        "intent": 0,
+        "score": 42,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "Kayla.Wiederman@qhomesales.com",
+        "phone": "845-709-0818",
+        "linkedin": "https://www.linkedin.com/in/kayla-wiederman-a2666516b"
+      },
+      "notes": "Largest in-band roster in the batch and licensed in BOTH NY and NJ - the only lead where TownDesk (NJ) and Fair Housing Ledger (NY) sell into a single buyer. Email pattern proven live by Shai.Dahan@qhomesales.com but hers was not observed. Main line 845-357-4663. Principal broker unresolved: NY DOS lists Hedva Y. Dahan as Limited Liability Broker but her own firm page says Associate Broker; Wiederman is the verified ops decision-maker and the correct entry point. · Signal: name-only (no dated signal). Undated structural trigger: four offices - Pomona, Suffern, New City, Spring Valley - plus Cortlandt Manor, which crosses out of Rockland into Westchester · src: https://qhomesales.com/kayla-wiederman/ · BMW fit 5 / signal 2 / reach 4 · Pomona, NY",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "briante-realty-group-llc",
+      "title": "Briante Realty Group, LLC",
+      "subtitle": "Angela J. Briante · Licensed Principal Broker",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 42,
+        "intent": 0,
+        "score": 42,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "abriante@brianterealtygroup.com",
+        "phone": "914-806-1950"
+      },
+      "notes": "4-source corroboration: firm profiles page + NY DOS (Limited Liability Broker, exp. 2026-11-21) + Carmel-Kent Chamber directory + Zillow bio ('Principal Broker and Founder... an independent, woman-owned boutique real estate brokerage'). Cell published on the profiles page; main line 845-225-2020. LINKEDIN DELIBERATELY BLANK: linkedin.com/in/angela-briante-373b37347 exists but is near-dormant (~1 connection) - do not route outreach through it. Putnam County plus a CT-licensed agent = multi-jurisdiction rule surface. · Signal: name-only (no signal). Undated structural tell: a second principal-office license, Briante Realty Group Associates LLC, registered at the same Carmel address - no issue date found, so it is NOT presented as dated · src: https://www.brianterealtygroup.com/profiles · BMW fit 5 / signal 1 / reach 5 · Carmel, NY",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "defino-realtors",
+      "title": "DeFino Realtors",
+      "subtitle": "Adam DeFino · Broker of Record (third generation)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 44,
+        "intent": 0,
+        "score": 44,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "adamdefino201@gmail.com",
+        "phone": "201-693-0103"
+      },
+      "notes": "All 16 agents publish a direct line and email on the about page. Main line 201-891-2022. Firm email pattern is first@definorealtors.com (tony@, marisa@) but the principal himself publishes a Gmail. A LinkedIn profile adam-defino-5b482069 surfaced in a search snippet but could NOT be opened - left blank rather than guessed. DM single-source (firm site). · Signal: name-only (no dated signal). Undated commercial trigger: the firm's core positioning is a 1.9% listing commission, so per-transaction margin is thin and a blown closing date is expensive · src: https://www.definorealtors.com/about/ · BMW fit 5 / signal 2 / reach 5 · Wyckoff, NJ",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "fischer-real-estate-brokers-richard-c-fischer-inc",
+      "title": "Fischer Real Estate Brokers (Richard C. Fischer Inc.)",
+      "subtitle": "Thomas M. Fischer · Broker of Record",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "tom@fischerbrokers.com",
+        "phone": "908-685-9444"
+      },
+      "notes": "Family firm since 1937 selling across SEVEN NJ counties - the best multi-municipality TownDesk fit in the batch on footprint alone. NJ license #7843008 published on their own site. Corroborated 3 ways (firm site, US News agent profile, homes.com). VERIFY BEFORE OUTREACH: a stale Yahoo Local record lists 'Weichert James - Fischer Realtors Inc'; the current site carries zero Weichert branding and says family-operated since 1937, but Weichert is a hard-cut brand so confirm independence on the call. NO PERSONAL LINKEDIN FOUND. · Signal: name-only (no signal) - no dated event found · src: https://www.fischerbrokers.com/ · BMW fit 5 / signal 1 / reach 4 · Bridgewater, NJ",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "the-gallery-residential-brokerage",
+      "title": "The Gallery Residential Brokerage",
+      "subtitle": "John Meechan · Broker/Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 44,
+        "intent": 0,
+        "score": 44,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "meechanbroker@gmail.com",
+        "phone": "732-904-0614",
+        "linkedin": "https://www.linkedin.com/in/johnmeechan/"
+      },
+      "notes": "Cleanest contact set in the NJ batch - direct cell, personal /in/ LinkedIn, and a real published email all confirmed. Main line 732-449-4646. The ops layer was cut, which is exactly the account where a rules engine replaces headcount they no longer have. Read the signal as pressure, not momentum. · Signal: Undated CONTRACTION, not growth: ran four Monmouth offices (Manasquan/Wall, Asbury Park, Red Bank, and Spring Lake opened 2020-01) and now lists Spring Lake only; the Dec-2018 exec bench including a Director of Operations is entirely gone from today's roster. Careers page says actively recruiting Broker-Associates (undated) · src: https://www.thegallerynj.com/careers · BMW fit 5 / signal 2 / reach 5 · Spring Lake, NJ",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "the-connolly-agency",
+      "title": "The Connolly Agency",
+      "subtitle": "Brenda Connolly · broker and owner (single-source; not published on the firm's own site)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "732-272-7700"
+      },
+      "notes": "SINGLE-SOURCE ON TITLE: her presence on the roster and her cell are confirmed there, but the broker/owner title comes only from a third-party aggregator - confirm on the call. Main line 732-361-0800. LinkedIn company page only, no /in/ found - left blank deliberately. NO EMAIL FOUND. · Signal: name-only (no dated signal). A second office in Naples FL is real geographic expansion but NO DATE was found, so it is not presented as a dated trigger · src: https://theconnollyagency.idxbroker.com/idx/roster · BMW fit 4 / signal 1 / reach 4 · Avon-by-the-Sea, NJ",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "exclusive-properties-realty",
+      "title": "Exclusive Properties Realty",
+      "subtitle": "Monis Young · Broker; founder of Exclusive Properties Realty",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "info@exclusivepropertiesrealty.com",
+        "phone": "201-796-7777"
+      },
+      "notes": "30 agents working Bergen, Passaic and Hudson since 1984 = a genuine multi-county TownDesk case. STREET ADDRESS UNVERIFIED - the firm publishes no address on its own site; 24-19 Fair Lawn Avenue came from aggregators only, confirm before mailing. The founder page prints a variant number 201.797.7777; the number above is the verified contact-page one. Second broker on roster: Steven E. Kopf. DM single-source. NO LINKEDIN FOUND. · Signal: name-only (no signal). Reverse tell worth using as the opener: the site's /associates/ page is a dead placeholder reading 'We have scheduled an update for this section of the website' · src: https://exclusivepropertiesrealty.com/the-founder/ · BMW fit 5 / signal 1 / reach 3 · Fair Lawn, NJ",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "ridgeco-properties-inc",
+      "title": "Ridgeco Properties Inc.",
+      "subtitle": "William Broderick · Broker of Record",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 32,
+        "intent": 0,
+        "score": 32,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "201-568-4450"
+      },
+      "notes": "Family-owned boutique, 40+ years. DM single-source (team page); /contact/, /about/ and /about-us/ all 404 - a half-maintained site. Second published number 201-943-0110. NO EMAIL FOUND anywhere in page source. LinkedIn left BLANK on purpose: the only /in/ profile on the site is Michael Broderick, Senior Associate (linkedin.com/in/michael-broderick-8367a92a/) - he carries the production and may be the real operator, but he is NOT the named broker of record. · Signal: name-only (no signal). Undated homepage claims: $225M closed 2024-2025, top 1% closed volume within NJMLS · src: https://ridgecoproperties.com/team/ · BMW fit 4 / signal 1 / reach 3 · Ridgefield, NJ",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "walter-r-breyer-real-estate-co-inc",
+      "title": "Walter R. Breyer Real Estate Co., Inc.",
+      "subtitle": "Walter R. Breyer · Broker of Record",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 32,
+        "intent": 0,
+        "score": 32,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "201-262-5100"
+      },
+      "notes": "Est. 1971, two Oradell locations. They already pay for 3D floor plans, virtual tours and Matterport with nobody internal running it - that is the wedge. SUCCESSION ANGLE: Walter holds the license and is Emeritus status; son Scott and daughter Kristen are both on the roster and Scott is likely the operating decision-maker. The only email on the site is sbreyer@breyerrealty.com = SCOTT'S, not Walter's; pattern is finitial+lastname@breyerrealty.com. NO LINKEDIN - no personal profile and no company page. · Signal: name-only (no dated signal). Site text 'Walter recently was awarded Emmeritus Status from the Realtor Board' timestamps to 2018 metadata - STALE, do not use as current · src: https://www.breyerrealty.com/our-family · BMW fit 4 / signal 1 / reach 3 · Oradell, NJ",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "robert-a-mccaffrey-realty-inc",
+      "title": "Robert A. McCaffrey Realty, Inc.",
+      "subtitle": "Bill Hussung · Principal Broker/Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "bhussung@mccaffreyrealty.com",
+        "phone": "845-265-4113"
+      },
+      "notes": "3-source corroboration: firm agents page + NY DOS Corporate Broker #109902931 (exp. 2027-04-17) + Detroit News 2017-05-18. Near the size floor at 11. Secondary DM: Mishara Canino, Associate Broker/Owner. Site is Real Estate Webmasters = fully outsourced, no in-house tech. A LinkedIn bill-hussung-7a50a2ab came from a search snippet and could NOT be opened - left BLANK rather than shipped unverified. · Signal: name-only (no signal) - nothing dated found across 2024-2026 · src: https://mccaffreyrealty.com/agents.php · BMW fit 4 / signal 1 / reach 4 · Cold Spring, NY",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "goodbuy-homes-nj-realty-gbhnj",
+      "title": "GoodBuy Homes NJ Realty (GBHNJ)",
+      "subtitle": "Malik Crichlow · Founder (broker-of-record status inferred, not published)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "mrmalikcrichlow@gmail.com",
+        "phone": "973-277-6745"
+      },
+      "notes": "AT THE SIZE FLOOR - 8 licensed agents. TITLE IS INFERRED: 'Founder' is the only published title, but his NJ license #0791869 is the roster's only 07-series broker-class number (all others are 2xxxxxx/3xxxxx salesperson) - confirm BOR on the call. DM single-source. Main line 973-843-9804. The firm has NO corporate email domain - every agent uses gmail/aol/yahoo - which is itself the low-tech-maturity tell. NO LINKEDIN CONFIRMED. · Signal: name-only (no signal). Liveness solid: blog publishing continuously through 2026-06-16 with an NYC-exodus content angle · src: https://www.gbhnj.com/meet-the-team/ · BMW fit 4 / signal 1 / reach 4 · Union, NJ",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "abdy-realty-group",
+      "title": "Abdy Realty Group",
+      "subtitle": "Kenneth C. Abdy · President, Broker of Record",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 26,
+        "intent": 0,
+        "score": 26,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "973-595-9900"
+      },
+      "notes": "Ships at the absolute size floor and on a technicality. Mixed book - residential plus commercial, industrial and property management - so residential-sales dominance is NOT confirmed. Passaic County (16 municipalities). NO EMAIL, NO LINKEDIN, NO DATED SIGNAL. Lowest-priority row in the batch; work it last. · Signal: name-only (no signal) · src: https://www.abdyrealty.com/ · BMW fit 3 / signal 1 / reach 3 · Little Falls, NJ",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "river-realty-services-inc",
+      "title": "River Realty Services, Inc.",
+      "subtitle": "Lee A. Raphael · Principal Broker (also published as Managing Real Estate Broker/Partner)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 26,
+        "intent": 0,
+        "score": 26,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "845-564-2800 ext. 116"
+      },
+      "notes": "3-source corroboration: LoopNet + NY DOS Corporate Broker #10991202829 + firm bio page. Principal broker since 2008-08. HEADCOUNT UNCERTAIN: DOS shows 11 at New Windsor but the firm runs Poughkeepsie and White Plains offices and posted 88 active + 124 sold in the trailing 12 months, which is heavy for 11; their site is bot-protected (403) so no roster count was possible. Nothing seen puts it near 60. Residential + commercial hybrid since 1985 - confirm residential dominance. NO EMAIL, NO PERSONAL LINKEDIN (company page only). · Signal: name-only (no signal) · src: https://lraphael.riverrealty.com/ · BMW fit 3 / signal 1 / reach 3 · New Windsor, NY",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "lois-schneider-realtor",
+      "title": "Lois Schneider Realtor",
+      "subtitle": "Karen Schneider · President",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "kschneider@lsrnj.com",
+        "phone": "908-277-1398"
+      },
+      "notes": "UNION COUNTY. Largest Union-county lead and a clean fit: 431 Springfield Ave, Summit. Title verbatim from her bio page - 'daughter of Founder Lois Schneider, is President'. Two independent sources: own site + LeadingRE company directory listing her as company contact. INDEPENDENCE CONFIRMED: LeadingRE and Luxury Portfolio are referral networks, NOT brand franchises - the firm trades solely under its own name, so it is not a franchise cut. COULD NOT RE-VERIFY FIRST-HAND: www.lsrnj.com serves a certificate for *.1percentgo.com (hostname mismatch, reproducible) and every fetch variant failed - the cert anomaly is worth a look before outreach, though the sub-agent read the live roster. Reachability scored 3 on that basis. NO PERSONAL LINKEDIN FOUND. · Signal: name-only (no signal) - no dated event found · src: https://www.lsrnj.com/agents · BMW fit 5 / signal 1 / reach 3 · Summit, NJ",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "david-realty-group",
+      "title": "David Realty Group",
+      "subtitle": "David Barbosa · Broker",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 42,
+        "intent": 0,
+        "score": 42,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "dbarbosa@davidrealtygroup.com",
+        "phone": "973-296-2709"
+      },
+      "notes": "UNION COUNTY. 530 South Avenue West, Westfield. RE-VERIFIED FIRST-HAND by me: 31 agents on /about, direct line 973-296-2709 and email both published, main line 908-264-8843, no franchise brand (site is RealGeeks-powered, a tech vendor not a brand). TITLE DISCREPANCY: my own re-fetch renders his title as 'Broker'; the sourcing pass read it as 'Broker/Owner'. I shipped the conservative 'Broker' - owner status is strongly implied by the firm name and his being the sole broker, but confirm on the call. SINGLE-SOURCE: the firm's own site is the only source; Zillow and LinkedIn both 403'd before corroboration. NO LINKEDIN. · Signal: name-only (no signal) - no dated event found · src: https://www.davidrealtygroup.com/about · BMW fit 5 / signal 2 / reach 4 · Westfield, NJ",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "michelle-david-realty-group",
+      "title": "Michelle David Realty Group",
+      "subtitle": "Michelle David · Broker-Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 26,
+        "intent": 0,
+        "score": 26,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "michelle@michelledavidgroup.com",
+        "phone": "908-208-3775"
+      },
+      "notes": "UNION COUNTY. 632 Boulevard, Kenilworth. SHIPS AT THE ABSOLUTE SIZE FLOOR - exactly 8 licensed people, same treatment as GoodBuy Homes (8 licensed) and Abdy (~8). The listed number serves as both the office line and her own. SINGLE-SOURCE: own site only; the second source is an indexed LinkedIn snippet (michelle-david-aa9110b) that could NOT be re-fetched live (LinkedIn 999) - treat as weak, and linkedin_url is left BLANK on that basis, consistent with DeFino and Hussung. COULD NOT RE-VERIFY FIRST-HAND: the site serves a SELF-SIGNED CERTIFICATE (reproducible across https/http and proxy) - a genuine hygiene red flag; confirm the firm is trading before dialing. Lowest-priority row in the batch alongside Abdy. · Signal: name-only (no signal) - no dated event found · src: https://www.michelledavidgroup.com/team · BMW fit 3 / signal 1 / reach 3 · Kenilworth, NJ",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "ed-ryan-real-estate-group",
+      "title": "Ed Ryan Real Estate Group",
+      "subtitle": "Paige Ryan · LIBOR 2027 Secretary/Treasurer-elect; firm role not published (broker of record UNCONFIRMED)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 44,
+        "intent": 0,
+        "score": 44,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "631-647-4100"
+      },
+      "notes": "ADJUDICATED CONFLICT: one sweep cut this firm as 'no reachable website', another passed it at 19 DOS licensees and read the absent web presence AS the signal. I PASS it - no website is a sourcing obstacle, not a liveness disqualifier, and two primary sources agree: NY DOS shows an active Real Estate Principal Office (#10991203878, 145 Higbie Lane, West Islip) and LIBOR independently publishes the same address plus this phone. I verified the 2026-06-24 election first-hand off the LIBOR news page. A ~20-30-agent firm with NO WEBSITE AT ALL is the purest 'no in-house tech' account in the whole list. CAVEAT: Paige Ryan's seniority is confirmed (board officer-elect) but her TITLE AT THE FIRM is not - the broker of record may be Ed Ryan. Confirm who signs before pitching. NO EMAIL, NO LINKEDIN. · Signal: Elected LIBOR 2027 Secretary/Treasurer, announced 2026-06-24 - the ONLY dated buying signal in the entire Long Island tranche · BMW fit 5 / signal 4 / reach 3 · West Islip, NY",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "aliano-real-estate",
+      "title": "Aliano Real Estate",
+      "subtitle": "Nicholas Aliano Jr. · Broker",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 42,
+        "intent": 0,
+        "score": 42,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "naliano1@yahoo.com",
+        "phone": "631-745-7821"
+      },
+      "notes": "SUFFOLK. 970 Route 25A, Miller Place. Largest Suffolk roster in the batch at 33 and the best contact set - published direct line plus a real published email. Main line 631-744-5000. Two independent sources (firm site roster + NY DOS). Suffolk-confirmed via DOS. NO LINKEDIN FOUND. · Signal: name-only (no signal) - none found; the Suffolk sweep's search budget was exhausted, so absence here is UNPROVEN rather than confirmed · src: https://www.alianorealestate.com/ · BMW fit 5 / signal 1 / reach 5 · Miller Place, NY",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "leesa-byrnes-realty",
+      "title": "Leesa Byrnes Realty",
+      "subtitle": "Leesa Byrnes · Broker/Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 42,
+        "intent": 0,
+        "score": 42,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "lbyrnes@leesabrealty.com",
+        "phone": "631-589-2000",
+        "linkedin": "https://www.linkedin.com/in/leesa-byrnes-63438480"
+      },
+      "notes": "SUFFOLK. 113 Railroad Ave, Sayville. Three independent sources (firm site + NY DOS + firm-published LinkedIn). Strongest single call-to-verify in the Suffolk set: ASK WHEN THE HAUPPAUGE BRANCH OPENED - if it is recent, this becomes a top-5 lead in the whole list, because a brokerage crossing into new towns is exactly when the ruleset problem bites. Headcount differs by source (27 site vs 37 DOS); both in band. · Signal: name-only (no DATED signal). Undated structural trigger: a DOS-registered BRANCH OFFICE at 550 Route 111, Hauppauge - a real second location, but the dataset carries no open date so it does NOT clear the dated bar · src: https://www.leesabrealty.com/ · BMW fit 5 / signal 2 / reach 4 · Sayville, NY",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "ramsay-realtors-eric-g-ramsay-jr-associates-llc",
+      "title": "Ramsay Realtors (Eric G. Ramsay Jr. Associates LLC)",
+      "subtitle": "Eric G. Ramsay III · Licensed Real Estate Broker",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "631-665-1500"
+      },
+      "notes": "SUFFOLK. 236 W Main St, Bay Shore. NAME-COLLISION CAUTION - DO NOT USE A NICKNAME IN OUTREACH: the About page credits 'Rick and Tammy Ramsay' and the site NEVER states that Rick is Eric G. Ramsay III. Address him as Eric unless he self-identifies otherwise. Headcount differs materially by source (21 site vs 48 DOS) - 48 would still be in band but near the ceiling; confirm on the call. NO EMAIL (site obfuscates), NO LINKEDIN. · Signal: name-only (no signal) - none found; search budget exhausted, absence UNPROVEN · src: https://www.ramsayrealtors.com/ · BMW fit 5 / signal 1 / reach 3 · Bay Shore, NY",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "cornerstone-properties-of-long-island",
+      "title": "Cornerstone Properties of Long Island",
+      "subtitle": "Kerri Murphy-Schlomann · Corporate Broker (NY DOS license class; no broker title printed on the firm site)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "631-573-6394"
+      },
+      "notes": "SUFFOLK. 1587 Montauk Hwy, Oakdale (Town of Islip). GEO ADJUDICATION: Oakdale sits outside the illustrative hamlet list in the request but is squarely inside Suffolk County, which is the actual geo gate - kept. Co-principal: Jason Schlomann, also NY DOS CORPORATE BROKER; the site says only 'owned by a wife and husband team' and prints no broker title, so BOTH titles come from the DOS license class rather than firm copy. Either principal is a valid entry point. NO EMAIL, NO LINKEDIN. · Signal: name-only (no signal) - none found; search budget exhausted, absence UNPROVEN · src: https://www.cornerstonepropertiesli.com/ · BMW fit 5 / signal 1 / reach 3 · Oakdale, NY",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "kerrigan-country-realty",
+      "title": "Kerrigan Country Realty",
+      "subtitle": "Denise 'Dee' Kerrigan Perfido · Licensed Real Estate Broker",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 42,
+        "intent": 0,
+        "score": 42,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "dee@kerriganrealty.com",
+        "phone": "516-819-8569",
+        "linkedin": "https://www.linkedin.com/in/dee-kerrigan-perfido-ab3a1a35"
+      },
+      "notes": "SUFFOLK. 122 Main St, Westhampton Beach. Best-rounded Suffolk lead: three independent sources, published mobile, real email (de-obfuscated from the page, NOT pattern-guessed), and a personal LinkedIn. Main line 631-288-9600. UNIQUE IN THIS BATCH: the firm employs an Executive Assistant, JoAnne Tufano - the only identified ops/admin seat across all 31 leads, and therefore the only account where the Mercedes 'who keeps that list current' opener has a named answer other than the broker. · Signal: name-only (no signal) - none found; search budget exhausted, absence UNPROVEN · src: https://www.kerriganrealty.com/ · BMW fit 5 / signal 1 / reach 5 · Westhampton Beach, NY",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "northshore-properties-realty",
+      "title": "Northshore Properties Realty",
+      "subtitle": "Gina Lollo · Lic Real Estate Broker/Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "631-625-4500"
+      },
+      "notes": "SUFFOLK. 175 Main St Ste 1G, Setauket. Clean dead-centre size fit with a verbatim Broker/Owner title and tight site-vs-DOS agreement (15 vs 16). NO EMAIL FOUND, NO LINKEDIN. Main line is the only route in. · Signal: name-only (no signal) - none found; search budget exhausted, absence UNPROVEN · src: https://www.northshorepropertiesrealty.com/ · BMW fit 5 / signal 1 / reach 3 · Setauket, NY",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "hamptons-realty-associates",
+      "title": "Hamptons Realty Associates",
+      "subtitle": "Denise E. Rosko · Owner/Broker",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 28,
+        "intent": 0,
+        "score": 28,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "drosko@hamptonsrealtyassoc.com",
+        "phone": "516-220-1230"
+      },
+      "notes": "SUFFOLK. 528 County Road 39, Southampton. SHIPS AT THE ABSOLUTE SIZE FLOOR - 8 on site, 9 per DOS - same judgment already applied to GoodBuy Homes, Abdy and Michelle David. Contact data is strong for its size: published mobile plus a real email. Main line 631-283-7400. East-End price points make the Gap 8 net-sheet giveaway a natural opener here. · Signal: name-only (no signal) - none found; search budget exhausted, absence UNPROVEN · src: https://www.hamptonsrealtyassoc.com/ · BMW fit 3 / signal 1 / reach 4 · Southampton, NY",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "jolie-powell-realty",
+      "title": "Jolie Powell Realty",
+      "subtitle": "Jolie Powell · Broker/Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "631-774-2528",
+        "linkedin": "https://www.linkedin.com/in/jprealtor1"
+      },
+      "notes": "SUFFOLK. 406 Main St, Port Jefferson. TIER 2 - HEADCOUNT IS REGISTRY-SOURCED, not counted off a firm roster: the firm publishes no team page, so the 12 comes from the NY DOS licensee registry. I regard DOS as the STRONGER source (it is the state's own record and counts active licenses, where a website roster can be stale) - the distinction is flagged for transparency, not as a weakness. Published cell plus a firm-published LinkedIn. Office 631-473-0420. NO EMAIL FOUND. · Signal: name-only (no signal) - none found; search budget exhausted, absence UNPROVEN · src: https://opengovny.com/real-estate-license?q=Jolie+Powell+Realty · BMW fit 4 / signal 1 / reach 4 · Port Jefferson, NY",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "hampton-estates-realty",
+      "title": "Hampton Estates Realty",
+      "subtitle": "Craig J. Amodemo · Limited Liability Broker (NY DOS license class; no title printed on the firm site)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 32,
+        "intent": 0,
+        "score": 32,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "631-288-6333"
+      },
+      "notes": "SUFFOLK. 7 Sunset Ave, Westhampton Beach. TIER 2 - registry-sourced headcount, no firm roster published. Title is the DOS license class, not firm copy: 'Limited Liability Broker' is the licensed broker OF the LLC, which does confirm seniority even though no verbatim title appears on the site. NO EMAIL, NO LINKEDIN. Main line is the only route in. · Signal: name-only (no signal) - none found; search budget exhausted, absence UNPROVEN · src: https://opengovny.com/real-estate-license?q=Hampton+Estates+Realty · BMW fit 4 / signal 1 / reach 3 · Westhampton Beach, NY",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
+    },
+    {
+      "id": "simon-harrison-real-estate",
+      "title": "Simon Harrison Real Estate",
+      "subtitle": "Simon C. Harrison · Limited Liability Broker (NY DOS license class)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "SimonTheBroker@aol.com",
+        "phone": "917-822-6652"
+      },
+      "notes": "SUFFOLK. 6 Long Wharf Promenade, Sag Harbor. TIER 2 - registry-sourced headcount. Near the size floor at 10. Both a mobile number and a real published email, which is unusual at this size. East-End luxury inventory makes Gap 8 (graduated-transfer-fee net sheet) the natural opener - though note that is the NJ statute, so for this NY firm lead with Gap 5 instead. · Signal: name-only (no signal) - none found; search budget exhausted, absence UNPROVEN · src: https://opengovny.com/real-estate-license?q=Simon+Harrison+Real+Estate · BMW fit 4 / signal 1 / reach 4 · Sag Harbor, NY",
+      "created": "2026-07-29",
+      "updated": "2026-07-29"
     }
   ]
 }

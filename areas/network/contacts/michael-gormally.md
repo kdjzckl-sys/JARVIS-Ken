@@ -1,0 +1,101 @@
+---
+name: Michael Gormally
+network: s-and-t
+role: Credit Executive Director, Portfolio Manager and Trader — PGIM Credit, U.S. High Yield Bond Team
+firm: PGIM (Prudential)
+how_met: cold
+status: cold
+sourced: 2026-07-28
+first_touch: ""
+planned_first_touch: 2026-08-17
+last_touch: ""
+next_touch: 2026-08-17
+priority: high
+pirate_overlap: false
+source_urls:
+  - https://www.pgim.com/us/en/individual/about-us/biographies/investments/michael-gormally
+---
+
+# Michael Gormally
+
+## Gate fields
+
+| Field | Value |
+|---|---|
+| Full name | Michael Gormally |
+| Current firm | PGIM (PGIM Credit) |
+| Current seat | Credit Executive Director, Portfolio Manager **and** Trader — U.S. High Yield Bond Team |
+| Why-them | He holds the **combined PM-and-trader seat** on a high yield desk — the exact hybrid role Kenneth is targeting, and rare enough that it's a genuine reason to reach out rather than a generic "works in markets." Plus PGIM is a Newark shop, which makes it the closest real buy-side markets floor to Seton Hall. |
+| Source URL | pgim.com/us/en/individual/about-us/biographies/investments/michael-gormally (retrieved 2026-07-28) |
+
+## Why this person matters
+
+PGIM is the highest-value markets employer within physical reach of campus, and
+its **Fixed Income Investment Analyst Program (Portfolio Analysis Group,
+Newark)** is a live early-career pipeline — not a closed junior-year-only
+funnel. Gormally came up through exactly that route: he was an Analyst in the
+Portfolio Analysis Group managing a team of analysts dedicated to High Yield,
+responsible for daily risk and positioning plus building the PM trading tools
+and performance attribution models — and then crossed into the PM/trader seat.
+That is a *documented internal path from the analyst program to the desk*,
+which is precisely the map Kenneth needs.
+
+Joined PGIM 2014; before that a credit analyst at BNY Mellon. BA Economics
+(Johns Hopkins), MBA (Notre Dame).
+
+**The trade.** On a cold first touch Kenneth has almost nothing to give a
+sitting PM — so the ask must be correspondingly tiny. One question answerable
+in two sentences, no call, no time commitment. The give is genuine specificity
+and brevity: proof Kenneth read the actual bio and isn't spraying.
+
+## Cadence
+
+`s-and-t` — **4–8 weeks minimum gap, no exceptions.** One follow-up maximum,
+then park for two months. Burning a sitting PM is unrecoverable and he is worth
+more in 2027 than he is today.
+
+## Touchpoints
+
+- 2026-07-28 — Sourced by extro from PGIM's official investment-professional bio. No contact yet.
+
+## Draft — first touch (LinkedIn connection note, send 2026-08-17)
+
+**Channel:** LinkedIn connection request with note. **292 characters** (limit 300).
+
+> Michael — cold note, no mutual, so I'll be quick. Stillman '29, Math Finance, NJ. Your PGIM page lists you as portfolio manager AND trader on US High Yield — that combined seat is rare and it's the one I'm trying to understand. One question: what does the trader see that the analyst doesn't?
+
+**Why 2026-08-17 and not today:** mid-to-late August is post-vacation-peak and
+pre-September-rush. Late July is the deadest reply window on a credit desk and
+this is a one-shot cold touch — spending it into an empty inbox wastes the
+contact.
+
+**Trade check:** the ask is one question with a two-sentence answer and no
+meeting attached. That is a fair trade for a cold approach to a sitting PM. A
+15-minute call as a first ask here would have been a bad trade and is
+deliberately not in this draft.
+
+## Follow-up trigger
+
+**If no reply / no accept by 2026-09-14** (4 weeks), send once — and only if the
+connection was accepted:
+
+> Michael — no reply needed on the last one. Adding one thing since I've kept
+> reading: your PGIM bio says you built the PM trading tools and attribution
+> models before you moved to the desk. That's the part I didn't expect — that
+> the tooling was the on-ramp, not a detour. If that's roughly right, that's
+> the whole answer and I'll stop there.
+
+**If still nothing by 2026-10-12** — park him. Next touch no earlier than
+2026-12-01, and only with a genuine new reason (a PGIM publication, a market
+event on his book, an application to the PGIM analyst program). Do not send a
+third unprompted message.
+
+## Notes
+
+- PGIM's page does not state his office location. **Do not assert he is in
+  Newark** in any message — PGIM Fixed Income/Credit is Newark-headquartered,
+  but that is an inference, not a stated fact.
+- Adjacent action, independent of him: the **PGIM Fixed Income Investment
+  Analyst Program (Portfolio Analysis Group, Newark)** should be added to
+  `areas/network/internship-monitor.md` Tier 1. It is NJ-local, buy-side, and
+  fixed-income — an unusually good fit that the monitor currently misses.

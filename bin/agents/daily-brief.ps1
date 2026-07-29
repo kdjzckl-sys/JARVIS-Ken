@@ -46,30 +46,53 @@ $END   = "<!-- JARVIS:DAILY-BRIEF:END -->"
 # when the wiki write failed).
 $briefText = $null
 $briefRel  = $null
+$briefAgeDays = 0
 
 $briefFile = Join-Path $ChairmanWiki "$Date-executive-brief.md"
 if (Test-Path $briefFile) {
     $briefText = Get-Content $briefFile -Raw -Encoding UTF8
     $briefRel  = "JARVIS/wiki/raw/agents/chairman/$Date-executive-brief.md"
 }
+# Fallback: the most recent PRIOR brief, selected by the date encoded in the
+# FILENAME -- never by LastWriteTime. Any bulk filesystem operation (the
+# 2026-07-28 repo restore rewrote every tracked file) resets mtime across the
+# whole vault, which made a two-week-old brief look like it was written minutes
+# ago. The old mtime filter then served the 2026-07-15 steer as "overnight
+# intelligence" for a fortnight. The filename date is the only trustworthy clock.
 if (-not $briefText -and (Test-Path $ChairmanWiki)) {
-    $cutoff = (Get-Date $Date).AddDays(-1)
+    $target = [datetime]::ParseExact($Date, 'yyyy-MM-dd', $null)
+    $cutoff = $target.AddDays(-1)
     $recent = Get-ChildItem -Path $ChairmanWiki -Filter "*-executive-brief.md" -File |
-        Where-Object { $_.LastWriteTime -ge $cutoff } |
-        Sort-Object LastWriteTime -Descending | Select-Object -First 1
+        ForEach-Object {
+            $d = [datetime]::MinValue
+            if ($_.Name -match '^(\d{4}-\d{2}-\d{2})-executive-brief\.md$' -and
+                [datetime]::TryParseExact($Matches[1], 'yyyy-MM-dd', $null, [Globalization.DateTimeStyles]::None, [ref]$d)) {
+                [PSCustomObject]@{ File = $_; BriefDate = $d }
+            }
+        } |
+        Where-Object { $_.BriefDate -ge $cutoff -and $_.BriefDate -le $target } |
+        Sort-Object BriefDate -Descending | Select-Object -First 1
     if ($recent) {
-        $briefText = Get-Content $recent.FullName -Raw -Encoding UTF8
-        $briefRel  = "JARVIS/wiki/raw/agents/chairman/$($recent.Name)"
+        $briefText    = Get-Content $recent.File.FullName -Raw -Encoding UTF8
+        $briefRel     = "JARVIS/wiki/raw/agents/chairman/$($recent.File.Name)"
+        $briefAgeDays = [int]($target - $recent.BriefDate).TotalDays
     }
 }
 if (-not $briefText -and (Test-Path $ChairmanRuntime)) {
-    # Fallback to the runtime JSON result -- the reliable ground truth.
-    $json = Get-ChildItem -Path $ChairmanRuntime -Filter "*.json" -File |
-        Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    # Fallback to the runtime JSON result. Two gates before trusting it:
+    #   - is_error must be false. A failed run still carries a `result` string,
+    #     and on an API failure that string is the error text itself. Without
+    #     this check the daily note rendered "You've hit your monthly spend
+    #     limit - raise it at claude.ai/..." as the Chairman's executive steer.
+    #   - the run must belong to $Date. Runtime filenames are timestamped
+    #     (yyyy-MM-ddTHH-mm-ss), so read the date off the name rather than mtime,
+    #     for the same reason the wiki lookup above does.
+    $json = Get-ChildItem -Path $ChairmanRuntime -Filter "$Date*.json" -File |
+        Sort-Object Name -Descending | Select-Object -First 1
     if ($json) {
         try {
             $parsed = Get-Content $json.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
-            if ($parsed.result) {
+            if ($parsed.result -and -not $parsed.is_error) {
                 $briefText = $parsed.result
                 $briefRel  = "runtime/agents/chairman/$($json.Name) (fallback; wiki brief not found)"
             }
@@ -184,6 +207,16 @@ if (-not $briefText) {
     [void]$sb.AppendLine("## Top 3")
     [void]$sb.AppendLine("_No Chairman brief found for $Date. The 05:00 run may not have completed -- check ``runtime/agents/chairman/``._")
 } else {
+    # Never present an older brief as though it were written overnight. If the
+    # Chairman did not run for $Date, say so in the first line Kenneth reads --
+    # a stale steer that looks current is worse than no steer, because he acts
+    # on it. Age is measured off the brief's own date, not its mtime.
+    if ($briefAgeDays -gt 0) {
+        $dayWord = if ($briefAgeDays -eq 1) { "day" } else { "days" }
+        [void]$sb.AppendLine("> [!warning] Stale steer -- no Chairman run for $Date")
+        [void]$sb.AppendLine("> Everything below is carried over from a brief written **$briefAgeDays $dayWord ago**. Treat it as history, not as this morning's read. Check ``runtime/agents/chairman/`` for why today's run did not land.")
+        [void]$sb.AppendLine("")
+    }
     [void]$sb.AppendLine("## Top 3")
     if ($top3.Count -gt 0) {
         $i = 1
@@ -193,7 +226,11 @@ if (-not $briefText) {
     }
     [void]$sb.AppendLine("")
 
-    [void]$sb.AppendLine("## Overnight intelligence -- Chairman steer")
+    if ($briefAgeDays -gt 0) {
+        [void]$sb.AppendLine("## Last Chairman steer (from $((Get-Date $Date).AddDays(-$briefAgeDays).ToString('yyyy-MM-dd')))")
+    } else {
+        [void]$sb.AppendLine("## Overnight intelligence -- Chairman steer")
+    }
     if ($theCall) {
         [void]$sb.AppendLine($theCall)
         [void]$sb.AppendLine("")

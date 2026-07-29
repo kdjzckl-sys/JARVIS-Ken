@@ -43,6 +43,31 @@ Loop behavior:
    `outreach/<slug>.md`, deduped by phone. Green at 40, then bmw refills the top.
 
 ## Checklist (loopable — all machine-checkable via the gate)
+<!-- DIAGNOSIS 2026-07-29: the gate sat at 31/40 for weeks while every nightly run reported
+     success (LastTaskResult=0). Two distinct causes, both now understood:
+
+     (1) THE PIPELINE WAS SPINNING. wow-nightly built its exclusion list ONLY from Supabase.
+         With .env.local wiped by the 07-28 restore there was no key, so the branch logged
+         "sourcing without an exclusion list (loader upsert dedupes by slug)" and skipped it
+         -- but the loader IS the Supabase step, also skipped without a key. Nothing deduped
+         across runs. Every night the agent got zero exclusions, re-found the same obvious
+         top-12 per vertical, and the merge collapsed to the same 36 rows: 12+12+12, forever.
+         FIXED: the exclusion list now unions the local leads.csv (36 names written to
+         known-businesses.txt, verified by dry-run). The sourcing prompt already read that
+         file, so the fix is live on the next 01:30 run.
+
+     (2) 5 OF THE 36 CANNOT PASS THE GATE AS WRITTEN. A&C Pest Management, Allways Moving &
+         Storage, Cascella & Sons Construction, Lawn Masters of NY, and Petri Plumbing all
+         have owner + direct phone + hook + a drafted outreach file. They fail on one field:
+         `email OR ig_handle`. Checked their own contact pages and public listings -- these
+         NY blue-collar SMBs publish phone + FACEBOOK, not email or Instagram. That is a
+         segment characteristic, not a data-entry gap.
+         NOT "fixed" by relaxing the gate. WOW's motion is cold email + cold call + IG DM;
+         Facebook is not in it, so the second-channel requirement is correct and the honest
+         answer is to source 9 more leads that qualify. Do NOT pattern-guess an email
+         (`info@domain.com`) to green this -- a bounced or wrong address burns the invite.
+         If Kenneth confirms WOW's team does work Facebook DMs, adding `fb_url` as an
+         accepted third channel is a legitimate scope change -- his call, not the loop's. -->
 - [ ] 40 leads sourced + verified (owner, direct phone, hook, + email OR IG) across the 3 verticals
 - [ ] Each merged into `leads.csv`, deduped by phone, slugged
 - [ ] Each packaged: personalized invite email + phone follow-up script in `outreach/<slug>.md`

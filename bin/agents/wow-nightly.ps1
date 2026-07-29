@@ -38,6 +38,7 @@ $Merge    = Join-Path $RepoRoot "bin\loops\wow-merge.py"
 $Loader   = Join-Path $RepoRoot "bin\wow-supabase.js"
 $Gate     = Join-Path $RepoRoot "bin\loops\gates\wow-podcast-outbound.ps1"
 $Known    = Join-Path $Area "known-businesses.txt"
+$LeadsCsv = Join-Path $Area "leads.csv"      # local exclusion source (see step 1)
 $LogDir   = Join-Path $RepoRoot "runtime\wow"
 $Stamp    = Get-Date -Format "yyyy-MM-dd_HHmmss"
 if (-not (Test-Path $LogDir)) { New-Item -ItemType Directory -Path $LogDir -Force | Out-Null }
@@ -63,17 +64,47 @@ $HasService = [bool]$env2["SUPABASE_SERVICE_KEY"]
 
 Write-Log "=== WOW nightly start === verticals=$($Verticals -join ',') per=$PerVertical dryrun=$DryRun service-key=$HasService"
 
-# --- 1. build the exclusion list from Supabase (so we source NEW leads) ---
+# --- 1. build the exclusion list (so we source NEW leads) ---
+#
+# Supabase is the accumulator, but it is NOT the only record of what we already
+# have: leads.csv on disk carries every business ever merged. Falling back to it
+# is what stops the pipeline spinning.
+#
+# THE BUG THIS FIXES (2026-07-29): with no Supabase key this branch skipped the
+# exclusion list entirely and relied on "the loader upsert dedupes by slug" -
+# but the loader is the SUPABASE step, which is also skipped without a key. So
+# nothing deduped across runs. Each night the sourcing agent was handed no
+# exclusions, re-found the same obvious top-12 businesses per vertical, and the
+# merge collapsed them back to the same 36 rows. The gate sat at 31/40 for
+# weeks while every run reported success. Same class of failure as the cockpit
+# 500ing on /api/leads: a remote store went away and the local copy that could
+# have answered was never consulted.
 $knownNames = @()
 if ($SbUrl -and $SbRead) {
   try {
     $h = @{ apikey = $SbRead; authorization = "Bearer $SbRead" }
     $rows = Invoke-RestMethod -Method Get -Uri "$SbUrl/rest/v1/wow_leads?select=business" -Headers $h -TimeoutSec 30
     $knownNames = @($rows | ForEach-Object { $_.business } | Where-Object { $_ })
-    Set-Content -Path $Known -Value ($knownNames -join "`n") -Encoding UTF8
-    Write-Log "exclusion list: $($knownNames.Count) businesses already in Supabase -> $Known"
-  } catch { Write-Log "WARN: could not read Supabase for exclusion list ($($_.Exception.Message)); sourcing without it" }
-} else { Write-Log "no Supabase read key; sourcing without an exclusion list (loader upsert dedupes by slug)" }
+    Write-Log "exclusion list: $($knownNames.Count) businesses already in Supabase"
+  } catch { Write-Log "WARN: could not read Supabase for exclusion list ($($_.Exception.Message)); falling back to local" }
+}
+# Always union the LOCAL leads.csv. It is authoritative for anything staged on
+# disk (which, with no service key, is everything) and harmless when Supabase
+# already returned the same names.
+if (Test-Path $LeadsCsv) {
+  try {
+    $localNames = @(Import-Csv -Path $LeadsCsv | ForEach-Object { $_.business } | Where-Object { $_ })
+    $before = $knownNames.Count
+    $knownNames = @($knownNames + $localNames | Where-Object { $_ } | Sort-Object -Unique)
+    Write-Log ("exclusion list: +{0} from local leads.csv -> {1} total" -f ($knownNames.Count - $before), $knownNames.Count)
+  } catch { Write-Log "WARN: could not read $LeadsCsv for exclusion list ($($_.Exception.Message))" }
+}
+if ($knownNames.Count -gt 0) {
+  Set-Content -Path $Known -Value ($knownNames -join "`n") -Encoding UTF8
+  Write-Log "exclusion list written -> $Known"
+} else {
+  Write-Log "exclusion list EMPTY - first run, or leads.csv unreadable. Sourcing unconstrained."
+}
 
 function Invoke-ClaudeHeadless($prompt, $label) {
   if ($DryRun) { Write-Log "  [dry-run] would run claude -p: $label"; return }
