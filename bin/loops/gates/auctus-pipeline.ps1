@@ -18,7 +18,13 @@ param(
   # When set, count ONLY leads dyno has verified as true direct-dial
   # (channels.phone_verified == true). This is the real "quality" gate; without
   # it the gate measures raw dialable volume (already ~300, so it sits green).
-  [switch]$VerifiedOnly
+  [switch]$VerifiedOnly,
+  # When set, a lead counts only if it carries ALL THREE of Kenneth's required
+  # fields (2026-07-29): business name + a named owner + a dialable phone.
+  # This is the VOLUME measure for the Apollo lane — deterministic, no LLM, so it
+  # scales past the hand-verified-100 quality bar. `subtitle` holds the decision
+  # maker as "Name - Title", so a non-empty subtitle means a named human.
+  [switch]$RequireOwner
 )
 $ErrorActionPreference = "Stop"
 # Resolve in body — $PSScriptRoot is unreliable in PS 5.1 param defaults,
@@ -43,6 +49,16 @@ foreach ($d in $deals) {
   $digits = ($phone -replace '\D','')
   if ($digits.Length -lt 10) { continue }                 # not a real number
   if ($VerifiedOnly -and -not ($d.channels.PSObject.Properties.Name -contains 'phone_verified' -and $d.channels.phone_verified)) { continue }
+  if ($RequireOwner) {
+    # Business name AND a named owner. Both must be real, not placeholders.
+    if ([string]::IsNullOrWhiteSpace([string]$d.title)) { continue }
+    $dm = ([string]$d.subtitle).Trim()
+    # A bare " - Title" (no name before the separator) is not a named owner.
+    if ([string]::IsNullOrWhiteSpace($dm)) { continue }
+    if ($dm -match '^\s*[-.·]') { continue }
+    $dm = ($dm -split '\s[-·]\s')[0].Trim()
+    if ($dm.Length -lt 3) { continue }
+  }
   if (-not $seenPhones.Add($digits)) { continue }         # dedupe by number
   # staleness: if next_touch is set and far in the past, it's not "fresh workable"
   if ($d.next_touch) {
@@ -55,5 +71,6 @@ foreach ($d in $deals) {
 }
 
 $verdict = if ($workable -ge $Target) { "OK" } else { "SHORT" }
-Write-Output ("auctus-pipeline: {0} workable / target {1} [{2}]" -f $workable, $Target, $verdict)
+$label = if ($RequireOwner) { "name+owner+phone" } elseif ($VerifiedOnly) { "verified-dialable" } else { "workable" }
+Write-Output ("auctus-pipeline: {0} {1} / target {2} [{3}]" -f $workable, $label, $Target, $verdict)
 if ($workable -ge $Target) { exit 0 } else { exit 1 }

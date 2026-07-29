@@ -116,6 +116,60 @@ leads, commit-local-never-push). Smoke gate `rev-engine-smoke.ps1` stays exit 0 
 - [x] **De-slop the UI** — remove all AI-slop copy; enterprise/professional, finance-native tone.
       Same bar as PropSignal: concrete operator labels, no "AI-powered" filler, no dead placeholders.
       — Verified 2026-07-14: removed "fill the quota" (x2), "Set your ICP", "Sample of verified pulls", "Interpreted as:", "Leads to pull", loose provider labels, "Rev Engine org · live". Smoke gate PASS.
-- [ ] **Ultron re-audit (V2 surfaces)** — LinkedIn verify leg + the on-demand prompt-box API (new
+- [x] **Ultron re-audit (V2 surfaces)** — LinkedIn verify leg + the on-demand prompt-box API (new
       untrusted input surface) reviewed for SSRF/injection/leak; verified-count integrity re-checked
       (no path can mark an unverified lead verified). GO recorded in a brief under `wiki/raw/agents/ultron/`.
+      — GO 2026-07-29: 0 P0s, 0 P1s. Brief: wiki/raw/agents/ultron/2026-07-29-revengine-v2-audit.md
+
+## V3: Apollo is the volume lane (2026-07-29, Kenneth directive)
+
+**Why.** The free native engine produced **2 verified leads across 7 nights** against the 2,000/day
+target (loop ledger, `data/loop-ledger.csv`, 07-18 → 07-29 — every row `achieved=false`). That is not
+a tuning problem; free open-data sources do not carry owner names attached to dialable business lines
+at volume. Apollo becomes the sourcing lane; native stays as the keyless fallback.
+
+**Priority order Kenneth set, and the shape it forces:**
+1. business name → 2. the owner of it → 3. **a phone reaching the business or owner directly (MAIN
+outreach)** → 4. email is FALLBACK ONLY.
+
+This is why the leg is **org-first, not people-first**. Apollo's `mixed_people/search` returns neither
+emails nor phone numbers, so a people-first sweep would ship 100% blank-phone leads; `mixed_companies/search`
+bills **1 credit per page of 100 orgs and the org record carries the main business line** — 100 dialable
+businesses per credit, which satisfies priority #3 directly.
+
+- [x] **Apollo provider, org-first** — `lib/providers/apollo.ts`. `mixed_companies/search` for the
+      business + line, `mixed_people/api_search` (NOT `/search`, which 403s on Basic) for owner name +
+      title. Every call routes through `safeFetch` + `throttleHost`. Per-run credit ceiling
+      (`APOLLO_MAX_PAGES_PER_RUN`, default 25 pages = 25 credits ≈ 2,500 businesses/run). Never throws
+      on 401/403/429 — one bad page cannot kill the nightly run.
+- [x] **Honest field discipline** — phone that will not parse as valid NANP drops to `""`, never guessed
+      and never derived from an address or domain; `email` stays BLANK on this path (search returns none,
+      so claiming one is fabrication — the funnel's own discovery still fills it); every lead stamped
+      `registry_source: "apollo"` so the evidence trail can never read a paid-broker record as open-data.
+- [x] **Parse layer + offline assertions** — `lib/providers/sources/apollo-parse.ts`, asserted in
+      `scripts/rev-sources-check.ts` (no network): rejects N11 area codes, 911 exchanges, fictional
+      555-01xx, repeated-digit junk; "NEVER invents a number"; owner records provably expose no email
+      and no phone field; pagination respects Apollo's 500-page cap and flags the 50k record ceiling.
+- [x] **Auto-switch, zero code change** — `lib/providers/index.ts`: `defaultProviderName()` returns
+      `apollo` when `APOLLO_API_KEY` is present, else `native`. Removing the key reverts to free-only
+      behaviour. `LEADS_PROVIDER=native|apollo|mock` overrides explicitly.
+- [x] **Gate stays green** — clean typecheck (0 errors, `.tsbuildinfo` wiped first to defeat the
+      known false-green), `rev-sources-check` all-pass, `rev-engine-smoke.ps1` PASS 2026-07-29.
+
+### Kenneth's hands — NOT loopable (plain bullets so they never gate)
+- **Set `APOLLO_API_KEY` in `.env.local`.** This is the entire switch — the code is done and dormant
+  without it, and the loop silently runs the free native engine until it appears. Confirm the plan's
+  credit balance at the same time and set `APOLLO_MAX_PAGES_PER_RUN` to match it (25 pages = 25 credits
+  ≈ 2,500 businesses). Nothing else in this section waits on anything.
+- Owner **mobile** reveal (`people/bulk_match`, `reveal_phone_number: true`) stays an unwired,
+  documented seam. It needs a publicly reachable `APOLLO_WEBHOOK_URL` (Apollo delivers numbers async,
+  minutes later) which this box does not have, and it costs ~8 credits per mobile vs 1 credit per 100
+  business lines — ~800× per number, so it is a selective upgrade on already-qualified leads, NEVER the
+  sweep. Until that URL is real, the business line is the phone of record — which is what Kenneth asked
+  for ("number to the business OR owner directly").
+- Ultron audit of the Apollo egress surface (new outbound host `api.apollo.io`, API key handling,
+  provenance stamping) before it runs at volume with a live key.
+
+> Branch note (2026-07-29): the header above says work on `native-sourcing-engine`, but V2 and this
+> V3 work actually landed on `master`, which is 5+ commits ahead of that branch. `master` is the live
+> line; treat the header as stale rather than splitting the history.
