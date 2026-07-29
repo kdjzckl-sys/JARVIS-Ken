@@ -64,7 +64,7 @@
 #   Spotter's unoccupied $3–8K/mo retainer tier — Aston positioning sprint is the highest-leverage move.
 # Property management firms  [rolls 2026-06-20]
 # Short-term rental (Airbnb/VRBO) management companies  [rolls 2026-06-20]
-Residential real estate brokerages — fresh-geo (NJ ex-Hudson + outer-ring NY; NOT Hudson/Manhattan)  [rolls 2026-06-20]
+# Residential real estate brokerages — fresh-geo (NJ ex-Hudson + outer-ring NY; NOT Hudson/Manhattan)  [rolls 2026-06-20]  (CONSUMED 2026-07-28 → wiki/raw/agents/mercedes/2026-07-28-resi-brokerage-fresh-geo.md)
 
 # Mortgage lending / loan origination
 # Property management firms  (promoted into Rolls-steer block 2026-06-20)
