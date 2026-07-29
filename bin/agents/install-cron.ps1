@@ -38,10 +38,19 @@ foreach ($entry in $global:JarvisAgentRegistry) {
         -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$Runner`" -Agent $($entry.Agent)" `
         -WorkingDirectory $RepoRoot
 
+    # -WakeToRun is load-bearing, not a nicety. This box sits in Modern Standby
+    # overnight; without it a trigger does not wake the machine, StartWhenAvailable
+    # queues the miss, and every skipped fire dumps at once the moment Kenneth opens
+    # the lid. That batch-dump spawns ~20 concurrent `claude -p` processes which
+    # collide and die (observed 2026-07-29 09:37: nine tasks failed 0x2/0xFFFF0000
+    # in the same second). This was fixed once before and silently regressed --
+    # re-registering a task REPLACES its settings, so the fix has to live here, in
+    # the installer, or the next `install-cron` wipes it again.
     $settings = New-ScheduledTaskSettingsSet `
         -AllowStartIfOnBatteries `
         -DontStopIfGoingOnBatteries `
         -StartWhenAvailable `
+        -WakeToRun `
         -RestartCount 2 `
         -RestartInterval (New-TimeSpan -Minutes 5)
 
@@ -87,6 +96,7 @@ if (Test-Path $DailyBriefScript) {
         -AllowStartIfOnBatteries `
         -DontStopIfGoingOnBatteries `
         -StartWhenAvailable `
+        -WakeToRun `
         -MultipleInstances IgnoreNew
     $dbSettings.ExecutionTimeLimit = "PT10M"
     $dbPrincipal = New-ScheduledTaskPrincipal `
@@ -161,6 +171,7 @@ if (Test-Path $AutoresearchScript) {
             -AllowStartIfOnBatteries `
             -DontStopIfGoingOnBatteries `
             -StartWhenAvailable `
+            -WakeToRun `
             -MultipleInstances IgnoreNew `
             -RestartCount 1 `
             -RestartInterval (New-TimeSpan -Minutes 10)
