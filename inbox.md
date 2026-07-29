@@ -64,3 +64,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-07-29 00:22] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-07-28-njny-boutique-brokerage-towndesk.md (turns=1, cost=$122.1615)
 [2026-07-29 09:39] bugatti SKIPPED — daily budget $30 hit (today: $161.0046688)
 [2026-07-29 10:43] rolls ran — JARVIS/wiki/raw/agents/rolls/2026-07-29-auctus-rollup.md (turns=24, cost=$3.1814)
+[2026-07-29 10:55] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-07-29-executive-brief.md (turns=30, cost=$1.369)

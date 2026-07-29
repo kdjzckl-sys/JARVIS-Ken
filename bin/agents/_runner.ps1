@@ -119,6 +119,49 @@ if (-not $IgnoreBudget -and (Test-Path $UsageLog)) {
     }
 }
 
+# ─── Concurrency guard ─────────────────────────────────────────────────────
+# A wake-from-standby batch dump fires every missed trigger in the same second.
+# On 2026-07-29 09:37 that spawned ~20 concurrent `claude -p` processes and nine
+# tasks died on the spot — 0x2 (process failed to start) and 0xFFFF0000 (abnormal
+# exit). -WakeToRun on the triggers is the primary fix; this is the backstop for
+# the case it cannot cover: a machine that was fully powered off, where every
+# missed trigger is still queued by StartWhenAvailable and lands at once on boot.
+#
+# Counts ONLY fleet runs — lock files this runner wrote — never Kenneth's
+# interactive Claude Code sessions, so a busy desktop never stalls the fleet.
+# Self-healing: a lock whose PID is gone, or one older than the 4h task cap, is
+# ignored and deleted, so a hard-killed run cannot wedge the gate shut.
+$LockDir = Join-Path $RepoRoot "runtime\locks"
+if (-not (Test-Path $LockDir)) { New-Item -ItemType Directory -Path $LockDir -Force | Out-Null }
+$MyLock = Join-Path $LockDir "$Agent-$PID.lock"
+
+function Get-ActiveRunnerCount {
+    $n = 0
+    foreach ($f in (Get-ChildItem $LockDir -Filter '*.lock' -File -ErrorAction SilentlyContinue)) {
+        $alive = $false
+        if ($f.BaseName -match '-(\d+)$' -and $f.LastWriteTime -gt (Get-Date).AddHours(-4)) {
+            $alive = [bool](Get-Process -Id ([int]$Matches[1]) -ErrorAction SilentlyContinue)
+        }
+        if ($alive) { $n++ } else { Remove-Item $f.FullName -Force -ErrorAction SilentlyContinue }
+    }
+    return $n
+}
+
+$MaxConcurrentRuns = 4
+$waitedSec = 0
+while ((Get-ActiveRunnerCount) -ge $MaxConcurrentRuns -and $waitedSec -lt 900) {
+    # Jitter, so agents released from the gate together don't immediately re-collide.
+    $sleepSec = Get-Random -Minimum 20 -Maximum 45
+    # ${Agent} delimited for the same reason as ${apiStatus} below: a bare
+    # "$Agent:" parses as a scope qualifier and fails the whole file.
+    Write-Host "${Agent}: $MaxConcurrentRuns fleet runs already active - waiting ${sleepSec}s (waited ${waitedSec}s)"
+    Start-Sleep -Seconds $sleepSec
+    $waitedSec += $sleepSec
+}
+# After the 15-minute window, proceed regardless: a delayed run beats a lost one,
+# and RestartCount on the task is the last line of defence.
+Set-Content -Path $MyLock -Value "$Agent $(Get-Date -Format s)" -Encoding utf8
+
 # ─── Compose prompt ───────────────────────────────────────────────────────
 $prompt = Get-Content $PromptPath -Raw
 
@@ -255,6 +298,7 @@ if ($json.is_error) {
     # as a scope/drive-qualified variable and fails to parse the whole file.
     Add-LineSafe -Path $InboxPath -Value "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] $Agent FAILED — API ${apiStatus}: $reason"
     Write-Error "$Agent failed with API ${apiStatus}: $reason"
+    Remove-Item $MyLock -Force -ErrorAction SilentlyContinue
     exit 1
 }
 
@@ -323,3 +367,7 @@ if (-not $SkipScoring -and -not $isMarketsRead -and (Test-Path $ScoringRubric) -
     try { & $ScorerScript -Agent $Agent -BriefRelativePath $briefPath -RunJsonPath $RunJson }
     catch { Write-Host "WARN: scoring failed for $Agent (run already logged ok): $_" }
 }
+
+# Release the concurrency slot. Best-effort only — Get-ActiveRunnerCount already
+# treats a lock whose PID has exited as free, so a hard kill here costs nothing.
+Remove-Item $MyLock -Force -ErrorAction SilentlyContinue

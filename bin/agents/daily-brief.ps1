@@ -147,10 +147,19 @@ function Get-Section {
 $theCall      = Get-Section -Body $briefText -Heading "The Call"
 $flagsSection = Get-Section -Body $briefText -Heading "Flags for Kenneth"
 
-# Flag lines look like:  - **[P0] STANTON ...** ...
+# Flag lines come in two shapes and BOTH must be recognised:
+#   - **[P0] STANTON ...** ...      (bulleted)
+#   **[P0] IG handle - week 5.** ... (bare paragraph, no bullet)
+# The Chairman prompt does not pin the format and the model uses the bare form
+# most runs. Matching only the bulleted shape silently dropped every flag, so
+# the brief rendered "Chairman raised no P0/P1 flags today" on mornings when it
+# had raised four -- including a P0 that had been escalating since 2026-06-22.
+# Normalise to a bullet for rendering.
 $flagLines = @()
 if ($flagsSection) {
-    $flagLines = ($flagsSection -split "`r?`n") | Where-Object { $_ -match '^\s*-\s' }
+    $flagLines = ($flagsSection -split "`r?`n") |
+        Where-Object { $_ -match '^\s*-\s' -or $_ -match '^\s*\*\*\[[A-Za-z0-9]+\]' } |
+        ForEach-Object { if ($_ -match '^\s*-\s') { $_.TrimEnd() } else { "- " + $_.Trim() } }
 }
 
 # Top 3 = the first three actionable flags, priority-ordered as authored (P0
