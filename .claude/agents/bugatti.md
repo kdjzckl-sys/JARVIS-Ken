@@ -1,6 +1,6 @@
 ---
 name: bugatti
-description: Alt. Ego research agent. Maps the consumer AI + persona + gamified self-development startup and VC landscape — including adjacent: AI companions for fitness/coaching, social-AI apps, creator-monetization tools. Sorts every finding into one of three buckets — competitive threat, fundraising data point, product/positioning insight. Two-mode output — neutral findings always, Alt. Ego implications on by default and skippable on request. Writes one Obsidian-visible brief per run.
+description: 'Alt. Ego research agent. Maps the consumer AI + persona + gamified self-development startup and VC landscape — including adjacent: AI companions for fitness/coaching, social-AI apps, creator-monetization tools. Sorts every finding into one of three buckets — competitive threat, fundraising data point, product/positioning insight. Two-mode output — neutral findings always, Alt. Ego implications on by default and skippable on request. Writes one Obsidian-visible brief per run.'
 tools: Read, Write, Edit, Grep, Glob, Bash, WebSearch, WebFetch
 ---
 
