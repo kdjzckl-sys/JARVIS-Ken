@@ -202,6 +202,13 @@ if (Test-Path $worklogPath) {
 # --- 4. Compose the managed block --------------------------------------------
 $sb = New-Object System.Text.StringBuilder
 [void]$sb.AppendLine($START)
+# Machine-readable provenance: which date's Chairman brief this block was built
+# from ("none" when no brief was found). The no-stomp guard below reads it to
+# distinguish "a real brief for today is already delivered" from "a carried-over
+# brief from a previous day is sitting here" -- without it the guard treats any
+# prior content as worth protecting and a stale steer becomes permanent.
+$briefSourceDate = if (-not $briefText) { "none" } else { (Get-Date $Date).AddDays(-$briefAgeDays).ToString('yyyy-MM-dd') }
+[void]$sb.AppendLine("<!-- brief-source: $briefSourceDate -->")
 
 if (-not $briefText) {
     [void]$sb.AppendLine("## Top 3")
@@ -281,8 +288,14 @@ $managed = $sb.ToString().TrimEnd()
 if (-not $briefText -and (Test-Path $DailyPath)) {
     $cur = Get-Content $DailyPath -Raw -Encoding UTF8
     $m = [regex]::Match($cur, "(?s)$([regex]::Escape($START))(.*?)$([regex]::Escape($END))")
-    if ($m.Success -and (($m.Groups[1].Value -match 'Chairman steer') -or ($m.Groups[1].Value -match '(?m)^\s*1\.\s+\S'))) {
-        Write-Host "daily-brief: no brief this run, but today's note already holds one -- preserving it (no stomp)."
+    # Preserve ONLY a block built from a brief dated $Date. The guard exists for
+    # the ordering race (daily-brief fires before the Chairman finishes), which
+    # is a same-day problem. Matching on "does this look like a brief" instead
+    # made every later run refuse to correct a carried-over steer, so once a
+    # stale brief landed it could never be replaced -- it just aged in place.
+    $sourceMatch = if ($m.Success) { [regex]::Match($m.Groups[1].Value, '<!--\s*brief-source:\s*(\S+)\s*-->') } else { $null }
+    if ($sourceMatch -and $sourceMatch.Success -and $sourceMatch.Groups[1].Value -eq $Date) {
+        Write-Host "daily-brief: no brief this run, but today's note already holds one for $Date -- preserving it (no stomp)."
         exit 0
     }
 }

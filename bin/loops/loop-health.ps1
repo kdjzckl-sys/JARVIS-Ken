@@ -85,6 +85,22 @@ foreach ($t in $tasks) {
   $status = $dec.status
   if ($status -eq 'ok' -and $stale) { $status = 'stale' }
 
+  # "Never run" is only a fault if the task has already MISSED a fire. A task
+  # registered recently whose first trigger is still ahead of it has never run
+  # for an entirely benign reason, and calling that broken buried the handful of
+  # real failures under ~30 false alarms every morning -- the brief said "36
+  # loops need attention" when the true number was 6. Split the two cases on
+  # NextRunTime: still in the future => pending (healthy, just waiting); in the
+  # past or absent => genuinely stuck, keep it in the attention set.
+  if ($status -eq 'never') {
+    if ($next -and $next -gt $now) {
+      $status = 'pending'
+      $dec = @{ status='pending'; label=('registered; first run due {0}' -f $next.ToString('MM-dd HH:mm')) }
+    } else {
+      $dec = @{ status='never'; label='has never run and has no future trigger' }
+    }
+  }
+
   $loops += [pscustomobject]@{
     name       = $t.TaskName
     status     = $status
@@ -99,7 +115,7 @@ foreach ($t in $tasks) {
 }
 
 # rank worst-first so the cockpit + brief lead with what needs attention
-$rank = @{ failed=0; killed=1; never=2; stale=3; running=4; idle=5; ok=6 }
+$rank = @{ failed=0; killed=1; never=2; stale=3; running=4; pending=5; idle=6; ok=7 }
 $loops = $loops | Sort-Object @{ Expression = { $rank[$_.status] } }, name
 
 $summary = [ordered]@{
@@ -110,6 +126,7 @@ $summary = [ordered]@{
   stale   = ($loops | Where-Object status -eq 'stale').Count
   never   = ($loops | Where-Object status -eq 'never').Count
   running = ($loops | Where-Object status -eq 'running').Count
+  pending = ($loops | Where-Object status -eq 'pending').Count
   idle    = ($loops | Where-Object status -eq 'idle').Count
 }
 $attention = ($summary.failed + $summary.killed + $summary.never + $summary.stale)
@@ -137,6 +154,13 @@ function Get-HealthMarkdown {
       [void]$sb.AppendLine(("    - {0} -- **{1}** ({2}; {3})" -f $l.name, $l.status.ToUpper(), $l.label, $when))
     }
   }
+  # Report waiting-on-first-run separately and without alarm, so the count is
+  # still visible (a task that stays pending for weeks is worth noticing) but
+  # never competes with real failures for attention.
+  if ($summary.pending -gt 0) {
+    [void]$sb.AppendLine(("- {0} loop(s) registered and waiting on their first scheduled fire (not a fault)." -f $summary.pending))
+  }
+  [void]$sb.AppendLine(("- Health checked {0}." -f $now.ToString('yyyy-MM-dd HH:mm')))
   return $sb.ToString().TrimEnd()
 }
 $md = Get-HealthMarkdown
