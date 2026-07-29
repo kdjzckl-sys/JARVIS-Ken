@@ -3,13 +3,13 @@ import path from "path";
 import { getVaultPath } from "./vault";
 import { cached } from "./cache";
 import {
-  AGENTS,
+  ALL_AGENT_META,
   AGENT_CODENAMES,
   BUSINESSES,
   BUSINESS_LABELS,
-  type AgentCodename,
   type Business,
 } from "@/config/agents";
+import { getFleetAgents } from "./fleet";
 
 // Re-export so existing server-side importers (pages, api routes) keep working.
 export { BUSINESSES, BUSINESS_LABELS };
@@ -56,7 +56,9 @@ function normPath(p: string | null | undefined): string | null {
 export type AgentState = "idle" | "thinking" | "error";
 
 export interface AgentActivity {
-  codename: AgentCodename;
+  /** Bare codename. A string, not the orb-only `AgentCodename` union — the
+   *  roster is every `.claude/agents/*.md` persona, orb agents included. */
+  codename: string;
   label: string;
   role: string;
   business: Business;
@@ -154,25 +156,74 @@ export async function getAgentsActivity(
   );
 }
 
+/** Title-case a bare codename for an agent with no metadata entry. */
+function titleCase(codename: string): string {
+  return codename
+    .split("-")
+    .map((p) => (p ? p[0].toUpperCase() + p.slice(1) : p))
+    .join(" ");
+}
+
+/**
+ * The roster the dashboards report on: EVERY dispatchable persona, not just the
+ * sixteen with an orbital slot.
+ *
+ * Source of truth is the agent FILES (`getFleetAgents`, which reads
+ * `.claude/agents/*.md`) — the same set the goal-runner resolves an owner
+ * against — so a newly added agent shows up in the fleet panel the moment its
+ * file lands, with no config edit required. `ALL_AGENT_META` then supplies
+ * label / role / business / colour where we have them.
+ *
+ * Ordering: orb agents first in their canonical AGENT_CODENAMES order (so the
+ * panel's first two rows stay stable and familiar), then everything else
+ * alphabetically. If the agents dir is unreachable, fall back to the orb roster
+ * rather than rendering an empty panel.
+ */
+async function computeRoster(): Promise<string[]> {
+  let codes: string[];
+  try {
+    codes = (await getFleetAgents()).map((a) => a.codename);
+  } catch {
+    codes = [...AGENT_CODENAMES];
+  }
+  if (codes.length === 0) codes = [...AGENT_CODENAMES];
+
+  const orbOrder = new Map(AGENT_CODENAMES.map((c, i) => [c as string, i]));
+  return codes.slice().sort((a, b) => {
+    const ia = orbOrder.get(a);
+    const ib = orbOrder.get(b);
+    if (ia !== undefined && ib !== undefined) return ia - ib;
+    if (ia !== undefined) return -1;
+    if (ib !== undefined) return 1;
+    return a.localeCompare(b);
+  });
+}
+
 async function computeAgentsActivity(
   business?: Business,
 ): Promise<AgentActivity[]> {
   const status = await readStatus();
-  const codes = AGENT_CODENAMES.filter(
-    (c) => !business || AGENTS[c].business === business,
-  );
+  const roster = await computeRoster();
 
   const out = await Promise.all(
-    codes.map(async (code): Promise<AgentActivity> => {
-      const def = AGENTS[code];
-      const recent = await readRuns(VAULT_BIZ[def.business], code);
+    roster.map(async (code): Promise<AgentActivity | null> => {
+      // Agents with no metadata entry still surface — honest neutral defaults,
+      // never dropped. They just can't be filtered by business.
+      const meta = ALL_AGENT_META[code];
+      const biz: Business | null = meta?.business ?? null;
+      if (business && biz !== business) return null;
+
+      const recent = biz ? await readRuns(VAULT_BIZ[biz], code) : [];
       const s: StatusAgent = status.agents?.[code] ?? {};
       return {
         codename: code,
-        label: def.label,
-        role: def.role,
-        business: def.business,
-        color: def.glow ?? def.color,
+        label: meta?.label ?? titleCase(code),
+        role: meta?.role ?? "agent",
+        // Unknown agents land in "personal" for grouping purposes only; they are
+        // excluded from every per-business filter above, so this never
+        // mis-files one into a dashboard it doesn't belong on.
+        business: biz ?? "personal",
+        color: meta?.color ?? "#8a8a8a",
         state: normState(s.state),
         lastRun: s.last_run ?? recent[0]?.ts ?? null,
         lastError: s.last_error ?? null,
@@ -181,5 +232,5 @@ async function computeAgentsActivity(
       };
     }),
   );
-  return out;
+  return out.filter((a): a is AgentActivity => a !== null);
 }

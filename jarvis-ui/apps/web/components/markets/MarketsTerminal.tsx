@@ -8,6 +8,7 @@ import { NewsColumn } from "./NewsColumn";
 import { TvGrid } from "./TvGrid";
 import { DealsPanel } from "./DealsPanel";
 import { CommentaryPanel } from "./CommentaryPanel";
+import { PodcastPanel } from "./PodcastPanel";
 import { AskKenny } from "./AskKenny";
 import { MacroRibbon } from "./MacroRibbon";
 import { CurveBreadth } from "./CurveBreadth";
@@ -159,6 +160,9 @@ export function MarketsTerminal({
           </div>
           <div className="min-h-[28%] shrink-0">
             <CommentaryPanel />
+          </div>
+          <div className="min-h-[24%] shrink-0 border-t pt-4" style={{ borderColor: "var(--accent-edge)" }}>
+            <PodcastPanel />
           </div>
           <EarningsCalendar onSelect={setDetail} />
           <DealsPanel deals={deals} ipos={ipos} pricedIpos={pricedIpos} />

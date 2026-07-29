@@ -270,6 +270,80 @@ export const AGENTS: Record<AgentCodename, AgentDef> = {
   },
 };
 
+/**
+ * SUPPORT AGENTS — every dispatchable `.claude/agents/*.md` persona that does
+ * NOT have an orbital slot.
+ *
+ * `AGENTS` / `AGENT_CODENAMES` above are the SIXTEEN agents rendered in the 3D
+ * orb scene (OrbitalAgents, useAgentScene, AgentNetwork, Orb). That set is
+ * deliberately capped — the ring is a fixed clock-face layout and adding ~16
+ * more satellites would make it unreadable. So the orb roster stays frozen and
+ * the rest of the fleet lives here.
+ *
+ * Everything that reads "the whole fleet" — the AI Ops - Fleet panel, the
+ * per-business dashboards, /api/agents — merges both maps via `ALL_AGENT_META`.
+ * The authoritative roster is still the agent FILES (see lib/fleet.ts); this map
+ * only supplies display metadata. An agent file with no entry in either map
+ * still surfaces, with a title-cased label and a neutral colour.
+ *
+ * Business assignment keeps every support agent inside an EXISTING business so
+ * no new dashboard tab appears; `readRuns` then looks for their state log under
+ * `areas/<vaultBiz>/<codename>/state.md` exactly as it does for orb agents.
+ */
+export interface SupportAgentDef {
+  codename: string;
+  business: Business;
+  role: string;
+  color: string;
+  label: string;
+}
+
+export const SUPPORT_AGENTS: Record<string, SupportAgentDef> = {
+  // ── Auctus ────────────────────────────────────────────────────────────
+  dyno:      { codename: "dyno",      business: "auctus",   role: "outbound router / verifier", color: "#ff4d00", label: "Dyno" },
+  cruise:    { codename: "cruise",    business: "auctus",   role: "email outbound",             color: "#2e8b9a", label: "Cruise" },
+  apex:      { codename: "apex",      business: "auctus",   role: "social outbound",            color: "#7b5cff", label: "Apex" },
+  paddock:   { codename: "paddock",   business: "auctus",   role: "referrals / warm intros",    color: "#c47f3d", label: "Paddock" },
+  spark:     { codename: "spark",     business: "auctus",   role: "text follow-up",             color: "#ff9f1c", label: "Spark" },
+  rolls:     { codename: "rolls",     business: "auctus",   role: "chief of staff",             color: "#e8e4d9", label: "Rolls" },
+  spotter:   { codename: "spotter",   business: "auctus",   role: "competitive intel",          color: "#5fa8d3", label: "Spotter" },
+  // ── Alt. Ego ─────────────────────────────────────────────────────────
+  maybach:   { codename: "maybach",   business: "altego",   role: "chief of staff",             color: "#9b8579", label: "Maybach" },
+  // ── Network ──────────────────────────────────────────────────────────
+  // pirate — Seton Hall alumni relations for the Hall Street Fund. Sits beside
+  // extro in the Network business: extro works Kenneth's personal 1:1 layer,
+  // pirate works the institutional ask on behalf of the fund.
+  pirate:    { codename: "pirate",    business: "network",  role: "alumni relations / events",  color: "#0057b8", label: "Pirate" },
+  // ── Markets ──────────────────────────────────────────────────────────
+  berkshire: { codename: "berkshire", business: "markets",  role: "investment scout",           color: "#1b5e3f", label: "Berkshire" },
+  belfort:   { codename: "belfort",   business: "markets",  role: "IB interview prep",          color: "#8b1a1a", label: "Belfort" },
+  // ── Personal / ops ───────────────────────────────────────────────────
+  chairman:  { codename: "chairman",  business: "personal", role: "executive layer",            color: "#d9c27e", label: "Chairman" },
+  stark:     { codename: "stark",     business: "personal", role: "full-stack builder",         color: "#e63946", label: "Stark" },
+  clipper:   { codename: "clipper",   business: "personal", role: "wiki ingestion",             color: "#6fb3a0", label: "Clipper" },
+  "hermes-mail": { codename: "hermes-mail", business: "personal", role: "email triage",         color: "#a8b8d8", label: "Hermes" },
+  "inbox-processor": { codename: "inbox-processor", business: "personal", role: "inbox routing", color: "#8a8f98", label: "Inbox" },
+};
+
+/** Display metadata for EVERY agent — orb roster + support roster, one lookup. */
+export const ALL_AGENT_META: Record<string, SupportAgentDef> = {
+  ...Object.fromEntries(
+    Object.values(AGENTS).map((a) => [
+      a.codename,
+      {
+        codename: a.codename as string,
+        business: a.business,
+        role: a.role,
+        // Mirror the satellite rule (`glow ?? color`) so dark-bodied agents
+        // (Mercedes #0a0a0a, Pagani #1a1a1a) show a visible dot in the panel.
+        color: a.glow ?? a.color,
+        label: a.label,
+      } satisfies SupportAgentDef,
+    ]),
+  ),
+  ...SUPPORT_AGENTS,
+};
+
 export const AGENT_CODENAMES: AgentCodename[] = [
   "mercedes",
   "bmw",

@@ -3,10 +3,12 @@
 import { useState } from "react";
 import { respond, transcribe, float32ToWav } from "@/lib/orbBackend";
 import { captureOneUtterance } from "@/lib/oneShotMic";
-import type { AgentCodename } from "@/config/agents";
-
 interface AgentOption {
-  codename: AgentCodename;
+  /** Bare codename — a string, not the orb-only `AgentCodename` union. The
+   *  dashboards now list the FULL fleet (support agents like stark / dyno /
+   *  chairman / pirate included), and the orchestrator routes by name, so any
+   *  dispatchable persona is a valid selection here. */
+  codename: string;
   label: string;
 }
 
@@ -20,8 +22,8 @@ interface AgentOption {
  * review (never auto-sends a possibly-misheard command).
  */
 export function AgentPromptBox({ agents }: { agents: AgentOption[] }) {
-  const [selected, setSelected] = useState<AgentCodename>(
-    agents[0]?.codename ?? ("mercedes" as AgentCodename),
+  const [selected, setSelected] = useState<string>(
+    agents[0]?.codename ?? "mercedes",
   );
   const [task, setTask] = useState("");
   const [listening, setListening] = useState(false);
@@ -76,7 +78,7 @@ export function AgentPromptBox({ agents }: { agents: AgentOption[] }) {
       <div className="flex items-center gap-2">
         <select
           value={selected}
-          onChange={(e) => setSelected(e.target.value as AgentCodename)}
+          onChange={(e) => setSelected(e.target.value)}
           className="rounded border bg-transparent px-2 py-1.5 text-[12px] text-[var(--text)] outline-none"
           style={{ borderColor: "var(--accent-edge)" }}
         >

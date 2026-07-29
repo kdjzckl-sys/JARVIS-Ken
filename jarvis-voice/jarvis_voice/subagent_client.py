@@ -77,7 +77,9 @@ _BUSINESS_FOR = {
 # `claude -p --agent` engine. default_engine() routes them automatically; a bus
 # message may still override with an explicit "engine" field.
 _CLAUDE_ONLY_AGENTS = frozenset(
-    {"rolls", "maybach", "chairman", "dyno", "cruise", "apex", "paddock", "spark", "spotter"}
+    # pirate has no Hermes profile (extro does) — it runs claude-only.
+    {"rolls", "maybach", "chairman", "dyno", "cruise", "apex", "paddock", "spark", "spotter",
+     "pirate"}
 )
 
 # Per-agent tool grants for the claude engine. Default is read-only — pure
@@ -101,6 +103,19 @@ _CLAUDE_BUILD_TOOLS = "Read Grep Glob Bash Write Edit"
 _CLAUDE_BUILD_WEB_TOOLS = "Read Grep Glob Bash Write Edit WebSearch WebFetch"
 _OUTBOUND_AGENTS = ("dyno", "cruise", "apex", "paddock", "spark")
 
+# The NETWORKING family — extro (Kenneth's 1:1 network) and pirate (Seton Hall
+# alumni for the Hall Street Fund). Same shape as the outbound family plus web:
+# their job is to SOURCE real people off public surfaces (firm bios, ADV
+# brochures, speaker lists, alumni spotlights) and then WRITE the CRM — contact
+# files, pipeline.md, events.md. With no entry here they fell through to
+# _CLAUDE_READONLY_TOOLS, which has neither web nor Write: extro's six
+# consecutive "CRM still empty" passes (2026-05-20 through 2026-07-13) were that
+# bug, not an empty network — it could not search for anyone and could not have
+# recorded them if it had. Same root cause as the research-agent timeouts above.
+# draft-only is still enforced the same way it is for outbound: there is no send
+# tool, so the send verb stays Kenneth's.
+_NETWORKING_AGENTS = ("extro", "pirate")
+
 # Web-research / content agents. Their entire job is LIVE web research —
 # competitor scans, market data, litreviews, fundraising signals. The Chairman's
 # and Maybach's daily prompts dispatch them on the claude engine (engine="claude"),
@@ -122,6 +137,7 @@ _CLAUDE_TOOLS_FOR = {
     "vision": _CLAUDE_BUILD_WEB_TOOLS,
     **{a: _CLAUDE_RESEARCH_TOOLS for a in _CLAUDE_RESEARCH_AGENTS},
     **{a: _CLAUDE_BUILD_TOOLS for a in _OUTBOUND_AGENTS},
+    **{a: _CLAUDE_BUILD_WEB_TOOLS for a in _NETWORKING_AGENTS},
 }
 
 # Per-agent claude-engine timeout override. A write-enabled build pass (ultron/
@@ -149,6 +165,9 @@ _CLAUDE_TIMEOUT_FOR = {
     "ford": 1800,     # deep personal research
     "kenny": 1800,    # quant + live multi-source market pulls
     **{a: 1800 for a in _OUTBOUND_AGENTS},
+    # Sourcing 5-10 verified people means many searches + a verification gate per
+    # name, then a CRM write per contact. Same weight class as the outbound family.
+    **{a: 1800 for a in _NETWORKING_AGENTS},
 }
 
 
@@ -223,6 +242,9 @@ _DISPATCH_TIMEOUT_FOR = {
     "kenny": 1800,    # quant + live multi-source market pulls (Bloomberg/WSJ/
                       # Yahoo/Reuters/FT/CNBC/Fed) then step-by-step modeling;
                       # same research-tier headroom.
+    "extro": 1800,    # sourcing 5-10 verified people = many searches + a
+                      # per-name verification gate + a CRM write each. Mirrors
+                      # the claude-side ceiling so both engines agree.
 }
 
 

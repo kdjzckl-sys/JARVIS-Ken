@@ -2,13 +2,13 @@
 
 One color per lane. Four colors and a grey — nothing else is colored.
 
-| | | |
-|---|---|---|
+|                                  |            |                                           |
+| -------------------------------- | ---------- | ----------------------------------------- |
 | <span class="jc-sw jc-y"></span> | **Yellow** | Command — chairman, `index.md`, this file |
-| <span class="jc-sw jc-b"></span> | **Blue** | Auctus — the cashflow business |
-| <span class="jc-sw jc-r"></span> | **Red** | Alt. Ego — the big bet |
-| <span class="jc-sw jc-g"></span> | **Green** | Personal — self, money, network, learning |
-| <span class="jc-sw jc-n"></span> | **Grey** | No lane — raw clips, plumbing, unfiled |
+| <span class="jc-sw jc-b"></span> | **Blue**   | Auctus — the cashflow business            |
+| <span class="jc-sw jc-r"></span> | **Red**    | Alt. Ego — the big bet                    |
+| <span class="jc-sw jc-g"></span> | **Green**  | Personal — self, money, network, learning |
+| <span class="jc-sw jc-n"></span> | **Grey**   | No lane — raw clips, plumbing, unfiled    |
 
 ---
 

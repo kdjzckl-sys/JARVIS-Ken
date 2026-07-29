@@ -182,15 +182,45 @@ $global:JarvisAgentRegistry = @(
         Description    = "Markets Intelligence — the POST-CLOSE read for the /markets terminal."
     },
     @{
+        Agent          = "kenny"
+        TaskName       = "JARVIS-Agent-Kenny-Podcast"
+        PromptTemplate = "kenny-podcast.md"
+        Daily          = $true
+        At             = "18:15"
+        MaxInputTokens = 200000
+        MaxTurns       = 15
+        Description    = "Markets Intelligence — The Breakdown (Blockworks) podcast read for the /markets terminal."
+    },
+    # ── extro. Kenneth's directive 2026-07-28: the networking layer runs
+    #    CONTINUOUSLY, not once a week. Daily daytime pass (10:00) sources new
+    #    people + drafts the day's touches; the 24-7 autoresearch loop keeps
+    #    sourcing and sharpening drafts around the clock between passes.
+    #    Still draft-only — extro NEVER automates LinkedIn (account risk), and
+    #    nothing is ever headless-scheduled to SEND. See CLAUDE.md 6 (hard rules).
+    @{
         Agent          = "extro"
         TaskName       = "JARVIS-Agent-Extro"
-        PromptTemplate = "extro-weekly.md"
-        DaysOfWeek     = @("Monday")
+        PromptTemplate = "extro-daily.md"
+        Daily          = $true
         At             = "10:00"
         MaxInputTokens = 300000
         MaxTurns       = 20
-        # No Autoresearch — daytime run only.
-        Description    = "Networking — who's gone quiet, who to reach out to this week."
+        Autoresearch   = @{ Mode = "247" }
+        Description    = "Networking 24-7 — sources new people to connect with and drafts the day's touches."
+    },
+    # ── pirate. Seton Hall alumni relations for the Hall Street Fund (the SMIF
+    #    Kenneth analyses/PMs for). Sources alumni in markets seats, drafts the
+    #    speaker-event and networking-event asks. Draft-only, same as extro.
+    @{
+        Agent          = "pirate"
+        TaskName       = "JARVIS-Agent-Pirate"
+        PromptTemplate = "pirate-alumni.md"
+        Daily          = $true
+        At             = "11:00"
+        MaxInputTokens = 300000
+        MaxTurns       = 20
+        Autoresearch   = @{ Mode = "247" }
+        Description    = "Seton Hall alumni relations — speaker + networking events for the Hall Street Fund."
     },
     @{
         Agent          = "vision"

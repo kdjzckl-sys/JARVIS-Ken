@@ -1,0 +1,98 @@
+# Goal: The networking layer runs continuously — new people sourced and touches drafted every day
+owner: extro
+verify: pirate
+gate: cmd `powershell -NoProfile -ExecutionPolicy Bypass -File bin/loops/gates/network-outreach.ps1 -MinContacts 20 -MinDraftsToday 2` exits 0
+status: active
+review: daily
+
+Kenneth's directive (2026-07-28): **Extro should be finding people to connect with 24/7**, and
+a second lane should be working **Seton Hall alumni for the Hall Street Fund** — speaker events,
+alumni panels, pitch judging, networking nights.
+
+## Why this goal exists
+
+Extro ran **six consecutive weekly passes** — 2026-05-20, 05-25, 06-22, 06-29, 07-06, 07-13 —
+that each reported some variant of "CRM still empty" and left nothing on disk. Three separate
+root causes, all now fixed:
+
+1. **No scheduled task.** `JARVIS-Agent-Extro` was in `bin/agents/registry.ps1` but was never
+   actually registered with Task Scheduler. The weekly pass Kenneth thought was running had
+   never fired. (Fixed: `install-cron.ps1` re-run — see §Activation.)
+2. **No tools.** `extro` had no entry in `_CLAUDE_TOOLS_FOR` (`jarvis-voice/jarvis_voice/subagent_client.py`),
+   so it fell through to `_CLAUDE_READONLY_TOOLS` — **no WebSearch, no Write**. It could not
+   search for a single person, and could not have recorded one if it had. Same root cause as
+   the 2026-07-06 research-agent timeouts. (Fixed: `_NETWORKING_AGENTS` → `_CLAUDE_BUILD_WEB_TOOLS`.)
+3. **Wrong job.** The weekly prompt asked it to *report on* a CRM that was empty by construction.
+   The daily prompt asks it to *fill* one. (Fixed: `extro-daily.md` — source half is mandatory.)
+
+## The two lanes
+
+| Lane | Agent | Owns |
+|---|---|---|
+| **Personal network** | `extro` | Kenneth's 1:1 layer — S&T/asset-mgmt recruiting, Auctus referrers, Alt. Ego peers, college + IB/M&A. CRM: `areas/network/contacts/`. |
+| **Institutional / alumni** | `pirate` | Seton Hall + Stillman alumni in markets seats, asked **on behalf of the Hall Street Fund** for events. CRM: `areas/network/alumni/`. |
+
+`pirate` is the new agent (`.claude/agents/pirate.md`), named for the Seton Hall Pirates. The
+distinction that matters: extro sells Kenneth, pirate sells the **fund's platform**. Kenneth is a
+freshman — as a fund representative he is credible today; as an individual with a track record he
+is not yet. Pirate never pitches Auctus or Alt. Ego through a fund relationship.
+
+## Cadence
+
+- **Daily daytime passes** — extro 10:00 ET, pirate 11:00 ET.
+- **24-7 autoresearch** — both carry `Autoresearch = @{ Mode = "247" }`, so the loop re-fires
+  around the clock between daytime passes (every `RefireEveryMinutes`, per-agent daily budget
+  capped at `PerAgentDailyBudgetUsd`). This is what "24/7" means operationally.
+
+## The gate (what "working" means)
+
+`bin/loops/gates/network-outreach.ps1` counts **artifacts, never self-report**:
+
+- **>= 20 verified people** — contact files under `areas/network/contacts/` plus fully-populated
+  rows in `areas/network/alumni/pipeline.md` (all five gate fields non-empty).
+- **>= 2 drafts logged today** — summed from the `<!-- draft-count: N -->` markers both daily
+  prompts append to their `state.md`, counted only for today's date.
+
+Both must clear. A large pipeline with zero drafts today is a stalled loop; drafts against an
+empty pipeline means it is writing to nobody. `review: daily` because the drafts half re-opens
+every day — this stream never "finishes," it maintains.
+
+## Hard rules (these do not bend for a 24-7 cadence)
+
+- **Nothing is ever sent.** Both agents draft; Kenneth sends every message manually.
+- **LinkedIn is never automated** — no headless sessions, no scripted actions, no scraping, no
+  logging in as Kenneth. This is the standing account-risk rule in `CLAUDE.md` §6, and running
+  the lane continuously makes it *more* important, not less. Public result pages read as public
+  pages only.
+- **No fabricated people.** Full name + firm + seat + (for alumni) SHU tie + public source URL,
+  or the name does not enter the pipeline. Never guess an email. Never invent a class year.
+  12 real alumni beat 40 invented ones.
+- **Cadence discipline.** Recruiting contacts get touched every 4–8 weeks, never more — a
+  24-7 sourcing loop must not become a 24-7 *contact* loop. A decline is logged, not retried.
+
+## Checklist
+
+- [x] Root-cause the six empty extro passes (no task / no tools / wrong prompt)
+- [x] `extro` + `pirate` granted web + write tools (`_NETWORKING_AGENTS`)
+- [x] `extro-daily.md` prompt — source half mandatory, >= 2 drafts per pass
+- [x] `pirate` agent + `pirate-alumni.md` prompt
+- [x] Alumni CRM scaffolded (`pipeline.md` / `events.md` / `unverified.md`)
+- [x] Registry: extro daily + 24-7, pirate daily + 24-7
+- [ ] Both tasks registered in Task Scheduler and observed firing (see §Activation)
+- [ ] First real pass lands >= 5 verified people on disk
+- [ ] Gate green: 20 verified people + 2 drafts on the same day
+
+## Activation
+
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File bin\agents\install-cron.ps1
+```
+
+Registers `JARVIS-Agent-Extro`, `JARVIS-Agent-Pirate`, `JARVIS-Agent-Kenny-Podcast` and their
+autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Extro','JARVIS-Agent-Pirate'`.
+
+## Kenneth's hands (not loop-blockers)
+
+- **Sending** every drafted message. The loop fills the queue; the send verb is his.
+- Adding real event dates to `areas/network/alumni/events.md` — until a dated event exists,
+  pirate works general first touches and does NOT invent an event name or date.
