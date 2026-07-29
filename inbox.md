@@ -76,3 +76,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-07-28 16:11] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-06-22-property-management.md (turns=13, cost=$6.1171)
 [2026-07-28 16:28] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-28-markets-close.md (turns=5, cost=$1.6315)
 - [2026-07-28 21:15] feed-puller dropped 5 new clipping(s) into the triage queue
+[2026-07-28 21:30] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-07-28-markets-postclose.md (turns=7, cost=$1.8903)
