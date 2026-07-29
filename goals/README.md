@@ -51,6 +51,32 @@ only you can do. Archived goals live in `goals/done/` if you ever need to reopen
 any `review: once` goal that crossed the line in the same pass. You never have to run
 `goal-reap` by hand unless you want to force-retire a parked goal early.
 
+## The stuck-loop circuit breaker
+
+A checklist item only Kenneth can finish (an API key, a paid account, a physical device)
+can never be checked off by the loop. The agent does exactly what it's told — notes the
+blocker and stops — but the box stays unchecked, so it is still the FIRST unchecked
+objective tomorrow night, and the night after.
+
+This actually happened: `propsignal-enterprise` logged **24 halt markers across 15
+re-dispatches** (2026-06-30 → 07-04), each one re-reading the same secrets file, finding
+the same nothing, and spending one of the goal's 8 nightly iterations to do it.
+
+The runner now counts `HALT CONFIRMED` / `LOOP HALT` / `BLOCKED` markers written into a
+goal file **within the last 14 days**. At 6 or more it refuses to drive that goal and says
+so loudly. The window matters — halt history is append-only, so counting all of it would
+condemn a goal that has since been unblocked.
+
+When it trips, there are exactly two correct fixes:
+
+1. **Supply what it's blocked on** (the key, the account) — then the markers age out of the
+   window on their own and the goal resumes.
+2. **Demote the box to a plain bullet** under a `## Kenneth's hands` heading — plain bullets
+   don't gate, so the checklist can go green and the remaining loopable work gets the
+   iterations. This is the same convention `altego-mobile.md` already uses.
+
+Override for a single run with `-IgnoreHalt`. Tune with `-HaltThreshold` / `-HaltWindowDays`.
+
 ## The honest rule (why some goals are NOT here)
 
 A loop can only "finish" a goal that has a machine-checkable **done**. Things only

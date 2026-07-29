@@ -1,18 +1,31 @@
-# eod-build-loop.ps1 - drives the two "until end of today" build goals (rev-engine +
-# propsignal-freeleads) as one repeating unit. Invoked by the temporary scheduled task
-# JARVIS-EOD-Build-Loop (repeats until 23:59 today) and safe to run by hand.
+# eod-build-loop.ps1 - the EVENING goal-drive pass. Second bounded crank of the day on
+# every active goal, complementing the 02:00 JARVIS-Goal-Runner.
 #
-# Each invocation runs ONE bounded goal-runner pass per goal (capped iters / USD). The
-# scheduled task's repetition is what keeps it grinding across the day; when a goal's gate
-# goes green the pass no-ops (near-zero cost). ASCII-only, PS 5.1 safe.
+# HISTORY (2026-07-28): this started life as a one-day construct driving exactly two
+# goals (rev-engine + propsignal-freeleads) on a trigger that expired 2026-07-05 and was
+# never renewed - so it last fired 2026-07-05 and silently did nothing for three weeks
+# while looking "Ready" in Task Scheduler. propsignal-freeleads has since been retired to
+# goals/done/. Generalized here to drive whatever is active, on a recurring daily trigger.
+#
+# WHY TWO PASSES: goal-runner caps each goal at MaxItersPerGoal per invocation, so one
+# pass a night is a slow crank on a long build goal - unfinished work just waits ~24h.
+# An evening pass roughly doubles throughput toward "finishes without supervision" while
+# staying bounded: caps here are deliberately TIGHTER than the nightly runner's (6 iters /
+# $5 vs 8 / $8), and a goal whose gate is already green no-ops at near-zero cost.
+#
+# Each invocation runs ONE bounded goal-runner pass per goal (capped iters / USD).
+# Single-flight lock prevents overlap with a still-running pass. ASCII-only, PS 5.1 safe.
 #
 # Usage: powershell -NoProfile -ExecutionPolicy Bypass -File bin\loops\eod-build-loop.ps1
-#        [-MaxItersPerGoal 6] [-MaxUsdPerGoal 5]
+#        [-MaxItersPerGoal 6] [-MaxUsdPerGoal 5] [-Goals rev-engine,wall-street-os]
 
 [CmdletBinding()]
 param(
   [int]$MaxItersPerGoal = 6,
-  [double]$MaxUsdPerGoal = 5.0
+  [double]$MaxUsdPerGoal = 5.0,
+  # Explicit goal slugs to drive. Default (empty) = every active goal in goals/,
+  # which is what the recurring task uses.
+  [string[]]$Goals = @()
 )
 $ErrorActionPreference = "Stop"
 $scriptDir = $PSScriptRoot
@@ -28,6 +41,23 @@ function Log($m) {
   Add-Content -Path $log -Value $line -Encoding Ascii
 }
 
+# Resolve the goal set BEFORE taking the lock - an early exit here must not leave
+# a lock file behind (it would suppress every pass for the next 3h).
+# Default: every goal file whose frontmatter says active. README and archived
+# goals/done/ are excluded - Get-ChildItem is non-recursive, matching how
+# goal-runner.ps1 and the HUD read the directory.
+$goals = $Goals
+if (-not $goals -or $goals.Count -eq 0) {
+  $goalsDir = Join-Path $repoRoot 'goals'
+  $goals = @(
+    Get-ChildItem -Path $goalsDir -Filter '*.md' -File |
+      Where-Object { $_.Name -ne 'README.md' } |
+      Where-Object { (Get-Content $_.FullName -Raw) -match '(?m)^status:\s*active\s*$' } |
+      ForEach-Object { $_.BaseName }
+  )
+}
+if (-not $goals -or $goals.Count -eq 0) { Log "no active goals - nothing to drive."; exit 0 }
+
 # Single-flight: if a previous pass is still running, skip this trigger.
 if (Test-Path $lock) {
   $age = (Get-Date) - (Get-Item $lock).LastWriteTime
@@ -36,7 +66,6 @@ if (Test-Path $lock) {
 }
 Set-Content -Path $lock -Value (Get-Date -Format o) -Encoding Ascii
 
-$goals = @('rev-engine','propsignal-freeleads')
 try {
   Log ("EOD build pass START | caps: {0} iters / `${1} per goal | goals: {2}" -f $MaxItersPerGoal, $MaxUsdPerGoal, ($goals -join ', '))
   foreach ($g in $goals) {

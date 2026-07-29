@@ -76,8 +76,16 @@ provider, DNS) per `DEPLOY.md`. See `goals/README.md` "honest rule".
       §7 updated with Redis provisioning guide. **Kenneth's hands**: provision a Redis 5+
       instance (Upstash/Redis Cloud free tier is fine), set `REDIS_URL` in the API env,
       run `pip install -r requirements.txt`, then raise `--workers` in the container CMD.
-- [ ] Live-connector verification against real APIs (`docs/SIGNAL_PROVIDER_MATRIX.md:190`;
-      ATTOM foreclosure path untrusted `connectors/attom.py:53`; `connectors/datatree.py` full stub).
+- **[KENNETH'S HANDS — demoted from a checkbox 2026-07-28]** Live-connector verification against
+      real APIs (`docs/SIGNAL_PROVIDER_MATRIX.md:190`; ATTOM foreclosure path untrusted
+      `connectors/attom.py:53`; `connectors/datatree.py` full stub).
+      **Why it is no longer a checkbox:** the code side finished 2026-06-30. Every round since was
+      the loop re-reading `.streamlit/secrets.toml`, finding no connector keys, and logging another
+      HALT — **24 rounds, 15 re-dispatches, zero code produced**, and it consumed one of the goal's
+      8 nightly iterations every single night. A checkbox that cannot be checked by the loop is not
+      a loop objective; per `goals/README.md` it belongs here as a plain bullet so it stops gating
+      and stops burning. **To re-arm it:** add the connector keys to `.streamlit/secrets.toml`, then
+      flip this line back to `- [ ]`.
   <!-- PROGRESS 2026-06-30 (Stark round 2): Schema probes now cover ALL 6 connectors (propertyradar/batchdata/rentcast/attom/probate/usps_vacancy) in scripts/test_connectors_schema.py; all exit SKIP (code 2) with no keys — verified. Removed dead/misleading FORECLOSURE_PATH constant from attom.py (was set to "/property/detailwithschools" — a schools endpoint, not foreclosure); discover() already degraded to SNAPSHOT_PATH client-side filter anyway. Module docstring + inline comment updated. SIGNAL_PROVIDER_MATRIX.md updated. Code work done. BLOCKED on Kenneth's hands: (1) ATTOM_API_KEY → live run; (2) SMARTY_AUTH_ID+SMARTY_AUTH_TOKEN → usps_vacancy live; (3) PROBATE_API_KEY+PROBATE_API_URL → probate live; (4) DataTree requires First American enterprise sales (external). Cannot check box until live runs pass. -->
   <!-- PROGRESS 2026-06-30 (Stark round 3): All P1-1+P1-2 code committed to feat/enterprise-shell (9206660). Wired scripts/test_connectors_schema.py into the smoke gate as step 8 (exit 0 = PASS; exit 2 = advisory WARN, gate stays green; exit 1 = drift FAIL). Gate verified: probe exits 2 with no keys, smoke gate step handles it as WARN. When Kenneth adds API keys, re-run the gate — if it exits 0 this box can be checked. STILL BLOCKED on Kenneth's hands (same 4 keys above). -->
   <!-- VERIFY 2026-06-30 (Stark round 4): Re-confirmed code state independently. Ran scripts/test_connectors_schema.py → exits 2 (all 6 connectors SKIP, no keys). Ran smoke gate propsignal-smoke.ps1 step 8 check → correctly maps exit 2 to WARN, gate stays green. Tree clean on feat/enterprise-shell (9206660). Zero code work remains. This checkbox is gated solely on Kenneth adding the 4 keys below. -->

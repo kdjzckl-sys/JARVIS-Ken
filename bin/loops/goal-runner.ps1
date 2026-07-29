@@ -27,7 +27,12 @@ param(
   [string]$RepoRoot,
   [int]$MaxItersPerGoal = 8,     # usage cut 2026-07-14: 12->8. Paces spend on SHORT goals (unfinished work resumes next night; no work lost). Override with -MaxItersPerGoal 12.
   [double]$MaxUsdPerGoal = 8.0,
-  [string]$Model = "claude-sonnet-4-6"
+  [string]$Model = "claude-sonnet-4-6",
+  # Stuck-loop circuit breaker: refuse to drive a goal whose file already carries
+  # this many HALT/BLOCKED markers written by past runs. See the guard below.
+  [int]$HaltThreshold = 6,
+  [int]$HaltWindowDays = 14,                       # only recent halts count
+  [switch]$IgnoreHalt                              # drive anyway, for one run
 )
 $ErrorActionPreference = "Stop"
 # Resolve paths in the body — $PSScriptRoot is not reliably populated in PS 5.1
@@ -84,6 +89,46 @@ foreach ($f in $files) {
   $gate = Test-Gate $text $f.FullName
   if ($gate.green) {
     Write-Output ("[green] {0,-18} owner={1,-9} gate OK -> nothing to do | {2}" -f $slug, $owner, $gate.detail)
+    continue
+  }
+
+  # --- Stuck-loop guard -----------------------------------------------------
+  # A checklist item that only Kenneth can finish (an API key, a paid account, a
+  # physical device) can never be checked by the loop. The agent correctly does
+  # what the prompt tells it -- notes the blocker and stops -- but the box stays
+  # unchecked, so it is still the FIRST unchecked objective tomorrow night, and
+  # the night after. Observed on propsignal-enterprise: 24 rounds / 15
+  # re-dispatches across 2026-06-30..07-04, every one re-reading the same
+  # secrets file, finding the same nothing, logging another HALT, and spending
+  # one of the goal's nightly iterations to do it.
+  #
+  # So: count HALT/BLOCKED markers the agent wrote into the goal file. Past the
+  # threshold, refuse to drive and say exactly how to clear it. This is a
+  # circuit breaker, not a silent skip -- it prints every time it trips, and the
+  # fix is either to give the loop the key or to demote that checkbox to a plain
+  # bullet under "Kenneth's hands" (see goals/README.md).
+  #
+  # Only markers dated within the last $HaltWindowDays count. Halt history is
+  # append-only, so counting all of it would permanently condemn a goal that has
+  # since been unblocked -- propsignal-enterprise carries 24 markers from
+  # 2026-06-30..07-04 and became drivable again the moment the key-blocked box
+  # was demoted. A marker with no parseable date is ignored rather than assumed
+  # recent: an undated marker is more likely a heading or prose than a live halt.
+  # ISO-8601 dates sort lexicographically, so a plain string compare against the
+  # cutoff is both correct and free of PS 5.1's TryParseExact overload-resolution
+  # trap ([datetime]::TryParseExact with a $null provider does not bind on 5.1).
+  $haltCount = 0
+  $haltCutoff = (Get-Date).AddDays(-$HaltWindowDays).ToString('yyyy-MM-dd')
+  foreach ($hm in [regex]::Matches($text, '(?im)\b(?:HALT\s+(?:CONFIRMED|STILL\s+ACTIVE)|LOOP\s+HALT|BLOCKED)\b[^\r\n]{0,40}')) {
+    $dm = [regex]::Match($hm.Value, '\d{4}-\d{2}-\d{2}')
+    if ($dm.Success -and ($dm.Value -ge $haltCutoff)) { $haltCount++ }
+  }
+  if (-not $IgnoreHalt -and $haltCount -ge $HaltThreshold) {
+    Write-Output ("[HALT] {0,-19} owner={1,-9} {2} halt/blocked markers in the last {3}d -> NOT driving." -f `
+      $slug, $owner, $haltCount, $HaltWindowDays)
+    Write-Output ("        The loop has repeatedly reported it cannot proceed. Either supply what it is")
+    Write-Output ("        blocked on, or demote that checkbox to a plain bullet so it stops gating.")
+    Write-Output ("        Override for one run with: -IgnoreHalt")
     continue
   }
 
