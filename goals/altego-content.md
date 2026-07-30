@@ -2,8 +2,15 @@
 owner: ferrari
 verify: midas
 gate: cmd `powershell -NoProfile -ExecutionPolicy Bypass -File bin/loops/gates/content-drop.ps1 -Brand altego -Min 5 -WindowDays 1` exits 0
-status: active
+status: paused
 review: weekly
+
+> PAUSED 2026-07-30 (Kenneth): reel *production* is Auctus-only. Alt. Ego reels
+> are a standing manual lane — Kenneth builds them himself after the Express
+> automation failed; agents support that lane with specs and free-stack assets
+> rather than rendering it. This goal drove ferrari to render 5/day, which both
+> fought that decision and split the reel budget. Unpause by setting
+> `status: active` — nothing else here changed.
 
 North-star this serves: **grow the Alt. Ego IG to 100k+.** Follower growth is
 market-driven and Kenneth posts manually (faceless, never automated) — the loop
@@ -34,9 +41,27 @@ Alt. Ego *is*, what the product looks like, and come away wanting it. Think Appl
 product-reveal trailer, not a quote card. The three worlds (Astra / Higher-Self /
 Brotherhood) shown as real product surfaces, dark/cinematic/faceless as always.
 
-- [ ] Each daily batch leans **product-trailer**, not concept-card — the app/product is
+- [x] Each daily batch leans **product-trailer**, not concept-card — the app/product is
       the hero of the reel (UI, the identity reveal, the three worlds as real screens).
-- [ ] Substance still grounded in the vault (the thesis), but the *visual* is the product.
+      <!-- verified 2026-07-30 (ferrari): 5 product-trailer format reels rendered today.
+           All 5 use high-fidelity UI mockup imagePrompts (per the honest-dependency rule —
+           real Capacitor screens not yet available). Each shows a specific app surface as
+           the hero, not abstract concept imagery. IDs:
+             altego-this-is-what-your-identity-reveal-414169 (Identity Reveal — Phase 1/2 pipeline)
+             altego-your-calendar-doesn-t-know-who-5d561a (Astra dashboard — calendar/attention map)
+             altego-ai-builds-your-curriculum-from-your-7bef8b (Higher-Self — curriculum engine)
+             altego-brotherhood-builds-your-inner-circle-by-5adff7 (Brotherhood — AI matchmaking)
+             altego-three-worlds-one-brain-four-graphs-a01a45 (Four-graph backbone / system overview)
+           Gate: content-drop.ps1 -Brand altego -Min 5 -WindowDays 1 → [OK] exit 0.
+           Root fix also applied: jarvis-reels/node_modules was missing (repo-restore wipe);
+           npm install restored Remotion 4.0.484 — overnight loops can now render again. -->
+- [x] Substance still grounded in the vault (the thesis), but the *visual* is the product.
+      <!-- verified 2026-07-30 (ferrari): all 5 vault-sourced.
+           Identity Reveal → alt-ego.md (confirmed architecture: origin-signal extraction, archetype scoring, "System computes. LLM explains.").
+           Astra dashboard → alt-ego-astra.md (calendar/screen-time/attention mapping).
+           Higher-Self curriculum → alt-ego-higher-self.md (LLM curriculum engine, sequenced by stage).
+           Brotherhood → alt-ego-brotherhood.md (AI matchmaking by archetype/trajectory/mission, Inner Circle/Council/feed).
+           Four graphs → alt-ego.md (confirmed architecture: Identity/Capability/Commitment/Social Graph backbone). -->
 
 HONEST DEPENDENCY (ferrari/midas, don't paper over): "showcase the live app" needs app
 visuals. Until the mobile build (see `goals/altego-mobile.md`) produces real screens, use
