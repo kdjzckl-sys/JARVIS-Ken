@@ -1,4 +1,4 @@
-# Export key JARVIS files to runtime/projects-export/ for claude.ai Projects upload.
+﻿# Export key JARVIS files to runtime/projects-export/ for claude.ai Projects upload.
 #
 # Usage:
 #   .\bin\export-to-projects.ps1

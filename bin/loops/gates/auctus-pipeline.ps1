@@ -1,4 +1,4 @@
-# Auctus pipeline gate — exits 0 when >= Target workable verified leads sit in the
+﻿# Auctus pipeline gate — exits 0 when >= Target workable verified leads sit in the
 # pipeline, else 1. This is the "done for the night" check for goals/auctus-pipeline.md.
 #
 # "Workable verified" (defensible, deliberately strict — volume is NOT the

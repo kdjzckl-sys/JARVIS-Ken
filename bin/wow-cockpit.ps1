@@ -1,4 +1,4 @@
-# WOW Brand — Guest-Queue cockpit launcher.
+﻿# WOW Brand — Guest-Queue cockpit launcher.
 #   powershell -NoProfile -ExecutionPolicy Bypass -File bin\wow-cockpit.ps1 [-Port 3037]
 # Starts the local Node cockpit and opens it in the browser. Ctrl-C to stop.
 param([int]$Port = 3037)

@@ -1,4 +1,4 @@
-# reel-nightly.ps1 — overnight reel drafting, so a finished reel is waiting when
+﻿# reel-nightly.ps1 — overnight reel drafting, so a finished reel is waiting when
 # Kenneth wakes.
 #
 # THE LOOP (per brand):
@@ -15,15 +15,20 @@
 # until you pass -Activate (or set JARVIS_REELS_NIGHTLY=1). Until then it logs
 # what it WOULD do and exits clean. NOT live-tested end-to-end yet.
 #
-# Usage:
+# Usage (defaults to AUCTUS ONLY — see -Brands below):
 #   pwsh -File bin/agents/reel-nightly.ps1                 # gated: dry preview, no drafting
-#   pwsh -File bin/agents/reel-nightly.ps1 -Activate       # actually draft + render
-#   pwsh -File bin/agents/reel-nightly.ps1 -Activate -Brands auctus
+#   pwsh -File bin/agents/reel-nightly.ps1 -Activate       # draft + render ONE auctus reel
+#   pwsh -File bin/agents/reel-nightly.ps1 -Activate -Brands altego   # opt in to the manual lane
 
 [CmdletBinding()]
 param(
+    # DEFAULT IS AUCTUS ONLY (Kenneth, 2026-07-30). Alt. Ego reels are a standing
+    # MANUAL lane — Kenneth builds them himself because the Express automation
+    # failed; agents support that lane with specs + free-stack assets, they do not
+    # render it. Automating altego here would fight that decision, so it is now
+    # explicit opt-in: pass -Brands altego (or "auctus","altego") on purpose.
     [ValidateSet("auctus", "altego")]
-    [string[]]$Brands = @("auctus", "altego"),
+    [string[]]$Brands = @("auctus"),
     [switch]$Activate,
     [int]$MaxTurns = 30
 )
