@@ -28,8 +28,15 @@ $TaskName = "JARVIS-Agent-Reaper"
 
 # Start a few minutes off the hour so the reaper is not competing with the :00
 # dispatches it exists to protect.
+#
+# RandomDelay is set HERE rather than left to apply-jitter.ps1: that script owns
+# the invariant and would heal a drop within one watchdog tick, but re-registering
+# REPLACES trigger settings, so owning it in the installer closes the window
+# entirely. PT15M matches apply-jitter's default, so it sees a delay already
+# present and leaves this trigger alone.
 $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).Date.AddMinutes(17) `
     -RepetitionInterval (New-TimeSpan -Hours 1)
+$trigger.RandomDelay = "PT15M"
 
 $action = New-ScheduledTaskAction `
     -Execute "powershell.exe" `
