@@ -25,7 +25,23 @@ param(
 
     # When set, do not invoke the autoresearch scoring loop even if a rubric
     # exists. Used by callers that already wrap their own scoring.
-    [switch]$SkipScoring
+    [switch]$SkipScoring,
+
+    # When set, ignore any cached result and force a fresh run. The cache is
+    # keyed on the composed prompt, so this is the escape hatch for "the inputs
+    # look identical but the world moved" — a re-run after a data correction,
+    # or verifying a brief you suspect is wrong.
+    [switch]$NoCache,
+
+    # Run this agent against a different prompt template for one invocation.
+    # $entry is resolved by Agent and takes the FIRST match, so a scoped one-off
+    # (e.g. "enrich the queue you already built" rather than bmw's full weekly
+    # sweep) had no way in short of adding a registry entry — which would also
+    # register a scheduled task nobody wants. Everything else still comes from
+    # the registry: budget, turn cap, token cap, brief gate, cache window. The
+    # cache keys on the composed prompt, so an override can never collide with
+    # the scheduled run's entry.
+    [string]$PromptTemplate
 )
 
 $ErrorActionPreference = "Stop"
@@ -40,11 +56,80 @@ $ErrorActionPreference = "Stop"
 # briefly; never let a logging hiccup fail an otherwise-successful run.
 function Add-LineSafe {
     param([string]$Path, [string]$Value)
+    # Add-Content does not add a leading newline, so appending to a file whose
+    # last line has no trailing newline GLUES the new entry onto it. Observed
+    # 2026-07-29 in inbox.md: "...no context for what status was being
+    # requested)[2026-07-29 11:16] inbox-processor ran - ...". That silently
+    # corrupts the previous entry and breaks the "^\[" line counting the daily
+    # brief uses. Normalise the file ending first.
+    try {
+        if (Test-Path $Path) {
+            $raw = [System.IO.File]::ReadAllText($Path)
+            if ($raw.Length -gt 0 -and -not $raw.EndsWith("`n")) {
+                [System.IO.File]::AppendAllText($Path, [Environment]::NewLine)
+            }
+        }
+    } catch { }   # best-effort; the append below is what matters
     for ($i = 0; $i -lt 6; $i++) {
-        try { Add-Content -Path $Path -Value $Value -Encoding utf8 -ErrorAction Stop; return }
+        # The seal MUST NOT sit inside this try. A throw from it would land in
+        # the catch and re-run Add-Content on the next pass, double-writing the
+        # ledger line it was supposed to be protecting.
+        $appended = $false
+        try { Add-Content -Path $Path -Value $Value -Encoding utf8 -ErrorAction Stop; $appended = $true }
         catch { Start-Sleep -Milliseconds (150 * ($i + 1)) }
+        if ($appended) {
+            # Only the cost ledger is chained. inbox.md is narrative, not an
+            # audit trail, and sealing it would produce noise with no claim.
+            if ($script:UsageLog -and $Path -eq $script:UsageLog) { Add-LedgerSeal -Line $Value }
+            return
+        }
     }
     Write-Host "WARN: could not append to $Path after retries: $Value"
+}
+
+# ─── Tamper-evidence for the cost ledger ───────────────────────────────────
+# agent-usage.log is append-only by contract. On 2026-07-29 it was rewritten
+# retroactively anyway (a $122.16 bmw line became cost_usd=0) by an agent
+# running with --dangerously-skip-permissions. The edit happened to be correct,
+# which is the whole problem: a silent correct edit is indistinguishable from a
+# silent self-serving one, and THIS FILE FEEDS THE BUDGET GUARD above that
+# decides whether an agent may run. An agent editing it edits its own spend
+# permission.
+#
+# ACLs are not available as a control -- agents run as Kenneth with the runner's
+# own rights, so anything that locks them out locks the runner out. Detection is
+# what is reachable: chain each line as h(n)=SHA256(h(n-1)+"\n"+line(n)) into a
+# file kept OUTSIDE the repo, so a repo restore or an agent working the tree
+# does not take the evidence with it. bin/ledger-seal.ps1 -Verify reports the
+# first divergent line. Best-effort by design: a seal failure must never fail an
+# otherwise-successful agent run.
+function Add-LedgerSeal {
+    param([string]$Line)
+    try {
+        $chainDir  = Join-Path $env:LOCALAPPDATA "jarvis\ledger"
+        $chainPath = Join-Path $chainDir "agent-usage.chain"
+        if (-not (Test-Path $chainDir)) { New-Item -ItemType Directory -Path $chainDir -Force | Out-Null }
+        # Cross-process mutex: waves run up to 4 agents concurrently and an
+        # interleaved read-tail/append would chain off a stale predecessor and
+        # corrupt the ordering for every line after it.
+        $mtx = New-Object System.Threading.Mutex($false, "Global\JarvisLedgerChain")
+        try {
+            [void]$mtx.WaitOne(5000)
+            $prev = ""
+            if (Test-Path $chainPath) {
+                $tail = Get-Content $chainPath -Tail 1 -Encoding UTF8 -ErrorAction SilentlyContinue
+                if ($tail) { $prev = $tail.Trim() }
+            }
+            $sha = [System.Security.Cryptography.SHA256]::Create()
+            try {
+                $bytes = [Text.Encoding]::UTF8.GetBytes($prev + "`n" + $Line)
+                $hash  = -join ($sha.ComputeHash($bytes) | ForEach-Object { $_.ToString("x2") })
+            } finally { $sha.Dispose() }
+            Add-Content -Path $chainPath -Value $hash -Encoding utf8 -ErrorAction Stop
+        } finally { $mtx.ReleaseMutex(); $mtx.Dispose() }
+    } catch {
+        Write-Host "WARN: ledger seal failed (run continues): $($_.Exception.Message)"
+    }
 }
 
 # An agent may have multiple schedule entries (e.g. kenny runs six reads —
@@ -57,7 +142,8 @@ if (-not $entry) {
 }
 
 $RepoRoot     = $global:JarvisRepoRoot
-$PromptPath   = Join-Path $RepoRoot "bin\agents\prompts\$($entry.PromptTemplate)"
+$templateName = if ($PromptTemplate) { $PromptTemplate } else { $entry.PromptTemplate }
+$PromptPath   = Join-Path $RepoRoot "bin\agents\prompts\$templateName"
 $LogDir       = Join-Path $RepoRoot "runtime\agents\$Agent"
 $UsageLog     = Join-Path $RepoRoot "runtime\agent-usage.log"
 $AutoresearchLog = Join-Path $RepoRoot "runtime\autoresearch.log"
@@ -135,6 +221,34 @@ $LockDir = Join-Path $RepoRoot "runtime\locks"
 if (-not (Test-Path $LockDir)) { New-Item -ItemType Directory -Path $LockDir -Force | Out-Null }
 $MyLock = Join-Path $LockDir "$Agent-$PID.lock"
 
+# Per-agent mutex. The gate below is a FLEET concurrency cap (4 runs total); it
+# counts every lock regardless of agent, so it has never stopped one agent from
+# running against itself. Two triggers for the same agent — JARVIS-Agent-Extro
+# and JARVIS-Autoresearch-Extro, or a backlog replayed on wake — both pass it.
+#
+# Observed 2026-07-31: three concurrent extro instances. The third rewrote the
+# daily brief from a snapshot taken before the other two committed, so two of the
+# three passes were destroyed and ~$21 bought one usable brief. Any agent that
+# mutates shared state (kenny wrote markets-open.md four times over) has the same
+# failure. Skip rather than queue: the next trigger picks the work up, and a
+# delayed pass beats a corrupted one.
+foreach ($f in (Get-ChildItem $LockDir -Filter "${Agent}-*.lock" -File -ErrorAction SilentlyContinue)) {
+    if ($f.BaseName -notmatch '-(\d+)$') { continue }
+    $otherPid = [int]$Matches[1]
+    if ($otherPid -eq $PID) { continue }
+    # Same self-healing rules as Get-ActiveRunnerCount: a lock whose process is
+    # gone, or one past the 4h task cap, is debris and must not wedge the agent.
+    if ($f.LastWriteTime -le (Get-Date).AddHours(-4)) {
+        Remove-Item $f.FullName -Force -ErrorAction SilentlyContinue; continue
+    }
+    if (-not (Get-Process -Id $otherPid -ErrorAction SilentlyContinue)) {
+        Remove-Item $f.FullName -Force -ErrorAction SilentlyContinue; continue
+    }
+    Add-LineSafe -Path $UsageLog -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=skipped reason=already_running pid=$otherPid"
+    Write-Host "${Agent}: already running (pid $otherPid) - skipping this trigger"
+    exit 0
+}
+
 function Get-ActiveRunnerCount {
     $n = 0
     foreach ($f in (Get-ChildItem $LockDir -Filter '*.lock' -File -ErrorAction SilentlyContinue)) {
@@ -147,19 +261,58 @@ function Get-ActiveRunnerCount {
     return $n
 }
 
+# Commit charge, same counters and fail-open contract as agent-reaper.ps1's copy:
+# -1 means "unreadable", and every caller must treat that as "do not block".
+# Measured 2026-08-02: a claude run costs 671MB mean (min 636 / max 729) against a
+# 39,068MB commit limit - so ONE agent is ~1.7% and harmless. The failure mode is
+# never one agent; it is the 25-task catch-up dump, which is 43% of the limit
+# arriving in the same second. This gate turns that stampede into a queue.
+function Get-CommitPct {
+    try {
+        $c = (New-Object System.Diagnostics.PerformanceCounter("Memory","Committed Bytes")).RawValue
+        $l = (New-Object System.Diagnostics.PerformanceCounter("Memory","Commit Limit")).RawValue
+        if ($l -le 0) { return -1 }
+        return [math]::Round(100.0 * $c / $l, 1)
+    } catch { return -1 }
+}
+
 $MaxConcurrentRuns = 4
+$AdmitCommitPct    = 88   # wait while at/above this; matches agent-reaper's PressurePct
+$DeferCommitPct    = 95   # refuse to spawn at/above this; where 0xC000012D lives
+
 $waitedSec = 0
-while ((Get-ActiveRunnerCount) -ge $MaxConcurrentRuns -and $waitedSec -lt 900) {
+while ($waitedSec -lt 900) {
+    $active = Get-ActiveRunnerCount
+    $commit = Get-CommitPct
+    $why = $null
+    if ($active -ge $MaxConcurrentRuns) { $why = "$MaxConcurrentRuns fleet runs already active" }
+    elseif ($commit -ge 0 -and $commit -ge $AdmitCommitPct) { $why = "commit charge ${commit}% >= ${AdmitCommitPct}%" }
+    if (-not $why) { break }
     # Jitter, so agents released from the gate together don't immediately re-collide.
     $sleepSec = Get-Random -Minimum 20 -Maximum 45
     # ${Agent} delimited for the same reason as ${apiStatus} below: a bare
     # "$Agent:" parses as a scope qualifier and fails the whole file.
-    Write-Host "${Agent}: $MaxConcurrentRuns fleet runs already active - waiting ${sleepSec}s (waited ${waitedSec}s)"
+    Write-Host "${Agent}: $why - waiting ${sleepSec}s (waited ${waitedSec}s)"
     Start-Sleep -Seconds $sleepSec
     $waitedSec += $sleepSec
 }
-# After the 15-minute window, proceed regardless: a delayed run beats a lost one,
+
+# After the 15-minute window, proceed regardless -- a delayed run beats a lost one,
 # and RestartCount on the task is the last line of defence.
+#
+# EXCEPT under genuine commit exhaustion. The original "proceed regardless" rule
+# assumed proceeding yields a run. Past $DeferCommitPct it does not: 2026-07-30 saw
+# ten agents exit 0xFFFF0000 and JARVIS-Agent-Dyno exit 0xC000012D
+# (STATUS_COMMITMENT_LIMIT) out of one 25-task dump. So proceeding here is not "a
+# delayed run" -- it is a lost run PLUS collateral damage to every sibling that was
+# going to succeed. Deferring loses strictly less. Logged as its own status so a
+# deferral is never mistaken for an agent fault.
+$finalCommit = Get-CommitPct
+if ($finalCommit -ge 0 -and $finalCommit -ge $DeferCommitPct) {
+    Add-LineSafe -Path $UsageLog -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=deferred reason=commit_pressure commit=$finalCommit"
+    Write-Host "${Agent}: deferred - commit charge ${finalCommit}% >= ${DeferCommitPct}%, not spawning into an OOM"
+    exit 0
+}
 Set-Content -Path $MyLock -Value "$Agent $(Get-Date -Format s)" -Encoding utf8
 
 # ─── Compose prompt ───────────────────────────────────────────────────────
@@ -181,6 +334,58 @@ $hint
 $prompt
 "@
     Remove-Item $RetryHintPath -Force
+}
+
+# ─── Result cache ─────────────────────────────────────────────────────────
+# Serve an existing brief instead of paying for the same work twice. Policy and
+# the reasoning behind each window live in registry.ps1
+# ($global:JarvisAgentCacheTtlMin); an agent with no window always runs.
+#
+# Keyed on the fully composed prompt — including any retry hint — so a retry run
+# is always a miss and genuinely re-runs. Placed here rather than before the
+# concurrency gate because the prompt has to exist to be hashed; a hit that waited
+# on the gate still costs nothing but wall clock.
+$CacheDir = Join-Path $RepoRoot "runtime\agent-cache\$Agent"
+$cacheTtlMin =
+    if ($entry.CacheTtlMinutes) { [int]$entry.CacheTtlMinutes }
+    elseif ($global:JarvisAgentCacheTtlMin -and $global:JarvisAgentCacheTtlMin.ContainsKey($Agent)) {
+        [int]$global:JarvisAgentCacheTtlMin[$Agent]
+    } else { 0 }
+
+$cacheKey = $null
+if ($cacheTtlMin -gt 0) {
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    try {
+        $cacheKey = ([System.BitConverter]::ToString(
+            $sha.ComputeHash([System.Text.Encoding]::UTF8.GetBytes("$Agent`n$prompt"))
+        ) -replace '-', '').Substring(0, 32).ToLower()
+    } finally { $sha.Dispose() }
+}
+
+if ($cacheKey -and -not $NoCache) {
+    $hitFile = Join-Path $CacheDir "$cacheKey.json"
+    if (Test-Path $hitFile) {
+        try { $hit = Get-Content $hitFile -Raw -Encoding utf8 | ConvertFrom-Json } catch { $hit = $null }
+        $ageMin = if ($hit -and $hit.ts) { ((Get-Date) - [datetime]$hit.ts).TotalMinutes } else { [double]::MaxValue }
+        # The brief must still be on disk. An entry pointing at a deleted or moved
+        # brief is worse than a miss: it would report success and hand the pipeline
+        # a path that resolves to nothing.
+        $briefStillThere = $hit -and $hit.brief -and
+                           (Test-Path (Join-Path $RepoRoot ($hit.brief -replace '/', '\')))
+        if ($ageMin -lt $cacheTtlMin -and $briefStillThere) {
+            $ageLabel = [int]$ageMin
+            $savedLabel = if ($hit.cost) { $hit.cost } else { 0 }
+            # status=cached is its own verdict, NOT ok and NOT error: the agent did
+            # not run, so this is no evidence about its health. agent_bus.py's
+            # _latest_ledger_runs matches only " status=ok"/" status=error" and
+            # ignores this line, which is what keeps a cache hit from clearing a
+            # real failure flag on the cockpit badge.
+            Add-LineSafe -Path $UsageLog -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=cached cost_usd=0 age_min=$ageLabel saved_usd=$savedLabel brief=$($hit.brief)"
+            Write-Host "${Agent}: cache hit (${ageLabel}m old, TTL ${cacheTtlMin}m) - serving $($hit.brief), skipped a `$$savedLabel run"
+            Remove-Item $MyLock -Force -ErrorAction SilentlyContinue
+            exit 0
+        }
+    }
 }
 
 # ─── Invoke claude headlessly ─────────────────────────────────────────────
@@ -258,11 +463,33 @@ for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
     # 429'd; all three were recorded as status=ok because nothing below this
     # point checked is_error at all).
     $isSpendLimit = $json -and $json.is_error -and ($json.result -match 'spend limit|usage limit')
+    # A connection that dies mid-stream carries NO api_error_status — there is no
+    # HTTP status line to report, so the field comes back $null and the numeric
+    # tests below both read false ($null -ge 500 is False, not an error). That
+    # classified an obviously transient failure as terminal and skipped the retry
+    # entirely. Observed 2026-07-31 09:51:50: bmw AND dyno both died on "API Error:
+    # Response stalled mid-stream", zero retries between them, and the Auctus
+    # pipeline lost the whole morning. Absence of a status code is itself the
+    # signal — a real 4xx (400/401/403 — bad request, bad key) always carries one
+    # and stays terminal, so this does not resurrect unretryable failures.
+    # ...but "no status code" alone is too broad: a run that exhausts its turn
+    # budget also reports api_error_status $null, and retrying THAT just burns a
+    # second full run into the same wall (dyno, 2026-07-31 15:23 — 21 turns,
+    # $2.84, would have paid it twice). terminal_reason is the discriminator:
+    # 'api_error' is the transport dying, 'max_turns'/'max_tokens' is a budget the
+    # agent deterministically spent. Fall back to matching the message text for
+    # payloads that carry no terminal_reason at all.
+    $noStatusApiError = $json -and $json.is_error -and -not $isSpendLimit -and
+                        (-not $json.api_error_status) -and
+                        ($json.terminal_reason -eq 'api_error' -or
+                         $json.result -match 'stalled mid-stream|Connection error|network error|socket hang up')
     $transientApiError = $json -and $json.is_error -and -not $isSpendLimit -and
-                         ($json.api_error_status -ge 500 -or $json.api_error_status -eq 429)
+                         ($json.api_error_status -ge 500 -or $json.api_error_status -eq 429 -or $noStatusApiError)
     if ($json -and -not $transientApiError) { break }
     if ($attempt -lt $maxAttempts) {
-        $why = if ($transientApiError) { "API $($json.api_error_status) overload" } else { "empty/non-JSON output" }
+        $why = if ($noStatusApiError)   { "API error with no status (stream stall / dropped connection)" }
+               elseif ($transientApiError) { "API $($json.api_error_status) overload" }
+               else                        { "empty/non-JSON output" }
         Write-Host "$Agent attempt ${attempt}: $why — retrying in 20s..."
         Start-Sleep -Seconds 20
         # Don't carry the errored object into the next iteration's success check.
@@ -291,9 +518,31 @@ if ($json) {
 # let the sweep report 18/19 clean when three agents had produced nothing.
 # Fail loudly here instead.
 if ($json.is_error) {
-    $apiStatus = if ($json.api_error_status) { $json.api_error_status } else { "unknown" }
+    # Prefer terminal_reason over the literal "unknown" when there is no HTTP
+    # status. A turn-budget exhaustion carries api_error_status $null, so it used
+    # to land in the ledger as `reason=api_unknown` — indistinguishable from a
+    # dropped connection, and it sent this investigation chasing an API fault when
+    # dyno had simply run out of turns. `reason=api_max_turns` says what happened.
+    # 'api_error' itself is skipped — the label is already prefixed "api_", and
+    # `reason=api_api_error` reads like a bug. Stalls keep reason=api_unknown and
+    # carry their text in detail=; only a NAMED terminal reason earns the slot.
+    $apiStatus = if ($json.api_error_status) { $json.api_error_status }
+                 elseif ($json.terminal_reason -and $json.terminal_reason -ne 'api_error') { $json.terminal_reason }
+                 else { "unknown" }
     $reason    = if ($json.result) { ($json.result -replace '\s+', ' ').Trim() } else { $json.terminal_reason }
-    Add-LineSafe -Path $UsageLog  -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=error reason=api_$apiStatus cost_usd=0 detail=`"$reason`""
+    # Record what the failed run ACTUALLY cost, not 0. A run that dies mid-stream
+    # has already paid for every turn it completed (bmw's 09:51:50 stall burned
+    # $0.73 across 3 turns and was logged as $0.00). Hardcoding zero here made the
+    # ledger understate real spend, which matters because the daily budget gate
+    # above reads this same file — failures were invisible to the cap that exists
+    # to stop runaway spend.
+    # Fixed-point + invariant culture: the readers above match cost_usd=([0-9.]+),
+    # which a scientific-notation double ("1E-05") or a comma decimal separator
+    # would silently mis-parse into a wildly wrong number.
+    $failCost = if ($json.total_cost_usd) {
+        ([double]$json.total_cost_usd).ToString('0.########', [System.Globalization.CultureInfo]::InvariantCulture)
+    } else { '0' }
+    Add-LineSafe -Path $UsageLog  -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=error reason=api_$apiStatus cost_usd=$failCost detail=`"$reason`""
     # ${} around the name is required, not cosmetic: PowerShell reads "$apiStatus:"
     # as a scope/drive-qualified variable and fails to parse the whole file.
     Add-LineSafe -Path $InboxPath -Value "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] $Agent FAILED — API ${apiStatus}: $reason"
@@ -335,12 +584,55 @@ if (-not $briefPath -and $json.result -match "Brief landed at (\S+\.md)") {
     $briefPath = $claimed
 }
 
+# ─── No-brief gate ─────────────────────────────────────────────────────────
+# A brief-writing agent that filed nothing did NOT succeed, however cleanly the
+# CLI exited. Without this the ledger recorded bmw's 2026-07-31 run — 25 minutes,
+# $37.38, 125% of the daily fleet cap, ended on "resumed in the background to
+# write the deliverables" for a process that did not exist — as status=ok, and
+# nothing surfaced that the most expensive run of the day filed no output.
+#
+# Same false-green class as the API gate above, so it fails the same way: real
+# cost on the ledger, inbox notified, non-zero exit. Opt-in via registry.ps1
+# ($global:JarvisAgentRequiresBrief) — agents that legitimately file nothing
+# (inbox-processor, the routing orchestrators) are absent and unaffected.
+#
+# Deliberately placed BEFORE the status=ok line and the cache write, so a run
+# that produced nothing can neither report success nor be banked and served back.
+if (-not $briefPath -and $global:JarvisAgentRequiresBrief -contains $Agent) {
+    $noBriefCost = ([double]$cost).ToString('0.########', [System.Globalization.CultureInfo]::InvariantCulture)
+    Add-LineSafe -Path $UsageLog  -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=error reason=no_brief cost_usd=$noBriefCost turns=$turns duration_ms=$([int]$durationMs) detail=`"ran clean but filed no brief in JARVIS/wiki/raw/agents/$Agent`""
+    Add-LineSafe -Path $InboxPath -Value "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] $Agent FAILED — no brief filed (cost `$$([math]::Round($cost,2)), turns=$turns, see $RunLog)"
+    Write-Error "$Agent produced no brief despite exiting clean — see $RunLog"
+    Remove-Item $MyLock -Force -ErrorAction SilentlyContinue
+    exit 1
+}
+
 # ─── Notify ────────────────────────────────────────────────────────────────
 $briefLabel = if ($briefPath) { $briefPath } else { "(no wiki brief — see $RunLog)" }
 # Write the durable usage accounting FIRST. The brief already succeeded; budget
 # tracking must not depend on the inbox write or the scoring step that follow.
 $usageLine = "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=ok cost_usd=$cost turns=$turns duration_ms=$([int]$durationMs) brief=$briefLabel"
 Add-LineSafe -Path $UsageLog -Value $usageLine
+
+# Bank this run for the cache. Only a run that actually produced a brief is
+# cacheable — storing a "(no wiki brief)" result would let a later hit serve
+# nothing at all, which is strictly worse than re-running. Written after the
+# ledger line so cache bookkeeping can never cost us the spend record.
+if ($cacheKey -and $briefPath) {
+    if (-not (Test-Path $CacheDir)) { New-Item -ItemType Directory -Path $CacheDir -Force | Out-Null }
+    $cacheEntry = [ordered]@{
+        agent = $Agent
+        ts    = (Get-Date -Format s)
+        brief = $briefPath
+        cost  = [math]::Round($cost, 6)
+        turns = $turns
+        key   = $cacheKey
+    }
+    # tmp + Move -Force so a reader never sees a half-written entry.
+    $cacheTmp = Join-Path $CacheDir "$cacheKey.json.tmp"
+    $cacheEntry | ConvertTo-Json | Set-Content -Path $cacheTmp -Encoding utf8
+    Move-Item -Path $cacheTmp -Destination (Join-Path $CacheDir "$cacheKey.json") -Force
+}
 
 $inboxLine = "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] $Agent ran — $briefLabel (turns=$turns, cost=`$$([math]::Round($cost, 4)))"
 Add-LineSafe -Path $InboxPath -Value $inboxLine
