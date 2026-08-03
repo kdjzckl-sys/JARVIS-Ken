@@ -1,0 +1,20 @@
+{
+  "brand": "auctus",
+  "template": "quote",
+  "hook": "They thought they had a follow-up problem. They had a handoff problem.",
+  "quote": {
+    "text": "Your recruiters are not slow. The gap is the 30-minute window between a client confirming a role and that job order reaching the sourcing queue — bridged by whoever is closest to the desk phone.",
+    "imagePrompt": "dark cinematic overhead shot of an empty modern office desk, single manila folder, narrow desk lamp beam on matte black surface, no faces, no text, minimal, deep shadow"
+  },
+  "outro": "Comment the step where a job order disappears between your systems — I will show you exactly where the handoff breaks. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "It is not a follow-up problem. Every missed placement started with a seam between the tool that took the order and the person who needed to act on it.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#staffingops",
+    "#recruitingops",
+    "#agenticAI",
+    "#opsautomation",
+    "#hrtech"
+  ]
+}

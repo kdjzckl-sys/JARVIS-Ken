@@ -1,0 +1,20 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$2,400 a month. That is what a franchise location manager spends reconciling inventory counts that already live in three different systems.",
+  "stat": {
+    "value": "$2.4k/mo",
+    "label": "manager time reconciling inventory that already lives in three systems — zero of it adds new information"
+  },
+  "outro": "Comment the report your manager rebuilds from scratch every week — I will show you the seam it is hiding. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "$2,400 a month in manager time. Not because inventory is hard. Because the system that tracks it is not the system that reports it.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#franchiseops",
+    "#opsautomation",
+    "#agenticAI",
+    "#restaurantops",
+    "#businessops"
+  ]
+}
