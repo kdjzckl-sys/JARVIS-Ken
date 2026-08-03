@@ -1,0 +1,16 @@
+{
+  "name": "jarvis-mcp-vercel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "JARVIS Vercel MCP server — self-hosted, token-authed stdio server over the Vercel REST API. Replaces the hosted OAuth MCP, which cannot stay logged in (no refresh token) and cannot run headless.",
+  "type": "module",
+  "main": "index.mjs",
+  "scripts": {
+    "start": "node index.mjs",
+    "selftest": "node selftest.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.12.1",
+    "zod": "3.23.8"
+  }
+}

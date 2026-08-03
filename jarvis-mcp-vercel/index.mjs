@@ -11,6 +11,8 @@
  *
  * This is a thin, auditable stdio server over Vercel's REST API using a
  * long-lived Vercel Access Token instead. No OAuth, no expiry, works headless.
+ * Endpoint paths and parameters were taken from Vercel's published OpenAPI
+ * spec (openapi.vercel.sh), not from memory.
  *
  * Transport: stdio (launched by .mcp.json via `node index.mjs`). No network
  * listener, no inbound surface — outbound HTTPS to api.vercel.com only.
@@ -55,6 +57,20 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 
+import {
+  writeGate,
+  makeRedactor,
+  seg,
+  depSeg,
+  iso,
+  trimLogLines,
+  parseEvents,
+  eventLine,
+  runtimeLine,
+  slimDeployment,
+  redactEnvList,
+} from "./lib/shape.mjs";
+
 // ── Config ───────────────────────────────────────────────────────────────────
 
 const TOKEN = process.env.VERCEL_TOKEN ?? "";
@@ -64,15 +80,17 @@ const DEFAULT_PROJECT = process.env.VERCEL_PROJECT_ID ?? "";
 const BASE = "https://api.vercel.com";
 const TIMEOUT_MS = 20000;
 
-/** Writes only leave dry-run when this is exactly "1". Fail closed. */
-const writesLive = () => process.env.VERCEL_ALLOW_WRITE === "1";
+const redact = makeRedactor(TOKEN);
+
+/** Writes only leave dry-run when VERCEL_ALLOW_WRITE is exactly "1". */
+const writesLive = () => writeGate(process.env.VERCEL_ALLOW_WRITE);
 
 if (!TOKEN) {
   console.error(
     "[vercel-mcp] VERCEL_TOKEN is not set. The server will start but every " +
       "tool call will return an auth error. Mint a token at " +
       "vercel.com/account/tokens (scope it to one project, omit the expiry) " +
-      "and set it with: setx VERCEL_TOKEN \"...\"",
+      'and set it with: setx VERCEL_TOKEN "..."',
   );
 }
 
@@ -147,37 +165,10 @@ async function vercel(method, path, { query, body, raw } = {}) {
   }
 }
 
-/**
- * Belt-and-braces: strip the bearer token from any string that is about to
- * leave this process, in case an upstream error echoes it back.
- */
-function redact(s) {
-  if (!TOKEN || typeof s !== "string") return s;
-  return s.split(TOKEN).join("[REDACTED]");
-}
-
 /** Wrap any value as an MCP text result (pretty JSON), token-redacted. */
 function asText(value) {
   const text = typeof value === "string" ? value : JSON.stringify(value, null, 2);
   return { content: [{ type: "text", text: redact(text) }] };
-}
-
-/** Path segments come from the model — keep them to a safe charset. */
-function seg(v, label) {
-  const safe = String(v ?? "").trim();
-  if (!safe || !/^[A-Za-z0-9._~-]+$/.test(safe)) {
-    return { ok: false, error: `Invalid ${label}: must be a plain id/name (letters, digits, . _ ~ -).` };
-  }
-  return { ok: true, value: encodeURIComponent(safe) };
-}
-
-/** Deployment ids may be a bare id OR a hostname (my-app-abc.vercel.app). */
-function depSeg(v) {
-  const safe = String(v ?? "").trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
-  if (!safe || !/^[A-Za-z0-9._~-]+$/.test(safe)) {
-    return { ok: false, error: "Invalid deployment id/url: pass a deployment id or its .vercel.app hostname." };
-  }
-  return { ok: true, value: encodeURIComponent(safe) };
 }
 
 /** Resolve the project for a call: explicit arg wins, else VERCEL_PROJECT_ID. */
@@ -193,91 +184,9 @@ function resolveProject(explicit) {
   return seg(p, "project");
 }
 
-/** ms epoch → ISO, tolerating already-ISO and missing values. */
-function iso(v) {
-  if (v === undefined || v === null || v === "") return null;
-  if (typeof v === "string" && v.includes("-")) return v;
-  const n = Number(v);
-  return Number.isFinite(n) ? new Date(n).toISOString() : null;
-}
-
 /**
- * Log payloads are the single biggest token risk in this server — a failed
- * Next.js build emits megabytes. Cap lines and per-line length, and say so.
- */
-const MAX_LOG_LINES = 200;
-const MAX_LINE_CHARS = 500;
-
-function trimLogLines(lines) {
-  const total = lines.length;
-  const kept = lines.slice(-MAX_LOG_LINES).map((l) => {
-    const s = typeof l === "string" ? l : JSON.stringify(l);
-    return s.length > MAX_LINE_CHARS ? `${s.slice(0, MAX_LINE_CHARS)}… [line truncated]` : s;
-  });
-  return {
-    lines: kept,
-    returned: kept.length,
-    total,
-    truncated: total > kept.length,
-    note:
-      total > kept.length
-        ? `Showing the last ${kept.length} of ${total} lines (oldest dropped). Narrow with \`limit\` or \`since\`.`
-        : undefined,
-  };
-}
-
-/** Deployment events come back as a JSON array or as NDJSON. Handle both. */
-function parseEvents(text) {
-  const t = (text ?? "").trim();
-  if (!t) return [];
-  try {
-    const j = JSON.parse(t);
-    if (Array.isArray(j)) return j;
-    if (Array.isArray(j?.events)) return j.events;
-    return [j];
-  } catch {
-    return t
-      .split("\n")
-      .map((l) => l.trim())
-      .filter(Boolean)
-      .map((l) => { try { return JSON.parse(l); } catch { return { text: l }; } });
-  }
-}
-
-/** One deployment event → one readable log line. */
-function eventLine(e) {
-  const when = iso(e?.created ?? e?.date) ?? "";
-  const payloadText =
-    typeof e?.payload?.text === "string" ? e.payload.text
-    : typeof e?.text === "string" ? e.text
-    : typeof e?.payload === "string" ? e.payload
-    : "";
-  const type = e?.type ? `[${e.type}]` : "";
-  return `${when} ${type} ${String(payloadText).replace(/\s+$/, "")}`.trim();
-}
-
-/** Shape a deployment record down to the fields that actually get read. */
-function slimDeployment(d) {
-  return {
-    id: d?.uid ?? d?.id,
-    url: d?.url ? `https://${d.url}` : null,
-    name: d?.name,
-    state: d?.state ?? d?.readyState,
-    target: d?.target ?? null,
-    created: iso(d?.created ?? d?.createdAt),
-    ready: iso(d?.ready ?? d?.readyAt),
-    creator: d?.creator?.username ?? d?.creator?.email ?? null,
-    branch: d?.meta?.githubCommitRef ?? d?.meta?.gitBranch ?? null,
-    commit_sha: d?.meta?.githubCommitSha ?? null,
-    commit_message: d?.meta?.githubCommitMessage ?? null,
-    inspector_url: d?.inspectorUrl ?? null,
-  };
-}
-
-/**
- * The write gate. Returns a dry-run result object when writes are disabled, or
- * null when the caller should proceed. Fail closed: anything other than
- * VERCEL_ALLOW_WRITE=1 is a dry run.
+ * The write gate. Returns a dry-run MCP result when writes are disabled, or
+ * null when the caller should proceed. Fail closed.
  */
 function gateWrite(action, plan) {
   if (writesLive()) return null;
@@ -331,7 +240,7 @@ server.tool(
       name: p?.name,
       framework: p?.framework ?? null,
       updated: iso(p?.updatedAt),
-      latest_production: (p?.targets?.production && slimDeployment(p.targets.production)) ?? null,
+      latest_production: p?.targets?.production ? slimDeployment(p.targets.production) : null,
     }));
     return asText({ count: items.length, projects: items });
   },
@@ -403,10 +312,8 @@ server.tool(
     });
     if (!r.ok) return asText({ error: r.error });
 
-    const events = parseEvents(r.text);
-    const lines = events.map(eventLine).filter((l) => l && l.length > 1);
-    const out = trimLogLines(lines);
-    return asText({ deployment, kind: "build", ...out });
+    const lines = parseEvents(r.text).map(eventLine).filter((l) => l && l.length > 1);
+    return asText({ deployment, kind: "build", ...trimLogLines(lines) });
   },
 );
 
@@ -426,15 +333,8 @@ server.tool(
     const r = await vercel("GET", `/v1/projects/${p.value}/deployments/${d.value}/runtime-logs`, { raw: true });
     if (!r.ok) return asText({ error: r.error });
 
-    const rows = parseEvents(r.text);
-    const lines = rows.map((e) => {
-      if (typeof e?.message === "string") {
-        return `${iso(e.timestamp ?? e.timestampInMs) ?? ""} [${e.level ?? e.source ?? "log"}] ${e.message}`.trim();
-      }
-      return eventLine(e);
-    });
-    const out = trimLogLines(lines.filter((l) => l && l.length > 1));
-    return asText({ deployment, kind: "runtime", ...out });
+    const lines = parseEvents(r.text).map(runtimeLine).filter((l) => l && l.length > 1);
+    return asText({ deployment, kind: "runtime", ...trimLogLines(lines) });
   },
 );
 
@@ -449,24 +349,12 @@ server.tool(
     const p = resolveProject(project);
     if (!p.ok) return asText({ error: p.error });
 
-    // decrypt is pinned false; values are then stripped again below regardless.
+    // decrypt is pinned false; values are stripped again in redactEnvList anyway.
     const r = await vercel("GET", `/v10/projects/${p.value}/env`, { query: { decrypt: "false" } });
     if (!r.ok) return asText({ error: r.error });
 
-    let envs = r.data?.envs ?? (Array.isArray(r.data) ? r.data : []);
-    if (target) envs = envs.filter((e) => (e?.target ?? []).includes(target));
-
-    const items = envs.map((e) => ({
-      id: e?.id,
-      key: e?.key,
-      type: e?.type,
-      target: e?.target ?? [],
-      git_branch: e?.gitBranch ?? null,
-      comment: e?.comment ?? null,
-      updated: iso(e?.updatedAt),
-      // Deliberate: the value is dropped here and never reaches the model.
-      value: "[REDACTED — this server never returns env var values]",
-    }));
+    const envs = r.data?.envs ?? (Array.isArray(r.data) ? r.data : []);
+    const items = redactEnvList(envs, target);
     return asText({
       count: items.length,
       project: project || DEFAULT_PROJECT,
@@ -571,10 +459,22 @@ server.tool(
   "vercel_set_env",
   "Create or update a project environment variable. The value is written to Vercel and never echoed back. Existing keys are upserted. DRY-RUN unless VERCEL_ALLOW_WRITE=1. Note: env changes only reach production after a redeploy.",
   {
-    key: z.string().min(1).max(256).regex(/^[A-Za-z_][A-Za-z0-9_]*$/, "Must be a valid env var name.").describe("Variable name, e.g. NEXT_PUBLIC_API_URL."),
+    key: z
+      .string()
+      .min(1)
+      .max(256)
+      .regex(/^[A-Za-z_][A-Za-z0-9_]*$/, "Must be a valid env var name.")
+      .describe("Variable name, e.g. NEXT_PUBLIC_API_URL."),
     value: z.string().min(1).describe("The value to store. Never returned by any tool in this server."),
-    target: z.array(z.enum(["production", "preview", "development"])).min(1).default(["production", "preview", "development"]).describe("Which environments this applies to."),
-    type: z.enum(["encrypted", "plain", "sensitive"]).default("encrypted").describe("Storage type. 'encrypted' is the safe default; 'sensitive' is write-only in the dashboard too."),
+    target: z
+      .array(z.enum(["production", "preview", "development"]))
+      .min(1)
+      .default(["production", "preview", "development"])
+      .describe("Which environments this applies to."),
+    type: z
+      .enum(["encrypted", "plain", "sensitive"])
+      .default("encrypted")
+      .describe("Storage type. 'encrypted' is the safe default; 'sensitive' is write-only in the dashboard too."),
     project: z.string().optional().describe("Project id or name. Defaults to VERCEL_PROJECT_ID if set."),
     comment: z.string().max(500).optional().describe("Context note stored alongside the variable."),
   },
@@ -617,5 +517,3 @@ console.error(
     `project: ${DEFAULT_PROJECT || "(none)"} | ` +
     `writes: ${writesLive() ? "LIVE" : "dry-run"}`,
 );
-
-export { parseEvents, eventLine, trimLogLines, slimDeployment, seg, depSeg, iso, redact, MAX_LOG_LINES, MAX_LINE_CHARS };
