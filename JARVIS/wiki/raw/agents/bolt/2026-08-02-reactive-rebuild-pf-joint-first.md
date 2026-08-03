@@ -247,6 +247,78 @@ You have a real strength number now, but you're changing implements — a Smith 
 
 **Deload: week of Aug 31.** Pull it earlier if **two** stack: top-set RPE climbs a point at the same load two weeks running; jump height or sprint times drop; sleep/appetite/mood tanks; a joint starts talking. Deload = ~60% volume, intensity held moderate, plyos to pogos only, **depth jumps out entirely**, sprints to 3 accel reps, and **you eat at maintenance that week.** First things cut in any deload: Friday's arm/carry volume and Saturday's optional pump — before any main lift, court, sprint, or jump work. **The Movement Block is not deloaded; it's what a deload is for.**
 
+## The arsenal — rebuilt off your physical profile
+
+The eight moves you named are a **shot-creation wish list**. Nothing in it was chosen off anything about your body. Here's the sort, and the additions your measurables actually earn you.
+
+**The dominant fact: a ~2.1× bodyweight squat means you are built to stop.** Every stepback, hesi, snatch-back and pull-up is a **deceleration event** — separation comes from braking force, not from a prettier handle. That's a strength quality and you already have it, which means the highest-yield moves for you are the ones that cash in braking. Second fact: at 170 lb with that squat, **you are probably the stronger man in most guard matchups.** Contact is an asset. Third: your **acceleration is developing** and your **elastic/reactive quality is the gap** this block is closing. Fourth: the **weak hand is in progress**, so it gets finishes and counters, not primaries.
+
+### Your envisioned arsenal, sorted
+
+| Move | Verdict | Why |
+|---|---|---|
+| **Stepback 3** | **Core — keep, it's your best move** | Pure braking. Your strength profile is exactly what makes it work |
+| **Hesi pull-up** | **Core — keep** | Deceleration + a rise. Same physical basis |
+| **Rip-through → pull-up mid** | **Keep** | Rewards strength through contact on the rip |
+| **Floaters** | **Keep — and this is the height hedge** | The answer to length at the rim regardless of what you measure |
+| **P&R** | **Keep, but reframe** | Be a *downhill* P&R player first, a manipulator second |
+| **Tween-cross-tween → pull/stepback** | **Demote** | Three dribbles to a shot. Compounds the weak-hand gap and the turnover risk. **Two dribbles max** |
+| **Drive → post/step-back fade** | **Conditional** | Live only if you have size on the switch — gated on your height/reach |
+| **Fadeaway** | **Cut from primaries** | Lowest-percentage shot in basketball, and it wastes your edge: a strong player who can stop creates separation with force, not by falling away from the rim. Late-clock bailout only, low rep volume |
+
+### Additions — grouped by the physical quality they cash in
+
+**A · Braking force (your strongest suit — these are the priority adds)**
+
+1. **Snatch-back pull-up** — hard retreat dribble into an immediate rise. The single highest-yield addition for your profile: it's a stepback's cousin, it happens off a live dribble instead of a gather, and it is driven *entirely* by braking. *Drills Tuesday.*
+2. **Two-foot rise (jump-stop → pull-up)** — a two-foot gather is the strongest position available to a big-squat athlete and it lets you rise *over* contact instead of drifting from it. Also far kinder to the knees than one-foot fades. *Drills Tuesday.*
+3. **Hard stop → straight-line ram** — sell the pull-up hard enough that the closeout commits, then go through the shoulder rather than around it.
+
+**B · Strength & contact (the edge nobody uses)**
+
+4. **Bump-and-go** — initiate contact on the drive, absorb it, finish. Most guards avoid contact; you should hunt it. Also the cheapest free throws in the game. *Drills Wednesday.*
+5. **Shoulder-through drive finish** — get the near shoulder past the defender's chest and the angle is yours. Pairs with the bump.
+6. **Switch-hunt seal** *(gated on height/reach)* — when a smaller guard switches onto you, that's an exploitable event: seal, face up, bump, turnaround. Live only if you have size on the switch.
+
+**C · Acceleration (coming online through this block)**
+
+7. **Transition pull-up, one dribble ahead** — the cheapest good shot in basketball, and your sprint work makes you fastest in the open floor. *Drills Saturday, in live.*
+8. **Zero-to-100 speed change** — pace manipulation with no dribble move at all. Top-end change most guards can't match. Cheaper and more reliable than a combo package.
+9. **Attack the closeout, one hard dribble** — the highest-percentage creation in the game. Exploits acceleration over handle, which is exactly your current ratio.
+
+**D · Reactive (unlocks as the block lands — not yet)**
+
+10. **One-foot rise-up off the live dribble** — fed directly by the Tier 3 bounds and Tier 4 depth jumps. Revisit at the deload.
+11. **Lob / dunk finish** — **gated on a measured vertical.** Not programmable until you tape one.
+
+**E · Weak hand (finishes first, primaries later)**
+
+12. **Weak-hand inside-hand layup** and **weak-hand floater** — lowest skill-floor weak-hand actions, highest immediate return. These go in now; weak-hand *creation* waits until the 2-ball series criteria are met.
+
+### Every primary needs a counter
+
+A move without a counter is a tendency, and a tendency gets scouted in two possessions. Drill them as pairs:
+
+| Primary | Counter | The read |
+|---|---|---|
+| Stepback 3 | **Step-through / one-more drive** | They sell out on the retreat |
+| Hesi pull-up | **Hesi-go** | They bite on the rise |
+| Snatch-back | **Snatch-and-go** | They close the gap hard |
+| Rip-through | **Rip-and-go opposite** | They over-commit to the rip side |
+| Floater | **Drop-off to the roller** | The big steps up |
+| P&R pocket | **Reject the screen** | They go over early |
+| Bump-and-go | **Fade off the bump** | They brace and absorb |
+
+### Where the additions slot in
+
+No new court days — these go into the blocks that already exist:
+
+- **Tuesday (creation):** add **Snatch-Back Series** 4×5/side — hard retreat, immediate rise. *Criterion: heel touches on the retreat, 20/20 balanced landings.* Add **Two-Foot Rise** 3×8 — jump-stop gather into the pull. *Criterion: both feet land simultaneously, 6/8 makes.*
+- **Wednesday (finishing):** add **Bump-and-Go** 3×6/side into a pad or chair — *criterion: 5/6 finishes with contact absorbed, no travel.* Add **Weak-Hand Inside Finish** 3×8 — *criterion: 6/8, inside hand, no crossover to the strong hand.*
+- **Saturday (live):** the **One-Move Rule** now reads: ≥2 shots per game off a named primary **and at least one counter attempted per game.** The counter is the harder ask and the one that makes the arsenal real.
+
+**Cut to make room:** the Tween-Cross-Tween Ladder drops from 4×6 to 2×6 and becomes a warm-up handle drill rather than a creation drill. Three dribbles to a shot isn't your game.
+
 ## Skill curriculum (drill → constraint → live)
 
 Unchanged from this morning's block — every drill has a name, a scheme, a success criterion, and the arsenal move it feeds. A move isn't *yours* until it survives Saturday's live stage under fatigue.

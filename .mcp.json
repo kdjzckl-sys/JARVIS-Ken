@@ -30,6 +30,13 @@
         "SUPABASE_ACCESS_TOKEN": "${SUPABASE_ACCESS_TOKEN}"
       }
     },
+    "calendar": {
+      "command": "node",
+      "args": ["C:/Users/lionelke/Downloads/JARVIS/jarvis-mcp-calendar/index.mjs"],
+      "env": {
+        "CALENDAR_ALLOW_WRITE": "${CALENDAR_ALLOW_WRITE}"
+      }
+    },
     "linkedin": {
       "command": "node",
       "args": ["C:/Users/lionelke/Downloads/JARVIS/jarvis-mcp-linkedin/index.mjs"],

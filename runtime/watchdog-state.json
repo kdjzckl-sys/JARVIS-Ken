@@ -1,6 +1,8 @@
 {
-    "strikes.JarvisTTS":  0,
-    "err.msg.git-sync":  "ERROR git-pull - From https://github.com/kdjzckl-sys/JARVIS-Ken * branch main -\u003e FETCH_HEAD warning: in the working copy of \u0027jarvis-mcp/install/mcp-server.out.log\u0027, LF will be replaced by CRLF the next time Git touches it error: unable to unlink old \u0027jarvis-mcp/install/mcp-server.out.log\u0027: Invalid argument fatal: co...",
+    "err.count.git-sync":  0,
+    "err.count.git-push":  1,
+    "err.msg.git-push":  "ERROR git-push - To https://github.com/kdjzckl-sys/JARVIS-Ken.git ! [remote rejected] main -\u003e main (cannot lock ref \u0027refs/heads/main\u0027: is at b3383ea3aeb95d274656dfaff24d03f945b7d9d7 but expected fecc28193229afcced50f9a22327e2ec541e309e) error: failed to push some refs to \u0027https://github.com/kdjzckl-sys/JARVIS-Ken.gi...",
+    "err.msg.git-sync":  "",
     "strikes.JarvisCockpit":  0,
-    "err.count.git-sync":  1
+    "strikes.JarvisTTS":  0
 }

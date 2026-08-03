@@ -1,4 +1,17 @@
 /**
+ * NOT IN USE - DO NOT WIRE THIS UP. Kept only as a reference.
+ *
+ * The cockpit is supervised by the JarvisCockpit scheduled task ->
+ * install/cockpit-launch.ps1 (source fingerprint, port reclaim, build lock,
+ * liveness probe), with bin/jarvis-watchdog.ps1 re-probing /api/status every
+ * 5 minutes. Starting PM2 alongside that gives the box TWO supervisors for one
+ * port: each would see the other's server as a stale listener to kill, and they
+ * would trade restarts indefinitely. PM2 also needs its own daemon kept alive,
+ * which is the problem the scheduled task already solves.
+ *
+ * If you ever do migrate to PM2, retire the JarvisCockpit task in the same
+ * change - never run both.
+ *
  * PM2 config for local production-style runs of JARVIS UI.
  *
  * Usage:

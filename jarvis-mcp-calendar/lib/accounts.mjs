@@ -131,9 +131,16 @@ export function authStatus(account) {
 
 /** Writes are double-gated: the global env flag AND the per-account writable bit. */
 export function writeGate(account) {
-  const flag = process.env.CALENDAR_ALLOW_WRITE === "1";
-  if (!flag) return { allowed: false, reason: "CALENDAR_ALLOW_WRITE is not set to 1 — server is in dry-run mode." };
-  if (!account.writable) return { allowed: false, reason: `Account "${account.id}" is writable:false in config/calendar-accounts.json.` };
-  if (account.provider === "ics") return { allowed: false, reason: "ICS feeds are read-only by protocol." };
+  // Most specific reason first, so the refusal message is accurate whether or
+  // not the global flag happens to be set.
+  if (account.provider === "ics") {
+    return { allowed: false, reason: `Account "${account.id}" is an ICS feed — read-only by protocol, no flag can change that.` };
+  }
+  if (!account.writable) {
+    return { allowed: false, reason: `Account "${account.id}" is writable:false in config/calendar-accounts.json.` };
+  }
+  if (process.env.CALENDAR_ALLOW_WRITE !== "1") {
+    return { allowed: false, reason: "CALENDAR_ALLOW_WRITE is not set to 1 — server is in dry-run mode." };
+  }
   return { allowed: true, reason: null };
 }

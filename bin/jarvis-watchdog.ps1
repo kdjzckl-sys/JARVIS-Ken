@@ -47,6 +47,28 @@ function Invoke-LogRotate {
 
 Invoke-LogRotate -Path $Log -MaxBytes (512KB)
 
+# ---------------------------------------------------------------------------
+# Single-instance guard.
+#
+# MultipleInstances=IgnoreNew on the scheduled task only suppresses instances Task
+# Scheduler itself starts - it does nothing about a manual run landing on top of a
+# scheduled tick. Observed on 2026-08-02 at 23:16:03 and 23:16:06: two instances
+# read the same state file, both saw the same outstanding error, and both logged
+# RESOLVED. Harmless there, but the same race across the service loop means two
+# instances can each decide to kill and relaunch the same daemon - the second one
+# shooting the server the first just started.
+#
+# A named system mutex is the right primitive here (no stale-lock file to reap:
+# the OS releases it when the process dies, however it dies).
+# ---------------------------------------------------------------------------
+$script:mutex = New-Object System.Threading.Mutex($false, 'Global\JarvisWatchdog')
+$script:heldMutex = $false
+try { $script:heldMutex = $script:mutex.WaitOne(0) } catch [System.Threading.AbandonedMutexException] {
+    # Previous holder died without releasing. We now own it; that is a valid state.
+    $script:heldMutex = $true
+}
+if (-not $script:heldMutex) { exit 0 }
+
 function Write-WatchdogLog {
     param([string]$Message)
     $line = "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') $Message"
@@ -378,6 +400,11 @@ try {
                     Clear-Dedup 'git-push'
                     Write-WatchdogLog "SYNC push - $ahead local commit(s) sent to origin"
                 }
+            } else {
+                # Nothing to push is also "not failing". Without this, a past push
+                # error stays pending in the state file until the next commit
+                # happens to land, and then reports a stale repeat count.
+                Clear-Dedup 'git-push'
             }
         }
     }
@@ -388,3 +415,8 @@ try {
 }
 
 Write-State $State
+
+if ($script:heldMutex) {
+    try { $script:mutex.ReleaseMutex() } catch { }
+    try { $script:mutex.Dispose() } catch { }
+}

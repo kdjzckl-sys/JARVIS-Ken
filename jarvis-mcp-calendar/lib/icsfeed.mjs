@@ -27,8 +27,11 @@ function feedUrl(account) {
     return { ok: false, error: `Feed URL missing — set it with:  setx ${account.url_env} "<your .ics URL>"  (then reopen the terminal).` };
   }
   const url = raw.trim().replace(/^webcal:\/\//i, "https://");
-  if (!/^https:\/\//i.test(url)) {
-    return { ok: false, error: `${account.url_env} must be an https (or webcal) URL. Refusing to fetch over plaintext.` };
+  // https for anything on the network; plain http only for loopback (a local
+  // .ics mirror/proxy on this box), never for a remote host.
+  const loopback = /^http:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?\//i.test(url);
+  if (!/^https:\/\//i.test(url) && !loopback) {
+    return { ok: false, error: `${account.url_env} must be an https (or webcal) URL. Refusing to fetch a remote feed over plaintext.` };
   }
   return { ok: true, url };
 }
