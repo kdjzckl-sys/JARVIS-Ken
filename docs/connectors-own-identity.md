@@ -24,7 +24,7 @@ inherit them; nothing tracked.
 | **Calendly** | personal access token | ✅ wired | your token (same doc) |
 | **Supabase** | personal access token | ✅ wired (read-only) | your token (§Supabase below) |
 | **Gmail** ×2 inboxes | Google Cloud OAuth | seam designed | your Google Cloud setup (§Google) |
-| **Calendar** | *same Google project* | runbook ready | rides on §Google |
+| **Calendar** ×N accounts | *same Google project*, **or** an Azure app, **or** nothing at all | ✅ **built + tested** (`jarvis-mcp-calendar/`) | per-account authorize — an `.ics` account needs **no** OAuth (§Calendar) |
 | **Drive** | *same Google project* | runbook ready | rides on §Google |
 | **Canva** | Canva developer OAuth app | not started | your Canva app (§Canva) |
 | **LinkedIn** | LinkedIn developer app | ✅ seam built (dry-run) | your app + product approval + token (`jarvis-mcp-linkedin/SETUP.md`) |
@@ -66,6 +66,36 @@ was rejected). **Gotchas from the Gmail runbook apply to all three:** publish th
 
 > Why this is the bottleneck: every Google connector waits on this one OAuth setup. Knock it out
 > and three connectors land together.
+
+---
+
+## Calendar — multi-account, and NOT only Google
+
+Built and boot-tested: **`jarvis-mcp-calendar/`** — one stdio MCP server holding
+**N calendar accounts at once**, across three provider types. Runbook:
+`jarvis-mcp-calendar/SETUP.md`. Account registry (no secrets):
+`config/calendar-accounts.json`, mirroring `config/inbox-routing.json`.
+
+| Provider | Covers | Auth cost |
+|---|---|---|
+| `google` | any number of Gmail / Workspace calendars | rides on the one Google Cloud project above |
+| `microsoft` | Outlook.com, M365, school/work mailbox | one Azure app registration, **no client secret** (device-code) |
+| `ics` | iCloud public calendar, course schedule, published Outlook link, Calendly feed | **none — works today** |
+
+Two things make this worth more than the claude.ai Calendar connector, beyond
+identity: it is **multi-account** (that connector is single-account), and
+`calendar_find_slot` answers "when am I actually free?" against the **union** of
+every calendar — personal, business, and school at once — which is the question
+that was never answerable before.
+
+Posture: reads always on; **writes double-gated** (`CALENDAR_ALLOW_WRITE=1` AND
+per-account `writable: true`, else a dry-run payload); **no delete/cancel verb
+exists**. Ultron gates before writes are enabled.
+
+**Google is no longer the bottleneck for calendar.** An `.ics` account gets a
+real calendar into JARVIS in five minutes with no developer account of any kind;
+a school Outlook account routes through Azure, not Google Cloud. The Google
+project is still the bottleneck for **Gmail + Drive**.
 
 ---
 

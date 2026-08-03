@@ -1,0 +1,161 @@
+# Multi-account calendar connector — setup & runbook
+
+**One MCP server, every calendar you have.** Google, Microsoft/Outlook (personal
+or school M365), and any published `.ics` feed — read together, in one merged
+view, tagged by account. It answers "am I actually free Thursday at 3?" against
+the *union* of all of them, which is the thing a single-account connector
+structurally cannot do.
+
+Status: **built and verified locally, no accounts authorized yet.** Reads work
+the moment an account is authorized. Writes stay in dry-run until you
+deliberately flip them on (below). Not yet Ultron-gated.
+
+## Why this exists
+
+The `mcp__claude_ai_Google_Calendar__*` connector is bound to whichever
+claude.ai account is logged into this box (currently a friend's, `astanwa@`), is
+**single-account**, and dies when the daemon leaves this machine. This one is
+keyed to *your* credentials, holds N accounts at once, and survives headless and
+scheduled runs. Same pattern as the Gmail multi-inbox seam — and it deliberately
+mirrors its account ids so mail and calendar line up.
+
+## The three provider types
+
+| Provider | Covers | Auth cost | Writes |
+|---|---|---|---|
+| `google` | Gmail / Workspace calendars | one Google Cloud project (shared with Gmail + Drive) | yes |
+| `microsoft` | Outlook.com, M365, school/work mailboxes | one Azure app registration, no secret | yes |
+| `ics` | iCloud public calendar, course schedules, published Outlook links, Calendly feeds | **none** | never (read-only by protocol) |
+
+**Start with `ics`** if you want something working in the next five minutes —
+it needs no developer account of any kind.
+
+## 1. Register the account
+
+Add a row to `config/calendar-accounts.json` (templates for Microsoft and ICS
+are in the `_templates` block — copy one up into `accounts`). Two Google
+accounts are already seeded there, mirroring `config/inbox-routing.json`:
+
+- `google-personal` → kdjzck.l@gmail.com
+- `google-business` → kenneth.lionel73@gmail.com
+
+No secrets go in that file. Ever.
+
+## 2. Authorize it
+
+### ICS feed — zero setup
+
+Get the feed URL (iCloud: Share Calendar → Public Calendar; a course schedule:
+the "subscribe/export .ics" link; Outlook: Publish Calendar → ICS), then:
+
+```powershell
+setx CAL_ICS_COURSES "https://…/basic.ics"   # name must match url_env in the config
+```
+
+Reopen the terminal. Done — that account is live. The URL is a capability URL
+(anyone holding it can read the calendar), which is why it lives in an env var
+and never in the repo.
+
+### Google
+
+Uses the **same Google Cloud project as the Gmail seam** — do
+`docs/gmail-multi-inbox-setup.md` Steps 1–3 once, and add these scopes to the
+same consent screen:
+
+- `https://www.googleapis.com/auth/calendar.readonly`
+- `https://www.googleapis.com/auth/calendar.events`
+
+Then, **per account**:
+
+```powershell
+$env:GOOGLE_CLIENT_ID="<desktop client id>"
+$env:GOOGLE_CLIENT_SECRET="<desktop client secret>"
+node get-token.mjs google google-personal
+node get-token.mjs google google-business   # sign in as the OTHER account
+```
+
+Each run writes `%LOCALAPPDATA%\jarvis\calendar-mcp\<account>\token.json` (mode
+0600, outside the repo). Running it once per account is what makes this
+multi-account.
+
+> **The gotcha that bites everyone:** publish the OAuth consent screen to
+> **Production**. In *Testing*, Google expires refresh tokens after 7 days and
+> every account goes dark at once. Under 100 users needs no Google verification —
+> accept the unverified-app warning.
+
+### Microsoft / Outlook / school M365
+
+1. Azure Portal → **App registrations** → New registration.
+   - Supported accounts: *any org directory **and** personal Microsoft accounts*.
+   - **Authentication → Allow public client flows = Yes.** (No client secret.)
+2. Then:
+
+```powershell
+$env:MS_CLIENT_ID="<application (client) id>"
+node get-token.mjs microsoft school-outlook
+```
+
+It prints a code — paste it at microsoft.com/devicelogin, sign in as that
+account, done. A locked-down school tenant may need IT to approve the app; that
+shows up as a clear consent error, not an empty calendar.
+
+## 3. Verify
+
+```powershell
+npm install
+npm run selftest      # 24 credential-free checks: ICS/RRULE/DST/slot math/write gate
+# restart Claude Code, then:
+#   calendar_accounts      → every account, authorized true/false
+#   calendar_list_events   → merged across all of them
+#   calendar_find_slot     → open times that clear EVERY calendar
+```
+
+## The tools
+
+| Tool | What it does |
+|---|---|
+| `calendar_accounts` | what's connected, what's still missing a token |
+| `calendar_list_calendars` | the calendars inside each account, with ids |
+| `calendar_list_events` | merged events across all accounts, sorted, account-tagged |
+| `calendar_search_events` | text search across all accounts |
+| `calendar_free_busy` | union of busy blocks, overlaps collapsed |
+| `calendar_find_slot` | open slots that clear **every** account, inside working hours |
+| `calendar_create_event` | create — **dry-run by default** |
+| `calendar_update_event` | reschedule/edit — **dry-run by default** |
+
+`calendars: ["*"]` on an account reads every calendar in it, not just the
+primary. Working hours and timezone default from `defaults` in the config and
+can be overridden per call.
+
+## Write posture (read this before flipping anything)
+
+Writes are **double-gated**: they need `CALENDAR_ALLOW_WRITE=1` in the
+environment **and** `writable: true` on that specific account. Miss either and
+create/update return the exact payload they *would* have sent and write nothing.
+
+```powershell
+setx CALENDAR_ALLOW_WRITE 1    # only when you mean it; Ultron gates this first
+```
+
+**There is no delete or cancel tool, by design.** Cancelling a meeting is
+irreversible and visible to other people — it stays a human action. Same call
+the Calendly server made.
+
+Inviting attendees emails real people, so `notify_attendees` defaults to false
+and attendee lists should only ever come from your explicit go-ahead — never
+from an unattended overnight path.
+
+## Known limits (stated, not hidden)
+
+- ICS recurrence supports `FREQ`/`INTERVAL`/`COUNT`/`UNTIL`/`BYDAY` (incl.
+  ordinals)/`BYMONTHDAY`/`EXDATE` and `RECURRENCE-ID` overrides. `BYSETPOS`,
+  `BYWEEKNO`, `BYYEARDAY` are **not** expanded — those events come back as their
+  base occurrence flagged `recurrence_unsupported: true` rather than expanded
+  wrong. Google and Microsoft expand recurrence server-side, so this only affects
+  `.ics` accounts.
+- Microsoft refresh tokens rotate; the rotated one is held in memory for the
+  process. If an account starts failing auth after a long idle, re-run
+  `get-token.mjs`.
+- If any account fails to read, `calendar_find_slot` returns its slots **plus an
+  explicit warning** that a calendar wasn't checked — it never silently pretends
+  a calendar is empty.
