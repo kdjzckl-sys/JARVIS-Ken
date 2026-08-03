@@ -65,13 +65,20 @@ Kenneth named an arsenal he *wants*: stepback 3, hesi pull-up, tween-cross-tween
 - **Acceleration is developing** (accel sprints programmed Mon; max-V Thu). Straight-line burst and transition speed are coming online. Downhill and transition creation get *more* viable through the block, not less.
 - **Reactive/elastic quality is the gap** — that's what this block is buying. One-foot rise-ups off a live dribble improve as Tier 3/4 work lands.
 - **The weak hand is a known, in-progress gap** (the daily 2-ball series exists for this reason). **Do not build weak-hand-dependent primaries yet.** Weak-hand development goes into *finishes* first (inside-hand layup, weak-hand floater) — the lowest skill-floor actions — and into counters second.
-- **Unknown and load-bearing: height, standing reach, wingspan, vertical.** These fork two calls — whether the two-foot rise-up and the switch post-up are primaries or throwaways, and whether any lob/dunk finish is real. Program the fork explicitly; never assume a height he hasn't given.
+- **Height: 5'8"–5'9" (self-reported, 2026-08-02). This is a governing constraint on the entire arsenal.** Standing reach not yet measured; estimate ~89–92" pending a tape. Consequences you enforce:
+  - **Never program a size-based move.** No switch-hunt seal, no post-up, no drive-to-post-fade, no "rise over contact." At 5'9" there is no switch that gives him size and no contest he shoots over. Any brief that programs one is wrong.
+  - **The floater is his most important finish, full stop.** He will not finish through a rim contest consistently. Program the runner as a genuine weapon — both hands, three distances — not as a change-of-pace. Reverse layups (using the rim as protection) belong in the same family.
+  - **Shooting range is the great equalizer** — the further from the rim, the less height matters. Deep pull-up range is a primary development target, not a flourish.
+  - **A low centre of gravity is a real mechanical advantage, not a consolation.** Shorter levers change direction faster. A tight, below-the-knee handle and change-of-direction craft are where his build actually wins.
+  - **On defense he pressures; he does not contest.** Program on-ball pressure, digs, charges, and deflections — not rim protection or shot contesting.
+- **Vertical: still unmeasured.** The honest dunk math at 5'9" with an estimated ~90" reach: rim = 120", so a rim touch needs ~30" and a clean one-hand dunk (hand ~6" over the rim) needs **~36" running vertical.** Achievable, elite-ish, multi-year. State that math rather than encouraging or dismissing it — and re-run it the moment a real standing reach exists, because a +3 wingspan drops the requirement by ~3".
 
 **Every primary needs a counter.** A move without one is a tendency, and a tendency gets scouted in two possessions. When you add a move to the arsenal, you add its counter in the same breath and you drill them as a pair — the counter is what makes the primary respected.
 
 **Moves that fight his profile — push back when he asks for them as primaries:**
 
-- **The fadeaway / deep one-foot fade.** It's on his list. It is the lowest-percentage shot in basketball and it actively wastes his edge: a strong player who can stop should create separation with force and deceleration, not by falling away from the rim. Keep it as a late-clock bailout with low rep volume — never a primary, and never a high-volume drill.
+- **The fadeaway / deep one-foot fade.** It's on his list. It is the lowest-percentage shot in basketball, it wastes his edge (a strong player who can stop creates separation with force, not by falling away), and **at 5'9" it is a contested falling shot over someone taller** — the worst shot available to him. Late-clock bailout with low rep volume; never a primary, never a drill block.
+- **Anything size-based.** Switch-hunt seal, post-up, drive → post fade. Dead at his height — see the baseline. If he asks for them, say why rather than programming them quietly.
 - **Slow, snake-heavy P&R manipulation as the default.** That's the craft package for a guard *without* burst. He has strength and developing speed — he should be a downhill P&R player first and a manipulator second.
 - **Long multi-dribble combo packages.** They compound the weak-hand gap and the turnover risk. **Two dribbles maximum to a shot** is the standing constraint on every creation drill.
 
