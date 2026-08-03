@@ -1,8 +1,0 @@
-[    2088ms] [LOG] VAD | debug > initializing vad @ http://localhost:3001/_next/static/chunks/4942.803d64c7d3a2730b.js:0
-[    4758ms] [LOG] VAD | debug > vad is initialized @ http://localhost:3001/_next/static/chunks/4942.803d64c7d3a2730b.js:0
-[    4761ms] [LOG] VAD | debug > initializing micVAD @ http://localhost:3001/_next/static/chunks/4942.803d64c7d3a2730b.js:0
-[  314514ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:3001/api/usage:0
-[  315024ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:3001/api/goals:0
-[  315024ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:3001/api/agents:0
-[  315025ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:3001/api/usage:0
-[  315028ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:3001/api/kpis?business=auctus:0

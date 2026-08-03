@@ -1,3 +1,0 @@
-[    4014ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://www.cargurus.com/Cars/new/nl_New_Mercedes-Benz-SL-Class-d84#listing=l&minPrice=60000&maxPrice=120000&sortDir=ASC&sortType=PRICE:0
-[    6832ms] [LOG] JQMIGRATE: Migrate is installed, version 3.0.0 @ https://static.cargurus.com/bundles/js/external_lib.entry_9c1a039a194ea9517e6baa15876e52c4.js:1
-[   11396ms] [LOG] ===== OneTrust loaded by cargurus-tracking ====== @ https://static.cargurus.com/bundles/js/cg_main.entry_100a624ebffa7231cc4d0d04590d6013.js:1

@@ -1,9 +1,0 @@
-[    1513ms] [LOG] OptanonWrapper called! @ https://static.cargurus.com/bundles/js/cg_main.entry_100a624ebffa7231cc4d0d04590d6013.js:1
-[    1514ms] [INFO] [CMP Consent Tracker] Using fallback consent method (OptanonActiveGroups) @ https://static.cargurus.com/bundles/js/cg_main.entry_100a624ebffa7231cc4d0d04590d6013.js:1
-[    1516ms] [WARNING] [CMP Consent Tracker] Ignoring unknown category C0005. Only C0001-C0004 are tracked for consistency across regions. @ https://static.cargurus.com/bundles/js/cg_main.entry_100a624ebffa7231cc4d0d04590d6013.js:1
-[    2397ms] [LOG] Taboola E-commerce Pixel validation error:  Missing mandatory field 'productIds' field is mandatory for PRODUCT_VIEW event, but was not provided.
-Actual usage: None
-Expected usage: [
-    "sku1",
-    "sku2"
-]  @ https://static.cargurus.com/bundles/js/cg_main.entry_100a624ebffa7231cc4d0d04590d6013.js:1
