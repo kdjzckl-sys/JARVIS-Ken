@@ -111,3 +111,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-08-03 11:29] clipping ingested (auto): **Cognitive World Model for Progressive BDI/E Trajectory Evaluation of Conversational Agents**
 [2026-08-03 11:38] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-03-markets-open.md (turns=9, cost=$1.3066)
 - [2026-08-03 11:38] clipping ingested (auto): **Latent Actions from Factorized Transition Effects under Agent Ambiguity**
+[2026-08-03 11:44] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-08-03-mens-brotherhood-lane-decode.md (turns=6, cost=$8.7308)
