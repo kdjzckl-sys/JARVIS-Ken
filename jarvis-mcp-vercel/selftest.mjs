@@ -122,6 +122,25 @@ t("depSeg still rejects junk after stripping", () => {
     assert.equal(depSeg(v).ok, false, `accepted ${JSON.stringify(v)}`);
   }
 });
+t("dot-only segments are rejected — they retarget the URL path", () => {
+  // Regression: "../../etc/passwd" survives path-stripping as ".." which is
+  // all-legal characters, and "/v13/deployments/.." resolves to a DIFFERENT
+  // endpoint. Charset validation alone did not catch this.
+  for (const v of ["..", ".", "...", "../../etc/passwd", "../..", "./x"]) {
+    assert.equal(depSeg(v).ok, false, `depSeg accepted ${JSON.stringify(v)}`);
+    assert.equal(seg(v, "project").ok, false, `seg accepted ${JSON.stringify(v)}`);
+  }
+});
+t("segments with no alphanumerics at all are rejected", () => {
+  for (const v of ["-", "~", "___", "-.-"]) {
+    assert.equal(seg(v, "project").ok, false, `accepted ${JSON.stringify(v)}`);
+  }
+});
+t("legitimate dotted hostnames still pass", () => {
+  assert.equal(depSeg("wow-cockpit-abc123.vercel.app").ok, true);
+  assert.equal(depSeg("my.app.example.com").ok, true);
+  assert.equal(seg("next.config", "project").ok, true);
+});
 
 // ── timestamps ───────────────────────────────────────────────────────────────
 
