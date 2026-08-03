@@ -251,7 +251,15 @@ You have a real strength number now, but you're changing implements — a Smith 
 
 The eight moves you named are a **shot-creation wish list**. Nothing in it was chosen off anything about your body. Here's the sort, and the additions your measurables actually earn you.
 
-**The dominant fact: a ~2.1× bodyweight squat means you are built to stop.** Every stepback, hesi, snatch-back and pull-up is a **deceleration event** — separation comes from braking force, not from a prettier handle. That's a strength quality and you already have it, which means the highest-yield moves for you are the ones that cash in braking. Second fact: at 170 lb with that squat, **you are probably the stronger man in most guard matchups.** Contact is an asset. Third: your **acceleration is developing** and your **elastic/reactive quality is the gap** this block is closing. Fourth: the **weak hand is in progress**, so it gets finishes and counters, not primaries.
+**Two governing facts, and they point the same direction.**
+
+**One — a ~2.1× bodyweight squat means you are built to stop.** Every stepback, hesi, snatch-back and pull-up is a **deceleration event**; separation comes from braking force, not a prettier handle. That's a strength quality you already own.
+
+**Two — you are 5'8"–5'9".** That is not a footnote, it's a filter. Every size-based move is dead: there is no switch that gives you size, and no contest you shoot over. What survives is everything that doesn't require height — **braking, range, low-centre-of-gravity craft, and the floater.** Which is, conveniently, exactly what your strength profile already favors. The two constraints agree.
+
+Supporting: at 170 lb with that squat you're likely the **stronger** man in most guard matchups even if you're never the taller one — so contact is still an asset, just for getting *past* people rather than over them. Acceleration is developing; elastic quality is the gap this block closes; the weak hand gets finishes and counters, not primaries.
+
+**The dunk math, since you asked for a 40" north star.** Standing reach unmeasured — estimate ~90" (7'6") at 5'9" with average wingspan. Rim is 120". So a **rim touch needs ~30"**, and a **clean one-hand dunk needs ~36" running vertical**. Not out of reach, genuinely elite-ish, and a multi-year project. **Measure the standing reach** — two minutes flat against a wall — because a +3" wingspan takes ~3" straight off that requirement.
 
 ### Your envisioned arsenal, sorted
 
@@ -260,40 +268,51 @@ The eight moves you named are a **shot-creation wish list**. Nothing in it was c
 | **Stepback 3** | **Core — keep, it's your best move** | Pure braking. Your strength profile is exactly what makes it work |
 | **Hesi pull-up** | **Core — keep** | Deceleration + a rise. Same physical basis |
 | **Rip-through → pull-up mid** | **Keep** | Rewards strength through contact on the rip |
-| **Floaters** | **Keep — and this is the height hedge** | The answer to length at the rim regardless of what you measure |
+| **Floaters** | **PROMOTED — now your most important finish** | At 5'9" you will not finish through a rim contest consistently. The runner is the short guard's dunk. Both hands, three distances, a real weapon — not a change-of-pace |
 | **P&R** | **Keep, but reframe** | Be a *downhill* P&R player first, a manipulator second |
 | **Tween-cross-tween → pull/stepback** | **Demote** | Three dribbles to a shot. Compounds the weak-hand gap and the turnover risk. **Two dribbles max** |
-| **Drive → post/step-back fade** | **Conditional** | Live only if you have size on the switch — gated on your height/reach |
-| **Fadeaway** | **Cut from primaries** | Lowest-percentage shot in basketball, and it wastes your edge: a strong player who can stop creates separation with force, not by falling away from the rim. Late-clock bailout only, low rep volume |
+| **Drive → post/step-back fade** | **CUT** | The height gate closed. There is no switch at 5'9" that gives you size |
+| **Fadeaway** | **CUT from primaries** | Lowest-percentage shot in basketball, it wastes your edge, and at 5'9" it's a contested falling shot over someone taller — the worst shot available to you. Late-clock bailout only |
 
 ### Additions — grouped by the physical quality they cash in
 
 **A · Braking force (your strongest suit — these are the priority adds)**
 
 1. **Snatch-back pull-up** — hard retreat dribble into an immediate rise. The single highest-yield addition for your profile: it's a stepback's cousin, it happens off a live dribble instead of a gather, and it is driven *entirely* by braking. *Drills Tuesday.*
-2. **Two-foot rise (jump-stop → pull-up)** — a two-foot gather is the strongest position available to a big-squat athlete and it lets you rise *over* contact instead of drifting from it. Also far kinder to the knees than one-foot fades. *Drills Tuesday.*
+2. **Two-foot rise (jump-stop → pull-up)** — the strongest gather available to a big-squat athlete: it converts your braking force into height on *your own* shot and it lands you balanced. **Correction to what I wrote before your height: this is not about rising over contact.** At 5'9" you're not rising over anyone. It's about maximum elevation from the strongest possible base, and it's far kinder to the knees than one-foot fades. *Drills Tuesday.*
 3. **Hard stop → straight-line ram** — sell the pull-up hard enough that the closeout commits, then go through the shoulder rather than around it.
 
-**B · Strength & contact (the edge nobody uses)**
+**B · Strength & contact — for getting PAST people, not over them**
 
-4. **Bump-and-go** — initiate contact on the drive, absorb it, finish. Most guards avoid contact; you should hunt it. Also the cheapest free throws in the game. *Drills Wednesday.*
-5. **Shoulder-through drive finish** — get the near shoulder past the defender's chest and the angle is yours. Pairs with the bump.
-6. **Switch-hunt seal** *(gated on height/reach)* — when a smaller guard switches onto you, that's an exploitable event: seal, face up, bump, turnaround. Live only if you have size on the switch.
+4. **Bump-and-go** — initiate contact on the drive, absorb it, finish. Most guards avoid contact; you should hunt it. Cheapest free throws in the game, and it's how a 5'9" guard creates an angle. *Drills Wednesday.*
+5. **Shoulder-through / get-skinny finish** — near shoulder past the defender's chest and the angle is yours. Pairs with the bump.
+6. **Reverse layup, both hands** — finish on the far side and use the rim itself as protection from the contest. A staple short-guard finish and it's missing from your list entirely. *Drills Wednesday.*
+
+**B2 · The 5'9" additions (what your height specifically earns)**
+
+7. **Both-hand floater at three distances — 6 ft, 10 ft, 14 ft.** The single highest-leverage skill in your entire bag. Promote it from "a move" to a development priority.
+8. **Deep pull-up range, 25–27 ft.** The further from the rim, the less height matters — range is the great equalizer, and it makes your stepback and hesi unguardable rather than merely good.
+9. **Below-the-knee handle + tight-space craft.** A low centre of gravity is a **mechanical advantage**, not a consolation: shorter levers change direction faster. A handle kept low is nearly impossible to dig out, and it's where your build actually wins.
+10. **Draw-and-kick / drop-off read.** You will draw help at the rim every time. The pass is the counter, and it's what keeps defenses honest about the floater.
 
 **C · Acceleration (coming online through this block)**
 
-7. **Transition pull-up, one dribble ahead** — the cheapest good shot in basketball, and your sprint work makes you fastest in the open floor. *Drills Saturday, in live.*
-8. **Zero-to-100 speed change** — pace manipulation with no dribble move at all. Top-end change most guards can't match. Cheaper and more reliable than a combo package.
-9. **Attack the closeout, one hard dribble** — the highest-percentage creation in the game. Exploits acceleration over handle, which is exactly your current ratio.
+11. **Transition pull-up, one dribble ahead** — the cheapest good shot in basketball, and your sprint work makes you fastest in the open floor. *Drills Saturday, in live.*
+12. **Zero-to-100 speed change** — pace manipulation with no dribble move at all. Top-end change most guards can't match. Cheaper and more reliable than a combo package.
+13. **Attack the closeout, one hard dribble** — the highest-percentage creation in the game. Exploits acceleration over handle, which is exactly your current ratio.
 
-**D · Reactive (unlocks as the block lands — not yet)**
+**D · Defense — pressure, don't contest (the part that keeps a 5'9" guard on the floor)**
 
-10. **One-foot rise-up off the live dribble** — fed directly by the Tier 3 bounds and Tier 4 depth jumps. Revisit at the deload.
-11. **Lob / dunk finish** — **gated on a measured vertical.** Not programmable until you tape one.
+14. **Full-length on-ball pressure, digs, charges, deflections.** You will never be a rim protector or a shot contester, so stop budgeting for it. Your strength plus lateral quickness makes you a genuine pest — that's the defensive identity that gets a short guard minutes, and it's already half-built by Friday's containment block.
 
-**E · Weak hand (finishes first, primaries later)**
+**E · Reactive (unlocks as the block lands — not yet)**
 
-12. **Weak-hand inside-hand layup** and **weak-hand floater** — lowest skill-floor weak-hand actions, highest immediate return. These go in now; weak-hand *creation* waits until the 2-ball series criteria are met.
+15. **One-foot rise-up off the live dribble** — fed directly by the Tier 3 bounds and Tier 4 depth jumps. Revisit at the deload.
+16. **Lob / dunk finish** — **gated on a measured vertical**, and at 5'9" the gate is ~36". Not programmable until you tape one.
+
+**F · Weak hand (finishes first, primaries later)**
+
+17. **Weak-hand inside-hand layup, weak-hand floater, weak-hand reverse** — lowest skill-floor weak-hand actions, highest immediate return, and all three are height-independent. These go in now; weak-hand *creation* waits until the 2-ball series criteria are met.
 
 ### Every primary needs a counter
 
@@ -314,7 +333,7 @@ A move without a counter is a tendency, and a tendency gets scouted in two posse
 No new court days — these go into the blocks that already exist:
 
 - **Tuesday (creation):** add **Snatch-Back Series** 4×5/side — hard retreat, immediate rise. *Criterion: heel touches on the retreat, 20/20 balanced landings.* Add **Two-Foot Rise** 3×8 — jump-stop gather into the pull. *Criterion: both feet land simultaneously, 6/8 makes.*
-- **Wednesday (finishing):** add **Bump-and-Go** 3×6/side into a pad or chair — *criterion: 5/6 finishes with contact absorbed, no travel.* Add **Weak-Hand Inside Finish** 3×8 — *criterion: 6/8, inside hand, no crossover to the strong hand.*
+- **Wednesday (finishing):** add **Bump-and-Go** 3×6/side into a pad or chair — *criterion: 5/6 finishes with contact absorbed, no travel.* Add **Weak-Hand Inside Finish** 3×8 — *criterion: 6/8, inside hand, no crossover to the strong hand.* Add **Reverse Layup** 3×6/side — *criterion: 5/6, ball released on the far side of the rim.* And the **Floater Ladder expands from one distance to three** (6/10/14 ft, both hands) — it's now the priority drill on this day, not the second one.
 - **Saturday (live):** the **One-Move Rule** now reads: ≥2 shots per game off a named primary **and at least one counter attempted per game.** The counter is the harder ask and the one that makes the arsenal real.
 
 **Cut to make room:** the Tween-Cross-Tween Ladder drops from 4×6 to 2×6 and becomes a warm-up handle drill rather than a creation drill. Three dribbles to a shot isn't your game.

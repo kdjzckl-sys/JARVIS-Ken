@@ -20,7 +20,11 @@ This file is JARVIS attention state — the *living* view bolt programs against.
 | **Back squat** | **305–325 lb × 6** (barbell, prior gym) | 2026-08-02 |
 | Est. squat 1RM | **~355 lb** (conservative, Brzycki) ≈ **2.1× BW** — *estimate, never tested* | 2026-08-02 |
 | Tier 4 depth jumps | **UNLOCKED** — gate is ~1.5–2× BW, cleared by ~100 lb | 2026-08-02 |
-| Vertical / reach | **unknown — the one gap that blocks the 40" conversation** | — |
+| Height | **5'8"–5'9"** (self-reported) | 2026-08-02 |
+| Standing reach | **unmeasured** — est. ~90" (7'6") at 5'9", average wingspan | — |
+| Vertical | **unmeasured** | — |
+| Dunk math | rim 120" − ~90" reach → **~30" to touch rim, ~36" running vert for a clean one-hand dunk.** Re-run when reach is taped (+3" wingspan = −3" requirement) | 2026-08-02 |
+| Arsenal rule | **No size-based moves** — switch-seal, post-up, drive→post fade and the fadeaway are CUT. Floater = most important finish; range + low-COG handle = the edge | 2026-08-02 |
 | Phase | **cut / recomp** — maintain power, don't chase vertical PR | 2026-07-11 |
 | Standing objectives | V-taper physique · **healthy knees/ankles/hips/back** · **move like an athlete** | 2026-08-02 |
 | Block | Reactive Rebuild — PF-executable, joint-first (5-day upper/lower × CNS high/low) | started 2026-08-03 |
