@@ -7943,11 +7943,12 @@
       },
       "channels": {
         "phone": "201-778-5388",
-        "phone_verified": true
+        "phone_verified": true,
+        "email": "igor@urbanpropmgmt.com"
       },
       "notes": "Direct landlord buyer for Gap 5/14/18; ZoomInfo lists Fantin as Mgr | phone_source: company website + ZoomInfo Â· Signal: JC rent-control direct exposure Â· src: https://www.urbanpropertymanagers.com Â· Jersey City NJ 07302, NJ",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-08-03"
     },
     {
       "id": "rca-management-llc",
