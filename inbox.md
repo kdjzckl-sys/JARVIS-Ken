@@ -112,3 +112,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-03 11:38] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-03-markets-open.md (turns=9, cost=$1.3066)
 - [2026-08-03 11:38] clipping ingested (auto): **Latent Actions from Factorized Transition Effects under Agent Ambiguity**
 [2026-08-03 11:44] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-08-03-mens-brotherhood-lane-decode.md (turns=6, cost=$8.7308)
+[2026-08-03 11:44] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-08-03-hall-program-panel-precedent-and-the-class-year-wall.md (turns=3, cost=$6.9535)
