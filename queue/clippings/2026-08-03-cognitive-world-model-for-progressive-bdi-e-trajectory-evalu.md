@@ -2,7 +2,7 @@
 source_id: 2026-08-03-cognitive-world-model-for-progressive-bdi-e-trajectory-evalu
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-03-cognitive-world-model-for-progressive-bdi-e-trajectory-evalu.md
 queued: 2026-08-03 11:29:26
-status: pending
+status: ingested
 ---
 
 I've output the brief above. The INGEST execution requires file-write permissions that aren't automatically granted in this session.
