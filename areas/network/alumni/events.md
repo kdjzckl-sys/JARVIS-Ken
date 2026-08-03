@@ -201,9 +201,28 @@ duration: 45 min + 15 min informal
 location: Bethany Hall Room 118, 6:00-7:00 p.m., or Zoom - offer both, let them pick
 audience: [FILL: N] Hall Street Fund analysts and PMs running a $155k live book
 need: 3 panelists + Kenneth or a Leadership Board member moderating
-confirmed: none - Drafts P, Q, R written
-at risk: nothing structural. Two independent Seton Hall panel precedents now exist.
+confirmed: none - Drafts P, Q, R, T written. NOTHING HAS BEEN SENT.
+at risk: nothing structural - THREE independent Seton Hall panel precedents now exist
+         (BlackRock Feb 2024 in person; Buccino Mar 2026 virtual; Murray Leadership Forum,
+         annual, twice in Bethany Hall itself). The only real risk is elapsed time:
+         13 weeks to Nov 4 as of 2026-08-03, and zero invites out.
 ```
+
+**Invite order for Nov 4, updated 2026-08-03.** Warmest first, and each name's warmth is now
+evidenced rather than assumed:
+
+| # | Name | Evidence of a prior unpaid yes to Seton Hall | Draft |
+|---|---|---|---|
+| 1 | **Alison Kruse '15** | Buccino **virtual alumni panel**, Mar 13 2026 — most recent | Q |
+| 2 | **Sandra L. Richards '97, '99** | Murray Leadership Forum panel, **Bethany Hall**, Oct 25 2022 | **T** |
+| 3 | Andrew Felbinger | Buccino virtual alumni panel, Mar 13 2026 (SF — Zoom only) | P |
+| 4 | Dennis De Almeida '11 | Buccino *In Focus* profile; no panel record | R |
+
+Kruse and Richards are the two names in this file with a documented panel appearance. **Send
+those two first and let whichever replies first anchor the rest** — "Alison Kruse is in" or
+"Sandra Richards is in" converts far better than a fourth cold open. Richards is a wealth
+seat, so she is the *third* chair, not the headline; Kruse and one markets seat carry the
+billing.
 
 **Why this sits alongside the BlackRock panel rather than replacing it.** The BlackRock panel
 is a *single-firm* panel and its strength is that all four panelists already did it together.

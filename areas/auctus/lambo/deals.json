@@ -18138,11 +18138,12 @@
       "channels": {
         "email": "guessed",
         "phone": "(856) 988-9990",
-        "phone_verified": true
+        "phone_verified": true,
+        "linkedin": "https://www.linkedin.com/in/randel-jones-b82ba717/"
       },
       "notes": "Signal: Buzzfile/D&B + federationtitle.com https://www.federationtitle.com/919/5/Contact · src: 4 · BMW fit 2 / signal 4 / reach 0 · Cherry Hill, NJ",
       "created": "2026-06-30",
-      "updated": "2026-08-02"
+      "updated": "2026-08-03"
     },
     {
       "id": "harper-management",

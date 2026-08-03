@@ -2,7 +2,7 @@
 source_id: 2026-08-03-latent-actions-from-factorized-transition-effects-under-agen
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-03-latent-actions-from-factorized-transition-effects-under-agen.md
 queued: 2026-08-03 11:38:51
-status: pending
+status: ingested
 ---
 
 # Brief: Latent Actions from Factorized Transition Effects under Agent Ambiguity
