@@ -21,10 +21,25 @@ export function makeRedactor(token) {
   return (s) => (typeof s === "string" ? s.split(token).join("[REDACTED]") : s);
 }
 
+/**
+ * Is this string safe to interpolate into a URL path?
+ *
+ * Charset alone is NOT enough: `.` and `..` are made entirely of legal
+ * characters but are traversal segments that silently retarget the request
+ * (`/v13/deployments/..` resolves to `/v13/deployments`). So require at least
+ * one alphanumeric character and forbid a leading dot.
+ */
+function isSafeSegment(s) {
+  if (!/^[A-Za-z0-9._~-]+$/.test(s)) return false;
+  if (!/[A-Za-z0-9]/.test(s)) return false; // rejects ".", "..", "...", "-", "~"
+  if (s.startsWith(".")) return false; // rejects "..foo", "./x"-ish leftovers
+  return true;
+}
+
 /** Path segments come from the model — keep them to a safe charset. */
 export function seg(v, label) {
   const safe = String(v ?? "").trim();
-  if (!safe || !/^[A-Za-z0-9._~-]+$/.test(safe)) {
+  if (!isSafeSegment(safe)) {
     return { ok: false, error: `Invalid ${label}: must be a plain id/name (letters, digits, . _ ~ -).` };
   }
   return { ok: true, value: encodeURIComponent(safe) };
@@ -36,7 +51,7 @@ export function depSeg(v) {
     .trim()
     .replace(/^https?:\/\//, "")
     .replace(/\/.*$/, "");
-  if (!safe || !/^[A-Za-z0-9._~-]+$/.test(safe)) {
+  if (!isSafeSegment(safe)) {
     return { ok: false, error: "Invalid deployment id/url: pass a deployment id or its .vercel.app hostname." };
   }
   return { ok: true, value: encodeURIComponent(safe) };
