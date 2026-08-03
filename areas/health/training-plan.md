@@ -22,8 +22,10 @@ This file is JARVIS attention state — the *living* view bolt programs against.
 | Tier 4 depth jumps | **UNLOCKED** — gate is ~1.5–2× BW, cleared by ~100 lb | 2026-08-02 |
 | Height | **5'8"–5'9"** (self-reported) | 2026-08-02 |
 | Standing reach | **unmeasured** — est. ~90" (7'6") at 5'9", average wingspan | — |
-| Vertical | **unmeasured** | — |
-| Dunk math | rim 120" − ~90" reach → **~30" to touch rim, ~36" running vert for a clean one-hand dunk.** Re-run when reach is taped (+3" wingspan = −3" requirement) | 2026-08-02 |
+| Vertical | **~30"** (self-reported, not taped; standing-vs-running not specified) | 2026-08-02 |
+| Dunk math | rim 120" − ~90" reach → **~30" touches rim, ~36" running for a clean one-hand dunk.** So ~**6" out** if the 30" is running; at/near it if standing | 2026-08-02 |
+| **Force-to-expression gap** | 2.1× BW squat + 30" vert = **more strength than he can express.** Limiter is RFD / elastic quality, NOT max strength. Confirms the block thesis; re-check the ratio each block | 2026-08-02 |
+| Realistic ramp | +2–4" from plyos over 8–12 wks · +1–2" from the cut → **33–35" in 6 months, 36"+ in a year.** 40" = multi-year stretch, never promised | 2026-08-02 |
 | Arsenal rule | **No size-based moves** — switch-seal, post-up, drive→post fade and the fadeaway are CUT. Floater = most important finish; range + low-COG handle = the edge | 2026-08-02 |
 | Phase | **cut / recomp** — maintain power, don't chase vertical PR | 2026-07-11 |
 | Standing objectives | V-taper physique · **healthy knees/ankles/hips/back** · **move like an athlete** | 2026-08-02 |

@@ -259,7 +259,15 @@ The eight moves you named are a **shot-creation wish list**. Nothing in it was c
 
 Supporting: at 170 lb with that squat you're likely the **stronger** man in most guard matchups even if you're never the taller one — so contact is still an asset, just for getting *past* people rather than over them. Acceleration is developing; elastic quality is the gap this block closes; the weak hand gets finishes and counters, not primaries.
 
-**The dunk math, since you asked for a 40" north star.** Standing reach unmeasured — estimate ~90" (7'6") at 5'9" with average wingspan. Rim is 120". So a **rim touch needs ~30"**, and a **clean one-hand dunk needs ~36" running vertical**. Not out of reach, genuinely elite-ish, and a multi-year project. **Measure the standing reach** — two minutes flat against a wall — because a +3" wingspan takes ~3" straight off that requirement.
+**The dunk math, now that there's a vertical.** ~30" reported (not taped, and you didn't say standing or running — that distinction is worth ~6"). Standing reach unmeasured, estimating ~90" (7'6") at 5'9" with an average wingspan. Rim is 120".
+
+- **~30" touches rim.** So you can get your hand on it.
+- **~36" running** = clean one-hand dunk, hand ~6" over.
+- If that 30" is your **running** vertical, you're **6" out.** If it's your **standing** vertical, your running is likely 33–36" and you may already be there or nearly.
+
+**Realistic ramp, no inflation:** plyo work buys ~2–4" over 8–12 weeks in an already-trained athlete, with real diminishing returns after; the cut from 170 → 160 is worth another ~1–2" on power-to-weight alone. **3–5" inside six months is realistic → 33–35". 36"+ within a year is genuinely reachable. 40" is the multi-year stretch, and most athletes never add 10" — I'm not going to promise it.**
+
+**The most diagnostic fact in your file:** a **2.1× bodyweight squat next to a 30" vertical** means you have **more strength than you can express.** That is the textbook profile of an athlete limited by rate of force development and elastic quality — not by max strength. Your two numbers independently confirm what this block already decided: stop adding squat, buy elasticity. If the vertical climbs while the squat holds, the block is working.
 
 ### Your envisioned arsenal, sorted
 

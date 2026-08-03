@@ -32,12 +32,19 @@ it needs no developer account of any kind.
 
 ## 1. Register the account
 
-Add a row to `config/calendar-accounts.json` (templates for Microsoft and ICS
-are in the `_templates` block — copy one up into `accounts`). Two Google
-accounts are already seeded there, mirroring `config/inbox-routing.json`:
+Three accounts are already registered in `config/calendar-accounts.json` — the
+two Google ones mirror `config/inbox-routing.json`, and Seton Hall runs
+Microsoft 365, so school routes through Azure rather than Google Cloud:
 
-- `google-personal` → kdjzck.l@gmail.com
-- `google-business` → kenneth.lionel73@gmail.com
+| Account id | Provider | Authorize with |
+|---|---|---|
+| `google-personal` | google | `node get-token.mjs google google-personal` |
+| `google-business` | google | `node get-token.mjs google google-business` |
+| `school-outlook` | microsoft | `node get-token.mjs microsoft school-outlook` |
+
+`school-outlook` is set to `calendars: ["*"]` — it reads *every* calendar in the
+SHU mailbox (class schedule, club, org calendars) in one sweep, not just the
+default one. Add more accounts by copying a `_templates` row up into `accounts`.
 
 No secrets go in that file. Ever.
 

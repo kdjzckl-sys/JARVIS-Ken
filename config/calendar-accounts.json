@@ -43,23 +43,23 @@
       "creds_dir": "%LOCALAPPDATA%\\jarvis\\calendar-mcp\\google-business",
       "purposes": ["auctus", "alt-ego"],
       "note": "Mirrors gmail-business. Flip writable:true (plus CALENDAR_ALLOW_WRITE=1) when you want agents booking client calls here."
+    },
+    "school-outlook": {
+      "provider": "microsoft",
+      "address": null,
+      "label": "Seton Hall (Microsoft 365)",
+      "enabled": true,
+      "writable": false,
+      "timezone": "America/New_York",
+      "calendars": ["*"],
+      "creds_dir": "%LOCALAPPDATA%\\jarvis\\calendar-mcp\\school-outlook",
+      "purposes": ["school", "hall-street-fund"],
+      "note": "Seton Hall runs Microsoft 365, so this routes through Azure, NOT Google Cloud. Authorize with: node get-token.mjs microsoft school-outlook (device-code — sign in with the SHU account at microsoft.com/devicelogin). address stays null until Kenneth states it; the device-code flow authenticates by who signs in, so it is not needed. calendars:[\"*\"] reads every calendar in the mailbox — class schedule, club, and org calendars all land in one sweep."
     }
   },
 
   "_templates": {
     "_comment": "Copy a template into \"accounts\" above, rename the key, fill it in. Keys under _templates are ignored by the loader.",
-    "school-outlook": {
-      "provider": "microsoft",
-      "address": "<you>@student.shu.edu",
-      "label": "Seton Hall (Outlook)",
-      "enabled": true,
-      "writable": false,
-      "timezone": "America/New_York",
-      "calendars": ["primary"],
-      "creds_dir": "%LOCALAPPDATA%\\jarvis\\calendar-mcp\\school-outlook",
-      "purposes": ["school"],
-      "note": "Microsoft 365 / Outlook.com. Authorize with: node get-token.mjs microsoft school-outlook (device-code flow, no client secret)."
-    },
     "any-ics-feed": {
       "provider": "ics",
       "address": null,
