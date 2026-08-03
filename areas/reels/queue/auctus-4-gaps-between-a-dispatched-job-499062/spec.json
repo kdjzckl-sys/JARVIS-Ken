@@ -1,0 +1,35 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "4 gaps between a dispatched job and a closed invoice that cost an HVAC operator $6,800 in rework last quarter.",
+  "cards": [
+    {
+      "text": "Tech dispatch: scheduled in the software, confirmed over text message. The office does not know the tech is on-site until the tech texts back.",
+      "sub": "Not a comms problem. A seam problem.",
+      "imagePrompt": "dark cinematic close-up of a smartphone face-down on a matte black work surface, single cool-white beam overhead, no faces, minimal"
+    },
+    {
+      "text": "Parts pull: tech texts the warehouse. Warehouse texts back. The parts list never makes it to the job sheet or the invoice.",
+      "imagePrompt": "dark cinematic overhead view of empty warehouse shelving with single strip light overhead, deep shadow in aisles, no people, minimal, industrial"
+    },
+    {
+      "text": "Time log: tech fills out a paper time card on-site. Office keys it into the accounting system two days later — from memory.",
+      "imagePrompt": "dark cinematic close-up of a blank paper form on a clipboard against a dark concrete surface, single overhead work lamp, no text visible, no faces, minimal"
+    },
+    {
+      "text": "Invoice close: job is done. Invoice waits for the paper time card to reach the office. Average lag: 4 days. Average dispute rate on invoices sent after 3 days: 3x.",
+      "imagePrompt": "dark cinematic overhead shot of a closed laptop on a dark desk with a single receipt under it, narrow beam overhead, no faces, minimal"
+    }
+  ],
+  "outro": "Comment the gap that takes longest to close between your dispatch and your invoice — I will map the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 4,
+  "caption": "4 gaps. $6,800 in rework. Every dollar traced back to a handoff the dispatch software pretends is not there.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#hvacbusiness",
+    "#fieldserviceops",
+    "#opsautomation",
+    "#agenticAI",
+    "#serviceops"
+  ]
+}
