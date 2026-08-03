@@ -228,6 +228,23 @@ function Test-Probe {
 
 function Restart-Service {
     param([string]$Task, $Procs, [string]$Reason)
+
+    # A relaunch already in flight must be left alone. Measured 2026-08-03: the
+    # watchdog fired RESTART at 11:12:12 and the launcher's first log line landed
+    # at 11:14:11 - roughly two minutes of PowerShell 5.1 cold start under a
+    # scheduled task on a loaded box. That is longer than it sounds relative to a
+    # 5-minute tick: a tick landing inside that window would Stop the launcher
+    # mid-flight and restart the clock, and a slow-starting service could be held
+    # permanently just short of coming up. Checking the task state first makes the
+    # restart idempotent - we wait one more tick instead of stacking another.
+    try {
+        if ((Get-ScheduledTask -TaskName $Task -ErrorAction Stop).State -eq 'Running') {
+            Write-Dedup "relaunch.$Task" "WAIT $Task - relaunch already in flight, not stacking another"
+            return
+        }
+    } catch { }
+    Clear-Dedup "relaunch.$Task"
+
     foreach ($p in @($Procs)) {
         try { Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue } catch { }
     }
