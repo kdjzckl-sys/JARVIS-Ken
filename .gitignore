@@ -119,3 +119,5 @@ queue/midas-pagani/*.log
 runtime/watchdog-state.json
 # Rotated log generations (runtime/*.log does not match a .log.1 suffix).
 runtime/*.log.[0-9]
+# Service launcher locks (transient; a crashed launcher can leave one behind).
+runtime/services/*.lock
