@@ -192,7 +192,20 @@ $Services = @(
     @{ Task = "JarvisCockpit";          Pattern = 'next\\dist\\bin\\next'
        Probe = 'http://127.0.0.1:3001/api/status'; ProbeTimeoutSec = 20
        MaxRssMB = 2048; MaxUpHours = 24 },
-    @{ Task = "JARVIS-MCP";             Pattern = 'jarvis-mcp\\dist\\index\.js' }
+    @{ Task = "JARVIS-MCP";             Pattern = 'jarvis-mcp\\dist\\index\.js' },
+    # Added 2026-08-03. Both had a working entrypoint but NO launcher and NO
+    # scheduled task, so they only ever ran when started by hand - and both were
+    # found down. The events bus being down is not cosmetic: the cockpit orb was
+    # still trying to connect (/healthz reported clients:2 the moment it came up).
+    @{ Task = "JARVIS-Events";          Pattern = 'apps\\events\\server\.ts'
+       Probe = 'http://127.0.0.1:8300/healthz';    ProbeTimeoutSec = 10 },
+    # No /healthz on the dashboard; /state is the cheapest endpoint that proves the
+    # FastAPI app is answering rather than just the socket being open. Matches two
+    # processes in the healthy case - python re-imports the module under Windows
+    # spawn, so parent+child share a command line (same shape as voice/TTS). That
+    # is normal; a restart correctly kills both and relaunches.
+    @{ Task = "JARVIS-LoopDashboard";   Pattern = 'loop_dashboard\.py'
+       Probe = 'http://127.0.0.1:8350/state';      ProbeTimeoutSec = 10 }
 )
 
 # Two consecutive probe failures before we act. The cockpit answers /api/status in
