@@ -1,0 +1,167 @@
+---
+name: Hongfei Frank Tang
+network: faculty
+entry: sourced
+role: Department Chair and Professor, Department of Finance, Seton Hall University; President of the Academy of Applied Analytics and Technology
+firm: Seton Hall University — Stillman School of Business, Department of Finance
+how_kenneth_knows: ""
+how_met: school
+status: cold
+sourced: 2026-07-31
+first_touch: ""
+planned_first_touch: 2026-08-31
+last_touch: ""
+next_touch: 2026-08-31
+priority: high
+pirate_overlap: false
+source_urls:
+  - https://www.shu.edu/finance/faculty.html
+  - https://www.shu.edu/profiles/hongfeitang.html
+  - https://www.shu.edu/academics/bs-mathematical-finance.html
+---
+
+# Hongfei Frank Tang
+
+## Gate fields
+
+| Field | Value |
+|---|---|
+| Full name | Hongfei Frank Tang, Ph.D., CFA |
+| Current firm | Seton Hall University — Department of Finance, Stillman School of Business |
+| Current seat | "Department Chair and Professor, Department of Finance, President of the Academy of Applied Analytics and Technology" (verbatim from the department faculty page and his own SHU profile). Office: Jubilee Hall, Room 645. Phone: (973) 761-9151 |
+| Why-them | He **chairs the department that owns Kenneth's own concentration**, and he is named directly on the B.S. Mathematical Finance program page as its faculty. A department chair controls course assignment, competition nominations, research and TA slots, and the recommendation that a markets recruiter actually reads. This is the single highest-leverage academic relationship available to Kenneth, and it costs one email and one office visit. |
+| Source URL | shu.edu/finance/faculty.html + shu.edu/profiles/hongfeitang.html + shu.edu/academics/bs-mathematical-finance.html (all retrieved 2026-07-31) |
+
+## Why this person matters
+
+The system prompt's own framing for this lane: *being a known name to a professor
+outperforms ten cold LinkedIn touches and costs one office-hours visit.* Tang is
+the strongest instance of that in the building. He is Ph.D. **and CFA** —
+academic and practitioner credentials at once — which means a markets-track
+question does not have to be translated for him.
+
+The asymmetry is stark. Kenneth has 18 cold contacts he is trying to make
+remember him in eighteen months. Tang is a man whose job includes knowing which
+of his own majors are serious, who is in his building twice a week, and who is
+professionally obliged to answer a student's email. The cost of this relationship
+is near zero and the ceiling on it is a specific, credible letter in 2027.
+
+**The trade.** Kenneth gives evidence of preparation — he names the actual
+elective set from his own concentration page, so the chair can see he read the
+requirements before asking. He gives a clear target so the answer can be
+concrete. And he asks for one line of information that a chair gives away for
+free and enjoys giving. In return he gets a course sequence that a recruiter will
+later read as deliberate rather than accidental. Fair, and cheap on both sides.
+
+## Cadence
+
+`faculty` — **semester-shaped.** Touch at the start of a term, before
+registration, or before recommendation season. **Never during finals.** The
+first touch is timed to week one of the fall term, and after that the
+relationship is maintained in person, not by email.
+
+## Touchpoints
+
+- 2026-07-31 — Sourced by extro from the Seton Hall Department of Finance faculty page, his own SHU profile, and the B.S. Mathematical Finance program page, which names him as faculty of Kenneth's concentration. No contact yet.
+
+## ⚠ TIMING — align to week one of classes, do not send in August
+
+`planned_first_touch: 2026-08-31` is set to the Monday that most plausibly opens
+Seton Hall's fall term. **Seton Hall's actual fall 2026 start date was not
+verified and is not asserted here.** Kenneth knows his own academic calendar —
+move this to the Monday of week one of classes.
+
+Do **not** send it in mid-August. A course-sequencing question that arrives
+before the semester exists reads as anxious; the same question in week one reads
+as organised. And do not send it after the add/drop window closes, because the
+question stops being actionable and becomes small talk.
+
+## Draft — first touch (email, send week one of fall classes, target 2026-08-31)
+
+**Channel:** Email from his Seton Hall address. **Not LinkedIn** — he is faculty,
+and a LinkedIn request to your own department chair reads as bizarre. Email is
+the opener; his office is Jubilee Hall 645 and the in-person visit is the real
+relationship.
+
+**Subject:** Math Finance '29 — elective sequence for a markets track
+
+> Professor Tang —
+>
+> Kenneth Lionel, B.S. Mathematical Finance, class of '29, 3.9. Starting my
+> second year.
+>
+> One question, and it's about sequencing rather than advice in general.
+>
+> The concentration has me choosing at least two from Portfolio Analysis,
+> Futures/Options and Other Derivatives, Fixed Income Analysis, Financial
+> Modeling, and Corporate Risk Management. I'm aiming at a markets seat — sales
+> and trading, or trading at an asset manager — and that recruiting timeline
+> runs early, so I need the right two now rather than eventually.
+>
+> Which two, and in what order, for that target? If the honest answer is "take
+> three," I'll take three.
+>
+> I'll bring the longer version of this to your office once the semester is
+> running. Sending it in week one because picking wrong costs me a year.
+>
+> Kenneth Lionel
+> B.S. Mathematical Finance '29
+
+**Trade check:** one ask, answerable in a single line, from a person whose role
+makes answering it appropriate. The give is demonstrated preparation — the
+elective list is quoted from the program page, not asked about. No meeting
+requested; the office visit is offered by Kenneth rather than demanded of Tang.
+Fair.
+
+**Length:** ~140 words. Email, no character ceiling.
+
+**One ask only.** The CFA Research Challenge question is deliberately held out —
+see the follow-up. Two asks in a first email to a chair halves the reply rate on
+both.
+
+## Follow-up trigger
+
+**If no reply within two weeks of sending** — do not send a second email. **Go to
+Jubilee Hall 645.** This is the whole point of the faculty lane: the office visit
+is the higher-probability channel and always was, and the email was only a way to
+arrive as a name rather than a stranger. Bring the same question on paper.
+
+**When there is a reply, or after the office visit, the second ask (not before):**
+
+> Professor Tang — took your advice on the sequence. Separate question, and the
+> last one this semester: I want to be on the CFA Research Challenge team before
+> I graduate. What does a sophomore need to have done by the time selection
+> happens?
+
+**Next touch after that:** end of the fall term is **wrong** — that is finals.
+Re-engage at the **start of the spring term**, and only with something real: what
+he did with the advice, or a result. A professor who hears "here's what I did
+with what you told me" remembers the student; a professor who hears "checking in"
+does not.
+
+## Notes
+
+- **Do not cite his research in the first email.** Search surfaced two plausible
+  publications on leveraged ETFs — "Tracking Performance of Leveraged Energy
+  Exchange-Traded Funds" (Journal of Derivatives) and "Solving the Return
+  Deviation Conundrum of Leveraged Exchange-Traded Funds" (JFQA) — via Seton
+  Hall's own faculty-scholarship portal and Cambridge Core. **Neither page was
+  retrieved first-party**, and his SHU profile states no research interests at
+  all. If verified, leveraged-ETF tracking error is an excellent second-touch
+  hook for a Math Finance student. Verify before citing. Getting a professor's
+  own paper wrong to his face is unrecoverable.
+- **One door per department — this is the live constraint.** Four Seton Hall
+  faculty/staff contacts entered the CRM on 2026-07-31 (Tang, Lee, Schild, Xu).
+  Only Lee and Tang carry drafts; Schild and Xu are hard-gated behind this file.
+  Department faculty talk to each other, and a student emailing three professors
+  the same week with variations of one question is visible from the inside.
+- A caveat that cuts the other way: this is Kenneth's **own department**, not a
+  cold roster. A student emailing his own professors is normal behaviour, not a
+  campaign. So the staging here is deliberately tighter than the ten-week spacing
+  used for the STANY and Alumni Board clusters — weeks, not months, keyed to the
+  academic calendar.
+- `chris-droussiotis.md` was **re-laned from `college` to `faculty` on
+  2026-07-31**. He is an Instructor of Finance in this same department and
+  reports to Tang. His touch is already queued (overdue, 07-29). **Send
+  Droussiotis before this one** — the sequencing is instructor first, chair
+  second, which is the correct order of escalation inside a department.

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { brandFromParam, getProfile, listReferences, nowIso, putProfile } from "@/lib/studio/store";
 import { buildProfile } from "@/lib/studio/profile";
+import { requireCockpitRequest } from "@/lib/cockpitGuard";
 import type { StudioStyleProfile } from "@/lib/studio/types";
 
 export const dynamic = "force-dynamic";
@@ -22,6 +23,10 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
+  // CSRF — state-changing (rebuilds and persists the brand style profile).
+  const blocked = requireCockpitRequest(req);
+  if (blocked) return blocked;
+
   const brand = brandFromParam(new URL(req.url).searchParams.get("brand"));
   const refs = await listReferences(brand);
   // Profile from Kenneth's OWN posts only — deriving his voice from competitor

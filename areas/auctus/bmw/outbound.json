@@ -1,18 +1,18 @@
 {
-  "updated": "2026-07-14T16:36:51.796Z",
+  "updated": "2026-08-01T23:50:12.627Z",
   "window": {
     "stages": [
       "sourced",
       "contacted"
     ],
-    "leads_in_window": 782
+    "leads_in_window": 813
   },
-  "verified": 218,
-  "blocked": 564,
+  "verified": 239,
+  "blocked": 574,
   "handed_to_lambo": 0,
   "routed": {
     "cruise": {
-      "count": 202,
+      "count": 221,
       "leads": [
         "bond-new-york",
         "core-real-estate",
@@ -67,7 +67,7 @@
       ]
     },
     "apex": {
-      "count": 71,
+      "count": 79,
       "leads": [
         "core-real-estate",
         "the-modlin-group",
@@ -10777,23 +10777,6 @@
       "blocked_reason": "unreachable"
     },
     {
-      "lead_id": "davis-realtors-davis-realty-group-inc",
-      "checks": {
-        "icp": "pass",
-        "email": "pass",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
       "lead_id": "ny-empire-real-estate",
       "checks": {
         "icp": "pass",
@@ -12351,13 +12334,543 @@
       "channels": [],
       "followup": false,
       "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "davis-realtors-davis-realty-group-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "hudson-heritage-realty-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise",
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "joyce-realty-corp",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "homequest-realty-group-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "mission-realty",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise",
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "q-home-sales",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise",
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "briante-realty-group-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "defino-realtors",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "fischer-real-estate-brokers-richard-c-fischer-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "the-gallery-residential-brokerage",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise",
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "the-connolly-agency",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "exclusive-properties-realty",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "ridgeco-properties-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "walter-r-breyer-real-estate-co-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "robert-a-mccaffrey-realty-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "goodbuy-homes-nj-realty-gbhnj",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "abdy-realty-group",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "river-realty-services-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "lois-schneider-realtor",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "david-realty-group",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "michelle-david-realty-group",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "ed-ryan-real-estate-group",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "aliano-real-estate",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "leesa-byrnes-realty",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise",
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "ramsay-realtors-eric-g-ramsay-jr-associates-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "cornerstone-properties-of-long-island",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "kerrigan-country-realty",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise",
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "northshore-properties-realty",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "hamptons-realty-associates",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "jolie-powell-realty",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "hampton-estates-realty",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "simon-harrison-real-estate",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
     }
   ],
   "_engine": {
     "mode": "heuristic-local",
     "blocked_reasons": {
       "icp": 399,
-      "unreachable": 165
+      "unreachable": 175
     },
     "note": "Heuristic gate from deal channels/qual/notes — no live deliverability/identity/consent verification (needs enrichment). Nothing was sent."
   }

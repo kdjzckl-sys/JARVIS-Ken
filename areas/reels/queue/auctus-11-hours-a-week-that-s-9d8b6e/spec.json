@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "11 hours a week. That's what your ops team loses reformatting data that already exists in another tab.",
+  "stat": {
+    "value": "11 hrs/wk",
+    "label": "ops time lost reformatting data that already lived in another system",
+    "imagePrompt": "dark cinematic overhead shot of multiple browser tabs faintly visible on a dark monitor, single overhead light beam, no faces, minimal, architectural"
+  },
+  "outro": "Comment the report your team rebuilds most — I'll name the seam it's hiding. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 4,
+  "caption": "11 hours every week. The data was there. The handoff wasn't.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#opsautomation",
+    "#businessops",
+    "#financialops",
+    "#agenticAI",
+    "#workflowautomation"
+  ]
+}

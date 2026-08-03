@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requireCockpitRequest } from "@/lib/cockpitGuard";
 
 export const dynamic = "force-dynamic";
 
@@ -15,9 +16,8 @@ export const dynamic = "force-dynamic";
  */
 const CHANNEL_URL = process.env.JARVIS_HTTP_URL || "http://127.0.0.1:8765";
 const TOKEN = process.env.JARVIS_HTTP_TOKEN || "";
-// Optional: the exact cockpit origin (e.g. https://desktop-xxxx.tailnet.ts.net).
-// When set, requests carrying a different Origin are rejected.
-const ALLOWED_ORIGIN = process.env.JARVIS_COCKPIT_ORIGIN || "";
+// JARVIS_COCKPIT_ORIGIN is still honoured — it is now read by the shared guard
+// in lib/cockpitGuard.ts rather than duplicated here.
 
 // Orchestrator intents are usually fast, but a synchronous self-answer/recall
 // can take a few seconds. Cap so a hung daemon can't hold the request open.
@@ -30,17 +30,18 @@ interface HandleBody {
 export async function POST(req: Request) {
   // CSRF defense. This route holds the daemon token server-side and triggers
   // shell-gated/vault side effects, so a hostile page the phone visits must not
-  // be able to drive it. Require a non-simple custom header (forces a CORS
-  // preflight that a cross-origin caller can't satisfy without our CORS
-  // headers, which we never send), and reject a mismatched Origin when one is
-  // configured. [Ultron audit P1-1, 2026-06-22]
-  if (req.headers.get("x-jarvis-cockpit") !== "1") {
-    return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 });
-  }
-  const origin = req.headers.get("origin");
-  if (ALLOWED_ORIGIN && origin && origin !== ALLOWED_ORIGIN) {
-    return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 });
-  }
+  // be able to drive it. [Ultron audit P1-1, 2026-06-22]
+  //
+  // Now delegates to the shared guard instead of an inline copy. The inline
+  // version's Origin layer failed OPEN twice over — it skipped the check when
+  // JARVIS_COCKPIT_ORIGIN was unset AND when the request carried no Origin at
+  // all — leaving the custom header carrying the entire defense on the
+  // highest-authority route in the cockpit. requireCockpitRequest keeps the same
+  // load-bearing header check and makes the Origin layer fail CLOSED, matching
+  // every other state-changing route. Safe here: the only caller is CommandBox,
+  // a browser component, and browsers attach Origin to every non-GET request.
+  const blocked = requireCockpitRequest(req);
+  if (blocked) return blocked;
 
   let body: HandleBody;
   try {

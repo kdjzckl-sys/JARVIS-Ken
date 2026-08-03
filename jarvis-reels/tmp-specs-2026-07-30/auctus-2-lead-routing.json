@@ -1,0 +1,19 @@
+{
+  "brand": "auctus",
+  "template": "quote",
+  "hook": "They thought they had a lead quality problem. They had a routing gap.",
+  "quote": {
+    "text": "A regional brokerage running $4,200/month in paid ads was closing 2 leads a month. They blamed the channel. Every lead arriving after 5:30 PM hit a shared inbox nobody checked until 9 AM. Average first-touch: 14 hours. A 5-minute response closes 4× more deals than a 1-hour one. The leads were fine. The seam killed them.",
+    "imagePrompt": "dark cinematic split composition — left: glowing inbox UI in cool blue-white with unread message count, right: deep black empty space, minimal shadow line dividing both halves, faceless, architectural"
+  },
+  "outro": "What's the first thing that happens when a new lead hits your system? Comment the exact step. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "Same leads. $0 new ad spend. The seam was the problem.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#opsautomation",
+    "#agenticAI",
+    "#businessops",
+    "#realestate",
+    "#salesops"
+  ]
+}

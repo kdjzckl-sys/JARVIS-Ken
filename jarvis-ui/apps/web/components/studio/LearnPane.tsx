@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Brand, StudioHook, StudioReference, StudioStyleProfile } from "@/lib/studio/types";
+import { cockpitFetch } from "@/lib/cockpitFetch";
 
 /**
  * Stage 2 — what the engine learned. The style profile is derived from Kenneth's
@@ -28,7 +29,7 @@ export function LearnPane({
     setBusy(what);
     setMsg(null);
     try {
-      const r = await fetch(`/api/studio/${what}?brand=${brand}`, { method: "POST" });
+      const r = await cockpitFetch(`/api/studio/${what}?brand=${brand}`, { method: "POST" });
       const d = await r.json();
       setMsg(
         d.ok

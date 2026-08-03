@@ -1,8 +1,10 @@
 ---
 name: Michael Gormally
 network: s-and-t
+entry: sourced
 role: Credit Executive Director, Portfolio Manager and Trader — PGIM Credit, U.S. High Yield Bond Team
 firm: PGIM (Prudential)
+how_kenneth_knows: ""
 how_met: cold
 status: cold
 sourced: 2026-07-28

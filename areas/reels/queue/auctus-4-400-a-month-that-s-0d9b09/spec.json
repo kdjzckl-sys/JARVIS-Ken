@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,400 a month. That's what a 10-person field team loses entering inspection data that's already typed into the tablet.",
+  "stat": {
+    "value": "$4,400/mo",
+    "label": "lost to manual re-entry of field inspection data already in the tablet",
+    "imagePrompt": "dark cinematic close-up of a ruggedized tablet on a steel industrial surface, single cold overhead beam of light, no faces, minimal, architectural"
+  },
+  "outro": "Comment the form your team fills out twice — I'll name the seam it's hiding. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 4,
+  "caption": "$4,400/mo. Not a staffing problem. A re-entry problem.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#fieldops",
+    "#energyops",
+    "#businessops",
+    "#agenticAI",
+    "#workflowautomation"
+  ]
+}

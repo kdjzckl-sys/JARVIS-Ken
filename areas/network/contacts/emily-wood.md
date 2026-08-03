@@ -1,8 +1,10 @@
 ---
 name: Emily L. Wood
 network: auctus
+entry: sourced
 role: Chief Operating Officer, Trivium Real Estate Advisors
 firm: Trivium Real Estate Advisors
+how_kenneth_knows: ""
 how_met: cold
 status: cold
 sourced: 2026-07-28
@@ -67,13 +69,48 @@ first two touches should land inside two weeks of each other.
 
 - 2026-07-28 — Sourced by extro from the Bisnow appointment release. No contact yet.
 
-## Draft 1 — first touch (LinkedIn connection note, send 2026-07-29)
+## Draft 1 — first touch (LinkedIn connection note, send on sight)
 
-**Channel:** LinkedIn connection request with note. **271 characters** (limit 300).
+> **REWRITTEN 2026-08-02 — the previous version had a decaying hook and has
+> expired. Send this one.** The original is preserved below, marked do-not-send.
+
+**Channel:** LinkedIn connection request with note. **270 characters**
+(limit 300, machine-counted 2026-08-02).
+
+> Emily — cold note, no mutual. You said the next brokerage generation gets built by firms that invest in talent and embrace technology, not by legacy. I build AI ops systems for NJ/NY operators, so that line is the whole reason I'm writing. One useful thing, not a pitch.
+
+**No ask on touch one.** Deliberate. The ask lives in draft 2.
+
+**Prerequisites to send: NONE.** LinkedIn connection note, no address needed, no
+pirate overlap, no reading required. Executable as-is.
+
+### Why it was rewritten
+
+The original opened **"congrats on the COO seat."** Her appointment was announced
+2026-06-25 (Bisnow). On the original send date of 07-29 that was five weeks old
+and fine. On 2026-08-02 it is **not quite six weeks**, and this file already
+warned that the congratulations hook was "~6 weeks from stale."
+
+A congratulation that arrives two months late is worse than no congratulation —
+it tells the recipient the sender has been sitting on the note, which is exactly
+what happened. **The rewrite removes the time dependency entirely.** The quote is
+the real hook and quotes don't expire; it is a thing she said about how the
+industry should be run, and it is durable for as long as she believes it.
+
+Net effect: **this draft no longer has a send-by date.** It was the most
+perishable item in the CRM and now it is the least. That is the point of the
+rewrite — the previous version's decay was itself a reason not to send it, and a
+draft that punishes delay in a queue that is 100% delayed is a draft that never
+goes out.
+
+Length went 271 → 270 characters. Nothing else changed.
+
+<details>
+<summary>Original draft, superseded 2026-08-02 — do not send</summary>
 
 > Emily — congrats on the COO seat. You said the next brokerage generation gets built by firms that invest in talent and embrace technology, not by legacy. I build AI ops systems for NJ/NY operators. Cold note, no mutual — I'd rather send you one useful thing than a pitch.
 
-**No ask on touch one.** Deliberate. The ask lives in draft 2.
+</details>
 
 ## Draft 2 — post-accept DM (send 2–3 days after she accepts; ~110 words)
 

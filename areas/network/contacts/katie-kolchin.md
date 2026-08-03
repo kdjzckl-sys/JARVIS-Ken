@@ -1,0 +1,116 @@
+---
+name: Katie Kolchin, CFA
+network: s-and-t
+entry: sourced
+role: Managing Director, Equity and Options Market Structure — SIFMA; staff advisor to SIFMA's Equity Markets and Trading Committee and SIFMA's Listed Options Committee
+firm: SIFMA (Securities Industry and Financial Markets Association)
+how_kenneth_knows: ""
+how_met: cold
+status: cold
+sourced: 2026-07-31
+first_touch: ""
+planned_first_touch: 2026-08-19
+last_touch: ""
+next_touch: 2026-08-19
+priority: high
+pirate_overlap: false
+source_urls:
+  - https://www.sifma.org/news/press-releases/sifmas-katie-kolchin-cfa-appointed-managing-director-equity-and-options-market-structure
+  - https://www.sifma.org/research/statistics/research-quarterly-equity-and-related
+---
+
+# Katie Kolchin, CFA
+
+## Gate fields
+
+| Field | Value |
+|---|---|
+| Full name | Katie Kolchin, CFA |
+| Current firm | SIFMA (Securities Industry and Financial Markets Association) |
+| Current seat | "Managing Director, Equity and Options Market Structure" — announced in SIFMA's own press release dated **2025-06-26**. The release states she is "the staff advisor to both SIFMA's Equity Markets and Trading Committee and SIFMA's Listed Options Committee" and reports to Rob Toomey, head of SIFMA's capital markets practice. Prior role, stated in the same release: SIFMA's Head of Research since 2019. |
+| Why-them | She is the **single staff person who advises both the equity trading committee and the listed options committee** of the sell-side's trade association — so she sits on top of the one dataset that shows options ADV growing roughly three times faster than equity ADV, and she is the person who has to reconcile what those two rooms want. That is a specific, answerable question, not a favour. |
+| Source URL | sifma.org/news/press-releases/sifmas-katie-kolchin-cfa-appointed-managing-director-equity-and-options-market-structure + sifma.org/research/statistics/research-quarterly-equity-and-related (both retrieved 2026-07-31) |
+
+## Why this person matters
+
+Kenneth's `s-and-t` contacts are mostly one seat at one firm. Kolchin is the second
+contact in the CRM (after Unger at STANY) whose seat is *the industry* rather than a
+desk — and unlike STANY, SIFMA is the sell-side association, which is where the banks
+Kenneth is actually recruiting into do their market-structure work.
+
+The reason to write is her own organisation's published numbers. SIFMA's **Research
+Quarterly: Equity and Related, 2Q 2026, published 2026-07-16** states verbatim:
+
+- Equity ADV: **20.2B shares (+1.1% Q/Q, +9.9% Y/Y)**
+- Options ADV: **72.8M contracts (+5.7% Q/Q, +27.3% Y/Y)**
+- Equity capital formation: **$198.5B (+231.9% Q/Q, +249.0% Y/Y)**
+- Total IPOs: **$121.6B (+1,020.6% Q/Q, +1,409.5% Y/Y)**
+- Market cap of US listed companies: **$76.9T (+16.5% Q/Q, +22.4% Y/Y)**
+- Number of listed companies: **5,532 (+0.7% Q/Q, +2.1% Y/Y)**
+
+Options ADV is compounding at nearly three times the equity rate. She staffs both
+committees. Whether that divergence has started to change what the equity side argues
+for is a real question with a real answer, and it is one almost no undergraduate would
+think to ask.
+
+**The trade.** Kenneth gives evidence that he read her organisation's actual research
+rather than its homepage, and asks one question that costs two lines to answer. No
+call, no referral, no resume. Under McKenzie's cold-email rules this is the whole
+template: named relevance, specific ask, easy out.
+
+## Cadence
+
+`s-and-t` — **4–8 week minimum gap.** One follow-up maximum, then park. The 2Q26
+quarterly stays the current edition until roughly mid-October, which is the natural
+freshness window on this hook.
+
+## Touchpoints
+
+- 2026-07-31 — Sourced by extro. Seat verified from SIFMA's own press release (2025-06-26); the 2Q26 statistics verified by retrieving SIFMA's own Research Quarterly page (published 2026-07-16). No contact yet.
+
+## Draft — first touch (LinkedIn connection note, send 2026-08-19)
+
+**Channel:** LinkedIn connection request with note. **272 characters** (limit 300).
+No SIFMA staff email address was retrieved and **none may be guessed.**
+
+> Katie — cold note. Stillman '29, Math Finance. SIFMA's 2Q26 quarterly has options ADV up 27.3% Y/Y against equities up 9.9%. You staff both the equity and listed options committees: does that gap change what the equity side asks for, or are those still separate arguments?
+
+**Why 2026-08-19:** the week of 08-17 held only the Gormally send, so this fills the
+open slot without stacking. It also lands about five weeks after the 2Q26 quarterly
+published, which is recent enough that the numbers are live and late enough that she
+is past the publication crunch.
+
+**Trade check:** one question, answerable in two lines, grounded entirely in her
+employer's own published data. No meeting, no introduction, no ask for her time beyond
+reading four sentences.
+
+## Follow-up trigger
+
+**If no reply / no accept by 2026-09-23** (5 weeks), send once — and only if the
+connection was accepted:
+
+> Katie — following up once. Narrower question: is the options ADV growth changing who shows up to the equity committee, or are the two memberships still basically disjoint? One line is plenty.
+
+**If still nothing by 2026-11-02** — park her. Next touch no earlier than 2027-01-12,
+and only on a real new trigger (the 4Q26 quarterly, a SIFMA market-structure
+publication under her name, or the annual SIFMA Market Structure Conference). Do not
+send a third unprompted message.
+
+## Notes
+
+- **Title ambiguity — read before writing anything.** Older SIFMA research pages carry
+  bylines describing her as "Managing Director and Head of Research." That is her
+  **prior** role, stated as such in the 2025-06-26 press release announcing the move.
+  The drafts above deliberately **never state her title** — they reference her remit
+  ("you staff both the equity and listed options committees"), which is quoted verbatim
+  from the release. Do not call her Head of Research in any message.
+- Her credentials from the press release: CFA charterholder; MBA with a Finance
+  concentration from NYU Stern; BA in Economics and BS in Environmental Science from
+  Lehigh. None of this is needed in a message and none of it should appear in one.
+- **One door per house.** SIFMA gets exactly one contact until Kolchin's first touch
+  has gone out and resolved. Melanie Mortimer (SIFMA Foundation) and Ellen Greene
+  (the prior holder of Kolchin's seat) were both surfaced and both deliberately left
+  out for this reason.
+- **Not a STANY conflict.** STANY (Unger, Sellitto, Cody) and SIFMA are different
+  organisations with different rosters. But both first touches are association plays
+  of a similar shape, so they are spaced: Kolchin 08-19, Unger 08-24.

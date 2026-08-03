@@ -18,7 +18,12 @@
 #   @{ Mode = "window" } → fires across the daily window (WindowStart for
 #                          WindowDurationHours), re-firing every RefireEveryMinutes.
 #   @{ Mode = "247" }    → fires all day, same re-fire interval.
-# Absent = not on autoresearch. extro is intentionally absent (daytime run only).
+# Absent = not on autoresearch.
+#
+# `RandomDelayMinutes` — jitter on the trigger, default 15 (install-cron.ps1).
+# Load-bearing: it is what spreads a catch-up dump when the box was powered off,
+# which killed 11 tasks on 2026-07-30. Lower it ONLY for a genuinely time-pinned
+# run (kenny's market reads are set to 2); raising it is always safe.
 # An entry with an Autoresearch field but no Daily/DaysOfWeek (e.g. midas) is
 # autoresearch-only — install-cron.ps1 skips its daytime task registration.
 
@@ -111,6 +116,7 @@ $global:JarvisAgentRegistry = @(
     @{
         Agent          = "kenny"
         TaskName       = "JARVIS-Agent-Kenny"
+        RandomDelayMinutes = 2   # tape-pinned; must not drift off the market clock
         PromptTemplate = "kenny-markets.md"
         Daily          = $true
         At             = "08:45"   # after the 08:30 ET data prints, before the 09:30 open
@@ -133,6 +139,7 @@ $global:JarvisAgentRegistry = @(
     @{
         Agent          = "kenny"
         TaskName       = "JARVIS-Agent-Kenny-Open"
+        RandomDelayMinutes = 2   # tape-pinned; must not drift off the market clock
         PromptTemplate = "kenny-markets.md"
         Daily          = $true
         At             = "09:45"
@@ -144,6 +151,7 @@ $global:JarvisAgentRegistry = @(
     @{
         Agent          = "kenny"
         TaskName       = "JARVIS-Agent-Kenny-Midday"
+        RandomDelayMinutes = 2   # tape-pinned; must not drift off the market clock
         PromptTemplate = "kenny-markets.md"
         Daily          = $true
         At             = "12:30"
@@ -154,6 +162,7 @@ $global:JarvisAgentRegistry = @(
     @{
         Agent          = "kenny"
         TaskName       = "JARVIS-Agent-Kenny-Preclose"
+        RandomDelayMinutes = 2   # tape-pinned; must not drift off the market clock
         PromptTemplate = "kenny-markets.md"
         Daily          = $true
         At             = "15:00"
@@ -164,6 +173,7 @@ $global:JarvisAgentRegistry = @(
     @{
         Agent          = "kenny"
         TaskName       = "JARVIS-Agent-Kenny-Close"
+        RandomDelayMinutes = 2   # tape-pinned; must not drift off the market clock
         PromptTemplate = "kenny-markets.md"
         Daily          = $true
         At             = "16:15"
@@ -174,6 +184,7 @@ $global:JarvisAgentRegistry = @(
     @{
         Agent          = "kenny"
         TaskName       = "JARVIS-Agent-Kenny-Postclose"
+        RandomDelayMinutes = 2   # tape-pinned; must not drift off the market clock
         PromptTemplate = "kenny-markets.md"
         Daily          = $true
         At             = "17:30"
@@ -207,6 +218,38 @@ $global:JarvisAgentRegistry = @(
         MaxTurns       = 20
         Autoresearch   = @{ Mode = "247" }
         Description    = "Networking 24-7 — sources new people to connect with and drafts the day's touches."
+    },
+    # ── hunter. The jobs/internships lane — extro's sibling. Extro owns people,
+    #    hunter owns openings: sources live postings across AI / PE-VC / S&T /
+    #    Sales / corp-dev / founder-edge, verifies each first-party, tracks every
+    #    deadline, and builds complete ready-to-submit application packets.
+    #
+    #    SEPARATE AGENT IDENTITY ON PURPOSE. The obvious design was a second
+    #    extro task, and it would have been silently broken: the per-agent mutex
+    #    at _runner.ps1:235 SKIPS a second trigger for an agent already running
+    #    rather than queuing it. extro holds 10:00 daily plus 24-7 autoresearch
+    #    re-fires, so an "extro-roles" task would have lost most of its triggers
+    #    and logged status=skipped instead of failing loudly. That is the same
+    #    class of bug as the prior internship monitor, which was bolted onto
+    #    extro's networking pass and ran exactly once (2026-07-13) before going
+    #    three weeks stale with an 8-day deadline sitting unwatched.
+    #
+    #    08:00 so the day's deadline read lands before the 10:00 networking pass
+    #    and well before the fleet's midday concurrency peak.
+    #
+    #    Draft-only, and stricter than draft-only: hunter never submits an
+    #    application. Enforced the same way as the outbound family — there is no
+    #    submit tool, so the submit verb stays Kenneth's.
+    @{
+        Agent          = "hunter"
+        TaskName       = "JARVIS-Agent-Hunter"
+        PromptTemplate = "hunter-daily.md"
+        Daily          = $true
+        At             = "08:00"
+        MaxInputTokens = 300000
+        MaxTurns       = 20
+        Autoresearch   = @{ Mode = "247" }
+        Description    = "Opportunity board 24-7 — sources roles across 6 lanes, tracks deadlines, builds ready-to-submit application packets."
     },
     # ── pirate. Seton Hall alumni relations for the Hall Street Fund (the SMIF
     #    Kenneth analyses/PMs for). Sources alumni in markets seats, drafts the
@@ -357,7 +400,14 @@ $global:JarvisAgentRegistry = @(
         DaysOfWeek     = @("Tuesday", "Thursday")
         At             = "06:30"
         MaxInputTokens = 400000
-        MaxTurns       = 20
+        # 20 was sized against the 2026-07-29 queue, which dyno cleared in 16
+        # turns. The sourced backlog has since grown to 654 leads and the 07-31
+        # re-run died at turn 21 on max_turns, having spent $2.84 to produce
+        # nothing — an exhausted turn budget yields no brief at all, so the whole
+        # run is wasted. dyno is the routing bottleneck (654 sourced vs 159
+        # contacted); the extra headroom costs ~$3 and is the cheapest agent in
+        # the fleet to give it to.
+        MaxTurns       = 40
         Description    = "Auctus outbound orchestrator — re-reads the deals kanban directly, re-verifies + re-routes un-actioned leads to channels. Draft-only; NEVER sends."
     },
     # ── chairman (SECOND TaskName) — daily morning aggregator at 06:00. Distinct
@@ -412,6 +462,80 @@ $global:JarvisAgentRegistry = @(
 # every other agent draws down collectively per day. Hard stop in _runner.ps1.
 $global:JarvisDailyBudgetUsd = 30.00
 $global:JarvisRepoRoot = (Resolve-Path "$PSScriptRoot\..\..").Path
+
+# ─── Result-cache freshness windows (minutes) ─────────────────────────────
+#
+# Nothing in the fleet ever asked "have we already done this?", so every trigger
+# paid full price for work it already owned. 2026-07-31 alone: extro ran three
+# passes (~$21 for one usable brief), kenny rewrote markets-open.md four times
+# in 22 minutes (~$8.40), bugatti burned two 900s timeouts on a byte-identical
+# proov verification. That duplicate spend is what pushed the shared pool to
+# $37.83 against the $30 cap above and locked bmw and dyno out for the day.
+#
+# _runner.ps1 keys the cache on the FULLY COMPOSED prompt, so within an agent's
+# window an identical task serves the existing brief for $0 and logs
+# `status=cached`. A retry-hint run has a novel prompt and always misses, which
+# is what a retry is for.
+#
+# OPT-IN, and deliberately so: an agent absent from this table always runs. A new
+# agent can never start serving stale work because nobody thought about it. An
+# individual registry entry may override with its own CacheTtlMinutes.
+#
+# ABSENT ON PURPOSE — do not add without deciding the staleness is acceptable:
+#   spotter — competitive intel; a stale competitor read is a false all-clear.
+$global:JarvisAgentCacheTtlMin = @{
+    # kenny — 25m, and the number is load-bearing. All SIX market triggers share
+    # ONE template (kenny-markets.md), so every market run composes an identical
+    # prompt and hashes identically; nothing about the trigger name reaches the
+    # key. The only thing separating a legitimate 09:45 open read from a 08:45
+    # replay is TIME. Tightest legitimate gap in the schedule is 60 minutes
+    # (08:45 -> 09:45); every other gap is 75-165. 25m therefore cannot span two
+    # scheduled runs, while collapsing wake-replay storms — 2026-07-31 fired four
+    # kenny runs inside 21 minutes, all writing markets-open.md, for ~$8.40.
+    # Residual risk, accepted knowingly: a replay that lands LATE, close to a real
+    # trigger, can serve a read up to 25 minutes old. On an opening tape that is a
+    # real gap. Shrink this before widening it, and never past 60.
+    'kenny'    = 25
+    # Outreach + lead-gen: same-day replays are pure waste, next-day is real work.
+    'extro'    = 240
+    'pirate'   = 240
+    'aston'    = 240
+    'bmw'      = 240
+    # Research: findings hold for the better part of a day.
+    'mercedes' = 720
+    'bugatti'  = 720
+    'ferrari'  = 720
+    'ford'     = 720
+    'vision'   = 720
+    # Orchestration/routing: re-reads live state, so keep the window tight.
+    'chairman' = 120
+    'dyno'     = 60
+    'inbox-processor' = 60
+}
+
+# ─── Agents that MUST file a wiki brief ───────────────────────────────────
+#
+# The runner logs status=ok whenever the CLI returns without an API error, even
+# if the agent filed nothing. That is the same false-green class the hard-failure
+# gate in _runner.ps1 was written to kill: a dead run recorded as a cheap one.
+#
+# 2026-07-31, bmw: ran 25 minutes, spent $37.38 (125% of the entire daily fleet
+# cap), ended its turn with "BMW resumed in the background to write the
+# deliverables. Waiting on it." — no such process existed, the brief was never
+# written, and the ledger still called it `status=ok`. Nothing anywhere flagged
+# that the most expensive run of the day produced no filed output.
+#
+# Membership here means "a run that files no brief is a FAILED run": it logs
+# status=error reason=no_brief with the real cost, and is never cached. Opt-in,
+# because plenty of agents legitimately file nothing — inbox-processor writes to
+# inbox.md and its run log, and the chiefs/orchestrators write state, not briefs.
+# Every agent listed below has a brief in JARVIS/wiki/raw/agents/<agent>/ on
+# record, so this describes what they already do, not a new demand on them.
+$global:JarvisAgentRequiresBrief = @(
+    'mercedes', 'bmw', 'aston', 'bugatti', 'ferrari', 'midas', 'pagani',
+    'ford', 'vision', 'extro', 'pirate', 'spotter', 'berkshire', 'bolt',
+    'structuro', 'kenny', 'chairman', 'rolls', 'maybach'
+)
 
 # ─── Autoresearch improvement loop config ────────────────────────────────
 #

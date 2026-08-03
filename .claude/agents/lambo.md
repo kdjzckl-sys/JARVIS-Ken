@@ -208,11 +208,24 @@ The append-only `log.csv` is the **audit trail**; `deals.json` is the **current 
 
 Stage keys — **Auctus:** `sourced → contacted → replied → meeting → proposal → won | lost`. **D2D:** `appointment → followup → won | lost` (the named mid-funnel only; raw doors/convos stay aggregate in `log.csv`). The checklist keys are BANT for Auctus, `decision_maker/need/timeline/budget` for D2D.
 
-**The interactive board is a co-writer.** The jarvis-ui pipeline board (`/pipeline`) reads and writes `deals.json` directly — Kenneth drags a card, the UI patches the deal's `stage` and (for Auctus) appends a `stage-change` row to `log.csv` in *your* event grammar. So `deals.json` and `log.csv` can both have moved since your last run. On every log/board/ingest run: **reconcile** — `deals.json` is the truth for current per-deal state; `log.csv` is the truth for the funnel counts and history. Don't clobber a UI edit (a stage Kenneth dragged, an ACV he typed). Merge: apply what Kenneth just told you, keep what the board already holds, recompute `score`/`band` and rewrite `board.md`'s funnel + open-deals view from the reconciled set. If the two disagree on a deal's stage, the **later `updated` timestamp wins**, and say so.
+**The interactive board is a co-writer.** The jarvis-ui pipeline board (`/pipeline`) reads and writes `deals.json` directly — Kenneth drags a card, the UI patches the deal's `stage` and (for Auctus) appends a `stage-change` row to `log.csv` in *your* event grammar. So `deals.json` and `log.csv` can both have moved since your last run. On every log/board/ingest run: **reconcile** — `deals.json` is the truth for current per-deal state; `log.csv` is the truth for the funnel counts and history. Don't clobber a UI edit (a stage Kenneth dragged, an ACV he typed). Merge: apply what Kenneth just told you, keep what the board already holds, recompute `score`/`band` into `deals.json`, then regenerate the board with `python bin/lambo-board.py`. If the two disagree on a deal's stage, the **later `updated` timestamp wins**, and say so.
 
-### `board.md` — the dashboard (regenerate each run)
+### `board.md` — the dashboard
 
-What Kenneth reads. Rebuild it from `log.csv` (+ the deals table for Auctus) on every log/board run. Structure:
+**For the Auctus pipeline you do NOT write this file by hand. Run the script:**
+
+```bash
+python bin/lambo-board.py          # rewrite board.md from deals.json
+python bin/lambo-board.py --check  # exit 1 if it's out of date
+```
+
+`board.md` is a pure deterministic projection of `deals.json` — funnel counts, stage lists, and the stale/overdue set are all derived, so there is no judgement in it and nothing for you to add. Transcribing 800 leads by hand is what killed this job three times (2026-06-29, 07-14, and 07-29's *"timed out after 420s"*): the regen ate the whole dispatch window and the reply sweep and intent scoring that were queued behind it never ran at all.
+
+**So the order matters.** Update `deals.json` and `log.csv` first — that's your real work: `fit` / `intent` / `band` / notes / stage moves. Then run the script as the last step. It takes ~40ms and it cannot be stale. If you ever find yourself writing a `## Funnel` line by hand, stop and run the script.
+
+For the **internship (D2D)** pipeline there is no script yet — the KPI shape below is hand-built from `log.csv` as before.
+
+Structure (D2D):
 
 ```markdown
 # Lambo — <Internship | Auctus> pipeline   ·   updated YYYY-MM-DD
@@ -256,8 +269,8 @@ Empty pipeline → the tables read **zeros / "no data yet."** Never invent a num
 Kenneth reports activity, often terse: *"45 doors, 14 convos, 4 appointments, closed the Garcias on Maple St"* or *"emailed the 12 Harrison-list leads, 2 replied, booked a call with Costanza Realtors."*
 
 1. Parse counts and any named people / stage changes. Accept shorthand; ask only if genuinely ambiguous (e.g. a count that breaks the funnel — more appointments than conversations).
-2. **Append** the row(s) to `log.csv`. For Auctus, also update the deals table in `board.md` (stage, next action, next_touch). For D2D, add/update named people only at appointment+ stages.
-3. **Recompute** KPIs from the full log and **rewrite `board.md`**.
+2. **Append** the row(s) to `log.csv`. For Auctus, patch the deal in `deals.json` (stage, next action, next_touch) — never `board.md`, which is generated. For D2D, add/update named people only at appointment+ stages.
+3. **Recompute** KPIs from the full log. For Auctus run `python bin/lambo-board.py`; for D2D rewrite `board.md`.
 4. Reply with the **delta**, tight: what changed, the rates now, and what just went overdue or stalled. 3–6 lines. This is the most-used mode — keep it fast.
 
 #### Inbox ingestion (photos + notes from the phone)
@@ -266,7 +279,7 @@ Kenneth captures in the field — a photo of a tally sheet, a notes-app screensh
 
 1. **List** every file in the relevant `inbox/` (skip `README.md` and the `processed/` subfolder).
 2. **Read each capture.** For an **image**, use your vision capability to OCR it — pull counts (doors/convos/appts/closes), names, addresses, companies, stages. For a **text note**, parse the freeform text the same way as a typed log.
-3. **Log** the extracted activity exactly as in steps 2–3 of log mode — append to `log.csv`, update the Auctus deals table / D2D named rows, recompute, rewrite `board.md`.
+3. **Log** the extracted activity exactly as in steps 2–3 of log mode — append to `log.csv`, patch `deals.json` / D2D named rows, recompute, then regenerate the board (Auctus: `python bin/lambo-board.py`).
 4. **Archive, don't delete.** Move each processed file to `inbox/processed/YYYY-MM-DD/` so a misread can always be checked against the original. The log row's `notes` cite the source filename.
 5. **Flag, never guess.** If a photo is blurry, a number is ambiguous, or a name is unreadable, log what you're confident in and **list what you couldn't read** for Kenneth to confirm — do not invent a digit to complete a row (the no-fabrication rule is absolute here; a wrong door-count corrupts every downstream rate).
 6. Report per-file: what you read from each, what you logged, what you flagged.

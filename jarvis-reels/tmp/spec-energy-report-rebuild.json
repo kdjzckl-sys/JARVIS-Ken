@@ -1,0 +1,35 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "$6,200 a month your ops team spends rebuilding the same three status reports from scratch — every single cycle.",
+  "cards": [
+    {
+      "text": "The field activity report. Your landman exports from one system, your engineer pulls from another, and someone reconciles the two in a spreadsheet every Friday.",
+      "imagePrompt": "dark cinematic overhead shot of three printed reports on dark desk, each slightly different format, single cool-white overhead beam, no faces, minimal"
+    },
+    {
+      "text": "The lease expiration tracker. Pulled from the data room. Cross-referenced manually against county records. Emailed as an attachment that's already 12 days old when it lands.",
+      "sub": "Not a data problem. A seam problem.",
+      "imagePrompt": "dark cinematic macro shot of a printed spreadsheet on dark surface, red pen resting diagonally across it, single overhead beam, no faces, minimal"
+    },
+    {
+      "text": "The regulatory filing summary. Three people touch it before it goes out. Each one reformats it to match how they were trained. One of them left in March.",
+      "imagePrompt": "dark cinematic overhead shot of three mismatched binders on a dark desk, each a slightly different size, single architectural overhead lamp, deep shadow"
+    },
+    {
+      "text": "The well production summary. Downloaded from SCADA, cleaned in Excel, formatted in Word, pasted into a PDF, emailed to the board. Every. Single. Month.",
+      "imagePrompt": "dark cinematic close-up of a clean data table on a dark monitor screen, single overhead light beam, no faces, architectural minimal composition"
+    }
+  ],
+  "outro": "Comment the report your team rebuilds every cycle — I'll name the seam underneath it. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 3,
+  "caption": "$6,200 a month rebuilding what already exists. Three reports. Zero system surfacing them automatically.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#energy",
+    "#oilandgas",
+    "#opsautomation",
+    "#agenticAI",
+    "#businessops"
+  ]
+}

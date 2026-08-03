@@ -1,0 +1,157 @@
+---
+name: Dean Carl Curnutt
+network: s-and-t
+entry: sourced
+role: Registered representative, Macro Risk Advisors LLC — FINRA CRD 2197606, status Active, branch 411 Fremd Ave Suite 206, Rye, NY 10580; host of the Alpha Exchange podcast
+firm: Macro Risk Advisors LLC (FINRA firm CRD 148143)
+how_kenneth_knows: ""
+how_met: cold
+status: cold
+sourced: 2026-07-31
+first_touch: ""
+planned_first_touch: 2026-10-07
+last_touch: ""
+next_touch: 2026-10-07
+priority: high
+pirate_overlap: false
+source_urls:
+  - https://api.brokercheck.finra.org/search/individual/2197606
+  - https://www.macroriskadvisors.com/
+  - https://podcasts.apple.com/us/podcast/alpha-exchange/id1442284870
+---
+
+# Dean Carl Curnutt
+
+> **Send gate: throughput, not date.** Sends on **2026-10-07 OR once four of the
+> queued touches have actually gone out, whichever is later.** See "Why this is
+> gated" below.
+
+## Gate fields
+
+| Field | Value |
+|---|---|
+| Full name | Dean Carl Curnutt (public/professional form: Dean Curnutt) |
+| Current firm | Macro Risk Advisors LLC. **Confirmed still operating:** firm website live on 2026-07-31 describing MRA as "a leading provider of institutional services"; FINRA firm CRD 148143. |
+| Current seat | **Regulator-verified.** FINRA BrokerCheck, individual CRD **2197606**: current employing firm **MACRO RISK ADVISORS LLC**, registration status **Active** (BC scope ACTIVE), branch office **411 Fremd Ave, Suite 206, Rye, NY 10580**, branch ELA begin date **09/05/2008**, industry start date **09/23/1997**. No job title is carried in the regulatory record — see the quarantine note. |
+| Why-them | He hosts **Alpha Exchange — 264 episodes**, most recent published within three days of retrieval — a long-running interview series with people who take institutional market risk for a living. He is the rare markets figure whose *actual work product is public and free*, which means a student can engage with what he does rather than with his job title. Recent guests include the Head of Institutional Equity Derivatives at Citadel Securities (2026-07-10) and a global markets sales head at Nomura (2026-06-22). |
+| Source URL | api.brokercheck.finra.org/search/individual/2197606 + macroriskadvisors.com + podcasts.apple.com/us/podcast/alpha-exchange/id1442284870 (all retrieved 2026-07-31) |
+
+## Why this person matters
+
+Every other `s-and-t` contact in this CRM either sits on a desk and publishes
+nothing (Gormally, Traub, Silber, Patel), or publishes institutionally rather
+than personally (Kolchin, Mackintosh). Curnutt is the only one whose personal
+public output is a **continuous, 264-episode record of him asking risk-takers
+questions.**
+
+That matters for one specific reason: **asking him a good question is not a
+favour, it is the thing he already does 264 times over.** The two-currency test
+is unusually clean here — the ask costs him almost nothing in time and pays him
+in status (a specific, non-obvious question about his own body of work), which
+is the fairest first-touch trade available to a nineteen-year-old with nothing
+else to offer.
+
+The regulator record also hands over the sharpest verified fact in this file.
+His registration at Macro Risk Advisors' Rye branch begins **2008-09-05** —
+ten days before Lehman Brothers filed. That is a genuinely strange month in
+which to be at a brand-new derivatives execution shop, and it is a fact almost
+no undergraduate would find, because it is in BrokerCheck rather than on a bio
+page.
+
+**The trade.** Kenneth gives evidence of an unusual amount of homework and asks
+one question that is interesting to answer and costs two lines. No call, no
+resume, no referral.
+
+## Cadence
+
+`s-and-t` — **4–8 week minimum gap.** One follow-up maximum, then park. He is
+worth more in early 2027 when the Summer 2028 cycle opens than he is now.
+
+## Why this is gated
+
+The CRM held **21 written drafts and zero sent messages** on the morning this
+file was created. Under the standing rule established 2026-07-31 —
+**gate on the send queue, not just on a person** — a new cold door does not open
+until throughput exists. Sosland and Seelaus carry the same gate.
+
+This file also consumes **the one new `s-and-t` door allowed this pass**, which
+is why `david-silber.md`, `samir-patel.md` and `shoaib-khan.md` all entered with
+no draft at all.
+
+**Why 2026-10-07 as the calendar half of the gate:** the week of 10-05 is the
+first completely empty week in the send queue. It also sits four weeks clear of
+the Mackintosh send (09-08) so the two market-structure-adjacent touches do not
+land together, and a week clear of Glory (09-30) so two `s-and-t` first touches
+do not go out in the same week.
+
+## Touchpoints
+
+- 2026-07-31 — Sourced by extro. Person, firm, active registration, branch and dates verified from the FINRA BrokerCheck individual record (CRD 2197606); firm confirmed live from its own site; the Alpha Exchange episode count, recency and guest roster verified from the podcast's Apple directory listing. No contact yet.
+
+## Draft — first touch (LinkedIn connection note, send 2026-10-07 subject to the throughput gate)
+
+**Channel:** LinkedIn connection request with note. **280 characters** (limit 300).
+No email address was retrieved and **none may be guessed** — do not assume a
+macroriskadvisors.com pattern.
+
+> Dean — cold note. Stillman '29, Math Finance, aiming at S&T. September 2008 is a strange month to start a derivatives shop, and you've been at Macro Risk since. 264 Alpha Exchange episodes later, one question: what do the guests who've actually survived a blow-up say differently?
+
+**Trade check:** one question, answerable in two lines, about the interviewer's
+own body of work. No meeting, no referral, no resume, no time commitment beyond
+reading four sentences. This is McKenzie's cold-email template executed exactly —
+named relevance, specific ask, easy out.
+
+**Honesty check.** The note claims two things and both are retrieved facts: that
+he has been at Macro Risk Advisors since September 2008 (BrokerCheck branch ELA
+begin date 09/05/2008) and that Alpha Exchange has 264 episodes (Apple directory
+listing, 2026-07-31). It does **not** claim Kenneth has listened to any specific
+episode, because he hasn't. **Do not upgrade it to "loved your episode with X"
+unless he has actually listened to that episode.**
+
+## Follow-up trigger
+
+**If no reply / no accept by five weeks after send**, send once — and only if
+the connection was accepted. **153 characters.**
+
+> Dean — following up once. Narrower: of the 264, is there an episode you'd point a 19-year-old to first? I'll listen to it before I ask you anything else.
+
+**If still nothing four weeks after that** — park him. Next touch no earlier than
+2027-01-19, and only on a real new trigger: an episode Kenneth has genuinely
+listened to and has a specific reaction to, or the MacroMinds symposium if a
+verified date and a student-accessible format can be established. Do not send a
+third unprompted message.
+
+**If he replies:** the 24-hour rule applies, and the correct second move is to
+listen to whichever episode he names and come back with one specific reaction —
+not a new ask.
+
+## Notes
+
+- **Quarantined — must never appear in a message.** "Founder and CEO" is the
+  title reported by Bloomberg's opinion-author page, Risk.net, a conference
+  speaker bio and several aggregators. It is **not** in the BrokerCheck record
+  and **not** on any page of macroriskadvisors.com that was retrieved — the
+  firm's homepage and news page name no individuals at all. Do not address him
+  by a title and do not write "as CEO of Macro Risk." Same handling as
+  `cheryl-glory.md`.
+- Also aggregator/trade-press only and therefore unusable in a message: that he
+  was Managing Director and Head of Equity Salestrading at Banc of America
+  Securities until January 2008, prior work at Lehman Brothers in structured
+  equity derivatives, and a Chicago Booth MBA. **This is the strongest possible
+  hook if it can be verified first-party** — a sell-side salestrading head who
+  left to build his own shop is precisely Kenneth's ordering question — so try
+  again before the follow-up, and if it cannot be verified, leave it out
+  permanently.
+- **A "MacroMinds 2026 Investment Symposium on June 4th" is referenced in trade
+  press. Not verified, and the year/date pairing is unconfirmed. Do not cite it.**
+- **The Alpha Exchange guest list is a roster and it is now open with exactly one
+  door.** Curnutt is the host, not a guest, so he is the correct first door.
+  Colin Lancaster (Schonfeld), Franklin Parlamis (Aequim), Alec Litowitz
+  (Magnetar) and Aaron Brown were all surfaced from the same directory listing
+  and **deliberately not entered** — working down a guest list is the same
+  failure the STANY and Alumni Board spacing rules exist to prevent. Note that
+  `david-silber.md` and `samir-patel.md` appear on that guest list *and* were
+  independently verified from other surfaces (SIFMA's people directory and
+  FINRA BrokerCheck respectively); their provenance is those surfaces, not the
+  podcast, and their touches are spaced far behind this one.
+- **One door per house.** Macro Risk Advisors gets exactly one contact.

@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Callable, Optional
 from urllib.parse import quote_plus, urlsplit
 
-from openai import OpenAI
+from openai import APIConnectionError, APITimeoutError, OpenAI, RateLimitError
 
 from . import voice_commands as vc
 from . import goals_write
@@ -214,6 +214,12 @@ class OrchestratorConfig:
     intent_api_key_env: str      # "GROQ_API_KEY"
     intent_base_url: str         # "https://api.groq.com/openai/v1"
     confirm_destructive: bool
+    # Ordered failover chain tried when the primary is rate-limited or
+    # unreachable: ((model, base_url, api_key_env), ...). Defaults to empty so a
+    # caller that doesn't thread it through degrades to single-provider, not a
+    # TypeError. A single free tier WILL run out — 2026-07-31 the Groq TPD cap
+    # silently turned every utterance into an inbox note for a full day.
+    intent_fallbacks: tuple[tuple[str, str, str], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -369,6 +375,17 @@ class Orchestrator:
                     )
                     if slow is not None:
                         return self._finalize(slow)
+                except (RateLimitError, APITimeoutError, APIConnectionError) as e:
+                    # The classifier is DOWN, not silent. Filing the utterance as
+                    # a note and acking "Got it." makes an outage indistinguishable
+                    # from a successful capture — Kenneth can talk for an hour and
+                    # every sentence lands in inbox.md as if he'd asked for it.
+                    # Still capture (lose nothing), but say what actually happened.
+                    log.warning(
+                        "Intent classifier unavailable (%s); capturing without routing.",
+                        type(e).__name__,
+                    )
+                    return self._finalize(self._degraded_capture(utterance, e))
                 except Exception:
                     log.exception("LLM intent classification failed; falling back to vault write.")
 
@@ -767,6 +784,58 @@ If the task obviously belongs to an agent above, return dispatch even when the u
 
 Return JSON only."""
 
+    def _classify_with_failover(self, utterance: str) -> Optional[str]:
+        """Run the classifier against the primary, then each fallback in order.
+
+        Returns the raw JSON string, or None when no provider has a key set.
+        Re-raises the LAST transient error only if EVERY provider fails — so the
+        caller's degraded-capture path still fires when the whole chain is down.
+        """
+        chain = [
+            (
+                self.cfg.intent_model,
+                self.cfg.intent_base_url,
+                self.cfg.intent_api_key_env,
+            ),
+            *self.cfg.intent_fallbacks,
+        ]
+        last_err: Optional[Exception] = None
+        tried = 0
+        for model, base_url, key_env in chain:
+            key = os.environ.get(key_env)
+            if not key:
+                log.debug("No %s; skipping %s in classifier chain.", key_env, model)
+                continue
+            tried += 1
+            try:
+                resp = OpenAI(
+                    api_key=key, base_url=base_url, timeout=20.0,
+                ).chat.completions.create(
+                    model=model,
+                    messages=[
+                        {"role": "system", "content": self._CLASSIFIER_PROMPT},
+                        {"role": "user", "content": utterance},
+                    ],
+                    temperature=0.1,
+                    max_tokens=400,
+                    response_format={"type": "json_object"},
+                )
+            except (RateLimitError, APITimeoutError, APIConnectionError) as e:
+                log.warning(
+                    "Classifier %s unavailable (%s); trying next provider.",
+                    model, type(e).__name__,
+                )
+                last_err = e
+                continue
+            if last_err is not None:
+                log.info("Classifier recovered on fallback %s.", model)
+            return resp.choices[0].message.content or "{}"
+
+        if tried == 0:
+            log.warning("No key set for any classifier provider; skipping stage 2.")
+            return None
+        raise last_err if last_err else RuntimeError("classifier chain exhausted")
+
     def _llm_path(
         self,
         utterance: str,
@@ -774,22 +843,9 @@ Return JSON only."""
         channel: str,
         text_responder: Optional[Callable[[str], None]] = None,
     ) -> Optional[OrchestratorResult]:
-        key = os.environ.get(self.cfg.intent_api_key_env)
-        if not key:
-            log.warning("No %s; skipping LLM intent classifier.", self.cfg.intent_api_key_env)
+        raw = self._classify_with_failover(utterance)
+        if raw is None:
             return None
-        client = OpenAI(api_key=key, base_url=self.cfg.intent_base_url)
-        resp = client.chat.completions.create(
-            model=self.cfg.intent_model,
-            messages=[
-                {"role": "system", "content": self._CLASSIFIER_PROMPT},
-                {"role": "user", "content": utterance},
-            ],
-            temperature=0.1,
-            max_tokens=400,
-            response_format={"type": "json_object"},
-        )
-        raw = resp.choices[0].message.content or "{}"
         try:
             data = json.loads(raw)
         except json.JSONDecodeError:
@@ -829,6 +885,35 @@ Return JSON only."""
     # ────────────────────────────────────────────────────────────────────
     # Action handlers
     # ────────────────────────────────────────────────────────────────────
+
+    _DEGRADED_REASON = {
+        "RateLimitError": "the intent model is rate-limited",
+        "APITimeoutError": "the intent model timed out",
+        "APIConnectionError": "I can't reach the intent model",
+    }
+
+    def _degraded_capture(self, utterance: str, err: Exception) -> OrchestratorResult:
+        """Classifier outage — capture the utterance, never pretend we understood it.
+
+        Returns action="degraded" (not "vault_write") so the cockpit and the voice
+        layer can surface this as a fault instead of a normal ack.
+        """
+        reason = self._DEGRADED_REASON.get(
+            type(err).__name__, "the intent model is unavailable",
+        )
+        res = self._vault_write(utterance, mode="quick")
+        if res.detail.get("error"):
+            # Classifier down AND the vault write failed — say both, lose nothing.
+            return OrchestratorResult(
+                "degraded",
+                f"Sir, {reason}, and I couldn't save that either.",
+                {**res.detail, "reason": type(err).__name__},
+            )
+        return OrchestratorResult(
+            "degraded",
+            f"Sir, {reason} — saved to your inbox, but I haven't acted on it.",
+            {**res.detail, "reason": type(err).__name__},
+        )
 
     def _vault_write(self, utterance: str, mode: str) -> OrchestratorResult:
         slugs = list_area_slugs(self.repo_root)
@@ -1046,7 +1131,13 @@ Rules:
         def on_done(result, err):
             if err is not None:
                 speak_back(f"{codename.title()} hit an error.")
-                self._bus.set_agent(codename, state="error")
+                # set_agent_error, NOT set_agent(state="error"). The latter turns
+                # the /dash badge red and leaves last_error None, so the cockpit
+                # reports a failure with nothing behind it — no message, no way to
+                # tell a timeout from a missing key. Observed 2026-07-31 on extro.
+                # status_bus.set_agent_error writes both fields under one lock and
+                # is the only path that can be cleanly un-flagged later.
+                self._bus.set_agent_error(codename, f"{type(err).__name__}: {err}")
                 return
             # Short readback — first ~2 sentences of the response.
             text = (result.response_text or "").strip()

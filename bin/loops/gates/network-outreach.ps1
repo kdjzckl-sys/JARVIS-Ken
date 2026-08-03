@@ -38,7 +38,10 @@ $today    = (Get-Date).ToString('yyyy-MM-dd')
 $contactsDir = Join-Path $RepoRoot 'areas\network\contacts'
 $contacts = 0
 if (Test-Path $contactsDir) {
-  $contacts = @(Get-ChildItem -Path $contactsDir -Filter '*.md' -File -ErrorAction SilentlyContinue).Count
+  # README.md is the CRM index, not a person. Counting it inflated `people` by
+  # one and would have let the floor read green one contact early.
+  $contacts = @(Get-ChildItem -Path $contactsDir -Filter '*.md' -File -ErrorAction SilentlyContinue |
+    Where-Object { $_.Name -ne 'README.md' }).Count
 }
 
 # Alumni pipeline rows. A row counts only when every one of the five gate fields

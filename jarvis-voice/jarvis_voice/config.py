@@ -112,6 +112,9 @@ class OrchestratorSettings:
     intent_api_key_env: str
     intent_base_url: str
     confirm_destructive: bool
+    # Ordered ((model, base_url, api_key_env), ...) tried when the primary is
+    # rate-limited/unreachable.
+    intent_fallbacks: tuple[tuple[str, str, str], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -317,6 +320,7 @@ def load_config(path: Path | str) -> Config:
 
 
 _PROVIDER_DEFAULTS = {
+    "nvidia":   "https://integrate.api.nvidia.com/v1",
     "groq":     "https://api.groq.com/openai/v1",
     "google":   "https://generativelanguage.googleapis.com/v1beta/openai/",
     "mistral":  "https://api.mistral.ai/v1",
@@ -352,7 +356,31 @@ def _parse_orchestrator(raw: dict) -> OrchestratorSettings:
         intent_api_key_env=str(raw.get("intent_api_key_env", "GROQ_API_KEY")),
         intent_base_url=str(raw.get("intent_base_url") or _PROVIDER_DEFAULTS.get(provider, "")),
         confirm_destructive=bool(raw.get("confirm_destructive", True)),
+        intent_fallbacks=_parse_intent_fallbacks(raw.get("intent_fallbacks")),
     )
+
+
+def _parse_intent_fallbacks(raw: object) -> tuple[tuple[str, str, str], ...]:
+    """YAML list of {provider|base_url, model, api_key_env} → ordered tuple.
+
+    Entries missing a model or a key env are dropped rather than raising — a
+    typo'd fallback must not stop the daemon from booting.
+    """
+    if not isinstance(raw, list):
+        return ()
+    out: list[tuple[str, str, str]] = []
+    for item in raw:
+        if not isinstance(item, dict):
+            continue
+        model = str(item.get("model") or "").strip()
+        key_env = str(item.get("api_key_env") or "").strip()
+        base_url = str(
+            item.get("base_url")
+            or _PROVIDER_DEFAULTS.get(str(item.get("provider", "")), "")
+        ).strip()
+        if model and key_env and base_url:
+            out.append((model, base_url, key_env))
+    return tuple(out)
 
 
 def _parse_shell(raw: dict) -> ShellSettings:

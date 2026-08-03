@@ -75,9 +75,11 @@ const propsPath = path.join(tmpDir, `${base}.${process.pid}.${Date.now().toStrin
 writeFileSync(propsPath, JSON.stringify(resolved));
 
 console.error(`[reels] rendering ${spec.brand} reel → ${out}`);
+// --concurrency=1 avoids simultaneous Puppeteer pages racing on FontFace.load()
+// which causes the Fraunces delayRender handle to hang on this Windows box.
 const res = spawnSync(
   "npx",
-  ["remotion", "render", "src/index.ts", "PointsReel", out, `--props=${propsPath}`],
+  ["remotion", "render", "src/index.ts", "PointsReel", out, `--props=${propsPath}`, "--concurrency=1"],
   { cwd: here, stdio: "inherit", shell: true },
 );
 

@@ -64,3 +64,29 @@ _ferrari update 2026-07-28 (Finch cross-platform decode + 90-day reference refre
 
 ## Recent context (added)
 2026-07-28 — Ferrari decoded Finch (the ~$30-40M ARR, 2M DAU scale leader) across all 5 platforms. Headline: Finch is PAID-LED, not organic (610 active Meta creatives, 400-700 produced/month, same UGC on Meta + TikTok Ads), runs two disconnected content ops (IG = static illustrated meme page in brand voice, zero product; TikTok = first-person USER-VOICE testimonial video, top post 63.4M views), has abandoned X (1,344 followers), and EXPORTS its social layer to r/finch + Discord + Facebook via in-app links. Brief: JARVIS/wiki/raw/agents/ferrari/2026-07-28-finch-cross-platform-decode.md. 4 records appended to areas/alt-ego/pattern-library.jsonl (now 20). Reference list culled 6, added 7.
+
+---
+_inbox-processor update 2026-07-29_
+
+## Open threads (added)
+- **Positioning wedge: shift from verification to peer attestation** — Chairman escalation (2026-07-29, P1): Bugatti confirmed free AI photo verification is now live in the market, commoditizing Alt. Ego's prior positioning wedge. Proposed shift: anchor the differentiator on PEER attestation (what your community witnesses and confirms) rather than AI-mediated verification. Must land before the next content batch ships. Brief: `JARVIS/wiki/raw/agents/chairman/2026-07-29-executive-brief.md` + `JARVIS/wiki/raw/agents/bugatti/2026-07-28-verification-layer-cohort-sweep.md`
+
+---
+_maybach update 2026-07-29 (W31 rollup)_
+
+## RESOLVED — IG handle (was the 5-week P0 blocker)
+- **IG handle is `@altdotego`.** Confirmed by Kenneth 2026-07-12 in `runtime/agent-replies/20260712-183623-maybach-0.md`; the reply was never read by any downstream agent, so the Chairman kept escalating "IG handle unconfirmed" through 2026-07-29. Propagated here by hand. **Nothing is handle-blocked any more** — Midas's 07-15 and 07-28 batches are marked "blocked-final on unconfirmed handle" and that flag is stale.
+- Kenneth's full instruction, verbatim: *"ok the Ig account exists, @altdotego that is the handle, review the notes that the marketing agents have on the startups they're following."* The second clause = the fleet proposes reference accounts from its OWN decode corpus (Finch/Momo/Rosebud/Habitica, all handle-verified) instead of escalating to him again.
+- Closes CONDITION 1 on the [chairman 2026-07-08] IG format-audit gate in `areas/alt-ego/ferrari/queue.md`.
+
+## Open threads (added)
+- **Relay hole — P0 infrastructure.** Two Maybach questions (06-21, 07-12), two silent failures: the reply file is written correctly and nothing reads it. ~40 agent-days burned working around answers that already existed. Needs a watcher on `runtime/agent-replies/` that propagates answers into area state. Owner: Kenneth/Stark, not the Alt. Ego fleet.
+- **Copy register decision (blocks next Midas batch)** — aspirational → unflinching, keeping the cinematic production grade. Ferrari 07-28 recommendation, Maybach endorsed. Kenneth's call.
+- **Wedge re-anchor decision (bet-shift, question posted 2026-07-29)** — "verified" → peer-attested + forfeited stake routed to the GROUP + distribution as the real moat. Reply file: `runtime/agent-replies/20260729-132134-maybach-0.md`. If taken, suggest `/compass refresh`.
+- **pagani is the binding constraint** — 39 days dark, one brief ever (06-20), zero renders against two ready Midas batches. No dispatch record in the bus either side of the 07-16→07-28 outage. (inference) not failing, not being called.
+
+## Positioning findings (added)
+- **"Best version of yourself" RETIRED as Alt. Ego copy** (3 competitors own it across 3 decode runs — Momo, Habitica, and Finch in its own captions). Treated as decided unless Kenneth vetoes; Midas sourcing replacement language.
+- **The moat is DISTRIBUTION, not the feature** — bugatti (verification commoditized/free) and ferrari (the entire verified-accountability cohort has ZERO content operation) converged on this independently from opposite ends. Everyone who can build the feature cannot market it; nobody who can market has built it.
+- **Group-routed forfeited stake is the one unbuilt mechanic** across the whole 07-28 sweep, and the only one that gets stronger with real identity + real relationships — i.e. the one an indie dev with no audience cannot bootstrap.
+- **Brotherhood share artifact:** carries an invite with a RELATIONSHIP in it, visual/exportable/dated, fires on every kept commitment. Not a "Wrapped." (Finch ships no share artifact at 2M DAU; a bare friend code propagates anyway.)

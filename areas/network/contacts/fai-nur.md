@@ -1,8 +1,10 @@
 ---
 name: Fai Nur
 network: alt-ego
+entry: sourced
 role: Chief Executive Officer and co-founder, Status AI
 firm: Status AI
+how_kenneth_knows: ""
 how_met: cold
 status: cold
 sourced: 2026-07-28

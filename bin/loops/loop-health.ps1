@@ -58,6 +58,51 @@ function Decode-Code([long]$code) {
   }
 }
 
+# --- deferrals --------------------------------------------------------------
+# A commit-pressure deferral (_runner.ps1) EXITS 0. Task Scheduler therefore
+# reports success and LastRunTime advances, so a fleet that is deferring every
+# run looks perfectly green here while producing nothing -- the same false-green
+# shape as a warm .tsbuildinfo passing a typecheck it skipped. The exit code
+# cannot distinguish the two; only the usage log can. So read it.
+#
+# Returns @{ <agent> = @{ ts=<datetime>; reason=<string> } } for agents whose
+# MOST RECENT usage line is a deferral. An agent that deferred and then later ran
+# is not listed -- its last line is the ok.
+function Get-DeferredMap([string]$logPath) {
+  $map = @{}
+  if (-not (Test-Path $logPath)) { return $map }
+  try { $lines = Get-Content $logPath -ErrorAction Stop } catch { return $map }
+  foreach ($line in $lines) {
+    if ($line -notmatch 'agent=(\S+)') { continue }
+    $agent = $Matches[1].ToLower()
+    if ($line -match ' status=deferred') {
+      $ts = $null
+      if ($line -match '^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})') { $ts = [datetime]$Matches[1] }
+      $reason = if ($line -match 'reason=(\S+)') { $Matches[1] } else { 'unspecified' }
+      $map[$agent] = @{ ts = $ts; reason = $reason }
+    } else {
+      # any newer non-deferred outcome clears it
+      $map.Remove($agent)
+    }
+  }
+  return $map
+}
+
+# JARVIS-Agent-Bmw -> bmw. Falls back to the first segment so JARVIS-Agent-Kenny-Close
+# resolves to kenny, and tolerates the log using a longer name than the task
+# (JARVIS-Agent-Inbox vs agent=inbox-processor).
+function Resolve-AgentName([string]$taskName, $deferredMap) {
+  $suffix = ($taskName -replace '^(?i)JARVIS-Agent-', '').ToLower()
+  if (-not $suffix -or $suffix -eq $taskName.ToLower()) { return $null }
+  if ($deferredMap.ContainsKey($suffix)) { return $suffix }
+  $first = ($suffix -split '-')[0]
+  if ($deferredMap.ContainsKey($first)) { return $first }
+  foreach ($k in $deferredMap.Keys) { if ($k -like "$first*") { return $k } }
+  return $null
+}
+
+$deferredMap = Get-DeferredMap (Join-Path $RepoRoot "runtime\agent-usage.log")
+
 # --- gather -----------------------------------------------------------------
 $tasks = Get-ScheduledTask | Where-Object { $_.TaskName -match $Match }
 $now = Get-Date
@@ -84,6 +129,23 @@ foreach ($t in $tasks) {
   # A green code but a stale last-run is a soft failure (missed a fire).
   $status = $dec.status
   if ($status -eq 'ok' -and $stale) { $status = 'stale' }
+
+  # A green code whose run actually deferred is also a soft failure. Tie the
+  # deferral to THIS run rather than just "the agent deferred at some point":
+  # require the log line to land at or after the task's last start (10 min of
+  # slack, since the runner waits out its admission window before deferring).
+  # Without that window a stale deferral from days ago would paint a currently
+  # healthy task amber forever.
+  if ($status -eq 'ok') {
+    $agentKey = Resolve-AgentName $t.TaskName $deferredMap
+    if ($agentKey) {
+      $d = $deferredMap[$agentKey]
+      if ($d -and $d.ts -and $last -and $last.Year -gt 2000 -and $d.ts -ge $last.AddMinutes(-10)) {
+        $status = 'deferred'
+        $dec = @{ status='deferred'; label=('exited 0 but never ran -- {0}' -f $d.reason) }
+      }
+    }
+  }
 
   # "Never run" is only a fault if the task has already MISSED a fire. A task
   # registered recently whose first trigger is still ahead of it has never run
@@ -115,7 +177,9 @@ foreach ($t in $tasks) {
 }
 
 # rank worst-first so the cockpit + brief lead with what needs attention
-$rank = @{ failed=0; killed=1; never=2; stale=3; running=4; pending=5; idle=6; ok=7 }
+# deferred ranks above stale: a stale task missed a fire, a deferred one fired and
+# then declined to work, which is the more actionable signal (the box is full).
+$rank = @{ failed=0; killed=1; never=2; deferred=3; stale=4; running=5; pending=6; idle=7; ok=8 }
 $loops = $loops | Sort-Object @{ Expression = { $rank[$_.status] } }, name
 
 $summary = [ordered]@{
@@ -123,13 +187,14 @@ $summary = [ordered]@{
   ok      = ($loops | Where-Object status -eq 'ok').Count
   failed  = ($loops | Where-Object status -eq 'failed').Count
   killed  = ($loops | Where-Object status -eq 'killed').Count
-  stale   = ($loops | Where-Object status -eq 'stale').Count
+  stale    = ($loops | Where-Object status -eq 'stale').Count
+  deferred = ($loops | Where-Object status -eq 'deferred').Count
   never   = ($loops | Where-Object status -eq 'never').Count
   running = ($loops | Where-Object status -eq 'running').Count
   pending = ($loops | Where-Object status -eq 'pending').Count
   idle    = ($loops | Where-Object status -eq 'idle').Count
 }
-$attention = ($summary.failed + $summary.killed + $summary.never + $summary.stale)
+$attention = ($summary.failed + $summary.killed + $summary.never + $summary.stale + $summary.deferred)
 
 $out = [ordered]@{
   generated = $now.ToString('s')
@@ -147,9 +212,9 @@ function Get-HealthMarkdown {
   if ($attention -eq 0) {
     [void]$sb.AppendLine(("- All {0} loops healthy. Last check {1}." -f $summary.total, $now.ToString('HH:mm')))
   } else {
-    [void]$sb.AppendLine(("- **{0} loop(s) need attention** ({1} failed, {2} killed, {3} stale, {4} never-ran):" -f `
-      $attention, $summary.failed, $summary.killed, $summary.stale, $summary.never))
-    foreach ($l in ($loops | Where-Object { $rank[$_.status] -le 3 })) {
+    [void]$sb.AppendLine(("- **{0} loop(s) need attention** ({1} failed, {2} killed, {3} stale, {4} deferred, {5} never-ran):" -f `
+      $attention, $summary.failed, $summary.killed, $summary.stale, $summary.deferred, $summary.never))
+    foreach ($l in ($loops | Where-Object { $rank[$_.status] -le 4 })) {
       $when = if ($l.lastRun) { "last {0}" -f (Get-Date $l.lastRun -Format 'MM-dd HH:mm') } else { "never" }
       [void]$sb.AppendLine(("    - {0} -- **{1}** ({2}; {3})" -f $l.name, $l.status.ToUpper(), $l.label, $when))
     }

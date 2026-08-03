@@ -1,8 +1,10 @@
 ---
 name: Aubrey Amatelli
 network: college
+entry: sourced
 role: Founder and CEO, PayRio, Inc.
 firm: PayRio, Inc.
+how_kenneth_knows: ""
 how_met: school
 status: cold
 sourced: 2026-07-28

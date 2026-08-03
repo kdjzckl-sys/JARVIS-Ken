@@ -2,3 +2,6 @@
 - 2026-07-02 12:17 | Draft human-paced connection requests + first-touch DMs for the dyno-cleared, so | slug: draft-human-paced-connection-requests-first-touc
 - 2026-07-06 10:59 | Draft human-paced connection requests + first-touch DMs for the dyno-cleared, so | slug: draft-human-paced-connection-requests-first-touc
 - 2026-07-16 06:49 | Mid-week cadence batch: draft human-paced connection requests + first-touch DMs  | slug: mid-week-cadence-batch-draft-human-paced-connect
+- 2026-07-29 11:28 | Mid-week cadence batch: draft human-paced connection requests + first-touch DMs  | slug: mid-week-cadence-batch-draft-human-paced-connect
+- 2026-07-31 15:28 | Draft connection request + first-touch DM for the 2 dyno-cleared, social-identit | slug: draft-connection-request-first-touch-dm-for-the
+- 2026-08-02 14:45 | Draft human-paced connection requests + first-touch DMs for the 9 dyno-cleared,  | slug: draft-human-paced-connection-requests-first-touc

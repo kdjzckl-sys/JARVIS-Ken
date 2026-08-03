@@ -8,3 +8,6 @@
 - 2026-07-10 11:19 | EXECUTE approved batch. Kenneth approved this send twice on 2026-07-08 (flag 202 | slug: execute-approved-batch-kenneth-approved-this-sen
 - 2026-07-14 10:02 | Mid-week cadence batch: draft approval-ready first-touch cold emails (Kenneth vo | slug: mid-week-cadence-batch-draft-approval-ready-firs
 - 2026-07-16 06:44 | Mid-week cadence batch: draft approval-ready first-touch cold emails (Kenneth vo | slug: mid-week-cadence-batch-draft-approval-ready-firs
+- 2026-07-29 11:22 | Mid-week cadence batch: draft approval-ready first-touch cold emails (Kenneth vo | slug: mid-week-cadence-batch-draft-approval-ready-firs
+- 2026-07-31 15:22 | Draft cold-email first touches for the 9 dyno-cleared leads in the routing recor | slug: draft-cold-email-first-touches-for-the-9-dyno-cl
+- 2026-08-02 14:26 | Draft approval-ready cold-email first touches for the 3 dyno-cleared leads in th | slug: draft-approval-ready-cold-email-first-touches-fo

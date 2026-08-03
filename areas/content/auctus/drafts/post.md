@@ -1,11 +1,13 @@
-14 hours. That's how long new buyer inquiries sat before an agent picked them up. Most had already toured elsewhere.
+$18,000 in premium walked in Q3. They found out when the commission report hit.
 
-The broker thought she had a staffing problem. She had a dead-hour problem.
+An independent insurance agency in Bergen County. Three producers, 40-50 commercial accounts each. Renewals tracked in a shared spreadsheet checked twice a week. By the time a client came up, the window was already closing - or the client had taken the renewal call from the carrier's captive agent first.
 
-Every inquiry that hits the CRM during a showing goes cold. The lead is live -- the agent just isn't. By hour 3, interest drops. By hour 14, the buyer is under contract with someone who called first.
+They thought they had a retention problem. They had a visibility problem.
 
-We built one agent for a 9-agent brokerage: picks up new inquiries within 90 seconds, qualifies budget and timeline on the spot, drops a confirmed showing into the agent's calendar. Agents come back from showings to booked appointments, not voicemails.
+The renewals were in the system. They weren't being surfaced, assigned, or followed up on a clock.
 
-You're not losing buyers because your team isn't good enough. You're losing them in the dead hours between first click and first call -- and dead hours compound into lost contracts.
+We wired a 90-day renewal runway: system flags every commercial policy at 90 days, assigns it to the producer, fires a check-in reminder at 60, and escalates anything untouched past 45 days. No spreadsheet sweeps. No missed windows.
 
-Reply "lag" and I'll show you where your dead hours are.
+The following Q3: one account walked. The producer got the alert seven weeks out and still couldn't pull it back - rate issue. Every other renewal on the board got a touchpoint within the window.
+
+Reply "renewal" and I'll show you how this runs on top of whatever AMS you're already using.

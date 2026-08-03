@@ -1,0 +1,28 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "AI builds your curriculum from your archetype.",
+  "cards": [
+    {
+      "text": "Your reading list is horizontal — random input with no architecture. Higher-Self builds a curriculum mapped to your archetype and your actual ego stage, not a trending algorithm.",
+      "imagePrompt": "dark cinematic high-fidelity mobile app Higher-Self curriculum view with course modules arranged as a development path, each labeled with archetype tag, dark mode clean sans-serif typography, electric violet progression line, product reveal"
+    },
+    {
+      "text": "The system doesn't recommend books. It sequences them — based on what your archetype needs at your current stage of development. The order matters.",
+      "imagePrompt": "dark cinematic high-fidelity mobile app course sequence screen showing numbered learning modules with stage markers as breadcrumbs, dark mode, each module labeled with a development stage indicator, minimal product UI"
+    },
+    {
+      "text": "System computes the path. LLM explains the lesson. You can't fake the output — it adapts as your stage moves.",
+      "imagePrompt": "dark cinematic high-fidelity mobile app Higher-Self lesson loading screen, minimal dark interface with profile tag reading ARCHETYPE: ACHIEVER · STAGE: 4.5 in electric violet, product-reveal cinematic framing"
+    }
+  ],
+  "outro": "Save this · screenshot it. Waitlist in bio.",
+  "secondsPerCard": 3,
+  "caption": "AI builds your curriculum from your archetype.\nHigher-Self sequences your development based on who you are — not what's popular. The system computes the path. You walk it.\n→ Waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#identityintelligence",
+    "#verticaldev",
+    "#egodevelopment"
+  ]
+}

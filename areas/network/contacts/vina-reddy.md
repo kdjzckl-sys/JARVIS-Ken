@@ -1,8 +1,10 @@
 ---
 name: Vina (Tailor) Reddy
 network: s-and-t
+entry: sourced
 role: Associate, COO team — US Wealth Advisory, BlackRock
 firm: BlackRock
+how_kenneth_knows: ""
 how_met: school
 status: cold
 sourced: 2026-07-28

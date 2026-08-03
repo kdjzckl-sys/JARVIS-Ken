@@ -45,6 +45,12 @@ export function Header() {
           interview
         </Link>
         <Link
+          href="/network"
+          className="text-text-dim hover:text-accent transition-colors"
+        >
+          network
+        </Link>
+        <Link
           href="/studio"
           className="text-text-dim hover:text-accent transition-colors"
         >

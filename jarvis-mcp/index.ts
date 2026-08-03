@@ -109,90 +109,102 @@ async function ripgrepSearch(query: string, limit: number): Promise<Array<{ file
 
 // ── MCP server ────────────────────────────────────────────────────────────────
 
-const server = new McpServer({
-  name: "jarvis",
-  version: "0.1.0",
-});
+/**
+ * Build a fresh MCP server with every tool registered.
+ *
+ * Called once per request, not once per process. StreamableHTTPServerTransport
+ * in stateless mode (sessionIdGenerator: undefined) accepts exactly one
+ * `initialize` per instance — a single process-wide instance meant the second
+ * client to connect got a bodyless 500, so every Claude Code restart failed
+ * silently until jarvis-mcp was restarted too. Per-request instances also stop
+ * concurrent clients from colliding on JSON-RPC request ids.
+ */
+function createJarvisServer(): McpServer {
+  const server = new McpServer({
+    name: "jarvis",
+    version: "0.1.0",
+  });
 
-server.tool(
-  "read_compass",
-  "Read Kenneth's compass.md — his quarterly strategic north star (the bet, 90-day goals, non-negotiables).",
-  {},
-  async () => {
-    const content = await readFileOrNull(vaultPath("compass.md"));
-    return { content: [{ type: "text", text: content ?? "(compass.md not found or empty)" }] };
-  },
-);
+  server.tool(
+    "read_compass",
+    "Read Kenneth's compass.md — his quarterly strategic north star (the bet, 90-day goals, non-negotiables).",
+    {},
+    async () => {
+      const content = await readFileOrNull(vaultPath("compass.md"));
+      return { content: [{ type: "text", text: content ?? "(compass.md not found or empty)" }] };
+    },
+  );
 
-server.tool(
-  "read_vault_file",
-  "Read any markdown file in the JARVIS repo by relative path. Path must end in .md and cannot traverse outside the repo root.",
-  { path: z.string().describe("Repo-relative path, e.g. 'JARVIS/wiki/pages/entities/alt-ego.md'") },
-  async ({ path: relPath }) => {
-    const abs = resolveVaultPath(relPath);
-    if (!abs) return { content: [{ type: "text", text: "Invalid path — must be a .md file inside the repo, no traversal." }] };
-    const content = await readFileOrNull(abs);
-    return { content: [{ type: "text", text: content ?? `(not found: ${relPath})` }] };
-  },
-);
+  server.tool(
+    "read_vault_file",
+    "Read any markdown file in the JARVIS repo by relative path. Path must end in .md and cannot traverse outside the repo root.",
+    { path: z.string().describe("Repo-relative path, e.g. 'JARVIS/wiki/pages/entities/alt-ego.md'") },
+    async ({ path: relPath }) => {
+      const abs = resolveVaultPath(relPath);
+      if (!abs) return { content: [{ type: "text", text: "Invalid path — must be a .md file inside the repo, no traversal." }] };
+      const content = await readFileOrNull(abs);
+      return { content: [{ type: "text", text: content ?? `(not found: ${relPath})` }] };
+    },
+  );
 
-server.tool(
-  "search_vault",
-  "Keyword search across the wiki pages and agent briefs (ripgrep, case-insensitive). Returns up to 'limit' file matches with a snippet.",
-  {
-    query: z.string().min(2).describe("Search query"),
-    limit: z.number().int().min(1).max(20).default(5).describe("Max results (default 5)"),
-  },
-  async ({ query, limit }) => {
-    const results = await ripgrepSearch(query, limit ?? 5);
-    if (!results.length) return { content: [{ type: "text", text: "No results." }] };
-    const text = results.map((r) => `**${r.file}** (line ${r.line})\n${r.snippet}`).join("\n\n---\n\n");
-    return { content: [{ type: "text", text }] };
-  },
-);
+  server.tool(
+    "search_vault",
+    "Keyword search across the wiki pages and agent briefs (ripgrep, case-insensitive). Returns up to 'limit' file matches with a snippet.",
+    {
+      query: z.string().min(2).describe("Search query"),
+      limit: z.number().int().min(1).max(20).default(5).describe("Max results (default 5)"),
+    },
+    async ({ query, limit }) => {
+      const results = await ripgrepSearch(query, limit ?? 5);
+      if (!results.length) return { content: [{ type: "text", text: "No results." }] };
+      const text = results.map((r) => `**${r.file}** (line ${r.line})\n${r.snippet}`).join("\n\n---\n\n");
+      return { content: [{ type: "text", text }] };
+    },
+  );
 
-server.tool(
-  "get_area_state",
-  "Read the state log for a specific area/agent (e.g. 'auctus/mercedes', 'learning/vision', 'alt-ego/maybach').",
-  { area: z.string().describe("Path segment like 'auctus/mercedes' or 'learning/vision'") },
-  async ({ area }) => {
-    const safe = area.replace(/[^a-zA-Z0-9/_-]/g, "");
-    if (!safe || safe.includes("..")) return { content: [{ type: "text", text: "Invalid area path." }] };
-    const content = await readFileOrNull(vaultPath("areas", safe, "state.md"));
-    return { content: [{ type: "text", text: content ?? `(no state file for areas/${safe}/state.md)` }] };
-  },
-);
+  server.tool(
+    "get_area_state",
+    "Read the state log for a specific area/agent (e.g. 'auctus/mercedes', 'learning/vision', 'alt-ego/maybach').",
+    { area: z.string().describe("Path segment like 'auctus/mercedes' or 'learning/vision'") },
+    async ({ area }) => {
+      const safe = area.replace(/[^a-zA-Z0-9/_-]/g, "");
+      if (!safe || safe.includes("..")) return { content: [{ type: "text", text: "Invalid area path." }] };
+      const content = await readFileOrNull(vaultPath("areas", safe, "state.md"));
+      return { content: [{ type: "text", text: content ?? `(no state file for areas/${safe}/state.md)` }] };
+    },
+  );
 
-server.tool(
-  "list_briefs",
-  "List the most recent briefs for a given agent (e.g. 'vision', 'rolls', 'mercedes'). Returns filenames and dates.",
-  {
-    agent: z.string().describe("Agent codename, e.g. 'vision', 'rolls', 'maybach'"),
-    limit: z.number().int().min(1).max(20).default(5),
-  },
-  async ({ agent, limit }) => {
-    const safe = agent.replace(/[^a-zA-Z0-9_-]/g, "");
-    if (!safe) return { content: [{ type: "text", text: "Invalid agent name." }] };
-    const dir = vaultPath("JARVIS", "wiki", "raw", "agents", safe);
-    try {
-      const entries = await fs.readdir(dir, { withFileTypes: true });
-      const files = entries
-        .filter((e) => e.isFile() && e.name.endsWith(".md") && !e.name.startsWith("."))
-        .map((e) => e.name)
-        .sort()
-        .reverse()
-        .slice(0, limit ?? 5);
-      if (!files.length) return { content: [{ type: "text", text: `No briefs found for agent: ${safe}` }] };
-      return { content: [{ type: "text", text: files.join("\n") }] };
-    } catch {
-      return { content: [{ type: "text", text: `Agent dir not found: ${safe}` }] };
-    }
-  },
-);
+  server.tool(
+    "list_briefs",
+    "List the most recent briefs for a given agent (e.g. 'vision', 'rolls', 'mercedes'). Returns filenames and dates.",
+    {
+      agent: z.string().describe("Agent codename, e.g. 'vision', 'rolls', 'maybach'"),
+      limit: z.number().int().min(1).max(20).default(5),
+    },
+    async ({ agent, limit }) => {
+      const safe = agent.replace(/[^a-zA-Z0-9_-]/g, "");
+      if (!safe) return { content: [{ type: "text", text: "Invalid agent name." }] };
+      const dir = vaultPath("JARVIS", "wiki", "raw", "agents", safe);
+      try {
+        const entries = await fs.readdir(dir, { withFileTypes: true });
+        const files = entries
+          .filter((e) => e.isFile() && e.name.endsWith(".md") && !e.name.startsWith("."))
+          .map((e) => e.name)
+          .sort()
+          .reverse()
+          .slice(0, limit ?? 5);
+        if (!files.length) return { content: [{ type: "text", text: `No briefs found for agent: ${safe}` }] };
+        return { content: [{ type: "text", text: files.join("\n") }] };
+      } catch {
+        return { content: [{ type: "text", text: `Agent dir not found: ${safe}` }] };
+      }
+    },
+  );
+
+  return server;
+}
 
 // ── HTTP server with bearer-token auth ────────────────────────────────────────
-
-const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
 
 const httpServer = createServer(async (req: IncomingMessage, res: ServerResponse) => {
   // Auth gate — every request must carry the bearer token.
@@ -210,10 +222,30 @@ const httpServer = createServer(async (req: IncomingMessage, res: ServerResponse
     return;
   }
 
-  await transport.handleRequest(req, res);
-});
+  // Fresh server + transport per request — see createJarvisServer.
+  const server = createJarvisServer();
+  const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
 
-await server.connect(transport);
+  res.on("close", () => {
+    void transport.close();
+    void server.close();
+  });
+
+  try {
+    await server.connect(transport);
+    await transport.handleRequest(req, res);
+  } catch (err) {
+    console.error("MCP request failed:", err);
+    if (!res.headersSent) {
+      res.writeHead(500, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({
+        jsonrpc: "2.0",
+        error: { code: -32603, message: "Internal server error" },
+        id: null,
+      }));
+    }
+  }
+});
 
 httpServer.listen(PORT, () => {
   console.log(`JARVIS MCP server running on http://localhost:${PORT}`);

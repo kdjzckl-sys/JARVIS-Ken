@@ -46,7 +46,10 @@ YAML frontmatter, all fields present in the live files today:
 
 ```yaml
 name: Michael Gormally
-network: s-and-t          # s-and-t | auctus | alt-ego | college
+network: s-and-t          # career: s-and-t | auctus | alt-ego | college
+                          # standing: faculty | work | personal   (added 2026-07-30)
+entry: sourced            # sourced | known — which verification gate applied
+how_kenneth_knows: ""     # required when entry: known, "" when sourced
 role: Credit Executive Director, Portfolio Manager and Trader — PGIM Credit
 firm: PGIM (Prudential)
 how_met: cold
@@ -104,22 +107,42 @@ number and flag the mismatch.
 
 ### `areas/network/decisions.json`
 
-The only file the UI writes. Keyed by contact slug.
+The only file the UI writes. Keyed **`"<slug>:<draft_index>"`** — one verdict per
+DRAFT, not per contact.
 
 ```json
 {
   "updated": "2026-07-29T11:04:00-04:00",
   "decisions": {
-    "michael-gormally": {
-      "decision": "yes",              // yes | no | hold | null
+    "michael-gormally:0": {
+      "decision": "yes",              // yes | no | hold  (absent key = undecided)
       "decided_at": "2026-07-29",
       "note": "send as written",
-      "draft_index": 0,               // which ## Draft was approved
       "kpi": { "sent_at": null, "replied_at": null, "call_booked_at": null }
-    }
+    },
+    "emily-wood:0": { "decision": "yes",  "decided_at": "2026-07-29", "note": "", "kpi": { "sent_at": null, "replied_at": null, "call_booked_at": null } },
+    "emily-wood:1": { "decision": "hold", "decided_at": "2026-07-29", "note": "wait for the accept", "kpi": { "sent_at": null, "replied_at": null, "call_booked_at": null } }
   }
 }
 ```
+
+**Why per-draft, superseding the contact-keyed shape.** Emily Wood carries two
+`## Draft` blocks — a first touch and a post-accept DM — and they are decided at
+different times for different reasons. A contact-keyed store can hold only one
+verdict for her, so recording the second silently erases the record of the
+first. The draft index therefore lives in the key.
+
+It deliberately does **not** also live in the record body. Two copies of the same
+fact can disagree, and a record keyed `emily-wood:0` whose body claims
+`draft_index: 1` has no correct interpretation. The key is the single source of
+truth; consumers split on the last colon. A key that does not parse as
+`<safe-slug>:<0-99>` is dropped on read rather than surfaced.
+
+Deciding is per draft; **"awaiting decision" is per draft too** — a contact stays
+in that panel while any of its drafts is undecided, and the panel shows one card
+per undecided draft.
+
+Setting a decision to `null` deletes that key (clears the verdict).
 
 Atomic write (temp + rename with a retry on Windows sharing violations — see
 the writeDeals rename-drop fix). Strip a BOM on read; never write one. An
@@ -172,11 +195,22 @@ Panels, in priority order:
 1. **Due now** — the top panel and the reason to open the page. Contacts whose
    `next_touch` or `planned_first_touch` is today or overdue, plus anyone past
    their cadence ceiling with no touch logged. This is the daily action list.
+
+   > **Exclude `work` and `personal` from this panel entirely** (added 2026-07-30).
+   > Those lanes carry no `next_touch` and no cadence ceiling by design — Kenneth
+   > sees those people in real life, and a due-now card telling him to contact his
+   > teammate turns the board into a nag. `faculty` *is* included, but only when a
+   > semester trigger has fired, not on elapsed days. Rationale in
+   > `contacts/README.md`.
 2. **Awaiting decision** — contacts with an unreviewed `## Draft`. Each card
    shows the draft verbatim with its character count, the why-them line, the
    source URL, and Yes / No / Hold.
-3. **Pipeline by lane** — `s-and-t`, `auctus`, `alt-ego`, `college`, with each
-   lane's cadence ceiling shown as the governing rule.
+3. **Pipeline by lane** — career lanes `s-and-t`, `auctus`, `alt-ego`, `college`
+   with each lane's cadence ceiling shown as the governing rule, then the standing
+   lanes `faculty`, `work`, `personal` rendered **without** a ceiling (they don't
+   have one). Lane identity lives in `components/network/lane.ts`; a lane missing
+   from `LANE_META` renders as "Unassigned", which is a lie when the frontmatter
+   *did* set it — add new lanes there in the same change.
 4. **Alumni (Hall Street Fund)** — pirate's table, with the event roster's
    emptiness stated plainly as the binding constraint it is.
 5. **Run health** — last extro run, last pirate run, sourced/drafted counts,

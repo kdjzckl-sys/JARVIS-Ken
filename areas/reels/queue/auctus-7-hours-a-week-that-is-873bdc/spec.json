@@ -1,0 +1,20 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "7 hours a week. That is what your leasing coordinator spends chasing vendor status on maintenance jobs that are already logged somewhere else.",
+  "stat": {
+    "value": "7 hrs/wk",
+    "label": "coordinator time chasing vendor status updates on jobs already logged in another system"
+  },
+  "outro": "Comment the update your team chases most -- I will show you the seam it is hiding. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 4,
+  "caption": "7 hours. Not because your coordinator is slow. Because the handoff between vendor and property runs on text chains and hope.\n-> @auctussystemsandops",
+  "hashtags": [
+    "#propertymanagement",
+    "#opsautomation",
+    "#realestateops",
+    "#agenticAI",
+    "#maintenanceops"
+  ]
+}

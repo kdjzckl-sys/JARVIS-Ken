@@ -175,9 +175,27 @@ def main():
             "city": city_of(d),
             "source": d.get("source", ""),
         })
-    # Rank: verified direct-dials first, then by score, then warm bands first.
+    # Rank: score TIER first, then verified direct-dials, then exact score, then
+    # warm bands.
+    #
+    # `not phone_verified` used to be the outright primary key, which meant every
+    # verified lead outranked every unverified one no matter the fit gap -- a
+    # score-20 verified lead sat above a score-50 unverified one. With 106 of 371
+    # rows verified, that pushed 26 of the 49 best-fit leads below rank 100:
+    # Carole McCann (Hudson Heritage, score 50 -- tied with the #1 lead) landed at
+    # rank 109 and never got dialled.
+    #
+    # Tiering by decile keeps the useful half of the old behaviour -- among leads
+    # of comparable fit, dial the confirmed number first -- without letting
+    # verification override a large fit gap. An unverified number is a 30-second
+    # cost to test; a buried high-fit broker is a lost deal.
     band_rank = {"hot": 0, "warm": 1, "cold": 2, "": 3}
-    queue.sort(key=lambda r: (not r["phone_verified"], -r["score"], band_rank.get(r["band"], 3)))
+    queue.sort(key=lambda r: (
+        -(r["score"] // 10),            # fit tier dominates
+        not r["phone_verified"],        # within a tier, confirmed numbers first
+        -r["score"],
+        band_rank.get(r["band"], 3),
+    ))
 
     # --- Readout ------------------------------------------------------------
     verified_in_q = sum(1 for r in queue if r["phone_verified"])

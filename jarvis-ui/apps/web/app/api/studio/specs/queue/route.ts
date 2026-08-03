@@ -4,6 +4,7 @@ import { randomBytes } from "crypto";
 import { NextResponse } from "next/server";
 import { getVaultPath } from "@/lib/vault";
 import { brandFromParam, listSpecs, updateSpec } from "@/lib/studio/store";
+import { requireCockpitRequest } from "@/lib/cockpitGuard";
 
 export const dynamic = "force-dynamic";
 
@@ -31,6 +32,12 @@ function slugify(s: string): string {
 }
 
 export async function POST(req: Request) {
+  // CSRF — the highest-authority route in /studio: it writes into
+  // areas/reels/queue/<id>/, which the Remotion renderer later picks up and
+  // executes. A hostile page must not be able to make the server seed that queue.
+  const blocked = requireCockpitRequest(req);
+  if (blocked) return blocked;
+
   const brand = brandFromParam(new URL(req.url).searchParams.get("brand"));
   let body: Record<string, unknown>;
   try {

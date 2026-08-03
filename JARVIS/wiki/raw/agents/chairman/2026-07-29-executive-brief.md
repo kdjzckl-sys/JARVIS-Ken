@@ -1,7 +1,7 @@
 ---
 agent: chairman
 date: 2026-07-29
-run: daily-05:00
+run: daily-05:00 + pm-addendum-13:30
 north_stars:
   auctus: "0 qualified calls/wk → recovery target 2/wk by 2026-07-31"
   alt_ego: "0 reach/wk → 1k/wk (Jul-22 checkpoint missed; new target TBD)"
@@ -176,3 +176,58 @@ Ferrari also surfaced a **register decision**: H1-2026 brand marketing flipped a
 ---
 
 _No fabrication: all pipeline figures from deals.json (Rolls 07-29). All agent status from agent-bus.jsonl + wiki/raw/agents/ directory reads. All prior [chairman] actions listed are confirmed by bus output lines. Compass check flags use "no data" where daily-note was not read._
+
+---
+
+## PM Addendum — ~13:30 (after Maybach W31 rollup landed)
+
+Three material changes since the 05:00 run that change the action picture:
+
+### 1. IG handle resolved — P0 downgraded
+
+**@altdotego is confirmed.** Kenneth answered the Maybach question on 2026-07-12; Maybach read the reply file this run and propagated the handle into `areas/alt-ego/state.md`. The answer was sitting in `runtime/agent-replies/20260712-183623-maybach-0.md` for 17 days. The morning brief's P0 "IG handle week 5" is now resolved.
+
+This has a second-order implication: every Midas brief marked "blocked-final on unconfirmed IG handle" (07-15, 07-28) is not blocked. Midas's 07-28 five-platform cuts are ready to render against @altdotego RIGHT NOW.
+
+### 2. Pagani is the binding constraint — dispatched this run
+
+Maybach's W31 rollup (13:23) identified pagani as the only broken link in the Alt. Ego chain. The bugatti→ferrari→midas chain is coherent and produced the tightest run in its history (07-28). midas→pagani is the broken link. Pagani has been dark 39 days, has no bus dispatch record on either side of the blackout, and has two ready Midas batches with nowhere to go.
+
+**Pagani dispatched (high):** render actual files against @altdotego from the Midas 07-28 shot list. Output at `JARVIS/wiki/raw/agents/pagani/2026-07-29-altego-render-first-asset.md`. Bus confirmed: `[bus] dispatch: chairman -> pagani (high, hermes)`.
+
+### 3. Proov is the wedge-falsifier — bugatti dispatched for verification
+
+The entire 07-29 positioning re-anchor ("peer attestation + group-routed stake is vacant") rests on proov being unproven. Bugatti's sweep flagged proov as simultaneously the sharpest find and the most opaque single-source claim. Maybach made verifying proov its #1 priority. Morning brief couldn't dispatch bugatti (daily budget cap at 09:39).
+
+**Bugatti dispatched (normal):** narrow verification task only — find proov from a second independent primary source (TestFlight, App Store, founder LinkedIn, funding record) or retract. Output at `JARVIS/wiki/raw/agents/bugatti/2026-07-29-proov-verification.md`. Bus confirmed: `[bus] dispatch: chairman -> bugatti (normal, hermes)`.
+
+### 4. Relay hole escalated — P0 infrastructure
+
+Two consecutive Maybach questions (06-21, 07-12), two silent failures. The reply file gets written; nothing reads it. ~40 agent-days burned treating "Kenneth is the bottleneck" as the constraint when the actual bottleneck was an unread mailbox. **This is structural, not incidental.**
+
+**Escalated P0 to Kenneth, relayed to Stark.** Bus confirmed: `[bus] escalate: chairman P0 on jarvis`. Fix: a watcher on `runtime/agent-replies/` that propagates answers into area state on write. Stark owns the implementation; Kenneth approves the pattern.
+
+### 5. Maybach question pending — no reply yet
+
+**Question ID:** `20260729-132134-maybach-0`  
+**Posted:** 2026-07-29 13:21  
+**Question:** Does the wedge re-anchor from "we verify" to peer-attested status + forfeited stake routed to the group + distribution as the moat? AND does the copy register flip from aspirational to unflinching (keeping the cinematic grade)?  
+**Reply file:** `runtime/agent-replies/20260729-132134-maybach-0.md`  
+Both gate the next Midas content batch.
+
+`pending reply: runtime/agent-replies/20260729-132134-maybach-0.md`
+
+### 6. Group B (NY, 14 leads) still not callable
+
+The morning brief's call sheet noted Group B needs its own wedge. Aston is mid-run on the intake template (dispatched 05:00). The NY Fair Housing Ledger angle (DOS/AG first-contact disclosure for Nassau/Suffolk/Westchester/Rockland/Orange/Putnam) is the steered next task from Rolls. This is a next-run steer — not a re-dispatch on top of the active Aston run.
+
+### PM addendum steers summary
+
+| Action | Type | Target | Bus confirmed |
+|---|---|---|---|
+| Dispatch pagani | Dispatch (high) | pagani | Yes |
+| Dispatch bugatti | Dispatch (normal) | bugatti | Yes |
+| Escalate relay hole | Escalate (P0) | jarvis → stark | Yes |
+| Record pending reply | State update | chairman/state | See state.md |
+
+_Addendum sources: `JARVIS/wiki/raw/agents/maybach/2026-07-29-altego-rollup.md`, `JARVIS/wiki/raw/agents/rolls/2026-07-29-auctus-rollup.md`, `areas/alt-ego/state.md` (maybach update), `runtime/agent-bus.jsonl` (dispatch confirmations)._

@@ -1,0 +1,29 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "Your type is fixed. Your stage isn't.",
+  "cards": [
+    {
+      "text": "Personality type — Enneagram, MBTI, Big 5 — is relatively stable. It tells you what kind of person you are. It doesn't tell you how developed you are.",
+      "imagePrompt": "dark cinematic flat-lay of an abstract personality grid diagram on a matte black surface, single angled spotlight, desaturated, minimal shadow composition, no readable text"
+    },
+    {
+      "text": "Ego development stage is the structure of your meaning-making — how complex a lens you run the world through. It can advance. Most people stop at Stage 4 and stay there.",
+      "sub": "Type describes the what. Stage describes the how far.",
+      "imagePrompt": "dark cinematic abstract vertical bar chart — bars ascending from left to right in a cool blue-to-violet gradient, minimal architectural lighting, no text, no faces"
+    },
+    {
+      "text": "Alt. Ego runs both axes. Your archetype is the type layer. Your development potential is the stage layer. One model — two distinct things most people conflate.",
+      "imagePrompt": "dark cinematic high-fidelity UI mockup of Alt. Ego Astra — archetype reveal card with dual-axis identity visualization, electric violet and cobalt glow on dark glass, product-reveal aesthetic, no faces"
+    }
+  ],
+  "outro": "Save this · revisit it. Waitlist in bio.",
+  "secondsPerCard": 3.3,
+  "caption": "Your type is fixed. Your stage isn't.\nPersonality type describes what you are. Ego development stage describes how far the capacity to run it has developed. Alt. Ego tracks both — separately, on one model.\n→ Waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#identityintelligence",
+    "#egodevelopment",
+    "#verticaldev"
+  ]
+}

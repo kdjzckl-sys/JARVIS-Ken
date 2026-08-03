@@ -3,6 +3,7 @@ import {
   addSpec, brandFromParam, getProfile, listHooks, listSpecs, newId, nowIso, updateSpec,
 } from "@/lib/studio/store";
 import { buildSpec } from "@/lib/studio/spec";
+import { requireCockpitRequest } from "@/lib/cockpitGuard";
 import type { SpecHookInput, SpecProfileInput } from "@/lib/studio/spec";
 import type { SpecStatus, StudioSpec } from "@/lib/studio/types";
 
@@ -29,6 +30,10 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
+  // CSRF — state-changing (creates and persists an edit spec).
+  const blocked = requireCockpitRequest(req);
+  if (blocked) return blocked;
+
   const brand = brandFromParam(new URL(req.url).searchParams.get("brand"));
   let body: Record<string, unknown>;
   try {
@@ -97,6 +102,10 @@ export async function POST(req: Request) {
 
 /** PATCH — status transitions only (draft -> ready -> archived). */
 export async function PATCH(req: Request) {
+  // CSRF — state-changing (mutates spec status/content, incl. promotion to `ready`).
+  const blocked = requireCockpitRequest(req);
+  if (blocked) return blocked;
+
   const brand = brandFromParam(new URL(req.url).searchParams.get("brand"));
   let body: Record<string, unknown>;
   try {

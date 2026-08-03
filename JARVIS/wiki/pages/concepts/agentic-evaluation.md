@@ -3,7 +3,7 @@ title: Agentic Evaluation
 type: concept
 created: 2026-06-16
 last_updated: 2026-07-16
-sources: [2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-01-replicatorbench-benchmarking-llm-agents-for-replicability-in, 2026-07-01-dont-gamble-gamble-analytical-framework-adrs, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de, 2026-07-03-omnigaia-towards-native-omni-modal-ai-agents, 2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf, 2026-07-03-prescience-a-dataset-and-benchmark-for-scientific-forecastin, 2026-07-08-data-analysis-in-the-wild-benchmarking-large-language-models, 2026-07-08-an-experimental-design-approach-to-evaluating-agentic-ais-au, 2026-07-08-platonic-representations-for-poverty-mapping-unified-vision, 2026-07-08-when-assisting-one-disempowers-another, 2026-07-15-nesy-route-a-neuro-symbolic-benchmark-for-constrained-route, 2026-07-16-discovering-ordinary-differential-equations-with-llm-based-q]
+sources: [2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-01-replicatorbench-benchmarking-llm-agents-for-replicability-in, 2026-07-01-dont-gamble-gamble-analytical-framework-adrs, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de, 2026-07-03-omnigaia-towards-native-omni-modal-ai-agents, 2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf, 2026-07-03-prescience-a-dataset-and-benchmark-for-scientific-forecastin, 2026-07-08-data-analysis-in-the-wild-benchmarking-large-language-models, 2026-07-08-an-experimental-design-approach-to-evaluating-agentic-ais-au, 2026-07-08-platonic-representations-for-poverty-mapping-unified-vision, 2026-07-08-when-assisting-one-disempowers-another, 2026-07-15-nesy-route-a-neuro-symbolic-benchmark-for-constrained-route, 2026-07-16-discovering-ordinary-differential-equations-with-llm-based-q, 2026-07-31-firstresearch-auditable-question-formation-for-llm-scientifi]
 tags: [ai-evaluation, benchmarking, multi-agent, quality-control]
 status: stub
 ---
@@ -256,6 +256,29 @@ For any JARVIS or Auctus multi-agent QA chain where a domain-expert evaluation l
 
 **Cluster position:** paper #45 in the JARVIS multi-agent cluster. Abstract only — treat findings as preliminary. See [[2026-07-16-discovering-ordinary-differential-equations-with-llm-based-q]].
 
+## FirstResearch: pre-execution question-formation auditability (arXiv:2607.05682)
+
+Where the fifteen-layer hierarchy above (JADE / multi-dimensional reasoning quality / ReplicatorBench / GAMBLe / PRIME / GameDevBench / OmniGAIA / BRIDGE / PreScience / DataGovBench / stochastic model-discovery experimental design / Agent-Induced Novelty / Bystander Disempowerment / NeSy-Route / DoLQ) addresses *how well agents reason, evaluate, retrieve, and perform across task domains*, FirstResearch asks the one question that precedes all of them: **is the research question itself auditable before any downstream work begins?**
+
+The problem: LLM scientific discovery agents produce first research questions that "sound plausible without exposing the mechanism, falsifier, or assumption that a scientist should inspect." A well-reasoned, correctly-retrieved, fairly-evaluated research output is still hollow if the question it answers was never inspectable.
+
+**The Research Question Certificate**: FirstResearch makes question-formation produce a structured artifact — not just a question string — before downstream execution:
+1. Primitive definitions
+2. Assumptions
+3. Mechanism model
+4. Tension or contradiction (the "why this matters" component)
+5. Falsifiable hypothesis
+6. Minimal decisive test
+7. Failure update rule (what changes if the test returns negative)
+
+**Performance evidence**: Certificate-only scoring reaches 4.90/5 (DeepSeek) and 4.88/5 (Gemini); removing certificates drops below 1/5 under both judges. FirstResearch vs. strongest baseline: 4.86/5 vs. 4.38/5 (DeepSeek); Pearson judge agreement 0.865. Evaluated on 10 LLM-agent research topics vs. AI co-scientist, Agent Laboratory, and AI Scientist-v2. Preliminary — LLM judges only; no human expert evaluation.
+
+**What makes this distinct from all prior dimensions**: the prior fifteen layers evaluate what happens *after a question is posed* — JADE gates output conclusions, PRIME checks deductive fairness, ReplicatorBench checks retrieval, GAMBLe checks component pairing, NeSy-Route checks planning capability, DoLQ checks qualitative+quantitative hybrid evaluation. FirstResearch evaluates the *question itself* before any of those layers activate. A plausible-but-unauditable question can pass all fifteen prior dimensions and still produce scientifically uninspectable output.
+
+**Relationship to PreScience (layer 9)**: PreScience found that AI-generated research is systematically less diverse and less novel than human-authored research at the *output* level. FirstResearch targets the *upstream cause* — if the question is not mechanistically grounded and falsifiable, the downstream research is structurally constrained to be uninspired. The two papers define a question-to-output quality chain: auditable formation (FirstResearch) → diverse and novel output (PreScience's diagnostic).
+
+This extends the evaluation hierarchy to a **sixteenth dimension — pre-execution question-formation auditability** (is the proposed research question's mechanism, falsifiability, and failure-update logic exposed before downstream compute is committed?). Unlike the prior fifteen layers (which evaluate output, process, retrieval, configuration, bias, capability domains, calibration, and ethical impact), this axis operates at the question layer — before any evaluation or research execution begins. Abstract only — LLM-judge evaluation only; treat as preliminary. See [[auditable-research-question-formation]] for the concept hub and [[prescience]] for the downstream output-novelty counterpart.
+
 ## Connections
 
 - [[jarvis]] — dispatch architecture this concept applies to
@@ -288,3 +311,5 @@ For any JARVIS or Auctus multi-agent QA chain where a domain-expert evaluation l
 - [[neuro-symbolic-planning]] — concept hub for neuro-symbolic planning methodology; three-level hierarchical decomposition (perception/reasoning/planning); NeSy-Route is the founding source
 - [[2026-07-15-nesy-route-a-neuro-symbolic-benchmark-for-constrained-route]] — NeSy-Route founding source for MLLM planning capability evaluation axis
 - [[2026-07-16-discovering-ordinary-differential-equations-with-llm-based-q]] — DoLQ founding source for LLM-as-domain-expert hybrid qualitative+quantitative evaluation design pattern
+- [[auditable-research-question-formation]] — concept hub for the 16th dimension: pre-execution question-formation auditability; founding source FirstResearch (arXiv:2607.05682, paper #51 in the JARVIS multi-agent cluster)
+- [[2026-07-31-firstresearch-auditable-question-formation-for-llm-scientifi]] — founding source for the pre-execution question-formation auditability dimension; Research Question Certificate (7 elements); certificate-only 4.90/5 vs <1/5 without

@@ -1,0 +1,31 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "3 weeks. That's how long a new agent at your brokerage burns before they're actually useful.",
+  "cards": [
+    {
+      "text": "Week 1: They're reading documents they should have received on day one. Those docs live in four different places. Nobody built the map.",
+      "imagePrompt": "dark cinematic top-down shot of scattered printed documents on a matte obsidian desk, single overhead beam, deep shadow play, muted gold accent rim, architectural composition, no faces"
+    },
+    {
+      "text": "Week 2: They close their first transaction and rebuild the compliance checklist from a colleague's Slack message.",
+      "sub": "Not their fault. Not yours. A seam problem.",
+      "imagePrompt": "dark cinematic wide-angle shot of a minimalist office, monochrome blue-grey, single desk illuminated by monitor glow in the background, deep architectural emptiness"
+    },
+    {
+      "text": "Week 3: They're productive — but the brokerage absorbed 3 weeks of dead time. At 10 hires a year, that's 30 weeks of capacity your ops layer should have freed.",
+      "imagePrompt": "dark cinematic abstract vertical timeline — faint gold nodes ascending from shadow into a single amber-lit point at top, minimal, architectural, no text"
+    }
+  ],
+  "outro": "What does every new agent at your shop have to figure out from scratch? Comment the task — I'll show you the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 3.5,
+  "caption": "30 weeks of dead time, annualized. The real cost of a broken onboarding architecture.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#opsautomation",
+    "#agenticAI",
+    "#businessops",
+    "#realestate",
+    "#brokerage"
+  ]
+}

@@ -1,8 +1,10 @@
 ---
 name: Joseph Brecher
 network: auctus
+entry: sourced
 role: Managing Partner and co-founder, Trivium Real Estate Advisors
 firm: Trivium Real Estate Advisors
+how_kenneth_knows: ""
 how_met: cold
 status: cold
 sourced: 2026-07-28

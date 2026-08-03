@@ -1,5 +1,8 @@
 node_modules
 .next
+# `next dev` builds into its own tree so it can't clobber the prod build
+# that `next start` serves from `.next` (see apps/web/next.config.ts).
+.next-dev
 .turbo
 .env.local
 .env.*.local

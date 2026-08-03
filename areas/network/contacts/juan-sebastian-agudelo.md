@@ -1,8 +1,10 @@
 ---
 name: Juan Sebastian Agudelo
 network: s-and-t
+entry: sourced
 role: Managing Director, Institutional Capital Raising — Core Spaces
 firm: Core Spaces
+how_kenneth_knows: ""
 how_met: school
 status: cold
 sourced: 2026-07-28

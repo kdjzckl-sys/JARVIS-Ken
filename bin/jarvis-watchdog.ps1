@@ -2,21 +2,50 @@
 #
 # Runs every 5 minutes (registered as the "JarvisWatchdog" scheduled task via
 # schtasks /sc minute /mo 5). For each long-running local daemon, checks whether
-# its process is actually alive; if not, clears any stuck task instance and
-# relaunches it through its own scheduled task.
+# it is actually SERVING (not merely running); if not, clears any stuck task
+# instance and relaunches it through its own scheduled task.
 #
 # This is deliberately non-invasive: it never modifies the JarvisVoice / JarvisTTS
 # task definitions, it only pokes them. The daemons' own tasks still own launch
 # args, logging, and restart-on-crash; this just covers the gap where a daemon
 # dies mid-session and the AtLogOn-only trigger would not revive it until next logon.
 #
-# Quiet by design: logs ONLY restarts and errors, never per-tick heartbeats, so
-# runtime/watchdog.log stays a signal of what actually went wrong.
+# ASCII-ONLY ON PURPOSE. Windows PowerShell 5.1 reads .ps1 as ANSI when the BOM is
+# absent, and most editors (including Claude's) strip the BOM on write - which turns
+# any em-dash or box-drawing char in these comments into mojibake that can terminate
+# a string literal and break the parse. Keeping the file to 7-bit ASCII makes the
+# whole class of failure unrepresentable instead of relying on the BOM surviving.
+#
+# Quiet by design: logs ONLY state CHANGES, never per-tick heartbeats, and never the
+# same error twice in a row (see Write-Dedup) - so runtime\watchdog.log stays a
+# signal of what actually went wrong. Before this rule landed, one stuck rebase
+# wrote the same 400-char line every 5 minutes for 30 hours and buried everything.
 
 $ErrorActionPreference = "Stop"
 
-$RepoRoot = (Resolve-Path "$PSScriptRoot\..").Path
-$Log      = Join-Path $RepoRoot "runtime\watchdog.log"
+$RepoRoot  = (Resolve-Path "$PSScriptRoot\..").Path
+$Log       = Join-Path $RepoRoot "runtime\watchdog.log"
+$StatePath = Join-Path $RepoRoot "runtime\watchdog-state.json"
+
+# ---------------------------------------------------------------------------
+# Log rotation. Nothing else trims these, so they grow without bound; watchdog.log
+# had reached 152 KB by 2026-08-02. One generation back is enough - this is a
+# health log, not an audit trail.
+# ---------------------------------------------------------------------------
+function Invoke-LogRotate {
+    param([string]$Path, [int]$MaxBytes)
+    try {
+        if (-not (Test-Path $Path)) { return }
+        if ((Get-Item -LiteralPath $Path).Length -le $MaxBytes) { return }
+        Move-Item -LiteralPath $Path -Destination "$Path.1" -Force -ErrorAction Stop
+    } catch {
+        # A live server holds cockpit-server.out/err.log open via Start-Process
+        # redirection, so the move throws a sharing violation until that process
+        # recycles. Skipping is correct: the next recycle frees the handle.
+    }
+}
+
+Invoke-LogRotate -Path $Log -MaxBytes (512KB)
 
 function Write-WatchdogLog {
     param([string]$Message)
@@ -24,35 +53,271 @@ function Write-WatchdogLog {
     try { Add-Content -Path $Log -Value $line -Encoding utf8 } catch { }
 }
 
-# Service = a daemon we keep alive. Pattern matches the process command line.
-# (ClippingWatcher runs as powershell.exe, the voice/TTS daemons as python/pythonw,
-# and the UI cockpit as node.exe running `next start` — so the process query below
-# includes all four host exes and disambiguates by Pattern.)
+# ---------------------------------------------------------------------------
+# Tick-to-tick state: strike counts (so one transient blip never triggers a kill)
+# and error-dedupe bookkeeping. Flat keys on purpose - nested objects survive a
+# ConvertTo-Json / ConvertFrom-Json round-trip as PSCustomObject, not hashtable,
+# and re-hydrating that in PS 5.1 is more code than it is worth.
+# ---------------------------------------------------------------------------
+function Read-State {
+    if (Test-Path $StatePath) {
+        try {
+            $o = Get-Content $StatePath -Raw -ErrorAction Stop | ConvertFrom-Json
+            $h = @{}
+            foreach ($p in $o.PSObject.Properties) { $h[$p.Name] = $p.Value }
+            return $h
+        } catch { }
+    }
+    return @{}
+}
+
+function Write-State {
+    param([hashtable]$State)
+    try { ($State | ConvertTo-Json -Depth 5) | Set-Content -LiteralPath $StatePath -Encoding ascii -ErrorAction Stop }
+    catch { }
+}
+
+$State = Read-State
+
+function Get-StateValue {
+    param([string]$Key, $Default = $null)
+    if ($State.ContainsKey($Key) -and $null -ne $State[$Key]) { return $State[$Key] }
+    return $Default
+}
+
+# Log a recurring condition ONCE. Repeats are counted silently and summarized only
+# when the condition changes or clears, so a persistent fault costs 2 lines total
+# instead of 12 per hour.
+function Write-Dedup {
+    param([string]$Key, [string]$Message)
+    $msgKey = "err.msg.$Key"
+    $cntKey = "err.count.$Key"
+    $prev   = Get-StateValue $msgKey ''
+    if ($prev -eq $Message) {
+        $State[$cntKey] = [int](Get-StateValue $cntKey 1) + 1
+        return
+    }
+    if ($prev) {
+        $n = [int](Get-StateValue $cntKey 1)
+        if ($n -gt 1) { Write-WatchdogLog "... previous $Key condition repeated $n ticks" }
+    }
+    Write-WatchdogLog $Message
+    $State[$msgKey] = $Message
+    $State[$cntKey] = 1
+}
+
+# The condition cleared. Emits a RESOLVED line only if something was actually
+# outstanding, so healthy ticks stay silent.
+function Clear-Dedup {
+    param([string]$Key)
+    $msgKey = "err.msg.$Key"
+    $cntKey = "err.count.$Key"
+    if (Get-StateValue $msgKey '') {
+        $n = [int](Get-StateValue $cntKey 1)
+        Write-WatchdogLog "RESOLVED $Key - healthy again after $n tick(s)"
+        $State[$msgKey] = ''
+        $State[$cntKey] = 0
+    }
+}
+
+# --- Schedule invariant: every time-scheduled task carries jitter -----------
+# Not a daemon, but the same kind of self-heal. A powered-off box queues every
+# missed trigger and dumps them in one second on boot; on 2026-07-30 that killed
+# eleven tasks at 10:12:01-10:12:03 (0xFFFF0000, and 0xC000012D - out of commit
+# memory - on dyno), which is what kept extro's loop dark for two days.
+#
+# RandomDelay is the fix, but nine tasks are registered by six different
+# installers and re-registering REPLACES settings - so any of them can silently
+# drop it, exactly how the -WakeToRun fix regressed once before. Re-asserting it
+# here means a regression heals within one tick instead of surviving until the
+# next stampede. Idempotent: a no-op when nothing has drifted.
+try {
+    $jitter = Join-Path $RepoRoot "bin\agents\apply-jitter.ps1"
+    if (Test-Path $jitter) {
+        $out = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $jitter 2>&1
+        $warns = @($out | Where-Object { "$_" -match 'WARN' })
+        if ($warns.Count -gt 0) { Write-Dedup 'jitter' "JITTER $($warns -join '; ')" }
+        else { Clear-Dedup 'jitter' }
+    }
+} catch {
+    Write-Dedup 'jitter' "ERROR apply-jitter - $($_.Exception.Message)"
+}
+
+# ---------------------------------------------------------------------------
+# Services.
+#
+# Pattern    - matches the process command line (the daemons run under four
+#              different host exes, so the query below is broad and Pattern
+#              disambiguates).
+# Probe      - HTTP liveness URL. THIS IS THE POINT OF THE REWRITE: checking that
+#              a process exists only catches a process that died. A Next server
+#              with a blocked event loop, a torn .next, or an OOM'd route stays in
+#              the process table forever and reads as perfectly healthy, which is
+#              exactly the "server is up but the page hangs" failure. A probe that
+#              must actually answer 200 catches it. Daemons with no HTTP surface
+#              (voice, MCP over stdio, the clipping watcher) keep process-only
+#              supervision - there is nothing better to ask them.
+# MaxRssMB   - commit ceiling. PrivateMemorySize64, not WorkingSet64: Windows pages
+#              a process out across modern-standby sleep, so working set reads near
+#              zero on wake and a working-set rule would never fire.
+# MaxUpHours - scheduled recycle, quiet hours only (see below).
+# ---------------------------------------------------------------------------
 $Services = @(
-    @{ Task = "JarvisVoice";          Pattern = 'jarvis_voice\.main'  },
-    @{ Task = "JarvisTTS";            Pattern = 'run_server\.py'      },
+    @{ Task = "JarvisVoice";            Pattern = 'jarvis_voice\.main' },
+    @{ Task = "JarvisTTS";              Pattern = 'run_server\.py'
+       Probe = 'http://127.0.0.1:8001/health';    ProbeTimeoutSec = 10 },
     @{ Task = "JARVIS-ClippingWatcher"; Pattern = 'clipping-watcher\.ps1' },
-    @{ Task = "JarvisCockpit";        Pattern = 'next\\dist\\bin\\next' }
+    @{ Task = "JarvisCockpit";          Pattern = 'next\\dist\\bin\\next'
+       Probe = 'http://127.0.0.1:3001/api/status'; ProbeTimeoutSec = 20
+       MaxRssMB = 2048; MaxUpHours = 24 },
+    @{ Task = "JARVIS-MCP";             Pattern = 'jarvis-mcp\\dist\\index\.js' }
 )
 
-foreach ($svc in $Services) {
-    try {
-        $alive = Get-CimInstance Win32_Process -Filter "Name='python.exe' OR Name='pythonw.exe' OR Name='powershell.exe' OR Name='node.exe'" |
-            Where-Object { $_.CommandLine -match $svc.Pattern }
+# Two consecutive probe failures before we act. The cockpit answers /api/status in
+# ~2s warm but can stall longer under a heavy agent tick, and killing a merely-busy
+# server is worse than waiting one more tick (5 min).
+$ProbeStrikeLimit = 2
 
-        if (-not $alive) {
-            # Process is gone. Clear any stuck task instance (harmless when the
-            # task is not running) then relaunch via its own task definition.
-            try { Stop-ScheduledTask -TaskName $svc.Task -ErrorAction SilentlyContinue } catch { }
-            Start-ScheduledTask -TaskName $svc.Task
-            $taskName = $svc.Task
-            Write-WatchdogLog "RESTART $taskName - process absent, relaunched via scheduled task"
+# Recycle window. A restart costs ~12s measured, but only when nobody is looking:
+# 02:00-05:00 leaves the 05:00 Chairman run untouched. If the box is asleep through
+# the whole window the recycle is simply skipped - which is fine, because waking the
+# box restarts the process anyway.
+$QuietStartHour = 2
+$QuietEndHour   = 5
+
+function Test-Probe {
+    param([string]$Url, [int]$TimeoutSec)
+    try { return (Invoke-WebRequest $Url -UseBasicParsing -TimeoutSec $TimeoutSec).StatusCode -eq 200 }
+    catch { return $false }
+}
+
+function Restart-Service {
+    param([string]$Task, $Procs, [string]$Reason)
+    foreach ($p in @($Procs)) {
+        try { Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue } catch { }
+    }
+    if (@($Procs).Count -gt 0) { Start-Sleep 2 }
+    try { Stop-ScheduledTask -TaskName $Task -ErrorAction SilentlyContinue } catch { }
+    Start-ScheduledTask -TaskName $Task
+    Write-WatchdogLog "RESTART $Task - $Reason"
+}
+
+foreach ($svc in $Services) {
+    $taskName = $svc.Task
+    try {
+        $alive = @(Get-CimInstance Win32_Process -Filter "Name='python.exe' OR Name='pythonw.exe' OR Name='powershell.exe' OR Name='node.exe'" |
+            Where-Object { $_.CommandLine -match $svc.Pattern })
+
+        if ($alive.Count -eq 0) {
+            $State["strikes.$taskName"] = 0
+            Restart-Service -Task $taskName -Procs @() -Reason "process absent, relaunched via scheduled task"
+            Clear-Dedup "probe.$taskName"
+            continue
+        }
+
+        # --- HTTP liveness -------------------------------------------------
+        if ($svc.ContainsKey('Probe')) {
+            if (Test-Probe -Url $svc.Probe -TimeoutSec $svc.ProbeTimeoutSec) {
+                $State["strikes.$taskName"] = 0
+                Clear-Dedup "probe.$taskName"
+            } else {
+                $strikes = [int](Get-StateValue "strikes.$taskName" 0) + 1
+                $State["strikes.$taskName"] = $strikes
+                if ($strikes -ge $ProbeStrikeLimit) {
+                    $State["strikes.$taskName"] = 0
+                    $State["err.msg.probe.$taskName"] = ''
+                    Restart-Service -Task $taskName -Procs $alive `
+                        -Reason "process alive but $($svc.Probe) failed $strikes consecutive probes, killed and relaunched"
+                } else {
+                    Write-Dedup "probe.$taskName" "WARN $taskName - probe failed ($strikes/$ProbeStrikeLimit), waiting one more tick"
+                }
+                continue
+            }
+        }
+
+        # --- Resource ceiling and scheduled recycle -------------------------
+        # Both only ever apply to a service that just probed healthy, so a recycle
+        # is never confused with a repair.
+        $proc = $null
+        try { $proc = Get-Process -Id $alive[0].ProcessId -ErrorAction Stop } catch { }
+        if ($proc) {
+            if ($svc.ContainsKey('MaxRssMB')) {
+                $mb = [int]($proc.PrivateMemorySize64 / 1MB)
+                if ($mb -gt $svc.MaxRssMB) {
+                    Restart-Service -Task $taskName -Procs $alive `
+                        -Reason "commit $mb MB over the $($svc.MaxRssMB) MB ceiling, recycled"
+                    continue
+                }
+            }
+            if ($svc.ContainsKey('MaxUpHours')) {
+                $hour = (Get-Date).Hour
+                if ($hour -ge $QuietStartHour -and $hour -lt $QuietEndHour) {
+                    $upHours = ((Get-Date) - $proc.StartTime).TotalHours
+                    if ($upHours -gt $svc.MaxUpHours) {
+                        Restart-Service -Task $taskName -Procs $alive `
+                            -Reason "uptime $([int]$upHours)h over the $($svc.MaxUpHours)h ceiling, quiet-hour recycle"
+                        continue
+                    }
+                }
+            }
         }
     } catch {
-        $taskName = $svc.Task
-        $errText  = $_.Exception.Message
-        Write-WatchdogLog "ERROR $taskName - $errText"
+        Write-Dedup "svc.$taskName" "ERROR $taskName - $($_.Exception.Message)"
     }
+}
+
+# Cockpit server logs are written by the Next process itself and nothing trims them.
+# Rotated here rather than in the launcher because the launcher only runs on a cold
+# start, which is precisely the case where the files are already small.
+Invoke-LogRotate -Path (Join-Path $RepoRoot "jarvis-ui\install\cockpit.log")            -MaxBytes (1MB)
+Invoke-LogRotate -Path (Join-Path $RepoRoot "jarvis-ui\install\cockpit-server.out.log") -MaxBytes (2MB)
+Invoke-LogRotate -Path (Join-Path $RepoRoot "jarvis-ui\install\cockpit-server.err.log") -MaxBytes (2MB)
+
+# ---------------------------------------------------------------------------
+# Stuck-rebase recovery.
+#
+# `git rebase --abort` is NOT sufficient, which is what let one stuck rebase block
+# every sync from 2026-08-01 20:30 to 2026-08-02 22:5x. The directory left behind
+# held exactly one file - `autostash`, dated 2026-07-29 - and no `head-name`, so
+# abort could not identify a rebase to abort: it printed "could not read
+# .git/rebase-merge/head-name", exited 0, and left the directory in place. Every
+# subsequent `git pull --rebase` then refused to start, and the watchdog's own
+# recovery path could never clear it. Thirty hours with no off-box backup.
+#
+# So: abort first (the correct move when the state IS coherent), then if the
+# directory survives, rescue any autostash into refs/stash where it is recoverable
+# by hand, and remove the directory outright. Never delete an autostash blob - that
+# is real uncommitted work, and `git stash store` costs nothing.
+# ---------------------------------------------------------------------------
+function Clear-StuckRebase {
+    $cleared = $false
+    foreach ($name in @('rebase-merge', 'rebase-apply')) {
+        $dir = Join-Path $RepoRoot ".git\$name"
+        if (-not (Test-Path $dir)) { continue }
+
+        $stashFile = Join-Path $dir 'autostash'
+        if (Test-Path $stashFile) {
+            try {
+                $sha = (Get-Content $stashFile -Raw -ErrorAction Stop).Trim()
+                if ($sha -match '^[0-9a-f]{7,40}$') {
+                    & git -C $RepoRoot stash store -m "rescued autostash from stuck $name" $sha 2>&1 | Out-Null
+                    if ($LASTEXITCODE -eq 0) {
+                        Write-WatchdogLog "GIT rescued autostash $($sha.Substring(0,8)) from $name into refs/stash"
+                    }
+                }
+            } catch {
+                Write-WatchdogLog "WARN could not rescue autostash from $name - $($_.Exception.Message)"
+            }
+        }
+        try {
+            Remove-Item -LiteralPath $dir -Recurse -Force -ErrorAction Stop
+            Write-WatchdogLog "GIT removed stuck .git\$name (abort could not clear it)"
+            $cleared = $true
+        } catch {
+            Write-WatchdogLog "ERROR could not remove .git\$name - $($_.Exception.Message)"
+        }
+    }
+    return $cleared
 }
 
 # ---------------------------------------------------------------------------
@@ -61,13 +326,12 @@ foreach ($svc in $Services) {
 # Pull anything new on origin down (rebase --autostash so local auto-commits
 # never block it), then push the box's own auto-committed work back up so origin
 # stays a current off-box backup of the vault. (This is the delivery side of the
-# auto-commit Stop hook; it is NOT a phone-capture path — there is none.)
+# auto-commit Stop hook; it is NOT a phone-capture path - there is none.)
 #
 # Runs LAST and fully guarded: a git or credential failure must never stop the
 # daemon self-heal above. git writes progress to stderr on a normal run, which
 # trips the script-wide "Stop" policy, so we drop to Continue here and gate on
-# $LASTEXITCODE instead. Logs only on an actual change or error — a quiet
-# "already in sync" tick stays silent, per the no-heartbeat rule.
+# $LASTEXITCODE instead. Logs only on an actual change or error.
 # ---------------------------------------------------------------------------
 $prevEAP = $ErrorActionPreference
 $ErrorActionPreference = "Continue"
@@ -78,31 +342,49 @@ try {
     # branches" and can leave a stale index.lock that blocks later commits. If a
     # git op is in flight, skip this tick; the next one (<=5 min) retries.
     if (Test-Path (Join-Path $RepoRoot ".git\index.lock")) {
-        Write-WatchdogLog "SKIP git-sync - index.lock present (another git op in flight)"
-        return
-    }
-    $before  = (& git -C $RepoRoot rev-parse HEAD 2>$null)
-    $pullOut = (& git -C $RepoRoot pull --rebase --autostash origin main 2>&1)
-    if ($LASTEXITCODE -ne 0) {
-        Write-WatchdogLog "ERROR git-pull - $pullOut"
-        & git -C $RepoRoot rebase --abort 2>$null   # never leave a half-rebase
+        Write-Dedup 'git-sync' "SKIP git-sync - index.lock present (another git op in flight)"
     } else {
-        $after = (& git -C $RepoRoot rev-parse HEAD 2>$null)
-        if ($before -ne $after) {
-            Write-WatchdogLog "SYNC pull - new commits brought down from origin"
-        }
-        $ahead = (& git -C $RepoRoot rev-list --count origin/main..main 2>$null)
-        if ($ahead -and ([int]$ahead) -gt 0) {
-            $pushOut = (& git -C $RepoRoot push origin main 2>&1)
-            if ($LASTEXITCODE -ne 0) {
-                Write-WatchdogLog "ERROR git-push - $pushOut"
-            } else {
-                Write-WatchdogLog "SYNC push - $ahead local commit(s) sent to origin"
+        $before  = (& git -C $RepoRoot rev-parse HEAD 2>$null)
+        $pullOut = (& git -C $RepoRoot pull --rebase --autostash origin main 2>&1)
+        if ($LASTEXITCODE -ne 0) {
+            # Collapse git's multi-line complaint to one line so the log stays readable.
+            $msg = ($pullOut -join ' ') -replace '\s+', ' '
+            if ($msg.Length -gt 300) { $msg = $msg.Substring(0, 300) + '...' }
+            Write-Dedup 'git-sync' "ERROR git-pull - $msg"
+            & git -C $RepoRoot rebase --abort 2>$null   # never leave a half-rebase
+            # Abort is a no-op against an incoherent rebase dir - clear it outright.
+            if (Clear-StuckRebase) {
+                $retry = (& git -C $RepoRoot pull --rebase --autostash origin main 2>&1)
+                if ($LASTEXITCODE -eq 0) {
+                    Write-WatchdogLog "GIT sync recovered after clearing the stuck rebase"
+                    $State['err.msg.git-sync'] = ''
+                    $State['err.count.git-sync'] = 0
+                }
+            }
+        } else {
+            Clear-Dedup 'git-sync'
+            $after = (& git -C $RepoRoot rev-parse HEAD 2>$null)
+            if ($before -ne $after) {
+                Write-WatchdogLog "SYNC pull - new commits brought down from origin"
+            }
+            $ahead = (& git -C $RepoRoot rev-list --count origin/main..main 2>$null)
+            if ($ahead -and ([int]$ahead) -gt 0) {
+                $pushOut = (& git -C $RepoRoot push origin main 2>&1)
+                if ($LASTEXITCODE -ne 0) {
+                    $msg = ($pushOut -join ' ') -replace '\s+', ' '
+                    if ($msg.Length -gt 300) { $msg = $msg.Substring(0, 300) + '...' }
+                    Write-Dedup 'git-push' "ERROR git-push - $msg"
+                } else {
+                    Clear-Dedup 'git-push'
+                    Write-WatchdogLog "SYNC push - $ahead local commit(s) sent to origin"
+                }
             }
         }
     }
 } catch {
-    Write-WatchdogLog "ERROR git-sync - $($_.Exception.Message)"
+    Write-Dedup 'git-sync' "ERROR git-sync - $($_.Exception.Message)"
 } finally {
     $ErrorActionPreference = $prevEAP
 }
+
+Write-State $State

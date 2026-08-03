@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { brandFromParam, listHooks, listReferences, newId, nowIso, putHooks } from "@/lib/studio/store";
 import { mineHooks } from "@/lib/studio/hooks";
+import { requireCockpitRequest } from "@/lib/cockpitGuard";
 import type { StudioHook } from "@/lib/studio/types";
 
 export const dynamic = "force-dynamic";
@@ -23,6 +24,10 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
+  // CSRF — state-changing (rebuilds and persists the hook library).
+  const blocked = requireCockpitRequest(req);
+  if (blocked) return blocked;
+
   const brand = brandFromParam(new URL(req.url).searchParams.get("brand"));
   const refs = await listReferences(brand);
   if (refs.length === 0) {

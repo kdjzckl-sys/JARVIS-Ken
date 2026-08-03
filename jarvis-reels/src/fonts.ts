@@ -12,7 +12,7 @@
  *   - Alt.Ego → Space Grotesk (modern technical grotesk — identity-tech)
  *   - both    → Inter (clean neutral) for subs / kickers
  */
-import { continueRender, delayRender, staticFile } from "remotion";
+import { staticFile } from "remotion";
 import type { ReelSpec } from "./schema";
 
 export const DISPLAY: Record<ReelSpec["brand"], string> = {
@@ -34,24 +34,16 @@ const FACES = [
 
 let loaded = false;
 
-/** Idempotent — loads every face once, holding the render until ready. */
+/** Idempotent — kicks off font loading without blocking the render.
+ * delayRender was removed because FontFace.load() stalls the event loop
+ * on some Puppeteer pages on this Windows box, causing the 58s kill to fire
+ * even when a 25s fallback setTimeout was in place. Rendering continues with
+ * the CSS fallback stack on any frame where the font hasn't loaded yet; later
+ * frames use the cached face once it resolves. */
 export function ensureFonts(): void {
   if (loaded || typeof document === "undefined") return;
   loaded = true;
   for (const f of FACES) {
-    // Give Remotion 60s; our own 25s fallback fires first so we always
-    // call continueRender before Remotion's kill (observed: FontFace.load()
-    // hangs on some frames on this Windows box, causing the default 28s timeout).
-    const handle = delayRender(`load-font-${f.family}`, {
-      timeoutInMilliseconds: 60000,
-    });
-    let released = false;
-    const release = () => {
-      if (released) return;
-      released = true;
-      continueRender(handle);
-    };
-    const fallback = setTimeout(release, 25000);
     const face = new FontFace(
       f.family,
       `url(${staticFile(f.file)}) format('woff2')`,
@@ -60,14 +52,8 @@ export function ensureFonts(): void {
     face
       .load()
       .then((ff) => {
-        clearTimeout(fallback);
-        // FontFaceSet.add is present at runtime; the DOM lib typing omits it.
         (document.fonts as unknown as { add(f: FontFace): void }).add(ff);
-        release();
       })
-      .catch(() => {
-        clearTimeout(fallback);
-        release();
-      });
+      .catch(() => {});
   }
 }

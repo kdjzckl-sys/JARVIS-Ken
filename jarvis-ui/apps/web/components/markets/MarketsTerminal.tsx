@@ -159,7 +159,9 @@ export function MarketsTerminal({
             <AskKenny />
           </div>
           <div className="min-h-[28%] shrink-0">
-            <CommentaryPanel />
+            {/* quotes passed down, not re-fetched: the header rides this
+                component's existing 15s poll for zero extra requests. */}
+            <CommentaryPanel quotes={quotes} />
           </div>
           <div className="min-h-[24%] shrink-0 border-t pt-4" style={{ borderColor: "var(--accent-edge)" }}>
             <PodcastPanel />

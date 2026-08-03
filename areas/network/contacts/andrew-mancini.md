@@ -1,8 +1,10 @@
 ---
 name: Andrew Mancini
 network: college
+entry: sourced
 role: Principal, ATM Capital
 firm: ATM Capital
+how_kenneth_knows: ""
 how_met: school
 status: cold
 sourced: 2026-07-28

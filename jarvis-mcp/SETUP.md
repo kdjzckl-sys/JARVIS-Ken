@@ -19,6 +19,11 @@ Edit `.env`:
   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
   ```
   Copy the output into `.env`.
+- `JARVIS_REPO_ROOT` — **set this explicitly**, e.g. `C:\Users\lionelke\Downloads\JARVIS`.
+  Not optional in practice. The fallback resolves the root relative to the running
+  module, which is correct from `index.ts` but one level short from `dist/index.js`.
+  Left unset, the compiled build points at `jarvis-mcp/` and every vault tool
+  returns `(not found)` — with an HTTP 200 and nothing in the logs.
 
 ## 3. Run (dev)
 
@@ -71,22 +76,51 @@ After installing the service, the tunnel starts automatically with Windows and s
 3. Add header: `Authorization: Bearer <your-token>`
 4. Save — you should see the 5 tools listed
 
-## 6. Run as Windows Service (prod, non-cloudflare part)
+## 6. Add to Claude Code (local, no tunnel)
 
-The MCP server itself needs to stay running. Simplest: add it to the existing JarvisWatchdog pattern or run via NSSM.
+Claude Code reads `.mcp.json` at the repo root. The entry is already there:
 
-```powershell
-# Build first
-npm run build
-
-# NSSM (if installed)
-nssm install JarvisMCP node "C:\Users\lionelke\Downloads\JARVIS\jarvis-mcp\dist\index.js"
-nssm set JarvisMCP AppDirectory "C:\Users\lionelke\Downloads\JARVIS\jarvis-mcp"
-nssm set JarvisMCP AppEnvironmentExtra "JARVIS_MCP_TOKEN=<token>"
-nssm start JarvisMCP
+```json
+"jarvis": {
+  "type": "http",
+  "url": "http://127.0.0.1:3333/",
+  "headers": { "Authorization": "Bearer ${JARVIS_MCP_TOKEN}" }
+}
 ```
 
-Or: add a launcher+worker pair to the JarvisWatchdog config (same pattern as jarvis-voice/jarvis-tts).
+`${JARVIS_MCP_TOKEN}` resolves from the environment, so the token never lands in a
+committed file. Set it once at User scope to match `.env`:
+
+```powershell
+$t = (Get-Content .env | Select-String '^JARVIS_MCP_TOKEN=').ToString().Split('=',2)[1].Trim()
+[Environment]::SetEnvironmentVariable('JARVIS_MCP_TOKEN', $t, 'User')
+```
+
+Claude Code loads `.mcp.json` at startup — restart it to pick up the five tools.
+
+## 7. Run as a service (survives logon + crashes)
+
+Two pieces, both already installed:
+
+**`JARVIS-MCP` scheduled task** — runs `install\mcp-launch.ps1` at logon, hidden,
+no execution time limit, restart-on-failure 3× at 1-minute intervals. Same shape as
+`JarvisCockpit`. The launcher is idempotent and self-healing: it exits early if the
+port is already serving, frees a stale listener, and rebuilds `dist/` whenever
+`index.ts` is newer, so the task can never silently serve stale code.
+
+```powershell
+Start-ScheduledTask -TaskName "JARVIS-MCP"      # start now
+Get-Content install\mcp.log -Tail 20            # what the launcher did
+```
+
+**`JarvisWatchdog`** — covers the gap the logon-only trigger leaves: it checks every
+5 minutes and relaunches the task if the process is gone. Registered in
+`bin\jarvis-watchdog.ps1` under `$Services`, matched on the command line
+`jarvis-mcp\dist\index.js`. The launcher spawns node with **absolute** paths so that
+pattern matches — spawned with a bare `dist\index.js`, the command line carries no
+project name, the match fails, and the watchdog restarts a healthy server every tick.
+
+Restarts are logged to `runtime\watchdog.log`; a quiet tick logs nothing.
 
 ## Verification
 

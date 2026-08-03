@@ -1,0 +1,35 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "18 hours a month your coordinator spends rebuilding the same 6-task checklist from scratch — every closing.",
+  "cards": [
+    {
+      "text": "The client update. No rule for who sends it. It goes out when someone remembers. Two deals went cold this quarter waiting for a check-in that took 11 days.",
+      "sub": "Not a follow-up problem. A seam problem.",
+      "imagePrompt": "dark cinematic overhead shot of a single smartphone face-up on a matte black desk, one unread notification bubble, architectural overhead beam, no faces, minimal"
+    },
+    {
+      "text": "The vendor chain. Your title rep is in Maria's cell. The inspector is in an April thread. The lender is whoever emailed back fastest last deal.",
+      "imagePrompt": "dark cinematic flat-lay of four mismatched business cards on a dark surface, each slightly offset, single cool-white rim light, no text visible, minimal"
+    },
+    {
+      "text": "The compliance packet. The master template lives in a sent-mail folder. Your newest coordinator built their own from a prior deal. Three coordinators. Three versions.",
+      "imagePrompt": "dark cinematic three stacked manila folders on obsidian surface, slightly offset angles, single overhead beam, one open to blank white paper, deep shadow"
+    },
+    {
+      "text": "The post-close summary. MLS export to Excel. Excel to Word. Word attached to an email written from scratch. 45 minutes. Every closing.",
+      "imagePrompt": "dark cinematic overhead laptop on dark desk with blank spreadsheet columns visible, single desk lamp beam, architectural shadow, no faces"
+    }
+  ],
+  "outro": "Which of these kills the most time in your office? Comment the task — I'll map the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 3,
+  "caption": "18 hours a month. Not from hard work. From rebuilding what should already exist.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#realestate",
+    "#opsautomation",
+    "#transactioncoordinator",
+    "#smallbusiness",
+    "#agenticAI"
+  ]
+}

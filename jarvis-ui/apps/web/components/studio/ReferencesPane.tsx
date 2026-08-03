@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Brand, StudioReference } from "@/lib/studio/types";
+import { cockpitFetch } from "@/lib/cockpitFetch";
 
 /**
  * Stage 1 — the corpus. "Own" rows teach the engine Kenneth's voice; "reference"
@@ -36,7 +37,7 @@ export function ReferencesPane({
     setBusy(true);
     setMsg(null);
     try {
-      const r = await fetch(`/api/studio/references?brand=${brand}`, {
+      const r = await cockpitFetch(`/api/studio/references?brand=${brand}`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
@@ -62,7 +63,7 @@ export function ReferencesPane({
   };
 
   const remove = async (id: string) => {
-    await fetch(`/api/studio/references?brand=${brand}&id=${encodeURIComponent(id)}`, {
+    await cockpitFetch(`/api/studio/references?brand=${brand}&id=${encodeURIComponent(id)}`, {
       method: "DELETE",
     });
     onChanged();

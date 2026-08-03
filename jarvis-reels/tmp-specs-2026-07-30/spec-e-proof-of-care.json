@@ -1,0 +1,29 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "AI writes for you. You disappear.",
+  "cards": [
+    {
+      "text": "For decades, a long personal message cost hours. That time cost was the care signal — readers inferred effort, which inferred genuine investment. That inference is gone.",
+      "imagePrompt": "dark cinematic close-up of a fountain pen resting on a handwritten letter, single warm spotlight from above, blurred background, deeply desaturated palette, no readable text visible"
+    },
+    {
+      "text": "AI collapsed the cost to seconds. The output looks the same. The signal doesn't transfer. Recipients feel the gap even when they can't name it.",
+      "sub": "Outsourced character doesn't travel.",
+      "imagePrompt": "dark cinematic split composition — left: warm-lit handwritten note with analog texture, right: cool blue-white screen showing dense AI-generated text. Minimal. No faces. Architectural framing."
+    },
+    {
+      "text": "Brotherhood is where Alt. Ego draws this line. Commitments, missions, your score in the inner circle — system-verified, not self-reported. Accountability that costs something real.",
+      "imagePrompt": "dark cinematic high-fidelity UI mockup of the Alt. Ego Brotherhood feed — mission cards with verification indicators, inner circle score display, dark glass aesthetic, electric violet accents, no faces, product-reveal composition"
+    }
+  ],
+  "outro": "Save this · act on it. Waitlist in bio.",
+  "secondsPerCard": 3.2,
+  "caption": "AI writes for you. You disappear.\nWhen effort costs nothing, the care signal collapses. Readers feel it even when they can't name it. Brotherhood is the layer Alt. Ego built for character that can't be outsourced.\n→ Waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#identityintelligence",
+    "#selfdevelopment",
+    "#egodevelopment"
+  ]
+}

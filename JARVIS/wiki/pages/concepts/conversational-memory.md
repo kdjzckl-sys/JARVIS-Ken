@@ -2,11 +2,11 @@
 title: Conversational Memory
 type: concept
 created: 2026-06-15
-last_updated: 2026-06-15
-sources: [2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-30-optimization-dynamics-imprint-semantic-specificity-in-contra, 2026-07-14-ragu-a-multi-step-graphrag-engine-with-a-compact-domain-adap]
+last_updated: 2026-07-30
+sources: [2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-30-optimization-dynamics-imprint-semantic-specificity-in-contra, 2026-07-14-ragu-a-multi-step-graphrag-engine-with-a-compact-domain-adap, 2026-07-30-ai-assisted-knowledge-access-for-legacy-enterprise-asset-man, 2026-07-30-multimodal-hybrid-retrieval-augmented-generation-for-scienti, 2026-07-30-retrieval-augmented-generation-in-llms-for-mental-health-qua, 2026-07-30-three-sides-of-retrieval-factorial-evidence-for-document-sid, 2026-07-30-when-thinking-before-retrieval-hurts-tracebound-diagnostics]
 tags: [llm, retrieval, memory, jarvis]
 status: stub
-last_updated: 2026-06-16
+last_updated: 2026-07-30
 ---
 
 # Conversational Memory
@@ -47,6 +47,76 @@ A third architecture alongside verbatim chunks and E-mem: Knowledge Graph Retrie
 **Relationship to E-mem:** E-mem preserves context fidelity within episodic segments; GraphRAG extracts and de-noises entities across documents. They are orthogonal layers — a production system could use all three.
 
 RAGU (arXiv:2607.11683) is pip-installable, MIT-licensed, single-GPU — the lowest deployment barrier of any architecture documented here.
+
+## Semantic enrichment for legacy enterprise data (2026-07-30-ai-assisted-knowledge-access-for-legacy-enterprise-asset-man)
+
+A fourth architecture dimension, orthogonal to the verbatim-chunk / E-mem / GraphRAG triad: **data preparation quality as the upstream retrieval lever**. Pilot study of hybrid retrieval on legacy enterprise asset management platforms (energy utilities); three retrieval modes: vendor doc QA, ODS schema QA, UI how-to QA.
+
+Core finding: semantic enrichment of source data (adding table/field descriptions, normalizing acronyms across sources, indexing representative row-level context) is the primary quality lever — results: Precision@5 0.56→0.72, MRR 0.43→0.58, median task completion 14.2→8.3 min (small sample, self-caveated).
+
+**Relationship to verbatim-chunk rule:** additive and upstream. The verbatim-chunk finding governs what to store (raw text, not distilled facts). This finding governs what the raw text *says* — verbatim chunks of poorly-labeled legacy database tables retrieve poorly regardless of chunk strategy; enrichment fixes the label quality before retrieval begins. Both interventions are independently valuable.
+
+**Relationship to E-mem and GraphRAG:** E-mem preserves context fidelity within episodic segments (schema-agnostic). GraphRAG extracts entity-linked graphs (entity quality depends on label quality). Semantic enrichment is the lowest-level intervention — it improves both flat-index retrieval and graph extraction quality by making the underlying text more semantically dense and normalized.
+
+**Application to JARVIS:** wiki source pages are already relatively well-labeled (agent briefs follow consistent schemas, sources have frontmatter). The enrichment gap is in raw data ingested from external client systems — EHR table exports, RE database schemas, legacy EAM tool docs. If JARVIS ever processes such data for Auctus client RAG builds, semantic enrichment (describe every field in business terms, normalize domain acronyms) is the data-prep gate before tuning the retrieval stack.
+
+## Multimodal hybrid retrieval (2026-07-30-multimodal-hybrid-retrieval-augmented-generation-for-scienti)
+
+A fifth architecture dimension: **multimodal ingestion + hybrid lexical-semantic fusion** for document corpora containing non-text elements. arXiv:2607.24799 proposes combining a VLM-based ingestion pipeline with HNSW + GIN + RRF + Cross Encoder retrieval for scientific document QA.
+
+Key finding: **load-bearing** — 157% improvement in retrieval quality over a Naive-RAG baseline with only 50 ms additional latency. Open-source Qwen2-VL-2B-Instruct achieves BERTScore comparable to cloud-based models. Abstract only.
+
+Two distinct contributions here:
+- **Ingestion layer** (new to the wiki): Qwen2-VL-2B-Instruct generates textual summaries of tables and figures at ingest time, making non-text elements searchable. See [[multimodal-rag]].
+- **Retrieval layer** (validates + extends existing JARVIS stack): HNSW + GIN + RRF + Cross Encoder. JARVIS already runs ripgrep (sparse) + fastembed (dense) + RRF. The Cross Encoder reranking step is documented here as a noise-reduction refinement not yet in the JARVIS pipeline. See [[hybrid-retrieval]].
+
+**Relationship to verbatim-chunk rule:** orthogonal at the ingestion layer. The verbatim-chunk finding governs *text* chunks (raw text > distilled summaries). Multimodal ingestion applies to *non-text* elements — tables and figures that would otherwise be absent from the index entirely. Adding VLM summaries of figures doesn't replace verbatim text storage; it fills gaps the verbatim approach structurally misses.
+
+**Relationship to semantic enrichment:** orthogonal and complementary upstream. Semantic enrichment (from 2026-07-30-ai-assisted-knowledge-access-for-legacy-enterprise-asset-man) adds business-term descriptions and acronym normalization to existing text fields. Multimodal ingestion converts previously invisible non-text elements into text. Both are data-prep interventions before retrieval begins, addressing different coverage gaps.
+
+**Relationship to GraphRAG:** orthogonal. GraphRAG extracts entity-linked graphs from text for multi-hop traversal. Multimodal ingestion converts non-text elements to text so that both flat-index retrieval (hybrid retrieval) and graph extraction can see them. Multimodal ingestion sits upstream of both.
+
+**Application to JARVIS:** the existing hybrid recall system (ripgrep + fastembed + RRF) operates on plain text. Agent briefs and wiki source pages are text-only — no gap currently. If Auctus client builds ever ingest document corpora with tables or figures (healthcare EHR protocols, RE lease tables, energy ops manuals), multimodal ingestion would be the data-prep gate before plugging into the existing retrieval stack.
+
+## Safety-critical RAG design (2026-07-30-retrieval-augmented-generation-in-llms-for-mental-health-qua)
+
+A sixth axis, orthogonal to all retrieval-quality dimensions: **the appropriate design response to RAG's sensitivity/specificity trade-off in safety-critical classification tasks**. arXiv:2607.24817 evaluates RAG in [[wysa]] (a DMHI chatbot) across 6 LLMs using clinician-annotated crisis-intent data (self-harm, abuse, panic).
+
+Finding: RAG raises false alarms but improves recall, precision, accuracy, and F1. Authors characterize the false-alarm increase as consistent with safety-critical design — "flagged cases are routed to additional review rather than acted on directly." When the downstream action on a flag is human review (not automated consequence), sensitivity beats specificity. See [[rag-safety-critical-design]].
+
+**Relationship to prior RAG axes:** fully orthogonal. The verbatim-chunk finding governs what to store. E-mem governs multi-agent episodic context integrity. Embedding norm semantics provide a free calibration signal. GraphRAG covers multi-hop entity retrieval. Semantic enrichment governs data-prep quality. Multimodal ingestion extends coverage to non-text elements. This axis addresses none of those — it governs the *design intent* for a RAG classifier's performance target, independent of the retrieval stack underneath it.
+
+**Application to JARVIS:** JARVIS dispatch does not currently include a safety-critical classification layer. Relevant if a sentinel/triage layer is ever added (e.g., a compliance gate on Auctus client-facing outputs that routes flagged outputs to Kenneth for review before delivery). In that context, high-recall RAG with human-gated escalation is the correct metric target.
+
+## ToC-guided page retrieval (2026-07-30-three-sides-of-retrieval-factorial-evidence-for-document-sid)
+
+A seventh architecture dimension: **document-side structural indexing** via zero-LLM-cost ToC inference. arXiv:2607.24781 introduces ToC-guided page retrieval: headings are inferred from visual formatting (no LLM calls per document), embedded as a parallel index alongside body text, and used to retrieve full page sections rather than sub-chunks within matched sections. Contrast with prior heading-based retrieval (Jeong et al., 2025), which requires multiple LLM calls per document and returns sub-chunks.
+
+**load-bearing** (2026-07-30-three-sides-of-retrieval-factorial-evidence-for-document-sid): Factorial experiment across 1,280 conditions on 8 enterprise documents — ToC is a significant main effect on answer quality (d = +0.41, p = 0.031), with largest gains in completeness (+0.40) and usefulness (+0.40). Combined with answer-side verification, ToC outperforms query-side decomposition + verification (d = +0.32, p = 0.036). ToC contributes 20% of citations while adding only 2.9 pages per query. 480-condition sensitivity analysis: no significant parameter effects (all p > 0.38) — defaults are near-optimal. Abstract only; full paper not clipped.
+
+The paper's core claim is that document-side, query-side, and answer-side RAG enhancements are **complementary** — a three-way interaction not previously studied empirically. The factorial design isolates each side's contribution and confirms all three interact additively rather than redundantly.
+
+**Relationship to verbatim-chunk rule:** orthogonal at the chunking layer. The verbatim-chunk finding governs text *content* (raw text > distilled summaries). ToC-guided retrieval governs *structural unit* — which document section to retrieve (full page section vs sub-chunk) based on heading inference from visual formatting. Both apply simultaneously: a verbatim-chunk retriever operating over ToC-indexed page sections.
+
+**Relationship to semantic enrichment:** orthogonal. Semantic enrichment (2026-07-30-ai-assisted-knowledge-access-for-legacy-enterprise-asset-man) improves label quality on existing text fields. ToC-guided retrieval preserves structural document organization at retrieval time. The former is a data-prep intervention; the latter is a chunking and indexing intervention. Both are upstream of embedding and retrieval, addressing different quality gaps.
+
+**Relationship to hybrid retrieval:** the ToC approach adds a structural heading index alongside the body text index — a form of parallel indexing that pairs naturally with hybrid retrieval (lexical + semantic). The heading index exposes structure; the body index covers content; fusion integrates both.
+
+**Relationship to GraphRAG:** GraphRAG extracts entity-relationship graphs for multi-hop entity-linked traversal. ToC-guided retrieval preserves hierarchical document section structure for structure-aware single-hop retrieval. They address different structural properties — entities vs sections — and are orthogonal.
+
+**Application to JARVIS:** JARVIS wiki source pages carry markdown heading structure (`## Key claims`, `## Connections`, `## Summary`, etc.). ToC-guided parallel heading indexing applied to the Obsidian vault would enable structure-aware retrieval by section label, not only by body content. The zero-LLM-cost property makes this cheap to deploy. Not yet implemented; documented as a candidate upgrade to the ripgrep + fastembed + RRF pipeline for structured document sources. See [[toc-guided-retrieval]].
+
+## Adaptive KG retrieval: "thinking before retrieval" as a control problem (2026-07-30-when-thinking-before-retrieval-hurts-tracebound-diagnostics)
+
+An eighth architecture dimension, orthogonal to all prior retrieval-quality and design-intent axes: **adaptive controller failure as a distinct layer above the retrieval stack**. arXiv:2607.24800 introduces TraceBound, a lightweight diagnostic for ARK-style adaptive retrieval on text-rich knowledge graphs. ARK-style retrieval is a controller loop: search → inspect entity neighborhoods → revise action → stop when evidence is sufficient. TraceBound adds a compact query profile before retrieval and short trace hints after observable failure symptoms, keeping graph data, tools, gold labels, and ranking metrics fixed.
+
+**load-bearing**: profile- and trace-conditioned adaptive conditioning consistently reduces retrieval quality under open-weight controllers, even though it improves step-level inspectability. TraceBound localizes the degradation to three failure modes: (1) repeated calls — agent cycles on the same query without progress; (2) zero-result calls — agent queries graph regions with no matching entities; (3) misallocated exploration budget — depth vs. breadth tradeoff miscalibrated for the query type. Stricter interaction budgets shorten trajectories without repairing the underlying policy.
+
+The central claim: "thinking before retrieval" must be evaluated as a control problem over action selection, not a prompt-format change. Inspectability and retrieval quality are not automatically co-optimized by adding trace hints. Abstract only; full paper not clipped; STaRK validation and held-out subset results not numerically cited in the clip.
+
+**Relationship to prior axes:** fully orthogonal to all seven prior architecture dimensions. The prior axes govern what to store (verbatim vs extracted), how to preserve context fidelity (E-mem), how to calibrate embeddings (norm semantics), how to extract entity-linked graphs (GraphRAG), how to improve data-prep quality (semantic enrichment), how to cover non-text elements (multimodal ingestion), how to tune the sensitivity/specificity trade-off in safety-critical classification (safety-critical RAG design), and how to preserve document structure for structure-aware retrieval (ToC-guided retrieval). This axis is none of those — it governs the adaptive **controller policy** that operates *on top of* a retrieval stack, and documents the failure mode when that policy is miscalibrated. A system can have perfect verbatim storage, optimal graph extraction, lossless multimodal ingestion, and ToC-aware chunking, and still fail at the adaptive controller layer.
+
+**Application to JARVIS:** the JARVIS recall system is single-pass hybrid (ripgrep + fastembed + RRF) — not an ARK-style adaptive loop. The TraceBound failure mode is a design risk, not a current problem. It becomes relevant if JARVIS ever upgrades to an adaptive retrieval loop over the wiki graph: in that scenario, any profile/trace conditioning must be validated against a quality benchmark (STaRK or equivalent), not just inspectability metrics. See [[adaptive-kg-retrieval]].
 
 ## TODO sources
 

@@ -1,0 +1,29 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "Three worlds. One brain. Four graphs.",
+  "cards": [
+    {
+      "text": "Most productivity tools give you three separate apps. Habit tracker. Goal setter. Social layer. No shared model underneath — they don't know each other.",
+      "imagePrompt": "dark cinematic overhead view of three disconnected glowing app icons on a matte black surface, each isolated in its own light cone, no connection lines between them, desaturated, architectural"
+    },
+    {
+      "text": "Alt. Ego runs one substrate: Identity Graph, Capability Graph, Commitment Graph, Social Graph. The three worlds — Astra, Higher-Self, Brotherhood — are surfaces over one shared model.",
+      "sub": "System computes. LLM explains.",
+      "imagePrompt": "dark cinematic high-fidelity UI mockup of Alt. Ego — central four-node graph visualization with interconnected edges glowing violet-cobalt, dark glass interface, ambient light radiating from the center cluster, no faces, product-reveal composition"
+    },
+    {
+      "text": "Every Astra insight updates your Brotherhood standing. Every Higher-Self trajectory updates your Astra alignment. One model. Three surfaces. Nothing siloed.",
+      "imagePrompt": "dark cinematic split UI mockup — left: Alt. Ego Astra dashboard with identity data, right: Brotherhood feed with mission cards — connected by a subtle flowing data line in electric violet, dark and cinematic, no faces"
+    }
+  ],
+  "outro": "Save this · screenshot it. Waitlist in bio.",
+  "secondsPerCard": 3.0,
+  "caption": "Three worlds. One brain. Four graphs.\nMost apps give you disconnected tools. Alt. Ego runs a single substrate — Identity, Capability, Commitment, Social graphs — that all three worlds share. One model. Three surfaces.\n→ Waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#identityintelligence",
+    "#knowyourself",
+    "#egodevelopment"
+  ]
+}

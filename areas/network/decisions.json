@@ -1,0 +1,25 @@
+{
+  "updated": "2026-08-01T19:15:38-04:00",
+  "decisions": {
+    "cheryl-glory:0": {
+      "decision": "hold",
+      "decided_at": "2026-08-01",
+      "note": "",
+      "kpi": {
+        "sent_at": null,
+        "replied_at": null,
+        "call_booked_at": null
+      }
+    },
+    "chris-droussiotis:0": {
+      "decision": "hold",
+      "decided_at": "2026-08-01",
+      "note": "",
+      "kpi": {
+        "sent_at": null,
+        "replied_at": null,
+        "call_booked_at": null
+      }
+    }
+  }
+}

@@ -1,8 +1,10 @@
 ---
 name: Alison Kruse
 network: s-and-t
+entry: sourced
 role: Director, Sustainable Banking Solutions Group — Bank of America
 firm: Bank of America
+how_kenneth_knows: ""
 how_met: school
 status: cold
 sourced: 2026-07-28

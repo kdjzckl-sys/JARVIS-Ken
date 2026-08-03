@@ -17,37 +17,291 @@ at risk: <what breaks this>
 
 ## Events
 
-_(still empty — no Hall Street Fund event has a real name or a real date yet, so
-`pirate` has not invented one. The 2026-07-29 run worked general-interest first
-touches only.)_
+_(still no Hall Street Fund event with a real name and date — `pirate` has not
+invented one and will not. **But the second half of the constraint broke on
+2026-07-29:** Seton Hall's published fall 2026 calendar is now in this file, so
+the date is no longer a blind guess. See "Fall 2026 — the real calendar" below.)_
 
-**This is the binding constraint on the whole pipeline.** Everything else is
-solved: there are eight verified alumni in `pipeline.md`, three of them already
-warm. What is missing is a date to invite them to. A first touch that says "this
-fall, date TBD" converts materially worse than one that says "Thursday, October
-15, 6:00pm, 45 minutes." Kenneth should fill the two blanks below before the
-first drafts go out, or accept the lower reply rate knowingly.
+**What `pirate` still needs from Kenneth (now one field, not two):**
 
-**What `pirate` needs from Kenneth to unblock (two fields, five minutes):**
+1. ~~A date, or even a date window~~ → **substantially unblocked.** Stillman's own
+   fall 2026 speaker series runs **6:00–7:00 p.m. in Bethany Hall Room 118**, and
+   the taken dates are known. Four deconflicted Wednesday 6 p.m. slots are listed
+   below. Kenneth picks one and confirms the fund can hold the room.
+2. **The audience number — still open, still blocking.** How many analysts and PMs
+   actually sit in the room? Every draft carries `[FILL: N]` because `pirate` will
+   not invent a headcount. The fund now has three *sourced* numbers to lean on
+   instead (**$155k AUM**, four CFA Research Challenge titles, 850 students/sem
+   through the trading room), so a draft is no longer naked without it — but the
+   headcount is the single line that makes the room feel real to an alum.
 
-1. **A date, or even a date window**, for the fund's first fall speaker slot —
-   whatever the fund's regular meeting night is, plus a week.
-2. **The audience number.** How many analysts and PMs actually sit in the room?
-   Every draft in this pass carries a `[N]` placeholder because `pirate` will not
-   invent a headcount, and "our club" is exactly the phrasing that gets ignored.
+Every draft in the 2026-07-29 brief carries `[FILL: date]` and `[FILL: N]` as
+explicit placeholders. One find-and-replace each.
 
-Once both exist, the drafts in the run brief become materially stronger with a
-one-line find-and-replace each.
+## Fall 2026 — the real calendar (published, sourced, not invented)
+
+Pulled from Seton Hall's official events calendar (LiveWhale) on 2026-07-29.
+These are **actual published dates**, and they do two jobs: they show the house
+format Stillman already uses, and they show which evenings are already taken.
+
+### "Stillman Speaks" — the school's own speaker series
+
+Consistent format: **6:00–7:00 p.m., Bethany Hall Room 118** (one virtual).
+
+| Date | Day | Speaker | Location |
+|---|---|---|---|
+| Sept 30, 2026 | Wed | Debra Lee Surface, Ph.D. | Bethany Hall 118 |
+| Oct 5, 2026 | Mon | Katri Nousianen, Ph.D. | Virtual |
+| **Oct 21, 2026** | **Wed** | **Elven Riley** | Bethany Hall 118 |
+| Oct 28, 2026 | Wed | Ben Pincus, M.B.A. | Bethany Hall 118 |
+| Nov 2, 2026 | Mon | Giacomo Santangelo, Ph.D. | Bethany Hall 118 |
+| Nov 9, 2026 | Mon | Eleanor Xu, Ph.D. | Bethany Hall 118 |
+
+Sources: https://events.shu.edu/event/49571-stillman-speaks-with-debra-lee-surface-phd ·
+https://events.shu.edu/event/49673-stillman-speaks-with-elven-riley ·
+https://events.shu.edu/event/49672-stillman-speaks-with-ben-pincus-mba ·
+https://events.shu.edu/event/49671-stillman-speaks-with-eleanor-xu-phd
+
+**Why this matters more than it looks.**
+
+1. **It sets the format.** A 45–60 minute evening talk at 6 p.m. on campus is
+   exactly what Stillman already runs. A Hall Street Fund speaker slot at
+   **6:00–7:00 p.m. on a Wednesday in Bethany Hall** is not a student club
+   improvising — it is the house pattern. Say that in the invite.
+2. **It shows the open slots.** Stillman has **not** programmed these Wednesdays:
+   **Oct 7, Oct 14, Nov 4, Nov 11 (2026).** Those are the four candidate dates for
+   the fund's first fall speaker night, in rough order of preference (Oct 14 gives
+   the most lead time without running into midterms; Nov 4 is the safest fallback).
+3. **Oct 21 is a person, not just a date.** **Elven Riley** designed the Center for
+   Securities Trading, is the academic advisor for Finance / FinTech / Mathematical
+   Finance, and authored the O'Brien Colloquium agenda. He is the single most
+   useful internal ally the fund has, and he is standing in a room on Oct 21.
+   Kenneth should be in that room, and should use it to ask for two things: the
+   alumni class-year confirmations blocking `unverified.md`, and the mentor roster.
+
+### Other fall 2026 Seton Hall dates worth knowing
+
+- **Generaciones Gala — Friday, Oct 16, 2026, 7–11 p.m., Cipriani Wall Street,
+  55 Wall Street, New York.** A Seton Hall alumni event **in the financial
+  district**. Not the fund's event and not one to crash, but it is (a) a hard
+  conflict for any NYC-based alum that week and (b) evidence that Advancement
+  already convenes Seton Hall alumni on Wall Street. Worth asking Advancement who
+  from markets attends.
+  Source: https://events.shu.edu/alumni/event/49297-generaciones-gala
+
+### Annual Finance Networking Forum — the fund's best recurring harvest
+
+Hosted by the **Stillman School with The Career Center**, in the **Jubilee Hall
+Atrium**, reliably in **early October**:
+
+- **Tuesday, October 4, 2023** — 130+ students, 55 industry professionals.
+- **Wednesday, October 9, 2024** — 140+ students, 50+ professionals and alumni.
+
+Sources: https://www.shu.edu/career-center/news/seton-hall-students-alumni-and-professionals-connect.html ·
+https://www.shu.edu/business/news/seton-halls-annual-finance-networking-forum-a-resounding-success.html
+
+**A fall 2026 edition is not yet on the published calendar — do not assume one.**
+But the pattern is two years deep and early-October, which means it probably
+collides with the fund's own best speaker dates. Kenneth should confirm the 2026
+date with the Career Center *before* fixing the fund's night, and should not
+schedule against it — it is a room containing 50+ alumni who have already agreed
+to come to campus for free. **This forum produced Lauren Galan '20 (Goldman Sachs
+Global Markets), now the highest-fit cold name in the pipeline.** Every future
+edition should be read the week it publishes.
+
+### Seton Hall University–FWA Mentoring Program
+
+Financial Women's Association partnership with a **fall kickoff** (Oct 3 in 2023),
+pairing women finance professionals with Seton Hall mentees.
+Source: https://www.fwa.org/seton-hall-university-fwa-mentoring-program-fall-kickoff-inspires-the-next-generation
+
+This is a standing roster of finance professionals who have *already volunteered
+time to Seton Hall students* — the same argument as the Stillman Mentorship
+Program below, and the natural partner for a **women-in-markets panel**, which is
+a format the fund has not offered and which Glory, Kruse, Reddy and Galan could
+fill on their own.
+
+## PROPOSED — BlackRock Alumni Panel (the fund's best fall 2026 play)
+
+```
+### Hall Street Fund — BlackRock Alumni Panel — [FILL: Wed Oct 14 or Wed Nov 4, 2026]
+format: panel (single-firm alumni panel, 3-4 alumni + 1 moderator)
+duration: 45 min + 15 min informal
+location: Bethany Hall Room 118, 6:00-7:00 p.m. (Stillman's house format) — or Zoom
+audience: [FILL: N] Hall Street Fund analysts and PMs running a $155k live book
+need: 3 panelists + Kenneth or a Leadership Board member moderating
+confirmed: none yet — drafts I, J, L written; Reddy already has Draft B
+at risk: nothing structural. This format has already run at Seton Hall.
+```
+
+**This is not a speculative format. Seton Hall already ran it.** The 16th Annual
+O'Brien Colloquium (**Wed. Feb 28, 2024**) featured a **BlackRock alumni guest panel**
+with four Seton Hall alumni on it: **Sean McLain '05** (VP, Fixed Income Investments),
+**Gregory Rosta '98 / M.B.A.+J.D. '02** (Global Head of Electronic Communications
+Surveillance), **Jennifer Taboada '05** (now Invesco), and **Vina Reddy '17**.
+Source: https://www.shu.edu/alumni/news/annual-jim-and-judy-obrien-capital-markets-colloquium.html
+
+Four reasons this outranks every solo speaker ask currently drafted:
+
+1. **All four have already said yes to this exact format, at this exact university.**
+   The ask is "do the thing you already did, for the fund specifically."
+2. **It is the cheapest ask per head.** No deck, no solo prep, 45 minutes, three
+   other people carrying the conversation. Panel seats sit at #2 on the
+   cheapest-to-costliest list below; a solo campus talk sits at #4.
+3. **One invite sequence fills four slots.** Every other draft in the file fills one.
+4. **The seats are genuinely different from each other** — buy-side fixed income,
+   surveillance/compliance, advisor consulting, COO/operations. That is a real panel,
+   not four people saying the same thing. It also happens to cover tiers 1, 3 and 5
+   of the fund's target-seat list in a single evening.
+
+**Sequencing.** Send to McLain (best seat) and Rosta (highest likely yes-rate) first;
+use whichever replies first as the anchor for the rest — "Sean's confirmed" converts
+far better than a cold open. Reddy is the safety net: she is on the Alumni Board, she
+is the most engaged name in the file, and she already has a draft written (Draft B).
+
+**Do not schedule this against the Finance Networking Forum** (early October, unconfirmed
+for 2026) — see below. **Nov 4** is the safer of the two candidate dates for that reason.
+
+## 2026-08-02: the virtual alumni panel is now the SECOND proven format, and it is cheaper
+
+The BlackRock panel below established that Seton Hall convenes single-firm alumni panels.
+A second, independent precedent was found this pass, and it is cheaper than the first:
+
+**The Buccino Leadership Institute ran a VIRTUAL alumni panel on Friday, March 13, 2026,
+with SEVEN Seton Hall alumni on it** — Mario Damasceno '18, Andrew Felbinger, Andrea Hebel
+'24, Cristina Hill '20, **Alison Kruse '15**, Ian Mehok '11 and Jessica Moran '23.
+Source: https://www.shu.edu/leadership/news/the-buccino-leadership-institute-connects-students-with-alum.html
+
+Three consequences, in order of how much they change the fund's plan:
+
+1. **Kruse is no longer a cold name.** She has said yes, recently, unpaid, to a Seton Hall
+   *virtual alumni panel* — which is precisely the product the fund is selling. She is a
+   Director in **Bank of America's Global Corporate & Investment Bank** and sits on the
+   Alumni Board. She should be the **anchor invite** for the fall panel, ahead of the
+   BlackRock names, because her yes is the most recently demonstrated one in the file.
+   **Draft Q.**
+2. **Two of the seven are already in this CRM** (Kruse, Felbinger) out of a pool of seven.
+   That hit rate says the Buccino alumni network overlaps the fund's target population far
+   more than the Alumni Board did, and it is a roster the fund can ask for internally.
+3. **Seven alumni on one virtual panel sets the ceiling.** The fund has been planning
+   3–4-person panels. Seton Hall has run seven. If the fall panel comes up short on
+   headline seats, breadth is an acceptable substitute and there is house precedent for it.
+
+**Virtual costs the alum a calendar hour and nothing else** — no travel, no parking, no
+South Orange on a weeknight. It now sits at #2 on the cheapest-to-costliest list, tied with
+the in-person panel seat, and it is the correct default offer for anyone outside NJ/NY —
+which now includes **Felbinger (San Francisco)**, Wright (Nashville) and Keller (California).
+
+## PROPOSED — "The Seat Before the Seat" — markets panel, fall 2026 (added 2026-08-02)
+
+```
+### Hall Street Fund - Markets Alumni Panel - Wed Nov 4, 2026
+format: panel (mixed-firm alumni panel, 3-4 alumni + 1 moderator) - Zoom or Bethany Hall 118
+duration: 45 min + 15 min informal
+location: Bethany Hall Room 118, 6:00-7:00 p.m., or Zoom - offer both, let them pick
+audience: [FILL: N] Hall Street Fund analysts and PMs running a $155k live book
+need: 3 panelists + Kenneth or a Leadership Board member moderating
+confirmed: none - Drafts P, Q, R written
+at risk: nothing structural. Two independent Seton Hall panel precedents now exist.
+```
+
+**Why this sits alongside the BlackRock panel rather than replacing it.** The BlackRock panel
+is a *single-firm* panel and its strength is that all four panelists already did it together.
+This one is a *mixed-seat* panel and its strength is range: **Kruse** (DCM / sustainable
+finance at a bulge-bracket CIB), **Felbinger** (four years on the Barclays interest-rate swaps
+desk, now seed VC), **De Almeida** (legal architecture of a **$120B insurance general
+account**). Three seats, three firms, three genuinely different answers to "what does your
+day look like" — and none of them is the wealth-management talk the February Colloquium
+already covers.
+
+Run whichever fills first. The invites do not conflict: Kruse is the only name that appears
+in both plays, and she is the anchor of this one.
+
+## PROPOSED — "How an Endowment Actually Allocates" (added 2026-07-31)
+
+```
+### Hall Street Fund — Endowment Allocation Session — Wed Oct 14 or Wed Nov 4, 2026
+format: Zoom speaker (the alum is in Nashville — on-campus was never available)
+duration: 30-45 min + Q&A
+audience: [FILL: N] Hall Street Fund analysts and PMs running a $155k live book
+need: 1 speaker
+confirmed: none — Draft M written, not yet sent
+at risk: nothing. Single speaker, cheapest realistic format, no room booking required.
+```
+
+**Why this event exists and why it is not just another speaker slot.** The Hall Street
+Fund is the research arm of a student-managed fund that runs **a slice of Seton Hall's
+own endowment** through BFIN 1004/1005. **Matthew W. Wright '89, CFA** was **Vice
+Chancellor for Investments and Chief Investment Officer of Vanderbilt University**, where
+he ran a **$3.9 billion** endowment with a twenty-person team, and he now runs an OCIO
+firm built to give smaller institutions that same capability. He is the only person in
+the entire pipeline whose job has been *the same job as the fund's*, several orders of
+magnitude larger.
+
+He also delivered Seton Hall's **Baccalaureate Commencement address to the Class of
+2017** — a demonstrated, unpaid, top-of-house yes to this university.
+
+**This event needs no room, no date negotiation with Stillman, and no travel.** It is the
+lowest-friction event in this file and it should be the first one Kenneth tries to close.
+
+## Calendar risk flagged 2026-07-31 — CONFIRM BEFORE RELYING ON OCT 21
+
+A search summary of a Stillman alumni-reception post refers to a reception "celebrating
+the legacy of beloved finance professors **Tony Loviscek and Elven Riley**, who are
+**retiring**," held **June 26 at MoonShine Supper Club in Millburn**. `pirate` could not
+reach a primary Seton Hall source for this and is **not recording it as fact.**
+
+It matters anyway, because two load-bearing assumptions in this file rest on Riley:
+
+1. The **Oct 21, 2026 "Stillman Speaks with Elven Riley"** slot is listed above as the
+   fund's best internal-ally opportunity of the semester — the room where Kenneth asks for
+   the class-year confirmations and the mentor roster.
+2. Riley designed the Center for Securities Trading, authored the O'Brien Colloquium
+   agenda, and advises Finance / FinTech / Mathematical Finance.
+
+If he is retiring, the Oct 21 event may be a **valedictory** rather than a working
+session — which makes it a *better* room to be in and a *worse* room to make asks in, and
+it means the internal-ally relationship needs a successor. **Kenneth can settle this in one
+question to the department.** Do not build a sourcing plan on Riley's availability until he
+does.
+
+## Recurring alumni-calendar anchors added 2026-07-31
+
+Not the fund's events; recorded because they are when Advancement already has markets
+alumni in a room, and because scheduling against them wastes an ask.
+
+- **Many Are One Alumni Awards Gala** — the **39th** was **June 5, 2026**. Annual, early June.
+- **Alumni Reunion** — **June 6, 2026** (third annual).
+- **Alumni Golf Outing** — **June 8, 2026** (second annual).
+  Source: https://www.shu.edu/alumni/news/seton-hall-alumni-weekend-2026.html
+- **Stillman Summer Alumni Reception** — held **June 26** at MoonShine Supper Club, Millburn.
+
+The June cluster is the mirror image of the February Colloquium: the Colloquium is where
+markets alumni come to *campus*, and June is where alumni come to be *honoured*. Neither
+has produced a markets name yet — the 2026 honourees are signworks, trucking and food
+distribution — but the gala roster is worth reading each spring for the same reason the
+Colloquium agenda is worth reading each February.
 
 ## Standing formats worth offering
 
 Ordered cheapest-to-costliest for the alum — always give a smaller yes as fallback:
 
 1. **Judge one stock-pitch round** — ~30 min, remote, zero prep.
-2. **Panel seat** — 45 min, 3–4 alumni, moderated, no solo prep.
+2. **Panel seat** — 45 min, 3–4 alumni, moderated, no solo prep. **Proven at Seton
+   Hall twice — the Feb 2024 BlackRock panel (in person) and the March 13, 2026 Buccino
+   alumni panel (virtual, seven alumni).** The **virtual** variant is the cheaper of the
+   two and is the correct default for any alum outside NJ/NY.
 3. **Zoom speaker** — 30–45 min on their seat + Q&A.
 4. **On-campus speaker** — South Orange, evening, travel cost is real.
 5. **Desk trek / office host** — Manhattan, they host students. Warmest relationships only.
+
+**A sixth format, added 2026-07-30 — the vendor workshop.** Not an alumni favour and
+not a speaker slot: a **Bloomberg terminal / functionality workshop** for the analyst
+cohort, run in the Center for Securities Trading. Seton Hall has run these at the
+Colloquium before, delivered by **Brett Christian-Burgess '21**, an Account Manager at
+Bloomberg and an alum. It is easier to get than any speaker slot because it is part of
+a vendor's job, and it is worth more per hour to a research analyst than a career talk.
+Route it through the Center for Securities Trading, not through a cold alumni note.
 
 ## Calendar anchors — not our events, but they set the clock
 
@@ -56,8 +310,49 @@ and because competing with them for the same alum in the same month is a wasted 
 
 ### Jim & Judy O'Brien Capital Markets Colloquium — annual, ~February
 - Stillman School of Business, Jubilee Hall + 4th Floor Atrium, all-day.
-- 18th annual was **Wednesday, February 11, 2026**. A 19th annual would fall
-  ~February 2027.
+- **Known editions, corrected and extended 2026-07-30:**
+
+  | # | Date | Day | Venue / notes |
+  |---|---|---|---|
+  | 14th | **Feb 12, 2020** | Wed | Walsh Library (first time at the library). ~300 attendees, 15 concurrent workshops, 9:30 a.m.–6:15 p.m. Keynote: Jim O'Brien '82 + "Ned May." |
+  | 16th | **Feb 28, 2024** | Wed | Jubilee Hall. 300+ students and alumni; Bloomberg + CFA workshops, **BlackRock alumni guest panel**, networking luncheon, Business Career Expo with **39 New York-area employers**. |
+  | 17th | **Feb 12, 2025** | Wed | Held in memory of Carter McIntosh '18. |
+  | 18th | **Feb 11, 2026** | Wed | Careers/insurance/wealth-skewed programme. |
+
+- **The "second Wednesday of February" pattern is WRONG — retracted.** A prior pass
+  inferred it from 2025 and 2026 and projected a 19th annual on Wed. Feb 10, 2027.
+  The **16th fell on Feb 28, 2024** — a Wednesday, but the *last* Wednesday of the
+  month. The only safe statement is: **a Wednesday in February.** Do not put a 2027
+  date in front of an alum, and do not let the retracted inference resurface.
+- **Seton Hall does not archive per-year colloquium PDFs.** Each edition overwrites the
+  same filenames under `/documents/`. There is no 15th- or 16th-annual programme PDF
+  to find — they are gone, not hidden. **Pull the agenda AND the bios PDF the week
+  they publish each February, or lose them.**
+- **Recaps live somewhere else from programmes.** The richest markets-alumni document
+  found to date is not a PDF at all — it is the 16th's recap article under
+  `shu.edu/alumni/news/`, which printed four alumni with four class years and four
+  titles. Check `shu.edu/alumni/news/` after every February.
+- **The 17th program PDF is now FULLY MINED — 2026-07-31.** Extracted end to end with
+  `pdftotext -layout` and every speaker resolved. Beyond the names already in the CRM
+  (Glory, Reddy, Soong, Casper, McIntosh) it contains only healthcare and pharma seats
+  (Brenner, Fanburg, Neira '03/M.B.A. '10, Jakovcic '09, Strapp '69), Seton Hall's own CFO
+  (Bishof '80/M.B.A. '88), and two BlackRock non-alumnae (Piacentini, Ferrara). **There is
+  nothing left in it.** Do not re-read the 17th program for sourcing; re-read it only to
+  check a specific fact.
+- **Prior-year programs are a separate, richer document from the agenda.** The
+  17th program PDF carries full speaker biographies, where the 18th agenda carries
+  only session blurbs. It is the source that upgraded Glory's file and that flagged
+  the Carter McIntosh memorial. Read every year's program, not just the current one:
+  https://www.shu.edu/documents/jim-and-judy-o-brien-capital-markets-colloquium-program.pdf
+- **THREE documents per edition, not two — found 2026-07-30.** The colloquium landing
+  page links an **agenda**, and separately a **"Speaker Biographies"** PDF, and some
+  years a **programme**. Prior passes read only the agenda and the 17th programme. The
+  18th's bios PDF —
+  https://www.shu.edu/documents/jim-judy-o-brien-capital-markets-colloquium-bios.pdf
+  — confirmed Glory's group ("Structured Products Group") and Stillman degree, and
+  cleared **eight** names out of `unverified.md` in one read. Always open all three.
+  *Handling note: WebFetch returns these as raw PDF bytes; extract with
+  `pdftotext -layout` from the saved file rather than re-fetching.*
 - Named for **Jim O'Brien '82** (Napier Park Global Capital) and Judy O'Brien.
 - Source: https://www.shu.edu/business/capital-markets-colloquium.html
 - Agenda: https://www.shu.edu/documents/jim-judy-o-brien-capital-markets-colloquium-agenda.pdf

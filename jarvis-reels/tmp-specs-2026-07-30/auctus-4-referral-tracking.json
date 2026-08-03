@@ -1,0 +1,20 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$8,400 a year. That's what referral tracking failure costs a 10-agent brokerage.",
+  "stat": {
+    "value": "$8,400",
+    "label": "A shop that misattributes 14% of its referral sources overpays some partners and starves others. The data doesn't disappear because the team is careless — it disappears because referral records live in three different inboxes with no automatic close-the-loop step.",
+    "imagePrompt": "dark cinematic macro shot of a printed referral tracking sheet on an obsidian desk, column cells partially filled, single focused beam overhead, gold accent edge lighting, no faces, minimal"
+  },
+  "outro": "How do referrals hit your system right now — what's the exact first step? Comment it and I'll show you where the data dies. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "Bad referral tracking isn't a relationship problem. It's a seam problem.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#opsautomation",
+    "#agenticAI",
+    "#businessops",
+    "#realestate",
+    "#salesops"
+  ]
+}

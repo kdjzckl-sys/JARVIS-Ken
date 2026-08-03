@@ -1,0 +1,29 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "Growth apps deliver content. Not growth.",
+  "cards": [
+    {
+      "text": "Horizontal development: more skills, more habits, more content. You get better at the stage you're already at. That's what almost every self-improvement product delivers.",
+      "imagePrompt": "dark cinematic overhead shot of self-help books fanned out on a polished black surface, single angled studio beam, deeply desaturated, architectural shadow play"
+    },
+    {
+      "text": "Vertical development: you move to a qualitatively different stage of meaning-making. Fewer products build for this. It requires 40+ hours of structured, disequilibrating engagement.",
+      "sub": "A 5-minute journaling streak doesn't get you there.",
+      "imagePrompt": "dark cinematic abstract vertical progression — cool gray baseline ascending to electric violet at the top, minimal step visualization, no text, architectural lighting from below"
+    },
+    {
+      "text": "The dangerous position: market vertical, deliver horizontal. Users feel the gap even when they can't name it. Alt. Ego was built to close that gap — or not make the claim.",
+      "imagePrompt": "dark cinematic high-fidelity UI mockup of Alt. Ego onboarding — the identity initiation flow screen, electric violet gradient reveal interface, dark glass aesthetic, no faces, product-reveal composition"
+    }
+  ],
+  "outro": "Save this · study it. Waitlist in bio.",
+  "secondsPerCard": 3.5,
+  "caption": "Growth apps deliver content. Not growth.\nHorizontal = better at the stage you're at. Vertical = different stage of meaning-making. The 40-hour dose that produces real advancement is not a daily habit tracker.\n→ Alt. Ego builds for the vertical. Waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#identityintelligence",
+    "#verticaldev",
+    "#egodevelopment"
+  ]
+}

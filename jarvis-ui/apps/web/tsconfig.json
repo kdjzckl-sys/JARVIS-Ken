@@ -19,6 +19,24 @@
       "@/*": ["./*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules"]
+  // `.next-dev/types` is listed because `next dev` re-adds it to `include` on
+  // any boot where it is missing (it owns the dev build tree — see
+  // next.config.ts) — and REWRITES this whole file to do it, which churns the
+  // diff and trips the launcher's rebuild fingerprint. Listing it keeps Next
+  // quiet; the `exclude` below is what actually keeps it out of the program.
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next-dev/types/**/*.ts"
+  ],
+  // `exclude` filters `include`, so dev route types never enter a prod
+  // typecheck. They are generated per-route and now go stale on their own
+  // schedule — `.next-dev` survives across prod builds, so a route deleted
+  // after a dev session leaves a type file behind, and `next build` would fail
+  // typechecking with "File '.../types/app/api/<route>/route.ts' not found",
+  // naming a route that is perfectly fine. The prod build generates its own
+  // `.next/types`; it does not need dev's.
+  "exclude": ["node_modules", ".next-dev"]
 }

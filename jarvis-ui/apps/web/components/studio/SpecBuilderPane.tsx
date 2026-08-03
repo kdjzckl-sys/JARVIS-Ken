@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Brand, StudioSpec } from "@/lib/studio/types";
+import { cockpitFetch } from "@/lib/cockpitFetch";
 
 /**
  * Stage 3 — the deliverable. Paste a transcript, get an edit spec: ranked clip
@@ -33,7 +34,7 @@ export function SpecBuilderPane({
     setBusy(true);
     setMsg(null);
     try {
-      const r = await fetch(`/api/studio/specs?brand=${brand}`, {
+      const r = await cockpitFetch(`/api/studio/specs?brand=${brand}`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ episode_label: label.trim(), transcript }),
@@ -54,7 +55,7 @@ export function SpecBuilderPane({
   };
 
   const setStatus = async (id: string, status: string) => {
-    await fetch(`/api/studio/specs?brand=${brand}`, {
+    await cockpitFetch(`/api/studio/specs?brand=${brand}`, {
       method: "PATCH",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ id, status }),
@@ -63,7 +64,7 @@ export function SpecBuilderPane({
   };
 
   const queue = async (id: string) => {
-    const r = await fetch(`/api/studio/specs/queue?brand=${brand}`, {
+    const r = await cockpitFetch(`/api/studio/specs/queue?brand=${brand}`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ id }),

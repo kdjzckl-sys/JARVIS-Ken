@@ -1,0 +1,20 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "12 hours a month. That's what a 6-agent brokerage spends matching invoices by hand.",
+  "stat": {
+    "value": "12hr/mo",
+    "label": "Cross-referencing three inboxes, a shared folder, and a spreadsheet to match vendor invoices. That's $3,600 in annualized labor — before any dispute lands.",
+    "imagePrompt": "dark cinematic top-down shot of scattered printed invoices on a polished obsidian desk, single overhead beam, deep shadow composition, muted gold accent lighting, no faces, architectural"
+  },
+  "outro": "What's the most painful admin task your team still does by hand? Comment the exact step — I'll show you where your seam is. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "12 hours a month chasing invoices that a system should have already matched. The seam isn't in your vendors — it's in your ops layer.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#opsautomation",
+    "#agenticAI",
+    "#businessops",
+    "#realestate",
+    "#brokerageops"
+  ]
+}

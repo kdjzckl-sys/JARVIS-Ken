@@ -19,6 +19,10 @@
 > findings). Consumed entries get `# `-commented like any other.
 
 # Supabase authorization layering — GRANT vs column-GRANT vs RLS policy composition, and why a server-side-only tool should be service-key-only (anon revoked) rather than lean on a `USING(true)` policy backed only by a column grant.  [ultron wow-brand-supabase-cockpit 2026-07-08 P2]  [done 2026-07-10]
+# Shape validation vs. syntactic validation at a trust boundary — why `JSON.parse` succeeding is not evidence the data is what you expect, and how a schema check (zod/valibot) at the read boundary makes the silent-empty-read → overwrite failure structurally unrepresentable  [ultron jarvis 2026-07-29 P1]  [done 2026-07-30]
+# Designing fail-closed authorization gates over LLM-written data — why a control keyed on one optional, loosely-typed field written by a non-deterministic producer is not a control, and what redundant / positive-assertion gating looks like instead  [ultron jarvis 2026-07-29 P1]  [done 2026-07-31]
+# The trust contract for a human-in-the-loop approval queue — what a queue entry must and must not carry when its content originates in untrusted web text and its consumer holds live session credentials (lethal-trifecta avoidance by data design, not by prompt)  [ultron jarvis 2026-07-29 P2]  [done 2026-08-02]
+Unicode security in human-review controls — bidi overrides, zero-width and homoglyph attacks (Trojan Source, CVE-2021-42574), where to normalize, and why "the human reads it before approving" stops being a control without it  [ultron jarvis 2026-07-29 P2]
 
 # Lethal-trifecta isolation for account-scoped remote MCPs — when a tool grants full-account access with no read-only knob (e.g. Vercel MCP reading all project env vars), how to contain it: scoped URLs, limited-member OAuth identity vs owner, and never co-locating it with untrusted-content ingestion in the same agent session.  [ultron vercel-mcp-gate 2026-07-08 P1]  [done 2026-07-11]
 

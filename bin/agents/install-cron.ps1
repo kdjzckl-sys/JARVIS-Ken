@@ -27,10 +27,29 @@ foreach ($entry in $global:JarvisAgentRegistry) {
     }
 
     # Day → DayOfWeek enum string. Task Scheduler expects array of [DayOfWeek].
+    # ─── Jitter: the ONLY thing that survives a catch-up dump ─────────────
+    # -WakeToRun (below) covers a SLEEPING box. It cannot cover a box that was
+    # powered off or hibernated: nothing wakes it, StartWhenAvailable queues
+    # every missed trigger, and on the next boot Task Scheduler releases them
+    # ALL in the same second. Observed 2026-07-30 10:12:01-10:12:03 — 25 JARVIS
+    # tasks fired inside three seconds; ten died 0xFFFF0000 and JARVIS-Agent-Dyno
+    # died 0xC000012D (STATUS_COMMITMENT_LIMIT — the box ran out of commit
+    # memory spawning ~25 powershell + claude processes at once). extro was in
+    # the losing half on both 07-29 and 07-30, which is why its loop looked
+    # individually broken when nothing about extro was wrong.
+    #
+    # RandomDelay applies to catch-up starts too, so the same dump spreads over
+    # the window instead of one second. This is the fix the runner's own
+    # concurrency-guard comment called for and never got.
+    #
+    # Per-entry override because the delay applies to EVERY fire, not just
+    # catch-up: kenny's market reads are pinned to the tape (08:45 before the
+    # open, 16:15 after the close) and must not drift 15 minutes.
+    $delayMin = if ($null -ne $entry.RandomDelayMinutes) { [int]$entry.RandomDelayMinutes } else { 15 }
     $trigger = if ($entry.Daily) {
-        New-ScheduledTaskTrigger -Daily -At $entry.At
+        New-ScheduledTaskTrigger -Daily -At $entry.At -RandomDelay (New-TimeSpan -Minutes $delayMin)
     } else {
-        New-ScheduledTaskTrigger -Weekly -DaysOfWeek $entry.DaysOfWeek -At $entry.At
+        New-ScheduledTaskTrigger -Weekly -DaysOfWeek $entry.DaysOfWeek -At $entry.At -RandomDelay (New-TimeSpan -Minutes $delayMin)
     }
 
     $action = New-ScheduledTaskAction `
@@ -87,7 +106,10 @@ foreach ($entry in $global:JarvisAgentRegistry) {
 $DailyBriefScript = Join-Path $RepoRoot "bin\agents\daily-brief.ps1"
 if (Test-Path $DailyBriefScript) {
     $dbTask    = "JARVIS-Daily-Brief"
-    $dbTrigger = New-ScheduledTaskTrigger -Daily -At "05:45"
+    # Small jitter only: this writes the brief Kenneth reads at breakfast, and it
+    # has to land after the Chairman's 05:00 run. 5 minutes is enough to break a
+    # same-second collision without moving breakfast.
+    $dbTrigger = New-ScheduledTaskTrigger -Daily -At "05:45" -RandomDelay (New-TimeSpan -Minutes 5)
     $dbAction  = New-ScheduledTaskAction `
         -Execute "powershell.exe" `
         -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$DailyBriefScript`"" `
@@ -156,7 +178,11 @@ if (Test-Path $AutoresearchScript) {
 
         # Daily trigger at the staggered start, carrying a repetition block so it
         # re-fires every RefireEveryMinutes for the window/day duration.
-        $arTrigger = New-ScheduledTaskTrigger -Daily -At $arStartAt
+        # Jitter, same reason as the agent triggers above — autoresearch was 10 of
+        # the 25 tasks in the 2026-07-30 10:12 dump. Safe to delay by more here:
+        # these re-fire every RefireEveryMinutes anyway, so a shifted start costs
+        # nothing while an unshifted one costs a dead run.
+        $arTrigger = New-ScheduledTaskTrigger -Daily -At $arStartAt -RandomDelay (New-TimeSpan -Minutes 20)
         $arTrigger.Repetition = (New-ScheduledTaskTrigger -Once -At $arStartAt `
             -RepetitionInterval (New-TimeSpan -Minutes $arCfg.RefireEveryMinutes) `
             -RepetitionDuration (New-TimeSpan -Hours $durationHours)).Repetition

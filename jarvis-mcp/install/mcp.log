@@ -1,0 +1,19 @@
+2026-07-29 13:20:28  launch start (node=C:\Program Files\nodejs\node.exe)
+2026-07-29 13:20:37  no dist/index.js, building
+2026-07-29 13:20:39  build complete
+2026-07-29 13:20:40  spawned server PID 34796
+2026-07-29 13:20:42  mcp up on 3333 (PID 34796) after ~2s
+2026-07-29 13:21:04  launch start (node=C:\Program Files\nodejs\node.exe)
+2026-07-29 13:21:05  already serving on 3333, nothing to do
+2026-07-29 13:22:44  launch start (node=C:\Program Files\nodejs\node.exe)
+2026-07-29 13:22:53  spawned server PID 31692
+2026-07-29 13:22:55  mcp up on 3333 (PID 31692) after ~2s
+2026-07-29 13:23:35  launch start (node=C:\Program Files\nodejs\node.exe)
+2026-07-29 13:23:43  spawned server PID 34344
+2026-07-29 13:23:47  mcp up on 3333 (PID 34344) after ~2s
+2026-08-01 19:11:17  launch start (node=C:\Program Files\nodejs\node.exe)
+2026-08-01 19:11:38  spawned server PID 20440
+2026-08-01 19:11:41  mcp up on 3333 (PID 20440) after ~2s
+2026-08-02 22:17:39  launch start (node=C:\Program Files\nodejs\node.exe)
+2026-08-02 22:18:01  spawned server PID 20944
+2026-08-02 22:18:05  mcp up on 3333 (PID 20944) after ~2s

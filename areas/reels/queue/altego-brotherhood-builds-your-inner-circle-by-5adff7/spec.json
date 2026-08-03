@@ -1,0 +1,28 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "Brotherhood builds your inner circle by archetype.",
+  "cards": [
+    {
+      "text": "Not a group chat. An AI matchmaking layer that scores compatibility by primary archetype, growth trajectory, and mission alignment — not proximity.",
+      "imagePrompt": "dark cinematic high-fidelity mobile app Brotherhood matchmaking screen showing two profile cards with compatibility score breakdown across ARCHETYPE / TRAJECTORY / MISSION axes, deep black UI, electric violet match score readout, product reveal"
+    },
+    {
+      "text": "Inner Circle. Council. A feed that scores your contributions. Brotherhood tracks what you prove — not what you intend.",
+      "imagePrompt": "dark cinematic high-fidelity mobile app Brotherhood feed view with contribution score cards and a Council widget showing three silhouette avatars with development score overlays, dark minimal product interface, violet accent"
+    },
+    {
+      "text": "Real accountability isn't surveillance. It's a social-intelligence layer built around your actual development path, matched to people who can give you real friction.",
+      "imagePrompt": "dark cinematic high-fidelity mobile app Brotherhood Council interface showing commitment tracking for three archetype-matched members, development score overlay visible, atmospheric dark background with violet edge light, product UI"
+    }
+  ],
+  "outro": "Save this · share it. Waitlist in bio.",
+  "secondsPerCard": 2.8,
+  "caption": "Brotherhood builds your inner circle by archetype.\nAI matchmaking scores compatibility on trajectory and mission — then tracks proof, not promises. The feed. The Council. The score.\n→ Waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#identityintelligence",
+    "#egodevelopment",
+    "#knowyourself"
+  ]
+}

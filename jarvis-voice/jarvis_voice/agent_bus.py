@@ -18,6 +18,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import threading
 import time
 from pathlib import Path
@@ -29,6 +30,21 @@ if TYPE_CHECKING:
 log = logging.getLogger("jarvis_voice.agent_bus")
 
 _POLL_INTERVAL_S = 4.0
+
+# `... status=error reason=api_unknown cost_usd=0 detail="API Error: ..."` — the
+# runner quotes the free-text detail, so a naive whitespace split shreds it.
+_LEDGER_DETAIL_RE = re.compile(r'detail="([^"]*)"')
+
+
+def _status_path() -> Path:
+    """status.json's location, resolved from status_bus so the two can't drift.
+
+    Imported lazily for the same reason _get_status_bus does it: status_bus
+    imports cleanly today, but a module-level import here would make the pair
+    circular the moment either grows a dependency on the other.
+    """
+    from .status_bus import status_file
+    return status_file()
 
 
 # Pipeline cascade. When an upstream agent's dispatch completes, the watcher
@@ -177,6 +193,11 @@ class AgentBusWatcher:
         self._thread: Optional[threading.Thread] = None
         # Ref to the StatusBus singleton (imported lazily to avoid circular imports).
         self._status_bus = None
+        # Cost ledger, read by _reconcile_agent_errors. Cached on mtime — this
+        # file only grows, and re-reading it every 4s tick would be pure waste.
+        self._usage_log = self._repo_root / "runtime" / "agent-usage.log"
+        self._usage_mtime: float = -1.0
+        self._usage_latest: dict[str, tuple[str, str, str]] = {}
 
         # Ensure dirs exist.
         self._replies_dir.mkdir(parents=True, exist_ok=True)
@@ -212,9 +233,10 @@ class AgentBusWatcher:
             self._stop_event.wait(self._poll)
 
     def _tick(self) -> None:
-        # Process any new bus lines, then reconcile the question projection.
+        # Process any new bus lines, then reconcile the projections.
         self._drain_bus()
         self._reconcile_questions()
+        self._reconcile_agent_errors()
 
     def _drain_bus(self) -> None:
         last_line = self._read_cursor()
@@ -274,6 +296,185 @@ class AgentBusWatcher:
         current = bus.snapshot().get("pending_questions", [])
         if entries != current:
             bus.update(pending_questions=entries)
+
+    # ------------------------------------------------------------------
+    # Stale-error reconciliation
+    # ------------------------------------------------------------------
+
+    def _latest_ledger_runs(self) -> dict[str, tuple[str, str, str]]:
+        """{agent: (ts, status, detail)} — newest ok/error line per agent.
+
+        Reads runtime/agent-usage.log, the append-only ledger written by the
+        cron runner (bin/agents/_runner.ps1). Cached on mtime: the ledger only
+        grows and re-parsing thousands of lines every 4s tick would burn CPU
+        for nothing.
+
+        `status=skipped` lines are deliberately ignored. A budget skip is
+        neither a success nor a failure; letting one become an agent's newest
+        verdict would mask a real error that still stands (kenny skips on
+        budget several times a day, right on top of live failures).
+        """
+        try:
+            mtime = self._usage_log.stat().st_mtime
+        except OSError:
+            return {}
+        if mtime == self._usage_mtime:
+            return self._usage_latest
+        latest: dict[str, tuple[str, str, str]] = {}
+        try:
+            # utf-8-sig: the PowerShell runner appends with -Encoding utf8, which
+            # on PS 5.1 stamps a BOM onto a fresh file. Same reason as _drain_bus.
+            text = self._usage_log.read_text(encoding="utf-8-sig", errors="replace")
+        except OSError:
+            return self._usage_latest
+        for line in text.splitlines():
+            # ok:    `2026-07-29T13:23:47 agent=maybach status=ok cost_usd=... brief=...`
+            # error: `2026-07-31T09:51:50 agent=bmw status=error reason=api_unknown ... detail="..."`
+            if " status=ok" in line:
+                status = "ok"
+            elif " status=error" in line:
+                status = "error"
+            else:
+                continue
+            ts, _, rest = line.partition(" ")
+            agent = ""
+            reason = ""
+            for tok in rest.split():
+                if tok.startswith("agent=") and not agent:
+                    agent = tok[6:]
+                elif tok.startswith("reason=") and not reason:
+                    reason = tok[7:]
+            if not agent or not ts:
+                continue
+            if ts <= latest.get(agent, ("",))[0]:
+                continue
+            detail = ""
+            if status == "error":
+                m = _LEDGER_DETAIL_RE.search(rest)
+                free = m.group(1) if m else ""
+                detail = ": ".join(p for p in (reason, free) if p) or "ledger status=error"
+            latest[agent] = (ts, status, detail)
+        self._usage_mtime = mtime
+        self._usage_latest = latest
+        return latest
+
+    def _heal_disk_fossil(self, bus: Any) -> None:
+        """Reflush status.json when the copy on disk came from a DEAD daemon.
+
+        `StatusBus._flush()` only fires when something changes, so a quiet fleet
+        can leave the file untouched for a day. If anything rewrote it in the
+        meantime — a lingering process from a previous daemon generation, a
+        restore of the runtime dir — the cockpit polls that corpse indefinitely,
+        and every reconciler in this class is structurally blind to it: they all
+        read `bus.snapshot()`, which is memory, not disk.
+
+        Observed 2026-07-31: disk carried extro `state="error"` from a StatusBus
+        constructed 2026-07-29 15:34, while the live daemon (booted 2026-07-30
+        14:52) had extro idle and had had no reason to flush since. The badge
+        showed a failure that existed nowhere but in that stale file.
+
+        `started_at` is the discriminator: it is stamped once per StatusBus
+        construction and never edited afterwards, so a mismatch means the bytes
+        on disk belong to some other instance. Memory always wins.
+        """
+        try:
+            disk = json.loads(_status_path().read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError, json.JSONDecodeError):
+            return
+        mem_started = bus.snapshot().get("started_at")
+        if disk.get("started_at") == mem_started:
+            return
+        # Any update() rewrites the whole file from memory; re-setting started_at
+        # to its own value is the cheapest way to force that without inventing a
+        # public "flush now" verb on the bus.
+        bus.update(started_at=mem_started)
+        log.warning(
+            "agent-bus: status.json on disk was a foreign snapshot "
+            "(started_at %s != live %s) — reflushed from daemon memory",
+            disk.get("started_at"), mem_started,
+        )
+
+    def _reconcile_agent_errors(self) -> None:
+        """Make the cockpit badge agree with the cost ledger, in both directions.
+
+        The badge used to lie two ways: it held errors the agent had already
+        recovered from, and it stayed green through failures nobody reported.
+        This reconciles both against runtime/agent-usage.log every tick.
+
+        StatusBus keeps the whole status.json in memory and rewrites the file on
+        every flush, so the error flag can only be cleared from inside this
+        process — a direct write by the PowerShell runner or a Next.js route is
+        erased by the daemon's next flush (same constraint _reconcile_questions
+        documents). But an error is only ever SET on the daemon dispatch path,
+        while the recovery usually happens on the cron path (bin/agents/_runner.ps1),
+        which writes the brief and the ledger and never touches the bus. Nothing
+        connected the two, so a rescued agent stayed red forever.
+
+        Observed 2026-07-29: maybach timed out at 600s on the daemon dispatch
+        (11:38), then the runner re-ran it successfully in 526s at 13:23 and
+        wrote 2026-07-29-altego-rollup.md — and the cockpit still showed maybach
+        in error a day later. Two of the three agents on the /dash error badge
+        were this, not a real failure.
+
+        agent-usage.log is the right authority: it is append-only by contract and
+        hash-sealed (bin/ledger-seal.ps1), so its verdict is the strongest evidence
+        of what a run actually did. A line only counts when it is NEWER than the
+        recorded last_run, and a live 'thinking' run is never touched.
+        """
+        bus = self._get_status_bus()
+        if bus is None:
+            return
+        # Disk can disagree with memory; fix that before trusting either.
+        self._heal_disk_fossil(bus)
+        latest = self._latest_ledger_runs()
+        if not latest:
+            return
+        for code, agent in bus.snapshot().get("agents", {}).items():
+            entry = latest.get(code)
+            if not entry:
+                continue
+            ledger_ts, status, detail = entry
+            state = agent.get("state")
+            # A live run owns the state — never race a dispatch in flight.
+            if state == "thinking":
+                continue
+            last_run = agent.get("last_run") or ""
+            # Both are ISO-8601 in local time; the daemon's carries microseconds
+            # ("...T11:05:14.599711") and the ledger's does not. Lexicographic
+            # compare is correct for same-length-prefix ISO strings and needs no
+            # parsing — a longer, more precise string only ever sorts after an
+            # equal-second one, which is the conservative direction (a same-second
+            # ledger line does NOT override the daemon's own record).
+            if ledger_ts <= last_run:
+                continue
+            if status == "ok":
+                if state != "error":
+                    continue
+                bus.set_agent(code, state="idle", last_run=ledger_ts, last_error=None)
+                log.info(
+                    "agent-bus: cleared stale error for %s (ledger status=ok at %s > last_run %s): %s",
+                    code, ledger_ts, last_run or "never", agent.get("last_error"),
+                )
+            else:
+                # The other half of the lie. An error is only ever SET on the
+                # daemon dispatch path, but most runs happen on the cron path
+                # (bin/agents/_runner.ps1), which writes the ledger and never
+                # touches the bus — so a genuinely broken agent stayed green.
+                # Observed 2026-07-31: bmw and dyno both died at 09:51:50 on
+                # "Response stalled mid-stream" and the cockpit showed neither.
+                #
+                # This also restores real failures across a daemon restart, which
+                # StatusBus.__init__ otherwise wipes by building fresh state —
+                # previously the only way to "fix" a badge was to destroy the
+                # evidence behind it.
+                #
+                # last_run is stamped with the ledger ts so the flag is raised
+                # exactly once, not rewritten every 4s tick.
+                bus.set_agent(code, state="error", last_run=ledger_ts, last_error=detail[:240])
+                log.warning(
+                    "agent-bus: raised unreported ledger failure for %s at %s: %s",
+                    code, ledger_ts, detail[:160],
+                )
 
     # ------------------------------------------------------------------
     # Cursor

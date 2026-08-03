@@ -1,0 +1,35 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "4 handoffs that cost a GC three weeks of rework on a build that should have closed clean.",
+  "cards": [
+    {
+      "text": "The scope transfer. PM hands off to site super on a single phone call. One line-item gets dropped. That line-item is the electrical rough-in.",
+      "sub": "Not a communication problem. A seam problem.",
+      "imagePrompt": "dark cinematic overhead shot of a blank hardhat on dark concrete surface, single overhead beam, deep architectural shadow, no faces, minimal"
+    },
+    {
+      "text": "The change order. PM approves it verbally. Super writes it on a sticky note. Owner sees it for the first time on the final invoice.",
+      "imagePrompt": "dark cinematic close-up of a yellow sticky note on matte dark surface, single focused overhead beam, no text visible, minimal, no faces"
+    },
+    {
+      "text": "The inspection sign-off. Inspector passes. Nobody logs it in the shared schedule. Framing crew starts two days early. Electrical rough-in is now inside finished drywall.",
+      "imagePrompt": "dark cinematic wide interior construction site, single work lamp casting long shadow across concrete floor, no workers, architectural, minimal"
+    },
+    {
+      "text": "The punch list. Built in a spreadsheet on-site. Emailed to the PM. PM prints it and marks it up with a pen. Owner gets a photo of the printed page.",
+      "imagePrompt": "dark cinematic overhead shot of a hand-annotated printed spreadsheet on dark wood desk, pen resting beside it, single overhead beam, no faces, minimal"
+    }
+  ],
+  "outro": "Which handoff breaks most on your builds? Comment the gap — I'll map where it lives. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 3,
+  "caption": "4 handoffs. 3 weeks of rework. Every line traced back to a seam between systems.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#construction",
+    "#generalcontractor",
+    "#projectmanagement",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

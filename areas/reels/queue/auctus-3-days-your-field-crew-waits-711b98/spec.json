@@ -1,0 +1,35 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "3 days your field crew waits on a work order that took 7 minutes to write.",
+  "cards": [
+    {
+      "text": "The dispatch. Written in email, approved by text, printed in the yard. By the time the crew has it, it's a Tuesday job that should have started Monday.",
+      "sub": "Not a communication problem. A seam problem.",
+      "imagePrompt": "dark cinematic overhead shot of a printed work order on dark concrete floor, single overhead work beam, hard architectural shadow, no faces, minimal"
+    },
+    {
+      "text": "The field log. Filled on paper, photographed, texted to the office, typed into the system by someone who wasn't there. Two fields entered wrong.",
+      "imagePrompt": "dark cinematic close-up of a hand-written field log on dark metal surface, pen resting beside it, single cool-white work lamp, no faces, minimal"
+    },
+    {
+      "text": "The compliance window. Report due 48 hours after inspection. The log is still in someone's texts. The window closes. The penalty clock starts.",
+      "imagePrompt": "dark cinematic close-up of an analog clock face on a dark background, single overhead beam, high contrast, no faces, architectural"
+    },
+    {
+      "text": "The audit trail. Regulator asks for documentation. The chain: paper to photo to text to spreadsheet to email to PDF. Four formats. Three people. One version is wrong.",
+      "imagePrompt": "dark cinematic overhead flat-lay of scattered papers, a phone, and a closed laptop on obsidian desk, single overhead beam, layered architectural shadows, no faces, minimal"
+    }
+  ],
+  "outro": "Which of these hits hardest for your operation? Comment the task — I'll show you where the seam lives. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 3,
+  "caption": "3 days. Not because the crew is slow. Because the seam between the work order and the worker is held together by email, paper, and whoever remembered to forward it.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#energy",
+    "#fieldservices",
+    "#opsautomation",
+    "#agenticAI",
+    "#compliance"
+  ]
+}

@@ -1,131 +1,470 @@
 ---
 area: network
 owner: extro
-last_pass: 2026-07-28
+last_pass: 2026-08-02
 next_pass: 2026-08-04
 crm_status: live
-contacts_total: 10
+contacts_total: 45
 ---
 
 # Network
+
+## ⚠ READ FIRST — the 0-sent diagnosis was wrong for four passes. Corrected 2026-08-02.
+
+**Kenneth sends every message by hand, on every channel.** Extro never sends,
+never schedules, never scripts, never automates LinkedIn or anything else. It
+writes text; he copies it. A banned account ends his entire network access and no
+API makes it safe. That is the whole mechanism and it is not negotiable.
+
+### What the evidence actually says
+
+Four consecutive passes blamed the 0-sent problem on Kenneth (**"~80% Kenneth,
+20% extro"**). **That is falsified.** `areas/network/decisions.json` was written
+**2026-08-01 19:15** — he opened the board on a day no pass even ran, and worked
+it. Two decisions are recorded:
+
+| Draft | Decision |
+|---|---|
+| `cheryl-glory:0` | **hold** |
+| `chris-droussiotis:0` | **hold** |
+
+Zero `yes`. Zero `no`. **Two `hold`s.** `draft-queue.jsonl` is empty, consistent.
+
+`no` means *bad draft*. `hold` means *I would send this but I can't yet*. **He is
+not rejecting the drafts. He is telling the system they aren't finished.**
+
+### The real diagnosis
+
+**Most of the 23 drafts were blocked on a task extro assigned to Kenneth and
+labelled a "send."** Both `hold`s are the same failure:
+
+- **Droussiotis** — the draft said *"pull his address from the campus directory."*
+  That is a research task, not a send. Not executable at a keyboard.
+- **Glory** — `pirate_overlap: true`, with state.md itself saying *"Kenneth
+  decides which ask leads. Never both at one person inside 4 weeks."* The board
+  demanded a decision it never gave him the information to make.
+
+The same defect runs through the queue: **four addresses** he was told to go find
+(Droussiotis, Unger, Ndoro, Lee), **three drafts** saying *"check which platform
+he's active on before sending"* (Bader, Quan, Farmer), **two** gated on listening
+to a podcast (Silber, Patel), and **five** carrying unresolved pirate collisions.
+The 07-31 brief called these *"single-tap copy-paste."* **They were not.**
+
+**Extro shipped work-in-progress and counted it as finished goods.** The split is
+not 80/20 against Kenneth. It is close to 100% extro.
+
+Secondary, and real: the 07-31 "fix" was to put all 23 drafts in the brief, which
+produced a **46KB, 771-line document**. That converts a four-item task into a
+report. Activation energy went **up**, not down.
+
+### The named fix — definition of done for a draft
+
+**A draft may not be written unless every prerequisite to sending it is already
+resolved inside the file.**
+
+1. **The destination is literal** — a retrieved address reproduced in the file, a
+   named form URL, or a confirmed handle/profile. Never "look it up."
+2. **No unresolved collision** — pirate overlap decided, or the file states which
+   ask leads.
+3. **No "check X before sending."** Extro checks it, or there is no draft.
+4. **No hook requiring hours of Kenneth's time** (standing rule, 2026-07-31).
+
+**If a prerequisite cannot be resolved, the contact is gated with no draft.**
+Extro already knows how to do that — it did it eleven times. The failure was
+writing the draft anyway and leaving the residue as Kenneth's homework.
+
+Every draft written from 2026-08-02 forward carries an explicit
+**`Prerequisites to send:`** line. All three new ones say **NONE**.
+
+### Unblocked on 2026-08-02 — four queued drafts became executable
+
+| Contact | Was | Now |
+|---|---|---|
+| **Chris Droussiotis** | "pull it from the campus directory" | **Open `shu.edu/profiles/droussch.html`, click "Email Christakis Droussiotis" — the mail client opens with his address filled in.** Five seconds |
+| **Tendai Ndoro** | "pull the centre's address" | **`rnsbdc@business.rutgers.edu`** — published in readable text, retrieved, reproduced in-file |
+| **Dorothy Lee** | "address masked in retrieval" | Same one-click path, **plus the student application form URL** she is gated behind: `setonhall.formstack.com/forms/ssmp_student_application` — *currently open, no published deadline* |
+| **Emily L. Wood** | hook decaying, send-by 07-29 | **Rewritten.** "Congrats on the COO seat" removed; the durable quote now leads. **This draft no longer expires** |
+
+**On the obfuscated addresses:** Droussiotis's and Lee's are wrapped in Cloudflare
+email-protection, an anti-harvesting control. **Extro deliberately did not decode
+them.** Defeating an anti-harvesting measure programmatically is exactly what this
+agent does not do, and it is unnecessary — the wrapper resolves normally the
+instant a human clicks the link. The click path is faster than a lookup and
+carries zero rule exposure.
+
+### The four-minute list
+
+1. **Emily L. Wood** — LinkedIn, **270 ch**, rewritten, no longer decays.
+   Un-gates Joseph Brecher. ~90 sec.
+2. **Vina Reddy** — LinkedIn, 291 ch. ~90 sec. Highest reply probability in the
+   CRM; an alumni-board member who publicly volunteers with students.
+3. **Fai Nur** — LinkedIn / X DM, 298 ch. ~60 sec, and her rule is "no reply → do
+   not follow up." Zero maintenance.
+4. **Chris Droussiotis** — email, now one click for the address. Send before Tang
+   (08-31): instructor first, chair second. The course-registration question goes
+   moot once classes start in late August.
+
+Three of those four are pure copy-paste with nothing to look up.
 
 ## Current state
 
 **The CRM is live as of 2026-07-28.** Six consecutive passes (06-22 → 07-13)
 reported "CRM empty" and shipped slot-based templates with no real names. That
-loop is closed. Extro now sources its own contacts from public surfaces instead
-of waiting on a LinkedIn CSV export that was never going to happen.
+loop is closed. Extro sources its own contacts from public surfaces.
 
-**10 contacts, all through the five-field verification gate** (full name ·
-current firm · current seat · specific why-them · retrieved public source URL).
-**6 first-touch drafts written; 12 draft messages total including follow-ups.**
-Zero sent — Kenneth sends every message by hand.
+**37 contacts, all `entry: sourced`, all through the five-field verification gate.
+23 discrete `## Draft` blocks. Zero sent.**
+
+> Counts reconciled from disk on 2026-07-31 (`grep -h '^## Draft' *.md | wc -l`
+> = 23; 37 contact files + README), not from any agent's self-report.
+
+The 2026-07-31 re-run added **5 net-new contacts and 2 net-new drafts**, plus one
+**rewrite** of the most overdue draft in the queue. Three of the five entered
+carrying no draft at all.
 
 ### Counts by network
 
-| Network | Contacts | Drafted | Staged (no draft yet) |
+| Network | Contacts | Δ 08-02 |
+|---|---|---|
+| `s-and-t` (recruiting / asset mgmt) | 21 | +4 |
+| `auctus` (prospects + referrers) | 8 | +2 |
+| `college` (+ IB/M&A) | 5 | — |
+| `faculty` (professors, deans, Stillman staff) | 5 | — |
+| `alt-ego` (advisors + peers) | 6 | +2 |
+| `work` · `personal` | 0 | — |
+| **Total** | **45** | **+8** |
+
+**45 contacts / 26 draft blocks / 0 confirmed sent** — reconciled from disk
+2026-08-02 (`ls *.md | wc -l` = 46 files = 45 contacts + README;
+`grep -h '^## Draft' *.md | wc -l` = 26).
+
+The 2026-08-02 pass added **8 contacts, 3 drafts, 2 rewrites**. **Five of the
+eight entered with no draft at all** — four gated, one gated on a single
+Kenneth-side fact. That ratio is the deliverable, not a shortfall.
+
+> **Caveat on "0 sent."** The system has **no write-back path for a send.** All
+> 45 files carry `first_touch: ""` and `last_touch: ""`, and the only way to
+> record a send is to hand-edit YAML. If Kenneth sent Reddy on 07-30 exactly as
+> instructed, extro would still print "OVERDUE." **"0 sent" is therefore not a
+> measurement of his behaviour — it is a measurement of the missing exit.**
+> `decisions.json` carries a `kpi.sent_at` field per CRM-SPEC, the UI writes it,
+> and it has never been populated. That is the one piece of infrastructure this
+> area actually needs, and it is a `stark` job, not an extro one.
+
+### Send queue — reconciled from disk 2026-08-02
+
+Overdue: **Droussiotis (07-29), Wood (07-29), Reddy (07-30), Nur (07-31)** — all
+four now **unblocked and executable**, three of them pure copy-paste.
+
+| Date | Person | Network | Channel / state |
 |---|---|---|---|
-| `s-and-t` (recruiting / asset mgmt) | 4 | 2 | 2 |
-| `auctus` (prospects + referrers) | 2 | 1 | 1 (blocked) |
-| `alt-ego` (advisors + peers) | 1 | 1 | 0 |
-| `college` (+ IB/M&A) | 3 | 2 | 1 |
-| **Total** | **10** | **6** | **4** |
+| **Wed 07-29** | Chris Droussiotis | faculty | **OVERDUE — NOW UNBLOCKED.** SHU email; **address is one click** on `shu.edu/profiles/droussch.html`. Draft rewritten 07-31. **Kenneth marked this `hold` on 08-01 — the blocker is now removed** |
+| **Wed 07-29** | Emily L. Wood | auctus | **OVERDUE — DRAFT REWRITTEN 08-02.** LinkedIn, **270 ch**. Decaying hook removed; **no longer expires.** Un-gates Brecher |
+| **Thu 07-30** | Vina Reddy | s-and-t | **OVERDUE** — LinkedIn, 291 ch. Pure copy-paste |
+| **Fri 07-31** | Fai Nur | alt-ego | **OVERDUE** — LinkedIn / X DM, 298 ch. Pure copy-paste, no follow-up ever |
+| Mon 08-03 | Aubrey Amatelli | college | LinkedIn, 276 ch |
+| **Wed 08-12** | **Will Gildea** | **s-and-t** | **NEW 08-02** — LinkedIn, **263 ch**. Prerequisites: NONE. **Highest reply probability in the CRM** — 2.6 years into a research seat, not another MD |
+| Tue 08-04 | Dorothy Lee | faculty | Email — **fires the day after he submits the application, not on a fixed date** |
+| Thu 08-06 | Justin Quan | alt-ego | X DM, 288 ch |
+| Mon 08-10 | Leah G. Traub | s-and-t | LinkedIn, 275 ch |
+| Thu 08-13 | Tendai Ndoro | auctus | **UNBLOCKED 08-02** — email `rnsbdc@business.rutgers.edu`, published readable, reproduced in-file |
+| Mon 08-17 | Michael Gormally | s-and-t | LinkedIn, 292 ch |
+| Wed 08-19 | Katie Kolchin | s-and-t | LinkedIn, 272 ch |
+| **Thu 08-20** | **Anthony Russo** | **auctus** | **NEW 08-02** — email **`arusso@cianj.org`**, published readable on CIANJ's own staff page. Prerequisites: NONE |
+| Mon 08-24 | Kimberly Unger | s-and-t | STANY contact form — address obfuscated. **Un-gates Shelly Brown (MIAX)** |
+| **Tue 08-25** | **Daniel Reid Cahn** | **alt-ego** | **NEW 08-02** — X DM `@danielreidcahn` / LinkedIn `/in/cahnd/`, both confirmed first-party. **293 ch**. Prerequisites: NONE |
+| **Thu 08-27** | **Jim Kirkos** | **auctus** | Email `jkirkos@meadowlands.org` — **published, not guessed**. *(Was missing from this table.)* |
+| Mon 08-31 | Hongfei Frank Tang | faculty | Email — week one of classes |
+| Tue 09-01 | Joseph Brecher | auctus | gated behind emily-wood.md, no draft |
+| Wed 09-02 | Gabino Roche Jr. | college | LinkedIn, 280 ch |
+| Tue 09-08 | Phil Mackintosh | s-and-t | LinkedIn, 283 ch |
+| Thu 09-10 | Christopher Oelz | college | LinkedIn, 273 ch |
+| Mon 09-14 | Alison Kruse | s-and-t | staged, no draft |
+| Wed 09-16 | Abe Kasbo | auctus | LinkedIn, 298 ch |
+| Mon 09-21 | Juan Sebastian Agudelo | s-and-t | staged, no draft |
+| Wed 09-23 | Chrys Bader | alt-ego | LinkedIn / X DM, 286 ch |
+| Mon 09-28 | Mark Schild | faculty | gated, no draft |
+| Wed 09-30 | Cheryl Glory | s-and-t | LinkedIn, 258 ch |
+| Mon 10-05 | Andrew Mancini | college | staged, no draft |
+| **Wed 10-07** | **Dean Curnutt** | **s-and-t** | **new 07-31** — LinkedIn, 280 ch. **Throughput-gated** |
+| Tue 10-13 | Joseph Sellitto | s-and-t | gated, no draft |
+| Mon 10-19 | Matthew Sosland | s-and-t | gated, no draft |
+| **Wed 10-21** | **Mark Kuehn** | **college** | no draft — **blocker narrowed to one Kenneth decision.** *(Was missing from this table.)* |
+| Mon 10-26 | Xiaoqing Eleanor Xu | faculty | gated, no draft |
+| Tue 11-03 | Bill Cody | s-and-t | gated, no draft |
+| Mon 11-09 | Annie Seelaus | s-and-t | gated, no draft |
+| **Wed 11-18** | **Quinten Farmer** | **alt-ego** | **new 07-31** — X DM / LinkedIn, 291 ch. **Throughput-gated** |
+| *undated* | Ferlanda Fox Nixon | auctus | `blocked_by: tendai-ndoro.md`, no draft. *(Was missing from this table.)* |
+| *undated* | **David Silber** | **s-and-t** | **new 07-31** — `blocked_by: dean-curnutt.md`, no draft |
+| *undated* | **Samir Patel** | **s-and-t** | **new 07-31** — `blocked_by: david-silber.md`, no draft |
+| *undated* | **Shoaib Khan** | **s-and-t** | **new 07-31** — **no draft and probably never a cold one.** The action is attending a public State Investment Council meeting |
+| *undated* | **Shelly Brown** | **s-and-t** | **new 08-02** — `blocked_by: kimberly-unger.md`, no draft. **MIAX, Princeton NJ.** The gate is an opportunity: he is a STANY panelist, so joining STANY converts this into an in-person meeting |
+| *undated* | **Elisabeth Kirby** | **s-and-t** | **new 08-02** — `blocked_by: katie-kolchin.md`, no draft. Fourth market-structure contact; category saturated |
+| *undated* | **Dirk Willer** | **s-and-t** | **new 08-02** — `blocked_by: kenneth-confirmation`, no draft. **Needs one answer: which Citi programme did he complete?** |
+| *undated* | **Dara Ladjevardian** | **alt-ego** | **new 08-02** — `blocked_by: daniel-reid-cahn.md`, no draft. Worth far more after Alt. Ego's beta ships |
+| *undated* | **Aaron Price** | **auctus** | **new 08-02** — `blocked_by: anthony-russo.md`, no draft. **ICP objection recorded in-file** — TechUnited's members build AI, they don't buy implementation |
 
-Recruiting-weighted as directed: 4 of 10 sit in `s-and-t`, and two more
-(Droussiotis, Amatelli) are credit/markets-experienced people filed under
-`college` because the *relationship* is a campus one. Effective markets-relevant
-coverage is 6 of 10.
+At most two sends in any week, never two in the same lane on the same day.
 
-### Send queue — next 10 days
+### ⚠ The cadence plan may be four months late
 
-| Date | Person | Network | Channel | Status |
-|---|---|---|---|---|
-| **Wed 2026-07-29** | Chris Droussiotis | college | SHU email (pull address from directory — do not guess) | ready |
-| **Wed 2026-07-29** | Emily L. Wood | auctus | LinkedIn note, 271 ch | ready |
-| **Thu 2026-07-30** | Vina Reddy | s-and-t | LinkedIn note, 291 ch | ready |
-| **Fri 2026-07-31** | Fai Nur | alt-ego | LinkedIn note / X DM, 298 ch | ready |
-| **Mon 2026-08-03** | Aubrey Amatelli | college | LinkedIn note, 276 ch | ready |
-| **Mon 2026-08-17** | Michael Gormally | s-and-t | LinkedIn note, 292 ch | ready, held to Aug |
+Sourcing `dirk-willer.md` surfaced this, and it outranks everything else in this
+file. Citi's live posting — **"Markets - Sales and Trading, Summer Analyst, New
+York City - US, 2027"** — was **posted 2025-12-22 with a 2025-12-31 deadline**,
+eligibility *"You are currently pursuing a Bachelor's degree (graduating in Fall
+2027 or Spring 2028)."*
 
-Five sends across five business days, then a two-week gap before Gormally. That
-spacing is deliberate — see "Sequencing discipline" below.
+**Citi posted that role eighteen months ahead and closed it in nine days.**
 
-### Staged — drafts written in a later pass, on purpose
+By that pattern the **Summer 2028** cycle — Kenneth's class — posts around
+**December 2026**, not "early 2027" as this file and
+`areas/network/internship-monitor.md` both currently assume. **Relationships have
+to be warm by Q4 2026.**
 
-| Date | Person | Network | Why staged |
-|---|---|---|---|
-| 2026-09-14 | Alison Kruse | s-and-t | 2nd of 4 SHU Alumni Board members; spaced behind Reddy |
-| 2026-09-21 | Juan Sebastian Agudelo | s-and-t | 3rd board member; PGIM bridge is the angle |
-| 2026-10-05 | Andrew Mancini | college | 4th board member; furthest lane from the S&T goal |
-| gated | Joseph Brecher | auctus | **Blocked behind emily-wood.md** — one door per house |
+Six `s-and-t` contacts are staged into October and November 2026 for a *first*
+touch (Curnutt 10-07, Sellitto 10-13, Sosland 10-19, Xu 10-26, Cody 11-03,
+Seelaus 11-09). Under the corrected timeline those land **at or after** the
+application window rather than well before it.
+
+Re-staging is a Kenneth decision, not an extro one. But it changes what the
+unsent queue costs: **it is no longer inventory, it is a missed window.**
+Propagate to `hunter` and to `areas/network/internship-monitor.md`.
 
 ## Open threads
 
-1. **Nothing has been sent yet.** Every contact is `status: cold`, `first_touch`
-   empty. The entire pass converts to zero value if the 2026-07-29 sends don't
-   go out by hand. This is the only real open loop.
-2. **Droussiotis email address** — his SHU profile lists Jubilee Hall and
-   908-930-4725 but no address. Pull it from the campus directory. **Do not
-   guess a pattern.**
-3. **`pirate` collision — needs a decision.** Four contacts are flagged
-   `pirate_overlap: true` (Reddy, Amatelli, Kruse, Agudelo). All are Seton Hall
-   alumni who are also prime Hall Street Fund speaker targets. Agudelo is the
-   sharp one: he is **Vice President of the SHU Alumni Board**, and pirate's
-   institutional speaker ask may genuinely be the better *opening* move, with
-   the 1:1 relationship built off the back of it. Kenneth decides which ask
-   leads. Do not run both inside a 4-week window on any of the four.
-4. **`bmw` collision at Trivium.** Trivium Real Estate Advisors is both an extro
-   relationship (Wood, Brecher) and a plausible bmw account. Extro owns the two
-   named humans. Nobody else in the fleet contacts anyone at Trivium without
-   checking here first.
-5. **Feed the internship monitor.** The **PGIM Fixed Income Investment Analyst
-   Program (Portfolio Analysis Group, Newark)** surfaced during Gormally's
-   sourcing and is not in `internship-monitor.md`. It is NJ-local, buy-side,
-   fixed-income, and it is the documented route Gormally himself took onto the
-   desk. Add to Tier 1.
-6. **Monitor open asks still unanswered** from 2026-07-13: class year confirmed
-   as 2029 (per memory), CV still an un-hydrated iCloud stub, "Unlocked /
-   Haiku / Loki" companies still unconfirmed.
+1. **23 drafts, 0 sent.** Still the only real open loop. The fifteen-minute list
+   at the top, with every draft's full text inline in the 07-31 brief, is the fix.
+2. **Four addresses that must be pulled and never guessed** — Droussiotis
+   (campus directory), Unger (STANY contact form), Ndoro (centre's contact page),
+   Dorothy Lee (printed on the mentorship programme page, masked in retrieval).
+   Do not construct an `@shu.edu` pattern for any of them.
+   **Not on this list: Jim Kirkos.** `jkirkos@meadowlands.org` is published
+   first-party on the chamber's own contact page and was retrieved — that one is
+   a real address, not a guess.
+3. **`pirate` collision — still needs a decision, still five people.**
+   `pirate_overlap: true` on Reddy, Amatelli, Kruse, Agudelo, Glory. Glory is the
+   sharper case: a Seton Hall '91 in an institutional securities seat who already
+   returns to campus, which makes pirate's speaker ask a better opener than a 1:1
+   note. Kenneth decides which ask leads. Never both at one person inside 4 weeks.
+   **None of the 5 contacts added in the 2026-07-31 re-run carry pirate overlap.**
+4. **`bmw` collisions.** Trivium (Wood, Brecher), NJSBDC at Rutgers–Newark
+   (Ndoro), Meadowlands Chamber (Kirkos), NRBP (Nixon), CTM/Chatham (Sosland) —
+   all route through extro first. Referral channels are not accounts.
+5. **The 08-03 week cap breach resolves itself.** Amatelli 08-03, Lee 08-04,
+   Quan 08-06 read as three sends, but **Lee's send is gated on submitting the
+   mentorship application, not on the date** — it fires the day after he applies.
+   No file needs re-dating. The 08-31 week (Tang, Brecher, Roche) is also only two
+   real sends, since Brecher is gated with no draft.
+6. **Roster closures now in force.** No third contact from the Stillman Executive
+   Mentorship roster (Lee, Oelz). No fourth from the Feb-2026 colloquium page
+   (Reddy, Amatelli, Glory). No fifth SHU Alumni Board member (Reddy, Kruse,
+   Agudelo, Mancini). No third from the SHU entrepreneurship advisory board
+   (Roche, Kasbo). No fourth STANY officer (Unger, Sellitto, Cody).
+   **New closure: the Alpha Exchange guest list is open with exactly one door
+   (Curnutt, the host).** Silber and Patel appear on it but entered via
+   independent surfaces and sit behind him; Lancaster, Parlamis, Litowitz and
+   Brown were surfaced and left out.
+7. **`work` and `personal` empty after four passes — stop restating it here.**
+   No public surface lists Kenneth's WOW manager, his teammates or his
+   Acquisition Network colleagues, and inventing them would violate the
+   no-fabrication rule. **This is a channel problem, not a gate problem, and it
+   belongs in the daily note.** The ask is three fields: *name · how you know them
+   · why they matter.*
+8. **`faculty` is cold-sourced and that is the lane's real weakness.** Five
+   contacts, all from public SHU pages, none of them a person who has actually
+   taught Kenneth. The lane was created to hold **the professors who write his
+   recommendation.** **The 07-31 re-run deliberately sourced zero new faculty** —
+   see "Deliberate non-sourcing" below. Kenneth should confirm which of the five
+   he has had in a classroom; any he has should be re-entered as `entry: known`
+   with `source: kenneth`.
+9. **Verification debt.** Schild's Center directorship and Xu's CFA-programme
+   directorship are search-snippet-only, quarantined in-file. **New this run:**
+   Curnutt's "Founder & CEO" title, Patel's "Global Head of Global Market Sales"
+   title, and Khan's "CIO" half — all three quarantined, all three unusable in a
+   message until first-party confirmed.
+10. **Feed the internship monitor.** Still open: PGIM Fixed Income Investment
+    Analyst Program (Newark); SIG trading recruiting (unverified); the Seelaus
+    analyst development program. **New:** Citadel Securities is now represented in
+    the CRM (`david-silber.md`) and is absent from the monitor — it recruits
+    earlier than the banks and should be Tier 1.
+11. **Monitor open asks still unanswered** from 2026-07-13: class year confirmed
+    as 2029 (per memory), CV still an un-hydrated iCloud stub, "Unlocked / Haiku /
+    Loki" companies still unconfirmed.
+12. **CRM-SPEC run-health gate** (`>= 20 contacts`) — cleared at 37.
+13. **~~Run lock still not implemented.~~ FIXED — stop re-flagging it.** Verified
+    on disk 2026-08-02: `runtime/locks/extro-<pid>.lock` exists and the 08-02 pass
+    held it single-writer for its whole duration. Three passes asked for this;
+    it is done. Closed.
+14. **THE open item: there is no write-back path for a send.** All 45 files carry
+    `first_touch: ""`. `decisions.json` defines `kpi.sent_at` per CRM-SPEC and the
+    UI can write it, but it has never been populated — memory records the approve
+    flow as having "no consumer yet." Until a send can be recorded in one action,
+    **"0 sent" is unfalsifiable** and every pass will keep printing a growing
+    OVERDUE column at a person who may well have sent things. That is how a board
+    stops being trusted. **This is a `stark` job**, and it is now the highest-value
+    unbuilt thing in this area. Extro cannot fix it — extro is not allowed to
+    write `decisions.json`.
+15. **The recruiting clock may be four months earlier than assumed** — see the
+    cadence-plan warning under the send queue. Propagate to `hunter` and the
+    internship monitor.
 
-## Sequencing discipline — why this pass sends 5, not 10
+## Sequencing discipline
 
 Ten cold messages in one week from a college freshman is not a network, it is a
-campaign, and it reads that way from the receiving end. Four of these people sit
-on the same alumni board and talk to each other.
+campaign, and it reads that way from the receiving end.
 
-The rules applied:
-
-- **One door per house.** Wood *or* Brecher at Trivium, never both.
-- **Alumni board spread across ten weeks**, not one — and each later touch gets
-  rewritten to reference whatever came back from the earlier ones, which turns
-  cold touches into warm ones.
-- **Gormally held to 2026-08-17.** Late July is the deadest reply window on a
-  credit desk and a cold note to a sitting PM is a one-shot asset.
+- **One door per house.** Trivium, Lord Abbett, PGIM, BlackRock, Tomo, Cboe,
+  SIG/GEB, Nasdaq, SIFMA, Morgan Stanley, CTM, R. Seelaus, Saphyre, Verasoni,
+  Rosebud, Status AI, GMS Group, DAK Group, Meadowlands Chamber, NRBP, NJSBDC each
+  have exactly one contact. **New:** Macro Risk Advisors (Curnutt), Citadel
+  Securities (Silber), Nomura (Patel), Tolan/Portola (Farmer — not Goldschmidt,
+  not Mehta).
+- **One door per *board*.** See open thread 6.
+- **`faculty` staging is semester-shaped, not elapsed-days**: Lee (application-
+  gated) → Tang (08-31) → Schild (09-28) → Xu (10-26). Never at finals.
+- **Gate on the send queue, not just on a person.** `matthew-sosland.md`,
+  `annie-seelaus.md`, and now `dean-curnutt.md` (4 sends), `quinten-farmer.md`
+  (6 sends) and `david-silber.md` (4 sends) all carry `blocked_by` conditions
+  keyed to **messages actually sent** rather than to another contact file.
+  Principle: **one new door per lane per pass**, and when the binding constraint
+  is throughput rather than relationship-sequencing, the gate must name
+  throughput.
+- **NEW — a hook that requires Kenneth's time is not a hook extro may fabricate.**
+  Silber and Patel each sat for a public podcast episode. The strongest possible
+  first touch references what they *said*. Extro has not listened and will not
+  invent it, so both files are gated on Kenneth listening first, and no draft was
+  written that would have forced a generic bio-page opener instead.
 - **`s-and-t` cadence ceiling: 4–8 weeks, one follow-up maximum, then park.**
-  Burning an MD or a PM is unrecoverable, and these relationships need to be
-  warm by early 2027 — which is a reason for patience, not speed.
+
+## Deliberate non-sourcing — 2026-07-31 re-run
+
+Two lanes were left alone on purpose. Both decisions are the deliverable, not a
+shortfall.
+
+- **`faculty`: zero new contacts.** The SHU Department of Finance has now yielded
+  four contacts in four days (Droussiotis, Tang, Schild, Xu) plus Lee in
+  Advancement. Kangzhen Xie and Jennifer Itzkowitz are both first-party verified
+  and both still deliberately unentered. **Adding a sixth cold SHU staff member
+  would make the lane's real problem worse, not better** — the lane needs the
+  professors Kenneth actually sits in front of, and only he can name them.
+- **`auctus`: zero new contacts.** Six contacts, five drafted, one gated. Two of
+  the three referrer relationships (Ndoro 08-13, Kirkos 08-27) have not gone out.
+  A seventh would be padding.
+
+## Rejected at the gate — 2026-07-31 re-run
+
+| Person / surface | Lane | Failed field | Detail |
+|---|---|---|---|
+| **Brian Steele — DTCC** | s-and-t | **Current seat — stale source, unresolvable** | "Managing Director, President, Clearing & Securities Services" traces to DTCC's own press release of **2023-09-27**, effective 2023-10-02. Nearly three years old. `dtcc.com/about/leadership` and `/leadership/executive-committee` both return **403** to retrieval, so no current first-party confirmation is available. **Exactly the Quentin Murray / Anthony Loviscek pattern: a first-party page is not a current page.** Rejected. Would have been a sharp counterpart to Mackintosh's settlement-and-corporate-actions argument — recoverable if the leadership page ever renders. |
+| **CFA Society New York board / NJ Interest Group** | s-and-t | **No retrieved source** | `cfany.org/new-jersey-group/` returns **403**, same as the board page that produced the earlier Peter Rush / Kris Thiessen rejection. Second consecutive failure on this domain. **Stop trying it.** |
+| **Stillman School Board of Visitors** | s-and-t / college | **Surface does not exist as searched** | No such roster surfaced. Search returned only the Center for Entrepreneurial Studies advisory board (already mined — Roche, Kasbo, closed) and an Innovation & Entrepreneurship board of advisors. No new SHU roster entered. |
+| **Tower Research Capital seminar programme** | s-and-t | **No named person** | The seminar recap that verified Mackintosh names **no Tower host or organiser** and describes a one-off October 2025 event, not a recurring series. No student access stated. Nothing to enter. |
+| **MetLife Investment Management (Whippany, NJ)** | s-and-t | **No retrieved source** | `investments.metlife.com/about/leadership/senior-leadership-team/` 301-redirects to `metlife.com/investments/en-us`, which 302-redirects to a disclaimer wall. Jude Driscoll's "global head of Fixed Income and Private Capital" title appears only in a 2024 newsroom item that could not be retrieved directly. $564B AUM and Whippany HQ make this the best un-mined NJ buy-side house — **retry when the leadership page renders.** |
+| **Alpha Exchange guest remainder (4)** | s-and-t | **Deliberate, not a failure** | Colin Lancaster (Schonfeld), Franklin Parlamis (Aequim), Alec Litowitz (Magnetar/QStar), Aaron Brown. All verifiable-looking, all left out — one door per roster, and the host is the door. |
+
+**Also caught, and worth recording as a method note:** a search summary during
+this run asserted that Shoaib Khan was made permanent Director "in May 2026."
+The underlying NJ Treasury press release is dated **May 2022**. A confident,
+plausible, four-year-wrong date, produced by a summarizer rather than a source.
+It is recorded in `shoaib-khan.md` as a standing example of why retrieved pages
+beat summaries.
+
+## Data corrections — 2026-07-31 re-run
+
+1. **Three contacts were missing from the send-queue table** — Jim Kirkos
+   (08-27), Mark Kuehn (10-21) and Ferlanda Fox Nixon (undated, gated). All three
+   were written by the concurrent run and never reached this file. The table above
+   is now reconciled against disk.
+2. **`chris-droussiotis.md` draft rewritten.** Two asks → one; removed a promise
+   to have read a book chapter that may not have been read; corrected "sophomore"
+   to "starting my second year," which is what is true on 2026-07-31. Original
+   preserved in-file, marked do-not-send.
+3. **`mark-kuehn.md` blocker narrowed.** ACG NJ's NextGen network is for people
+   *"ten to twenty years into their careers"* — **not students.** The Unger/Oelz
+   "walk through the front door built for you" pattern is unavailable here. Two of
+   his three open questions are now closed; the remaining one (what Kenneth may
+   say publicly about his Acquisition Network sourcing work) is a Kenneth
+   decision, not a research task.
+4. **Counts corrected to disk truth:** 37 contacts, 23 draft blocks. The prior
+   header said 32/21 with a concurrent run in flight.
 
 ## Recent context
 
-- **2026-07-28** — First real sourcing pass. 10 contacts written, 12 drafts. Six
-  prior passes returned templates; this one returned people. Brief:
-  `JARVIS/wiki/raw/agents/extro/2026-07-28-daily-networking-pass.md`
-- **2026-07-13** — Internship + role monitor stood up (`internship-monitor.md`).
-  Key finding: the BB Summer-2027 SA cycle is class-of-2028 and already closed.
-  Kenneth's flagship is **Summer 2028**, opening ~early 2027 — which is the
-  clock every `s-and-t` contact in this CRM is being warmed against.
-- **2026-06-22 → 2026-07-13** — Six passes, zero contacts. Root cause was the
-  ask, not the CRM: every pass prescribed a LinkedIn CSV export as homework and
-  the homework never ran. Fixed by making extro source its own names.
+- **2026-08-02** — Eleventh pass; covers a two-day gap (no pass ran 08-01).
+  **8 net-new contacts, 3 net-new drafts, 2 rewrites, 4 queued drafts unblocked.**
+  CRM now **45 contacts / 26 draft blocks**. **The pass's real output was the
+  diagnosis, not the sourcing:** `decisions.json` proved Kenneth *did* work the
+  board on 08-01 and marked two drafts **`hold`, not `no`** — so the four-pass
+  "80% Kenneth" verdict is falsified and the true failure is that extro shipped
+  drafts with unresolved prerequisites and called them sends. New standing rule:
+  **`Prerequisites to send:` must read NONE or the contact is gated with no
+  draft.** Four addresses were retrieved or reduced to one click (Droussiotis,
+  Ndoro, Lee — plus Lee's application form URL), and Emily Wood's decaying
+  "congrats on the COO seat" hook was rewritten out so that draft no longer
+  expires. **Sourced:** Will Gildea (CJS Securities equity research associate, 2.6
+  years in — closes the CRM's real gap, which was 17 senior S&T contacts and zero
+  peers) → **drafted, 263 ch**; Anthony Russo (President, CIANJ — published
+  address, runs an AI forum and a 40k-subscriber magazine that needs filling) →
+  **drafted, ~185 words**; Daniel Reid Cahn (Co-Founder & CEO, Slingshot AI — the
+  first *thesis* neighbour in the alt-ego lane, anti-sycophancy in his own signed
+  words) → **drafted, 293 ch**; Shelly Brown (MIAX, **Princeton NJ**) gated behind
+  the STANY membership because he is a STANY panelist and that converts a cold
+  note into a handshake; Elisabeth Kirby (Tradeweb, CFTC MRAC) gated on category
+  saturation; Dirk Willer (Citi macro) gated on **one Kenneth answer**;
+  Ladjevardian and Price gated. **⚠ Biggest finding is a timeline correction:**
+  Citi posted its Summer 2027 SA role on 2025-12-22 and closed it in **nine days**,
+  so Summer 2028 likely posts **December 2026** — the cadence plan is roughly four
+  months late. **Zero new `faculty`, deliberately, for the second consecutive
+  pass.** Run lock confirmed working; no concurrency incident.
+  Brief: `JARVIS/wiki/raw/agents/extro/2026-08-02-daily-networking-pass.md`
+- **2026-07-31 (re-run)** — Tenth pass, replacing the earlier 07-31 brief.
+  **5 net-new contacts, 2 net-new drafts, 1 rewrite of the most overdue draft.**
+  The brief's job changed: **every queued draft is now reproduced verbatim inside
+  it**, so Kenneth can send from one document without opening a contact file.
+  Recruiting-weighted — 4 of 5 new contacts are `s-and-t`, and they close two real
+  category gaps (no market maker, no institutional sales seat anywhere in the
+  CRM). Only one of the four carries a draft; the rest are gated on throughput.
+  Zero new `faculty` and zero new `auctus`, deliberately. Six gate rejections,
+  two of them on 403 walls and one on a three-year-old first-party press release.
+  Brief: `JARVIS/wiki/raw/agents/extro/2026-07-31-daily-networking-pass.md`
+- **2026-07-31** — Ninth pass. 6 net-new contacts, 2 net-new drafts. **Opened the
+  `faculty` lane**; Droussiotis re-laned `college` → `faculty`. Two NJ `s-and-t`
+  doors gated on the send queue. Five gate rejections, three for stale titles.
+  **Concurrency incident** — a second extro instance ran simultaneously and pushed
+  the queue to 21 unsent.
+- **2026-07-30** — Second sourcing pass. 8 net-new contacts, 6 new drafts.
+  Established **verify the company, not just the seat** and **one door per board**.
+- **2026-07-28** — First real sourcing pass. 10 contacts, 7 draft blocks. Six
+  prior passes returned templates; this one returned people.
+- **2026-07-13** — Internship + role monitor stood up. Key finding: the BB
+  Summer-2027 SA cycle is class-of-2028 and already closed. Kenneth's flagship is
+  **Summer 2028**, opening ~early 2027 — the clock every `s-and-t` contact is
+  being warmed against.
+- **2026-06-22 → 2026-07-13** — Six passes, zero contacts. Root cause was the ask,
+  not the CRM. **The 0-sent problem has the same shape — watch it.**
 
 ## Rules that govern this area
 
 - **No automation, ever.** No scripts, no headless sessions, no scraping, no
-  scheduled sends. Extro produces draft text; Kenneth copy-pastes. Account loss
-  ends all network access.
-- **The five-field gate is absolute.** A stale title is a fabrication. Never
-  guess an email. Never invent a mutual connection.
-- **Contacts are private.** Nothing in `areas/network/contacts/` gets surfaced
-  by name in a shared brief or a wiki page without Kenneth's explicit ask.
+  scheduled sends. Extro produces draft text; **Kenneth copy-pastes every message
+  himself.** Account loss ends all network access.
+- **The five-field gate is absolute — on `entry: sourced`.** A stale title is a
+  fabrication. Never guess an email. Never invent a mutual connection.
+- **On `entry: known`, record what Kenneth said and nothing more.** No enriching a
+  known contact from the web.
+- **One door per house — and per board.** A firm gets one live contact until that
+  contact's first touch has gone out and resolved.
+- **Standing lanes are never nagged.** `work` and `personal` carry no cadence,
+  never appear in overdue follow-ups, and are surfaced once at 6+ months quiet
+  with no draft and no prescribed action. Never propose dropping someone's friend.
+- **`faculty` is the exception** — it keeps a cadence, but a **semester** one.
+- **Channel routing is not optional.** `faculty` runs on **email from his school
+  address** — never LinkedIn. `work` and `college` run on text or in person.
+  LinkedIn is one channel, not the default.
+- **Contacts are private.** Nothing in `areas/network/contacts/` gets surfaced by
+  name outside extro's own briefs without Kenneth's explicit ask.
 - **24-hour rule.** After any real conversation, the follow-up goes out inside a
   day referencing one specific thing that was said.
+- **Extro is not a task manager.** It owns relationship state — who exists, what
+  was said, who's gone quiet. Recording that a deadline is 2026-11-01 is CRM
+  state; nagging Kenneth about it on 10-28 is not.

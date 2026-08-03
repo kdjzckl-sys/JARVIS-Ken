@@ -1,0 +1,35 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "4 things your team rebuilds from scratch on every single transaction.",
+  "cards": [
+    {
+      "text": "The compliance checklist. Each agent pulls from a different version — their folder, a colleague's email, or memory. 12 agents. 12 versions.",
+      "imagePrompt": "dark cinematic flat-lay of a printed checklist on a matte black surface, scattered pencil marks, single focused overhead beam, minimal composition, no faces"
+    },
+    {
+      "text": "The client update cadence. Who sends the day-7 check-in depends on who's free. 'I thought you handled it' is how deals go cold.",
+      "sub": "Not a people problem. A seam problem.",
+      "imagePrompt": "dark cinematic overhead shot of a modern desk, single phone face-up screen-off with one faint notification bubble, deep shadow, no faces, architectural"
+    },
+    {
+      "text": "The vendor contact list. Title company, inspector, lender — every agent keeps their own copy. One of them is eight months out of date.",
+      "imagePrompt": "dark cinematic macro shot of a plain business card on polished dark surface, partially in shadow, cool-white rim lighting, no text visible, minimal"
+    },
+    {
+      "text": "The close-out summary. One agent exports from MLS. Another formats from email. A third has a template nobody else knows exists.",
+      "imagePrompt": "dark cinematic three identical manila folders on a dark desk, each slightly offset, one open with blank paper visible, single overhead beam, architectural shadow play"
+    }
+  ],
+  "outro": "Which of these hits your team hardest? Comment the task — I'll map the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 3,
+  "caption": "Same 4 tasks. Rebuilt every transaction. By every agent. Every time.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#opsautomation",
+    "#agenticAI",
+    "#businessops",
+    "#realestate",
+    "#transactioncoordinator"
+  ]
+}

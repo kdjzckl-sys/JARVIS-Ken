@@ -93,7 +93,13 @@ class StatusBus:
             return
         with self._lock:
             if error is None:
+                # Clearing the message alone would leave state=='error' and the
+                # cockpit badge red with nothing behind it. Drop the state too —
+                # "cleared" has to mean cleared on both fields or the caller has
+                # no way to actually un-flag an agent.
                 self._state["agents"][codename]["last_error"] = None
+                if self._state["agents"][codename].get("state") == "error":
+                    self._state["agents"][codename]["state"] = "idle"
             else:
                 self._state["agents"][codename]["last_error"] = error[:240]
                 self._state["agents"][codename]["state"] = "error"
@@ -107,6 +113,15 @@ class StatusBus:
         tmp = _STATUS_FILE.with_suffix(".json.tmp")
         tmp.write_text(json.dumps(self._state, indent=2), encoding="utf-8")
         os.replace(tmp, _STATUS_FILE)
+
+
+def status_file() -> Path:
+    """Path to status.json.
+
+    Exposed so the AgentBusWatcher can compare what's on disk against what the
+    daemon holds in memory without hard-coding the path a second time.
+    """
+    return _STATUS_FILE
 
 
 _singleton: Optional[StatusBus] = None

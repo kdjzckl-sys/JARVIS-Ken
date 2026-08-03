@@ -1,0 +1,118 @@
+---
+name: Abe Kasbo
+network: auctus
+entry: sourced
+role: Founder and CEO, Verasoni; Board of Advisors member (and immediate past Chair), Center for Entrepreneurial & Innovation Studies, Seton Hall University
+firm: Verasoni (Verasoni Worldwide)
+how_kenneth_knows: ""
+how_met: cold
+status: cold
+sourced: 2026-07-30
+first_touch: ""
+planned_first_touch: 2026-09-16
+last_touch: ""
+next_touch: 2026-09-16
+priority: medium
+pirate_overlap: false
+source_urls:
+  - https://verasoni.com/team/abe-kasbo/
+  - https://www.shu.edu/business/news/entrepreneurship-advisory-board-appointments.html
+---
+
+# Abe Kasbo
+
+## Gate fields
+
+| Field | Value |
+|---|---|
+| Full name | Abe Kasbo (Seton Hall '94, MPA '99) |
+| Current firm | Verasoni — "a marketing communications advisory and consultancy" |
+| Current seat | Founder and CEO |
+| Why-them | He runs a **New Jersey marketing-communications consultancy serving Fortune 500, middle-market and startup clients** — a book of exactly Auctus's ICP — and he sits on the Seton Hall board whose stated job is "to maximize strategic development, growth and success of student entrepreneurs." Kenneth *is* the student entrepreneur that board exists for, and agencies are structurally the best AI-ops referrers there are: their clients ask them for AI work constantly and they don't build it. |
+| Source URL | verasoni.com/team/abe-kasbo/ + shu.edu/business/news/entrepreneurship-advisory-board-appointments.html (both retrieved 2026-07-30) |
+
+## Why this person matters
+
+The `auctus` lane in this CRM has been prospect-shaped: find an operator with a
+problem, earn the meeting. Kasbo is the second **referrer** (with
+`tendai-ndoro.md`) and referrers scale differently — one relationship, many
+accounts, and warm every time.
+
+The specific mechanism: a marketing-communications consultancy gets asked by its
+mid-market clients to "do something with AI" constantly. It is adjacent enough to
+be the natural person to ask, and far enough from operations engineering that
+building it in-house is a bad use of the agency's capital. That is a referral
+partnership, not a sale — which means the conversation starts from a much better
+place than a cold pitch to an operator.
+
+He also wrote a book on the state of marketing (*Irresponsibly Digital: How to
+Survive Marketing's Existential Crisis*) and chairs Verasoni Ventures, which
+incubates and advises startups. He is not somebody who needs the AI opportunity
+explained to him, which — exactly as with Emily Wood — means **any generic "AI
+will transform your business" framing is an instant disqualification.**
+
+**The trade.** Kenneth is not asking for referrals on touch one. He is proposing
+the shape of a partnership where Verasoni keeps the client relationship and Auctus
+does the build. And there is a second, softer currency: a board member whose
+mandate is student entrepreneurs gets to actually meet one who is shipping.
+
+## Cadence
+
+`auctus` — 2–4 weeks once live, but the first touch is deliberately staged. See
+below.
+
+## Touchpoints
+
+- 2026-07-30 — Sourced by extro from Verasoni's own team page (title verbatim) cross-confirmed against Seton Hall's advisory-board announcement (class years, board seat). No contact yet.
+
+## Draft — first touch (LinkedIn connection note, send 2026-09-16)
+
+**Channel:** LinkedIn connection request with note. **298 characters** (limit 300).
+Email is an acceptable alternative **only** via a published Verasoni address —
+do not guess one.
+
+> Abe — Stillman '29, and I run an AI ops consultancy (Auctus) while I'm still on campus. You sit on the Center for Entrepreneurial Studies board and Verasoni serves the mid-market. Agencies keep getting asked to do AI work they don't build. That's the reason I'm writing. 15 min the week of Sept 28?
+
+**Why 2026-09-16:** two weeks after the Gabino Roche touch (09-02). Both were
+sourced off the **same Seton Hall advisory-board page** and both are SHU alumni on
+that board — the one-door-per-house logic applies to boards as well as firms, and
+two touches two weeks apart in different lanes with different asks is the widest
+spacing that still lands inside the fall window. It also sits clear of the Kruse
+(09-14) and Agudelo (09-21) alumni-board sends by lane and by ask.
+
+**Trade check:** the note names a real, specific commercial mechanism rather than
+flattering him, discloses what Kenneth wants (a partnership conversation), and
+time-boxes the ask with a named week. It does not ask him for introductions,
+clients, or a favour on touch one.
+
+## Follow-up trigger
+
+**If no reply / no accept by 2026-10-07** (3 weeks), one follow-up — and only if
+the connection was accepted:
+
+> Abe — no reply needed, one thing then I'll stop. The version of this that's
+> actually useful to Verasoni: you keep the client relationship and the retainer,
+> we build the ops automation underneath it and stay invisible. If that's a shape
+> you've already tried and it didn't work, I'd genuinely rather hear why than
+> pitch it again.
+
+**If nothing by 2026-10-28** — mark `dormant`, next touch no earlier than
+2027-01-12 and only with a real trigger (a Verasoni announcement, a Seton Hall
+entrepreneurship event he's attached to). Do not send a third cold message.
+
+## Notes
+
+- **Title discipline.** Seton Hall's advisory-board page lists him as "(Chair)";
+  his own Verasoni bio says "Immediate past Chair and Board of Advisors member."
+  The firm's own page is the more recent and more authoritative source, so the
+  safe formulation — used in the draft — is **"you sit on the board."** Do not
+  call him Chair.
+- He was inducted into Seton Hall's Entrepreneur Hall of Fame in 2018 and received
+  the 2025 Small Business Council of America Humanitarian Award and the 2023 Shils
+  Entrepreneurial Fund "Excellence in Industry" award. Useful context; **do not
+  open with an award** — it reads as flattery and gives him nothing.
+- Verasoni's location is reported by third-party press as Fairfield, NJ. **Not
+  confirmed on the firm's own page** — do not assert it.
+- `aston` overlap watch: Verasoni is a marketing agency. If Auctus ever pitches
+  marketing services near him it becomes a competitive relationship rather than a
+  referral one. Keep this squarely on ops automation.

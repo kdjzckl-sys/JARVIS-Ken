@@ -1,0 +1,37 @@
+---
+title: Hybrid Retrieval
+type: concept
+created: 2026-07-30
+last_updated: 2026-07-30
+sources: [2026-07-30-multimodal-hybrid-retrieval-augmented-generation-for-scienti]
+tags: [rag, retrieval, llm, jarvis]
+status: stub
+---
+
+# Hybrid Retrieval
+
+Combining sparse (lexical/keyword) and dense (semantic/embedding) retrieval into a single ranked list, then optionally refining with a cross-encoder reranker. Addresses the core sparse-vs-dense tradeoff: dense retrieval captures semantic similarity but misses exact keyword matches and technical terms; sparse retrieval captures exact matches but misses paraphrases and synonyms.
+
+## Standard architecture
+
+1. **Dense retrieval**: HNSW-based approximate nearest neighbor over document embeddings (semantic similarity).
+2. **Sparse retrieval**: BM25 or GIN-based inverted index over document tokens (lexical match).
+3. **Fusion**: Reciprocal Rank Fusion (RRF) — merges the two ranked lists without requiring score normalization.
+4. **Reranking** (optional): Cross Encoder — a more expensive but higher-precision bi-directional model re-scores the top-K fused candidates to remove retrieval noise.
+
+## Benchmark
+
+Founding source arXiv:2607.24799 (2026-07-30-multimodal-hybrid-retrieval-augmented-generation-for-scienti): HNSW + GIN + RRF + Cross Encoder reranking achieves **157% improvement in retrieval quality over a Naive-RAG baseline** with only 50 ms additional latency, on scientific document QA. This is the strongest retrieval quality benchmark in the wiki.
+
+## Relationship to JARVIS
+
+JARVIS's recall system already uses a hybrid architecture (ripgrep lexical search + fastembed dense embeddings + RRF fusion). This paper provides the concrete benchmark anchor validating the approach — 157% over Naive-RAG at 50 ms latency cost — and adds the Cross Encoder reranking step (not yet in JARVIS's pipeline) as a documented refinement option for higher-precision recall.
+
+## Related
+
+- [[multimodal-rag]] — the ingestion layer that produces text representations of non-text elements for this retrieval pipeline to consume
+- [[conversational-memory]] — concept hub; hybrid retrieval is the retrieval-phase implementation pattern complementing verbatim chunks / E-mem / GraphRAG
+- [[graphrag]] — orthogonal: GraphRAG builds a knowledge graph and retrieves via graph traversal; hybrid retrieval operates over a flat or lightly structured document index; they address different retrieval failure modes
+- [[privacy-preserving-rag]] — adjacent: privacy-preserving RAG sanitizes retrieved content before it enters the LLM context; hybrid retrieval determines what gets retrieved in the first place
+- [[jarvis]] — current hybrid recall architecture; this paper benchmarks the same HNSW + RRF pattern
+- [[auctus-systems-and-ops]] — applies to knowledge-intensive Auctus client RAG builds

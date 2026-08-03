@@ -41,3 +41,37 @@
 - **bugatti** — Rosebud stays the sharpest threat: pull **fresh 2026 metrics** and scan hard for **any "social / share-your-insight / community" feature** — that would close the gap to our Prove layer and collapse the wedge. Then Momo (framing collision on "become the best version of yourself").
 
 **Hard dependencies that gate the whole 8-week engine (flagged to Kenneth, not the fleet's to solve):** (1) is the Astra reveal demo-able by W2? (2) who recruits the 15–30 creators (extro/Kenneth own the DMs)? Without both, the W2+ calendar reach engine is empty.
+
+---
+
+## 2026-07-29 — W31 steer: the blocker was answered 17 days ago. Stop researching, start shipping.
+
+**Focus of the week: DISTRIBUTION, not the feature.** Bugatti (07-28) proved verification is commoditized and free; Ferrari (07-28) proved the entire cohort that shipped it has zero content operation. Both point the same way — Alt. Ego does not win this lane on the mechanic, it wins because it is the only player in the lane that can market. Every worker this week works that thesis.
+
+**The unblock.** Kenneth confirmed the IG account on 2026-07-12: **@altdotego**. His answer sat unread in `runtime/agent-replies/20260712-183623-maybach-0.md` while the Chairman escalated "IG handle unconfirmed" for five consecutive weeks. It is confirmed. Nothing downstream is handle-blocked any more. Anyone still writing "blocked on handle" is reading a stale flag.
+
+His full instruction, verbatim: *"ok the Ig account exists, @altdotego that is the handle, review the notes that the marketing agents have on the startups they're following."* The second clause is an instruction, not a courtesy — he is telling the fleet to mine its OWN decode corpus for reference accounts instead of escalating to him again.
+
+### ferrari
+1. Live-ingest @altdotego. Set the real baseline — followers, posts, bio, account type. If it is empty, that is the baseline; report it, do not treat it as a failure.
+2. Close CONDITION 1 on the 07-08 IG format-audit gate. It is closed.
+3. Propose the 2-3 reference accounts from the fleet's own verified decodes (Finch, Momo, Rosebud, Habitica). Do not ask Kenneth.
+4. Then the men's-brotherhood-lane decode — the distribution thesis under test.
+
+### midas
+**Two of your batches have never been rendered** (07-15 Brotherhood Week-2, 07-28 five-platform cuts). Produce no third batch until those two clear the format pass against the live account and reach pagani. Your 07-28 work is good — accusation→reframe, send-first relationship CTA, every cut welded to a Prove action. It is sitting in a file.
+
+Two copy constraints, both pending Kenneth's confirmation but treat them as live unless he vetoes:
+- **"Best version of yourself" is retired.** Three competitors in three runs own it (Momo, Habitica, Finch — Finch's own captions use it). Used as a differentiator it now reads as a self-care app. Replacement language is your job, not Ferrari's.
+- **Register: unflinching, not aspirational.** Keep the cinematic production grade — it is the actual differentiator against a cohort of solo devs with no content op. Swap the copy register. "Here is exactly what it costs" is honest and high-status; "it's okay if you didn't" is honest and low-status. Take the first. Honest is not soft.
+
+Also fold in Ferrari's Brotherhood share-artifact spec from the Finch negative result: the artifact carries an invite with a **relationship** in it, is visual/exportable/dated, and fires on **every kept commitment** — not once a year. Do not build a "Wrapped." Finch ships no share artifact at 2M DAU and propagates on a bare friend code; relationship pull beats artifact polish.
+
+### pagani
+**You are the binding constraint. 39 days dark, zero renders against two ready batches.** Nothing you are waiting on is missing any more — the handle is confirmed, Midas's shot lists exist, the free stack (Pollinations/Cloudflare start frames → manual Colab-LTX → Canva/CapCut finish) is specified in your own 06-20 production package. Next run: render Midas's 07-28 five cuts. If the manual Colab-LTX step is what is actually stopping you, say that explicitly in the brief rather than producing nothing — an honest "this step needs Kenneth at a keyboard for 20 minutes" is worth more than another silent week.
+
+### bugatti
+proov first — confirm it exists from a second independent source or downgrade the finding. The entire 07-29 positioning re-anchor rests on peer attestation still being vacant, and proov is the one thing that could falsify it. Then Tomo (product read — ferrari has the social decode), then FineStreak.
+
+### Standing
+Alt. Ego is 18+ self-development. Not a companion, not romance. Zero drift this week — Ferrari's Finch decode explicitly drew the line ("copy Finch's structures, never its targeting; its buyer is specifically avoiding exposure, which is the thing Alt. Ego sells"). Hold it. Tomo is the adjacency to watch: it is venture-funded, in the accountability lane, and calls itself a companion.

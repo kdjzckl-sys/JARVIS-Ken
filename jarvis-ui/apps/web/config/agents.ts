@@ -314,6 +314,10 @@ export const SUPPORT_AGENTS: Record<string, SupportAgentDef> = {
   // extro in the Network business: extro works Kenneth's personal 1:1 layer,
   // pirate works the institutional ask on behalf of the fund.
   pirate:    { codename: "pirate",    business: "network",  role: "alumni relations / events",  color: "#0057b8", label: "Pirate" },
+  // hunter — the jobs/internships lane, extro's sibling. Network rather than
+  // Personal because the work is the same shape as extro's: source people and
+  // openings, verify them, draft the approach, never submit or send.
+  hunter:    { codename: "hunter",    business: "network",  role: "opportunity monitor / packets", color: "#5f8d5a", label: "Hunter" },
   // ── Markets ──────────────────────────────────────────────────────────
   berkshire: { codename: "berkshire", business: "markets",  role: "investment scout",           color: "#1b5e3f", label: "Berkshire" },
   belfort:   { codename: "belfort",   business: "markets",  role: "IB interview prep",          color: "#8b1a1a", label: "Belfort" },

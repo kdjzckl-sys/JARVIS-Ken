@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getVaultPath } from "@/lib/vault";
 import { requireCockpitRequest } from "@/lib/cockpitGuard";
+import { markAnswered } from "@/lib/answeredFlags";
 import { AGENT_CODENAMES } from "@/config/agents";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -60,6 +61,47 @@ const CLAUDE_ONLY = new Set<string>([
   "spark",
   "spotter",
 ]);
+
+interface FlagContext {
+  from: string;
+  severity: string;
+  surface: string;
+  headline: string;
+  brief: string;
+}
+
+/**
+ * Look up the escalation this answer belongs to, so the relay can carry the
+ * ORIGINAL flag with it.
+ *
+ * Without this the receiving agent gets only "[Kenneth's decision on flag
+ * 20260729-105048-chairman-0] retire it" — and that id resolves to nothing it
+ * can read. The id lives in status.json, which agents never open; it is not on
+ * the bus. So the agent had a decision with no subject and had to guess what
+ * Kenneth meant, which is why the same instruction kept having to be repeated.
+ *
+ * Returns null for questions and for escalations already evicted from the
+ * last-10 window; callers degrade to the bare decision in that case.
+ */
+async function loadFlagContext(root: string, id: string): Promise<FlagContext | null> {
+  try {
+    const statusPath = path.join(root, "jarvis-voice", "runtime", "status.json");
+    const data = JSON.parse(await fs.readFile(statusPath, "utf-8")) as {
+      pending_escalations?: Array<Partial<FlagContext> & { id?: string }>;
+    };
+    const hit = (data.pending_escalations ?? []).find((e) => e.id === id);
+    if (!hit) return null;
+    return {
+      from: hit.from ?? "chairman",
+      severity: hit.severity ?? "P?",
+      surface: hit.surface ?? "unknown",
+      headline: hit.headline ?? "",
+      brief: hit.brief ?? "",
+    };
+  } catch {
+    return null;
+  }
+}
 
 /** "2026-07-02T14:03:11" — the timestamp shape the bus + watcher use. */
 function busTimestamp(): string {
@@ -137,15 +179,25 @@ export async function POST(req: Request) {
   }
 
   // ── Step 2: relay the decision to each target agent via the bus ───────────
+  // Resolve the original flag first — the decision text alone is meaningless
+  // without the escalation it answers.
+  const ctx = await loadFlagContext(root, id);
+
   const busFile = path.join(root, "runtime", "agent-bus.jsonl");
   const dispatched: string[] = [];
   const ts = busTimestamp();
   for (let i = 0; i < targets.length; i++) {
     const to = targets[i];
+    const flagBlock = ctx
+      ? `THE FLAG YOU ARE BEING ANSWERED ON (raised by ${ctx.from}, ${ctx.severity}, surface: ${ctx.surface}):\n` +
+        `${ctx.headline}\n` +
+        (ctx.brief ? `Source brief — READ THIS FIRST for the full context: ${ctx.brief}\n` : "")
+      : `(Original flag ${id} is no longer in the escalation window — act on the decision text alone.)\n`;
     const task =
-      `[Kenneth's decision on flag ${id}] ${text}\n\n` +
-      `Act on this now. This is Kenneth answering a Chairman flag from the cockpit — ` +
-      `treat it as a direct instruction, execute your part, and write your brief. ` +
+      `${flagBlock}\n` +
+      `KENNETH'S DECISION: ${text}\n\n` +
+      `Act on this now. This is Kenneth answering a ${ctx?.from ?? "Chairman"} flag from the ` +
+      `cockpit — treat it as a direct instruction, execute your part, and write your brief. ` +
       `Do not re-ask; if the decision is ambiguous, make the smallest reasonable ` +
       `interpretation and note it.`;
     const line = {
@@ -167,6 +219,12 @@ export async function POST(req: Request) {
       // keep going; report what landed
     }
   }
+
+  // ── Step 2b: persist "answered" so the card never comes back ──────────────
+  // The daemon holds this escalation in status.json until ten newer ones evict
+  // it. Without this marker the flag reappears on the next refresh and gets
+  // answered (and re-dispatched) a second time.
+  await markAnswered({ id, ts, text, relayed: dispatched });
 
   // ── Step 3: durable audit line to inbox.md ────────────────────────────────
   const relayLabel = dispatched.length ? `→ relayed to ${dispatched.join(", ")}` : "(recorded, no relay)";

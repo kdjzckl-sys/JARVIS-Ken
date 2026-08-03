@@ -382,6 +382,7 @@ def _run_handle_once(utterance: str, cfg: Config) -> int:
             intent_api_key_env=cfg.orchestrator.intent_api_key_env,
             intent_base_url=cfg.orchestrator.intent_base_url,
             confirm_destructive=cfg.orchestrator.confirm_destructive,
+            intent_fallbacks=cfg.orchestrator.intent_fallbacks,
         ),
         shell_cfg=_ShellSettings(
             enabled=cfg.shell.enabled,
@@ -561,6 +562,7 @@ def main() -> int:
                 intent_api_key_env=cfg.orchestrator.intent_api_key_env,
                 intent_base_url=cfg.orchestrator.intent_base_url,
                 confirm_destructive=cfg.orchestrator.confirm_destructive,
+                intent_fallbacks=cfg.orchestrator.intent_fallbacks,
             ),
             shell_cfg=_ShellSettings(
                 enabled=cfg.shell.enabled,

@@ -114,7 +114,13 @@ _OUTBOUND_AGENTS = ("dyno", "cruise", "apex", "paddock", "spark")
 # recorded them if it had. Same root cause as the research-agent timeouts above.
 # draft-only is still enforced the same way it is for outbound: there is no send
 # tool, so the send verb stays Kenneth's.
-_NETWORKING_AGENTS = ("extro", "pirate")
+#
+# hunter joins them for the same reason: its job is to SOURCE live job/internship
+# postings off public surfaces (firm careers portals, fellowship pages, campus
+# programme pages) and WRITE the role board. Without web it cannot see a deadline;
+# without Write it cannot record one. Registering the task without this line would
+# reproduce extro's six empty passes exactly.
+_NETWORKING_AGENTS = ("extro", "pirate", "hunter")
 
 # Web-research / content agents. Their entire job is LIVE web research —
 # competitor scans, market data, litreviews, fundraising signals. The Chairman's

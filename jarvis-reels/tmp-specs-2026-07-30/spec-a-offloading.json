@@ -1,0 +1,29 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "AI does the work. You get weaker.",
+  "cards": [
+    {
+      "text": "At Brown, 86 students got an AI-available take-home. Same exam in-person — no tools — average dropped from 96 to 48.",
+      "imagePrompt": "dark cinematic extreme close-up of a graded exam paper under a single overhead beam of light, desaturated palette, red ink marks barely visible, minimal shadow composition"
+    },
+    {
+      "text": "Competence doesn't transfer when AI does the thinking. The output exists. You didn't build the capacity.",
+      "sub": "Outsourcing works for tasks. Not for you.",
+      "imagePrompt": "dark cinematic split composition — left side: glowing chat interface with dense AI text in cool blue-white, right side: empty dark space with a faint standing silhouette. Minimal, faceless, architectural."
+    },
+    {
+      "text": "Alt. Ego is the opposite lane. Every Astra session, every Higher-Self course, every Brotherhood accountability call builds the person — not a shortcut.",
+      "imagePrompt": "dark cinematic high-fidelity UI mockup of the Alt. Ego Astra dashboard — dark glass interface, identity graph visualization in electric violet and cobalt, ambient glow from center. Faceless. Product-reveal aesthetic."
+    }
+  ],
+  "outro": "Save this · share it. Waitlist in bio.",
+  "secondsPerCard": 3.0,
+  "caption": "AI does the work. You get weaker.\nBrown's exam data made this undeniable: AI take-home averaged 96. Same students, in-person, no tools: 48. Competence didn't transfer.\n→ Alt. Ego builds the person. Waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#identityintelligence",
+    "#egodevelopment",
+    "#knowyourself"
+  ]
+}

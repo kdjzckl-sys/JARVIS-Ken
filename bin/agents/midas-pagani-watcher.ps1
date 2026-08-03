@@ -86,7 +86,17 @@ function Get-SeenSet {
             if ($t.Length -gt 0) { [void]$set.Add($t) }
         }
     }
-    return $set
+    # `,$set` is required. A bare `return $set` hands the HashSet to the pipeline,
+    # which ENUMERATES it, and the caller gets the elements rather than the set:
+    #   0 entries -> $null      -> $seen.Contains() throws "method on a null-valued
+    #                              expression" every poll (this watcher never once
+    #                              worked; it errored every 5s from first start)
+    #   1 entry   -> a [string] -> .Contains() silently becomes SUBSTRING matching,
+    #                              so any brief whose name contains the seen one is
+    #                              wrongly treated as already dispatched
+    #   2+ entries-> [object[]] -> works by accident
+    # The comma wraps it in a one-element array so the set survives intact.
+    return ,$set
 }
 
 function Mark-Seen {

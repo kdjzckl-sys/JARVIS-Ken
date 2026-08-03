@@ -4,7 +4,7 @@ verify: ultron
 gate: cmd `powershell -NoProfile -ExecutionPolicy Bypass -File bin/loops/gates/wall-street-os-smoke.ps1` exits 0
 require_checklist: true
 status: active
-gate_result: GO (2026-07-13) — merged master 60ce17b, full gate GREEN through runtime (tsc/lint/seed/wso-check/build/boot/pagination/advisory-score). 8/15 boxes DONE: iteration-0 skeleton, offline verifier, DPI-wired, buyer-matching (2cd14a4), interactive CRM/pipeline (cece113), outreach draft-only (ea278ec), full capital-advisory G1-G7 + lender matching (8387cb8), lender seed DB (080e40c). STILL OPEN: SEC connector, free-source connectors, roll-up moat, sourcing pipeline, auth/OAuth, mail seam, Neon/Supabase, UI polish, Ultron audit. Ultron audit owed before any live/outbound surface ships (advisory routes + outreach LLM egress + pipeline mutations).
+gate_result: GO (2026-07-30) — wso-check all PASS (tsc clean, all offline assertion sections green). 11/15 boxes DONE: iteration-0 skeleton, offline verifier, DPI-wired, buyer-matching (2cd14a4), interactive CRM/pipeline (cece113), outreach draft-only (ea278ec), full capital-advisory G1-G7 + lender matching (8387cb8), lender seed DB (080e40c), SEC EDGAR connector (cc04eef), free-source connectors (SBA/CourtListener/WARN/Registry/USAspending — 0627129/355f61c/21f3494/0b2b629), roll-up moat heat detector + /rollup dashboard (108a664). STILL OPEN: sourcing pipeline, auth/OAuth, mail seam, Neon/Supabase, UI polish, Ultron audit. Ultron audit owed before any live/outbound surface ships (advisory routes + outreach LLM egress + pipeline mutations).
 review: once
 
 Repo: `C:\Users\lionelke\Downloads\wall-street-os` (a NEW repo OUTSIDE JARVIS, sibling of
@@ -69,11 +69,13 @@ clearly labelled as such. No live email is ever sent - drafts/queue only, approv
       OriginationStore.recompute() persists. wso-check extended (distress>none, cfo lift, e2e DPI,
       recompute determinism). Endpoint verified 200 + deterministic across two live calls (120 scores,
       highDPI 33 / avg 56.6 under the distress-weighted math). Gate: GO, build green.
-- [ ] **SEC EDGAR connector** - `lib/connectors/sec.ts` behind safeFetch. Keyless. submissions API +
+- [x] **SEC EDGAR connector** - `lib/connectors/sec.ts` behind safeFetch. Keyless. submissions API +
       full-text search (`efts.sec.gov`) + company_tickers.json, paginated. Emit companies + signals
       (strategic_alternatives / refinancing / acquisition_activity / cfo_change phrase detection from
       8-K/10-K text) + officers as contacts. Honest UA. Fixture-parse tested in wso-check.
-- [ ] **Least-saturated free-source connectors** (from `docs/research/deal-sources.md` ranked shortlist -
+      DONE (commit cc04eef): parseCompanyTickers() pure core + fetchCompanyTickers() live leg
+      added; 11 fixture assertions in wso-check pass; tsc clean.
+- [x] **Least-saturated free-source connectors** (from `docs/research/deal-sources.md` ranked shortlist -
       build these keyless/free legs behind safeFetch, in this order; each paginates, degrades to [] on
       block, fixture-parse tested):
       1. **SBA 7(a)/504 FOIA** (`data.sba.gov`, bulk CSV, no key) - the #1 pick. Parse the
@@ -90,12 +92,20 @@ clearly labelled as such. No live email is ever sent - drafts/queue only, approv
       DIY registries replace it). GLEIF LEI is free but thin on SMB -> use for entity resolution only, not
       origination. Key-required sources (OpenCorporates commercial, Census key, UCC paid APIs, D&B append)
       are enrichment-only stubs under "Kenneth's hands".
-- [ ] **Cross-layer roll-up detector (THE MOAT)** - `lib/signals/rollup.ts`: JOIN SBA change-of-ownership
+      DONE 2026-07-30 (commits 0627129/355f61c/21f3494/0b2b629/cc04eef): all 5 connectors wired behind
+      safeFetch + throttleHost, each paginated, each degrades to [] on block, all fixture-parse assertions
+      PASS in wso-check (sections 8-12). tsc clean.
+- [x] **Cross-layer roll-up detector (THE MOAT)** - `lib/signals/rollup.ts`: JOIN SBA change-of-ownership
       loans + registry formations + (when available) UCC liens + SEC 8-K "add-on acquisition" language,
       clustered by NAICS x geo, to flag a live PE roll-up Kenneth can front-run (source sellers before
       they are contacted; sell urgency "your sector is consolidating"). Emits a `fragmentation_fit` /
       `sponsor_fit` signal + a roll-up heat view on the dashboard. This join is the non-obvious edge no
       incumbent ships - it is why WSO beats a plain marketplace scrape.
+      DONE 2026-07-30 (commit 108a664): rollup-core.ts pure deterministic engine (cluster by industry×state,
+      heat score density+diversity+spread+recency, isBuyerRollupTarget ≥2co+≥2src, isSponsorActive
+      acquisition_activity from sec/sba, fragmentation_fit + sponsor_fit derived signals); rollup.ts
+      server-only store integration; GET /api/rollup/heat; /rollup Roll-up Heat Map dashboard (KPI strip,
+      hot clusters table, emerging watch list). wso-check rollup-core section all PASS. Gate: GO.
 - [ ] **Verified-lead sourcing pipeline** (Rev Engine logic stack + WSO signal model) - a segment
       queue (`config/segments.ts` = industry x geography x source) walked headless by `scripts/loop.ts`:
       discover -> extract -> **verify (deterministic funnel)** -> dedupe -> score DPI -> persist ->

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { addReference, brandFromParam, deleteReference, listReferences } from "@/lib/studio/store";
 import { ingestReference } from "@/lib/studio/ingest";
+import { requireCockpitRequest } from "@/lib/cockpitGuard";
 import type { StudioSource } from "@/lib/studio/types";
 
 export const dynamic = "force-dynamic";
@@ -24,6 +25,12 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
+  // CSRF — state-changing, and it takes a caller-supplied URL that the SERVER
+  // then fetches for enrichment. Unguarded that is both a write primitive and an
+  // outbound-request primitive driven from a hostile page.
+  const blocked = requireCockpitRequest(req);
+  if (blocked) return blocked;
+
   const brand = brandFromParam(new URL(req.url).searchParams.get("brand"));
   let body: Record<string, unknown>;
   try {
@@ -71,6 +78,10 @@ export async function POST(req: Request) {
 }
 
 export async function DELETE(req: Request) {
+  // CSRF — destructive (removes a reference from the corpus).
+  const blocked = requireCockpitRequest(req);
+  if (blocked) return blocked;
+
   const u = new URL(req.url);
   const brand = brandFromParam(u.searchParams.get("brand"));
   const id = u.searchParams.get("id");
