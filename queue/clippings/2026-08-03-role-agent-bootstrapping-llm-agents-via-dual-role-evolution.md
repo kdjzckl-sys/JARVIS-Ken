@@ -2,7 +2,7 @@
 source_id: 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution.md
 queued: 2026-08-03 11:44:00
-status: pending
+status: ingested
 ---
 
 # Brief: Role-Agent—Bootstrapped Agent Training via Dual-Role Evolution
