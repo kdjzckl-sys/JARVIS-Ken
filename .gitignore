@@ -112,3 +112,10 @@ queue/midas-pagani/*.log
 
 # Playwright MCP console dumps - one file per browser session, pure noise.
 .playwright-mcp/
+
+# Watchdog tick state (strike counts, error-dedupe bookkeeping). Rewritten every
+# 5 minutes, so tracking it means an endless churn of commits AND a live file in
+# every pull's path - the same shape as the tracked-daemon-log bug above.
+runtime/watchdog-state.json
+# Rotated log generations (runtime/*.log does not match a .log.1 suffix).
+runtime/*.log.[0-9]
