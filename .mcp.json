@@ -53,8 +53,14 @@
       }
     },
     "vercel": {
-      "type": "http",
-      "url": "https://mcp.vercel.com/alt-ego/wow-cockpit"
+      "command": "node",
+      "args": ["C:/Users/lionelke/Downloads/JARVIS/jarvis-mcp-vercel/index.mjs"],
+      "env": {
+        "VERCEL_TOKEN": "${VERCEL_TOKEN}",
+        "VERCEL_PROJECT_ID": "${VERCEL_PROJECT_ID}",
+        "VERCEL_TEAM_SLUG": "${VERCEL_TEAM_SLUG}",
+        "VERCEL_ALLOW_WRITE": "${VERCEL_ALLOW_WRITE}"
+      }
     },
     "neon": {
       "type": "http",
