@@ -106,10 +106,14 @@ clearly labelled as such. No live email is ever sent - drafts/queue only, approv
       acquisition_activity from sec/sba, fragmentation_fit + sponsor_fit derived signals); rollup.ts
       server-only store integration; GET /api/rollup/heat; /rollup Roll-up Heat Map dashboard (KPI strip,
       hot clusters table, emerging watch list). wso-check rollup-core section all PASS. Gate: GO.
-- [ ] **Verified-lead sourcing pipeline** (Rev Engine logic stack + WSO signal model) - a segment
+- [x] **Verified-lead sourcing pipeline** (Rev Engine logic stack + WSO signal model) - a segment
       queue (`config/segments.ts` = industry x geography x source) walked headless by `scripts/loop.ts`:
       discover -> extract -> **verify (deterministic funnel)** -> dedupe -> score DPI -> persist ->
       advance. Resumable + idempotent (persists a cursor), bounded per run. `POST /api/sourcing/run`.
+      DONE 2026-08-03 (commit b2c9ea4): lib/sourcing/pipeline.ts segment-aware orchestrator (SEC/SBA/
+      CL/WARN/Registry/USASpending mapped per segment, shared FetchBudget 80req/25s, precheckEmail on
+      contacts); route wired (was a stub returning []); ingestCandidates() implemented in localStore
+      (normalizedName+domain dedupe, signal merge, DPI+match recompute on persist). Gate: GO.
 - [x] **Buyer graph + matching engine** - `lib/match/buyers.ts`: rank strategic/PE/family-office buyers
       by adjacency, geography, scale fit, acquisition pattern. `GET /api/matches/[companyId]` + recompute.
       Top-10 per company. DONE 2026-07-13 (commit 2cd14a4): deterministic ranker, adjacency dominant
