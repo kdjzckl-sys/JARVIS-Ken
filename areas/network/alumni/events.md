@@ -217,6 +217,90 @@ already covers.
 Run whichever fills first. The invites do not conflict: Kruse is the only name that appears
 in both plays, and she is the anchor of this one.
 
+## 2026-08-03: a THIRD panel precedent — and this one is in Bethany Hall, the fund's own room
+
+The BlackRock panel (Feb 2024, in person) and the Buccino panel (March 2026, virtual)
+established that Seton Hall convenes alumni panels. A third, independent, **annual** one was
+found this pass, and it is the closest match to the fund's proposed event of any of them.
+
+**The Patrick M. and Mary Ann Pfaff Murray Leadership Forum for Student-Athletes**, run by
+Seton Hall Athletics' **H.A.L.L. Program** (Helping Athletes Learn to be Leaders). Endowed by
+a gift from **Patrick Murray '64, M.B.A. '72** and Mary Ann Pfaff Murray, renamed in their
+honour in September 2015. Documented editions:
+
+| Edition | Date | Format | Panelists | Venue |
+|---|---|---|---|---|
+| 6th | Mon Feb 19, 2018 | in person | Val Ackerman (BIG EAST commissioner), Len DeLuca, Nancy Holecek | Walsh Gymnasium |
+| — | April 2021 | **virtual (Zoom)** | Arturas Karnisovas '94 (Chicago Bulls), Lisa Miralles Walsh J.D. '98, Stephen Ward '98 (Home Depot CISO) | Zoom |
+| 12th | Tue Feb 8, 2022 | in person | James Burnette (LinkedIn), Cherie Leanza (GenWealth), Kimberley Ring | **Bethany Hall** |
+| 13th | Tue Oct 25, 2022 | in person | **Sandra L. Richards '97, '99 (Morgan Stanley MD)**, Anthony Masherelli '90 (EY), Jessica Springstead Ed.D. '15 | **Bethany Hall** |
+
+Sources: https://shupirates.com/news/2022/11/4/h-a-l-l-program-seton-hall-holds-annual-student-athlete-leadership-forum ·
+https://shupirates.com/news/2022/2/28/h-a-l-l-program-seton-hall-hosts-12th-annual-leadership-forum-for-student-athletes ·
+https://shupirates.com/news/2021/5/25/h-a-l-l-program-highlights-from-the-annual-leadership-forum-for-student-athletes.aspx ·
+https://shupirates.com/news/2018/11/7/h-a-l-l-program-seton-hall-hosts-annual-leadership-forum
+
+**Why this is the most useful precedent of the three, despite being the least glamorous:**
+
+1. **It is the fund's exact proposed format, run four times.** Three alumni panelists plus a
+   named moderator, a career-oriented discussion, a Q&A driven by the students rather than
+   the moderator, and a reception afterwards for one-on-one conversation. That is the
+   "45 min + 15 min informal" structure already written into both proposed events below — and
+   it turns out to be the house pattern, not a design the fund invented.
+2. **It runs in Bethany Hall.** The 12th and 13th were both held there, the same building as
+   the Stillman Speaks series and the proposed Nov 4 panel. The room question is settled by
+   precedent: **Bethany Hall is where Seton Hall puts alumni panels for students.**
+3. **The date floats — and one edition was moved to the fall on purpose.** Editions have run
+   in February, April and October. The 13th was explicitly "the first time the event was held
+   during Seton Hall's Fall semester." A fall alumni panel is not off-pattern.
+4. **It proves the moderator role.** Every edition used a named moderator, twice an alumna or
+   an outside sports-industry professional. The fund's plan to have Kenneth or a Leadership
+   Board member moderate is consistent with how Seton Hall runs these.
+
+**Consequence for the invite copy:** the fund is now offering a format with **three
+independent Seton Hall precedents**, one of them annual and endowed. No alum being invited is
+being asked to try something the university has not already done. Say it plainly and stop
+justifying the format.
+
+### The Student-Athlete Networking Night — a routing channel, and an unpublished roster
+
+Seton Hall Athletics ran an **inaugural Student-Athlete Networking Night on Sat Feb 24, 2024**
+at the Prudential Center before the men's basketball game vs. Butler: 40 student-athletes,
+**15 Seton Hall alumni and professionals working in finance, marketing, media and
+healthcare**. No recap article naming the fifteen has been published, and no 2025 or 2026
+edition appears on `shupirates.com`.
+Source: https://shupirates.com/news/2024/2/15/h-a-l-l-program-seton-hall-to-hold-inaugural-student-athlete-networking-night-feb-24
+
+Two things the fund should take from it:
+
+- **There is an unpublished list of ~15 alumni who already volunteered their evening to
+  Seton Hall students, several of them in finance.** Same class of asset as the Stillman
+  mentor roster and the endowment Investment Committee: high value, internal, one email away.
+  **Draft V asks the H.A.L.L. Program for it.**
+- **Athletics runs a standing public interest form** for alumni who want to be contacted about
+  future Networking Nights. That means Athletics maintains a warm alumni-volunteer list as
+  ordinary business — so the ask is administrative, not a favour.
+
+## 2026-08-03 calendar check — the fall 2026 slate is still clear
+
+Queried Seton Hall's LiveWhale calendar directly for **Sept 1 – Dec 31, 2026**.
+
+- A keyword search for **"finance"** across that window returns **exactly one event**:
+  **Stillman Speaks with Elven Riley, 6:00–7:00 p.m., Bethany Hall Room 118** (Oct 21).
+- **No fall 2026 Finance Networking Forum is on the published calendar as of 2026-08-03.**
+  The Career Center's forum event pages that surface in search are LiveWhale shells with no
+  date detail attached.
+
+Two consequences:
+
+1. **The early-October collision risk flagged on 2026-07-29 is still unresolved, not
+   cleared.** The forum ran Oct 4 2023 and Oct 9 2024; two years of pattern beats an empty
+   calendar in August. **Wed Nov 4 remains the correct primary date** for the fund's panel
+   precisely because it sits clear of the risk. Kenneth should still confirm the 2026 forum
+   date with the Career Center before anything is fixed.
+2. **The Oct 21 Riley event is still on the published calendar**, which does not settle the
+   retirement question below but does mean the room exists. Kenneth should be in it.
+
 ## PROPOSED — "How an Endowment Actually Allocates" (added 2026-07-31)
 
 ```

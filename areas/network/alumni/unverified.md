@@ -33,7 +33,7 @@ approx. class year) + public source URL. All five, or it stays here.
 | **Thomas J. "Tom" Pagano** | Senior Vice President and **Capital Markets Leader, Customers Commercial Finance / Customers Bank**. Responsible for development, indirect originations and **syndications**. **35-year career; has syndicated over $3 billion of equipment leases.** Prior: Capital Markets Leader, EverBank Commercial Finance; **Managing Director, Banc of America Leasing Healthcare Finance**; Fleet Capital Leasing Healthcare Finance; capital markets director, MEI Healthcare Capital; senior syndication and credit roles at Sanwa Healthcare Finance and Morcroft Capital. **B.S. Finance, summa cum laude, Seton Hall University — year not published.** A real syndications/distribution seat, adjacent to securitized products; the closest thing in this file to Glory's world from the lessor side. | SHU class year | https://customerscommercialfinance.com/ · https://www.customersbank.com/commercial/equipment-financing/tom-pagano/ |
 | **Zane Keller '16** | **The inverse block, and a Rocha-rule case: class year confirmed, current seat contested — no draft.** Seton Hall's own `In Focus with Zane Keller '16` prints **"Director of Strategic Initiatives, First Foundation Inc."** and a degree of **B.S. Business Administration with concentrations in IT, finance and marketing, minor legal studies**. That page is provably stale: other public material describes First Foundation Advisors as the role he held **prior to launching Ducere Wealth Management** (Newport Beach, CA), where he is now Founder/CEO, CFP®, and sits on the **JP Morgan RIA Advisory Council** (also BlackRock RIA Leadership Lab, Schwab Executive Leadership Program). `ducerewealth.com` is **HTTP 403** to automated fetch, so no acceptable source confirms the current title. **Two other things make him worth holding:** he reportedly still **teaches the Professional Foundations course** in Stillman's Leadership Development Honors Program — an ongoing unpaid yes to Seton Hall — and he is in **California**, so any ask is Zoom-only. Seat is RIA wealth management, i.e. the Karl/Donoghue/Soricelli band, so he is a general-careers or FinTech-angle body, never a markets headliner. Kenneth can settle the firm question in one browser visit. | Current title/firm from an acceptable source | https://www.shu.edu/leadership/news/in-focus-with-zane-keller.html |
 | **Mark Schild, M.B.A.** | **Not an outreach target — an internal ally, and possibly the most useful single person in this file.** **Associate Dean for Student Success and Term Professor in the Department of Finance, Stillman School of Business** — i.e. Seton Hall staff, same category as Bishof and Riley. He is also an **alumnus**: **M.B.A., Seton Hall University — year not published** (B.S. Management, Tulane; CFP via FDU-Madison). **His career before academia is the point: President of Beech Hill Securities, a full-service broker-dealer; Senior Managing Director at Capital Guardian; President & CEO of Schild Asset.** He appears in coverage of the 11th Annual Finance Networking Forum (Oct 2021) alongside Elven Riley. Why he matters more than a cold name: he is an Associate Dean who **ran a broker-dealer**, which means he can (a) speak to the fund himself at essentially zero acquisition cost, and (b) confirm from university records the class years blocking a dozen rows in this file — route 1 in "How to clear these," still un-attempted. **Draft S is written to him.** | SHU class year (for completeness only — he is internal, not drafted to as an alum) | https://www.shu.edu/profiles/MarkSchild.html · https://www.shu.edu/business/academic-advisors.html |
-| Jamie Fiore Higgins — **conflict flag, do not act** | Already cleared into the exclusions table on 2026-07-30 on the basis that the 18th Colloquium bios PDF **states no school for her**. On 2026-08-02 a search-engine summary asserted she "earned her PhD from Seton Hall University." **No primary source was located for that claim and it contradicts the document already read.** Logged only so a future run does not treat the aggregated claim as a discovery. If a Seton Hall page ever prints a degree for her, she is a former **Goldman Sachs Managing Director** and would be a significant name — but not on this evidence. | Primary-source SHU tie | (no acceptable source located) |
+| Jamie Fiore Higgins — **conflict flag, do not act** | Already cleared into the exclusions table on 2026-07-30 on the basis that the 18th Colloquium bios PDF **states no school for her**. On 2026-08-02 a search-engine summary asserted she "earned her PhD from Seton Hall University." **No primary source was located for that claim and it contradicts the document already read.** Logged only so a future run does not treat the aggregated claim as a discovery. If a Seton Hall page ever prints a degree for her, she is a former **Goldman Sachs Managing Director** and would be a significant name — but not on this evidence. **Recurred a third time on 2026-08-03**, in a new form: a search summary asserted she "continues to serve Seton Hall on the Alumni Board." The Alumni Board page was read **in full** on 2026-07-31 (all 29 members extracted) and she is not on it. Three aggregated claims, three different alleged ties (Ph.D., panel appearance, Alumni Board), zero primary sources. **Treat any future Fiore Higgins claim as noise unless it comes off a Seton Hall page.** | Primary-source SHU tie | (no acceptable source located) |
 | **Jen (Jennifer) Crawford** | **The best regulator-side seat found to date, and a genuinely different talk.** **Vice President of Litigation in the Enforcement Department, FINRA** — oversees FINRA's nationwide litigation and appellate programs. Joined FINRA 2012, Director in Enforcement to 2018, then a **Hearing Officer in FINRA's Office of Hearing Officers**. Prior: **Senior Counsel in the Division of Enforcement at the U.S. Securities and Exchange Commission**, investigating and litigating in federal court and administrative proceedings. **B.S. Finance, Seton Hall University — year not published**; J.D., Catholic University. Tier 5 on the target list and the profile that has the highest yes-rate in this CRM: nobody invites the enforcement lawyer. "How a regulator reads your book" is a talk no other name in this file can give. **Title is from a 2022 conference document — re-confirm before any contact.** | SHU class year | https://www.finra.org/sites/default/files/2022-05/2022_AC_Speaker_Bios.pdf |
 | Cathleen Mack, CAMS | **Chief Compliance Officer and AMLCO, Solomon Partners Securities, LLC** — an investment bank and registered broker-dealer focused on financial advisory. Prior: **15 years at UBS Investment Bank leading the Conflict Clearance Unit**, and 5 years at Merrill Lynch. Holds FINRA Series 7, 63, 4 and 24. **B.S. Physics, Seton Hall University — year not published.** Broker-dealer compliance is the Rosta band — under-asked, plausible yes — and a physics degree into a CCO seat is a useful non-obvious path for the Mathematical Finance students. Title as published 2022. | SHU class year | https://www.finra.org/sites/default/files/2022-05/2022_AC_Speaker_Bios.pdf |
 | Thomas "Tom" Claps | **Managing Director, Legal & Regulatory, Gordon Haskett Research Advisors** — the sell-side research and event-driven boutique. Previously **founded and led the Legal and Regulatory Analysis platform at Susquehanna Financial Group for ~12 years**; before that a litigator at **Skadden, Arps**, lead counsel in jury trials and appeals. **J.D., Seton Hall University School of Law — year not published**; B.A. Cornell. Law-school tie, not Stillman. **Why he is worth holding despite the missing year:** he is a *published sell-side analyst* whose product is legal/regulatory catalyst research sold to hedge funds — the closest thing this CRM has found to a working equity-research seat, and an unusually concrete answer to "what does an analyst actually sell." | SHU class year | https://gordonhaskett.com/team/ |
@@ -349,6 +349,114 @@ the next run as an open one.
   **Use the verb-first shapes**: `"He graduated from"`, `"received his BS from"`,
   `"a graduate of"`. The recurring weakness is that firms print the school and omit the year,
   which is why this vein feeds `unverified.md` more often than `pipeline.md`.
+
+### What was tried and failed on 2026-08-03 (don't repeat these either)
+
+This pass went looking for surfaces nobody had opened, found four of them, and still cleared
+only one name. The reason is structural and is now named below. Both halves, honestly.
+
+**The class-year wall — read this before planning another sourcing run.**
+
+Five names were found this pass with full name, firm, title, degree and a clean public source
+URL. **All five failed on the class year, and all five came from firm-side or regulator-side
+documents.** That is not bad luck; it is how the two document families are written:
+
+| Document family | Prints the school | Prints the year | Prints a current title |
+|---|---|---|---|
+| Firm team pages, conference speaker bios, regulator bios | **Yes** | **Almost never** | Yes, and current |
+| Seton Hall articles, Regents releases, In Focus, colloquium recaps, forum recaps | Yes | **Yes, as house style** | Yes, but it goes stale |
+
+The consequence is that **firm-side veins are structurally incapable of clearing this gate on
+their own** — they feed `unverified.md` by design, and this file now holds **eleven** names
+blocked on class year alone, several of them excellent seats (Riggi, Guevara, Connell,
+Dinnhaupt, Barth, Schack, Crawford). The gate is correct and should not be loosened. But the
+implication for run planning is sharp: **a pass spent on firm-side sourcing will produce
+unverified rows, not pipeline rows.** Net-new pipeline names come from Seton Hall's own
+publications, and those are close to exhausted.
+
+**Therefore the highest-value work left is not sourcing. It is Route 1** — asking Stillman to
+confirm class years from university records, identified 2026-07-29, written as Draft S on
+2026-08-02, and **still un-sent**. One reply to that email converts up to eleven fully-sourced
+senior names into pipeline rows at once. No sourcing run can match that yield.
+
+**Re-tested and re-confirmed dry — stop testing these:**
+
+- **`blogs.shu.edu` is Cloudflare-blocked at the domain level, not per-page.** Confirmed with
+  full browser headers and a referer: the response is a Cloudflare "Just a moment..."
+  interstitial, HTTP 403. This closes the Stillman Exchange (fifth consecutive pass) **and**
+  the Seton Hall Magazine PDF archive at `blogs.shu.edu/magazine/files/`. **Kenneth-only,
+  interactive.** See the "productive but blocked" note below — the magazine archive matters.
+- **The Leadership Development Advisory Council `.cfm`** — tested a **fourth** time, this time
+  with `curl` and a full browser user-agent rather than WebFetch, and with the `.html`
+  variant. **Both return HTTP 404** while remaining search-indexed. The page is gone. **Stop
+  testing it**; Sinisi's and Haverland's blockers cannot be cleared this way.
+- **Class years for Riggi and Guevara specifically.** Both worked directly this pass. Napier
+  Park and Seix both print the degree and omit the year, and no secondary source carries it.
+  Consistent with the 2026-07-29 findings on Schack/Dinnhaupt/Barth/Lencki. **These are not
+  findable on the open web. They are a Route 1 ask.**
+- **Issuu (`issuu.com/setonhallmagazine`).** The magazine's archive is hosted there and is
+  search-indexed, but Issuu serves a JavaScript reader — a fetch returns the platform
+  chrome and the issue blurb, never the page text. Not machine-readable.
+- **Generic firm-bio phrase searches, third variant.** `"holds a B.S. in Finance from Seton
+  Hall University"`, `"earned his/her B.S. in Finance from Seton Hall University"` and
+  `"a graduate of Seton Hall University" + managing director` all returned **Seton Hall's own
+  course catalogue**. This is the university-SEO trap named on 2026-08-02, and it fires
+  whenever the query contains degree vocabulary. **The fix that works is the `blocked_domains`
+  filter** — excluding `shu.edu`, `catalogue.shu.edu`, `blogs.shu.edu` and the contact-data
+  aggregators from the query. Use it on every firm-side search from now on.
+- **The Stillman Finance Advisory Board.** Confirmed to **exist** — Seton Hall states the
+  board "includes executives and managing directors at **J.P. Morgan, HSBC Securities, Ayco
+  (a Goldman Sachs company), Investors Bank, BNY Mellon and FINRA**" and that it vets the
+  finance and FinTech curriculum. **No roster is published anywhere.** On paper this is the
+  second-most on-target group of markets professionals the university has, after the
+  endowment Investment Committee. **Add it to the Route 1 ask** — it is not a web-sourcing
+  target. Source: `shu.edu/academics/bs-finance-and-technology.html`
+- **The Buccino `In Focus` series is smaller than it looked.** Enumerated this pass: the
+  finance-relevant instalments are **Felbinger, Keller '16, De Almeida '11** — all three
+  already in this CRM — plus **Meg Reilly '12** (B.S. Marketing, professional yacht racing;
+  out of scope). The vein is real and still worth reading as new instalments publish, but it
+  is **four articles deep, not forty**. Do not plan a run around it.
+- **Seton Hall affinity-group and Black Alumni Association award listings.** No published
+  roster or recipient list surfaced. Noted only because Sandra Richards is recorded elsewhere
+  as a **2018 Vanguard Award recipient of the Seton Hall Black Alumni Association** — so the
+  award exists and presumably has a list. Advancement would have it; the web does not.
+- **`gordonhaskett.com/team/`, read in full.** Exactly **one** Seton Hall person (Claps).
+  Same result shape as the Napier Park page. Do not re-fetch.
+- **`stany.org/board`, re-read in full.** Still exactly one Seton Hall name (Fitzgerald).
+  Jeff Mendl is described elsewhere as a STANY director but does **not** appear on the current
+  page. Consistent with the 2026-07-31 finding that the STANY vein is closed.
+
+**Productive — and one of them is blocked in a way Kenneth can personally fix:**
+
+- **FINRA conference speaker-bio PDFs — a genuinely new roster vein, and it works.**
+  `finra.org/sites/default/files/2022-05/2022_AC_Speaker_Bios.pdf` is a ~2,200-line document
+  of full professional bios that **prints the school in the closing sentence of each bio**.
+  One `pdftotext -layout` + grep produced **two** Seton Hall names (Crawford, Mack) from a
+  single file — a better hit rate than any STANY roster ever returned. **Handling note: only
+  the `2022-05` path resolves.** The `2023`/`2024`/`2025` equivalents under both `-04` and
+  `-05` all 404, so the URL pattern is not stable year to year; find each year's PDF from the
+  conference page rather than guessing the path. Same treatment for **MFA** rosters
+  (`mfaalts.org/event/.../speakers/`), which produced Megaro. **Regulator and trade-body
+  conference bios are the replacement for the exhausted STANY vein.**
+- **`shupirates.com` H.A.L.L. Program Leadership Forum recaps — a discovery surface, not just
+  a confirmation tool.** See the correction recorded in `pipeline.md`. The recaps name alumni
+  panelists **with class years, firms and titles**, and are fetchable with `curl` + a browser
+  user-agent (WebFetch returns the headline only — the body is in the HTML source but the
+  page is JS-heavy, so strip tags from a `curl` fetch instead). Produced **Richards '97, '99**.
+  Low finance density; read each new one, expect one name every few years.
+- **Seton Hall Magazine's PDF archive — the highest-value blocked surface in this file.**
+  Every issue carries a **HALLmarks** class-notes section, and search snippets confirm it
+  prints exactly what this CRM is starved of: **`Name 'YY` plus a new firm and title**, e.g.
+  "Paul G. Tiranno, J.D. '97 … Merrill Lynch Wealth Management," "Nicole K. Linardos '06,"
+  "Gregory Michaels, M.S. '08 … managing director for Kroll Associates." Issues run from
+  **1998 to the present** at `blogs.shu.edu/magazine/files/YYYY/MM/*.pdf`. It is the only
+  known Seton Hall surface that pairs class years with *current employer changes* at volume.
+  **It is Cloudflare-blocked to every automated fetch and it is not blocked to a browser.**
+  Kenneth can download a stack of these PDFs in a few minutes and drop them somewhere
+  `pirate` can read them locally. **That is the single highest-yield action available to this
+  file after Route 1**, and it is worth more than any further web sourcing.
+- **`blocked_domains` on firm-side searches.** Mechanical, but it is what finally suppressed
+  the university-SEO trap that has burned queries on three consecutive passes.
 
 ### Prior-year Colloquium URLs tried this pass, and what resolved
 
