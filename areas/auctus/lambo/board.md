@@ -1,6 +1,6 @@
 [auctus · board mode]
 
-_Generated 2026-08-02 by `bin/lambo-board.py` from deals.json (updated 2026-08-03, 814 tracked leads). Deterministic projection — edit deals.json, not this file._
+_Generated 2026-08-03 by `bin/lambo-board.py` from deals.json (updated 2026-08-03, 814 tracked leads). Deterministic projection — edit deals.json, not this file._
 
 ## Funnel
 * **sourced**: 654
@@ -10,17 +10,17 @@ _Generated 2026-08-02 by `bin/lambo-board.py` from deals.json (updated 2026-08-0
 Active (workable): **160** · Sourced backlog (not yet contacted): **654**
 
 ## ⚠ Needs Action
-* **Stanton Company REALTORS** — *proposal*, warm (fit 44 / intent 0), **33 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Hauss & Dwell Real Estate** — *contacted*, warm (fit 50 / intent 0), **33 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Joseph A. Del Forno Inc** — *contacted*, warm (fit 50 / intent 0), **33 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Coldwell Banker Realty - Hoboken** — *contacted*, warm (fit 50 / intent 0), **33 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Harper Management** — *contacted*, warm (fit 50 / intent 0), **33 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **MIG Real Estate** — *contacted*, warm (fit 50 / intent 0), **33 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **The Modlin Group** — *contacted*, warm (fit 48 / intent 0), **33 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Action Title Research LLC** — *contacted*, warm (fit 48 / intent 0), **33 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Hudson Digs Realty LLC** — *contacted*, warm (fit 48 / intent 0), **33 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **EXIT Realty Urban Living** — *contacted*, warm (fit 48 / intent 0), **33 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* _…and **148** more stale active deals (up to 33d), ranked below. None has a next_touch booked._
+* **Stanton Company REALTORS** — *proposal*, warm (fit 44 / intent 0), **34 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Hauss & Dwell Real Estate** — *contacted*, warm (fit 50 / intent 0), **34 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Joseph A. Del Forno Inc** — *contacted*, warm (fit 50 / intent 0), **34 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Coldwell Banker Realty - Hoboken** — *contacted*, warm (fit 50 / intent 0), **34 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Harper Management** — *contacted*, warm (fit 50 / intent 0), **34 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **MIG Real Estate** — *contacted*, warm (fit 50 / intent 0), **34 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **The Modlin Group** — *contacted*, warm (fit 48 / intent 0), **34 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Action Title Research LLC** — *contacted*, warm (fit 48 / intent 0), **34 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Hudson Digs Realty LLC** — *contacted*, warm (fit 48 / intent 0), **34 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **EXIT Realty Urban Living** — *contacted*, warm (fit 48 / intent 0), **34 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* _…and **148** more stale active deals (up to 34d), ranked below. None has a next_touch booked._
 
 ## Sourced backlog (654)
 Not individually listed — BMW-sourced leads awaiting a first touch (they move to Contacted on outreach). Full detail in deals.json; ranked call order in cold-call-queue.csv.
