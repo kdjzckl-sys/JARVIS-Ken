@@ -1,0 +1,155 @@
+/**
+ * Pure helpers for the Vercel MCP server — no network, no env reads, no side
+ * effects. Split out of index.mjs so selftest.mjs can exercise them without
+ * booting the stdio server (importing index.mjs would connect a transport).
+ *
+ * Everything here is the stuff that can be wrong silently: log parsing,
+ * truncation, id sanitization, timestamp coercion, redaction, the write gate.
+ */
+
+/** Writes are live ONLY on the exact string "1". Everything else fails closed. */
+export function writeGate(allowWriteValue) {
+  return allowWriteValue === "1";
+}
+
+/**
+ * Build a redactor that strips a secret from any string leaving the process,
+ * in case an upstream error echoes it back. Empty/missing token → identity.
+ */
+export function makeRedactor(token) {
+  if (!token) return (s) => s;
+  return (s) => (typeof s === "string" ? s.split(token).join("[REDACTED]") : s);
+}
+
+/** Path segments come from the model — keep them to a safe charset. */
+export function seg(v, label) {
+  const safe = String(v ?? "").trim();
+  if (!safe || !/^[A-Za-z0-9._~-]+$/.test(safe)) {
+    return { ok: false, error: `Invalid ${label}: must be a plain id/name (letters, digits, . _ ~ -).` };
+  }
+  return { ok: true, value: encodeURIComponent(safe) };
+}
+
+/** Deployment ids may be a bare id OR a hostname (my-app-abc.vercel.app). */
+export function depSeg(v) {
+  const safe = String(v ?? "")
+    .trim()
+    .replace(/^https?:\/\//, "")
+    .replace(/\/.*$/, "");
+  if (!safe || !/^[A-Za-z0-9._~-]+$/.test(safe)) {
+    return { ok: false, error: "Invalid deployment id/url: pass a deployment id or its .vercel.app hostname." };
+  }
+  return { ok: true, value: encodeURIComponent(safe) };
+}
+
+/** ms epoch → ISO, tolerating already-ISO strings and missing values. */
+export function iso(v) {
+  if (v === undefined || v === null || v === "") return null;
+  if (typeof v === "string" && v.includes("-")) return v;
+  const n = Number(v);
+  return Number.isFinite(n) ? new Date(n).toISOString() : null;
+}
+
+/**
+ * Log payloads are the single biggest token risk in this server — a failed
+ * Next.js build emits megabytes. Cap lines and per-line length, and say so.
+ */
+export const MAX_LOG_LINES = 200;
+export const MAX_LINE_CHARS = 500;
+
+export function trimLogLines(lines) {
+  const total = lines.length;
+  const kept = lines.slice(-MAX_LOG_LINES).map((l) => {
+    const s = typeof l === "string" ? l : JSON.stringify(l);
+    return s.length > MAX_LINE_CHARS ? `${s.slice(0, MAX_LINE_CHARS)}… [line truncated]` : s;
+  });
+  return {
+    lines: kept,
+    returned: kept.length,
+    total,
+    truncated: total > kept.length,
+    note:
+      total > kept.length
+        ? `Showing the last ${kept.length} of ${total} lines (oldest dropped). Narrow with \`limit\` or \`since\`.`
+        : undefined,
+  };
+}
+
+/** Deployment events come back as a JSON array or as NDJSON. Handle both. */
+export function parseEvents(text) {
+  const t = (text ?? "").trim();
+  if (!t) return [];
+  try {
+    const j = JSON.parse(t);
+    if (Array.isArray(j)) return j;
+    if (Array.isArray(j?.events)) return j.events;
+    return [j];
+  } catch {
+    return t
+      .split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean)
+      .map((l) => {
+        try { return JSON.parse(l); } catch { return { text: l }; }
+      });
+  }
+}
+
+/** One deployment event → one readable log line. */
+export function eventLine(e) {
+  const when = iso(e?.created ?? e?.date) ?? "";
+  const payloadText =
+    typeof e?.payload?.text === "string" ? e.payload.text
+    : typeof e?.text === "string" ? e.text
+    : typeof e?.payload === "string" ? e.payload
+    : "";
+  const type = e?.type ? `[${e.type}]` : "";
+  return `${when} ${type} ${String(payloadText).replace(/\s+$/, "")}`.trim();
+}
+
+/** One runtime-log row → one readable line. Falls back to event shape. */
+export function runtimeLine(e) {
+  if (typeof e?.message === "string") {
+    return `${iso(e.timestamp ?? e.timestampInMs) ?? ""} [${e.level ?? e.source ?? "log"}] ${e.message}`.trim();
+  }
+  return eventLine(e);
+}
+
+/** Shape a deployment record down to the fields that actually get read. */
+export function slimDeployment(d) {
+  return {
+    id: d?.uid ?? d?.id,
+    url: d?.url ? `https://${d.url}` : null,
+    name: d?.name,
+    state: d?.state ?? d?.readyState,
+    target: d?.target ?? null,
+    created: iso(d?.created ?? d?.createdAt),
+    ready: iso(d?.ready ?? d?.readyAt),
+    creator: d?.creator?.username ?? d?.creator?.email ?? null,
+    branch: d?.meta?.githubCommitRef ?? d?.meta?.gitBranch ?? null,
+    commit_sha: d?.meta?.githubCommitSha ?? null,
+    commit_message: d?.meta?.githubCommitMessage ?? null,
+    inspector_url: d?.inspectorUrl ?? null,
+  };
+}
+
+/**
+ * Strip values out of an env-var listing. This is the security-critical one:
+ * the server must never return a secret, whatever Vercel sends back.
+ */
+export function redactEnvList(envs, target) {
+  const rows = (Array.isArray(envs) ? envs : []).filter(
+    (e) => !target || (e?.target ?? []).includes(target),
+  );
+  return rows.map((e) => ({
+    id: e?.id,
+    key: e?.key,
+    type: e?.type,
+    target: e?.target ?? [],
+    git_branch: e?.gitBranch ?? null,
+    comment: e?.comment ?? null,
+    updated: iso(e?.updatedAt),
+    // Deliberate: the value is dropped here and never reaches the model.
+    value: "[REDACTED — this server never returns env var values]",
+  }));
+}
