@@ -40,7 +40,73 @@ Never guess an email. Never invent a class year.
 | Elaine A. Rocha, Esq. | AIG | **Title contested — see freshness note. Do not assert one.** Seton Hall Law prints "Senior Vice President & Global Chief Investment Officer." Joined AIG 2010 as Associate GC/VP in Global Legal; moved to Investments in 2015; helped stand up Fortitude Re | J.D. '98 (Seton Hall **Law**, not Stillman) | sourced | — | **no draft until the seat is confirmed** | https://advancement.shu.edu/law/alumni-council-elaine-rocha.html |
 | Frank DeVito | Charles Schwab | Branch Manager, Flatiron and Upper West Side branches | B.S. Finance & Management, '14 | sourced | — | **not a speaker ask** — partnership channel, see below | https://www.shu.edu/career-center/news/from-campus-to-career.html · https://www.shu.edu/career-center/news/partnership-powers-student-success-at-seton-hall.html |
 | Andrew Felbinger | Urban Innovation Fund (San Francisco) | Principal / venture capitalist, 8+ yrs, seed stage through three further fund raises. **Prior: four years an interest rate swaps trader at Barclays** (Global Capital Markets); then led value-add multi-family acquisitions at a real-estate PE fund (Castellan Real Estate Partners) | B.S. Economics, minor Sociology, Stillman — **Seton Hall valedictorian, 4.0 GPA.** Class year **CONTESTED '11 vs '12 — do not assert one**, see note | drafted | — | Kenneth to send (Draft P) | https://www.shu.edu/leadership/news/in-focus-with-andrew-felbinger.html · https://www.shu.edu/leadership/news/the-buccino-leadership-institute-connects-students-with-alum.html · https://www.urbaninnovationfund.com/andrewfelbinger |
+| Sandra L. Richards | Morgan Stanley Wealth Management | Managing Director; **Head of Global Sports & Entertainment** and **Head of the Segment Sales & Engagement Group**. At Morgan Stanley since 2007; prior the Jackie Robinson Foundation. **Title as published Nov 2022 — see freshness note** | **'97 (undergraduate) + '99 (graduate)** — Seton Hall prints her as "Sandra L. Richards '97, '99." Degree *subjects* are not printed anywhere; do not assert one | drafted | — | Kenneth to send (Draft T) — **warm: she panelled for Seton Hall students in Bethany Hall on Oct 25, 2022, unpaid** | https://shupirates.com/news/2022/11/4/h-a-l-l-program-seton-hall-holds-annual-student-athlete-leadership-forum |
 | Dennis De Almeida | Brighthouse Financial | Managing Corporate Counsel — runs legal for the company's **$120 billion general account**. Prior: Simpson Thacher & Bartlett (rotated PE fund formation, M&A and capital markets, settled in private funds); summer associate on **MetLife's investments law team** | **Double alumnus** — B.S. Finance, minor Legal Studies, '11 (Stillman) + J.D., Seton Hall Law | drafted | — | Kenneth to send (Draft R) | https://www.shu.edu/leadership/news/in-focus-with-dennis-de-almeida.html |
+
+## 2026-08-03: one verified add, five rejected at the gate — and a THIRD panel precedent
+
+This pass produced **one** name that clears the verification gate. That is below target and
+it is reported as-is rather than padded. The reason is worth recording precisely, because it
+is now the single most predictable failure mode in this CRM:
+
+**Every one of the five rejects failed on the same field — the Seton Hall class year — and
+all five were found on *firm-side or regulator-side* documents.** Firms and regulators print
+the school; they never print the year. Seton Hall prints the year. The two populations barely
+overlap. See the "class-year wall" note in `unverified.md`.
+
+### The verified add: Sandra L. Richards '97, '99 — Morgan Stanley Managing Director
+
+**She is the warmest cold name ever added to this file, and the reason is the room.**
+
+Seton Hall Athletics' **13th annual Patrick M. and Mary Ann Pfaff Murray Leadership Forum
+for Student-Athletes**, held **Oct 25, 2022**, seated three alumni professionals on a panel
+**in Bethany Hall** for a career discussion with students. One of the three was **Sandra L.
+Richards '97, '99, Managing Director and Head of Global Sports & Entertainment and of the
+Segment Sales & Engagement Group at Morgan Stanley Wealth Management.**
+
+That is not an analogous format. It is **the same format, in the same building, for the same
+university, unpaid** — a 3-panelist alumni panel with a moderator, in Bethany Hall, the room
+the fund's own Nov 4 panel is proposed for. She has already done the exact thing being asked.
+
+Corroboration of the seat (the athletics article is 3.5 years old, so the title needs a
+second source): a Sports Lawyers Association speaker bio and public org-chart data both
+carry the same title, and she has been at Morgan Stanley since 2007.
+Sources: https://shupirates.com/news/2022/11/4/h-a-l-l-program-seton-hall-holds-annual-student-athlete-leadership-forum ·
+https://www.sportslaw.org/events/Richards.pdf
+
+**Seat honesty.** Her seat is **wealth management** — tier 3, the Reddy/Taboada band, not a
+markets seat. She is not a headliner for a pitch-and-markets evening on seat quality alone.
+What she is, is the **highest-probability yes in the file** and a Morgan Stanley MD, which
+makes her the right *third* panelist behind Kruse and a markets seat — the name that makes
+the panel real rather than the name that sells it. **Draft T** asks for exactly that.
+
+**Two things no draft to her may assert.** (1) Her **degree subjects** — Seton Hall prints
+only `'97, '99`, never what the degrees were in. (2) Her **current title** as fact; Draft T
+references *the panel she sat on*, per the standing rule that an event an alum attended
+cannot go stale but a title can.
+
+### The other thing this pass found is not a name — it is a roster the fund can ask for
+
+Seton Hall Athletics held an **inaugural Student-Athlete Networking Night on Feb 24, 2024**,
+introducing 40 student-athletes to **15 Seton Hall alumni and professionals working in
+finance, marketing, media and healthcare** — and it runs a **standing public interest form**
+for alumni who want to be contacted about future editions.
+
+**Seton Hall does not publish who those fifteen people are.** That is an unpublished list of
+alumni who have *already volunteered* to network with Seton Hall students, gate-clearable in
+one internal email, and it is the third such list this CRM has identified after the Stillman
+mentor roster and the endowment Investment Committee. **Draft V** asks for it.
+Source: https://shupirates.com/news/2024/2/15/h-a-l-l-program-seton-hall-to-hold-inaugural-student-athlete-networking-night-feb-24
+
+### Correction to the athletics vein's standing description
+
+`unverified.md` records athletics as "a **class-year confirmation tool**, not a discovery
+tool." **That is now half wrong and should not be repeated.** `shupirates.com` publishes the
+**H.A.L.L. Program's Leadership Forum recap articles**, which name alumni panelists with
+class years, firms and titles — the same document shape as the O'Brien Colloquium recaps.
+It is a genuine discovery surface; it is just a *low-finance-density* one. Two passes over
+it have produced exactly two markets-adjacent names (Nzei, Richards) out of ~15 panelists.
+Read each new forum recap; do not expect volume.
 
 ## 2026-08-02: the Buccino "In Focus" series is a new alumni vein, and it upgraded Kruse
 

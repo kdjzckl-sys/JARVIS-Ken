@@ -109,3 +109,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-08-03 11:14] feed-puller dropped 5 new clipping(s) into the triage queue
 [2026-08-03 11:32] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-08-03T11-06-07.log) (turns=14, cost=$0.7914)
 - [2026-08-03 11:29] clipping ingested (auto): **Cognitive World Model for Progressive BDI/E Trajectory Evaluation of Conversational Agents**
+[2026-08-03 11:38] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-03-markets-open.md (turns=9, cost=$1.3066)

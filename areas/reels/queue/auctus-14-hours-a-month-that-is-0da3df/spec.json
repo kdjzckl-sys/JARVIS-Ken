@@ -1,0 +1,20 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "14 hours a month. That is what a 6-person consulting firm loses manually pulling client data into proposals that already live in the CRM.",
+  "stat": {
+    "value": "14 hrs/mo",
+    "label": "consultant time re-pulling CRM data into proposals — in a 6-person firm. None of it creates new information."
+  },
+  "outro": "Comment the proposal step your team copies from somewhere else every time — I will show you how to close that seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "14 hours a month is not a small number in a 6-person firm. That is one person's week — spent moving data between two systems that were never wired together.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#consultingops",
+    "#opsautomation",
+    "#agenticAI",
+    "#businessops",
+    "#crmautomation"
+  ]
+}
