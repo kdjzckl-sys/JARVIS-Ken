@@ -1,0 +1,75 @@
+{
+  "_comment": "Source of truth for the JARVIS multi-account calendar MCP (jarvis-mcp-calendar). One row per calendar account, any mix of providers. NO SECRETS LIVE HERE — refresh tokens go in creds_dir/token.json outside the repo; .ics feed URLs are named env vars (an .ics URL is a capability URL). Adding an account = a row here + one `node get-token.mjs` run. See jarvis-mcp-calendar/SETUP.md.",
+  "version": 1,
+  "updated": "2026-08-02",
+
+  "defaults": {
+    "timezone": "America/New_York",
+    "working_hours": {
+      "start": "09:00",
+      "end": "20:00",
+      "days": ["Mon", "Tue", "Wed", "Thu", "Fri"]
+    }
+  },
+
+  "rules": {
+    "reads": "always on, across every enabled account at once",
+    "writes": "DOUBLE-GATED — require CALENDAR_ALLOW_WRITE=1 in the environment AND writable:true on the account. Otherwise create/update return a dry-run payload and write nothing.",
+    "delete": "FORBIDDEN — no delete/cancel verb exists in the server. Cancelling is a human action.",
+    "attendees": "inviting attendees emails real people — only on Kenneth's explicit go-ahead, never on an unattended path"
+  },
+
+  "accounts": {
+    "google-personal": {
+      "provider": "google",
+      "address": "kdjzck.l@gmail.com",
+      "label": "Personal (Google)",
+      "enabled": true,
+      "writable": false,
+      "timezone": "America/New_York",
+      "calendars": ["primary"],
+      "creds_dir": "%LOCALAPPDATA%\\jarvis\\calendar-mcp\\google-personal",
+      "purposes": ["personal", "health", "family"],
+      "note": "Mirrors gmail-personal in config/inbox-routing.json. Authorize with: node get-token.mjs google google-personal"
+    },
+    "google-business": {
+      "provider": "google",
+      "address": "kenneth.lionel73@gmail.com",
+      "label": "Business (Auctus + Alt. Ego)",
+      "enabled": true,
+      "writable": false,
+      "timezone": "America/New_York",
+      "calendars": ["primary"],
+      "creds_dir": "%LOCALAPPDATA%\\jarvis\\calendar-mcp\\google-business",
+      "purposes": ["auctus", "alt-ego"],
+      "note": "Mirrors gmail-business. Flip writable:true (plus CALENDAR_ALLOW_WRITE=1) when you want agents booking client calls here."
+    }
+  },
+
+  "_templates": {
+    "_comment": "Copy a template into \"accounts\" above, rename the key, fill it in. Keys under _templates are ignored by the loader.",
+    "school-outlook": {
+      "provider": "microsoft",
+      "address": "<you>@student.shu.edu",
+      "label": "Seton Hall (Outlook)",
+      "enabled": true,
+      "writable": false,
+      "timezone": "America/New_York",
+      "calendars": ["primary"],
+      "creds_dir": "%LOCALAPPDATA%\\jarvis\\calendar-mcp\\school-outlook",
+      "purposes": ["school"],
+      "note": "Microsoft 365 / Outlook.com. Authorize with: node get-token.mjs microsoft school-outlook (device-code flow, no client secret)."
+    },
+    "any-ics-feed": {
+      "provider": "ics",
+      "address": null,
+      "label": "Course schedule",
+      "enabled": true,
+      "writable": false,
+      "timezone": "America/New_York",
+      "url_env": "CAL_ICS_COURSES",
+      "purposes": ["school"],
+      "note": "Zero-setup lane — no OAuth app at all. Works with iCloud 'Public Calendar', a university course-schedule .ics, an Outlook published-calendar link, a Calendly feed. Set the URL with: setx CAL_ICS_COURSES \"https://…ics\". Read-only by protocol."
+    }
+  }
+}

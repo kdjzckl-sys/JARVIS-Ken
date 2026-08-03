@@ -1,0 +1,6 @@
+{
+    "strikes.JarvisTTS":  0,
+    "err.msg.git-sync":  "ERROR git-pull - From https://github.com/kdjzckl-sys/JARVIS-Ken * branch main -\u003e FETCH_HEAD warning: in the working copy of \u0027jarvis-mcp/install/mcp-server.out.log\u0027, LF will be replaced by CRLF the next time Git touches it error: unable to unlink old \u0027jarvis-mcp/install/mcp-server.out.log\u0027: Invalid argument fatal: co...",
+    "strikes.JarvisCockpit":  0,
+    "err.count.git-sync":  1
+}

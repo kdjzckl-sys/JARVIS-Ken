@@ -1,5 +1,6 @@
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import * as THREE from 'three/webgpu';
+import { FLOOR_BOUNDS } from '../../data/zones';
 import { SCENE_BACKGROUND_COLOR } from '../constants';
 
 export class Stage {
@@ -9,6 +10,8 @@ export class Stage {
 
   private followTarget: THREE.Vector3 | null = null;
   private readonly defaultTarget = new THREE.Vector3(0, 0.8, 0);
+  /** The opening shot is framed once, from the real canvas size. */
+  private hasFramed = false;
 
   constructor(rendererElement: HTMLElement) {
     this.scene = new THREE.Scene();
@@ -73,6 +76,56 @@ export class Stage {
   public onResize(width: number, height: number) {
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
+
+    // The constructor guesses the aspect from the window; the canvas is a panel
+    // inside it, with the rail beside it and the bus log under it. A fixed
+    // opening position that framed the floor in one window left a whole wing
+    // off the bottom edge in a shorter one — so frame it from the size that
+    // actually exists, once, and then leave the camera to the user.
+    if (!this.hasFramed && width > 0 && height > 0) {
+      this.hasFramed = true;
+      this.frameFloor();
+    }
+  }
+
+  /**
+   * Dolly back along the current view direction until the whole floor fits.
+   *
+   * Moving along the view axis leaves each corner's x and y in camera space
+   * untouched and only pushes its depth away, so the distance each corner needs
+   * has a closed form and the largest of them is the answer — no search, and no
+   * bounding-sphere fudge that would over-pull on a floor seen at an angle.
+   */
+  private frameFloor(): void {
+    this.camera.updateMatrixWorld();
+    this.camera.matrixWorldInverse.copy(this.camera.matrixWorld).invert();
+
+    const tanY = Math.tan((this.camera.fov * Math.PI) / 360);
+    const tanX = tanY * this.camera.aspect;
+
+    let needed = 0;
+    for (const x of [FLOOR_BOUNDS.minX, FLOOR_BOUNDS.maxX]) {
+      for (const z of [FLOOR_BOUNDS.minZ, FLOOR_BOUNDS.maxZ]) {
+        // Head height, not floor level — otherwise the people at the far edge
+        // are the thing that gets cropped.
+        for (const y of [0, 1.8]) {
+          const p = new THREE.Vector3(x, y, z).applyMatrix4(this.camera.matrixWorldInverse);
+          needed = Math.max(needed, Math.abs(p.x) / tanX + p.z, Math.abs(p.y) / tanY + p.z);
+        }
+      }
+    }
+    if (needed <= 0) return;
+
+    const direction = this.camera.position.clone().sub(this.controls.target);
+    const distance = THREE.MathUtils.clamp(
+      direction.length() + needed,
+      this.controls.minDistance,
+      this.controls.maxDistance,
+    );
+    this.camera.position
+      .copy(this.controls.target)
+      .addScaledVector(direction.normalize(), distance);
+    this.controls.update();
   }
 
   /** Call every frame with the character's world position to follow, or null to return to origin. */
