@@ -2,7 +2,7 @@
 source_id: 2026-08-04-a-multi-agent-system-for-motor-design-optimization-via-an-fe
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-04-a-multi-agent-system-for-motor-design-optimization-via-an-fe.md
 queued: 2026-08-04 09:34:49
-status: pending
+status: ingested
 ---
 
 FLAGGED — Permission denied on wiki file writes. 

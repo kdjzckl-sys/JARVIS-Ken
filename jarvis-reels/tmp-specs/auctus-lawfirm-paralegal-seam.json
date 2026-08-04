@@ -1,0 +1,35 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "11 hours a week. That is what a 4-attorney firm's paralegal spends bridging the gap between the case management system, the billing platform, and the client email thread — none of which are wired together.",
+  "cards": [
+    {
+      "text": "Matter intake: case opened in the CMS. Billing code assigned by the attorney over Slack. Paralegal keys it into the billing platform before end of day — if the Slack thread is still findable.",
+      "sub": "Not a process problem. A seam problem.",
+      "imagePrompt": "dark cinematic overhead shot of a clean law office desk with a single closed folder and a slim laptop, narrow beam overhead, matte black surface, no faces, no text, minimal"
+    },
+    {
+      "text": "Time entry: attorneys log billable hours in a spreadsheet. Paralegal reconciles against the billing platform each Friday. Discrepancies resolved by asking — which means a second interruption for the attorney who already billed it.",
+      "imagePrompt": "dark cinematic close-up of a keyboard on a dark desk with a faint column of numbers on screen, cool-white overhead beam, deep shadow, no faces, minimal"
+    },
+    {
+      "text": "Matter update: court filing confirmed. Paralegal emails the client, updates the docket, logs the billing entry. Three actions in three systems — for one event that already happened.",
+      "imagePrompt": "dark cinematic overhead of three blank document tabs on a dark monitor, single desk lamp, no readable text, no faces, minimal"
+    },
+    {
+      "text": "Invoice close: billing run means pulling from the billing system, the time sheet, and the matter log — reconciled by hand. Average prep time per matter invoice: 2.1 hours.",
+      "imagePrompt": "dark cinematic close-up of a closed laptop with a paper receipt partially tucked underneath on a matte black desk, narrow overhead beam, no faces, minimal"
+    }
+  ],
+  "outro": "Comment the matter step your paralegal touches in three systems every time — I will map the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 4,
+  "caption": "11 hours a week — not because legal ops is complicated. Because the case management system and the billing platform were never wired together.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#lawfirmops",
+    "#legalops",
+    "#agenticAI",
+    "#opsautomation",
+    "#legaltech"
+  ]
+}
