@@ -35,7 +35,7 @@ $ErrorActionPreference = "Stop"
 $RepoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $Area     = Join-Path $RepoRoot "areas\internships\wow-brand"
 $Merge    = Join-Path $RepoRoot "bin\loops\wow-merge.py"
-$Loader   = Join-Path $RepoRoot "bin\wow-supabase.js"
+$Loader   = Join-Path $RepoRoot "bin\wow-neon.js"
 $Gate     = Join-Path $RepoRoot "bin\loops\gates\wow-podcast-outbound.ps1"
 $Known    = Join-Path $Area "known-businesses.txt"
 $LeadsCsv = Join-Path $Area "leads.csv"      # local exclusion source (see step 1)
@@ -58,21 +58,34 @@ if (Test-Path $envFile) {
     if ($ln -match '^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$') { $env2[$Matches[1]] = $Matches[2].Trim() }
   }
 }
-$SbUrl = $env2["SUPABASE_URL"]
-$SbRead = if ($env2["SUPABASE_SERVICE_KEY"]) { $env2["SUPABASE_SERVICE_KEY"] } else { $env2["SUPABASE_PUBLISHABLE_KEY"] }
-$HasService = [bool]$env2["SUPABASE_SERVICE_KEY"]
+# The store is NEON, not Supabase (migrated 2026-07-19; the loader followed on
+# 2026-08-04). One DATABASE_URL replaces SUPABASE_URL + SUPABASE_SERVICE_KEY.
+$DbUrl = $env2["DATABASE_URL"]
+$HasDb = [bool]$DbUrl
+$NeonHost = if ($HasDb) { ([Uri]$DbUrl).Host } else { "" }
 
-Write-Log "=== WOW nightly start === verticals=$($Verticals -join ',') per=$PerVertical dryrun=$DryRun service-key=$HasService"
+# Neon's SQL-over-HTTP endpoint, so this script needs no psql and no node_modules
+# (both get wiped by a repo restore). TLS 1.2 is forced because PS 5.1 can still
+# negotiate 1.0 by default, which Neon refuses.
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+function Invoke-NeonSql($query) {
+  $body = @{ query = $query; params = @() } | ConvertTo-Json -Compress
+  Invoke-RestMethod -Method Post -Uri "https://$NeonHost/sql" `
+    -Headers @{ "neon-connection-string" = $DbUrl } `
+    -ContentType "application/json" -Body $body -TimeoutSec 60
+}
+
+Write-Log "=== WOW nightly start === verticals=$($Verticals -join ',') per=$PerVertical dryrun=$DryRun db=$HasDb"
 
 # --- 1. build the exclusion list (so we source NEW leads) ---
 #
-# Supabase is the accumulator, but it is NOT the only record of what we already
+# Neon is the accumulator, but it is NOT the only record of what we already
 # have: leads.csv on disk carries every business ever merged. Falling back to it
 # is what stops the pipeline spinning.
 #
-# THE BUG THIS FIXES (2026-07-29): with no Supabase key this branch skipped the
+# THE BUG THIS FIXES (2026-07-29): with no DB key this branch skipped the
 # exclusion list entirely and relied on "the loader upsert dedupes by slug" -
-# but the loader is the SUPABASE step, which is also skipped without a key. So
+# but the loader is the DB step, which is also skipped without a key. So
 # nothing deduped across runs. Each night the sourcing agent was handed no
 # exclusions, re-found the same obvious top-12 businesses per vertical, and the
 # merge collapsed them back to the same 36 rows. The gate sat at 31/40 for
@@ -80,17 +93,15 @@ Write-Log "=== WOW nightly start === verticals=$($Verticals -join ',') per=$PerV
 # 500ing on /api/leads: a remote store went away and the local copy that could
 # have answered was never consulted.
 $knownNames = @()
-if ($SbUrl -and $SbRead) {
+if ($HasDb) {
   try {
-    $h = @{ apikey = $SbRead; authorization = "Bearer $SbRead" }
-    $rows = Invoke-RestMethod -Method Get -Uri "$SbUrl/rest/v1/wow_leads?select=business" -Headers $h -TimeoutSec 30
-    $knownNames = @($rows | ForEach-Object { $_.business } | Where-Object { $_ })
-    Write-Log "exclusion list: $($knownNames.Count) businesses already in Supabase"
-  } catch { Write-Log "WARN: could not read Supabase for exclusion list ($($_.Exception.Message)); falling back to local" }
+    $r = Invoke-NeonSql "select business from wow_leads where user_id is null"
+    $knownNames = @($r.rows | ForEach-Object { $_.business } | Where-Object { $_ })
+    Write-Log "exclusion list: $($knownNames.Count) businesses already in Neon"
+  } catch { Write-Log "WARN: could not read Neon for exclusion list ($($_.Exception.Message)); falling back to local" }
 }
 # Always union the LOCAL leads.csv. It is authoritative for anything staged on
-# disk (which, with no service key, is everything) and harmless when Supabase
-# already returned the same names.
+# disk and harmless when Neon already returned the same names.
 if (Test-Path $LeadsCsv) {
   try {
     $localNames = @(Import-Csv -Path $LeadsCsv | ForEach-Object { $_.business } | Where-Object { $_ })
