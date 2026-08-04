@@ -1,0 +1,20 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$6,400 a month. The cost of the gap between your team finishing a task and the next person knowing it's done.",
+  "stat": {
+    "value": "$6,400/mo",
+    "label": "estimated cost of unmanaged handoffs at a 12-person ops team ($22/hr avg, 6.5 hrs/wk lost to status-chasing)",
+    "imagePrompt": "dark cinematic bird's-eye view of an empty conference table with two chairs at opposite ends, papers between them, single cold ceiling light, no faces, minimal, boardroom atmosphere"
+  },
+  "outro": "Comment the handoff that breaks most on your team. One word or a full sentence — I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "They thought the ops team needed more meetings. They needed fewer gaps between systems.\n$6,400 a month — just in the handoff.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#opsautomation",
+    "#businessops",
+    "#agenticAI",
+    "#workflowautomation",
+    "#smallbusiness"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "4 tabs open every time you update a deal. None of them talk to each other.",
+  "cards": [
+    {
+      "text": "CRM says one stage. The email thread says another.",
+      "sub": "You don't know which one your MD is looking at."
+    },
+    {
+      "text": "Pipeline deck is 3 days stale before the call.",
+      "sub": "You're presenting the wrong number. Everyone in the room knows it."
+    },
+    {
+      "text": "Data room and document tracker are out of sync.",
+      "sub": "Associate spent 2 hours reconciling. Client waited."
+    },
+    {
+      "text": "The follow-up reminder is a sticky note on your monitor.",
+      "sub": "It fell off last Tuesday."
+    }
+  ],
+  "outro": "Comment the step your team does twice because two systems don't talk. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "They thought it was an associate problem. It was a seam problem.\nThe data existed — in four different places.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#opsautomation",
+    "#investmentbanking",
+    "#dealops",
+    "#agenticAI",
+    "#financialops"
+  ]
+}

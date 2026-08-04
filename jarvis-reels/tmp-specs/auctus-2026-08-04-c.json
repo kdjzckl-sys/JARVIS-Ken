@@ -1,0 +1,20 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "9 hours a week chasing work-order status your techs already entered — in the other app.",
+  "stat": {
+    "value": "9 hrs/wk",
+    "label": "field coordinator time lost to duplicate status-chasing across disconnected apps",
+    "imagePrompt": "dark cinematic close-up of a phone and a laptop screen side by side showing different statuses for the same job, single overhead directional light, no faces, oil and energy field aesthetic, minimal"
+  },
+  "outro": "Comment the field status your team tracks in two places. I'll show you how that seam closes. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "They thought they needed more check-ins. They needed fewer systems that don't talk.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#opsautomation",
+    "#energyindustry",
+    "#fieldops",
+    "#agenticAI",
+    "#workflowautomation"
+  ]
+}
