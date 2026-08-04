@@ -2,7 +2,7 @@
 source_id: 2026-08-04-labguard-grounding-natural-language-laboratory-rules-into-ru
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-04-labguard-grounding-natural-language-laboratory-rules-into-ru.md
 queued: 2026-08-04 10:55:59
-status: pending
+status: ingested
 ---
 
 # Brief: LabGuard: NL-to-Runtime Lab Safety

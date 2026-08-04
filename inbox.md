@@ -126,3 +126,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-04 10:39] Vision→Ultron (Wire 2): 2026-08-04-unicode-security-human-review-controls applies to jarvis, alt-ego, auctus — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-08-04-unicode-security-human-review-controls.md
 [2026-08-04 10:41] vision ran — JARVIS/wiki/raw/agents/vision/2026-08-04-unicode-security-human-review-controls.md (turns=12, cost=$5.6915)
 - [2026-08-04 09:54] clipping ingested (auto): **EvalSafetyGap: A Hybrid Survey and Conceptual Framework for LLM Evaluation-Safety Failures**
+- [2026-08-04 10:56] clipping ingested (auto): **LabGuard: Grounding Natural-Language Laboratory Rules into Runtime Guards for Embodied Laboratory Agents**
+[2026-08-04 11:25] extro ran — JARVIS/wiki/raw/agents/extro/2026-08-04-daily-networking-pass.md (turns=12, cost=$10.3285)

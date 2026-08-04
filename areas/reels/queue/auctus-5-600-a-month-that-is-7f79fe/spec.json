@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$5,600 a month. That is what a mid-size energy services firm pays its ops manager to manually copy field service tickets from the mobile app into the billing system — one job at a time.",
+  "stat": {
+    "value": "$5,600/mo",
+    "label": "ops manager labor cost to manually transfer field service tickets into billing — at a mid-size energy services firm",
+    "imagePrompt": "dark cinematic top-down shot of an industrial clipboard and a closed black binder on a matte dark desk, cold overhead beam, minimal, no faces, high contrast"
+  },
+  "outro": "Comment the field ticket your team enters twice. I'll show you where that seam lives. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they needed a faster ops manager. They needed the mobile app and the billing system to talk to each other.\nThat's the seam — not the headcount.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#energy",
+    "#fieldserviceops",
+    "#opsautomation",
+    "#agenticAI",
+    "#workflowautomation"
+  ]
+}

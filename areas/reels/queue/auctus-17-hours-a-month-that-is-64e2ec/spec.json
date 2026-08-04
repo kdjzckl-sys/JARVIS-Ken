@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "17 hours a month. That is what a GC's office coordinator burns manually pulling subcontractor invoices into the project cost report — data that already exists in two separate systems.",
+  "stat": {
+    "value": "17 hrs/mo",
+    "label": "GC office coordinator hours manually reconciling subcontractor invoices against the project cost report — data already in two systems",
+    "imagePrompt": "dark cinematic overhead of a construction site clipboard on a polished black desk, single cold overhead beam, no faces, minimal, matte surface"
+  },
+  "outro": "Comment the weekly report your coordinator assembles by hand. I'll show you the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "17 hours a month is not a people problem. It's a seam problem.\nThe data was already in the system — just in two of them.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#construction",
+    "#gcops",
+    "#opsautomation",
+    "#agenticAI",
+    "#businessops"
+  ]
+}
