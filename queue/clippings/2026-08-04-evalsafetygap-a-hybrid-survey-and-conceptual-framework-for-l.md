@@ -2,7 +2,7 @@
 source_id: 2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l.md
 queued: 2026-08-04 09:54:40
-status: pending
+status: ingested
 ---
 
 # Brief: EvalSafetyGap — Proxy-Target Divergence in LLM Evaluation
