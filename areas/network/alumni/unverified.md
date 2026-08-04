@@ -41,6 +41,8 @@ approx. class year) + public source URL. All five, or it stays here.
 | Jeff (Jeffrey) Mendl | **Vice President, OTC Markets Group** — responsible for broker-dealer sales and new business development for **Trading Services**; a **member of the STANY Board of Directors**. Prior: oversaw strategy and business development at the **Delaware Board of Trade (DBOT)**; roles at the **National Stock Exchange** and **Clearpool Execution Services**. Series 7, 63, 55. **B.S. Finance, Seton Hall University — year not published.** Exchange-side / market structure is tier 5 and the most under-asked category on the target list. **Second blocker as well as the year: no primary source.** The Seton Hall sentence surfaces only through aggregators, a podcast/interview page and LinkedIn — none acceptable under the gate. He is **not** on the current STANY board page (re-read this pass; the only Seton Hall name there is Shannon Fitzgerald). Needs a firm-published or conference-published bio. | Primary-source SHU tie; SHU class year | (no acceptable source located) |
 | Alice Milligan, M.A. '01 | **The inverse of the usual problem: the class year is confirmed and the *seat* is what's missing.** Seton Hall Magazine profiled her as **M.A. '01**, then Executive Vice President and **Chief Customer Officer at E*TRADE**, one of two women on its executive committee; prior SVP for American Express Interactive and Chief Digital Client Experience Officer for Citi's North America Consumer Bank. That profile is from **December 2020** and E*TRADE has since been absorbed into Morgan Stanley, so the current firm and title are both unknown. The seat is also customer-experience/digital rather than markets. | Current firm; current title | https://blogs.shu.edu/magazine/2020/12/the-change-agent/ |
 
+| **Ian Mehok '11** | **The inverse block again: class year confirmed by Seton Hall, current seat unsourced.** Seton Hall's own Buccino virtual-panel article prints him as **'11**, and he is a Buccino Leadership Institute alumnus and Cestone Scholar who studied **Finance** at Seton Hall. Every description of his current seat — Vice President, Strategy / Chief of Staff at **Prudential Financial** — comes only from **aggregators and LinkedIn**, which are not acceptable under the gate. He also appears on the Leadership Development Advisory Council, the roster this file has confirmed four times is **404 and stale**. Seat is corporate strategy at an insurer, i.e. adjacent at best. Low priority even if cleared. | Current title/firm from an acceptable source | https://www.shu.edu/leadership/news/the-buccino-leadership-institute-connects-students-with-alum.html |
+
 Never resolve a missing field by guessing. An email pattern guess or an inferred
 class year in a cold alumni email ends the thread and reflects on the fund.
 
@@ -469,6 +471,78 @@ senior names into pipeline rows at once. No sourcing run can match that yield.
 | `blogs.shu.edu/libraries/2020/02/` and `.../category/business/` (14th, Feb 12 2020) | Resolve. Name only **Jim O'Brien '82** and a co-keynote, "Ned May," with no firm or title. 15 workshops ran; **no presenter roster published**. Effectively dry. |
 | A 16th- or 15th-annual `-program.pdf` / `-bios.pdf` under `/documents/` | **None found.** Only the 17th has a `-program.pdf` and only the 18th has `-bios.pdf`/`-agenda.pdf`. Seton Hall does not keep a per-year archive at stable URLs — **each year overwrites the same filenames.** Consequence: *the current year's PDFs must be pulled the week they publish, because next February they will be gone.* Add that to the February checklist.
 
+### What was tried and failed on 2026-08-04 (don't repeat these either)
+
+This pass tested the theory that **Seton Hall event *brochures and programme PDFs*** — as
+opposed to news articles and rosters — are an unmined document family. The theory is correct
+and it produced the pass's best name. Everything else was dry, and one whole strategy is now
+named and closed.
+
+**The strategy that is now CLOSED: taking a Seton-Hall-confirmed class year and hunting the
+title firm-side.** This looked like the clean inverse of the class-year wall — Seton Hall
+prints `Name 'YY`, the firm prints the title, combine them and the gate clears. It was tested
+on the five un-worked names from the March 13 2026 Buccino virtual panel (Damasceno '18,
+Hebel '24, Hill '20, Mehok '11, Moran '23). **Result: zero pipeline rows.** The panel article
+prints class years and **no titles at all**, and the titles that exist for those five exist
+only on **LinkedIn and contact-data aggregators** — the exact sources the gate excludes. The
+combination trick only works when the firm publishes a bio page, and firms publish bio pages
+for **senior** people, who are precisely the people whose class years Seton Hall stopped
+printing decades ago. **The wall has two sides and they do not meet.**
+
+**Dry — do not spend another run on these:**
+
+- **`thesetonian.com/section/alumni`.** The student newspaper *has* a dedicated alumni section
+  and it is **empty on fetch** — the index renders no articles, only a trending sidebar of
+  campus news. The Setonian has surfaced exactly one useful item ever (the Bob Wright gift,
+  already excluded on seat). **Not a sourcing surface.**
+- **`shu.edu/business/news/` index, re-read.** Sixteen headlines: veterans' business support,
+  financial-literacy curriculum, high-school pitch competitions, hackathons, commencement,
+  LaLiga, pre-college programmes. **Zero markets alumni.** Third consecutive pass confirming
+  this index is dry.
+- **`shu.edu/career-center/news/` index, re-read.** Sixteen headlines, one net-new alumni
+  profile — **Nick Malefyt '92** (B.A. Psychology; Founder and President, Master Search
+  Solutions), a recruiter, out of scope on seat. The index remains exhausted.
+- **`shu.edu/leadership/news/` index, fully enumerated.** Sixteen headlines. The only alumni
+  profile in the finance direction is **De Almeida '11**, already in the pipeline. This
+  **confirms the 2026-08-03 finding that the Buccino `In Focus` vein is four articles deep,
+  not forty.** Read new instalments; do not plan a run around it.
+- **`advancement.shu.edu/famous-people-of-seton-hall.html`.** Despite the name, it profiles
+  **university staff and chaplains**, not notable alumni. Three people, zero finance. Do not
+  re-fetch.
+- **CFA Society New Jersey.** No such society page surfaced with a board roster; queries
+  redirect to CFA Society New York, which is **403** to automated fetch (recorded 2026-07-30).
+  The CFA-society vein is closed on both sides.
+- **`stany.org/board`, re-read a THIRD time.** Still exactly one Seton Hall name (Fitzgerald).
+  A search snippet again implied **Jeff Mendl** is on it with the Seton Hall sentence; the live
+  page does not contain his name. **That snippet is stale index data — his row stays blocked on
+  both the year and a primary source.** Stop re-testing this page.
+- **Bay Crest Partners' website.** Four URL variants (`/team`, `/our-team`, `/about`, root)
+  return nothing containing "Grier." The firm publishes no team roster, which is why Grier's
+  current *title* is unassertable even though his current *firm* is officially confirmed.
+- **Generic "Seton Hall + managing director + 2026 promotions" searches.** Returned BNY's 2026
+  MD promotion press release (no schools printed) and the university's own executive-cabinet
+  page. The promotion-announcement vein does not print schools. Dead.
+
+**Productive — work these again:**
+
+- **Seton Hall Athletics event brochure PDFs on the SIDEARM S3 bucket.** The single new vein of
+  this pass and the best-formatted alumni document found since the Regents releases: full bios
+  with firm, title, career history and school, plus the run of show. Produced **Kevin Grier**.
+  **`shupirates.com/documents/...` serves an HTML wrapper — extract the real S3 URL from it
+  first** (see `events.md` for the exact two-command recipe). **Hunt the 2025 and 2026 editions;
+  neither surfaced on any query this pass.**
+- **`shu.edu/continuing-education/news/` — a news directory nobody had opened.** The Buccino
+  *annual in-person* alumni panel article lives there, not under `/leadership/news/`, and it
+  prints **five alumni with class years, degree areas, employers and titles** in one paragraph.
+  It produced **Aidan Kelly '24**. **Seton Hall scatters alumni-panel recaps across at least
+  four news directories** — `/alumni/news/`, `/leadership/news/`, `/career-center/news/` and
+  now `/continuing-education/news/`. Check all four.
+- **FINRA BrokerCheck, again, and this time it caught an error rather than filling a gap.**
+  Seton Hall's Oct 2024 brochure put Grier at Mizuho; BrokerCheck shows he left in **09/2025**
+  and registered with Bay Crest on **09/30/2025**. A draft built on the university document
+  alone would have opened by naming the wrong firm. **Run every new name through BrokerCheck
+  before drafting — not to find them, to check the university did not go stale on them.**
+
 ## Verified identity, out of scope — do not re-source
 
 Logged so future runs don't spend cycles re-finding them.
@@ -499,4 +573,10 @@ Logged so future runs don't spend cycles re-finding them.
 | Darlene Flagg '90/M.A. '98 | **Alumna, financial services, not markets.** B.A. Communications '90, M.A. Strategic Communications '98; **Vice President and Chief Marketing Officer, National Life Group**; 27 years in financial services, previously **VP Institutional Marketing at AIG VALIC**. Joined the University Alumni Board. Insurance and annuity *marketing* — a general-careers body at most. | https://www.shu.edu/alumni/news/alumni-board-of-directors-welcomes-five-new-members.html |
 | Cherie Leanza '90/M.H.A. '99 | **Alumna, wrong seat — but the firm is worth knowing.** Vice President, Marketing and Business Development at **The GenWealth Group, Inc.** (Maplewood, NJ) — an RIA offering fee-based investment advice that Seton Hall's own Advancement site describes as **"founded by Seton Hall alumni"** (plural). Her seat is marketing. **The unresolved thread is the other founders**, whom Advancement does not name; if any of them run the investment side, a NJ alumni-founded RIA fifteen minutes from campus is a genuine target. Kenneth or Advancement can name them in one question. | https://advancement.shu.edu/the-genwealth-group.html |
 | Joe Testa '12 | **Alumnus, wrong seat, right instincts.** B.S. Business Administration '12; **Resolution Support Specialist III at ADP** (e-commerce and digital payroll). He is an **active Stillman Mentorship Program mentor** and was profiled for National Volunteer Month with his mentee Michael Puskas '26. Payroll operations is not a markets seat, but he is documented proof that the Stillman mentor roster contains alumni who volunteer — which is the roster this file has been asking Stillman for since 2026-07-29. | https://www.shu.edu/alumni/news/alumni-volunteerism-at-seton-hall.html |
+| Rich Callaghan | **Passes the gate cleanly; failing on seat — the Karl/Donoghue/Soricelli band.** Senior Partner, Certified Exit Planning Advisor and CERTIFIED FINANCIAL PLANNER at **Ascendancy Financial Group** (NJ). B.S. Civil Engineering, Bucknell; **M.B.A. in Finance, Seton Hall University, 1994** — the firm's own team page prints the degree *and* the year, which is the Glen Eagle sentence-shape working exactly as documented. Retail financial planning, not markets. Promote only if the fund ever runs a general finance-careers night. Recorded mainly as evidence that the firm-side verb-first search *can* clear the gate — it just keeps landing on wealth practices rather than desks. | https://www.afgnj.com/our-team |
+| Mario Damasceno '18 | **Alumnus, confirmed class year, wrong seat.** Named on Seton Hall's March 13 2026 Buccino virtual alumni panel as **'18**; holds a dual B.S. in **Information Technology & Supply Chain Management**. Field Associate at **Highview Capital** (private equity — operational value creation) and Business Transformation Manager at Watterson; previously Brooks International, distressed-asset turnarounds and operational due diligence. PE **operations**, not investing, and no markets seat. Logged so the '18 class year does not tempt a future run into re-deriving him. | https://www.shu.edu/leadership/news/the-buccino-leadership-institute-connects-students-with-alum.html · https://highviewcapital.com/team/mario-damasceno/ |
+| Andrea Hebel '24; Cristina Hill '20; Jessica Moran '23 | **Three Buccino virtual-panel alumnae with Seton Hall–confirmed class years and no publicly published seat.** Cleared in one pass so nobody re-walks them: Seton Hall's panel article prints class years and **no titles**, and no firm-side bio page exists for any of the three. See the closed-strategy note above — a confirmed class year is worthless without a firm that publishes bios. | https://www.shu.edu/leadership/news/the-buccino-leadership-institute-connects-students-with-alum.html |
+| Cheryl Stallings; Bill Arnold; Peter Long | **14th Murray Leadership Forum participants, cleared on the same read that produced Grier.** Stallings — VP, International Content & Programming, **NBA**; MBA Sport Management, BA Mass & Media Communications, **no Seton Hall tie printed**. Arnold — EVP, RWJBarnabas; President, Southern Region; CEO, Robert Wood Johnson University Hospital; **M.H.A. from Seton Hall** (genuine alumnus, healthcare, out of scope on seat, no class year printed). Long — the panel's moderator, no bio in the brochure. | https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/shupirates.com/documents/2024/10/17/Leadership_Forum_Brochure_2024.pdf |
+| Nick Malefyt '92 | **Alumnus, wrong seat.** B.A. Psychology '92; **Founder and President, Master Search Solutions**, an executive-search firm. Profiled by the Career Center for running job-search sessions for Seton Hall students, and he says explicitly that Seton Hall's invitations are the personalised ones he responds to — so he is a **demonstrated volunteer**, just not a markets one. Recruiting, not a desk. Possible `extro` lead; not a fund speaker. | https://www.shu.edu/career-center/news/seton-hall-alumnus-kickstarts-student-job-search.html |
+| Aidan Kelly's fellow April-panel alumni: Mason Walszak '24; Wesley Kopituk '21; Audrey Pennington '22; Lauren Aranguren '09 | **Four alumni with full class years, employers and titles printed by Seton Hall — all out of scope on seat.** Nursing (RWJBH/Somerset ER), talent acquisition (TAQA Group, Abu Dhabi), post-production (NBCUniversal), and a **Deputy Attorney General in the NJ Office of the Insurance Fraud Prosecutor**. Aranguren is the only near-miss and she is insurance-fraud prosecution, i.e. the Crawford band without the securities angle. | https://www.shu.edu/continuing-education/news/buccino-panel-discussion-hosts-leadership-alumni.html |
 | Wendy (Chi-Wen) Soong; Michael Casper | Both **Bloomberg Intelligence equity strategists** who presented at the 17th Colloquium — on paper a perfect tier-2 research fit. **No Seton Hall tie is asserted for either**, and Casper's public bio gives a B.S. in Mathematics and Economics from **Union College**. They appeared as Bloomberg vendor-side speakers, not as alumni. Do not re-source as alumni; a Bloomberg Intelligence session is a *vendor* ask through the trading room, which is a different (and easier) conversation. | https://www.shu.edu/documents/jim-and-judy-o-brien-capital-markets-colloquium-program.pdf |

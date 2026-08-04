@@ -531,6 +531,77 @@ Use the AUM and the CFA Research Challenge record. "A student fund with $155k of
 real money and four CFA Research Challenge titles" is a room worth an alum's
 evening. "Our investment club" is not.
 
+## Drafts written 2026-08-04 — W and X. NOTHING HAS BEEN SENT. Kenneth sends every one.
+
+Both are **LinkedIn notes**, because no email address for either man exists on any public
+source and this file does not pattern-guess addresses. Both carry the 300-character count.
+Both name the fund, the event, the date, the duration, the room, the audience, one specific
+reason it is them, a cheaper fallback, and an easy out.
+
+`[FILL: N]` is the analyst headcount — still the one number `pirate` will not invent.
+
+---
+
+### Draft W — Kevin Grier — panel ask for Wed Nov 4. THE PRIORITY SEND OF THIS PASS.
+
+- **Channel:** LinkedIn connection note (no public email exists).
+- **Suggested send date:** **Wed Aug 12, 2026** — 12 weeks of lead time. Do not let this slip
+  past Labor Day; a securitized-products salesperson's September is not free.
+- **Character count: 290 / 300.**
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155k live book. You sat on the Murray Leadership Forum panel in Bethany Hall, Oct 2024. We're running a markets alumni panel in that room Wed Nov 4, 6-7pm, 45 min. Securitized products is a seat no analyst here has met.
+
+**What it deliberately does not do.** It does not name Mizuho (he left in September 2025). It
+does not name Bay Crest (his title there is unsourced). It does not give a class year (none is
+published). It references **the panel he actually sat on**, which cannot go stale — the standing
+rule in this file.
+
+**Follow-up trigger — no reply by Wed Aug 26 → send Draft W2** (one follow-up only, then stop):
+
+- **Character count: 248 / 300.**
+
+> Following up on the Nov 4 markets panel in Bethany Hall - 45 minutes, ~[FILL: N] analysts, moderated, no prep. If the evening doesn't work, 30 minutes on Zoom or judging one stock-pitch round works just as well. A no is a fine answer and I won't chase it.
+
+**No reply by Sept 9 → log `quiet`, next touch spring semester.** Do not send a third.
+
+**If he accepts:** he becomes the anchor. Every subsequent invite for Nov 4 opens with "Kevin
+Grier, 20 years in securitized product sales, is confirmed" — which is a materially stronger
+second email than any cold open in this file.
+
+---
+
+### Draft X — Aidan Kelly '24 — panel seat / third chair for Wed Nov 4.
+
+- **Channel:** LinkedIn connection note.
+- **Suggested send date:** **Wed Aug 12, 2026**, same day as Draft W. These two do not
+  conflict — Grier is the billing, Kelly is the third chair, and Kelly's yes is the safety net
+  if Grier goes quiet.
+- **Character count: 291 / 300.**
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155k live book. You did the Buccino alumni panel last April. We're running a markets alumni panel Wed Nov 4, 6-7pm, Bethany Hall or Zoom, 45 min. XIG picking external managers is the closest seat to what our analysts do.
+
+**Why this one is written differently.** Kelly is two years out, so seniority flattery would
+read as false. The "why you" is structural instead: **XIG selects and diligences external
+managers**, which is the same activity as a research analyst defending a name to a PM — one
+very large step up. That is a real reason, and he will recognise it as one.
+
+**Follow-up trigger — no reply by Wed Aug 26 → send Draft X2:**
+
+- **Character count: 226 / 300.**
+
+> Circling back once on Nov 4 - 45 min panel, Bethany Hall or Zoom, ~[FILL: N] analysts running a live book. If the panel is too much, two of our analysts would take a 20-minute call instead. If neither works, say so and I'll leave it.
+
+**No reply by Sept 9 → log `quiet`, next touch spring.**
+
+---
+
+### Standing instruction attached to both
+
+If either replies and a real email address arrives in the thread, the long-form version is the
+same content in five sentences: the fund and its AUM, the date/time/room/duration, the audience
+number, the one specific reason it is them, the two cheaper fallbacks, and the one-line out.
+**Do not construct an address from a name and a firm domain to get there faster.**
+
 ## Long-horizon observation (not a draft, not an ask)
 
 Several of these firms run exactly the kind of operational-AI problems Auctus

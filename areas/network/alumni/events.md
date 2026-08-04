@@ -201,14 +201,86 @@ duration: 45 min + 15 min informal
 location: Bethany Hall Room 118, 6:00-7:00 p.m., or Zoom - offer both, let them pick
 audience: [FILL: N] Hall Street Fund analysts and PMs running a $155k live book
 need: 3 panelists + Kenneth or a Leadership Board member moderating
-confirmed: none - Drafts P, Q, R, T written. NOTHING HAS BEEN SENT.
+confirmed: none - Drafts P, Q, R, T, W, X written. NOTHING HAS BEEN SENT.
+run of show: 6:00 welcome / 6:05-6:50 moderated panel / 6:50-7:00 open audience questions /
+             7:00-7:15 small-group networking - lifted from Seton Hall's own 14th Annual
+             Murray Leadership Forum brochure, so it is the house structure, not a guess.
 at risk: nothing structural - THREE independent Seton Hall panel precedents now exist
          (BlackRock Feb 2024 in person; Buccino Mar 2026 virtual; Murray Leadership Forum,
          annual, twice in Bethany Hall itself). The only real risk is elapsed time:
          13 weeks to Nov 4 as of 2026-08-03, and zero invites out.
 ```
 
-**Invite order for Nov 4, updated 2026-08-03.** Warmest first, and each name's warmth is now
+## 2026-08-04 — THE BINDING CONSTRAINT, STATED IN ONE LINE
+
+**Nov 4 is 13 weeks out, needs 3 panelists, has 0 confirmed and 0 invites sent — the constraint
+is not names, it is that nothing has left Kenneth's outbox.** Six drafts (P, Q, R, T, W, X) are
+written and unsent. This run added the two that were missing — a **tier-1 sell-side seat** and a
+**near-certain yes** — but a seventh draft does not move the date any closer to filled. **Send
+W and X on Wed Aug 12.**
+
+Revised invite order for Nov 4, superseding the 2026-08-03 table:
+
+| # | Name | Seat tier | Evidence of a prior unpaid yes to Seton Hall | Draft |
+|---|---|---|---|---|
+| 1 | **Kevin Grier** | **1 — sell-side securitized product sales** | **Murray Leadership Forum panel, BETHANY HALL, Oct 22 2024** | **W** |
+| 2 | **Alison Kruse '15** | 4 — DCM / sustainable finance, BofA CIB | Buccino **virtual** alumni panel, Mar 13 2026 | Q |
+| 3 | **Sandra L. Richards '97, '99** | 3 — wealth, Morgan Stanley MD | Murray Leadership Forum panel, Bethany Hall, Oct 25 2022 | T |
+| 4 | **Aidan Kelly '24** | 3 — GSAM XIG, external manager selection | Buccino in-person alumni panel, Fri Apr 4 | **X** |
+| 5 | Andrew Felbinger | 1 (former — Barclays rates swaps), VC today | Buccino virtual panel, Mar 13 2026 (SF — Zoom only) | P |
+| 6 | Dennis De Almeida '11 | 5 — $120B general account, legal | Buccino *In Focus* profile; no panel record | R |
+
+**Grier displaces Kruse at the top and the reason is seat, not warmth.** Both have documented
+unpaid panel appearances; only one of them sits on a trading floor's distribution side. A
+markets panel billed on DCM, wealth and VC is not a markets panel. **Grier + Kruse + Kelly is
+a real one**: distribution, origination, and allocation — three genuinely different answers to
+"what does your day look like," across three firms, one of them two years out of Seton Hall so
+the room can see the first step as well as the fifth.
+
+## 2026-08-04: a FOURTH panel precedent, and the brochure surface that produced it
+
+Three precedents were already recorded (BlackRock Feb 2024 in person; Buccino Mar 2026 virtual;
+Murray Leadership Forum, annual, Bethany Hall). A fourth was found this pass, and unlike the
+others it is **explicitly annual and explicitly an alumni panel**:
+
+**The annual Buccino Leadership Institute alumni panel — Friday, April 4, in person**, five
+alumni discussing their careers and giving advice to students transitioning to work:
+**Aidan Kelly '24** (Analyst, Goldman Sachs Asset Management XIG), Mason Walszak '24 (nursing),
+Wesley Kopituk '21 (diplomacy), Audrey Pennington '22 (communications), Lauren Aranguren '09
+(Deputy Attorney General, NJ Office of the Insurance Fraud Prosecutor).
+Source: https://www.shu.edu/continuing-education/news/buccino-panel-discussion-hosts-leadership-alumni.html
+
+Note the year is not printed in the article body; April 4 last fell on a Friday in 2025. **Do
+not assert a year.**
+
+**Stop justifying the format entirely.** Seton Hall runs alumni panels for students at least
+four different ways, two of them annually, at least three of them in Bethany Hall. One sentence
+in the invite is enough.
+
+### The new sourcing surface: Seton Hall Athletics event brochure PDFs
+
+The **14th Annual Murray Leadership Forum brochure (Tue Oct 22, 2024, Bethany Hall, 7:00 p.m.)**
+is a two-page PDF carrying **full professional bios with firm, title, career history and school**
+for every panelist, plus the run of show. It is a better-formatted document than any colloquium
+agenda and it produced **Kevin Grier** in a single read.
+
+**Handling — this is the part that matters for the next run.** `shupirates.com/documents/...`
+serves an **HTML wrapper, not the PDF** — `pdftotext` fails on it with "may not be a PDF file."
+The real file is on the SIDEARM S3 bucket, and its URL is inside that wrapper's HTML:
+
+```
+curl -sL https://shupirates.com/documents/2024/10/17/Leadership_Forum_Brochure_2024.pdf -o w.html
+grep -o 'https[^"]*\.pdf' w.html      # -> s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/...
+```
+
+Known good: `https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/shupirates.com/documents/2024/10/17/Leadership_Forum_Brochure_2024.pdf`
+
+**No 2025 or 2026 brochure surfaced on any query this pass.** The forum's run-of-show also
+confirms the fund's format assumption exactly: 7:00 welcome, 7:05–8:00 moderated panel,
+8:00–8:15 open audience questions, 8:15 closing remarks, 8:15–8:30 small-group networking.
+**That is the Nov 4 agenda, already validated by the university.** Use it verbatim.
+
+**Invite order for Nov 4, superseded 2026-08-04 — kept for history.** Warmest first, and each name's warmth is now
 evidenced rather than assumed:
 
 | # | Name | Evidence of a prior unpaid yes to Seton Hall | Draft |
