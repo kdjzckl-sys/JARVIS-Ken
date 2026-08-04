@@ -79,9 +79,17 @@ relationship has to predate the ask by a long way.
 
 ## Draft — first touch (LinkedIn connection note or X DM, send 2026-09-23)
 
-**Channel:** LinkedIn connection note **or** X DM — whichever surface he is actually
-active on; check before sending, and do not default to LinkedIn. **286 characters**
-(limit 300), so it fits either. **Never cold-email a personal address** for this lane.
+**Channel — RESOLVED 2026-08-04: LinkedIn, `https://www.linkedin.com/in/chrysb/`.**
+Previously this said "check which surface he is active on before sending," which
+made the draft Kenneth's homework rather than a send. Extro checked. `/in/chrysb/`
+is confirmed his own account — it is the profile that published Rosebud's
+funding and product announcements in the first person, so it is active and it is
+him, not a namesake. **No X handle is published on any first-party Rosebud
+surface**; rosebud.app links only the company's social accounts, so X is dropped
+as a channel rather than guessed at. **286 characters** (limit 300).
+**Never cold-email a personal address** for this lane.
+
+**Prerequisites to send: NONE.**
 
 > Chrys — building Alt. Ego: assess who someone is, then build the plan around it. Rosebud solved the part I keep failing — people write to it honestly. Mine asks them to act on the read, and retention drops there. Did prescribing ever cost you trust, or is journaling structurally safer?
 

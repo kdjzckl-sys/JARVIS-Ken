@@ -1,20 +1,15 @@
 {
   "brand": "auctus",
   "template": "stat",
-  "hook": "$6,400 a month. The cost of the gap between your team finishing a task and the next person knowing it's done.",
+  "hook": "26 hours a month. That is what a boutique advisory firm ops associate spends manually pulling CRM notes and pipeline data into the weekly client report.",
   "stat": {
-    "value": "$6,400/mo",
-    "label": "estimated cost of unmanaged handoffs at a 12-person ops team ($22/hr avg, 6.5 hrs/wk lost to status-chasing)",
-    "imagePrompt": "dark cinematic bird's-eye view of an empty conference table with two chairs at opposite ends, papers between them, single cold ceiling light, no faces, minimal, boardroom atmosphere"
+    "value": "26 hrs/mo",
+    "label": "ops associate hours manually pulling CRM data into the weekly client pipeline report — boutique financial advisory firm",
+    "imagePrompt": "dark cinematic overhead of a slim closed laptop on a dark matte desk with a single white sheet beside it, cold overhead beam, no faces, minimal"
   },
-  "outro": "Comment the handoff that breaks most on your team. One word or a full sentence — I'll name the seam. (//workflow)",
+  "outro": "Comment the weekly report your team assembles from three different tools. I will show you the seam. (//workflow)",
   "kicker": "Auctus Systems & Ops",
-  "caption": "They thought the ops team needed more meetings. They needed fewer gaps between systems.\n$6,400 a month — just in the handoff.\n→ @auctussystemsandops",
-  "hashtags": [
-    "#opsautomation",
-    "#businessops",
-    "#agenticAI",
-    "#workflowautomation",
-    "#smallbusiness"
-  ]
+  "secondsPerCard": 5,
+  "caption": "26 hours a month is one ops week — spent moving data between systems that were never designed to talk.\nThey thought they needed a faster associate. They had a seam problem.\n→ @auctussystemsandops",
+  "hashtags": ["#financialadvisory","#wealthmanagement","#opsautomation","#agenticAI","#businessops"]
 }

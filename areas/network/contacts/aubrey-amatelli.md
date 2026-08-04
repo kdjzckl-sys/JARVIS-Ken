@@ -64,17 +64,30 @@ in" email.
 
 Aubrey Amatelli is an obvious `pirate` target — a SHU alum who has already
 keynoted an on-campus finance event is the easiest speaker "yes" in the
-pipeline. **Do not let both asks land in the same 4-week window.** Extro's 1:1
-ask goes first (2026-08-03). Any Hall Street Fund speaker invite waits until
-after 2026-09-15 and gets logged in both CRMs.
+pipeline. **Do not let both asks land in the same 4-week window.**
+
+**Decision (2026-08-04): extro's 1:1 ask leads.** Amatelli does **not** appear
+in `areas/network/alumni/pipeline.md` at all — pirate has neither sourced nor
+drafted her, so there is no live competing ask. Any Hall Street Fund speaker
+invite waits until after 2026-09-15 and gets logged in both CRMs.
+**This collision is closed; it is not an open prerequisite.**
 
 ## Touchpoints
 
 - 2026-07-28 — Sourced by extro from the Feb 2026 SHU Capital Markets Colloquium speaker list, current seat confirmed on PayRio's own team page. No contact yet.
 
-## Draft — first touch (LinkedIn connection note, send 2026-08-03)
+## Draft — first touch (LinkedIn connection note, send on sight — was 2026-08-03)
 
 **Channel:** LinkedIn connection request with note. **276 characters** (limit 300).
+
+**Prerequisites to send: NONE.** LinkedIn connection request to a named
+individual whose current seat is confirmed on PayRio's own team page — no
+address, no platform choice, pirate collision decided above. The "week of Aug
+17" window inside the note is still live on 2026-08-04.
+
+**Note — the podcast is NOT a prerequisite.** The Leaders in Payments episode
+under Notes is flagged for *before a live conversation*, not before this note.
+Nothing in the draft references it. Do not treat it as a gate.
 
 > Aubrey — Stillman '29, Math Finance. You keynoted the Feb colloquium; I'm that story ten years earlier, building a company while still on campus. You did a decade at JPM and then left to build PayRio. That order is the exact question I'm sitting on. 20 min the week of Aug 17?
 

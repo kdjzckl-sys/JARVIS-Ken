@@ -1,32 +1,20 @@
 {
   "brand": "auctus",
-  "template": "points",
-  "hook": "3 hours every Monday. That's what your PM loses rebuilding a progress report that already exists in 4 apps.",
-  "cards": [
-    {
-      "text": "Pulls field logs from 4 different apps by hand.",
-      "sub": "There's no single version of last week."
-    },
-    {
-      "text": "Reformats everything into the client deck.",
-      "sub": "90 minutes of copy-paste. Every single Monday."
-    },
-    {
-      "text": "Tracks down missing punch items by text.",
-      "sub": "The answer exists. It's buried in a thread no one can find."
-    },
-    {
-      "text": "Emails the final report — then fields 6 replies asking for a different format.",
-      "sub": "The bottleneck isn't the PM. It's the seam between the apps."
-    }
-  ],
-  "outro": "Comment the report your team rebuilds every week. One sentence — I'll map the seam. (//workflow)",
+  "template": "stat",
+  "hook": "17 hours a month. That is what a GC's office coordinator burns manually pulling subcontractor invoices into the project cost report — data that already exists in two separate systems.",
+  "stat": {
+    "value": "17 hrs/mo",
+    "label": "GC office coordinator hours manually reconciling subcontractor invoices against the project cost report — data already in two systems",
+    "imagePrompt": "dark cinematic overhead of a construction site clipboard on a polished black desk, single cold overhead beam, no faces, minimal, matte surface"
+  },
+  "outro": "Comment the weekly report your coordinator assembles by hand. I'll show you the seam. (//workflow)",
   "kicker": "Auctus Systems & Ops",
-  "caption": "They thought they had a reporting problem. They had a seam problem.\nThe data was there. The handoff wasn't.\n→ @auctussystemsandops",
+  "secondsPerCard": 5,
+  "caption": "17 hours a month is not a people problem. It's a seam problem.\nThe data was already in the system — just in two of them.\n→ @auctussystemsandops",
   "hashtags": [
-    "#opsautomation",
     "#construction",
-    "#projectmanagement",
+    "#gcops",
+    "#opsautomation",
     "#agenticAI",
     "#businessops"
   ]

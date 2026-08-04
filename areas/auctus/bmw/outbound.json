@@ -1,5 +1,5 @@
 {
-  "updated": "2026-08-01T23:50:12.627Z",
+  "updated": "2026-08-04T14:44:39.669Z",
   "window": {
     "stages": [
       "sourced",
@@ -7,8 +7,8 @@
     ],
     "leads_in_window": 813
   },
-  "verified": 239,
-  "blocked": 574,
+  "verified": 240,
+  "blocked": 573,
   "handed_to_lambo": 0,
   "routed": {
     "cruise": {
@@ -67,7 +67,7 @@
       ]
     },
     "apex": {
-      "count": 79,
+      "count": 81,
       "leads": [
         "core-real-estate",
         "the-modlin-group",
@@ -112,13 +112,13 @@
         "hernandez-realty",
         "corner-property-management",
         "engel-volkers-hoboken-jersey-city",
+        "federation-title-agency",
         "harper-management",
         "salem-oak-title-agency-inc",
         "enterprise-search-abstract-inc",
         "ams-mortgage-services-inc",
         "presidential-title-agency-inc",
-        "bmg-abstracting-llc",
-        "unify-real-estate-team"
+        "bmg-abstracting-llc"
       ]
     },
     "paddock": {
@@ -1372,7 +1372,7 @@
       "checks": {
         "icp": "pass",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -3385,7 +3385,7 @@
       "checks": {
         "icp": "pass",
         "email": "pass",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -3402,7 +3402,7 @@
       "checks": {
         "icp": "pass",
         "email": "pass",
-        "phone": "fail",
+        "phone": "pass",
         "social": "pass",
         "compliance": "pass"
       },
@@ -3420,7 +3420,7 @@
       "checks": {
         "icp": "pass",
         "email": "pass",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -3437,7 +3437,7 @@
       "checks": {
         "icp": "pass",
         "email": "pass",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -3454,7 +3454,7 @@
       "checks": {
         "icp": "pass",
         "email": "pass",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -3471,7 +3471,7 @@
       "checks": {
         "icp": "pass",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -3486,7 +3486,7 @@
       "checks": {
         "icp": "pass",
         "email": "pass",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -3503,7 +3503,7 @@
       "checks": {
         "icp": "pass",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -3518,7 +3518,7 @@
       "checks": {
         "icp": "pass",
         "email": "pass",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -3535,7 +3535,7 @@
       "checks": {
         "icp": "pass",
         "email": "pass",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -3552,7 +3552,7 @@
       "checks": {
         "icp": "pass",
         "email": "pass",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -3584,7 +3584,7 @@
       "checks": {
         "icp": "pass",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -3616,7 +3616,7 @@
       "checks": {
         "icp": "pass",
         "email": "pass",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -3633,7 +3633,7 @@
       "checks": {
         "icp": "pass",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -3648,7 +3648,7 @@
       "checks": {
         "icp": "pass",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -3851,7 +3851,7 @@
       "checks": {
         "icp": "pass",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -3900,7 +3900,7 @@
       "checks": {
         "icp": "pass",
         "email": "pass",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -4087,7 +4087,7 @@
       "checks": {
         "icp": "pass",
         "email": "pass",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -4338,7 +4338,7 @@
       "lead_id": "urban-property-managers-llc",
       "checks": {
         "icp": "fail",
-        "email": "fail",
+        "email": "pass",
         "phone": "pass",
         "social": "fail",
         "compliance": "pass"
@@ -6544,7 +6544,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -6559,7 +6559,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -6574,7 +6574,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -6634,7 +6634,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -6664,7 +6664,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -6694,7 +6694,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -6754,7 +6754,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -6769,7 +6769,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -6799,7 +6799,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -6829,7 +6829,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -6859,7 +6859,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -6904,7 +6904,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -6934,7 +6934,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -6979,7 +6979,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -7009,7 +7009,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -7024,7 +7024,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -7219,7 +7219,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -7324,7 +7324,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -7354,7 +7354,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -7369,7 +7369,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -7384,7 +7384,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "pass",
         "compliance": "pass"
       },
@@ -7399,7 +7399,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -7609,7 +7609,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -7624,7 +7624,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -9004,7 +9004,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -9109,7 +9109,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -9184,7 +9184,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -9528,13 +9528,14 @@
         "icp": "pass",
         "email": "pass",
         "phone": "pass",
-        "social": "fail",
+        "social": "pass",
         "compliance": "pass"
       },
       "referral": false,
       "verified": true,
       "channels": [
-        "cruise"
+        "cruise",
+        "apex"
       ],
       "followup": false,
       "blocked_reason": null
@@ -10527,14 +10528,16 @@
         "icp": "pass",
         "email": "fail",
         "phone": "pass",
-        "social": "fail",
+        "social": "pass",
         "compliance": "pass"
       },
       "referral": false,
-      "verified": false,
-      "channels": [],
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": null
     },
     {
       "lead_id": "ginnel-real-estate",
@@ -11234,7 +11237,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -11628,7 +11631,7 @@
       "checks": {
         "icp": "fail",
         "email": "pass",
-        "phone": "fail",
+        "phone": "pass",
         "social": "pass",
         "compliance": "pass"
       },
@@ -11643,7 +11646,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -11658,7 +11661,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -11673,7 +11676,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -11688,7 +11691,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -11703,7 +11706,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -11718,7 +11721,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -11733,7 +11736,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "pass",
         "compliance": "pass"
       },
@@ -11748,7 +11751,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -11763,7 +11766,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "pass",
         "compliance": "pass"
       },
@@ -11778,7 +11781,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -11793,7 +11796,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -11808,7 +11811,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "pass",
         "compliance": "pass"
       },
@@ -11823,7 +11826,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "pass",
         "compliance": "pass"
       },
@@ -11838,7 +11841,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "pass",
         "compliance": "pass"
       },
@@ -11853,7 +11856,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "pass",
         "compliance": "pass"
       },
@@ -11868,7 +11871,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "pass",
         "compliance": "pass"
       },
@@ -11883,7 +11886,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "pass",
         "compliance": "pass"
       },
@@ -11898,7 +11901,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "pass",
         "compliance": "pass"
       },
@@ -11913,7 +11916,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "pass",
         "compliance": "pass"
       },
@@ -11928,7 +11931,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "pass",
         "compliance": "pass"
       },
@@ -11943,7 +11946,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "pass",
         "compliance": "pass"
       },
@@ -11958,7 +11961,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "pass",
         "compliance": "pass"
       },
@@ -11973,7 +11976,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "pass",
         "compliance": "pass"
       },
@@ -11988,7 +11991,7 @@
       "checks": {
         "icp": "fail",
         "email": "fail",
-        "phone": "fail",
+        "phone": "pass",
         "social": "pass",
         "compliance": "pass"
       },
@@ -12870,7 +12873,7 @@
     "mode": "heuristic-local",
     "blocked_reasons": {
       "icp": 399,
-      "unreachable": 175
+      "unreachable": 174
     },
     "note": "Heuristic gate from deal channels/qual/notes — no live deliverability/identity/consent verification (needs enrichment). Nothing was sent."
   }

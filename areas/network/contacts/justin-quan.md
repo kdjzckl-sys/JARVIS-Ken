@@ -11,7 +11,8 @@ sourced: 2026-07-30
 first_touch: ""
 planned_first_touch: 2026-08-06
 last_touch: ""
-next_touch: 2026-08-06
+next_touch: ""
+blocked_by: confirmed-channel
 priority: high
 pirate_overlap: false
 source_urls:
@@ -72,13 +73,29 @@ no funding asks. Ever.
 
 - 2026-07-30 — Sourced by extro from coverage of Tomo's $5M seed and emergence from stealth. No contact yet.
 
-## Draft — first touch (X DM or LinkedIn connection note, send 2026-08-06)
+## ⛔ DRAFT WITHDRAWN 2026-08-04 — DO NOT SEND. Contact is gated.
 
-**Channel:** whichever surface he is actually active on — for a consumer-AI
-founder who just came out of stealth, that is usually **X DM**; LinkedIn
-connection note is the fallback. **Cold email to a personal address is out** for
-this lane. Set channel to whichever is confirmed open before sending; if neither
-is verifiable, leave it and do not guess an address.
+**`blocked_by: confirmed-channel`.** This draft failed the definition-of-done
+rule on its destination and should never have been written in this state. It
+said *"set channel to whichever is confirmed open before sending"* — that is a
+research task handed to Kenneth and labelled a send, which is the exact defect
+that produced two `hold`s on 08-01.
+
+**Extro did the check and it came back empty.** Retrieved:
+`baincapitalventures.com/insight/tomo-believes-in-you/` (the investor's own
+announcement) lists **no personal handle for Quan** — only Bain's own accounts.
+The two source URLs in this file are trade-press coverage and carry no handle
+either. No first-party Tomo surface publishes one. "Justin Quan" is a common
+enough name that a LinkedIn search is a disambiguation problem, not a click, so
+**this cannot be downgraded to a LinkedIn connection request the way
+`chrys-bader.md` was.**
+
+**The gate lifts the moment one first-party surface confirms a handle** — a
+Tomo team/about page, a signed post by him, or a conference bio. Until then
+there is no draft. The text below is preserved for reuse *only* after the gate
+lifts; it is not a send.
+
+### Preserved text — NOT A SEND
 
 **288 characters** (fits the LinkedIn 300 limit either way).
 

@@ -54,21 +54,33 @@ brief, and honest about what he's actually asking.
 `s-and-t` — 4–8 weeks. But she is warm-ish (shared school, public willingness),
 so a reply is likely and this may convert to a real relationship fast.
 
-## ⚠ pirate overlap
+## ⚠ pirate overlap — RESOLVED 2026-08-04
 
 Vina Reddy is a prime `pirate` target for a Hall Street Fund speaker invite —
 alumni board member who already speaks on campus. **Do not let both asks land
-inside the same 4-week window.** Extro's 1:1 career ask goes first (2026-07-30);
-if pirate wants her for a fund event, that ask waits until after 2026-09-01 and
-gets logged in both CRMs.
+inside the same 4-week window.**
+
+**Decision (2026-08-04): extro's 1:1 career ask leads.** `pirate`'s
+`pipeline.md` carries her as `drafted / Kenneth to send`, i.e. an unsent draft
+with no claim on the window. Extro's ask is dated first and is the weaker of the
+two if it goes second — a student who has already been solicited for a fund
+event reads as a campaign. **Pirate's speaker ask is blocked at this person
+until 2026-09-01 or until extro's touch resolves, whichever is later.** Logged
+in both CRMs. **This collision is closed; it is not an open prerequisite.**
 
 ## Touchpoints
 
 - 2026-07-28 — Sourced by extro from the SHU Alumni Board roster, cross-confirmed against the Feb 2026 colloquium speaker list. No contact yet.
 
-## Draft — first touch (LinkedIn connection note, send 2026-07-30)
+## Draft — first touch (LinkedIn connection note, send on sight — was 2026-07-30, OVERDUE)
 
 **Channel:** LinkedIn connection request with note. **291 characters** (limit 300).
+
+**Prerequisites to send: NONE.** LinkedIn connection request to a named
+individual at a named firm — no address to retrieve, no platform to choose, and
+the pirate collision above is **decided in extro's favour**, not pending. The
+date window inside the note ("week of Aug 17") is still live as of 2026-08-04,
+so this draft has **not** decayed and needs no rewrite.
 
 > Vina — Stillman '29, Math Finance, 3.9. Saw you on the Feb colloquium agenda for the Women in Wealth panel. I'm aimed at markets, not wealth, but you're the closest Seton-Hall-to-BlackRock path I can find. Open to 15 min the week of Aug 17 to ask three questions about how you got that seat?
 

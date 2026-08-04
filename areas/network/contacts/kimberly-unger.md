@@ -74,6 +74,12 @@ page — do not guess it and do not guess a pattern.** Published office: 301 E. 
 Street, 3J, New York, NY 10021 · 212.344.0410. LinkedIn is not the channel here;
 this is an institutional membership enquiry.
 
+**Prerequisites to send: NONE.** Reviewed 2026-08-04 against the definition-of-
+done rule. The destination is a **named form URL** — `https://stany.org/contact.php`
+— which the rule accepts explicitly. Her personal address is obfuscated on the
+page and **extro will not decode it**; the form is the intended and faster path,
+and it is not a lookup task. Nothing here says "check X before sending."
+
 **Subject:** Undergraduate student membership — Stillman '29, and one question
 
 > Ms. Unger —

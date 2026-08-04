@@ -2403,7 +2403,12 @@
    },
    "notes": "Hoboken brokerage+PM. Hoboken Jun 30 registration deadline. BoR via DOBI. Â· Signal: TIER-1 DOUBLE-WEDGE + CALENDAR: Brokerage + PM combo in Hoboken = Hoboken Jun 30 2026 annual rent registration (SDL portal, $25/statement) exposure on managed units (2026-06-30) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 4 / signal 4 / reach 2 Â· Hoboken, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 377-1898"
+   },
+   "phone_source": "https://2sixtypm.com/contact-us",
+   "phone_note": "711 Adams St, Hoboken."
   },
   {
    "id": "galaxy-realty-hudson-one-realty",
@@ -2495,7 +2500,12 @@
    },
    "notes": "Kearny brokerage+PM. Landlord Ops overlap. BoR via DOBI. Â· Signal: TIER-1 DOUBLE-WEDGE: Realty + Property Management combo (RPPM) Kearny = Landlord Ops overlap on managed units (2026-Q1) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 4 / signal 3 / reach 2 Â· Kearny, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(973) 380-0467"
+   },
+   "phone_source": "https://rppm.us/contact-us/",
+   "phone_note": "78 John Miller Way Ste 1007-A, Kearny."
   },
   {
    "id": "total-property-concepts",
@@ -2523,7 +2533,12 @@
    },
    "notes": "Possible brokerage+PM combo in JC audit zone. BoR via DOBI. Â· Signal: DOUBLE-WEDGE + CALENDAR: Possible brokerage+PM combo in JC = JC Mar 3 landlord registration / penalty-ordinance exposure if managing units (2026-03-03) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 4 / signal 3 / reach 2 Â· Jersey City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 659-0604"
+   },
+   "phone_source": "https://www.bbb.org/us/nj/hoboken/profile/property-management/total-property-concepts-inc-0221-90157340",
+   "phone_note": "LOCATION MISMATCH: office is Hoboken (10 Church Towers), not Jersey City; serves Hudson County."
   },
   {
    "id": "boyne-realty",
@@ -2617,11 +2632,14 @@
    },
    "channels": {
     "email": "info@donovanrealtygroup.com",
-    "linkedin": "https://www.linkedin.com/in/thomas-donovan-14996810/"
+    "linkedin": "https://www.linkedin.com/in/thomas-donovan-14996810/",
+    "phone": "(201) 960-9835"
    },
    "notes": "277 Grand St JC 07302. Dev arm = entitlement/PILOT-audit overlap. Owner is BoR. Phone via DOBI. Â· Signal: CALENDAR: JC brokerage + development arm = JC audit-zone + PILOT-audit EO exposure (Mondaq Mar 2026) on development projects (2026) Â· src: https://donovanrealtygroup.com/our-team/ Â· BMW fit 5 / signal 3 / reach 4 Â· Jersey City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://donovanrealtygroup.com/contact-us/",
+   "phone_note": "201 Montgomery St Ste 263, Jersey City."
   },
   {
    "id": "costanza-providence-real-estate-agency-inc",
@@ -2649,7 +2667,12 @@
    },
    "notes": "Related to Costanza Realtors. BoR via DOBI. Â· Signal: Costanza-linked Bayonne entity; rides Costanza B22/Prospect Crossing development + management exposure (2026-Q1) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 4 / signal 3 / reach 3 Â· Bayonne, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 436-1000"
+   },
+   "phone_source": "https://www.costanzarealtors.com/",
+   "phone_note": "NAME CHANGE: now trades as 'Costanza Realtors', 546 Broadway, Bayonne."
   },
   {
    "id": "re-max-1st-advantage-dekanski-home-selling-team",
@@ -2839,7 +2862,12 @@
    },
    "notes": "Named-principal franchise owners = local budget authority. BoR via DOBI. Â· Signal: Named-principal BHHS franchise (McGeehan & Pineiro) Bayonne; buyer-rep mandate at franchise-volume; local owners = budget authority (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 4 / signal 3 / reach 3 Â· Bayonne, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 858-3000"
+   },
+   "phone_source": "chamberofcommerce.com business directory (corroborated across two independent directories)",
+   "phone_note": "Local Bayonne office (888 Broadway), not the BHHS national switchboard. Own site and Yelp both returned 403, so this is directory-corroborated only — MODERATE confidence, worth a re-check before dialing."
   },
   {
    "id": "r-fiore-real-estate-llc",
@@ -2933,11 +2961,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "info@renaissancerealtors.com"
+    "email": "info@renaissancerealtors.com",
+    "phone": "(201) 533-1800"
    },
    "notes": "Hoboken owner-operator. Hoboken registration window. Phone via DOBI. Â· Signal: CALENDAR: Hoboken independent = Hoboken Jun 30 2026 rent registration exposure; buyer-rep mandate (2026-06-30) Â· src: https://www.zoominfo.com/p/Demetrius-Thompson/-919407108 Â· BMW fit 5 / signal 3 / reach 4 Â· Hoboken, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.yelp.com/biz/renaissance-real-estate-hoboken",
+   "phone_note": "221 River St, Hoboken. Corroborated by Yelp + D&B/ZoomInfo; not confirmed on the firm's own site."
   },
   {
    "id": "realty-one-group-hudson-llc",
@@ -2992,11 +3023,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "lisa.poggi@elliman.com"
+    "email": "lisa.poggi@elliman.com",
+    "phone": "(201) 721-8610"
    },
    "notes": "221 River St 9th Fl Hoboken 07030. Lisa Poggi = named managing broker (new vs prior entity-only row). Luxury brand stack. Â· Signal: Named managing broker (Lisa Poggi) oversees Hoboken residential sales + NJ New Development Marketing; buyer-rep mandate at luxury-brand volume (2026-Q1) Â· src: https://www.elliman.com/team/the-lisa-poggi-team/226229 Â· BMW fit 3 / signal 3 / reach 3 Â· Hoboken, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.elliman.com/office/221-river-st-9th-floor/118",
+   "phone_note": "Elliman's own office page for 221 River St, 9th Floor, Hoboken NJ 07030 lists 201.721.8610. A (516) 796-4000 number circulating in search summaries is a Long Island corporate line and was discarded."
   },
   {
    "id": "paul-martin-property-development-llc",
@@ -3024,7 +3058,12 @@
    },
    "notes": "Dev arm = entitlement wedge overlap. BoR via DOBI. Â· Signal: Brokerage + development; WNY/Hudson PILOT + development-audit climate (JC PILOT-audit EO ripple) (2026-Q1) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 4 / signal 3 / reach 3 Â· West New York, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 953-2051"
+   },
+   "phone_source": "https://www.homes.com/real-estate-agents/paul-martin/8z56381/ (NJMLS-sourced agent profile)",
+   "phone_note": "West New York NJ. Secondary published number (201) 954-6934 available as backup."
   },
   {
    "id": "american-living-real-estate",
@@ -3052,7 +3091,12 @@
    },
    "notes": "Two Hudson offices = coordination load. JC+Hoboken registration windows. BoR via DOBI. Â· Signal: Multi-office (JC + Hoboken) = back-office coordination load + dual-municipality rent-reg calendar exposure (2026-Q1) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 4 / signal 3 / reach 2 Â· Jersey City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(973) 284-5014"
+   },
+   "phone_source": "https://www.bbb.org/us/nj/hoboken/profile/real-estate/american-living-real-estate-0221-90230431",
+   "phone_note": "LOCATION MISMATCH: HQ is Hoboken (252 1st St), not Jersey City. BBB shows active."
   },
   {
    "id": "jc-rental-agency-llc",
@@ -3138,11 +3182,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "info@karendemarco.com"
+    "email": "info@karendemarco.com",
+    "phone": "(201) 776-6762"
    },
    "notes": "Secaucus-area owner-operator covering smaller Hudson towns. Owner=BoR. Â· Signal: Covers Guttenberg/Harrison/Kearny/Secaucus/Weehawken = multi-municipality buyer-rep compliance complexity; owner=BoR (2026) Â· src: https://www.karendemarco.com/component/content/?view=featured Â· BMW fit 4 / signal 3 / reach 4 Â· Secaucus, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://karendemarco.com/realtor-karen-demarco-real-estate-agent",
+   "phone_note": "Cell published on her own domain. NOTE: she now operates as a sales associate at Coldwell Banker Realty (Pascack Valley), not an independent brokerage — company-fit may have changed."
   },
   {
    "id": "hudson-view-realty-llc",
@@ -3330,11 +3377,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "info@hallmarkrealestateservices.net"
+    "email": "info@hallmarkrealestateservices.net",
+    "phone": "(201) 392-8200"
    },
    "notes": "100 Plaza Center Ste 2B Secaucus 07094. Owner last name needs verify. Buyer-rep mandate vs paper ops. Â· Signal: 47-yr broker (licensed 1978); buyer-rep mandate forces process change at a paper-based legacy shop (2026) Â· src: https://hallmarkrealestateservices.net/about Â· BMW fit 5 / signal 3 / reach 4 Â· Secaucus, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://hallmarkrealestateservices.net/contact-1",
+   "phone_note": "100 Plaza Center Ste 2B, Secaucus. Secondary line (201) 993-0541 also published."
   },
   {
    "id": "premier-brokers-real-estate-llc",
@@ -3362,7 +3412,12 @@
    },
    "notes": "WNY family firm; rental volume. BoR via DOBI. Â· Signal: 25-yr WNY family firm; rentals+sales Hudson+Bergen; WNY rent-leveling + buyer-rep on rental volume (2026) Â· src: https://www.facebook.com/PremierBrokersRealEstateLlc/ Â· BMW fit 4 / signal 3 / reach 3 Â· West New York, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 861-5400"
+   },
+   "phone_source": "https://www.yelp.com/biz/premier-brokers-west-new-york",
+   "phone_note": "6600 Kennedy Blvd E Ste 1EA, West New York."
   },
   {
    "id": "jcity-realty-exchange",
@@ -3418,7 +3473,12 @@
    },
    "notes": "JC multifamily/investment focus in audit zone. BoR confirm via DOBI. Â· Signal: Active multifamily+investment listings in JC = JC audit-zone + investor-client rent-reg exposure (2026) Â· src: https://www.realty.com/office/210184/pinnacle_real_estate_group_llc Â· BMW fit 4 / signal 3 / reach 3 Â· Jersey City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 892-8007"
+   },
+   "phone_source": "https://www.davielierturner.com",
+   "phone_note": "Davielier Turner, broker/part-owner."
   },
   {
    "id": "swensen-heights-realty-inc",
@@ -3446,11 +3506,13 @@
    },
    "channels": {
     "email": "info@swensenheightsrealty.com",
-    "phone": "253-3346"
+    "phone": "(201) 659-5453"
    },
    "notes": "253 Central Ave JC 07307. PM in service mix = JC rent-reg calendar exposure. BoR via DOBI. Â· Signal: DOUBLE-WEDGE + CALENDAR: Heights JC firm w/ PM in service mix = JC Mar 3 registration + penalty-ordinance exposure on managed units (2026-03-03) Â· src: https://hudson.rdeskbw.com/Office/SWENSENHEIGHTSREALTYINC-123346 Â· BMW fit 4 / signal 3 / reach 3 Â· Jersey City, NJ \n\nWrong number ",
    "created": "2026-06-30",
-   "updated": "2026-07-10"
+   "updated": "2026-07-10",
+   "phone_source": "https://www.yellowpages.com/jersey-city-nj/mip/swensen-heights-realty-inc-8109019",
+   "phone_note": "TRUNCATED FRAGMENT DOES NOT RECONCILE: no published number anywhere matches '253-3346'. '253' is almost certainly the street number (253 Central Ave), i.e. the on-file value was a mangled address, not a phone. (201) 659-5453 is the only number consistently published across independent sources for this entity. Replace the fragment, don't try to prefix it."
   },
   {
    "id": "charles-b-swensen-llc-cb-swensen-realty",
@@ -3478,7 +3540,12 @@
    },
    "notes": "The Heights JC. 100+ yr legacy. JC audit zone. BoR via DOBI. Â· Signal: Founded 1919 (oldest Hudson realtor); JC audit-zone + buyer-rep mandate forces process change at 100-yr paper shop (2026) Â· src: https://www.cbswensenrealty.com Â· BMW fit 4 / signal 2 / reach 3 Â· Jersey City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 795-1660"
+   },
+   "phone_source": "https://www.cbswensenrealty.com/about_us",
+   "phone_note": "289 Central Ave, Jersey City. DISTINCT active entity from Swensen Heights Realty (different address, different line) — not a duplicate."
   },
   {
    "id": "norman-ostrow-inc",
@@ -3506,7 +3573,12 @@
    },
    "notes": "Named-principal legacy firm. JC audit zone. BoR via DOBI. Â· Signal: Legacy named-principal JC firm; JC audit-zone + buyer-rep mandate (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 4 / signal 2 / reach 3 Â· Jersey City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 963-1364"
+   },
+   "phone_source": "https://www.normanostrow.com/contact/",
+   "phone_note": "35 Journal Square Ste 214, Jersey City."
   },
   {
    "id": "di-cristo-real-estate-service",
@@ -3593,7 +3665,12 @@
    },
    "notes": "JC audit zone. BoR via DOBI. Â· Signal: JC independent; JC audit-zone + buyer-rep mandate (2026) Â· src: https://www.realty.com/office/209942/garden_state_prominent_realty Â· BMW fit 3 / signal 2 / reach 2 Â· Jersey City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 451-4500"
+   },
+   "phone_source": "Liberty Board of Realtors licensee record + Hudson County MLS office record + Google Business listing",
+   "phone_note": "Three independent sources agree on company, city and number. LBOR: 'GARDEN STATE PROMINENT REALTY LLC, broker Ezequiel Ortiz, 1637 Kennedy Blvd, Jersey City NJ 07305, Office (201) 451-4500.' Hudson MLS and Google panel match."
   },
   {
    "id": "waterfront-realtors",
@@ -3621,7 +3698,12 @@
    },
    "notes": "Waterfront/condo niche in JC audit zone. BoR via DOBI. Â· Signal: Society Hill/Port Liberte JC waterfront condo niche; JC audit-zone + condo-assoc volume + buyer-rep (2026) Â· src: https://forsalejerseycity.com/ Â· BMW fit 3 / signal 2 / reach 3 Â· Jersey City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 300-4777"
+   },
+   "phone_source": "https://forsalejerseycity.com/",
+   "phone_note": "Company's own site: 'Waterfront Realtors, 102-B Shearwater Ct E, Jersey City NJ 07305', 'Office: (201) 300-4777'. Agent cells also published but the 201 line is the one labeled Office."
   },
   {
    "id": "advantage-real-estate",
@@ -3677,7 +3759,12 @@
    },
    "notes": "JC audit zone. BoR via DOBI. Â· Signal: JC independent; JC audit-zone + buyer-rep mandate (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Jersey City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 800-4955"
+   },
+   "phone_source": "Liberty Board of Realtors licensee record + Yelp + buyselllovenj.com + Google Business listing",
+   "phone_note": "Four sources agree. LBOR: 'ALPHA METRO REALTY CORP, broker Song Zhang, 172 Newark Ave 3rd Floor, Jersey City NJ 07302, Office (201) 800-4955.' Hudson MLS lists 201-948-8910 for the same office, which appears to be the broker's cell — dial the 800-4955 line."
   },
   {
    "id": "americas-elite-group-llc",
@@ -3705,7 +3792,12 @@
    },
    "notes": "JC audit zone. BoR via DOBI. Â· Signal: JC independent; JC audit-zone + buyer-rep mandate (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Jersey City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(551) 239-1488"
+   },
+   "phone_source": "https://americaselitegroup.com",
+   "phone_note": "Company's own site: 'America's Elite Group, 593 Jersey City Ave, Jersey City NJ', '+1(551) 239-1488'. Broker Adel Metri, license #0123240. A second number +1(201) 993-2805 is also published; 551 is listed first."
   },
   {
    "id": "apnaghar-realty-llc",
@@ -3733,7 +3825,12 @@
    },
    "notes": "JC audit zone. BoR via DOBI. Â· Signal: JC independent (South Asian community niche); JC audit-zone + buyer-rep mandate (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Jersey City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 656-0333"
+   },
+   "phone_source": "https://apnagharrealty.com",
+   "phone_note": "Company's own site: 'Apna Ghar Realty, 3677 John F. Kennedy Blvd, Jersey City NJ 07307', 201-656-0333. Trading name is spaced — 'Apna Ghar Realty'."
   },
   {
    "id": "blvd-realty-group",
@@ -3845,7 +3942,12 @@
    },
    "notes": "JC audit zone. BoR via DOBI. Â· Signal: JC independent; JC audit-zone + buyer-rep mandate (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Jersey City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 610-1364"
+   },
+   "phone_source": "https://local.yahoo.com/info-213365631-rammarine-rohan-cumberland-realty-llc-jersey-city/",
+   "phone_note": "Fetched page: 'Rammarine Rohan - Cumberland Realty LLC in Jersey City, NJ', phone (201) 610-1364, 69 Washburn St, Jersey City NJ 07306. Address corroborated by the Yelp listing title."
   },
   {
    "id": "elevenx",
@@ -4069,7 +4171,12 @@
    },
    "notes": "JC audit zone. BoR via DOBI. Â· Signal: JC independent; JC audit-zone + buyer-rep mandate (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Jersey City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 301-8400"
+   },
+   "phone_source": "https://www.allpropertymanagement.com/property-management/companies/34339/sky-realty-international",
+   "phone_note": "Fetched page publishes 'Sky Realty International', 646 Montgomery Street, Jersey City NJ 07306, 201-301-8400. Matches the company's own domain skyrealtyintl.com (which 403s to fetch). A (551) 998-8483 number seen only in a search summary was not reported."
   },
   {
    "id": "smart-choice-realty-llc",
@@ -4097,7 +4204,12 @@
    },
    "notes": "JC audit zone. BoR via DOBI. Â· Signal: JC independent; JC audit-zone + buyer-rep mandate (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Jersey City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 653-3300"
+   },
+   "phone_source": "https://smartchoicerealtynj.com/contact-us",
+   "phone_note": "Company's own contact page: 390 Central Avenue, Jersey City NJ 07307, 201-653-3300."
   },
   {
    "id": "soho-west-realty-llc",
@@ -4349,7 +4461,12 @@
    },
    "notes": "JC audit zone. BoR via DOBI. Â· Signal: JC independent; JC audit-zone + buyer-rep mandate (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Jersey City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(877) 990-0077"
+   },
+   "phone_source": "https://www.xentrypropertygroup.com/",
+   "phone_note": "Company's own site publishes '+1 (877) 990-0077' with info@Xentrypropertygroup.com. CAUTION: the address on their own site is 1178 Broadway, 3rd Floor #4260, New York NY 10001 — not Jersey City. This is the company's sole published number, not a franchise switchboard, but the toll-free line and the NY address mean the Jersey City attribution on this row should be re-checked. A (201) 790-0000 Jersey City line at 16 Cottage St appeared on Yelp but Yelp 403'd and it was not reported."
   },
   {
    "id": "om-realty-om",
@@ -4461,7 +4578,12 @@
    },
    "notes": "Hoboken registration window. BoR via DOBI. Â· Signal: Hoboken independent; Hoboken Jun 30 2026 registration + buyer-rep mandate (2026-06-30) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Hoboken, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 420-7225"
+   },
+   "phone_source": "https://www.bbb.org/us/nj/hoboken/profile/property-management/chelsea-realty-0221-28001826",
+   "phone_note": "BBB profile fetched: Chelsea Realty, 89 Hudson St, Hoboken NJ 07030, (201) 420-7225. Broker of record appears to be Kevin Helinski. Two other numbers ((201) 360-9776, (201) 420-7760) circulate in unfetched directory summaries; the BBB number is the one actually seen."
   },
   {
    "id": "corporate-realty",
@@ -4489,7 +4611,12 @@
    },
    "notes": "Hoboken registration window. BoR via DOBI. Â· Signal: Hoboken independent; Hoboken Jun 30 2026 registration + buyer-rep mandate (2026-06-30) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Hoboken, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 792-0070"
+   },
+   "phone_source": "https://corporaterealtyinc.com/",
+   "phone_note": "Company's own site (Basil Skaltsis): '(973) 919-7225 (Cell) or 201-792-0070 (Office)', 68 Harrison St, Hoboken NJ 07030. Office line reported. Some directories still list 529 Washington St — same firm, likely a prior office."
   },
   {
    "id": "deugen-realty-group-llc",
@@ -4545,7 +4672,12 @@
    },
    "notes": "Hoboken registration window. BoR via DOBI. Â· Signal: Hoboken independent; Hoboken Jun 30 2026 registration + buyer-rep mandate (2026-06-30) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Hoboken, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 656-2422"
+   },
+   "phone_source": "https://www.bbb.org/us/nj/hoboken/profile/real-estate-rentals/elite-brokers-llc-0221-3000850",
+   "phone_note": "BBB profile fetched: 162 1st Street, Hoboken NJ 07030, (201) 656-2422, broker John C. Walsh. POSSIBLY CLOSED — the Yelp listing title for this address reads 'ELITE BROKERS LLC - CLOSED'. Yelp 403'd so the closure could not be confirmed and BBB still shows the profile active. Treat as low-confidence; verify liveness on the call."
   },
   {
    "id": "elite-nj",
@@ -4601,7 +4733,12 @@
    },
    "notes": "Hoboken registration window. BoR via DOBI. Â· Signal: Hoboken independent; Hoboken Jun 30 2026 registration + buyer-rep mandate (2026-06-30) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Hoboken, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 724-4937"
+   },
+   "phone_source": "https://www.goldcliffrealestate.com/contact-us",
+   "phone_note": "Company's own contact page: (201) 724-4937, 254 6th Street, Hoboken NJ 07030. Broker/owner Justin B. Kim. Cleanest verification in the batch."
   },
   {
    "id": "h-property-brokers",
@@ -4685,7 +4822,12 @@
    },
    "notes": "Hoboken registration window. BoR via DOBI. Â· Signal: Hoboken independent; Hoboken Jun 30 2026 registration + buyer-rep mandate (2026-06-30) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Hoboken, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 943-9003"
+   },
+   "phone_source": "https://www.libertyboardofrealtors.com/NET/Agents/Agent.aspx?id=1334 + Hudson County MLS office ID 5619",
+   "phone_note": "Broker of record Madelin Zapata, 221 River St 9th Fl Hoboken. Cell also published as (201) 759-5911. Unrelated same-named firms exist in Hackensack/Edgewater/Morris Plains — this is the Hoboken office."
   },
   {
    "id": "hunter-homes-llc",
@@ -4713,7 +4855,12 @@
    },
    "notes": "Hoboken registration window. BoR via DOBI. Â· Signal: Hoboken independent; Hoboken Jun 30 2026 registration + buyer-rep mandate (2026-06-30) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Hoboken, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 820-0006"
+   },
+   "phone_source": "https://www.hunterhomesnj.com/contact-us/",
+   "phone_note": "Firm's own contact page. 33 Newark St #3B, Hoboken. No individual broker named on site."
   },
   {
    "id": "maridian-real-estate-inc",
@@ -4741,7 +4888,12 @@
    },
    "notes": "Hoboken registration window. BoR via DOBI. Â· Signal: Hoboken independent; Hoboken Jun 30 2026 registration + buyer-rep mandate (2026-06-30) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Hoboken, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 222-1062"
+   },
+   "phone_source": "https://hudson.rdeskbw.com/Office/MARIDIANREALESTATEINC-122226",
+   "phone_note": "Hudson County MLS office record names the real-estate entity directly, 70 Hudson St Ste 7. Directories also float (201) 942-9808 for 'Maridian Real Estate Group' at #3A — unverified, do not dial."
   },
   {
    "id": "midtown-realty-group-llc",
@@ -4769,7 +4921,12 @@
    },
    "notes": "Hoboken registration window. BoR via DOBI. Â· Signal: Hoboken independent; Hoboken Jun 30 2026 registration + buyer-rep mandate (2026-06-30) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Hoboken, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 706-8100"
+   },
+   "phone_source": "https://www.libertyboardofrealtors.com/NET/Agents/Agent.aspx?id=1501",
+   "phone_note": "Liberty Board of Realtors record. Broker of record Brian Gallagher, 922 Washington St. Office line and cell are the same number."
   },
   {
    "id": "nest-seekers-new-jersey-llc",
@@ -4797,7 +4954,12 @@
    },
    "notes": "Luxury/media brand; local managing broker. BoR via DOBI. Â· Signal: High-profile luxury/media brand Hoboken office; buyer-rep mandate at brand volume (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 4 / signal 3 / reach 3 Â· Hoboken, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 420-7225"
+   },
+   "phone_source": "https://www.nestseekers.com/Offices/hoboken",
+   "phone_note": "1200 Washington St Hoboken — local office line off Nest Seekers' own site, not NY corporate."
   },
   {
    "id": "nexthome-driven",
@@ -4825,7 +4987,12 @@
    },
    "notes": "Hoboken registration window. BoR via DOBI. Â· Signal: NextHome franchise Hoboken; Hoboken Jun 30 2026 registration + buyer-rep mandate (2026-06-30) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Hoboken, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(732) 592-5175"
+   },
+   "phone_source": "http://www.nexthomedriven.com/",
+   "phone_note": "Firm's own site footer (tel: link) under the Hoboken address. Broker/Owner Antonio 'Tony' Arcuri. The widely-circulated (201) 402-4108 appears only on third-party directories and was NOT confirmed — do not dial it. Operation is Monmouth-rooted (Monmouth County AOR) with Hoboken as marketed base."
   },
   {
    "id": "onboard-real-estate-new-jersey-llc",
@@ -4853,7 +5020,12 @@
    },
    "notes": "Hoboken registration window. BoR via DOBI. Â· Signal: Hoboken independent; Hoboken Jun 30 2026 registration + buyer-rep mandate (2026-06-30) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Hoboken, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(917) 797-7046"
+   },
+   "phone_source": "https://members.ncjar.com/realestateoffices/Details/onboard-real-estate-new-jersey-4290991",
+   "phone_note": "NCJAR office record, schema telephone field. 221 River St 9th Fl Hoboken — a shared/coworking floor; expect a cell, not a front desk. Not related to onboardrelo.com."
   },
   {
    "id": "patina-realty-llc",
@@ -4968,7 +5140,12 @@
    },
    "notes": "Hoboken registration window. BoR via DOBI. Â· Signal: Hoboken independent; Hoboken Jun 30 2026 registration + buyer-rep mandate (2026-06-30) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Hoboken, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 963-6330"
+   },
+   "phone_source": "https://www.westsiderealtynj.com/",
+   "phone_note": "Firm's own site; corroborated by Hoboken Business Alliance listing. Broker/Owner Grace Settembre (per LinkedIn), 1200 Clinton St."
   },
   {
    "id": "realty-international-inc",
@@ -4996,7 +5173,12 @@
    },
    "notes": "Hoboken registration window. BoR via DOBI. Â· Signal: Hoboken independent; Hoboken Jun 30 2026 registration + buyer-rep mandate (2026-06-30) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Hoboken, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 585-8088"
+   },
+   "phone_source": "https://www.rmlsnj.com/FindOffice (office ID 6413)",
+   "phone_note": "CITY CORRECTION: not Hoboken — office of record is 2035 Lemoine Ave, Fort Lee NJ. Broker Judy Mei Kao. Distinct from Sky Realty International (Jersey City) and Wellington Realty International."
   },
   {
    "id": "home-exchange-realtors",
@@ -5024,7 +5206,12 @@
    },
    "notes": "BoR via DOBI. Â· Signal: Bayonne independent; buyer-rep mandate (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Bayonne, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 858-2440"
+   },
+   "phone_source": "https://www.rmlsnj.com/FindOffice (office ID 1625)",
+   "phone_note": "Broker of record Guirgis S. Deif, 497 Broadway Ste 4, Bayonne. Website homeexchangerealtors.com has dead DNS — web presence abandoned, but brokerage is MLS-active."
   },
   {
    "id": "rpm-real-estate",
@@ -5052,7 +5239,12 @@
    },
    "notes": "BoR via DOBI. Â· Signal: Bayonne independent; buyer-rep mandate (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Bayonne, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 299-5040"
+   },
+   "phone_source": "https://www.rmlsnj.com/FindOffice (office ID 1752)",
+   "phone_note": "Broker of record Claudia Relvas, 473 Broadway #206, Bayonne. Own site is JS-only and publishes no phone."
   },
   {
    "id": "sapient-realty",
@@ -5080,7 +5272,12 @@
    },
    "notes": "BoR via DOBI. Â· Signal: Bayonne independent; buyer-rep mandate (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Bayonne, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(551) 221-4395"
+   },
+   "phone_source": "https://www.sapientrealtynj.com/connect + Hudson County MLS office ID 1731",
+   "phone_note": "Two independent sources agree. Broker/Owner Jason Gass, 73 E 25th St, Bayonne."
   },
   {
    "id": "truguide-realtors",
@@ -5108,7 +5305,12 @@
    },
    "notes": "BoR via DOBI. Â· Signal: Bayonne independent; buyer-rep mandate (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Bayonne, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 333-2244"
+   },
+   "phone_source": "https://truguide.net/contact-us-1 + Hudson County MLS office ID 6484",
+   "phone_note": "Two sources agree. Broker of record Atef Nashed, 850 Avenue C, Bayonne. By appointment only, M-F 9-5 — call during business hours."
   },
   {
    "id": "united-nova-realty-llc",
@@ -5136,7 +5338,12 @@
    },
    "notes": "BoR via DOBI. Â· Signal: Bayonne independent; buyer-rep mandate (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Bayonne, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(917) 232-9551"
+   },
+   "phone_source": "https://www.rmlsnj.com/FindOffice (office ID 1745)",
+   "phone_note": "Broker of record Sandra Lim, 650 Avenue C, Bayonne. 917 is the number of record (likely broker cell used as office line), not an inferred area code. unitednovarealty.com does not resolve."
   },
   {
    "id": "your-town-realty-llc",
@@ -5164,7 +5371,12 @@
    },
    "notes": "BoR via DOBI. Â· Signal: Bayonne independent; buyer-rep mandate (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Bayonne, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(855) 600-2465"
+   },
+   "phone_source": "https://www.rmlsnj.com/FindOffice (office ID 6271)",
+   "phone_note": "CITY CORRECTION: brokerage of record is 5 Maple Ave, Morristown NJ (broker Ronnie Glomb), not Bayonne — an agent operates under a Bayonne address. Toll-free line; digital-marketing-style brokerage. Requalify fit."
   },
   {
    "id": "atlas-nj-realty-llc",
@@ -5192,7 +5404,12 @@
    },
    "notes": "BoR via DOBI. Â· Signal: Bayonne independent; buyer-rep mandate (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Bayonne, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(551) 208-8086"
+   },
+   "phone_source": "https://www.rmlsnj.com/FindOffice (office ID 6373)",
+   "phone_note": "Broker of record Emil Sours, 613 Broadway, Bayonne. realty.com floated (201) 499-3571 and (201) 340-0001 — both unverifiable, do not dial. atlasnjrealty.com is a parked domain-for-sale page."
   },
   {
    "id": "broadway-realtors",
@@ -5251,7 +5468,12 @@
    },
    "notes": "NB rent-leveling. BoR via DOBI. Â· Signal: NB independent; NB rent-leveling + buyer-rep (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· North Bergen, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 863-0400"
+   },
+   "phone_source": "https://agreatertown.com/north-bergen-nj/casas-realty-llc-00012916193",
+   "phone_note": "Corroborated across three directories. 713 Kennedy Blvd Ste 2. Broker of record Juana Margarita Reyes (cell 201-679-0299 — prefer the office line)."
   },
   {
    "id": "hp-properties",
@@ -5279,7 +5501,12 @@
    },
    "notes": "NB rent-leveling. BoR via DOBI. Â· Signal: NB independent; NB rent-leveling + buyer-rep (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· North Bergen, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 751-5111"
+   },
+   "phone_source": "https://hudson.rdeskbw.com/Office/HPPROPERTIES-122321",
+   "phone_note": "Hudson MLS 'Main Phone'; corroborated by Chamber of Commerce and Liberty Board of Realtors. 1107 72nd St. Trades as 'HP Properties Realty', principal Harold Peguero."
   },
   {
    "id": "jeremiahs-realty-llc",
@@ -5307,7 +5534,12 @@
    },
    "notes": "NB rent-leveling. BoR via DOBI. Â· Signal: NB independent; NB rent-leveling + buyer-rep (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· North Bergen, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 773-8977"
+   },
+   "phone_source": "http://www.libertyboardofrealtors.org/NET/Agents/Agent.aspx?id=1358",
+   "phone_note": "Liberty Board office line + Chamber of Commerce agree. 1500 43rd St. Named broker Elizabeth Gabriel."
   },
   {
    "id": "mi-casa-frontgate-realty",
@@ -5335,7 +5567,12 @@
    },
    "notes": "NB rent-leveling. BoR via DOBI. Â· Signal: NB independent; NB rent-leveling + buyer-rep (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· North Bergen, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 854-4844"
+   },
+   "phone_source": "https://www.facebook.com/MiCasaFrontGateRealty/",
+   "phone_note": "Own Facebook page + 411.info + Chamber all match. 7812 Bergenline Ave. Also spelled 'Micasa Frontgate Realty'."
   },
   {
    "id": "pandora-real-estate",
@@ -5363,7 +5600,12 @@
    },
    "notes": "NB rent-leveling. BoR via DOBI. Â· Signal: NB independent; NB rent-leveling + buyer-rep (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· North Bergen, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(646) 450-1115"
+   },
+   "phone_source": "https://www.realtor.com/realestateagency/5cbde48b5a4a730012339763",
+   "phone_note": "Realtor.com agency + agent pages + NJMLS agree. 8400 River Rd Ste 2B. CONFLICT: NCJAR directory lists (917) 268-8148 — shop runs on NYC cells; if the 646 dead-ends, try the 917."
   },
   {
    "id": "palisadium-real-estate-llc",
@@ -5391,7 +5633,12 @@
    },
    "notes": "NB rent-leveling. BoR via DOBI. Â· Signal: NB independent; NB rent-leveling + buyer-rep (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· North Bergen, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 681-1114"
+   },
+   "phone_source": "https://www.libertyboardofrealtors.org/NET/Agents/Agent.aspx?id=2972",
+   "phone_note": "Two Liberty Board agent records + agreatertown agree, explicitly labeled Office. 7311 Kennedy Blvd. CONFLICT: Chamber and Yelp list (201) 868-4700 at the same address — unverified backup only."
   },
   {
    "id": "parkview-real-estate",
@@ -5419,7 +5666,12 @@
    },
    "notes": "NB rent-leveling. BoR via DOBI. Â· Signal: NB independent; NB rent-leveling + buyer-rep (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· North Bergen, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 766-8700"
+   },
+   "phone_source": "https://www.njmls.com/m/agent.cfm?id=1001917",
+   "phone_note": "NJMLS + Realtor.com + Yellow Pages agree (fax 201-766-8704). 8417 Bergenline Ave Ste 100. Legal name Parkview Real Estate, LLC."
   },
   {
    "id": "nexthome-prime",
@@ -5446,11 +5698,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "info@thenexthomelink.com"
+    "email": "info@thenexthomelink.com",
+    "phone": "(201) 630-0025"
    },
    "notes": "185 Hudson St Ste 2500 JC 07311 + North Bergen office. BoR via DOBI. Â· Signal: NextHome franchise w/ JC + North Bergen offices = multi-office back-office load + JC audit-zone (2026) Â· src: https://www.loopnet.com/company/nexthome-prime/jersey-city-nj/dzz3dbkl/ Â· BMW fit 4 / signal 2 / reach 3 Â· Jersey City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.nexthome.com/office/NJ/North-Bergen/NextHome-Prime/994/",
+   "phone_note": "Local franchise office line, not NextHome corporate. Physical office is North Bergen per NextHome's directory though the brand markets as Jersey City; no separate JC line exists."
   },
   {
    "id": "nexthome-prime-north-bergen-office",
@@ -5478,7 +5733,12 @@
    },
    "notes": "Second office of NextHome Prime. BoR via DOBI. Â· Signal: NextHome second office NB; NB rent-leveling + buyer-rep (2026) Â· src: https://www.nexthome.com/office/NJ/North-Bergen/NextHome-Prime/994/ Â· BMW fit 3 / signal 2 / reach 2 Â· North Bergen, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 630-0025"
+   },
+   "phone_source": "https://www.yelp.com/biz/nexthome-prime-north-bergen",
+   "phone_note": "Local North Bergen office line, NOT the NextHome franchise HQ switchboard. 8419 Bergenline Ave. Corroborated by BusinessYab (number in URL slug) + agreatertown."
   },
   {
    "id": "park-lane-realty",
@@ -5534,7 +5794,12 @@
    },
    "notes": "UC rent-leveling. BoR via DOBI. Â· Signal: UC independent; UC rent-leveling + buyer-rep (2026) Â· src: https://www.realty.com/office/213159/new_view_realty Â· BMW fit 3 / signal 2 / reach 2 Â· Union City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 867-9040"
+   },
+   "phone_source": "https://new-view-realty.com/contact/",
+   "phone_note": "Own site, 510 39th St, Union City. Trades as 'New View Insurance & Realty'. WARNING: their site also shows a stray (201) 555-0123 on 'Book a Consultation' buttons — unreplaced template placeholder, do not dial."
   },
   {
    "id": "agresti-realty-ltd",
@@ -5562,7 +5827,12 @@
    },
    "notes": "Named-principal legacy firm. UC rent-leveling. BoR via DOBI. Â· Signal: Legacy named-principal UC firm; UC rent-leveling + buyer-rep (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 4 / signal 2 / reach 3 Â· Union City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 420-9400"
+   },
+   "phone_source": "https://agrestirealty.com/about-us/",
+   "phone_note": "LOCATION MISMATCH: office is Hoboken (84 Washington St), not Union City — Union City is a stated service area only."
   },
   {
    "id": "hudson-view-collection-llc",
@@ -5590,7 +5860,12 @@
    },
    "notes": "Likely Hudson View Realty affiliate. UC rent-leveling. BoR via DOBI. Â· Signal: UC independent (likely Hudson View Realty affiliate); UC rent-leveling + buyer-rep (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Union City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(917) 488-2995"
+   },
+   "phone_source": "https://hudson.rdeskbw.com/Office/HUDSONVIEWCOLLECTION + Liberty Board of Realtors (Julia Pokalo)",
+   "phone_note": "Broker of record Julia Pokalo, 4905 Park Ave, Union City. Office = cell per both board and MLS; 917 is published, not inferred. One-agent shop. Do NOT confuse with Hudson View Realty (201) 866-6500 — different firm."
   },
   {
    "id": "home-key-realty-llc",
@@ -5618,7 +5893,12 @@
    },
    "notes": "UC rent-leveling. BoR via DOBI. Â· Signal: UC independent; UC rent-leveling + buyer-rep (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Union City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 932-2070"
+   },
+   "phone_source": "https://www.homekeyrealtyllc.com/contact/",
+   "phone_note": "Own site header/footer. 733 32nd St 1st Fl, Union City. NJ registry carries an older address (3133 Central Ave)."
   },
   {
    "id": "victory-linked-realty-inc",
@@ -5646,7 +5926,12 @@
    },
    "notes": "UC rent-leveling. BoR via DOBI. Â· Signal: UC independent; UC rent-leveling + buyer-rep (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Union City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 766-2240"
+   },
+   "phone_source": "https://www.victorylinkedrealty.com/",
+   "phone_note": "Own site, labeled 'Office:'. 3916 Bergenline Ave Ste 2250. Broker Claudia Castro. Distinct: fax 201-766-2243, cell 201-921-8171, toll-free 800-250-9019."
   },
   {
    "id": "ruiz-realty-llc",
@@ -5706,11 +5991,14 @@
     "reason": ""
    },
    "channels": {
-    "linkedin": "https://www.linkedin.com/in/alex-ruiz-378808123/"
+    "linkedin": "https://www.linkedin.com/in/alex-ruiz-378808123/",
+    "phone": "(201) 854-2230"
    },
    "notes": "WNY independent. Verify name overlap w/ Ruiz Realty. Â· Signal: WNY independent; WNY rent-leveling + buyer-rep (2026) Â· src: https://www.linkedin.com/in/alex-ruiz-378808123/ Â· BMW fit 4 / signal 2 / reach 4 Â· West New York, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.yellowpages.com/west-new-york-nj/mip/hernandez-realty-3224419",
+   "phone_note": "6418 Bergenline Ave office line. Alex Ruiz personal cell (201) 362-0566 also published."
   },
   {
    "id": "armas-realty-inc",
@@ -5738,7 +6026,12 @@
    },
    "notes": "WNY. Felix Morfi named agent. BoR via DOBI. Â· Signal: WNY full-service independent; WNY rent-leveling + buyer-rep (2026) Â· src: https://www.armas-realty.com/ Â· BMW fit 4 / signal 2 / reach 3 Â· West New York, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 861-7140"
+   },
+   "phone_source": "https://www.bbb.org/us/nj/west-new-york/profile/real-estate-rentals/armas-realty-0221-90148364",
+   "phone_note": "400 60th St, West New York. BBB active, open since 2012."
   },
   {
    "id": "e-realty",
@@ -5766,7 +6059,12 @@
    },
    "notes": "WNY rent-leveling. BoR via DOBI. Â· Signal: WNY independent; WNY rent-leveling + buyer-rep (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· West New York, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 453-3510"
+   },
+   "phone_source": "http://www.erealtynj.com/",
+   "phone_note": "Own site. 5810 Bergenline Ave Ste 1, West New York. Brands as 'eRealty'. Broker of record Everth Maradiaga at ext. 101 — extension published, main line given here."
   },
   {
    "id": "h-sosa-solutions-llc",
@@ -5794,7 +6092,12 @@
    },
    "notes": "WNY rent-leveling. BoR via DOBI. Â· Signal: WNY independent; WNY rent-leveling + buyer-rep (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· West New York, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 662-0052"
+   },
+   "phone_source": "https://www.libertyboardofrealtors.com/NET/Agents/Agent.aspx?id=9256",
+   "phone_note": "Realtor board page. Broker of record Jose Robayo, 6000 Madison St, West New York. LLC registered agent is Hilda Sosa. Superpages/MapQuest carry a different address with no phone — board address is authoritative."
   },
   {
    "id": "majarc-llc",
@@ -5822,7 +6125,12 @@
    },
    "notes": "WNY rent-leveling. BoR via DOBI. Â· Signal: WNY independent; WNY rent-leveling + buyer-rep (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· West New York, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 892-0555"
+   },
+   "phone_source": "https://www.libertyboardofrealtors.org/NET/Agents/ (Yuriko Anderson) + https://www.hudsoncountyhomesearch.com/about",
+   "phone_note": "Two independent sources agree. Broker Yuriko Anderson, CPA. 22 Avenue at Port Imperial Ste 526, West New York. Office = cell, one-agent shop."
   },
   {
    "id": "platinum-one-realty-corp",
@@ -5850,7 +6158,12 @@
    },
    "notes": "WNY rent-leveling. BoR via DOBI. Â· Signal: WNY independent; WNY rent-leveling + buyer-rep (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· West New York, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 590-9200"
+   },
+   "phone_source": "https://www.libertyboardofrealtors.com/NET/Agents/ (Oscar A. Manzanarez) + realty.com/office/209937 + chamberofcommerce.com",
+   "phone_note": "LIVENESS RISK: NJ Division of Revenue lists the corporation as 'Revoked for Not Filing Annual Report for 2 Consecutive Years' (file 0400454314), and platinumonerealty.org is a parked page. May be dormant — verify on the call. 445 63rd St, West New York. A stray (201) 920-9025 at the same address is uncorroborated."
   },
   {
    "id": "sokolich-real-estate",
@@ -5972,7 +6285,12 @@
    },
    "notes": "BoR via DOBI. Â· Signal: Kearny independent; buyer-rep mandate (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Kearny, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(908) 913-7762"
+   },
+   "phone_source": "https://www.identityproperties.com/",
+   "phone_note": "Own site footer. 407 Schuyler Ave, Kearny — corroborated by MLS listings citing it as HQ. They MOVED: older listings show 113 Midland Ave Ste B / (908) 333-2922, stale. The 833-443-3684 on-site is a web-accessibility line, not the office."
   },
   {
    "id": "the-chen-agency-port-imperial-real-estate-studio",
@@ -5999,11 +6317,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "nelson@chenagency.com"
+    "email": "nelson@chenagency.com",
+    "phone": "(201) 330-9888"
    },
    "notes": "1200 Ave at Port Imperial Weehawken 07086. Verify vs 05-22. Fort Lee HQ; Weehawken studio. Â· Signal: 30-yr producer + Port Imperial Weehawken outpost; Weehawken/Port Imperial condo + rental volume + buyer-rep (2026) Â· src: https://livingatportimperial.com/agents/nelson-chen/ Â· BMW fit 5 / signal 3 / reach 5 Â· Weehawken, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.chenagency.com/port-imperial/",
+   "phone_note": "1200 Avenue at Port Imperial, Weehawken."
   },
   {
    "id": "century-21-realty-group-guttenberg",
@@ -6031,7 +6352,12 @@
    },
    "notes": "Guttenberg C21 office. BoR via DOBI. Â· Signal: C21 franchise Guttenberg; buyer-rep mandate; distinct from C21 Semiao/Viewpoint (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 4 / signal 2 / reach 3 Â· Guttenberg, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 854-8888"
+   },
+   "phone_source": "https://www.century21.com/real-estate-office/profile/realty-group-40001088",
+   "phone_note": "Official C21 office profile: 'CENTURY 21 Realty Group', 6804 Bergenline Avenue, Guttenberg, NJ 07093, phone (201) 854-8888. Local office line, not C21 national."
   },
   {
    "id": "galaxy-realty-solution",
@@ -6059,7 +6385,12 @@
    },
    "notes": "Galaxy Towers condo niche. BoR via DOBI. Â· Signal: Guttenberg Galaxy Towers condo niche; condo-assoc volume + buyer-rep (2026) Â· src: https://www.rmlsnj.com/FindOffice Â· BMW fit 3 / signal 2 / reach 2 Â· Guttenberg, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 766-0037"
+   },
+   "phone_source": "https://www.libertyboardofrealtors.com/NET/Agents/Agent.aspx?id=2586",
+   "phone_note": "Broker of record Leonardo G. Arias, 7000 Blvd East Ste M-23, Guttenberg. Entity 'Galaxy Realty Solutions LLC' (NJ file 451194528, filed Oct 2024, Active). Cell 201-951-2636. A 'Galaxy Team RE/MAX Select' at the same suite is a prior affiliation."
   },
   {
    "id": "lighthouse-realty-of-nj",
@@ -6702,11 +7033,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "joelle.chilazi@compass.com"
+    "email": "joelle.chilazi@compass.com",
+    "phone": "(551) 212-3870"
    },
    "notes": "Phone 646-705-1512 verified Compass directory. Luxury + relocation + condos specialty. Â· Signal: Top JC luxury team Compass roster Â· src: https://www.compass.com/agents/locations/jersey-city-nj/31167/ Â· BMW fit 5 / signal 4 / reach 5 Â· Jersey City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.compass.com/about/offices/",
+   "phone_note": "Local Jersey City office, 30 Montgomery St. Not corporate."
   },
   {
    "id": "compass-nj-hoboken-office",
@@ -6733,11 +7067,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "matt.perasso@compass.com"
+    "email": "matt.perasso@compass.com",
+    "phone": "(201) 627-4947"
    },
    "notes": "2-agent team Hoboken RealTrends profile. Â· Signal: RealTrends Verified Hoboken team Â· src: https://www.compass.com/agents/locations/hoboken-nj/31282/ Â· BMW fit 5 / signal 4 / reach 5 Â· Hoboken, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.compass.com/about/offices/",
+   "phone_note": "Local Hoboken office, 1412 Washington St. Not corporate."
   },
   {
    "id": "compass-nj-jc-team-branded-entities",
@@ -6764,11 +7101,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "thebolcarteam@compass.com"
+    "email": "thebolcarteam@compass.com",
+    "phone": "(201) 247-5768"
    },
    "notes": "Phone 201-247-5768. No named individual lead found in this run. Â· Signal: Compass JC roster team-branded Â· src: https://www.compass.com/agents/locations/jersey-city-nj/31167/ Â· BMW fit 4 / signal 2 / reach 4 Â· Jersey City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.compass.com/agents/the-bolcar-team/",
+   "phone_note": "LOCATION MISMATCH: The Bolcar Team lists 113 Grove St, MONTCLAIR NJ — not Jersey City. Number verified on Compass's own team page; correct the city on the lead record."
   },
   {
    "id": "brown-harris-stevens-nj-hoboken",
@@ -6925,11 +7265,14 @@
    },
    "channels": {
     "email": "lisa.troyano@evrealestate.com",
-    "linkedin": "https://www.linkedin.com/in/lisa-troyano-ascolese-531ab89/"
+    "linkedin": "https://www.linkedin.com/in/lisa-troyano-ascolese-531ab89/",
+    "phone": "(201) 792-8300"
    },
    "notes": "TOP same-day W2 target. Hoboken + JC + Gold Coast coverage. Sole owner. Â· Signal: Brand relaunched under new leadership 2025; new JC office opening 2026 = back-office rebuild window Â· BMW fit 5 / signal 5 / reach 5 Â· Hoboken, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://lisatroyano-ascolese.evrealestate.com/ (cross-verified via NJMLS agent page)",
+   "phone_note": "Hoboken shop also covers the Jersey City location. Lisa Troyano-Ascolese direct cell also published: (201) 213-2617."
   },
   {
    "id": "halstead-property-hoboken",
@@ -6956,11 +7299,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "info@halsteadproperty.com"
+    "email": "info@halsteadproperty.com",
+    "phone": "(201) 478-6700"
    },
    "notes": "200 Washington Street Hoboken. Named producer roster needs NJ DOBI search. Â· Signal: Hoboken office of Halstead brand Â· src: https://www.nystatemls.com/agency/nj/hoboken/halstead-property/3215/ Â· BMW fit 3 / signal 2 / reach 3 Â· Hoboken, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://nextdoor.com/pages/brown-harris-stevens-hoboken-nj/",
+   "phone_note": "MERGED — Halstead brand is retired (merged into Brown Harris Stevens, 2020); halstead.com now fails with an expired TLS cert. The office survives at the same location: Brown Harris Stevens, 127 Washington Street, Hoboken NJ 07030, (201) 478-6700. Ask for Brown Harris Stevens on the call, not Halstead."
   },
   {
    "id": "team-francesco-christies-international-real-estate-group-hob",
@@ -6987,11 +7333,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "francesco@teamfrancesco.com"
+    "email": "francesco@teamfrancesco.com",
+    "phone": "(201) 604-4200"
    },
    "notes": "80 Hudson St Hoboken. NJ license #18004. Phone 201-410-3020. OVERLAP: 2026-05-20 logged Francesco at Christie's entity - this is the full team detail. Â· Signal: NJ Circle of Excellence Platinum multi-year + RealTrends top 100 + top 1% US realtor; serves Weehawken WNY Hudson + Bergen Â· src: https://teamfrancesco.com/agents/francesco-mazzaferro Â· BMW fit 5 / signal 5 / reach 5 Â· Hoboken, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://teamfrancesco.com/agents/francesco-mazzaferro",
+   "phone_note": "Office main line, 80 Hudson St Hoboken. Francesco Mazzaferro direct/cell also published: (201) 410-3020."
   },
   {
    "id": "team-francesco-christies-ire-group-hoboken",
@@ -7018,11 +7367,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "robert@teamfrancesco.com"
+    "email": "robert@teamfrancesco.com",
+    "phone": "(201) 604-4200"
    },
    "notes": "Phone 646-334-0559. Â· Signal: Team Francesco managing partner Â· src: https://teamfrancesco.com/team Â· BMW fit 5 / signal 4 / reach 5 Â· Hoboken, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://teamfrancesco.com/agents/francesco-mazzaferro",
+   "phone_note": "Same firm/office as team-francesco-christies-international-real-estate-group-hob — duplicate entity in the pipeline."
   },
   {
    "id": "hudson-digs-realty",
@@ -7081,11 +7433,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "frank.demaria@century21.com"
+    "email": "frank.demaria@century21.com",
+    "phone": "(201) 348-0881"
    },
    "notes": "1325 Paterson Plank Rd Secaucus. OVERLAP: 2026-05-21 logged Fernando Semiao at Kearny entity level - Frank is the Secaucus per-office BoR. Â· Signal: Per-office BoR under Fernando Semiao umbrella Â· src: https://www.century21semiao.com/ Â· BMW fit 4 / signal 3 / reach 5 Â· Secaucus, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.century21.com/office/detail/nj/secaucus/offices/century-21-semiao-associates/",
+   "phone_note": "REBRANDED: now CENTURY 21 Venture Real Estate at the same Secaucus address (772 Humboldt St); century21semiao.com redirects there. Same number on both listings."
   },
   {
    "id": "century-21-semiao-associates-kearny",
@@ -7177,11 +7532,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "gary@realmart.com"
+    "email": "gary@realmart.com",
+    "phone": "(888) 362-6543"
    },
    "notes": "Active JC residential history; HQ Millburn NJ. Verify current JC volume. Â· Signal: JC project developer Golden 100 (2013); low-fee MLS brokerage Â· src: https://wiki.realmart.com/about-us/ Â· BMW fit 4 / signal 3 / reach 4 Â· Millburn, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://realtor.realmart.com/contact.php",
+   "phone_note": "Toll-free line published on company's own contact page; 27 Bleeker St, Millburn."
   },
   {
    "id": "cushman-wakefield-east-rutherford-multifamily-advisory-group",
@@ -7208,11 +7566,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "niko.nicolaou@cushwake.com"
+    "email": "niko.nicolaou@cushwake.com",
+    "phone": "(201) 426-2227"
    },
    "notes": "AWARENESS TARGET - too senior for Auctus cold call but critical for warm-intro routing. One Meadowlands Plaza 7th Floor East Rutherford. Â· Signal: $121M JC two-property + $94M North Jersey portfolio Q1 2025 + Harborside Panepinto advisor Â· src: https://multifamily.cushwake.com/Offices/New%20York%20-%20Metro/Team Â· BMW fit 2 / signal 5 / reach 5 Â· East Rutherford, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.cushmanwakefield.com/en/united-states/people/niko-nicolaou",
+   "phone_note": "C&W's own bio page for Niko Nicolaou publishes Office 201-426-2227 and Mobile 732-233-9522, at 1 Meadowlands Plaza, 7th Floor, East Rutherford NJ 07073. Direct office line reported. East Rutherford switchboard is (201) 935-4000 if needed."
   },
   {
    "id": "cushman-wakefield-east-rutherford-investment-sales-group",
@@ -7239,11 +7600,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "andrew.merin@cushwake.com"
+    "email": "andrew.merin@cushwake.com",
+    "phone": "(201) 460-3358"
    },
    "notes": "TOP of awareness pyramid - out-of-envelope but unlocks warm-intro doors. Â· Signal: Heads C&W East Rutherford Investment Sales; Harborside Panepinto adviser Â· src: https://www.cushmanwakefield.com/en/united-states/people/andy-merin Â· BMW fit 1 / signal 5 / reach 5 Â· East Rutherford, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.cushmanwakefield.com/en/united-states/people/andy-merin",
+   "phone_note": "Andy Merin's own C&W profile, labeled 'Office' — treat as desk line, not a confirmed direct dial. East Rutherford office main line is (201) 935-4000 (1 Meadowlands Plaza 7th Fl). Profile slug is /andy-merin; /andrew-merin 404s. NOTE: enterprise account — likely out of Auctus ICP shape."
   },
   {
    "id": "cushman-wakefield-east-rutherford-industrial",
@@ -7270,11 +7634,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "stan.danzig@cushwake.com"
+    "email": "stan.danzig@cushwake.com",
+    "phone": "(201) 460-3388"
    },
    "notes": "AWARENESS TARGET. Â· Signal: Top NJ industrial broker; with C&W since 1981 Â· src: https://www.cushmanwakefield.com/en/united-states/people/stan-danzig Â· BMW fit 2 / signal 4 / reach 5 Â· East Rutherford, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.cushmanwakefield.com/en/united-states/people/stan-danzig",
+   "phone_note": "C&W's own bio page for Stan Danzig, Vice Chair, publishes '+1 (201) 460-3388 x353388' at 1 Meadowlands Plaza, 7th Floor, East Rutherford NJ 07073. Extension is published, so included."
   },
   {
    "id": "cbre-saddle-brook-newport-leasing-team",
@@ -7301,11 +7668,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "howard.fiddle@cbre.com"
+    "email": "howard.fiddle@cbre.com",
+    "phone": "(201) 712-5600"
    },
    "notes": "AWARENESS ONLY - too senior for cold call. Â· Signal: Lead on Newport Office Center 47k sqft leasing May 2026 Â· src: https://njbiz.com/cbre-newport-office-leases-jersey-city/ Â· BMW fit 1 / signal 5 / reach 5 Â· Saddle Brook, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.cbre.com/offices/corporate/northern-new-jersey",
+   "phone_note": "CBRE's own Saddle Brook office page, 250 Pehle Ave Ste 600 — local office, not HQ. CONTACT MISMATCH: Howard Fiddle's published line is (212) 984-6525 and he sits at 200 Park Ave NYC, not Saddle Brook. NOTE: enterprise account — likely out of Auctus ICP shape."
   },
   {
    "id": "jll-morristown-northeast-industrial",
@@ -7363,11 +7733,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "davis.briones@kislakrealty.com"
+    "email": "davis.briones@kislakrealty.com",
+    "phone": "(732) 750-3000"
    },
    "notes": "TOP COMMERCIAL Auctus Deal Desk variant target. Joined Kislak 2014. Â· Signal: Hudson specialist; 70 Central Lofts $20M + 3-building $11.1M Hudson portfolio + Steven II exclusive Â· BMW fit 5 / signal 5 / reach 5 Â· Woodbridge, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://kislakrealty.com/contact-us/",
+   "phone_note": "Main company line, Woodbridge HQ. No direct dial for Davis Briones published on Kislak's own site."
   },
   {
    "id": "marcus-millichap-new-jersey",
@@ -7394,11 +7767,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "jonathan.zamora@marcusmillichap.com"
+    "email": "jonathan.zamora@marcusmillichap.com",
+    "phone": "(201) 742-6100"
    },
    "notes": "Active deal flow Q1 2026 = hot signal. Â· Signal: $4.1M 21-unit JC sale Jan 2026 + multiple JC multifamily Â· BMW fit 4 / signal 5 / reach 5 Â· Iselin, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.marcusmillichap.com/about-us/offices/newjersey-new-jersey",
+   "phone_note": "LOCATION MISMATCH: M&M's official NJ office is Saddle Brook (250 Pehle Ave Ste 501), not Iselin. This is the NJ office line off M&M's own site, not national HQ — but correct the city on the lead record."
   },
   {
    "id": "gebroe-hammer-associates",
@@ -7425,11 +7801,13 @@
     "reason": ""
    },
    "channels": {
-    "email": "gpine@gebroehammer.com"
+    "email": "gpine@gebroehammer.com",
+    "phone": "(973) 994-4500"
    },
    "notes": "Active Bergen + Hudson multifamily deal flow. Â· Signal: 13-year vet; North Jersey multifamily Bergen + Hudson Â· src: https://www.gebroehammer.com/management/ Â· BMW fit 4 / signal 4 / reach 5 Â· Livingston, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.gebroehammer.com/contact/"
   },
   {
    "id": "newmark-nj-rutherford",
@@ -7456,11 +7834,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "al.petrillo@nmrk.com"
+    "email": "al.petrillo@nmrk.com",
+    "phone": "(201) 842-6700"
    },
    "notes": "AWARENESS TARGET. Â· Signal: Newmark Rutherford office Â· src: https://www.nmrk.com/offices/rutherford Â· BMW fit 2 / signal 3 / reach 5 Â· Rutherford, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://nextdoor.com/pages/newmark-real-estate-of-nj-rutherford-nj/",
+   "phone_note": "'Newmark Real Estate of NJ LLC', 201 NJ-17, Rutherford NJ 07070, (201) 842-6700 — NJ office line, not NYC HQ. Al Petrillo confirmed at this office independently via re-nj.com hiring announcement. No direct dial published; ask for him on the main line."
   },
   {
    "id": "lee-associates-new-jersey",
@@ -7520,11 +7901,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "jason@piersonre.com"
+    "email": "jason@piersonre.com",
+    "phone": "(732) 707-6900"
    },
    "notes": "Verify Jason Pierson is current president before outreach. Â· Signal: Retail brokerage 8.5M sqft NJ assignments; Hudson redev coverage Â· src: https://www.piersonre.com/ Â· BMW fit 4 / signal 3 / reach 4 Â· Marlboro, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.piersonre.com/contact",
+   "phone_note": "Office at 79 Route 520 Ste 202, Englishtown (firm brands as Marlboro NJ)."
   },
   {
    "id": "levin-management-corporation",
@@ -7551,11 +7935,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "matthew.harding@levinmgt.com"
+    "email": "matthew.harding@levinmgt.com",
+    "phone": "(908) 755-2401"
    },
    "notes": "Plainfield HQ; Hudson retail PM + brokerage. Verify Harding role. Â· Signal: 70-year retail RE house; 125 properties 16M sqft Northeast incl. Hudson Â· src: https://www.levinmgt.com/ Â· BMW fit 3 / signal 2 / reach 4 Â· Plainfield, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.levinmgt.com/contact-us/",
+   "phone_note": "Company's own contact page: 975 US Highway 22 West, North Plainfield NJ 07060, main line 908.755.2401. Note HQ city is North Plainfield, not Plainfield."
   },
   {
    "id": "welco-realty-inc",
@@ -7582,11 +7969,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "jeffrey.howard@welcorealty.com"
+    "email": "jeffrey.howard@welcorealty.com",
+    "phone": "(914) 576-7500"
    },
    "notes": "Westchester NY HQ; NJ coverage. Verify role. Â· Signal: NJ retail leasing (Boot Barn Burlington Old Navy) Â· src: https://welcorealty.com/state/new-jersey/ Â· BMW fit 3 / signal 2 / reach 4 Â· Eastchester, NY",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://welcorealty.com/contact-us/",
+   "phone_note": "Company's own contact page: 'P. (914) 576-7500', 2525 Palmer Avenue, New Rochelle NY 10801. CITY IN LEAD IS WRONG — the firm's sole office is New Rochelle, not Eastchester. Also: Jeffrey Howard is not listed as President on their About page; confirm the contact name before asking for him."
   },
   {
    "id": "bussel-realty-corp",
@@ -7613,11 +8003,13 @@
     "reason": ""
    },
    "channels": {
-    "email": "steve@bussel.com"
+    "email": "steve@bussel.com",
+    "phone": "(732) 287-3777"
    },
    "notes": "Edison HQ; Secaucus + Hudson industrial focus. Owner-operator. Â· Signal: 1984 founded; Central NJ industrial w/ Secaucus + Hudson coverage Â· src: https://bussel.com/history/real-estate-brokerage/secaucus-nj/ Â· BMW fit 4 / signal 3 / reach 5 Â· Edison, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://bussel.com/contact-us/office-property/edison-nj"
   },
   {
    "id": "nai-james-e-hanson",
@@ -7644,11 +8036,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "peter.hanson@naihanson.com"
+    "email": "peter.hanson@naihanson.com",
+    "phone": "(201) 488-5800"
    },
    "notes": "AWARENESS TARGET. Founder lineage Chairman. Â· Signal: 1955-founded; Northern NJ + Southern NY commercial Â· src: https://www.naihanson.com/about-us/ Â· BMW fit 2 / signal 2 / reach 5 Â· Teterboro, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "http://www.naihanson.com/contact/contact-information/",
+   "phone_note": "Teterboro HQ, 195 North St Ste 100. Peter Hanson is Chairman; no published direct line. Parsippany office is (973) 463-1011."
   },
   {
    "id": "cresa-nj",
@@ -7675,11 +8070,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "pattern-matched"
+    "email": "pattern-matched",
+    "phone": "(201) 591-4560"
    },
    "notes": "Signal: https://re-nj.com/ · src: 3 · BMW fit 2 / signal 3 / reach 0 · n/a NJ, enterprise",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.macraesbluebook.com/search/company.cfm?company=1023529",
+   "phone_note": "WEAKEST NUMBER IN THIS BATCH — directory-sourced (MacRAE's + Chamber), not firm-published. Cresa's own Rutherford page lists only individual directs in the 201-591-45xx block (Gralla x4561, Foley x4564). Consider dialing Gralla direct instead."
   },
   {
    "id": "cervelli-real-estate-property-management",
@@ -12697,7 +13095,12 @@
    },
    "notes": "Principal not on public site; NJ DOBI search Â· Signal: Hoboken rent-leveling exposure Â· src: Expertise.com listing Â· Hoboken NJ 07030, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 706-8400"
+   },
+   "phone_source": "http://www.lgpropertymanagers.com/contacts.html",
+   "phone_note": "dba 'LG Property Management', 50 Harrison St Ste 318, Hoboken. Corroborated by BBB. Site has a broken TLS cert. Toms River branch: (732) 473-1313."
   },
   {
    "id": "jsq-realty",
@@ -12725,7 +13128,12 @@
    },
    "notes": "Likely owner-broker; verify NJ DOBI broker-of-record Â· Signal: JC rent-control direct exposure Â· src: Expertise.com listing Â· Jersey City NJ 07306, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 798-3500"
+   },
+   "phone_source": "https://jsqrealty.com/",
+   "phone_note": "Firm's own site. 225 St. Pauls Ave Ste 1D, Jersey City."
   },
   {
    "id": "awaye-realty-management-llc",
@@ -12753,7 +13161,12 @@
    },
    "notes": "Mark as Brooklyn-HQ; secondary fit Â· Signal: JC + Hudson exposure Â· src: Expertise.com listing Â· Brooklyn NY 11231, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(718) 222-9840"
+   },
+   "phone_source": "https://awayemanagement.com/contact-us-today/",
+   "phone_note": "NOT AN NJ FIRM — Brooklyn NY, 530 Court St. Still inside the NJ/NY footprint gate but requalify the geo assumption on this record."
   },
   {
    "id": "tpg-management",
@@ -12873,7 +13286,12 @@
    },
    "notes": "Bergen-HQ but JC-active buyer Â· Signal: Active JC acquirer; Ord 25-125 exposure Â· src: https://www.westofhudsonproperties.com/about-us/ Â· Hackensack NJ, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 312-3125"
+   },
+   "phone_source": "http://www.westofhudsonproperties.com/contact.html",
+   "phone_note": "Firm's own contact page. 411 Hackensack Ave Ste 404. Directories carry a stale 401 Hackensack Ave address and a different 201-956 number — ignore those."
   },
   {
    "id": "atlantic-management",
@@ -12933,7 +13351,12 @@
    },
    "notes": "PMI franchise; secondary fit Â· Signal: Hoboken rent-leveling exposure Â· src: https://www.hudsonvalleypropertymanagementinc.com/hoboken-property-management Â· Hoboken NJ, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(914) 222-1183"
+   },
+   "phone_source": "https://www.hudsonvalleypropertymanagementinc.com/hoboken-property-management",
+   "phone_note": "Rings White Plains NY, not Hoboken. The Hoboken page is an SEO service-area landing page; operates as 'PMI Hudson' out of Westchester. No NJ line exists — pitch accordingly."
   },
   {
    "id": "pegasus-properties",
@@ -12961,7 +13384,12 @@
    },
    "notes": "Just Block 112 LLC subsidiary; principal name not in trade press Â· Signal: Active Hoboken dev = Mercedes Gap 15 Â· src: https://jerseydigs.com/1200-madison-hoboken-development/ Â· Hoboken NJ, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 716-3080"
+   },
+   "phone_source": "https://pegasuspartnersllc.com/contact",
+   "phone_note": "Legal name Pegasus Partners LLC, 1414 Grand St Ste 204, Hoboken. Identity confirmed via matching project list (1200 Madison, 1300 Jefferson). Do not confuse with The Pegasus Group LLC (NYC, 212-203-1441)."
   },
   {
    "id": "namdar-group",
@@ -13081,7 +13509,12 @@
    },
    "notes": "Verify principal via NJ corp filing Â· Signal: BHI $39M construction loan closed Q1 2026 Â· Jersey City NJ, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(212) 686-7966"
+   },
+   "phone_source": "https://epire.nyc/contact/",
+   "phone_note": "NYC-HQ'd (389 5th Ave) developer building in the JC Powerhouse Arts District. No separate Jersey City office line exists."
   },
   {
    "id": "toll-brothers-city-living",
@@ -13261,7 +13694,12 @@
    },
    "notes": "Verify BoR Â· Signal: Howard Hanna ongoing consolidation Â· src: https://randrealty.com/directory/offices/jersey-city-journal-square Â· Jersey City NJ, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 659-7101"
+   },
+   "phone_source": "https://www.randrealty.com/directory/offices/66f63692e01247d2a952d0b0aa656392jersey-city",
+   "phone_note": "Rand's own office directory — local office, not corporate. CAVEAT: this is the downtown JC office at 553 Jersey Ave, not Journal Square. A Journal Square (930 Newark Ave) listing exists but its number was truncated and unverifiable."
   },
   {
    "id": "hudson-realty-group-bhs",
@@ -13352,7 +13790,12 @@
    },
    "notes": "Second DM at Provident Â· Signal: Same as above Â· src: https://issa.providentlegacyrealtors.com/ Â· Bayonne NJ 07002, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 809-9925"
+   },
+   "phone_source": "https://providentlegacyrealtors.com/contact",
+   "phone_note": "Main office is Bayonne (177 Broadway), corroborated by NEXUS Association of REALTORS. CONTACT NOTE: Issa Musharbash is an agent with no published direct line; Jacob Musharbash is Broker of Record — likely the true DM. Branches: Cliffside Park (201) 809-9923, Ocean City (609) 809-1390."
   },
   {
    "id": "vri-homes",
@@ -13412,7 +13855,12 @@
    },
    "notes": "Franchise post-2022; signal target Â· Signal: Liberty Realty merger Dec 2025 = back-office consolidation Â· src: https://www.corcoran.com/corcoran-sawyer-smith/26 Â· Jersey City NJ 07302, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 653-8000"
+   },
+   "phone_source": "https://visithoboken.com/companies/corcoran-sawyer-smith-uptown-hoboken/",
+   "phone_note": "Sawyer Smith Residential now operates as Corcoran Sawyer Smith (1 Marine View Plaza, Hoboken). Same main line published for the Uptown Hoboken office. corcoran.com office pages 403 on direct fetch; corroborated via libertyrealty.com and the Hoboken Business Alliance listing. DEDUPE: same firm/number as liberty-realty-now-corcoran-ss and corcoran-hoboken."
   },
   {
    "id": "liberty-realty-now-corcoran-ss",
@@ -13439,11 +13887,14 @@
     "reason": ""
    },
    "channels": {
-    "linkedin": "https://www.linkedin.com/in/joseph-covello-707381b4/"
+    "linkedin": "https://www.linkedin.com/in/joseph-covello-707381b4/",
+    "phone": "(201) 653-8000"
    },
    "notes": "Same merged entity as Sawyer Smith Â· Signal: Corcoran SS merger Dec 2025 Â· src: https://www.libertyrealty.com/broker-of-record Â· Hoboken NJ 07030, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.libertyrealty.com/broker-of-record",
+   "phone_note": "MERGED/REBRANDED — libertyrealty.com itself states 'Hoboken's Liberty Realty is now Corcoran Sawyer Smith', 1 Marine View Plaza, Hoboken NJ 07030. Firm main line; Joseph Covello's direct line could not be verified. DEDUPE with sawyer-smith and corcoran-hoboken."
   },
   {
    "id": "the-sutherlin-group",
@@ -13503,7 +13954,12 @@
    },
    "notes": "Verify team affiliation/BoR Â· Signal: Hudson residential team Â· src: https://hudsongold.com/ Â· Weehawken NJ, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(551) 282-1960"
+   },
+   "phone_source": "https://hudsongold.com/",
+   "phone_note": "Company site publishes 'O: 551.282.1960' at 77 Hudson St, Jersey City NJ 07302. No Weehawken office exists — Weehawken is a service area only. Nader Rezai listed against this office line."
   },
   {
    "id": "the-pinto-group",
@@ -13595,7 +14051,12 @@
    },
    "notes": "Cross-listing Â· Signal: SERHANT transition Â· src: https://www.thetrompetergroup.com/ Â· Jersey City NJ 07302, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 431-7677"
+   },
+   "phone_source": "https://www.trompeterrealestate.com/contactus/",
+   "phone_note": "Team's own contact page, 355 Varick Street, Jersey City NJ 07302. Operates as Trompeter Real Estate / The Trompeter Team at SERHANT."
   },
   {
    "id": "keller-williams-realty-hoboken",
@@ -13623,7 +14084,12 @@
    },
    "notes": "Franchise-controlled Â· Signal: KW franchise overlay Â· src: Expertise.com listing Â· Hoboken NJ 07030, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 659-8600"
+   },
+   "phone_source": "https://locations.kw.com/location/948",
+   "phone_note": "Official KW market-center locator. Market center is 'Keller Williams Realty City Life', 5 Marine View Plaza, Hoboken NJ 07030 — local line, not a national franchise switchboard. Joachim Horvitz is not named as team leader on the KW page; confirm on dial."
   },
   {
    "id": "sothebys-international-realty-weehawken",
@@ -13651,7 +14117,12 @@
    },
    "notes": "Franchise-controlled Â· Signal: Franchise overlay Â· src: Expertise.com listing Â· Weehawken NJ 07086, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 223-4207"
+   },
+   "phone_source": "https://www.sothebysrealty.com/eng/office/180-b-85204-4000006/prominent-properties-sothebys-international-realty",
+   "phone_note": "Office line for Prominent Properties Sotheby's Int'l Realty, 500 Ave at Port Imperial Blvd Ste 100, Weehawken NJ. CAUTION: Michael Hern's Sotheby's profile now 404s and he is not on the Weehawken roster; his profile ID maps to the Hoboken branch, 306 Washington St, (201) 795-5200. Office number verified; agent-to-office mapping is NOT."
   },
   {
    "id": "corcoran-hoboken",
@@ -13679,7 +14150,12 @@
    },
    "notes": "Cross-verify with Corcoran SS Â· Signal: Corcoran network Â· src: Yelp search ref Â· Hoboken NJ, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 653-8000"
+   },
+   "phone_source": "https://www.libertyrealty.com/broker-of-record",
+   "phone_note": "Corcoran's Hoboken presence is the Corcoran Sawyer Smith affiliate (1 Marine View Plaza / 150 14th St / 132 Washington St). DUPLICATE of sawyer-smith and liberty-realty leads — one firm, one number."
   },
   {
    "id": "compass-hoboken-jc",
@@ -13707,7 +14183,12 @@
    },
    "notes": "Regional MD is the buyer Â· Signal: Compass overlay - back-office centralized Â· src: https://www.compass.com/agents/locations/hoboken-nj/31282/ Â· Hoboken NJ, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 627-4947"
+   },
+   "phone_source": "https://www.compass.com/about/offices/",
+   "phone_note": "Compass's own office directory: Hoboken Office, 1412 Washington Street, Hoboken NJ 07030. This is the local office line, NOT the 212-913-9058 corporate switchboard. Compass Jersey City is listed separately at 30 Montgomery Street, (551) 212-3870."
   },
   {
    "id": "better-homes-realty",
@@ -13735,7 +14216,12 @@
    },
    "notes": "Verify BoR on NJ DOBI Â· Signal: Local independent Â· src: Search ref Â· Bayonne NJ, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 823-2800"
+   },
+   "phone_source": "https://nextdoor.com/pages/better-homes-new-jersey-com-bayonne-nj/",
+   "phone_note": "WEAKEST VERIFICATION IN THE BATCH — confirm identity on dial. Two independent directories (Nextdoor, Yellow Pages) carry this number for a Bayonne broker at 592 Broadway, Bayonne NJ 07002 under 'Better Homes New Jersey.Com' / 'Better Homes Realty (BHR)'. Both web domains are dead (betterhomesnewjersey.com NXDOMAIN; betterhomesnj.com parked) — possible dormant operation. Distinct from the national Better Homes & Gardens franchise."
   },
   {
    "id": "realty-collective",
@@ -13763,7 +14249,12 @@
    },
    "notes": "Brooklyn-HQ secondary fit Â· Signal: Cross-state ops Â· src: Expertise.com listing Â· Brooklyn NY 11231, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(718) 834-1440"
+   },
+   "phone_source": "https://realtycollective.com/contact-us/",
+   "phone_note": "Company's own contact page publishes ONE office: 351 Van Brunt Street, Brooklyn NY 11231. No Jersey City office exists — the lead's NJ city tag is wrong. Victoria (Hagman) Alexander confirmed co-founder on the About page."
   },
   {
    "id": "ben-bay-realty-co",
@@ -13791,7 +14282,12 @@
    },
    "notes": "Brooklyn-HQ secondary fit Â· Signal: Cross-state ops Â· src: Expertise.com listing Â· Brooklyn NY 11209, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(718) 238-6080"
+   },
+   "phone_source": "https://www.benbayre.com/offices/bay-ridge",
+   "phone_note": "Company's own office page, 8418 3rd Ave, Brooklyn NY 11209. Charles Fabbella not named as managing member on the office page; confirm on dial."
   },
   {
    "id": "two-rivers-title-powell",
@@ -13819,7 +14315,12 @@
    },
    "notes": "Second DM at Two Rivers Â· Signal: Same as above Â· src: https://tworiverstitle.com/faculty/ Â· Jersey City NJ, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(732) 747-3615"
+   },
+   "phone_source": "https://tworiverstitle.com/office-locations/",
+   "phone_note": "NO Jersey City / Hudson County office exists. This is the West Long Branch NJ headquarters main line (40 NJ-36). Their Jersey City page is a service-area marketing page listing only the toll-free 855-751-7100. Ralph Powell not individually verified."
   },
   {
    "id": "first-jersey-title-services",
@@ -13847,7 +14348,12 @@
    },
    "notes": "Bank subsidiary Â· Signal: Bank-owned overlay Â· src: https://firstjerseytitle.com/ Â· NJ Hudson coverage, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 791-4200"
+   },
+   "phone_source": "https://firstjerseytitle.com/contact",
+   "phone_note": "Sole published office: 25-00 Broadway, Fair Lawn NJ 07410 (Bergen County, not Hudson). Serves NJ statewide."
   },
   {
    "id": "the-title-company-of-jersey",
@@ -13875,7 +14381,12 @@
    },
    "notes": "Verify principal Â· Signal: JC closing volume Â· src: https://www.tcjonline.com/ Â· Jersey City NJ, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(609) 398-3600"
+   },
+   "phone_source": "https://www.tcjonline.com/locations",
+   "phone_note": "MIS-SOURCED LEAD — name is misleading. This is a South Jersey firm (Atlantic/Cape May), no Hudson County presence. Number is the Ocean City office (701 West Avenue). Other offices: North Cape May (609) 884-0500, Wildwood (609) 729-1300."
   },
   {
    "id": "kv-nj-kensington-vanguard-nj",
@@ -13903,7 +14414,12 @@
    },
    "notes": "Verify NJ lead Â· Signal: FinCEN RRE readiness Â· src: https://kv-nj.com/ Â· Jersey City NJ, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(973) 898-0377"
+   },
+   "phone_source": "https://kv-nj.com/office-locations/",
+   "phone_note": "Only one NJ office published: 600 Parsippany Road Ste 202, Parsippany NJ 07054 (Morris County). No Jersey City / Hudson office exists."
   },
   {
    "id": "town-title-agency",
@@ -13963,7 +14479,12 @@
    },
    "notes": "Verify Hudson office presence Â· Signal: FinCEN RRE readiness Â· src: https://www.elitetitlegroupllc.com Â· NJ regional, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 672-6000"
+   },
+   "phone_source": "https://www.elitetitlegroupllc.com/contact",
+   "phone_note": "HQ 22 Ridge Road, Lyndhurst NJ 07071 (Bergen). Same number serves their River Vale and East Hanover offices."
   },
   {
    "id": "chicago-title-nj",
@@ -13991,7 +14512,12 @@
    },
    "notes": "National - secondary fit Â· Signal: National overlay Â· src: https://newjersey.ctic.com/ Â· NJ regional, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 489-5000"
+   },
+   "phone_source": "https://www.newjersey.ctic.com/Offices/Hackensack",
+   "phone_note": "Hackensack office, 2 University Plaza Ste 206 — closest NJ office to Hudson County. NJ offices are Hackensack, Roseland, Mercerville only. NOTE: same switchboard as the fnf-nj-agency lead."
   },
   {
    "id": "fnf-nj-agency",
@@ -14019,7 +14545,12 @@
    },
    "notes": "National - secondary fit Â· Signal: National overlay Â· src: https://nationalagency.fnf.com/nj Â· NJ regional, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 489-5000"
+   },
+   "phone_source": "https://newjersey.fntic.com/Offices/Hackensack",
+   "phone_note": "DUPLICATE RISK: Fidelity National Title NJ Hackensack publishes the identical address (2 University Plaza Ste 206) and phone as chicago-title-nj — both are FNF-family brands sharing one office. Dialing both reaches the same switchboard. Recommend merging. Toll-free alt: 888-848-5365."
   },
   {
    "id": "hoboken-title-insurance-nj-title-company",
@@ -14047,7 +14578,12 @@
    },
    "notes": "Verify principal Â· Signal: Hoboken closing volume Â· src: http://nj-titlecompany.com/hoboken-title-company-hoboken-title-insurance/ Â· Hoboken NJ, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(877) 848-5320"
+   },
+   "phone_source": "https://www.simplicitytitle.com/contact.html",
+   "phone_note": "RENAMED — hobokentitle.com 301-redirects to simplicitytitle.com; operates as Simplicity Title, LLC. Hoboken office confirmed at 50 Harrison Street, Hoboken NJ 07030, but the ONLY published number is this toll-free line; no local 201 direct is on their site."
   },
   {
    "id": "armour-title-company",
@@ -14103,7 +14639,12 @@
    },
    "notes": "Verify Hudson office presence Â· Signal: FinCEN RRE readiness Â· src: Search ref Â· Hudson NJ coverage, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(215) 245-5650"
+   },
+   "phone_source": "https://worldwidelandtransfer.com/contact/",
+   "phone_note": "No New Jersey office. Offices: PA corporate (Trevose), Philadelphia, NYC (917) 397-7290, Austin, DC. Number given is the PA corporate line — NJ/Hudson work routes through it. NYC line may be the better dial for a Hudson deal."
   },
   {
    "id": "luxury-mortgage",
@@ -14348,7 +14889,12 @@
    },
    "notes": "JV-level DM Â· Signal: Active JC dev Â· src: Trade press Â· Jersey City NJ, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 521-9000"
+   },
+   "phone_source": "https://panepintodevelopment.com/contact/",
+   "phone_note": "Firm main line on Panepinto's own contact page. Harborside Plaza Ten, 3 Second Street Ste 1203, Jersey City NJ 07311. Same line serves Panepinto Properties, Panepinto Global Partners, and Panepinto Fine Art."
   },
   {
    "id": "manhattan-tower-holdings",
@@ -14404,7 +14950,12 @@
    },
    "notes": "Carla Von Byrden listed there as RE rep Â· Signal: JC rent-control exposure on rentals within Â· src: https://www.portliberte.com/ Â· Jersey City NJ 07305, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 915-4500"
+   },
+   "phone_source": "https://www.portliberte.com/community-guide",
+   "phone_note": "Published contact for property management, gatehouse, and maintenance. CAUTION: Port Liberte is three phases plus a master HOA, each with its own manager and board — confirm which phase on dial. Separate 24-hr emergency line: 1-800-870-0010."
   },
   {
    "id": "the-gotham-panepinto-ironstate",
@@ -14432,7 +14983,12 @@
    },
    "notes": "Principal level Panepinto + Ironstate Â· Signal: JC rent-control exposure Â· src: Trade press Â· Jersey City NJ, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 932-2527"
+   },
+   "phone_source": "https://www.rentcafe.com/apartments/nj/jersey-city/the-gotham/default.aspx",
+   "phone_note": "Address is 255 Warren Street, Jersey City NJ 07302. MANAGER CHANGED — RentCafe lists Applied Property Management, not Panepinto/Ironstate. May be a RentCafe call-tracking line. For the ownership entity rather than the leasing desk, use Panepinto's (201) 521-9000."
   },
   {
    "id": "50-columbus-urban-renewal",
@@ -14488,7 +15044,12 @@
    },
    "notes": "JV asset manager Â· Signal: JC rent-control + Ord 25-125 Â· src: Trade press Â· Jersey City NJ, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(551) 353-4874"
+   },
+   "phone_source": "https://www.rentcafe.com/apartments/nj/jersey-city/70-columbus/default.aspx",
+   "phone_note": "RentCafe listing for 70 Christopher Columbus Drive, Jersey City NJ 07302. Likely a RentCafe call-tracking line forwarding to the leasing office. A differing (201) 433-7004 appears in directory summaries but was not confirmable on a retrieved page."
   },
   {
    "id": "90-columbus-urban-renewal",
@@ -14516,7 +15077,12 @@
    },
    "notes": "JV asset manager Â· Signal: JC rent-control + Ord 25-125 Â· src: Trade press Â· Jersey City NJ, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(833) 936-0696"
+   },
+   "phone_source": "https://ironstate.com/property/90-columbus/",
+   "phone_note": "From developer Ironstate's own property page for 90 Christopher Columbus Drive. Toll-free prefix suggests a routed leasing line rather than a direct desk. Third-party (201) 435-0005 could not be confirmed on a retrieved page — prefer the developer-published number."
   },
   {
    "id": "portside-towers-equity-residential",
@@ -14572,7 +15138,12 @@
    },
    "notes": "Property-level DM Â· Signal: JC rent-control + active operations Â· src: Trade press Â· Jersey City NJ, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 514-2472"
+   },
+   "phone_source": "https://www.rentcafe.com/apartments/nj/jersey-city/sable/default.aspx",
+   "phone_note": "PROPERTY RENAMED — 200 Greene Street no longer operates as 'Urby Jersey City'; it is now 'Sable' under Veris Residential. Urby's own jersey-city page 404s and the Yelp listing for JC Urby is marked CLOSED. Ask for Sable, not Urby."
   },
   {
    "id": "urby-hoboken",
@@ -14628,7 +15199,12 @@
    },
    "notes": "Property-level DM at lease-up Â· Signal: Active lease-up = high signal Â· src: Trade press Â· Jersey City NJ, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 521-9000"
+   },
+   "phone_source": "https://panepintodevelopment.com/contact/",
+   "phone_note": "Developer main line used deliberately — 505 Summit Avenue (Journal Square, 54 stories / 605 units, formerly 'Pathside Tower') topped out May 2025 and is still under construction with NO leasing office. Panepinto is the developer, so the firm line is the correct dial."
   },
   {
    "id": "harborside-8-panepinto",
@@ -14776,7 +15352,12 @@
    },
    "notes": "Project-level DM Â· Signal: Hoboken rent-leveling on lease-up Â· src: Trade press Â· Hoboken NJ, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(866) 486-6198"
+   },
+   "phone_source": "https://www.willowhouseresidences.com/contact-us/",
+   "phone_note": "RENAMED — property is branded 'Willow House'. Number published adjacent to '1404 Willow Avenue, Hoboken, NJ 07030' on the contact page and in the footer with leasing hours. Advance Realty Investors confirmed as developer; leasing launched July 2026. A second number, 855-950-0771, appears unlabeled in the markup (likely TTY) — do not dial it as leasing. Advance corporate HQ is (908) 719-3000, Bedminster — not the building line."
   },
   {
    "id": "1200-madison-street-pegasus",
@@ -14916,7 +15497,12 @@
    },
    "notes": "Project-level DM Â· Signal: Active dev Â· src: re-nj.com Â· Hoboken NJ 07030, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 792-6648"
+   },
+   "phone_source": "https://www.jdagroupllc.com/project/the-boundary/",
+   "phone_note": "JDA Group's project page lists its role as 'Development, Construction, Management' and JDA's own office is at 50 Harrison Street Ste 101, Hoboken NJ 07030 — the subject address. CAVEAT: this is JDA's main office line, not a dedicated residential leasing desk; ask for The Boundary leasing/management on dial. info@jdagroupllc.com."
   },
   {
    "id": "journal-squared-kre",
@@ -14944,7 +15530,12 @@
    },
    "notes": "Property-level DM under KRE Â· Signal: Active KRE dev pipeline Â· src: Trade press Â· Jersey City NJ, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 659-7100"
+   },
+   "phone_source": "https://www.journalsquared.com/contact",
+   "phone_note": "Building's own site, matching address 615 Pavonia Avenue, Jersey City NJ 07306. Leasing gallery line."
   },
   {
    "id": "park-garden-bijou",
@@ -15000,7 +15591,12 @@
    },
    "notes": "Silverman-controlled Â· Signal: JC rent-control on any rentals Â· src: Trade press Â· Jersey City NJ, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 435-8000"
+   },
+   "phone_source": "https://silvermanbuilding.com/hamilton-square/",
+   "phone_note": "Silverman's own Hamilton Square property page, 232 Pavonia Ave, Jersey City. This is Silverman's central leasing/main line (same as silvermanbuilding.com/contact), not a building-dedicated line — ask for Hamilton Square leasing on dial."
   },
   {
    "id": "schroeder-lofts-sawyer-smith-new-dev",
@@ -17268,7 +17864,12 @@
    },
    "notes": "",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(718) 856-4900"
+   },
+   "phone_source": "https://shamcomanagement.com/ (company site); corroborated by BBB Brooklyn NY profile and Yelp listing",
+   "phone_note": "Operating HQ is 505 Thornall St Ste 403, Edison NJ 08837 despite the Brooklyn NY portfolio/BBB registration. CEO is Alan Shamah (Shamah Properties, parent). Leasing ext. 20 published."
   },
   {
    "id": "viking-residential",
@@ -17328,7 +17929,12 @@
    },
    "notes": "",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(904) 677-6777"
+   },
+   "phone_source": "https://www.jwbrealestatecapital.com/contact-us/ (company site); corroborated by Yelp listing at 200 N Laura St, Jacksonville FL",
+   "phone_note": "OUT OF NJ/NY FOOTPRINT - Jacksonville FL. Sibling entity JWB Property Management uses a separate line, (904) 337-4777; the number given is the Real Estate Capital entity."
   },
   {
    "id": "corsa-management",
@@ -17356,7 +17962,12 @@
    },
    "notes": "",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(973) 763-5791"
+   },
+   "phone_source": "https://www.corsamanagement.com/contact-us/ (company site); corroborated by Yelp and YellowPages listings at 131 Prospect St, South Orange NJ",
+   "phone_note": "Do not confuse with Corsa Property Management (Post Falls, ID) or Corsa SLP (MN) - unrelated same-name firms. Toll-free (888) 678-3869 also published."
   },
   {
    "id": "universal-property-management",
@@ -17384,7 +17995,12 @@
    },
    "notes": "",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(973) 292-1200"
+   },
+   "phone_source": "https://universalpropertyms.com/ (company site, Universal Property Management Systems, Inc.); corroborated by propertymanagerdirectory.com Morristown NJ listing",
+   "phone_note": "41 Elm St Ste 1C, Morristown NJ. Generic name - several unrelated 'Universal Property Management' firms exist nationally; this is the NJ entity. President not named on any public page."
   },
   {
    "id": "excalibur-homes",
@@ -17412,7 +18028,12 @@
    },
    "notes": "",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(678) 825-0500"
+   },
+   "phone_source": "https://www.excaliburhomes.com/contact/ (company site); corroborated by Yelp and BBB profiles at 2855 Marconi Dr Ste 310, Alpharetta GA",
+   "phone_note": "OUT OF NJ/NY FOOTPRINT - Alpharetta GA. Toll-free (877) 381-3800 also published."
   },
   {
    "id": "specialized-property-management",
@@ -17440,7 +18061,12 @@
    },
    "notes": "",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(972) 233-1888"
+   },
+   "phone_source": "https://specializedpropertymanagementdallas.com/specialized-dallas-property-managers-team/ (company site); corroborated by BBB Dallas TX profile",
+   "phone_note": "OUT OF NJ/NY FOOTPRINT - Dallas TX corporate HQ, 5720 LBJ Fwy Ste 640. Named exec team found: CEO Charles Thompson, President Rodd Schifferdecker, CFO Shane Faller, COO Ari Lund. Multi-market franchise - branch lines differ by city."
   },
   {
    "id": "hekemian-co",
@@ -17468,7 +18094,12 @@
    },
    "notes": "",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 487-1500"
+   },
+   "phone_source": "https://hekemian.com/contact-us/ (company site); corroborated by Yelp and BBB Hackensack NJ profiles",
+   "phone_note": "Corporate HQ 505 Main St Ste 400, Hackensack NJ. Mid-Atlantic development office is a separate line, (410) 626-9607 (Annapolis MD) - do not dial for NJ. David Hekemian named on LoopNet broker profile."
   },
   {
    "id": "tverdov-housing",
@@ -17529,7 +18160,12 @@
    },
    "notes": "",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(973) 267-9000"
+   },
+   "phone_source": "https://taylormgt.com/contact-us (company site); corroborated by CAI-NJ and IREM NJ chapter sponsor directories",
+   "phone_note": "Corporate office 80 South Jefferson Rd, 2nd Fl, Whippany NJ 07981."
   },
   {
    "id": "homeriver-group-dallas-fort-worth-office",
@@ -17557,7 +18193,12 @@
    },
    "notes": "",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(214) 903-4663"
+   },
+   "phone_source": "https://www.dallas-propertymanagement.com/contact (branch site); corroborated by BBB profile for HomeRiver Dallas/Fort Worth, Plano TX",
+   "phone_note": "OUT OF NJ/NY FOOTPRINT - Plano TX. This is the DFW branch line, not the (855) 744-4268 national switchboard. Branch site's contact page shows an inconsistent San Antonio street address against a Plano BBB registration - address unreliable, phone corroborated. Managing broker not named publicly. DUPLICATE of homeriver-group-dfw-office."
   },
   {
    "id": "mccaw-property-management",
@@ -17585,7 +18226,12 @@
    },
    "notes": "",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(817) 491-2553"
+   },
+   "phone_source": "https://mccawpropertymanagement.com/contact-us/ (company site); corroborated by Yelp listing at 1670 Keller Pkwy, Keller TX",
+   "phone_note": "OUT OF NJ/NY FOOTPRINT - Keller TX. Owner/broker is Kyle McCaw (named on Zillow broker profile)."
   },
   {
    "id": "sureway-property-management",
@@ -17613,7 +18259,12 @@
    },
    "notes": "",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(856) 552-0505"
+   },
+   "phone_source": "https://www.surewaypropertymanagement.com/contact (company site)",
+   "phone_note": "South Jersey / North Jersey line. Company publishes three regional lines: Central Jersey (609) 269-2691, PA (610) 200-5669. Distinct from Sureway Property Management of Phoenix AZ - unrelated same-name firm. Principal reported as Mike Williams (scraped source only, not confirmed on company site)."
   },
   {
    "id": "sgi-property-management",
@@ -17673,7 +18324,12 @@
    },
    "notes": "",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(214) 432-4115"
+   },
+   "phone_source": "https://www.dallasproperty.management/ (company site); corroborated by Yelp and BBB Dallas TX profiles",
+   "phone_note": "OUT OF NJ/NY FOOTPRINT - Dallas TX. Broker/owner reported as Danny Hardeman (scraped source only)."
   },
   {
    "id": "ashoka-lion",
@@ -17701,7 +18357,12 @@
    },
    "notes": "",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(832) 364-6025"
+   },
+   "phone_source": "https://www.ashokalion.com/ (company site); corroborated by Yelp listing at 5444 Westheimer Ste 1000, Houston TX",
+   "phone_note": "OUT OF NJ/NY FOOTPRINT - Houston TX corporate. Dallas branch is a separate line, (972) 863-2080. Company publishes the same number as both voice and fax - verify on first dial."
   },
   {
    "id": "real-property-management-charlotte",
@@ -17757,7 +18418,12 @@
    },
    "notes": "",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(201) 531-1120"
+   },
+   "phone_source": "https://www.njstandard.com/contact-us (company site); corroborated by ShowMeTheRent company listing",
+   "phone_note": "Family-run, founded 1980, serves Jersey City. Mailing address is P.O. Box 380, Lodi NJ 07644 - no public street office. Owner/principal not named on any public page."
   },
   {
    "id": "cms-property-management",
@@ -17785,7 +18451,12 @@
    },
    "notes": "",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "channels": {
+    "phone": "(732) 838-3000"
+   },
+   "phone_source": "https://www.cmspm.com/contact (company site), 33 Brunswick Woods Dr, East Brunswick NJ 08816",
+   "phone_note": "NAME COLLISION - at least four unrelated 'CMS Property Management' firms exist (East Brunswick NJ, a second NJ entity at (201) 898-0394, La Mesa CA (619) 461-1800, AZ (480) 571-3131). Lead has a blank city; the East Brunswick NJ entity was selected as the only one matching the NJ/NY footprint. Confirm the entity on first dial before pitching."
   },
   {
    "id": "rockwell-management-corp",
@@ -21305,11 +21976,13 @@
     "reason": ""
    },
    "channels": {
-    "email": "first.last@henryjaustin.org"
+    "email": "first.last@henryjaustin.org",
+    "phone": "(609) 278-5900"
    },
    "notes": "Primary DM for the wedge. Secondary contacts: Jennifer Valentin (Director of Operations); Sehrish Mazhar MHA (Director of Finance & Revenue Cycle) for Appeal Engine expansion; Merkle Cherry (COO) for budget escalation. CEO Charles L. Davis II. Â· Signal: 16 open jobs incl. Call Center Patient Service Rep with explicit appointment-scheduling automation duty (May 2026) Â· src: henryjaustin.org careers / ZipRecruiter / Workable Â· BMW fit 5 / signal 5 / reach 5 Â· Trenton, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://henryjaustin.org/contact-us/"
   },
   {
    "id": "zufall-health-center",
@@ -21337,11 +22010,14 @@
    },
    "channels": {
     "email": "first.last@zufallhealth.org",
-    "linkedin": "https://www.linkedin.com/in/annette-gonzalez-dha-mpa-62372415/"
+    "linkedin": "https://www.linkedin.com/in/annette-gonzalez-dha-mpa-62372415/",
+    "phone": "(973) 328-3344"
    },
    "notes": "Gonzalez has bought volume-driven ops tooling at H+H scale before. Verified primary contact. CEO Fran Palm (also serving as CFO since 2024 â€” finance attention is split, ops DM owns the call). Â· Signal: 45+ Glassdoor / 61+ ZipRecruiter open positions incl. Patient Rep and Call Center Rep roles. New COO joined May 2023 from NYC Health+Hospitals managing 47 practices (May 2026) Â· src: Glassdoor / ZipRecruiter / zufallhealth.org press release Â· BMW fit 5 / signal 5 / reach 4 Â· Dover, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.zufallhealth.org/about-us/locations/dover-medical/",
+   "phone_note": "Dover Medical, 18 W Blackwell St."
   },
   {
    "id": "newark-community-health-centers-inc",
@@ -21369,11 +22045,14 @@
    },
    "channels": {
     "email": "first.last@nchcfqhc.org",
-    "linkedin": "https://www.linkedin.com/in/leroy-boone-341bb17/"
+    "linkedin": "https://www.linkedin.com/in/leroy-boone-341bb17/",
+    "phone": "(973) 483-1300"
    },
    "notes": "Two COOs listed: Leroy Boone AND Racquel Benford (COO + Chief Compliance Officer). CEO Dr. Pamela Clarke. careers@nchcfqhc.org confirmed as recruiter inbox. Largest in this list â€” may push the upper edge of $50k ACV envelope but front-office bundle still in band. Â· Signal: 407 open jobs across the network on Indeed (sustained hiring volume = ops capacity overstretch) Â· src: Indeed company profile / nchcfqhc.org/careers Â· BMW fit 5 / signal 5 / reach 4 Â· Newark, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.yelp.com/biz/newark-community-health-centers-newark",
+   "phone_note": "Main Newark site, 741 Broadway."
   },
   {
    "id": "vanguard-medical-group",
@@ -21401,11 +22080,14 @@
    },
    "channels": {
     "email": "first.last@vanguardmedgroup.com",
-    "linkedin": "https://www.linkedin.com/in/vanessa-marrero-87916032"
+    "linkedin": "https://www.linkedin.com/in/vanessa-marrero-87916032",
+    "phone": "(973) 239-2600"
    },
    "notes": "RocketReach confirms first.last@ format used 88% of the time at vanguardmedgroup.com. Secondary: Sally Mravcak MD (Managing Partner/CMO), Sarah Wistreich DO (Managing/Finance Partner). General inbox: inquiries@vanguardmedgroup.com. Phone 973-559-3701. Â· Signal: 8 primary care sites + telehealth dept; 22-year tenured ops director (low turnover risk on the relationship) Â· src: vanguardmedgroup.com leadership page / ZoomInfo Â· BMW fit 5 / signal 3 / reach 5 Â· Verona, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://vanguardmedgroup.com/contact/verona-office/",
+   "phone_note": "Verona office, 271 Grove Ave."
   },
   {
    "id": "metropolitan-family-health-network",
@@ -21432,11 +22114,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "first.last@metropolitanfhn.com"
+    "email": "first.last@metropolitanfhn.com",
+    "phone": "(201) 478-5800"
    },
    "notes": "CMO Dr. Jason T. Elliston; HR Director Perry Schwarz. CEO has clinical ops background (RN MPA ACHE) â€” speaks ops language. Â· Signal: 2 locations (Jersey City + West New York); CEO Joan Dublin RN MPA ACHE has full named C-suite suggesting clean ops decision-making Â· src: metropolitanfhn.com/leadership Â· BMW fit 5 / signal 3 / reach 4 Â· Jersey City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.metropolitanfhn.com/contact-us/",
+   "phone_note": "935 Garfield Ave, Jersey City."
   },
   {
    "id": "bergen-medical-associates",
@@ -21464,11 +22149,13 @@
    },
    "channels": {
     "email": "first.last@bergenmed.com",
-    "linkedin": "https://www.linkedin.com/in/donnaspring/"
+    "linkedin": "https://www.linkedin.com/in/donnaspring/",
+    "phone": "(201) 967-8221"
    },
    "notes": "Multi-account opportunity through one relationship. 20+ yrs hospital + ambulatory ops experience. NYC metro based. Largest specialty mix in NJ independent list (13 specialties). Â· Signal: 48 practitioners across 5 offices; COO also runs Premier Medical Alliance AND Bergen Gastroenterology (one DM unlocks three practices) Â· src: bergenmed.com/practitioners + RocketReach Â· BMW fit 4 / signal 3 / reach 5 Â· Emerson, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.bergenmed.com/locations/emerson/"
   },
   {
    "id": "saint-james-health-inc",
@@ -21495,11 +22182,13 @@
     "reason": ""
    },
    "channels": {
-    "email": "first.last@saintjameshealth.com"
+    "email": "first.last@saintjameshealth.com",
+    "phone": "(973) 789-8111"
    },
    "notes": "3 locations across East/West/South Wards of Newark. CEO controls <$10k buys at this size directly. Founded 2016 â€” newer FQHC with less vendor inertia. Â· Signal: 8 open jobs on LinkedIn. Dental services launching (Coming Soon) = growth/expansion = new ops capacity needed Â· src: saintjameshealth.com/employment + LinkedIn Â· BMW fit 5 / signal 3 / reach 4 Â· Newark, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://saintjameshealth.com/contact-us/"
   },
   {
    "id": "alliance-community-healthcare",
@@ -21526,11 +22215,13 @@
     "reason": ""
    },
    "channels": {
-    "email": "first.last@alliancech.org"
+    "email": "first.last@alliancech.org",
+    "phone": "(201) 451-6300"
    },
    "notes": "CEO has been with org ~30 years â€” long sales cycle but high follow-through if she buys. UCLA Anderson healthcare-exec trained. No named COO surfaced from public sources. Â· Signal: 19000+ patients / 58000+ visits annually; founded 1963 (60+ years); 30-year CEO tenure Â· src: alliancech.org + NJ DOH FQHC list Â· BMW fit 5 / signal 2 / reach 4 Â· Jersey City, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.alliancech.org/"
   },
   {
    "id": "chemed-health-center",
@@ -21557,11 +22248,13 @@
     "reason": ""
    },
    "channels": {
-    "email": "dfriedman@chemedhealth.org"
+    "email": "dfriedman@chemedhealth.org",
+    "phone": "(732) 364-6666"
    },
    "notes": "Highest email-confidence in the list. Physician-CEO = longer first call but final-decision authority. Lakewood NJ (Ocean County). Â· Signal: Email pattern verified: first-initial+last@chemedhealth.org used 72.7% of the time (RocketReach) Â· src: chemedhealth.org + RocketReach Â· BMW fit 5 / signal 2 / reach 5 Â· Lakewood, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.chemedhealth.org/ns/contact.php"
   },
   {
    "id": "completecare-health-network",
@@ -21588,11 +22281,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "first.last@completecarenj.org"
+    "email": "first.last@completecarenj.org",
+    "phone": "(856) 451-4700"
    },
    "notes": "Larger FQHC â€” likely has full C-suite but not surfaced in this run. CEO is the verified primary public contact. Worth a deeper enrich pass before outreach. Â· Signal: South Jersey FQHC; verified via NJ DOH August 2025 directory Â· src: nj.gov/health/fhs FQHC PDF Â· BMW fit 4 / signal 2 / reach 4 Â· Bridgeton, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "chamberofcommerce.com business directory",
+   "phone_note": "70 Cohansey St, Bridgeton NJ main line."
   },
   {
    "id": "monmouth-family-health-center",
@@ -21619,11 +22315,14 @@
     "reason": ""
    },
    "channels": {
-    "email": "first.last@mfhcnj.org"
+    "email": "first.last@mfhcnj.org",
+    "phone": "(732) 923-7100"
    },
    "notes": "Pure-fit Mercedes archetype: small FQHC where ops AND budget collapse to one role. Administration page returned 403 â€” phone-verify a Director of Operations before send. Â· Signal: 15+ years healthcare management experience; smaller FQHC where CEO controls <$10k buys directly Â· src: nj.gov FQHC list + theorg.com Â· BMW fit 5 / signal 2 / reach 4 Â· Long Branch, NJ",
    "created": "2026-06-30",
-   "updated": "2026-06-30"
+   "updated": "2026-06-30",
+   "phone_source": "https://www.mfhcnj.org/locations",
+   "phone_note": "Separate appointment line also published: (732) 413-2030."
   },
   {
    "id": "cervelli-real-estate-property-mgmt",
@@ -21651,7 +22350,12 @@
    },
    "notes": "",
    "created": "2026-07-01",
-   "updated": "2026-07-01"
+   "updated": "2026-07-01",
+   "channels": {
+    "phone": "(201) 868-6300"
+   },
+   "phone_source": "https://realestatenj.com/contact/ (company site); corroborated by Yelp listing at 1 Marine Plz Ste 304, North Bergen NJ",
+   "phone_note": "Second office at 44 W 32nd St, Bayonne NJ. Fax is (201) 868-6055 - do not dial. President is Chris Cervelli (named in POANJ business directory)."
   },
   {
    "id": "shamco-management-shamah-properties",
@@ -21679,7 +22383,12 @@
    },
    "notes": "",
    "created": "2026-07-01",
-   "updated": "2026-07-01"
+   "updated": "2026-07-01",
+   "channels": {
+    "phone": "(718) 856-4900"
+   },
+   "phone_source": "https://shamcomanagement.com/ (company site); corroborated by BBB Brooklyn NY profile",
+   "phone_note": "DUPLICATE of shamco-management-corp - same entity, dedupe in pipeline. CEO Alan Shamah."
   },
   {
    "id": "value-companies",
@@ -21739,7 +22448,12 @@
    },
    "notes": "",
    "created": "2026-07-01",
-   "updated": "2026-07-01"
+   "updated": "2026-07-01",
+   "channels": {
+    "phone": "(973) 267-9000"
+   },
+   "phone_source": "https://taylormgt.com/contact-us (company site); corroborated by CAI-NJ sponsor directory",
+   "phone_note": "DUPLICATE of taylor-management-company - same entity, dedupe in pipeline."
   },
   {
    "id": "rockwell-management-corporation",
@@ -21795,7 +22509,12 @@
    },
    "notes": "",
    "created": "2026-07-01",
-   "updated": "2026-07-01"
+   "updated": "2026-07-01",
+   "channels": {
+    "phone": "(214) 903-4663"
+   },
+   "phone_source": "https://www.dallas-propertymanagement.com/contact (branch site); corroborated by BBB HomeRiver Dallas/Fort Worth profile",
+   "phone_note": "DUPLICATE of homeriver-group-dallas-fort-worth-office. OUT OF NJ/NY FOOTPRINT - Plano TX."
   },
   {
    "id": "nyc-mobile-auto-detailing",

@@ -45,3 +45,32 @@ cinematic/finance-native, faceless. NEVER auto-posts, NEVER auto-DMs — draft +
 - [x] Yesterday's review-pane feedback fed back into today's hooks
 - [x] Reels lead with an **interactive CTA** that invites the viewer to type their workflow/
       problem (comment prompt), not a passive "learn more" — the reply is the conversion event.
+
+## BLOCKER — 2026-08-04 (Kenneth action required)
+
+Render toolchain: Remotion's Chrome headless shell times out at 25s (during bundling at 6%) in
+the headless/scheduled agent context. Two retries, same result. Binary exists at:
+`jarvis-reels\node_modules\.remotion\chrome-headless-shell\win64\chrome-headless-shell-win64\chrome-headless-shell.exe`
+Chrome is running (10 system processes) but the headless shell can't open its debugging port
+from a non-interactive session — likely Windows session sandbox or security policy.
+
+**5 specs are drafted and ready** in `jarvis-reels/tmp-specs/`:
+- `auctus-2026-08-04-a.json` — RE brokerage TC commission splits ($3,200/mo stat)
+- `auctus-2026-08-04-b.json` — GC invoice reconciliation (17 hrs/mo stat)
+- `auctus-2026-08-04-c.json` — Energy field service ticket handoff ($5,600/mo stat)
+- `auctus-2026-08-04-d.json` — Property mgmt maintenance routing (9 hrs/wk stat)
+- `auctus-2026-08-04-e.json` — Boutique advisory weekly client report (26 hrs/mo stat)
+
+All specs: stat template, hard-number hook, concrete mechanism (no abstract nouns), false-diagnosis
+reframe + interactive CTA (//workflow). Lessons applied: all 4 from aston-content.md.
+
+**To unblock:** Run from an interactive desktop session (NOT a scheduled task):
+```
+cd jarvis-reels
+node enqueue.mjs tmp-specs/auctus-2026-08-04-a.json
+node enqueue.mjs tmp-specs/auctus-2026-08-04-b.json
+node enqueue.mjs tmp-specs/auctus-2026-08-04-c.json
+node enqueue.mjs tmp-specs/auctus-2026-08-04-d.json
+node enqueue.mjs tmp-specs/auctus-2026-08-04-e.json
+```
+Then re-run the gate. Also: `npx remotion add zod` in `jarvis-reels/` to clear the zod version warning.

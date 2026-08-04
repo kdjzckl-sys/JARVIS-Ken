@@ -1,19 +1,20 @@
 {
   "brand": "auctus",
   "template": "stat",
-  "hook": "9 hours a week chasing work-order status your techs already entered — in the other app.",
+  "hook": "$5,600 a month. That is what a mid-size energy services firm pays its ops manager to manually copy field service tickets from the mobile app into the billing system — one job at a time.",
   "stat": {
-    "value": "9 hrs/wk",
-    "label": "field coordinator time lost to duplicate status-chasing across disconnected apps",
-    "imagePrompt": "dark cinematic close-up of a phone and a laptop screen side by side showing different statuses for the same job, single overhead directional light, no faces, oil and energy field aesthetic, minimal"
+    "value": "$5,600/mo",
+    "label": "ops manager labor cost to manually transfer field service tickets into billing — at a mid-size energy services firm",
+    "imagePrompt": "dark cinematic top-down shot of an industrial clipboard and a closed black binder on a matte dark desk, cold overhead beam, minimal, no faces, high contrast"
   },
-  "outro": "Comment the field status your team tracks in two places. I'll show you how that seam closes. (//workflow)",
+  "outro": "Comment the field ticket your team enters twice. I'll show you where that seam lives. (//workflow)",
   "kicker": "Auctus Systems & Ops",
-  "caption": "They thought they needed more check-ins. They needed fewer systems that don't talk.\n→ @auctussystemsandops",
+  "secondsPerCard": 5,
+  "caption": "They thought they needed a faster ops manager. They needed the mobile app and the billing system to talk to each other.\nThat's the seam — not the headcount.\n→ @auctussystemsandops",
   "hashtags": [
+    "#energy",
+    "#fieldserviceops",
     "#opsautomation",
-    "#energyindustry",
-    "#fieldops",
     "#agenticAI",
     "#workflowautomation"
   ]

@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,100 a month — what a 6-person real estate brokerage pays a TC to manually reconcile commission splits across the CRM, the deal tracker, and the accounting system after every close.",
+  "stat": {
+    "value": "$4,100/mo",
+    "label": "TC labor cost to reconcile commission splits across 3 disconnected systems — at a 6-person RE brokerage",
+    "imagePrompt": "dark cinematic overhead of a clean real estate office desk with a single closed folder and a thin laptop, cold overhead beam, matte black surface, no faces, minimal"
+  },
+  "outro": "Comment the report your TC rebuilds after every close. I'll name the seam it's hiding. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a staffing problem. They had a seam problem.\nThe TC wasn't slow — the deal tracker and the accounting system were never wired together.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#realestate",
+    "#opsautomation",
+    "#agenticAI",
+    "#brokerageops",
+    "#workflowautomation"
+  ]
+}
