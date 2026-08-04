@@ -1,13 +1,15 @@
-61 hours. That's how long the average lead sat in the CRM before anyone called them back.
+$6,400 in Google ads last month. 87 form submits. 11 booked calls.
 
-Home services company. Six reps. Good closers - but between jobs they were writing trip reports, updating the CRM by hand, and texting the scheduler. Every hour they spent on that was an hour the lead was still fielding quotes from other contractors.
+HVAC company. Three-person team. The marketing wasn't broken — click-through was fine, cost-per-lead was fine, forms were completing. Decent numbers for the market.
 
-They thought they had a hiring problem. They had a sequencing problem.
+Average first response time: 4.3 hours.
 
-The work was all getting done. Just not in the right order, while the lead was still in the window.
+They thought they had a lead quality problem. They had a speed problem.
 
-We wired a post-job trigger sequence: job close fires an automatic CRM update, assigns the rep's next follow-up, and pushes it to their phone at 7am before they're on the road. The rep walks into the first job with the call already staged. No admin gap between the close and the callback.
+A homeowner filling out an HVAC quote form is comparing three contractors before dinner. At 4 hours out, you're not the first callback — you're the one they got to eventually, after they'd already had two conversations and picked a direction. The window between "interested" and "decided" closes in under 90 minutes for most home service categories.
 
-First 90 days: average follow-up lag dropped from 61 hours to 6. Two reps closed deals they'd have lost to a faster bid on the same job.
+We built a three-step trigger on the form: submit fires a text to the prospect within 90 seconds, assigns the rep in the CRM, and pins the lead at the top of their dashboard before their current job ends. No admin, no manual routing, no "hey did you see the new lead" Slack message.
 
-Reply "sequence" and I'll walk you through the exact trigger chain - what fires, what it writes, where it lands.
+First 60 days: average response time dropped to 4 minutes. Booked calls went from 11 to 31 on the same $6,400 budget.
+
+Reply "speed" and I'll walk through the exact trigger chain — what fires, what it writes, where the rep sees it.
