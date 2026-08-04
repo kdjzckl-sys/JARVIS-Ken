@@ -1,10 +1,10 @@
 ---
 area: network
 owner: extro
-last_pass: 2026-08-02
-next_pass: 2026-08-04
+last_pass: 2026-08-04
+next_pass: 2026-08-05
 crm_status: live
-contacts_total: 45
+contacts_total: 52
 ---
 
 # Network
@@ -92,19 +92,48 @@ agent does not do, and it is unnecessary — the wrapper resolves normally the
 instant a human clicks the link. The click path is faster than a lookup and
 carries zero rule exposure.
 
-### The four-minute list
+### The four-minute list — refreshed 2026-08-04
 
-1. **Emily L. Wood** — LinkedIn, **270 ch**, rewritten, no longer decays.
+Every item below carries **`Prerequisites to send: NONE`** written into its own
+file. Nothing here needs a lookup, a decision, or a platform choice.
+
+1. **Vina Reddy** — LinkedIn, 291 ch. **Pirate collision closed 08-04 in extro's
+   favour** and written into the file, so this is no longer a pending decision.
+   The "week of Aug 17" window inside the note is still live. ~90 sec.
+2. **Emily L. Wood** — LinkedIn, **270 ch**, rewritten 08-02, no longer decays.
    Un-gates Joseph Brecher. ~90 sec.
-2. **Vina Reddy** — LinkedIn, 291 ch. ~90 sec. Highest reply probability in the
-   CRM; an alumni-board member who publicly volunteers with students.
-3. **Fai Nur** — LinkedIn / X DM, 298 ch. ~60 sec, and her rule is "no reply → do
+3. **Aubrey Amatelli** — LinkedIn, 276 ch. **Collision closed 08-04** — pirate
+   has neither sourced nor drafted her, so there was never a live competing ask.
+   The podcast in her Notes is **not** a prerequisite. ~90 sec.
+4. **Fai Nur** — LinkedIn / X DM, 298 ch. ~60 sec, and her rule is "no reply → do
    not follow up." Zero maintenance.
-4. **Chris Droussiotis** — email, now one click for the address. Send before Tang
+5. **Chris Droussiotis** — email, one click for the address. Send before Tang
    (08-31): instructor first, chair second. The course-registration question goes
    moot once classes start in late August.
 
-Three of those four are pure copy-paste with nothing to look up.
+Four of those five are pure copy-paste with nothing to look up.
+
+### ⛔ Two drafts were deleted on 2026-08-04. That is the pass's best output.
+
+The queue does not need more inventory; it needs the unsendable items gone.
+
+- **Cheryl Glory — WITHDRAWN. `pirate` leads at this person.** Kenneth marked her
+  `hold` on 08-01 and he was right: extro shipped a draft while its own file said
+  *"pirate's ask may genuinely be the stronger opener here."* Now decided. Extro
+  cannot even use her title (aggregator-only, quarantined), so its note is a
+  titleless favour-request from a freshman to a 35-year veteran; pirate's is a
+  **Hall Street Fund speaker invitation to a '91 alum who already comes back to
+  campus for the colloquium.** That is an offer, not a request. Extro re-opens
+  only *after* pirate's ask resolves, and then as a warm post-event 1:1.
+  `blocked_by: pirate-speaker-ask`. **Propagate to `alumni/pipeline.md`, where
+  she still reads `drafted / Kenneth to send`.**
+- **Justin Quan — WITHDRAWN.** The draft said *"set channel to whichever is
+  confirmed open before sending."* Extro checked. Bain Capital Ventures' own
+  announcement lists **no personal handle for him**, and neither do the two
+  trade-press sources in his file. "Justin Quan" is common enough that a LinkedIn
+  search is a disambiguation problem rather than a click, so this **cannot** be
+  downgraded to a connection request the way Bader was.
+  `blocked_by: confirmed-channel`.
 
 ## Current state
 
@@ -124,23 +153,26 @@ carrying no draft at all.
 
 ### Counts by network
 
-| Network | Contacts | Δ 08-02 |
+| Network | Contacts | Δ 08-04 |
 |---|---|---|
-| `s-and-t` (recruiting / asset mgmt) | 21 | +4 |
-| `auctus` (prospects + referrers) | 8 | +2 |
-| `college` (+ IB/M&A) | 5 | — |
+| `s-and-t` (recruiting / asset mgmt) | 23 | +2 |
+| `auctus` (prospects + referrers) | 10 | +2 |
+| `college` (+ IB/M&A) | 6 | +1 |
 | `faculty` (professors, deans, Stillman staff) | 5 | — |
-| `alt-ego` (advisors + peers) | 6 | +2 |
+| `alt-ego` (advisors + peers) | 8 | +2 |
 | `work` · `personal` | 0 | — |
-| **Total** | **45** | **+8** |
+| **Total** | **52** | **+7** |
 
-**45 contacts / 26 draft blocks / 0 confirmed sent** — reconciled from disk
-2026-08-02 (`ls *.md | wc -l` = 46 files = 45 contacts + README;
-`grep -h '^## Draft' *.md | wc -l` = 26).
+**52 contacts / 27 live draft blocks / 2 withdrawn drafts / 0 confirmed sent** —
+reconciled from disk 2026-08-04 (`ls *.md | wc -l` = 53 files = 52 contacts +
+README; `grep -h '^## Draft' *.md | wc -l` = 27).
 
-The 2026-08-02 pass added **8 contacts, 3 drafts, 2 rewrites**. **Five of the
-eight entered with no draft at all** — four gated, one gated on a single
-Kenneth-side fact. That ratio is the deliverable, not a shortfall.
+The 2026-08-04 pass added **7 contacts and 3 drafts, withdrew 2 drafts, and
+unblocked 4**. Net draft movement is **+1**, deliberately. **Four of the seven
+new contacts entered with no draft at all**, all four gated.
+
+**Twelve files now carry an explicit `Prerequisites to send: NONE`** (was 8).
+That number, not the contact count, is the honest measure of this board.
 
 > **Caveat on "0 sent."** The system has **no write-back path for a send.** All
 > 45 files carry `first_touch: ""` and `last_touch: ""`, and the only way to
@@ -160,12 +192,12 @@ four now **unblocked and executable**, three of them pure copy-paste.
 |---|---|---|---|
 | **Wed 07-29** | Chris Droussiotis | faculty | **OVERDUE — NOW UNBLOCKED.** SHU email; **address is one click** on `shu.edu/profiles/droussch.html`. Draft rewritten 07-31. **Kenneth marked this `hold` on 08-01 — the blocker is now removed** |
 | **Wed 07-29** | Emily L. Wood | auctus | **OVERDUE — DRAFT REWRITTEN 08-02.** LinkedIn, **270 ch**. Decaying hook removed; **no longer expires.** Un-gates Brecher |
-| **Thu 07-30** | Vina Reddy | s-and-t | **OVERDUE** — LinkedIn, 291 ch. Pure copy-paste |
+| **Thu 07-30** | Vina Reddy | s-and-t | **OVERDUE — UNBLOCKED 08-04.** LinkedIn, 291 ch. Pirate collision **closed in extro's favour** and written into the file. `Prerequisites: NONE` |
 | **Fri 07-31** | Fai Nur | alt-ego | **OVERDUE** — LinkedIn / X DM, 298 ch. Pure copy-paste, no follow-up ever |
-| Mon 08-03 | Aubrey Amatelli | college | LinkedIn, 276 ch |
+| Mon 08-03 | Aubrey Amatelli | college | **UNBLOCKED 08-04** — LinkedIn, 276 ch. Collision closed (pirate never sourced her); podcast is **not** a gate. `Prerequisites: NONE` |
 | **Wed 08-12** | **Will Gildea** | **s-and-t** | **NEW 08-02** — LinkedIn, **263 ch**. Prerequisites: NONE. **Highest reply probability in the CRM** — 2.6 years into a research seat, not another MD |
 | Tue 08-04 | Dorothy Lee | faculty | Email — **fires the day after he submits the application, not on a fixed date** |
-| Thu 08-06 | Justin Quan | alt-ego | X DM, 288 ch |
+| ~~Thu 08-06~~ | ~~Justin Quan~~ | alt-ego | **⛔ DRAFT WITHDRAWN 08-04** — `blocked_by: confirmed-channel`. No first-party surface publishes a handle |
 | Mon 08-10 | Leah G. Traub | s-and-t | LinkedIn, 275 ch |
 | Thu 08-13 | Tendai Ndoro | auctus | **UNBLOCKED 08-02** — email `rnsbdc@business.rutgers.edu`, published readable, reproduced in-file |
 | Mon 08-17 | Michael Gormally | s-and-t | LinkedIn, 292 ch |

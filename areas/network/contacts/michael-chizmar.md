@@ -1,0 +1,137 @@
+---
+name: Michael Chizmar
+network: s-and-t
+entry: sourced
+role: Vice President, Convertible Strategies, Palisade Capital Management
+firm: Palisade Capital Management
+how_kenneth_knows: ""
+how_met: cold
+status: cold
+sourced: 2026-08-04
+first_touch: ""
+planned_first_touch: 2026-08-18
+last_touch: ""
+next_touch: 2026-08-18
+priority: high
+pirate_overlap: false
+source_urls:
+  - https://palisadecapital.com/people/michael-chizmar
+---
+
+# Michael Chizmar
+
+## Gate fields
+
+| Field | Value |
+|---|---|
+| Full name | Michael Chizmar |
+| Current firm | Palisade Capital Management (Fort Lee, NJ) |
+| Current seat | Vice President, Convertible Strategies — personally oversees all convertible securities trading at the firm, and does the investment and risk analysis for the Convertible Securities and Short Duration Bond strategies |
+| Why-them | He **started as a junior trader in BNP Paribas / CooperNeff's convertible arbitrage group and now owns the convertible book at Palisade.** That is the precise arc Kenneth is trying to understand — how a junior seat on a niche desk turns into running the strategy — and Chizmar is close enough to it to describe the mechanism rather than the myth. |
+| Source URL | `https://palisadecapital.com/people/michael-chizmar` — first-party firm bio, retrieved 2026-08-04 |
+
+## Why this person matters
+
+**This contact was chosen against the CRM's actual weakness, not for prestige.**
+The recruiting lane holds roughly seventeen senior names and almost no working
+seats. Chizmar is a **VP at a ~47-person NJ shop about twenty minutes from
+campus** — no gatekeeper, no press office, and a strategy specific enough that
+being asked about it is flattering rather than taxing.
+
+Convertible arbitrage is also the right question for a Mathematical Finance
+student to be asking. It is the one corner of markets where the maths Kenneth is
+actually taking — optionality, volatility, credit — is the job rather than a
+prerequisite to the job. He can ask a real question here, which he cannot yet do
+about most desks.
+
+**The trade.** Kenneth has nothing material to offer a VP running a book. What he
+has is the thing practitioners in niche strategies rarely get: a student who
+asked about *their* strategy specifically instead of sending the same "break into
+markets" note to forty people. One narrow, informed question is the whole give.
+
+## Cadence
+
+`s-and-t` — 4–8 weeks, **one** follow-up maximum, then park. Not a person to
+chase.
+
+## ⚠ One door per house — Palisade Capital Management
+
+Three Palisade seats cleared the gate on this pass: Chizmar, **Christopher
+Mashia, CFA** (SVP, Research Analyst, Core Equity — joined 2024, covers
+Financials and Real Estate) and **Garo Norian, CFA** (Partner, Associate PM,
+Core Equity — joined 2012, ex-BlackRock). **Palisade gets exactly one contact
+and it is Chizmar** — most working seat, least senior, sharpest single question.
+The other two are recorded here and deliberately **not** entered as contacts.
+If Chizmar's touch resolves without a relationship, Mashia is the next door, not
+a parallel one.
+
+Also recorded and not entered: **Carlo Di Fronzo** (Associate, Private Wealth
+Management) and **Omar Majumdar** (Associate, Investment Performance & Reporting
+Analyst), both confirmed on `palisadecapital.com/about`. These are the
+peer-tier contacts this CRM is missing, and **both failed the why-them field** —
+their individual bio URLs 404, so there is no specific verifiable fact about
+either of them and none will be invented. Recoverable if those pages ever render.
+
+## Timeline note — why this is staged in August, not October
+
+Under the corrected recruiting clock (Citi posted its Summer-2027 S&T Analyst
+role on 2025-12-22 and **closed it in nine days**), Kenneth's Summer-2028 cycle
+likely opens around **December 2026**, not early 2027. Relationships have to be
+warm by **Q4 2026**. A first touch staged in October is not early — it is
+roughly concurrent with the application window. **Every `s-and-t` contact
+sourced from 2026-08-04 forward is staged inside August or September.**
+
+## Touchpoints
+
+- 2026-08-04 — Sourced by extro from Palisade Capital Management's own team bio page. No contact yet.
+
+## Draft — first touch (LinkedIn connection note, send 2026-08-18)
+
+**Channel:** LinkedIn connection request with note. **280 characters** (limit 300)
+— counted programmatically on 2026-08-04, not estimated.
+
+**Prerequisites to send: NONE.** Named individual at a named firm — a LinkedIn
+connection request needs no address, and there is no second channel to choose
+between. No email was retrieved and **none may be guessed**; do not construct a
+`palisadecapital.com` pattern. No pirate overlap. Nothing to check first.
+
+> Michael — Stillman '29, Math Finance, twenty minutes down Route 4. You went from junior trader in CooperNeff's convert arb group to running the book at Palisade. Converts are the one desk where the math I'm taking is the job. What did you have to learn that the math didn't cover?
+
+**Why 2026-08-18:** the week of 08-17 holds only the Gormally send (08-17), so
+this keeps the two-sends-per-week cap and puts a day between two `s-and-t`
+touches. It is also before Labour Day, when a small NJ shop is still quiet enough
+to read inbound.
+
+**Trade check:** no meeting ask, no resume, no referral request, no "break in"
+framing. One question he is unusually well-placed to answer and that costs him a
+sentence. The geography line is true and does real work — it says this is a local
+student, not a mass mailing.
+
+**Honesty check:** "twenty minutes down Route 4" is a statement about distance
+between Fort Lee and South Orange, not a claim to have visited. Do not upgrade it
+to "I've been by the office."
+
+## Follow-up trigger
+
+**If he accepts but has not replied by 2026-09-15** (4 weeks), send one DM
+(≤100 words), and only if the connection was accepted:
+
+> Michael — one follow-up and then I'll leave it. Making it answerable in a line: if a student wanted to be useful on a convert desk rather than just employable, is the thing to get good at the credit side or the vol side? I'll take the two-word version.
+
+**If no accept at all by 2026-09-29** — do not re-request and do not message.
+Park him. **A rejected connection request re-sent is the fastest way to get
+marked as spam.** Re-open only on a real trigger: Palisade publishing something
+on converts, or an in-person event where he is present.
+
+**If he replies and they talk:** 24-hour rule — thank-you inside one day
+referencing one specific thing he said, then next touch six weeks later with an
+update on something he suggested, never a new ask.
+
+## Notes
+
+- Palisade Capital Management is headquartered in **Fort Lee, NJ** — genuinely
+  local to Seton Hall, which is a real and rare advantage in this lane.
+- Prior seat: junior trader, convertible arbitrage group at **BNP Paribas /
+  CooperNeff**. Stated on his own bio page and therefore usable in a message.
+- He is a **VP, not an MD.** Do not inflate the title in any message.
+- Do not pitch Auctus or Alt. Ego here. This is a recruiting-lane relationship.

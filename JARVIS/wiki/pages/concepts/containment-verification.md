@@ -3,7 +3,7 @@ title: Containment Verification
 type: concept
 created: 2026-07-01
 last_updated: 2026-07-01
-sources: [2026-07-01-containment-verification-ai-safety-guarantees-independent-of]
+sources: [2026-07-01-containment-verification-ai-safety-guarantees-independent-of, 2026-08-04-labguard-grounding-natural-language-laboratory-rules-into-ru]
 tags: [ai-safety, formal-verification, agentic-frameworks]
 status: stub
 ---
@@ -32,8 +32,13 @@ For [[auctus-systems-and-ops]]: any multi-agent client deliverable operates via 
 - **Sibling to [[agent-config-governance]]** (Rel(AI)Build — config integrity) and **[[spec-code-drift]]** (drift gate): both address framework-layer discipline; containment verification adds the formal-proof layer above them.
 - **Addresses [[cross-domain-multi-agent-security]]**: cross-domain trust collapses when unified trust assumptions break at org boundaries; containment verification's boundary-policy approach is one path to a formal guarantee that doesn't depend on trusting the other party's model.
 
+## Upstream input layer: NL specification compilation
+
+Containment verification assumes safety requirements are already expressed in a form amenable to formal reasoning. LabGuard (arXiv:2606.31045, paper #57 in the JARVIS cluster) fills the gap upstream: it compiles human-authored natural-language safety rules (SOPs, manuals, protocols) into a typed executable intermediate representation (LabGuard-IR) before deploying them as runtime monitors at the controller boundary. The two complement each other: NL compilation is the specification input layer; containment verification is the proof layer that the resulting boundary policy holds for all model actions. See [[nl-runtime-safety-compilation]].
+
 ## Connections
 
 - [[jarvis]] — direct application: JARVIS dispatch layer and action-boundary enforcement
 - [[auctus-systems-and-ops]] — tenth surface on Auctus multi-agent delivery checklist
 - [[pocketflow]] — the minimalist agentic LLM framework instantiated and verified in the founding source
+- [[nl-runtime-safety-compilation]] — the upstream NL specification input layer that feeds this verification paradigm

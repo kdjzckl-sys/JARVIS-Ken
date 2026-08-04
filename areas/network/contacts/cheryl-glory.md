@@ -11,7 +11,8 @@ sourced: 2026-07-31
 first_touch: ""
 planned_first_touch: 2026-09-30
 last_touch: ""
-next_touch: 2026-09-30
+next_touch: ""
+blocked_by: pirate-speaker-ask
 priority: high
 pirate_overlap: true
 source_urls:
@@ -62,7 +63,42 @@ February in-person introduction, which is a far better second touch than any mes
 - 2026-07-30 — Surfaced and **rejected at the gate** (current seat unverifiable; title available only from aggregators).
 - 2026-07-31 — **Recovered.** Seat confirmed via FINRA BrokerCheck (CRD 2274444, Active, Morgan Stanley & Co. LLC, 1585 Broadway NY). SHU tie and class year re-confirmed on Seton Hall's own colloquium page. No contact yet.
 
-## Draft — first touch (LinkedIn connection note, send 2026-09-30)
+## ⛔ DRAFT WITHDRAWN 2026-08-04 — DO NOT SEND. pirate leads at this person.
+
+**Kenneth marked `cheryl-glory:0` as `hold` on 2026-08-01.** He was right, and
+the reason is recorded at the bottom of this file: extro wrote a draft while
+simultaneously noting *"pirate's ask may genuinely be the stronger opener
+here — flag it before 09-30."* That is an unresolved collision shipped as a
+finished send. It is the single clearest instance of the defect the 08-02 rule
+was written to stop.
+
+**Decision (2026-08-04): pirate's institutional ask leads. Extro stands down.**
+Three reasons, and they are not close:
+
+1. **Extro's ask is structurally weak here and pirate's is strong.** Extro
+   cannot use her title — "Managing Director" is aggregator-only and quarantined
+   below — so the note has to address a 35-year markets veteran with no title at
+   all, from a freshman, asking for a favour of attention. Pirate writes on
+   behalf of the **Hall Street Fund**: a named student fund with a platform,
+   inviting a '91 alum to speak. That is an offer, not a request.
+2. **She has already said yes to this exact format.** She came back to campus
+   for the O'Brien Capital Markets Colloquium. The thing pirate is selling is
+   the thing she already does.
+3. **The 1:1 relationship is strictly better downstream of the event.** If she
+   speaks, Kenneth meets her in person and the 24-hour rule gives him a warm
+   follow-up that no cold note can match. Running extro first spends the one
+   opener and makes pirate's invite look like a second ask from the same student.
+
+**Re-entry condition — not a date.** Extro re-opens this contact **only after
+pirate's speaker ask has resolved** (accepted, declined, or gone quiet 4 weeks
+past send), and then as a **warm** post-event 1:1, not a cold note.
+`blocked_by: pirate-speaker-ask`. Propagate to `areas/network/alumni/pipeline.md`,
+where she currently reads `drafted / Kenneth to send`.
+
+**Net effect on the board: this removes a draft rather than adding one.** That
+is the correct outcome. The queue was never short of inventory.
+
+### Preserved text — NOT A SEND (original draft, 2026-07-31)
 
 **Channel:** LinkedIn connection request with note. **258 characters** (limit 300).
 No email address was retrieved and **none may be guessed** — do not assume a

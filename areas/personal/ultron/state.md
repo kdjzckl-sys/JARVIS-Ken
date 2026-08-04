@@ -17,3 +17,4 @@
 - 2026-07-30 11:04 | [audit mode] Mini-audit (Wire 2): the attack class 'shape-validation-at-trust-bo | slug: audit-mode-mini-audit-wire-2-the-attack-class-sh
 - 2026-07-31 11:18 | [audit mode] Mini-audit (Wire 2): the attack class 'fail-open authorization gate | slug: audit-mode-mini-audit-wire-2-the-attack-class-fa
 - 2026-08-02 15:12 | [audit mode] Mini-audit (Wire 2): the attack class 'hitl-approval-queue-trust-co | slug: audit-mode-mini-audit-wire-2-the-attack-class-hi
+- 2026-08-04 11:09 | [audit mode] Mini-audit (Wire 2): the attack class 'unicode-security-human-revie | slug: audit-mode-mini-audit-wire-2-the-attack-class-un
