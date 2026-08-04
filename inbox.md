@@ -131,3 +131,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-08-04 11:20] clipping ingested (auto): **The Self-Correction Illusion: Role Relabeling Gates Explicit Error Flagging in Large Language Models**
 - [2026-08-04 11:31] clipping ingested (auto): **M3MAD-Bench: Multi-Dimensional Evaluation of Multi-Agent Debate Across Domains and Modalities**
 [2026-08-04 11:40] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-08-04-athletics-brochure-vein-and-the-first-sell-side-headline.md (turns=3, cost=$6.1484)
+[2026-08-04 11:46] bmw FAILED — API 429: You've hit your monthly spend limit ┬╖ raise it at claude.ai/settings/usage?from=cc_cli_limit_message
+- [2026-08-04 11:40] clipping ingested (auto): **PAIR: Prefix-Aware Internal Reward Model for Multi-Turn Agent Optimization**
+- [2026-08-04 11:47] clipping ingested (auto): **PEMAND: Persona-Enriched Multi-Agent Negotiation for Household Decision-Making**
+- [2026-08-04 11:47] clipping ingested (auto): **The Capability Convergence Hypothesis: Capability from Access Structure, Not Scale**
+- [2026-08-04 11:48] clipping ingested (auto): **What Makes a Sale? Simulating End-to-End Seller--Buyer Retail Dynamics with LLM Agents**

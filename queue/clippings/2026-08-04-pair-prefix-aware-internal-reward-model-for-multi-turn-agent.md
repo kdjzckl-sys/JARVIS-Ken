@@ -2,7 +2,7 @@
 source_id: 2026-08-04-pair-prefix-aware-internal-reward-model-for-multi-turn-agent
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-04-pair-prefix-aware-internal-reward-model-for-multi-turn-agent.md
 queued: 2026-08-04 11:40:48
-status: pending
+status: ingested
 ---
 
 # Brief: PAIR: Prefix-Aware Internal Reward Model for Multi-Turn Agents
