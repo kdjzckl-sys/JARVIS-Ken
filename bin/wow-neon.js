@@ -52,7 +52,6 @@ function parseCSV(text){
 function toObjects(rows){ const h=rows[0]||[]; return rows.slice(1).filter(r=>r.length>1)
   .map(r=>{const o={};h.forEach((k,i)=>o[k]=r[i]!=null?r[i]:'');return o;}); }
 
-const digits = s => (s||'').replace(/[^0-9]/g,'');
 const nz = s => { const v=(s==null?'':String(s)).trim(); return v===''?null:v; };
 
 async function sql(host, cs, query, params){
@@ -67,7 +66,9 @@ async function sql(host, cs, query, params){
 
 // Column order is shared by the INSERT list, the placeholder builder and the row
 // serializer below — one array so they can never drift apart.
-const COLS = ['rank','business','owner','title','phone','phone_digits','email',
+// phone_digits is NOT here: it is a GENERATED column in Neon (Postgres rejects any
+// value written to one), so the database derives it from `phone` itself.
+const COLS = ['rank','business','owner','title','phone','email',
               'ig_handle','ig_followers','city','region','vertical','hook',
               'confidence','status','outreach_slug','outreach_md','source'];
 
@@ -89,7 +90,7 @@ async function main(){
     if(!md) noPacket++;
     payload.push([
       parseInt(o.rank)||null, o.business.trim(), nz(o.owner), nz(o.title),
-      nz(o.phone), nz(digits(o.phone)), nz(o.email), nz(o.ig_handle),
+      nz(o.phone), nz(o.email), nz(o.ig_handle),
       nz(o.ig_followers), nz(o.city), 'NY', nz(o.vertical), nz(o.hook),
       nz(o.confidence), nz(o.status)||'sourced', o.outreach_slug.trim(),
       nz(md), nz(o.source),

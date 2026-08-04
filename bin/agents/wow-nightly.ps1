@@ -1,17 +1,17 @@
 # wow-nightly.ps1 — the full WOW Brand nightly chain, end to end.
 #
-#   source (bmw, NY, NEW only) -> merge -> package (cruise) -> load to Supabase -> report
+#   source (bmw, NY, NEW only) -> merge -> package (cruise) -> load to Neon -> report
 #
-# Supabase (project wow-brand) is the ACCUMULATOR: each night sources leads NOT already
-# in the store, packages them, and upserts them in. The local leads.csv is just tonight's
-# batch. Draft-only — nothing is ever sent.
+# NEON (project "WOW Brand Cockpit") is the store the team's cockpit reads. leads.csv on
+# disk is the local accumulator and is BOTH an input and an output of the merge — see the
+# carry-forward block in bin/loops/wow-merge.py. Draft-only — nothing is ever sent.
 #
 # Agent steps use `claude -p` headless (same primitive as reel-nightly.ps1). The
 # deterministic steps (merge/load/gate/report) are plain Python/Node/PowerShell.
 #
-# The LOAD step needs SUPABASE_SERVICE_KEY in areas/internships/wow-brand/.env.local.
-# Without it the chain still sources + packages (staged locally, served by the cockpit's
-# disk fallback) and logs a clear SKIP — so the chain is "armed" the moment the key lands.
+# The LOAD step needs DATABASE_URL in areas/internships/wow-brand/.env.local. Without it
+# the chain still sources + packages, but nothing reaches the team and the log says so
+# with a WARN — that skip ran unnoticed for four weeks and is the failure to watch for.
 #
 # Usage:
 #   pwsh -File bin/agents/wow-nightly.ps1                          # full live run
@@ -205,24 +205,32 @@ Output only a one-line confirmation when done.
 Write-Log "merge (post-package) ..."
 & python $Merge 2>&1 | ForEach-Object { Write-Log "  $_" }
 
-# --- 5. LOAD to Supabase (accumulates; needs service key) ---
-if ($HasService) {
-  Write-Log "load -> Supabase ..."
+# --- 5. LOAD to Neon (accumulates; this is what the team's cockpit reads) ---
+#
+# Skipped silently from 2026-07-08 to 2026-08-04: it required a SUPABASE_SERVICE_KEY
+# that was never supplied, and by 07-19 the store had moved to Neon, so the key
+# would have loaded into a decommissioned project anyway. Four weeks of nightly
+# output never left this box. If this step ever starts skipping again, that is the
+# whole pipeline going dark - it is a WARN, not an info line.
+if ($HasDb) {
+  Write-Log "load -> Neon ..."
   if (-not $DryRun) { & node $Loader 2>&1 | ForEach-Object { Write-Log "  $_" } }
-  else { Write-Log "  [dry-run] would run node wow-supabase.js" }
+  else { Write-Log "  [dry-run] would run node wow-neon.js" }
 } else {
-  Write-Log "SKIP load: no SUPABASE_SERVICE_KEY in .env.local. Tonight's leads are staged locally"
-  Write-Log "  (cockpit serves outreach from disk). Add the service_role key to auto-load into Supabase."
+  Write-Log "WARN SKIP load: no DATABASE_URL in .env.local. Tonight's leads are staged"
+  Write-Log "  locally and the team's cockpit will NOT see them."
 }
 
 # --- 6. REPORT ---
 Write-Log "gate (local batch checkpoint) ..."
 & powershell -NoProfile -ExecutionPolicy Bypass -File $Gate -Target 40 2>&1 | ForEach-Object { Write-Log "  $_" }
-if ($SbUrl -and $SbRead) {
+if ($HasDb) {
   try {
-    $h = @{ apikey = $SbRead; authorization = "Bearer $SbRead"; Prefer = "count=exact" }
-    $r = Invoke-WebRequest -Method Head -Uri "$SbUrl/rest/v1/wow_leads?select=id" -Headers $h -TimeoutSec 30 -UseBasicParsing
-    $cr = $r.Headers["Content-Range"]; if ($cr) { Write-Log "Supabase wow_leads total: $($cr.Split('/')[-1])" }
-  } catch { Write-Log "WARN: could not read Supabase total ($($_.Exception.Message))" }
+    # The team-facing number. The gate above counts the LOCAL batch; this counts
+    # what the cockpit actually serves. They diverged for four weeks and only this
+    # line would have shown it.
+    $r = Invoke-NeonSql "select count(*)::int as n from wow_leads where user_id is null"
+    Write-Log "Neon wow_leads master pool: $($r.rows[0].n)"
+  } catch { Write-Log "WARN: could not read Neon total ($($_.Exception.Message))" }
 }
 Write-Log "=== WOW nightly done ==="

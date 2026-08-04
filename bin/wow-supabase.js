@@ -1,5 +1,12 @@
 #!/usr/bin/env node
 /**
+ * RETIRED 2026-08-04 — DO NOT WIRE THIS BACK IN. Use bin/wow-neon.js.
+ *
+ * The store moved from Supabase to Neon on 2026-07-19; this loader never followed.
+ * It still points at the decommissioned project chjcmezyezlwuoteaicx, so supplying
+ * the SUPABASE_SERVICE_KEY it asks for would write leads somewhere the cockpit does
+ * not read. Kept only as the reference for the PostgREST payload shape.
+ *
  * WOW Brand — push the local pipeline output into Supabase (project "wow-brand").
  *
  *   node bin/wow-supabase.js
