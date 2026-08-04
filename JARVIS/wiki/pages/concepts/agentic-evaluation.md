@@ -295,6 +295,20 @@ This extends the evaluation hierarchy to a **sixteenth dimension — pre-executi
 
 This extends the evaluation hierarchy to a **seventeenth dimension — proxy-target divergence meta-framework** (is the evaluation design resistant to Goodhart pressure at the metric layer, reporting layer, and governance layer?). Unlike the prior sixteen dimensions, which each address a specific failure mode (output quality, bias, retrieval, capability domain, etc.), the seventeenth dimension is structurally above all of them — it asks whether the evaluation architecture itself creates optimization pressure that will eventually cause any of the prior dimensions to produce misleading results. Abstract only. See [[eval-safety-gap]] for the concept hub.
 
+## Self-Correction Illusion: role-label handling as experimental variable (arXiv:2606.05976)
+
+Where the seventeen-layer hierarchy above (JADE / multi-dimensional reasoning quality / ReplicatorBench / GAMBLe / PRIME / GameDevBench / OmniGAIA / BRIDGE / PreScience / DataGovBench / stochastic model-discovery experimental design / Agent-Induced Novelty / Bystander Disempowerment / NeSy-Route / DoLQ / FirstResearch / EvalSafetyGap) addresses *how well agents reason, evaluate, retrieve, and perform across task domains*, arXiv:2606.05976 surfaces a structurally distinct variable that has been hidden inside most self-correction evaluations: **the message role assigned to the erroneous claim being evaluated**.
+
+**The finding**: LLM failure to detect and correct self-generated errors is largely an artifact of chat-template role labeling, not a cognitive deficit. The same erroneous claim byte-identical in the assistant role (control) vs. an external role (tool response, user message, system block) produces explicit-correction rate differences of 23–93 percentage points across 12 model-domain combinations; the effect is significant in 10 of 12 settings.
+
+**What this means for evaluation design**: any benchmark or evaluation pipeline that asks an LLM to verify or correct a candidate answer must treat message role as a controlled experimental variable. If the candidate answer occupies the assistant role, the evaluation is measuring something closer to "how well does the model accept its own prior output?" than "how well does the model detect errors?" Most existing self-correction evaluations have not controlled for this — making their capability estimates of LLM error detection systematically pessimistic for the right correction architecture.
+
+**Domain dependence**: the most effective external role is not universal. Tool response dominates in math tasks; user message dominates in logical deduction. Role selection for a verification step must be matched to task type.
+
+**Relationship to the EvalSafetyGap (D17)**: the 17th dimension (EvalSafetyGap) identified proxy-target divergence as the unifying failure mode above all prior dimensions. The Self-Correction Illusion is a specific instantiation of that failure at the evaluation-design layer: the proxy being measured (correction rate under the default assistant role) systematically underestimates the target capability (error detection ability), because the experimental setup itself suppresses the capability. The EvalSafetyGap framework predicts exactly this divergence under optimization pressure; D18 is a concrete mechanistic explanation of where it enters in self-correction evaluation.
+
+This extends the evaluation hierarchy to an **eighteenth dimension — role-label handling as experimental variable in self-correction evaluation** (does the evaluation control for which message role holds the candidate claim being verified?). Unlike the prior seventeen dimensions (which evaluate output quality, reasoning coherence, retrieval, component selection, bias, capability domains, calibration, research novelty, bystander impact, question formation, and evaluation-architecture integrity), this axis evaluates a *measurement condition* embedded in the evaluation setup itself — before any model capability is exercised. Abstract only — 12 model-domain combinations; full domain list and model identities not detailed in clip. See [[role-label-self-correction]] for the concept hub.
+
 ## Connections
 
 - [[jarvis]] — dispatch architecture this concept applies to
@@ -315,6 +329,8 @@ This extends the evaluation hierarchy to a **seventeenth dimension — proxy-tar
 - [[value-alignment-multi-agent]] — positive-design complement to bystander disempowerment: formal framework for multi-stakeholder value conformance (arXiv:2402.06359)
 - [[2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha]] — founding source for the multi-dimensional reasoning quality framework
 - [[2026-07-01-dont-gamble-gamble-analytical-framework-adrs]] — founding source for ADRS component-selection framework
+- [[role-label-self-correction]] — concept hub for 18th dimension; role-label handling as experimental variable in self-correction evaluation
+- [[2026-08-04-the-self-correction-illusion-role-relabeling-gates-explicit]] — founding source for 18th dimension
 - [[2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr]] — founding source for PRIME social-bias evaluation axis
 - [[2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de]] — GameDevBench founding source for multimodal software-dev capability evaluation
 - [[2026-07-03-omnigaia-towards-native-omni-modal-ai-agents]] — OmniGAIA founding source for omni-modal evaluation axis

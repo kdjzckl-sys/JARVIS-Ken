@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "9 hours a week. That is what a property management firm's leasing coordinator spends manually routing maintenance requests from the tenant portal into the vendor dispatch system and back into the CRM.",
+  "stat": {
+    "value": "9 hrs/wk",
+    "label": "leasing coordinator hours routing maintenance requests across 3 disconnected systems — at a 200-unit property management firm",
+    "imagePrompt": "dark cinematic overhead shot of a property management desk with a single monitor and a printed maintenance log, single overhead light beam, no faces, minimal, architectural"
+  },
+  "outro": "Comment the tenant request your team touches in three systems. I'll name the seam it's running through. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "9 hours a week — not because the maintenance process is complex. Because the tenant portal, the vendor dispatch tool, and the CRM were never wired together.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#propertymanagement",
+    "#realestate",
+    "#opsautomation",
+    "#agenticAI",
+    "#proptech"
+  ]
+}
