@@ -2,7 +2,7 @@
 source_id: 2026-08-04-m3mad-bench-multi-dimensional-evaluation-of-multi-agent-deba
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-04-m3mad-bench-multi-dimensional-evaluation-of-multi-agent-deba.md
 queued: 2026-08-04 11:31:12
-status: pending
+status: ingested
 ---
 
 # Brief: M3MAD-Bench — Unified Multi-Agent Debate Evaluation Framework
