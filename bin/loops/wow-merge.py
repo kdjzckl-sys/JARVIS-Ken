@@ -2,7 +2,10 @@
 """
 WOW Brand engine — merge the per-vertical bmw pulls into the master leads.csv.
 
+leads.csv is BOTH an input and the output -- see the carry-forward block in main().
+
 Consolidates areas/internships/wow-brand/leads-*.csv -> leads.csv:
+  - carry forward every prior lead this round did not re-source
   - dedupe by phone digits (keep the higher-confidence / first-seen row)
   - assign a stable outreach_slug (vertical + business, kebab, unique)
   - assign rank (high-confidence first, then by vertical)
@@ -41,16 +44,19 @@ def slugify(s):
     return s[:60] or "lead"
 
 def load_prior():
-    """phone-digits -> (slug, work) from an existing master, so re-runs keep the slug
-    cruise/spark wrote a file against and don't reset the cockpit's call progress."""
+    """phone-digits -> the WHOLE prior row. leads.csv is INPUT, not just output.
+
+    Every field of a prior lead has to survive a rebuild, not just the slug and the
+    work state: wow-nightly.ps1 excludes businesses already in leads.csv from
+    re-sourcing, so a prior lead is guaranteed absent from this round's batches and
+    a partial carry would silently truncate it (see the carry-forward block in main)."""
     prior = {}
     if os.path.exists(MASTER):
         with open(MASTER, encoding="utf-8-sig", newline="") as f:
             for row in csv.DictReader(f):
                 d = digits(row.get("phone"))
                 if d:
-                    prior[d] = (row.get("outreach_slug", "").strip(),
-                                row.get("work", "").strip())
+                    prior[d] = row
     return prior
 
 def load_worklog():
@@ -76,7 +82,9 @@ def conf_rank(c):
     return {"high": 0, "med": 1, "medium": 1, "low": 2}.get((c or "").strip().lower(), 3)
 
 def main():
-    prior = load_prior()
+    prior_rows = load_prior()
+    prior = {d: (r.get("outreach_slug", "").strip(), r.get("work", "").strip())
+             for d, r in prior_rows.items()}
     worklog = load_worklog()
     clusters = sorted(glob.glob(os.path.join(AREA, "leads-*.csv")))
     if not clusters:
@@ -100,6 +108,36 @@ def main():
         if d not in by_phone or conf_rank(r.get("confidence")) < conf_rank(by_phone[d].get("confidence")):
             by_phone[d] = r
     deduped = list(by_phone.values())
+
+    # CARRY FORWARD every prior lead this round did not re-source.
+    #
+    # This is not an optimization, it is the difference between a queue that
+    # accumulates and one that cannot. wow-nightly.ps1 hands the bmw sourcing agent
+    # an EXCLUSION LIST of businesses already in leads.csv -- correct, so it never
+    # re-buys work -- which guarantees an already-sourced lead is ABSENT from this
+    # round's leads-<vertical>.csv. Rebuilding leads.csv from the batches alone
+    # therefore deleted the whole prior queue on every run: the master was pinned at
+    # one night's yield forever (36 -> 38 across a night that sourced 38 fresh rows)
+    # and every invite cruise had already drafted orphaned on disk -- 251 of them by
+    # 2026-08-04, invisible to both the cockpit and the gate.
+    #
+    # It reported healthy the entire time, because the merge counter and the gate
+    # both read the POST-merge file. Identical failure family to the wow-sales queue
+    # truncation (wow-sales-merge.py, fixed 2026-08-02) -- that fix is this one.
+    #
+    # The generalizable rule: any loop that excludes already-done work from its
+    # producer MUST treat its output file as an input to the merge.
+    #
+    # Carried rows are NOT re-filtered on owner/phone the way batch rows are: they
+    # cleared that gate when they entered. A lead worked to `dead` is carried too --
+    # dropping it would take it off the exclusion list and the agent would re-buy it
+    # the very next night, forever.
+    carried = 0
+    for d, r in prior_rows.items():
+        if d in by_phone:
+            continue                          # this round re-sourced it; fresher data wins
+        deduped.append(r)
+        carried += 1
 
     # order: high-confidence first, then vertical, then business
     deduped.sort(key=lambda r: (conf_rank(r.get("confidence")),
@@ -149,10 +187,15 @@ def main():
     os.replace(tmp, MASTER)
 
     packaged = sum(1 for r in out if r["status"] == "packaged")
+    net_new = sum(1 for r in out if digits(r["phone"]) not in prior_rows)
     by_v = {}
     for r in out:
         by_v[r["vertical"]] = by_v.get(r["vertical"], 0) + 1
-    print(f"wow-merge: {len(out)} leads -> leads.csv (packaged carried: {packaged}) | " +
+    # net-new and carried are reported separately on purpose: a run that sources a
+    # full batch and nets ~0 is the truncation signature, and a single total hides it.
+    print(f"wow-merge: {len(out)} leads -> leads.csv "
+          f"(net-new: {net_new}, carried: {carried}, packaged: {packaged}, "
+          f"prior: {len(prior_rows)}) | " +
           ", ".join(f"{k}:{v}" for k, v in sorted(by_v.items())))
     return 0
 
