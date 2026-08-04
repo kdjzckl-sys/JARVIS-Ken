@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$3,200 a month — the salary line funding someone to copy between your CRM and your listing platform.",
+  "stat": {
+    "value": "$3,200/mo",
+    "label": "salary spent on manual CRM-to-listing sync at a mid-size real estate brokerage",
+    "imagePrompt": "dark cinematic overhead shot of two monitors side by side, one showing a spreadsheet and one a property database, single cold overhead light beam, no faces, minimal, architectural"
+  },
+  "outro": "Comment the report your TC rebuilds most each week. I'll name the seam it's hiding. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 4,
+  "caption": "They thought they had a staffing problem. They had a seam problem.\nThe TC wasn't slow — the handoff was broken.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#opsautomation",
+    "#realestate",
+    "#businessops",
+    "#agenticAI",
+    "#workflowautomation"
+  ]
+}
