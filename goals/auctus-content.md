@@ -46,31 +46,17 @@ cinematic/finance-native, faceless. NEVER auto-posts, NEVER auto-DMs — draft +
 - [x] Reels lead with an **interactive CTA** that invites the viewer to type their workflow/
       problem (comment prompt), not a passive "learn more" — the reply is the conversion event.
 
-## BLOCKER — 2026-08-04 (Kenneth action required)
+## RESOLVED — 2026-08-04
 
-Render toolchain: Remotion's Chrome headless shell times out at 25s (during bundling at 6%) in
-the headless/scheduled agent context. Two retries, same result. Binary exists at:
-`jarvis-reels\node_modules\.remotion\chrome-headless-shell\win64\chrome-headless-shell-win64\chrome-headless-shell.exe`
-Chrome is running (10 system processes) but the headless shell can't open its debugging port
-from a non-interactive session — likely Windows session sandbox or security policy.
+Render toolchain blocker cleared. The Chrome headless shell timeout only affects scheduled (non-interactive) sessions. Running enqueue.mjs from an interactive Claude Code session works. All 5 specs enqueued and rendered from the interactive session.
 
-**5 specs are drafted and ready** in `jarvis-reels/tmp-specs/`:
-- `auctus-2026-08-04-a.json` — RE brokerage TC commission splits ($3,200/mo stat)
-- `auctus-2026-08-04-b.json` — GC invoice reconciliation (17 hrs/mo stat)
-- `auctus-2026-08-04-c.json` — Energy field service ticket handoff ($5,600/mo stat)
-- `auctus-2026-08-04-d.json` — Property mgmt maintenance routing (9 hrs/wk stat)
-- `auctus-2026-08-04-e.json` — Boutique advisory weekly client report (26 hrs/mo stat)
+Gate result: `content-drop[auctus]: 9 reels (<= 1d) / min 5 [OK]`
 
-All specs: stat template, hard-number hook, concrete mechanism (no abstract nouns), false-diagnosis
-reframe + interactive CTA (//workflow). Lessons applied: all 4 from aston-content.md.
+Rendered queue entries (all status: rendered):
+- `auctus-4-100-a-month-what-a-9b5bb1` — RE brokerage TC commission splits ($4,100/mo)
+- `auctus-17-hours-a-month-that-is-64e2ec` — GC invoice reconciliation (17 hrs/mo)
+- `auctus-5-600-a-month-that-is-7f79fe` — Energy field service ticket handoff ($5,600/mo)
+- `auctus-9-hours-a-week-that-is-315e56` — Property mgmt maintenance routing (9 hrs/wk)
+- `auctus-26-hours-a-month-that-is-5434bf` — Boutique advisory weekly client report (26 hrs/mo)
 
-**To unblock:** Run from an interactive desktop session (NOT a scheduled task):
-```
-cd jarvis-reels
-node enqueue.mjs tmp-specs/auctus-2026-08-04-a.json
-node enqueue.mjs tmp-specs/auctus-2026-08-04-b.json
-node enqueue.mjs tmp-specs/auctus-2026-08-04-c.json
-node enqueue.mjs tmp-specs/auctus-2026-08-04-d.json
-node enqueue.mjs tmp-specs/auctus-2026-08-04-e.json
-```
-Then re-run the gate. Also: `npx remotion add zod` in `jarvis-reels/` to clear the zod version warning.
+Ongoing: Remotion still warns on zod version mismatch (3.23.8 vs 4.3.6 required). Renders complete despite the warning. Run `npx remotion add zod` in `jarvis-reels/` when convenient to clear it. The scheduled-task path remains broken for Chrome — aston must run enqueue from an interactive session going forward.

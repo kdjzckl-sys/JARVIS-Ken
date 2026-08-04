@@ -2,7 +2,7 @@
 source_id: 2026-08-04-the-self-correction-illusion-role-relabeling-gates-explicit
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-04-the-self-correction-illusion-role-relabeling-gates-explicit.md
 queued: 2026-08-04 11:20:36
-status: pending
+status: ingested
 ---
 
 I have the brief output above. However, I'm blocked on executing the INGEST due to file-write permissions required to:

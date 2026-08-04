@@ -128,3 +128,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-08-04 09:54] clipping ingested (auto): **EvalSafetyGap: A Hybrid Survey and Conceptual Framework for LLM Evaluation-Safety Failures**
 - [2026-08-04 10:56] clipping ingested (auto): **LabGuard: Grounding Natural-Language Laboratory Rules into Runtime Guards for Embodied Laboratory Agents**
 [2026-08-04 11:25] extro ran — JARVIS/wiki/raw/agents/extro/2026-08-04-daily-networking-pass.md (turns=12, cost=$10.3285)
+- [2026-08-04 11:20] clipping ingested (auto): **The Self-Correction Illusion: Role Relabeling Gates Explicit Error Flagging in Large Language Models**

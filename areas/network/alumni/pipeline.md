@@ -41,7 +41,71 @@ Never guess an email. Never invent a class year.
 | Frank DeVito | Charles Schwab | Branch Manager, Flatiron and Upper West Side branches | B.S. Finance & Management, '14 | sourced | — | **not a speaker ask** — partnership channel, see below | https://www.shu.edu/career-center/news/from-campus-to-career.html · https://www.shu.edu/career-center/news/partnership-powers-student-success-at-seton-hall.html |
 | Andrew Felbinger | Urban Innovation Fund (San Francisco) | Principal / venture capitalist, 8+ yrs, seed stage through three further fund raises. **Prior: four years an interest rate swaps trader at Barclays** (Global Capital Markets); then led value-add multi-family acquisitions at a real-estate PE fund (Castellan Real Estate Partners) | B.S. Economics, minor Sociology, Stillman — **Seton Hall valedictorian, 4.0 GPA.** Class year **CONTESTED '11 vs '12 — do not assert one**, see note | drafted | — | Kenneth to send (Draft P) | https://www.shu.edu/leadership/news/in-focus-with-andrew-felbinger.html · https://www.shu.edu/leadership/news/the-buccino-leadership-institute-connects-students-with-alum.html · https://www.urbaninnovationfund.com/andrewfelbinger |
 | Sandra L. Richards | Morgan Stanley Wealth Management | Managing Director; **Head of Global Sports & Entertainment** and **Head of the Segment Sales & Engagement Group**. At Morgan Stanley since 2007; prior the Jackie Robinson Foundation. **Title as published Nov 2022 — see freshness note** | **'97 (undergraduate) + '99 (graduate)** — Seton Hall prints her as "Sandra L. Richards '97, '99." Degree *subjects* are not printed anywhere; do not assert one | drafted | — | Kenneth to send (Draft T) — **warm: she panelled for Seton Hall students in Bethany Hall on Oct 25, 2022, unpaid** | https://shupirates.com/news/2022/11/4/h-a-l-l-program-seton-hall-holds-annual-student-athlete-leadership-forum |
+| Kevin Thomas Grier | **Bay Crest Partners, LLC** (Stamford, CT) — registered there since **09/30/2025** per FINRA BrokerCheck. **Do NOT say Mizuho — he left 09/2025** | 20+ yrs **securitized product sales**: MBS, ABS, RMBS, CMBS. Managing Director, Securitized Product Sales, **Mizuho Americas** Oct 2023–Sep 2025 (title as printed by Seton Hall Athletics, Oct 2024). Prior: Performance Trust Capital Partners (5 yrs, top producer, structured product sales), Cantor Fitzgerald, UBS. **Exact current title at Bay Crest is not published on any acceptable source — do not assert one** (Nzei handling) | B.S. Finance, Seton Hall; **BIG EAST scholar-athlete 2003 and 2004 → approx. class year 2004–05. NO year is asserted in any draft** | drafted | — | Kenneth to send (**Draft W**) — **warmest markets seat in the file: he panelled in BETHANY HALL, Oct 22 2024, unpaid** | https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/shupirates.com/documents/2024/10/17/Leadership_Forum_Brochure_2024.pdf · https://files.brokercheck.finra.org/individual/individual_4807055.pdf |
+| Aidan Kelly | Goldman Sachs Asset Management — **XIG (External Investing Group)** | Analyst | **Class of 2024, business** (Seton Hall / Buccino Leadership Institute) | drafted | — | Kenneth to send (**Draft X**) — **warm: sat on the annual Buccino in-person alumni panel, Fri Apr 4** | https://www.shu.edu/continuing-education/news/buccino-panel-discussion-hosts-leadership-alumni.html |
 | Dennis De Almeida | Brighthouse Financial | Managing Corporate Counsel — runs legal for the company's **$120 billion general account**. Prior: Simpson Thacher & Bartlett (rotated PE fund formation, M&A and capital markets, settled in private funds); summer associate on **MetLife's investments law team** | **Double alumnus** — B.S. Finance, minor Legal Studies, '11 (Stillman) + J.D., Seton Hall Law | drafted | — | Kenneth to send (Draft R) | https://www.shu.edu/leadership/news/in-focus-with-dennis-de-almeida.html |
+
+## 2026-08-04: two verified adds — and the first tier-1 SELL-SIDE seat with a documented yes in Bethany Hall
+
+Two net-new verified names, both from **surfaces nobody in this file had opened**, and both
+carrying a documented unpaid appearance at a Seton Hall alumni panel. Below the 5–10 target;
+not padded. The reason is the class-year wall recorded on 2026-08-03, re-confirmed twice this
+pass (see `unverified.md`). **What changed is not the volume — it is that the Nov 4 panel now
+has a headline it did not have this morning.**
+
+### Kevin Grier — securitized product sales, and the single best-matched invite in this CRM
+
+Seton Hall Athletics' **14th Annual Murray Leadership Forum, Tue Oct 22 2024, Bethany Hall,
+7:00–8:30 p.m.** seated three panelists. One was **Kevin Grier**, then a Managing Director in
+**Securitized Product Sales at Mizuho Americas**, with 20+ years in MBS/ABS/RMBS/CMBS and prior
+seats at **UBS, Cantor Fitzgerald and Performance Trust Capital Partners**, where the brochure
+calls him a top producer in structured product sales.
+
+Why he outranks every other cold or semi-warm name for the Nov 4 panel:
+
+1. **He is tier 1 on the target-seat list — sell-side sales.** Every other "warm" name in this
+   file is wealth (Richards), DCM (Kruse), VC (Felbinger) or legal (De Almeida). Grier is the
+   desk itself.
+2. **He has already done the fund's exact event.** Same building, same 45-minute panel + Q&A +
+   small-group networking structure, same university, unpaid, 21 months ago. Nothing is being
+   asked of him that he has not already agreed to once.
+3. **He is a Seton Hall athlete-to-Wall-Street story**, like Nzei — the "reachable from here"
+   narrative that works on a freshman-heavy room.
+4. **He complements Glory rather than duplicating her.** She is securitization on the
+   *structuring/issuance* side at Morgan Stanley; he is *distribution*. If both ever sat on one
+   panel it would be the best markets evening this fund could run.
+
+**Two hard handling rules, both of which a careless draft would break.**
+
+- **He is no longer at Mizuho.** FINRA BrokerCheck (CRD# 4807055) shows Mizuho Securities USA
+  **10/2023–09/2025** and registration with **BAY CREST PARTNERS, LLC** (Stamford, CT) since
+  **09/30/2025**. The Seton Hall brochure is 21 months old and its firm line is now wrong.
+  Bay Crest publishes no team page that an automated fetch could reach, so **his current title
+  is unconfirmed** — this is the Nzei case exactly: current firm from BrokerCheck, seat
+  described by career rather than by an asserted title. **Draft W names neither firm.**
+- **No class year exists in any source.** The brochure gives "BIG EAST scholar athlete in 2003
+  and 2004," which supports an approximate 2004–05 class year and nothing more. Same handling
+  as Felbinger: the gate is satisfied by degree + approximate year; **the draft asserts no
+  year at all.**
+
+### Aidan Kelly '24 — Goldman Sachs Asset Management, XIG, and the cheapest yes in the file
+
+Seton Hall's own article on the **annual Buccino alumni panel (Friday, April 4)** prints him as
+"a 2024 business graduate, who is an Analyst with **Goldman Sachs Asset Management XIG**."
+Class year, degree area, firm, title and a documented unpaid panel appearance, all in one
+university-published sentence — the cleanest gate clearance since Richards.
+
+**XIG is Goldman's external investing group: it allocates to and diligences outside managers.**
+That is nearly a job description for what the fund's analysts do with a $155k book, one very
+large step up. And he is **two years out of Seton Hall**, which makes him the one name in this
+file who can answer "what did you actually do in your sophomore year" with something the room
+can copy on Monday. He is a *freshman-ambassador* asset as much as a speaker asset.
+
+He is junior, so he is not the billing. He is the third chair and the recruiting-realism voice —
+and he is the least likely person in this file to say no.
+
+**Note the year of the panel is not printed in the article body.** April 4 last fell on a Friday
+in 2025. Draft X says "the Buccino alumni panel last April" and asserts no year.
 
 ## 2026-08-03: one verified add, five rejected at the gate — and a THIRD panel precedent
 

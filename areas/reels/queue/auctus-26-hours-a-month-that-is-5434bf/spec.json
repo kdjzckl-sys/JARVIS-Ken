@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "26 hours a month. That is what a boutique advisory firm ops associate spends manually pulling CRM notes and pipeline data into the weekly client report.",
+  "stat": {
+    "value": "26 hrs/mo",
+    "label": "ops associate hours manually pulling CRM data into the weekly client pipeline report — boutique financial advisory firm",
+    "imagePrompt": "dark cinematic overhead of a slim closed laptop on a dark matte desk with a single white sheet beside it, cold overhead beam, no faces, minimal"
+  },
+  "outro": "Comment the weekly report your team assembles from three different tools. I will show you the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "26 hours a month is one ops week — spent moving data between systems that were never designed to talk.\nThey thought they needed a faster associate. They had a seam problem.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#financialadvisory",
+    "#wealthmanagement",
+    "#opsautomation",
+    "#agenticAI",
+    "#businessops"
+  ]
+}
