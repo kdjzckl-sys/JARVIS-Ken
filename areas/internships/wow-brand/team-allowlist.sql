@@ -35,15 +35,15 @@ select email, note from allowed_emails order by email;
 
 
 -- ─────────────────────────────────────────────────────────────────────────────
--- SEPARATE DECISION, NOT RUN ABOVE: three non-team addresses currently hold
--- access to 355 NY business owners' names, direct phones and emails.
---
---   astanwa@gmail.com          -- a friend's account; you are migrating OFF it.
---                                 Removed from the allowlist on 2026-07-13, then
---                                 came back with the Neon seed.
---   kdjzck.l@gmail.com         -- the Neon org owner account.
---   kenneth.lionel73@gmail.com -- your personal address.
---
--- Uncomment what you actually want revoked. Access removal is your call, not mine.
---
--- delete from allowed_emails where email = 'astanwa@gmail.com';
+-- REVOCATION — authorized by Kenneth 2026-08-04, live in this script.
+-- astanwa@gmail.com is a friend's account he is migrating off; it was removed from
+-- the allowlist on 2026-07-13 and came back with the Neon seed. It currently holds
+-- read access to 355 NY business owners' names, direct phones and emails.
+
+delete from allowed_emails where email = 'astanwa@gmail.com';
+
+-- LEFT IN PLACE deliberately — both are Kenneth's own:
+--   kdjzck.l@gmail.com         -- the Neon org owner account
+--   kenneth.lionel73@gmail.com -- his personal address
+
+select email, note from allowed_emails order by email;

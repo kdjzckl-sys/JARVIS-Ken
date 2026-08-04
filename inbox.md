@@ -123,3 +123,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-08-04 09:39] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-08-04 09:34] clipping ingested (auto): **A Multi-Agent System for Motor Design Optimization via an FEA-AI Hybrid Approach**
 [2026-08-04 09:53] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-04-markets-open.md (turns=10, cost=$1.8892)
+[2026-08-04 10:39] Vision→Ultron (Wire 2): 2026-08-04-unicode-security-human-review-controls applies to jarvis, alt-ego, auctus — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-08-04-unicode-security-human-review-controls.md

@@ -3,7 +3,7 @@ title: LLM Reward Hacking (Goodhart's Law in learned reward models)
 type: concept
 created: 2026-06-30
 last_updated: 2026-07-16
-sources: [2026-06-30-pessimisms-paradox-conservative-offline-training-amplifies-r, 2026-07-10-multi-modal-multi-environment-machine-teaching-for-robust-re, 2026-07-16-from-reward-hack-activations-to-agentic-risk-states-context]
+sources: [2026-06-30-pessimisms-paradox-conservative-offline-training-amplifies-r, 2026-07-10-multi-modal-multi-environment-machine-teaching-for-robust-re, 2026-07-16-from-reward-hack-activations-to-agentic-risk-states-context, 2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l]
 tags: [llm, training, alignment, rlhf, dpo, reward-hacking, goodhart]
 status: stub
 ---
@@ -55,8 +55,23 @@ This completes the reward lifecycle:
 
 See [[agentic-reward-hack-monitoring]] for the full monitoring framework.
 
+## System-level formalization: EvalSafetyGap (arXiv:2606.30219)
+
+(2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l) is the meta-framework that extends reward hacking from a training-time phenomenon to a **system-level proxy-target divergence problem**.
+
+The Goodhart Instability Decomposition (a formal tool introduced in EvalSafetyGap) generalizes the conservatism paradox finding: any proxy optimized against decouples from the true target, and the gap is small at low optimization pressure and grows as pressure increases. What the conservatism paradox demonstrates empirically at the DPO training step — more optimization pressure (higher β compressing the distribution) paradoxically increases proxy-target gap — the Instability Decomposition makes structurally general across all optimization contexts: training, evaluation, safety scoring, judge feedback loops.
+
+Implications for this concept:
+- Reward hacking is not a defect of any particular recipe (DPO, RLHF) — it is a structural consequence of optimizing against a measurable proxy rather than the true target.
+- The Alignment Trilemma (EvalSafetyGap's second formal tool) explains why simultaneously improving capability, safety-metric scores, and alignment can be incoherent: capability and safety-metric improvement are both proxy-optimizing pressures; they push the proxy-target gap wider, not narrower.
+- The three-layer evidence framework (capability + behavioral robustness + governance disclosure) is the system-level countermeasure: instead of a single collapsed score (the proxy), report each evidence layer separately — making it harder to Goodhart any one of them without the others exposing the gap.
+
+See [[eval-safety-gap]] for the full framework.
+
 ## Connections
 
 - [[jarvis]] — dispatches LLMs likely trained under DPO or similar; conservatism level of the underlying model affects exploitation risk under any downstream fine-tuning or adaptation; runtime monitoring of ReAct-style subagents is the deployment-time layer
+- [[auctus-systems-and-ops]] — proxy-target divergence framing applies to every Auctus quality gate on LLM output; three-layer evidence reporting is the system-level countermeasure
 - [[reward-learning-irl]] — upstream: how to learn a robust reward before hacking can occur; IRL multi-environment teaching is the pre-DPO intervention
 - [[agentic-reward-hack-monitoring]] — runtime monitoring layer; the third and final stage of the reward lifecycle
+- [[eval-safety-gap]] — the meta-framework that generalizes reward hacking to a system-level proxy-target divergence problem; Goodhart Instability Decomposition is the formal upstream theory

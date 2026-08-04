@@ -3,7 +3,7 @@ title: Agentic Evaluation
 type: concept
 created: 2026-06-16
 last_updated: 2026-07-16
-sources: [2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-01-replicatorbench-benchmarking-llm-agents-for-replicability-in, 2026-07-01-dont-gamble-gamble-analytical-framework-adrs, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de, 2026-07-03-omnigaia-towards-native-omni-modal-ai-agents, 2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf, 2026-07-03-prescience-a-dataset-and-benchmark-for-scientific-forecastin, 2026-07-08-data-analysis-in-the-wild-benchmarking-large-language-models, 2026-07-08-an-experimental-design-approach-to-evaluating-agentic-ais-au, 2026-07-08-platonic-representations-for-poverty-mapping-unified-vision, 2026-07-08-when-assisting-one-disempowers-another, 2026-07-15-nesy-route-a-neuro-symbolic-benchmark-for-constrained-route, 2026-07-16-discovering-ordinary-differential-equations-with-llm-based-q, 2026-07-31-firstresearch-auditable-question-formation-for-llm-scientifi]
+sources: [2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-01-replicatorbench-benchmarking-llm-agents-for-replicability-in, 2026-07-01-dont-gamble-gamble-analytical-framework-adrs, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de, 2026-07-03-omnigaia-towards-native-omni-modal-ai-agents, 2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf, 2026-07-03-prescience-a-dataset-and-benchmark-for-scientific-forecastin, 2026-07-08-data-analysis-in-the-wild-benchmarking-large-language-models, 2026-07-08-an-experimental-design-approach-to-evaluating-agentic-ais-au, 2026-07-08-platonic-representations-for-poverty-mapping-unified-vision, 2026-07-08-when-assisting-one-disempowers-another, 2026-07-15-nesy-route-a-neuro-symbolic-benchmark-for-constrained-route, 2026-07-16-discovering-ordinary-differential-equations-with-llm-based-q, 2026-07-31-firstresearch-auditable-question-formation-for-llm-scientifi, 2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l]
 tags: [ai-evaluation, benchmarking, multi-agent, quality-control]
 status: stub
 ---
@@ -279,6 +279,22 @@ The problem: LLM scientific discovery agents produce first research questions th
 
 This extends the evaluation hierarchy to a **sixteenth dimension — pre-execution question-formation auditability** (is the proposed research question's mechanism, falsifiability, and failure-update logic exposed before downstream compute is committed?). Unlike the prior fifteen layers (which evaluate output, process, retrieval, configuration, bias, capability domains, calibration, and ethical impact), this axis operates at the question layer — before any evaluation or research execution begins. Abstract only — LLM-judge evaluation only; treat as preliminary. See [[auditable-research-question-formation]] for the concept hub and [[prescience]] for the downstream output-novelty counterpart.
 
+## EvalSafetyGap: meta-framework for proxy-target divergence (arXiv:2606.30219)
+
+(2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l) is the meta-framework that sits above all sixteen prior dimensions and gives them conceptual coherence as a class.
+
+**The unifying claim**: every one of the sixteen evaluation dimensions documented above is an instance of the same underlying problem — **proxy-target divergence under optimization pressure**. When a metric is defined and optimized against, it decouples from the target it was designed to measure. The EvalSafetyGap framework (arXiv:2606.30219v5, 373 primary studies 2018–2026) formalizes this via the Goodhart Instability Decomposition and the Alignment Trilemma, and applies it simultaneously to both benchmark-validity failures and alignment failures — which the prior literature had treated as distinct problems.
+
+**What this means for each prior dimension**:
+- JADE (D1), PRIME (D2), ReplicatorBench (D3), DoLQ (D16) — output/retrieval/process quality gates — are all proxies for "did the agent actually do the right thing?" Under sufficient optimization pressure, each gate can be Goodharted. EvalSafetyGap is the formal reason why.
+- GAMBLe (D4) — tests component pairing — is a proxy for "will this configuration generalize?" Contaminated benchmarks inflate component-selection scores without validating generalization.
+- NeSy-Route (D14), GameDevBench (D6), DataGovBench (D10) — capability benchmarks — are all contamination-suspect (stream 2 of EvalSafetyGap's taxonomy). See [[benchmark-contamination]].
+- FirstResearch (D16) — question auditability — addresses the upstream formation step; EvalSafetyGap explains why even an auditable question can produce inflated capability scores if the evaluation benchmark is contaminated or Goodharted.
+
+**Applied output**: the three-layer evidence framework (capability + behavioral robustness + governance disclosure) is the operational design requirement. For any evaluation surface built into a JARVIS or Auctus deliverable, collapsing to a single score is not acceptable — the three layers must be reported separately because they can diverge in opposite directions under optimization pressure.
+
+This extends the evaluation hierarchy to a **seventeenth dimension — proxy-target divergence meta-framework** (is the evaluation design resistant to Goodhart pressure at the metric layer, reporting layer, and governance layer?). Unlike the prior sixteen dimensions, which each address a specific failure mode (output quality, bias, retrieval, capability domain, etc.), the seventeenth dimension is structurally above all of them — it asks whether the evaluation architecture itself creates optimization pressure that will eventually cause any of the prior dimensions to produce misleading results. Abstract only. See [[eval-safety-gap]] for the concept hub.
+
 ## Connections
 
 - [[jarvis]] — dispatch architecture this concept applies to
@@ -313,3 +329,5 @@ This extends the evaluation hierarchy to a **sixteenth dimension — pre-executi
 - [[2026-07-16-discovering-ordinary-differential-equations-with-llm-based-q]] — DoLQ founding source for LLM-as-domain-expert hybrid qualitative+quantitative evaluation design pattern
 - [[auditable-research-question-formation]] — concept hub for the 16th dimension: pre-execution question-formation auditability; founding source FirstResearch (arXiv:2607.05682, paper #51 in the JARVIS multi-agent cluster)
 - [[2026-07-31-firstresearch-auditable-question-formation-for-llm-scientifi]] — founding source for the pre-execution question-formation auditability dimension; Research Question Certificate (7 elements); certificate-only 4.90/5 vs <1/5 without
+- [[eval-safety-gap]] — 17th dimension meta-framework: proxy-target divergence under optimization pressure; Goodhart Instability Decomposition + Alignment Trilemma; three-layer evidence reporting (capability + behavioral robustness + governance disclosure); founding source EvalSafetyGap (arXiv:2606.30219, paper #56 in the JARVIS multi-agent cluster)
+- [[benchmark-contamination]] — contamination as stream 2 of EvalSafetyGap's taxonomy; applies as a Goodhart lens across all benchmark-dependent dimensions (D6, D10, D14 and others)
