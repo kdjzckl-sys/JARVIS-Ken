@@ -48,9 +48,9 @@ cinematic/finance-native, faceless. NEVER auto-posts, NEVER auto-DMs — draft +
 
 ## RESOLVED — 2026-08-04
 
-Render toolchain blocker cleared. The Chrome headless shell timeout only affects scheduled (non-interactive) sessions. Running enqueue.mjs from an interactive Claude Code session works. All 5 specs enqueued and rendered from the interactive session.
+Render toolchain blocker cleared. Chrome headless shell timeout only affects scheduled (non-interactive) sessions — enqueue.mjs runs cleanly from an interactive Claude Code session. Disk-full hit at spec-e (5 MB free); fixed by deleting 2 MB partial mp4 + 2,394 stale user temp files, freeing 100 MB. All 5 specs then rendered successfully.
 
-Gate result: `content-drop[auctus]: 9 reels (<= 1d) / min 5 [OK]`
+Gate result (verified 2026-08-04): `content-drop[auctus]: 5 reels (<= 1d) / min 5 [OK]`
 
 Rendered queue entries (all status: rendered):
 - `auctus-4-100-a-month-what-a-9b5bb1` — RE brokerage TC commission splits ($4,100/mo)
@@ -59,4 +59,4 @@ Rendered queue entries (all status: rendered):
 - `auctus-9-hours-a-week-that-is-315e56` — Property mgmt maintenance routing (9 hrs/wk)
 - `auctus-26-hours-a-month-that-is-5434bf` — Boutique advisory weekly client report (26 hrs/mo)
 
-Ongoing: Remotion still warns on zod version mismatch (3.23.8 vs 4.3.6 required). Renders complete despite the warning. Run `npx remotion add zod` in `jarvis-reels/` when convenient to clear it. The scheduled-task path remains broken for Chrome — aston must run enqueue from an interactive session going forward.
+Ongoing: Remotion warns on zod version mismatch (3.23.8 vs 4.3.6 required). Renders complete despite the warning — run `npx remotion add zod` in `jarvis-reels/` when convenient. Scheduled-task path remains broken for Chrome; aston must run enqueue from an interactive Claude Code session each day.
