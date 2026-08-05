@@ -139,3 +139,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-04 20:17] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-04-markets-postclose.md (turns=6, cost=$1.2049)
 - [2026-08-04 20:18] clipping ingested (auto): **Federal Reserve Board announces approval of the application by Coastal Bend Bancshares, Inc.**
 [2026-08-04T20:23:18] [P1] ultron escalation — jarvis: Calendar MCP: no sanitizer on third-party calendar text reaching the model; notify_attendees silently ignored on Microsoft writes  Brief: JARVIS/wiki/raw/agents/ultron/2026-08-04-calendar-mcp.md
+[2026-08-04 20:32] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-04-markets-postclose.md (turns=6, cost=$1.7547)

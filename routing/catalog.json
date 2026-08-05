@@ -1,0 +1,108 @@
+{
+  "_comment": "Available routes the council may assign. Edited by hand when a model ships or a lane clears Ultron. Prices are USD per 1M tokens, sourced from docs/token-optimization.md (current 2026-07) - re-verify on any model launch.",
+  "updated": "2026-08-04",
+
+  "lanes": {
+    "anthropic": {
+      "status": "live",
+      "carries": ["A", "B"],
+      "transport": "native Claude Code / claude -p, no base-URL override",
+      "notes": "The only lane cleared for Class A. Default for everything."
+    },
+    "omniroute": {
+      "status": "not_installed",
+      "carries": ["B"],
+      "transport": "local gateway, Anthropic-compatible endpoint at http://localhost:20128/v1",
+      "blocked_on": [
+        "OmniRoute not installed on this box",
+        "Ultron audit of the gateway + the specific provider set (CLAUDE.md 6)",
+        "per-workload env isolation so no Class A dispatch can reach it"
+      ],
+      "notes": "Gateway is local, zero-telemetry, credentials encrypted at rest. The RISK IS DOWNSTREAM: the free providers it routes to receive the prompt body, commonly train on inputs, and include PRC-jurisdiction endpoints (Z.AI GLM, Baidu ERNIE). Hence Class B only, forever."
+    },
+    "local": {
+      "status": "live",
+      "carries": ["A", "B", "C"],
+      "transport": "no LLM - PowerShell / Python / deterministic projection",
+      "notes": "The cheapest route in the catalog. Always check this one first."
+    }
+  },
+
+  "routes": {
+    "opus-5": {
+      "lane": "anthropic",
+      "model": "claude-opus-5",
+      "in_per_mtok": 5.0,
+      "out_per_mtok": 25.0,
+      "context": "1M",
+      "fit": "judge, verify, security audit, hard multi-step reasoning, the council seats themselves",
+      "default_effort": "high"
+    },
+    "sonnet-5": {
+      "lane": "anthropic",
+      "model": "claude-sonnet-5",
+      "in_per_mtok": 3.0,
+      "out_per_mtok": 15.0,
+      "context": "1M",
+      "fit": "the workhorse - most agent execution, build loops, content production, research synthesis",
+      "default_effort": "medium",
+      "note": "Intro pricing $2 in / $10 out through 2026-08-31."
+    },
+    "haiku-4-5": {
+      "lane": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "in_per_mtok": 1.0,
+      "out_per_mtok": 5.0,
+      "context": "200K",
+      "fit": "classify, extract, route, triage, mechanical passes, speed-critical",
+      "default_effort": "low",
+      "note": "200K context only - not for loops that carry a large repo prefix."
+    },
+    "fable-5": {
+      "lane": "anthropic",
+      "model": "claude-fable-5",
+      "in_per_mtok": 10.0,
+      "out_per_mtok": 50.0,
+      "context": "1M",
+      "fit": "explicitly chosen only, hardest long-horizon work",
+      "default_effort": "high",
+      "note": "NOT the default upgrade. Requires a named eval showing Opus 5 was insufficient."
+    },
+    "script": {
+      "lane": "local",
+      "model": null,
+      "in_per_mtok": 0.0,
+      "out_per_mtok": 0.0,
+      "fit": "deterministic projection, rendering, aggregation, file moves - anything with a right answer",
+      "default_effort": null
+    },
+
+    "_staged_omniroute": {
+      "_comment": "Inert until lanes.omniroute.status == 'live'. resolve.ps1 refuses to emit these while the lane is not live. Values are OmniRoute's documented request-level selectors.",
+      "or-cheap": {
+        "lane": "omniroute",
+        "model": "auto/cheap",
+        "fit": "Class B bulk drafting where quality floor is low and output is reviewed anyway",
+        "default_effort": null
+      },
+      "or-fast": {
+        "lane": "omniroute",
+        "model": "auto/fast",
+        "fit": "Class B latency-sensitive mechanical passes",
+        "default_effort": null
+      },
+      "or-coding": {
+        "lane": "omniroute",
+        "model": "auto/coding",
+        "fit": "Class B scratch/throwaway code on non-proprietary surfaces only",
+        "default_effort": null
+      }
+    }
+  },
+
+  "batch": {
+    "_comment": "Not a route - a modifier. Halves token cost on any anthropic route for work that tolerates up to 1h latency. Stacks with caching. Key results by custom_id, never by position.",
+    "eligible": "overnight enrichment, bulk classification, any queue where 'within the hour' is fine",
+    "discount": 0.5
+  }
+}
