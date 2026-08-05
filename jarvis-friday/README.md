@@ -5,7 +5,7 @@ keypress — invisible to whatever you are screen-sharing. Same idea as Cluely,
 built into JARVIS instead of being a separate silo, so mid-call it can reach the
 calendar, the vault, and every other connector the fleet already runs.
 
-Status: **built and verified on this box.** 84 selftest checks green, capture
+Status: **built and verified on this box.** 90 selftest checks green, capture
 live on both channels, both answer lanes measured end to end. Not yet
 Ultron-gated.
 
@@ -97,7 +97,7 @@ or directly:
 ```powershell
 ..\jarvis-voice\.venv\Scripts\python.exe -m friday
 ..\jarvis-voice\.venv\Scripts\python.exe -m friday --devices   # audio device report
-..\jarvis-voice\.venv\Scripts\python.exe selftest.py           # 84 checks, no keys, no network
+..\jarvis-voice\.venv\Scripts\python.exe selftest.py           # 90 checks, no keys, no network
 ```
 
 ## Using it
@@ -154,6 +154,17 @@ If no loopback device exists, **FRIDAY runs mic-only and says so** — an orange
 banner on the HUD, `hearing_other_side: false` on `/status`, and a line in the
 recap stating it reflects only Kenneth's side of the call. It never presents a
 half-heard meeting as a whole one.
+
+## Untrusted calendar text
+
+Anyone who can send Kenneth an invite controls the title, location and
+description of an event on his calendar. The calendar server fences that text as
+`«untrusted:NONCE»…«/untrusted:NONCE»` so a meeting invite cannot issue
+instructions to the model. FRIDAY keeps that boundary intact in both directions:
+the fence and the server's legend go **into** the prompt (that is what marks the
+text as data), and `unfence()` strips the markers for anything human-facing — the
+HUD title and the transcript filename. Two accessors, `note()` and `title()`,
+because collapsing them into one is exactly how a boundary like this gets lost.
 
 ## Cost posture
 
@@ -221,7 +232,7 @@ in `jarvis-voice`, was out of scope for this build, and is deliberately not made
 
 ```
 config.yaml            every knob, every default documented
-selftest.py            84 checks — no keys, no network, no audio device needed
+selftest.py            90 checks — no keys, no network, no audio device needed
 friday/
   app.py               wire-up: HUD on the main thread, everything else behind it
   session.py           the state machine — arm, transcribe, answer, recap

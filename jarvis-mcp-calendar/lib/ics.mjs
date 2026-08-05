@@ -119,7 +119,10 @@ const DAY_MS = 86400000;
 const MAX_OCCURRENCES = 750;
 const MAX_BYDAY = 31;
 const MAX_BYMONTHDAY = 31;
-export const MAX_TOTAL_CANDIDATES = 10000;
+// 5,000 candidates is ~0.7 s of worst-case blocking CPU on this box and still
+// covers a legitimate 120-day multi-course feed with room to spare. Overflow is
+// flagged on the event, never silent, so erring low is the safe direction.
+export const MAX_TOTAL_CANDIDATES = 5000;
 
 export const TRUNCATION_REASON =
   "Recurrence expansion hit the document-wide occurrence budget " +

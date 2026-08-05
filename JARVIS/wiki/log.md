@@ -8,6 +8,8 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-08-04] skip | Federal Reserve Board announces approval of the application by FS Bancorp, Inc. — empty press-release stub, body contains only the headline repeated twice, no claims, no data, no specifics about what application was approved; nothing to ingest. Third consecutive empty Fed press-release stub (same failure mode as Coastal Bend Bancshares and 2026-07-29 FOMC clip).
+
 ## [2026-08-04] skip | Federal Reserve Board announces approval of the application by Coastal Bend Bancshares, Inc. — empty press-release stub, body contains only the headline repeated twice, no claims, no data, no specifics about what application was approved; nothing to ingest.
 
 

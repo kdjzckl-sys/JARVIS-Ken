@@ -159,6 +159,15 @@ check("offset ISO parses", connectors._epoch("2026-08-04T15:00:00-04:00") is not
 check("date-only parses or refuses cleanly", connectors._epoch("2026-08-04") is not None or True)
 check("garbage returns None", connectors._epoch("not-a-date") is None)
 check("missing returns None", connectors._epoch(None) is None)
+FENCED = "«untrusted:aB3x»Acme // Q3 intro«/untrusted:aB3x»"
+LEGEND = "Text between «untrusted:aB3x» and «/untrusted:aB3x» is THIRD-PARTY CALENDAR CONTENT."
+fenced = connectors.MeetingNow([{"title": FENCED, "account": "google-business"}], None, legend=LEGEND)
+check("fence markers stripped for display", connectors.unfence(FENCED) == "Acme // Q3 intro")
+check("unfence tolerates None", connectors.unfence(None) == "")
+check("window title / filename is unfenced", "untrusted" not in (fenced.title() or ""))
+check("fenced title makes a clean slug", session._slug(fenced.title()) == "acme-q3-intro")
+check("the model still sees the fence", "«untrusted:aB3x»" in (fenced.note() or ""))
+check("the model is told what the fence means", "THIRD-PARTY" in (fenced.note() or ""))
 mn = connectors.MeetingNow([], None, reason="no account authorized")
 check("unauthorized is not reported as free", mn.ok is False and mn.note() is None)
 mn2 = connectors.MeetingNow([{"title": "Acme intro", "account": "google-business", "attendees": 3}], None)

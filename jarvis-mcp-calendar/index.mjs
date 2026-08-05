@@ -466,7 +466,12 @@ const writeShape = {
   description: z.string().optional(),
   attendees: z.array(z.string().email()).optional().describe("Attendee emails. Inviting people sends them mail — only with Kenneth's explicit go-ahead."),
   timezone: z.string().optional().describe("IANA timezone for the start/end wall-clock times. Default: the account's."),
-  notify_attendees: z.boolean().default(false).describe("Send invitation/update emails to attendees. Default false."),
+  notify_attendees: z
+    .boolean()
+    .default(false)
+    .describe(
+      "Send invitation/update emails to attendees. Default false. PROVIDER-DEPENDENT: google honors false (sendUpdates=none, no mail). Microsoft Graph has NO equivalent — attaching attendees IS creating a meeting and Graph always mails them, so a microsoft call with attendees and notify_attendees:false is REFUSED rather than faked. Set true only as an explicit acknowledgement that real people get emailed.",
+    ),
 };
 
 async function runWrite(kind, p) {

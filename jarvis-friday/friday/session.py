@@ -368,7 +368,8 @@ class Session:
             if snap:
                 self.calendar = snap
                 if snap.ok and self.state == IDLE and snap.current:
-                    self.arm("calendar", title=str(snap.current[0].get("title") or "Meeting"))
+                    # unfenced: this becomes a window title and a filename
+                    self.arm("calendar", title=snap.title() or "Meeting")
             self._stop.wait(max(30, self.cfg.trigger.calendar_poll_seconds))
 
 

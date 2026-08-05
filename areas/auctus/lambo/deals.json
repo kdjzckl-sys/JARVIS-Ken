@@ -8964,7 +8964,9 @@
       },
       "channels": {
         "phone": "201-320-4335",
-        "phone_verified": true
+        "phone_verified": true,
+        "email": "eric.leventhal@compass.com",
+        "drafted": true
       },
       "notes": "Direct line; Compass franchise | phone_source: company website Â· Signal: Compass back-office overlay Â· src: https://thepintorealestategroup.com/agents/eric-leventhal Â· Jersey City NJ 07302, NJ",
       "created": "2026-06-30",
@@ -16132,7 +16134,9 @@
       },
       "channels": {
         "phone": "(718) 442-2880",
-        "phone_verified": true
+        "phone_verified": true,
+        "email": "gkwonica@wonicarealtors.com",
+        "drafted": true
       },
       "notes": "Owner George Wonica Sr. Brokerage+appraisal = data-heavy ops. office line. SI=virgin. NAME-ONLY. Net-new vs master. Â· Signal: name-only (no signal) - family SI brokerage + in-house appraisal (data-heavy ops); FARE Act segment tailwind Â· src: wonicarealtors.com Â· BMW fit 4 / signal 2 / reach 4 Â· Staten Island, NY",
       "created": "2026-06-30",

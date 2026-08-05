@@ -13,6 +13,7 @@ An unreadable calendar is never reported as an empty one.
 """
 from __future__ import annotations
 
+import re
 import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -22,26 +23,49 @@ from typing import Any
 from .mcpclient import McpError, StdioMcpClient, load_servers
 
 
+# The calendar server fences third-party text as «untrusted:NONCE»…«/untrusted:NONCE»
+# so a meeting invite from a stranger cannot issue instructions to the model.
+# That fencing must SURVIVE into the prompt and must NOT survive into a window
+# title or a filename, so there are two accessors, not one.
+_FENCE = re.compile(r"«/?untrusted:[^»]*»")
+
+
+def unfence(text: object) -> str:
+    """Human-facing form: markers removed, content unchanged. Never feed this
+    to the model — the fence is what marks it as data rather than instruction."""
+    return _FENCE.sub("", str(text or "")).strip()
+
+
 @dataclass
 class MeetingNow:
     current: list[dict]
     next: dict | None
     warning: str | None = None
     reason: str | None = None          # why nothing came back, when nothing did
+    legend: str | None = None          # the server's explanation of its fence
 
     @property
     def ok(self) -> bool:
         return self.reason is None
 
+    def title(self) -> str | None:
+        """For the HUD and the transcript filename — unfenced, display-safe."""
+        e = (self.current[0] if self.current else None) or self.next
+        return unfence(e.get("title")) if e else None
+
     def note(self) -> str | None:
-        """One line of calendar context to hand the brain."""
+        """One line of calendar context for the brain. Keeps the fence, and
+        carries the server's legend so the model knows what the fence means."""
         if self.current:
             e = self.current[0]
-            who = f", {e.get('attendees', 0)} attendees" if e.get("attendees") else ""
-            return f"In progress: \"{e.get('title')}\" ({e.get('account')}{who})."
-        if self.next:
-            return f"Next up: \"{self.next.get('title')}\" at {self.next.get('start')}."
-        return None
+            who = f", {e.get('attendees_count') or e.get('attendees') or 0} attendees" \
+                if (e.get("attendees_count") or e.get("attendees")) else ""
+            line = f"In progress: {e.get('title')} ({e.get('account')}{who})."
+        elif self.next:
+            line = f"Next up: {self.next.get('title')} at {self.next.get('start')}."
+        else:
+            return None
+        return f"{line}\n{self.legend}" if self.legend else line
 
 
 def _parse_iso(s: Any) -> datetime | None:
@@ -89,6 +113,7 @@ def calendar_snapshot(mcp_config: Path, grace_minutes: int = 5,
                         current=list(data.get("current") or []),
                         next=data.get("next"),
                         warning=data.get("warning"),
+                        legend=data.get("_untrusted_note"),
                     )
 
             if "calendar_list_events" not in tools:
@@ -133,4 +158,5 @@ def calendar_snapshot(mcp_config: Path, grace_minutes: int = 5,
     if not events and not warning and not data.get("accounts_checked"):
         return MeetingNow([], None, reason="no calendar account is authorized yet")
 
-    return MeetingNow(current=current, next=(upcoming[0] if upcoming else None), warning=warning)
+    return MeetingNow(current=current, next=(upcoming[0] if upcoming else None),
+                      warning=warning, legend=data.get("_untrusted_note"))

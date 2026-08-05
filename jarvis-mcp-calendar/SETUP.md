@@ -247,6 +247,13 @@ The legend says so out loud rather than implying they are trusted.
   base occurrence flagged `recurrence_unsupported: true` rather than expanded
   wrong. Google and Microsoft expand recurrence server-side, so this only affects
   `.ics` accounts.
+- ICS recurrence expansion is **bounded three ways**, because a feed operator
+  controls the bytes the parser eats: 750 outer iterations per VEVENT, 31 entries
+  per `BYDAY`/`BYMONTHDAY` list (after de-duplication), and a **document-wide
+  budget of 5,000 candidate dates**. A feed that exhausts the budget does not
+  come back silently short — every affected event carries
+  `recurrence_truncated: true` with a reason, and every VEVENT still appears at
+  least once. Narrow `time_min`/`time_max` if a legitimate feed ever trips it.
 - Microsoft refresh tokens rotate; the rotated one is held in memory for the
   process. If an account starts failing auth after a long idle, re-run
   `get-token.mjs`.
