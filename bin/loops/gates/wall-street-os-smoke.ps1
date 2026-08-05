@@ -99,8 +99,12 @@ try {
   Start-Sleep -Seconds 1
 
   # Force local backend so runtime checks are deterministic (seed file, no Neon/Supabase).
+  # AUTH_SECRET: NextAuth v5 requires a secret even with zero providers configured; supply a
+  # gate-only dummy so /api/auth/providers mounts cleanly without real OAuth creds.
   $savedBackend = $env:WSO_BACKEND; $savedDbUrl = $env:DATABASE_URL
+  $savedAuthSecret = $env:AUTH_SECRET
   $env:WSO_BACKEND = "local"; $env:DATABASE_URL = ""
+  $env:AUTH_SECRET = "gate-test-secret-not-for-production-use"
 
   $env:PORT = "$Port"
   $startExe = Join-Path $AppDir "node_modules\.bin\next.cmd"
@@ -133,12 +137,27 @@ try {
       if ($adv.StatusCode -eq 200) { Pass "advisory score route responded 200" }
       else { Fail ("advisory route returned HTTP " + $adv.StatusCode) }
     } catch { Fail ("advisory score route not built / errored: " + $_.Exception.Message) }
+
+    Step "Login page (GET /login) - auth shell renders with no provider creds"
+    try {
+      $login = Invoke-WebRequest -Uri ($base + "/login") -UseBasicParsing -TimeoutSec 20
+      if ($login.StatusCode -eq 200) { Pass "GET /login returned 200 (no-provider mode renders correctly)" }
+      else { Fail ("GET /login returned HTTP " + $login.StatusCode) }
+    } catch { Fail ("/login errored or unreachable: " + $_.Exception.Message) }
+
+    Step "Auth.js handler mounted (GET /api/auth/providers)"
+    try {
+      $prov = Invoke-WebRequest -Uri ($base + "/api/auth/providers") -UseBasicParsing -TimeoutSec 10
+      if ($prov.StatusCode -eq 200) { Pass "/api/auth/providers responded 200 (Auth.js route handler mounted)" }
+      else { Fail ("/api/auth/providers returned HTTP " + $prov.StatusCode) }
+    } catch { Fail ("/api/auth/providers errored or not mounted: " + $_.Exception.Message) }
   }
 }
 catch { Fail ("Gate aborted: " + $_.Exception.Message) }
 finally {
-  if ($null -ne $savedBackend) { $env:WSO_BACKEND = $savedBackend }
-  if ($null -ne $savedDbUrl)   { $env:DATABASE_URL = $savedDbUrl }
+  if ($null -ne $savedBackend)     { $env:WSO_BACKEND = $savedBackend }
+  if ($null -ne $savedDbUrl)       { $env:DATABASE_URL = $savedDbUrl }
+  if ($null -ne $savedAuthSecret)  { $env:AUTH_SECRET = $savedAuthSecret } else { Remove-Item Env:\AUTH_SECRET -ErrorAction SilentlyContinue }
 
   if ($server -and -not $server.HasExited) {
     Step "Teardown"
