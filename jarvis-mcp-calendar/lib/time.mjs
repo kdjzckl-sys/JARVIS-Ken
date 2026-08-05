@@ -6,10 +6,27 @@
  * (parsing an ICS wall-clock time, and rendering working hours for find_slot).
  */
 
+/**
+ * Constructing an Intl.DateTimeFormat is expensive (~0.5 ms) and
+ * wallClockToUTC builds two per call, twice — which is what made the ICS
+ * recurrence expander a CPU amplifier (see lib/ics.mjs occurrence budget).
+ * Formatters are stateless and reusable, so cache them per (kind, tz).
+ * The cache is bounded by the number of distinct IANA zones a feed names.
+ */
+const _dtf = new Map();
+function formatter(kind, tz, opts) {
+  const key = `${kind}|${tz}`;
+  let f = _dtf.get(key);
+  if (!f) {
+    f = new Intl.DateTimeFormat("en-US", { timeZone: tz, ...opts });
+    if (_dtf.size < 500) _dtf.set(key, f);
+  }
+  return f;
+}
+
 /** Offset (ms) of `tz` at instant `dateUTC`. Positive east of UTC. */
 export function tzOffsetMs(dateUTC, tz) {
-  const dtf = new Intl.DateTimeFormat("en-US", {
-    timeZone: tz,
+  const dtf = formatter("offset", tz, {
     hourCycle: "h23",
     year: "numeric",
     month: "2-digit",
@@ -36,8 +53,7 @@ export function wallClockToUTC(y, mo, d, h = 0, mi = 0, s = 0, tz = "UTC") {
 
 /** Wall-clock parts of `dateUTC` as seen in `tz`. */
 export function partsInTz(dateUTC, tz) {
-  const dtf = new Intl.DateTimeFormat("en-US", {
-    timeZone: tz,
+  const dtf = formatter("parts", tz, {
     hourCycle: "h23",
     weekday: "short",
     year: "numeric",

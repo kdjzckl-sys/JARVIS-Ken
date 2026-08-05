@@ -136,8 +136,27 @@ The Sunday `JARVIS-Content-Reflect` pass runs the judge-taste reflector, then th
 reflector, then prints which posted pieces still need an outcome logged. The loop is only as honest as
 the outcomes Kenneth feeds it — the pending-list nudge exists so a dead log gets noticed.
 
-**Flow:** post → `log-post.ps1 register` → (days later) `log-post.ps1 outcome -Id <id> -Calls <n>` →
-Sunday reflect turns it into `[GT]` lessons aston obeys on the next draft.
+**Flow:** mark the reel posted in the cockpit → the row is written automatically → (days later)
+`log-post.ps1 outcome -Id <id> -Calls <n>` → Sunday reflect turns it into `[GT]` lessons aston
+obeys on the next draft.
+
+Registration is a **side effect of the cockpit's `mark_posted` action** (`/api/reels/[id]`, via
+`lib/performance.ts`), writing to `areas/content/<brand>/performance.jsonl` — the same per-brand
+paths `reflect-content.ps1` already passes as `-Store`. It is idempotent by reel id and returns a
+`groundTruth` flag on the response rather than failing the review action.
+
+> **Why it moved.** For its first months this lane captured nothing: `performance.jsonl` sat at 0
+> bytes and not one `[GT]` lesson existed, so every ledger entry was judge-taste with no market
+> signal behind it. The cause was wiring, not discipline — `log-post.ps1 register` read a flat
+> `areas/content/auctus/drafts/post.md` that no part of the content pipeline writes, while the
+> content loop's own gate counts reels in `areas/reels/queue/`. The manual verb still exists for
+> posts that never pass through the cockpit.
+
+`log-post.ps1 backfill` records posts that went live before this was wired. It takes explicit
+values only — real `-Posted` date, real `-Draft` copy, real `-Calls` — and refuses a future or
+malformed date. Nothing is inferred, because a fabricated row teaches the loop a lie that then
+**overrides** judge-taste lessons. `reflect-gt` needs 2 call-bookers and 2 zero-call posts before
+it will contrast them, so backfill is the only way to cross that floor from history.
 
 ---
 

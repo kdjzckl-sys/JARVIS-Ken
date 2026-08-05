@@ -37,6 +37,7 @@ import * as icsfeed from "./lib/icsfeed.mjs";
 import { parseWhen, invertIntervals, labelInTz } from "./lib/time.mjs";
 import { busyIntervals, workingWindows } from "./lib/slots.mjs";
 import { extractJoin, classify, splitCurrentNext } from "./lib/meeting.mjs";
+import { sanitizeResult } from "./lib/untrusted.mjs";
 
 const PROVIDERS = { google, microsoft, ics: icsfeed };
 const DAY_MS = 86400000;
@@ -73,8 +74,25 @@ function providerFor(account) {
   return p;
 }
 
-function asText(value) {
-  const text = typeof value === "string" ? value : JSON.stringify(value, null, 2);
+/**
+ * THE OUTPUT BOUNDARY for third-party text.
+ *
+ * Every tool result goes through `sanitizeResult` (lib/untrusted.mjs) before it
+ * becomes model context: attacker-controlled event fields (title, location,
+ * organizer, description, url, attendee addresses, and the join url / passcode /
+ * dial-in that extractJoin scrapes out of a description) are stripped of
+ * control / zero-width / bidi characters and wrapped in a per-result nonce'd
+ * fence, with a `_untrusted_note` legend telling the model it is data, not
+ * instructions. Doing it here — not per-tool — means every tool that emits event
+ * text is covered, including the two meeting tools and anything added later.
+ *
+ * `sanitize: false` is ONLY for payloads composed entirely of the caller's own
+ * tool arguments (the write dry-run preview). There is no provider data in those,
+ * and fencing them would misrepresent Kenneth's own text as third-party.
+ */
+function asText(value, { sanitize = true } = {}) {
+  const payload = sanitize ? sanitizeResult(value) : value;
+  const text = typeof payload === "string" ? payload : JSON.stringify(payload, null, 2);
   return { content: [{ type: "text", text }] };
 }
 
@@ -456,6 +474,28 @@ async function runWrite(kind, p) {
   const gate = writeGate(account);
   const prov = providerFor(account);
 
+  // Microsoft Graph cannot suppress attendee invitation mail (no sendUpdates
+  // equivalent). Refuse BEFORE the gate branch so the dry-run preview refuses
+  // too — the whole point of P1-2 is that the preview must never claim
+  // notify_attendees:false was honored when it structurally cannot be.
+  if (account.provider === "microsoft") {
+    const refusal = microsoft.attendeeNotifyRefusal(p);
+    if (refusal) {
+      return asText(
+        {
+          refused: true,
+          would: kind,
+          account: account.id,
+          provider: "microsoft",
+          attendee_count: p.attendees.length,
+          notify_attendees: false,
+          error: refusal,
+        },
+        { sanitize: false },
+      );
+    }
+  }
+
   if (!gate.allowed) {
     const preview = account.provider === "google" ? google.buildBody(account, p, { partial: kind === "update" }) : p;
     return asText({
@@ -465,8 +505,17 @@ async function runWrite(kind, p) {
       account: account.id,
       calendar_id: p.calendar_id ?? account.calendars[0] ?? "primary",
       payload: preview,
-      note: "Nothing was written. To go live: set the account writable:true in config/calendar-accounts.json AND setx CALENDAR_ALLOW_WRITE 1.",
-    });
+      note: "Nothing was written. To go live: set the account writable:true in config/calendar-accounts.json AND set CALENDAR_ALLOW_WRITE=1.",
+      ...(p.attendees?.length
+        ? {
+            attendee_warning:
+              account.provider === "google"
+                ? `${p.attendees.length} attendee(s): Google honors notify_attendees (${p.notify_attendees ? "mail WILL be sent" : "sendUpdates=none, no mail"}).`
+                : `${p.attendees.length} attendee(s): this provider mails invitations and cannot suppress them.`,
+          }
+        : {}),
+      // Composed entirely of Kenneth's own tool arguments — no provider text.
+    }, { sanitize: false });
   }
 
   if (kind === "create" && (!p.title || !p.start || !p.end)) {

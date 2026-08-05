@@ -214,7 +214,38 @@ function buildBody(account, p) {
   return body;
 }
 
+/**
+ * Microsoft Graph has NO `sendUpdates=none` equivalent. Creating or updating an
+ * event that carries an `attendees` array IS creating a meeting, and Graph mails
+ * the invitations — there is no supported way to suppress that. Google honors
+ * `notify_attendees:false` correctly via `sendUpdates`; Graph cannot.
+ *
+ * So we refuse rather than pretend. A silently-ignored safety control is worse
+ * than an absent one: Kenneth would have read `notify_attendees: false` in the
+ * dry-run and believed nobody was emailed.
+ *
+ * Contract: on a microsoft account, create/update with >=1 attendee and
+ * `notify_attendees` falsy returns { ok:false, error } and makes NO network call.
+ * Setting `notify_attendees:true` is the explicit acknowledgement that real
+ * people receive mail.
+ *
+ * @returns {string|null} the refusal message, or null when the call is allowed.
+ */
+export function attendeeNotifyRefusal(p) {
+  const n = p?.attendees?.length ?? 0;
+  if (!n || p?.notify_attendees) return null;
+  return (
+    `Microsoft Graph always emails attendees on create/update — it has no sendUpdates=none, ` +
+    `so notify_attendees:false CANNOT be honored on a microsoft account. ` +
+    `Refusing: this call carries ${n} attendee(s) with notify_attendees:false. ` +
+    `Either set notify_attendees:true — an explicit acknowledgement that ${n} real ` +
+    `person/people will be emailed from Kenneth's account — or make the call with no attendees.`
+  );
+}
+
 export async function createEvent(account, p) {
+  const refusal = attendeeNotifyRefusal(p);
+  if (refusal) return { ok: false, error: refusal };
   const calPath = !p.calendar_id || p.calendar_id === "primary" ? "/me/calendar" : `/me/calendars/${p.calendar_id}`;
   const r = await call(account, "POST", `${calPath}/events`, { body: buildBody(account, p) });
   if (!r.ok) return r;
@@ -222,6 +253,8 @@ export async function createEvent(account, p) {
 }
 
 export async function updateEvent(account, p) {
+  const refusal = attendeeNotifyRefusal(p);
+  if (refusal) return { ok: false, error: refusal };
   const r = await call(account, "PATCH", `/me/events/${encodeURIComponent(p.event_id)}`, { body: buildBody(account, p) });
   if (!r.ok) return r;
   return { ok: true, data: normalize(account, p.calendar_id ?? "primary", r.data) };

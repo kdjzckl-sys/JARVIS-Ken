@@ -96,26 +96,92 @@ function parseByDay(token) {
 }
 
 const DAY_MS = 86400000;
+
+/**
+ * Recurrence blow-up guards. Ultron measured a 6.2 KB feed with a repeated
+ * BYDAY producing 26,000 events in 39.9 s of fully blocking CPU: MAX_OCCURRENCES
+ * bounded only the OUTER loop, the inner BYDAY/BYMONTHDAY loops were uncapped,
+ * and there was no document-wide ceiling — so a feed operator (or anyone who can
+ * add an event to a subscribed calendar) could hang the MCP server and the
+ * Claude Code tool call with it.
+ *
+ * Three guards now, not one:
+ *   MAX_OCCURRENCES        — per-VEVENT outer-loop iterations (unchanged)
+ *   MAX_BYDAY/MAX_BYMONTHDAY — inner-loop multipliers, after de-duplication
+ *   MAX_TOTAL_CANDIDATES   — document-wide budget over every candidate date the
+ *                            expander computes, across every VEVENT
+ *
+ * The budget counts CANDIDATES (each wallClockToUTC call), not emitted events —
+ * the cost is in generating dates, and a date outside the window costs the same
+ * as one inside it. Hitting it is never silent: affected events are flagged
+ * `recurrence_truncated`, same posture as `recurrence_unsupported`.
+ */
 const MAX_OCCURRENCES = 750;
+const MAX_BYDAY = 31;
+const MAX_BYMONTHDAY = 31;
+export const MAX_TOTAL_CANDIDATES = 10000;
+
+export const TRUNCATION_REASON =
+  "Recurrence expansion hit the document-wide occurrence budget " +
+  `(${MAX_TOTAL_CANDIDATES} candidate dates). This series is INCOMPLETE — occurrences are missing, ` +
+  "so this calendar must not be read as a full picture of availability. Narrow time_min/time_max, " +
+  "or treat the feed as hostile/malformed.";
+
+export const BYDAY_CAP_REASON =
+  `RRULE BYDAY/BYMONTHDAY list exceeded ${MAX_BYDAY} entries after de-duplication and was capped. ` +
+  "This series may be incomplete.";
+
+/** Dedupe + cap an attacker-controlled RRULE list before it becomes a multiplier. */
+function boundedList(raw, cap) {
+  const all = [...new Set(String(raw ?? "").split(",").map((s) => s.trim()).filter(Boolean))];
+  return { list: all.slice(0, cap), capped: all.length > cap };
+}
 
 /**
  * Expand one VEVENT into concrete occurrences overlapping [winStart, winEnd].
- * Returns [{ start: Date, end: Date }].
+ * @param budget {{remaining: number}} document-wide candidate budget, mutated.
+ * @returns {{occurrences: {start: Date, end: Date}[], truncated: boolean, bydayCapped: boolean}}
  */
-function expandRecurrence(ev, winStart, winEnd) {
+function expandRecurrence(ev, winStart, winEnd, budget) {
   const durMs = Math.max(0, ev.end.getTime() - ev.start.getTime());
   const first = { start: ev.start, end: ev.end };
-  if (!ev.rrule) {
-    return ev.start.getTime() < winEnd && ev.end.getTime() > winStart ? [first] : [];
-  }
+  const overlapsWindow = ev.start.getTime() < winEnd && ev.end.getTime() > winStart;
+  const baseResult = (truncated = false, bydayCapped = false) => ({
+    occurrences: overlapsWindow ? [first] : [],
+    truncated,
+    bydayCapped,
+  });
+
+  if (!ev.rrule) return baseResult();
+
+  // Budget already spent by earlier VEVENTs: emit the base occurrence flagged,
+  // rather than dropping the event silently.
+  if (budget.remaining <= 0) return baseResult(true);
 
   const r = ev.rrule;
   const freq = String(r.FREQ || "").toUpperCase();
   const interval = Math.max(1, +(r.INTERVAL || 1));
   const count = r.COUNT ? +r.COUNT : null;
   const until = r.UNTIL ? parseIcsDate(r.UNTIL, {}, ev.tz).date : null;
-  const byDay = (r.BYDAY ? r.BYDAY.split(",") : []).map(parseByDay).filter(Boolean);
-  const byMonthDay = r.BYMONTHDAY ? r.BYMONTHDAY.split(",").map(Number) : [];
+  const bdList = boundedList(r.BYDAY, MAX_BYDAY);
+  const bmdList = boundedList(r.BYMONTHDAY, MAX_BYMONTHDAY);
+  const byDay = bdList.list.map(parseByDay).filter(Boolean);
+  const byMonthDay = bmdList.list.map(Number).filter((n) => Number.isFinite(n) && n !== 0);
+  const bydayCapped = bdList.capped || bmdList.capped;
+  let truncated = false;
+
+  /**
+   * Charge one candidate date to the document budget. False = stop expanding.
+   * Every wallClockToUTC in the loops below is preceded by a spend().
+   */
+  const spend = () => {
+    if (budget.remaining <= 0) {
+      truncated = true;
+      return false;
+    }
+    budget.remaining--;
+    return true;
+  };
 
   const out = [];
   const pushIf = (startDate) => {
@@ -148,8 +214,11 @@ function expandRecurrence(ev, winStart, winEnd) {
     return pushIf(date);
   };
 
+  const done = () => ({ occurrences: out, truncated, bydayCapped });
+
   if (freq === "DAILY") {
     for (let i = 0; guard++ < MAX_OCCURRENCES; i += interval) {
+      if (!spend()) break;
       const dt = wallClockToUTC(base.y, base.mo, base.d + i, base.h, base.mi, 0, tz);
       if (dt.getTime() > winEnd && (!count || emitted >= count)) break;
       if (!tryEmit(dt)) break;
@@ -162,14 +231,16 @@ function expandRecurrence(ev, winStart, winEnd) {
     const startDow = new Date(
       wallClockToUTC(base.y, base.mo, base.d, 12, 0, 0, tz),
     ).getUTCDay();
+    const sortedDays = days.slice().sort((a, b) => a - b);
     for (let w = 0; guard++ < MAX_OCCURRENCES; w += interval) {
       let weekPastWindow = true;
-      for (const dow of days.slice().sort((a, b) => a - b)) {
+      for (const dow of sortedDays) {
+        if (!spend()) return done();
         const offset = w * 7 + (dow - startDow);
         const dt = wallClockToUTC(base.y, base.mo, base.d + offset, base.h, base.mi, 0, tz);
         if (dt.getTime() <= winEnd) weekPastWindow = false;
-        if (!tryEmit(dt)) return out;
-        if (count && emitted >= count) return out;
+        if (!tryEmit(dt)) return done();
+        if (count && emitted >= count) return done();
       }
       if (weekPastWindow) break;
     }
@@ -177,36 +248,42 @@ function expandRecurrence(ev, winStart, winEnd) {
     for (let m = 0; guard++ < MAX_OCCURRENCES; m += interval) {
       const y = base.y + Math.floor((base.mo - 1 + m) / 12);
       const mo = ((base.mo - 1 + m) % 12) + 1;
-      let dates = [];
+      const dates = [];
       if (byDay.length) {
-        for (const bd of byDay) dates.push(nthWeekdayOfMonth(y, mo, bd, base, tz));
+        for (const b of byDay) {
+          if (!spend()) return done();
+          dates.push(nthWeekdayOfMonth(y, mo, b, base, tz));
+        }
       } else if (byMonthDay.length) {
-        dates = byMonthDay.map((d) =>
-          wallClockToUTC(y, mo, d > 0 ? d : daysInMonth(y, mo) + 1 + d, base.h, base.mi, 0, tz),
-        );
+        for (const d of byMonthDay) {
+          if (!spend()) return done();
+          dates.push(wallClockToUTC(y, mo, d > 0 ? d : daysInMonth(y, mo) + 1 + d, base.h, base.mi, 0, tz));
+        }
       } else {
-        dates = [wallClockToUTC(y, mo, base.d, base.h, base.mi, 0, tz)];
+        if (!spend()) return done();
+        dates.push(wallClockToUTC(y, mo, base.d, base.h, base.mi, 0, tz));
       }
       let past = true;
       for (const dt of dates.filter(Boolean).sort((a, b) => a - b)) {
         if (dt.getTime() <= winEnd) past = false;
-        if (!tryEmit(dt)) return out;
-        if (count && emitted >= count) return out;
+        if (!tryEmit(dt)) return done();
+        if (count && emitted >= count) return done();
       }
       if (past) break;
     }
   } else if (freq === "YEARLY") {
     for (let i = 0; guard++ < MAX_OCCURRENCES; i += interval) {
+      if (!spend()) break;
       const dt = wallClockToUTC(base.y + i, base.mo, base.d, base.h, base.mi, 0, tz);
       if (dt.getTime() > winEnd) break;
       if (!tryEmit(dt)) break;
       if (count && emitted >= count) break;
     }
   } else {
-    return ev.start.getTime() < winEnd && ev.end.getTime() > winStart ? [first] : [];
+    return baseResult(false, bydayCapped);
   }
 
-  return out;
+  return done();
 }
 
 function daysInMonth(y, mo) {
@@ -306,6 +383,10 @@ export function parseIcs(text, { timeMin, timeMax, calendarName = "ics" } = {}) 
     if (ev.recurrenceId && ev.uid) overrides.set(`${ev.uid}@${ev.recurrenceId.getTime()}`, ev);
   }
 
+  // Document-wide occurrence budget: one counter for the whole .ics document,
+  // so a feed cannot amplify by splitting a bomb across many VEVENTs.
+  const budget = { remaining: MAX_TOTAL_CANDIDATES };
+
   const events = [];
   for (const ev of raw) {
     if (!ev.start) continue;
@@ -313,11 +394,16 @@ export function parseIcs(text, { timeMin, timeMax, calendarName = "ics" } = {}) 
     if (!ev.end) ev.end = new Date(ev.start.getTime() + durationToMs(ev.durationRaw, ev.allDay));
 
     const unsupported = ev.rrule && UNSUPPORTED_RRULE_PARTS.some((k) => k in ev.rrule);
-    const occurrences = unsupported
-      ? (ev.start.getTime() < winEnd && ev.end.getTime() > winStart ? [{ start: ev.start, end: ev.end }] : [])
-      : expandRecurrence(ev, winStart, winEnd);
+    const expansion = unsupported
+      ? {
+          occurrences:
+            ev.start.getTime() < winEnd && ev.end.getTime() > winStart ? [{ start: ev.start, end: ev.end }] : [],
+          truncated: false,
+          bydayCapped: false,
+        }
+      : expandRecurrence(ev, winStart, winEnd, budget);
 
-    for (const occ of occurrences) {
+    for (const occ of expansion.occurrences) {
       const override = ev.uid ? overrides.get(`${ev.uid}@${occ.start.getTime()}`) : null;
       const src = override ?? ev;
       const start = override ? override.start : occ.start;
@@ -340,6 +426,14 @@ export function parseIcs(text, { timeMin, timeMax, calendarName = "ics" } = {}) 
         url: src.url ?? null,
         recurring: !!ev.rrule,
         ...(unsupported ? { recurrence_unsupported: true, rrule: ev.rrule } : {}),
+        // Same posture as recurrence_unsupported: a truncated calendar is
+        // flagged loudly on the affected event, never returned as if complete.
+        ...(expansion.truncated
+          ? { recurrence_truncated: true, recurrence_truncated_reason: TRUNCATION_REASON }
+          : {}),
+        ...(expansion.bydayCapped
+          ? { recurrence_byday_capped: true, recurrence_byday_capped_reason: BYDAY_CAP_REASON }
+          : {}),
       });
     }
   }
