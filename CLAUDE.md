@@ -116,3 +116,32 @@ When a task needs a tool outside your context, pick the **most precise path firs
 - No headless-scheduled LinkedIn actions (account risk).
 - Before any computer-use or send action, surface the plan and wait.
 - New MCP servers: pin the version (never float `@latest` in scheduled dispatches), prefer official/curated sources, and have **ultron** audit before it goes live.
+
+---
+
+## 7. Plugins & skills
+
+Installed Claude Code plugins (user scope, `claude-plugins-official` marketplace):
+
+- **claude-code-setup** (Anthropic) — scans the repo and recommends/prunes hooks, skills, subagents, MCP servers. Advisory only: run it, then decide. Never let it rewrite `.mcp.json`, agent files, or this file without Kenneth's sign-off — CLAUDE.md §6 still gates every MCP/plugin through **ultron**.
+- **frontend-design** (Anthropic) — visual-design guidance for new UI.
+
+Project skills (`.claude/skills/`):
+
+- **task-observer** — "One Skill to Rule Them All" by Eoghan Henn / rebelytics.com, CC BY 4.0 (see `.claude/skills/task-observer/ATTRIBUTION.md`). Watches sessions and logs skill-improvement observations.
+
+### task-observer activation
+
+Invoke the `task-observer` skill at the start of any multi-step, tool-using session in this repo. It is **log-and-defer by default** — it appends observations silently and surfaces them as a grouped summary at session end. It never edits a skill mid-session unless Kenneth names the action.
+
+Pinned observation workspace: `C:\Users\lionelke\.claude\projects\C--Users-lionelke-Downloads-JARVIS\skill-observations\`. Do NOT let it write into the JARVIS repo — the auto-commit Stop hook would commit observation churn on every turn.
+
+Boundaries, in Kenneth's stack:
+
+- task-observer's log is about **how JARVIS works** (skill/methodology friction). It is not a second memory. Facts about Kenneth, projects, and the world still go to `memory/` + `MEMORY.md` and the wiki. Never duplicate a fact across both.
+- It does not create or edit skills on its own. New skills go through `/new-skill`; edits are proposed at the weekly review and Kenneth approves.
+
+### Not installed, deliberately
+
+- **OmniRoute** and **Headroom (proxy mode)** — both work by pointing `ANTHROPIC_BASE_URL` at a local gateway. Off-limits by default: they route every prompt (Auctus client data, Alt. Ego source, Supabase keys held in context) through third-party providers, break subscription auth for the whole headless fleet (`claude -p` dispatches, Hermes profiles, scheduled tasks), and Headroom has a reported issue where a custom base URL drops the 1M context window. If either is ever wanted, it runs as an isolated lane on non-sensitive loops only, and **ultron** audits it first.
+- **claude-mem** — auto-captures and re-injects every session. Kenneth already has a deliberate, curated memory layer (`memory/` + `MEMORY.md` + the wiki + `compass.md`). A second automatic memory would compete with it and add per-session compression token burn against the ceiling in `docs/jarvis-usage-control.md`.

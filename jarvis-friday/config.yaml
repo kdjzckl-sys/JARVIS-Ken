@@ -1,0 +1,150 @@
+# FRIDAY — live meeting copilot (the HUD layer of JARVIS)
+#
+# Everything here has a working default. Nothing in this file is a secret.
+# FRIDAY answers through the `claude` CLI already authorized on this box, so
+# there is no API key to place anywhere.
+
+hud:
+  # Where the overlay sits. "top-right" | "top-left" | "bottom-right" | "bottom-left"
+  anchor: "top-right"
+  width: 460
+  max_height: 620
+  margin: 24
+  opacity: 0.94
+  font_family: "Segoe UI"
+  font_size: 11
+  # Hide the overlay from screen-share / recording (SetWindowDisplayAffinity,
+  # WDA_EXCLUDEFROMCAPTURE). You still see it; Zoom/Teams/Meet/OBS see a hole.
+  # This is the whole point of an overlay copilot — leave it on.
+  exclude_from_capture: true
+  # Start hidden and only appear when a meeting is armed.
+  show_when_idle: false
+
+hotkeys:
+  # Global, system-wide (ctypes RegisterHotKey). "ctrl+alt+<key>".
+  ask: "ctrl+alt+space"       # answer the live question right now
+  arm: "ctrl+alt+m"           # arm / disarm the meeting session
+  auto: "ctrl+alt+a"          # toggle auto-assist
+  hide: "ctrl+alt+h"          # show / hide the HUD
+  end: "ctrl+alt+x"           # end session + write the recap
+
+audio:
+  sample_rate: 16000
+  # Mic = you. Null picks the system default input.
+  mic_device: null
+  # System audio = everyone else. FRIDAY searches for a loopback-capable input
+  # by name, in this order. If none of them exist or the device is disabled in
+  # Windows sound settings, FRIDAY runs mic-only and SAYS SO in the HUD —
+  # it never pretends it can hear the other side when it cannot.
+  system_device: null
+  system_device_hints:
+    - "loopback"
+    - "stereo mix"
+    - "what u hear"
+    - "wave out mix"
+    - "cable output"      # VB-Audio Virtual Cable
+    - "voicemeeter out"
+  # Voice-activity chunking: a chunk closes after this much trailing silence.
+  end_silence_ms: 700
+  # Hard cap on a single utterance chunk.
+  max_chunk_seconds: 18.0
+  # RMS below this counts as silence (0..1 on float32 audio).
+  silence_rms: 0.006
+
+whisper:
+  # Reuses the model faster-whisper already downloaded for jarvis-voice.
+  backend: "faster-whisper"
+  model: "base.en"
+  device: "cpu"
+  compute_type: "int8"
+  language: "en"
+
+brain:
+  # FRIDAY answers through the Claude Code CLI, which is already logged in.
+  # No key, no separate billing path.
+  cli: "claude"
+  model: "claude-sonnet-5"
+  timeout_seconds: 90
+  # How much of the live transcript rides along with each question.
+  context_seconds: 420
+  context_max_chars: 6000
+  # Connectors FRIDAY may reach mid-meeting. This is the "one system" seam:
+  # the same MCP servers the rest of JARVIS uses, allow-listed to READ verbs.
+  mcp_config: "../.mcp.json"
+  allowed_tools:
+    - "mcp__calendar__calendar_current_meeting"
+    - "mcp__calendar__calendar_next_meeting"
+    - "mcp__calendar__calendar_list_events"
+    - "mcp__calendar__calendar_search_events"
+    - "mcp__calendar__calendar_free_busy"
+    - "mcp__calendar__calendar_find_slot"
+    - "mcp__jarvis__search_vault"
+    - "mcp__jarvis__read_vault_file"
+    - "mcp__jarvis__read_compass"
+    - "mcp__jarvis__get_area_state"
+    - "mcp__calendly__calendly_list_event_types"
+    - "Read"
+    - "Grep"
+    - "Glob"
+  # Nothing that sends, posts, writes, or executes. A meeting copilot with a
+  # send verb is one hallucination away from emailing a client.
+  denied_tools:
+    - "Bash"
+    - "Write"
+    - "Edit"
+    - "NotebookEdit"
+    - "WebFetch"
+
+assist:
+  # Auto-assist watches the transcript and speaks up on its own. OFF by
+  # default: every fire is a real Claude call against the usage ceiling
+  # (docs/jarvis-usage-control.md). Ctrl+Alt+A turns it on for a session.
+  auto: false
+  # Minimum gap between two auto fires, seconds.
+  min_interval_seconds: 45
+  # Auto-fire when the other side stops talking and their last turn looks like
+  # a question or one of these cues.
+  cues:
+    - "what do you think"
+    - "how would you"
+    - "can you walk"
+    - "what's your"
+    - "what is your"
+    - "how much"
+    - "what would it cost"
+    - "why should we"
+    - "any questions"
+    - "thoughts?"
+
+trigger:
+  # Say this out loud and FRIDAY arms itself. This is the "say meeting and it
+  # fires up" path — it listens on the MIC channel only.
+  phrases:
+    - "friday meeting"
+    - "start meeting"
+    - "meeting mode"
+  # A bare "meeting" is too common in normal speech to arm on. Set true if you
+  # want it anyway.
+  bare_meeting_word: false
+  # Arm automatically when a calendar event is about to start (needs the
+  # calendar MCP authorized; silently inactive until then).
+  calendar_autoarm: true
+  calendar_lead_minutes: 2
+  calendar_poll_seconds: 120
+
+control:
+  # Small local HTTP surface so the rest of the fleet (jarvis-voice router,
+  # the cockpit, a scheduled task) can arm FRIDAY without a hotkey.
+  # Loopback only, no auth beyond that — same posture as the other local panels.
+  enabled: true
+  host: "127.0.0.1"
+  port: 8360
+
+session:
+  # Where the raw transcript and the recap land. Transcripts are private by
+  # default and gitignored.
+  transcript_dir: "sessions"
+  # Write a recap markdown when the session ends.
+  write_recap: true
+  # Also drop the recap into the wiki inbox for the normal ingest path.
+  recap_to_inbox: true
