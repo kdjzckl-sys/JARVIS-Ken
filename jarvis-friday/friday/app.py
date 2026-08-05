@@ -3,10 +3,8 @@ from __future__ import annotations
 
 import argparse
 import sys
-from pathlib import Path
 
-from . import overlay as ov
-from .config import ROOT, load
+from .config import load
 from .connectors import available
 from .control import make_server
 from .hotkeys import HotkeyManager
@@ -32,6 +30,7 @@ def run(config_path: str | None = None) -> int:
     keys = HotkeyManager()
     specs = cfg.raw.get("hotkeys") or {}
     keys.bind("ask", specs.get("ask", "ctrl+alt+space"), lambda: session.ask("ask"))
+    keys.bind("deep", specs.get("deep", "ctrl+alt+d"), lambda: session.ask("ask", deep=True))
     keys.bind("arm", specs.get("arm", "ctrl+alt+m"), session.toggle_arm)
     keys.bind("auto", specs.get("auto", "ctrl+alt+a"), session.toggle_auto)
     keys.bind("hide", specs.get("hide", "ctrl+alt+h"), hud.toggle)

@@ -1,0 +1,10 @@
+# Meeting transcripts and recaps are recordings of other people talking.
+# They never enter git.
+sessions/
+*.transcript.md
+*.recap.md
+*.meta.json
+
+__pycache__/
+*.pyc
+.env

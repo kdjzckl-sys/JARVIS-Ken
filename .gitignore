@@ -121,3 +121,6 @@ runtime/watchdog-state.json
 runtime/*.log.[0-9]
 # Service launcher locks (transient; a crashed launcher can leave one behind).
 runtime/services/*.lock
+
+# routing config backups (written by routing/apply.ps1)
+routing/backups/

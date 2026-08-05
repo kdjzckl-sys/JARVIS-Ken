@@ -100,6 +100,37 @@ check("cue: configured phrase fires", looks_like_cue("how much would that run", 
 check("cue: chatter does not fire", not looks_like_cue("yeah totally", cfg.assist.cues))
 check("cue: empty does not fire", not looks_like_cue("", cfg.assist.cues))
 
+print("\nfast lane")
+from friday.fastbrain import DEFAULT_CHAIN, FastBrain, needs_lookup   # noqa: E402
+fb = FastBrain()
+check("a fast provider has a key", len(fb.available()) > 0, "no LLM keys found")
+check("cerebras is primary (measured fastest)", DEFAULT_CHAIN[0][0] == "cerebras")
+check("nvidia 70B is not in the chain (>25s here)",
+      not any(m == "meta/llama-3.3-70b-instruct" for _p, m, _e in DEFAULT_CHAIN))
+check("failover timeout is short enough to fail over", fb.timeout <= 15)
+check("routes calendar questions deep", needs_lookup("am I free thursday at 3?"))
+check("routes 'did we decide' deep", needs_lookup("what did we decide last time"))
+check("keeps reasoning on the fast lane", not needs_lookup("how should I answer that objection"))
+check("empty question stays fast", not needs_lookup(None))
+from friday.fastbrain import FAST_SYSTEM                              # noqa: E402
+check("fast lane admits it has no tools", "NO tools" in FAST_SYSTEM)
+check("fast lane has an escalation phrase", "unverified" in FAST_SYSTEM)
+
+print("\ndeep lane startup cost")
+argv2 = b._argv()
+check("runs outside the repo (no auto-commit hook, no CLAUDE.md load)",
+      not str(b.work_dir()).lower().startswith(str(fcfg.REPO).lower()))
+check("repo re-granted for reads", "--add-dir" in argv2)
+trimmed = b.trimmed_mcp_config()
+check("mcp config is trimmed, not the repo's", trimmed is not None and trimmed != cfg.brain.mcp_config_path())
+if trimmed:
+    kept = set((json.loads(trimmed.read_text(encoding="utf-8")).get("mcpServers") or {}))
+    declared = set(json.loads(cfg.brain.mcp_config_path().read_text(encoding="utf-8")).get("mcpServers", {}))
+    check("trim actually drops servers", kept < declared, f"kept {kept}")
+    check("only allow-listed servers survive", kept <= b._servers_needed())
+    check("no stripe/playwright/vercel in a meeting session",
+          not (kept & {"stripe", "playwright", "vercel", "supabase", "neon", "linkedin"}))
+
 print("\nmcp client")
 tmp = Path(tempfile.mkdtemp()) / ".mcp.json"
 tmp.write_text(json.dumps({"mcpServers": {

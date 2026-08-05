@@ -1,0 +1,155 @@
+import { promises as fs } from "fs";
+import path from "path";
+import { getVaultPath } from "./vault";
+import type { ReelRecord } from "./reels";
+
+/**
+ * Ground-truth capture — the write side of the [GT] seam.
+ *
+ * `bin/loops/reflect-gt.ps1` distills lessons from what the MARKET rewarded
+ * (posts that booked calls) rather than what the judge rewarded. It reads a
+ * per-brand JSONL store that, until now, only `bin/loops/log-post.ps1 register`
+ * could write — a manual CLI call at post time, from a terminal, about content
+ * that lives in the cockpit. It was never once called: the store has been 0
+ * bytes since it was committed, and zero [GT] lessons exist.
+ *
+ * This closes that gap by writing the row at the moment the cockpit already
+ * knows a reel went live (`mark_posted`), so the only manual act left is
+ * logging the outcome days later.
+ *
+ * Row shape is byte-compatible with log-post.ps1 so both writers and
+ * reflect-gt.ps1 agree:
+ *   { id, posted, platform, cta_keyword, hook, impressions, replies,
+ *     calls_booked, status, snapshot }
+ *
+ * Store: <vault>/areas/content/<brand>/performance.jsonl — the exact paths
+ * reflect-content.ps1 already passes as -Store for auctus and altego.
+ *
+ * Written BOM-LESS UTF-8 via append (never read-modify-rename): the store is
+ * append-only, and a rename under the cockpit's status poll is what dropped
+ * writes in the deals.json bug.
+ */
+
+/** One line of the performance store. Field names are the PS contract — do not rename. */
+export type PerformanceRow = {
+  id: string;
+  posted: string;
+  platform: string;
+  cta_keyword: string;
+  hook: string;
+  impressions: number | null;
+  replies: number | null;
+  calls_booked: number | null;
+  status: "posted" | "measured";
+  snapshot: string;
+};
+
+const HOOK_MAX = 140;
+
+/** The per-brand store + archive dir. Mirrors reflect-content.ps1's -Store paths. */
+function brandDir(brand: string): string {
+  return path.join(getVaultPath(), "areas", "content", brand);
+}
+
+export function performanceStorePath(brand: string): string {
+  return path.join(brandDir(brand), "performance.jsonl");
+}
+
+/**
+ * ASCII-clean a label field, matching log-post.ps1's normalization exactly.
+ * Snapshots keep full UTF-8; this field stays ASCII so no downstream ANSI read
+ * (PS 5.1 is the consumer) can mangle it.
+ */
+function toAsciiLabel(s: string): string {
+  return s
+    .replace(/[‘’‛]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/[—–]/g, "-")
+    .replace(/…/g, "...")
+    // eslint-disable-next-line no-control-regex
+    .replace(/[^\x20-\x7E]/g, "")
+    .slice(0, HOOK_MAX);
+}
+
+/**
+ * Extract the coined CTA keyword — the attribution key. Same pattern as
+ * log-post.ps1: `Reply "seam"`. Empty string when the post coined none, which
+ * reflect-gt treats as unattributable rather than guessing.
+ */
+export function extractCtaKeyword(text: string): string {
+  const m = /reply\s+["']([A-Za-z0-9]+)["']/i.exec(text);
+  return m ? m[1].toLowerCase() : "";
+}
+
+/** Read the ids already in the store, so a double-click can't double-log. */
+async function existingIds(storePath: string): Promise<Set<string>> {
+  const ids = new Set<string>();
+  let raw: string;
+  try {
+    raw = await fs.readFile(storePath, "utf8");
+  } catch {
+    return ids; // no store yet
+  }
+  for (const line of raw.replace(/^﻿/, "").split(/\r?\n/)) {
+    const t = line.trim();
+    if (!t) continue;
+    try {
+      const row = JSON.parse(t) as { id?: unknown };
+      if (typeof row.id === "string") ids.add(row.id);
+    } catch {
+      /* skip an unparseable line rather than failing the whole append */
+    }
+  }
+  return ids;
+}
+
+/**
+ * Record a reel that just went live. Idempotent by reel id.
+ *
+ * Returns what happened so the caller can surface it — a silent no-op here is
+ * precisely how this lane stayed empty for months, so failure is reported, not
+ * swallowed. Never throws: a logging fault must not fail the status update the
+ * user actually asked for.
+ */
+export async function logPostedReel(
+  reel: ReelRecord,
+): Promise<{ logged: boolean; reason?: string; id?: string; cta_keyword?: string }> {
+  try {
+    const dir = brandDir(reel.brand);
+    const archiveDir = path.join(dir, "archive");
+    const storePath = performanceStorePath(reel.brand);
+
+    const seen = await existingIds(storePath);
+    if (seen.has(reel.id)) {
+      return { logged: false, reason: "already logged", id: reel.id };
+    }
+
+    await fs.mkdir(archiveDir, { recursive: true });
+
+    // Snapshot the copy as posted — reflect-gt reads these to contrast winners
+    // against duds, so the text must survive even if the queue is pruned.
+    const body = reel.caption?.trim() ? reel.caption : reel.title;
+    const snapshotRel = path.join("areas", "content", reel.brand, "archive", `${reel.id}.md`);
+    await fs.writeFile(path.join(archiveDir, `${reel.id}.md`), body, { encoding: "utf8" });
+
+    const row: PerformanceRow = {
+      id: reel.id,
+      posted: new Date().toISOString().slice(0, 10),
+      platform: reel.platforms[0] ?? "linkedin",
+      cta_keyword: extractCtaKeyword(body),
+      hook: toAsciiLabel(reel.title || reel.id),
+      impressions: null,
+      replies: null,
+      calls_booked: null,
+      status: "posted",
+      snapshot: snapshotRel,
+    };
+
+    // Append-only, BOM-less, single write — no temp+rename (see header).
+    await fs.appendFile(storePath, JSON.stringify(row) + "\n", { encoding: "utf8" });
+
+    return { logged: true, id: row.id, cta_keyword: row.cta_keyword };
+  } catch (err) {
+    return { logged: false, reason: err instanceof Error ? err.message : "write failed" };
+  }
+}

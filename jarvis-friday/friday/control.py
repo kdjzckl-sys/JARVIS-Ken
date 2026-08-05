@@ -75,7 +75,8 @@ def make_server(cfg: ControlConfig, session, hud) -> ThreadingHTTPServer | None:
             elif route == "disarm":
                 session.disarm()
             elif route == "ask":
-                session.ask("question" if body.get("question") else "ask", body.get("question"))
+                session.ask("question" if body.get("question") else "ask",
+                            body.get("question"), deep=body.get("deep"))
             elif route == "end":
                 session.end()
             elif route == "show":

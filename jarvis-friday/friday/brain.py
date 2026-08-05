@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import threading
 import time
@@ -148,7 +149,8 @@ class Brain:
             declared = (json.loads(src.read_text(encoding="utf-8")) or {}).get("mcpServers", {}) or {}
         except Exception:
             return None
-        wanted = {k: v for k, v in declared.items() if k in self._servers_needed()}
+        wanted = {k: v for k, v in declared.items()
+                  if k in self._servers_needed() and _credentials_present(v)}
         if not wanted:
             return None
         # Relative paths in the repo's config resolve against the repo, so any
@@ -280,6 +282,25 @@ class Brain:
 
         ans.finished_at = time.time()
         return ans
+
+
+_ENV_REF = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}")
+
+
+def _credentials_present(spec: dict) -> bool:
+    """Drop a server whose credential env vars are unset.
+
+    A connector that cannot authenticate does not fail fast — it burns startup
+    seconds and then errors mid-answer. The calendly token and the jarvis vault
+    token are both unset on this box today; including them cost ~45s per
+    question for zero capability. Servers with no ${VAR} references are kept.
+    """
+    refs: list[str] = []
+    for value in list((spec.get("env") or {}).values()) + list((spec.get("headers") or {}).values()):
+        refs += _ENV_REF.findall(str(value))
+    # An optional flag like CALENDAR_ALLOW_WRITE must not disqualify a server.
+    required = [r for r in refs if any(w in r.upper() for w in ("TOKEN", "KEY", "SECRET", "PASSWORD"))]
+    return all(os.environ.get(r) for r in required)
 
 
 def looks_like_cue(text: str, cues: list[str]) -> bool:

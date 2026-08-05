@@ -145,3 +145,24 @@ Boundaries, in Kenneth's stack:
 
 - **OmniRoute** and **Headroom (proxy mode)** — both work by pointing `ANTHROPIC_BASE_URL` at a local gateway. Off-limits by default: they route every prompt (Auctus client data, Alt. Ego source, Supabase keys held in context) through third-party providers, break subscription auth for the whole headless fleet (`claude -p` dispatches, Hermes profiles, scheduled tasks), and Headroom has a reported issue where a custom base URL drops the 1M context window. If either is ever wanted, it runs as an isolated lane on non-sensitive loops only, and **ultron** audits it first.
 - **claude-mem** — auto-captures and re-injects every session. Kenneth already has a deliberate, curated memory layer (`memory/` + `MEMORY.md` + the wiki + `compass.md`). A second automatic memory would compete with it and add per-session compression token burn against the ceiling in `docs/jarvis-usage-control.md`.
+
+---
+
+## 8. Routing (which model runs what)
+
+Model choice is the biggest cost lever in the stack. It is owned by the **Routing Council** — `chairman` + `rolls` + `maybach` advising, JARVIS holding the pen — convened with `/council`. Constitution: `routing/COUNCIL.md`. Full layer: `routing/README.md`.
+
+- **`routing/policy.json` is the standing workload→route table.** `routing/resolve.ps1 -Workload <id>` answers "what model, what effort, what caps." `routing/apply.ps1` writes it into `bin/loops/configs/*.loop.json` — dry-run by default, and it refuses to commit while `ratified_by_kenneth` is false.
+- **The council stages; Kenneth ratifies.** No agent commits a route change.
+
+### The sensitivity gate (not up for a vote)
+
+Every workload carries a class. **Class A** — the prompt or output can contain client/prospect PII, Kenneth-identifying personal data, credentials or auth surfaces, or proprietary Alt. Ego / PropSignal source. **Class A never leaves Anthropic**, for any cost or speed argument, from any seat. **Class A is the default**; an unclassified workload is Class A. **Class B** is open-lane eligible only with a named reason why its input is non-sensitive. **Class C** needs no LLM at all — check this first, it's the cheapest route in the catalog.
+
+As of 2026-08-04, **all 13 production loops are Class A.** The open lane unlocks none of them.
+
+### Routing law (from `docs/token-optimization.md`)
+
+mechanical/classify → Haiku, `effort: low` · production/build/content → Sonnet 5 · judge/verify/security → Opus 5, `effort: high` · Fable 5 and `effort: max` only with a named eval. Output costs ~5× input — try a terser instruction and lower effort *before* downgrading a model. Pin full model ids, never bare aliases: an alias that shifts under a Class A workload is a silent re-route.
+
+Loop `promptTemplate`s are resent every iteration — compress them through `jarvis-voice/prompt-optimizer/prompt-optimizer.md`, taking the **Optimized** version, never the Ultra-Compressed one. Ultra-compression strips the guardrail clauses (`Never auto-send anything`, `stop if blocked`) that are the whole safety story. **Compress instructions, never constraints.**

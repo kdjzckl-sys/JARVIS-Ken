@@ -26,6 +26,7 @@ from .audio import ME, THEM, Capture
 from .brain import Brain, looks_like_cue
 from .config import REPO, Config
 from .connectors import MeetingNow, calendar_snapshot
+from .fastbrain import FastBrain, needs_lookup
 from .overlay import Hud
 from .stt import Transcriber
 from .transcript import Transcript
@@ -49,7 +50,8 @@ class Session:
         self.transcript = Transcript()
         self.capture = Capture(cfg.audio)
         self.stt = Transcriber(cfg.whisper)
-        self.brain = Brain(cfg.brain)
+        self.brain = Brain(cfg.brain)          # deep lane: connectors, ~30s
+        self.fast = FastBrain()                # fast lane: no tools, sub-second
         self.auto = cfg.assist.auto
         self.calendar: MeetingNow | None = None
         # Last answer, mirrored for /status so the cockpit (or a phone on
@@ -185,51 +187,75 @@ class Session:
         self._last_auto = time.time()
         self.ask(kind="auto")
 
-    def ask(self, kind: str = "ask", question: str | None = None) -> None:
+    def ask(self, kind: str = "ask", question: str | None = None,
+            deep: bool | None = None) -> None:
+        """deep=None routes automatically: anything that turns on a real record
+        (calendar, a note, what was agreed) goes to the connector lane; anything
+        that is reasoning goes to the fast lane, which answers in under a second."""
         if self.state != ARMED and kind != "recap":
             self.arm("hotkey")
-        threading.Thread(target=self._ask_blocking, args=(kind, question),
+        if deep is None:
+            tail = " ".join(t.text for t in self.transcript.last(2))
+            deep = kind == "recap" or needs_lookup(question, tail)
+        threading.Thread(target=self._ask_blocking, args=(kind, question, deep),
                          name="friday-ask", daemon=True).start()
 
-    def _ask_blocking(self, kind: str, question: str | None) -> None:
+    def _ask_blocking(self, kind: str, question: str | None, deep: bool) -> None:
         if not self._busy.acquire(blocking=False):
             self.brain.cancel()                      # newest question wins
             self._busy.acquire()
         try:
             self.hud.show()
-            self.hud.set_state("thinking", ov.ACCENT, self._meta_line())
+            lane = "deep" if deep else "fast"
+            self.hud.set_state(f"thinking · {lane}", ov.ACCENT, self._meta_line())
             if kind != "auto":
                 self.hud.set_answer("…", "dim")
 
+            transcript_text = self.transcript.render(
+                self.cfg.brain.context_seconds, self.cfg.brain.context_max_chars)
             prompt = self.brain.build_prompt(
-                kind,
-                self.transcript.render(self.cfg.brain.context_seconds,
-                                       self.cfg.brain.context_max_chars),
-                question,
+                kind, transcript_text, question,
                 self.calendar.note() if self.calendar else None,
             )
             # Auto-assist does not stream: it may conclude "(nothing needed)", and a
             # half-written answer flashing on the HUD mid-sentence is worse than silence.
             stream = None if kind == "auto" else (lambda t: self.hud.set_answer(t))
-            ans = self.brain.ask(kind, prompt, on_delta=stream)
 
+            tools_used: list[str] = []
+            if deep:
+                ans = self.brain.ask(kind, prompt, on_delta=stream)
+                tools_used = ans.tools_used
+                source = f"claude/{self.cfg.brain.model}"
+            else:
+                ans = self.fast.ask(prompt, on_delta=stream)
+                source = f"{ans.provider}/{ans.model}" if ans.provider else "fast"
+                # The fast lane knows when it is out of its depth. Escalate rather
+                # than leave "unverified" sitting on the HUD as if it were an answer.
+                if not ans.error and "unverified" in ans.text.lower()[:60] and kind != "auto":
+                    self.hud.set_state("thinking · deep", ov.ACCENT, self._meta_line())
+                    ans = self.brain.ask(kind, prompt, on_delta=stream)
+                    tools_used = ans.tools_used
+                    source = f"claude/{self.cfg.brain.model} (escalated)"
+                    deep = True
+
+            text = (ans.text or "").strip()
             if ans.error:
                 self.hud.set_answer(f"FRIDAY could not answer.\n\n{ans.error}", "bad")
-            elif kind == "auto" and ans.text.strip().lower().startswith("(nothing needed)"):
+            elif kind == "auto" and text.lower().startswith("(nothing needed)"):
                 pass          # auto-assist decided there was nothing worth saying — leave the panel alone
             else:
                 suffix = ""
-                if ans.tools_used:
-                    used = ", ".join(sorted({t.split("__")[-1] for t in ans.tools_used}))
+                if tools_used:
+                    used = ", ".join(sorted({t.split("__")[-1] for t in tools_used}))
                     suffix = f"\n\n— checked: {used}"
-                self.hud.set_answer(ans.text.strip() + suffix)
+                self.hud.set_answer(text + suffix)
             self.last_answer = {
-                "kind": kind, "question": question,
-                "text": ans.text.strip(), "error": ans.error,
-                "tools_used": ans.tools_used, "seconds": round(ans.elapsed, 1),
+                "kind": kind, "question": question, "lane": "deep" if deep else "fast",
+                "source": source, "text": text, "error": ans.error,
+                "tools_used": tools_used, "seconds": round(ans.elapsed, 1),
                 "at": time.time(),
             }
-            self._paint(extra=f"{ans.elapsed:.1f}s")
+            self._paint(extra=f"{lane} {ans.elapsed:.1f}s")
         finally:
             self._busy.release()
 
@@ -300,8 +326,8 @@ class Session:
 
     # ── HUD painting ─────────────────────────────────────────────────────────
 
-    _KEY_DEFAULTS = {"ask": "ctrl+alt+space", "arm": "ctrl+alt+m", "auto": "ctrl+alt+a",
-                     "hide": "ctrl+alt+h", "end": "ctrl+alt+x"}
+    _KEY_DEFAULTS = {"ask": "ctrl+alt+space", "deep": "ctrl+alt+d", "arm": "ctrl+alt+m",
+                     "auto": "ctrl+alt+a", "hide": "ctrl+alt+h", "end": "ctrl+alt+x"}
 
     def _key(self, name: str) -> str:
         raw = (self.cfg.raw.get("hotkeys") or {})
@@ -323,8 +349,8 @@ class Session:
         meta = self._meta_line() + (f" · {extra}" if extra else "")
         self.hud.set_state(label, color, meta)
         self.hud.set_footer(
-            f"{self._key('ask')} answer  ·  {self._key('auto')} auto  ·  "
-            f"{self._key('hide')} hide  ·  {self._key('end')} end"
+            f"{self._key('ask')} answer  ·  {self._key('deep')} deep  ·  "
+            f"{self._key('auto')} auto  ·  {self._key('hide')} hide  ·  {self._key('end')} end"
         )
 
     # ── calendar auto-arm ────────────────────────────────────────────────────

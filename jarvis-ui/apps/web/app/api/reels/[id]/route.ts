@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { safeId, updateReelStatus, type ReelStatus } from "@/lib/reels";
 import { requireCockpitRequest } from "@/lib/cockpitGuard";
+import { logPostedReel } from "@/lib/performance";
 
 export const dynamic = "force-dynamic";
 
@@ -8,10 +9,17 @@ export const dynamic = "force-dynamic";
  * Reel review actions. POST body: { action }.
  *   approve          → status = "approved"
  *   request_changes  → status = "changes_requested", body { feedback: string }
- *   mark_posted      → status = "posted"
+ *   mark_posted      → status = "posted"  (also opens the [GT] ground-truth row)
  *
  * Publishing is semi-manual by design — these only persist review state; no
  * external posting happens here. status.json is written atomically by the lib.
+ *
+ * mark_posted additionally writes the ground-truth row that bin/loops/reflect-gt.ps1
+ * learns from. That capture used to require a separate manual `log-post.ps1 register`
+ * from a terminal and was never once run, so every lesson in every ledger is
+ * judge-taste with no market signal behind it. Logging here makes the capture a
+ * side effect of the click that already means "this went live"; the only manual
+ * step left is the outcome days later (`log-post.ps1 outcome -Id <id> -Calls <n>`).
  */
 type Body = { action?: string; feedback?: unknown };
 
@@ -57,5 +65,15 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
 
   const reel = await updateReelStatus(clean, { status });
   if (!reel) return NextResponse.json({ ok: false, error: "not found" }, { status: 404 });
+
+  // Ground-truth capture. Only on the posted transition, and only after the
+  // status write succeeded — we never claim a post is live before it is. The
+  // helper is idempotent by reel id and never throws, so a logging fault
+  // degrades to a reported flag instead of failing the review action.
+  if (status === "posted") {
+    const gt = await logPostedReel(reel);
+    return NextResponse.json({ ok: true, reel, groundTruth: gt });
+  }
+
   return NextResponse.json({ ok: true, reel });
 }

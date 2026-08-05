@@ -20,9 +20,18 @@
 #   log-post.ps1 outcome -Id 2026-07-06-seam -Calls 2 -Replies 5
 #   # see what's posted but still un-measured:
 #   log-post.ps1 pending
+#   # record a post that went live BEFORE this lane was wired (history):
+#   log-post.ps1 backfill -Id 2026-07-05-seam -Posted 2026-07-05 `
+#     -Draft areas\content\auctus\archive\2026-07-05-seam.md -Calls 0
+#
+# NOTE on backfill: reflect-gt.ps1 needs MinWinners call-bookers AND MinDuds
+# zero-call posts (2 each) before it will contrast them. Backfill exists to cross
+# that floor from real history. It takes explicit values only - there is no
+# inferred date and no assumed outcome, because a fabricated row would teach the
+# loop a lie that then OVERRIDES judge-taste lessons.
 [CmdletBinding()]
 param(
-  [Parameter(Position=0)][ValidateSet('register','outcome','pending','list')] [string]$Action = 'register',
+  [Parameter(Position=0)][ValidateSet('register','outcome','pending','list','backfill')] [string]$Action = 'register',
   [string]$Draft      = "areas\content\auctus\drafts\post.md",
   [string]$Store      = "areas\content\auctus\performance.jsonl",
   [string]$ArchiveDir = "areas\content\auctus\archive",
@@ -85,6 +94,67 @@ switch ($Action) {
     Write-Store $Store $rows
     Write-Output ("logged: {0}  kw='{1}'  -> {2}" -f $Id, $kw, $snap)
     Write-Output "  log its outcome later:  log-post.ps1 outcome -Id $Id -Calls <n> [-Replies <n>]"
+  }
+
+  'backfill' {
+    # Historical capture: a post that went live before this lane was wired. Unlike
+    # 'register' (which defaults the date to today and snapshots the live draft),
+    # every field here must be supplied - we are asserting history, so nothing is
+    # inferred. Idempotent by id: re-running updates the outcome, never duplicates.
+    if (-not $Id)     { throw "backfill needs -Id (e.g. 2026-07-05-seam)" }
+    if (-not $Posted) { throw "backfill needs -Posted yyyy-MM-dd (the real post date)" }
+    $d = [datetime]::MinValue
+    if (-not [datetime]::TryParseExact($Posted,'yyyy-MM-dd',[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::None,[ref]$d)) {
+      throw "backfill -Posted must be yyyy-MM-dd (got '$Posted')"
+    }
+    if ($d -gt (Get-Date)) { throw "backfill -Posted is in the future ($Posted)" }
+    if (-not (Test-Path -LiteralPath $Draft)) { throw "backfill needs -Draft <path to the copy as posted>; none at $Draft" }
+
+    $raw = (Get-Content -LiteralPath $Draft -Raw -Encoding UTF8) -replace "^\xEF\xBB\xBF",""
+    if ([string]::IsNullOrWhiteSpace($raw)) { throw "backfill: draft at $Draft is empty" }
+    $hook = ($raw -split "`n" | Where-Object { $_.Trim() } | Select-Object -First 1).Trim()
+    $hook = $hook.Replace([char]0x2019,"'").Replace([char]0x2018,"'").Replace([char]0x201C,'"').Replace([char]0x201D,'"')
+    $hook = $hook.Replace([char]0x2014,'-').Replace([char]0x2013,'-').Replace([string][char]0x2026,'...')
+    $hook = ($hook -replace '[^\x20-\x7E]','')
+    if ($hook.Length -gt 140) { $hook = $hook.Substring(0,140) }
+    $kwm = [regex]::Match($raw, "(?i)reply\s+[""']([A-Za-z0-9]+)[""']")
+    $kw  = if ($kwm.Success) { $kwm.Groups[1].Value.ToLower() } else { "" }
+
+    if (-not (Test-Path -LiteralPath $ArchiveDir)) { New-Item -ItemType Directory -Path $ArchiveDir -Force | Out-Null }
+    $snap = Join-Path $ArchiveDir "$Id.md"
+    # Don't clobber a snapshot that IS the source we were handed.
+    if ((Resolve-Path -LiteralPath $Draft).Path -ne (Join-Path (Resolve-Path -LiteralPath $ArchiveDir).Path "$Id.md")) {
+      [System.IO.File]::WriteAllText($snap, $raw, $utf8)
+    }
+
+    $rows = @(Read-Store $Store)
+    $hit  = @($rows | Where-Object { $_.id -eq $Id }) | Select-Object -First 1
+    if ($hit) {
+      # Already present - update the outcome in place rather than duplicating.
+      if ($Calls   -ge 0) { $hit.calls_booked = $Calls }
+      if ($Replies -ge 0) { $hit.replies      = $Replies }
+      if ($Impressions -ge 0) { $hit.impressions = $Impressions }
+      if ($hit.calls_booked -ne $null) { $hit.status = "measured" }
+      Write-Store $Store $rows
+      Write-Output ("backfill: updated existing {0}  calls={1} status={2}" -f $hit.id, $hit.calls_booked, $hit.status)
+      break
+    }
+
+    $row = [ordered]@{
+      id=$Id; posted=$Posted; platform=$Platform; cta_keyword=$kw; hook=$hook
+      impressions=$(if($Impressions -ge 0){$Impressions}else{$null})
+      replies=$(if($Replies -ge 0){$Replies}else{$null})
+      calls_booked=$(if($Calls -ge 0){$Calls}else{$null})
+      status=$(if($Calls -ge 0){"measured"}else{"posted"})
+      snapshot="$ArchiveDir\$Id.md"
+    }
+    $rows += [pscustomobject]$row
+    Write-Store $Store $rows
+    Write-Output ("backfill: {0}  posted={1}  kw='{2}'  calls={3}  status={4}" -f `
+      $Id, $Posted, $kw, $(if($Calls -ge 0){$Calls}else{'-'}), $row.status)
+    if ($Calls -lt 0) {
+      Write-Output "  no -Calls given: logged as posted-but-unmeasured. reflect-gt ignores it until an outcome lands."
+    }
   }
 
   'outcome' {
