@@ -86,6 +86,9 @@ async function call(account, method, path, { query, body } = {}) {
   }
 }
 
+/** Description text is only carried so meeting.mjs can find a join link in it. */
+const DESC_MAX = 4000;
+
 function normalize(account, calendarId, e) {
   const allDay = !!e.start?.date;
   return {
@@ -104,6 +107,23 @@ function normalize(account, calendarId, e) {
     transparent: e.transparency === "transparent",
     url: e.htmlLink ?? null,
     recurring: !!e.recurringEventId,
+    // ── join/meeting raw material (stripped from the classic read tools by
+    //    index.mjs `slim`; consumed by lib/meeting.mjs) ──
+    description: typeof e.description === "string" ? e.description.slice(0, DESC_MAX) : null,
+    attendee_list: (e.attendees ?? []).map((a) => a.email).filter(Boolean),
+    hangout_link: e.hangoutLink ?? null,
+    conference: e.conferenceData
+      ? {
+          solution: e.conferenceData.conferenceSolution?.name ?? null,
+          entry_points: (e.conferenceData.entryPoints ?? []).map((p) => ({
+            type: p.entryPointType ?? null,
+            uri: p.uri ?? null,
+            label: p.label ?? null,
+            pin: p.pin ?? null,
+            passcode: p.passcode ?? null,
+          })),
+        }
+      : null,
   };
 }
 

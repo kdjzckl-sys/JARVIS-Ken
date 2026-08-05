@@ -331,6 +331,9 @@ export function parseIcs(text, { timeMin, timeMax, calendarName = "ics" } = {}) 
         end: end.toISOString(),
         all_day: !!ev.allDay,
         location: src.location ?? null,
+        // Carried for lib/meeting.mjs join-link detection; index.mjs `slim`
+        // strips it from the classic read tools so their shape is unchanged.
+        description: typeof src.description === "string" ? src.description.slice(0, 4000) : null,
         status: src.status ?? "confirmed",
         organizer: src.organizer ?? null,
         transparent: !!src.transparent,

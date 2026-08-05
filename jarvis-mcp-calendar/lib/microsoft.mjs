@@ -96,7 +96,11 @@ function graphTimeToISO(t) {
   return new Date(raw).toISOString(); // we always request UTC via the Prefer header
 }
 
+/** Description text is only carried so meeting.mjs can find a join link in it. */
+const DESC_MAX = 4000;
+
 function normalize(account, calendarId, e) {
+  const desc = e.bodyPreview ?? (e.body?.contentType === "text" ? e.body?.content : null);
   return {
     account: account.id,
     provider: "microsoft",
@@ -113,6 +117,20 @@ function normalize(account, calendarId, e) {
     transparent: e.showAs === "free",
     url: e.webLink ?? null,
     recurring: !!e.seriesMasterId || e.type === "occurrence",
+    // ── join/meeting raw material (stripped from the classic read tools by
+    //    index.mjs `slim`; consumed by lib/meeting.mjs) ──
+    description: typeof desc === "string" ? desc.slice(0, DESC_MAX) : null,
+    attendee_list: (e.attendees ?? []).map((a) => a.emailAddress?.address).filter(Boolean),
+    online_meeting_url: e.onlineMeetingUrl ?? null,
+    online_meeting_provider: e.onlineMeetingProvider ?? null,
+    online_meeting: e.onlineMeeting
+      ? {
+          join_url: e.onlineMeeting.joinUrl ?? null,
+          conference_id: e.onlineMeeting.conferenceId ?? null,
+          toll_number: e.onlineMeeting.tollNumber ?? null,
+          toll_free_numbers: e.onlineMeeting.tollFreeNumbers ?? [],
+        }
+      : null,
   };
 }
 
@@ -162,7 +180,9 @@ export async function listEvents(account, { timeMin, timeMax, max = 100, query }
         endDateTime: (timeMax ?? new Date(Date.now() + 30 * 86400000)).toISOString(),
         $orderby: "start/dateTime",
         $top: Math.min(max, 250),
-        $select: "id,subject,start,end,isAllDay,location,isCancelled,organizer,attendees,showAs,webLink,seriesMasterId,type",
+        $select:
+          "id,subject,start,end,isAllDay,location,isCancelled,organizer,attendees,showAs,webLink,seriesMasterId,type," +
+          "bodyPreview,isOnlineMeeting,onlineMeeting,onlineMeetingUrl,onlineMeetingProvider",
       },
       prefer: 'outlook.timezone="UTC"',
     });

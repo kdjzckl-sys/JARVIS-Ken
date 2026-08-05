@@ -110,11 +110,12 @@ shows up as a clear consent error, not an empty calendar.
 
 ```powershell
 npm install
-npm run selftest      # 24 credential-free checks: ICS/RRULE/DST/slot math/write gate
+npm run selftest      # 55 credential-free checks: ICS/RRULE/DST/slot math/write gate/join links/meeting boundary
 # restart Claude Code, then:
-#   calendar_accounts      → every account, authorized true/false
-#   calendar_list_events   → merged across all of them
-#   calendar_find_slot     → open times that clear EVERY calendar
+#   calendar_accounts         → every account, authorized true/false
+#   calendar_list_events      → merged across all of them
+#   calendar_find_slot        → open times that clear EVERY calendar
+#   calendar_current_meeting  → what you're in now + the join link
 ```
 
 ## The tools
@@ -127,12 +128,52 @@ npm run selftest      # 24 credential-free checks: ICS/RRULE/DST/slot math/write
 | `calendar_search_events` | text search across all accounts |
 | `calendar_free_busy` | union of busy blocks, overlaps collapsed |
 | `calendar_find_slot` | open slots that clear **every** account, inside working hours |
+| `calendar_current_meeting` | what you're in **right now** across every account — join link, attendees, minutes remaining — plus the next one |
+| `calendar_next_meeting` | the next N upcoming events, same enrichment, with `minutes_until` |
 | `calendar_create_event` | create — **dry-run by default** |
 | `calendar_update_event` | reschedule/edit — **dry-run by default** |
 
 `calendars: ["*"]` on an account reads every calendar in it, not just the
 primary. Working hours and timezone default from `defaults` in the config and
 can be overridden per call.
+
+## Meeting awareness
+
+`calendar_current_meeting` and `calendar_next_meeting` exist so a live-meeting
+assistant can ask **"what am I in right now, and what's the join link?"** in a
+single call — instead of listing events, guessing which one is live, and then
+hunting a Zoom link out of a description.
+
+Each event comes back enriched by `lib/meeting.mjs` (pure, no credentials, no
+network):
+
+- **`join`** — `{platform, url, dial_in?, passcode?}` or `null`. Reads Google
+  `hangoutLink`/`conferenceData` and Graph `onlineMeeting`/`onlineMeetingUrl`
+  first, then `location`, then the description. Knows Google Meet, Zoom
+  (including `pwd=` passcodes and `/my/` rooms), Teams meetup-join deep links,
+  Webex, Whereby, Around and Discord, with a generic https fallback. **No link
+  in the data means `null`, never a guess** — a wrong join URL costs the first
+  five minutes of the meeting.
+- **`meeting`** — `{is_meeting, kind, attendee_count, attendee_domains_known}`,
+  where `kind` is `external` / `internal` / `solo` / `all_day`. External means an
+  attendee outside the organizer's domain. Attendees are only ever what the
+  provider returned; `.ics` feeds carry none, so those read as `solo` with
+  `attendee_domains_known: false`.
+- **timing** — `minutes_elapsed` / `minutes_remaining` on current events,
+  `minutes_until` on upcoming ones.
+
+"Current" means either genuinely in progress (`start <= now < end`) or within
+`grace_minutes` of its start — default 5, so the meeting that begins in three
+minutes is already the answer. All-day events are excluded from `current` by
+default (they'd otherwise be "current" all day) and listed separately under
+`all_day`.
+
+`calendar_current_meeting` **always** returns `next` as well, so an empty
+`current` is still a useful answer rather than a dead end.
+
+Both tools carry the same partial-failure contract as `calendar_find_slot`: an
+account that can't be read shows up in `errors` with an explicit `warning`. An
+unreadable calendar is never silently reported as free.
 
 ## Write posture (read this before flipping anything)
 
@@ -163,6 +204,13 @@ from an unattended overnight path.
 - Microsoft refresh tokens rotate; the rotated one is held in memory for the
   process. If an account starts failing auth after a long idle, re-run
   `get-token.mjs`.
-- If any account fails to read, `calendar_find_slot` returns its slots **plus an
-  explicit warning** that a calendar wasn't checked — it never silently pretends
-  a calendar is empty.
+- If any account fails to read, `calendar_find_slot`, `calendar_current_meeting`
+  and `calendar_next_meeting` return their answer **plus an explicit warning**
+  that a calendar wasn't checked — they never silently pretend a calendar is
+  empty. An unauthorized account surfaces by name in `errors`.
+- Join detection is text-pattern based on what the provider returned. A meeting
+  whose link lives only in an attachment, an image, or a paywalled invite page
+  comes back `join: null` — stated, not faked.
+- `calendar_current_meeting` reads a 24h-back / 14d-forward window so a long
+  in-progress event is still caught; it is not a cheap call on an account with
+  `calendars: ["*"]`.

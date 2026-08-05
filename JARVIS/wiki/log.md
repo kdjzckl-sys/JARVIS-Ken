@@ -8,6 +8,10 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-08-04] skip | Federal Reserve Board announces approval of the application by Coastal Bend Bancshares, Inc. — empty press-release stub, body contains only the headline repeated twice, no claims, no data, no specifics about what application was approved; nothing to ingest.
+
+
+
 ## [2026-08-04] ingest | The Self-Correction Illusion: Role Relabeling Gates Explicit Error Flagging in Large Language Models (arXiv:2606.05976)
 
 - Source: `raw/web/2026-08-04-the-self-correction-illusion-role-relabeling-gates-explicit.md`. arXiv:2606.05976v2 (cs.AI, 2026-08-04). Author(s) not in clip. Abstract only — full paper not clipped. Auto-clipped from arXiv cs.AI feed. URL: https://arxiv.org/abs/2606.05976.

@@ -1,7 +1,8 @@
 /**
  * selftest.mjs — credential-free verification of the parts that can be wrong
  * silently: ICS parsing, recurrence expansion, timezone/DST math, busy merging,
- * working-hour windows, slot finding, and the write gate.
+ * working-hour windows, slot finding, the write gate, and meeting awareness
+ * (join-link extraction, event classification, the current-vs-next boundary).
  *
  * The network adapters (Google/Microsoft) are NOT covered here — they need real
  * tokens, and their check is `calendar_accounts` after get-token.mjs. This file
@@ -15,6 +16,7 @@ import { parseIcs } from "./lib/ics.mjs";
 import { busyIntervals, workingWindows } from "./lib/slots.mjs";
 import { invertIntervals, wallClockToUTC, mergeIntervals } from "./lib/time.mjs";
 import { writeGate } from "./lib/accounts.mjs";
+import { extractJoin, classify, isCurrent, splitCurrentNext } from "./lib/meeting.mjs";
 
 let pass = 0;
 const fails = [];
@@ -191,6 +193,187 @@ delete process.env.CALENDAR_ALLOW_WRITE;
 t("wallClockToUTC round-trips across a DST boundary", () => {
   assert.equal(wallClockToUTC(2026, 7, 1, 9, 0, 0, "America/New_York").toISOString(), "2026-07-01T13:00:00.000Z");
   assert.equal(wallClockToUTC(2026, 1, 1, 9, 0, 0, "America/New_York").toISOString(), "2026-01-01T14:00:00.000Z");
+});
+
+console.log("\nJoin-link extraction");
+
+/** Minimal normalized-event factory — same field names the adapters emit. */
+const ev = (o = {}) => ({
+  account: "google-personal",
+  provider: "google",
+  id: "e1",
+  title: "Test",
+  start: "2026-08-04T15:00:00Z",
+  end: "2026-08-04T16:00:00Z",
+  all_day: false,
+  location: null,
+  description: null,
+  organizer: "kenneth@auctus.dev",
+  ...o,
+});
+
+t("Google Meet from hangoutLink (provider field wins)", () => {
+  const j = extractJoin(ev({
+    hangout_link: "https://meet.google.com/abc-defg-hij",
+    description: "Backup line: https://zoom.us/j/999",
+  }));
+  assert.equal(j.platform, "google_meet");
+  assert.equal(j.url, "https://meet.google.com/abc-defg-hij");
+});
+t("Google Meet from a bare location", () =>
+  assert.equal(extractJoin(ev({ location: "https://meet.google.com/xyz-abcd-efg" })).platform, "google_meet"));
+t("Zoom /j/ link with pwd= becomes the passcode", () => {
+  const j = extractJoin(ev({ location: "https://us02web.zoom.us/j/84512345678?pwd=Zm9vYmFy" }));
+  assert.equal(j.platform, "zoom");
+  assert.equal(j.passcode, "Zm9vYmFy");
+});
+t("Zoom /my/ personal room + written passcode", () => {
+  const j = extractJoin(ev({ description: "Join: https://zoom.us/my/kenneth\nPasscode: 4820" }));
+  assert.equal(j.platform, "zoom");
+  assert.equal(j.passcode, "4820");
+});
+t("Teams deep link survives its encoded context blob", () => {
+  const url =
+    "https://teams.microsoft.com/l/meetup-join/19%3ameeting_YzQ4%40thread.v2/0?context=%7b%22Tid%22%3a%22aaa%22%7d";
+  const j = extractJoin(ev({ description: `Click here to join the meeting\n${url}\n` }));
+  assert.equal(j.platform, "teams");
+  assert.equal(j.url, url);
+});
+t("Graph onlineMeeting joinUrl + toll number + conferenceId", () => {
+  const j = extractJoin(ev({
+    provider: "microsoft",
+    online_meeting: {
+      join_url: "https://teams.microsoft.com/l/meetup-join/19%3ameeting_ZZZ%40thread.v2/0",
+      conference_id: "551234567",
+      toll_number: "+1 212-555-0100",
+      toll_free_numbers: [],
+    },
+  }));
+  assert.equal(j.platform, "teams");
+  assert.equal(j.dial_in, "+1 212-555-0100");
+  assert.equal(j.passcode, "551234567");
+});
+t("Google conferenceData phone entry point → dial_in + pin", () => {
+  const j = extractJoin(ev({
+    conference: {
+      solution: "Google Meet",
+      entry_points: [
+        { type: "video", uri: "https://meet.google.com/pqr-stuv-wxy", label: null, pin: null, passcode: null },
+        { type: "phone", uri: "tel:+1-650-555-0111", label: "+1 650-555-0111", pin: "123456789", passcode: null },
+      ],
+    },
+  }));
+  assert.equal(j.platform, "google_meet");
+  assert.equal(j.dial_in, "+1 650-555-0111");
+  assert.equal(j.passcode, "123456789");
+});
+t("Webex", () =>
+  assert.equal(extractJoin(ev({ location: "https://acme.webex.com/meet/kenneth" })).platform, "webex"));
+t("Whereby", () =>
+  assert.equal(extractJoin(ev({ location: "https://whereby.com/auctus-standup" })).platform, "whereby"));
+t("Around", () =>
+  assert.equal(extractJoin(ev({ description: "join https://around.co/r/kenneth" })).platform, "around"));
+t("Discord", () =>
+  assert.equal(extractJoin(ev({ location: "https://discord.gg/aBcD1234" })).platform, "discord"));
+t("generic https fallback from location", () => {
+  const j = extractJoin(ev({ location: "https://meet.jit.si/auctus-weekly" }));
+  assert.equal(j.platform, "other");
+  assert.equal(j.url, "https://meet.jit.si/auctus-weekly");
+});
+t("generic fallback needs a join-ish line in a description", () => {
+  const j = extractJoin(ev({ description: "Join the call: https://gotomeet.me/kenneth" }));
+  assert.equal(j.platform, "other");
+  assert.equal(j.url, "https://gotomeet.me/kenneth");
+});
+t("a doc link in an agenda is NOT treated as a join link", () =>
+  assert.equal(extractJoin(ev({ description: "Agenda doc: https://docs.google.com/document/d/xyz" })), null));
+t("no link anywhere → null, never a guess", () =>
+  assert.equal(extractJoin(ev({ location: "Jubilee Hall 201", description: "Bring the deck." })), null));
+t("trailing sentence punctuation is stripped off the URL", () =>
+  assert.equal(
+    extractJoin(ev({ description: "Join (https://meet.google.com/aaa-bbbb-ccc)." })).url,
+    "https://meet.google.com/aaa-bbbb-ccc",
+  ));
+
+console.log("\nEvent classification");
+t("external — attendee outside the organizer's domain", () => {
+  const c = classify(ev({
+    organizer: "kenneth@auctus.dev",
+    attendee_list: ["kenneth@auctus.dev", "cfo@clientco.com"],
+  }));
+  assert.deepEqual(
+    [c.kind, c.is_meeting, c.attendee_count, c.attendee_domains_known],
+    ["external", true, 2, true],
+  );
+});
+t("internal — every attendee shares the organizer's domain", () => {
+  const c = classify(ev({
+    organizer: "kenneth@auctus.dev",
+    attendee_list: ["kenneth@auctus.dev", "ops@auctus.dev"],
+  }));
+  assert.equal(c.kind, "internal");
+  assert.equal(c.attendee_count, 2);
+});
+t("solo — organizer is the only attendee", () => {
+  const c = classify(ev({ organizer: "kenneth@auctus.dev", attendee_list: ["kenneth@auctus.dev"] }));
+  assert.equal(c.kind, "solo");
+  assert.equal(c.is_meeting, false);
+});
+t("solo block with a join link still reads as a meeting", () => {
+  const c = classify(ev({ attendee_list: [], location: "https://meet.google.com/abc-defg-hij" }));
+  assert.equal(c.kind, "solo");
+  assert.equal(c.is_meeting, true);
+});
+t("all_day wins over everything", () => {
+  const c = classify(ev({ all_day: true, attendee_list: ["a@x.com", "b@y.com"] }));
+  assert.equal(c.kind, "all_day");
+  assert.equal(c.is_meeting, false);
+});
+t("no attendee data invents none (an .ics event reads solo, count 0)", () => {
+  const c = classify(ev({ provider: "ics", organizer: null, attendees: 0 }));
+  assert.equal(c.attendee_count, 0);
+  assert.equal(c.attendee_domains_known, false);
+  assert.equal(c.kind, "solo");
+});
+t("count-only multi-person event is called external, flagged domains-unknown", () => {
+  const c = classify(ev({ attendees: 4 }));
+  assert.deepEqual([c.kind, c.attendee_count, c.attendee_domains_known], ["external", 4, false]);
+});
+
+console.log("\nCurrent-vs-next boundary");
+const AT = Date.parse("2026-08-04T15:00:00Z");
+const GRACE = 5 * 60000;
+const mk = (id, start, end) => ({ id, title: id, start, end });
+
+t("in-progress event is current even 40 minutes in", () =>
+  assert.equal(isCurrent(mk("long", "2026-08-04T14:20:00Z", "2026-08-04T16:00:00Z"), AT, GRACE), true));
+t("starts exactly at the grace edge (+5m) → current", () =>
+  assert.equal(isCurrent(mk("edge", "2026-08-04T15:05:00Z", "2026-08-04T15:30:00Z"), AT, GRACE), true));
+t("starts one minute past the grace edge (+6m) → not current", () =>
+  assert.equal(isCurrent(mk("past", "2026-08-04T15:06:00Z", "2026-08-04T15:30:00Z"), AT, GRACE), false));
+t("started exactly 5m ago and already ended → still current", () =>
+  assert.equal(isCurrent(mk("short", "2026-08-04T14:55:00Z", "2026-08-04T14:58:00Z"), AT, GRACE), true));
+t("started 6m ago and ended → not current", () =>
+  assert.equal(isCurrent(mk("gone", "2026-08-04T14:54:00Z", "2026-08-04T14:58:00Z"), AT, GRACE), false));
+t("grace_minutes 0 → only genuinely in-progress events count", () => {
+  assert.equal(isCurrent(mk("soon", "2026-08-04T15:03:00Z", "2026-08-04T15:30:00Z"), AT, 0), false);
+  assert.equal(isCurrent(mk("now", "2026-08-04T15:00:00Z", "2026-08-04T15:30:00Z"), AT, 0), true);
+});
+t("split puts each event in exactly one bucket, sorted", () => {
+  const list = [
+    mk("later", "2026-08-04T17:00:00Z", "2026-08-04T17:30:00Z"),
+    mk("running", "2026-08-04T14:30:00Z", "2026-08-04T15:30:00Z"),
+    mk("starting", "2026-08-04T15:04:00Z", "2026-08-04T15:34:00Z"),
+    mk("soon", "2026-08-04T16:00:00Z", "2026-08-04T16:30:00Z"),
+    mk("done", "2026-08-04T13:00:00Z", "2026-08-04T13:30:00Z"),
+  ];
+  const { current, upcoming } = splitCurrentNext(list, AT, GRACE);
+  assert.deepEqual(current.map((e) => e.id), ["running", "starting"]);
+  assert.deepEqual(upcoming.map((e) => e.id), ["soon", "later"]);
+});
+t("empty calendar is a valid answer, not an error", () => {
+  const { current, upcoming } = splitCurrentNext([], AT, GRACE);
+  assert.deepEqual([current, upcoming], [[], []]);
 });
 
 console.log(`\n${pass} passed, ${fails.length} failed`);

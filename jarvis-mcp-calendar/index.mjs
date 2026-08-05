@@ -36,9 +36,36 @@ import * as microsoft from "./lib/microsoft.mjs";
 import * as icsfeed from "./lib/icsfeed.mjs";
 import { parseWhen, invertIntervals, labelInTz } from "./lib/time.mjs";
 import { busyIntervals, workingWindows } from "./lib/slots.mjs";
+import { extractJoin, classify, splitCurrentNext } from "./lib/meeting.mjs";
 
 const PROVIDERS = { google, microsoft, ics: icsfeed };
 const DAY_MS = 86400000;
+const MIN_MS = 60000;
+
+/**
+ * The adapters carry extra raw material (description, attendee addresses,
+ * conference blobs) purely so lib/meeting.mjs can find a join link. The classic
+ * read tools drop it, so their output shape is exactly what it always was and
+ * agendas/descriptions never land in the model's context by accident.
+ */
+const JOIN_RAW_KEYS = [
+  "description",
+  "attendee_list",
+  "hangout_link",
+  "conference",
+  "online_meeting",
+  "online_meeting_url",
+  "online_meeting_provider",
+];
+function slim(event) {
+  const out = { ...event };
+  for (const k of JOIN_RAW_KEYS) delete out[k];
+  return out;
+}
+
+/** The partial-failure line every merged read shares. */
+const READ_WARNING =
+  "One or more accounts failed to read — an unreadable calendar is NOT an empty calendar. A meeting on it will not appear here.";
 
 function providerFor(account) {
   const p = PROVIDERS[account.provider];
@@ -161,12 +188,12 @@ server.tool(
   async ({ accounts, time_min, time_max, max, include_all_day }) => {
     const { from, to } = window(time_min, time_max);
     const { events, errors } = await gather(accounts, { timeMin: from, timeMax: to, max });
-    const filtered = include_all_day ? events : events.filter((e) => !e.all_day);
+    const filtered = (include_all_day ? events : events.filter((e) => !e.all_day)).map(slim);
     return asText({
       window: { from: from.toISOString(), to: to.toISOString() },
       count: filtered.length,
       events: filtered,
-      ...(errors.length ? { errors } : {}),
+      ...(errors.length ? { errors, warning: READ_WARNING } : {}),
     });
   },
 );
@@ -189,8 +216,8 @@ server.tool(
       query,
       window: { from: from.toISOString(), to: to.toISOString() },
       count: events.length,
-      events,
-      ...(errors.length ? { errors } : {}),
+      events: events.map(slim),
+      ...(errors.length ? { errors, warning: READ_WARNING } : {}),
     });
   },
 );
@@ -212,7 +239,7 @@ server.tool(
       window: { from: from.toISOString(), to: to.toISOString() },
       accounts_read: [...new Set(events.map((e) => e.account))],
       busy: busy.map((b) => ({ start: new Date(b.start).toISOString(), end: new Date(b.end).toISOString() })),
-      ...(errors.length ? { errors } : {}),
+      ...(errors.length ? { errors, warning: READ_WARNING } : {}),
     });
   },
 );
@@ -276,6 +303,138 @@ server.tool(
   },
 );
 
+// ── Meeting awareness ────────────────────────────────────────────────────────
+
+/** One event → the shape a live-meeting assistant needs, relative to `atMs`. */
+function enrich(e, atMs) {
+  const start = Date.parse(e.start);
+  const end = Date.parse(e.end);
+  const join = extractJoin(e);
+  const meeting = classify(e);
+  return {
+    account: e.account,
+    provider: e.provider,
+    calendar: e.calendar,
+    id: e.id,
+    title: e.title,
+    start: e.start,
+    end: e.end,
+    all_day: !!e.all_day,
+    location: e.location ?? null,
+    status: e.status ?? null,
+    organizer: e.organizer ?? null,
+    url: e.url ?? null,
+    // Addresses when the provider returned them, null when it did not. An .ics
+    // feed carries no attendee data at all — null means unknown, not nobody.
+    attendees: Array.isArray(e.attendee_list) ? e.attendee_list : null,
+    meeting,
+    join,
+    minutes_elapsed: Number.isNaN(start) ? null : Math.round((atMs - start) / MIN_MS),
+    minutes_remaining: Number.isNaN(end) ? null : Math.round((end - atMs) / MIN_MS),
+  };
+}
+
+server.tool(
+  "calendar_current_meeting",
+  "What is happening RIGHT NOW across EVERY account, with the join link. One call answers 'what am I in, and where do I join?' — merged across accounts, with attendees, meeting kind, and minutes elapsed/remaining. Always also returns the next upcoming event, so an empty `current` still tells you what's coming.",
+  {
+    at: z.string().optional().describe("ISO 8601 instant to evaluate. Default: now."),
+    grace_minutes: z
+      .number()
+      .int()
+      .min(0)
+      .max(120)
+      .default(5)
+      .describe("An event counts as current if it started within the last N minutes or starts in the next N. In-progress events are always current regardless."),
+    accounts: accountsArg,
+    include_all_day: z
+      .boolean()
+      .default(false)
+      .describe("Count all-day events as 'current'. Default false — they're informational; they're still listed separately under all_day."),
+  },
+  async ({ at, grace_minutes, accounts, include_all_day }) => {
+    const atDate = parseWhen(at) ?? new Date();
+    const atMs = atDate.getTime();
+    const graceMs = grace_minutes * MIN_MS;
+
+    // Read from before `at` so a long meeting already in progress is still
+    // returned (all three providers filter by overlap, not by start time).
+    const from = new Date(atMs - DAY_MS);
+    const to = new Date(atMs + 14 * DAY_MS);
+    const { events, errors } = await gather(accounts, { timeMin: from, timeMax: to, max: 250 });
+
+    const timed = events.filter((e) => include_all_day || !e.all_day);
+    const { current, upcoming } = splitCurrentNext(timed, atMs, graceMs);
+    const allDay = events.filter(
+      (e) => e.all_day && Date.parse(e.start) <= atMs && Date.parse(e.end) > atMs,
+    );
+
+    return asText({
+      at: atDate.toISOString(),
+      grace_minutes,
+      accounts_read: [...new Set(events.map((e) => e.account))],
+      count: current.length,
+      current: current.map((e) => enrich(e, atMs)),
+      next: upcoming.length
+        ? { ...enrich(upcoming[0], atMs), minutes_until: Math.round((Date.parse(upcoming[0].start) - atMs) / MIN_MS) }
+        : null,
+      ...(allDay.length
+        ? { all_day: allDay.map((e) => ({ account: e.account, title: e.title, start: e.start, end: e.end })) }
+        : {}),
+      ...(errors.length ? { errors, warning: READ_WARNING } : {}),
+    });
+  },
+);
+
+server.tool(
+  "calendar_next_meeting",
+  "The next N upcoming events across EVERY account, merged and sorted, each with its join link, attendees, meeting kind, and minutes_until. Use it for 'what's next and where do I join?' and for pre-meeting prep.",
+  {
+    count: z.number().int().min(1).max(25).default(3).describe("How many upcoming events to return."),
+    within_minutes: z
+      .number()
+      .int()
+      .min(1)
+      .max(20160)
+      .optional()
+      .describe("Only return events starting within this many minutes. Omit for no upper bound (14-day sweep)."),
+    at: z.string().optional().describe("ISO 8601 instant to look forward from. Default: now."),
+    accounts: accountsArg,
+    include_all_day: z.boolean().default(false).describe("Include all-day events. Default false."),
+  },
+  async ({ count, within_minutes, at, accounts, include_all_day }) => {
+    const atDate = parseWhen(at) ?? new Date();
+    const atMs = atDate.getTime();
+    const horizonMs = within_minutes ? within_minutes * MIN_MS : 14 * DAY_MS;
+
+    const from = new Date(atMs);
+    const to = new Date(atMs + horizonMs);
+    const { events, errors } = await gather(accounts, { timeMin: from, timeMax: to, max: 250 });
+
+    const upcoming = events
+      .filter((e) => include_all_day || !e.all_day)
+      .filter((e) => {
+        const s = Date.parse(e.start);
+        return !Number.isNaN(s) && s > atMs && s <= atMs + horizonMs;
+      })
+      .sort((a, b) => Date.parse(a.start) - Date.parse(b.start))
+      .slice(0, count);
+
+    return asText({
+      at: atDate.toISOString(),
+      ...(within_minutes ? { within_minutes } : {}),
+      horizon: to.toISOString(),
+      accounts_read: [...new Set(events.map((e) => e.account))],
+      count: upcoming.length,
+      next: upcoming.map((e) => ({
+        ...enrich(e, atMs),
+        minutes_until: Math.round((Date.parse(e.start) - atMs) / MIN_MS),
+      })),
+      ...(errors.length ? { errors, warning: READ_WARNING } : {}),
+    });
+  },
+);
+
 // ── Writes (double-gated) ─────────────────────────────────────────────────────
 
 const writeShape = {
@@ -317,7 +476,7 @@ async function runWrite(kind, p) {
 
   const r = kind === "create" ? await prov.createEvent(account, p) : await prov.updateEvent(account, p);
   if (!r.ok) return asText({ error: r.error });
-  return asText({ written: true, action: kind, event: r.data });
+  return asText({ written: true, action: kind, event: slim(r.data) });
 }
 
 server.tool(
