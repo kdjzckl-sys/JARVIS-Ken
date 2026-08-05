@@ -17,6 +17,7 @@ deltas, so the HUD fills in as Claude thinks instead of blocking for 8 seconds.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import threading
 import time
@@ -24,7 +25,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
 
-from .config import ROOT, BrainConfig
+from .config import REPO, ROOT, BrainConfig
 
 SYSTEM_PROMPT = """You are FRIDAY, Kenneth's live meeting copilot. You are reading a \
 rolling, imperfect speech-to-text transcript of a conversation happening RIGHT NOW. \
@@ -115,6 +116,50 @@ class Brain:
 
     # ── execution ────────────────────────────────────────────────────────────
 
+    # ── startup cost control ─────────────────────────────────────────────────
+    #
+    # A meeting answer is worthless at 90 seconds. Two things were eating that,
+    # and both are startup, not thinking:
+    #
+    #   1. --mcp-config on the repo's file booted EVERY declared server
+    #      (playwright, stripe, supabase, neon, vercel, …) for a question that
+    #      only ever touches the calendar. FRIDAY now writes a trimmed config
+    #      holding only the servers its allow-list actually names.
+    #   2. Running inside the repo made the CLI load the project's CLAUDE.md,
+    #      settings, and hooks — including the auto-commit Stop hook, which
+    #      would fire a git commit for every question asked mid-meeting.
+    #      FRIDAY runs from a neutral directory outside the repo and re-grants
+    #      read access with --add-dir.
+
+    def work_dir(self) -> Path:
+        base = Path(os.environ.get("LOCALAPPDATA") or ROOT) / "jarvis" / "friday" / "work"
+        base.mkdir(parents=True, exist_ok=True)
+        return base
+
+    def _servers_needed(self) -> set[str]:
+        return {t.split("__")[1] for t in self.cfg.allowed_tools
+                if t.startswith("mcp__") and t.count("__") >= 2}
+
+    def trimmed_mcp_config(self) -> Path | None:
+        src = self.cfg.mcp_config_path()
+        if not src:
+            return None
+        try:
+            declared = (json.loads(src.read_text(encoding="utf-8")) or {}).get("mcpServers", {}) or {}
+        except Exception:
+            return None
+        wanted = {k: v for k, v in declared.items() if k in self._servers_needed()}
+        if not wanted:
+            return None
+        # Relative paths in the repo's config resolve against the repo, so any
+        # that survive get anchored before we move the working directory.
+        out = self.work_dir() / "mcp.json"
+        try:
+            out.write_text(json.dumps({"mcpServers": wanted}, indent=2), encoding="utf-8")
+        except Exception:
+            return None
+        return out
+
     def _argv(self) -> list[str]:
         argv = [
             self.cfg.cli, "-p",
@@ -122,9 +167,11 @@ class Brain:
             "--output-format", "stream-json",
             "--verbose", "--include-partial-messages",
             "--permission-mode", "default",
+            "--disable-slash-commands",
+            "--add-dir", str(REPO),
             "--append-system-prompt", SYSTEM_PROMPT,
         ]
-        mcp = self.cfg.mcp_config_path()
+        mcp = self.trimmed_mcp_config()
         if mcp:
             argv += ["--mcp-config", str(mcp), "--strict-mcp-config"]
         if self.cfg.allowed_tools:
@@ -151,7 +198,7 @@ class Brain:
         try:
             proc = subprocess.Popen(
                 self._argv(),
-                cwd=str(ROOT.parent),
+                cwd=str(self.work_dir()),
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                 text=True, encoding="utf-8", errors="replace", bufsize=1,
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
