@@ -87,6 +87,17 @@ not what the person does.
 
 **Channel:** LinkedIn connection request with note. **280 characters** (limit 300).
 
+**Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
+audit. No change to the draft was needed.)*
+
+**Destination test — passes.** "Gabino Roche Jr." + Saphyre is about as
+unambiguous as a name gets. Not the `justin-quan.md` disambiguation problem. No
+email was retrieved and **none may be guessed** — do not construct a saphyre.com
+pattern. Note his twin brother and co-founder **Stephen Roche** shares the surname
+and the firm: **confirm the first name on the profile before sending.** That is a
+one-glance check inside LinkedIn, not a lookup, but it is the one place on this
+file where a wrong click is possible.
+
 > Gabino — Stillman '29. You're on the Center for Entrepreneurial Studies board, which exists for students like me: I run an AI ops company and I'm aiming at a markets seat. Saphyre is both at once. One question — did the capital markets knowledge come before Saphyre, or out of it?
 
 **Why 2026-09-02:** first week of the fall semester, when a student reaching out

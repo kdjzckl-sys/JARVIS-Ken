@@ -1,0 +1,35 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "11 hours a month. That is what a 6-unit restaurant group's ops manager spends pulling labor cost, food cost, and comp data from three POS systems into a single weekly P&L.",
+  "cards": [
+    {
+      "text": "Labor pull: each location's manager exports a weekly CSV from the POS. Ops manager compiles all six by hand. Labor percentage is ready by Tuesday — after the weekend decisions were already made.",
+      "sub": "Not a reporting problem. A POS-isolation seam.",
+      "imagePrompt": "dark cinematic overhead of a restaurant ops desk with a spreadsheet on screen and an empty coffee cup, single cold overhead beam, no faces, minimal"
+    },
+    {
+      "text": "Food cost pull: invoices live in the ordering platform. Sales live in the POS. Reconciling variance means logging into both systems, exporting both files, and matching by item code in a third spreadsheet.",
+      "imagePrompt": "dark cinematic overhead of two open laptops side by side on a dark table, screens faintly lit, no faces, no text visible, single narrow beam overhead, minimal"
+    },
+    {
+      "text": "Comps and voids: comped checks are approved in the POS but don't appear in the food-cost line until someone manually adjusts the master spreadsheet — if they remember before Monday.",
+      "imagePrompt": "dark cinematic close-up of a blank receipt on a dark matte surface, single overhead lamp casting a hard shadow, no faces, minimal"
+    },
+    {
+      "text": "Result: an 11-hour-a-month P&L that is 3 days old by the time the operators read it. Every decision that week runs on last week's numbers.",
+      "imagePrompt": "dark cinematic overhead of a printed report face-down on a dark desk, single cold beam overhead, no faces, minimal"
+    }
+  ],
+  "outro": "Comment the report your ops team builds from two or more systems each week. I'll map the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 4,
+  "caption": "11 hours a month. Not because the P&L is complex — because the labor system, ordering platform, and POS were never wired together.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#restaurantops",
+    "#hospitalityops",
+    "#opsautomation",
+    "#agenticAI",
+    "#multiunit"
+  ]
+}

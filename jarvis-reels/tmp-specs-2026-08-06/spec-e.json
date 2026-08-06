@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "22 hours a month. What a 3-fund PE firm's associate team spends pulling and formatting monthly KPIs from portfolio companies into the LP report — after every company sends a different spreadsheet format.",
+  "stat": {
+    "value": "22 hrs/mo",
+    "label": "PE firm associate hours manually pulling and reformatting portfolio company KPIs into the LP reporting template — at a 3-fund firm",
+    "imagePrompt": "dark cinematic overhead of a financial model printout on a glass desk with a single lamp casting a hard beam, no faces, minimal, institutional"
+  },
+  "outro": "Comment the portfolio-data step your associates rebuild from company files each reporting cycle. I'll show you the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a portfolio-company problem. They had a data-ingestion seam.\n22 hours a month because every company sends revenue, headcount, and burn in a different format — and someone has to normalize it by hand.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#privateequity",
+    "#PE",
+    "#investmentops",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

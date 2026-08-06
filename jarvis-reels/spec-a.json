@@ -1,0 +1,15 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$5,400 a month. That is what a 15-producer commercial lines agency spends chasing carrier renewal confirmations their AMS already has on file.",
+  "stat": {
+    "value": "$5,400/mo",
+    "label": "in staff hours chasing carrier renewal confirmations the agency management system already has on file — at a 15-producer commercial lines agency",
+    "imagePrompt": "dark cinematic overhead of a clean desk with a single closed laptop and a slim desk lamp casting a hard diagonal shadow, dark neutral background, no faces, minimal, architectural"
+  },
+  "outro": "Comment the renewal or carrier follow-up step your team runs by hand each month. I will name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a follow-up problem. They had an AMS-to-carrier seam.\n$5,400 a month funding a confirmation chase the agency management system and the carrier portals could close automatically.\n\u2192 @auctussystemsandops",
+  "hashtags": ["#insuranceagency","#commercialinsurance","#opsautomation","#agenticAI","#insuranceops"]
+}

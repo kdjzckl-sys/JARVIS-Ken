@@ -2,8 +2,8 @@
 title: Benchmark Contamination
 type: concept
 created: 2026-08-04
-last_updated: 2026-08-04
-sources: [2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l]
+last_updated: 2026-08-06
+sources: [2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-06-the-yokai-learning-environment-tracking-beliefs-over-space-a]
 tags: [ai-evaluation, benchmarking, contamination, data-leakage, goodhart]
 status: stub
 ---
@@ -23,9 +23,15 @@ The EvalSafetyGap framework (arXiv:2606.30219, founding source) classifies conta
 - Version-locked evaluation and transparent source reporting are the governance controls (per the EvalSafetyGap research agenda).
 - Any JARVIS or Auctus model selection decision that cites public benchmark scores should treat those scores as upper bounds on real capability, not ground truth.
 
+## Cooperative RL instantiation: YLE (arXiv:2508.12480)
+
+The Yokai Learning Environment paper (paper #64 in the JARVIS multi-agent cluster) provides a cooperative-RL empirical case of the same proxy-target divergence: methods achieving near-perfect inter-seed cross-play in the Hanabi Learning Environment (the dominant ZSC benchmark) show persistent SP-XP gaps, degraded early-ending calibration, and weaker cross-play belief representations in YLE. Load-bearing conclusion: "progress measured on a single benchmark may not generalise." Benchmark saturation signals proxy-target divergence, not that the target capability has been achieved. See [[yokai-learning-environment]], [[hanabi-learning-environment]], and [[agentic-evaluation]] (D20: ZSC benchmark generalizability).
+
 ## Connections
 
 - [[jarvis]] — any model evaluation for JARVIS dispatch or subagent selection should treat public benchmark scores as contamination-suspect unless held-out provenance is documented
 - [[auctus-systems-and-ops]] — Auctus capability claims based on public benchmarks must be caveated for contamination risk; empirical held-out validation on client-domain tasks is the reliable alternative
 - [[eval-safety-gap]] — contamination is stream 2 of the EvalSafetyGap taxonomy; the unifying framework contextualizing contamination as structurally expected, not anomalous
-- [[agentic-evaluation]] — contamination awareness is an orthogonal lens across all 16 evaluation dimensions; any benchmark-based dimension is contamination-suspect without held-out guarantees
+- [[agentic-evaluation]] — contamination awareness is an orthogonal lens across all 20 evaluation dimensions; any benchmark-based dimension is contamination-suspect without held-out guarantees
+- [[yokai-learning-environment]] — arXiv:2508.12480; the cooperative-RL empirical instance: near-perfect HLE cross-play by leading ZSC methods collapses in YLE — benchmark saturation signal of proxy-target divergence
+- [[hanabi-learning-environment]] — the saturated benchmark; HLE near-perfect cross-play is the proxy that diverged from genuine ZSC capability under optimization pressure

@@ -1,0 +1,31 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "14 hours a month. The time a 7-tech commercial HVAC contractor office manager spends tracking service contract renewals across two platforms and a spreadsheet.",
+  "cards": [
+    {
+      "text": "Contract gap: service contracts live in the service management platform. Warranty expirations live in a separate spreadsheet. The office manager cross-references both every week — neither system surfaces an alert.",
+      "sub": "Not a tracking problem. A service-management-to-warranty seam.",
+      "imagePrompt": "dark cinematic overhead of a metal clipboard with blank sheets resting on a dark industrial surface, single overhead beam, no faces, minimal, utilitarian"
+    },
+    {
+      "text": "Renewal outreach: 45 days before expiration, the office manager manually drafts and sends a renewal notice from a saved email template. Missed expirations default to time-and-materials billing at a 40 percent margin hit.",
+      "imagePrompt": "dark cinematic close-up of a blank open notebook on a dark matte desk, single lamp casting a hard-edged shadow, no faces, minimal"
+    },
+    {
+      "text": "Warranty claim prep: when a part fails under warranty, the office manager pulls the installation record from the service system, the equipment serial from a different folder, and the warranty terms from a third email thread.",
+      "imagePrompt": "dark cinematic overhead of three closed folders spread on a dark desk, single beam overhead, no faces, minimal, architectural"
+    }
+  ],
+  "outro": "Comment the contract renewal or warranty step your office handles by hand each month. I will name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 4,
+  "caption": "14 hours a month. Not because contracts are complex — because the service management system and the warranty tracker have never spoken.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#hvacbusiness",
+    "#commercialHVAC",
+    "#opsautomation",
+    "#agenticAI",
+    "#contractorops"
+  ]
+}

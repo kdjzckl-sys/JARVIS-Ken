@@ -31,6 +31,8 @@
 # Entitlement vs authorization as distinct server-side gates in a two-service (Next BFF + Python engine) architecture — why the paywall must be re-enforced at the privileged engine and not only the BFF, and how CORS is not an authz boundary for non-browser callers.  [ultron other 2026-06-29 P2]
 # Defense-in-depth for capability tokens: when a hashed-at-rest secret is also the value passed to the verifier and is readable by the holder via RLS — when does hashing actually buy you anything, and the raw-token-in / hash-stored / never-select-the-hash pattern.  [ultron other 2026-06-29 P3]
 
+# Why Next.js middleware is not a security boundary: the App Router's middleware execution model, Edge Runtime constraints, historical bypass CVEs (CVE-2025-29927 x-middleware-subrequest header injection), and why defense-in-depth requires route-level auth() checks even when middleware appears to be a complete gate.  [ultron wall-street-os 2026-08-06 P1]
+
 # SSRF and the confused-deputy problem in LLM-driven browser/tool agents: how injected URLs reach localhost/link-local/file:// surfaces, and the layered defenses (origin allowlists vs OS-level egress control vs network isolation)  [ultron jarvis 2026-06-18 P1]  [done 2026-06-22]
 # MCP/npx supply-chain integrity: why a version pin without a hash-pinned lockfile still trusts the transitive tree at fetch time, and how lockfiles + pre-install close the runtime-fetch window  [ultron jarvis 2026-06-18 P2]  [done 2026-06-24]
 # How to verify open-source repo provenance under naming-confusion / typosquat pressure — pinned-tag clones, commit verification, distinguishing canonical from copycat forks  [ultron other 2026-06-19 P1]  [done 2026-06-26]
@@ -72,5 +74,18 @@
 ## DevSecOps
 # Dependency supply-chain security: lockfile integrity, Dependabot, and the npm/pip attack surface  [done 2026-07-15]
 # CI/CD secrets and the risks of running untrusted code in your pipeline (relevant to JARVIS's scheduled agents + hooks)  [done 2026-07-28]
-- 2026-07-11 | Rev Engine funnel | Deterministic source-grounding post-check as prompt-injection containment for untrusted web content fed to an LLM extraction step (model output only accepted if its claimed evidence is a literal substring of source). Reusable when Alt. Ego extracts persona data from user-supplied text.
-- 2026-07-12 | Rev Engine Neon backend | App-level multi-tenancy on raw Postgres (no RLS): the null-tenant path MUST fail closed, not fall back to a shared DEFAULT_ORG_ID. resolveOrgId should throw on null when auth is required; the default belongs only behind an explicit single-tenant flag. Directly relevant when Alt. Ego / any Neon-backed surface adds per-request org auth.
+# - 2026-07-11 | Rev Engine funnel | Deterministic source-grounding post-check as prompt-injection containment for untrusted web content fed to an LLM extraction step (model output only accepted if its claimed evidence is a literal substring of source). Reusable when Alt. Ego extracts persona data from user-supplied text.  [done 2026-08-05]
+# - 2026-07-12 | Rev Engine Neon backend | App-level multi-tenancy on raw Postgres (no RLS): the null-tenant path MUST fail closed, not fall back to a shared DEFAULT_ORG_ID. resolveOrgId should throw on null when auth is required; the default belongs only behind an explicit single-tenant flag. Directly relevant when Alt. Ego / any Neon-backed surface adds per-request org auth.  [done 2026-08-06]
+
+## Auto-refilled 2026-08-05
+
+Atomic writes and lost-update/TOCTOU races on file-backed state stores — why read-modify-write of a whole JSON/Markdown file is a race even when the write itself is os.replace-atomic, and the lock/CAS/append-only designs that fix it (JARVIS runtime/*, deals.json, decisions.json)
+Version-range resolution vs lockfile vs node_modules drift — how a caret range silently resolves to an EOL major, what `npm ci` actually guarantees over `npm install`, and how to audit "what's pinned" against "what actually runs"
+Child-process execution safety in Node and PowerShell on Windows — argv-array + shell:false vs shell string, PowerShell quoting/BOM traps, and why command injection is structurally impossible in one form and trivial in the other
+Distributed rate limiting — why in-memory counters silently multiply by instance count, and the atomic token-bucket/sliding-window designs (Redis/Upstash Lua) that survive horizontal scale
+Structured logging with PII and secret redaction by construction — field allowlists vs regex scrubbing, error-response hygiene, and keeping credentials out of disk logs and stack traces
+OAuth 2.0 scope design and token lifetime as the real trust boundary — least-privilege scope selection, why an in-process `writable:false` flag is not a boundary when the refresh token holds write scope, and revocation/rotation mechanics
+Content Security Policy on the Next.js App Router — nonce-based strict-dynamic CSP, what it actually stops after output encoding, and the report-only rollout path
+Postgres connection management under serverless/edge — PgBouncer transaction vs session pooling, prepared-statement incompatibility, and connection exhaustion in Next.js route handlers
+Algorithmic-complexity denial of service in parsers — expansion bombs, quadratic paths, and why an input-size cap is not a complexity bound; per-document budgets and wall-clock assertions as the real fix
+Scheduled-task and service-account least privilege on Windows — task ACLs, stored credential scope, script integrity on the cron surface, and what an attacker who can write one .ps1 actually gets

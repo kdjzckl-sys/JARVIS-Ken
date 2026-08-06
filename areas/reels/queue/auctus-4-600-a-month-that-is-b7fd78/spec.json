@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,600 a month. That is what a 3-location auto dealership's service advisors spend texting customers repair order status updates the DMS already has.",
+  "stat": {
+    "value": "$4,600/mo",
+    "label": "service advisor hours texting RO status updates the DMS already logged — at a 3-location auto dealership",
+    "imagePrompt": "dark cinematic overhead shot of a vehicle service desk with two monitors and an empty chair, single cold overhead light beam, no faces, minimal, automotive"
+  },
+  "outro": "Comment the status update your service team sends manually every day. I'll show you the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a communication problem. They had a DMS-to-customer seam.\n$4,600 a month funding a copy-paste the DMS could have routed automatically.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#automotive",
+    "#dealerops",
+    "#opsautomation",
+    "#agenticAI",
+    "#serviceops"
+  ]
+}

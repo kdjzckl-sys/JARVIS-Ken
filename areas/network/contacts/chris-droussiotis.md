@@ -97,6 +97,21 @@ Department switchboard, first-party: **(973) 761-9222**. His office: Jubilee Hal
 
 LinkedIn is the fallback, not the default; he is faculty.
 
+**Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
+audit. The channel was already resolved on 08-02; this file simply never carried
+the explicit line. No change to the draft text was needed.)*
+
+**⚠ THIS DRAFT NOW HAS A HARD EXPIRY — 2026-09-08.** Retrieved 2026-08-05 from
+Seton Hall's own academic calendar: fall classes begin **Monday 2026-08-31**, and
+the deadline to complete **add/drop and late registration is Tuesday 2026-09-08.**
+
+The email asks *"which of your courses should I register for this fall."* After
+09-08 Kenneth cannot act on the answer, and the question stops being a real
+question. **Send before 08-31 if possible — it has been overdue since 07-29 and
+the send-before-Tang ordering (instructor first, chair second) is unchanged.**
+After 09-08, do not send this version at all; rewrite it as a request for office
+hours instead.
+
 **Subject:** Math Finance '29 — one question about your fall course
 
 > Professor Droussiotis —

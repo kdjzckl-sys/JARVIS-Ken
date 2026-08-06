@@ -64,12 +64,28 @@ relationship is maintained in person, not by email.
 
 - 2026-07-31 — Sourced by extro from the Seton Hall Department of Finance faculty page, his own SHU profile, and the B.S. Mathematical Finance program page, which names him as faculty of Kenneth's concentration. No contact yet.
 
-## ⚠ TIMING — align to week one of classes, do not send in August
+## ⚠ TIMING — RESOLVED 2026-08-05. The date is verified; nothing to look up.
 
-`planned_first_touch: 2026-08-31` is set to the Monday that most plausibly opens
-Seton Hall's fall term. **Seton Hall's actual fall 2026 start date was not
-verified and is not asserted here.** Kenneth knows his own academic calendar —
-move this to the Monday of week one of classes.
+`planned_first_touch: 2026-08-31` **is confirmed correct.** Retrieved
+2026-08-05 from Seton Hall's own academic calendar
+(`https://www.shu.edu/academics/academic-calendar.html`), which states verbatim
+**"August 31 — Monday — Classes Begin – Add/Drop and Late Registration begins"**
+and gives **September 8 (Tuesday)** as the deadline to complete add/drop and late
+registration.
+
+**This closes the open task the file previously handed to Kenneth** ("Kenneth
+knows his own academic calendar — move this to the Monday of week one"). That was
+a lookup disguised as a send instruction, which is the exact defect the
+definition-of-done rule exists to catch. Extro ran the lookup. **08-31 is week
+one. Send it that Monday.**
+
+**The date now has teeth in both directions.** The question is about which
+electives to register for, and **registration changes close 2026-09-08.** Sent on
+08-31 it is actionable for eight days; sent on 09-09 it is small talk. This draft
+therefore *does* decay, and the decay date is 09-08.
+
+Do **not** send it in mid-August. A course-sequencing question that arrives
+before the semester exists reads as anxious.
 
 Do **not** send it in mid-August. A course-sequencing question that arrives
 before the semester exists reads as anxious; the same question in week one reads
@@ -82,6 +98,25 @@ question stops being actionable and becomes small talk.
 and a LinkedIn request to your own department chair reads as bizarre. Email is
 the opener; his office is Jubilee Hall 645 and the in-person visit is the real
 relationship.
+
+**Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
+audit. Two prerequisites existed on this file and both are now resolved.)*
+
+**The destination, literally — five seconds, no lookup:**
+
+> **Open `https://www.shu.edu/profiles/hongfeitang.html` and click the link that
+> reads "Email Hongfei Frank Tang." Your mail client opens with his address
+> already filled in. You never type, search for, or guess an address.**
+
+Retrieved and confirmed 2026-08-05: the profile page carries that clickable link
+with a live `mailto:` behind it, and the printed address is obfuscated by
+Cloudflare email-protection. **Extro deliberately did not decode it** — defeating
+an anti-harvesting control is not something this agent does, and it is
+unnecessary, because the wrapper resolves normally the instant a human clicks.
+Identical handling and identical one-click path to `chris-droussiotis.md`.
+Also first-party on the same page: office **Jubilee Hall 645**, phone
+**(973) 761-9151**. **Do not construct an `@shu.edu` pattern** from any other
+Seton Hall address.
 
 **Subject:** Math Finance '29 — elective sequence for a markets track
 

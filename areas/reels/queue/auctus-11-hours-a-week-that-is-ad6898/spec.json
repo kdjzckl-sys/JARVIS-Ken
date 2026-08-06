@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "11 hours a week. That is how long a 150-contractor staffing agency back office spends chasing timesheet approvals before the Friday payroll cutoff.",
+  "stat": {
+    "value": "11 hrs/wk",
+    "label": "chasing timesheet approvals before the Friday payroll cutoff — at a 150-contractor staffing agency",
+    "imagePrompt": "dark cinematic overhead of a sparse desk with a single spiral notebook closed, a pen resting across it, single overhead beam, dark matte surface, no faces, minimal"
+  },
+  "outro": "Comment the payroll or timesheet step your back office runs by hand each week. I will show you the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "Not a payroll problem. A timesheet-to-payroll seam.\n11 hours a week funding an approval chase the time-tracking platform could have closed automatically.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#staffingagency",
+    "#staffingops",
+    "#opsautomation",
+    "#agenticAI",
+    "#workforcemanagement"
+  ]
+}

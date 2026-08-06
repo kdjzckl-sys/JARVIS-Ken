@@ -90,11 +90,47 @@ do not go out in the same week.
 
 ## Draft — first touch (LinkedIn connection note, send 2026-10-07 subject to the throughput gate)
 
-**Channel:** LinkedIn connection request with note. **280 characters** (limit 300).
-No email address was retrieved and **none may be guessed** — do not assume a
-macroriskadvisors.com pattern.
+**Channel:** LinkedIn connection request with note. **267 characters** (limit 300),
+counted 2026-08-05 on the rewritten text below. No email address was retrieved and
+**none may be guessed** — do not assume a macroriskadvisors.com pattern.
+Name is distinctive and the firm is named in the note, so the profile resolves from
+LinkedIn's own search in one step — this is not the `justin-quan.md` disambiguation
+problem.
 
-> Dean — cold note. Stillman '29, Math Finance, aiming at S&T. September 2008 is a strange month to start a derivatives shop, and you've been at Macro Risk since. 264 Alpha Exchange episodes later, one question: what do the guests who've actually survived a blow-up say differently?
+**Prerequisites to send: NONE**, subject to the throughput gate at the top of this
+file. *(Added 2026-08-05 under the definition-of-done audit. The draft was rewritten
+in the same pass — see below.)*
+
+> Dean — cold note. Stillman '29, Math Finance, aiming at S&T. You registered at Macro Risk Advisors in September 2008, ten days before Lehman filed. 264 Alpha Exchange episodes later, one question: what do the guests who've actually survived a blow-up say differently?
+
+### ⚠ Rewritten 2026-08-05 — the original leaked a quarantined fact
+
+The original opening read:
+
+> ~~September 2008 is a strange month **to start a derivatives shop**, and you've
+> been at Macro Risk since.~~ **DO NOT SEND.**
+
+"To start a derivatives shop" **asserts that he founded Macro Risk Advisors.** This
+file's own Notes section quarantines exactly that: *"'Founder and CEO' is the title
+reported by Bloomberg's opinion-author page, Risk.net, a conference speaker bio and
+several aggregators. It is **not** in the BrokerCheck record and **not** on any page
+of macroriskadvisors.com that was retrieved."*
+
+So the file forbade the claim in its Notes and then made the claim in its draft. That
+is the verification debt leaking straight into a message — the failure mode the
+quarantine exists to prevent, and the reason `cheryl-glory.md` could not be drafted at
+all. **A quarantine that only governs the prose and not the draft is not a quarantine.**
+
+The rewrite states only what the regulator record establishes: that he **registered**
+at Macro Risk Advisors in September 2008 (BrokerCheck CRD 2197606, branch ELA begin
+date 09/05/2008). It keeps the entire force of the hook — the date is the interesting
+part, and Lehman filed on 2008-09-15, ten days later — while claiming nothing about
+who founded the firm. **If his founder role is ever confirmed first-party, the
+original phrasing becomes available. Until then it does not.**
+
+**Method note worth generalising:** every file carrying a quarantined title should have
+its draft re-read against the quarantine, not just its prose. This one was caught by
+reading the two sections against each other.
 
 **Trade check:** one question, answerable in two lines, about the interviewer's
 own body of work. No meeting, no referral, no resume, no time commitment beyond

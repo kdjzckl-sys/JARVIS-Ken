@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$5,100 a month. What a 6-partner CPA firm's staff spends emailing clients for missing tax documents — the same clients, the same documents, every January through March.",
+  "stat": {
+    "value": "$5,100/mo",
+    "label": "CPA firm staff hours emailing and re-emailing clients for the same tax documents every season — at a 6-partner practice",
+    "imagePrompt": "dark cinematic overhead of a closed manila folder and a single pen on a dark matte desk, single overhead beam, no faces, minimal, clean"
+  },
+  "outro": "Comment the document step your staff chases from clients every tax season. I'll show you the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a client problem. They had a document-intake seam.\n$5,100 a month asking the same clients for the same documents — because the portal and the reminder workflow have never been connected.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#CPAfirm",
+    "#accountingfirm",
+    "#taxseason",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

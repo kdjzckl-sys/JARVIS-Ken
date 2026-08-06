@@ -61,6 +61,14 @@ worth more in early 2027, when the Summer 2028 cycle opens, than she is today.
 
 **Channel:** LinkedIn connection request with note. **275 characters** (limit 300).
 
+**Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
+audit. No change to the draft was needed.)*
+
+**Destination test — passes.** "Leah G. Traub" + Lord Abbett resolves from LinkedIn
+search from the name + named firm alone; it is not the `justin-quan.md`
+disambiguation problem. No email was retrieved and **none may be guessed** — do not
+construct a lordabbett.com pattern.
+
 > Leah — cold note, no mutual. Stillman '29, Math Finance, NJ. Lord Abbett is the closest large fixed income shop to my campus, and you head global rates and liquid products plus the currency team. One question: what does a rates desk select for that a math degree can't teach?
 
 **Why 2026-08-10:** it sits in the gap between the Amatelli send (08-03) and the

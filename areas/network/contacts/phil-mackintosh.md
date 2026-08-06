@@ -73,6 +73,20 @@ to the cheapest possible request.
 **Channel:** LinkedIn connection request with note. **283 characters** (limit 300).
 No email address was retrieved and **none may be guessed.**
 
+**Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
+audit. No change to the draft was needed.)*
+
+**Destination test — passes.** "Phil Mackintosh" + Nasdaq resolves from LinkedIn
+search on name + named firm alone. Not the `justin-quan.md` disambiguation problem.
+
+**Quarantine re-check, 2026-08-05** — run after `dean-curnutt.md` was caught making
+a claim its own Notes section forbade. **This file is clean.** The quarantined items
+here (the *"2026 Intern's Guide to the Market Structure Galaxy"* article and the
+66,000 subscriber figure) appear **nowhere** in the draft or the follow-up. The
+draft's single factual claim — that he has argued the hard part of 24-hour trading
+is settlement and corporate actions — is sourced to the retrieved Tower Research
+seminar recap, which is not quarantined.
+
 > Phil — cold note, no mutual. Stillman '29, Math Finance, aiming at S&T. You've said the hard part of 24-hour trading is settlement and corporate actions processing, not the trading itself. One question: which of those two binds first, and is it a rules problem or a plumbing problem?
 
 **Why 2026-09-08:** the week of 09-07 was completely empty in the send queue, and early

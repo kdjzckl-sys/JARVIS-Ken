@@ -1,0 +1,22 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "6 hours a week. That is what a 4-person P&C agency spends manually pulling loss runs every time a client requests a mid-term policy change.",
+  "cards": [
+    "Client requests an endorsement or coverage change",
+    "Producer manually emails 3 carriers for loss runs — different formats, different timelines",
+    "Loss runs arrive days later — producer reformats each one by hand",
+    "Submission assembled manually — underwriter still asks for more data"
+  ],
+  "outro": "Comment the endorsement or policy change step your team still handles by hand. I'll show you the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a carrier-relationship problem. They had a loss-run-retrieval seam.\n6 hours a week — before the underwriter even opens the file.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#insuranceagency",
+    "#pandcinsurance",
+    "#independentagent",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

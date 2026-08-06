@@ -18,3 +18,5 @@
 - 2026-07-31 11:18 | [audit mode] Mini-audit (Wire 2): the attack class 'fail-open authorization gate | slug: audit-mode-mini-audit-wire-2-the-attack-class-fa
 - 2026-08-02 15:12 | [audit mode] Mini-audit (Wire 2): the attack class 'hitl-approval-queue-trust-co | slug: audit-mode-mini-audit-wire-2-the-attack-class-hi
 - 2026-08-04 11:09 | [audit mode] Mini-audit (Wire 2): the attack class 'unicode-security-human-revie | slug: audit-mode-mini-audit-wire-2-the-attack-class-un
+- 2026-08-05 12:00 | [audit mode] Mini-audit (Wire 2): the attack class 'deterministic source-groundi | slug: audit-mode-mini-audit-wire-2-the-attack-class-de
+- 2026-08-06 13:12 | [audit mode] Mini-audit (Wire 2): the attack class 'app-level-multi-tenancy-fail | slug: audit-mode-mini-audit-wire-2-the-attack-class-ap

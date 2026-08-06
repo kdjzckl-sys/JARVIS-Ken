@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$5,200 a month. That is what a 12-person mortgage brokerage's loan processor costs in manual document-chasing — one email per file, one LOS entry per document.",
+  "stat": {
+    "value": "$5,200/mo",
+    "label": "loan processor hours chasing and re-keying borrower documents across email and LOS — at a 12-person mortgage brokerage",
+    "imagePrompt": "dark cinematic overhead of a closed laptop beside a neat stack of blank documents on a dark matte desk, single cold beam overhead, no faces, minimal"
+  },
+  "outro": "Comment the document your processor emails borrowers for on every file. I'll show you the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a slow processor. They had a document-intake seam.\n$5,200 a month — manually chasing what a connected workflow closes in 4 minutes per file.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#mortgagebroker",
+    "#loanprocessing",
+    "#opsautomation",
+    "#agenticAI",
+    "#mortgageindustry"
+  ]
+}

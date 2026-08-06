@@ -68,8 +68,35 @@ intros or money. Ever.
 
 ## Draft — first touch (LinkedIn connection note or X DM, send 2026-07-31)
 
-**Channel:** LinkedIn connection note preferred; X DM as fallback if her DMs
-are open. **298 characters** (limit 300).
+**Channel — RESOLVED 2026-08-05. LinkedIn: `https://www.linkedin.com/in/fainur`.**
+**298 characters** (limit 300).
+
+**Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
+audit.)*
+
+**What was wrong and what changed.** The line previously read *"LinkedIn
+connection note preferred; X DM as fallback **if her DMs are open**."* That is a
+**"check X before sending"** — the exact defect that got `justin-quan.md`
+withdrawn on 08-04, and it sat inside a draft that `state.md` was simultaneously
+advertising on the four-minute list as "pure copy-paste." It was not.
+
+Extro ran the check on 2026-08-05. **Both surfaces are confirmed and both are
+hers, self-published:**
+
+- **LinkedIn `linkedin.com/in/fainur`** — profile headline reads *"ceo/cofounder
+  @ Status (YC W22)"*
+- X **`x.com/faionur`** — bio reads *"ceo and cofounder @thestatusai, also yc w22,
+  snap, and harvard law"*
+
+**The choice is made, not deferred: send it on LinkedIn.** Two reasons. The draft
+is written to 298 characters, which is a LinkedIn connection-note budget rather
+than a DM budget; and a connection request does not require her DMs to be open,
+so LinkedIn removes the only conditional in the file. **X is recorded as
+confirmed but not chosen — do not send both.**
+
+This resolves the channel differently from Quan because the retrieval *succeeded*
+here. Quan was withdrawn on empty hands; Nur is unblocked on full ones. **The
+rule is the same rule; only the evidence differs.**
 
 > Fai — founder to founder, cold. I'm building an identity product (persona in, life system out), so Status is the closest working thing to my problem space. The number I keep staring at is 5M character profiles. My question is onboarding: how many personas does a user try before they commit to one?
 

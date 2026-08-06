@@ -1,31 +1,31 @@
 [auctus · board mode]
 
-_Generated 2026-08-03 by `bin/lambo-board.py` from deals.json (updated 2026-08-03, 814 tracked leads). Deterministic projection — edit deals.json, not this file._
+_Generated 2026-08-06 by `bin/lambo-board.py` from deals.json (updated 2026-08-04, 838 tracked leads). Deterministic projection — edit deals.json, not this file._
 
 ## Funnel
-* **sourced**: 654
-* **contacted**: 159
+* **sourced**: 684
+* **contacted**: 153
 * **proposal**: 1
 
-Active (workable): **160** · Sourced backlog (not yet contacted): **654**
+Active (workable): **154** · Sourced backlog (not yet contacted): **684**
 
 ## ⚠ Needs Action
-* **Stanton Company REALTORS** — *proposal*, warm (fit 44 / intent 0), **34 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Hauss & Dwell Real Estate** — *contacted*, warm (fit 50 / intent 0), **34 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Joseph A. Del Forno Inc** — *contacted*, warm (fit 50 / intent 0), **34 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Coldwell Banker Realty - Hoboken** — *contacted*, warm (fit 50 / intent 0), **34 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Harper Management** — *contacted*, warm (fit 50 / intent 0), **34 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **MIG Real Estate** — *contacted*, warm (fit 50 / intent 0), **34 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **The Modlin Group** — *contacted*, warm (fit 48 / intent 0), **34 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Action Title Research LLC** — *contacted*, warm (fit 48 / intent 0), **34 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Hudson Digs Realty LLC** — *contacted*, warm (fit 48 / intent 0), **34 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **EXIT Realty Urban Living** — *contacted*, warm (fit 48 / intent 0), **34 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* _…and **148** more stale active deals (up to 34d), ranked below. None has a next_touch booked._
+* **Stanton Company REALTORS** — *proposal*, warm (fit 44 / intent 0), **37 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Hauss & Dwell Real Estate** — *contacted*, warm (fit 50 / intent 0), **37 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Joseph A. Del Forno Inc** — *contacted*, warm (fit 50 / intent 0), **37 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Coldwell Banker Realty - Hoboken** — *contacted*, warm (fit 50 / intent 0), **37 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Harper Management** — *contacted*, warm (fit 50 / intent 0), **37 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **MIG Real Estate** — *contacted*, warm (fit 50 / intent 0), **37 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **The Modlin Group** — *contacted*, warm (fit 48 / intent 0), **37 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Action Title Research LLC** — *contacted*, warm (fit 48 / intent 0), **37 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Hudson Digs Realty LLC** — *contacted*, warm (fit 48 / intent 0), **37 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **EXIT Realty Urban Living** — *contacted*, warm (fit 48 / intent 0), **37 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* _…and **142** more stale active deals (up to 37d), ranked below. None has a next_touch booked._
 
-## Sourced backlog (654)
+## Sourced backlog (684)
 Not individually listed — BMW-sourced leads awaiting a first touch (they move to Contacted on outreach). Full detail in deals.json; ranked call order in cold-call-queue.csv.
 
-## Contacted (159)
+## Contacted (153)
 * **Hauss & Dwell Real Estate** — warm (fit 50 / intent 0) · email info@haussdwell.com · phone 201-877-5815
 * **Joseph A. Del Forno Inc** — warm (fit 50 / intent 0) · email info@delfornorealestate.com · phone 201-432-7000
 * **Coldwell Banker Realty - Hoboken** — warm (fit 50 / intent 0) · email jill.biggs@cbrealty.com · phone 201-798-3300
@@ -71,7 +71,6 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Smith Hanten Properties LLC** — warm (fit 46 / intent 0) · phone 718-834-0300
 * **Brick&Mortar LLC** — warm (fit 46 / intent 0) · phone (718) 599-0869
 * **Exit Realty Lucky Associates** — warm (fit 46 / intent 0) · phone 973-817-7700
-* **MIG Real Estate (Marin Investment Group)** — warm (fit 46 / intent 0) · email info@mig.properties · phone 973-771-5170
 * **Sutton Property Management** — warm (fit 46 / intent 0) · email info@suttoneg.com · phone (201) 996-1900
 * **Passaic Valley Title Service Inc** — warm (fit 46 / intent 0) · email info@pvts.com · phone (973) 773-3535
 * **Title Agency of New Jersey Inc** — warm (fit 46 / intent 0) · email mail@taofnj.net · phone (973) 253-2399
@@ -123,7 +122,6 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Homestead Title Agency Inc.** — warm (fit 40 / intent 0) · phone 856-848-3330
 * **Golden Mortgage Corporation** — warm (fit 40 / intent 0) · email tark@goldmortgage.com · phone 908-722-9217
 * **AMS Mortgage Services Inc.** — warm (fit 40 / intent 0) · email mmorgado@amsmtg.com · phone 973-344-9090
-* **KZA Realty Group** — warm (fit 40 / intent 0) · email kzama@aol.com · phone 347-386-9452
 * **SPiRALNY** — warm (fit 40 / intent 0) · email info@spiralny.com · phone 917-532-6019
 * **KZA Realty Group, Inc.** — warm (fit 40 / intent 0) · email kzama@aol.com · phone 347-386-9452
 * **Prime Mortgage Company** — warm (fit 40 / intent 0) · email brianchung@primemtgusa.com · phone (201) 482-8011
@@ -132,7 +130,6 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Level Group** — cold (fit 38 / intent 0) · email firstname@levelgroup.com · phone 212-994-9965
 * **Olshan Realty** — cold (fit 38 / intent 0) · email firstname@olshan.com · phone 917-287-0458
 * **Highline Residential** — cold (fit 38 / intent 0) · email firstname@hlres.com · phone (212) 960-8740
-* **R New York** — cold (fit 38 / intent 0) · email firstname@wernewyork.com · phone 212-688-1000
 * **New Heights Realty** — cold (fit 38 / intent 0) · email firstname@newheightsrealty.com · phone (212) 567-7200
 * **Living New York** — cold (fit 38 / intent 0) · email firstname@livingny.com · phone (212) 760-2690
 * **Resources Real Estate LLC** — cold (fit 38 / intent 0) · email firstinitiallastname@resourcesrealestate.com · phone (732) 212-0450
@@ -146,7 +143,6 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Enterprise Search & Abstract Inc.** — cold (fit 38 / intent 0) · phone 856-853-4623
 * **Platinum Abstract Company LLC** — cold (fit 38 / intent 0) · email admin@platinumtitlenj.com · phone 856-797-3535
 * **Tarvin Realtors** — cold (fit 38 / intent 0) · email contact@tarvinrealtors.com · phone (201) 444-0690
-* **R2M Realty (Ready to Move)** — cold (fit 38 / intent 0) · email info@ready2mov.com · phone 845-358-2000
 * **Christina Gibbons Group** — cold (fit 38 / intent 0) · email firstname@christinagibbonsgroup.com · phone 917-837-8853
 * **Lattimer Realty** — cold (fit 38 / intent 0) · email jeffreyslattimer@aol.com · phone 973-768-2942
 * **Pollock Properties Group** — cold (fit 38 / intent 0) · phone (973) 544-8484
@@ -157,11 +153,9 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Manhattan Boutique Real Estate** — cold (fit 36 / intent 0) · email firstname@mbreny.com · phone 212-308-2482
 * **EXR** — cold (fit 36 / intent 0) · email firstname@exrny.com · phone 212-991-8983
 * **Allied Title LLC** — cold (fit 36 / intent 0) · email firstinitiallastname@allied-title.com · phone (908) 879-2222
-* **Sutton Equity / Sutton Property Management** — cold (fit 36 / intent 0) · email firstinitiallastname@suttoneg.com · phone (201) 996-1900
 * **Allstate Title Agency LLC** — cold (fit 36 / intent 0) · email firstinitiallastname@allstatetitleagency.net · phone (609) 597-7333
 * **Swensen Heights Realty Inc** — cold (fit 36 / intent 0) · email info@swensenheightsrealty.com · phone 253-3346
 * **Ruiz Realty LLC** — cold (fit 36 / intent 0) · email ruizrealtynj@gmail.com · phone 201-362-0566
-* **Coccia Realty (Better Homes & Gardens) - Kearny second location** — cold (fit 36 / intent 0) · email jan@cocciarealty.com · phone 201-997-7000
 * **BMG Abstracting LLC** — cold (fit 36 / intent 0) · phone 973-214-6781
 * **SKNJ Realty LLC** — cold (fit 36 / intent 0) · phone (201) 944-2377
 * **Vera & Nechama Realty (V and N Group)** — cold (fit 36 / intent 0) · email info@vera-nechama.com · phone 201-692-3700
@@ -182,7 +176,7 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Dwell Realty Corp** — cold (fit 32 / intent 0) · email firstinitiallastname@dwellrealtynj.com · phone (973) 542-8333
 * **Faze One Funding LLC** — cold (fit 32 / intent 0) · email firstinitiallastname@fazeonefunding.com · phone (914) 358-9300
 * **Block Financial Resources LLC** — cold (fit 32 / intent 0) · email firstinitial+lastname@blocklending.com · phone (212) 845-9870
-* **Tverdov Housing** — cold (fit 0 / intent 12)
+* **Tverdov Housing** — cold (fit 0 / intent 12) · phone (732) 344-0701
 * **Carolinas Dynamic Realty** — cold (fit 0 / intent 12)
 * **The Agency Rutherford** — cold (fit 7 / intent 0) · phone (201) 939-7500
 

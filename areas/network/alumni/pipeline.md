@@ -43,7 +43,166 @@ Never guess an email. Never invent a class year.
 | Sandra L. Richards | Morgan Stanley Wealth Management | Managing Director; **Head of Global Sports & Entertainment** and **Head of the Segment Sales & Engagement Group**. At Morgan Stanley since 2007; prior the Jackie Robinson Foundation. **Title as published Nov 2022 — see freshness note** | **'97 (undergraduate) + '99 (graduate)** — Seton Hall prints her as "Sandra L. Richards '97, '99." Degree *subjects* are not printed anywhere; do not assert one | drafted | — | Kenneth to send (Draft T) — **warm: she panelled for Seton Hall students in Bethany Hall on Oct 25, 2022, unpaid** | https://shupirates.com/news/2022/11/4/h-a-l-l-program-seton-hall-holds-annual-student-athlete-leadership-forum |
 | Kevin Thomas Grier | **Bay Crest Partners, LLC** (Stamford, CT) — registered there since **09/30/2025** per FINRA BrokerCheck. **Do NOT say Mizuho — he left 09/2025** | 20+ yrs **securitized product sales**: MBS, ABS, RMBS, CMBS. Managing Director, Securitized Product Sales, **Mizuho Americas** Oct 2023–Sep 2025 (title as printed by Seton Hall Athletics, Oct 2024). Prior: Performance Trust Capital Partners (5 yrs, top producer, structured product sales), Cantor Fitzgerald, UBS. **Exact current title at Bay Crest is not published on any acceptable source — do not assert one** (Nzei handling) | B.S. Finance, Seton Hall; **BIG EAST scholar-athlete 2003 and 2004 → approx. class year 2004–05. NO year is asserted in any draft** | drafted | — | Kenneth to send (**Draft W**) — **warmest markets seat in the file: he panelled in BETHANY HALL, Oct 22 2024, unpaid** | https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/shupirates.com/documents/2024/10/17/Leadership_Forum_Brochure_2024.pdf · https://files.brokercheck.finra.org/individual/individual_4807055.pdf |
 | Aidan Kelly | Goldman Sachs Asset Management — **XIG (External Investing Group)** | Analyst | **Class of 2024, business** (Seton Hall / Buccino Leadership Institute) | drafted | — | Kenneth to send (**Draft X**) — **warm: sat on the annual Buccino in-person alumni panel, Fri Apr 4** | https://www.shu.edu/continuing-education/news/buccino-panel-discussion-hosts-leadership-alumni.html |
+| Erika Ota Liedtke | Federal Reserve Bank of New York | Data Governance Specialist (title as published by Seton Hall on the Latino Institute council page — she is listed under **Immediate Past Advisory Council Members**, so re-check before sending) | **'18** — Seton Hall prints the bare `'18`; **degree subject is not printed anywhere, do not assert one** (Richards handling) | drafted | — | Kenneth to send (**Draft Z**) | https://www.shu.edu/latino-institute/advisory-council.html |
+| Marcelo España | GoldenTree Asset Management (credit/high-yield manager, NYC) | Senior Business Development Associate — **institutional capital raising for a credit manager.** FINRA BrokerCheck shows a current registration with **Foreside Fund Services, LLC** (New York, NY and **Union, NJ** branches) — Foreside is the third-party distributor many managers register their sales staff through, so this corroborates rather than contradicts the Seton Hall roster. **Do not assert a Foreside title** | **'20** (Stillman) | drafted | — | Kenneth to send (**Draft AC**) | https://advancement.shu.edu/get-involved/business-mentorship-program.html · https://api.brokercheck.finra.org/search/individual?query=Espana&wt=json |
+| Mark Janiak | Blackstone | AVP — **division not published anywhere. Do not assert a desk** (Martinez rule). Not in FINRA BrokerCheck, so the seat rests on the Seton Hall roster alone — see the undated-roster caveat below | **'16** (Stillman) | drafted | — | Kenneth to send (**Draft AB**) | https://advancement.shu.edu/get-involved/business-mentorship-program.html |
+| Jake Kohler | Bank of America | Vice President, **Business Manager** — the COO-side seat inside a business line. Not in BrokerCheck; single-source, see caveat | **'16** (Stillman) | drafted | — | Kenneth to send (**Draft AD** — judge ask, not a panel ask) | https://advancement.shu.edu/get-involved/business-mentorship-program.html |
+| Steven N. Catudal | Oliver Wyman | Associate — **seat honesty: this is financial-services strategy consulting, not a markets seat.** Logged because Oliver Wyman's core client base is exactly the banks whose trading and markets businesses the fund's analysts read about, and he is five years out | **'19** (Stillman) | sourced | — | fall first touch; behind Janiak and España | https://advancement.shu.edu/get-involved/business-mentorship-program.html |
+| Christopher Oelz | The GMS Group (municipal bond dealer, East Hanover, NJ) | VP. FINRA CRD 1216642, Active, industry start 1984 — **the only fixed-income dealer seat on Seton Hall's entire mentorship roster** | **'83** (Stillman) | **RESERVED — extro owns** | — | **NO PIRATE TOUCH.** `extro` sourced him 2026-07-31 and has a live first touch planned for 2026-09-10 (`areas/network/contacts/christopher-oelz.md`). A second, institutional approach from the same student in the same window would read as two people who do not talk to each other. Revisit only after extro's thread resolves | https://advancement.shu.edu/get-involved/business-mentorship-program.html |
 | Dennis De Almeida | Brighthouse Financial | Managing Corporate Counsel — runs legal for the company's **$120 billion general account**. Prior: Simpson Thacher & Bartlett (rotated PE fund formation, M&A and capital markets, settled in private funds); summer associate on **MetLife's investments law team** | **Double alumnus** — B.S. Finance, minor Legal Studies, '11 (Stillman) + J.D., Seton Hall Law | drafted | — | Kenneth to send (Draft R) | https://www.shu.edu/leadership/news/in-focus-with-dennis-de-almeida.html |
+
+## 2026-08-06: the Stillman mentor roster is PUBLIC — the Route 1 ask has been sitting on a URL
+
+**Four verified adds, one coordination row, and one finding that outranks all of them.**
+
+### The finding: `advancement.shu.edu/get-involved/business-mentorship-program.html`
+
+This file has asked for the **Stillman mentor roster** in every pass since 2026-07-29. It has
+been named the highest-yield sourcing surface available, listed as Route 1 item #2, written into
+Draft S, and described four separate times as *"not a web-sourcing target — ask Stillman."*
+
+**It is published, in full, on Seton Hall's own Advancement site**, and it prints, per mentor:
+`Name 'YY` + current title + current firm. That is **four of the five gate fields in one line**,
+with the university itself as the source URL. Roughly 33 mentors, every one of them a
+**documented, opted-in, unpaid volunteer to Stillman students** — which is the single strongest
+warmth signal this CRM recognises.
+
+**It sits on the useful side of the class-year wall.** The 2026-08-03 note said Seton Hall
+publications print years and firm pages print titles, and the two populations barely overlap.
+This page is a Seton Hall publication that prints *both*, for people who have *already said yes*.
+It is the best-shaped alumni document found since the Board of Regents releases.
+
+**Coordination, stated plainly: `extro` got here first, on 2026-07-31.** `areas/network/contacts/christopher-oelz.md`
+records extro sourcing Oelz '83 off this exact roster, corroborating him through BrokerCheck, and
+deliberately **holding España and Janiak** under a "one door per board" rule. That rule governs
+**extro's** lane — Kenneth approaching individual alumni for his own 1:1 network. It does not
+govern this one: a Hall Street Fund panel invite is an institutional ask on behalf of a fund,
+which is a different ask, from a different seat, to a different end. **España and Janiak are
+therefore drafted here.** **Oelz is not**, and that is the whole point of the coordination row —
+he has a live extro thread dated 2026-09-10 and two approaches from the same student in the same
+month is the one failure mode worse than no approach.
+
+### The four adds, and why each is drafted the way it is
+
+- **Mark Janiak '16 — AVP, Blackstone.** Best seat of the four and the only tier-4 private-markets
+  name added since Mancini. **Draft AB** invites him to Nov 4 and asserts **no division** — the
+  roster prints "AVP, Blackstone" and nothing else, and Blackstone contains a dozen businesses
+  that share nothing but a lobby. Martinez rule.
+- **Marcelo España '20 — Senior Business Development Associate, GoldenTree Asset Management.**
+  Institutional capital raising for a credit manager. **The why-them is genuinely unusual:** every
+  seat in this file is either investing or advising; nobody in it can answer *how a credit manager
+  gets funded in the first place.* For a room that runs a $155k book and has never had to raise a
+  dollar of it, that is a new talk. **Draft AC.**
+- **Jake Kohler '16 — VP, Business Manager, Bank of America.** Deliberately **not** invited to
+  Nov 4. A business-manager seat is the COO side of a trading business — tier 5, under-asked, and
+  a bad fit for a "what does your day look like" panel next to a Blackstone AVP. He gets
+  **Draft AD**, the judge ask, which is the cheapest format on the standing list and the right
+  opening ask for the seat. This is the second judge invite the file has ever written.
+- **Steven N. Catudal '19 — Associate, Oliver Wyman.** Logged with the seat stated honestly:
+  **financial-services strategy consulting is not a markets seat.** He is here because Oliver
+  Wyman's clients are the banks the analysts read about, and because he is five years out and
+  already volunteering. Sourced, not drafted — he is behind Janiak and España, not beside them.
+
+### The caveat that binds every row taken off this roster
+
+**The page carries no year, cycle or publication date.** extro recorded this on 2026-07-31 and it
+is repeated here because it now affects four rows: it is the same exposure as the stale
+`shu.edu` profile pages that produced the Malgieri and Sinisi problems. **Mitigation:**
+
+1. España's securities registration was independently confirmed today (BrokerCheck, current
+   employment **Foreside Fund Services, LLC**, NY and Union NJ).
+2. **Janiak and Kohler are not in BrokerCheck at all** — neither seat requires registration, so
+   there is no regulator corroboration available and their titles rest on this one undated page.
+   Both drafts therefore lead with **the volunteering**, which cannot go stale, and neither draft
+   restates the person's title back to them. Same construction as Grier and Nzei.
+3. Re-check all four the week Kenneth sends.
+
+### The other roster, and why it produced nothing for this file
+
+`advancement.shu.edu/get-involved/arts-sciences-mentorship-program.html` is the same programme for
+the College of Arts and Sciences, ~30 mentors, same layout — **and it prints no class years for
+anyone.** It prints published email addresses and phone numbers instead. Two consequences:
+**(a)** every finance name on it fails the gate and goes to `unverified.md` (Starosciak, a Morgan
+Stanley First VP and portfolio manager, is the loss); **(b)** those contact details are *not*
+copied into this CRM. The standing convention here is that no email address is recorded in this
+file, and a published-but-personal phone number is not an exception to it. Kenneth can read them
+off the live page if he ever needs them.
+
+## 2026-08-05: ONE verified add, and a new Seton Hall document family that clears blockers
+
+**One name cleared the gate this pass. That is below target and it is reported as-is.** Six
+surfaces were worked; the class-year wall recorded on 2026-08-03 fired on every firm-side
+result again. What this pass actually produced that matters is **two document families nobody
+had opened** — one of which resolved a blocker that had sat in `unverified.md` since 2026-07-31.
+
+### The verified add: Erika Ota Liedtke '18 — Federal Reserve Bank of New York
+
+Found on **Seton Hall's own Joseph A. Unanue Latino Institute Advisory Council page** — the same
+page that produced Ed Martinez '96, and which no pass had read past his entry. It prints
+`Erika Ota Liedtke '18 — Data Governance Specialist, Federal Reserve Bank of New York`: name,
+class year, firm and title in one university-published line. Clean gate clearance.
+
+**Seat honesty, stated plainly.** This is not a markets seat and she is not a Nov 4 panelist.
+Data governance at the New York Fed is tier 5 — the "risk, quant, market structure,
+exchange-side" band that the target list calls *under-asked and often more willing to say yes*.
+Two things make her worth the row anyway:
+
+1. **The New York Fed is the only central-bank name in this entire CRM.** Nobody in the file can
+   answer "what does the institution on the other side of the Desk actually do with data," and a
+   room of Mathematical Finance students is the exact audience for whom that lands.
+2. **She is eight years out and her ask is the cheapest format on the standing list** — judging
+   one 30-minute pitch round, remote, zero prep. **Draft Z** asks for exactly that and nothing
+   larger. She is a *judge* pipeline entry, not a *speaker* pipeline entry, and this file has
+   been carrying six unsent panel invites and **zero** judge invites. That gap is the reason she
+   got drafted this pass rather than logged and left.
+
+**Handling.** She sits under **"Immediate Past Advisory Council Members,"** so the title is by
+definition not current-cycle. Draft Z does **not** assert her title — it names the institution
+and asks a question about it. Same rule as Grier and Nzei.
+
+### The blocker this pass actually cleared: Aimetti's Seton Hall tie
+
+`shu.edu/many-are-one/past-honorees.html` — **the full 40-year Many Are One honoree list**, as
+distinct from the single-year gala announcements this file has read four times — prints
+**"Stillman School of Business, 2005: William Aimetti '66."** That is a primary Seton Hall
+source stating, in the university's own house notation, that Aimetti is a **Stillman alumnus,
+class of 1966**. His row in `unverified.md` has been blocked on *"whether he is an alumnus at
+all"* since 2026-07-31, on the correct grounds that the President's Advisory Council page prints
+no class years and never says its members are alumni.
+
+**He still does not enter the pipeline, and the reason is the other half of his row.** The
+seat on file — Chief Operating Officer of DTCC — comes off that same stale council page, and a
+1966 graduate is approximately 82. **The tie is now confirmed and the current seat is almost
+certainly retired.** Confirming a tie is not the same as confirming a person is contactable;
+see the Malgieri rule. His row is upgraded in place, not promoted.
+
+### The Reddy upgrade — and the third confirmation of the Tailor/Reddy collision
+
+The same honoree list prints **"Young Alumni Service/Impact Award — 2025: Vina Tailor Reddy '17."**
+Three things follow, in order of usefulness:
+
+1. **She has a documented, recent, university-level honour** — a hook a draft can open on that
+   is specific, flattering without being flattery, and unambiguously about her rather than about
+   Seton Hall. **Draft Y** is rewritten around it and supersedes Draft B as her primary touch.
+2. **It settles the name-collision landmine for good.** Seton Hall itself now prints the two
+   names as one string — `Vina Tailor Reddy '17`. A future run meeting "Vina Tailor" has a
+   university source proving it is the same person.
+3. It is further evidence for the standing read that she is the most engaged alumna in this
+   file: Alumni Board member, two-time colloquium presenter, and now an award recipient.
+
+### The vein worth working next: Seton Hall institute and centre advisory councils
+
+The Latino Institute council produced **two** finance-adjacent alumni (Martinez, Liedtke) from a
+roster of roughly fifteen — a better hit rate than the Alumni Board (five from twenty-nine, all
+already known) and far better than any awards page. These councils are Seton Hall–published,
+they print `Name 'YY` in house style, and **they are not the Advisory Council family this file
+has already declared dry** (Leadership Development is 404; Arts & Sciences prints no years;
+Buccino and Entrepreneurial Studies are exhausted).
+
+**Six candidate council URLs were tested this pass and all six 404'd** (Diplomacy, Africana
+Studies, and four Stillman variants) — so the councils that exist are not discoverable by URL
+guessing. **Find them from each centre's landing page, one centre at a time.** That is the next
+run's first job.
 
 ## 2026-08-04: two verified adds — and the first tier-1 SELL-SIDE seat with a documented yes in Bethany Hall
 
@@ -530,6 +689,217 @@ sourced numbers that make the Hall Street Fund a real institution in one line:
 Use the AUM and the CFA Research Challenge record. "A student fund with $155k of
 real money and four CFA Research Challenge titles" is a room worth an alum's
 evening. "Our investment club" is not.
+
+## Drafts written 2026-08-06 — AA, AB, AC, AD. NOTHING HAS BEEN SENT. Kenneth sends every one.
+
+**Why these four.** Nov 4 has eight written, unsent invites and zero sent. A ninth cold invite
+does not move the date. Three of these four are still panel/judge asks — because Janiak and
+España are net-new and warm in a way nothing already drafted is (they volunteer for Stillman
+*today*) — but the one that matters most is **Draft AA**, which is not an alumni ask at all.
+
+**Draft AA is the first institutional ask this file has written to Advancement**, and it goes to a
+named officer who runs the exact machinery the fund needs. It is the cheapest path to three
+panelists that exists, and unlike every other draft here it can produce more than one yes.
+
+---
+
+### Draft AA — Dorothy Lee, Director of Volunteer and Strategic Engagement, Seton Hall Advancement
+
+- **Channel: email.** **`pirate` has not recorded an address and has not constructed one.** The
+  address is printed on `shu.edu/alumni/volunteer-opportunities.html` and on the mentorship page,
+  obfuscated against scrapers; **Kenneth copies it off the live page in ten seconds.** Her office
+  phone is published on the same page — do not put a phone number in a first contact.
+- **Suggested send date: Mon Aug 10, 2026.** Ahead of the Aug 12 LinkedIn batch on purpose. If she
+  answers, the Nov 4 invite list changes and some of those notes should not go out as written.
+- **Not a cold email.** Advancement publishes a **volunteer interest database**, a standing list of
+  current volunteer opportunities that already includes *"Stillman Seniors Assessment Panels"* and
+  *"Thriving Transition Panelist"*, and a **Pathfinders Shadowing Program** in which alumni host a
+  student at their workplace. Every single thing the fund wants is already a product she ships.
+
+> Subject: Hall Street Fund — markets alumni for a Nov 4 panel, and Pathfinders
+>
+> Ms. Lee,
+>
+> I'm an analyst and freshman ambassador with the Hall Street Fund, Seton Hall's student-managed investment fund — we run a $155,000 live book out of the Center for Securities Trading, and the programme has four CFA Institute Research Challenge championships.
+>
+> We're running a markets alumni panel on Wednesday, November 4, 6:00–7:00 p.m. in Bethany Hall — three alumni, one student moderator, 45 minutes plus Q&A and 15 minutes of small-group networking, the same run of show Athletics uses for the Murray Leadership Forum. The room is roughly [FILL: N] analysts and portfolio managers who run that book.
+>
+> Two asks, both of which I think already sit inside your programme:
+>
+> 1. The volunteer interest database. We're looking for alumni in markets seats — sell-side sales and trading, buy-side portfolio management, equity research, private credit. Who on that list has raised their hand for a panel? I'd rather ask three people who already volunteered than thirty who didn't.
+> 2. Pathfinders. Hosting eight to twelve fund analysts for an hour on a trading floor in Manhattan is a Pathfinders visit with the group size changed. Is that something the programme can support, and who would I talk to?
+>
+> If the Nov 4 date is wrong for how Advancement schedules alumni, tell me and I'll move it — the date is ours to change and the alumni are not. And if this belongs with someone else in your office, point me at them and I'll take it from there.
+>
+> Kenneth Lionel
+> Equity Research Analyst and Freshman Ambassador, Hall Street Fund
+> Stillman School of Business, Class of 2029
+
+**Follow-up trigger — no reply by Mon Aug 24 → one short follow-up, then stop.** Advancement in
+August is running Reunion and the start of term; a non-reply is workload, not a no. If nothing by
+**Sept 8**, ask the fund's faculty advisor to route the same two questions internally instead.
+
+---
+
+### Draft AB — Mark Janiak '16, Blackstone — panel seat for Wed Nov 4.
+
+- **Channel:** LinkedIn connection note (no public email exists).
+- **Suggested send date: Wed Aug 12, 2026**, with the existing W/X/Y batch.
+- **Character count: 294 / 300.**
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155k live book. You're on Stillman's mentorship roster, so you already give the school time. We're running a markets alumni panel Wed Nov 4, 6-7pm, Bethany Hall or Zoom, 45 min. Private credit is a seat nobody here has met.
+
+**What it deliberately does not do.** It does not name a Blackstone division — the roster prints
+"AVP, Blackstone" and nothing more, and guessing wrong about a desk is the Martinez failure. It
+does not restate his title. The "why you" is the **mentorship volunteering**, which is a fact
+about him that cannot go stale, and the closing line names a *seat class* the fund is short of
+rather than a specific job it cannot verify.
+
+**Follow-up trigger — no reply by Wed Aug 26 → send Draft AB2** (one follow-up only, then stop):
+
+- **Character count: 238 / 300.**
+
+> Following up once on Nov 4 - 45 min, moderated, no prep, Bethany Hall or Zoom. If the evening doesn't work, judging one 30-minute stock-pitch round remotely does the same job. If neither fits this semester, say so and I'll leave it there.
+
+**No reply by Sept 9 → log `quiet`, next touch spring semester.** Do not send a third.
+
+---
+
+### Draft AC — Marcelo España '20, GoldenTree Asset Management — panel seat for Wed Nov 4.
+
+- **Channel:** LinkedIn connection note.
+- **Suggested send date: Wed Aug 12, 2026.**
+- **Character count: 279 / 300.**
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155k live book, four CFA Research Challenge titles. Our analysts have never heard how a credit manager gets funded. Markets alumni panel, Wed Nov 4, 6-7pm, Bethany Hall or Zoom, 45 min. Would you take a seat?
+
+**Why this one is written differently.** He is six years out, so seniority framing would read as
+false — the Kelly and Liedtke construction. The "why you" is **structural and true**: this file
+holds investors, advisers, lawyers and traders, and not one person who has had to go and raise
+the money. A room that manages a book it was handed is exactly the audience for whom "somebody
+had to sell this fund to an allocator" is a new idea.
+
+**Follow-up trigger — no reply by Wed Aug 26 → send Draft AC2:**
+
+- **Character count: 212 / 300.**
+
+> Circling back once on Nov 4 - 45 min panel, Bethany Hall or Zoom, moderated, no prep. If the panel is too much, two of our analysts would take a 20-minute call instead. If neither works, say so and I'll leave it.
+
+**No reply by Sept 9 → log `quiet`, next touch spring.**
+
+---
+
+### Draft AD — Jake Kohler '16, Bank of America — judge one stock-pitch round.
+
+- **Channel:** LinkedIn connection note.
+- **Suggested send date: Wed Aug 19, 2026** — a week behind the Nov 4 batch, with Draft Z, so the
+  judge thread and the panel threads do not land in the same reply week.
+- **Character count: 293 / 300.**
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155k live book. You already mentor Stillman students. Would you judge one 30-min stock-pitch round on Zoom this fall? Our analysts pitch names and defend them, and none of them knows how a trading business is actually run.
+
+**Why he gets the judge ask and not the panel.** A business-manager seat is the operating side of
+a markets business — headcount, P&L attribution, risk limits, why a desk exists at all. That is
+genuinely interesting and it is **not** a "what does your day look like" panel answer next to a
+private-credit AVP. Asking him for 30 minutes of the thing he is actually best placed to give is
+a better ask than asking him for the thing the fund happens to be filling.
+
+**Follow-up trigger — no reply by Wed Sept 2 → send Draft AD2:**
+
+- **Character count: 219 / 300.**
+
+> Following up once on the pitch round - 30 minutes, Zoom, no prep, you hear three pitches and ask whatever you want. If judging isn't for you, 20 minutes with two of our analysts is just as useful. A no is a fine answer.
+
+**No reply by Sept 16 → log `quiet`, next touch spring.**
+
+---
+
+### Standing note attached to AB, AC and AD
+
+All three men were sourced off an **undated** Seton Hall page. **Re-check the seat the week of the
+send.** None of the three notes restates the person's title back to them, so a promotion between
+now and Aug 12 does not break any of them — but a firm change would, and BrokerCheck only covers
+España.
+
+---
+
+## Drafts written 2026-08-05 — Y and Z. NOTHING HAS BEEN SENT. Kenneth sends every one.
+
+**Why these two and not a seventh Nov 4 cold invite.** Nov 4 already has six written, unsent
+panel invites. A seventh does not move the date closer to filled — the constraint is the outbox,
+not the roster. These two do something the file could not do yesterday:
+
+- **Draft Y** replaces Reddy's Draft B with a version built on a hook that did not exist in this
+  file 24 hours ago (her 2025 Young Alumni Impact Award). She is the warmest name in the CRM and
+  she was carrying the file's weakest opening line.
+- **Draft Z** is the **first judge invite this file has ever written.** Judging one pitch round
+  is the cheapest format on the standing list — #1, ahead of a panel seat — and the fund had
+  offered it only ever as a *fallback*, never as a primary ask. It also creates a second, cheaper
+  event that does not compete with Nov 4 for the same yes.
+
+Both are **LinkedIn notes**; no public email exists for either and this file does not pattern-
+guess addresses. `[FILL: N]` remains the analyst headcount `pirate` will not invent.
+
+---
+
+### Draft Y — Vina Tailor Reddy '17 — panel seat for Wed Nov 4. Supersedes Draft B.
+
+- **Channel:** LinkedIn connection note.
+- **Suggested send date:** **Wed Aug 12, 2026** — same day as W and X. She is the safety net for
+  Nov 4 and the safety net should go out with the headliners, not after them.
+- **Character count: 286 / 300.**
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155k live book. Congratulations on the Young Alumni Impact Award. You presented BlackRock at the O'Brien Colloquium - we're running a markets alumni panel Wed Nov 4, 6-7pm, Bethany Hall or Zoom, 45 min. Take a seat?
+
+**What it deliberately does not do.** It does not assert her current title. Her row still reads
+"Associate, COO team" from a Feb 2024 Seton Hall source while public profile data points to a VP
+seat — addressing a VP as an Associate is the Martinez failure in reverse, so the note names
+**what she did at a Seton Hall event** and the award, both of which cannot go stale. It also does
+not use "Vina Tailor," even though Seton Hall now prints the full string; she publishes
+professionally as Reddy.
+
+**Follow-up trigger — no reply by Wed Aug 26 → send Draft Y2** (one follow-up only, then stop):
+
+- **Character count: 237 / 300.**
+
+> Circling back once on Nov 4 - 45 min, moderated, no prep, Bethany Hall or Zoom. If the panel is too much, judging one 30-minute stock-pitch round remotely works just as well. If neither fits this semester, say so and I'll leave it there.
+
+**No reply by Sept 9 → log `quiet`, next touch spring semester.** Do not send a third.
+
+---
+
+### Draft Z — Erika Ota Liedtke '18 — judge one stock-pitch round. The file's first judge ask.
+
+- **Channel:** LinkedIn connection note.
+- **Suggested send date:** **Wed Aug 19, 2026** — a week behind the Nov 4 batch on purpose. This
+  is a different event with no fixed date, so it does not need the 12-week runway, and staggering
+  keeps the Nov 4 replies from arriving into the same week as a second thread.
+- **Character count: 277 / 300.**
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155k live book, four CFA Research Challenge titles. Our analysts pitch names and defend them. Would you judge one 30-min pitch round on Zoom this fall? Nobody here has heard how the New York Fed reads data.
+
+**Why it is written this way.** She is eight years out, so seniority framing would read as false —
+the same problem Draft X solved for Kelly. The "why you" is the institution, not the title, which
+is also the only honest option: her title comes off a page listing her under *past* council
+members. The ask is the **cheapest thing the fund can ask of anyone** — 30 minutes, remote, no
+prep, no deck — which is the correct opening ask for a tier-5 seat with no prior yes on record.
+
+**Follow-up trigger — no reply by Wed Sept 2 → send Draft Z2:**
+
+- **Character count: 219 / 300.**
+
+> Following up once on the pitch round - 30 minutes, Zoom, no prep, you hear three pitches and ask whatever you want. If judging isn't for you, 20 minutes with two of our analysts is just as useful. A no is a fine answer.
+
+**No reply by Sept 16 → log `quiet`, next touch spring.**
+
+---
+
+### Standing note attached to both
+
+If a real email address arrives in either thread, the long-form version is the same content in
+five sentences: the fund and its AUM, the date/time/format/duration, the audience number, the one
+specific reason it is them, the cheaper fallback, and the one-line out. **Do not construct an
+address from a name and a firm domain to get there faster.**
 
 ## Drafts written 2026-08-04 — W and X. NOTHING HAS BEEN SENT. Kenneth sends every one.
 

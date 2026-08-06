@@ -59,6 +59,14 @@ a lead, never a source.
 None in CRM.
 
 ## Log
+- 2026-08-05 — **Second verification attempt failed.** No first-party Battery Ventures
+  fellowship or externship page surfaced; every result routes back to `superscout.co`,
+  `internshiparena.com`, BYU's Kennedy Center events page or Glassdoor — all leads, none a
+  source. One new lead worth noting: UCLA's career center lists a Battery **"2027 Summer
+  Investment Internship,"** which suggests the summer track exists under a different name than
+  the aggregators use. Still zero first-party evidence for the *fellowship*. **Held at
+  `unverified`, and deprioritised** — two failed passes with nothing but aggregator echo is
+  itself a signal. Do not spend a third pass on it unless a battery.com URL appears.
 - 2026-08-01 — Surfaced via aggregator during the VC-fellowship sweep. Held at `unverified`
   with empty `source_urls`. Verification queued behind Morgan Stanley Early Insights (P0),
   ahead of the remaining aggregator leads — the possible Fall 2026 cycle is what raises it.

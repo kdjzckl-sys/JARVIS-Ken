@@ -1,0 +1,31 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "6 hours a week. That is what a 4-person P&C agency spends manually pulling loss runs every time a client requests a mid-term policy change.",
+  "cards": [
+    {
+      "text": "Endorsement request comes in. Producer manually emails 3 different carriers to request loss run reports — each carrier responds on a different timeline, in a different format.",
+      "sub": "Not a carrier problem. A loss-run-retrieval seam.",
+      "imagePrompt": "dark cinematic overhead of a desk with stacked manila envelopes and a single lamp, dark charcoal background, no faces, minimal, insurance aesthetic"
+    },
+    {
+      "text": "Loss runs arrive 2–5 days later. Producer opens each PDF, reformats the data by hand, and manually assembles the submission package — before the underwriter has seen anything.",
+      "imagePrompt": "dark cinematic close-up of scattered papers on a dark matte desk with a single overhead beam, no faces, no readable text, minimal"
+    },
+    {
+      "text": "Underwriter still asks for supplemental data. The producer goes back through email threads to pull what was already sent — because nothing was logged in one place.",
+      "imagePrompt": "dark cinematic overhead of an open blank folder on a dark surface, single lamp casting hard shadow, no faces, minimal"
+    }
+  ],
+  "outro": "Comment the endorsement or policy change step your team handles by hand. I'll show you the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 4,
+  "caption": "They thought they had a carrier-relationship problem. They had a loss-run-retrieval seam.\n6 hours a week before the underwriter opens the file.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#insuranceagency",
+    "#pandcinsurance",
+    "#independentagent",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

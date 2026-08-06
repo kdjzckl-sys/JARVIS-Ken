@@ -68,8 +68,25 @@ below.
 ## Draft — first touch (LinkedIn connection note, send 2026-09-16)
 
 **Channel:** LinkedIn connection request with note. **298 characters** (limit 300).
-Email is an acceptable alternative **only** via a published Verasoni address —
-do not guess one.
+
+**Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
+audit. Channel re-checked in the same pass — see below.)*
+
+**Channel re-check, 2026-08-05.** `verasoni.com/team/abe-kasbo/` was re-retrieved
+specifically to look for a personal channel. It publishes **no personal email, no
+personal LinkedIn link, and no personal handle** — only a site contact form and a
+**company** X account, `@Verasoni`. That is close to the evidence picture that got
+`justin-quan.md` withdrawn, and it was checked for exactly that reason.
+
+**He passes where Quan failed, and the difference is the name.** Quan was withdrawn
+because *"Justin Quan is common enough that a LinkedIn search is a disambiguation
+problem rather than a click."* **"Abe Kasbo" + Founder/CEO of Verasoni is not.**
+The destination test is whether Kenneth can identify the right profile with
+certainty from name + named firm alone. Here he can.
+
+**Do not email the Verasoni contact form as a substitute.** It routes to an agency
+new-business inbox, which frames a student's note as an inbound sales enquiry —
+strictly worse than the LinkedIn note. **And do not guess a verasoni.com address.**
 
 > Abe — Stillman '29, and I run an AI ops consultancy (Auctus) while I'm still on campus. You sit on the Center for Entrepreneurial Studies board and Verasoni serves the mid-market. Agencies keep getting asked to do AI work they don't build. That's the reason I'm writing. 15 min the week of Sept 28?
 

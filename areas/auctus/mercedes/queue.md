@@ -18,6 +18,7 @@
 
 <!-- Rolls-steered industries land here. Empty until the first weekly steer. -->
 NY outer-ring residential brokerage — Fair Housing Ledger / DOS first-contact disclosure (Nassau, Suffolk, Westchester, Rockland, Orange, Putnam)  [rolls 2026-07-29]
+Independent P&C insurance agencies (NJ/NY suburban, 3–8 producers, commercial lines) — renewal automation gap; Aston copy already done (2026-08-02-insurance-renewal-tracking.md); BMW to source leads after monthly spend limit resets  [chairman 2026-08-05]
 
 # REVIEWED 2026-07-29 (W31) by Rolls: ONE entry added (above) — and it is NOT a net-new
 #   vertical. 6th consecutive week with no new vertical opened. It is the unbuilt half of the

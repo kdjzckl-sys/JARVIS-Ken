@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$3,900 a month. What a 12-agent P&C insurance agency's account managers spend chasing renewal documents 60 days out — from clients whose policies are already in the system.",
+  "stat": {
+    "value": "$3,900/mo",
+    "label": "account manager hours chasing renewal documents for policies already in the system — at a 12-agent P&C insurance agency",
+    "imagePrompt": "dark cinematic overhead of a clean insurance binder and a single closed laptop on a dark matte surface, single cold overhead beam, no faces, minimal, architectural"
+  },
+  "outro": "Comment the renewal step your account managers chase by hand each quarter. I'll show you the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a client communication problem. They had a renewal-chase seam.\n$3,900 a month chasing documents from clients whose expiration dates are already in the AMS.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#insuranceagency",
+    "#insuranceops",
+    "#opsautomation",
+    "#agenticAI",
+    "#independentinsurance"
+  ]
+}

@@ -2,11 +2,11 @@
 title: Conversational Memory
 type: concept
 created: 2026-06-15
-last_updated: 2026-07-30
-sources: [2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-30-optimization-dynamics-imprint-semantic-specificity-in-contra, 2026-07-14-ragu-a-multi-step-graphrag-engine-with-a-compact-domain-adap, 2026-07-30-ai-assisted-knowledge-access-for-legacy-enterprise-asset-man, 2026-07-30-multimodal-hybrid-retrieval-augmented-generation-for-scienti, 2026-07-30-retrieval-augmented-generation-in-llms-for-mental-health-qua, 2026-07-30-three-sides-of-retrieval-factorial-evidence-for-document-sid, 2026-07-30-when-thinking-before-retrieval-hurts-tracebound-diagnostics]
+last_updated: 2026-08-06
+sources: [2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-30-optimization-dynamics-imprint-semantic-specificity-in-contra, 2026-07-14-ragu-a-multi-step-graphrag-engine-with-a-compact-domain-adap, 2026-07-30-ai-assisted-knowledge-access-for-legacy-enterprise-asset-man, 2026-07-30-multimodal-hybrid-retrieval-augmented-generation-for-scienti, 2026-07-30-retrieval-augmented-generation-in-llms-for-mental-health-qua, 2026-07-30-three-sides-of-retrieval-factorial-evidence-for-document-sid, 2026-07-30-when-thinking-before-retrieval-hurts-tracebound-diagnostics, 2026-08-06-contextual-agentic-memory-is-a-memo-not-true-memory, 2026-08-06-memfly-on-the-fly-memory-optimization-via-information-bottle]
 tags: [llm, retrieval, memory, jarvis]
 status: stub
-last_updated: 2026-07-30
+last_updated: 2026-08-06
 ---
 
 # Conversational Memory
@@ -117,6 +117,36 @@ The central claim: "thinking before retrieval" must be evaluated as a control pr
 **Relationship to prior axes:** fully orthogonal to all seven prior architecture dimensions. The prior axes govern what to store (verbatim vs extracted), how to preserve context fidelity (E-mem), how to calibrate embeddings (norm semantics), how to extract entity-linked graphs (GraphRAG), how to improve data-prep quality (semantic enrichment), how to cover non-text elements (multimodal ingestion), how to tune the sensitivity/specificity trade-off in safety-critical classification (safety-critical RAG design), and how to preserve document structure for structure-aware retrieval (ToC-guided retrieval). This axis is none of those — it governs the adaptive **controller policy** that operates *on top of* a retrieval stack, and documents the failure mode when that policy is miscalibrated. A system can have perfect verbatim storage, optimal graph extraction, lossless multimodal ingestion, and ToC-aware chunking, and still fail at the adaptive controller layer.
 
 **Application to JARVIS:** the JARVIS recall system is single-pass hybrid (ripgrep + fastembed + RRF) — not an ARK-style adaptive loop. The TraceBound failure mode is a design risk, not a current problem. It becomes relevant if JARVIS ever upgrades to an adaptive retrieval loop over the wiki graph: in that scenario, any profile/trace conditioning must be validated against a quality benchmark (STaRK or equivalent), not just inspectability metrics. See [[adaptive-kg-retrieval]].
+
+## The lookup ceiling (2026-08-06-contextual-agentic-memory-is-a-memo-not-true-memory)
+
+A ninth framing, sitting above all eight axes above: **a provable generalization ceiling for compositionally novel tasks exists for all retrieval-based memory, regardless of architecture quality**. arXiv:2604.27707 argues that every architecture documented in this page — verbatim chunks, E-mem, embedding norms, GraphRAG, semantic enrichment, multimodal ingestion, ToC-guided retrieval, adaptive KG retrieval — implements *lookup*: generalization by similarity to stored cases. Weight-based memory (gradient updates to model weights from experience) generalizes by applying abstract rules to inputs never seen before. The two are categorically different.
+
+Grounded in Complementary Learning Systems (CLS) theory: biological intelligence pairs fast hippocampal exemplar storage (all of the above) with slow neocortical weight consolidation (absent in current agentic memory). See [[complementary-learning-systems]].
+
+Two concrete implications:
+
+1. **Generalization ceiling (design constraint)**: no retrieval improvement — better chunking, better graphs, better enrichment — can cross this ceiling. The ceiling is a property of the lookup paradigm, not of its parameters. The eight axes above are all valid inside the ceiling; they are not paths toward crossing it.
+
+2. **Memory poisoning (security surface)**: retrieval-only systems have no consolidation filter. Injected content (a poisoned wiki source page, a hallucinating agent brief, a malicious MCP tool description) that enters the retrieval index propagates to all future sessions. There is no architectural mechanism to quarantine, weight-discount, or expire injected content — only explicit ingest governance (which is the wiki's §4 workflow). See [[jarvis]] threat model.
+
+**Relationship to prior axes:** fully additive. All eight prior axes remain valid as within-tier optimizations. This axis frames the tier's boundary, not its internal quality.
+
+**Application to JARVIS:** the current wiki ingest workflow (§4) is the only structural defense against memory poisoning — raw/ is immutable, ingest requires passing the guardrail checks, and contested claims require Kenneth's call before any entity page is updated. This is the correct architectural response: governance at the write path, not at the retrieval path. If an adversarial input ever makes it past the guardrails and into `pages/`, the retrieval system will faithfully surface it indefinitely — the only fix is to delete the page and log the incident.
+
+## Information-bottleneck compression (2026-08-06-memfly-on-the-fly-memory-optimization-via-information-bottle)
+
+A tenth architecture axis, orthogonal to all nine prior dimensions: **principled gradient-free compression at the memory write step**. arXiv:2602.07885 (MemFly) frames memory compression as an information-bottleneck optimization problem — minimize compression entropy (information lost) while simultaneously maximizing relevance entropy (task-relevant signal preserved) — and solves it with a gradient-free optimizer. Output is a stratified memory structure. Retrieval is handled by a hybrid mechanism fusing semantic, symbolic, and topological pathways with iterative multi-hop refinement. Claims to substantially outperform SOTA baselines in memory coherence, response fidelity, and accuracy. Abstract only; benchmark names and numerical results not in the clip.
+
+**Relationship to verbatim-chunk rule:** the verbatim-chunk finding (arXiv:2606.24785) shows that naive LLM-extraction is always lossy relative to raw text. MemFly's claim is that a correctly-tuned information-bottleneck compressor is less lossy than naive extraction — because the optimizer is explicitly penalized for relevance loss. These are consistent if MemFly's compression actually preserves relevance entropy; the tension only emerges if the gradient-free optimizer converges to a solution as lossy as naive extraction. Cannot adjudicate without full-text and benchmark data. **Provisional stance**: MemFly is the first theoretically-motivated compression framework in the wiki — worth tracking as a candidate upgrade to the verbatim-only JARVIS recall path, contingent on reproducing the full-paper results.
+
+**Relationship to E-mem:** E-mem preserves context fidelity by keeping uncompressed episodic segments for local agent reasoning. MemFly compresses. Orthogonal design choices: E-mem avoids the verbatim-vs-compressed question by assigning memory to local agents; MemFly directly solves the compression problem. They could co-exist: E-mem for active working memory (recent turns), MemFly for long-horizon compressed archive.
+
+**Relationship to GraphRAG:** GraphRAG extracts entity-relationship structure from text for graph traversal. MemFly's topological retrieval pathway is adjacent — both exploit graph structure during retrieval — but MemFly's compression operates at the full-turn level, while GraphRAG operates at the entity-extraction level. Different inputs, different graph granularities; potentially complementary.
+
+**Relationship to the CLS ceiling (ninth axis):** MemFly is still a lookup-tier architecture — it compresses, stores, and retrieves. It does not implement weight-based generalization. The information-bottleneck framing does not cross the CLS ceiling; it optimizes within the lookup tier. This is a quality ceiling on what the compression can preserve, not a pathway to compositional generalization.
+
+**Application to JARVIS:** the JARVIS recall system stores full verbatim source pages. MemFly's compression approach would be relevant if the wiki ever grows large enough that retrieval degrades due to index size — the stratified structure would reduce storage overhead while the gradient-free relevance optimizer minimizes signal loss. Not yet a blocking issue; documented as a candidate for the long-horizon wiki recall upgrade. Abstract only — deploy only after full-text verification.
 
 ## TODO sources
 

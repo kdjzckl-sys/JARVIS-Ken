@@ -1,0 +1,80 @@
+---
+employer: Goldman Sachs
+role: Emerging Leaders Series
+lane: s-and-t
+status: watch
+term: Academic year 2026-27
+class_years: "Undergraduate students graduating between December 2028 - June 2029"
+eligible: yes
+location: Virtual with potential in-person component
+opens: fall 2026
+closes: ""
+date_confidence: stated
+score: 81
+score_note: His exact graduation window quoted verbatim, with FICC and Equities (Sales and Trading) among the covered divisions — the highest career-vector item on the board. Score is not higher only because applications are not open yet; timing is the sole cap.
+apply_url: ""
+source_urls:
+  - https://www.goldmansachs.com/careers/students/programs-and-internships/americas/emerging-leaders-series
+lead_urls: []
+crm_link: ""
+packet: none
+sourced: 2026-08-05
+applied: ""
+revisit: 2026-09-01
+---
+
+# Goldman Sachs — Emerging Leaders Series
+
+> **This is the most important calendar entry on the board.** It is worth more to the compass
+> than anything currently in the apply queue. It just isn't open yet.
+
+## Why this fits (or doesn't)
+
+Goldman's own page states the eligibility band as **"Undergraduate students graduating
+between December 2028 - June 2029."** That is Kenneth's class, named exactly, with no
+inference required. Divisions on offer include **FICC and Equities (Sales and Trading)**
+alongside Asset Management, Investment Banking, Wealth Management, Engineering, Risk,
+Controllers, Global Compliance and Operations.
+
+This is the mechanism by which a class-of-2029 student enters the Goldman funnel a full cycle
+before the flagship Summer Analyst application opens. It is the S&T lane's actual on-ramp —
+not the cold application, which is the point made repeatedly on this board about the S&T lane
+being a long game.
+
+He is a strong-but-not-exceptional applicant on paper here (insight programs screen on GPA,
+story and structured interest, not founder track record) — but 3.9 in Math Finance plus two
+operating companies gives him a genuinely differentiated essay, which is where these programs
+are actually won.
+
+## Eligibility check
+
+Verbatim: **"Undergraduate students graduating between December 2028 - June 2029."**
+
+Class of 2029 → June 2029. **Inside the band. Eligible.**
+
+Note the contrast with the sibling program: **Goldman Sachs Possibilities Series** states
+"First year undergraduate students graduating between December 2028 - May 2029" — his class
+year, but **first-years only**, and applications are closed for the Spring 2026 program. He
+has aged out of Possibilities. Emerging Leaders is the one that is still his.
+
+## Dates — the thing to watch
+
+Goldman states: **"Applications will open in the fall 2026."** No specific date, no close
+date published.
+
+`opens` is recorded as the stated phrase rather than a guessed date. Do **not** infer a
+calendar date for this. The action is to check the page weekly from **2026-09-01** onward.
+
+For calibration on how fast these close: Goldman's 2027 Summer Analyst Program opens
+**August 15** and Morgan Stanley's comparable insight program closed **November 15** in its
+2025 cycle. Insight-program windows are short and they do not reopen.
+
+## Referral path
+
+None in CRM. No Goldman Sachs contact in `areas/network/contacts/`. Not worth generating an
+ask for a program that has not opened.
+
+## Log
+- 2026-08-05 — Sourced and verified first-party (eligibility band and "applications will open
+  in the fall 2026" quoted verbatim from goldmansachs.com). Scored 81. Held at `watch` because
+  it is not open — timing is the only thing capping it. Revisit weekly from 2026-09-01.

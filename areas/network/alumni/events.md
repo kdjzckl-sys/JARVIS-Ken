@@ -201,7 +201,8 @@ duration: 45 min + 15 min informal
 location: Bethany Hall Room 118, 6:00-7:00 p.m., or Zoom - offer both, let them pick
 audience: [FILL: N] Hall Street Fund analysts and PMs running a $155k live book
 need: 3 panelists + Kenneth or a Leadership Board member moderating
-confirmed: none - Drafts P, Q, R, T, W, X written. NOTHING HAS BEEN SENT.
+confirmed: none - Drafts P, Q, R, T, W, X, Y, AB, AC written, plus AA to Advancement.
+           NOTHING HAS BEEN SENT.
 run of show: 6:00 welcome / 6:05-6:50 moderated panel / 6:50-7:00 open audience questions /
              7:00-7:15 small-group networking - lifted from Seton Hall's own 14th Annual
              Murray Leadership Forum brochure, so it is the house structure, not a guess.
@@ -210,6 +211,108 @@ at risk: nothing structural - THREE independent Seton Hall panel precedents now 
          annual, twice in Bethany Hall itself). The only real risk is elapsed time:
          13 weeks to Nov 4 as of 2026-08-03, and zero invites out.
 ```
+
+## 2026-08-06 — THE BINDING CONSTRAINT, and it changed shape today for the first time
+
+**Nov 4 is 12.6 weeks out, needs 3 panelists, has 0 confirmed and 0 invites sent. Ten drafts now
+exist for that one evening and every single one of them is a cold or semi-warm ask to an
+individual.** That is the third consecutive run where the roster grew and the outbox did not, and
+writing an eleventh individual invite would be the third consecutive run of the same mistake.
+
+**What changed: there is now a draft that can produce more than one yes.** Advancement publishes a
+**volunteer interest database**, a standing menu of alumni volunteer opportunities that already
+includes *Stillman Seniors Assessment Panels* and *Thriving Transition Panelist*, and a
+**Pathfinders Shadowing Program** in which alumni host a student at their workplace — with a named
+owner, **Dorothy Lee, Director of Volunteer and Strategic Engagement**.
+
+Every individual invite in this file is a request that one specific person give up an evening.
+**Draft AA is a request that an office point at the people who already offered.** One reply can
+fill the panel; ten LinkedIn notes can fill it only if three of ten land. **Send AA first, on
+Mon Aug 10, ahead of the Aug 12 batch** — because if she answers, the Nov 4 invite list changes
+and some of those notes should not go out as written.
+
+Three things remain true and unchanged:
+
+1. **The Aug 12 send date on W, X, Y, AB and AC is six days away.** Past Labor Day, a
+   securitized-products salesperson's and a bulge-bracket director's September are gone.
+2. **`[FILL: N]` is still empty**, for the eighth consecutive run, in every draft including AA. It
+   is one number Kenneth already knows and it is the only line that makes the room feel real.
+3. The judge lane now has **two** invites written (Z, AD) rather than one. It needs one yes, not
+   three, and it is the fallback that still puts an alum in front of the analysts this semester.
+
+## NEW FORMAT — the desk trek has an institutional door (added 2026-08-06)
+
+```
+### Hall Street Fund - Manhattan desk visit - spring 2027, date open
+format: trek / office host
+duration: ~1 hour on site
+audience: 8-12 Hall Street Fund analysts
+need: 1 alumni host with a floor
+confirmed: none - routed inside Draft AA, not asked of any alum directly
+at risk: this is the most expensive ask on the standing list and it is NOT a fall 2026 ask.
+         It is asked of Advancement now so the channel exists later.
+```
+
+**Why this is in the file at all.** The desk trek has sat at **#5 — the costliest format — with no
+route to it**, described as "warmest relationships only," and the fund has no relationship warm
+enough. Advancement's **Pathfinders Shadowing Program** — *"Host a student at your workplace to
+offer first-hand experience and career insights"* — is that exact format, already running, already
+staffed with volunteers, and already owned by a named officer. **A group visit is a Pathfinders
+visit with the group size changed.**
+
+**It is deliberately not asked of any alum in this run.** Draft AA asks Advancement whether the
+programme can support a group, and who owns it. Asking a person to host twelve students before the
+fund has ever put one alum in a room would be the ask-cost mismatch this file warns about.
+Source: https://www.shu.edu/alumni/volunteer-opportunities.html
+
+## 2026-08-05 — THE BINDING CONSTRAINT, RESTATED. It has not moved, and that is the finding.
+
+**Nov 4 is 12.8 weeks out, needs 3 panelists, has 0 confirmed and 0 invites sent — and it is now
+the second consecutive run where the roster grew and the outbox did not.** Eight drafts (P, Q, R,
+T, W, X, and now Y) are written and unsent for that one evening. **The fund does not have a
+sourcing problem. It has a send problem**, and every additional cold name written into this file
+makes that gap look smaller than it is while doing nothing about it.
+
+Three things are true at once and should be read together:
+
+1. **The Aug 12 send date on Drafts W, X and Y is now one week away.** If it slips past Labor Day,
+   a securitized-products salesperson's and a bulge-bracket director's September are gone, and
+   Nov 4 becomes a two-panelist evening at best.
+2. **`[FILL: N]` is still empty**, across every draft in this file, for the seventh consecutive
+   run. It is one number Kenneth already knows. It is the only line in any of these notes that
+   makes the room feel real to an alum, and it costs him ten seconds.
+3. **A second, cheaper event now exists in the file for the first time** — the pitch-round judge
+   ask (**Draft Z**). It has no fixed date, needs one yes rather than three, and does not compete
+   with Nov 4 for anyone's calendar. If the Nov 4 sequence stalls, that is the fallback that
+   still produces an alum in a room with the analysts this semester.
+
+## 2026-08-05 — a FIFTH panel precedent, and it is a *Stillman* one
+
+Four precedents were on file (BlackRock Feb 2024 in person; Buccino Mar 2026 virtual; Murray
+Leadership Forum, annual, Bethany Hall; Buccino annual in-person alumni panel). Two more surfaced
+this pass, and one of them is materially better evidence than anything already recorded:
+
+- **"Stillman Virtual Panel Series: Women in Business" — Nov 4, 2021, virtual.** Run by the
+  **Seton Hall Alumni Association**, with **three Seton Hall alumnae** on it, and **moderated by
+  Dean Strawser** — the Dean of the Stillman School. This is the first recorded precedent that is
+  (a) explicitly a **Stillman** alumni panel rather than an athletics or Buccino one, (b) a
+  **named recurring series**, and (c) moderated at the dean level. **The panelists' names are not
+  recoverable** — the article lives on the Stillman Exchange, which is Cloudflare-403 to every
+  automated fetch for the sixth consecutive pass. **Kenneth can open it in a browser in ten
+  seconds**, and it would yield three alumnae who have already done a Seton Hall virtual panel.
+  It also directly enables the **women-in-markets panel** format this file has flagged as
+  unoffered and fillable by Glory, Kruse, Reddy and Galan alone.
+- **9th Annual Murray Leadership Forum — Feb 6, 2019, Bethany Hall.** A fifth documented edition
+  of the forum, same structure: three alumni panelists, a named moderator, open student dialogue,
+  and a **reception in the Bethany Hall lobby** for one-on-one conversation afterwards. No
+  markets alumni on it. Recorded only to extend the precedent table below.
+  Source: https://shupirates.com/news/2019/2/17/h-a-l-l-program-seton-hall-hosts-ninth-annual-leadership-forum.aspx
+
+**Consequence, and it is the same one as last pass, only stronger: stop justifying the format.**
+Seton Hall runs alumni panels for students **five documented ways**, at least two of them annual,
+at least three of them in Bethany Hall, and at least one of them convened by the Alumni Association
+and moderated by the Dean of Stillman. One clause in the invite is enough. Every additional
+sentence spent proving the format is legitimate is a sentence not spent on why it is *them*.
 
 ## 2026-08-04 — THE BINDING CONSTRAINT, STATED IN ONE LINE
 
@@ -457,6 +560,48 @@ has produced a markets name yet — the 2026 honourees are signworks, trucking a
 distribution — but the gala roster is worth reading each spring for the same reason the
 Colloquium agenda is worth reading each February.
 
+## PROPOSED — Stock-pitch round with an outside judge (added 2026-08-05)
+
+```
+### Hall Street Fund - Judged Stock-Pitch Round - fall 2026, date open
+format: pitch-judging (1 external alumni judge, remote)
+duration: 30 min
+location: Zoom
+audience: [FILL: N] Hall Street Fund analysts pitching names into a $155k live book
+need: 1 judge
+confirmed: none - Draft Z written, not yet sent
+at risk: almost nothing. No room, no date negotiation, no travel, no prep for the judge.
+```
+
+**Why this event exists, and it is not a consolation prize.** Judging one pitch round is **#1 on
+the cheapest-to-costliest list** — cheaper than a panel seat, cheaper than a Zoom talk — and
+until this pass the fund had offered it **only ever as a fallback inside a panel invite, never as
+a primary ask.** That is a strategic error worth naming: the file has been leading with its
+**fourth**-cheapest format to alumni with no prior relationship, and then retreating to the
+cheapest one in the follow-up.
+
+Three properties make it the right second event to run in parallel with Nov 4:
+
+1. **It needs one yes, not three.** Nov 4 fails if two of three panelists decline. This fails only
+   if literally everyone declines.
+2. **It does not compete for the same calendar.** No fixed date means it can be scheduled around
+   the judge rather than the other way round, so a Nov 4 decline can be converted into a judge yes
+   in the same thread instead of ending the relationship.
+3. **It is worth more to the analysts per minute than a career talk.** An outside professional
+   tearing into a live pitch is direct feedback on the actual work; a speaker night is context.
+
+**2026-08-06 — this event now needs two judges, not one, and has two invites written.** Draft AD
+adds **Jake Kohler '16 (VP, Business Manager, Bank of America)**, sent the same day as Draft Z.
+Two judges on one 30-minute round is a better round than one — the analysts get a disagreement to
+watch — and it also means the event survives a single decline, which is the whole reason it exists
+alongside Nov 4.
+
+**First invite: Erika Ota Liedtke '18, Federal Reserve Bank of New York — Draft Z, send Wed Aug 19.**
+Deliberately staggered a week behind the Nov 4 batch so the reply threads do not collide.
+
+**Anyone who declines Nov 4 gets this ask instead**, one semester out, per the cadence rule — not
+as a downgrade but as the format that actually suits a first relationship.
+
 ## Standing formats worth offering
 
 Ordered cheapest-to-costliest for the alum — always give a smaller yes as fallback:
@@ -469,6 +614,9 @@ Ordered cheapest-to-costliest for the alum — always give a smaller yes as fall
 3. **Zoom speaker** — 30–45 min on their seat + Q&A.
 4. **On-campus speaker** — South Orange, evening, travel cost is real.
 5. **Desk trek / office host** — Manhattan, they host students. Warmest relationships only.
+   **Route added 2026-08-06:** Advancement's **Pathfinders Shadowing Program** is this format,
+   already institutionalised, with alumni who have already volunteered for it. Ask the programme,
+   not an individual. https://www.shu.edu/alumni/volunteer-opportunities.html
 
 **A sixth format, added 2026-07-30 — the vendor workshop.** Not an alumni favour and
 not a speaker slot: a **Bloomberg terminal / functionality workshop** for the analyst
@@ -549,6 +697,17 @@ and because competing with them for the same alum in the same month is a wasted 
   fund's faculty advisor can share the finance-side mentor roster, that is the
   highest-yield sourcing surface available and it does not require a single cold
   search. Ask for it.
+- **2026-08-06 — RESOLVED. Nobody needs to ask: the roster is published.**
+  `advancement.shu.edu/get-involved/business-mentorship-program.html` prints roughly 33 mentors as
+  `Name 'YY` + title + firm. It produced four verified pipeline names in one read. This item has
+  been carried as an open Route 1 ask since 2026-07-29; it is closed. **The remaining Route 1 asks
+  are the ones that genuinely are not on the web:** the endowment Investment Committee roster, the
+  Stillman Finance Advisory Board roster, the CFA Research Challenge judge list, and the ~15 alumni
+  from the Feb 2024 Student-Athlete Networking Night.
+- **Kenneth is a sophomore this fall and is eligible to apply.** `extro` has already built a
+  contact around exactly that (`areas/network/contacts/christopher-oelz.md`). The fund lane and
+  the personal lane must not both approach the same mentor in the same month — see the Oelz
+  coordination row in `pipeline.md`.
 
 ### Center for Securities Trading and Business Analytics
 - Home of the trading room and the SMIF. Source: https://www.shu.edu/trading/

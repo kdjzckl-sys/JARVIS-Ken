@@ -81,10 +81,31 @@ someone who has never sent the first three is a campaign nobody is running.
 
 ## Draft — first touch (X DM or LinkedIn connection note, send 2026-11-18 subject to the throughput gate)
 
-**Channel:** whichever surface he is actually active on — check before sending
-and **do not default to LinkedIn.** **Cold email to a personal address is out**
-for this lane. **291 characters** (limit 300), so it fits either surface.
-If neither surface is verifiable as open, leave it and do not guess an address.
+**Channel — RESOLVED 2026-08-05. X DM to `@quintendf` (`https://x.com/quintendf`).**
+**291 characters** (limit 300).
+
+**Prerequisites to send: NONE** — *subject only to the throughput gate at the top
+of this file, which is a deliberate gate and not an unresolved prerequisite.*
+*(Added 2026-08-05 under the definition-of-done audit.)*
+
+**What was wrong and what changed.** The line previously read *"whichever surface
+he is actually active on — **check before sending**."* That is the Justin Quan
+defect verbatim — a research task shipped inside a draft and labelled a send.
+
+Extro ran the check on 2026-08-05. **`@quintendf` is confirmed as his own
+account**, on the strongest available evidence: he posts about his own company in
+the first person from it — *"Four months ago we launched Tolan, our first AI
+companion. Today, Wired's @willknight wrote about our progress since launch: 3
+million downloads, a $12M run rate, and a $20M Series A led by @rabois / Khosla
+Ventures."* A person announcing his own Series A is that person. LinkedIn
+`linkedin.com/in/quintendf` also resolves, but **X is the correct surface** — it
+is where he actually writes, and this lane's routing says *the platform where
+they're actually active*, not LinkedIn by default.
+
+**He publishes his own email (`quinten@portola.ai`) in a reply on that account.
+Do not use it.** It is retrieved rather than guessed, so it is not a gate
+failure — but the `alt-ego` channel rule bars cold email to a personal address,
+and there is no reason to breach it when a confirmed DM surface exists.
 
 > Quinten — founder to founder, cold. I'm building an identity product: assess who someone is, then build the plan from the read. Tolan gets 2M+ hours by accompanying people, not evaluating them. One question — does a product lose the daily habit the moment it starts telling you what you are?
 

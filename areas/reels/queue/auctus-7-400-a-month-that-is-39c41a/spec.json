@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$7,400 a month. That is what a 12-person CPA firm spends in partner-billed hours manually assembling client organizers before engagement kickoff.",
+  "stat": {
+    "value": "$7,400/mo",
+    "label": "partner-billed hours assembling client organizers before engagement kickoff — at a 12-person CPA firm",
+    "imagePrompt": "dark cinematic top-down shot of a minimalist desk with stacked manila folders and a single lit lamp, dark charcoal background, no faces, premium finance aesthetic"
+  },
+  "outro": "Comment the prep step your team runs by hand before client work starts. I'll show you the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a capacity problem. They had an organizer-assembly seam.\n$7,400 a month in partner time spent on intake — before a single return is touched.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#cpafirm",
+    "#accountingfirm",
+    "#taxseason",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

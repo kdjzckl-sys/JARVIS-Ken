@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "14 hours a month. That is what a 6-broker commercial leasing team spends manually syncing LOI status across email threads, CoStar notes, and their CRM.",
+  "stat": {
+    "value": "14 hrs/mo",
+    "label": "broker hours tracking LOI status across email, CoStar, and CRM — at a 6-broker commercial leasing team",
+    "imagePrompt": "dark cinematic wide-angle shot of an empty glass-walled conference room at night, city lights blurred in background, no faces, minimal, premium"
+  },
+  "outro": "Comment the deal-status step your team manages by hand across multiple platforms. I'll show you the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a follow-up problem. They had a status-sync seam.\n14 hours a month just keeping everyone on the same page about where each LOI stands.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#commercialrealestate",
+    "#CRE",
+    "#leasing",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

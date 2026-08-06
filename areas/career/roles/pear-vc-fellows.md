@@ -12,7 +12,7 @@ closes: 2026-08-09
 date_confidence: stated
 score: 88
 score_note: Eligible now with no class-year gate, and the program selects for exactly what he has — founder track record plus real deal-sourcing reps. Capped below 95 only because it is a part-time fellowship, not a seat that compounds toward S&T.
-apply_url: https://pear.vc/programs/dorm/fellows/
+apply_url: https://airtable.com/appOpLuCEFZnc97UV/paglABYl3DCPE4odd/form
 source_urls:
   - https://pear.vc/programs/dorm/fellows/
 lead_urls:
@@ -149,3 +149,12 @@ but Pear may ask something different, and any surprise question is the only writ
 ## Log
 - 2026-08-01 — Sourced and verified first-party (deadline "Sunday, August 9th" quoted
   verbatim from pear.vc). Scored 88. Full packet drafted. Queued #1.
+- 2026-08-05 — **Deadline re-verified first-party. Unchanged: "Sunday, August 9th" for the
+  2026-2027 Fellow cohort. Application confirmed still open. 4 days remaining.** Retrieved the
+  **direct Airtable application form URL** and replaced the program landing page in
+  `apply_url` — one less click between him and the form. Referral path re-checked and the
+  finding is a warning, not an opening: `areas/network/contacts/justin-quan.md` lists **Pear VC
+  as an investor** in his company, but that file explicitly bars using its investor list as a
+  target list — *"the moment this relationship is used as an investor on-ramp it stops being a
+  peer relationship."* **Not a referral path. Recorded here so no future pass discovers it and
+  burns the relationship on an application.** Score unchanged at 88. Still queue #1.

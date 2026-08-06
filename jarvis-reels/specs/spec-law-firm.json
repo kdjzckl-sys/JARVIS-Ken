@@ -1,0 +1,31 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "6 hours a week. The time a 10-attorney litigation firm's paralegal spends turning matter management notes into billing entries — by hand.",
+  "cards": [
+    {
+      "text": "Time entry gap: attorneys log work in the matter management system. Billing entries live in a separate billing platform. The paralegal bridges them by reading notes and retyping descriptions — one entry at a time.",
+      "sub": "Not a billing problem. A matter-to-billing seam.",
+      "imagePrompt": "dark cinematic overhead of a law desk with a closed laptop and a single legal pad, single cold beam overhead, no faces, minimal, architectural"
+    },
+    {
+      "text": "Code translation: every billing entry requires a task code and an activity code. Those codes live in a lookup table no one has memorized correctly. Paralegal searches a PDF on every ambiguous entry.",
+      "imagePrompt": "dark cinematic close-up of an open blank document on a dark surface, single lamp casting a hard-edged shadow, no faces, no readable text, minimal"
+    },
+    {
+      "text": "Review lag: a drafted bill waits for partner sign-off. The paralegal manually reconciles matter notes against billing entries to catch duplicates — re-reading what the system already contains.",
+      "imagePrompt": "dark cinematic overhead of two notebooks open side by side on a dark matte desk, single overhead beam, no faces, minimal"
+    }
+  ],
+  "outro": "Comment the billing task your paralegal rebuilds from matter notes each week. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 4,
+  "caption": "6 hours a week. Not because billing is complex — because the matter system and the billing platform have never spoken.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#lawfirm",
+    "#legalops",
+    "#opsautomation",
+    "#agenticAI",
+    "#legaltech"
+  ]
+}

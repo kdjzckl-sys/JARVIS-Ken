@@ -73,6 +73,17 @@ freshness window on this hook.
 **Channel:** LinkedIn connection request with note. **272 characters** (limit 300).
 No SIFMA staff email address was retrieved and **none may be guessed.**
 
+**Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
+audit. No change to the draft was needed.)*
+
+**Destination test — passes.** "Katie Kolchin, CFA" + SIFMA resolves from LinkedIn
+search on name + named firm alone. Not the `justin-quan.md` disambiguation problem.
+
+**Freshness check, 2026-08-05:** the hook is SIFMA's 2Q26 Research Quarterly
+(published 2026-07-16). The 08-19 send date sits five weeks after publication and the
+edition stays current until roughly mid-October, so **the numbers in this note are
+still live and this draft does not decay before its send date.**
+
 > Katie — cold note. Stillman '29, Math Finance. SIFMA's 2Q26 quarterly has options ADV up 27.3% Y/Y against equities up 9.9%. You staff both the equity and listed options committees: does that gap change what the equity side asks for, or are those still separate arguments?
 
 **Why 2026-08-19:** the week of 08-17 held only the Gormally send, so this fills the

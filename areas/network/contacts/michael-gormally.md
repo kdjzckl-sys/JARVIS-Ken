@@ -64,6 +64,18 @@ more in 2027 than he is today.
 
 **Channel:** LinkedIn connection request with note. **292 characters** (limit 300).
 
+**Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
+audit — no change to the draft was needed; this file was already clean.)*
+
+**Destination test — passes.** No LinkedIn profile URL was retrieved and none is
+required: "Michael Gormally" + PGIM resolves from LinkedIn's own search box, inside
+the app Kenneth is already sending from. **This is the line `justin-quan.md` failed
+and was withdrawn for** — "Justin Quan" is common enough that the search returns a
+*disambiguation problem* rather than a person. **The standard, now written down:
+can Kenneth identify the right profile with certainty from name + named firm alone?**
+If yes, that is a confirmed destination. If no, gate the contact and write no draft.
+Applied across the whole pre-08-02 cohort on 2026-08-05.
+
 > Michael — cold note, no mutual, so I'll be quick. Stillman '29, Math Finance, NJ. Your PGIM page lists you as portfolio manager AND trader on US High Yield — that combined seat is rare and it's the one I'm trying to understand. One question: what does the trader see that the analyst doesn't?
 
 **Why 2026-08-17 and not today:** mid-to-late August is post-vacation-peak and

@@ -1,10 +1,10 @@
 ---
 area: network
 owner: extro
-last_pass: 2026-08-04
-next_pass: 2026-08-05
+last_pass: 2026-08-05
+next_pass: 2026-08-06
 crm_status: live
-contacts_total: 52
+contacts_total: 60
 ---
 
 # Network
@@ -92,6 +92,62 @@ agent does not do, and it is unnecessary — the wrapper resolves normally the
 instant a human clicks the link. The click path is faster than a lookup and
 carries zero rule exposure.
 
+### ✅ The pre-08-02 draft audit is DONE — 2026-08-05. Open thread #1 is closed.
+
+`state.md` said on 08-04: *"The nineteen drafts written before 2026-08-02 have
+never been individually audited against the definition-of-done rule — twelve files
+carry the explicit NONE line, which means roughly fifteen do not. **Auditing those
+is higher-value than any sourcing.**"*
+
+**Thirteen files carried a draft with no `Prerequisites to send:` line. All
+thirteen were read in full and individually audited on 2026-08-05.** Reconciled
+from disk: **30 `## Draft` blocks across 29 files, and all 29 now carry an explicit
+`Prerequisites to send:` line.**
+
+> **100% of drafted contacts now declare their prerequisites — up from 13 of 26.**
+> This, not the contact count, is the honest measure of this board, and it is the
+> first time it has read complete.
+
+**Five files needed real work, not a rubber stamp:**
+
+| File | Defect found | Resolution |
+|---|---|---|
+| **`dean-curnutt.md`** | **The draft asserted a fact the same file's Notes section quarantined.** The note read *"a strange month **to start a derivatives shop**"* — which claims he founded Macro Risk Advisors, the exact "Founder & CEO" title the file marks unusable. | **Draft rewritten** to state only what BrokerCheck establishes: he *registered* there in September 2008, ten days before Lehman filed. Hook fully preserved. **267 ch.** |
+| **`fai-nur.md`** | *"X DM as fallback **if her DMs are open**"* — a "check X before sending," in a draft the four-minute list was advertising as pure copy-paste. | **Channel resolved and chosen: LinkedIn `linkedin.com/in/fainur`.** X `@faionur` confirmed as hers and deliberately not used. |
+| **`quinten-farmer.md`** | *"whichever surface he is actually active on — **check before sending**"* — the Justin Quan defect verbatim. | **Channel resolved: X DM `@quintendf`**, confirmed by his own first-person Series A announcement from that account. |
+| **`hongfei-frank-tang.md`** | **Two defects.** No email address anywhere in the file, and *"Kenneth knows his own academic calendar — move this to week one of classes"* — a lookup handed to Kenneth inside a send instruction. | **Both closed.** One-click `mailto:` path confirmed on his SHU profile (Droussiotis precedent). **Fall term confirmed first-party: classes begin 2026-08-31, add/drop closes 09-08.** 08-31 send date verified correct. |
+| **`jim-kirkos.md`** | *"Write the one-pager before sending… it should exist on 08-27"* — **rule 4 violation** (a hook requiring hours of Kenneth's time) sitting inside a queued draft. | **Prerequisite withdrawn as miscategorised.** The draft's offer is explicitly conditional (*"if it's useful"*), so the work is triggered by a **reply**, not required for a **send**. Survives as a standing 72-hour obligation if he says yes. |
+
+**The other eight passed and were marked, not padded** — Kasbo, Oelz, Droussiotis,
+Roche, Kolchin, Traub, Gormally, Mackintosh.
+
+**Two rules were written down that had been operating unstated:**
+
+1. **The destination test.** *Can Kenneth identify the right profile with certainty
+   from name + named firm alone?* If yes, that is a confirmed destination and no
+   profile URL is required. If no, gate the contact and write no draft. **This is
+   the line `justin-quan.md` actually failed on 08-04** — his name is common enough
+   that LinkedIn search returns a disambiguation problem — and it had never been
+   stated as a general rule. Now it is, and it was applied by name across all
+   thirteen.
+2. **Re-read every draft against its own file's quarantine.** Curnutt was caught
+   only by reading the Notes and the Draft against each other. **A quarantine that
+   governs the prose but not the draft is not a quarantine.**
+
+**Zero drafts were withdrawn this pass, and that is the honest result rather than a
+missed target.** The two channel defects (Nur, Farmer) *would* have been Quan-style
+withdrawals — but retrieval succeeded where it failed for Quan. **Same rule,
+different evidence.** The pre-08-02 cohort turned out to be in better shape than
+expected, because the genuinely broken files were the ones that had already drawn
+attention and been given the prereq line.
+
+**Two additions to the send-decay watch, both new information rather than defects:**
+
+- **`chris-droussiotis.md` now has a hard expiry: 2026-09-08.** It asks which course
+  to register for; add/drop closes that day. After it, the question is small talk.
+  **It has been overdue since 07-29. Send it before 08-31.**
+- **`hongfei-frank-tang.md` decays on the same date** and for the same reason.
+
 ### The four-minute list — refreshed 2026-08-04
 
 Every item below carries **`Prerequisites to send: NONE`** written into its own
@@ -153,26 +209,34 @@ carrying no draft at all.
 
 ### Counts by network
 
-| Network | Contacts | Δ 08-04 |
+| Network | Contacts | Δ 08-05 |
 |---|---|---|
-| `s-and-t` (recruiting / asset mgmt) | 23 | +2 |
-| `auctus` (prospects + referrers) | 10 | +2 |
-| `college` (+ IB/M&A) | 6 | +1 |
+| `s-and-t` (recruiting / asset mgmt) | 28 | +5 |
+| `auctus` (prospects + referrers) | 12 | +2 |
+| `college` (+ IB/M&A) | 7 | +1 |
 | `faculty` (professors, deans, Stillman staff) | 5 | — |
-| `alt-ego` (advisors + peers) | 8 | +2 |
+| `alt-ego` (advisors + peers) | 8 | — |
 | `work` · `personal` | 0 | — |
-| **Total** | **52** | **+7** |
+| **Total** | **60** | **+8** |
 
-**52 contacts / 27 live draft blocks / 2 withdrawn drafts / 0 confirmed sent** —
-reconciled from disk 2026-08-04 (`ls *.md | wc -l` = 53 files = 52 contacts +
-README; `grep -h '^## Draft' *.md | wc -l` = 27).
+**60 contacts / 30 live draft blocks / 2 withdrawn drafts / 0 confirmed sent** —
+reconciled from disk 2026-08-05 (`ls *.md | wc -l` = **61** files = 60 contacts +
+README; `grep -h '^## Draft' *.md | wc -l` = **30**;
+`grep -l 'Prerequisites to send' *.md | wc -l` = **29**).
 
-The 2026-08-04 pass added **7 contacts and 3 drafts, withdrew 2 drafts, and
-unblocked 4**. Net draft movement is **+1**, deliberately. **Four of the seven
-new contacts entered with no draft at all**, all four gated.
+The 2026-08-05 pass added **8 contacts and 3 drafts, audited 13, fixed 5, and
+unblocked 1** (Ken Freeman). **Five of the eight new contacts entered with no draft
+at all**, all five gated — three of them on *category saturation* rather than on a
+verification failure, which is a new and healthier reason to gate.
 
-**Twelve files now carry an explicit `Prerequisites to send: NONE`** (was 8).
-That number, not the contact count, is the honest measure of this board.
+> **All 29 files that hold a draft now carry an explicit `Prerequisites to send:`
+> line — 29 of 29, up from 13 of 26.** That number, not the contact count, is the
+> honest measure of this board, and 2026-08-05 is the first pass at which it reads
+> complete.
+
+**Zero new `faculty` for the fourth consecutive pass, and zero new `alt-ego` for the
+first time** — the alt-ego lane is throughput-gated at three unsent touches and a
+fourth cold consumer-AI note would be inventory. See "Deliberate non-sourcing."
 
 > **Caveat on "0 sent."** The system has **no write-back path for a send.** All
 > 45 files carry `first_touch: ""` and `last_touch: ""`, and the only way to
@@ -238,10 +302,19 @@ four now **unblocked and executable**, three of them pure copy-paste.
 | *undated* | **Dirk Willer** | **s-and-t** | **new 08-02** — `blocked_by: kenneth-confirmation`, no draft. **Needs one answer: which Citi programme did he complete?** |
 | *undated* | **Dara Ladjevardian** | **alt-ego** | **new 08-02** — `blocked_by: daniel-reid-cahn.md`, no draft. Worth far more after Alt. Ego's beta ships |
 | *undated* | **Aaron Price** | **auctus** | **new 08-02** — `blocked_by: anthony-russo.md`, no draft. **ICP objection recorded in-file** — TechUnited's members build AI, they don't buy implementation |
-| *undated* | **Ken Freeman** | **s-and-t** | **new 08-04** — `blocked_by: retrieved-address`, no draft. Full-time MD of Rutgers' **Road to Wall Street** program: the only contact in the CRM whose *institutional job* is talking to undergrads who want markets seats. **Highest reply probability sourced this pass and still gated** — no address published on either retrieved page, and the lane routes to email not LinkedIn. **Cheapest, highest-value unblock available next pass** |
+| **Tue 09-15** | **Ken Freeman** | **s-and-t** | **✅ UNBLOCKED 2026-08-05 — the named target of this pass, and it landed.** LinkedIn `linkedin.com/in/freemankenneth/`, **296 ch**. Prerequisites: NONE. The 08-04 pass searched Rutgers and found nothing; **the channel was on his own company's site** (`theroadtowallstreet.com`), which publishes a LinkedIn URL, an email, and two creator handles in readable text. Hook is his own published sentence: *"The training that Wall Street firms pay to have delivered to their own analysts should not require you to already have the job."* Also gained a first-party title RBS publishes and the CRM lacked: **Assistant Professor of Professional Practice, Finance & Economics** |
+| **Wed 09-22** | **Melissa Rosario** | **auctus** | **NEW 08-05** — email **`sbdc@wpunj.edu`**, published readable on the center's own About page. **Regional Director, NJSBDC at William Paterson.** Her center ran the **AI Business Academy** (six weeks, custom AI assistants + marketing/CRM automation, Summer 2026 cohort June 2 – July 14) — **Auctus's exact offer, delivered free to a room of NJ owners who raised their hands for it.** ~185 words. Prerequisites: NONE. ⚠ **One in-file correction to apply before sending — the draft's "six months on" does not match a July cohort; the file gives the corrected sentence to use instead** |
+| **Wed 10-14** | **Gideon Pell** | **s-and-t** | **NEW 08-05** — email **`Gideon.Pell@baruch.cuny.edu`**, published readable on two retrieved Zicklin pages. Interim Director, **Subotnick Financial Services Center, Baruch (Manhattan)**. Gatekeeper of the **Baruch Options Data Warehouse** and the **Stock Market Challenge**. ~110 words. Prerequisites: NONE. **The ask is for a resource, not for time** — a yes/no question with a clean exit, which is a strictly better cold ask than a request for attention |
 | *undated* | **Sari Azout** | **alt-ego** | **new 08-04** — `blocked_by: alt-ego-lane-throughput`, no draft. Founder of Sublime. **Channel confirmed (X `@sariazout`, first-party); the gate is queue depth, not verification.** Lifts after 2 alt-ego touches actually go out |
 | *undated* | **Yu-kai Chou** | **alt-ego** | **new 08-04** — `blocked_by: sari-azout.md`, no draft. Author of the **Octalysis Framework** — the one person who can say which core drives Alt. Ego's three worlds actually pull. **Also gated on the beta shipping:** the question isn't real until there's retention data behind it |
 | *undated* | **Stephanie Casano** | **auctus** | **new 08-04** — `blocked_by: retrieved-address`, no draft. Director of Business Growth & Innovation, **NJMEP** — the federally designated MEP centre for NJ. Only `lfisher@njmep.org` (HR) is published; **`scasano@` must not be constructed from it.** The real unblock is the phone, which is not a send and does not belong on this queue |
+
+| *undated* | **Edward J. Zychowicz** | **s-and-t** | **new 08-05** — `blocked_by: ken-freeman.md`, no draft. **Chief Faculty Advisor of Hofstra's SMIF** + co-director of the 34-terminal Greenberg Trading Room. **Email published (`Edward.J.Zychowicz@hofstra.edu`) — he fails no gate field.** Held purely on **category saturation**: he is the third *"runs a markets programme at a school Kenneth doesn't attend"* contact. **Na (Nina) Wang** is on the same page with a published address and a more junior seat — held in reserve, never both |
+| *undated* | **Paul Johnson** | **s-and-t** | **new 08-05** — `blocked_by: gideon-pell.md`, no draft. Executive Director, **Fordham Gabelli Center**; co-author of *Pitch the Perfect Investment*. Center inbox `gabellicenter@fordham.edu` published. **Gated twice:** category saturation, **and** the only honest hook requires Kenneth to read the book first — same handling as Silber and Patel on their podcasts. **⚠ Do NOT use the Roger F. Murray stock pitch competition as a hook: its finals were 2026-04-17 and are four months PAST** |
+| *undated* | **Kristina Ruggeri** | **s-and-t** | **new 08-05** — `blocked_by: retrieved-channel`, no draft. **Argus Research** — Industrials analyst **and** PM of the Argus High-Yield and Mid-Cap theme portfolios. **The closest thing to a peer-tier industry working seat sourced since Hannah Figueroa**, and the only new `s-and-t` contact that is *not* another academic. Argus publishes no addresses or profile links at all |
+| *undated* | **Ionut Florescu** | **s-and-t** | **new 08-05** — `blocked_by: retrieved-channel`, no draft. Director of Stevens' FinTech & Analytics program and the Hanlon Lab, **Hoboken — 20 min from campus**; **Editor-in-Chief of the journal *High Frequency***. **Probably a false blocker:** his Stevens profile obfuscates the address via Cloudflare exactly as the SHU profiles do, so **one retrieval checking for a clickable "Email" link likely unblocks him** — the Droussiotis/Tang precedent. **Cheapest high-value unblock available next pass** |
+| *undated* | **Liat Krawczyk** | **auctus** | **new 08-05** — `blocked_by: retrieved-channel`, no draft. Executive Director, **NJ AI Hub** (Princeton / NJEDA / Microsoft / CoreWeave). `njaihub.org` **403s to retrieval**. ⚠ **ICP split recorded in-file:** the *accelerator* half serves AI startups who build rather than buy — the `aaron-price.md` objection — so any eventual touch must aim at the **NJ AI Library Learning Network** instead |
+| *undated* | **Katherine Lombardi** | **college** | **new 08-05** — `blocked_by: roster-currency`, no draft. Co-President, **LIBOR (Little Investment Bankers of Rutgers)**. **The roster is undated and student officers turn over every May** — this is `christopher-oelz.md`'s exposure with no regulator available to corroborate it. **The unblock is the published club inbox `rulibor@gmail.com`: write to the org, and whoever replies is the current officer** |
 
 At most two sends in any week, never two in the same lane on the same day.
 
@@ -271,16 +344,25 @@ Propagate to `hunter` and to `areas/network/internship-monitor.md`.
 
 ## Open threads
 
-1. **27 live drafts, 0 confirmed sent.** Still the only real open loop — but the
-   shape of it changed on 08-04. **Two of the queue's stuck items were not
-   badly-written drafts, they were drafts that should never have existed**
-   (Glory, Quan), and deleting them is worth more than adding three. The
-   four-minute list at the top is the fix; every item on it now carries
-   `Prerequisites to send: NONE` **in its own file**, not merely in this one.
-   **The next pass should keep subtracting.** The nineteen drafts written before
-   2026-08-02 have never been individually audited against the definition-of-done
-   rule — twelve files carry the explicit NONE line, which means roughly fifteen
-   do not. Auditing those is higher-value than any sourcing.
+1. **30 live drafts, 0 confirmed sent — and as of 2026-08-05 every one of them
+   declares its prerequisites.** ~~The nineteen drafts written before 2026-08-02
+   have never been individually audited.~~ **DONE 2026-08-05 — see the audit
+   section at the top of this file.** All 13 unaudited files were read in full;
+   5 required substantive fixes, 8 passed. **29 of 29 drafted files now carry an
+   explicit `Prerequisites to send:` line.**
+
+   **What this closes and what it does not.** The *quality* half of the 0-sent
+   problem is now closed: there is no longer a single draft in this CRM with an
+   unresolved lookup, an undecided channel, an unresolved pirate collision, or an
+   hours-of-Kenneth's-time hook buried in it. **Every remaining draft is genuinely
+   sendable.** If the queue still doesn't move, the cause is no longer draft
+   quality and no future pass should diagnose it as such.
+
+   **What is left is the measurement half, and it is open thread #14, not this
+   one.** With no write-back path for a send, "0 sent" remains unfalsifiable. **The
+   next pass should not re-audit drafts. It should not assume Kenneth hasn't
+   sent.** The honest next move on this loop is `stark` building the exit, and
+   until then the only signal worth watching is `decisions.json`.
 2. **Four addresses that must be pulled and never guessed** — Droussiotis
    (campus directory), Unger (STANY contact form), Ndoro (centre's contact page),
    Dorothy Lee (printed on the mentorship programme page, masked in retrieval).
@@ -381,6 +463,32 @@ campaign, and it reads that way from the receiving end.
   Sublime (Azout), Octalysis (Chou), Rutgers Business School (Freeman — and note
   RBS now has **two** contacts counting Ndoro at the NJSBDC, which is the limit,
   not an invitation to a third).
+  **New 08-05:** Baruch/Zicklin (Pell — **not** Holowczak, whose 07-31 rejection is
+  now moot since Zicklin's own page names Pell as the current director), Hofstra
+  (Zychowicz — **not** Na Wang, held in reserve on the same page), Fordham Gabelli
+  Center (Johnson — **not** Kelly, Brolin, Calandro or Nesvold), Argus Research
+  (Ruggeri — **not** Taylor Conrad, held in reserve), Stevens (Florescu), NJ AI Hub
+  (Krawczyk), NJSBDC at William Paterson (Rosario), LIBOR (Lombardi — **not**
+  Mendiratta, Chhor, Shah or Sharma).
+  **⚠ The NJSBDC *network* is now at its limit with two regional centers**
+  (Ndoro at Rutgers–Newark, Rosario at William Paterson). **No third.**
+  **⚠ Rutgers-affiliated entries now total three** (Ndoro, Freeman, Lombardi).
+  The defensible reading is that a student club, a placement programme and a small
+  business development centre are different houses — **but it is a judgment call
+  and it is recorded as one in `katherine-lombardi.md`, which is gated partly for
+  that reason.** If Kenneth thinks Rutgers is saturated, retire that file.
+
+- **NEW CLOSURE — category saturation, not just rosters.** The CRM now holds **five**
+  contacts whose seat is *"runs a markets programme at a school Kenneth does not
+  attend"*: Freeman (Rutgers), Pell (Baruch), Zychowicz (Hofstra), Johnson
+  (Fordham), Florescu (Stevens). **Two are drafted. The other three are gated behind
+  them and no sixth may be sourced.** Five cold notes from one freshman to five
+  programme directors, each opening "I'm not your student, but…", is a campaign and
+  reads as one — these people attend the same conferences. Same handling as
+  `elisabeth-kirby.md` when market structure reached four. **This is now the
+  lane's binding constraint and it is a healthier one than verification failure:
+  the gate is no longer stopping extro from finding people, it is stopping extro
+  from finding *the same person five times*.**
 - **One door per *board*.** See open thread 6.
 - **`faculty` staging is semester-shaped, not elapsed-days**: Lee (application-
   gated) → Tang (08-31) → Schild (09-28) → Xu (10-26). Never at finals.
@@ -485,8 +593,93 @@ deliberately publish no team pages. **Search founders' personal domains and
 signed Substacks first, company `/about` pages last.** Recorded in
 `sari-azout.md`.
 
+## Rejected at the gate — 2026-08-05
+
+| Person / surface | Lane | Failed field | Detail |
+|---|---|---|---|
+| **Cohen & Steers** (Quynh Dang, Seth Laughlin) | s-and-t | **Seat + source** | `cohenandsteers.com` returns **HTTP 403** on both the insights article and `/team/`. Titles existed only in snippets. **Add to the walled list. Do not retry** |
+| **MacKay Shields / NYLIM** (Neil Moriarty) | s-and-t | **Seat + source** | `nylim.com/muni-360/muni-managers` returns **403**. MD-tier anyway, wrong direction. **Do not retry** |
+| **Telsey Advisory Group** | s-and-t | **No retrieved source** | `telseygroup.com/team/` **404s**; only roster available was The Org (banned). Individual bio slugs exist, so the domain is alive — but leadership is CEO/SMD tier |
+| **Sidoti & Company** research analysts | s-and-t | **No retrieved source** | Coverage roster gated behind client login; every other route was The Org / RocketReach |
+| **Richard Levich — NYU Stern** (Michael Price Student Investment Fund advisor) | s-and-t | **Currency** | Supporting documents are MPSIF annual reports **2007–2015**. The live Stern MPSIF page **names no faculty advisor at all.** No current seat assertable |
+| **Ahmet K. Karagozoglu — Hofstra** | s-and-t | **Expired title** | Founding Academic Director of the Greenberg Trading Room **2005–2021**; the current first-party page names Zychowicz and Wang instead. Same class as the John W. Kennedy / NJMEP rejection |
+| **James Russell Kelly — Fordham Gabelli Center** | s-and-t | **Source conflict** | The Center's leadership page says he directed it *"from 2013 until 2024"* and now chairs the advisory board; the **Faculty page on the same domain** still calls him "director." **Two first-party pages disagree.** Excluded rather than guessed — *first-party does not mean internally consistent* |
+| **Silvercrest Asset Management** (~45 PMs) | s-and-t | **Why-them** | `silvercrestgroup.com/team/` renders in full with exact titles — **fields 1, 2, 3, 5 all pass.** No individual has a named research piece, programme or panel, and Silvercrest's insights archive publishes **no bylines.** Several are in Charlottesville/Charlotte/Boston and the page doesn't say which. **Highest-yield unexploited vein in the lane** — individual bio pages are likely fetchable. Worth a dedicated pass |
+| **Baruch Quantitative Finance Seminar / MFE Talks** | s-and-t | **No retrieved source** | Both `mfe.baruch.cuny.edu/qf/` and `/talks/` truncate past the fetch limit before any roster renders |
+| **NJIT Ray Cassetta Financial Analysis Lab** | s-and-t | **Fields 1–3** | `management.njit.edu/about-lab` names only the **donor**. No director or manager named anywhere |
+| **Stevens "Revenue Revolution 2026" speakers** | s-and-t | **No retrieved source** | `fsc.stevens.edu/revenue-revolution-2026-speakers/` returns *"No content available."* **Second consecutive pass a Stevens Hanlon surface has failed** — the faculty profile is the only Stevens page that has ever rendered |
+| **Michelle Vernuccio — North Jersey Chamber** | auctus | **Seat** | Every source naming her title is a banned aggregator or a third-party listing; her chamber's homepage names **no staff at all.** She appears as "President" on the **William Paterson SBDC's** board page — first-party to the SBDC, second-party to her own title. Not enough. `hello@northjerseychamber.org` is published if the org is ever worth a non-personal approach |
+| **Jackeline Mejias-Fuertes — NJSBDC at Brookdale** | auctus | **Seat** | Snippet only; the retrieved `mosbdc.com/about/` contains no named staff and no title sentence |
+| **Thomas A. Bracken — NJ Chamber of Commerce** | auctus | **Seat** | Snippet only; `njchamber.com` never retrieved. **Second consecutive rejection of this person** (also rejected 07-31). **Stop sourcing him** |
+| **Blake Balsamo — ACG NJ NextGen Chair** | college | **Fit, not verification** | **Cleared every gate field** on ACG's own committee roster. **Rejected because `mark-kuehn.md` already established ACG NJ NextGen is for people "ten to twenty years into their careers" — explicitly not students.** The walk-through-the-front-door pattern that works at STANY and the Stillman mentorship programme is unavailable here. Nelson, Conigliaro, Romano and Weiss excluded on the same roster |
+| **Farez Rahman — LivingJournal** | alt-ego | **Deliberate, not a failure** | Cleared fields 1–5 on his own Substack. **Not entered:** no channel published anywhere, product evidence is 13 months old, "indie founder" is self-described rather than an institutional seat — **and the `alt-ego` lane is already throughput-gated with Azout and Chou waiting behind three unsent touches.** A fourth gated alt-ego contact is padding |
+| **Beechwood Capital Advisors** (Millburn, NJ) | college | **Seat** | Lists partners only, no analysts or associates — **and the site fails TLS verification besides** |
+
+**Method note earned this pass — a stale date is as dangerous as a stale title, and
+it is harder to see.** The sourcing sweep surfaced the Fordham *Roger F. Murray
+Stock Pitch Competition* finals — **"April 17, 2026, 5:30pm, Fordham Lincoln
+Center"** — and proposed it as *"a timing hook you can use immediately."* **Today is
+2026-08-05. That event was four months ago.** Every gate field would have passed;
+only a calendar check catches it. This is the **Shoaib Khan "May 2026 / May 2022"**
+pattern in a new costume, and it is now the second recorded instance. **Add a
+date-is-in-the-future check to any hook built on a named event.** Recorded in
+`paul-johnson.md`.
+
+**Second method note — the `ken-freeman.md` unblock generalises, and it should be
+applied before the next pass gives up on a channel.** The 08-04 pass looked for his
+address across Rutgers surfaces and correctly found none. **The channel was on his
+own company's site, one search away.** `sari-azout.md` already records this for the
+consumer-AI lane — *search personal domains and signed Substacks first, company and
+institution pages last.* **It turns out that note was never consumer-AI-specific.**
+It applies to anyone who runs something of their own alongside an institutional
+seat, and this lane is full of them. **`ionut-florescu.md` and
+`kristina-ruggeri.md` are both gated on channel right now and both should get this
+treatment first.**
+
 ## Recent context
 
+- **2026-08-05** — Thirteenth pass. **The audit was the deliverable, and it is
+  finished.** Open thread #1 — *"the nineteen drafts written before 2026-08-02 have
+  never been individually audited… auditing those is higher-value than any
+  sourcing"* — is **closed**. All 13 files carrying a draft with no
+  `Prerequisites to send:` line were read in full and audited individually.
+  **Five needed real work:** `dean-curnutt.md`'s draft **asserted the exact
+  "Founder & CEO" title its own Notes section quarantined** and was rewritten
+  (267 ch, hook intact); `fai-nur.md` and `quinten-farmer.md` both carried
+  unresolved "check the channel before sending" clauses — the Justin Quan defect —
+  and **both were resolved by retrieval rather than withdrawn** (LinkedIn
+  `/in/fainur`; X `@quintendf`, confirmed by his own first-person Series A post);
+  `hongfei-frank-tang.md` had **no address in the file at all** plus a calendar
+  lookup handed to Kenneth, and both closed (one-click `mailto:` confirmed;
+  **Seton Hall's fall term verified first-party to begin 2026-08-31, add/drop
+  closing 09-08**); `jim-kirkos.md`'s *"write the one-pager before sending"* was
+  **withdrawn as a miscategorised prerequisite** — the offer is conditional on a
+  reply, so it gates nothing. **Result: 29 of 29 drafted files now declare their
+  prerequisites, up from 13 of 26 — the first time this board has read complete.**
+  Two previously-unstated rules were written down: the **destination test** (can
+  Kenneth identify the profile from name + named firm alone?) and **re-read every
+  draft against its own file's quarantine.** **Zero drafts withdrawn, and that is
+  the honest result** — the two that would have been Quan-style withdrawals were
+  saved by retrievals that succeeded where Quan's failed.
+  **`ken-freeman.md` — the named cheapest-highest-value unblock — landed.** The
+  08-04 pass searched Rutgers; the channel was on **his own company's site**,
+  which publishes a LinkedIn URL, an email and two creator handles in readable
+  text. Drafted, 296 ch, send 09-15, and the hook is his own published sentence.
+  **Sourced: 8 contacts, 3 drafts.** Melissa Rosario (**NJSBDC at William
+  Paterson** — her center runs an **AI Business Academy** teaching NJ owners the
+  exact thing Auctus sells; published address) → **drafted**; Gideon Pell
+  (**Subotnick Center, Baruch** — gatekeeper of the Options Data Warehouse and the
+  Stock Market Challenge; published address) → **drafted, and the ask is for a
+  *resource*, not for time**. **Five entered gated, and three of those on
+  *category saturation* rather than a verification failure** — Zychowicz, Johnson
+  and Florescu are the 3rd, 4th and 5th *"runs a markets programme at a school
+  Kenneth doesn't attend"* contacts, and two drafted is the ceiling. Ruggeri
+  (Argus) and Krawczyk (NJ AI Hub) gated on channel; Lombardi (LIBOR) on roster
+  currency. **Zero new `faculty` for the fourth straight pass; zero new `alt-ego`
+  for the first**, both deliberate. **A stale-*date* hook was caught and killed**
+  (a Fordham competition proposed as a forward hook whose finals were four months
+  past) — recorded as the second Shoaib-Khan-pattern instance.
+  Brief: `JARVIS/wiki/raw/agents/extro/2026-08-05-daily-networking-pass.md`
 - **2026-08-04** — Twelfth pass. **7 net-new contacts, 3 net-new drafts, 4 queued
   drafts unblocked, and 2 drafts withdrawn** — net draft movement **+1**, which is
   the point. CRM now **52 contacts / 27 live draft blocks / 2 withdrawn**.

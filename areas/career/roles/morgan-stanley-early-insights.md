@@ -2,91 +2,104 @@
 employer: Morgan Stanley
 role: Early Insights Program
 lane: s-and-t
-status: unverified
-term: Summer 2027 pipeline / sophomore-year program
-class_years: "freshman and sophomore candidates — UNCONFIRMED, search-summary only"
-eligible: unclear
+status: watch
+term: Academic year 2026-27 (2027 cycle not yet posted)
+class_years: "2025 cycle stated: 'Open to all. First and second year students graduating between December 2026 and June 2028.'"
+eligible: yes
 location: New York / virtual
 opens: ""
 closes: ""
 date_confidence: estimated
-score: 72
-score_note: Provisionally the highest-value S&T item on the board — it is the first stage of Summer Analyst recruiting, not a workshop, and sophomore year is the window. Score is provisional and CANNOT promote to the queue until first-party verified.
-apply_url: https://morganstanley.com/people-opportunities/students-graduates/programs/early-insights
-source_urls: []
+score: 74
+score_note: PROMOTED from unverified — the program verified first-party via Morgan Stanley's own ATS and it explicitly carries a Sales & Trading track for first- and second-year students, which is the compass. Capped by timing: the 2026 cycle is closed and the 2027 cycle has not posted, so there is nothing to apply to today.
+apply_url: ""
+source_urls:
+  - https://morganstanley.tal.net/vx/lang-en-GB/mobile-0/brand-2/candidate/so/pm/1/pl/2/opp/20971-2026-Morgan-Stanley-Early-Insights-Series/en-GB
+  - https://morganstanley.tal.net/vx/mobile-0/brand-2/spa-1/candidate/so/pm/1/pl/2/opp/18605-2025-Early-Insights-Program/en-GB
 lead_urls:
-  - https://morganstanley.com/people-opportunities/students-graduates/programs/early-insights
   - https://nuplace.northeastern.edu/pipeline-programs/morgan-stanley-revenue-early-insights-program/
 crm_link: ""
 packet: none
 sourced: 2026-08-01
 applied: ""
-revisit: ""
+revisit: 2026-09-01
 ---
 
 # Morgan Stanley — Early Insights Program
 
-> ⚠ **UNVERIFIED — first-party retrieval failed (ECONNRESET) on 2026-08-01.**
-> `source_urls` is deliberately empty. Everything below is search-summary evidence and is
-> **not usable for planning** until the program page renders. **This is the single highest
-> priority verification on the board.** It does not enter the apply queue on this evidence.
+> ✅ **P0 verification from the 2026-08-01 pass is CLOSED.** Promoted `unverified` → `watch`.
+> The program is real, structurally sophomore-eligible, and carries a Sales & Trading track.
+> **There is nothing to apply to right now** — the 2026 cycle closed and the 2027 cycle has
+> not posted.
 
-## Why this fits (or doesn't)
+## The retrieval finding — this is the reusable part
 
-If the summary evidence holds, this is the most important S&T item Kenneth has — because
-of what it *is*, not what it pays.
+`morganstanley.com/people-opportunities/students-graduates/programs/early-insights` **has now
+timed out five separate times** across two passes. That domain is unreachable to fetchers.
+**Stop retrying it.**
 
-Early Insights is described as **the first stage of Summer Analyst recruiting**, not a
-networking workshop. That distinction is the whole point: it is a direct pipeline into the
-SA seat, and it runs during sophomore year — which is *now*. The compass north star is an
-S&T seat at a bulge bracket. This is the mechanism by which a class-of-2029 student gets
-into that funnel a full cycle before the flagship application opens.
+**The real surface is `morganstanley.tal.net`** — Morgan Stanley's own Campus Application
+Center ATS. It is first-party, it renders, and it carries the actual postings with actual
+eligibility text. The marketing site is dead weight.
 
-It also covers **Sales, Trading and Research** among other divisions, which is precisely
-Kenneth's target rather than a generic "financial services" exposure day.
+Generalize it: **when a large employer's careers marketing page won't render, go to their ATS**
+(`tal.net`, `greenhouse.io`, `job-boards.greenhouse.io`, `api.ashbyhq.com/posting-api/job-board/<slug>`,
+`jobs.lever.co` via `api.lever.co/v0/postings/<slug>?mode=json`). Those are the employer's own
+systems and they satisfy the five-field gate. This pass verified Optiver, Junior, SpotHopper
+and Morgan Stanley through exactly that route.
 
-## Eligibility check — the reason this matters now
+## What the ATS actually says
 
-Summary evidence says the program appeals to **freshman and sophomore** candidates. If
-accurate, Kenneth is eligible this cycle and the window is open:
+**2026 Morgan Stanley Early Insights Series** — retrieved
+- Eligibility, verbatim: *"You are a student in your first year of a 3-year degree or second
+  year of a 4-year degree. You have a strong desire to explore a career in the industry and
+  have a keen interest in financial markets."*
+- Divisions: *"Revenue and Technology Divisions."* Virtual via Zoom.
+- Registration deadline: *Thursday, 12 February 2026 at 23:59.*
+- **Status: "This program is no longer active." Closed.**
 
-> Early-insight programs come out during the summer before sophomore year and continue
-> into the fall semester of sophomore year — with a wave of Summer 2027 postings expected
-> **August through November 2026**.
+**2025 Early Insights Program** — retrieved
+- Eligibility, verbatim: *"Open to all. First and second year students graduating between
+  December 2026 and June 2028. Must currently be enrolled at a four-year accredited institution
+  or community college planning to transfer to a four-year accredited institution and provide
+  their resume with a current GPA."*
+- Divisions, in full: Revenue Businesses — *Firm Strategy & Execution, Global Capital Markets,
+  Investment Banking, Investment Management, Research, **Sales & Trading**, Wealth Management* —
+  plus Company Functions/Operations and Technology tracks. Location New York.
+- *"Applications close on November 15th at 11:55 PM EST."*
 
-Kenneth enters sophomore year Fall 2026. **His window is open right now.** That is the
-single most time-sensitive structural fact on this board, and it is why the verification
-is P0 rather than routine.
+## Eligibility check — three of the four open questions from 2026-08-01, answered
 
-The program also states a focus on recruiting candidates from groups underrepresented in
-finance. Whether that is an eligibility restriction or a stated emphasis is exactly the
-kind of thing that must be read first-party, not inferred from a summary.
+| Question (2026-08-01) | Answer |
+|---|---|
+| Does it accept rising sophomores (class of 2029)? | **Yes, structurally.** The program is defined by year of study — "first and second year students" — and each cycle sets a graduation band that tracks it. The 2025 cycle's band (Dec 2026–Jun 2028) was that cycle's first- and second-years. His cycle's band should be the 2029-equivalent. **Confirm the band when the 2027 posting appears — do not assume it.** |
+| Is the underrepresented-groups language a gate or an emphasis? | **Emphasis, not a gate.** The 2025 posting opens *"Open to all."* |
+| Is Markets/S&T in scope? | **Yes. "Sales & Trading" is named explicitly** in the 2025 division list. |
+| Open and close dates for the 2026-27 cycle? | **Still unanswered — no 2027-cycle posting exists yet.** 2025 closed Nov 15; 2026 closed Feb 12. Both fall inside a Sept–Feb window. |
 
-## What must be confirmed before this can be queued
+That is why `date_confidence: estimated` and `revisit: 2026-09-01`.
 
-1. **Class-year eligibility** — does it actually accept rising sophomores (class of 2029)?
-2. **Whether the underrepresented-groups language is a gate or an emphasis.**
-3. **Application open and close dates** for the 2026-27 cycle.
-4. **Division coverage** — is Markets/S&T in scope this cycle?
-5. **The direct application URL**, not the program landing page.
+## Why the score moved 72 → 74
 
-## The lane-level action this implies
-
-Morgan Stanley is one firm. The finding underneath it is general: **the sophomore
-early-insight wave opens Aug–Nov 2026 and it is Kenneth's live S&T window.** Next pass
-must sweep the peer set on the same clock — the other bulge brackets and the
-markets-inclusive programs — rather than treating this as a single posting.
-
-This is the lane where the board should be growing over the next 90 days.
+Verification resolved upward (real program, S&T track confirmed, "Open to all"), but timing
+resolved downward (nothing to apply to). Net +2. It stays out of the queue for the same reason
+as before — just a better-understood reason.
 
 ## Referral path
-None in CRM. `areas/network/contacts/` holds one Morgan Stanley-registered contact
-(`cheryl-glory.md`, FINRA CRD-verified at Morgan Stanley & Co. LLC, Seton Hall '91, already
-returns to campus). **She is not a recruiter and must not be treated as one** — she is a
-pirate/extro relationship with `pirate_overlap: true` and an unresolved lead-ask decision.
-Do not route a program question through her. Noted only so a future pass doesn't "discover"
-her as a referral and burn a genuine alumni relationship on an application question.
+
+None usable. `areas/network/contacts/cheryl-glory.md` is FINRA CRD-verified at Morgan Stanley
+& Co. LLC, Seton Hall '91, and returns to campus. **She is not a recruiter and must not be
+treated as one** — she is a pirate/extro relationship with `pirate_overlap: true` and an
+unresolved lead-ask decision. Do not route a program question through her. Noted only so a
+future pass does not "discover" her as a referral and burn a genuine alumni relationship on
+an application logistics question.
 
 ## Log
-- 2026-08-01 — Surfaced. First-party fetch failed (ECONNRESET); held at `unverified` with
-  empty `source_urls` per the gate. **P0 verification for next pass.**
+- 2026-08-01 — Surfaced. First-party fetch failed (ECONNRESET); held at `unverified` with empty
+  `source_urls` per the gate. P0 verification for next pass.
+- 2026-08-05 — **P0 CLOSED. Promoted `unverified` → `watch`.** Verified first-party via
+  `morganstanley.tal.net` after the marketing domain timed out a further two times (five total).
+  Confirmed: first-and-second-year eligibility, an explicit **Sales & Trading** track, and
+  *"Open to all"* — the underrepresented-groups language is an emphasis, not a gate. 2026 cycle
+  is closed; no 2027 posting exists. Score 72 → 74. Revisit 2026-09-01 and watch the **tal.net
+  board**, not the marketing page.

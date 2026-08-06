@@ -2,23 +2,25 @@
 title: Cognitive offloading
 type: concept
 created: 2026-07-08
-last_updated: 2026-07-14
-sources: [2026-07-08-brown-ai-cheating-in-person-final, 2026-07-14-proof-of-care-in-the-age-of-ai]
-tags: [ai, cognition, education, learning, trust, alt-ego]
+last_updated: 2026-08-06
+sources: [2026-07-08-brown-ai-cheating-in-person-final, 2026-07-14-proof-of-care-in-the-age-of-ai, 2026-08-06-ai-assistance-reduces-persistence-and-hurts-independent-perf]
+tags: [ai, cognition, education, learning, trust, alt-ego, rct]
 status: stub
 ---
 
 # Cognitive offloading
 
-Delegating a cognitive task (reasoning, recall, writing, problem-solving) to an external tool — increasingly a generative-AI model — such that the *apparent* competence lives in the tool, not the person. The open question the wiki tracks: **how much of AI-assisted performance transfers when the tool is removed** — i.e., is the user learning, or renting output.
+Delegating a cognitive task (reasoning, recall, writing, problem-solving) to an external tool — increasingly a generative-AI model — such that the *apparent* competence lives in the tool, not the person. The core question: **how much of AI-assisted performance transfers when the tool is removed** — i.e., is the user learning, or renting output. Now answered by a controlled experiment: less performance and less persistence, after only ~10 minutes.
 
-## Evidence so far
+## Evidence
 
-Two distinct downstream failure modes from the same upstream cause (zero-cost AI output):
+Three distinct downstream failure modes from the same upstream cause (zero-cost AI output):
 
-**1. Competence-transfer gap** ([[2026-07-08-brown-ai-cheating-in-person-final]]): at Brown, a take-home format (AI available) averaged 96/100; the same material proctored in person averaged ~48. The cleanest single number yet on the size of borrowed competence. It doesn't transfer — remove the crutch and measured performance roughly halves. Single-course, reported (not peer-reviewed); strong as illustration.
+**1. Persistence erosion + unassisted performance gap (RCT)** ([[2026-08-06-ai-assistance-reduces-persistence-and-hurts-independent-perf]]): randomized controlled trials (N=1,222) across math reasoning and reading comprehension show AI assistance improves short-term performance but causes people to perform significantly worse without AI and to give up more easily. Effect is causal, not correlational — randomized assignment. Emerges after ~10 minutes. Mechanism: AI conditions expectation of immediate answers, removing the experience of productive struggle. Persistence is one of the strongest predictors of long-term learning. The "open question" the wiki previously tracked is now answered with controlled evidence. **Load-bearing.**
 
-**2. Trust-signal collapse** ([[2026-07-14-proof-of-care-in-the-age-of-ai]]): Jacob Filipp (2026-07-13) argues that effort-based signaling of genuine care in written communication has collapsed — a lengthy, well-structured piece once cost hours and let readers infer care; now it costs seconds. The inference is gone. The downstream pressure: proof-of-care must migrate into costly, physical, irreversible, or embodied signals (handwriting → tattoos → bodily modification → psychedelic ritual). The arms race is structural: each new mechanism is immediately targeted by forgery (pen plotters already weaponized to fake handwritten authenticity). Personal essay, not empirical research — strong as a framing lens, no data.
+**2. Competence-transfer gap (observational)** ([[2026-07-08-brown-ai-cheating-in-person-final]]): at Brown, a take-home format (AI available) averaged 96/100; the same material proctored in person averaged ~48. Cleanest single number on borrowed-competence size. Single-course, reported (not peer-reviewed); consistent with the RCT above.
+
+**3. Trust-signal collapse** ([[2026-07-14-proof-of-care-in-the-age-of-ai]]): Jacob Filipp (2026-07-13) argues that effort-based signaling of genuine care in written communication has collapsed — a lengthy, well-structured piece once cost hours and let readers infer care; now it costs seconds. The inference is gone. Proof-of-care must migrate into costly, physical, or irreversible signals. Arms race: each mechanism is immediately targeted by forgery (pen plotters already weaponized). Personal essay, no data — strong as framing lens.
 
 ## Why it matters to Kenneth
 

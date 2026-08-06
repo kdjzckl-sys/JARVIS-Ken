@@ -1,0 +1,31 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "13 hours a week. What a 4-dispatcher freight brokerage spends reconciling carrier invoices against load confirmations — after the loads already delivered.",
+  "cards": [
+    {
+      "text": "Rate mismatch: the load board holds the agreed rate. The carrier sends an invoice with a different number. The dispatcher opens both, reads the discrepancy, and types a dispute note — one load at a time.",
+      "sub": "Not a billing problem. A load-to-invoice seam.",
+      "imagePrompt": "dark cinematic overhead of a single printed invoice on a dark matte surface, one hard light source from above, no faces, minimal, industrial"
+    },
+    {
+      "text": "Accessorial validation: fuel surcharges, detention fees, and lumper charges are quoted per load. The dispatcher re-reads the rate confirmation PDF on every line item to verify before approving.",
+      "imagePrompt": "dark cinematic close-up of a blank spreadsheet on a dark desk, single overhead beam casting a hard-edged shadow, no faces, no readable text, minimal"
+    },
+    {
+      "text": "Dispute aging: unresolved disputes accumulate in a shared spreadsheet no one owns. There is no trigger. The dispatcher checks it manually every few days to find what is overdue.",
+      "imagePrompt": "dark cinematic overhead of two printed documents side by side on a dark surface, single cold lamp, no faces, minimal, architectural"
+    }
+  ],
+  "outro": "Comment the invoice step your dispatchers rebuild from the rate confirmation each week. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 4,
+  "caption": "13 hours a week. Not because freight billing is complex — because the load board and the carrier invoice have never spoken.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#freightbroker",
+    "#logisticsops",
+    "#opsautomation",
+    "#agenticAI",
+    "#freight"
+  ]
+}

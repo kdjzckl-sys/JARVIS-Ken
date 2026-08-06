@@ -76,6 +76,29 @@ No email address was retrieved and **none may be guessed** — do not assume a
 gmsgroup.com pattern. If LinkedIn fails, the correct fallback is the mentorship
 programme application itself, not a guessed address.
 
+**Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
+audit. No change to the draft was needed. Read the two notes below before sending —
+neither is a lookup.)*
+
+**Destination test — passes.** "Oelz" is a rare surname and the note names GMS
+Group. Not the `justin-quan.md` disambiguation problem.
+
+**⚠ Sending this draft *is* the decision to apply.** The note says *"I'm applying
+this fall."* That is a commitment, not a description — and if Kenneth sends it and
+then doesn't apply, the first thing a 42-year veteran mentor learns about him is
+that he says things he doesn't do. **This is recorded here as a prerequisite that
+is NOT a research task:** Kenneth has every fact he needs (he is a sophomore this
+fall, the programme is open, eligibility is confirmed), so it is one informed
+decision made at the keyboard in five seconds — not the Cheryl Glory failure, where
+the board demanded a decision it had never given him the information to make. The
+file's own follow-up already assumes he applies regardless: *"If still nothing by
+2026-11-19 — submit the mentorship application anyway."*
+
+**Timing is tighter than the file assumed.** Seton Hall's fall term begins
+**2026-08-31** (first-party, retrieved 2026-08-05). The 09-10 send lands in week
+two, which is the right moment — the programme is assigning pairs and has not
+finished.
+
 > Mr. Oelz — Stillman '29, Math Finance. You're on the Stillman Executive Mentorship roster and you're the only fixed income desk on it, so I'm asking you rather than the form. I'm applying this fall. One question first: what does a muni desk teach that a rates desk doesn't?
 
 **Why 2026-09-10:** the fall semester is underway but not yet deep, which is when a

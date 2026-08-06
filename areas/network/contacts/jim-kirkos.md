@@ -85,6 +85,31 @@ chamber on its own contact page** and was retrieved on 2026-07-31; it is not a g
 pattern. LinkedIn is the wrong channel here — this is an institutional approach to an
 association executive, and email is where that lands.
 
+**Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
+audit — and one prerequisite was removed to get there. See directly below.)*
+
+**The one-pager is NOT a prerequisite. This was miscategorised.** The Notes section
+previously carried *"Write the one-pager before sending... It should exist, or be an
+hour from existing, on 08-27."* Read literally that is **rule 4 of the
+definition-of-done** — a hook requiring hours of Kenneth's time — sitting inside a
+draft the send queue advertised as ready. It was the single worst offender in the
+pre-08-02 cohort.
+
+**It is also wrong on the facts.** Re-read the draft: *"**If it's useful,** I'll write
+you a one-page breakdown."* The offer is **conditional on a reply.** Kenneth writes
+nothing unless Kirkos says yes, and if Kirkos says yes then the touch has already
+converted — which is the outcome this whole board exists to produce. Making unwritten
+content a blocker on *sending* inverts the order: it spends hours to earn a reply that
+may never come, instead of spending them because one did.
+
+**The corrected rule, and it generalises:** a promise contingent on a reply is not a
+prerequisite to sending. A promise Kenneth has *already made in the text as though
+done* is. This draft makes the former; `chris-droussiotis.md`'s original made the
+latter (*"I'll have read your LBO chapter"*) and was correctly cut for it.
+
+**Standing obligation, not a gate:** if Kirkos replies yes, the one-pager goes out
+inside 72 hours. Slower than that and the give becomes a liability.
+
 **Subject:** ThoughtLeaders 2026 — one question, and something you can use
 
 > Jim —
@@ -133,9 +158,11 @@ person, and then inside 24 hours per the standing rule.
 
 ## Notes
 
-- **Write the one-pager before sending.** The draft promises a deliverable. If Kenneth
-  sends this and then takes three weeks to produce it, the give becomes a liability.
-  It should exist, or be an hour from existing, on 08-27.
+- **~~Write the one-pager before sending.~~ CORRECTED 2026-08-05 — this was a
+  miscategorised prerequisite and it is withdrawn as a gate.** The offer in the draft
+  is explicitly conditional (*"if it's useful"*), so the writing is triggered by a
+  reply, not required for a send. It survives as a **standing obligation: if he says
+  yes, the one-pager ships inside 72 hours.** Full reasoning in the Draft section.
 - **Do not quote a membership number.** A "1,100–1,200 members" figure circulates
   online but is **not** on meadowlands.org and was not verified. The "more than 25
   signature events" and "past 40 years" claims **are** first-party and may be used.

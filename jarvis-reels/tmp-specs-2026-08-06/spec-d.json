@@ -1,0 +1,31 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "16 hours a week. What a 3-office dental DSO's front desk spends verifying insurance eligibility before the morning schedule — using a portal that does not connect to the practice management system.",
+  "cards": [
+    {
+      "text": "Portal-to-PMS gap: eligibility results live in the insurance portal. The appointment is in the practice management system. The front desk opens both, reads the portal, and manually flags the chart. One patient at a time.",
+      "sub": "Not an insurance problem. A portal-to-PMS seam.",
+      "imagePrompt": "dark cinematic overhead of a sleek dental front desk with a closed tablet and a single slim lamp, dark neutral background, no faces, minimal, clinical"
+    },
+    {
+      "text": "Coverage transcription: deductible remaining, annual maximum, co-pay percentage — the front desk copies each figure by hand into the appointment note so the patient can be quoted correctly at check-in.",
+      "imagePrompt": "dark cinematic close-up of a blank notepad and a single pen on a dark surface, single overhead beam, no faces, minimal, clean"
+    },
+    {
+      "text": "Mid-year plan changes: insurance plans change between January and July. There is no alert. The front desk finds out at check-in when the claim rejects and re-verifies on the spot.",
+      "imagePrompt": "dark cinematic overhead of a single printed schedule on a dark matte surface, one cold light from above, no faces, minimal"
+    }
+  ],
+  "outro": "Comment the eligibility step your front desk handles by hand before the schedule opens. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 4,
+  "caption": "16 hours a week. Not because insurance verification is hard — because the eligibility portal and the practice management system have never spoken.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#dentalDSO",
+    "#dentistry",
+    "#dentalops",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

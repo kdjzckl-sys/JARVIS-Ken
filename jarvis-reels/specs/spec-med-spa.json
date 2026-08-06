@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "9 hours a month. That is what a 3-provider med spa's front desk spends manually reconciling Alle reward redemptions against patient invoices.",
+  "stat": {
+    "value": "9 hrs/mo",
+    "label": "front desk hours manually reconciling loyalty reward redemptions against patient invoices — at a 3-provider med spa",
+    "imagePrompt": "dark cinematic overhead of a sleek reception desk with a closed tablet and a single slim lamp, dark neutral background, no faces, minimal, clinical"
+  },
+  "outro": "Comment the loyalty or rewards step your front desk handles by hand at checkout. I'll show you the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a front desk bottleneck. They had a loyalty-platform seam.\n9 hours a month reconciling what the booking system and rewards platform could auto-confirm.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#medspa",
+    "#aestheticsbusiness",
+    "#opsautomation",
+    "#agenticAI",
+    "#healthandwellness"
+  ]
+}
