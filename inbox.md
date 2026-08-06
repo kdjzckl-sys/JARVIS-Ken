@@ -105,3 +105,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-06T14:02:08] [P1] ultron escalation — wall-street-os: Middleware-only auth on 19 API routes — no route-level auth() guards; mutation routes unprotected if Next.js bypass lands  Brief: JARVIS/wiki/raw/agents/ultron/wall-street-os-audit-2026-08-06.md
 [2026-08-06T14:17:59] [P1] ultron escalation — wall-street-os: EDGAR User-Agent uses placeholder .example domain — violates Fair Access Policy, risks per-IP sourcing blackout  Brief: JARVIS/wiki/raw/agents/ultron/wall-street-os-audit-2026-08-06.md
 [2026-08-06 15:08] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-06-markets-preclose.md (turns=10, cost=$1.1851)
+[2026-08-06 15:58] extro ran — JARVIS/wiki/raw/agents/extro/2026-08-06-daily-networking-pass.md (turns=5, cost=$17.7769)
