@@ -12,10 +12,22 @@ p2_count: 1
 p3_count: 1
 vision_topics: 0
 top_finding: SEC EDGAR User-Agent contains placeholder .example domain — violates Fair Access Policy, risks per-IP block that kills the entire SEC sourcing surface
-verdict: BLOCKED
+verdict: GO
+remediation_commit: 6819c1d
+remediation_date: 2026-08-06
 ---
 
 # Wall Street OS: security audit — 2026-08-06
+
+## Remediation summary (2026-08-06) — verdict updated to GO
+
+**P1-1 resolved (commit 6819c1d):** `SEC_UA` is now env-var driven. `WSO_SEC_CONTACT_URL` and `WSO_SEC_CONTACT_EMAIL` default to `.example` placeholders in dev/gate mode; in production (`NODE_ENV=production`, `NEXT_PHASE !== phase-production-build`) the connector throws a hard boot error if the `.example` placeholder is still present. Gate: GO — all 10 smoke checks pass after fix.
+
+**P2-1 partial (commit 6819c1d):** `assertAuthInProd()` function added to `lib/auth/env.ts`. The function is production-aware and build-skipping (`NEXT_PHASE` guard). It is not yet wired into a call site — the call must live in a protected-route context, not the root layout (which covers `/login`, a public route). Kenneth should call `assertAuthInProd()` inside `app/(protected)/layout.tsx` or equivalent before any protected-route tree goes live.
+
+**P3-1:** Backlogged. Rate limit keys on `X-Forwarded-For` acceptable in current single-tenant deployment; resolve before multi-user launch.
+
+---
 
 ## Scope
 
