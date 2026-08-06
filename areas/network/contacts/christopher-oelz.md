@@ -76,6 +76,8 @@ No email address was retrieved and **none may be guessed** — do not assume a
 gmsgroup.com pattern. If LinkedIn fails, the correct fallback is the mentorship
 programme application itself, not a guessed address.
 
+**Hook expiry: UNBOUNDED-UNKNOWN — the riskiest class in this ledger.** The note asserts *"I'm applying this fall"* to the Stillman Executive Mentorship programme. Per `dorothy-lee.md` that application is *"currently open"* with **no published deadline**, meaning it can close without notice. There is no date to compute and therefore no date at which this is safe. **An expiry that cannot be computed is worse than a near one**, because nothing will ever warn. Send 09-10 as staged; if the programme closes first the claim becomes false rather than merely stale.
+
 **Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
 audit. No change to the draft was needed. Read the two notes below before sending —
 neither is a lookup.)*

@@ -67,11 +67,14 @@ freshness window on this hook.
 ## Touchpoints
 
 - 2026-07-31 — Sourced by extro. Seat verified from SIFMA's own press release (2025-06-26); the 2Q26 statistics verified by retrieving SIFMA's own Research Quarterly page (published 2026-07-16). No contact yet.
+- 2026-08-06 — **Seat re-verified against `sifma.org/people/katie-kolchin` and the 2025-06-26 press release. UNCHANGED, and this file was already correct.** Current title confirmed: **"Managing Director, Head of Equity & Options Market Structure."** Her SIFMA bio lists "Head of Research" under *prior* experience, which is exactly what this file recorded on 07-31 and exactly what its Notes already forbade using. **Recorded as a genuine negative result: the re-verification sweep was aimed here expecting a Kevin-Grier-class stale title and found the file clean.** The draft never used the title anyway — it references the two committees she staffs, which her *current* seat makes more accurate, not less.
 
 ## Draft — first touch (LinkedIn connection note, send 2026-08-19)
 
 **Channel:** LinkedIn connection request with note. **272 characters** (limit 300).
 No SIFMA staff email address was retrieved and **none may be guessed.**
+
+**Hook expiry: ~2026-10-15.** The note cites **SIFMA's 2Q26 quarterly** — options ADV +27.3% Y/Y against equities +9.9%. SIFMA publishes quarterly, so 3Q26 figures supersede these around mid-October. Send 08-19 sits well inside the window. **This is the correct way to cite a statistic: it is anchored to a named, dated publication** ("SIFMA's 2Q26 quarterly"), so it ages into a *historical* citation rather than becoming *wrong* — unlike a bare counting number. **Contrast `dean-curnutt.md`'s unanchored `264`.**
 
 **Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
 audit. No change to the draft was needed.)*

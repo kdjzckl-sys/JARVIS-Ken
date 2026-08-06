@@ -56,10 +56,13 @@ worth more in early 2027, when the Summer 2028 cycle opens, than she is today.
 ## Touchpoints
 
 - 2026-07-30 — Sourced by extro from Lord Abbett's own published commentary page, which states her seat verbatim. No contact yet.
+- 2026-08-06 — **Seat re-verified, UNCHANGED.** `lordabbett.com` Core Plus Bond Fund investment-team roster retrieved; title verbatim **"Partner & Portfolio Manager."** **Freshest "as of" date in the entire CRM** — portfolio data as of 2026-06-30, pricing as of **2026-08-05, one day old.** ⚠ **Correction to a search-snippet claim:** a snippet asserted "31 years of industry experience"; the retrieved fund page says **25**. The retrieved page wins. Neither number is used in the draft and neither should be.
 
 ## Draft — first touch (LinkedIn connection note, send 2026-08-10)
 
 **Channel:** LinkedIn connection request with note. **275 characters** (limit 300).
+
+**Hook expiry: NONE on the hook — but the seat is the exposure.** The note asserts she *"head[s] global rates and liquid products plus the currency team."* That is not a decaying *hook*, it is a **title claim** — and title claims decay silently, with no date attached to warn anyone. See the C2 source-decay ledger. Nothing else in this draft counts or names a window.
 
 **Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
 audit. No change to the draft was needed.)*

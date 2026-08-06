@@ -97,6 +97,8 @@ Department switchboard, first-party: **(973) 761-9222**. His office: Jubilee Hal
 
 LinkedIn is the fallback, not the default; he is faculty.
 
+**⚠ Hook expiry: 2026-09-08 — and this draft is already 8 days past its own send date.** It asks *"which of your courses should I register for this fall"* and *"are you holding office hours this fall."* **Seton Hall add/drop closes 2026-09-08** (verified first-party 08-05); classes begin 08-31. After 09-08 the registration question is unanswerable and the email becomes small talk from a stranger. **Overdue since 2026-07-29 — 38 days of the 41-day usable window are now spent.** Send before 2026-08-31 so the answer can still change his schedule. **This is the most time-critical item in the CRM:** it carries both an elapsed overdue count *and* a hard external deadline.
+
 **Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
 audit. The channel was already resolved on 08-02; this file simply never carried
 the explicit line. No change to the draft text was needed.)*

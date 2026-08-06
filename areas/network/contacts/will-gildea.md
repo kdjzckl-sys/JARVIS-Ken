@@ -94,6 +94,8 @@ to an associate does not belong in a general info@ inbox anyway.
 **Channel:** LinkedIn connection request with note. **263 characters**
 (limit 300, machine-counted 2026-08-02).
 
+**Hook expiry: 2026-09-01 (soft).** The note says he went into CJS research in *"Sept 2023 … that's the path I'm on, two years back."* On the 08-12 send that is 2 years 11 months — *"two years back"* is already generous, and becomes plainly wrong once September 2026 turns it into three. **Send as staged and it is fine; slip past 09-01 and change "two years back" to "three years back."** Minor, but exactly the class of drift nothing was watching: no single day breaks it, so no alarm ever fires.
+
 **Prerequisites to send: NONE.** Named individual at a named firm — a LinkedIn
 name search resolves him in seconds. No address to look up, no platform to
 confirm, no pirate overlap, no reading required, no unverified claim in the text.
@@ -161,3 +163,4 @@ lasts a decade. That is the whole reason this contact is `priority: high`.
 - 2026-08-02 — Sourced from CJS's first-party team page; title and bio retrieved
   and verified verbatim; FINRA CRD 7803912 confirms Active, single employment,
   industry start 2023-12-19. No contact made.
+- 2026-08-06 — **Seat re-verified via FINRA BrokerCheck JSON API (CRD 7803912, WILLIAM JOSEPH GILDEA IV). UNCHANGED:** currently **Approved/Active at CJS SECURITIES, INC.** (firm CRD 44823), registered as **General Securities Representative and Research Analyst**, NY state approved. Firm registration began **2023-12-20**, branch effective **2023-09-05**, Series 63 passed 2024-01-25. Branch address matches CJS's own. **The draft's "Sept 2023" is corroborated by the branch effective date.** ⚠ **Caveat, stated plainly: BrokerCheck confirms the registration category "Research Analyst," not the internal title "equity research associate."** `cjssecurities.com/team` returns **404** and no working first-party team page was found, so the *associate* level is inferred from registration, not verified. **The draft says "CJS research," not a title — which is why it is safe.** Do not upgrade it to a specific internal title.

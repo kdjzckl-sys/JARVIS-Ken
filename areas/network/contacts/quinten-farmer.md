@@ -84,6 +84,8 @@ someone who has never sent the first three is a campaign nobody is running.
 **Channel — RESOLVED 2026-08-05. X DM to `@quintendf` (`https://x.com/quintendf`).**
 **291 characters** (limit 300).
 
+**Hook expiry: NONE — and this draft is the model the rest of the CRM should copy.** It cites *"Tolan gets 2M+ hours"* — a **floor claim**. As the number grows the sentence stays true, so a hook built on a live growth metric never decays. **This was accidental here; `dean-curnutt.md` and `fai-nur.md` were fixed on 2026-08-06 to match it deliberately.** Standing rule derived from this file: never cite a number that counts up — hedge it to a floor.
+
 **Prerequisites to send: NONE** — *subject only to the throughput gate at the top
 of this file, which is a deliberate gate and not an unresolved prerequisite.*
 *(Added 2026-08-05 under the definition-of-done audit.)*

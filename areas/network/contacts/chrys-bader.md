@@ -89,6 +89,8 @@ surface**; rosebud.app links only the company's social accounts, so X is dropped
 as a channel rather than guessed at. **286 characters** (limit 300).
 **Never cold-email a personal address** for this lane.
 
+**Hook expiry: NONE — durable.** The hook is a product-design observation about Rosebud (people write to it honestly) and a question about prescription vs journaling. No dated event, no counting number, no window. Structural claims about how a product works don't decay on a calendar.
+
 **Prerequisites to send: NONE.**
 
 > Chrys — building Alt. Ego: assess who someone is, then build the plan around it. Rosebud solved the part I keep failing — people write to it honestly. Mine asks them to act on the read, and retention drops there. Did prescribing ever cost you trust, or is journaling structurally safer?

@@ -74,6 +74,15 @@ destination as `rnsbdc@business.rutgers.edu` in `tendai-ndoro.md`, which this bo
 already accepted as a valid literal destination. The subject line and the salutation
 carry the routing. **Do not construct a personal `@wpunj.edu` address.**
 
+**Hook expiry: NONE — fixed 2026-08-06.** *(Was: 2027-01-14 in the sense that
+mattered — i.e. the claim was wrong on **every** send date before then, including its
+own 09-22 send. It expired before it was ever sendable.)* The draft previously asked
+*"six months on, which of them are still using what they built?"* about a cohort that
+ended **2026-07-14** — ten weeks before the send, not six months. **The corrected line
+carries no time claim at all and therefore cannot decay.** The remaining phrase *"this
+summer"* stays true indefinitely: it refers to a specific past summer, not a current
+season. See the resolved note under Notes.
+
 **Prerequisites to send: NONE.**
 
 **Subject:** AI Business Academy — one question about what happens after week six
@@ -88,7 +97,7 @@ carry the routing. **Do not construct a personal `@wpunj.edu` address.**
 > assistants, marketing and CRM automation, for owners who signed up because they
 > wanted exactly this.
 >
-> One question: six months on, which of them are still using what they built?
+> One question: of the owners who finished, how many are still using what they built?
 >
 > I ask because it's the failure I keep walking into. Owners don't fail to adopt
 > AI. They fail to keep it running once the person who set it up stops paying
@@ -152,16 +161,19 @@ per the standing rule. Mark `dormant` in the meantime.
   precisely what Auctus would want. The relationship only survives if Kenneth is
   useful to the center's mission before he is useful to himself. **Any message that
   reads as a request for referrals ends this contact permanently.**
-- **The "AI Business Academy" is the hook and it has a shelf life.** The Summer 2026
-  cohort ended 2026-07-14. By the 09-22 send that is ten weeks — recent enough that
-  "six months on" is a slight overreach in the draft. **Corrected reading: the draft
-  says "six months on," which does not match a cohort that ended in July.** Before
-  sending, change *"six months on"* to *"ten weeks on"* — or better, leave it as
-  written only if a **prior** cohort is confirmed. ⚠ **Extro flagged this rather
-  than quietly fixing it because the two phrasings ask different questions.** The
-  safe version, and the one to send if in doubt:
-  > *One question: of the owners who finished, how many are still using what they built?*
-  This removes the time claim entirely and is strictly better. **Use it.**
+- **✅ RESOLVED 2026-08-06 — the correction is now applied in the draft body itself.**
+  The Summer 2026 cohort ended **2026-07-14**; by the 09-22 send that is ten weeks,
+  so the original *"six months on"* was factually wrong on **every** send date before
+  2027-01-14 — i.e. **the hook expired before its own send date.**
+  **The 08-05 pass flagged this in Notes and left the wrong sentence in the draft.**
+  That was a defect, not caution: the file read `Prerequisites to send: NONE` while
+  its Notes handed Kenneth a text edit to perform before sending. **A correction
+  parked in Notes is a "check X before sending" clause wearing a different hat** —
+  exactly the class the 08-05 definition-of-done audit certified as eliminated.
+  The draft now reads *"of the owners who finished, how many are still using what
+  they built?"*, which **carries no time claim at all and therefore never decays.**
+  **Standing rule earned here: a correction belongs in the artifact, not in a note
+  about the artifact.**
 - `bmw` collision, same class as Trivium and the Meadowlands Chamber: an SBDC is a
   **referral channel, not an account.** If bmw ever builds a target list off SBDC
   client rosters or event attendee lists, it routes through this file first. Extro

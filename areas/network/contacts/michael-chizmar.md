@@ -84,11 +84,14 @@ sourced from 2026-08-04 forward is staged inside August or September.**
 ## Touchpoints
 
 - 2026-08-04 — Sourced by extro from Palisade Capital Management's own team bio page. No contact yet.
+- 2026-08-06 — **Seat re-verified, UNCHANGED.** `palisadecapital.com/people/michael-chizmar` retrieved; title verbatim **"Vice President, Convertible Strategies"** — matches the recorded seat exactly. Bio confirms he is responsible for all convertible securities trading, joined Palisade 2006, prior BNP Paribas/CooperNeff — **which independently corroborates the draft's CooperNeff-to-Palisade career arc.** ⚠ **Retrieval note for future passes: `www.palisadecapital.com` fails TLS** (cert altnames cover only the apex, `adv.` and `crs.`). **Use the apex domain with no `www` or the fetch dies before HTTP.**
 
 ## Draft — first touch (LinkedIn connection note, send 2026-08-18)
 
 **Channel:** LinkedIn connection request with note. **280 characters** (limit 300)
 — counted programmatically on 2026-08-04, not estimated.
+
+**Hook expiry: NONE on the hook — the seat is the exposure.** The hook is his career path (CooperNeff convert arb → running the book at Palisade), which is biographical and durable. But the note asserts he is *running the book at Palisade now* — a title claim with no date on it. See the C2 source-decay ledger.
 
 **Prerequisites to send: NONE.** Named individual at a named firm — a LinkedIn
 connection request needs no address, and there is no second channel to choose

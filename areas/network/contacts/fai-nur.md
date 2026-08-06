@@ -71,6 +71,8 @@ intros or money. Ever.
 **Channel — RESOLVED 2026-08-05. LinkedIn: `https://www.linkedin.com/in/fainur`.**
 **298 characters** (limit 300).
 
+**Hook expiry: NONE — fixed 2026-08-06.** The note cited *"5M character profiles,"* a **live-counting growth number** on a growing product — the same decaying-claim class as `dean-curnutt.md`'s episode count, caught by the same sweep. Hedged to **`5M+`**, a floor claim that stays true as the number grows while preserving the whole point of the hook. **Standing rule: never cite a number that counts up.** Overdue since 07-31; this fix removes any penalty for that delay.
+
 **Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
 audit.)*
 
@@ -98,7 +100,7 @@ This resolves the channel differently from Quan because the retrieval *succeeded
 here. Quan was withdrawn on empty hands; Nur is unblocked on full ones. **The
 rule is the same rule; only the evidence differs.**
 
-> Fai — founder to founder, cold. I'm building an identity product (persona in, life system out), so Status is the closest working thing to my problem space. The number I keep staring at is 5M character profiles. My question is onboarding: how many personas does a user try before they commit to one?
+> Fai — founder to founder, cold. I'm building an identity product (persona in, life system out), so Status is the closest working thing to my problem space. The number I keep staring at is 5M+ character profiles. My question is onboarding: how many personas does a user try before they commit to one?
 
 **Trade check:** no pitch, no intro request, no funding ask, no meeting ask.
 One question that is genuinely interesting to answer and that only another

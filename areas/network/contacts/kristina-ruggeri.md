@@ -85,6 +85,42 @@ director, which is why this file is `priority: high` while the four academics ar
 
 - 2026-08-05 — Sourced by extro from Argus Research's own People page (seat, both portfolio mandates, tenure, prior employer, credentials, all verbatim). **Gated on channel. No contact.**
 
+## ⚠ CORRECTION 2026-08-06 — she is NOT peer-tier, and this file said she was
+
+`state.md` and the 08-05 brief both recorded her as **"the closest thing to a
+peer-tier industry working seat sourced since Hannah Figueroa"** and *"the only new
+`s-and-t` contact that is not another academic."* The second half is true. **The first
+half is wrong.**
+
+A channel sweep run on 2026-08-06 surfaced, consistently across several independent
+profiles, a career that begins at **Price Waterhouse** auditing asset managers and
+broker-dealers, moves to **J.P. Morgan**, then to **Bankers Trust in 1994**, then to a
+**Senior Director** role at S&P Global, and reaches Argus in 2019 — described as
+**"nearly 20 years of experience"** and titled **Senior Equity Research Analyst &
+Associate Director, Research**.
+
+**A person whose career began before Kenneth was born is not a peer.** She is a
+senior industry veteran, which is the category this CRM already has in surplus and
+is explicitly gated against adding to.
+
+**Two things follow, and the second is the important one.**
+
+1. **She stays gated** — but the gate is no longer only `retrieved-channel`. Even with
+   a channel she would be the wrong shape for the gap she was recorded as filling.
+2. **⚠ None of the sources for the above clear the verification gate.** They are
+   aggregator and conference-bio surfaces — the banned tier. **So this correction is
+   strong enough to STOP a mis-aimed touch and nowhere near strong enough to SUPPORT
+   one.** Nothing here may be repeated to her or used in any message. **An unverified
+   source can retire a hypothesis without being able to establish a fact** — the
+   asymmetry is deliberate and it is the honest use of a weak source.
+
+**The method failure worth recording:** the 08-05 pass inferred "peer-tier" from the
+*seat* (analyst at a research shop) without checking the *career*. **"Analyst" is a
+title that spans a 30-year range**, and in equity research it is frequently the
+terminal title of a veteran rather than an entry title. **Seat shape is not tenure.
+Check the career, not the noun.** This is why the peer-tier gap survived three passes
+that each believed they had partly closed it.
+
 ## Notes
 
 - **Location is NOT verified.** Argus Research is generally understood to be a New

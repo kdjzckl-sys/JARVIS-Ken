@@ -87,6 +87,8 @@ Send from either address; the Auctus founder identity is the relevant one here,
 not the student one. LinkedIn is the wrong channel — this is an institutional
 approach to an association executive.
 
+**Hook expiry: NONE — durable.** The hook is CIANJ's standing AI/Technology forum and the monthly COMMERCE publication schedule, both ongoing programmes rather than dated events. The 800-word offer is conditional on a reply and carries no date. Nothing in this draft counts, expires, or names a window.
+
 **Prerequisites to send: NONE.** Address published and reproduced above, channel
 confirmed, no pirate overlap, no reading required. This draft is executable the
 moment Kenneth opens his mail client. That is deliberate — see the 2026-08-02

@@ -59,10 +59,13 @@ more in 2027 than he is today.
 ## Touchpoints
 
 - 2026-07-28 — Sourced by extro from PGIM's official investment-professional bio. No contact yet.
+- 2026-08-06 — **Seat re-verified, UNCHANGED.** `pgim.com/us/en/individual/about-us/biographies/investments/michael-gormally` retrieved; bio reads verbatim *"Michael Gormally is an Executive Director and portfolio manager and trader for PGIM Credit's U.S. High Yield Bond Team"* (joined 2014, prior BNY Mellon credit analyst). **The draft asserts what this page says, out loud, to the person the page is about — so this was the highest-consequence page-state claim in the CRM, and it holds.** No "as of" date is published, so re-verify again before any 2027 touch.
 
 ## Draft — first touch (LinkedIn connection note, send 2026-08-17)
 
 **Channel:** LinkedIn connection request with note. **292 characters** (limit 300).
+
+**⚠ Hook expiry: page-state, no date — and this draft asserts the page's contents out loud.** The note says *"Your PGIM page lists you as portfolio manager AND trader on US High Yield."* That is a claim about **what a live page says right now**, made directly to the person the page is about. **If the page has changed, he is the one human on earth guaranteed to notice.** This is the highest-consequence page-state assertion in the CRM. See the C2 source-decay ledger.
 
 **Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
 audit — no change to the draft was needed; this file was already clean.)*

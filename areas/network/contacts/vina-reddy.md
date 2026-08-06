@@ -78,9 +78,32 @@ in both CRMs. **This collision is closed; it is not an open prerequisite.**
 
 **Prerequisites to send: NONE.** LinkedIn connection request to a named
 individual at a named firm — no address to retrieve, no platform to choose, and
-the pirate collision above is **decided in extro's favour**, not pending. The
-date window inside the note ("week of Aug 17") is still live as of 2026-08-04,
-so this draft has **not** decayed and needs no rewrite.
+the pirate collision above is **decided in extro's favour**, not pending.
+
+**⚠ Hook expiry: 2026-08-21 — the shortest fuse in the CRM. Practical send-by:
+2026-08-14.**
+
+The note proposes *"15 min the week of Aug 17."* That window **closes 2026-08-21**,
+after which the message is not late, it is **wrong** — it proposes a meeting in a
+week that has already passed. And it degrades before it dies: sent on 08-19 it
+offers a two-day notice window, which reads worse than not writing at all.
+
+| Send date | State |
+|---|---|
+| **2026-08-06 (today)** | 11 days' notice — **clean** |
+| 2026-08-14 | 3 days' notice — the last defensible day |
+| 2026-08-21 | **Expired. Do not send.** |
+
+**This is a genuine deadline, not a defect** — the window is the ask, and rewriting
+it to "the next two weeks" would weaken a draft to a person for whom a dated,
+scoped, time-boxed ask is exactly right. **It is recorded rather than removed.**
+The 08-04 note said the window was *"still live as of 2026-08-04"* and stopped
+there — correct, and it never asked the next question, which is *when does it stop
+being live.* **That question is what this ledger exists to answer.**
+
+**If this is not sent by 2026-08-14, do not send it as written** — re-date the
+window to the following two weeks. That is a one-word edit, and it is the only
+item in the CRM currently carrying one.
 
 > Vina — Stillman '29, Math Finance, 3.9. Saw you on the Feb colloquium agenda for the Women in Wealth panel. I'm aimed at markets, not wealth, but you're the closest Seton-Hall-to-BlackRock path I can find. Open to 15 min the week of Aug 17 to ask three questions about how you got that seat?
 
@@ -101,8 +124,16 @@ questions so she knows exactly what she's agreeing to.
 > (1) what did your resume look like the year you got the BlackRock offer,
 > (2) which Stillman things actually mattered and which didn't, and (3) if you
 > were a sophomore aiming at a markets seat instead of wealth, what would you
-> do differently in the next twelve months. Any 15 minutes the week of Aug 17
-> or Aug 24. If it's easier to just type the answers, that works too.
+> do differently in the next twelve months. Any 15 minutes in the next two
+> weeks. If it's easier to just type the answers, that works too.
+
+> ⚠ **Fixed 2026-08-06 — absolute window removed.** This previously read *"the week
+> of Aug 17 or Aug 24."* This is a **reply-triggered** message: it fires only after
+> she accepts, on a date Kenneth does not control. If she accepts on 08-18 — entirely
+> plausible — the DM would propose a week already underway and a week already gone.
+> **A reply-triggered draft may not contain an absolute date** (rule earned on
+> `emily-wood.md` Draft 2 this same pass). *"In the next two weeks"* is exact
+> relative to the moment of sending and never expires.
 
 **If no accept at all by 2026-08-20** — do not re-request. Next touch
 2026-09-08, first week of the semester, with a different and better hook: a

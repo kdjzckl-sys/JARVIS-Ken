@@ -139,6 +139,8 @@ belief and is safe; the client roster is a claim about other firms and is not.
 **`https://www.linkedin.com/in/freemankenneth/`** — retrieved, first-party,
 published by his own company. **296 characters** (limit 300).
 
+**Hook expiry: NONE — durable.** The hook is his own published sentence about training that shouldn't require already having the job. A quote doesn't expire. The disclaimer carrying the trade (*not a Rutgers student, not asking for a place in RWS*) is likewise timeless. **This is the best-constructed hook in the CRM on the decay axis**, and worth copying.
+
 **Prerequisites to send: NONE.**
 
 > Ken — cold note. Seton Hall '29, Math Finance, aiming at S&T. I'm not a Rutgers student and I'm not asking for a place in Road to Wall Street. Your line — that the training shouldn't require you to already have the job — is the whole problem I have. One question: what does RWS teach in week one?

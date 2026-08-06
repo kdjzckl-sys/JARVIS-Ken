@@ -29,7 +29,7 @@ source_urls:
 | Full name | Phil Mackintosh |
 | Current firm | Nasdaq, Inc. |
 | Current seat | "Chief Economist and Senior Vice President" — the **identical wording appears on three independent first-party organisational pages**: SIFMA's own people directory, Drexel LeBow College of Business, and Tower Research Capital's seminar recap (2025-10-23). |
-| Why-them | He runs the **only free, continuously published, undergraduate-legible market-structure research programme in US equities** — Nasdaq's *Market Makers* newsletter — which means a student can engage with his actual work rather than his job title. He is also the rare markets figure whose public output is explicitly aimed at people entering the industry. |
+| Why-them | He runs the **only free, continuously published, undergraduate-legible market-structure research programme in US equities** — Nasdaq's **_The Print_** (⚠ **renamed — formerly _Market Makers_**; see the 2026-08-06 re-verification note below), which means a student can engage with his actual work rather than his job title. He is also the rare markets figure whose public output is explicitly aimed at people entering the industry. |
 | Source URL | sifma.org/people/phil-mackintosh + lebow.drexel.edu/affiliate-bios/phil-mackintosh + tower-research.com/seminar-recap-market-structure-and-trading-trends-with-nasdaqs-phil-mackintosh/ (all retrieved 2026-07-31) |
 
 ## Why this person matters
@@ -67,11 +67,14 @@ to the cheapest possible request.
 ## Touchpoints
 
 - 2026-07-31 — Sourced by extro. Title cross-verified on three independent first-party organisational pages. No contact yet.
+- 2026-08-06 — **Seat re-verified, UNCHANGED — but the newsletter was RENAMED.** Title verbatim: **"Senior Vice President, Nasdaq Chief Economist"**; the column still runs weekly under his byline (most recent retrieved: 2026-07-23). **_Market Makers_ is now _The Print_** — Nasdaq's own page says *"The Print, formerly Market Makers."* Why-them field corrected. **Also un-quarantined the 2026 Intern's Guide series** (2026-07-09 and 2026-07-23, both his byline) — the hook this file had been explicitly waiting on. `nasdaq.com` times out under normal fetching and needs a headless browser, which is why two prior passes failed to retrieve it.
 
 ## Draft — first touch (LinkedIn connection note, send 2026-09-08)
 
 **Channel:** LinkedIn connection request with note. **283 characters** (limit 300).
 No email address was retrieved and **none may be guessed.**
+
+**Hook expiry: NONE — durable.** The hook is *"you've said"* — a paraphrase of his published position that settlement and corporate-actions processing, not trading, is the binding constraint on 24-hour markets. A stated view doesn't expire. The seat (Nasdaq) is a C2 item, not a hook item.
 
 **Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
 audit. No change to the draft was needed.)*
@@ -118,13 +121,29 @@ unprompted message.
   verbatim, which is stronger corroboration than a single firm bio — but note that the
   Nasdaq-hosted pages themselves are **unretrieved**, and treat any Nasdaq-hosted
   detail accordingly.
-- **Quarantined — do not use in a message.** A domain-restricted search of nasdaq.com
-  surfaced an article titled *"The 2026 Intern's Guide to the Market Structure Galaxy"*
-  and a *Market Makers* subscriber figure of "more than 66,000." Neither page was
-  retrieved, so **neither the article's publication date nor the subscriber number is
-  verified.** They are recorded here as leads, not as facts. If the intern's guide can
-  later be retrieved it is the single best hook in this file — it is written for
-  precisely Kenneth's cohort — so try again before the follow-up.
+- **✅ PARTIALLY UN-QUARANTINED 2026-08-06 — the source-decay sweep retrieved the page
+  this file had been waiting on.** The instruction above read: *"If the intern's guide
+  can later be retrieved it is the single best hook in this file… try again before the
+  follow-up."* **It was retrieved.** `nasdaq.com` times out under normal fetching on
+  every path tried (60s, three paths), which is why two prior passes failed; it renders
+  under a headless browser. `nasdaq.com/economic-institute/the-print` publishes:
+  - **"The 2026 Intern's Guide to Trading" — 2026-07-09, byline Phil Mackintosh**
+  - **"The 2026 Intern's Guide to ETFs" — 2026-07-23, byline Phil Mackintosh**
+  - "2026 Already Near All-Time IPO Raise Record" — 2026-07-16, Mackintosh + Michael Normyle
+
+  **The intern's-guide series is now first-party confirmed with dates and bylines and
+  may be used in a message.** It is an annual series aimed at exactly Kenneth's cohort.
+- **⚠ STILL QUARANTINED: the "more than 66,000" subscriber figure.** It was not on the
+  retrieved page and remains unverified. **Do not use it.** It is also a
+  **counting number** and would decay even if confirmed — see the standing rule on
+  `dean-curnutt.md`.
+- **⚠ NAME CHANGE — the newsletter is no longer called *Market Makers*.** Nasdaq's own
+  page states verbatim: *"The Print, formerly Market Makers, by Phil Mackintosh…"* It
+  publishes weekly on Thursdays under the Nasdaq Economic Institute. **Getting a
+  newsletter's name wrong to the person who writes it is worse than never mentioning
+  it**, and this file asserted the old name in its Why-them field for six days.
+  Corrected above. **The draft never named the column, so no message was ever at
+  risk** — but that was luck, not design.
 - **One door per house.** Nasdaq gets exactly one contact until Mackintosh's first
   touch has gone out and resolved. Note that Nasdaq is separately represented on
   STANY's board; no Nasdaq person entered this CRM via that route and none should.

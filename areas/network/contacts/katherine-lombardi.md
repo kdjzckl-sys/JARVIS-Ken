@@ -9,10 +9,10 @@ how_met: cold
 status: cold
 sourced: 2026-08-05
 first_touch: ""
-planned_first_touch: ""
+planned_first_touch: 2026-09-14
 last_touch: ""
-next_touch: ""
-blocked_by: roster-currency
+next_touch: 2026-09-14
+blocked_by: ""
 priority: medium
 pirate_overlap: false
 source_urls:
@@ -21,9 +21,12 @@ source_urls:
 
 # Katherine Lombardi
 
-> **STAGED — NO DRAFT.** `blocked_by: roster-currency`. **The roster is undated and
-> student officers turn over annually.** See below — this gate is not pedantry, it
-> is the one failure mode that would make the first impression unrecoverable.
+> **✅ UNBLOCKED 2026-08-06 — DRAFTED, and the roster-currency problem is not solved
+> so much as made irrelevant.** The message is addressed to the **club inbox**, names
+> **no officer**, and asks whoever reads it to forward. **A message that never
+> asserts who holds the seat cannot be wrong about who holds the seat.**
+> `state.md` prescribed exactly this on 08-05 and no pass executed it. See
+> "Why this was gated, and why it no longer is."
 
 ## Gate fields
 
@@ -35,7 +38,88 @@ source_urls:
 | Why-them | LIBOR's stated purpose is **"exposing students to careers in finance, and placing them in front-office positions,"** and the club operates a **Student Managed Fund** and the **Bender Trust**, each with a named directorship. That is a NJ collegiate finance club with real placement machinery and a dedicated alumni-relations function, forty minutes from Seton Hall — **the peer pool this CRM is most conspicuously missing.** |
 | Source URL | `myrbs.business.rutgers.edu/undergraduate-new-brunswick/libor` (retrieved 2026-08-05) |
 
-## Why there is no draft
+## Draft — first touch (email to the club inbox, send 2026-09-14)
+
+**Channel:** **Email** — **`rulibor@gmail.com`**, published verbatim on Rutgers' own
+myRBS LIBOR page (*"For more information, please contact: rulibor@gmail.com"*),
+retrieved 2026-08-05. **A club inbox, not a personal address, and not guessed.**
+Send from Kenneth's Seton Hall address.
+
+**Prerequisites to send: NONE.**
+
+**Hook expiry: 2026-12-01.** The only time-bound phrase is *"20 minutes this fall,"*
+which stops parsing once the term ends. Everything else — the Student Managed Fund,
+the Bender Trust, the governance question — is durable. **The draft deliberately
+contains no officer name and no roster claim, so it cannot decay by turnover**, which
+was this file's entire original gate.
+
+**⚠ Note the salutation is deliberately not "Katherine."** This is a message to an
+organisation. **Do not personalise it.** Personalising it re-introduces the exact
+failure the gate existed to prevent.
+
+**Subject:** Seton Hall finance student — how does LIBOR run its student fund?
+
+> Hi —
+>
+> Kenneth Lionel, B.S. Mathematical Finance at Seton Hall, class of '29. I'm writing
+> to the club inbox rather than to a named officer on purpose: your exec board page
+> isn't dated, and I'd rather not open by addressing whoever held the role last year.
+>
+> LIBOR runs a Student Managed Fund and the Bender Trust. What I can't work out from
+> the outside is the governance — who actually approves a trade, how often the book
+> gets reviewed, and what happens to open positions when officers turn over in May.
+> Seton Hall has a student fund too, and that last one is the question nobody here
+> has a clean answer to.
+>
+> The other direction, so this isn't one-way: I'm an M&A deal-sourcing intern at
+> Acquisition Network and I run an AI ops consultancy. If your members ever want an
+> unvarnished account of what sourcing work is actually like day to day — what the
+> job is and what it isn't — I'll do that for free, on your terms, in person or on
+> a call.
+>
+> Whoever handles this, or whoever should: 20 minutes this fall works, or just type
+> the answers.
+>
+> Kenneth Lionel
+> B.S. Mathematical Finance '29, Seton Hall University
+
+**Length:** ~190 words.
+
+**Trade check — this is the fairest trade in the CRM and it should be.** The `college`
+lane is peers, so an asymmetric ask would be the wrong shape entirely. Kenneth asks
+three concrete governance questions and offers, unprompted and unconditionally, the
+one thing he has that a college IB club genuinely wants: **a member who is actually
+doing sourcing work right now.** No favour is requested, no introduction, no referral.
+Two NJ finance clubs comparing how they run.
+
+**Voice check:** casual and concrete per the `college` lane, **not** the polished
+`s-and-t` register. No "I'd love to," no "pick your brain," no apology for writing.
+
+**Honesty check.** Every claim is verifiable or Kenneth's own: that LIBOR runs a
+Student Managed Fund and the Bender Trust (Rutgers' own page), that Seton Hall has a
+student fund (true), that he is an M&A sourcing intern at Acquisition Network and runs
+Auctus (both true). **It claims no role or title in Seton Hall's fund** — only that
+the fund exists — which is deliberate, because his exact standing in it is not
+extro's to assert.
+
+**Why 2026-09-14:** `college` is semester-shaped. Mid-September is after add/drop
+settles and well clear of finals, and a new exec board — if one turned over in May —
+is by then actually running the club rather than still finding the inbox. The week of
+09-14 otherwise carries only Ken Freeman (09-15, `s-and-t`): two sends, two lanes,
+two days.
+
+## Follow-up trigger
+
+**If no reply by 2026-10-13** (4 weeks — a student club inbox in September is slow,
+not hostile), send once to the same inbox:
+
+> Following up once, then I'll stop cluttering the inbox. Short version: if someone on the exec board has ten minutes to say how the fund's approval process works, that's the whole ask. And the offer to come talk to your members about deal sourcing stands regardless — it's open all year.
+
+**If still nothing by 2026-11-10** — stop emailing. **A club inbox that goes quiet
+twice is unstaffed, not uninterested.** Next move is a Rutgers finance-club event
+that is open to outside students, or `pirate`'s alumni path. Mark `dormant`.
+
+## Why this was gated, and why it no longer is
 
 **`blocked_by: roster-currency`.** The page **states no academic year for the
 executive board.** Student club officers turn over every spring. A message opening
@@ -57,12 +141,28 @@ it. **The correct first move is an email to the club, not to a named person** �
 and whoever replies *is* the current officer, which converts the gate into an
 answer.
 
-**That is a real, sendable action and it is deliberately not drafted here**, because
-it is not a message to *this contact*. Kenneth is not writing to Katherine Lombardi;
-he is writing to an organisation. **When someone replies, that person gets a contact
-file with `entry: sourced` and a confirmed seat, and this file either becomes theirs
-or is retired.** Writing a personal note now would be inventing a relationship with
-whichever name happened to be on a cached page.
+**⛔ The 08-05 pass identified this exact unblock and then declined to write it**, on
+the reasoning that *"it is not a message to this contact… Kenneth is not writing to
+Katherine Lombardi; he is writing to an organisation."*
+
+**That reasoning is correct about the relationship and wrong about the outcome.** It
+diagnosed the fix, described the fix, confirmed the destination — and then produced no
+sendable artifact, because the fix didn't fit the file's title. **The result was a
+contact file containing a solved problem and nothing Kenneth could do**, which is the
+same defect the whole 08-02 definition-of-done rewrite existed to eliminate, arriving
+by a new route: not an unresolved prerequisite this time, but a *resolved* one that
+was never cashed.
+
+**Corrected 2026-08-06. The draft is written and lives here.** The file is named for
+the person currently on the published roster because a file needs a name; the message
+is addressed to the organisation. **When someone replies, that person gets the
+`entry: sourced` file with a confirmed seat, and this file either becomes theirs or is
+retired.** Nothing about the relationship model changed — only whether the pass ended
+with something Kenneth could send.
+
+**Standing rule earned: if the correct action is an email to an organisation rather
+than a person, write it in the file of the person who led you there.** A contact file
+is a place to keep the work, not a claim about who the recipient must be.
 
 ## Why this person matters
 

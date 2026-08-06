@@ -125,13 +125,42 @@ Length went 271 → 270 characters. Nothing else changed.
 >
 > If that's already solved at Trivium, ignore me and I'll go away.
 >
-> If it isn't: 20 minutes the week of Aug 10, and I'll show you what that
+> If it isn't: 20 minutes next week, and I'll show you what that
 > intake step looks like automated.
 
 **Trade check:** the observation is offered before the ask, it is specific to
 her business rather than generic AI talk, it names a real constraint tied to
 her growth mandate, and it hands her a clean exit ("ignore me"). The ask is one
-item, 20 minutes, with a named week. This is a fair trade.
+item, 20 minutes, with a named window. This is a fair trade.
+
+**Hook expiry: NONE — fixed 2026-08-06.** *(Was: 2026-08-14, which this draft
+could not reliably reach.)*
+
+### ⚠ Fixed 2026-08-06 — a fixed window on a reply-triggered message
+
+The ask read **"20 minutes the week of Aug 10."** That window is fixed, but this
+draft's send date is **not** — it fires *"2–3 days after she accepts,"* and when she
+accepts is not Kenneth's decision. Draft 1 has been sitting unsent since 07-29.
+
+Work the chain forward from today: Draft 1 goes out 08-06 at the earliest, she has to
+accept by roughly 08-11 for the named window to still be in the future, and then the
+window closes 08-14. **The trigger condition cannot be guaranteed to occur before the
+window it proposes.** That is a strictly worse failure than being late — Kenneth would
+be proposing a meeting for a week that had already started or ended.
+
+**Draft 1's rewrite fixed this same class of bug and Draft 2 was missed.** Draft 1's
+note says the rewrite *"removes the time dependency entirely… this draft no longer has
+a send-by date."* Draft 2, on the same page, still carried one. **The audit that
+cleared this file read the drafts as one unit; they decay independently.**
+
+**The fix:** *"the week of Aug 10"* → *"next week"*. On a message whose send date is
+unknowable in advance, a **relative** window is the *more* specific instruction, not
+the less — it is exact relative to the moment of sending and it never expires. The
+"specific dates beat 'soon'" rule assumes a known send date; where there isn't one,
+anchoring to the send moment is what the rule is actually asking for.
+
+**Standing rule earned: a reply-triggered draft may not contain an absolute date.**
+Check every follow-up and post-accept draft in the CRM against this.
 
 **Do not claim to know Trivium's internal stack.** The draft is deliberately
 conditional ("if that's already solved") for exactly this reason.

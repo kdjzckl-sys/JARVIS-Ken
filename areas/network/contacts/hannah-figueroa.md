@@ -84,10 +84,13 @@ only.
 ## Touchpoints
 
 - 2026-08-04 — Sourced by extro from MidCap Advisors' own team roster. No contact yet.
+- 2026-08-06 — **Seat re-verified, UNCHANGED.** `midcapadvisors.com/team` retrieved; title verbatim **"Originations Associate"**, still in the Associates block alongside Chloe Noto, Ryan Belforti, Kevin Murphy and Brian Ginna. ⚠ **The roster has grown from 28 to 31 people since it was first captured.** Her seat did not change, but the page did — **a reminder that "first-party page retrieved once" is a snapshot, not a subscription.** No "as of" date is published on the page.
 
 ## Draft — first touch (email, send 2026-08-26)
 
 **Channel:** Email to **`hannah.figueroa@midcapadvisors.com`**. ~150 words.
+
+**⚠ Hook expiry: depends on a fact extro does not own.** The note opens *"I'm an investment banking intern at Acquisition Network"* — present tense, and it is **Kenneth's own status**, not the contact's. If that internship ends before the 08-26 send, the draft's first sentence is false, and the entire trade (peer-to-peer, one rung apart) rests on it. **Extro cannot verify this and will not assume it.** The rest is durable. **This is the only expiry in the ledger that runs on Kenneth's side of the relationship** — worth recording as a class, because nothing in this CRM watches his facts, only theirs.
 
 **Prerequisites to send: NONE.** Address retrieved and reproduced above. Single
 channel, no platform choice, no pirate overlap, no `bmw` collision, nothing to

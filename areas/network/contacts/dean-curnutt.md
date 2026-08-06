@@ -2,7 +2,7 @@
 name: Dean Carl Curnutt
 network: s-and-t
 entry: sourced
-role: Registered representative, Macro Risk Advisors LLC — FINRA CRD 2197606, status Active, branch 411 Fremd Ave Suite 206, Rye, NY 10580; host of the Alpha Exchange podcast
+role: Registered representative, Macro Risk Advisors LLC — FINRA CRD 2197606, BD scope Active but registration status CE_INACTIVE as of 2026-08-06, branch 411 Fremd Ave Suite 206, Rye, NY 10580; host of the Alpha Exchange podcast
 firm: Macro Risk Advisors LLC (FINRA firm CRD 148143)
 how_kenneth_knows: ""
 how_met: cold
@@ -33,7 +33,7 @@ source_urls:
 | Full name | Dean Carl Curnutt (public/professional form: Dean Curnutt) |
 | Current firm | Macro Risk Advisors LLC. **Confirmed still operating:** firm website live on 2026-07-31 describing MRA as "a leading provider of institutional services"; FINRA firm CRD 148143. |
 | Current seat | **Regulator-verified.** FINRA BrokerCheck, individual CRD **2197606**: current employing firm **MACRO RISK ADVISORS LLC**, registration status **Active** (BC scope ACTIVE), branch office **411 Fremd Ave, Suite 206, Rye, NY 10580**, branch ELA begin date **09/05/2008**, industry start date **09/23/1997**. No job title is carried in the regulatory record — see the quarantine note. |
-| Why-them | He hosts **Alpha Exchange — 264 episodes**, most recent published within three days of retrieval — a long-running interview series with people who take institutional market risk for a living. He is the rare markets figure whose *actual work product is public and free*, which means a student can engage with what he does rather than with his job title. Recent guests include the Head of Institutional Equity Derivatives at Citadel Securities (2026-07-10) and a global markets sales head at Nomura (2026-06-22). |
+| Why-them | He hosts **Alpha Exchange — 265 episodes as of 2026-08-06, publishing ~5.5–6/month** *(⚠ a counting number: correct only on the date stated, and the reason the draft says `260+` instead)*, most recent published within days of retrieval — a long-running interview series with people who take institutional market risk for a living. He is the rare markets figure whose *actual work product is public and free*, which means a student can engage with what he does rather than with his job title. Recent guests include the Head of Institutional Equity Derivatives at Citadel Securities (2026-07-10) and a global markets sales head at Nomura (2026-06-22). |
 | Source URL | api.brokercheck.finra.org/search/individual/2197606 + macroriskadvisors.com + podcasts.apple.com/us/podcast/alpha-exchange/id1442284870 (all retrieved 2026-07-31) |
 
 ## Why this person matters
@@ -41,11 +41,11 @@ source_urls:
 Every other `s-and-t` contact in this CRM either sits on a desk and publishes
 nothing (Gormally, Traub, Silber, Patel), or publishes institutionally rather
 than personally (Kolchin, Mackintosh). Curnutt is the only one whose personal
-public output is a **continuous, 264-episode record of him asking risk-takers
+public output is a **continuous, 260+-episode record of him asking risk-takers
 questions.**
 
 That matters for one specific reason: **asking him a good question is not a
-favour, it is the thing he already does 264 times over.** The two-currency test
+favour, it is the thing he already does 260+ times over.** The two-currency test
 is unusually clean here — the ask costs him almost nothing in time and pays him
 in status (a specific, non-obvious question about his own body of work), which
 is the fairest first-touch trade available to a nineteen-year-old with nothing
@@ -87,11 +87,43 @@ do not go out in the same week.
 ## Touchpoints
 
 - 2026-07-31 — Sourced by extro. Person, firm, active registration, branch and dates verified from the FINRA BrokerCheck individual record (CRD 2197606); firm confirmed live from its own site; the Alpha Exchange episode count, recency and guest roster verified from the podcast's Apple directory listing. No contact yet.
+- 2026-08-06 — **Firm affiliation re-verified via the FINRA BrokerCheck JSON API (CRD 2197606). UNCHANGED:** currently affiliated with **MACRO RISK ADVISORS LLC** (firm CRD 148143), Rye NY branch. ⚠ **New regulatory fact: his registration status reads `CE_INACTIVE`** — continuing-education inactive, meaning a registered rep cannot perform registered activities until cured. **This is recorded as current-state fact and is NOT usable in a message** — it says nothing about whether he runs the firm, it is unflattering, and referencing a stranger's CE lapse would end the relationship on contact. **"Founder & CEO" remains quarantined**; BrokerCheck establishes affiliation and registered capacity, never corporate officer title. **Episode count confirmed decayed: 265 as of 2026-08-06** (Apple directory), most recent episode ~2026-08-01, publishing ~5.5–6/month — so "264" was already wrong and the number moves every ~5 days. The draft's `260+` hedge is correct and must not be re-tightened to an exact figure. ⚠ **`alphaexchange.com` is a parked GoDaddy domain listed for sale — it is NOT the podcast's site.** It appears nowhere in this CRM (checked) and must never be added.
 
 ## Draft — first touch (LinkedIn connection note, send 2026-10-07 subject to the throughput gate)
 
-**Channel:** LinkedIn connection request with note. **267 characters** (limit 300),
-counted 2026-08-05 on the rewritten text below. No email address was retrieved and
+**Channel:** LinkedIn connection request with note. **268 characters** (limit 300),
+recounted 2026-08-06 after the episode-count fix below.
+
+**Hook expiry: NONE — this draft no longer decays.** *(Was: 2026-07-31, i.e. it
+expired six weeks before its own 10-07 send date. Fixed 2026-08-06.)*
+
+### ⚠ Fixed 2026-08-06 — the draft cited a live-counting number
+
+The note read **"264 Alpha Exchange episodes later."** That figure was verified from
+the show's Apple directory listing on **2026-07-31** (see Touchpoints). Alpha Exchange
+publishes roughly weekly. **A cited live-counting number is a decaying claim with a
+knowable rate**, and this one decays at ~1/week:
+
+| Date | State of the claim |
+|---|---|
+| 2026-07-31 | Correct as retrieved |
+| **2026-08-06 (today)** | **Already wrong by ~5–6 episodes** |
+| **2026-10-07 (its own send date)** | **Wrong by ~10 episodes** |
+
+So the message was scheduled to be sent **ten weeks after the number in it stopped
+being true.** Nothing in this CRM tracked that, because the send date and the
+*expiry* date are different numbers and only the first one was ever recorded.
+
+**The fix is to stop asserting a number that counts.** `264` → **`260+`**. A floor
+claim stays true as the show grows, and it preserves the entire point of the hook —
+that Kenneth looked at the back catalogue rather than the front page. **This is the
+pattern `quinten-farmer.md` already uses** (*"Tolan gets 2M+ hours"*), which is why
+that draft has never decayed. It was accidental there; it is deliberate here.
+
+**Standing rule earned: never cite a number that counts up. Hedge it to a floor
+(`260+`, `2M+`) or drop it.** Re-verifying the exact figure before every send is a
+"check X before sending" clause, which the definition-of-done forbids — so the number
+must be made durable instead of made accurate. No email address was retrieved and
 **none may be guessed** — do not assume a macroriskadvisors.com pattern.
 Name is distinctive and the firm is named in the note, so the profile resolves from
 LinkedIn's own search in one step — this is not the `justin-quan.md` disambiguation
@@ -101,7 +133,7 @@ problem.
 file. *(Added 2026-08-05 under the definition-of-done audit. The draft was rewritten
 in the same pass — see below.)*
 
-> Dean — cold note. Stillman '29, Math Finance, aiming at S&T. You registered at Macro Risk Advisors in September 2008, ten days before Lehman filed. 264 Alpha Exchange episodes later, one question: what do the guests who've actually survived a blow-up say differently?
+> Dean — cold note. Stillman '29, Math Finance, aiming at S&T. You registered at Macro Risk Advisors in September 2008, ten days before Lehman filed. 260+ Alpha Exchange episodes later, one question: what do the guests who've actually survived a blow-up say differently?
 
 ### ⚠ Rewritten 2026-08-05 — the original leaked a quarantined fact
 

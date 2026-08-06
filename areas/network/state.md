@@ -1,13 +1,104 @@
 ---
 area: network
 owner: extro
-last_pass: 2026-08-05
-next_pass: 2026-08-06
+last_pass: 2026-08-06
+next_pass: 2026-08-07
 crm_status: live
-contacts_total: 60
+contacts_total: 63
 ---
 
 # Network
+
+## ⚠ READ FIRST (2) — the decay layer, built 2026-08-06
+
+**Every draft now carries a `Hook expiry:` field. 31 of 31 drafted files.** This is a
+**different and more urgent number than the send date** and nothing in this CRM
+tracked it for fourteen passes.
+
+A send date answers *when should this go out.* An expiry answers **when does this
+message stop being true.** They are not the same number and the second one is the one
+that ends relationships, because a late message is forgivable and a **wrong** message
+is not.
+
+**Four drafts were expiring before their own send date. All four are fixed.**
+
+| Draft | The decaying claim | Was | Now |
+|---|---|---|---|
+| `dean-curnutt.md` | *"264 Alpha Exchange episodes"* — a **live-counting number** on a show publishing ~5.5–6/month. Verified 07-31, staged to send 10-07. **Confirmed 265 on 08-06.** | Wrong by ~10 episodes on its own send date | **`260+`** — a floor claim. Never decays |
+| `melissa-rosario.md` | *"six months on"* about a cohort that ended **2026-07-14** — ten weeks before its 09-22 send | Wrong on **every** send date before 2027-01-14 | Time claim removed entirely |
+| `emily-wood.md` Draft 2 | *"20 minutes the week of Aug 10"* — a **fixed window on a reply-triggered message** whose send date Kenneth does not control | Window could close before the trigger fired | *"next week"* — exact relative to sending |
+| `vina-reddy.md` follow-up | *"the week of Aug 17 or Aug 24"* — same defect, found by sweeping the rule | Would name a past week if she accepted late | *"in the next two weeks"* |
+
+**Three standing rules were earned and they generalise:**
+
+1. **Never cite a number that counts up.** Hedge to a floor (`260+`, `5M+`, `2M+`) or
+   drop it. Re-verifying an exact figure before each send is a "check X before
+   sending" clause, which the definition-of-done forbids — **so the number must be
+   made durable, not made accurate.** `quinten-farmer.md` had this right by accident;
+   Curnutt and Nur now have it by design.
+2. **A reply-triggered draft may not contain an absolute date.** Where the send date
+   is unknowable, a **relative** window is the *more* specific instruction, not the
+   less. Swept across the whole CRM; Reddy was the only other instance.
+3. **A correction belongs in the artifact, not in a note about the artifact.**
+   `melissa-rosario.md` read `Prerequisites to send: NONE` while its Notes handed
+   Kenneth a text edit to make first. **That is a "check X before sending" clause
+   wearing a different hat**, and it survived the 08-05 audit that certified 29/29
+   complete.
+
+**The two shortest fuses in the CRM, both live right now:**
+
+- **`vina-reddy.md` — expires 2026-08-21, practical send-by 2026-08-14.** The note
+  proposes *"15 min the week of Aug 17."* **Not rewritten, deliberately** — the dated
+  window *is* the ask and it is right for her. If unsent by 08-14, re-date it.
+- **`aubrey-amatelli.md` — identical window, identical dates.**
+
+**And the most time-critical item in the CRM:** `chris-droussiotis.md` asks which
+course to register for. **Seton Hall add/drop closes 2026-09-08.** It has been
+**overdue since 07-29 — 38 days of a 41-day usable window are spent.** Send before
+08-31. `hongfei-frank-tang.md` shares the deadline with an 8-day margin.
+
+**Two expiries cannot be computed at all, which is worse than a near one:**
+`dorothy-lee.md` and `christopher-oelz.md` both depend on the Stillman mentorship
+application, which is *"currently open"* with **no published deadline** — so nothing
+will ever warn before it closes.
+
+### Source decay — the seats were re-verified for the first time ever
+
+Eight drafted contacts re-checked against first-party pages, the FINRA BrokerCheck
+JSON API, and fresh retrievals. **No contact had left their firm.** Findings:
+
+- **`phil-mackintosh.md` — REAL DECAY, caught.** His newsletter **was renamed from
+  *Market Makers* to *The Print***. This file asserted the old name in its Why-them
+  field. **Getting a newsletter's name wrong to the person who writes it is worse
+  than never mentioning it.** The draft never used it — luck, not design. Corrected.
+  **Bonus: the same retrieval un-quarantined the hook this file had been explicitly
+  waiting on** — the *2026 Intern's Guide* series (2026-07-09 and 2026-07-23, his
+  byline), written for precisely Kenneth's cohort. `nasdaq.com` needs a headless
+  browser; that is why two prior passes failed.
+- **`katie-kolchin.md` — a genuine negative result.** The sweep expected a
+  Kevin-Grier-class stale title and **found the file already correct**: her seat is
+  Managing Director, Head of Equity & Options Market Structure, and the file's Notes
+  already forbade calling her "Head of Research." **Recorded because a re-verification
+  that confirms is worth as much as one that catches.**
+- **`dean-curnutt.md` — new regulatory fact:** BrokerCheck status reads
+  **`CE_INACTIVE`**. Firm affiliation unchanged. **Not usable in any message** —
+  unflattering, irrelevant to the ask, and referencing a stranger's CE lapse would end
+  the relationship on contact. ⚠ **`alphaexchange.com` is a parked domain listed for
+  sale and is NOT the podcast's site.** Checked: it appears nowhere in this CRM. Never add it.
+- **Verified unchanged, verbatim:** Gormally (PGIM — *"Executive Director and
+  portfolio manager and trader"*, and his draft asserts that page's contents **to the
+  person the page is about**, so this was the highest-consequence check), Traub (Lord
+  Abbett, *"Partner & Portfolio Manager"*, priced **as of 2026-08-05 — one day old**),
+  Chizmar (Palisade, verbatim), Gildea (BrokerCheck CRD 7803912, Approved/Active at
+  CJS as **Research Analyst**), Figueroa (MidCap, *"Originations Associate"*).
+- **⚠ Retrieval notes for the next sweep:** `www.palisadecapital.com` **fails TLS** —
+  use the apex domain, no `www`. `nasdaq.com` times out; needs a headless browser.
+  `cjssecurities.com/team` **404s**. **The BrokerCheck JSON API
+  (`api.brokercheck.finra.org/search/individual/<CRD>`) works and is the right surface
+  — the JS front-end renders empty and the PDFs do not parse.**
+
+**Live wrong-message risk after this sweep: ZERO.** No drafted contact asserts a seat
+they no longer hold.
 
 ## ⚠ READ FIRST — the 0-sent diagnosis was wrong for four passes. Corrected 2026-08-02.
 
@@ -219,10 +310,28 @@ carrying no draft at all.
 | `work` · `personal` | 0 | — |
 | **Total** | **60** | **+8** |
 
-**60 contacts / 30 live draft blocks / 2 withdrawn drafts / 0 confirmed sent** —
-reconciled from disk 2026-08-05 (`ls *.md | wc -l` = **61** files = 60 contacts +
-README; `grep -h '^## Draft' *.md | wc -l` = **30**;
-`grep -l 'Prerequisites to send' *.md | wc -l` = **29**).
+**63 contacts / 32 live draft blocks / 2 withdrawn drafts / 0 confirmed sent** —
+reconciled from disk 2026-08-06 (`ls *.md | wc -l` = **64** files = 63 contacts +
+README; `grep -h '^## Draft' *.md | wc -l` = **32**;
+`grep -l 'Prerequisites to send' *.md | wc -l` = **31**;
+`grep -l 'Hook expiry:' *.md | wc -l` = **31**).
+
+> **31 of 31 drafted files now declare BOTH a `Prerequisites to send:` line and a
+> `Hook expiry:` field.** Prerequisites answer *can this be sent*; expiry answers
+> *is it still true*. **A board that tracked only the first was measuring half the
+> problem**, and the half it wasn't measuring is the half that damages relationships.
+
+### Counts by network — 2026-08-06
+
+| Network | Contacts | Δ 08-06 |
+|---|---|---|
+| `s-and-t` | 31 | +3 |
+| `auctus` | 12 | — |
+| `college` | 7 | — |
+| `faculty` | 5 | — |
+| `alt-ego` | 8 | — |
+| `work` · `personal` | 0 | — |
+| **Total** | **63** | **+3** |
 
 The 2026-08-05 pass added **8 contacts and 3 drafts, audited 13, fixed 5, and
 unblocked 1** (Ken Freeman). **Five of the eight new contacts entered with no draft
@@ -470,6 +579,17 @@ campaign, and it reads that way from the receiving end.
   (Ruggeri — **not** Taylor Conrad, held in reserve), Stevens (Florescu), NJ AI Hub
   (Krawczyk), NJSBDC at William Paterson (Rosario), LIBOR (Lombardi — **not**
   Mendiratta, Chhor, Shah or Sharma).
+  **New 08-06: Federal Reserve Bank of New York — Research and Statistics Group
+  (Aarons — NOT Diagne, Pierce, Elbarmi, Michael Pham, Thu Pham or Montalbano).**
+  ⚠ **This is the hardest application of the rule the CRM has made: six people
+  cleared the full five-field gate and exactly one is drafted.** They co-author with
+  each other and sit in one group, so six cold notes from one freshman would be
+  noticed *internally* — converting six independent opportunities into one campaign.
+  Diagne and Pierce are entered `blocked_by: will-aarons.md`; the rest are held in
+  reserve with no file. **The three DSGE co-authors are ONE slot, not three.**
+  **Also new 08-06: LIBOR is approached as an ORGANISATION, not a person** — the
+  `katherine-lombardi.md` draft goes to the club inbox and names no officer, which
+  retires the roster-currency gate rather than satisfying it.
   **⚠ The NJSBDC *network* is now at its limit with two regional centers**
   (Ndoro at Rutgers–Newark, Rosario at William Paterson). **No third.**
   **⚠ Rutgers-affiliated entries now total three** (Ndoro, Freeman, Lombardi).
@@ -636,8 +756,91 @@ seat, and this lane is full of them. **`ionut-florescu.md` and
 `kristina-ruggeri.md` are both gated on channel right now and both should get this
 treatment first.**
 
+## Rejected at the gate — 2026-08-06
+
+| Person / surface | Lane | Failed field | Detail |
+|---|---|---|---|
+| **Silvercrest — all individual bios** (Viscichini, Nguyen, Barker, Conway, Monaghan, Capatori) | s-and-t | **Why-them + geography — and the vein is DEAD** | `state.md` called this *"the highest-yield unexploited vein in the lane"* on 08-05 and said individual bio pages were *"likely fetchable."* **They are not: `silvercrestgroup.com/team/<name>` 301-redirects to `/team/`, confirmed by a full browser render.** Silvercrest publishes **name + title only, for ~160 staff** — no bios, no locations, no research, no emails. Fields 4 and geography are **structurally unreachable**. **CLOSE THIS VEIN. Do not spend another pass on it.** |
+| **Thu Pham · Michael Pham — NY Fed** | s-and-t | **Destination test** | **Cleared all five gate fields** on the same Liberty Street surfaces as the entered contacts. Excluded because *"Thu Pham"* / *"Michael Pham"* + a large employer returns a disambiguation problem rather than a person. **Second application of the `justin-quan.md` line, and the first time it has excluded someone otherwise fully verified.** |
+| **Nick Montalbano — NY Fed** | s-and-t | **Tier** | *"a data analytics specialist"* — not an analyst-track title, and nothing retrieved dates his tenure, so he may sit well outside the 2–5-year band this sweep targeted. |
+| **Christopher Gresh — NY Fed** | s-and-t | **Currency** | Bio line reads *"a **former** research analyst … is a Ph.D. candidate at Princeton."* **First-party, and first-party says he is gone.** Clean example of the surface working correctly: the same bio line that verifies a seat also retires one. |
+| **Brendan McCarthy, CFA — Sidoti & Company** | s-and-t | **Exact title** | PRNewswire release **2026-05-29** names him and the firm but publishes **no title**. **The closest near-miss of the pass** — a genuine Manhattan associate bench. `sidoti.com/team` **404s**; `research.sidoti.com` returns **522**. Recoverable if a first-party title page ever renders. |
+| **Justin Mechetti · Aashi Shah — Sidoti** | s-and-t | **Source** | Surfaced only via LinkedIn profiles — banned, and **deliberately not scraped.** No first-party corroboration. |
+| **Zacks Small-Cap Research** (11 analysts) · **Water Tower Research** | s-and-t | **Tier + geography** | Rosters retrieved cleanly. Zacks are senior sector veterans in **Chicago**; every 2026 Water Tower addition is an **MD** and the firm is **St. Petersburg, FL**. Both outside the NJ/NY footprint. |
+| **Chardan** | s-and-t | **Tier** | Renders, but publishes only Jonas Grossman, President. No VP/associate roster. |
+| **Hudson River Trading `/hrtbeat` authors** | s-and-t | **Title + source** | Index lists names with **no titles and no dates**; the one post opened for a bio 404'd. Mostly software engineering, not finance seats. |
+| **Clear Street insights** | s-and-t | **Author** | Retrieved, but articles carry no bylines or author titles. |
+| **ACG "On the Move" July 2026** | college | **Tier** | Retrieved fine — every entry is MD/Partner. The sole VP is Los Angeles. |
+
+**⛔ Add to the walled / do-not-retry list** (all failed retrieval outright this pass):
+`rosenblattsecurities.com` (connection closed), `thebenchmarkcompany.com`
+(`ECONNRESET`), `diamondequityresearch.com` (307), `condorcapital.com/team` (404),
+`verdadcap.com/team` (404), `sidoti.com/team` (404), `maximgrp.com/research`,
+`newyorkfed.org/research/careers/research_analysts/` (**403** — which is why no
+tenure figure may be asserted for the Fed cohort).
+
+**Method note — the peer-tier gap was a SURFACE problem, not a gate problem, and the
+08-04 conclusion was half wrong.** That note said junior people are filtered out *by
+construction* because they don't get first-party bio pages. **True of private firms;
+false of research institutions.** Liberty Street Economics states each author's exact
+seat verbatim in prose on every signed, dated post — **fields 1–5 satisfied by a single
+retrieved URL**, the cleanest gate clearance in this CRM. **The private-sector boutique
+lane, by contrast, is now comprehensively demonstrated to be closed**: eleven firms
+tried this pass, every one either hard-walled or publishing MDs only. **Stop spending
+passes on boutique team pages. Look for institutions that publish signed research.**
+
+**Second method note — seat shape is not tenure.** `kristina-ruggeri.md` was recorded
+on 08-05 as *"the closest thing to a peer-tier working seat since Figueroa."* She is a
+**~30-year veteran**. The inference ran from the *noun* ("analyst at a research shop")
+without checking the *career*. **In equity research "analyst" is frequently a
+veteran's terminal title, not an entry title.** This is a large part of why the
+peer-tier gap survived three passes that each believed they had partly closed it.
+⚠ **The correcting sources are aggregator-tier and therefore may retire the
+hypothesis but may never support a claim** — nothing from them goes in a message.
+
 ## Recent context
 
+- **2026-08-06** — Fourteenth pass. **The deliverable was the decay layer, and it is
+  the first thing this board has ever had that measures whether a message is still
+  *true* rather than merely still *unsent*.** Every drafted file now carries a
+  **`Hook expiry:`** field — **31 of 31**. **Four drafts were expiring before their
+  own send date and all four are fixed:** Curnutt's *"264 Alpha Exchange episodes"*
+  (**confirmed 265 on 08-06**, ~5.5–6/month, so it was wrong on the day it was
+  written and would have been ~10 wrong on its 10-07 send) hedged to **`260+`**;
+  Rosario's *"six months on"* about a cohort that ended 07-14 — **wrong on every send
+  date before 2027-01-14** — with the time claim removed; and **two fixed windows on
+  reply-triggered messages** (`emily-wood.md` Draft 2, `vina-reddy.md`'s follow-up),
+  where the send date is not Kenneth's to choose. **Three standing rules earned:**
+  never cite a number that counts up (hedge to a floor); a reply-triggered draft may
+  not contain an absolute date; **a correction belongs in the artifact, not in a note
+  about the artifact** — Rosario read `Prerequisites: NONE` while its Notes handed
+  Kenneth an edit, which is a "check X before sending" clause in disguise and it
+  **survived the 08-05 audit that certified 29/29 complete.**
+  **Source decay re-verified for the first time ever** across 8 drafted `s-and-t`
+  contacts. **Nobody had left their firm — live wrong-message risk is zero.** One real
+  catch: **Mackintosh's newsletter was renamed *Market Makers* → *The Print***, which
+  this file asserted in prose; the same retrieval **un-quarantined the *2026 Intern's
+  Guide* series** the file had been explicitly waiting on. Kolchin came back **clean**,
+  recorded as a genuine negative result. Curnutt carries a new **`CE_INACTIVE`**
+  registration flag, unusable in any message.
+  **Sourced: 7 cleared the five-field gate, 3 entered, 1 drafted** — and the ratio is
+  the finding. **The peer-tier gap named by three passes is closed by a surface nobody
+  had tried: research institutions publish a verbatim title bio line on every signed
+  post.** The 08-04 conclusion that the gate filters out juniors *by construction* was
+  half wrong — true of private firms, false of the NY Fed. **`will-aarons.md`
+  drafted (286 ch)**, hook is his own Second District tariff paper covering NJ small
+  businesses — Kenneth's actual client base. **Six others cleared and were NOT
+  drafted: one door per house.** Diagne and Pierce entered gated; four held in reserve,
+  two of those excluded on the **destination test** (Thu Pham / Michael Pham — the
+  `justin-quan.md` line, second application). **Second draft: `katherine-lombardi.md`
+  unblocked** by addressing the **club inbox** rather than a named officer — a message
+  that never asserts who holds the seat cannot be wrong about it. **`state.md`
+  prescribed this exact fix on 08-05 and no pass executed it.**
+  **⚠ Correction: `kristina-ruggeri.md` is NOT peer-tier** — recorded as *"the closest
+  thing to a peer-tier working seat since Figueroa"*, she is in fact a ~30-year
+  veteran. **"Analyst" spans a 30-year range; seat shape is not tenure.** Silvercrest
+  is **dead** — individual bio pages do not exist on that site; close the vein.
+  Brief: `JARVIS/wiki/raw/agents/extro/2026-08-06-daily-networking-pass.md`
 - **2026-08-05** — Thirteenth pass. **The audit was the deliverable, and it is
   finished.** Open thread #1 — *"the nineteen drafts written before 2026-08-02 have
   never been individually audited… auditing those is higher-value than any

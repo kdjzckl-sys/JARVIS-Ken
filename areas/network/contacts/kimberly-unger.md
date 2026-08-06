@@ -74,6 +74,8 @@ page — do not guess it and do not guess a pattern.** Published office: 301 E. 
 Street, 3J, New York, NY 10021 · 212.344.0410. LinkedIn is not the channel here;
 this is an institutional membership enquiry.
 
+**Hook expiry: 2026-12-01.** The email asks *"which STANY events this fall are worth an undergraduate coming into the city for"* — "this fall" stops parsing once the term ends. Send 08-24 gives a wide margin. The membership-application half is durable (the application is standing, not seasonal). **The follow-up's "October meeting" reference sits inside the same fall window and is consistent.**
+
 **Prerequisites to send: NONE.** Reviewed 2026-08-04 against the definition-of-
 done rule. The destination is a **named form URL** — `https://stany.org/contact.php`
 — which the rule accepts explicitly. Her personal address is obfuscated on the

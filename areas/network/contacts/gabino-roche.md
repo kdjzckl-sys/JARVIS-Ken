@@ -87,6 +87,8 @@ not what the person does.
 
 **Channel:** LinkedIn connection request with note. **280 characters** (limit 300).
 
+**Hook expiry: NONE — durable.** The hook is his board seat plus the biographical question of whether the capital-markets knowledge preceded Saphyre or came out of it. No dated event, no counting number, no window. Board membership is a seat claim (C2 territory), not a decaying hook.
+
 **Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
 audit. No change to the draft was needed.)*
 

@@ -105,6 +105,8 @@ printed in readable text: **(973) 378-9874**.
 Not LinkedIn — she is university staff and this is a program inquiry, not
 networking.
 
+**⚠ Hook expiry: UNBOUNDED-UNKNOWN — the single highest-risk expiry in the CRM.** This file already records the reason: the mentorship application is *"currently open"* and **no deadline date is published, which means it can close without notice.** Every other item in this ledger has a date that can be computed and watched; this one does not, so no amount of monitoring produces a warning before it is too late. The draft also says *"be polite about it in March,"* which assumes a matching cycle that only exists if he is in the programme. **The application is the clock, not the calendar** — and the downside to delay is unbounded.
+
 **Prerequisites to send: the application, and nothing else.** Previously this
 file said the address was "printed on the programme page, masked in retrieval,"
 which left Kenneth to solve it. It is now a click.

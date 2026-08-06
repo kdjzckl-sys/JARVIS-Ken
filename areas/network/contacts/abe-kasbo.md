@@ -69,6 +69,8 @@ below.
 
 **Channel:** LinkedIn connection request with note. **298 characters** (limit 300).
 
+**Hook expiry: 2026-10-02.** The note proposes *"15 min the week of Sept 28"*; that window closes 10-02. Send date 09-16 leaves 12 days' notice — clean. **Practical send-by: 2026-09-25.** After 10-02 the ask names a week already gone.
+
 **Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
 audit. Channel re-checked in the same pass — see below.)*
 

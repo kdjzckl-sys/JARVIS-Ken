@@ -80,6 +80,8 @@ until this relationship has resolved one way or the other.
 **Channel:** Email to **`cimerino@njita.org`**, from Kenneth's own address.
 ~170 words.
 
+**Hook expiry: NONE — durable.** The hook is that he founded NJITA and what the organisation exists to do — a standing fact, not a dated one. The draft names no event, no window and no counting number, and attaches no ask. It reads the same in January as in September.
+
 **Prerequisites to send: NONE.** Address retrieved and reproduced above. No
 platform choice, no pirate overlap, no research step, and nothing in the message
 requires Kenneth to prepare anything in advance.

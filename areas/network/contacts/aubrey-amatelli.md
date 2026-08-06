@@ -80,6 +80,8 @@ invite waits until after 2026-09-15 and gets logged in both CRMs.
 
 **Channel:** LinkedIn connection request with note. **276 characters** (limit 300).
 
+**⚠ Hook expiry: 2026-08-21. Practical send-by: 2026-08-14.** The note proposes *"20 min the week of Aug 17"* — that window closes 08-21, after which the message is not late but **wrong**, naming a week already past. Sent on 08-19 it offers two days' notice, which reads worse than not writing at all. **Second-shortest fuse in the CRM after `vina-reddy.md`, and the same window.** The "you keynoted the Feb colloquium" half is durable — a past event doesn't decay. **If unsent by 08-14, re-date the window; it is a one-word edit.**
+
 **Prerequisites to send: NONE.** LinkedIn connection request to a named
 individual whose current seat is confirmed on PayRio's own team page — no
 address, no platform choice, pirate collision decided above. The "week of Aug

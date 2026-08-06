@@ -91,6 +91,8 @@ university centre director.
 Centre phone, first-party: **(973) 353-5950**. Office: 25 James St, Newark NJ
 07102.
 
+**Hook expiry: 2026-08-28. Practical send-by: 2026-08-21.** The email closes *"open to 20 minutes the week of Aug 24 to see whether it fits your fall calendar?"* — that window closes 08-28. Send 08-13 gives 11 days' notice, which is clean. The free-working-session offer itself is durable and undated; **only the meeting window decays.** If this slips past 08-21, re-date the window rather than sending on short notice.
+
 **Prerequisites to send: NONE.** Previously this draft said "pull the centre's
 address from its published contact page," which was a research task assigned to
 Kenneth and mislabelled as a send. See the 2026-08-02 brief.

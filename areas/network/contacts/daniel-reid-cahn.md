@@ -92,6 +92,8 @@ this lane.**
 
 > Daniel — founder to founder, cold. You wrote that Ash is "designed to challenge you and help you see problems in new ways, not to flatter or befriend." I'm building an identity product on that same bet, and it's exactly where my retention breaks. Does challenging cost you day two, or earn it?
 
+**Hook expiry: NONE — durable.** The hook is a verbatim quote of his own published positioning. **Quotes are the ideal hook shape precisely because they never expire** — a thing someone said stays said. Same construction as `emily-wood.md` Draft 1 after its rewrite, and `ken-freeman.md`.
+
 **Prerequisites to send: NONE.** Channel confirmed first-party with a live handle
 and a live profile URL, quotation retrieved and verified verbatim, no reading
 required, no pirate overlap. Executable as-is.

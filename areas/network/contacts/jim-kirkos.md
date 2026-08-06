@@ -85,6 +85,8 @@ chamber on its own contact page** and was retrieved on 2026-07-31; it is not a g
 pattern. LinkedIn is the wrong channel here — this is an institutional approach to an
 association executive, and email is where that lands.
 
+**Hook expiry: ~2026-09-30 (estimated, not asserted).** The hook is that the chamber *"is running"* ThoughtLeaders Conference 2026 — present tense, false the day after the conference. **The chamber publishes no date for it**, and this file already correctly forbids asserting one. Re-checked 2026-08-06: `meadowlands.org/signature-events/` confirms the conference exists but still states no date, and `meadowlands.org/events/` **404s**. Independent reporting places the annual edition in **late September**, so the 08-27 send sits comfortably ahead of it and the 09-17 follow-up does too. **The 10-08 fallback is post-conference by design** — it drops the email and switches to attending a monthly meeting, which is right either way. **No fix needed; this draft is well-built.** Recorded because the expiry is *estimated* rather than known, and that distinction should be visible.
+
 **Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
 audit — and one prerequisite was removed to get there. See directly below.)*
 

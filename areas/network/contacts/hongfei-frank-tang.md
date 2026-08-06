@@ -99,6 +99,8 @@ and a LinkedIn request to your own department chair reads as bizarre. Email is
 the opener; his office is Jubilee Hall 645 and the in-person visit is the real
 relationship.
 
+**⚠ Hook expiry: 2026-09-08 — 8 days after its own send date.** The draft asks which two concentration courses to take and says *"I need the right two now rather than eventually."* **Seton Hall add/drop closes 2026-09-08** (verified first-party); classes begin 08-31. The staged 08-31 send leaves an **8-day usable margin** — correct, but the tightest scheduled margin in the CRM. **Any slip past 09-08 makes the question unanswerable.** Paired with `chris-droussiotis.md`, which shares this exact deadline: **instructor first, chair second — and Droussiotis is already overdue.**
+
 **Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
 audit. Two prerequisites existed on this file and both are now resolved.)*
 

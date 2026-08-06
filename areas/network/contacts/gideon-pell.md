@@ -73,6 +73,8 @@ text on both retrieved pages**; not a guessed pattern, not obfuscated, nothing t
 decode. Phone `646-312-1545` is published on the same line and is **not** the
 channel — do not cold-call a director.
 
+**Hook expiry: 2026-12-31 (soft, page-state).** The note asserts *"the Subotnick Center page lists"* the Options Data Warehouse and the Stock Market Challenge — a claim about a **live page's current contents**, true until the page is edited. Retrieved 08-05; send 10-14. **The sharper risk is the seat, not the hook:** "Interim Director" is load-bearing and is deliberately never used in the message. **Re-verify the seat before any 2027 touch** — an interim title is the likeliest in the CRM to change.
+
 **Prerequisites to send: NONE.**
 
 **Subject:** Options Data Warehouse — access question from a Seton Hall Math Finance student
