@@ -177,17 +177,33 @@ clearly labelled as such. No live email is ever sent - drafts/queue only, approv
       /mail queue viewer (KPI strip + log table + body previews, dark premium aesthetic);
       Sidebar nav entry; Auth.js signIn event fires enqueueOnboardingSequence. No send verb
       anywhere — structurally un-sendable. tsc clean, gate GO (-SkipBuild).
-- [ ] **Neon/Supabase persistence** - promote the store abstraction to a real backend behind
+- [x] **Neon/Supabase persistence** - promote the store abstraction to a real backend behind
       `WSO_BACKEND=neon|supabase|local` with a migration (RLS on, app-level org isolation, mirror Rev
       Engine's RLS/index style) + a stable dedupe unique index. Local stays the gate default.
-- [ ] **Enterprise UI polish** - dark premium terminal aesthetic across all routes; confidence badges,
+      DONE (commit fbc5bea): supabase/migrations/0001_wso_init.sql (9 tables, RLS policies,
+      current_org_id()+bootstrap_org() mirroring Rev Engine, dedupe index on
+      (org_id, normalized_name, COALESCE(domain,''))); lib/db/pgStore.ts (PgOriginationStore,
+      full interface, @neondatabase/serverless HTTP, per-request org_id from WSO_ORG_ID env);
+      store.ts routes WSO_BACKEND=neon|supabase to pgStore (dynamic import), local default
+      unchanged. tsc clean, wso-check PASS, gate GO.
+- [x] **Enterprise UI polish** - dark premium terminal aesthetic across all routes; confidence badges,
       signal chips, "why this company" panels, KPI tiles, empty/loading/error states everywhere. Reads
       enterprise, not prototype. (Kenneth's taste: cinematic / minimal / dark, finance-native copy.)
-- [ ] **Ultron audit** - every outbound connector (SEC + the free sources), the OAuth scopes, the
+      DONE 2026-08-06 (commit c08d4f2): PageSkeleton/CardGridSkeleton/DashboardSkeleton components
+      mirror each page's real layout structure; per-route loading.tsx for terminal, pipeline, buyers,
+      advisory, rollup, dashboard, mail, company detail; root error.tsx styled error boundary with
+      Try-again + back-to-Terminal recovery. tsc clean, gate GO.
+- [x] **Ultron audit** - every outbound connector (SEC + the free sources), the OAuth scopes, the
       mailbox draft/send seam, the Neon/Supabase persist + RLS, and the sourcing egress reviewed for
       SSRF / leak / over-broad scope / auto-send. Verdict GO recorded in a brief under
       `wiki/raw/agents/ultron/`. This box is the gate's security backstop - the smoke gate does NOT
       prove security; Ultron does.
+      DONE 2026-08-06: CONDITIONAL GO. 0 P0. P1 (next-auth beta + EDGAR UA) = activation gates before
+      live OAuth/sourcing, not blocking the gate. P2s (CSP, HSTS, authEnabled prod guard, in-process
+      rate limiter) = production hardening. safeFetch SSRF/DNS-pinning/redirect-revalidation/budget
+      verified clean. Mail seam structurally un-sendable. RLS all 10 tables enabled + correct policies.
+      pgStore all queries org-scoped, no SQL injection. All 17 routes auth-gated first-statement.
+      Brief: JARVIS/wiki/raw/agents/ultron/wso-audit-2026-08-06.md
 
 ## Kenneth's hands (blockers only Kenneth can clear - loop must NOT wait on these)
 - Real Google + Microsoft OAuth client IDs/secrets (Google Cloud + Entra app registrations) to make
