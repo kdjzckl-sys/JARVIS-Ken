@@ -148,11 +148,26 @@ A tenth architecture axis, orthogonal to all nine prior dimensions: **principled
 
 **Application to JARVIS:** the JARVIS recall system stores full verbatim source pages. MemFly's compression approach would be relevant if the wiki ever grows large enough that retrieval degrades due to index size — the stratified structure would reduce storage overhead while the gradient-free relevance optimizer minimizes signal loss. Not yet a blocking issue; documented as a candidate for the long-horizon wiki recall upgrade. Abstract only — deploy only after full-text verification.
 
+## Proactive emergent memory: CogniFold (2026-08-06-cognifold-always-on-proactive-memory-via-cognitive-folding)
+
+An eleventh architecture dimension, orthogonal to all ten prior axes: **proactive/emergent cognitive structure formation** rather than reactive retrieval. arXiv:2605.13438 (CogniFold) proposes an "always-on" agent memory that continuously folds event streams into self-emerging cognitive structures via graph-topology self-organization. Cognitive structures proactively assemble, merge when semantically similar, decay when stale, relink through associative recall, and surface intents when concept-cluster density crosses a threshold.
+
+**Relationship to the lookup ceiling (tenth axis prior framing):** the ninth axis (arXiv:2604.27707) established that all prior axes — including the tenth (MemFly compression) — are within-tier optimizations inside the lookup paradigm. CogniFold explicitly targets the CLS-theoretical gap: it extends CLS from two layers (hippocampus + neocortex) to three by adding a prefrontal intent layer. If the implementation works, it is the first architecture documented here that attempts to break out of the lookup tier — not by improving what to retrieve or how, but by building the neocortical consolidation and prefrontal intent layers that the lookup-ceiling analysis identified as absent.
+
+**Evaluation claims**: CogEval-Bench (structural formation) + 8 downstream benchmarks (LoCoMo, LongMemEval + 6 others). Paper claims robust simultaneous performance on conventional tasks, not a tradeoff for structural formation.
+
+**Relationship to MemFly (tenth axis):** both address the compression/architecture problem from different directions. MemFly is a write-side compression optimizer within the lookup tier. CogniFold attempts to exit the lookup tier entirely. Abstract only — whether CogniFold's three-layer claim is architecturally genuine or a sophisticated lookup variant cannot be adjudicated without the full paper.
+
+**Relationship to verbatim-chunk rule:** if CogniFold's neocortical layer is implemented via gradient updates (genuine weight-based consolidation), it would be orthogonal to the verbatim-chunk finding (which governs what to store in retrieval indexes). If it is a retrieval variant with better abstraction, the verbatim-chunk constraint would still apply.
+
+**Application to JARVIS:** the JARVIS recall system is hippocampal-only (ripgrep + fastembed + RRF on verbatim pages). CogniFold represents the theoretical next step — documented here as a design direction to monitor, contingent on full-paper verification of the three-layer CLS claim. See [[complementary-learning-systems]].
+
 ## TODO sources
 
 - Primary benchmarks: LoCoMo and LongMemEval-S papers (for benchmark methodology).
 - Concurrent work on "near-verbatim, provenance-preserving units" mentioned in abstract.
 - Full text of arXiv:2606.30625 — abstract only ingested; analytic formula derivation needed.
+- CogniFold full paper (arXiv:2605.13438) — full-paper verification of the three-layer CLS implementation before treating as a genuine beyond-lookup architecture.
 
 ## Related
 

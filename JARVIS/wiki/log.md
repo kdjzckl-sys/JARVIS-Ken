@@ -8,6 +8,15 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-08-06] ingest | CogniFold: Always-On Proactive Memory via Cognitive Folding (arXiv:2605.13438)
+
+- Source: `raw/web/2026-08-06-cognifold-always-on-proactive-memory-via-cognitive-folding.md`. arXiv:2605.13438v4 (cs.AI, 2026-08-06). Author(s) not in clip. Abstract only. URL: https://arxiv.org/abs/2605.13438.
+- New pages: `pages/sources/2026-08-06-cognifold-always-on-proactive-memory-via-cognitive-folding.md` (source, stub).
+- Touched: `[[conversational-memory]]` (added source to frontmatter; added 11th architecture axis — proactive/emergent cognitive structure formation; source count 11→12; description updated to eleven axes + eleventh axis noted). `[[complementary-learning-systems]]` (added source to frontmatter; added CogniFold three-layer extension section; source count 1→2; TODO updated). `[[jarvis]]` (added source to frontmatter; added paper #65 bullet in ## Sources section). `[[auctus-systems-and-ops]]` (added source to frontmatter; added paper #65 bullet in ## Sources section). `index.md` updated (new source row at top; [[conversational-memory]] entry updated to 12 sources + eleventh axis; [[complementary-learning-systems]] entry updated to 2 sources + CogniFold reference).
+- Load-bearing claims: **CogniFold extends CLS from two layers (hippocampus, neocortex) to three by adding a prefrontal intent layer.** Graph-topology self-organization; proactive assembly, merge, decay, associative relink, and intent surfacing when concept-cluster density crosses a threshold. Claims to "uniquely produce memory structures that match cognitive expectations and concept emergence" on CogEval-Bench. Robust performance on LoCoMo, LongMemEval, and six additional benchmarks. Abstract only — full-paper verification required.
+- §4a connection check: source page links [[jarvis]] (entity) ✓, [[auctus-systems-and-ops]] (entity) ✓. Both entity pages back-reference source in frontmatter + body ✓. [[conversational-memory]] links [[jarvis]] in Related section ✓. [[complementary-learning-systems]] links [[jarvis]] and [[auctus-systems-and-ops]] in Related section ✓. No orphans.
+- Cluster note: paper #65 in the JARVIS multi-agent cluster. First paper in the cluster to claim a beyond-lookup memory architecture — all prior memory papers (#52, #61, #63) operate within the hippocampal retrieval tier. 11th architecture axis in [[conversational-memory]] — first proactive/emergent model; all prior ten axes are reactive retrieval optimizations. Second source on [[complementary-learning-systems]].
+
 ## [2026-08-06] ingest | The Yokai Learning Environment: Tracking Beliefs Over Space and Time (arXiv:2508.12480)
 
 - Source: `raw/web/2026-08-06-the-yokai-learning-environment-tracking-beliefs-over-space-a.md`. arXiv:2508.12480 (cs.AI, 2026-08-06). Author(s) not in clip. Abstract only. URL: https://arxiv.org/abs/2508.12480.
