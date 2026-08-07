@@ -8,6 +8,15 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-08-07] ingest | Benchmarking the Benchmarks: Evaluating Benchmarks for Conversational Agents (arXiv:2608.06329)
+
+- Source: `raw/web/2026-08-07-benchmarking-the-benchmarks-evaluating-benchmarks-for-conver.md`. arXiv:2608.06329v1 (cs.AI, 2026-08-07). Author(s) not in clip. Abstract only. URL: https://arxiv.org/abs/2608.06329.
+- New pages: `pages/sources/2026-08-07-benchmarking-the-benchmarks-evaluating-benchmarks-for-conver.md` (source, stub).
+- Touched: `[[agentic-evaluation]]` (added source to frontmatter; added D22 section — benchmark internal quality meta-evaluation; updated source count 21→22; added connection links to new source and [[benchmark-contamination]] in ## Connections; updated last_updated). `[[jarvis]]` (added source to frontmatter; updated last_updated). `[[auctus-systems-and-ops]]` (added source to frontmatter). `index.md` updated (new source row at top; [[agentic-evaluation]] entry updated to 22-dimension hierarchy + D22 description + source count 21→22).
+- Load-bearing claims: **benchmark quality is rarely assessed, despite directly determining whether agent evaluations are reliable.** Reference-free LLM-judge framework consistently distinguishes benchmark quality levels across domains and judge models. Three failure axes: consistency, complexity, policy coverage. Validated by human annotation agreement + controlled quality-degrading perturbation experiments. Abstract only.
+- §4a connection check: source page links [[agentic-evaluation]] → links [[jarvis]] (entity) ✓ and [[auctus-systems-and-ops]] (entity) ✓. Source page also links [[jarvis]] and [[auctus-systems-and-ops]] directly. Both entity pages back-reference source in frontmatter ✓. No orphans.
+- Cluster note: paper #67 in the JARVIS multi-agent cluster. D22 in [[agentic-evaluation]] — first dimension that evaluates the benchmark as the artifact under test, one abstraction level above the agent. Orthogonal to D17 (EvalSafetyGap / proxy-target divergence under optimization), D20 (YLE / benchmark generalizability), and [[benchmark-contamination]] (training-data leakage).
+
 ## [2026-08-06] ingest | Risk Is Not the Target: A Monotonic Framework for Evaluating Wildfire Operational Risk Signals (arXiv:2607.21597)
 
 - Source: `raw/web/2026-08-06-risk-is-not-the-target-a-monotonic-framework-for-evaluating.md`. arXiv:2607.21597v2 (cs.AI, 2026-08-06). Author(s) not in clip. Abstract only. URL: https://arxiv.org/abs/2607.21597.
