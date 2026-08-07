@@ -20,3 +20,4 @@
 - 2026-08-04 11:09 | [audit mode] Mini-audit (Wire 2): the attack class 'unicode-security-human-revie | slug: audit-mode-mini-audit-wire-2-the-attack-class-un
 - 2026-08-05 12:00 | [audit mode] Mini-audit (Wire 2): the attack class 'deterministic source-groundi | slug: audit-mode-mini-audit-wire-2-the-attack-class-de
 - 2026-08-06 13:12 | [audit mode] Mini-audit (Wire 2): the attack class 'app-level-multi-tenancy-fail | slug: audit-mode-mini-audit-wire-2-the-attack-class-ap
+- 2026-08-07 12:48 | [audit mode] Mini-audit (Wire 2): the attack class 'atomic-writes-lost-update-to | slug: audit-mode-mini-audit-wire-2-the-attack-class-at
