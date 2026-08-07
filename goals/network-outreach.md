@@ -78,8 +78,8 @@ every day — this stream never "finishes," it maintains.
 - [x] `pirate` agent + `pirate-alumni.md` prompt
 - [x] Alumni CRM scaffolded (`pipeline.md` / `events.md` / `unverified.md`)
 - [x] Registry: extro daily + 24-7, pirate daily + 24-7
-- [ ] Both tasks registered in Task Scheduler and observed firing (see §Activation)
-- [ ] First real pass lands >= 5 verified people on disk
+- [x] Both tasks registered in Task Scheduler and observed firing (see §Activation)
+- [x] First real pass lands >= 5 verified people on disk
 - [ ] Gate green: 20 verified people + 2 drafts on the same day
 
 ## Activation
