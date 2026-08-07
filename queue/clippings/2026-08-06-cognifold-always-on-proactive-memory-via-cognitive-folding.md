@@ -2,7 +2,7 @@
 source_id: 2026-08-06-cognifold-always-on-proactive-memory-via-cognitive-folding
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-06-cognifold-always-on-proactive-memory-via-cognitive-folding.md
 queued: 2026-08-06 20:08:33
-status: pending
+status: ingested
 ---
 
 ---
