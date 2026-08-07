@@ -2,8 +2,8 @@
 title: Agentic Evaluation
 type: concept
 created: 2026-06-16
-last_updated: 2026-08-06
-sources: [2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-01-replicatorbench-benchmarking-llm-agents-for-replicability-in, 2026-07-01-dont-gamble-gamble-analytical-framework-adrs, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de, 2026-07-03-omnigaia-towards-native-omni-modal-ai-agents, 2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf, 2026-07-03-prescience-a-dataset-and-benchmark-for-scientific-forecastin, 2026-07-08-data-analysis-in-the-wild-benchmarking-large-language-models, 2026-07-08-an-experimental-design-approach-to-evaluating-agentic-ais-au, 2026-07-08-platonic-representations-for-poverty-mapping-unified-vision, 2026-07-08-when-assisting-one-disempowers-another, 2026-07-15-nesy-route-a-neuro-symbolic-benchmark-for-constrained-route, 2026-07-16-discovering-ordinary-differential-equations-with-llm-based-q, 2026-07-31-firstresearch-auditable-question-formation-for-llm-scientifi, 2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-04-the-self-correction-illusion-role-relabeling-gates-explicit, 2026-08-04-m3mad-bench-multi-dimensional-evaluation-of-multi-agent-deba, 2026-08-06-the-yokai-learning-environment-tracking-beliefs-over-space-a, 2026-08-06-risk-is-not-the-target-a-monotonic-framework-for-evaluating]
+last_updated: 2026-08-07
+sources: [2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-01-replicatorbench-benchmarking-llm-agents-for-replicability-in, 2026-07-01-dont-gamble-gamble-analytical-framework-adrs, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de, 2026-07-03-omnigaia-towards-native-omni-modal-ai-agents, 2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf, 2026-07-03-prescience-a-dataset-and-benchmark-for-scientific-forecastin, 2026-07-08-data-analysis-in-the-wild-benchmarking-large-language-models, 2026-07-08-an-experimental-design-approach-to-evaluating-agentic-ais-au, 2026-07-08-platonic-representations-for-poverty-mapping-unified-vision, 2026-07-08-when-assisting-one-disempowers-another, 2026-07-15-nesy-route-a-neuro-symbolic-benchmark-for-constrained-route, 2026-07-16-discovering-ordinary-differential-equations-with-llm-based-q, 2026-07-31-firstresearch-auditable-question-formation-for-llm-scientifi, 2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-04-the-self-correction-illusion-role-relabeling-gates-explicit, 2026-08-04-m3mad-bench-multi-dimensional-evaluation-of-multi-agent-deba, 2026-08-06-the-yokai-learning-environment-tracking-beliefs-over-space-a, 2026-08-06-risk-is-not-the-target-a-monotonic-framework-for-evaluating, 2026-08-07-benchmarking-the-benchmarks-evaluating-benchmarks-for-conver]
 tags: [ai-evaluation, benchmarking, multi-agent, quality-control]
 status: stub
 ---
@@ -351,6 +351,32 @@ Where the twenty-layer hierarchy above evaluates *how well agents reason, evalua
 **What makes this distinct from all prior dimensions**: the prior twenty layers evaluate reasoning quality, retrieval, bias, capability ceilings, calibration, coordination paradigm, and benchmark generalizability — all within the frame of "does the agent do the task correctly?" The monotonic evaluation axis asks a different question: "does the agent's ordinal output scale meaningfully correlate with real-world operational outcomes?" It is a *deployment-context evaluation* criterion — appropriate when the agent's continuous output drives resource allocation or triage decisions, not classification. Abstract only — treat as preliminary.
 
 This extends the evaluation hierarchy to a **twenty-first dimension — monotonic ordinal coherence evaluation** (does the agent's continuous output scale monotonically with observed operational load?). Unlike the prior twenty dimensions, this axis is not about task-completion accuracy — it evaluates the *operational meaningfulness* of a continuous score's ordinal structure. See [[monotonic-evaluation-framework]] for the concept hub.
+
+## Benchmark Internal Quality: reference-free LLM-judge framework (arXiv:2608.06329)
+
+Where the twenty-one-layer hierarchy above evaluates *how well agents reason, evaluate, coordinate, and perform across task domains*, arXiv:2608.06329 surfaces a failure mode that precedes all of them: **is the benchmark being used to evaluate agents itself of sufficient quality?**
+
+The problem: task-oriented conversational agents are routinely evaluated using curated or automatically generated benchmarks, yet benchmark quality is rarely assessed. Poor benchmarks — containing inconsistent tasks, simplistic scenarios, or limited policy coverage — produce unreliable evaluations regardless of how well the evaluation methodology above them is designed.
+
+**The framework**: reference-free (no gold-standard reference benchmark required). LLM judges assess quality from the benchmark's own content across three axes:
+1. **Consistency** — are the tasks internally coherent, without conflicting setups or contradictory ground truths?
+2. **Complexity** — do scenarios require non-trivial agent behavior, or are they simplistic one-turn exchanges?
+3. **Policy coverage** — does the benchmark cover the breadth of policy variants the agent must handle in deployment?
+
+The framework provides actionable diagnostics: not just a quality score, but localization of which quality dimension fails and why.
+
+**Validation**: agreement with independent human annotations; evaluated across benchmarks generated by LLMs of varying capabilities; tested against benchmarks subjected to controlled quality-degrading perturbations. "Across domains and judge models, the proposed metrics consistently distinguish between benchmark quality levels." Also applicable to manually curated benchmarks.
+
+**What makes this distinct from all prior dimensions**: the prior twenty-one layers evaluate *evaluation methodology* (JADE, self-correction role-labeling), *evaluation metrics* (monotonic coherence, BRIDGE calibration), *evaluation bias* (PRIME, EvalSafetyGap), and *capability domains* (GameDevBench, OmniGAIA). D22 evaluates the *input to all evaluation* — the benchmark itself. A well-designed evaluation methodology running on a poor-quality benchmark produces unreliable results regardless of how well the methodology is designed.
+
+**Relationship to existing dimensions**:
+- D17 (EvalSafetyGap) addresses proxy-target divergence under optimization pressure — what happens when a *good* benchmark is Goodharted. D22 addresses whether the benchmark was reliable to begin with — orthogonal upstream failure mode.
+- D20 (YLE) addresses benchmark generalizability — whether near-perfect performance on one benchmark transfers to another. D22 addresses benchmark internal quality — whether any performance number from the benchmark is trustworthy. Both are benchmark-layer concerns but at different analysis levels.
+- [[benchmark-contamination]] addresses training-data leakage into benchmarks. D22 addresses design-time quality failures. All three are orthogonal inputs to the benchmark reliability question.
+
+Abstract only — treat as preliminary pending full paper. Paper #67 in the JARVIS multi-agent cluster.
+
+This extends the evaluation hierarchy to a **twenty-second dimension — benchmark internal quality meta-evaluation** (is the benchmark itself consistent, complex, and policy-covering enough to produce reliable evaluation signals?). Unlike the prior twenty-one dimensions (which evaluate agent performance, reasoning quality, retrieval, bias, capability domains, calibration, coordination paradigm, and evaluation-architecture integrity), this axis evaluates the *benchmark as the artifact under test* — one level of abstraction above the agent. See [[2026-08-07-benchmarking-the-benchmarks-evaluating-benchmarks-for-conver]] for the source.
 
 ## Connections
 

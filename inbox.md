@@ -53,6 +53,11 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] **Auctus calls — updated call sheet 2026-08-03** — Three overdue: McCann (Hudson Heritage, 845-497-7717, 3d callback), Joyce (Joyce Realty, 845-735-7100, 3d callback), Stanton (917-536-8257, 34d at proposal). Call sheet: `areas/auctus/lambo/call-sheet-2026-08-03.md`. Brief: `JARVIS/wiki/raw/agents/chairman/2026-08-05-executive-brief.md`
 - [P1] **Alt. Ego IG: attach kill condition before first post** — Ferrari (2026-08-03): faceless short-form has not cracked men's accountability communities at scale; distribution moat is an unfalsified hypothesis. Set a concrete kill condition for the IG experiment before any post goes live. Brief: `JARVIS/wiki/raw/agents/ferrari/2026-08-03-mens-brotherhood-lane-decode.md`
 - [P2] **Source-grounding post-check LLM extraction audit (Vision→Ultron)** — applies to alt-ego, auctus, jarvis; focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-08-05-source-grounding-post-check-llm-extraction.md`
+- [P2] **App-level multi-tenancy fail-closed tenant-resolution audit (Vision→Ultron)** — applies to auctus (Rev Engine/leadsignal Neon), alt-ego, jarvis; focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-08-06-app-level-multi-tenancy-fail-closed-tenant-resolution.md`
+- [P1] **Wall Street OS: getScore() cross-org deal score leak** — `pgStore.ts` missing `org_id` predicate on `getScore()`; cross-org deal score leak when WSO ships multi-tenant. Brief: `JARVIS/wiki/raw/agents/vision/2026-08-06-app-level-multi-tenancy-fail-closed-tenant-resolution.md`
+- [P1] **Wall Street OS: Middleware-only auth on 19 API routes** — No route-level `auth()` guards; mutation routes unprotected if Next.js middleware bypass lands. Brief: `JARVIS/wiki/raw/agents/ultron/wall-street-os-audit-2026-08-06.md`
+- [P1] **Wall Street OS: EDGAR User-Agent uses placeholder .example domain** — Violates SEC Fair Access Policy; risks per-IP sourcing blackout. Brief: `JARVIS/wiki/raw/agents/ultron/wall-street-os-audit-2026-08-06.md`
+- **Manual ingest needed: Tree of Thoughts** — Auto-ingest errored; run `/ingest 2026-08-06-tree-of-thoughts-as-a-classical-heuristic-search-problem-for` manually. File: `queue/clippings/2026-08-06-tree-of-thoughts-as-a-classical-heuristic-search-problem-for.md`
 
 ---
 
@@ -82,34 +87,3 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-07-29 15:42 -- "Hi, how's it going? I was just wondering who can I speak to about your payment processing system?" (voice capture; sounds like a WOW cold-call opener, no confirmed area to route to)
 [?] 2026-07-30 16:39-16:57 -- ~16 ambient voice captures; background audio from a workout or athletic session. No work intent. All noise -- flag if any line has meaning Kenneth wants to recover.
 [?] 2026-07-31 13:24 -- three voice captures asking JARVIS about "the agent error that just occurred" (context-free; no agent identified). Stale, agent error not identifiable without runtime logs.
-[2026-08-06 12:45] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-08-06T12-34-05.log) (turns=9, cost=$0.8216)
-[2026-08-06 12:46] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-06-markets-midday.md (turns=6, cost=$1.5504)
-[2026-08-06 12:51] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-08-06T12-34-07.log) (turns=20, cost=$0.9086)
-- [2026-08-06 12:48] clipping ingested (auto): **AI Assistance Reduces Persistence and Hurts Independent Performance**
-[2026-08-06T12:55:37] [P0] chairman escalation — alt-ego: Midas + Pagani Unknown agent in Hermes — Alt. Ego content chain dark 6 days; Stark P0 dispatched 08-05 with no bus confirmation of resolution. @altdotego has 0 posts.  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-06-executive-brief.md
-[2026-08-06T12:55:37] [P0] chairman escalation — auctus: Stanton Company REALTORS: 37 days at proposal, ACV null, zero movement. Price it or close-lost today — 7th consecutive escalation. Phone 917-536-8257.  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-06-executive-brief.md
-[2026-08-06T12:55:37] [P1] chairman escalation — auctus: 4 overdue call-backs due today: McCann (Hudson Heritage, 845-497-7717, 6d overdue), Joyce (Joyce Realty, 914-393-0100, 6d overdue), KZA (Kathy Zamechansky, 347-386-9452, 30d overdue), Stanton (917-536-8257, close or price). Dial now — real estate pros are reachable on weekdays.  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-06-executive-brief.md
-[2026-08-06T12:55:37] [P1] chairman escalation — auctus: 9 cruise cold-email + 2 apex LinkedIn drafts staged since 07-31 — awaiting Kenneth send approval. Approve batch or kill individual sequences.  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-06-executive-brief.md
-[2026-08-06T12:55:37] [P1] chairman escalation — alt-ego: Two decisions still gate next Midas batch: (1) copy register aspirational→unflinching; (2) wedge re-anchor to peer-attested + group-routed stake. Answer at runtime/agent-replies/20260729-132134-maybach-0.md  Brief: JARVIS/wiki/raw/agents/maybach/2026-07-29-altego-rollup.md
-[2026-08-06T12:55:37] [P1] chairman escalation — alt-ego: @altdotego still a Personal Instagram account — reach/week (the north-star metric) requires Business or Creator for Insights. Convert before first post.  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-06-executive-brief.md
-[2026-08-06T12:55:37] [P1] chairman escalation — auctus: BMW monthly API spend limit: 429 errors on 08-02 and 08-04, only 4 days into the August cycle. Raises the cap question — check claude.ai/settings/usage and raise the limit to unblock lead-gen for insurance lane.  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-06-executive-brief.md
-[2026-08-06 12:57] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-08-06-0630.md (turns=20, cost=$2.6189)
-[2026-08-06 12:58] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-08-06-executive-brief.md (turns=20, cost=$1.2777)
-[2026-08-06 13:01] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-08-06-ig-format-gate-closeout.md (turns=6, cost=$3.332)
-- [2026-08-06 12:56] clipping ingested (auto): **Corrigibility Transformation: Constructing Goals That Accept Updates**[2026-08-06 05:41] Vision→Ultron (Wire 2): app-level-multi-tenancy-fail-closed-tenant-resolution applies to auctus (Rev Engine/leadsignal Neon), alt-ego, jarvis — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-08-06-app-level-multi-tenancy-fail-closed-tenant-resolution.md
-[2026-08-06 13:03] vision ran — JARVIS/wiki/raw/agents/vision/2026-08-06-app-level-multi-tenancy-fail-closed-tenant-resolution.md (turns=12, cost=$4.1233)
-[2026-08-06 13:04] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-08-06-stillman-mentor-roster-is-public-and-the-sitemap.md (turns=4, cost=$9.3857)
-[2026-08-06T13:10:45] [P1] ultron escalation — wall-street-os (auctus): getScore() in pgStore.ts missing org_id predicate — cross-org deal score leak when WSO ships multi-tenant  Brief: JARVIS/wiki/raw/agents/vision/2026-08-06-app-level-multi-tenancy-fail-closed-tenant-resolution.md
-- [2026-08-06 13:03] clipping ingested (auto): **MemFly: On-the-Fly Memory Optimization via Information Bottleneck**
-- [2026-08-06 13:19] clipping ingested (auto): **The Yokai Learning Environment: Tracking Beliefs Over Space and Time**
-[2026-08-06T14:02:08] [P1] ultron escalation — wall-street-os: Middleware-only auth on 19 API routes — no route-level auth() guards; mutation routes unprotected if Next.js bypass lands  Brief: JARVIS/wiki/raw/agents/ultron/wall-street-os-audit-2026-08-06.md
-[2026-08-06T14:17:59] [P1] ultron escalation — wall-street-os: EDGAR User-Agent uses placeholder .example domain — violates Fair Access Policy, risks per-IP sourcing blackout  Brief: JARVIS/wiki/raw/agents/ultron/wall-street-os-audit-2026-08-06.md
-[2026-08-06 15:08] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-06-markets-preclose.md (turns=10, cost=$1.1851)
-[2026-08-06 15:58] extro ran — JARVIS/wiki/raw/agents/extro/2026-08-06-daily-networking-pass.md (turns=5, cost=$17.7769)
-[2026-08-06 15:58] autoresearch improved extro: 16/20 -> 19/20 (1 iters, $17.78)
-[2026-08-06 17:25] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-06-markets-close.md (turns=21, cost=$1.6582)
-[2026-08-06 18:34] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-06-markets-postclose.md (turns=13, cost=$2.4103)
-- [2026-08-06 20:06] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-08-06 20:08] clipping ingested (auto): **CogniFold: Always-On Proactive Memory via Cognitive Folding**
-- [2026-08-06 20:18] clipping ingested (auto): **Risk Is Not the Target: A Monotonic Framework for Evaluating Wildfire Operational Risk Signals**- [2026-08-07 12:05] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-08-06 20:27] [CLIP-REVIEW] **Tree of Thoughts as a Classical Heuristic Search Problem: Formal Foundations and Design Patterns** -- auto-ingest errored, run `/ingest 2026-08-06-tree-of-thoughts-as-a-classical-heuristic-search-problem-for` manually
