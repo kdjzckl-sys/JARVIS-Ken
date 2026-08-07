@@ -158,3 +158,11 @@ but Pear may ask something different, and any surprise question is the only writ
   target list — *"the moment this relationship is used as an investor on-ramp it stops being a
   peer relationship."* **Not a referral path. Recorded here so no future pass discovers it and
   burns the relationship on an application.** Score unchanged at 88. Still queue #1.
+- 2026-08-07 — **Deadline re-verified first-party for the third consecutive pass. Unchanged:
+  "The deadline for our 2026-2027 Fellow cohort is Sunday, August 9th." Application status
+  confirmed OPEN. Airtable form URL confirmed unchanged. 2 DAYS REMAINING.** Score unchanged
+  at 88. Still queue #1, and now the only item on the board with a deadline inside 14 days
+  that he can actually act on. **The two blockers are unchanged and both are his: download the
+  CV, name the investment pick.** If neither happens by Saturday, submit anyway with the
+  packet as written — a submitted application with a generic investment answer beats an
+  unsubmitted one.

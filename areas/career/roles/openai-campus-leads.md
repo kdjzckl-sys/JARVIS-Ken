@@ -90,3 +90,14 @@ None in CRM.
   empty `source_urls` per the gate; **not queued**. Escalated to Kenneth as a 60-second
   manual browser check because the deadline is 5 days out and the block is anti-bot, not a
   dead page.
+- 2026-08-07 — **Re-verification attempted. `openai.com/student-collective` returned HTTP 403
+  again — third failed fetch across two passes.** Confirmed Cloudflare anti-bot, not a dead
+  page. Status held at `unverified`, `source_urls` still empty, **still out of the queue per
+  the gate.** **Deadline now 3 DAYS (closes 2026-08-10).** This is the last pass before it
+  closes, so the escalation is restated at full strength: **60 seconds in Kenneth's own
+  browser resolves it, and nothing else can.** If he opens it and the reported rule
+  ("graduating after December 2027") holds, he is eligible and a same-day packet is
+  buildable — founder-edge is his thinnest-competition lane and this is the strongest item
+  in it. If he does not open it, this expires unverified on 08-10 and gets recorded as
+  `closed` next pass. **Hunter will not promote it on aggregator evidence, and will not
+  quietly let it die either.**
