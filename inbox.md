@@ -106,3 +106,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-07 12:33] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-08-07-executive-brief.md (turns=28, cost=$1.2724)
 - [2026-08-07 12:21] clipping ingested (auto): **From Passive Mirrors to Active Agents: Holonic Digital Twins for Physical AI over Networks**
 [2026-08-07 12:41] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-08-07-hunter-daily.md (turns=5, cost=$4.9745)
+[2026-08-07 12:42] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-08-07-cie-board-is-a-judge-roster-and-the-advancement-sitemap.md (turns=3, cost=$8.4561)
+[2026-08-07 12:42] Vision→Ultron (Wire 2): atomic-writes-lost-update-toctou-file-state applies to jarvis + auctus + alt-ego — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-08-07-atomic-writes-lost-update-toctou-file-state.md

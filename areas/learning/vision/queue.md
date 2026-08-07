@@ -79,7 +79,7 @@
 
 ## Auto-refilled 2026-08-05
 
-Atomic writes and lost-update/TOCTOU races on file-backed state stores — why read-modify-write of a whole JSON/Markdown file is a race even when the write itself is os.replace-atomic, and the lock/CAS/append-only designs that fix it (JARVIS runtime/*, deals.json, decisions.json)
+# Atomic writes and lost-update/TOCTOU races on file-backed state stores — why read-modify-write of a whole JSON/Markdown file is a race even when the write itself is os.replace-atomic, and the lock/CAS/append-only designs that fix it (JARVIS runtime/*, deals.json, decisions.json)  [done 2026-08-07]
 Version-range resolution vs lockfile vs node_modules drift — how a caret range silently resolves to an EOL major, what `npm ci` actually guarantees over `npm install`, and how to audit "what's pinned" against "what actually runs"
 Child-process execution safety in Node and PowerShell on Windows — argv-array + shell:false vs shell string, PowerShell quoting/BOM traps, and why command injection is structurally impossible in one form and trivial in the other
 Distributed rate limiting — why in-memory counters silently multiply by instance count, and the atomic token-bucket/sliding-window designs (Redis/Upstash Lua) that survive horizontal scale
