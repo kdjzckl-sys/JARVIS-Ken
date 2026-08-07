@@ -101,3 +101,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-07T12:29:45] [P1] chairman escalation — jarvis: Maybach W32 rollup: 3 consecutive timeouts (08-05, 08-06, now 08-07 absent) — same pattern as Midas+Pagani; likely Hermes profile or daemon issue, not transient  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-07-executive-brief.md
 [2026-08-07T12:29:45] [P1] chairman escalation — jarvis: Bugatti Google Health Coach: 2 consecutive timeouts (08-05, 08-06) — may share the Hermes pattern; no brief landed either run  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-07-executive-brief.md
 [2026-08-07T12:29:45] [P1] chairman escalation — auctus: Aston TownDesk post + cold outreach landed today (08-07) — LinkedIn Angle 2 ready to post; PREREQUISITE: CCO town data verification (mercedes queue) must complete before the free-rule-sheet CTA goes live  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-07-executive-brief.md
+[2026-08-07 12:30] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-07-markets-midday.md (turns=13, cost=$1.6097)
+[2026-08-07 12:31] chairman FAILED — API max_turns: max_turns
