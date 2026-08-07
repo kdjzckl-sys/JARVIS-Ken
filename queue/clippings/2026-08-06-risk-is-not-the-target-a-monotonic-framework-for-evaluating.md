@@ -2,7 +2,7 @@
 source_id: 2026-08-06-risk-is-not-the-target-a-monotonic-framework-for-evaluating
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-06-risk-is-not-the-target-a-monotonic-framework-for-evaluating.md
 queued: 2026-08-06 20:18:34
-status: pending
+status: ingested
 ---
 
 # Brief: Ordinal Coherence as Evaluation Framework for Operational Risk

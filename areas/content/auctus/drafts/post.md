@@ -1,13 +1,13 @@
-$31,000 in service revenue last quarter. Not because the customers said no. Because no one asked before they drove away.
+$22,000 in emergency freight charges last quarter. Not because inventory ran out. Because no one caught the signal before the warehouse called.
 
-Auto dealership, service department. The service manager thought he had a follow-up problem. He had a handoff problem.
+Regional distributor, 3 core SKUs. The ops manager thought he had an inventory problem. He had a threshold problem.
 
-Technician flags a brake job on the inspection form. The form lands in a shared folder. The service advisor is already with the next customer. The flag sits. The customer leaves. By the time the advisor opens the folder, the window is closed -- the customer is at a competitor's shop down the street.
+Reorder point hits. The warehouse flags it in a shared spreadsheet. The spreadsheet lives in a shared drive. The purchasing manager checks it every Tuesday. By Tuesday, the stockout is already happening -- the sales team is quoting lead times they can't hit, and the warehouse is paying 2.4x on rush freight to close the gap.
 
-We built a single trigger on the inspection submit: flag a billable finding → the advisor gets an instant text with the vehicle, the finding, and a one-tap approval link. If the customer is still on the lot, the advisor walks over in under two minutes. If they're in the waiting room, the advisor texts a same-day discount offer.
+We wired a single monitor on the inventory system: SKU drops below reorder point → purchasing manager gets an instant alert with the SKU, current count, supplier lead time, and a one-click PO draft. Alert fires the day the level breaks, not the day someone opens the file.
 
-First 90 days: 38% of flagged findings converted to booked work. That is $31,000 recovered on the same inspection volume, same technicians, same customers -- zero extra staff.
+First 60 days: emergency freight orders dropped from 14 to 2. That is $22,000 recovered on the same inventory, same suppliers, same volume -- zero headcount added.
 
-The $31,000 was not lost revenue. It was a seam cost. Two systems that did not talk, and a flag that died in the gap.
+The $22,000 was not a supply chain problem. It was a signal delay. Data in one system, decision-maker in another, and nothing bridging the gap until it was already expensive.
 
-Reply "flag" -- I'll send the exact trigger spec: what event fires, what it routes to, and how long the approval flow took to build.
+Reply "threshold" -- I'll send the exact monitor spec: what event fires, what the alert contains, and how long it took to wire.

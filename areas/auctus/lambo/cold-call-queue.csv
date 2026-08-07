@@ -38,7 +38,7 @@ rank,company,contact,phone,email,linkedin,stage,score,band,phone_verified,segmen
 37,Kika Abstract LLC,John Kika · Owner / Title Searcher,(908) 237-5616,firstname@kikaabstract.com,https://www.linkedin.com/in/john-kika-912ba718,contacted,42,warm,True,independent,,"Flemington, NJ",bmw:master
 38,HQM Loans (High Quality Mortgage),John V. Fornino · Owner / President,(201) 452-2708,jfornino@hqmloans.com,,contacted,42,warm,True,independent,,"Fairfield, NJ",bmw:master
 39,Salem Oak Title Agency Inc.,Sherry L. Black · Owner / Operator,856-935-0600,,https://www.linkedin.com/in/sherry-black-02126373,contacted,42,warm,True,independent,,"Salem, NJ",bmw:2026-06-09-nj-title-mortgage-registry
-40,Accord Real Estate Group,Jeff Grandis · Principal Broker / Owner,917-804-3198,,,contacted,42,warm,True,independent,,"Brooklyn, NY",bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50
+40,Accord Real Estate Group,Jeff Grandis · Principal Broker / Owner,917-804-3198,jeff@accreg.com,https://www.linkedin.com/in/jeff-grandis-37721951/,contacted,42,warm,True,independent,,"Brooklyn, NY",bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50
 41,MNS Real Estate,Andrew Barrocas · Founder & CEO,212-475-9000,firstname@mns.com,linkedin.com/in/andrew-barrocas-18a263a0,contacted,40,warm,True,independent,,"Brooklyn, NY",bmw:master
 42,AMS Mortgage Services Inc.,Manny Morgado · Vice President / Newark Branch Manager,973-344-9090,mmorgado@amsmtg.com,https://www.linkedin.com/in/manny-morgado-2b1b861a/,contacted,40,warm,True,independent,,,bmw:2026-06-09-nj-title-mortgage-registry
 43,SPiRALNY,Marcel Bellucci · Founder / CEO / Principal Broker,917-532-6019,info@spiralny.com,linkedin.com/in/marcelbellucci,contacted,40,warm,True,independent,,"Staten Island, NY",bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50
@@ -141,7 +141,7 @@ rank,company,contact,phone,email,linkedin,stage,score,band,phone_verified,segmen
 140,Cass Inc. Realtors,Tekeste Ghebremicael · Broker/Owner & Founder,(973) 243-9330,,,sourced,36,cold,True,independent,,"West Orange, NJ",bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50
 141,Sackman Realty,Morgan Sackman · Owner,(732) 798-8188,,,sourced,36,cold,True,independent,,"Asbury Park, NJ",bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50
 142,Barefoot Real Estate,Kim Surowicz · Owner / Broker,732-475-6691,,,sourced,36,cold,True,independent,,"Point Pleasant Beach, NJ",bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50
-143,Damico Group Real Estate,Daniel D'Amico · Broker/Owner & Founder,347-773-2900,,,sourced,36,cold,True,independent,,"Yonkers, NY",bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50
+143,Damico Group Real Estate,Daniel D'Amico · Broker/Owner & Founder,347-773-2900,daniel@damicogroup.org,linkedin.com/in/thedandamico/,sourced,36,cold,True,independent,,,bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50
 144,Wonica Realtors & Appraisers,George K. Wonica Sr. · Broker / Owner (NYS Cert. Appraiser),(718) 442-2880,gkwonica@wonicarealtors.com,,sourced,36,cold,True,independent,,"Staten Island, NY",bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50
 145,Laura Kellett Realty LLC,Laura Kellett · Broker/Owner,(201) 766-3522,,,sourced,36,cold,True,independent,,"Guttenberg, NJ",bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50
 146,Blossom Realty,Diane Babat · Broker/Owner,(201) 921-7571,,,sourced,36,cold,True,independent,,"Hackensack, NJ",bmw:2026-06-05-nj-nymetro-re-expansion-50
@@ -346,12 +346,12 @@ rank,company,contact,phone,email,linkedin,stage,score,band,phone_verified,segmen
 345,Boutique Realty (Hoboken office),Lana Falcicchio · Broker/Owner,201-533-0050,,https://www.linkedin.com/in/lana-walsh-falcicchio-65790619,sourced,0,cold,True,independent,,,bmw:master
 346,Trompeter Real Estate (SERHANT),Mark Trompeter · Co-Founder,201-431-7677,,,sourced,0,cold,True,independent,,,bmw:master
 347,Century 21 Viewpoint Realty,Carla Von Byrden · Broker of Record/Owner,201-332-6300,,https://www.linkedin.com/in/carla-von-byrden-852b179/,sourced,0,cold,True,franchisee,Century 21,,bmw:master
-348,VRI Homes - Bayonne office,Lawrence Vecchio · Broker/Owner,732-264-9511,,,sourced,0,cold,True,independent,,"Bayonne NJ, NJ",bmw:master
+348,VRI Homes - Bayonne office,Lawrence Vecchio · Broker/Owner,732-264-9511,,linkedin.com/in/lawrence-vecchio-7a787a8/,sourced,0,cold,True,independent,,"Bayonne NJ, NJ",bmw:master
 349,The Property Shop Inc,Vicky Sucato · Owner/Broker,201-339-7555,vickysucato@aol.com,,sourced,0,cold,True,independent,,,bmw:master
-350,HomeVest Realty,Isaac Gerges · Broker/Owner,201-614-3535,,,sourced,0,cold,True,independent,,,bmw:master
-351,Exit Elite Realty Group,Alfredo Silva · Broker/Owner,973-268-4000,,,sourced,0,cold,True,independent,,,bmw:master
+350,HomeVest Realty,Isaac Gerges · Broker/Owner,201-614-3535,hvrealtyleads@gmail.com,linkedin.com/in/isaac-gerges-1955104/,sourced,0,cold,True,independent,,,bmw:master
+351,Exit Elite Realty Group,Alfredo Silva · Broker/Owner,973-268-4000,alsilvaelite@yahoo.com,https://www.linkedin.com/in/alfredo-silva-b2756634,sourced,0,cold,True,independent,,,bmw:master
 352,6th Borough Property Management,Joseph Cecala · President/Owner,201-335-8809,info@6thboroughpm.com,,sourced,0,cold,True,independent,,,bmw:master
-353,Sunnyside Title Agency,Robert Viggiano · Co-Founder,201-518-0900,,,sourced,0,cold,True,independent,,,bmw:master
+353,Sunnyside Title Agency,Robert Viggiano · Co-Founder,201-518-0900,,https://www.linkedin.com/in/robert-viggiano-977b592/,sourced,0,cold,True,independent,,,bmw:master
 354,Landmark Title Agency Inc,Ralph C Bisesi · President/Founder,201-683-8300,info@landmarktitleagency.com,,sourced,0,cold,True,independent,,,bmw:master
 355,Heritage Financial Corporation,Tina Shah · Founder/CEO,201-876-2929,,https://www.linkedin.com/in/tina-shah-97a79256/,sourced,0,cold,True,independent,,,bmw:master
 356,EXIT On The Hudson Realty (Annette cell),Annette Rubin · Broker/Owner,201-424-1182,annetterubin@exitonthehudson.com,,sourced,0,cold,True,independent,,,bmw:master

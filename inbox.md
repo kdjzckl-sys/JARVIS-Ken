@@ -111,3 +111,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-06 18:34] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-06-markets-postclose.md (turns=13, cost=$2.4103)
 - [2026-08-06 20:06] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-08-06 20:08] clipping ingested (auto): **CogniFold: Always-On Proactive Memory via Cognitive Folding**
+- [2026-08-06 20:18] clipping ingested (auto): **Risk Is Not the Target: A Monotonic Framework for Evaluating Wildfire Operational Risk Signals**- [2026-08-07 12:05] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-08-06 20:27] [CLIP-REVIEW] **Tree of Thoughts as a Classical Heuristic Search Problem: Formal Foundations and Design Patterns** -- auto-ingest errored, run `/ingest 2026-08-06-tree-of-thoughts-as-a-classical-heuristic-search-problem-for` manually
