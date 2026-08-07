@@ -112,3 +112,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-08-07 12:36] clipping ingested (auto): **What Current AI Benchmarks Leave Unmeasured: Modality, Search, Citations, and Implications (for Safety Evaluations)**
 [2026-08-07T16:48:14.312Z] [P1] ultron escalation — jarvis + auctus + alt-ego: _runner.ps1 scan-then-lock TOCTOU: up to 15-min race window, confirmed 3 concurrent extro instances + $21 lost  Brief: JARVIS/wiki/raw/agents/vision/2026-08-07-atomic-writes-lost-update-toctou-file-state.md
 [2026-08-07 15:14] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-07-markets-preclose.md (turns=16, cost=$2.0598)
+[2026-08-07 16:29] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-07-markets-close.md (turns=19, cost=$1.7151)
