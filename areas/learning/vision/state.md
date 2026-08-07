@@ -42,3 +42,4 @@
 - 2026-08-04 — Unicode security in human-review controls — bidi overrides, zero-width and homoglyph attacks (Trojan Source, CVE-2021-42574) → wiki/raw/agents/vision/2026-08-04-unicode-security-human-review-controls.md (mode: dossier)
 - 2026-08-05 — Deterministic source-grounding post-check as prompt-injection containment for untrusted web content fed to an LLM extraction step — JARVIS/wiki/raw/agents/vision/2026-08-05-source-grounding-post-check-llm-extraction.md (mode: concept)
 - 2026-08-06 — App-level multi-tenancy on raw Postgres (no RLS): the null-tenant path MUST fail closed, not fall back to a shared DEFAULT_ORG_ID — JARVIS/wiki/raw/agents/vision/2026-08-06-app-level-multi-tenancy-fail-closed-tenant-resolution.md (mode: concept)
+- 2026-08-07 — Atomic writes and lost-update/TOCTOU races on file-backed state stores → wiki/raw/agents/vision/2026-08-07-atomic-writes-lost-update-toctou-file-state.md (mode: concept)

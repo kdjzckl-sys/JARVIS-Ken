@@ -52,6 +52,8 @@ Dynamic and contamination-resistant benchmarks, pre-specified multi-attempt thre
 - [[jarvis]] — meta-framework above the JARVIS multi-agent cluster; proxy-target divergence applies to every JARVIS quality gate on subagent output
 - [[auctus-systems-and-ops]] — three-layer reporting is a delivery design requirement for any Auctus LLM evaluation or safety scoring
 - [[llm-reward-hacking]] — Goodhart Instability Decomposition is the formal upstream theory; extends reward-hacking from a training-time phenomenon to a system-level framing
-- [[agentic-evaluation]] — EvalSafetyGap is the meta-framework above all 16 evaluation dimensions in [[agentic-evaluation]]
+- [[agentic-evaluation]] — EvalSafetyGap is the meta-framework above all 23 evaluation dimensions in [[agentic-evaluation]]
 - [[benchmark-contamination]] — stream 2 of the eight-stream taxonomy; concept stub spun from the same ingest
 - [[ai-governance-legitimacy]] — stream 8 maps onto governance legitimacy
+- [[modality-conditioned-evaluation]] — behavioral robustness layer (layer 2 of the three-layer evidence framework) empirically instantiated: API-only single-run evaluation systematically diverges from deployed Chat UI + search behavior (arXiv:2608.06202, paper #69, D23)
+- [[2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search]] — second source; empirical grounding for the behavioral robustness layer; access modality + search condition as required evaluation dimensions
