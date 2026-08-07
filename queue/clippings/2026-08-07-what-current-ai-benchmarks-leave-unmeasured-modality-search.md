@@ -2,7 +2,7 @@
 source_id: 2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search.md
 queued: 2026-08-07 12:36:43
-status: pending
+status: ingested
 ---
 
 # Brief: Benchmarks Obscure Behavioral Variation Across Modality and Search

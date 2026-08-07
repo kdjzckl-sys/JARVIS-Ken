@@ -109,3 +109,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-07 12:42] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-08-07-cie-board-is-a-judge-roster-and-the-advancement-sitemap.md (turns=3, cost=$8.4561)
 [2026-08-07 12:42] Vision→Ultron (Wire 2): atomic-writes-lost-update-toctou-file-state applies to jarvis + auctus + alt-ego — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-08-07-atomic-writes-lost-update-toctou-file-state.md
 [2026-08-07 12:43] vision ran — JARVIS/wiki/raw/agents/vision/2026-08-07-atomic-writes-lost-update-toctou-file-state.md (turns=13, cost=$4.6482)
+- [2026-08-07 12:36] clipping ingested (auto): **What Current AI Benchmarks Leave Unmeasured: Modality, Search, Citations, and Implications (for Safety Evaluations)**
+[2026-08-07T16:48:14.312Z] [P1] ultron escalation — jarvis + auctus + alt-ego: _runner.ps1 scan-then-lock TOCTOU: up to 15-min race window, confirmed 3 concurrent extro instances + $21 lost  Brief: JARVIS/wiki/raw/agents/vision/2026-08-07-atomic-writes-lost-update-toctou-file-state.md
