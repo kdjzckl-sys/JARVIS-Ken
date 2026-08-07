@@ -3,8 +3,9 @@ owner: stark
 verify: ultron
 gate: cmd `powershell -NoProfile -ExecutionPolicy Bypass -File bin/loops/gates/wall-street-os-smoke.ps1` exits 0
 require_checklist: true
-status: active
-gate_result: GO (2026-08-04) — all 10 gate checks PASS (tsc, lint, seed, wso-check, build, boot, /api/companies, /api/advisory/score, /login, /api/auth/providers). 13/15 boxes DONE: iteration-0 skeleton, offline verifier, DPI-wired, buyer-matching (2cd14a4), interactive CRM/pipeline (cece113), outreach draft-only (ea278ec), full capital-advisory G1-G7 + lender matching (8387cb8), lender seed DB (080e40c), SEC EDGAR connector (cc04eef), free-source connectors (SBA/CourtListener/WARN/Registry/USAspending — 0627129/355f61c/21f3494/0b2b629), roll-up moat heat detector + /rollup dashboard (108a664), sourcing pipeline (b2c9ea4), Auth.js OAuth shell (gate d2cec1d9), email-automation seam + /mail queue viewer (061ee70). STILL OPEN: Neon/Supabase, UI polish, Ultron audit. Ultron audit owed before any live/outbound surface ships (advisory routes + outreach LLM egress + pipeline mutations).
+status: done
+completed: 2026-08-07
+gate_result: GO (2026-08-04) â€” all 10 gate checks PASS (tsc, lint, seed, wso-check, build, boot, /api/companies, /api/advisory/score, /login, /api/auth/providers). 13/15 boxes DONE: iteration-0 skeleton, offline verifier, DPI-wired, buyer-matching (2cd14a4), interactive CRM/pipeline (cece113), outreach draft-only (ea278ec), full capital-advisory G1-G7 + lender matching (8387cb8), lender seed DB (080e40c), SEC EDGAR connector (cc04eef), free-source connectors (SBA/CourtListener/WARN/Registry/USAspending â€” 0627129/355f61c/21f3494/0b2b629), roll-up moat heat detector + /rollup dashboard (108a664), sourcing pipeline (b2c9ea4), Auth.js OAuth shell (gate d2cec1d9), email-automation seam + /mail queue viewer (061ee70). STILL OPEN: Neon/Supabase, UI polish, Ultron audit. Ultron audit owed before any live/outbound surface ships (advisory routes + outreach LLM egress + pipeline mutations).
 review: once
 
 Repo: `C:\Users\lionelke\Downloads\wall-street-os` (a NEW repo OUTSIDE JARVIS, sibling of
@@ -101,8 +102,8 @@ clearly labelled as such. No live email is ever sent - drafts/queue only, approv
       they are contacted; sell urgency "your sector is consolidating"). Emits a `fragmentation_fit` /
       `sponsor_fit` signal + a roll-up heat view on the dashboard. This join is the non-obvious edge no
       incumbent ships - it is why WSO beats a plain marketplace scrape.
-      DONE 2026-07-30 (commit 108a664): rollup-core.ts pure deterministic engine (cluster by industry×state,
-      heat score density+diversity+spread+recency, isBuyerRollupTarget ≥2co+≥2src, isSponsorActive
+      DONE 2026-07-30 (commit 108a664): rollup-core.ts pure deterministic engine (cluster by industryÃ—state,
+      heat score density+diversity+spread+recency, isBuyerRollupTarget â‰¥2co+â‰¥2src, isSponsorActive
       acquisition_activity from sec/sba, fragmentation_fit + sponsor_fit derived signals); rollup.ts
       server-only store integration; GET /api/rollup/heat; /rollup Roll-up Heat Map dashboard (KPI strip,
       hot clusters table, emerging watch list). wso-check rollup-core section all PASS. Gate: GO.
@@ -176,7 +177,7 @@ clearly labelled as such. No live email is ever sent - drafts/queue only, approv
       POST /api/mail/enqueue (idempotent per to+template, validates body); GET /api/mail/queue;
       /mail queue viewer (KPI strip + log table + body previews, dark premium aesthetic);
       Sidebar nav entry; Auth.js signIn event fires enqueueOnboardingSequence. No send verb
-      anywhere — structurally un-sendable. tsc clean, gate GO (-SkipBuild).
+      anywhere â€” structurally un-sendable. tsc clean, gate GO (-SkipBuild).
 - [x] **Neon/Supabase persistence** - promote the store abstraction to a real backend behind
       `WSO_BACKEND=neon|supabase|local` with a migration (RLS on, app-level org isolation, mirror Rev
       Engine's RLS/index style) + a stable dedupe unique index. Local stays the gate default.
