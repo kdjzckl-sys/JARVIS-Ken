@@ -2,8 +2,8 @@
 title: Benchmark Contamination
 type: concept
 created: 2026-08-04
-last_updated: 2026-08-06
-sources: [2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-06-the-yokai-learning-environment-tracking-beliefs-over-space-a]
+last_updated: 2026-08-07
+sources: [2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-06-the-yokai-learning-environment-tracking-beliefs-over-space-a, 2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search]
 tags: [ai-evaluation, benchmarking, contamination, data-leakage, goodhart]
 status: stub
 ---

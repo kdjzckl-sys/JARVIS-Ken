@@ -77,3 +77,15 @@ None in CRM.
   first-party; **no 2026-cycle posting exists yet**, so eligibility above is quoted from the
   2025 post and the 2026 dates are explicitly estimated. Scored 80, held at `watch`. Revisit
   2026-08-24 — the 2025 window was only three weeks wide.
+- 2026-08-07 — **Re-checked ahead of the 08-24 revisit date. New first-party finding: the
+  application route is LIVE.** `contrary.com/vp-apply` returns a **307 redirect** to
+  `applications.contrary.com/?program=Venture Partner Program` — Contrary's own applications
+  subdomain, and the redirect resolving means the route is wired, not archived. **But the
+  portal is JS-rendered and returns an empty body to fetchers**, so whether the 2026 cycle is
+  actually accepting submissions **cannot be confirmed by an agent.** Held at `watch`, score
+  unchanged at 80, dates still `estimated`.
+  **New escalation — a second 60-second browser check for Kenneth.** Open
+  `contrary.com/vp-apply`. If the form loads and accepts a 2026 cohort, this is an **80-scored
+  role with a ~3-week window** and it jumps the queue immediately. If it shows "closed" or a
+  waitlist, the 08-24 estimate holds and nothing is lost. **This is the cheapest high-value
+  action on the board after Pear.**

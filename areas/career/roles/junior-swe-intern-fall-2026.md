@@ -168,3 +168,4 @@ both sides of what they sell.
   (human-facing Ashby page is client-side rendered and does not fetch). Scored 75. Full packet
   drafted. Queued. Flagged the missing portfolio link as the binding gap for this role
   specifically.
+- 2026-08-07 — **Re-verified first-party via Junior's Ashby posting API.** "Software Engineering Intern — Fall 2026 — New York City" **still present and live** on the job board. Eligibility re-quoted unchanged: *"Currently pursuing a degree in Computer Science, Software Engineering, or a related field"*, work authorization list unchanged, **$40/hr** unchanged, free daily meals / MacBook / mentor / return-offer consideration unchanged. **No deadline stated** — confirmed again, so the rolling read holds. Score unchanged at 75, packet unchanged, stays in the queue. **The binding gap is still the missing public portfolio or repo link**, not the application.

@@ -1,0 +1,153 @@
+---
+name: Peter T. Wakiyama
+network: auctus
+entry: sourced
+role: Shareholder; Leader, AI Privacy and Cybersecurity Practice Group; Board of Directors Member — Flaster Greenberg PC
+firm: Flaster Greenberg PC
+how_kenneth_knows: ""
+how_met: cold
+status: cold
+sourced: 2026-08-07
+first_touch: ""
+planned_first_touch: 2026-08-12
+last_touch: ""
+next_touch: 2026-08-12
+priority: high
+pirate_overlap: false
+source_urls:
+  - https://www.flastergreenberg.com/people-Peter-Wakiyama.html
+  - https://njbiz.com/event/njbiz-2026-artificial-intelligence-panel-discussion/
+---
+
+# Peter T. Wakiyama
+
+## Gate fields
+
+| Field | Value |
+|---|---|
+| Full name | Peter T. Wakiyama |
+| Current firm | Flaster Greenberg PC |
+| Current seat | **Shareholder; Leader of the AI, Privacy, and Cybersecurity Practice Group; Board of Directors Member** — verbatim from `flastergreenberg.com/people-Peter-Wakiyama.html` (retrieved 2026-08-07, firm's own people page) |
+| Why-them | Flaster Greenberg's AI practice group is positioned to advise NJ/PA businesses on AI governance, IP, and adoption. Wakiyama leads that practice. The gap between "governance framework in place" and "AI system actually built" is exactly where Auctus operates. An attorney whose client just resolved their IP and regulatory questions now needs to tell that client who to call to build it. Wakiyama is that attorney. He was visible enough in the NJ AI space to be a named panelist on the NJBIZ 2026 AI panel (July 29, 2026) — nine days ago. The timing is real. |
+| Source URL | `https://www.flastergreenberg.com/people-Peter-Wakiyama.html` (retrieved 2026-08-07, firm's own people page, states title verbatim, email, LinkedIn, and practice description) + `https://njbiz.com/event/njbiz-2026-artificial-intelligence-panel-discussion/` (retrieved 2026-08-07, NJBIZ event page, confirms panelist role July 29 2026) |
+
+## Why this person matters
+
+The `auctus` lane has sourced two strong referral channels so far — Ndoro (NJSBDC,
+698 businesses/year) and Russo (CIANJ, 40k-subscriber publication). Both are
+chamber/development-center types. Wakiyama is a different category: **a practitioner
+advisor whose clients arrive pre-qualified on the decision to adopt AI.**
+
+The NJSBDC and CIANJ clients are businesses that may or may not be ready for AI.
+A law firm client who has just paid Flaster Greenberg to build their AI governance
+framework is, by definition, an operator who has already committed to adoption and
+has budget allocated. They arrive one step further down the funnel.
+
+**The referral relationship, if it works, would be durable.** Flaster Greenberg is
+not a one-client shop. Wakiyama launched the AI practice in June 2025, which means
+it is still building its client base — the window where a new practice lead is
+actively building ecosystem relationships is open now, and will narrow as the
+referral network solidifies around existing partners.
+
+**The trade.** What does Kenneth give? A specific implementation partner reference
+Wakiyama can hand to a client when they ask "who actually builds this?" — a
+question he is getting right now from every client who came in for the governance
+side. The give is that Auctus can be that answer. Whether it becomes one is
+Kenneth's job to demonstrate; this first email asks how the handoff works, not for
+a referral immediately.
+
+## Contact information
+
+| Channel | Value | Status |
+|---|---|---|
+| **Email** | `peter.wakiyama@flastergreenberg.com` | **Confirmed — published in readable text on firm's own people page. This is the primary channel.** |
+| LinkedIn | `https://www.linkedin.com/in/peter-wakiyama-1171a01b/` | Confirmed — published on firm's own page. Secondary to email. |
+| Phone | 267.817.1214 | Published. Not a send channel on first touch. |
+
+**No address construction. The email was read directly from the people page as-is.**
+
+## Hook expiry: August 19, 2026
+
+The NJBIZ panel was July 29, 2026. "I saw you on the NJBIZ AI panel" reads as
+timely for 3 weeks — approximately August 19. **After that, the reference shifts
+from fresh to belated.** The hook itself doesn't expire (the panel always happened),
+but the contextual freshness does. If Kenneth doesn't send by August 19, the hook
+should be rewritten to lead with the practice's work rather than the panel.
+
+**This is one of very few auctus contacts where the send date is constrained by
+hook freshness, not the queue.** It should go out before the other queued auctus
+drafts if possible.
+
+## Cadence
+
+`auctus` — 2–12 weeks once opened. Institutional pace expected from a law firm
+partner; do not expect a fast reply. One follow-up, then park.
+
+## Draft — first touch (email, send 2026-08-12)
+
+**Channel:** Email to `peter.wakiyama@flastergreenberg.com` — published, first-party.
+**~110 words.**
+
+**Hook expiry: 2026-08-19** — send before this date or rewrite the opening line.
+
+**Prerequisites to send: NONE.**
+
+**Subject: AI implementation referrals — Flaster Greenberg AI practice**
+
+> Peter — cold email, no mutual. I'm Kenneth Lionel, founder of Auctus Systems & Ops, an AI consultancy that implements AI workflow and operations systems for NJ and NY businesses.
+>
+> Saw you on the NJBIZ AI panel July 29 covering the governance and regulatory landscape. The gap I keep seeing: a client gets the governance framework right, then needs to actually build something and has no clear path to a technical partner.
+>
+> One question: when a client of yours is past the governance stage and ready to implement, how does that referral typically work — do they come with a partner already in mind, or do they usually need a recommendation?
+>
+> Kenneth Lionel | Auctus Systems & Ops
+
+**Trade check.** The question is one that Wakiyama has an answer to right now — he
+is actively building the practice and has live clients at exactly this stage. The
+ask does not request a referral; it asks how his current process works, which is
+useful intelligence for both parties. Kenneth's give is that if the answer is
+"they need a recommendation," he is offering to be considered for that role.
+
+**Honesty check.** Three claims: that Kenneth founded Auctus (true), that Wakiyama
+was on the NJBIZ panel July 29 (true — NJBIZ event page confirmed), and that the
+governance-to-implementation gap exists (true — this is documented in the auctus
+lane's prior sourcing). **Nothing is fabricated about a prior relationship or a
+claimed mutual.**
+
+## Follow-up trigger
+
+**If no reply by 2026-09-23** (6 weeks — institutional pace), one follow-up:
+
+> Peter — following up once, then I'll stop. If the handoff is typically "here's a firm I trust," I'm happy to provide context on what Auctus does and let you decide. If it doesn't usually come up, good to know that too.
+
+**If no reply by 2026-11-04** — park. Next touch only if Flaster Greenberg's AI
+practice publishes something specific that Auctus's work speaks to directly.
+**Do not send a third cold email.**
+
+**If he replies:** 24-hour rule. The correct second step is to offer to do a short
+call where Kenneth explains exactly what Auctus implements and for what type of
+client — not a pitch deck, a one-paragraph description.
+
+## Touchpoints
+
+- 2026-08-07 — Sourced from Flaster Greenberg's own people page (email confirmed first-party) and NJBIZ 2026 AI panel event page (July 29, 2026). Hook expiry August 19. Draft written, staged 2026-08-12. No contact yet.
+
+## Notes
+
+- **Office is in West Conshohocken, PA** — Flaster Greenberg serves NJ and PA
+  clients. The NJ/NY footprint gate applies to Auctus's client acquisition, not to
+  extro's referral-relationship building. The panel was NJBIZ (NJ-focused); his
+  practice advises NJ businesses. This is not a gate issue.
+- **Joined Flaster Greenberg in June 2025** — just over a year ago. He is still
+  building the practice's ecosystem referral network. That is precisely when a new
+  implementation partner relationship is easiest to establish.
+- **Do not describe Flaster Greenberg as an AI firm.** They are a law firm. Wakiyama
+  advises on the legal and governance side; the message must clearly position Auctus
+  as the implementation partner (builds the system), not a competing advisory.
+- **Flaster Greenberg also has their own NJBIZ event page for this panel:**
+  `flastergreenberg.com/events-NJBIZ-2026-Artificial-Intelligence-Panel-Discussion.html`
+  — confirms the firm considered this a marketing moment, which means Wakiyama's
+  name is currently associated with AI in their outward communications.
+- **Best Lawyers in America (Privacy and Data Security 2024–2026; Technology Law
+  2023–2026)** — recognized. Do not reference awards in the first email; it reads
+  as flattery and takes space.

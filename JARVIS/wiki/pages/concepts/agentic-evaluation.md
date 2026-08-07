@@ -3,7 +3,7 @@ title: Agentic Evaluation
 type: concept
 created: 2026-06-16
 last_updated: 2026-08-07
-sources: [2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-01-replicatorbench-benchmarking-llm-agents-for-replicability-in, 2026-07-01-dont-gamble-gamble-analytical-framework-adrs, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de, 2026-07-03-omnigaia-towards-native-omni-modal-ai-agents, 2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf, 2026-07-03-prescience-a-dataset-and-benchmark-for-scientific-forecastin, 2026-07-08-data-analysis-in-the-wild-benchmarking-large-language-models, 2026-07-08-an-experimental-design-approach-to-evaluating-agentic-ais-au, 2026-07-08-platonic-representations-for-poverty-mapping-unified-vision, 2026-07-08-when-assisting-one-disempowers-another, 2026-07-15-nesy-route-a-neuro-symbolic-benchmark-for-constrained-route, 2026-07-16-discovering-ordinary-differential-equations-with-llm-based-q, 2026-07-31-firstresearch-auditable-question-formation-for-llm-scientifi, 2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-04-the-self-correction-illusion-role-relabeling-gates-explicit, 2026-08-04-m3mad-bench-multi-dimensional-evaluation-of-multi-agent-deba, 2026-08-06-the-yokai-learning-environment-tracking-beliefs-over-space-a, 2026-08-06-risk-is-not-the-target-a-monotonic-framework-for-evaluating, 2026-08-07-benchmarking-the-benchmarks-evaluating-benchmarks-for-conver]
+sources: [2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-01-replicatorbench-benchmarking-llm-agents-for-replicability-in, 2026-07-01-dont-gamble-gamble-analytical-framework-adrs, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de, 2026-07-03-omnigaia-towards-native-omni-modal-ai-agents, 2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf, 2026-07-03-prescience-a-dataset-and-benchmark-for-scientific-forecastin, 2026-07-08-data-analysis-in-the-wild-benchmarking-large-language-models, 2026-07-08-an-experimental-design-approach-to-evaluating-agentic-ais-au, 2026-07-08-platonic-representations-for-poverty-mapping-unified-vision, 2026-07-08-when-assisting-one-disempowers-another, 2026-07-15-nesy-route-a-neuro-symbolic-benchmark-for-constrained-route, 2026-07-16-discovering-ordinary-differential-equations-with-llm-based-q, 2026-07-31-firstresearch-auditable-question-formation-for-llm-scientifi, 2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-04-the-self-correction-illusion-role-relabeling-gates-explicit, 2026-08-04-m3mad-bench-multi-dimensional-evaluation-of-multi-agent-deba, 2026-08-06-the-yokai-learning-environment-tracking-beliefs-over-space-a, 2026-08-06-risk-is-not-the-target-a-monotonic-framework-for-evaluating, 2026-08-07-benchmarking-the-benchmarks-evaluating-benchmarks-for-conver, 2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search]
 tags: [ai-evaluation, benchmarking, multi-agent, quality-control]
 status: stub
 ---
@@ -378,6 +378,29 @@ Abstract only — treat as preliminary pending full paper. Paper #67 in the JARV
 
 This extends the evaluation hierarchy to a **twenty-second dimension — benchmark internal quality meta-evaluation** (is the benchmark itself consistent, complex, and policy-covering enough to produce reliable evaluation signals?). Unlike the prior twenty-one dimensions (which evaluate agent performance, reasoning quality, retrieval, bias, capability domains, calibration, coordination paradigm, and evaluation-architecture integrity), this axis evaluates the *benchmark as the artifact under test* — one level of abstraction above the agent. See [[2026-08-07-benchmarking-the-benchmarks-evaluating-benchmarks-for-conver]] for the source.
 
+## Modality-Conditioned Evaluation: deployment-condition sensitivity (arXiv:2608.06202)
+
+Where the twenty-two-layer hierarchy above evaluates *how well agents reason, evaluate, coordinate, and perform across task domains*, arXiv:2608.06202 surfaces a failure mode upstream of all of them: **do the evaluation conditions match deployment conditions?**
+
+Most LLM safety and capability benchmarks evaluate under a single access modality (API), a single run, and no web search. These are evaluation artifacts, not deployment realities. An empirical audit comparing ChatGPT Chat UI vs. API with/without web search across 401 prompts from BBQ and SafetyBench (4,812 responses, 3 runs each) finds:
+
+- **Modality matters**: Chat UI responses were *less* accurate than API responses on both benchmarks with search disabled.
+- **Search conditions reverse findings**: enabling web search reduced accuracy by up to 8 percentage points and reversed modality performance trends for one benchmark.
+- **Single-run insufficiency**: repeated runs produced inconsistent responses in up to 21% of prompts — the distribution is not a point estimate.
+- **Citation grounding diverges**: different modalities ground answers in different citations — material for safety/accountability evaluations.
+- **Abstention behavior is inconsistent**: whether the model answers or refuses varies across modalities.
+
+**What makes this distinct from all prior dimensions**: the prior twenty-two layers evaluate *how well* agents perform and reason under some fixed evaluation setup. D23 evaluates whether that setup is valid — whether API-only, single-run, no-search evaluation conditions produce results that generalize to deployed Chat UI + search conditions. The answer is empirically no.
+
+**Relationship to adjacent dimensions**:
+- D11 (stochastic model-discovery experimental design) also addresses single-run insufficiency — D11 for stochastic coding agents, D23 for safety evaluations. Complementary.
+- D17 (EvalSafetyGap) identifies proxy-target divergence as the structural threat. D23 provides a concrete access-condition mechanism for that divergence.
+- D22 (benchmark internal quality) evaluates whether the benchmark design is reliable. D23 evaluates whether the *evaluation protocol* is deployment-representative. Both are pre-agent failure modes.
+
+**Design implication** (from the paper): safety evaluations should "systematically account for modality, multi-run consistency, search conditions, and response-level behaviors to better reflect how deployed AI systems behave in practice." Operationally: every JARVIS or Auctus evaluation must document access modality, search condition, run count, and consistency metrics. Abstract only — treat as preliminary. Paper #69 in the JARVIS multi-agent cluster.
+
+This extends the evaluation hierarchy to a **twenty-third dimension — modality-conditioned and search-conditioned evaluation** (do evaluation results hold across the access modality and search conditions under which the model is actually deployed?). See [[modality-conditioned-evaluation]] for the concept hub and [[2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search]] for the source.
+
 ## Connections
 
 - [[jarvis]] — dispatch architecture this concept applies to
@@ -425,3 +448,5 @@ This extends the evaluation hierarchy to a **twenty-second dimension — benchma
 - [[2026-08-06-risk-is-not-the-target-a-monotonic-framework-for-evaluating]] — founding source for D21; arXiv:2607.21597; DFE beats GRU/FARS on monotonic evaluation despite poor F1/IoU; paradigm shift from event-prediction to ordinal operational coherence
 - [[benchmark-contamination]] — sibling benchmark-reliability concern: contamination = proxy-target divergence under optimization; D22 = design-time internal quality failure; D20 = inter-benchmark generalizability failure — three orthogonal inputs to benchmark reliability
 - [[2026-08-07-benchmarking-the-benchmarks-evaluating-benchmarks-for-conver]] — founding source for D22; arXiv:2608.06329; reference-free LLM-judge framework assessing consistency / complexity / policy coverage of conversational-agent benchmarks; validated by human annotation agreement + controlled perturbation experiments
+- [[modality-conditioned-evaluation]] — concept hub for D23; access modality + search conditions + run-count as required evaluation reporting dimensions
+- [[2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search]] — founding source for D23; arXiv:2608.06202; Chat UI vs API modality + search enabled/disabled; accuracy shifts up to 8pp; modality trend reversal; 21% run-to-run inconsistency; paper #69 in JARVIS cluster

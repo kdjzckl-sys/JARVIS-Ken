@@ -2,7 +2,7 @@
 source_id: 2026-08-07-from-passive-mirrors-to-active-agents-holonic-digital-twins
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-07-from-passive-mirrors-to-active-agents-holonic-digital-twins.md
 queued: 2026-08-07 12:21:03
-status: pending
+status: ingested
 ---
 
 # Brief: Holonic Digital Twins for Real-Time Networked Physical AI

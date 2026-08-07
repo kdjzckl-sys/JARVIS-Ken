@@ -2,7 +2,7 @@
 employer: Battery Ventures
 role: Battery Ventures Fellowship
 lane: pe-vc
-status: unverified
+status: killed
 term: Summer (10 weeks)
 class_years: "undergraduate students — UNCONFIRMED, aggregator-only"
 eligible: unclear
@@ -10,8 +10,8 @@ location: Unconfirmed
 opens: ""
 closes: ""
 date_confidence: estimated
-score: 65
-score_note: Provisional. Undergraduate VC fellowship with reported $2.5k/week compensation — strong lane fit, but zero first-party evidence. Cannot queue until verified.
+score: 0
+score_note: KILLED 2026-08-07 — unverifiable. Three consecutive passes found zero first-party evidence that this program exists under this name. Not killed for being a bad fit; killed for failing the gate three times. Do not re-source.
 apply_url: ""
 source_urls: []
 lead_urls:
@@ -25,8 +25,24 @@ revisit: ""
 
 # Battery Ventures — Battery Ventures Fellowship
 
-> ⚠ **UNVERIFIED — aggregator evidence only.** `source_urls` is empty by design. Every
-> figure below is reported, not confirmed, and none of it is usable for planning.
+> ☠ **KILLED 2026-08-07 — UNVERIFIABLE. Do not re-source.**
+>
+> Three consecutive passes (08-01, 08-05, 08-07) failed to retrieve a single first-party
+> Battery Ventures page for a program by this name. `battery.com/fellows` returns **404**.
+> Every search result routes back to `superscout.co`, `internshiparena.com`, a BYU events
+> page or Glassdoor — leads, never sources.
+>
+> **This is not a judgment that the program is bad.** It is a judgment that the board should
+> stop spending passes on a role that has failed the five-field gate three times. An
+> aggregator echo with no first-party surface behind it is exactly the failure mode
+> `ROLE-SPEC.md` exists to prevent.
+>
+> **Reopen condition — one, and only one:** Kenneth supplies a working `battery.com` URL for
+> the program. Then it re-enters at `unverified` and gets one clean verification pass. Absent
+> that, no future pass touches this.
+>
+> Everything below is preserved as the historical record of what was claimed and never
+> confirmed.
 
 ## Why this fits (or doesn't)
 
@@ -59,6 +75,12 @@ a lead, never a source.
 None in CRM.
 
 ## Log
+- 2026-08-07 — **KILLED. Third verification attempt failed.** `battery.com/fellows` returns
+  **404**; a fresh search surfaced only `superscout.co`, `internshiparena.com`, a BYU Kennedy
+  Center events page from 2023 and a Darden program with a similar name. **Zero first-party
+  evidence after three passes.** Killed on unverifiability rather than fit, reason recorded
+  here so no future pass re-sources it from the aggregator lists that keep echoing it. Score
+  65 → 0. Reopen only on a working `battery.com` URL supplied by Kenneth.
 - 2026-08-05 — **Second verification attempt failed.** No first-party Battery Ventures
   fellowship or externship page surfaced; every result routes back to `superscout.co`,
   `internshiparena.com`, BYU's Kennedy Center events page or Glassdoor — all leads, none a

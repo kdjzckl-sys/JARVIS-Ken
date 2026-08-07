@@ -78,3 +78,4 @@ ask for a program that has not opened.
 - 2026-08-05 — Sourced and verified first-party (eligibility band and "applications will open
   in the fall 2026" quoted verbatim from goldmansachs.com). Scored 81. Held at `watch` because
   it is not open — timing is the only thing capping it. Revisit weekly from 2026-09-01.
+- 2026-08-07 — **Re-checked. Unchanged and still not open.** *"Applications will open in the fall 2026"*; eligibility band still *"Undergraduate students graduating between December 2028 - June 2029"* — his class, named exactly — with FICC and Equities (Sales and Trading) on the division list, and the program described as a five-month series completed during the second year of study. Score unchanged at 81. Held at `watch`. **This remains the highest career-vector item on the board and the single thing most likely to be missed.** Weekly checks begin 2026-09-01.

@@ -49,7 +49,105 @@ Never guess an email. Never invent a class year.
 | Jake Kohler | Bank of America | Vice President, **Business Manager** — the COO-side seat inside a business line. Not in BrokerCheck; single-source, see caveat | **'16** (Stillman) | drafted | — | Kenneth to send (**Draft AD** — judge ask, not a panel ask) | https://advancement.shu.edu/get-involved/business-mentorship-program.html |
 | Steven N. Catudal | Oliver Wyman | Associate — **seat honesty: this is financial-services strategy consulting, not a markets seat.** Logged because Oliver Wyman's core client base is exactly the banks whose trading and markets businesses the fund's analysts read about, and he is five years out | **'19** (Stillman) | sourced | — | fall first touch; behind Janiak and España | https://advancement.shu.edu/get-involved/business-mentorship-program.html |
 | Christopher Oelz | The GMS Group (municipal bond dealer, East Hanover, NJ) | VP. FINRA CRD 1216642, Active, industry start 1984 — **the only fixed-income dealer seat on Seton Hall's entire mentorship roster** | **'83** (Stillman) | **RESERVED — extro owns** | — | **NO PIRATE TOUCH.** `extro` sourced him 2026-07-31 and has a live first touch planned for 2026-09-10 (`areas/network/contacts/christopher-oelz.md`). A second, institutional approach from the same student in the same window would read as two people who do not talk to each other. Revisit only after extro's thread resolves | https://advancement.shu.edu/get-involved/business-mentorship-program.html |
+| Gabino Roche Jr. | **Saphyre** (Hoboken, NJ) — post-trade/pre-trade fintech; 105 patents, $18.7M Series A 2022, clients and investors include JP Morgan and BlackRock | CEO and Founder. **Career is the point: Managing Director of application development at the NEW YORK STOCK EXCHANGE** (driving the NYSE startup division toward a $1bn revenue goal); then **Senior Vice President, JP Morgan** (business-operations transformation); then product leadership at **Clarient**, the fintech consortium of JP Morgan, Goldman Sachs, State Street Global Advisors, Credit Suisse, Barclays Capital and **DTCC**, on an $80M budget. Earlier: McKinsey & Company | **'98** (Stillman — studied business technology) | drafted | — | Kenneth to send (**Draft AF** — judge ask). **Warmest judge-lane name in the file: he sits on the Stillman CIE Board of Advisors, whose members "serve as judges in CIE's three annual campus competitions," and Seton Hall names him specifically as a frequent Pirates Pitch judge and student mentor** | https://advancement.shu.edu/honoree-profile-gabino-and-stephen-roche.html · https://www.shu.edu/innovation-and-entrepreneurship/advisors.html |
+| Justin Ihnken | **Enorra_** (SaaS fintech venture) — **Copenhagen, Denmark, so the ask is Zoom-only and the timezone is load-bearing** | CEO and Co-Founder. **The seat history is the best-matched in this entire file: began in institutional banking in Manhattan's financial district focused on FIXED INCOME TRADING AND INTEREST RATE DERIVATIVES**, then joined **A.P. Møller-Mærsk group treasury, responsible for interest-rate risk and derivative trading across the company's $10 BILLION debt portfolio.** Then entrepreneurship: CEO and co-founder of QNTM Labs (Forbes 30 Under 30, 2022; EY Entrepreneur of the Year finalist 2023) | **B.S. Mathematical Finance, Stillman — KENNETH'S OWN DEGREE.** Class year **CONTESTED '14 vs 2017 — assert nothing**, see the note below | drafted | — | Kenneth to send (**Draft AG** — 30-min Zoom talk). Also a **CIE Board of Advisors member since Dec 2024**, a role that explicitly includes guest lecturing and judging | https://www.shu.edu/business/news/two-dynamic-alumni-entrepreneurs-join-cie-board-of-advisors.html · https://advancement.shu.edu/honoree-profile-justin-ihnken.html |
+| Tanya Kitaigorovski | **Intercontinental Exchange (ICE)** — operates 12 regulated exchanges and clearing houses, plus mortgage technology, data and listing services | Associate Attorney. **Exchange-side, tier 5 — the most under-asked band on the target list.** US military veteran; former president of Seton Hall Law's Student Veteran Association. Interned at **CBOE Global Markets** during law school | **J.D. '18, Seton Hall LAW — not Stillman.** No draft may imply a Stillman tie. Transferred in as a 2L | drafted | — | Kenneth to send (**Draft AH** — judge ask). **Freshness: the profile page carries no date and says "currently employed" — re-check the seat the week of the send** | https://advancement.shu.edu/law/alumni-profile-tanya-kitaigorovski.html |
+| Frank Cannone | Gibbons P.C. | Chair of the Corporate Department and Executive Committee member. Built and led the Corporate Group to **nearly 1,000 transactions totalling billions of dollars**; six consecutive years on the Dow Jones "Most Active Law Firms" lists in **private equity transactions**; the firm's practice is described as a "strong capital markets-based approach to corporate practice." NJBIZ 2020 Influencers Power List: Lawyers | **J.D. '91, Seton Hall LAW — not Stillman** | sourced | — | fall first touch. **Seat honesty: this is transactional/PE deal law, not a markets seat** — the De Almeida band. He is also **Vice Chair of the Stillman CIE Board of Advisors**, i.e. a documented volunteer judge. Behind Roche and Ihnken, not beside them | https://www.shu.edu/innovation-and-entrepreneurship/advisors.html · https://advancement.shu.edu/honoree-profile-frank-cannone.html |
 | Dennis De Almeida | Brighthouse Financial | Managing Corporate Counsel — runs legal for the company's **$120 billion general account**. Prior: Simpson Thacher & Bartlett (rotated PE fund formation, M&A and capital markets, settled in private funds); summer associate on **MetLife's investments law team** | **Double alumnus** — B.S. Finance, minor Legal Studies, '11 (Stillman) + J.D., Seton Hall Law | drafted | — | Kenneth to send (Draft R) | https://www.shu.edu/leadership/news/in-focus-with-dennis-de-almeida.html |
+
+## 2026-08-07: four verified adds — and the file finally has a JUDGE-LANE door, which is what it was short of
+
+**Four names cleared the gate. Below the 5–10 target and reported as-is; nothing was padded.** Two
+brand-new Seton Hall document families were opened this pass and both produced. The important
+finding, though, is not any single name — it is that **three of the four are documented, current,
+unpaid judges of Seton Hall student pitch competitions**, and the fund has a judged-pitch event
+with zero confirmed judges and two unsent invites.
+
+### The finding: the Stillman CIE Board of Advisors is a roster of people who already judge pitches
+
+`shu.edu/innovation-and-entrepreneurship/advisors.html` prints the **Center of Innovation and
+Entrepreneurship Board of Advisors** — 17 members, most as `Name 'YY` + title + firm. The load-bearing
+sentence is not on that page but on Seton Hall's own December 2024 announcement about it:
+
+> "Board members serve as mentors and coaches to student entrepreneurs, guest lecture in classes and
+> at skills workshops, and **serve as judges in CIE's three annual campus competitions** — the Pirates
+> Pitch Startup Competition, Pirates Pitch for High School Students, and the SHU Hult Prize Foundation
+> Social Impact Startup Competition."
+
+**That is a stronger warmth signal than a panel appearance, and it is the first time this file has had
+one that matches the ask verb exactly.** Every "warm" name in this CRM is warm because they once sat on
+a *panel*. These people have a standing, current, unpaid commitment to **judging student pitches at
+Seton Hall**. The Hall Street Fund's judged stock-pitch round is the same verb with a different asset
+class. Nothing is being asked that they have not already agreed to do repeatedly.
+
+**Correction to a standing claim in `unverified.md`.** The 2026-07-31 note declared the **Center for
+Entrepreneurial Studies Advisory Board** worked and dry — *"all 14 appointees have class years, and
+not one is in a markets seat."* That read was defensible from the roster line alone and it is now
+wrong in two ways. **(1) The board turned over**: Ihnken joined in December 2024, after that read.
+**(2) The roster line hides the career.** Gabino Roche's line says only "CEO & Founder, Saphyre" —
+it does not say he was a **Managing Director at the New York Stock Exchange**, an **SVP at JP Morgan**,
+and a product lead at the **JPM/Goldman/State Street/Credit Suisse/Barclays/DTCC consortium**. That is
+in the *honoree profile*, a different document. **The rule: on any Seton Hall roster, a bare
+"Founder, <company>" line is not a seat assessment. Read the matching profile page before declaring a
+name out of scope.** This is the same failure shape as the Martinez rule, pointed the other way.
+
+### The other new family: `advancement.shu.edu/law/alumni-profile-*` — 33 pages, never opened
+
+Prior passes read the Law **Alumni Council** and declared the law vein closed. There is a **separate
+family of 33 individual law alumni-profile pages**, enumerated from `advancement.shu.edu/sitemap.xml`,
+which no pass had touched. All 33 were read this pass. **The population is litigators, in-house
+counsel, judges, prosecutors and military JAG — and exactly one exchange-side seat**, which is
+**Tanya Kitaigorovski '18 at Intercontinental Exchange**. Hit rate 1-in-33; the family is now
+closed by enumeration and does not need re-reading. Its useful by-product is a second name:
+**Jill Bier '07**, named in Kitaigorovski's own profile as an attorney she worked with **at CBOE
+Global Markets** — logged in `unverified.md`, because the profile establishes where Bier *was*, not
+where she is.
+
+### The four adds, and why each is asked the way it is
+
+- **Gabino Roche Jr. '98 — CEO and Founder, Saphyre; ex-MD at the NYSE, ex-SVP at JP Morgan, ex-Clarient.**
+  The strongest market-structure seat added to this file since Grier, and the only one that is
+  simultaneously **NJ-based (Hoboken), currently volunteering, and a named recurring Seton Hall judge.**
+  His "why them" writes itself and nobody else in this CRM can give it: this fund's analysts pick a
+  name, hit a button, and have no idea what happens next. Roche built the company that digitises
+  exactly that — account onboarding and pre-trade setup between brokers, custodians and investment
+  managers. **Draft AF, the judge ask**, because judging is the cheapest format on the standing list
+  and it is the thing he already does. If he says yes, he is also the best Nov 4 upgrade in the file.
+- **Justin Ihnken — CEO and Co-Founder, Enorra_; B.S. Mathematical Finance, Stillman.** Fixed income
+  trading and interest rate derivatives in Manhattan out of school, then **interest-rate risk and
+  derivative trading across A.P. Møller-Mærsk's $10 billion debt portfolio.** No one in this file has
+  held a corporate-treasury rates seat, and no one else in it holds **Kenneth's own degree**. He is in
+  **Copenhagen**, so Zoom was the only option and the expensive version was never on the table —
+  but the timezone is a real constraint and **Draft AG offers a morning-ET slot rather than the 6 p.m.
+  Bethany Hall pattern**, because 6 p.m. ET is midnight in Denmark. That one line is the difference
+  between a considered invite and a mail merge.
+- **Tanya Kitaigorovski '18 — Associate Attorney, Intercontinental Exchange.** Tier 5, exchange-side,
+  the band the target list calls under-asked and most likely to say yes. **ICE is the second
+  exchange-side name in the file after Roche and the two are complementary**, not duplicative: he is
+  the plumbing between firms, she is inside the venue itself. **Draft AH, the judge ask** — the correct
+  opening ask for a junior seat with no prior yes on record. **Law tie, not Stillman; no draft may
+  imply otherwise.**
+- **Frank Cannone, J.D. '91 — Chair of the Corporate Department, Gibbons P.C.** Logged with the seat
+  stated honestly: **PE and M&A transactional law is not a markets seat.** He is here because he is
+  **Vice Chair of the CIE board** (so a documented judge), because his group is ranked six years running
+  on the Dow Jones private-equity league tables, and because the De Almeida precedent says the deal
+  lawyer is a genuinely different talk. **Sourced, not drafted** — behind Roche and Ihnken.
+
+### Class-year conflict on Ihnken — the FOURTH documented instance. Do not "fix" it.
+
+Seton Hall's **CIE announcement (Monday, December 9, 2024)** prints him twice as **"Justin Ihnken, '14."**
+Seton Hall's **own honoree profile** headlines him as **"Justin Ihnken '17"** and its body text says
+*"After earning a B.S. in mathematical finance at the Stillman School in 2017."* Two Seton Hall
+publications, two years, and this time the *body* and the *headline* agree with each other and
+disagree with a different Seton Hall page — so the 2026-07-31 "the body wins" tiebreak does not
+resolve it.
+
+This is the fourth time the university has contradicted itself on one alum's class year, after
+**Glory ('87 vs '91)**, **Lovelette (headline '95 vs body '85)** and **Felbinger ('11 vs '12)**. The
+standing rule holds and is now unambiguous: **when Seton Hall contradicts Seton Hall, assert nothing.**
+The gate is still satisfied — the tie is a Stillman B.S. in Mathematical Finance with an approximate
+year of 2014–2017 — and **Draft AG names no year at all.** It leads with the degree programme, which
+is the part both sources agree on and the part that actually matters to the room.
 
 ## 2026-08-06: the Stillman mentor roster is PUBLIC — the Route 1 ask has been sitting on a URL
 
@@ -689,6 +787,159 @@ sourced numbers that make the Hall Street Fund a real institution in one line:
 Use the AUM and the CFA Research Challenge record. "A student fund with $155k of
 real money and four CFA Research Challenge titles" is a room worth an alum's
 evening. "Our investment club" is not.
+
+## Drafts written 2026-08-07 — AE, AF, AG, AH. NOTHING HAS BEEN SENT. Kenneth sends every one.
+
+**Why none of these four is a Nov 4 panel invite.** Nov 4 has **twelve** written, unsent invites. The
+last three runs each added another and the outbox did not move. An eleventh individual panel note is
+the same mistake a fourth time. **All four of these drafts go to the judged stock-pitch round instead**,
+which needs **one** yes rather than three, has no fixed date so it cannot be scheduled against, and —
+as of today — has three invitees who **already judge student pitch competitions at Seton Hall as a
+standing commitment.** That is the first time any event in this file has been offered to people whose
+demonstrated prior yes is the same verb as the ask.
+
+**Draft AE is the priority send and it is not an alumni ask.** It is the second institutional door this
+file has found, after Dorothy Lee, and like hers it can produce more than one yes from one email.
+
+---
+
+### Draft AE — Susan Scherreik, Founding Director, Center of Innovation and Entrepreneurship, Stillman
+
+- **Channel: email.** **`pirate` has not recorded an address and has not constructed one.** The CIE
+  contact details are published on `shu.edu/innovation-and-entrepreneurship/` — Kenneth copies the
+  address off the live page. Do not pattern-guess it.
+- **Suggested send date: Mon Aug 10, 2026** — the same day as Draft AA to Advancement. Different
+  office, different ask, no collision. Both are internal, both are cheap, and both can return more
+  than one name.
+- **Not a cold email and not a favour.** She runs a board whose members are, in Seton Hall's own
+  words, there to judge campus competitions. This asks her to point that machinery at one more round.
+
+> Subject: Hall Street Fund — a judged stock-pitch round, and two of your board members
+>
+> Ms. Scherreik,
+>
+> I'm an equity research analyst and freshman ambassador with the Hall Street Fund, Seton Hall's student-managed investment fund. We run a $155,000 live book out of the Center for Securities Trading, and the programme has four CFA Institute Research Challenge championships.
+>
+> We're putting an outside judge in front of our analysts this fall: one 30-minute round on Zoom, three pitches, the judge asks whatever they want, no prep and no deck. It's the cheapest thing we can ask of anyone and it's worth more to the analysts per minute than a career talk, because it's feedback on the actual work.
+>
+> Your board already does this three times a year. Two members in particular are a direct fit and I'd rather be introduced than arrive cold:
+>
+> - **Gabino Roche '98** — he ran application development at the New York Stock Exchange and led product at Clarient, the JP Morgan/Goldman/State Street/DTCC consortium, before founding Saphyre. Our analysts pick a name, hit a button, and have no idea what happens next. He built the thing that happens next.
+> - **Justin Ihnken** — he came out of the Mathematical Finance programme I'm in, traded fixed income and rate derivatives in Manhattan, then ran interest-rate risk across Mærsk's $10 billion debt book. Nobody on our side has met a corporate-treasury rates seat.
+>
+> Two questions. Would you introduce me to either of them for this? And is a judged pitch round something CIE would consider running jointly with the fund — the format is yours, the securities are ours.
+>
+> If the answer is that these asks should go through Stillman's finance department rather than CIE, tell me and I'll take it there instead.
+>
+> Kenneth Lionel
+> Equity Research Analyst and Freshman Ambassador, Hall Street Fund
+> Stillman School of Business, Class of 2029
+
+**Follow-up trigger — no reply by Mon Aug 24 → one short follow-up, then stop.** If nothing by
+**Sept 8**, send Drafts AF and AG cold as written and log the internal route as unproductive. Do not
+send a third email to a director in the first month of term.
+
+---
+
+### Draft AF — Gabino Roche Jr. '98, Saphyre — judge one stock-pitch round.
+
+- **Channel:** LinkedIn connection note (no public personal email; Saphyre publishes a company
+  address only, and a company contact form is not a channel for this).
+- **Suggested send date: Wed Aug 19, 2026**, with the judge batch (Z, AD) — and **only if Draft AE has
+  not already produced an introduction.** A warm intro from Scherreik beats this note outright; do not
+  spend the cold approach while the warm one is live.
+- **Character count: 287 / 300.**
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155k live book. You judge Pirates Pitch for CIE. Would you judge one 30-min stock-pitch round on Zoom this fall? Our analysts pick names and defend them, and none of them knows what happens after they hit the button.
+
+**What it deliberately does not do.** It does not name the NYSE, JP Morgan or Clarient — those are
+twenty-year-old seats and leading with them reads as a scraped résumé. It does not restate his Saphyre
+title. The "why you" is **the judging he already does**, which cannot go stale, and the closing line is
+a true statement about the fund's own ignorance rather than flattery about him. It also does not assert
+his class year, because the roster that carries his current title prints none and the profile that
+prints '98 is undated.
+
+**Follow-up trigger — no reply by Wed Sept 2 → send Draft AF2** (one follow-up only, then stop):
+
+- **Character count: 219 / 300.**
+
+> Following up once on the pitch round - 30 minutes, Zoom, no prep, you hear three pitches and ask whatever you want. If judging isn't for you, 20 minutes with two of our analysts is just as useful. A no is a fine answer.
+
+**No reply by Sept 16 → log `quiet`, next touch spring.** Do not send a third.
+
+**If he accepts:** he is the best Nov 4 upgrade available. He is in **Hoboken**, so Bethany Hall is
+genuinely reachable, and a market-structure seat next to Grier's distribution seat is the strongest
+two-chair combination this file can assemble. Ask *after* the judging round, never in the same note.
+
+---
+
+### Draft AG — Justin Ihnken, Enorra_ — 30-minute Zoom talk on running rate risk.
+
+- **Channel:** LinkedIn connection note.
+- **Suggested send date: Wed Aug 19, 2026.**
+- **Character count: 278 / 300.**
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155k live book. I'm in the Mathematical Finance program you came out of. Would you do 30 min on Zoom this fall on running rate risk across a $10bn debt book? Morning ET, so it's your afternoon in Copenhagen.
+
+**Why this one is written differently, and why the last clause is the most important part of it.** He
+is in **Denmark, six hours ahead**. The fund's house format is 6:00–7:00 p.m. in Bethany Hall, which is
+**midnight in Copenhagen.** Every other draft in this file offers "Bethany Hall or Zoom" and would, sent
+to him, be asking him to work at midnight without noticing. Naming the timezone accommodation in the
+first note is the single cheapest way to prove the invite was written for one person.
+
+Two other deliberate choices. It **asserts no class year** — Seton Hall prints both '14 and '17 for him.
+And it opens on **the degree programme rather than on seniority**: he is roughly nine years out, so
+seniority framing would read false, and "I'm in the program you came out of" is both true and the most
+specific thing a freshman can honestly say to him.
+
+**Follow-up trigger — no reply by Wed Sept 2 → send Draft AG2:**
+
+- **Character count: 223 / 300.**
+
+> Circling back once - 30 minutes on Zoom, no deck, morning ET. If a talk is too much, judging one 30-minute stock-pitch round does the same job for our analysts. If neither fits this semester, say so and I'll leave it there.
+
+**No reply by Sept 16 → log `quiet`, next touch spring.**
+
+---
+
+### Draft AH — Tanya Kitaigorovski '18, Intercontinental Exchange — judge one stock-pitch round.
+
+- **Channel:** LinkedIn connection note.
+- **Suggested send date: Wed Aug 26, 2026** — a week behind AF and AG so three judge threads do not
+  land in the same reply week for a lane that only needs one yes.
+- **Character count: 274 / 300.**
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155k live book, four CFA Research Challenge titles. Would you judge one 30-min stock-pitch round on Zoom this fall? Nobody here has heard what the exchange on the other side of their order actually does.
+
+**What it deliberately does not do.** It does not say "as a fellow Pirate" and it does not reference
+Stillman — **her degree is from Seton Hall Law**, and a note that implies the business school to a law
+alumna is the Leone/Rocha rule being broken. It does not restate her ICE title, because her profile
+page is undated and says only "currently employed." And it does not mention her military service or
+her Student Veteran Association presidency: both are on the public record, neither is relevant to a
+pitch round, and leading with someone's service to get a business meeting is the kind of thing that
+reads as research rather than interest.
+
+**Follow-up trigger — no reply by Wed Sept 9 → send Draft AH2:**
+
+- **Character count: 216 / 300.**
+
+> Following up once - 30 minutes, Zoom, no prep, three pitches and you ask whatever you want. If judging isn't for you, 20 minutes with two of our analysts is just as useful. A no is a fine answer and I won't chase it.
+
+**No reply by Sept 23 → log `quiet`, next touch spring.**
+
+---
+
+### Standing note attached to AF, AG and AH
+
+`[FILL: N]` — the analyst headcount — is deliberately absent from all three. These are 300-character
+notes and the headcount is the first thing to cut when the AUM figure is already carrying the "this is
+a real room" job. **It is still missing from the long-form drafts (AA, AE) for the ninth consecutive
+run**, and it is still one number Kenneth already knows.
+
+If a real email address arrives in any of these threads, the long-form version is the same content in
+five sentences: the fund and its AUM, the format and duration, the audience number, the one specific
+reason it is them, the cheaper fallback, and the one-line out. **Do not construct an address from a
+name and a firm domain to get there faster.**
 
 ## Drafts written 2026-08-06 — AA, AB, AC, AD. NOTHING HAS BEEN SENT. Kenneth sends every one.
 

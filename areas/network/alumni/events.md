@@ -212,6 +212,99 @@ at risk: nothing structural - THREE independent Seton Hall panel precedents now 
          13 weeks to Nov 4 as of 2026-08-03, and zero invites out.
 ```
 
+## 2026-08-07 — THE BINDING CONSTRAINT, in one line
+
+**Nov 4 is 12.4 weeks out, needs 3 panelists, has 0 confirmed and 0 invites sent — and the Aug 12 send
+date on Drafts W, X, Y, AB and AC is FIVE DAYS AWAY.** That is the whole report. Twelve panel invites
+exist for one evening and the outbox has not moved in four consecutive runs.
+
+**This run deliberately added nothing to Nov 4.** All four new drafts (AE, AF, AG, AH) go to the judged
+stock-pitch round, and the reason is a fact that did not exist in this file yesterday: **the judge lane
+now has invitees whose documented prior yes is judging student pitch competitions at Seton Hall as a
+standing commitment**, not sitting on a panel once. See below.
+
+Three things to hold together:
+
+1. **Aug 12 is the last date that matters this month.** Past Labor Day, a securitized-products
+   salesperson's and a bulge-bracket director's September are gone and Nov 4 becomes a two-chair evening.
+2. **`[FILL: N]` is empty for the ninth consecutive run.** One number. Ten seconds.
+3. **The judge lane now has four invites (Z, AD, AF, AH) and one internal route (AE), and it needs one
+   yes.** If Nov 4 fails entirely, this is what still puts an alum in front of the analysts this term.
+
+## NEW — the judge lane has a door, and it is the best-matched warmth signal in the file (added 2026-08-07)
+
+```
+### Hall Street Fund - Judged Stock-Pitch Round - fall 2026, date open
+format: pitch-judging (1-2 external alumni judges, remote)
+duration: 30 min
+location: Zoom
+audience: [FILL: N] Hall Street Fund analysts pitching names into a $155k live book
+need: 1 judge (2 is better - the analysts get a disagreement to watch)
+confirmed: none - Drafts Z, AD, AF, AH written, plus AE to Stillman's CIE. NOTHING SENT.
+at risk: almost nothing. No room, no date negotiation, no travel, no prep for the judge.
+```
+
+**What changed.** Seton Hall's Stillman **Center of Innovation and Entrepreneurship (CIE)** runs a
+**Board of Advisors** — 17 members, published at `shu.edu/innovation-and-entrepreneurship/advisors.html`
+— and Seton Hall's own December 2024 announcement states that board members *"serve as judges in CIE's
+three annual campus competitions"*: the Pirates Pitch Startup Competition, Pirates Pitch for High School
+Students, and the SHU Hult Prize Social Impact Competition. Three of them are now in `pipeline.md`:
+**Gabino Roche Jr. '98** (Saphyre; ex-MD, New York Stock Exchange), **Justin Ihnken** (Enorra_; ex-fixed
+income and rate derivatives, then Mærsk group treasury), and **Frank Cannone, J.D. '91** (Chair,
+Corporate Department, Gibbons).
+
+**Why this outranks every panel precedent in this file.** Five documented Seton Hall panel precedents
+are recorded below, and every "warm" name in the CRM is warm because they sat on a panel *once*. These
+three have a **standing, current, recurring, unpaid commitment to judging student pitches at this
+university.** The ask is the same verb with a different asset class. That is the closest match between
+a demonstrated prior yes and a proposed ask that this file has ever had — and it lands on the
+**cheapest format on the standing list**, not the fourth-cheapest.
+
+**Sequencing, and this matters more than the individual notes.** **Draft AE goes to Susan Scherreik,
+CIE's founding director, on Mon Aug 10** — the same day as Draft AA to Dorothy Lee in Advancement. It
+asks for an introduction to two named board members *and* asks whether CIE would co-run a judged round
+with the fund. One reply can fill the lane. **Drafts AF and AG go out Aug 19 only if AE has produced
+nothing** — a warm introduction from the director of the board they sit on beats a cold LinkedIn note
+outright, and spending the cold approach while the warm one is live wastes the better channel.
+
+**Two Route 1 asks this surfaced, both well-shaped and neither on the web:** the **Pirates Pitch judge
+roster** (18 CIE pages describe the competition in detail and name no judges), and the **Seton Hall Law
+Board of Visitors** roster (35–50 alumni; no public page exists). A list of people who have judged
+student pitches at Seton Hall is the single best-shaped document this event could receive.
+
+## A second Advancement routing door (added 2026-08-07)
+
+`advancement.shu.edu/connect/young-alumni-club-executive-board.html` publishes the **Young Alumni
+Council** executive board and 16 general members. It prints **no firms and no titles**, so it is not a
+sourcing surface — but it has three properties the fund can use:
+
+- A named committee for exactly this work: **Co-Chairs, Experience & Volunteer**.
+- A named staff owner: **Nicole Caldera, Assistant Director of Affinity and Volunteer Engagement**, with
+  a published office email and phone. `pirate` has recorded neither and constructed neither; Kenneth
+  copies the address off the live page. **Do not put a phone number in a first contact.**
+- A population that is **five to ten years out** — the cohort with the least to lose from saying yes and
+  the most relevant answer to "what did you do in your sophomore year."
+
+**The right ask here is a networking night, not a speaker slot.** The fund has never offered one and
+the Council exists to convene young alumni. This is a third internal door after Advancement (Dorothy
+Lee) and CIE (Susan Scherreik) — **not drafted this pass on purpose**, because three unsent internal
+emails is already two too many and a fourth would repeat the roster-grows/outbox-doesn't pattern.
+
+## A correction to the CFA Research Challenge entry (added 2026-08-07)
+
+`unverified.md` records the CFA Challenge preview articles as productive because they name the team's
+**industry mentors**. That stands, and the faculty side has now changed twice: Professor **Anthony
+Loviscek** retired, **Anthony Garcia, M.B.A.** took the advisor seat for one year, and the most recent
+Seton Hall article on the New York Local Finals win names **Droussiotis** as the advisor, quoting him
+that *"the CFA Research Challenge mirrors the work of a professional buy-side analyst."*
+
+**Why this belongs in the events file.** The CFA Challenge faculty advisor is the internal person who
+deals with the competition's **industry judges** every year — which is precisely the roster the judge
+lane needs. The Riley retirement flag below means the fund's assumed internal ally may not be available;
+**this is the successor relationship to build**, and it is a better-matched one for a research fund than
+Riley ever was. Kenneth should confirm the current advisor by name before relying on it.
+Source: https://www.shu.edu/business/news/win-at-ny-local-finals-cfa-institute-research-challenge.html
+
 ## 2026-08-06 — THE BINDING CONSTRAINT, and it changed shape today for the first time
 
 **Nov 4 is 12.6 weeks out, needs 3 panelists, has 0 confirmed and 0 invites sent. Ten drafts now
