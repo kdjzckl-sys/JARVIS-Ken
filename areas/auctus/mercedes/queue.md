@@ -17,6 +17,7 @@
 > reality-grounded steers). Consumed entries get `# `-commented like any other.
 
 <!-- Rolls-steered industries land here. Empty until the first weekly steer. -->
+NJ residential brokerage — CCO town data verification pass: enumerate and verify which NJ municipalities require a full Certificate of Continued Occupancy (CCO) vs smoke/CO cert only across Bergen, Morris, Essex, Union, Middlesex, Monmouth, Passaic, Somerset. Confirmed counts for Bergen (70 towns) and Morris (39) and Essex (22) already in Aston brief; verify these figures against primary sources (municipal codes, NJ DCA, county building dept directories) and complete the remaining counties. This is a DATA VERIFICATION task, not a gap scan — output is the per-town CCO/smoke-only split that backs the "free rule sheet" offered in Aston's 2026-08-07 TownDesk LinkedIn post. PREREQUISITE: post cannot go live without this data existing as a verified, sendable artifact. [chairman 2026-08-07]
 NY outer-ring residential brokerage — Fair Housing Ledger / DOS first-contact disclosure (Nassau, Suffolk, Westchester, Rockland, Orange, Putnam)  [rolls 2026-07-29]
 Independent P&C insurance agencies (NJ/NY suburban, 3–8 producers, commercial lines) — renewal automation gap; Aston copy already done (2026-08-02-insurance-renewal-tracking.md); BMW to source leads after monthly spend limit resets  [chairman 2026-08-05]
 
