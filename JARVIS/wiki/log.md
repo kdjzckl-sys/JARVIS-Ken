@@ -8,6 +8,15 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-08-06] ingest | Risk Is Not the Target: A Monotonic Framework for Evaluating Wildfire Operational Risk Signals (arXiv:2607.21597)
+
+- Source: `raw/web/2026-08-06-risk-is-not-the-target-a-monotonic-framework-for-evaluating.md`. arXiv:2607.21597v2 (cs.AI, 2026-08-06). Author(s) not in clip. Abstract only. URL: https://arxiv.org/abs/2607.21597.
+- New pages: `pages/sources/2026-08-06-risk-is-not-the-target-a-monotonic-framework-for-evaluating.md` (source, stub); `pages/concepts/monotonic-evaluation-framework.md` (concept stub — ordinal coherence evaluation criterion for continuous risk/priority signals).
+- Touched: `[[agentic-evaluation]]` (added source to frontmatter; added D21 section — monotonic ordinal coherence evaluation; updated source count 20→21; added [[monotonic-evaluation-framework]] and source links to ## Connections). `[[auctus-systems-and-ops]]` (added source to frontmatter; added 16th delivery checklist surface bullet to ## Web research: upstream signal quality gate for LLM-augmented hybrid builds; FARS finding). `[[jarvis]]` (added source to frontmatter; added paper #66 bullet in ## Sources). `index.md` updated (new source row at top; new concept row [[monotonic-evaluation-framework]]; [[agentic-evaluation]] entry updated to 21-dimension hierarchy + D21 + source count 20→21).
+- Load-bearing claims: **"A good risk model does not predict fires accurately, but one whose ordinal scale meaningfully explains operational dynamics."** Paradigm shift from F1/IoU event-prediction accuracy to monotonic ordinal coherence with operational load. FARS (LLM-augmented hybrid multi-agent system) "inherits and reveals the structural limitations of upstream signals rather than correcting them" — LLM reasoning cannot substitute for upstream signal quality. Abstract only.
+- §4a connection check: source page links [[auctus-systems-and-ops]] (entity) ✓, [[jarvis]] (entity) ✓. Both entity pages back-reference source in frontmatter + body ✓. [[monotonic-evaluation-framework]] links [[auctus-systems-and-ops]] and [[jarvis]] in ## Connections ✓. [[agentic-evaluation]] links [[jarvis]] and [[auctus-systems-and-ops]] in existing ## Connections ✓. No orphans.
+- Cluster note: paper #66 in the JARVIS multi-agent cluster. First paper in the cluster focused on evaluation of a continuous risk signal rather than LLM task output. Adds monotonic ordinal coherence as D21 in [[agentic-evaluation]] — extends evaluation hierarchy beyond classification accuracy into operational coherence assessment. New concept stub: [[monotonic-evaluation-framework]].
+
 ## [2026-08-06] ingest | CogniFold: Always-On Proactive Memory via Cognitive Folding (arXiv:2605.13438)
 
 - Source: `raw/web/2026-08-06-cognifold-always-on-proactive-memory-via-cognitive-folding.md`. arXiv:2605.13438v4 (cs.AI, 2026-08-06). Author(s) not in clip. Abstract only. URL: https://arxiv.org/abs/2605.13438.
