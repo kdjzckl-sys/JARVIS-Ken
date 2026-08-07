@@ -88,3 +88,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-07-30 16:39-16:57 -- ~16 ambient voice captures; background audio from a workout or athletic session. No work intent. All noise -- flag if any line has meaning Kenneth wants to recover.
 [?] 2026-07-31 13:24 -- three voice captures asking JARVIS about "the agent error that just occurred" (context-free; no agent identified). Stale, agent error not identifiable without runtime logs.
 [2026-08-07 12:15] aston ran — JARVIS/wiki/raw/agents/aston/2026-08-07-nj-resale-cco-towndesk.md (turns=8, cost=$1.8713)
+[2026-08-07 12:15] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-08-07T12-04-39.log) (turns=6, cost=$0.5599)
