@@ -27,6 +27,19 @@ The EvalSafetyGap framework (arXiv:2606.30219, founding source) classifies conta
 
 The Yokai Learning Environment paper (paper #64 in the JARVIS multi-agent cluster) provides a cooperative-RL empirical case of the same proxy-target divergence: methods achieving near-perfect inter-seed cross-play in the Hanabi Learning Environment (the dominant ZSC benchmark) show persistent SP-XP gaps, degraded early-ending calibration, and weaker cross-play belief representations in YLE. Load-bearing conclusion: "progress measured on a single benchmark may not generalise." Benchmark saturation signals proxy-target divergence, not that the target capability has been achieved. See [[yokai-learning-environment]], [[hanabi-learning-environment]], and [[agentic-evaluation]] (D20: ZSC benchmark generalizability).
 
+## Modality mismatch: a non-contamination divergence pathway (arXiv:2608.06202)
+
+Contamination (training-data leakage) is one mechanism by which benchmark performance diverges from deployed behavior. arXiv:2608.06202 documents a second, orthogonal mechanism: **access-condition mismatch** — evaluating under API-only, single-run, no-search conditions that don't match the Chat UI + search conditions users actually experience.
+
+Key finding: enabling web search reversed modality performance trends on one benchmark, and repeated single-run evaluations produced inconsistent responses in up to 21% of prompts. These divergences occur without any training-data contamination — they are artifacts of evaluation protocol mismatch.
+
+Three orthogonal pathways to benchmark reliability failure:
+1. **Contamination** (this concept) — training-data leakage inflates scores without real capability
+2. **Access-condition mismatch** ([[modality-conditioned-evaluation]], D23) — API-only, no-search evaluation mischaracterizes deployed Chat UI + search behavior
+3. **Benchmark saturation** ([[yokai-learning-environment]], D20) — near-perfect performance on one benchmark does not transfer to a harder benchmark in the same domain
+
+All three produce divergence between reported scores and real deployed capability. All three are orthogonal — a benchmark can fail on any subset without the others.
+
 ## Connections
 
 - [[jarvis]] — any model evaluation for JARVIS dispatch or subagent selection should treat public benchmark scores as contamination-suspect unless held-out provenance is documented
@@ -35,3 +48,5 @@ The Yokai Learning Environment paper (paper #64 in the JARVIS multi-agent cluste
 - [[agentic-evaluation]] — contamination awareness is an orthogonal lens across all 20 evaluation dimensions; any benchmark-based dimension is contamination-suspect without held-out guarantees
 - [[yokai-learning-environment]] — arXiv:2508.12480; the cooperative-RL empirical instance: near-perfect HLE cross-play by leading ZSC methods collapses in YLE — benchmark saturation signal of proxy-target divergence
 - [[hanabi-learning-environment]] — the saturated benchmark; HLE near-perfect cross-play is the proxy that diverged from genuine ZSC capability under optimization pressure
+- [[modality-conditioned-evaluation]] — parallel divergence pathway: access-condition mismatch between evaluation (API, single-run, no-search) and deployment (Chat UI + search); founding source arXiv:2608.06202
+- [[2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search]] — founding source for the modality-mismatch divergence pathway; arXiv:2608.06202; paper #69 in JARVIS cluster; D23 in [[agentic-evaluation]]

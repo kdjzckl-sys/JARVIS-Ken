@@ -2,8 +2,8 @@
 title: EvalSafetyGap Framework
 type: concept
 created: 2026-08-04
-last_updated: 2026-08-04
-sources: [2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l]
+last_updated: 2026-08-07
+sources: [2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search]
 tags: [ai-evaluation, alignment, benchmarking, safety, goodhart, proxy-target-divergence]
 status: stub
 ---
