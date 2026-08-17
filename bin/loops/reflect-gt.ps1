@@ -21,6 +21,7 @@ param(
   [Parameter(Mandatory=$true)][string]$Store,
   [Parameter(Mandatory=$true)][string]$Rubric,
   [Parameter(Mandatory=$true)][string]$Ledger,
+  [string]$Agent = "",          # cost-ledger attribution only; defaults to the ledger basename.
   [string]$Model = "sonnet",
   [int]$MinWinners = 2,
   [int]$MinDuds    = 2,
@@ -55,11 +56,28 @@ if ($winners.Count -lt $MinWinners -or $duds.Count -lt $MinDuds) {
 }
 
 # --- 2. Pull the snapshot text ----------------------------------------------
+$RepoRootForSnap = (Resolve-Path "$PSScriptRoot\..\..").Path.TrimEnd('\')
 function Snap($r) {
-  if ($r.snapshot -and (Test-Path -LiteralPath $r.snapshot)) {
-    $c = (Get-Content -LiteralPath $r.snapshot -Raw -Encoding UTF8) -replace "^\xEF\xBB\xBF",""
-    if ($c.Length -gt $MaxChars) { $c = $c.Substring(0,$MaxChars) }
-    return $c
+  # SNAPSHOT PATHS ARE REPO-RELATIVE, so resolve them against the repo root rather than
+  # the caller's working directory. The old form silently degraded: run from anywhere but
+  # the repo root, every Test-Path missed, and the reflector fell back to the 200-char
+  # `hook` for EVERY post - contrasting truncated previews while reporting nothing wrong.
+  # reflect-all.ps1 only avoided it by Push-Location'ing first, which is luck, not a
+  # contract. Same class as the ledger-lib CWD bug.
+  if ($r.snapshot) {
+    $p = [string]$r.snapshot
+    if (-not [System.IO.Path]::IsPathRooted($p)) { $p = Join-Path $RepoRootForSnap $p }
+    if (Test-Path -LiteralPath $p) {
+      $c = (Get-Content -LiteralPath $p -Raw -Encoding UTF8) -replace "^\xEF\xBB\xBF",""
+      if ($c.Length -gt $MaxChars) { $c = $c.Substring(0,$MaxChars) }
+      return $c
+    }
+    # Write-WARNING, not Write-Output. Snap's return value is concatenated straight into
+    # the prompt ("[calls=N] " + (Snap $_)), and PowerShell collects EVERYTHING a function
+    # writes to the success stream into that value - so a Write-Output here would splice
+    # this warning text into the evidence the reflector reasons over. The warning stream
+    # is not collected, so it reaches the log and nothing else.
+    Write-Warning ("reflect-gt: snapshot missing for {0} ({1}); falling back to the short hook." -f $r.id, $p)
   }
   return $r.hook
 }
@@ -112,19 +130,33 @@ An ADD must be one complete sentence ending in a period, under 400 characters. I
 
 $out=""
 $prev=$ErrorActionPreference; $ErrorActionPreference='Continue'
-# PROMPT VIA STDIN. Windows caps a command line at 8191 chars; this prompt carries the
-# full evidence distribution plus the ledger and can exceed that on a large store. Passed
-# as an argument it arrives TRUNCATED, and the failure does not look like truncation -
-# the model answers confidently from a partial prompt. Found in optimize.ps1 at ~19k
-# chars, where the model reported receiving "only a truncated agent definition".
+# PROMPT VIA STDIN (the fallback path below; the lib does it too). Windows caps a
+# command line at 8191 chars; this prompt carries the full evidence distribution
+# plus the ledger and can exceed that on a large store. Passed as an argument it
+# arrives TRUNCATED, and the failure does not look like truncation - the model
+# answers confidently from a partial prompt. Found in optimize.ps1 at ~19k chars,
+# where the model reported receiving "only a truncated agent definition".
 # clipping-watcher.ps1 documents the same trap.
-$prevOutEnc = [Console]::OutputEncoding
-$prevInEnc  = [Console]::InputEncoding
-[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
-[Console]::InputEncoding  = New-Object System.Text.UTF8Encoding($false)
-try { $out = $prompt | & claude -p --output-format text --permission-mode bypassPermissions --max-turns 4 --model $Model 2>&1 | Out-String }
-catch { $ErrorActionPreference=$prev; NoOp "reflector threw: $_" }
-$ErrorActionPreference=$prev
+$ledgerLib = Join-Path (Split-Path -Parent $PSScriptRoot) "lib\usage-ledger.ps1"
+$ledgerAgent = if ($Agent) { $Agent } else { [IO.Path]::GetFileNameWithoutExtension($Ledger) }
+if (Test-Path $ledgerLib) {
+  # Cost ledger + the stdin/encoding/EAP traps all centralised. See reflect.ps1.
+  . $ledgerLib
+  $call = Invoke-ClaudeLedgered -Prompt $prompt -Agent $ledgerAgent -Lane "reflect-gt" `
+            -Model $Model -MaxTurns 4 -PermissionMode bypassPermissions `
+            -RepoRoot (Split-Path -Parent (Split-Path -Parent $PSScriptRoot))
+  $out = $call.Text
+  $ErrorActionPreference=$prev
+} else {
+  Write-Host "WARN: usage-ledger.ps1 not found; reflector spend will NOT be ledgered."
+  $prevOutEnc = [Console]::OutputEncoding
+  $prevInEnc  = [Console]::InputEncoding
+  [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+  [Console]::InputEncoding  = New-Object System.Text.UTF8Encoding($false)
+  try { $out = $prompt | & claude -p --output-format text --permission-mode bypassPermissions --max-turns 4 --model $Model 2>&1 | Out-String }
+  catch { $ErrorActionPreference=$prev; NoOp "reflector threw: $_" }
+  $ErrorActionPreference=$prev
+}
 if ([string]::IsNullOrWhiteSpace($out)) { NoOp "reflector returned nothing" }
 
 $cands = $out.Trim() -split "`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ }

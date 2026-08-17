@@ -39,6 +39,11 @@ param(
 $ErrorActionPreference = "Stop"
 . "$PSScriptRoot\registry.ps1"
 
+# Shared cost-ledger writer (see bin/lib/usage-ledger.ps1). This loop's own
+# scoring calls were invisible to the ledger it reads to decide when to stop.
+$LedgerLib = Join-Path (Split-Path -Parent $PSScriptRoot) "lib\usage-ledger.ps1"
+if (Test-Path $LedgerLib) { . $LedgerLib } else { Write-Host "WARN: usage-ledger.ps1 not found; scoring spend will NOT be ledgered." }
+
 $RepoRoot       = $global:JarvisRepoRoot
 $Cfg            = $global:JarvisAutoresearchConfig
 $Runner         = Join-Path $RepoRoot "bin\agents\_runner.ps1"
@@ -77,7 +82,12 @@ function Write-LoopLog {
 function Get-BriefScore {
     param(
         [Parameter(Mandatory)][string]$BriefPath,
-        [Parameter(Mandatory)][string]$RubricPath
+        [Parameter(Mandatory)][string]$RubricPath,
+        # Cost-ledger attribution only. The overnight loop scores a brief at least
+        # twice per iteration and, until 2026-08-17, recorded none of it -- so the
+        # loop that reads spend to decide when to stop was blind to its own
+        # scoring cost.
+        [string]$Agent = ""
     )
 
     $rubric = Get-Content $RubricPath -Raw
@@ -120,6 +130,13 @@ $brief
 
     try {
         $envelope = $raw | ConvertFrom-Json
+        if ($Agent -and (Get-Command Write-AgentUsage -ErrorAction SilentlyContinue)) {
+            $st = if ($envelope.is_error) { "error" } else { "ok" }
+            Write-AgentUsage -Agent $Agent -Lane "score" -Status $st `
+                -CostUsd $envelope.total_cost_usd -Turns $envelope.num_turns `
+                -DurationMs $envelope.duration_ms -Extra @{ src = "autoresearch" } `
+                -RepoRoot $script:RepoRoot | Out-Null
+        }
         $resultText = $envelope.result
         if ($resultText -match '\{[^{}]*"total"[^{}]*\}') {
             return $Matches[0] | ConvertFrom-Json
@@ -135,9 +152,18 @@ function Read-LatestSpendForAgent {
     if (-not (Test-Path $UsageLog)) { return 0.0 }
     $todayPrefix = Get-Date -Format "yyyy-MM-dd"
     $sum = 0.0
+    # EXACT agent token, not a substring. From 2026-08-17 the ledger also carries
+    # lane rows (agent=<agent>-score, -judge, -reflect, -loop) written by
+    # bin/lib/usage-ledger.ps1, and the old unanchored `agent=$Agent.*` matched
+    # every one of them -- so an agent's per-agent cap here would silently start
+    # including the cost of scoring and reflecting on its own output, while
+    # _runner.ps1's guard (which compares with -eq) would not. Two guards
+    # disagreeing about what an agent costs is worse than either policy.
+    # Lane spend is deliberately OUTSIDE per-agent caps and inside the totals; to
+    # fold it in, widen this back and make _runner.ps1's comparison match.
     Get-Content $UsageLog | ForEach-Object {
-        if ($_ -match "^$todayPrefix.*agent=$Agent.*cost_usd=([0-9.]+)") {
-            $sum += [double]$Matches[1]
+        if ($_ -match "^$todayPrefix.*\bagent=$Agent(\s|$).*cost_usd=([0-9.]+)") {
+            $sum += [double]$Matches[2]
         }
     }
     return $sum
@@ -242,7 +268,7 @@ foreach ($c in $candidates) {
         continue
     }
 
-    $currentScore = Get-BriefScore -BriefPath $c.BriefPath -RubricPath $c.RubricPath
+    $currentScore = Get-BriefScore -BriefPath $c.BriefPath -RubricPath $c.RubricPath -Agent $agentName
     if (-not $currentScore) {
         Write-LoopLog "skip agent=$agentName reason=initial_score_failed" $nightId
         continue
@@ -330,7 +356,7 @@ This is not a casual improvement pass. The brief replaces the prior one if (and 
             continue
         }
 
-        $candidateScore = Get-BriefScore -BriefPath $newest.FullName -RubricPath $c.RubricPath
+        $candidateScore = Get-BriefScore -BriefPath $newest.FullName -RubricPath $c.RubricPath -Agent $agentName
         if (-not $candidateScore) {
             Write-LoopLog "agent=$agentName iter=$iter result=score_failed" $nightId
             Remove-Item $newest.FullName -Force

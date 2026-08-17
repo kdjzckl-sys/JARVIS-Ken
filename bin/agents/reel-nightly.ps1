@@ -129,15 +129,30 @@ WRITE the spec as raw JSON (no markdown fence) to this exact path, then STOP:
 Do not render anything. Do not post anything. Output only a one-line confirmation.
 "@
 
-    $claudeArgs = @("-p", "--max-turns", $MaxTurns.ToString(), "--dangerously-skip-permissions")
-    $prevEAP = $ErrorActionPreference
-    $ErrorActionPreference = "Continue"
-    try {
-        Push-Location $RepoRoot
-        $null = $prompt | & claude @claudeArgs 2>&1 | Out-String
-    } finally {
-        Pop-Location
-        $ErrorActionPreference = $prevEAP
+    # COST LEDGER. The spec-drafting call's output is discarded (the agent writes
+    # the spec to $tempSpec), so switching to --output-format json inside the lib
+    # costs nothing and buys the cost envelope this call was throwing away.
+    $ledgerLib = Join-Path $PSScriptRoot "..\lib\usage-ledger.ps1"
+    if (Test-Path $ledgerLib) {
+        . $ledgerLib
+        try {
+            Push-Location $RepoRoot
+            Invoke-ClaudeLedgered -Prompt $prompt -Agent "pagani" -Lane "reel" `
+                -MaxTurns $MaxTurns -SkipPermissions -RepoRoot $RepoRoot `
+                -LedgerExtra @{ brand = $brand } | Out-Null
+        } finally { Pop-Location }
+    } else {
+        Write-Host "WARN: usage-ledger.ps1 not found; reel spend will NOT be ledgered."
+        $claudeArgs = @("-p", "--max-turns", $MaxTurns.ToString(), "--dangerously-skip-permissions")
+        $prevEAP = $ErrorActionPreference
+        $ErrorActionPreference = "Continue"
+        try {
+            Push-Location $RepoRoot
+            $null = $prompt | & claude @claudeArgs 2>&1 | Out-String
+        } finally {
+            Pop-Location
+            $ErrorActionPreference = $prevEAP
+        }
     }
 
     if (-not (Test-Path $tempSpec)) {

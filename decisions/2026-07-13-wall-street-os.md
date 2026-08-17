@@ -127,3 +127,52 @@ the build was wrong, but because shipping into a vacuum is a cost this decision 
   2026-08-15 daily note. **All three were remediated on 08-06 in `6819c1d`.** The Chairman read the
   audit's findings section rather than its remediation summary. A stale security flag is worse than
   no flag — it spends attention on work already done.
+
+## Retro 2026-08-17
+
+**Not a re-score — a kill-condition state change, recorded the day after the first retro
+because one of its three clauses cleared through work rather than through waiting.**
+
+The 2026-08-16 kill condition reads: *still undeployed, no vertical picked, no live
+sourcing run by 2026-09-30.* Status of each clause:
+
+| Clause | State |
+|---|---|
+| No vertical picked | **Cleared.** Industrials, specifically NAICS 238xxx specialty trades. |
+| No live sourcing run | **Unblocked, not yet run.** The SBA connector could not retrieve a row; it now does. |
+| Still undeployed | **Open.** Blocked on credentials only Kenneth can issue. |
+
+### What moved
+
+Answering the vertical question required pulling the SBA 7(a) FOIA data, which exposed
+that the connector meant to consume it was broken three ways — a dead CKAN API, a stale
+dataset slug, and a filter on `LoanPurpose`, a column this dataset does not have. It had
+returned zero rows since the build, and `wso-check` stayed green throughout because it
+tested the parsers against invented fixtures.
+
+That is the same failure as the [false-green gate] pattern, one layer out: **the gate
+proved the code ran, not that the data arrived.** Fixed, plus a `scripts/sba-live-check.ts`
+that hits the real source — the half a fixture-based gate structurally cannot cover.
+
+Also found: four Ultron remediations from 2026-08-06 were applied to the working tree and
+never staged, so commit `6819c1d` ("all findings resolved") did not contain them. They sat
+uncommitted for 10 days while the audit brief carried `verdict: GO`. The load-bearing one
+was `.gitignore` — `HEAD` ignored only `.env` and `.env*.local`, leaving `.env.production`
+committable. Now merged.
+
+Shipped on `master`: connector rewrite, stranded remediations, vertical research, per-lane
+NAICS targeting, supply-weighted seed data. `tsc` clean, `wso-check` green, `next build`
+green, live check green (24 of 134 real records in the Industrials lane, 17 in 238xxx).
+
+### Still blocked on Kenneth — unchanged since 2026-07-13
+
+1. Google + Microsoft OAuth client IDs (Cloud + Entra registrations under his identity)
+2. A provisioned Neon/Supabase project + service creds to flip `WSO_BACKEND` off local
+3. Any keyed data source worth paying for
+
+**One audit claim remains open:** the 2026-08-06 remediation table states next-auth "ships
+`^5.0.0` (stable track)". It does not — `beta.32` is still beta. That P1 is not closed.
+
+**Kill condition and check date unchanged: 2026-09-30.** Two clauses moved on engineering;
+the third needs an account, not a commit. If it is still undeployed then, the read stands —
+a finished product with no buyer and no owner attention.

@@ -27,6 +27,10 @@ param(
   [string]$Rubric,                                   # taste rubric the eval gate used (OPTIONAL; omit for
                                                      # operational loops with no taste gate - pipeline/drafts)
   [Parameter(Mandatory = $true)] [string]$Ledger,    # the lessons markdown file (created if absent)
+  [string]$Agent = "",                               # who this reflection is FOR; cost-ledger attribution only.
+                                                     # Defaults to the ledger's basename, which names the LANE
+                                                     # (career-pipeline) rather than the agent (hunter) - honest,
+                                                     # if less useful. reflect-all.ps1 passes the real name.
   [string]$Model = "sonnet",
   [int]$MaxChars = 16000,
   [int]$MaxLessons = 12,                              # cap: active lessons retained (curate.ps1 evicts the WEAKEST)
@@ -115,20 +119,30 @@ Respond with ONLY the lesson as a single line (no bullet, no date, no preamble),
 "@
 
 $out = ""
-$prev = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-# PROMPT VIA STDIN. Windows caps a command line at 8191 chars; this prompt carries the
-# full evidence distribution plus the ledger and can exceed that on a large store. Passed
-# as an argument it arrives TRUNCATED, and the failure does not look like truncation -
-# the model answers confidently from a partial prompt. Found in optimize.ps1 at ~19k
-# chars, where the model reported receiving "only a truncated agent definition".
-# clipping-watcher.ps1 documents the same trap.
-$prevOutEnc = [Console]::OutputEncoding
-$prevInEnc  = [Console]::InputEncoding
-[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
-[Console]::InputEncoding  = New-Object System.Text.UTF8Encoding($false)
-try { $out = $prompt | & claude -p --output-format text --permission-mode bypassPermissions --max-turns 4 --model $Model 2>&1 | Out-String }
-catch { $ErrorActionPreference = $prev; NoOp "reflector threw: $_" }
-$ErrorActionPreference = $prev
+# COST LEDGER + the four `claude -p` traps (stdin-not-argv for the 8191-char cap,
+# UTF-8 console encodings, ErrorActionPreference around the native call, and
+# never-throw) now live in ONE place: bin/lib/usage-ledger.ps1. Before 2026-08-17
+# this call spent real money and wrote nothing to runtime/agent-usage.log, so
+# /usage and the budget guard could not see reflector spend at all.
+$ledgerLib = Join-Path (Split-Path -Parent $PSScriptRoot) "lib\usage-ledger.ps1"
+$ledgerAgent = if ($Agent) { $Agent } else { [IO.Path]::GetFileNameWithoutExtension($Ledger) }
+if (Test-Path $ledgerLib) {
+  . $ledgerLib
+  $call = Invoke-ClaudeLedgered -Prompt $prompt -Agent $ledgerAgent -Lane "reflect" `
+            -Model $Model -MaxTurns 4 -PermissionMode bypassPermissions `
+            -RepoRoot (Split-Path -Parent (Split-Path -Parent $PSScriptRoot))
+  $out = $call.Text
+} else {
+  Write-Host "WARN: usage-ledger.ps1 not found; reflector spend will NOT be ledgered."
+  $prev = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+  $prevOutEnc = [Console]::OutputEncoding
+  $prevInEnc  = [Console]::InputEncoding
+  [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+  [Console]::InputEncoding  = New-Object System.Text.UTF8Encoding($false)
+  try { $out = $prompt | & claude -p --output-format text --permission-mode bypassPermissions --max-turns 4 --model $Model 2>&1 | Out-String }
+  catch { $ErrorActionPreference = $prev; NoOp "reflector threw: $_" }
+  $ErrorActionPreference = $prev
+}
 
 $lesson = ($out.Trim() -split "`n" | Where-Object { $_.Trim() } | Select-Object -Last 1)
 if (-not $lesson) { NoOp "reflector returned nothing" }
@@ -170,7 +184,10 @@ if ($lesson.Length -lt 25) { NoOp "reflector output too thin to be a real lesson
 # was guarding against: the lane just stops learning and no-ops look normal.
 if ($lesson.Length -gt $MaxLessonChars) { NoOp ("reflector output is a run-on ({0} chars > {1}), not one lesson" -f $lesson.Length, $MaxLessonChars) }
 if ($lesson -match ':\s*$')        { NoOp "reflector output is a header, not a lesson" }
-if ($lesson -notmatch '[.!?]\s*$') { $lesson = $lesson.TrimEnd() + "." }
+# Trailing quotes/parens count as a sentence end - these lessons quote the artifact
+# constantly because the rubric asks them to cite the tell. The bare [.!?]$ form appended
+# a second period to `...structured."`, producing `...structured.".`
+if ($lesson -notmatch '[.!?]["'')\]]*\s*$') { $lesson = $lesson.TrimEnd() + "." }
 
 # --- 6. Hand it to the curator ----------------------------------------------
 # NOT -FromGt: this is judge-taste, so it must never retire a [GT] lesson.

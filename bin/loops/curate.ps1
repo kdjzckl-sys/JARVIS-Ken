@@ -83,8 +83,17 @@ if (-not $RetireOnly) {
       # a reflector that had already accepted them - two different caps on one pipeline
       # is how a lesson vanishes with no message anywhere.
       if ($text.Length -gt $MaxAddChars) { $skipped += ("ADD too long ({0} chars > {1})" -f $text.Length, $MaxAddChars); continue }
-      if ($text -match ':\s*$')     { $skipped += "ADD is a header, not a lesson"; continue }
-      if ($text -notmatch '[.!?]\s*$') { $skipped += "ADD is not a complete statement"; continue }
+      if ($text -match ':\s*$')     { $skipped += ("ADD is a header, not a lesson: ...'" + $text.Substring(0,[Math]::Min(90,$text.Length)) + "'"); continue }
+      # TRAILING CLOSERS COUNT AS SENTENCE END. A lesson that finishes on quoted copy -
+      # ...pair it with "we design systems that structure them into a pipeline." - ends in
+      # a double quote, and the bare [.!?]$ form rejected it. That is a good lesson thrown
+      # away by punctuation, and these lessons quote the artifact constantly because the
+      # rubric asks them to cite the tell. Observed live on the first content-lane run.
+      if ($text -notmatch '[.!?]["'')\]]*\s*$') {
+        $snip = $text.Substring(0, [Math]::Min(90, $text.Length))
+        $skipped += "ADD is not a complete statement: ...'$snip'"
+        continue
+      }
       $r = Invoke-LedgerDelta -Ledger $led -Op ADD -Text $text -FromGt:$FromGt -Today $today
       if ($r.Applied) { $applied += $r.Message } else { $skipped += $r.Message }
       continue

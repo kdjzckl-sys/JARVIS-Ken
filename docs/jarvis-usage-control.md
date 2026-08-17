@@ -6,6 +6,42 @@ One place to see and manage everything that spends Claude tokens — projects, l
 
 ---
 
+## ⚠ Every spend figure in this file dated before 2026-08-17 is an undercount
+
+Not an estimate — an undercount by construction. `runtime/agent-usage.log` is the file `/usage`, the `/dash` AI-OPS panel (`jarvis-ui/apps/web/lib/usage.ts`), `jarvis-office`, and `_runner.ps1`'s own budget guard all read. Until 2026-08-17 **only `_runner.ps1` ever wrote to it.** Every other path that spends threw its cost envelope away.
+
+Measured on the night of 2026-08-16: **45 autonomous sessions ran, 7 were ledgered ($14.16).** The other 38 spent 674,630 output tokens and 49.6M cache-read tokens and left no line at all. Re-baseline before trusting any nightly-ceiling number below.
+
+### What writes to the ledger now
+
+`bin/lib/usage-ledger.ps1` (PowerShell) and `jarvis-voice/jarvis_voice/usage_ledger.py` (Python) are the shared writers — identical line format, one shared hash chain, one shared Windows mutex, so the two languages serialise instead of racing. Wired into: the loop harness (per iteration), the eval-gate judge, `_score.ps1`, `_autoresearch.ps1`, all three reflectors, `optimize.ps1`, `clipping-watcher.ps1`, `reel-nightly.ps1`, `wow-nightly.ps1`, `subagent_client.py` (the voice/bus heavy dispatch), and `mail_triage_dispatch.py`. `_runner.ps1` keeps its own writer.
+
+One known gap, deliberate: `app_bridge.py` connector lookups run with `--output-format text` because the voice layer speaks the raw stdout back. They ledger a row with `reason=cost_not_captured` — "a call happened, amount unknown" — rather than silently as free. Closing it means changing what the voice path parses.
+
+### Attribution policy (a choice, not an accident)
+
+Lane rows use a **suffixed agent token** — `agent=aston-loop`, `-judge`, `-score`, `-reflect`, `-dispatch` — never bare `agent=aston`. Consequences, all intended:
+
+- **Totals are truthful** and each lane is a separate row, which is more diagnostic than one merged number: "aston cost $9" doesn't tell you $5 of it was judging aston's output rather than producing it.
+- **Per-agent `DailyBudgetUsd` caps are NOT retuned behind you.** `_runner.ps1` compares `-eq`, so a lane row never counts against the agent's own cap. Those caps were calibrated against agent-run cost alone; folding lane cost in would roughly halve every effective cap overnight and start skipping agents with no warning. Visibility first — retune deliberately once there's a week of honest data.
+- **Lane rows DO count against the $30/day shared pool.** That pool is the real ceiling and it should see real burn. Expect it to bind sooner than it used to; it fails loudly as `status=skipped reason=budget`.
+
+To fold lanes into per-agent caps instead, drop the suffix in `Get-LedgerAgentToken` — one function, one place — and widen `Read-LatestSpendForAgent` in `_autoresearch.ps1` back to a substring match so the two guards keep agreeing.
+
+### The per-call preamble floor
+
+**A one-word Sonnet reply costs $0.299 from the repo root and $0.131 from a neutral `cwd`** — same prompt, same model, only the directory changed. `CLAUDE.md` plus every MCP tool definition loads into every headless call, so this is a per-*call* floor, not per-task: ~30 calls a night is ~$9 of pure preamble before any work happens. Haiku can't even fit it — a trivial prompt measured **260,269 tokens against a 200k limit** and hard-failed (with `--tools none` set, which did not strip the definitions).
+
+**~56% of that floor is recoverable by moving the `cwd`**, which `app_bridge.py` already does deliberately. Any headless call that doesn't need to read repo files should too — it's a bigger lever than any model swap. Full breakdown in `docs/token-optimization.md` §F.10.
+
+### If `ledger-seal.ps1 -Verify` says TAMPERING, diagnose before re-sealing
+
+It cried wolf for 17 days (2026-07-31 → 08-17). Root cause was a **lost seal under concurrency**, not an edit: the ledger append was unlocked while the chain append was locked, so file order and seal order diverged and one hash never landed. Both writers now hold one mutex across normalise + append + seal, and seal failures append to `%LOCALAPPDATA%\jarvis\ledger\seal-failures.log` instead of a `Write-Host` nobody sees.
+
+The diagnostic: for each chain slot `i`, compute `SHA256(chain[i-1] + "\n" + line_j)` for every ledger line `j` and see which line the slot actually attests to. A permutation or a gap means a race. Only a slot that matches **no** line is evidence of a real edit.
+
+---
+
 ## The cost surface (what actually spends)
 
 | Driver | Cron | Cadence | What it fires | Model(s) | Nightly ceiling |

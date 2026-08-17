@@ -119,6 +119,24 @@ This is where Kenneth's day-to-day and the dispatched agents burn tokens. Levers
 7. **Terse output by default** (already in `feedback_content_visual_defaults` / one-pass deliverables). Output tokens are 5× input — verbose narration is the single most wasteful habit.
 8. **Verify-once, don't re-derive.** The harness tracks file state after edits; re-reading a just-edited file to "check" is pure waste. Facts established earlier in a conversation don't need re-deriving.
 9. **Eval-gated loops** already exist — extend the same discipline: a loop that regenerates until a rubric passes should cap iterations and run finders cheap, judges dear.
+10. **The headless per-call floor — measured 2026-08-17, and it dwarfs most other levers here.** A `claude -p` fired from the repo root pays for `CLAUDE.md` **plus every MCP tool definition** before it reads a word of the task. Measured: a prompt whose entire content was *"Reply with exactly the word: PONG"* returned `PONG` and cost **$0.299** on Sonnet. On Haiku the same trivial prompt measured **260,269 tokens against a 200k limit and hard-failed** — the model never even saw the task.
+
+    That is a per-**call** floor, not per-task, so it scales with fleet chattiness, not with work done. At ~30 headless calls a night that is ~$9/night of pure preamble. It also means a "cheap" model is not cheap in this position: routing a mechanical job to Haiku from the repo root doesn't save money, it fails outright.
+
+    **The floor has two components, and only one is reducible.** Same one-word prompt, same model, only `cwd` changed:
+
+    | `cwd` | cost | what it carries |
+    |---|---|---|
+    | repo root | **$0.299** | CLI base + MCP tool definitions + `CLAUDE.md` + repo MCP scope |
+    | neutral (`%TEMP%`) | **$0.131** | CLI base + MCP tool definitions |
+
+    So **~$0.168/call (56%) is repo context and is recoverable by moving the `cwd`**; the remaining ~$0.131 is the CLI's own prefix and is not. `jarvis-voice/jarvis_voice/app_bridge.py` already banks this deliberately ("Neutral cwd so no stray CLAUDE.md is auto-injected"). Any headless call that does not need to read repo files should do the same — that is the single largest per-call lever in this document.
+
+    Two more notes:
+    - **Cutting the MCP surface** attacks the residual $0.131. This is §F.4's point about per-agent tool scope, except that the tool *definitions* are the tax and they load per call whether or not the agent uses them.
+    - **`--tools none` did not remove them.** The failing Haiku measurement above was taken *with* `--tools none` set and the payload still reported tool definitions as the bulk. Treat the flag as unproven until measured.
+
+    Re-measure on your own setup before optimizing anything else in Part F: send a one-word prompt from the target `cwd` and read `total_cost_usd` off the `--output-format json` envelope. Whatever that number is, you pay it on every single call. Per-lane costs are now visible in `runtime/agent-usage.log` (see `docs/jarvis-usage-control.md`).
 
 ---
 

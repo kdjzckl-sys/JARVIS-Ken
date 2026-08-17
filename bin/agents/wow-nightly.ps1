@@ -117,8 +117,26 @@ if ($knownNames.Count -gt 0) {
   Write-Log "exclusion list EMPTY - first run, or leads.csv unreadable. Sourcing unconstrained."
 }
 
+# COST LEDGER. Every step of the nightly (source / verify / draft, per vertical)
+# runs through here, discards the output, and until 2026-08-17 recorded nothing in
+# runtime/agent-usage.log -- so the WOW lane's overnight burn was entirely invisible
+# to /usage. The label becomes the ledger lane, so each step is separable.
+$LedgerLib = Join-Path $PSScriptRoot "..\lib\usage-ledger.ps1"
+if (Test-Path $LedgerLib) { . $LedgerLib } else { Write-Log "WARN: usage-ledger.ps1 not found; nightly spend will NOT be ledgered." }
+
 function Invoke-ClaudeHeadless($prompt, $label) {
   if ($DryRun) { Write-Log "  [dry-run] would run claude -p: $label"; return }
+  if (Get-Command Invoke-ClaudeLedgered -ErrorAction SilentlyContinue) {
+    try {
+      Push-Location $RepoRoot
+      $lane = ($label -replace '[^A-Za-z0-9]+','-').Trim('-').ToLower()
+      if (-not $lane) { $lane = "nightly" }
+      $c = Invoke-ClaudeLedgered -Prompt $prompt -Agent "wow" -Lane $lane `
+             -MaxTurns $MaxTurns -SkipPermissions -RepoRoot $RepoRoot
+      if ($c.IsError) { Write-Log "  claude reported an error on '$label' (cost still ledgered)" }
+    } finally { Pop-Location }
+    return
+  }
   $prev = $ErrorActionPreference; $ErrorActionPreference = "Continue"
   try {
     Push-Location $RepoRoot

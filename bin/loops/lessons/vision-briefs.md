@@ -1,5 +1,4 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-08-12-distributed-rate-limiting-instance-multiplication.md|47178|20260812151844 -->
-
+<!-- reflect-artifact: 2026-08-17-shadcn-radix-vs-handrolled-component-ownership.md|43283|20260817152604 -->
 ## Lessons (newest first)

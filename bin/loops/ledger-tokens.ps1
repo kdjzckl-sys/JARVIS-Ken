@@ -52,9 +52,25 @@ function Measure-Tokens {
     "anthropic-version" = "2023-06-01"
     "content-type"      = "application/json"
   }
-  $r = Invoke-RestMethod -Method Post -Uri "https://api.anthropic.com/v1/messages/count_tokens" `
-        -Headers $headers -Body ([System.Text.Encoding]::UTF8.GetBytes($body))
-  return [int]$r.input_tokens
+  # FAIL CLEANLY, NOT WITH A STACK TRACE. Under $ErrorActionPreference='Stop' a bad key
+  # or a network blip throws a raw WebException from inside the per-ledger loop - after
+  # some ledgers have already been measured, so the run half-completes and reports
+  # nothing usable. An auth failure is an ops problem with an obvious fix; say so.
+  try {
+    $r = Invoke-RestMethod -Method Post -Uri "https://api.anthropic.com/v1/messages/count_tokens" `
+          -Headers $headers -Body ([System.Text.Encoding]::UTF8.GetBytes($body))
+    return [int]$r.input_tokens
+  } catch {
+    $msg = $_.Exception.Message
+    if ($_.ErrorDetails -and $_.ErrorDetails.Message) {
+      try { $msg = (($_.ErrorDetails.Message | ConvertFrom-Json).error.message) } catch { $msg = $_.ErrorDetails.Message }
+    }
+    Write-Output ""
+    Write-Output ("ledger-tokens: MEASUREMENT ABORTED - count_tokens rejected the request: {0}" -f $msg)
+    Write-Output "  Nothing was measured. Check ANTHROPIC_API_KEY, then re-run."
+    Write-Output "  (No estimate is substituted - see the header.)"
+    exit 3
+  }
 }
 
 $rows = @()

@@ -18,6 +18,9 @@
 > 50-topic lifetime cap (the cap bounds the auto-generated syllabus, not real
 > findings). Consumed entries get `# `-commented like any other.
 
+How authorization boundaries actually work in the Next.js App Router — why a layout is not an auth gate, how RSC flight payloads can carry a segment's rendered output into a response the layout appears to have blocked, and why the check belongs in the page/data-access layer  [ultron auctus-portal 2026-08-17 P0]
+Deriving a trustworthy client IP behind a reverse proxy or CDN — why the leftmost `X-Forwarded-For` entry is attacker-controlled, the trusted-hop counting rule, and what this means for any rate limit or abuse control keyed on IP  [ultron auctus-portal 2026-08-17 P2]
+
 # Supabase authorization layering — GRANT vs column-GRANT vs RLS policy composition, and why a server-side-only tool should be service-key-only (anon revoked) rather than lean on a `USING(true)` policy backed only by a column grant.  [ultron wow-brand-supabase-cockpit 2026-07-08 P2]  [done 2026-07-10]
 # Shape validation vs. syntactic validation at a trust boundary — why `JSON.parse` succeeding is not evidence the data is what you expect, and how a schema check (zod/valibot) at the read boundary makes the silent-empty-read → overwrite failure structurally unrepresentable  [ultron jarvis 2026-07-29 P1]  [done 2026-07-30]
 # Designing fail-closed authorization gates over LLM-written data — why a control keyed on one optional, loosely-typed field written by a non-deterministic producer is not a control, and what redundant / positive-assertion gating looks like instead  [ultron jarvis 2026-07-29 P1]  [done 2026-07-31]

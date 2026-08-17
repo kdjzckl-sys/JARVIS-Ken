@@ -198,19 +198,35 @@ if ($DryRun) {
 
 $out=""
 $prev=$ErrorActionPreference; $ErrorActionPreference='Continue'
-# PROMPT VIA STDIN. Windows caps a command line at 8191 chars; this prompt carries the
-# full evidence distribution plus the ledger and can exceed that on a large store. Passed
-# as an argument it arrives TRUNCATED, and the failure does not look like truncation -
-# the model answers confidently from a partial prompt. Found in optimize.ps1 at ~19k
-# chars, where the model reported receiving "only a truncated agent definition".
+# PROMPT VIA STDIN (the fallback path below; the lib does it too). Windows caps a
+# command line at 8191 chars; this prompt carries the full evidence distribution
+# plus the ledger and can exceed that on a large store. Passed as an argument it
+# arrives TRUNCATED, and the failure does not look like truncation - the model
+# answers confidently from a partial prompt. Found in optimize.ps1 at ~19k chars,
+# where the model reported receiving "only a truncated agent definition".
 # clipping-watcher.ps1 documents the same trap.
-$prevOutEnc = [Console]::OutputEncoding
-$prevInEnc  = [Console]::InputEncoding
-[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
-[Console]::InputEncoding  = New-Object System.Text.UTF8Encoding($false)
-try { $out = $prompt | & claude -p --output-format text --permission-mode bypassPermissions --max-turns 4 --model $Model 2>&1 | Out-String }
-catch { $ErrorActionPreference=$prev; NoOp "reflector threw: $_" }
-$ErrorActionPreference=$prev
+#
+# COST LEDGER: -Lane is already the decision lane's identity (bmw/dyno/clipper),
+# so it doubles as the ledger attribution. Before 2026-08-17 this call spent real
+# money and left no line in runtime/agent-usage.log.
+$ledgerLib = Join-Path (Split-Path -Parent $PSScriptRoot) "lib\usage-ledger.ps1"
+if (Test-Path $ledgerLib) {
+  . $ledgerLib
+  $call = Invoke-ClaudeLedgered -Prompt $prompt -Agent $Lane -Lane "reflect-decisions" `
+            -Model $Model -MaxTurns 4 -PermissionMode bypassPermissions `
+            -RepoRoot (Split-Path -Parent (Split-Path -Parent $PSScriptRoot))
+  $out = $call.Text
+  $ErrorActionPreference=$prev
+} else {
+  Write-Host "WARN: usage-ledger.ps1 not found; reflector spend will NOT be ledgered."
+  $prevOutEnc = [Console]::OutputEncoding
+  $prevInEnc  = [Console]::InputEncoding
+  [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+  [Console]::InputEncoding  = New-Object System.Text.UTF8Encoding($false)
+  try { $out = $prompt | & claude -p --output-format text --permission-mode bypassPermissions --max-turns 4 --model $Model 2>&1 | Out-String }
+  catch { $ErrorActionPreference=$prev; NoOp "reflector threw: $_" }
+  $ErrorActionPreference=$prev
+}
 if ([string]::IsNullOrWhiteSpace($out)) { NoOp "reflector returned nothing" }
 
 $cands = $out.Trim() -split "`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ }

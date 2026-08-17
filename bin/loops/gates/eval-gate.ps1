@@ -30,7 +30,10 @@ param(
   [string]$Model = "sonnet",                           # judge model: opus | sonnet | haiku
   [int]$MaxChars = 16000,                              # cap artifact chars fed to the judge (cost bound)
   [string]$JudgePersona = "",                          # optional: ".claude/agents/<x>.md" lens for the judge
-  [int]$MaxAgeHours = 0                                # 0 = off; >0 => a stale artifact fails (forces fresh output on daily loops)
+  [int]$MaxAgeHours = 0,                               # 0 = off; >0 => a stale artifact fails (forces fresh output on daily loops)
+  [string]$Agent = ""                                  # cost-ledger attribution only; defaults to the rubric's slug.
+                                                       # The judge is the most-fired unledgered caller in the harness:
+                                                       # every loop iteration triggers one.
 )
 $ErrorActionPreference = "Stop"
 
@@ -107,25 +110,40 @@ Respond with ONLY a single JSON object, no prose, no code fences, in exactly thi
 # first " before the judge saw it (silent garbage scores on any quoted content -
 # research briefs, emails, code). Reading the prompt from stdin sidesteps it.
 $judgeOut = ""
-$prev = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-# Pipe UTF-8, not the console codepage (default ~Windows-1252). Without this, PS 5.1
-# mangles multibyte chars (em-dashes, smart quotes, arrows - all over Kenneth's copy)
-# on the way to the judge, corrupting the very content being scored.
-$prevOut = [Console]::OutputEncoding; $prevIn = [Console]::InputEncoding
-try {
-  $utf8 = New-Object System.Text.UTF8Encoding($false)
-  [Console]::OutputEncoding = $utf8; [Console]::InputEncoding = $utf8
-} catch {}
-try {
-  $judgeOut = $prompt | & claude -p --output-format text `
-                --permission-mode bypassPermissions --max-turns 3 --model $Model 2>&1 | Out-String
-} catch {
+# COST LEDGER. Every loop iteration fires one judge call, which made this the
+# highest-frequency spender in the harness and, until 2026-08-17, an entirely
+# invisible one: runtime/agent-usage.log - the file /usage, the /dash AI-OPS panel
+# and _runner.ps1's budget guard all read - never received a judge line. The
+# UTF-8 console handling below (PS 5.1 defaults to ~Windows-1252 and mangles
+# em-dashes / smart quotes / arrows on the way to the judge, corrupting the very
+# content being scored) now lives in the lib alongside it.
+$ledgerLib = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "lib\usage-ledger.ps1"
+$ledgerAgent = if ($Agent) { $Agent } else { ([IO.Path]::GetFileNameWithoutExtension($Rubric) -replace '\.rubric$','') }
+if (Test-Path $ledgerLib) {
+  . $ledgerLib
+  $judgeCall = Invoke-ClaudeLedgered -Prompt $prompt -Agent $ledgerAgent -Lane "judge" `
+                 -Model $Model -MaxTurns 3 -PermissionMode bypassPermissions `
+                 -RepoRoot (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)))
+  $judgeOut = $judgeCall.Text
+} else {
+  Write-Host "WARN: usage-ledger.ps1 not found; judge spend will NOT be ledgered."
+  $prev = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+  $prevOut = [Console]::OutputEncoding; $prevIn = [Console]::InputEncoding
+  try {
+    $utf8 = New-Object System.Text.UTF8Encoding($false)
+    [Console]::OutputEncoding = $utf8; [Console]::InputEncoding = $utf8
+  } catch {}
+  try {
+    $judgeOut = $prompt | & claude -p --output-format text `
+                  --permission-mode bypassPermissions --max-turns 3 --model $Model 2>&1 | Out-String
+  } catch {
+    $ErrorActionPreference = $prev
+    try { [Console]::OutputEncoding = $prevOut; [Console]::InputEncoding = $prevIn } catch {}
+    Fail "judge invocation threw: $_"
+  }
   $ErrorActionPreference = $prev
   try { [Console]::OutputEncoding = $prevOut; [Console]::InputEncoding = $prevIn } catch {}
-  Fail "judge invocation threw: $_"
 }
-$ErrorActionPreference = $prev
-try { [Console]::OutputEncoding = $prevOut; [Console]::InputEncoding = $prevIn } catch {}
 if ([string]::IsNullOrWhiteSpace($judgeOut)) { Fail "judge returned nothing (model=$Model)" }
 
 # --- 5. Parse the judge's JSON ---------------------------------------------

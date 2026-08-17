@@ -133,3 +133,9 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-16T22:09:13] [P1] chairman escalation — alt-ego: @altdotego still Personal account (reach+saves Insights-only, north-star unmeasurable from post 1); TikTok/X/Reddit handles still unverified. Convert to Business/Creator + confirm handles — 2 min action before post 1.  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-14-executive-brief.md
 [2026-08-16T22:09:13] [P1] chairman escalation — auctus: BMW is now Unknown agent — Rolls W33 dispatch today bounced 'Unknown agent: bmw'. Sourcing halted. NJ REC/DOBI ordinance gap-fill (Rolls steer) is blocked. Fix BMW Hermes profile alongside Midas+Pagani.  Brief: JARVIS/wiki/raw/agents/rolls/2026-08-16-auctus-w33-rollup.md
 [2026-08-16 22:14] chairman FAILED — API max_turns: max_turns
+[2026-08-17 11:33] aston ran — JARVIS/wiki/raw/agents/aston/2026-08-16-auctus-daily-reel-batch.md (turns=7, cost=$3.2952)
+[2026-08-17 12:39] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-17-markets-midday.md (turns=8, cost=$1.8058)
+[2026-08-17T14:35:28] [P0] ultron escalation — auctus-portal: Unauthenticated GET /admin and /admin/<clientId> return HTTP 200 carrying every client's email, retainer, invoice amounts and full message thread in the RSC payload - admin pages never call isAdmin(), the layout gate does not stop the page rendering. Verified live, zero cookies. BLOCKS deploy.  Brief: JARVIS/wiki/raw/agents/ultron/2026-08-17-auctus-portal-auth-files.md
+[2026-08-17 15:31] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-17-markets-preclose.md (turns=8, cost=$1.6545)
+[2026-08-17 16:26] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-17-markets-close.md (turns=12, cost=$2.0512)
+[2026-08-17 19:48] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-17-markets-postclose.md (turns=6, cost=$1.3493)

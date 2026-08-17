@@ -305,6 +305,22 @@ def dispatch_triage(
         envelope = {"result": raw}
         result_text = raw
 
+    # COST LEDGER (2026-08-17). Triage runs on the same Anthropic budget as every
+    # scheduled agent and was invisible to runtime/agent-usage.log. Draft-only
+    # still costs money. Best-effort: never fail a completed triage on a log write.
+    try:
+        from .usage_ledger import ledger_from_envelope
+
+        ledger_from_envelope(
+            "hermes-mail", "triage",
+            envelope if isinstance(envelope, dict) and "total_cost_usd" in envelope else None,
+            extra={"read_only": str(bool(read_only)).lower()},
+            repo_root=repo_root,
+            fallback_detail="triage output was not a cost envelope; cost UNKNOWN, not zero",
+        )
+    except Exception:
+        log.debug("usage ledger write failed for hermes-mail triage", exc_info=True)
+
     if write_log and result_text:
         _write_triage_log(repo_root, result_text)
     return envelope if isinstance(envelope, dict) else {"result": result_text}

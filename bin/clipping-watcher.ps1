@@ -37,6 +37,13 @@ $DebounceMs   = 3000
 # Shared ground-truth writer (LEARNING-SPEC Phase 1). Dot-sourced, not copied.
 . (Join-Path $RepoRoot "bin\loops\gt-write.ps1")
 
+# Shared cost-ledger writer. Both claude passes below (haiku triage brief, sonnet
+# wiki ingest) spent real money and wrote nothing to runtime/agent-usage.log until
+# 2026-08-17 -- five clipper sessions on the night of 08-16 alone. Same pattern as
+# gt-write.ps1: dot-sourced, not copied.
+$LedgerLib = Join-Path $RepoRoot "bin\lib\usage-ledger.ps1"
+if (Test-Path $LedgerLib) { . $LedgerLib } else { Write-Host "WARN: usage-ledger.ps1 not found; clipper spend will NOT be ledgered." }
+
 if (-not (Test-Path $WatchDir))  { throw "Watch dir missing: $WatchDir" }
 if (-not (Test-Path $QueueDir))  { New-Item -ItemType Directory -Path $QueueDir | Out-Null }
 if (-not (Test-Path $AgentFile)) { throw "Clipper agent missing: $AgentFile" }
@@ -291,19 +298,29 @@ function Invoke-Ingest {
     Write-Log "  INGEST pass: invoking claude ($IngestModel, tools on)..."
     $out = ""
     Push-Location $RepoRoot
-    $prevOut = [Console]::OutputEncoding
-    $prevIn  = [Console]::InputEncoding
-    [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
-    [Console]::InputEncoding  = New-Object System.Text.UTF8Encoding($false)
-    try {
-        $out = $prompt | & $ClaudeExe -p --model $IngestModel --dangerously-skip-permissions --max-turns 60 2>&1 | Out-String
-    } catch {
-        Write-Log "  ingest failed: $($_.Exception.Message)"
-        $out = $null
-    } finally {
-        [Console]::OutputEncoding = $prevOut
-        [Console]::InputEncoding  = $prevIn
-        Pop-Location
+    if (Get-Command Invoke-ClaudeLedgered -ErrorAction SilentlyContinue) {
+        try {
+            $call = Invoke-ClaudeLedgered -Prompt $prompt -Agent "clipper" -Lane "ingest" `
+                      -Model $IngestModel -MaxTurns 60 -SkipPermissions `
+                      -ClaudeExe $ClaudeExe -RepoRoot $RepoRoot `
+                      -LedgerExtra @{ source = $sourceId }
+            $out = $call.Text
+        } finally { Pop-Location }
+    } else {
+        $prevOut = [Console]::OutputEncoding
+        $prevIn  = [Console]::InputEncoding
+        [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+        [Console]::InputEncoding  = New-Object System.Text.UTF8Encoding($false)
+        try {
+            $out = $prompt | & $ClaudeExe -p --model $IngestModel --dangerously-skip-permissions --max-turns 60 2>&1 | Out-String
+        } catch {
+            Write-Log "  ingest failed: $($_.Exception.Message)"
+            $out = $null
+        } finally {
+            [Console]::OutputEncoding = $prevOut
+            [Console]::InputEncoding  = $prevIn
+            Pop-Location
+        }
     }
     if ($null -eq $out) { return $null }
     return $out.Trim()
@@ -344,22 +361,31 @@ function Process-Clipping {
 
     Write-Log "  invoking claude ($Model)..."
     $brief = ""
-    try {
-        # Pipe prompt via stdin -- bypasses the Windows 8191-char command-line
-        # limit. Force UTF-8 in/out so em-dashes survive both ways.
-        $prevOut = [Console]::OutputEncoding
-        $prevIn  = [Console]::InputEncoding
-        [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
-        [Console]::InputEncoding  = New-Object System.Text.UTF8Encoding($false)
+    if (Get-Command Invoke-ClaudeLedgered -ErrorAction SilentlyContinue) {
+        # MaxTurns 0 => omit the flag, matching the original call exactly. The lib
+        # handles stdin piping (the 8191-char cap) and UTF-8 in/out.
+        $call = Invoke-ClaudeLedgered -Prompt $prompt -Agent "clipper" -Lane "brief" `
+                  -Model $Model -MaxTurns 0 -ClaudeExe $ClaudeExe -RepoRoot $RepoRoot
+        $brief = $call.Text
+        if ($call.IsError) { Write-Log "  claude failed: $(($call.Text -split "`n" | Select-Object -First 1))"; return }
+    } else {
         try {
-            $brief = $prompt | & $ClaudeExe -p --model $Model 2>&1 | Out-String
-        } finally {
-            [Console]::OutputEncoding = $prevOut
-            [Console]::InputEncoding  = $prevIn
+            # Pipe prompt via stdin -- bypasses the Windows 8191-char command-line
+            # limit. Force UTF-8 in/out so em-dashes survive both ways.
+            $prevOut = [Console]::OutputEncoding
+            $prevIn  = [Console]::InputEncoding
+            [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+            [Console]::InputEncoding  = New-Object System.Text.UTF8Encoding($false)
+            try {
+                $brief = $prompt | & $ClaudeExe -p --model $Model 2>&1 | Out-String
+            } finally {
+                [Console]::OutputEncoding = $prevOut
+                [Console]::InputEncoding  = $prevIn
+            }
+        } catch {
+            Write-Log "  claude failed: $($_.Exception.Message)"
+            return
         }
-    } catch {
-        Write-Log "  claude failed: $($_.Exception.Message)"
-        return
     }
 
     if ([string]::IsNullOrWhiteSpace($brief)) {

@@ -25,6 +25,16 @@ param(
 $ErrorActionPreference = "Stop"
 . "$PSScriptRoot\registry.ps1"
 
+# COST LEDGER. This scorer runs after EVERY brief _runner.ps1 produces, and until
+# 2026-08-17 it recorded nothing in runtime/agent-usage.log — so the ledger showed
+# the agent's cost but never the cost of scoring it. The scoring call already asks
+# for --output-format json, so the envelope carries total_cost_usd; only the write
+# was missing. Attributed as agent=<agent>-score, NOT agent=<agent>, so the
+# dedicated DailyBudgetUsd caps that were tuned against the old accounting are not
+# silently retuned. See bin/lib/usage-ledger.ps1.
+$LedgerLib = Join-Path (Split-Path -Parent $PSScriptRoot) "lib\usage-ledger.ps1"
+if (Test-Path $LedgerLib) { . $LedgerLib } else { Write-Host "WARN: usage-ledger.ps1 not found; scoring spend will NOT be ledgered." }
+
 $RepoRoot          = $global:JarvisRepoRoot
 $RubricPath        = Join-Path $RepoRoot ".claude\scoring\$Agent.md"
 $BriefAbsPath      = if ([System.IO.Path]::IsPathRooted($BriefRelativePath)) {
@@ -87,6 +97,16 @@ try {
 $scoreJson = $null
 try {
     $envelope = $scoreRaw | ConvertFrom-Json
+    # Ledger the scoring spend the moment the envelope is readable, BEFORE the
+    # inner-JSON parse. A malformed score is still a paid call, and the two
+    # `return`s below would otherwise drop the accounting for it entirely.
+    if (Get-Command Write-AgentUsage -ErrorAction SilentlyContinue) {
+        $scoreStatus = if ($envelope.is_error) { "error" } else { "ok" }
+        $scoreReason = if ($envelope.is_error) { if ($envelope.subtype) { "api_$($envelope.subtype)" } else { "api_error" } } else { "" }
+        Write-AgentUsage -Agent $Agent -Lane "score" -Status $scoreStatus -Reason $scoreReason `
+            -CostUsd $envelope.total_cost_usd -Turns $envelope.num_turns -DurationMs $envelope.duration_ms `
+            -Extra @{ retry = $RetryCount } -RepoRoot $RepoRoot | Out-Null
+    }
     $resultText = $envelope.result
     # The scoring response is JSON-only per the prompt; try direct parse.
     if ($resultText -match '\{.*\}') {
@@ -94,6 +114,14 @@ try {
         $scoreJson = $jsonBlob | ConvertFrom-Json
     }
 } catch {
+    # Unreadable envelope: the call still ran and still cost money. Record it as
+    # UNKNOWN cost rather than not at all — a silent skip here is the same blind
+    # spot the ledger wiring exists to close.
+    if (Get-Command Write-AgentUsage -ErrorAction SilentlyContinue) {
+        Write-AgentUsage -Agent $Agent -Lane "score" -Status "error" -Reason "envelope_unreadable" `
+            -CostUsd 0 -Extra @{ retry = $RetryCount } -RepoRoot $RepoRoot `
+            -Detail "score envelope did not parse; cost UNKNOWN, not zero" | Out-Null
+    }
     Add-Content -Path $AutoresearchLog -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=score_parse_error retry=$RetryCount" -Encoding utf8
     Write-Host "Score parse failed for $Agent — skipping retry logic."
     return

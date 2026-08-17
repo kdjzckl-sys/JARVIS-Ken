@@ -40,12 +40,15 @@ $ContentLoops = @(
 Push-Location $RepoRoot
 try {
   foreach ($l in $ContentLoops) {
+    # -Agent is cost-ledger attribution only. Without it the reflectors fall back
+    # to the ledger's basename, which names the LANE (career-pipeline) rather than
+    # the agent (hunter) - the money still lands, just under a vaguer label.
     Write-Output ("reflect-all[content]: {0} - judge-taste" -f $l.agent)
     & powershell -NoProfile -ExecutionPolicy Bypass -File $Reflect `
-        -Artifact $l.artifact -Rubric $l.rubric -Ledger $l.ledger -Model sonnet
+        -Artifact $l.artifact -Rubric $l.rubric -Ledger $l.ledger -Agent $l.agent -Model sonnet
     Write-Output ("reflect-all[content]: {0} - ground-truth" -f $l.agent)
     & powershell -NoProfile -ExecutionPolicy Bypass -File $ReflectGt `
-        -Store $l.store -Rubric $l.rubric -Ledger $l.ledger -Model sonnet
+        -Store $l.store -Rubric $l.rubric -Ledger $l.ledger -Agent $l.agent -Model sonnet
     & powershell -NoProfile -ExecutionPolicy Bypass -File $LogPost pending -Store $l.store
   }
 
@@ -120,7 +123,7 @@ try {
     $ledger = "bin\loops\lessons\{0}-briefs.md" -f $r.agent
     Write-Output ("reflect-all[reuse]: {0} -> {1}" -f $r.agent, $ledger)
     & powershell -NoProfile -ExecutionPolicy Bypass -File $Reflect `
-        -Artifact $dir -Rubric $r.rubric -Ledger $ledger -Model sonnet
+        -Artifact $dir -Rubric $r.rubric -Ledger $ledger -Agent $r.agent -Model sonnet
   }
 
   # --- lane 2: operational loops (any active goal with an artifact) ----------

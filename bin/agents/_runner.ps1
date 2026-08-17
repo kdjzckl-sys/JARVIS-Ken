@@ -56,6 +56,25 @@ $ErrorActionPreference = "Stop"
 # briefly; never let a logging hiccup fail an otherwise-successful run.
 function Add-LineSafe {
     param([string]$Path, [string]$Value)
+    # ONE LOCK ACROSS BOTH WRITES (added 2026-08-17). Add-LedgerSeal below locks the
+    # CHAIN append, but this function's LEDGER append was unlocked -- so two writers
+    # in the same instant could land their lines in the file in one order and their
+    # hashes in the chain in the other, after which every hash from that point on
+    # diverges and ledger-seal.ps1 -Verify reports "TAMPERING DETECTED" for what was
+    # only a race.
+    #
+    # That is what actually happened. The chain diverged at ledger line 56 and
+    # lines 55/56 are a bmw and a dyno stall-error written in the SAME SECOND
+    # (2026-07-31T09:51:50) -- the exact signature. It read as tampering for 17
+    # days. Only the cost ledger needs this; inbox.md is narrative, not chained.
+    $ledgerMtx = $null
+    if ($script:UsageLog -and $Path -eq $script:UsageLog) {
+        try {
+            $ledgerMtx = New-Object System.Threading.Mutex($false, "Global\JarvisLedgerChain")
+            [void]$ledgerMtx.WaitOne(5000)
+        } catch { $ledgerMtx = $null }
+    }
+    try {
     # Add-Content does not add a leading newline, so appending to a file whose
     # last line has no trailing newline GLUES the new entry onto it. Observed
     # 2026-07-29 in inbox.md: "...no context for what status was being
@@ -80,11 +99,15 @@ function Add-LineSafe {
         if ($appended) {
             # Only the cost ledger is chained. inbox.md is narrative, not an
             # audit trail, and sealing it would produce noise with no claim.
-            if ($script:UsageLog -and $Path -eq $script:UsageLog) { Add-LedgerSeal -Line $Value }
+            # -NoLock: the mutex is already held across this whole append.
+            if ($script:UsageLog -and $Path -eq $script:UsageLog) { Add-LedgerSeal -Line $Value -NoLock }
             return
         }
     }
     Write-Host "WARN: could not append to $Path after retries: $Value"
+    } finally {
+        if ($ledgerMtx) { try { $ledgerMtx.ReleaseMutex() } catch {}; $ledgerMtx.Dispose() }
+    }
 }
 
 # ─── Tamper-evidence for the cost ledger ───────────────────────────────────
@@ -104,7 +127,7 @@ function Add-LineSafe {
 # first divergent line. Best-effort by design: a seal failure must never fail an
 # otherwise-successful agent run.
 function Add-LedgerSeal {
-    param([string]$Line)
+    param([string]$Line, [switch]$NoLock)
     try {
         $chainDir  = Join-Path $env:LOCALAPPDATA "jarvis\ledger"
         $chainPath = Join-Path $chainDir "agent-usage.chain"
@@ -112,9 +135,12 @@ function Add-LedgerSeal {
         # Cross-process mutex: waves run up to 4 agents concurrently and an
         # interleaved read-tail/append would chain off a stale predecessor and
         # corrupt the ordering for every line after it.
-        $mtx = New-Object System.Threading.Mutex($false, "Global\JarvisLedgerChain")
+        # -NoLock: Add-LineSafe already holds this mutex across the ledger append
+        # too, which is the stronger guarantee. See the note there.
+        $mtx = $null
+        if (-not $NoLock) { $mtx = New-Object System.Threading.Mutex($false, "Global\JarvisLedgerChain") }
         try {
-            [void]$mtx.WaitOne(5000)
+            if ($mtx) { [void]$mtx.WaitOne(5000) }
             $prev = ""
             if (Test-Path $chainPath) {
                 $tail = Get-Content $chainPath -Tail 1 -Encoding UTF8 -ErrorAction SilentlyContinue
@@ -126,9 +152,18 @@ function Add-LedgerSeal {
                 $hash  = -join ($sha.ComputeHash($bytes) | ForEach-Object { $_.ToString("x2") })
             } finally { $sha.Dispose() }
             Add-Content -Path $chainPath -Value $hash -Encoding utf8 -ErrorAction Stop
-        } finally { $mtx.ReleaseMutex(); $mtx.Dispose() }
+        } finally { if ($mtx) { $mtx.ReleaseMutex(); $mtx.Dispose() } }
     } catch {
+        # DURABLE, not just host output. Ledger line 56 (2026-07-31) lost its seal
+        # here and the only notice was this Write-Host, inside a headless scheduled
+        # task -- i.e. nowhere. -Verify then reported TAMPERING for 17 days with no
+        # record of why. Kept best-effort: logging must never fail a good run.
         Write-Host "WARN: ledger seal failed (run continues): $($_.Exception.Message)"
+        try {
+            $failLog = Join-Path (Join-Path $env:LOCALAPPDATA "jarvis\ledger") "seal-failures.log"
+            Add-Content -Path $failLog -Encoding utf8 -ErrorAction Stop `
+                -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') seal_failed pid=$PID msg=`"$(($_.Exception.Message -replace '\s+',' ').Replace('"',''''))`" line=`"$(($Line -replace '\s+',' ').Replace('"',''''))`""
+        } catch { }
     }
 }
 

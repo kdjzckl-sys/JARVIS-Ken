@@ -317,7 +317,23 @@ $global:JarvisAgentRegistry = @(
         Daily          = $true
         At             = "05:00"
         MaxInputTokens = 300000
-        MaxTurns       = 20
+        # 20 -> 32 on 2026-08-17, from the run log rather than from a guess.
+        # 6 of the last 14 runs (43%) died at the cap, every one of them at turn
+        # 21. Successful runs land at 14-28 turns (avg 23.6) and cost $0.59-$1.60
+        # (avg $1.22) -- so 20 was cutting the distribution roughly in half.
+        #
+        # The cap was NOT saving money. Capped runs cost $1.29-$2.32; the single
+        # most expensive run in the sample (08-16, $2.32) was a CAPPED one. Paying
+        # for 21 turns and getting a truncated pass is worse than paying for 28 and
+        # getting a finished one. 32 = observed max 28 + headroom, and the expected
+        # cost still sits under the $2.00 sub-budget below.
+        #
+        # NOTE: _runner.ps1 resolves an agent's entry with Select-Object -First 1,
+        # so THIS entry's MaxTurns governs every chairman dispatch -- including the
+        # later 18:xx synthesis entry, whose own MaxTurns = 15 has therefore never
+        # applied. Raising a ceiling cannot lengthen a run that finishes early, so
+        # the cheap synthesis pass is unaffected.
+        MaxTurns       = 32
         Model          = "claude-sonnet-4-6"
         DailyBudgetUsd = 2.00
         Description    = "Executive — daily gap-to-ramp read across Auctus + Alt. Ego; steers the fleet, escalates anomalies. Internal only."
@@ -414,11 +430,18 @@ $global:JarvisAgentRegistry = @(
     #    TaskName from JARVIS-Agent-Chairman (the 05:00 steer), which is allowed
     #    (kenny carries six). Rolls overnight agent briefs into ONE ranked digest
     #    so Kenneth wakes to a single note (keeps the main thread clean per
-    #    CLAUDE.md rules 3/4). Model/DailyBudgetUsd here are ADVISORY — the
-    #    first-chairman-entry-wins rule means the 05:00 entry's Model + $2 budget
-    #    govern; the $2 sub-budget is SHARED across both chairman fires/day, so
-    #    this is sized as a cheap single-call synthesis (MaxTurns 15) to stay
-    #    inside $2 total. NO Autoresearch (a digest, not a scored brief).
+    #    CLAUDE.md rules 3/4). EVERY tuning field here is ADVISORY, not just
+    #    Model/DailyBudgetUsd: _runner.ps1 resolves the whole entry with
+    #    Select-Object -First 1, so the 05:00 entry governs Model, budget AND
+    #    MaxTurns. The `MaxTurns = 15` below has therefore never taken effect —
+    #    this pass has always run at the 05:00 entry's cap (20 until 2026-08-17,
+    #    32 after). Corrected here 08-17 because the old wording claimed the 15
+    #    was what kept the digest cheap, which would misdirect the next person
+    #    costing this lane. What actually keeps it inside $2 is the prompt: a
+    #    single-call synthesis finishes well short of any of these ceilings, and
+    #    raising a ceiling cannot lengthen a run that ends early. The $2
+    #    sub-budget is SHARED across both chairman fires/day.
+    #    NO Autoresearch (a digest, not a scored brief).
     @{
         Agent          = "chairman"
         TaskName       = "JARVIS-Agent-Chairman-Digest"

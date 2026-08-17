@@ -648,12 +648,33 @@ class SubagentClient:
         raw = (stdout or "").strip()
         # `--output-format json` wraps the agent text in a {"result": ...} envelope.
         text = ""
+        envelope: Optional[dict] = None
         if raw:
             try:
                 env = json.loads(raw)
+                if isinstance(env, dict):
+                    envelope = env
                 text = (env.get("result", raw) if isinstance(env, dict) else raw).strip()
             except json.JSONDecodeError:
                 text = raw
+
+        # COST LEDGER. This is the heavy real-tool dispatch behind voice and the
+        # agent bus, and until 2026-08-17 it spent on the same Anthropic budget as
+        # everything else while writing nothing to runtime/agent-usage.log -- so
+        # /usage and the /dash panel could not see it at all. Ledgered here, right
+        # after the envelope parse and BEFORE the empty-response raise below, so a
+        # run that cost money but returned nothing still gets accounted.
+        try:
+            from .usage_ledger import ledger_from_envelope
+
+            ledger_from_envelope(
+                codename, "dispatch", envelope,
+                extra={"cid": cid} if cid else None,
+                repo_root=self.repo_root,
+                fallback_detail="claude returned no readable envelope; cost UNKNOWN, not zero",
+            )
+        except Exception:  # ledger must never break a good dispatch
+            log.debug("usage ledger write failed for %s", codename, exc_info=True)
         if not text:
             err = (stderr or "").strip()[:500]
             bus.set_agent_error(codename, "empty response")

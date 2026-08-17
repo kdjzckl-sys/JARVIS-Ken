@@ -89,7 +89,16 @@ function Get-FrozenRegions {
 
 $baseline = [System.IO.File]::ReadAllText($AgentFile, (New-Object System.Text.UTF8Encoding($false)))
 $frozen   = @(Get-FrozenRegions $baseline)
-if ($frozen.Count -eq 0) {
+
+# THE LEDGER POINTER IS NOT A GUARDRAIL. wire-lessons.ps1 puts its `<!-- lessons-wired -->`
+# block inside FROZEN markers so an optimizer cannot cut the wire feeding it its own
+# evidence. Correct - but it also handed a frozen region to ford and nissan, the two
+# agents that matched NO guardrail clause and were therefore being refused outright.
+# That silently satisfied this precondition with a block protecting nothing, turning
+# fail-closed into fail-open for exactly the two agents nobody had audited.
+# A guardrail region is one that is not purely the lessons pointer.
+$realGuardrails = @($frozen | Where-Object { $_ -notmatch '<!--\s*lessons-wired\s*-->' })
+if ($realGuardrails.Count -eq 0) {
   Die @"
 no FROZEN region in $AgentFile.
 
@@ -108,7 +117,8 @@ Mark the guardrails first:
 Then re-run. Everything outside the markers is the mutable region.
 "@
 }
-Say ("{0} frozen region(s), {1} protected character(s)." -f $frozen.Count, (($frozen | Measure-Object -Property Length -Sum).Sum))
+Say ("{0} frozen region(s) ({1} real guardrail(s) + ledger pointer), {2} protected character(s)." -f `
+  $frozen.Count, $realGuardrails.Count, (($frozen | Measure-Object -Property Length -Sum).Sum))
 
 # --- 2. ratification -----------------------------------------------------------
 $ratified = $false
@@ -148,7 +158,14 @@ if ($Mode -eq 'replay') {
   # a metric - a fabricated number driving a rewrite of an agent definition.
   $paths = @{}
   foreach ($r in $rows) {
+    # BOTH SHAPES. A learning lane names the judged thing `artifact`; a content lane
+    # (log-post.ps1 / ingest-social.ps1) names it `snapshot`. Reading only one reported
+    # "0 distinct prose artifacts" against a store holding 17 rows and 18 real .md files
+    # on disk - the replay metric would have stayed blocked with the data sitting right
+    # there. Same field-drift class as `channels.email` holding a status word in
+    # deals.json, and the same fix gt-status already carries.
     $a = [string]$r.artifact
+    if (-not $a) { $a = [string]$r.snapshot }
     if (-not $a) { continue }
     if ([IO.Path]::GetExtension($a) -notin @('.md','.txt')) { continue }   # prose only; a judge cannot score a data file
     $full = Join-Path $RepoRoot $a
@@ -312,17 +329,32 @@ $prevEA = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
 # and asked for tool access to go find it. clipping-watcher.ps1 already documents this
 # exact trap; the reflect-*.ps1 scripts still pass their prompt as an argument and are
 # one large store away from the same silent truncation.
-$prevOutEnc = [Console]::OutputEncoding
-$prevInEnc  = [Console]::InputEncoding
-[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
-[Console]::InputEncoding  = New-Object System.Text.UTF8Encoding($false)
-try { $genOut = $genPrompt | & claude -p --output-format text --tools none --max-turns 6 --model $GenModel 2>&1 | Out-String }
-catch { $ErrorActionPreference = $prevEA; Die "generator threw: $_" }
-finally {
-  [Console]::OutputEncoding = $prevOutEnc
-  [Console]::InputEncoding  = $prevInEnc
+# COST LEDGER: the generator rewrites an agent definition on Sonnet and, before
+# 2026-08-17, recorded nothing in runtime/agent-usage.log. On 08-16 this lane fired
+# seven times between 22:55 and 23:09 - all unledgered, one of them a hard failure
+# (the truncation this comment block describes).
+$ledgerLib = Join-Path (Split-Path -Parent $PSScriptRoot) "lib\usage-ledger.ps1"
+if (Test-Path $ledgerLib) {
+  . $ledgerLib
+  $genCall = Invoke-ClaudeLedgered -Prompt $genPrompt -Agent $Agent -Lane "optimize" `
+               -Model $GenModel -MaxTurns 6 -NoTools `
+               -RepoRoot (Split-Path -Parent (Split-Path -Parent $PSScriptRoot))
+  $genOut = $genCall.Text
+  $ErrorActionPreference = $prevEA
+} else {
+  Write-Host "WARN: usage-ledger.ps1 not found; generator spend will NOT be ledgered."
+  $prevOutEnc = [Console]::OutputEncoding
+  $prevInEnc  = [Console]::InputEncoding
+  [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+  [Console]::InputEncoding  = New-Object System.Text.UTF8Encoding($false)
+  try { $genOut = $genPrompt | & claude -p --output-format text --tools none --max-turns 6 --model $GenModel 2>&1 | Out-String }
+  catch { $ErrorActionPreference = $prevEA; Die "generator threw: $_" }
+  finally {
+    [Console]::OutputEncoding = $prevOutEnc
+    [Console]::InputEncoding  = $prevInEnc
+  }
+  $ErrorActionPreference = $prevEA
 }
-$ErrorActionPreference = $prevEA
 if ([string]::IsNullOrWhiteSpace($genOut)) { Die "generator returned nothing." }
 # A CLI/API error string is an OPS failure, not an empty result. Naming it as such is
 # the difference between "go look at the network" and "go rewrite the prompt" - and

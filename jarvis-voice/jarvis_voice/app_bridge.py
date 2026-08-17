@@ -153,6 +153,31 @@ def query(
         return AppQueryResult(False, "The account lookup errored out, sir.", "error")
 
     answer = (proc.stdout or "").strip()
+
+    # COST LEDGER (2026-08-17). Connector lookups spend on the same Anthropic
+    # budget as every scheduled agent and were invisible to
+    # runtime/agent-usage.log. This call deliberately runs with a NEUTRAL cwd so
+    # no CLAUDE.md is auto-injected, and it does NOT ask for --output-format json
+    # (the answer is spoken back verbatim, and switching the format would change
+    # what the voice path reads). So the exact cost is not recoverable here: the
+    # row is written with cost_usd=0 and reason=cost_not_captured, which reads as
+    # "a call happened, amount unknown" rather than silently as free. Fixing it
+    # properly means moving this path to the json envelope -- a change to what the
+    # voice layer parses, not a logging change.
+    try:
+        from .usage_ledger import write_agent_usage
+
+        write_agent_usage(
+            "app-bridge", "connector",
+            status="ok" if answer else "error",
+            reason="cost_not_captured",
+            cost_usd=0,
+            extra={"chars": len(answer)},
+            detail="text output-format; see app_bridge.py for why cost is unknown",
+        )
+    except Exception:
+        log.debug("usage ledger write failed for app_bridge", exc_info=True)
+
     if not answer:
         return AppQueryResult(False, "Nothing came back from that lookup, sir.", "error")
     return AppQueryResult(True, answer, "ok")

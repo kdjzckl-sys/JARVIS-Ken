@@ -34,6 +34,18 @@ $ErrorActionPreference = "Stop"
 $GuardScript = Join-Path $PSScriptRoot "guard.ps1"
 $cfg = Get-Content $ConfigPath -Raw | ConvertFrom-Json
 
+# COST LEDGER. Until 2026-08-17 this harness spent real money and recorded it
+# nowhere but $spent (in-memory) and the dashboard event stream. runtime/
+# agent-usage.log -- which /usage, the /dash AI-OPS panel and _runner.ps1's own
+# budget guard all read -- never saw a single loop iteration. On the night of
+# 08-16 that was 5 loop sessions and the bulk of 674k unledgered output tokens.
+# Iterations are now ledgered one line each under agent=<agent>-loop; see
+# bin/lib/usage-ledger.ps1 for why the lane is suffixed rather than merged.
+$LedgerLib = Join-Path (Split-Path -Parent $PSScriptRoot) "lib\usage-ledger.ps1"
+$LedgerOn  = Test-Path $LedgerLib
+if ($LedgerOn) { . $LedgerLib } else { Write-Host "WARN: usage-ledger.ps1 not found; loop spend will NOT be ledgered." }
+$JarvisRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+
 # resolve settings: param-override > config > default
 function Pick($name, $default) {
   if ($Override.ContainsKey($name)) { return $Override[$name] }
@@ -151,17 +163,20 @@ function Get-LessonsBlock {
   $hits = @($hits | Sort-Object FullName -Unique)
   if ($hits.Count -eq 0) { return "" }
 
+  # Dot-source ONCE, outside the loop. Re-sourcing per ledger re-defines every function
+  # on each iteration for no benefit, and it meant a single unreadable ledger could take
+  # the library down mid-loop for the ones after it.
+  if (-not (Test-Path -LiteralPath $libPath)) { return "" }
+  try { . $libPath } catch { return "" }
+
   $blocks = @()
   foreach ($h in $hits) {
     $body = ""
-    if (Test-Path -LiteralPath $libPath) {
-      try {
-        . $libPath
-        # Active lessons only. Retired ones are audit, not instruction - replaying a
-        # lesson the curator retired on evidence is worse than showing none.
-        $body = Get-LedgerPrompt (Read-Ledger $h.FullName)
-      } catch { $body = "" }
-    }
+    try {
+      # Active lessons only. Retired ones are audit, not instruction - replaying a
+      # lesson the curator retired on evidence is worse than showing none.
+      $body = Get-LedgerPrompt (Read-Ledger $h.FullName)
+    } catch { $body = "" }
     if (-not $body) { continue }
     $blocks += ("--- {0} ---`n{1}" -f $h.Name, $body)
   }
@@ -246,6 +261,27 @@ for ($iter = 1; $iter -le $MaxIters; $iter++) {
 
   $r = Run-Agent (Build-Prompt $iter $gateText) $iter
   if ($r -and $r.total_cost_usd) { $spent += [double]$r.total_cost_usd }
+
+  # Ledger BEFORE the gate re-run and before any break below. A `break` on
+  # cost_cap / agent_error / stall must not be able to skip the accounting for an
+  # iteration that already spent -- that is the same class of bug as a dead run
+  # logging cost_usd=0.
+  if ($LedgerOn) {
+    if ($r) {
+      $iterStatus = if ($r.is_error) { "error" } else { "ok" }
+      $iterReason = if ($r.is_error) { if ($r.subtype) { "api_$($r.subtype)" } else { "api_error" } } else { "" }
+      Write-AgentUsage -Agent $agent -Lane "loop" -Status $iterStatus -Reason $iterReason `
+        -CostUsd $r.total_cost_usd -Turns $r.num_turns -DurationMs $r.duration_ms `
+        -Extra @{ iter = $iter; loop = ([IO.Path]::GetFileNameWithoutExtension($ConfigPath) -replace '\.loop$','') } `
+        -RepoRoot $JarvisRoot | Out-Null
+    } else {
+      # No result envelope in the stream. Money may well have been spent; record
+      # it as unknown rather than not at all.
+      Write-AgentUsage -Agent $agent -Lane "loop" -Status "error" -Reason "no_result_envelope" `
+        -CostUsd 0 -Extra @{ iter = $iter } -RepoRoot $JarvisRoot `
+        -Detail "claude stream carried no type=result line; cost UNKNOWN, not zero" | Out-Null
+    }
+  }
 
   if ($GitCheckpoint) { & git add -A; & git commit -m "$agent iter $iter" *> $null }
 
