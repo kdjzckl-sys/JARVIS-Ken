@@ -4,3 +4,4 @@
 ---
 agen | slug: context-from-jarviswikirawagentsrolls2026-07-05
 - 2026-08-11 06:30 | Mid-week cadence straggler sweep: 529 un-actioned stage 0-1 leads re-verified | slug: routing-2026-08-11-0630
+- 2026-08-16 22:29 | Outreach-draft timing miss: 22-24 new permit-sweep leads landed in deals.json on | slug: outreach-draft-timing-miss-22-24-new-permit-swee
