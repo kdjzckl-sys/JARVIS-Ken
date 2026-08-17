@@ -3,10 +3,10 @@ title: Conversational Memory
 type: concept
 created: 2026-06-15
 last_updated: 2026-08-06
-sources: [2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-30-optimization-dynamics-imprint-semantic-specificity-in-contra, 2026-07-14-ragu-a-multi-step-graphrag-engine-with-a-compact-domain-adap, 2026-07-30-ai-assisted-knowledge-access-for-legacy-enterprise-asset-man, 2026-07-30-multimodal-hybrid-retrieval-augmented-generation-for-scienti, 2026-07-30-retrieval-augmented-generation-in-llms-for-mental-health-qua, 2026-07-30-three-sides-of-retrieval-factorial-evidence-for-document-sid, 2026-07-30-when-thinking-before-retrieval-hurts-tracebound-diagnostics, 2026-08-06-contextual-agentic-memory-is-a-memo-not-true-memory, 2026-08-06-memfly-on-the-fly-memory-optimization-via-information-bottle, 2026-08-06-cognifold-always-on-proactive-memory-via-cognitive-folding]
+sources: [2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-30-optimization-dynamics-imprint-semantic-specificity-in-contra, 2026-07-14-ragu-a-multi-step-graphrag-engine-with-a-compact-domain-adap, 2026-07-30-ai-assisted-knowledge-access-for-legacy-enterprise-asset-man, 2026-07-30-multimodal-hybrid-retrieval-augmented-generation-for-scienti, 2026-07-30-retrieval-augmented-generation-in-llms-for-mental-health-qua, 2026-07-30-three-sides-of-retrieval-factorial-evidence-for-document-sid, 2026-07-30-when-thinking-before-retrieval-hurts-tracebound-diagnostics, 2026-08-06-contextual-agentic-memory-is-a-memo-not-true-memory, 2026-08-06-memfly-on-the-fly-memory-optimization-via-information-bottle, 2026-08-06-cognifold-always-on-proactive-memory-via-cognitive-folding, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera]
 tags: [llm, retrieval, memory, jarvis]
 status: stub
-last_updated: 2026-08-06
+last_updated: 2026-08-13
 ---
 
 # Conversational Memory
@@ -161,6 +161,20 @@ An eleventh architecture dimension, orthogonal to all ten prior axes: **proactiv
 **Relationship to verbatim-chunk rule:** if CogniFold's neocortical layer is implemented via gradient updates (genuine weight-based consolidation), it would be orthogonal to the verbatim-chunk finding (which governs what to store in retrieval indexes). If it is a retrieval variant with better abstraction, the verbatim-chunk constraint would still apply.
 
 **Application to JARVIS:** the JARVIS recall system is hippocampal-only (ripgrep + fastembed + RRF on verbatim pages). CogniFold represents the theoretical next step — documented here as a design direction to monitor, contingent on full-paper verification of the three-layer CLS claim. See [[complementary-learning-systems]].
+
+## Dual-track memory with RL-optimized retrieval (2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera)
+
+A twelfth architecture dimension: dual-track memory separation paired with RL-trained retrieval policy. arXiv:2605.19748 applies this in CAD generation (hard geometric constraints) but the architecture is domain-general.
+
+Dual-track design: **case library** (past instances — episodic, hippocampal-tier) + **skill library** (reusable procedures — procedural, closer to neocortical consolidation). Maps directly onto the CLS-theoretical split the ninth axis identified as missing. Unlike CogniFold (eleventh axis), this doesn't claim weight-based generalization — it takes a narrower stance: separate the two memory tiers and govern each with a distinct retrieval mechanism.
+
+Critical addition over all eleven prior axes: a **dynamic utility retrieval algorithm** trained via RL. Standard retrieval ranks by embedding cosine. In domains with hard constraints, this produces **retrieval traps** — items semantically similar but infeasible (geometric, logical, regulatory). The RL policy is optimized on downstream task utility, penalizing retrievals that cause execution failures even when similarity is high. See [[retrieval-trap]].
+
+**Relationship to the CLS ceiling (ninth axis):** case library = lookup-tier (hippocampal analog). Skill library approaches procedural memory but without gradient updates is still a retrieval store, not genuine neocortical consolidation. The RL retrieval policy converts task-outcome feedback into a better retrieval oracle, reducing retrieval-trap failures without crossing the CLS ceiling.
+
+**Relationship to library-drift-governance:** library-drift addresses *what stays in the skill library* (lifecycle management). The RL retrieval policy addresses *what gets retrieved* at query time. Both problems compound as the library grows; governing each independently is insufficient.
+
+**Application to JARVIS:** JARVIS's hybrid recall retrieves wiki source pages by textual similarity — retrieval-trap is low-risk for knowledge lookup. If JARVIS ever adds a skill-retrieval layer (procedural memory over execution traces), RL-based utility retrieval is the structural design input.
 
 ## TODO sources
 

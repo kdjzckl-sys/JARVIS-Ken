@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$3,800 a month. That is what a 4-location fitness studio manager spends reconciling class revenue across Mindbody, in-studio POS, and Stripe — before every monthly close.",
+  "stat": {
+    "value": "$3,800/mo",
+    "label": "manager hours reconciling class and retail revenue across three disconnected payment systems at a 4-location fitness studio before each monthly close",
+    "imagePrompt": "dark cinematic overhead of a sparse desk with three receipt strips and a slim laptop showing a revenue table, single hard overhead lamp, no faces, dark minimal background"
+  },
+  "outro": "Comment the reconciliation step your ops team runs at month-end. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a POS problem. They had a multi-system reconciliation seam.\n$3,800 a month because Mindbody, Stripe, and the in-studio POS each have a different data model — and nobody automated the join.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#fitnessstudio",
+    "#fitnessops",
+    "#studioowner",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

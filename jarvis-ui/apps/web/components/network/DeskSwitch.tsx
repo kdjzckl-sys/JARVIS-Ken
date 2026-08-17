@@ -4,35 +4,24 @@ import { useCallback, useRef } from "react";
 import type { Desk } from "./desk";
 
 /**
- * THE DESK SWITCH — how this board is organized.
+ * The desk switch. An underline and a number — that is the whole control.
  *
- * extro and pirate are not two halves of one list. extro runs many small clocks
- * (one per relationship, each with its own lane ceiling); pirate runs a single
- * institutional ask that is currently blocked on one missing date. Those are
- * different shapes of problem, and interleaving them in one scroll — which is
- * what this route did — means neither reads. So: two desks, and one shared NOW
- * surface for the work that is in front of Kenneth regardless of which desk it
- * came from.
+ * extro and pirate are different shapes of problem: extro runs many small clocks
+ * (one per relationship, each with its own lane ceiling), pirate runs a single
+ * institutional ask blocked on one missing date. Interleaving them in one scroll
+ * means neither reads. So: three tabs, and NOW holds the work that is in front of
+ * Kenneth regardless of which desk produced it.
  *
- * The active desk's colour is the desk's own identity, drawn from the same
- * cadence-temperature ramp the lanes already use: amber for extro, cold steel
- * for pirate, plain text for the cross-cutting NOW. Colour never means two
- * things on this board.
- *
- * The count on each desk is its load, not a notification: NOW counts what is
- * actionable today, the desks count who they hold. A desk switch that hides its
- * number makes you click to find out whether clicking was worth it.
+ * The count is load, not a notification. A tab that hides its number makes you
+ * click to find out whether clicking was worth it.
  */
 
 export interface DeskDef {
   id: Desk;
   label: string;
-  /** What this desk is for, in one line. */
-  job: string;
   count: number;
-  /** Unit for the count, so "10" is never ambiguous. */
+  /** Unit for the count, so a bare number is never ambiguous. */
   unit: string;
-  color: string;
 }
 
 export function DeskSwitch({
@@ -46,8 +35,6 @@ export function DeskSwitch({
 }) {
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
 
-  // Arrow keys move between desks, as a tablist should — Kenneth works this
-  // board from the keyboard while reading a draft.
   const onKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
       const i = desks.findIndex((d) => d.id === active);
@@ -66,12 +53,7 @@ export function DeskSwitch({
   );
 
   return (
-    <div
-      role="tablist"
-      aria-label="Network desk"
-      onKeyDown={onKeyDown}
-      className="flex items-stretch gap-6 overflow-x-auto"
-    >
+    <div role="tablist" aria-label="Network desk" onKeyDown={onKeyDown} className="flex gap-7">
       {desks.map((d) => {
         const on = d.id === active;
         return (
@@ -87,32 +69,17 @@ export function DeskSwitch({
             aria-controls={`desk-panel-${d.id}`}
             tabIndex={on ? 0 : -1}
             onClick={() => onSelect(d.id)}
-            className="group shrink-0 pb-2 text-left transition-opacity"
-            style={{
-              borderBottom: `2px solid ${on ? d.color : "transparent"}`,
-              opacity: on ? 1 : 0.5,
-            }}
+            className="nw-tab flex shrink-0 items-baseline gap-2"
           >
-            <div className="flex items-baseline gap-2">
-              <span
-                className="text-[12px] font-medium uppercase tracking-wide2"
-                style={{ color: on ? d.color : "var(--text-dim)" }}
-              >
-                {d.label}
-              </span>
-              <span
-                className="text-[13px] font-semibold tabular-nums"
-                style={{ color: on ? "var(--text)" : "var(--text-dim)" }}
-              >
-                {d.count}
-              </span>
-              <span className="text-[9.5px] uppercase tracking-wide2 text-[var(--text-faint)]">
-                {d.unit}
-              </span>
-            </div>
-            <div className="mt-0.5 text-[10px] whitespace-nowrap text-[var(--text-faint)]">
-              {d.job}
-            </div>
+            <span className="nw-label" style={{ color: "inherit" }}>
+              {d.label}
+            </span>
+            <span className="nw-meta" style={{ color: "inherit" }}>
+              {d.count}
+            </span>
+            <span className="nw-label" style={{ color: "var(--nw-mute)" }}>
+              {d.unit}
+            </span>
           </button>
         );
       })}

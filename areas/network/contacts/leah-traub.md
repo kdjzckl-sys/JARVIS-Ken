@@ -72,7 +72,19 @@ search from the name + named firm alone; it is not the `justin-quan.md`
 disambiguation problem. No email was retrieved and **none may be guessed** — do not
 construct a lordabbett.com pattern.
 
-> Leah — cold note, no mutual. Stillman '29, Math Finance, NJ. Lord Abbett is the closest large fixed income shop to my campus, and you head global rates and liquid products plus the currency team. One question: what does a rates desk select for that a math degree can't teach?
+**Evidence:**
+
+- role — Partner and Portfolio Manager at Lord Abbett; heads the global rates and liquid products team and manages the global currency team — https://www.lordabbett.com/en-us/financial-advisor/insights/investment-objectives/2025/the-active-investor-considering-core-and-core-plus-in-the-current-environment.html (retrieved 2026-08-10)
+- tie — Came to the rates seat from academia and the central bank: earned a PhD in economics, worked as a professor, and served as an economist at the Federal Reserve — https://www.lordabbett.com/en-us/financial-advisor/insights/investment-objectives/2025/the-active-investor-considering-core-and-core-plus-in-the-current-environment.html (retrieved 2026-08-10)
+- interest — On how she runs the core/core-plus book: "We definitely want to express our macro views on things like duration and term structure" — https://www.lordabbett.com/en-us/financial-advisor/insights/investment-objectives/2025/the-active-investor-considering-core-and-core-plus-in-the-current-environment.html (retrieved 2026-08-10)
+- work — Named as one of the portfolio managers on Lord Abbett's core and core-plus investment strategy in the firm's published Active Investor commentary — https://www.lordabbett.com/en-us/financial-advisor/insights/investment-objectives/2025/the-active-investor-considering-core-and-core-plus-in-the-current-environment.html (retrieved 2026-08-10)
+
+*(Body rewritten 2026-08-10. The old opener claimed Lord Abbett was "the closest
+large fixed income shop to my campus" — a geography claim no fetched page
+supports. Replaced with her verified PhD-economics-and-Fed path, which is both
+sourced and a sharper reason to write.)*
+
+> Leah — cold note, no mutual. Stillman '29, Math Finance, NJ. You went PhD economics and a Fed economist seat into heading global rates and liquid products at Lord Abbett. One question: what does a rates desk select for that the economics training doesn't teach?
 
 **Why 2026-08-10:** it sits in the gap between the Amatelli send (08-03) and the
 Gormally send (08-17), so it does not stack on the five touches already queued

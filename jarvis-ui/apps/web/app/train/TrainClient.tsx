@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { cockpitFetch } from "@/lib/cockpitFetch";
-import type { Intensity, LogEntry } from "@/lib/workout";
+import type { CnsTag, Intensity, LogEntry } from "@/lib/workout";
 
 const ORDER: Intensity[] = ["high", "moderate", "low"];
 const LABEL: Record<Intensity, string> = { high: "High", moderate: "Moderate", low: "Low" };
@@ -44,13 +44,14 @@ export interface TrainClientProps {
   variantHtml: Record<Intensity, string | null>;
   /** Fallback HTML (the whole day section) for legacy blocks with no variants. */
   fallbackHtml: string | null;
-  prescribed: Intensity | null;
+  /** Today's planned CNS demand. Context only — it never selects a variant. */
+  cnsTag: CnsTag | null;
   blockSlug: string | null;
   initialWeek: (LogEntry | null)[];
 }
 
 export function TrainClient(props: TrainClientProps) {
-  const { date, dayAbbr, variantHtml, fallbackHtml, prescribed, blockSlug } = props;
+  const { date, dayAbbr, variantHtml, fallbackHtml, cnsTag, blockSlug } = props;
 
   // Content shown for an intensity: its own variant, or the shared day section
   // when the current block predates the variant format.
@@ -58,9 +59,11 @@ export function TrainClient(props: TrainClientProps) {
   const enabled = (i: Intensity): boolean => contentFor(i) !== null;
   const anyVariant = ORDER.some((i) => variantHtml[i] !== null);
 
+  // Open on "high" — the day's prescribed session, i.e. the A-effort version of
+  // whatever the CNS tag planned. Do NOT map the CNS tag onto this axis: doing
+  // that opened every LOW-CNS day (five of seven) on the recovery variant.
   const firstEnabled = ORDER.find(enabled) ?? "high";
-  const initialSelected: Intensity =
-    prescribed && enabled(prescribed) ? prescribed : firstEnabled;
+  const initialSelected: Intensity = enabled("high") ? "high" : firstEnabled;
 
   const [selected, setSelected] = useState<Intensity>(initialSelected);
   const [week, setWeek] = useState<(LogEntry | null)[]>(props.initialWeek);
@@ -100,8 +103,9 @@ export function TrainClient(props: TrainClientProps) {
   return (
     <div>
       {/* Intensity picker */}
-      <div className="mb-1 text-[11px] uppercase tracking-[0.2em] text-[var(--text-faint)]">
-        {anyVariant ? "Pick today's intensity" : "How hard did you go?"}
+      <div className="mb-1 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[var(--text-faint)]">
+        <span>{anyVariant ? "Pick today's intensity" : "How hard did you go?"}</span>
+        {cnsTag ? <span>planned: {cnsTag} CNS</span> : null}
       </div>
       <div className="grid grid-cols-3 gap-2">
         {ORDER.map((i) => {
@@ -125,7 +129,7 @@ export function TrainClient(props: TrainClientProps) {
               <div className="flex items-center gap-2">
                 <span className={"h-2 w-2 rounded-full " + DOT[i]} />
                 <span className="text-[13px] font-semibold">{LABEL[i]}</span>
-                {prescribed === i ? (
+                {anyVariant && i === "high" ? (
                   <span className="ml-auto text-[9px] uppercase tracking-wide2 text-[var(--text-faint)]">
                     planned
                   </span>

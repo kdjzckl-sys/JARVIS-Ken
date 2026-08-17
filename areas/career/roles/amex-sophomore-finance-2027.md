@@ -1,0 +1,91 @@
+---
+employer: American Express
+role: Campus Undergraduate Summer Internship Program - 2027 Sophomore Finance
+lane: fit-other
+status: unverified
+term: Summer 2027
+class_years: "UNVERIFIED — title says 'Sophomore'; no first-party eligibility text retrieved"
+eligible: unclear
+location: New York, NY — on-site
+opens: ""
+closes: ""
+date_confidence: estimated
+score: 66
+score_note: PROVISIONAL. A sophomore-designated Summer 2027 track should target class of 2029 exactly, which would make it live right now — but Amex's Oracle HCM portal renders blank to every fetcher, so eligibility, dates and even the posting's existence are unconfirmed. Cannot be promoted on this evidence.
+apply_url: ""
+source_urls: []
+lead_urls:
+  - https://interninsider.me/internships/american-express/campus-undergraduate-summer-internship-program-2027-sophomore-finance-a0f28af9-2bbb-4425-82eb-5336dd6c107a
+  - https://careers.americanexpress.com/en/sites/CX_1/job/26011907/
+crm_link: ""
+packet: none
+sourced: 2026-08-08
+applied: ""
+revisit: 2026-08-15
+---
+
+# American Express — Campus Undergraduate Summer Internship Program - 2027 Sophomore Finance
+
+## Why this fits (or doesn't)
+
+Interesting for one reason and one reason only: **it is class-designated for sophomores.** A
+"2027 Sophomore Finance" track recruiting now should target students who are sophomores in the
+2026-27 academic year — **class of 2029, which is his class exactly.** That is rare. Almost
+everything else labelled "Summer 2027" on this board is class of 2028 and closed to him.
+
+It is corporate finance, not corporate development — reported functional areas are Corporate
+Planning & Analysis, Global Commercial Services Finance, Controllership and Global Treasury.
+That is why the lane is `fit-other` rather than `corp-dev`: forcing it into corp-dev would
+mislabel it. It is off the S&T compass and his founder/AI edge buys him little here, but a paid,
+NYC, class-matched Summer 2027 seat at a major financial institution is a legitimate item for a
+rising sophomore, and it is the only live-cycle candidate the empty corp-dev-adjacent space
+produced this pass.
+
+## Eligibility check
+
+**Unresolved, and deliberately so.**
+
+Everything above about the class year is **read off the job title and a roll-forward inference**,
+not off Amex's stated eligibility text. The related non-sophomore Amex 2027 track states a
+graduation window of December 2027 – June 2028 (class of 2028) — which is exactly why the
+sophomore-designated variant needs its *own* eligibility text read before anyone believes it
+differs.
+
+**`careers.americanexpress.com` renders blank.** It is an Oracle HCM portal that returns the
+string "American Express" and nothing else to fetchers — verified this pass on the specific job
+URL, and independently on the careers portal during the lane sweep. **No first-party page was
+retrieved, so `source_urls` is empty and this cannot enter the apply queue at any score.** That
+is the five-field gate working, not a failure.
+
+## Referral path
+
+**None in CRM.** Grepped all 66 files in `areas/network/contacts/` for "American Express" and
+"Amex" — zero matches.
+
+## Packet
+
+None, and none is permitted. `status: unverified` bars a packet regardless of score.
+
+## Log
+
+- 2026-08-08 — Surfaced during the corp-dev lane sweep as a flagged lead, not a find. Attempted
+  first-party verification at `careers.americanexpress.com` — **portal renders blank (Oracle
+  HCM)**. Recorded `unverified` with empty `source_urls` and the aggregator in `lead_urls`.
+  Score 66 is provisional and explicitly cannot promote it. **Next-pass P1: this is the only
+  sophomore-designated Summer 2027 seat found, and if the class window is confirmed as December
+  2028 – June 2029 it belongs in the queue.** Needs a browser session or an ATS route.
+- 2026-08-09 — **P1 attempted as promised. Three further routes tried, all three failed. Still
+  `unverified`.** (1) `aexp.eightfold.ai/careers?query=2027 Sophomore Finance` — **307-redirects
+  off-host** to `americanexpress.com/en-us/careers/`, so the Eightfold instance is not
+  independently addressable. (2) `americanexpress.com/en-us/careers/students-and-graduates/` —
+  **HTTP 404**. (3) The Oracle HCM careers portal still renders blank to fetchers, as on 08-08.
+  **That is four distinct first-party routes exhausted across two passes.** Aggregator evidence
+  (Intern Insider, Prosple) consistently states a graduation window of **December 2028 – June
+  2029**, which would map to class of 2029 *exactly* and would make this the single best-fitting
+  Summer 2027 seat on the board — **but it remains aggregator evidence and cannot promote the
+  role at any score.** Held at 66 provisional, `source_urls` still empty. **Escalated from
+  "next-pass P1" to a Kenneth browser check**, because the pattern is now established: no
+  agent-reachable route to this posting exists, and re-attempting it every pass spends tokens on
+  a known-closed door. **Deliberately did NOT drive a headless browser at the careers portal** —
+  portal automation is barred by this board's hard rules, and the fact that it would have been
+  convenient here is exactly when the rule matters.

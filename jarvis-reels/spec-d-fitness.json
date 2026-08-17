@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$3,200 a month — what a multi-location fitness studio spends reconciling membership status changes against payment processor batches before catching billing errors.",
+  "stat": {
+    "value": "$3,200/mo",
+    "label": "Membership billing reconciliation — CRM status changes (freezes, pauses, downgrades) manually matched against processor batches before charge disputes surface",
+    "imagePrompt": "dark cinematic minimal gym floor with a clean barbell on polished dark concrete, single overhead beam, no faces, no people, industrial minimal"
+  },
+  "outro": "Comment the billing report your front desk runs manually every week. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a churn problem. They had a billing seam.\nThe membership changes were approved in the CRM — the payment processor just wasn't reading them until someone ran the export.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#fitnessbusiness",
+    "#studioops",
+    "#membershipmanagement",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

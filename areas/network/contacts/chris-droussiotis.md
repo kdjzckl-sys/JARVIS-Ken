@@ -11,7 +11,7 @@ sourced: 2026-07-28
 first_touch: ""
 planned_first_touch: 2026-07-29
 last_touch: ""
-next_touch: 2026-07-29
+next_touch: 2026-08-11
 priority: high
 pirate_overlap: false
 source_urls:
@@ -62,8 +62,9 @@ becomes a semester-long weekly/biweekly contact, not a 4-week cold cadence.
 ## Touchpoints
 
 - 2026-07-28 — Sourced by extro from SHU Finance faculty page + Columbia SPS bio. No contact yet.
+- 2026-08-11 — Follow-up trigger rewritten: the "if no reply by 2026-08-12" chase would have fired the day after a first email that had not yet been sent. Both branches now relative to the send moment, hard-capped at the 2026-09-08 add/drop deadline. Draft body unchanged — it was already sendable with `Prerequisites: NONE`. Send date restated 07-29 → **2026-08-11, today**. No contact made.
 
-## Draft — first touch (email, OVERDUE since 2026-07-29 — send now)
+## Draft — first touch (email, OVERDUE since 2026-07-29 — SEND 2026-08-11)
 
 > **REWRITTEN 2026-07-31.** The original draft is preserved below with the three
 > reasons it was replaced. This is the version to send.
@@ -114,6 +115,14 @@ the send-before-Tang ordering (instructor first, chair second) is unchanged.**
 After 09-08, do not send this version at all; rewrite it as a request for office
 hours instead.
 
+**Evidence:**
+
+- work — Managed a leveraged loan portfolio of over $10 billion in large-cap and middle-market leveraged loans as Managing Director, General Manager and Head of Strategic Credit Products at SMBC — https://sps.columbia.edu/person/chris-droussiotis (retrieved 2026-08-10)
+- work — Authored "The Analytical Approach to Finance, Investments and Credit" (2019) and co-authored "Credit Risk Management & Analysis" (2021) and "The Credit Analyst's Survival Guide" (2023) — https://sps.columbia.edu/person/chris-droussiotis (retrieved 2026-08-10)
+- work — Teaches Debt & Fixed Income Markets, Derivative Strategies, Commercial Credit & Banking and Equity Valuation at Columbia SPS — https://sps.columbia.edu/person/chris-droussiotis (retrieved 2026-08-10)
+- tie — Senior Managing Partner at Kinisis Ventures Limited since April 2018, after seats at Bank of America, Merrill Lynch, CIBC Oppenheimer and Mizuho — https://sps.columbia.edu/person/chris-droussiotis (retrieved 2026-08-10)
+- role — Listed as Instructor of Finance on Seton Hall's own Department of Finance faculty page — https://www.shu.edu/finance/faculty.html (retrieved 2026-08-10)
+
 **Subject:** Math Finance '29 — one question about your fall course
 
 > Professor Droussiotis —
@@ -122,12 +131,13 @@ hours instead.
 > second year, aiming at sales and trading.
 >
 > You ran a $10B leveraged loan book as Head of Strategic Credit Products at
-> SMBC. Leveraged credit is the biggest hole in what I currently know, and
-> you're the only person on this campus who has held that seat.
+> SMBC, and you teach Debt & Fixed Income Markets and Commercial Credit &
+> Banking at Columbia SPS. Leveraged credit is the biggest hole in what I know,
+> and you are the closest that seat gets to this campus.
 >
-> One question: which of your courses should I register for this fall, and is it
-> the one where the loan-book mechanics actually get taught rather than
-> surveyed?
+> One question: which of your Seton Hall courses should I register for this
+> fall, and is it the one where the loan-book mechanics actually get taught
+> rather than surveyed?
 >
 > That's the whole email. I'm not asking for a referral — I'll bring the credit
 > questions to office hours once I'm in the room.
@@ -193,17 +203,39 @@ ask. Fair.
 
 ## Follow-up trigger
 
-**If no reply by 2026-08-12** (two weeks — faculty are slow in July/August),
-send once:
+**⚠ REWRITTEN 2026-08-11 — the trigger dates were computed off a send that never
+happened.** This section read *"If no reply by 2026-08-12"* and *"If still no reply by
+2026-08-26."* Those were two weeks and four weeks after the **planned** send date of
+2026-07-29. The first touch was never sent, so **2026-08-12 arrives tomorrow and the
+first email has not gone out.** Read literally, this file instructed Kenneth to send a
+"following up on the below" chase within 24 hours of an email that is itself the first
+contact — which would have been the single worst version of this outreach.
+
+**This is standing rule 2 —** *a reply-triggered draft may not contain an absolute
+date* **— and it was applied to draft bodies and never to the `## Follow-up trigger`
+sections.** See READ FIRST (6) in `areas/network/state.md`. Both triggers are now
+relative to the moment of sending, which is the only anchor Kenneth actually controls.
+
+**If no reply 14 days after the first email goes out**, send once:
 
 > Professor — following up on the below. Short version: I'm registering for
 > fall and I don't want to pick the wrong course. If the answer is just a
 > course number, that's all I need. I'll take the credit questions to office
 > hours once the semester starts.
 
-**If still no reply by 2026-08-26** — stop emailing. Register for whichever of
-his courses fits, show up in week one, and introduce himself in person. That
-was always the higher-probability path; email was just the head start.
+**Prerequisites to send: NONE.** Same one-click `mailto` as the first touch — reply
+directly to the original thread.
+**Hook expiry: 2026-09-08**, the hard cap below. The chase inherits the parent's
+expiry, because it repeats the parent's question.
+
+**If still no reply 28 days after the first email**, or **on 2026-09-08, whichever
+comes first** — stop emailing. Register for whichever of his courses fits, show up in
+week one, and introduce himself in person. That was always the higher-probability
+path; email was just the head start.
+
+**The 2026-09-08 cap overrides both relative windows.** Add/drop closes that day. A
+chase that lands after it asks a question Kenneth can no longer act on, which is worse
+than silence.
 
 ## Notes
 

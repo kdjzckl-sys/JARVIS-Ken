@@ -85,7 +85,20 @@ true that the piece said 1,800% and 4,000%. This is the Will Aarons construction
 
 **Prerequisites to send: NONE.**
 
-> John — cold note, no mutual. Seton Hall '29, Math Finance, aiming at S&T. Saw your Square Edge piece on exchange pricing — the 1,800% markup on market data and 4,000% on connectivity. One question: does that cost asymmetry fall the same way on a market-making desk as a prop desk?
+**Evidence:**
+
+- work — Authored the Square Edge piece "IEX is 'All-In' on Pricing Transparency", dated 2019-02-14, arguing "these entrenched exchange groups are overcharging for market data at estimated markup levels up to 1,800%" and exceeding 4,000% on connectivity — https://www.iex.io/article/iex-is-all-in-on-pricing-transparency (retrieved 2026-08-10)
+- event — Listed among the speaker bios for the STANY Annual Conference 2025, alongside Mark Uyeda, Brett Redfearn and Larry Tabb — https://stany.org/Speaker_Bios_Annual_Conference_2025 (retrieved 2026-08-10)
+- tie — Adjunct professor at Georgetown University Law School; previously led the SEC's Division of Trading and Markets and held senior roles at the CFTC and NASD/FINRA before joining IEX in 2014 — https://www.iex.io/about/leadership/john-ramsay (retrieved 2026-08-10)
+- role — Chief Market Policy Officer at IEX Exchange, overseeing IEX's participation in the NMS plans covering consolidated market data, the consolidated audit trail, and Limit Up/Limit Down — https://www.iex.io/about/leadership/john-ramsay (retrieved 2026-08-10)
+
+*(Body corrected 2026-08-10 — the draft cited the Square Edge piece as though it
+were current. It is dated **February 14, 2019**, over seven years old, and it was
+not among this file's listed source URLs. Citing a seven-year-old piece as fresh
+is the tell that the source was never opened. The note now dates it, and asks a
+question that the intervening seven years make better rather than worse.)*
+
+> John — cold note, no mutual. Seton Hall '29, Math Finance, aiming at S&T. Your 2019 Square Edge piece put market-data markups near 1,800% and connectivity past 4,000%. Seven years on, one question: has that gap actually moved, or just changed which desks absorb it?
 
 **Why 2026-10-14:** the `s-and-t` queue through late September is dense (Traub
 08-10, Gildea 08-12, Gormally 08-17, Chizmar 08-18, Kolchin 08-19, Unger 08-24,

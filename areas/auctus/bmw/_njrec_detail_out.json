@@ -1,0 +1,50 @@
+{
+ "q:HALLMARK REALTORS": {
+  "no_match": true
+ },
+ "q:CENTRAL PROPERTY": {
+  "no_match": true
+ },
+ "q:FOX AND FOXX": {
+  "no_match": true
+ },
+ "q:ON TRACK REALTY": {
+  "no_match": true
+ },
+ "7801441": {
+  "ref": "7801441",
+  "lic": "CO",
+  "name": "KURGAN BERGEN INC",
+  "addr": "KURGAN BERGEN INC |41 PARK AVE|RUTHERFORD, NJ 07070",
+  "query": "KURGAN",
+  "status": "ACTIVELY LICENSED",
+  "status_date": "04/09/1979",
+  "expires": "06/30/2027",
+  "phone": "201-939-6200 -",
+  "bor": "GARABEDIAN,PETER M",
+  "raw": "KURGAN BERGEN INC REFERENCE NUMBER: 7801441 -Current License Information- License Type: REAL ESTATE COMPANY License Status: ACTIVELY LICENSED 04/09/1979 License Expiration: 06/30/2027 Date First Licensed in NJ: First Licensed in New Jersey prior to 1980 -Business Information- Address: KURGAN BERGEN INC |41 PARK AVE|RUTHERFORD, NJ 07070| Phone Number(s): 201-939-6200 -Broker of Record- GARABEDIAN,PETER M"
+ },
+ "9591277": {
+  "ref": "9591277",
+  "lic": "CO",
+  "name": "ARCADIA",
+  "addr": "ROSELAND REALTY INC |167 EAGLE ROCK AVE|ROSELAND, NJ 07068",
+  "query": "ARCADIA",
+  "status": "ACTIVELY LICENSED",
+  "status_date": "09/01/1995",
+  "expires": "06/30/2027",
+  "first_licensed": "09/01/1995",
+  "phone": "973-228-7060 -",
+  "bor": "LEONARD,RICHARD N",
+  "raw": "ROSELAND REALTY INC REFERENCE NUMBER: 9591277 -Current License Information- License Type: REAL ESTATE COMPANY License Status: ACTIVELY LICENSED 09/01/1995 License Expiration: 06/30/2027 Date First Licensed in NJ: 09/01/1995 -Business Information- Address: ROSELAND REALTY INC |167 EAGLE ROCK AVE|ROSELAND, NJ 07068| Phone Number(s): 973-228-7060 -Broker of Record- LEONARD,RICHARD N"
+ },
+ "q:HILLS REALTY": {
+  "no_match": true
+ },
+ "q:J J ELEK": {
+  "no_match": true
+ },
+ "q:HEARTH REALTY": {
+  "no_match": true
+ }
+}

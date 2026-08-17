@@ -1,0 +1,26 @@
+{
+ "LeConte Realty": {
+  "url": "https://leconterealty.com/",
+  "http": 200
+ },
+ "Patrick Parker": {
+  "url": "https://www.patrickparkerrealty.com/agents/",
+  "http": 200
+ },
+ "Driftwood team": {
+  "url": "https://www.driftwoodrealestatenj.com/team-members/",
+  "http": 200
+ },
+ "Two River agents": {
+  "url": "https://tworiverrealty.com/default.asp?f=meetouragents",
+  "http": 200
+ },
+ "Petra agents": {
+  "url": "https://petrabestrealty.com/agents/",
+  "http": 200
+ },
+ "Wood Agency": {
+  "url": "https://woodagencyhomes.com/en/about-us-1",
+  "http": 200
+ }
+}

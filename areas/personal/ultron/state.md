@@ -21,3 +21,6 @@
 - 2026-08-05 12:00 | [audit mode] Mini-audit (Wire 2): the attack class 'deterministic source-groundi | slug: audit-mode-mini-audit-wire-2-the-attack-class-de
 - 2026-08-06 13:12 | [audit mode] Mini-audit (Wire 2): the attack class 'app-level-multi-tenancy-fail | slug: audit-mode-mini-audit-wire-2-the-attack-class-ap
 - 2026-08-07 12:48 | [audit mode] Mini-audit (Wire 2): the attack class 'atomic-writes-lost-update-to | slug: audit-mode-mini-audit-wire-2-the-attack-class-at
+- 2026-08-08 10:00 | [audit mode] Mini-audit (Wire 2): the attack class 'entitlement-vs-authorization | slug: audit-mode-mini-audit-wire-2-the-attack-class-en
+- 2026-08-09 14:43 | [audit mode] Mini-audit (Wire 2): the attack class 'version-range / lockfile / i | slug: audit-mode-mini-audit-wire-2-the-attack-class-ve
+- 2026-08-11 12:48 | [audit mode] Mini-audit (Wire 2): the attack class 'child-process execution safe | slug: audit-mode-mini-audit-wire-2-the-attack-class-ch

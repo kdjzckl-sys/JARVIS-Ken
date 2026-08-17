@@ -70,6 +70,7 @@ Every day: **general warm-up → Movement Block → explosive (HIGH days, outdoo
 Every day carries a binary **CNS tag** (HIGH / LOW) — planned neural demand. Separately, every training day carries three **readiness variants** (High / Moderate / Low) — how you actually feel that morning. Two different axes. A LOW-CNS day still gets a `### Moderate` readiness option; that is not a "moderate CNS day."
 
 **Mon** — planned: HIGH
+Lower + acceleration. The week's first neural day — jumps and sprints first while fresh, heavy lower after.
 ### High
 - **Warm-up (12 min, outdoors, non-optional before anything explosive):** general raise 5 min → dynamic (leg swings, A-march, A-skip, lateral shuffle, walking lunge w/ twist) → 3 build-ups at 60/75/85% over 30 m.
 - **Movement Block — ankle & knee prep (10 min, before the jumps):** tibialis raises 2×20 · knee-to-wall dorsiflexion 2×10/side · 90/90 hip transitions 2×6/side · deep goblet-squat hold 2×45 s (light DB). *Prep-grade on purpose — the loaded joint work is Wednesday's, not before a heavy day.*
@@ -79,20 +80,25 @@ Every day carries a binary **CNS tag** (HIGH / LOW) — planned neural demand. S
   **Drop-off cutoff (hard):** stop when a rep is **≥3% slower than the day's best** (≈0.09 s on a ~3.0 s 20 m) or you can't hold the lean for three steps. End on quality — 5 clean reps beats 8 with 3 junk ones.
 - **Heavy lower (PF):** **Smith machine squat** 4×3–5 @ **RPE 8 (2 RIR)**, rest 3–4 min, feet slightly forward of the bar, full depth. **Smith or DB RDL** 3×5 @ **RPE 7**, rest 2–3 min, full stretch. **Nordic curl** 2×4 with ankles hooked under the leg-extension ankle pad, 4 s lowering — *or* seated leg curl 3×6 with a 5 s eccentric.
   *(Hamstring eccentrics sit Monday, not Thursday, on purpose — eccentric hamstring work the same day as max-velocity fly-ins is the fastest route to a hamstring for a returning sprinter.)*
-- **Court, capped:** weak-hand 2-ball series 10 min + 50 form-shooting makes inside 15 ft. **No live, no full-court.**
+- **Court, capped:** **Weak-Hand 2-Ball Series 10 min** — 2-ball pound at waist 3×30 s · alternating 3×30 s · crossover 3×20 · in-and-out 3×20 · weak-hand-only low pound / figure-8 / front-V 2×30 s each. *Criterion: 30 s continuous, no eye-drop, no ball collision.* Then 50 form-shooting makes inside 15 ft. **No live, no full-court.**
 ### Moderate
-- Warm-up + build-ups (unchanged — never trim the warm-up). **Movement Block in full — never trimmed.**
-- Pogos 3×15 (45 contacts) + box jumps 4×3 (12 contacts). **Drop the broad jumps and approach jumps.**
-- Accel 5×20 m, rest 3 min (100 m). Same drop-off cutoff.
-- Smith squat 3×5 @ RPE 7, Smith/DB RDL 3×6 @ RPE 7. **Cut the hamstring eccentric.**
-- Weak-hand 2-ball 10 min.
+- **Warm-up (12 min, outdoors):** general raise 5 min → dynamic (leg swings, A-march, A-skip, lateral shuffle, walking lunge w/ twist) → 3 build-ups at 60/75/85% over 30 m. *Never trimmed.*
+- **Movement Block — ankle & knee prep (10 min):** tibialis raises 2×20 · knee-to-wall dorsiflexion 2×10/side · 90/90 hip transitions 2×6/side · deep goblet-squat hold 2×45 s (light DB). *Never trimmed.*
+- **Tier 1 stiffness:** pogo hops 3×15 contacts (45 total), rest 60 s. Cue: minimum ground time.
+- **Tier 2 jumps:** box jump 4×3 (bleacher/bench 24–32", step down every rep) = 12 contacts, rest 90 s. **Total intensive contacts: 12.** No broad jumps, no approach jumps today.
+- **Acceleration sprints (outdoors):** 5×20 m from a 3-point start, rest 3 min, **total 100 m**. Same hard drop-off cutoff — stop when a rep is ≥3% slower than the day's best or the lean breaks inside three steps.
+- **Lower (PF):** Smith machine squat 3×5 @ **RPE 7 (3 RIR)**, rest 3 min, feet slightly forward, full depth. Smith or DB RDL 3×6 @ **RPE 7**, rest 2–3 min, full stretch. *No hamstring eccentric today — it's the first thing that goes when recovery is short.*
+- **Court:** Weak-Hand 2-Ball Series 10 min (schemes as above). *Criterion: 30 s continuous, no eye-drop.*
 ### Low
-- **No jumps, no sprints, no heavy load.** **Movement Block in full — today it's the session.**
-- Sprint-mechanics technical work at low intensity: wall drills 3×10/leg, A-skip 3×20 m, dribble-bleeds 3×20 m at 60%.
-- Backward incline treadmill walk 5 min (1.5–2.5 mph, 5–10% grade) + hip/ankle mobility 10 min.
-- Weak-hand 2-ball series 10 min + 50 form-shooting makes.
+- **No jumps, no sprints, no heavy load.**
+- **Movement Block in full — today it's the session:** tibialis raises 2×20 · knee-to-wall dorsiflexion 2×10/side · 90/90 hip transitions 2×6/side · deep goblet-squat hold 2×45 s (light DB).
+- **Sprint mechanics, technical only:** wall drills 3×10/leg, A-skip 3×20 m, dribble-bleeds 3×20 m at 60% effort. Quality, not conditioning.
+- **Backward incline treadmill walk** 5 min @ 1.5–2.5 mph, 5–10% grade, hands light on the rails.
+- **Hip/ankle mobility 10 min.**
+- **Court:** Weak-Hand 2-Ball Series 10 min — 2-ball pound 3×30 s · alternating 3×30 s · crossover 3×20 · in-and-out 3×20 · weak-hand-only low pound / figure-8 / front-V 2×30 s each. *Criterion: 30 s continuous, no eye-drop.* Then 50 form-shooting makes.
 
 **Tue** — planned: LOW
+Upper hypertrophy + the creation block. Nothing to failure — Monday's neural cost is still on the books.
 ### High
 - **Movement Block — spine & shoulder (10 min):** Pallof press 3×10/side · ab-wheel rollout or long-lever plank 3×8–10 · T-spine extension over a roller 2×10 · band shoulder circles 2×10/direction.
 - **Upper hypertrophy — nothing to failure, compounds capped at RPE 8 (2 RIR):**
@@ -102,18 +108,30 @@ Every day carries a binary **CNS tag** (HIGH / LOW) — planned neural demand. S
   - Chest-supported / seated cable row 3×10–12 @ RPE 7–8, rest 90 s.
   - Lateral raise 4×12–15 @ **RPE 8–9, 1 RIR floor** — the taper's #1 lever. *(Isolation at 1 RIR carries essentially zero neural cost; that's why it's allowed on a LOW day.)*
   - Cable face pull 3×15–20 @ RPE 7. Biceps 2×10–12, triceps 2×10–12.
-- **Court — creation block (~35 min), technical pace, not live:** weak-hand 2-ball first (10 min), then Gather-Plant-Square, Chair Stepback, Hesi Freeze, Tween-Cross-Tween Ladder, Elbow 10.
+- **Court — creation block (~35 min), technical pace, not live:**
+  - **Weak-Hand 2-Ball Series 10 min, first** — 2-ball pound 3×30 s · alternating 3×30 s · crossover 3×20 · in-and-out 3×20 · weak-hand-only low pound / figure-8 / front-V 2×30 s each. *Criterion: 30 s continuous, no eye-drop.*
+  - **Gather-Plant-Square** 3×10/side — *criterion: 10/10 with both feet down before release, no drift on the plant foot.* (Feeds the stepback 3.)
+  - **Chair Stepback** 4×5/side — *criterion: 20/20 square landings, ≥8/20 makes from 3. The landing is pass/fail; the make is secondary.*
+  - **Hesi Freeze** 3×8/side — *criterion: 3 consecutive where the deceleration is a true stop (heel touches) before the pull.*
+  - **Tween-Cross-Tween Ladder** 4×6 — *criterion: 3 consecutive at full speed, no carry, no eye-drop.*
+  - **Elbow 10** — 10 each elbow, *criterion: 7/10 from one elbow before moving to the other.*
 ### Moderate
-- **Movement Block in full.**
-- Incline DB press 3×8–10 @ RPE 7, pulldown 3×8–10 @ RPE 7, lateral raise 3×12–15 @ RPE 8, face pull 3×15.
-- **Drop:** shoulder press, row, arms.
-- Court: weak-hand 2-ball 10 min + Chair Stepback and Hesi Freeze only (~20 min).
+- **Movement Block — spine & shoulder (10 min):** Pallof press 3×10/side · ab-wheel rollout or long-lever plank 3×8–10 · T-spine extension over a roller 2×10 · band shoulder circles 2×10/direction.
+- **Upper hypertrophy, trimmed — nothing to failure:**
+  - Incline DB press 3×8–10 @ RPE 7, rest 2 min.
+  - Wide-grip lat pulldown 3×8–10 @ RPE 7, rest 2 min. Cue: elbows down-and-back, chase lat **width**.
+  - Lateral raise 3×12–15 @ **RPE 8** — the taper's #1 lever, never cut.
+  - Cable face pull 3×15 @ RPE 7.
+  - *No shoulder press, no row, no direct arm work today.*
+- **Court (~20 min):** Weak-Hand 2-Ball Series 10 min (schemes as above, *criterion: 30 s continuous, no eye-drop*), then **Chair Stepback** 4×5/side (*20/20 square landings*) and **Hesi Freeze** 3×8/side (*3 consecutive true stops*).
 ### Low
-- **Movement Block in full — today it's the session.**
-- **Easy pump only:** lateral raise 3×15–20 light constant-tension, band face pull 3×20, cable curl 2×12, pressdown 2×12. All @ RPE 6.
-- Weak-hand 2-ball series 15 min (the one thing that never gets cut) + 50 form-shooting makes.
+- **Movement Block in full — today it's the session:** Pallof press 3×10/side · ab-wheel rollout or long-lever plank 3×8–10 · T-spine extension over a roller 2×10 · band shoulder circles 2×10/direction.
+- **Easy pump only, all @ RPE 6:** lateral raise 3×15–20 light constant-tension · band face pull 3×20 · cable curl 2×12 · pressdown 2×12.
+- **Court:** Weak-Hand 2-Ball Series 15 min — the one thing that never gets cut. 2-ball pound 3×30 s · alternating 3×30 s · crossover 3×20 · in-and-out 3×20 · weak-hand-only low pound / figure-8 / front-V 2×30 s each. *Criterion: 30 s continuous, no eye-drop.*
+- **50 form-shooting makes** inside 15 ft.
 
-**Wed** — planned: LOW — the valve, and the week's real joint day. Nothing here exceeds RPE 6.
+**Wed** — planned: LOW
+The valve, and the week's real joint day. Nothing here exceeds RPE 6 — Thursday's fly-ins are what you're protecting.
 ### High
 - **Movement Block — EXTENDED, the lower-body joint session (20–25 min). This is the day the knees and ankles get built:**
   - **ATG / deep split squat** 3×8/side, bodyweight or light DBs, knee travelling past the toe under control, 3 s down. *Knee tolerance through deep flexion — the single highest-yield movement for knees that feel good.*
@@ -125,21 +143,29 @@ Every day carries a binary **CNS tag** (HIGH / LOW) — planned neural demand. S
 - **Tempo runs — recovery work, NOT sprinting.** 6×100 m at **65–70% effort**, walk-back rest (~45 s), **600 m total**. Cue: relaxed jaw, relaxed hands, tall posture. If a rep feels like effort, you're running it too fast.
 - **Extensive lower — RPE 6 ceiling, every set:** leg press 2×15 @ RPE 6 (3 s lowering), seated leg curl 2×15 @ RPE 6, standing calf raise 2×15 @ RPE 6. Six working sets. It's supposed to feel unfinished.
 - **Core (anti-extension + anti-rotation — no loaded side bends, they widen the waist):** hanging leg raise 3×12 · dead-bug 2×10/side · side plank 2×30 s/side.
-- **Court — finishing & P&R block (~40 min), conversational intensity:** weak-hand 2-ball first, then Rip-Through Chair, Floater Ladder, Euro Traffic, P&R Four Reads.
-- **The rule:** if any of this hits RPE 7, you've run it wrong. Stop the set. Thursday's fly-ins are what you're protecting.
+- **Court — finishing & P&R block (~40 min), conversational intensity:**
+  - **Weak-Hand 2-Ball Series 10 min, first** — 2-ball pound 3×30 s · alternating 3×30 s · crossover 3×20 · in-and-out 3×20 · weak-hand-only low pound / figure-8 / front-V 2×30 s each. *Criterion: 30 s continuous, no eye-drop.*
+  - **Rip-Through Chair** 4×6/side — *criterion: 5/6 with the rip staying below the shoulders, ≥4/6 makes.*
+  - **Floater Ladder** 4×8 each hand — *criterion: 6/8 each hand off the inside foot before adding the outside-foot version.* (Your most important finish at 5'9".)
+  - **Euro Traffic** 3×6 each way — *criterion: 5/6 finishes, no travel, gather on the correct foot.*
+  - **P&R Four Reads** — 4 reads × 5 (reject / split / snake / pocket). *Criterion: name the coverage out loud before you read it; 18/20 correct.*
+- **The rule:** if any of this hits RPE 7, you've run it wrong. Stop the set.
 ### Moderate
-- **Movement Block — extended version, in full. It is the point of this day.**
-- Tempo 4×100 m @ 65–70%, walk-back (400 m).
-- Leg press 2×15 @ RPE 6 + leg curl 2×15 @ RPE 6. **Drop the standing calves** (the seated ones are in the Movement Block).
-- Core: hanging leg raise 3×12 + dead-bug 2×10/side.
-- Court: weak-hand 2-ball 10 min + Floater Ladder and P&R Four Reads (~25 min).
+- **Movement Block — the extended lower-body joint session, in full (20–25 min). It is the point of this day:** ATG / deep split squat 3×8/side (3 s down, knee past the toe under control) · Spanish squat isometric 3×40 s · tibialis raises 3×25 · seated calf raise 3×15 (full stretch, 3 s eccentric) · backward incline treadmill walk 6–8 min @ 1.5–2.5 mph, 5–10% grade · Copenhagen plank 2×25 s/side · hip abduction machine 3×15 · 90/90 transitions 2×6/side.
+- **Tempo runs — recovery work, NOT sprinting:** 4×100 m @ 65–70% effort, walk-back rest (~45 s), **400 m total**. Cue: relaxed jaw, relaxed hands, tall posture.
+- **Extensive lower — RPE 6 ceiling:** leg press 2×15 @ RPE 6 (3 s lowering) · seated leg curl 2×15 @ RPE 6. *No standing calf raise — the seated ones are already in the Movement Block.*
+- **Core:** hanging leg raise 3×12 · dead-bug 2×10/side.
+- **Court (~25 min):** Weak-Hand 2-Ball Series 10 min (*criterion: 30 s continuous, no eye-drop*), then **Floater Ladder** 4×8 each hand (*6/8 each hand off the inside foot*) and **P&R Four Reads** 4×5 (*name the coverage out loud; 18/20 correct*).
 ### Low
-- **Movement Block — extended version, in full, at an easy pace. Nothing else.**
-- **No running, no leg press.** Weak-hand 2-ball 15 min + P&R Four Reads walked through at walking pace.
-- Core unloaded only: dead-bug 2×10/side + side plank 2×30 s/side.
+- **Movement Block — the extended lower-body joint session, in full, at an easy pace:** ATG / deep split squat 3×8/side (bodyweight, 3 s down) · Spanish squat isometric 3×40 s · tibialis raises 3×25 · seated calf raise 3×15 (full stretch, 3 s eccentric) · backward incline treadmill walk 6–8 min @ 1.5–2.5 mph, 5–10% grade · Copenhagen plank 2×25 s/side · hip abduction machine 3×15 · 90/90 transitions 2×6/side.
+- **No running, no leg press.**
+- **Core, unloaded only:** dead-bug 2×10/side · side plank 2×30 s/side.
+- **Court:** Weak-Hand 2-Ball Series 15 min — 2-ball pound 3×30 s · alternating 3×30 s · crossover 3×20 · in-and-out 3×20 · weak-hand-only low pound / figure-8 / front-V 2×30 s each. *Criterion: 30 s continuous, no eye-drop.*
+- **P&R Four Reads walked through** at walking pace — 4 reads × 5, *criterion: name the coverage out loud before you read it.*
 - **Keep this a genuine valve.** Do not escalate a good-feeling Wednesday into a second leg day.
 
 **Thu** — planned: HIGH
+Reactive lower + max velocity, with heavy upper riding on top. The week's second and last neural day — 72h off Monday.
 ### High
 - **Warm-up (15 min, outdoors — longer than Monday's; max velocity demands it):** general raise → dynamic → 4 build-ups at 60/70/80/90% over 40 m. Do not skip a build-up to save time; skip a fly-in instead.
 - **Movement Block — ankle & hip prep (8 min, before the plyos):** tibialis raises 2×20 · knee-to-wall 2×10/side · 90/90 2×6/side · glute bridge 2×12. *Prep-grade — the loaded work was Wednesday.*
@@ -153,20 +179,27 @@ Every day carries a binary **CNS tag** (HIGH / LOW) — planned neural demand. S
 - **Lower power (PF):** **Smith machine hip thrust** off a bench, 4×6 @ RPE 7, 2 s pause at lockout, rest 2 min.
   *(No loaded jump squat this block — landing from a jump on a fixed Smith bar path is a knee and low-back exposure that buys nothing the outdoor reactive work doesn't already give you. Deliberate swap, per the joint mandate.)*
 - **Heavy upper (cheap neurally — this is why it rides on an existing high day rather than making a third one):** **weighted pull-up** 4×4–6 @ RPE 8 with a DB between the feet, rest 3 min *(or heavy lat pulldown 4×5 @ RPE 8 if your location has no bar)*. **Smith OHP or DB shoulder press** 4×4–6 @ RPE 8, rest 3 min.
-- **Court, capped:** weak-hand 2-ball 10 min + catch-and-shoot, 50 makes off a relocation. **No live.**
+- **Court, capped:** **Weak-Hand 2-Ball Series 10 min** — 2-ball pound 3×30 s · alternating 3×30 s · crossover 3×20 · in-and-out 3×20 · weak-hand-only low pound / figure-8 / front-V 2×30 s each. *Criterion: 30 s continuous, no eye-drop.* Then catch-and-shoot, 50 makes off a relocation. **No live.**
 ### Moderate
-- Full warm-up + build-ups (never trimmed). **Movement Block in full.**
-- Ankle hops 3×15 (45 contacts). **Drop the depth jumps** — Tier 4 is a fresh-CNS-only movement — **and drop the bounds to 2×8.**
-- Fly-ins 3×(25 m build → 20 m zone), full 6–8 min rest (60 m max-zone). Same cutoff.
-- Smith hip thrust 3×6 @ RPE 7. Weighted pull-up or pulldown 3×6 @ RPE 7. **Drop the press.**
-- Weak-hand 2-ball 10 min.
+- **Warm-up (15 min, outdoors):** general raise → dynamic → 4 build-ups at 60/70/80/90% over 40 m. *Never trimmed — skip a fly-in instead.*
+- **Movement Block — ankle & hip prep (8 min):** tibialis raises 2×20 · knee-to-wall 2×10/side · 90/90 2×6/side · glute bridge 2×12. *Never trimmed.*
+- **Tier 1 stiffness:** ankle hops 3×15 contacts (45 total), rest 60 s. Cue: stiff ankle, minimum ground time.
+- **No depth jumps today.** Tier 4 is a fresh-CNS-only movement — if you're not fresh, it trains a long ground contact and grooves the opposite of the goal.
+- **Tier 3 unilateral reactive:** alternate-leg bounds 2×8 contacts over ~20 m (**16 contacts**), rest 2 min. Cue: cover distance, cycle the leg through, don't sit.
+- **Max-velocity fly-ins:** 3 reps of 25 m build-up → 20 m maximal zone, **rest 6–8 min full**, **60 m total** in the maximal zone. Same hard cutoff — end it when the max-zone time is ≥3% off the day's best or you start reaching.
+- **Lower power (PF):** Smith machine hip thrust off a bench, 3×6 @ RPE 7, 2 s pause at lockout, rest 2 min.
+- **Upper:** weighted pull-up 3×6 @ RPE 7 with a DB between the feet, rest 3 min *(or lat pulldown 3×6 @ RPE 7)*. *No overhead press today.*
+- **Court:** Weak-Hand 2-Ball Series 10 min (schemes as above). *Criterion: 30 s continuous, no eye-drop.*
 ### Low
-- **No fly-ins, no depth jumps, no bounds, no heavy load.** **Movement Block in full — today it's the session.**
-- Tempo 4×80 m at ~65% (mechanics only), or skip running entirely.
-- Backward incline treadmill walk 5 min + hamstring/hip mobility 10 min.
-- Catch-and-shoot 50 makes at low intensity + weak-hand 2-ball 15 min.
+- **No fly-ins, no depth jumps, no bounds, no heavy load.**
+- **Movement Block in full — today it's the session:** tibialis raises 2×20 · knee-to-wall 2×10/side · 90/90 2×6/side · glute bridge 2×12.
+- **Tempo 4×80 m at ~65% effort** — mechanics only, relaxed and tall. Or skip the running entirely; nothing is lost.
+- **Backward incline treadmill walk** 5 min @ 1.5–2.5 mph, 5–10% grade.
+- **Hamstring/hip mobility 10 min.**
+- **Court:** Weak-Hand 2-Ball Series 15 min — 2-ball pound 3×30 s · alternating 3×30 s · crossover 3×20 · in-and-out 3×20 · weak-hand-only low pound / figure-8 / front-V 2×30 s each. *Criterion: 30 s continuous, no eye-drop.* Then catch-and-shoot 50 makes at low intensity.
 
 **Fri** — planned: LOW
+Upper V-taper work + the defense / rebounding / off-ball block. The court block most guards skip, which is exactly why it's the edge.
 ### High
 - **Movement Block — hip, adductor & posterior chain (10 min):** Copenhagen plank 2×30 s/side · hip abduction machine 3×15 · 45° back extension 3×12 (glute-driven, no lumbar rounding) · Pallof press 2×10/side.
 - **V-taper hypertrophy — compounds at RPE 7–8, isolation to RPE 8–9 (1 RIR), nothing to failure:**
@@ -177,18 +210,33 @@ Every day carries a binary **CNS tag** (HIGH / LOW) — planned neural demand. S
   - Cable rear-delt fly 3×15–20 @ RPE 8.
   - **DB farmer carry 3×60 s @ 60–75 lb/hand** — the DBs cap out well below what you can carry, so this runs on **time, not load**. Traps, grip, posture: a lean 160 should read powerful, not slim.
   - Triceps 3×12, biceps 3×12 @ RPE 8.
-- **Court — defense / rebounding / off-ball block (~40 min):** weak-hand 2-ball first, then Stance-Slide Ladder, Mirror Containment, 1v1 Containment, Boxout + Pursuit, Fadeaway/Post-Fade, Off-ball Reads. *(The block most guards skip, which is exactly why it's the edge.)*
+- **Court — defense / rebounding / off-ball block (~40 min):**
+  - **Weak-Hand 2-Ball Series 10 min, first** — 2-ball pound 3×30 s · alternating 3×30 s · crossover 3×20 · in-and-out 3×20 · weak-hand-only low pound / figure-8 / front-V 2×30 s each. *Criterion: 30 s continuous, no eye-drop.*
+  - **Stance-Slide Ladder** 4×20 s + 4 closeouts — *criterion: 4/4 closeouts under control, change direction on the last step, no straight-line collision.*
+  - **Mirror Containment** 4×30 s — *criterion: stay in front 30 s with zero reach-in swipes. Feet first, hands active.*
+  - **1v1 Containment (wing)** — 6 possessions, live. *Criterion: force to sideline/baseline on 4/6, no blow-by on the first step.*
+  - **Boxout + Pursuit** 3×8 + 3×6 — *criterion: hit-and-hold for a 2-count on 8/8 before chasing the ball.*
+  - **Fadeaway / Post-Fade** 3×8 each shoulder — *criterion: 5/8 makes landing balanced.* Low-volume bailout rep only; it is not a primary and never gets more time than this.
+  - **Off-Ball Reads** 3×8 — *criterion: the cut is decisive, no hesitation step, 8/8.*
 ### Moderate
-- **Movement Block in full.**
-- Lateral raise 4×12–20 @ RPE 8–9 (**never cut these**), incline DB press 3×8–12, wide pulldown 3×10–12, rear-delt fly 3×15, one triceps + one biceps movement, 2 sets each.
-- **Drop:** row, farmer carry, extra arm volume.
-- Court: weak-hand 2-ball + Stance-Slide Ladder and Boxout + Pursuit (~25 min).
+- **Movement Block — hip, adductor & posterior chain (10 min):** Copenhagen plank 2×30 s/side · hip abduction machine 3×15 · 45° back extension 3×12 (glute-driven, no lumbar rounding) · Pallof press 2×10/side.
+- **Upper, trimmed — same pattern, less volume:**
+  - Lateral raise 4×12–20 @ **RPE 8–9, first in the session** — never cut these.
+  - Incline DB press 3×8–12 @ RPE 7–8, rest 2 min.
+  - Wide-grip pulldown 3×10–12 @ RPE 7–8, rest 2 min.
+  - Cable rear-delt fly 3×15 @ RPE 8.
+  - Triceps 2×12, biceps 2×12 @ RPE 8.
+  - *No row, no farmer carry today.*
+- **Court (~25 min):** Weak-Hand 2-Ball Series 10 min (*criterion: 30 s continuous, no eye-drop*), then **Stance-Slide Ladder** 4×20 s + 4 closeouts (*4/4 under control*) and **Boxout + Pursuit** 3×8 + 3×6 (*hit-and-hold for a 2-count on 8/8*).
 ### Low
-- **Movement Block in full — today it's the session.**
-- **Easy pump:** lateral raise 3×15–20 light, band face pull 3×20, cable curl 2×12, pressdown 2×12. All @ RPE 6.
-- Weak-hand 2-ball 15 min + Off-ball Reads walked through + 15 min film.
+- **Movement Block in full — today it's the session:** Copenhagen plank 2×30 s/side · hip abduction machine 3×15 · 45° back extension 3×12 (glute-driven, no lumbar rounding) · Pallof press 2×10/side.
+- **Easy pump, all @ RPE 6:** lateral raise 3×15–20 light · band face pull 3×20 · cable curl 2×12 · pressdown 2×12.
+- **Court:** Weak-Hand 2-Ball Series 15 min — 2-ball pound 3×30 s · alternating 3×30 s · crossover 3×20 · in-and-out 3×20 · weak-hand-only low pound / figure-8 / front-V 2×30 s each. *Criterion: 30 s continuous, no eye-drop.*
+- **Off-Ball Reads walked through** 3×8 at walking pace — *criterion: the cut is decisive, no hesitation step.*
+- **Film 15 min** — *criterion: write down 3 specific reads you missed, not "played bad."*
 
 **Sat** — planned: LOW
+Live 5v5 — the proving ground. The athletic-movement thread rides in front of it because it costs nothing on a low day.
 ### High
 - **The athletic-movement thread (12 min, before you play) — this is the "move like an athlete" work, and it lives here because it costs nothing on a low day:**
   - **Skater bounds** 3×6/side (**18 contacts** — lateral plane, counts toward the weekly tally).
@@ -199,14 +247,20 @@ Every day carries a binary **CNS tag** (HIGH / LOW) — planned neural demand. S
 - **Film 15 min:** one Anthony Edwards live-dribble creation reel + your own reps. Criterion: write down **3 specific reads you missed** — not "played bad."
 - **Optional light upper pump, only if genuinely fresh:** lateral raise 3×15–20 + one curl + one triceps, 10 min. Third weekly delt exposure. **First thing to drop, any week, any reason.**
 ### Moderate
-- Athletic-movement thread, halved (skater bounds 2×6/side, landing sticks 2×5/side).
-- 5v5 or 3v3, lighter total load. One-Move Rule still applies. Film 10 min. **Skip the optional pump.**
+- **Athletic-movement thread (7 min, before you play):** skater bounds 2×6/side (**12 contacts**) · single-leg landing sticks 2×5/side (hop, land, hold 2 s silent) · cut mechanics off a cone 2×6 each direction · carioca + A-skips 2×20 m each.
+- **Live 5v5 or 3v3**, lighter total load. **One-Move Rule still applies:** ≥2 shots per game off a named arsenal move (stepback 3 or hesi pull-up). *Criterion: the move is recognizable on film, not a hope.*
+- **Film 10 min** — *criterion: write down 3 specific reads you missed.*
+- *No optional upper pump today.*
 ### Low
-- **No live 5v5, no bounds.** Landing sticks and cut mechanics walked through only.
-- Solo arsenal reps at controlled pace + weak-hand 2-ball 15 min.
-- Film 15–20 min — the low-cost, high-IQ option when the body's beat. Full-body mobility 15 min.
+- **No live 5v5, no skater bounds.**
+- **Single-leg landing sticks 2×5/side** and **cut mechanics off a cone 2×6 each direction**, walked through at controlled pace only. Deceleration quality, no impact volume.
+- **Solo arsenal reps at controlled pace** — stepback and hesi pull-up, unguarded, no live defender.
+- **Weak-Hand 2-Ball Series 15 min** — 2-ball pound 3×30 s · alternating 3×30 s · crossover 3×20 · in-and-out 3×20 · weak-hand-only low pound / figure-8 / front-V 2×30 s each. *Criterion: 30 s continuous, no eye-drop.*
+- **Film 15–20 min** — the low-cost, high-IQ option when the body's beat. *Criterion: 3 specific reads you missed.*
+- **Full-body mobility 15 min.**
 
-**Sun** — OFF. True rest, no variants.
+**Sun** — OFF
+True rest. No variants — this day is not optional and not negotiable.
 - Mobility 20 min (hips, ankles, and **thoracic** — T-spine extension over a foam roller; it opens the chest and lets you stand tall, which is half the "presence" look).
 - Optional light form shooting. No lifting, no running, no live ball.
 - **Sleep 8+ hrs.** A compass non-negotiable, and where the recomposition actually happens.

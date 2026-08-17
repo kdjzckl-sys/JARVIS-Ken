@@ -1,0 +1,103 @@
+---
+name: Aliyah Sahqani
+network: s-and-t
+entry: sourced
+role: Economic Research Analyst, Office of the New York City Comptroller
+firm: Office of the New York City Comptroller — Bureau of Budget (New York, NY)
+how_kenneth_knows: ""
+how_met: cold
+status: cold
+sourced: 2026-08-09
+first_touch: ""
+planned_first_touch: ""
+last_touch: ""
+next_touch: ""
+priority: medium
+pirate_overlap: false
+blocked_by: retrieved-channel
+source_urls:
+  - https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-114-june-2026/
+---
+
+# Aliyah Sahqani
+
+## Gate fields — all five PASS. This contact is gated on channel, not on verification.
+
+| Field | Value |
+|---|---|
+| Full name | Aliyah Sahqani |
+| Current firm | Office of the New York City Comptroller, Manhattan |
+| Current seat | **"Economic Research Analyst"** — verbatim from the masthead of *New York by the Numbers* No. 114, dated **June 2026** |
+| Why-them | An **analyst-track seat in a public macro-research shop that publishes a signed monthly city outlook**. The June 2026 edition carries the finding that *"Consumer confidence in the New York metro area has remained roughly 20 points above the national average for the past two months"* — a specific, checkable claim about the market Kenneth lives in |
+| Source URL | https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-114-june-2026/ (retrieved 2026-08-09; issue dated **June 2026**) |
+
+## Why this person matters — and why she is the RIGHT name off this masthead
+
+The masthead names fifteen people. Fourteen of them are Comptroller, Deputy
+Comptroller, Chief Economist, Director, Chief, or Senior/Principal something. **She
+is one of the two genuinely junior analyst-track seats on the page** — the band this
+CRM has spent five passes failing to reach and that `will-gildea.md` argues for at
+length: junior people reply, remember the process, and are the ones asked "do you
+know anyone good?" in 2027.
+
+This is also the **third** confirmed instance of the 08-06 method finding —
+*institutions that publish signed research state exact seats in prose* — after the
+NY Fed and The Conference Board. A municipal comptroller's office was not on
+anyone's list of finance-research surfaces and it turns out to publish a full,
+dated, titled masthead every month. **Public-sector fiscal and economic offices are
+now an established vein.**
+
+## ⚠ Why there is no draft: the channel is unretrieved
+
+**Nothing first-party publishes a way to reach her.** The newsletter carries a
+general inbox, `NYbytheNumbers@comptroller.nyc.gov`, and that is not a destination
+for a personal note — it is a subscription and feedback address. Sending a 1:1
+first touch there is the same error as dropping a personal note into
+`info@cjs-securities.com`, which `will-gildea.md` explicitly refused.
+
+**The destination test is genuinely close here and it was not waved through.**
+"Aliyah Sahqani" is a rare name and a LinkedIn search would very likely resolve to
+one person — but *likely* is not *with certainty*, no profile was retrieved, and
+`justin-quan.md` and the two Pham exclusions establish that an unretrieved profile
+is not a confirmed destination. **The rule is applied the same way when it is
+inconvenient.**
+
+**The cheap unblock, for a later pass:** the same generalisation that unblocked
+`ken-freeman.md` — search the person's own surfaces (a personal site, a signed
+Substack, a co-authored paper's contact footnote, a university page if she is
+recent-grad adjacent) before giving up on the institution's. That is one retrieval
+and it is the highest-value thing on this file.
+
+## ⚠ Quarantined — what may NEVER go in a message
+
+- **Do not attribute any specific sentence, section, or finding in the newsletter to
+  her.** The masthead lists fifteen contributors collectively and assigns no
+  authorship. The consumer-confidence line above is quoted here as evidence about
+  the *publication*, and a message may reference the publication — **never her
+  authorship of it.** Crediting a junior analyst for a line she did not write, in
+  the first sentence a stranger ever sends her, is unrecoverable.
+- **Do not assert her tenure, her school, or her prior seat.** Nothing retrieved.
+- **Do not assert which bureau she sits in beyond what the masthead supports.**
+
+## Notes
+
+- **One door per house.** The Office of the New York City Comptroller gets exactly
+  one live contact. `stephen-corson.md` is entered gated behind this file as the
+  same-house alternate. **Deliberately not entered at all:** Mark Levine
+  (Comptroller), Francesco Brindski, Krista Olson, Jonathan Siegel (Chief
+  Economist), Jason Bram (Director of Economic Research), Yaw Owusu-Ansah, Irina
+  Livshits, Aida Farmand, Marcia Murphy, Jack Kern, Bailey Schweitzer, Elizabeth
+  Brown, Amber Born. **Fifteen verified names and one live door** — the
+  `will-aarons.md` precedent, where six people cleared the full gate and exactly one
+  was drafted.
+- **Jonathan Siegel (Chief Economist) and Jason Bram (Director of Economic Research)
+  are the senior escalations** and are the wrong first touch for the same reason
+  every MD in this CRM is: the trade is worse and the reply rate is lower.
+- The newsletter is a **monthly series**, so "the latest issue" is a number that
+  counts up. Any future draft must name **No. 114, June 2026** by issue and date.
+
+## Touchpoints
+
+- 2026-08-09 — Sourced from the masthead of *New York by the Numbers* No. 114 (June
+  2026), retrieved first-party. All five gate fields pass. **Entered gated on
+  `retrieved-channel`; no draft written.** No contact made.

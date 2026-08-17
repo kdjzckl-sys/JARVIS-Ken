@@ -20,3 +20,6 @@ Do NOT re-implement work that is already checked off.
 1. FILES — 17 required files in `jarvis-ui/apps/web/`. Missing = hard fail.
 2. TYPECHECK — `npx tsc --noEmit` cold cache (removes `.tsbuildinfo` first). Non-zero exit = hard fail.
 3. ROUTE — HTTP GET to `:3001/api/studio/references?brand=altego`. Down = WARN only, not fail.
+
+## Lessons (newest first)
+- [les-00001] helpful=0 harmful=0 seen=2026-08-16 [2026-08-16] Gate was FAIL despite all 11 checklist items being [x]. Root cause: route reachability was a hard-fail in studio-engine.ps1, but the goal-runner sweeps at 02:00 when the cockpit is never running. Fixed: route check is now a WARNING only - prints "WARN cockpit not answering" but does NOT exit 1. Files+typecheck remain hard failures. (full note: section '2026-07-30' below)

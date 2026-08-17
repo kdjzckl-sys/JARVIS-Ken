@@ -1,0 +1,22 @@
+{
+  "id": "auctus-11-hours-a-month-that-is-951444",
+  "slug": "11-hours-a-month-that-is",
+  "title": "11 hours a month. That is what a 12-person staffing agency spends manually tracking placement compliance — I-9 deadlines, background check statuses, and start-date confirmations — across email, a spreadsheet, and three recruiter inboxes.",
+  "brand": "auctus",
+  "template": "points",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "render_failed",
+  "caption": "They thought they had a follow-up problem. They had a status-propagation seam.\nEvery missed I-9 or background-check delay traces to the same gap: placement data living in three inboxes with no single source of truth.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#staffingagency",
+    "#recruitingops",
+    "#opsautomation",
+    "#agenticAI",
+    "#workflowautomation"
+  ],
+  "createdAt": "2026-08-09T18:23:25.341Z",
+  "updatedAt": "2026-08-09T18:23:25.341Z"
+}

@@ -1,0 +1,72 @@
+---
+name: Dana M. Peterson
+network: s-and-t
+entry: sourced
+role: Chief Economist, The Conference Board
+firm: The Conference Board
+how_kenneth_knows: ""
+how_met: cold
+status: cold
+sourced: 2026-08-11
+first_touch: ""
+planned_first_touch: ""
+last_touch: ""
+next_touch: ""
+priority: low
+pirate_overlap: false
+blocked_by: yelena-shulyatyeva.md
+source_urls:
+  - https://www.conference-board.org/bio/dana-peterson
+---
+
+# Dana M. Peterson
+
+## Gate fields — all five PASS. Gated on one-door collision AND trade quality.
+
+| Field | Value |
+|---|---|
+| Full name | Dana M. Peterson |
+| Current firm | The Conference Board |
+| Current seat | **"Chief Economist"** — verbatim from her own first-party bio page |
+| Why-them | She is the **sell-side-to-institution career path in one person**: North America Economist and then Global Economist at **Citi**, before that staff at the **Federal Reserve Board** in Washington, now Chief Economist of the institution that publishes the Leading Economic Index. That is precisely the arc a Math Finance student targeting a macro seat should be able to describe from the inside |
+| Source URL | https://www.conference-board.org/bio/dana-peterson (retrieved 2026-08-11) |
+
+## ⚠ Why there is no draft — two independent reasons, either sufficient
+
+**1. One door per house, and the door is taken.** `yelena-shulyatyeva.md` is the live
+Conference Board contact, staged 2026-10-22. `mitchell-barnes.md` is already entered as
+the same-house alternate. Peterson is the **third** name at this house. Three contacts
+at one institution with one live door is the shape that produced the five-deep NYC
+Comptroller inventory — recorded here deliberately so the pattern is visible rather
+than repeated.
+
+**2. The trade is bad and the seniority makes it worse.** This is the
+`monte-tarbox.md` and `shoaib-khan.md` logic verbatim. A cold time-ask from a college
+freshman to a Chief Economist offers nothing back. The unlock is **an artifact or an
+in-person room** — a question that shows Kenneth read the actual methodology, or a
+public event where she speaks — not a better-written note.
+
+She is entered because the seat is worth knowing exists, and because when Kenneth has
+something to trade in 2027 this file will already carry the verified gate fields.
+
+## ⚠ Quarantined — what may NEVER go in a message
+
+- **Do not assert dates, tenure lengths, or the order of her Citi seats beyond
+  "North America Economist" and "Global Economist."** The bio states the roles; nothing
+  retrieved states when.
+- **Do not attribute a specific publication, index revision, or forecast to her by
+  name.** Nothing retrieved does.
+- The bio page publishes **no email and no phone.** Channel unretrieved. Do not
+  construct one from any convention.
+
+## Why this person matters
+
+If Kenneth's stated target is "S&T at a bank, or S&T in asset management," the people
+who actually shape what those desks believe about the macro picture are a small,
+named, publishing group — and this CRM has now verified three of them at one house.
+The value of the file is not a message. It is that the seat, the path, and the source
+are on record before the Summer-2028 window opens.
+
+## Touchpoints
+
+- 2026-08-11 — Sourced by extro from her first-party Conference Board bio page. All five gate fields pass. **Entered GATED on one-door collision (`yelena-shulyatyeva.md`) AND on trade quality; no draft written.** No contact made.

@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "14 hours a week — what an 8-person P&C insurance agency loses chasing document submissions across three carrier portals, client email, and their AMS after every bind.",
+  "stat": {
+    "value": "14 hrs/wk",
+    "label": "Document-chase overhead at an 8-person insurance agency — carrier portals, email, and AMS never wired",
+    "imagePrompt": "dark cinematic close-up of a clean insurance agency desk, single manila folder, cool overhead beam, no faces, matte black and slate, minimal"
+  },
+  "outro": "Comment the checklist your producer runs after every policy bind. I'll name the seam it's hiding. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a compliance problem. They had a seam problem.\nThe producer wasn't disorganized — the carrier portal and the AMS were never connected.\nEvery bind triggers a document chase that runs on email.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#insurance",
+    "#opsautomation",
+    "#agenticAI",
+    "#insuranceagency",
+    "#workflowautomation"
+  ]
+}

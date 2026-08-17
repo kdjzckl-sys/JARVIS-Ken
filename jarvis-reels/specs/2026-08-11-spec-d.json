@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$3,500 a month — what a 6-partner CPA firm burns every tax season manually chasing client documents, logging receipt status, and rerouting incomplete returns to the right preparer.",
+  "stat": {
+    "value": "$3,500/mo",
+    "label": "Tax season document-chase and status logging — manual, across every client return, at a 6-partner CPA firm",
+    "imagePrompt": "dark cinematic overhead of a clean accountant desk with a closed leather folder, single cold overhead beam, matte black surface, no faces, minimal"
+  },
+  "outro": "Comment the checklist your staff rebuilds every filing season. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a staffing problem every April. They had a document seam.\nThe preparers were fast — the client portal and the practice management system just didn't talk.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#CPAfirm",
+    "#taxseason",
+    "#accountingops",
+    "#opsautomation",
+    "#workflowautomation"
+  ]
+}

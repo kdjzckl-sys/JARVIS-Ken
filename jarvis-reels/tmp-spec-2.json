@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "22 hours a month. That is what a staffing agency's back-office coordinator spends manually reconciling contractor timesheets between the client portal, the payroll system, and the invoicing tool after every pay cycle.",
+  "stat": {
+    "value": "22 hrs/mo",
+    "label": "Back-office coordinator hours manually reconciling contractor timesheets across client portal + payroll + invoicing — at a staffing agency",
+    "imagePrompt": "dark cinematic overhead of a minimal desk with a single calculator and a printed timesheet, cold overhead beam, matte black surface, no faces, no clutter"
+  },
+  "outro": "Comment the report your back-office rebuilds after every pay cycle. I'll show you the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "22 hours a month is not a headcount problem. It's a seam problem.\nThe hours were already logged — just in three systems that don't talk.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#staffingagency",
+    "#staffingops",
+    "#opsautomation",
+    "#agenticAI",
+    "#payrollops"
+  ]
+}

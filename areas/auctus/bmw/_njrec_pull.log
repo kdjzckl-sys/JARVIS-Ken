@@ -1,0 +1,11 @@
+TOTAL: 5151 | already have: 0
+  blocked at 50 - cooling 45 s, rebuilding session
+  blocked at 50 - cooling 90 s, rebuilding session
+  blocked at 50 - cooling 135 s, rebuilding session
+  blocked at 50 - cooling 180 s, rebuilding session
+  blocked at 50 - cooling 225 s, rebuilding session
+  session rebuild failed ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+  ERR 50 ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+  blocked at 50 - cooling 270 s, rebuilding session
+GIVING UP at offset 50
+DONE. unique companies: 49 -> C:\Users\lionelke\Downloads\JARVIS\areas\auctus\bmw\_njrec_companies.json

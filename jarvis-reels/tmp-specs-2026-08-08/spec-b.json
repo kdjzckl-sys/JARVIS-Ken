@@ -1,0 +1,16 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "11 hours a week. Your revenue ops team copies closed-won deals from your CRM into your accounting tool by hand — every single time.",
+  "cards": [
+    { "text": "Sales closes the deal. CRM updates." },
+    { "text": "Ops exports a CSV at week's end." },
+    { "text": "Finance re-keys every line into QuickBooks." },
+    { "text": "AR waits three days to send the first invoice." }
+  ],
+  "outro": "Comment the step between your CRM and your billing tool that a human still bridges. I'll show you the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 4,
+  "caption": "They thought they had a RevOps bottleneck. They had a CRM-to-accounting seam.\n11 hours a week because the two systems that should talk to each other don't — and the gap is a spreadsheet and a person.\n→ @auctussystemsandops",
+  "hashtags": ["#saasops", "#revenueoperations", "#crmautomation", "#opsautomation", "#agenticAI"]
+}

@@ -90,6 +90,17 @@ certainty from name + named firm alone. Here he can.
 new-business inbox, which frames a student's note as an inbound sales enquiry —
 strictly worse than the LinkedIn note. **And do not guess a verasoni.com address.**
 
+**Evidence:**
+
+- tie — Seton Hall double alumnus: B.A. Political Science/International Relations '94 and MPA '99, appointed to the Center for Entrepreneurial Studies advisory board as its Chair — https://www.shu.edu/business/news/entrepreneurship-advisory-board-appointments.html (retrieved 2026-08-10)
+- interest — On why the board exists: "Students at Seton Hall University have a unique opportunity to build on a solid academic foundation while allowing their entrepreneurial spirit to soar." — https://www.shu.edu/business/news/entrepreneurship-advisory-board-appointments.html (retrieved 2026-08-10)
+- work — Authored "Irresponsibly Digital: How to Survive Marketing's Existential Crisis"; won the 2025 Small Business Council of America Humanitarian Award and was inducted into Seton Hall's Entrepreneur Hall of Fame in September 2018 — https://verasoni.com/team/abe-kasbo/ (retrieved 2026-08-10)
+- firm — Founder and CEO of Verasoni, which "delivers integrated marketing communications strategies across channels to Fortune 500, middle-market, and startup clients" — https://verasoni.com/team/abe-kasbo/ (retrieved 2026-08-10)
+
+*(Note, 2026-08-10: Verasoni's own page describes him as "Immediate past Chair &
+member of the Board of Advisors" — so present-tense board membership is
+first-party and the draft's phrasing holds. Do not upgrade him to "Chair.")*
+
 > Abe — Stillman '29, and I run an AI ops consultancy (Auctus) while I'm still on campus. You sit on the Center for Entrepreneurial Studies board and Verasoni serves the mid-market. Agencies keep getting asked to do AI work they don't build. That's the reason I'm writing. 15 min the week of Sept 28?
 
 **Why 2026-09-16:** two weeks after the Gabino Roche touch (09-02). Both were

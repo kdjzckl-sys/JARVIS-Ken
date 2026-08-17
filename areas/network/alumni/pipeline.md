@@ -19,7 +19,7 @@ Never guess an email. Never invent a class year.
 |---|---|---|---|---|---|---|---|
 | Jim O'Brien | Napier Park Global Capital (a First Eagle company) | Senior Managing Partner; prior 19 yrs Morgan Stanley Fixed Income — MD, co-head Global Corporate Credit, head of Global Cash Corporate Trading, head of Global Credit Research | B.S. Finance, '82 | sourced | — | route via Stillman, not cold | https://www.shu.edu/business/alumni-jim-obrien.html |
 | Cheryl Glory | Morgan Stanley | Managing Director | B.S., '91 | drafted | — | Kenneth to send (see drafts) | https://www.shu.edu/business/capital-markets-colloquium.html |
-| Alison Kruse | Bank of America | Director, Sustainable Banking Solutions Group, Global Corporate & Investment Bank; prior HSBC capital markets / DCM | '15 | drafted | — | Kenneth to send (Draft Q) — **upgraded 2026-08-02: sat on Seton Hall's virtual alumni panel, March 13 2026.** Demonstrated recent yes to the exact format the fund sells | https://advancement.shu.edu/about/alumni-board.html · https://www.shu.edu/leadership/news/the-buccino-leadership-institute-connects-students-with-alum.html |
+| Alison Kruse | Bank of America | Director, Sustainable Banking Solutions Group, Global Corporate & Investment Bank; prior HSBC capital markets / DCM | '15 | drafted | — | Kenneth to send (Draft Q) — **SUPERSEDED 2026-08-10 by the evidence-backed rewrite at the top of this file; send that version** — **upgraded 2026-08-02: sat on Seton Hall's virtual alumni panel, March 13 2026.** Demonstrated recent yes to the exact format the fund sells | https://advancement.shu.edu/about/alumni-board.html · https://www.shu.edu/leadership/news/the-buccino-leadership-institute-connects-students-with-alum.html |
 | Andrew Mancini | ATM Capital | Principal; prior senior credit originator at UBS, Overlook Capital, Barclays | '09 | sourced | — | fall first touch | https://advancement.shu.edu/about/alumni-board.html |
 | Juan Sebastian Agudelo | Core Spaces | Managing Director, Institutional Capital Raising; prior Bridge Investment Group, PGIM Private Alternatives | B.S. Finance & Economics, '07 | sourced | — | fall first touch | https://advancement.shu.edu/about/alumni-board.html |
 | Vina Reddy | BlackRock | Associate, COO team, U.S. Wealth Advisory | Finance & Marketing, '17 | drafted | — | Kenneth to send (see drafts) | https://advancement.shu.edu/about/alumni-board.html |
@@ -31,29 +31,1016 @@ Never guess an email. Never invent a class year.
 | Gregory Rosta | BlackRock | Global Head of Electronic Communications Surveillance (as published Feb 2024) | '98 / M.B.A. + J.D. '02 — **triple alumnus** | drafted | — | Kenneth to send (Draft J) | https://www.shu.edu/alumni/news/annual-jim-and-judy-obrien-capital-markets-colloquium.html |
 | Michael "Mike" Nzei | Goldman Sachs & Co. LLC | Registered representative, continuously since 09/26/2019; entered via the Goldman Sachs **sales & trading** analyst program. Exact current title not published anywhere — do not assert one | B.S. Economics, **May 2018** (+ M.B.A., Seton Hall) | drafted | — | Kenneth to send (Draft K) | https://shupirates.com/news/2019/3/12/mens-basketball-nzei-named-big-east-scholar-athlete-of-the-year · https://brokercheck.finra.org/individual/summary/6949841 |
 | Jennifer Taboada | Invesco Global Consulting | Senior Director, Executive Consultant; prior leadership roles at BlackRock | B.A. International Economics & Modern Languages, '05 | drafted | — | Kenneth to send (Draft L) | https://www.shu.edu/alumni/news/annual-jim-and-judy-obrien-capital-markets-colloquium.html · https://www.shu.edu/documents/jim-judy-o-brien-capital-markets-colloquium-bios.pdf |
-| Ed Martinez | Morgan Stanley | Executive Director — **division not published anywhere.** Do not assert a desk | '96 / M.P.A. '98 | sourced | — | fall first touch, after the desk is confirmed | https://www.shu.edu/latino-institute/advisory-council.html |
+| Ed Martinez | Morgan Stanley | **CORRECTED 2026-08-15 — the division is now published and it disqualifies him as a markets ask.** Seton Hall Magazine, Fall 2017: "Edward Martinez '96/M.P.A. '98 was promoted to **executive director at Morgan Stanley's corporate real-estate management department**." The eight-run-old instruction "do not assert a desk" is resolved: **there is no desk.** Corporate real estate is the firm's own premises function, not a markets seat | '96 / M.P.A. '98 | sourced | — | **DE-PRIORITISED. Not a markets ask and not a panel ask.** The "fall first touch, after the desk is confirmed" instruction is retired — the desk was confirmed and it is not one | https://www.shu.edu/latino-institute/advisory-council.html · https://web.archive.org/web/20240511id_/https://blogs.shu.edu/magazine/files/2017/11/SetonHallMagazineFall2017.pdf |
 | Brett Christian-Burgess | Bloomberg | Account Manager | '21 | sourced | — | **not a speaker ask** — see below | https://www.shu.edu/alumni/news/annual-jim-and-judy-obrien-capital-markets-colloquium.html |
 | Henry "Hank" F. D'Alessandro | Morgan Stanley | Managing Director; **Vice Chairman, North America Private Credit.** 31+ yrs private credit + leveraged finance. Prior: Vice Chairman, North American Leveraged & Acquisition Finance (MS); Head of U.S. Financial Sponsor Leveraged Finance (MS); VP, Chase Securities; audit manager, KPMG Peat Marwick | B.S. Accounting, *magna cum laude*, '85 (+ M.B.A., Cornell Johnson) | sourced | — | **route via Advancement — he is Chair of the Board of Regents.** Never cold | https://www.shu.edu/news/new-chair-of-the-board-of-regents-henry-dalessandro.html |
-| Matthew W. Wright, CFA | Disciplina Group LLC (OCIO, founded 2013) | Founder, President and Chief Investment Officer. Prior: **Vice Chancellor for Investments & CIO, Vanderbilt University 2007–2012 ($3.9B endowment, 20-person team)**; Director of Investments, Emory; portfolio manager, Bank of America Capital Management; analyst, Xerox Trust Investments | B.S. Finance, '89 (+ M.B.A., Univ. of Rochester '91) | drafted | — | Kenneth to send (Draft M) | https://www.prweb.com/releases/seven_new_members_named_to_seton_hall_university_board_of_regents/prweb12858262.htm · https://www.shu.edu/news/the-2017-commencement-address-of-matthew-wright.cfm · https://www.disciplina.com/about |
+| Matthew W. Wright, CFA | Disciplina Group LLC (OCIO, founded 2013) | Founder, President and Chief Investment Officer. Prior: **Vice Chancellor for Investments & CIO, Vanderbilt University 2007–2012 ($3.9B endowment, 20-person team)**; Director of Investments, Emory; portfolio manager, Bank of America Capital Management; analyst, Xerox Trust Investments | B.S. Finance, '89 (+ M.B.A., Univ. of Rochester '91) | drafted | — | Kenneth to send (Draft M) — **SUPERSEDED 2026-08-10 by the evidence-backed rewrite at the top of this file; send that version** | https://www.prweb.com/releases/seven_new_members_named_to_seton_hall_university_board_of_regents/prweb12858262.htm · https://www.shu.edu/news/the-2017-commencement-address-of-matthew-wright.cfm · https://www.disciplina.com/about |
 | Mary Pat Christie | Christie 55 Solutions; Hampshire/Christie Opportunity Zone Fund | Partner (since June 2023). **Markets career: 33 yrs institutional sales of high yield and distressed debt** — Managing Director, Angelo Gordon & Co. (left April 2015); Cantor Fitzgerald; JPMorgan Chase; Fleet Securities; co-founder, Mendham Capital Management | M.B.A. '92 | sourced | — | **route via Advancement — she is a Regent, and a high-profile public figure.** Never cold | https://www.shu.edu/news/seton-hall-university-welcomes-new-members-to-board-of-regents.html |
 | John Ryan | Glen Eagle Advisors (Kingston, NJ) | President of the firm's **trading division** — client relations, business development, and trading equities, fixed income and currencies. 26 yrs experience. Prior: Managing Director, Quellos Group; Vice President, **Bear Stearns**; started at **Salomon Brothers** | B.S. Finance, *cum laude*, 1991 | drafted | — | Kenneth to send (Draft N) | https://gleneagleadv.com/institutional-markets/team |
 | Elaine A. Rocha, Esq. | AIG | **Title contested — see freshness note. Do not assert one.** Seton Hall Law prints "Senior Vice President & Global Chief Investment Officer." Joined AIG 2010 as Associate GC/VP in Global Legal; moved to Investments in 2015; helped stand up Fortitude Re | J.D. '98 (Seton Hall **Law**, not Stillman) | sourced | — | **no draft until the seat is confirmed** | https://advancement.shu.edu/law/alumni-council-elaine-rocha.html |
 | Frank DeVito | Charles Schwab | Branch Manager, Flatiron and Upper West Side branches | B.S. Finance & Management, '14 | sourced | — | **not a speaker ask** — partnership channel, see below | https://www.shu.edu/career-center/news/from-campus-to-career.html · https://www.shu.edu/career-center/news/partnership-powers-student-success-at-seton-hall.html |
 | Andrew Felbinger | Urban Innovation Fund (San Francisco) | Principal / venture capitalist, 8+ yrs, seed stage through three further fund raises. **Prior: four years an interest rate swaps trader at Barclays** (Global Capital Markets); then led value-add multi-family acquisitions at a real-estate PE fund (Castellan Real Estate Partners) | B.S. Economics, minor Sociology, Stillman — **Seton Hall valedictorian, 4.0 GPA.** Class year **CONTESTED '11 vs '12 — do not assert one**, see note | drafted | — | Kenneth to send (Draft P) | https://www.shu.edu/leadership/news/in-focus-with-andrew-felbinger.html · https://www.shu.edu/leadership/news/the-buccino-leadership-institute-connects-students-with-alum.html · https://www.urbaninnovationfund.com/andrewfelbinger |
 | Sandra L. Richards | Morgan Stanley Wealth Management | Managing Director; **Head of Global Sports & Entertainment** and **Head of the Segment Sales & Engagement Group**. At Morgan Stanley since 2007; prior the Jackie Robinson Foundation. **Title as published Nov 2022 — see freshness note** | **'97 (undergraduate) + '99 (graduate)** — Seton Hall prints her as "Sandra L. Richards '97, '99." Degree *subjects* are not printed anywhere; do not assert one | drafted | — | Kenneth to send (Draft T) — **warm: she panelled for Seton Hall students in Bethany Hall on Oct 25, 2022, unpaid** | https://shupirates.com/news/2022/11/4/h-a-l-l-program-seton-hall-holds-annual-student-athlete-leadership-forum |
-| Kevin Thomas Grier | **Bay Crest Partners, LLC** (Stamford, CT) — registered there since **09/30/2025** per FINRA BrokerCheck. **Do NOT say Mizuho — he left 09/2025** | 20+ yrs **securitized product sales**: MBS, ABS, RMBS, CMBS. Managing Director, Securitized Product Sales, **Mizuho Americas** Oct 2023–Sep 2025 (title as printed by Seton Hall Athletics, Oct 2024). Prior: Performance Trust Capital Partners (5 yrs, top producer, structured product sales), Cantor Fitzgerald, UBS. **Exact current title at Bay Crest is not published on any acceptable source — do not assert one** (Nzei handling) | B.S. Finance, Seton Hall; **BIG EAST scholar-athlete 2003 and 2004 → approx. class year 2004–05. NO year is asserted in any draft** | drafted | — | Kenneth to send (**Draft W**) — **warmest markets seat in the file: he panelled in BETHANY HALL, Oct 22 2024, unpaid** | https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/shupirates.com/documents/2024/10/17/Leadership_Forum_Brochure_2024.pdf · https://files.brokercheck.finra.org/individual/individual_4807055.pdf |
-| Aidan Kelly | Goldman Sachs Asset Management — **XIG (External Investing Group)** | Analyst | **Class of 2024, business** (Seton Hall / Buccino Leadership Institute) | drafted | — | Kenneth to send (**Draft X**) — **warm: sat on the annual Buccino in-person alumni panel, Fri Apr 4** | https://www.shu.edu/continuing-education/news/buccino-panel-discussion-hosts-leadership-alumni.html |
+| Kevin Thomas Grier | **Bay Crest Partners, LLC** (Stamford, CT) — registered there since **09/30/2025** per FINRA BrokerCheck. **Do NOT say Mizuho — he left 09/2025** | 20+ yrs **securitized product sales**: MBS, ABS, RMBS, CMBS. Managing Director, Securitized Product Sales, **Mizuho Americas** Oct 2023–Sep 2025 (title as printed by Seton Hall Athletics, Oct 2024). Prior: Performance Trust Capital Partners (5 yrs, top producer, structured product sales), Cantor Fitzgerald, UBS. **Exact current title at Bay Crest is not published on any acceptable source — do not assert one** (Nzei handling) | B.S. Finance, Seton Hall; **BIG EAST scholar-athlete 2003 and 2004 → approx. class year 2004–05. NO year is asserted in any draft** | drafted | — | Kenneth to send (**Draft W**) — **SUPERSEDED 2026-08-10 by the evidence-backed rewrite at the top of this file; send that version** — **warmest markets seat in the file: he panelled in BETHANY HALL, Oct 22 2024, unpaid** | https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/shupirates.com/documents/2024/10/17/Leadership_Forum_Brochure_2024.pdf · https://files.brokercheck.finra.org/individual/individual_4807055.pdf |
+| Aidan Kelly | Goldman Sachs Asset Management — **XIG (External Investing Group)** | Analyst | **Class of 2024, business** (Seton Hall / Buccino Leadership Institute) | drafted | — | Kenneth to send (**Draft X**) — **SUPERSEDED 2026-08-10 by the evidence-backed rewrite at the top of this file; send that version** — **warm: sat on the annual Buccino in-person alumni panel, Fri Apr 4** | https://www.shu.edu/continuing-education/news/buccino-panel-discussion-hosts-leadership-alumni.html |
 | Erika Ota Liedtke | Federal Reserve Bank of New York | Data Governance Specialist (title as published by Seton Hall on the Latino Institute council page — she is listed under **Immediate Past Advisory Council Members**, so re-check before sending) | **'18** — Seton Hall prints the bare `'18`; **degree subject is not printed anywhere, do not assert one** (Richards handling) | drafted | — | Kenneth to send (**Draft Z**) | https://www.shu.edu/latino-institute/advisory-council.html |
 | Marcelo España | GoldenTree Asset Management (credit/high-yield manager, NYC) | Senior Business Development Associate — **institutional capital raising for a credit manager.** FINRA BrokerCheck shows a current registration with **Foreside Fund Services, LLC** (New York, NY and **Union, NJ** branches) — Foreside is the third-party distributor many managers register their sales staff through, so this corroborates rather than contradicts the Seton Hall roster. **Do not assert a Foreside title** | **'20** (Stillman) | drafted | — | Kenneth to send (**Draft AC**) | https://advancement.shu.edu/get-involved/business-mentorship-program.html · https://api.brokercheck.finra.org/search/individual?query=Espana&wt=json |
 | Mark Janiak | Blackstone | AVP — **division not published anywhere. Do not assert a desk** (Martinez rule). Not in FINRA BrokerCheck, so the seat rests on the Seton Hall roster alone — see the undated-roster caveat below | **'16** (Stillman) | drafted | — | Kenneth to send (**Draft AB**) | https://advancement.shu.edu/get-involved/business-mentorship-program.html |
 | Jake Kohler | Bank of America | Vice President, **Business Manager** — the COO-side seat inside a business line. Not in BrokerCheck; single-source, see caveat | **'16** (Stillman) | drafted | — | Kenneth to send (**Draft AD** — judge ask, not a panel ask) | https://advancement.shu.edu/get-involved/business-mentorship-program.html |
 | Steven N. Catudal | Oliver Wyman | Associate — **seat honesty: this is financial-services strategy consulting, not a markets seat.** Logged because Oliver Wyman's core client base is exactly the banks whose trading and markets businesses the fund's analysts read about, and he is five years out | **'19** (Stillman) | sourced | — | fall first touch; behind Janiak and España | https://advancement.shu.edu/get-involved/business-mentorship-program.html |
 | Christopher Oelz | The GMS Group (municipal bond dealer, East Hanover, NJ) | VP. FINRA CRD 1216642, Active, industry start 1984 — **the only fixed-income dealer seat on Seton Hall's entire mentorship roster** | **'83** (Stillman) | **RESERVED — extro owns** | — | **NO PIRATE TOUCH.** `extro` sourced him 2026-07-31 and has a live first touch planned for 2026-09-10 (`areas/network/contacts/christopher-oelz.md`). A second, institutional approach from the same student in the same window would read as two people who do not talk to each other. Revisit only after extro's thread resolves | https://advancement.shu.edu/get-involved/business-mentorship-program.html |
-| Gabino Roche Jr. | **Saphyre** (Hoboken, NJ) — post-trade/pre-trade fintech; 105 patents, $18.7M Series A 2022, clients and investors include JP Morgan and BlackRock | CEO and Founder. **Career is the point: Managing Director of application development at the NEW YORK STOCK EXCHANGE** (driving the NYSE startup division toward a $1bn revenue goal); then **Senior Vice President, JP Morgan** (business-operations transformation); then product leadership at **Clarient**, the fintech consortium of JP Morgan, Goldman Sachs, State Street Global Advisors, Credit Suisse, Barclays Capital and **DTCC**, on an $80M budget. Earlier: McKinsey & Company | **'98** (Stillman — studied business technology) | drafted | — | Kenneth to send (**Draft AF** — judge ask). **Warmest judge-lane name in the file: he sits on the Stillman CIE Board of Advisors, whose members "serve as judges in CIE's three annual campus competitions," and Seton Hall names him specifically as a frequent Pirates Pitch judge and student mentor** | https://advancement.shu.edu/honoree-profile-gabino-and-stephen-roche.html · https://www.shu.edu/innovation-and-entrepreneurship/advisors.html |
-| Justin Ihnken | **Enorra_** (SaaS fintech venture) — **Copenhagen, Denmark, so the ask is Zoom-only and the timezone is load-bearing** | CEO and Co-Founder. **The seat history is the best-matched in this entire file: began in institutional banking in Manhattan's financial district focused on FIXED INCOME TRADING AND INTEREST RATE DERIVATIVES**, then joined **A.P. Møller-Mærsk group treasury, responsible for interest-rate risk and derivative trading across the company's $10 BILLION debt portfolio.** Then entrepreneurship: CEO and co-founder of QNTM Labs (Forbes 30 Under 30, 2022; EY Entrepreneur of the Year finalist 2023) | **B.S. Mathematical Finance, Stillman — KENNETH'S OWN DEGREE.** Class year **CONTESTED '14 vs 2017 — assert nothing**, see the note below | drafted | — | Kenneth to send (**Draft AG** — 30-min Zoom talk). Also a **CIE Board of Advisors member since Dec 2024**, a role that explicitly includes guest lecturing and judging | https://www.shu.edu/business/news/two-dynamic-alumni-entrepreneurs-join-cie-board-of-advisors.html · https://advancement.shu.edu/honoree-profile-justin-ihnken.html |
+| Gabino Roche Jr. | **Saphyre** (Hoboken, NJ) — post-trade/pre-trade fintech; 105 patents, $18.7M Series A 2022, clients and investors include JP Morgan and BlackRock | CEO and Founder. **Career is the point: Managing Director of application development at the NEW YORK STOCK EXCHANGE** (driving the NYSE startup division toward a $1bn revenue goal); then **Senior Vice President, JP Morgan** (business-operations transformation); then product leadership at **Clarient**, the fintech consortium of JP Morgan, Goldman Sachs, State Street Global Advisors, Credit Suisse, Barclays Capital and **DTCC**, on an $80M budget. Earlier: McKinsey & Company | **'98** (Stillman — studied business technology) | drafted | — | Kenneth to send (**Draft AF** — judge ask) — **SUPERSEDED 2026-08-10 by the evidence-backed rewrite at the top of this file; send that version**. **Warmest judge-lane name in the file: he sits on the Stillman CIE Board of Advisors, whose members "serve as judges in CIE's three annual campus competitions," and Seton Hall names him specifically as a frequent Pirates Pitch judge and student mentor** | https://advancement.shu.edu/honoree-profile-gabino-and-stephen-roche.html · https://www.shu.edu/innovation-and-entrepreneurship/advisors.html |
+| Justin Ihnken | **Enorra_** (SaaS fintech venture) — **Copenhagen, Denmark, so the ask is Zoom-only and the timezone is load-bearing** | CEO and Co-Founder. **The seat history is the best-matched in this entire file: began in institutional banking in Manhattan's financial district focused on FIXED INCOME TRADING AND INTEREST RATE DERIVATIVES**, then joined **A.P. Møller-Mærsk group treasury, responsible for interest-rate risk and derivative trading across the company's $10 BILLION debt portfolio.** Then entrepreneurship: CEO and co-founder of QNTM Labs (Forbes 30 Under 30, 2022; EY Entrepreneur of the Year finalist 2023) | **B.S. Mathematical Finance, Stillman — KENNETH'S OWN DEGREE.** Class year **CONTESTED '14 vs 2017 — assert nothing**, see the note below | drafted | — | Kenneth to send (**Draft AG** — 30-min Zoom talk) — **SUPERSEDED 2026-08-10 by the evidence-backed rewrite at the top of this file; send that version**. Also a **CIE Board of Advisors member since Dec 2024**, a role that explicitly includes guest lecturing and judging | https://www.shu.edu/business/news/two-dynamic-alumni-entrepreneurs-join-cie-board-of-advisors.html · https://advancement.shu.edu/honoree-profile-justin-ihnken.html |
 | Tanya Kitaigorovski | **Intercontinental Exchange (ICE)** — operates 12 regulated exchanges and clearing houses, plus mortgage technology, data and listing services | Associate Attorney. **Exchange-side, tier 5 — the most under-asked band on the target list.** US military veteran; former president of Seton Hall Law's Student Veteran Association. Interned at **CBOE Global Markets** during law school | **J.D. '18, Seton Hall LAW — not Stillman.** No draft may imply a Stillman tie. Transferred in as a 2L | drafted | — | Kenneth to send (**Draft AH** — judge ask). **Freshness: the profile page carries no date and says "currently employed" — re-check the seat the week of the send** | https://advancement.shu.edu/law/alumni-profile-tanya-kitaigorovski.html |
 | Frank Cannone | Gibbons P.C. | Chair of the Corporate Department and Executive Committee member. Built and led the Corporate Group to **nearly 1,000 transactions totalling billions of dollars**; six consecutive years on the Dow Jones "Most Active Law Firms" lists in **private equity transactions**; the firm's practice is described as a "strong capital markets-based approach to corporate practice." NJBIZ 2020 Influencers Power List: Lawyers | **J.D. '91, Seton Hall LAW — not Stillman** | sourced | — | fall first touch. **Seat honesty: this is transactional/PE deal law, not a markets seat** — the De Almeida band. He is also **Vice Chair of the Stillman CIE Board of Advisors**, i.e. a documented volunteer judge. Behind Roche and Ihnken, not beside them | https://www.shu.edu/innovation-and-entrepreneurship/advisors.html · https://advancement.shu.edu/honoree-profile-frank-cannone.html |
+| Pravina Raghavan | **Locus** (Richmond, VA — a community development financial institution; $4bn+ of cumulative impact across affordable housing, clean energy, food systems and small business) | **Chief Executive Officer, effective 2 September 2025.** The career is the reason she is here, not the current seat: **Director of the CDFI Fund, U.S. Department of the Treasury**; **Deputy Associate Administrator of Investment and Innovation at the U.S. Small Business Administration, responsible for the Small Business Investment Companies (SBIC) programme** — i.e. the federal programme that licenses and leverages private investment funds; Director of the Hollings Manufacturing Extension Partnership at NIST; EVP, Division of Small Business and Technology Development, Empire State Development (created the **$100M New York Forward Loan Fund** and the **$800M COVID-19 Small Business Recovery Grant Program**). Earlier: **associate at Broadview International, a London investment bank**, and **M&A director for Europe and Asia at AT&T** | **M.B.A. in Finance, '01** (Stillman) — printed twice by Seton Hall, in the CIE roster (`MBA '01`) and in two Stillman news articles (`M.B.A. '01`, "an M.B.A. in finance from Seton Hall University") | drafted | — | Kenneth to send (**Draft AI** — judge ask) — **SUPERSEDED 2026-08-10 by the evidence-backed rewrite at the top of this file; send that version**. **The best-matched warmth signal in the file, ahead of Roche:** Seton Hall's own CIE director states on the record that she "frequently mentors students and **often serves as a judge in the annual Pirates Pitch startup contest**," and Seton Hall published a photo caption of her judging the **2021** competition. Also **Entrepreneur Hall of Fame inductee, 2023** | https://www.shu.edu/business/news/pravina-raghavan-named-ceo-of-locus.html · https://www.shu.edu/business/news/alumna-pravina-raghavan-assists-small-manufacturers.html · https://www.shu.edu/innovation-and-entrepreneurship/advisors.html |
+| Bill Catalano | WDC Angel Holdings | Growth Advisor and Investor. **Seat honesty: angel/early-stage private investing, not a markets seat** — the Felbinger band without the desk behind it. He is here because he is a **CIE Board of Advisors member**, i.e. a documented recurring judge of Seton Hall student pitch competitions, and because he is NJ-based | **'86** | drafted | — | Kenneth to send (**Draft AJ** — judge ask, second chair). Ranked **behind Raghavan**, not beside her | https://www.shu.edu/innovation-and-entrepreneurship/advisors.html · https://www.shu.edu/business/news/entrepreneurship-advisory-board-appointments.html |
+| **Joseph A. Belfatto** | **Simon Quick Advisors, LLC** (Morristown, NJ — 25 minutes from South Orange) | Managing Partner and member of the firm's Executive Committee; Senior Relationship Manager. **The career is the reason he is here and it is the most senior sell-side markets seat ever surfaced for this file: 17 years at MERRILL LYNCH in institutional sales, sales management and capital markets, including GLOBAL HEAD OF CONVERTIBLE BOND SALES, GLOBAL HEAD OF EQUITY SALES and GLOBAL HEAD OF FIXED INCOME SALES. Then HSBC — Head of Sales for the Americas (2002), GLOBAL HEAD OF EQUITIES (2005, London and New York), and from 2007 responsible for the GLOBAL MARKETS BUSINESS IN THE AMERICAS — sales, trading, capital markets and risk management across equities, fixed income, commodities, FX, futures and derivatives. Senior Executive Vice President; member of the Executive Committee for Corporate, Investment Banking and Markets.** Joined Simon Quick as a partner in 2007 after a 23-year Wall Street career | **B.A./major in Economics, *summa cum laude*, Seton Hall University, 1976** — the YEAR IS EXPLICIT and comes off a **regulatory document dated 18 March 2026**, the freshest tie-source in this CRM | drafted | — | Kenneth to send (**Draft AK** — Nov 4 panel, FIRST CHAIR) — **SUPERSEDED 2026-08-10 by the evidence-backed rewrite at the top of this file; send that version**. **Triple-sourced: firm bio + Form ADV Part 2B (class year) + FINRA (IA scope Active, current employment SIMON QUICK ADVISORS, LLC, Morristown NJ)** | https://simonquickadvisors.com/team/joseph-a-belfatto/ · https://simonquickadvisors.com/wp-content/uploads/2026/03/SIMON-QUICK-ADVISORS-LLC-ADV-PART-2B.pdf · https://api.brokercheck.finra.org/search/individual?query=Belfatto&wt=json |
+| **Kaylyn Sanbower '15** | **U.S. Department of Justice, Antitrust Division** | Economist. Ph.D. Economics, Emory (Spring 2022). Prior: **assistant national bank examiner, Office of the Comptroller of the Currency**, 2015–2017 | **B.S. Economics and Mathematical Finance, Seton Hall, MAY 2015** — she holds **Kenneth's own degree programme**, and unlike Ihnken her year is printed once, unambiguously, in the article body | drafted | — | Kenneth to send (**Draft AL** — 30-min Zoom) — **SUPERSEDED 2026-08-10 by the evidence-backed rewrite at the top of this file; send that version**. Washington DC, so **Zoom only**. Source article published **4 Sept 2025** | https://www.shu.edu/leadership/news/in-focus-with-kaylyn-sanbower.html |
+| Gabriel Palmieri Barakat | Vanguard | Financial planner (2022–present); previously advance to financial planning associate, Vanguard (2021–2022) | **B.S. Finance and Information Technology Management, Seton Hall University, 2021** | sourced | — | **NOT drafted, and not a panel or judge ask.** Seat honesty: retail financial planning is the Karl/Donoghue/Soricelli wealth band, not a markets seat, and he is four years out. Logged because the gate is cleanly met and because the **source is dated 30 March 2026** — see the Form ADV finding below | https://personal1.vanguard.com/pdf/r130.pdf |
 | Dennis De Almeida | Brighthouse Financial | Managing Corporate Counsel — runs legal for the company's **$120 billion general account**. Prior: Simpson Thacher & Bartlett (rotated PE fund formation, M&A and capital markets, settled in private funds); summer associate on **MetLife's investments law team** | **Double alumnus** — B.S. Finance, minor Legal Studies, '11 (Stillman) + J.D., Seton Hall Law | drafted | — | Kenneth to send (Draft R) | https://www.shu.edu/leadership/news/in-focus-with-dennis-de-almeida.html |
+| **Perry (Pierino) Mandarino '87** | **B. Riley Securities, Inc.** — New York NY, with Red Bank NJ and Asbury Park NJ branches on his FINRA record | **Senior Managing Director, Co-Head of Investment Banking and Head of Restructuring.** 35-year career; has represented stakeholders in hundreds of out-of-court and Chapter 11 proceedings including **Polaroid, Disney Stores, New York & Co., Barneys New York and Brookstone**; has served as **Examiner, Chief Restructuring Officer and Chapter 11 Trustee** and testified as a qualified expert in U.S. Bankruptcy Courts; wrote for the Wall Street Journal's "The Examiners" series. Prior: **Partner and Practice Leader, PwC U.S. Business Recovery Services**. **Title as published December 2022 — re-check the week of the send** (Galan handling); currency corroborated by BrokerCheck | **'87** — printed by **Seton Hall Magazine, Fall 2016 HALLmarks**: "Perry Mandarino '87 will serve as senior managing director and head of corporate restructuring for B. Riley & Co. LLC's new restructuring solutions team." **Degree subject is not printed on any source read this run — do not assert one** | drafted | — | Kenneth to send (**Draft AM** — judge ask, 30-min Zoom). **NOT a Nov 4 invite** — that list is closed at four | https://web.archive.org/web/20220303071351id_/https://blogs.shu.edu/magazine/files/2016/08/shu-2016-alumni-magazine-single-pages.pdf · https://maadvisor.com/DITA/2023-DITA/Perry_Mandarino_Leadership_Award_Press_Release.pdf · https://api.brokercheck.finra.org/search/individual?query=Perry%20Mandarino&wt=json |
+| **Jean M. Stoloff '85** | **Federal Reserve Bank of New York** | **Senior Vice President, client engagement function, Technology Group** (as announced by the Bank on **6 February 2018** — eight years old, **re-check before sending**). Joined the Bank in **1985**; held positions in the solutions-delivery function on **core banking and analytical systems**; before client engagement worked in the **programme management office on payments solutions**; promoted to Vice President in January 2011. **Seat honesty: this is a technology executive at a central bank, not a markets seat** — she is the second central-bank name in this file after Liedtke and the most senior | **'85** — Seton Hall Magazine (Fall 2018 HALLmarks) prints "Jean M. Stoloff '85"; the New York Fed's own release states she **joined the Bank in 1985** and **"holds a bachelor's degree in computer science from Seton Hall University."** Two independent sources, one Seton Hall and one firm-side — the first name in this CRM cleared that way outside Form ADV | drafted | — | Kenneth to send (**Draft AN** — 30-min Zoom). Not a panel ask | https://www.newyorkfed.org/newsevents/news/aboutthefed/2018/oa180206a · https://web.archive.org/web/20220303073707id_/https://blogs.shu.edu/magazine/files/2018/10/pdfresizer.com-pdf-resize2.pdf |
+| **Raymond D. Potter '89** | **KNG Securities LLP** (London-based independent fixed-income specialist; US arm **KNG Securities USA Inc**, New York NY per FINRA) | **Managing Director, Head of Emerging Markets, Americas — "responsible for all sales, trading and strategy of emerging markets products."** This is a **tier-1 sell-side S&T seat at the top of a desk**, the single best-matched seat ever surfaced for this file. **35+ years on Wall Street:** built and ran the international securities efforts at **Prudential Securities** and **Wachovia Capital Markets**; headed the **London International Equity Division at Prudential 1998–2001**; directed the capital-markets element of the **Prudential/Wachovia merger 2003–04**; ran the **Americas Credit Trading Division for Standard Bank** 2005–08; created and ran the Foreign Bond Division as **Managing Director and Head of International Fixed Income at Hapoalim Securities** to 2015; moved a team to **Stifel Nicolaus to head Global Emerging Markets** to 2019; then created the **Emerging Markets Division at Odeon Capital Group**. Also served on the **Investment Advisory Committee for the New York State Common Retirement Fund for over a decade** | **B.S. Business Management, W. Paul Stillman School of Business, Seton Hall University, 1989** — the degree, the school *by name* and the year are printed **in one sentence** on a conference speaker bio, and independently corroborated by **Seton Hall Magazine W/S 2016** ("Raymond Potter '89"). The cleanest tie in this CRM | drafted | — | Kenneth to send (**Draft AO** — Nov 4 markets panel, **FIRST CHAIR**) | https://etpforum.org/ray-potter/ · https://web.archive.org/web/20240511id_/https://blogs.shu.edu/magazine/files/2016/04/SHUmag_w_s2016.pdf · https://api.brokercheck.finra.org/search/individual?query=Raymond%20Potter&wt=json |
+| **Gabriela Redhead '16** | **Goldman Sachs & Co. LLC** — FINRA BrokerCheck CRD 6672500, `bc_scope` **Active**, current employment Goldman Sachs & Co. LLC, **Boston MA branch**, industry start 2018-09-07. **Do NOT say J.P. Morgan** — that was her seat as published in Nov 2021 | **Exact current title is not published on any acceptable source — do not assert one** (Nzei handling). As of the Nov 2021 panel she was "an associate for **Alternative Investments Group at J.P. Morgan**." **Identity caveat, stated plainly: the FINRA record is linked by name + industry + timeline, NOT by a source naming both.** She is the only Gabriela Redhead in BrokerCheck and a 2018 registration fits a 2016 graduate, but this is one notch below the Potter-style two-sided clearance — **which is why Draft AP asserts no firm at all** | **Stillman School of Business, 2016** — Seton Hall's own Stillman Exchange prints "Gabriela Redhead graduated from the Stillman Business School in 2016." **Degree subject is not printed — do not assert one** (Richards handling) | drafted | — | Kenneth to send (**Draft AP** — re-engage). **A documented prior unpaid YES to a Seton Hall panel: she sat on the Seton Hall Alumni Association's "Stillman Virtual Panel Series: Women in Business," Nov 4 2021.** Boston, so **Zoom only** | https://web.archive.org/web/20211116180934id_/https://blogs.shu.edu/stillmanexchange/2021/11/07/alumni-women-in-business/ · https://api.brokercheck.finra.org/search/individual?query=gabriela%20redhead&wt=json |
+| **John J. Lehner '93** | **FundGuard** (cloud investment-accounting and asset-servicing platform) | **Advisor** (the firm's own current listing; he joined as **President** in 2021). **The career is the reason he is here:** **Executive Vice President and Global Head of State Street's Investment Manager Services business** — strategic direction, sales, service and operations across **14 countries**, and a seat on the **State Street Management Committee**. Prior: **CEO of BNY Mellon Technology Solutions**, **Chairman of Eagle Investment Systems**, **President of BNY Mellon New England**, and a member of the BNY Mellon Operating Committee; earlier GovPX, Advent Software and Wang Financial Information Services. **Seat honesty: this is asset servicing and investment-operations technology, not a markets seat** — the Stoloff band, and the most senior name in it | **'93** — Seton Hall Magazine, Fall 2017: "John J. Lehner '93 was appointed executive vice president and head of investment manager services at State Street Corporation." **Degree subject is not printed — do not assert one.** Identity is **role-matched, not name-matched**: FundGuard's own page names the identical distinctive seat (Global Head of State Street's Investment Manager Services) that Seton Hall attached to the class year | drafted | — | Kenneth to send (**Draft AQ** — 30-min Zoom). Not a panel ask | https://www.fundguard.com/author/john-lehner/ · https://web.archive.org/web/20240511id_/https://blogs.shu.edu/magazine/files/2017/11/SetonHallMagazineFall2017.pdf |
+| **Nicole Olaya '99** | Columbia Bank (NJ) | **First Senior Vice President and Chief Credit Officer.** **Seat honesty: commercial bank credit is not a markets seat** — the Karl/Donoghue/Soricelli band. **PROMOTED FROM `unverified.md` THIS RUN**, where she had been blocked on the class year across two independent Seton Hall pages | **'99** — Seton Hall Magazine, Summer 2015: "Nicole Olaya '99 was appointed director of internal loan review for Columbia Bank." **Same employer as her current seat**, so this is a firm-matched merge and not a name-matched one. Degree subject not printed | sourced | — | **NOT drafted.** Verified for completeness; she is a documented Stillman mentorship volunteer and spoke at the Oct 9 2024 Finance Networking Forum, so she is a **general finance-careers body or an internal routing ally**, never a markets headliner | https://web.archive.org/web/20240511id_/https://blogs.shu.edu/magazine/files/2015/06/Summer2015mag2.pdf · https://www.shu.edu/business/news/seton-halls-annual-finance-networking-forum-a-resounding-success.html |
+| Frank E. McKenna '87 | **Raymond James & Associates, Inc.** — FINRA CRD 4141095, `bc_scope` **Active**, current branch **Florham Park, NJ**, industry start 2000-05-02 | **Exact title not published — do not assert one** (Nzei handling). **Seat honesty: this is retail/private-client brokerage, not a markets seat** — the Barakat band, logged with the seat stated honestly and deliberately not drafted to | **'87** — Seton Hall Magazine, Spring 2020: "Frank McKenna '87 joined Raymond James & Associates in Morristown, N.J." **Firm-matched merge:** Seton Hall names the firm and the state, FINRA confirms the same firm one town away (Morristown → Florham Park). Degree subject not printed | sourced | — | **NOT drafted** — Barakat handling. NJ-local, so a spring general-careers body at most | https://web.archive.org/web/20240511id_/https://blogs.shu.edu/magazine/files/2020/04/SHU-Magazine-Spring-2020_FINAL_REV_smal.pdf · https://api.brokercheck.finra.org/search/individual?query=Frank%20McKenna&wt=json |
+| Timothy M. Maher, M.A. '07 | **Wealth Enhancement Advisory Services, LLC** — FINRA CRD 7379593, current employment listed, **Pittsford, NY** | **Exact title not published — do not assert one** (Nzei handling). As published in 2017 he was **director of business development for QCI Asset Management**, i.e. institutional distribution for an asset manager. **Corporate continuity is documented, not assumed:** Wealth Enhancement Group acquired **QCI Asset Management of Pittsford, N.Y. ($5.2bn, 12 advisers), closing Oct 2021** — same town, same firm lineage, same middle initial. **Seat honesty: post-acquisition this is RIA wealth, not institutional asset management.** Rochester-area NY, so **Zoom only** | **M.A. '07** — Seton Hall Magazine, Summer 2017: "Timothy M. Maher, M.A. '07 was hired as director of business development for QCI Asset Management." Degree subject not printed | sourced | — | **NOT drafted** this run — ranked behind Lehner in the same under-asked band | https://web.archive.org/web/20240511id_/https://blogs.shu.edu/magazine/files/2017/05/SHU-Summer-2017-Single-Pages-PDF.compressed.compressed.pdf · https://www.wealthenhancement.com/newsroom/wealth-enhancement-group-joins-forces-with-qci-asset-management-a-12-advisor-ind |
+| Bryan J. Jakovcic '09 | Fusion Health (Woodbridge, NJ) — health-records software for corrections and government agencies; manages records for 350,000 inmates daily, ~100 employees, four consecutive years on the Inc. 5000, no outside investment | **Founder and President.** EY New Jersey Entrepreneur of the Year 2020; NJBIZ 40 Under 40. **Seat honesty: a health-IT founder is not a markets seat** — the Catalano/Jakovcic band. He is in the file for one reason: Seton Hall states he **"often serves as a judge in the University's Pirates Pitch contests,"** sits on the **Stillman CIE Board of Advisors**, is a frequent classroom speaker, and is **20 minutes from campus** | **'09** (Stillman — the profile states he studied **finance** while a student) | sourced | — | **NOT drafted, deliberately.** The judge lane already carries seven invitations and none has been sent; he ranks behind Raghavan, Roche and Catalano and is a spring name | https://advancement.shu.edu/honoree-profile-bryan-jakovcic.html |
+
+## 2026-08-15: THE STILLMAN EXCHANGE DOOR OPENED, AND THE MAGAZINE'S SEVEN DAMAGED ISSUES ARE NOT DAMAGED
+
+**Net-new verified: 5. Promoted from `unverified.md`: 1 (Olaya). Net-new unverified: 6. One
+pipeline row corrected and de-prioritised (Martinez).** Two standing blockers cleared, and the run
+produced **the best-matched seat in the history of this CRM**.
+
+### Job 1, as instructed by the last run: the Stillman Exchange through the Wayback door. It works.
+
+`events.md` has carried since 2026-08-05 that the Stillman Exchange is Cloudflare-403 and therefore
+a Kenneth-only browser task, and 2026-08-11 predicted the archive would open it. **It does.** The CDX
+query returns **17,143 captured URLs** across the whole blog:
+
+```
+curl "http://web.archive.org/cdx/search/cdx?url=blogs.shu.edu%2Fstillmanexchange*\
+&output=text&fl=original,timestamp&collapse=urlkey"
+curl -sL "https://web.archive.org/web/<timestamp>id_/<original-url>"   # id_ = raw bytes
+```
+
+**Two things came out of it, and the second one matters more than any name.**
+
+**(a) The Nov 2021 "Women in Business" roster is recovered — a standing "not recoverable" verdict
+overturned.** The Seton Hall Alumni Association's *Stillman Virtual Panel Series: Women in Business*
+ran **November 4, 2021**, moderated by Dean Strawser, with three Stillman alumnae: **Gabriela
+Redhead** (Stillman 2016, then an associate in **J.P. Morgan's Alternative Investments Group**),
+**Jena Angeliadis** (M.B.A. 2019, then Chief of Staff at American Express) and **Claudia Ko**
+(master's ~2020, marketing). **Only Redhead is a markets-adjacent seat**, and she is the verified add
+below. The other two are logged honestly in `unverified.md` and are not markets asks.
+
+**(b) THE FUND HAS HOSTED AN OUTSIDE MARKETS SPEAKER BEFORE, AND IT IS PUBLISHED.** This is the most
+useful single sentence found in fifteen runs. Seton Hall's own Stillman Exchange, **31 March 2023**:
+*"Hall Street Fund club members were treated to an enlightening and informative talk by **Michael
+Hamilton, an associate at the Chicago Board of Options Exchange (CBOE)**,"* who explained options
+pricing, how traders use options to manage risk, and how to read the **VIX** — to an audience the
+article describes as *"highly engaged throughout, asking insightful questions."*
+
+**Every invite in this file has been written as if the fund had never hosted anyone.** It has. That
+changes the register of the ask from *"would you speak to our club"* to *"we've had Cboe in this
+room."* See `events.md` — this is a new, citable, Seton-Hall-published claim and it belongs in the
+next revision of every draft. **Hamilton himself does NOT clear the gate** — the article prints no
+degree, no class year and no Seton Hall tie of any kind, and the Matthews rule forbids inventing one.
+He is logged in `unverified.md` as a prior fund speaker, not as an alumnus.
+
+**Honest verdict on the Exchange as a sourcing vein: the door is worth having and the yield is thin.**
+17,143 URLs, filtered to every alumni/spotlight/panel/career slug, produced **one** markets name. The
+publication is student commentary on markets, not alumni biography. **Do not spend another full run
+on it.** Its value was the two findings above, and both are now banked.
+
+### Job 2: the seven "damaged" magazine captures are recoverable, and the fix is one CDX field
+
+2026-08-11 recorded seven issues truncated at exactly 1,048,576 bytes and concluded the capture
+itself was damaged. **It is not — the wrong capture was being read.** The CDX query used
+`collapse=urlkey`, which returns *one arbitrary* capture per URL, and for those seven it returned the
+1 MB one. Adding `length` to the field list and **selecting the largest capture per file** fixes all
+seven:
+
+```
+curl ".../cdx?url=blogs.shu.edu%2Fmagazine%2Ffiles*&output=text\
+&fl=original,timestamp,length,statuscode&filter=original:.*\.pdf"   # NO collapse
+# then: for each unique file, take max(length)
+```
+
+**All 43 issues now have a complete capture.** Spring 2020 came back at 6.8 MB against the 1 MB
+truncated one; Fall 2023 at 36 MB. The seven "damaged" issues include the two most recent, i.e. the
+two with the freshest seats — they were the highest-value documents in the archive and they were
+being written off.
+
+**Second mechanical fix, and it retires a standing warning.** 2026-08-11 warned that
+`pdftotext -layout` interleaves magazine columns and nearly fabricated a career (Staats/Orsini).
+**`pdftotext -raw` does not.** It follows the content stream, so each class note comes out as one
+contiguous entry terminated by the ` ... ` separator the magazine uses between people. Every name
+below was read that way and each is a complete, self-contained sentence. **Use `-raw` for this
+document family, not `-layout`.**
+
+### Raymond D. Potter '89 — the best-matched name this CRM has ever produced, and it is not close
+
+Every prior "best seat" in this file has been blocked on the class year, or has been a career that
+*used to be* markets, or has been senior but adjacent. Potter is none of those.
+
+- **The seat is tier 1 and current.** **Managing Director, Head of Emerging Markets, Americas at KNG
+  Securities** — *"responsible for all sales, trading and strategy of emerging markets products."*
+  That is the fund's #1 target category, at the head-of-desk level.
+- **The tie is the cleanest in the file.** *"Ray received his BS in Business Management from the
+  **W. Paul Stillman School of Business at Seton Hall University in 1989**."* Degree, school by name,
+  and year, in **one sentence**, on a firm/conference-side source — and independently corroborated by
+  **Seton Hall Magazine W/S 2016**, which prints "Raymond Potter '89." **Triple-sourced** with FINRA
+  (CRD 1995647, Active, KNG Securities USA Inc, New York NY, industry start 1991) confirming currency.
+  This is the Belfatto standard met by a *markets* seat.
+- **The career is a curriculum.** Prudential Securities international securities; Head of the London
+  International Equity Division; the capital-markets side of the Prudential/Wachovia merger; Americas
+  Credit Trading at Standard Bank; Head of International Fixed Income at Hapoalim; Head of Global
+  Emerging Markets at Stifel; founder of the EM division at Odeon.
+- **And the warmth signal has no equal in this file.** He serves *"on the **trading room advisory
+  committee for the W. Paul Stillman School of Business at Seton Hall University**."* Not a panel he
+  sat on once. A standing, unpaid advisory role **attached to the room the Hall Street Fund works
+  in.** He also sits on the fundraising committee for Immaculate Conception Seminary in South Orange.
+- **Geography:** Manhasset, NY, and he speaks at New York events. On-campus is a real option.
+
+**He goes to Nov 4 as FIRST CHAIR — and the list stays at four.** See `events.md`: this is a
+*replacement*, not a fifth name. Five consecutive runs have correctly refused to lengthen that list,
+and lengthening it is still wrong. Upgrading it is not.
+
+### The other four verified adds, and why none of them is drafted a panel invite
+
+- **Gabriela Redhead '16 — Goldman Sachs.** A **documented prior unpaid yes to a Seton Hall panel**,
+  which is the warmth signal this file ranks above seat quality. **Draft AP is a re-engage**, the
+  warmest category there is, and it is the first one this CRM has ever written. Boston, so Zoom.
+- **John J. Lehner '93 — FundGuard**, formerly **Global Head of State Street's Investment Manager
+  Services** across 14 countries and a member of the State Street Management Committee. **Draft AQ
+  asks for thirty minutes on Zoom and nothing larger**, and it does not bill him as a markets speaker.
+- **Nicole Olaya '99 — Columbia Bank.** A **promotion from `unverified.md`**, where she sat blocked on
+  the class year while *two* Seton Hall pages named her. The magazine printed the year. Commercial
+  credit is not a markets seat and she is not drafted to.
+- **Frank E. McKenna '87 (Raymond James) and Timothy M. Maher, M.A. '07 (Wealth Enhancement).** Both
+  clear the gate cleanly and **neither is a markets seat.** Barakat handling: logged with the seat
+  stated honestly, not drafted, so the next run does not re-derive them.
+
+### The Martinez row is corrected, and the correction is a subtraction
+
+`pipeline.md` has carried Ed Martinez '96 for thirteen runs as "Morgan Stanley, Executive Director —
+**division not published anywhere. Do not assert a desk**," with a standing next-touch of "fall first
+touch, **after the desk is confirmed**." Seton Hall Magazine, Fall 2017, confirms it:
+**Morgan Stanley's corporate real-estate management department.** There is no desk. The row is
+de-prioritised and the pending action is retired. **A run that removes a false prospect has done as
+much as one that adds a real one** — thirteen runs were holding a slot open for a premises manager.
+
+### What this run did about Nov 4, stated plainly
+
+**It replaced the first chair.** Everything else about Nov 4 is unchanged and unchanged for the eighth
+consecutive run: 0 confirmed, 0 sent, and **the Aug 12 send date has now passed**. See `events.md`.
+
+## Draft AO — Raymond D. Potter '89, KNG Securities — Nov 4 markets panel, FIRST CHAIR (send 2026-08-17)
+
+**Channel:** LinkedIn connection note, 300-character limit. No mailbox is recorded on any acceptable
+source and none is constructed. KNG publishes a London switchboard and a generic desk address;
+neither is a door for a student fund's first touch.
+
+**Evidence:**
+
+- work — Managing Director and Head of Emerging Markets, Americas at KNG Securities, "responsible for all sales, trading and strategy of emerging markets products," after a 35-year career that included heading the London International Equity Division at Prudential 1998-2001 and running the Americas Credit Trading Division for Standard Bank 2005-2008 — https://etpforum.org/ray-potter/ (retrieved 2026-08-15)
+- work — Created and ran the Foreign Bond Division as Managing Director and Head of International Fixed Income at Hapoalim Securities until 2015, then moved a team of foreign securities specialists to Stifel Nicolaus to head its Global Emerging Markets business until 2019 — https://etpforum.org/ray-potter/ (retrieved 2026-08-15)
+- event — Serves on the trading room advisory committee for the W. Paul Stillman School of Business at Seton Hall University, and on the fundraising committee for Immaculate Conception Seminary in South Orange, New Jersey — https://etpforum.org/ray-potter/ (retrieved 2026-08-15)
+- tie — "Ray received his BS in Business Management from the W. Paul Stillman School of Business at Seton Hall University in 1989"; Seton Hall Magazine W/S 2016 independently prints "Raymond Potter '89 joined Stifel Financial Corp. in the institutional group's Fixed Income Capital Markets in the Emerging Markets Group" — https://web.archive.org/web/20240511id_/https://blogs.shu.edu/magazine/files/2016/04/SHUmag_w_s2016.pdf (retrieved 2026-08-15)
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155,000 live book. You sit on Stillman's trading room advisory committee; that is the room we work in. Markets alumni panel, Wed Nov 4, 6-7pm, Bethany Hall or Zoom, 45 min. First chair is yours.
+
+- **Character count: 265 / 300.**
+
+**Why the "why you" is the trading room and not the desk.** Every other invite in this file leads
+with the alum's seat, which means it leads with something that can go stale between drafting and
+sending — the failure that has forced re-checks on nine rows. **His Stillman trading-room advisory
+role cannot go stale in eleven weeks, it is unpaid, it is current, and it is about the fund's own
+physical room.** It says "you already advise this room" rather than "you have an impressive job,"
+which is a materially harder thing to ignore and a materially easier thing to say yes to.
+
+**What it deliberately does not do.** It does not name Stifel, Odeon, Hapoalim or Standard Bank — he
+has left all four, and reciting a career back to someone reads as a background check. It does not
+say "as a fellow Pirate." It **does** assert the class year nowhere in the body, even though 1989 is
+the best-sourced year in this CRM, because a year in a cold opener does the same work as the career
+recital. And it does not claim a confirmed roster, because there is none.
+
+**Follow-up trigger: no reply by Wed Aug 31 → send Draft AO2. No reply by Sept 14 → log `quiet`,
+next touch spring. No third touch.**
+
+## Draft AO2 — Raymond Potter follow-up, the judge fallback (send 2026-08-31 if no reply)
+
+**Channel:** LinkedIn message on the same thread. One follow-up only.
+
+**Evidence:**
+
+- work — Responsible for all sales, trading and strategy of emerging markets products as Head of Emerging Markets, Americas at KNG Securities — https://etpforum.org/ray-potter/ (retrieved 2026-08-15)
+- event — Served on the Investment Advisory Committee for the New York State Common Retirement Fund for over a decade — https://etpforum.org/ray-potter/ (retrieved 2026-08-15)
+
+> One follow-up, then I'll leave it. Nov 4, 45 min, moderated, no prep, Bethany Hall or Zoom. If the evening is wrong, judge one 30-min pitch round instead - nobody here has had an emerging markets desk take their assumptions apart. A no is a fine answer.
+
+- **Character count: 253 / 300.**
+
+**Revised after the gate rejected the first version.** The original follow-up named nothing specific
+to him and `assessDraftQuality` failed it on exactly that — "swap the name at the top and it reads
+the same." Correct call: a follow-up that could be sent to anyone is worth less than no follow-up.
+The fallback ask now names **the emerging markets desk**, which is both the specific thing he runs
+and the reason a room of equity analysts would want him in the judge's chair.
+
+**If he accepts, he is the billing for the whole evening**, and every subsequent Nov 4 invite opens
+with "Ray Potter, Head of Emerging Markets at KNG, is confirmed" — which is a stronger second note
+than any cold open this file has ever written.
+
+## Draft AP — Gabriela Redhead '16, Goldman Sachs — Nov 4 panel, RE-ENGAGE (send 2026-08-17)
+
+**Channel:** LinkedIn connection note, 300-character limit. No mailbox recorded, none constructed.
+
+**Evidence:**
+
+- event — Sat on the Seton Hall Alumni Association's "Stillman Virtual Panel Series: Women in Business" on November 4, 2021, moderated by Dean Strawser, alongside Jena Angeliadis and Claudia Ko, and took one-on-one student questions in breakout rooms afterwards — https://web.archive.org/web/20211116180934id_/https://blogs.shu.edu/stillmanexchange/2021/11/07/alumni-women-in-business/ (retrieved 2026-08-15)
+- work — Founded Seton Hall's ALPFA chapter as a student and has said publicly that she obtained her J.P. Morgan internship through it, encouraging students to "get involved and begin to seek these amazing opportunities" — https://web.archive.org/web/20211116180934id_/https://blogs.shu.edu/stillmanexchange/2021/11/07/alumni-women-in-business/ (retrieved 2026-08-15)
+- tie — Seton Hall's own Stillman Exchange prints that she "graduated from the Stillman Business School in 2016" — https://web.archive.org/web/20211116180934id_/https://blogs.shu.edu/stillmanexchange/2021/11/07/alumni-women-in-business/ (retrieved 2026-08-15)
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155,000 live book. Five years ago on Nov 4 you sat on Stillman's Women in Business virtual panel. We're running a markets alumni panel Wed Nov 4, 6-7pm, Zoom or campus, 45 min. Take a seat again?
+
+- **Character count: 266 / 300.**
+
+**This is the first RE-ENGAGE in this CRM, and it is the cheapest yes in the file.** Everything else
+written here is a cold first touch to someone who has never said yes to the Hall Street Fund. She has
+already done this exact format, for this exact university, unpaid, and stayed afterwards for
+one-on-one breakout rooms with students. The ask is not "will you do a thing you have never done."
+It is "will you do it again."
+
+**The date coincidence is real and is doing honest work.** Her panel was **November 4, 2021**; the
+fund's proposed date is **November 4, 2026**. That is a true, checkable, five-years-to-the-day
+symmetry and it is the entire opening line. It is also the reason this note can skip the seat
+entirely.
+
+**What it deliberately does not do — and this one is load-bearing.** It **names no firm.** Seton Hall
+published her at J.P. Morgan in 2021 and FINRA shows an Active registration at Goldman Sachs, and the
+link between the two records is name-plus-timeline, not a source naming both (see her row). Naming
+either firm risks the Staats error; naming neither costs the note nothing, because the panel is the
+hook. **She is offered Zoom first**, because the Boston branch on her FINRA record means campus is a
+flight, not a drive.
+
+**Follow-up trigger: no reply by Wed Aug 31 → send Draft AP2. No reply by Sept 14 → log `quiet`,
+next touch spring.**
+
+## Draft AP2 — Gabriela Redhead follow-up, the judge fallback (send 2026-08-31 if no reply)
+
+**Channel:** LinkedIn message on the same thread. One follow-up only.
+
+**Evidence:**
+
+- event — Stayed after the November 4, 2021 Seton Hall panel for one-on-one networking breakout rooms with students — https://web.archive.org/web/20211116180934id_/https://blogs.shu.edu/stillmanexchange/2021/11/07/alumni-women-in-business/ (retrieved 2026-08-15)
+- tie — Stillman School of Business, class of 2016 — https://web.archive.org/web/20211116180934id_/https://blogs.shu.edu/stillmanexchange/2021/11/07/alumni-women-in-business/ (retrieved 2026-08-15)
+
+> Following up once on Nov 4 - 45 min, moderated, Zoom, no prep, the same shape as the Women in Business panel you sat on. If that is too much, judging one 30-min stock-pitch round works just as well. If neither fits, say so and I'll leave it.
+
+- **Character count: 241 / 300.**
+
+**Revised after the gate rejected the first version**, same failure as AO2 — it named nothing
+specific to her. It now names **the Women in Business panel she actually sat on**, which is also the
+strongest argument in the whole thread: the fund is asking for a repeat of a thing she has already
+done and stayed late for, not for something new.
+
+**If she says yes, she also unblocks a second event.** `events.md` has flagged a women-in-markets
+panel as an unoffered format for six runs, blocked on having zero alumnae with a documented yes.
+She is one, and the other two names from her own panel are now identified — which turns that event
+from an idea into a roster problem.
+
+## Draft AQ — John J. Lehner '93, FundGuard — 30-minute Zoom (send 2026-08-24)
+
+**Channel:** LinkedIn connection note, 300-character limit. No mailbox recorded, none constructed.
+
+**Evidence:**
+
+- work — Served as Executive Vice President and Global Head of State Street's Investment Manager Services business, overseeing strategic direction, sales, service and operations across 14 countries, with a seat on the State Street Management Committee — https://www.fundguard.com/author/john-lehner/ (retrieved 2026-08-15)
+- work — Was CEO of BNY Mellon Technology Solutions, Chairman of Eagle Investment Systems and President of BNY Mellon New England, and a member of the BNY Mellon Operating Committee, across more than 30 years in asset servicing — https://www.fundguard.com/author/john-lehner/ (retrieved 2026-08-15)
+- move — Left State Street to join FundGuard as President in 2021 and is currently listed by the firm as an Advisor — https://www.fundguard.com/author/john-lehner/ (retrieved 2026-08-15)
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155,000 live book. You ran State Street's Investment Manager Services across 14 countries. Our analysts have never asked who books and prices what they trade. 30 min on Zoom this fall? A no closes it.
+
+- **Character count: 271 / 300.**
+
+**Seat honesty is in the ask itself.** He is not billed as a markets speaker and the note does not
+pretend he is one — it names the servicing business, not a desk. This is the **Stoloff construction**
+and it is deliberate: a room that pitches equities into a live book has never once asked what happens
+to a trade after it is sent, and the person who ran that machinery for fourteen countries is the only
+one in this CRM who can answer it. **The ask is thirty minutes on Zoom and nothing larger** — no room,
+no date to negotiate, no travel, and no panel chair competing with Nov 4.
+
+**Why he is not a Nov 4 invite.** Nov 4 needs three chairs and every chair should be a markets seat a
+freshman-heavy room will recognise as one. His is not, and putting him there would be the mistake the
+2026-08-10 cut was made to prevent.
+
+**Follow-up trigger: no reply by Wed Sept 7 → send Draft AQ2. No reply by Sept 21 → log `quiet`,
+next touch spring.**
+
+## Draft AQ2 — John Lehner follow-up, the smaller ask (send 2026-09-07 if no reply)
+
+**Channel:** LinkedIn message on the same thread. One follow-up only.
+
+**Evidence:**
+
+- work — Chairman of Eagle Investment Systems and CEO of BNY Mellon Technology Solutions, building and transforming global asset-servicing businesses across product, technology, data and services — https://www.fundguard.com/author/john-lehner/ (retrieved 2026-08-15)
+- work — Global Head of State Street's Investment Manager Services, a business spanning 14 countries — https://www.fundguard.com/author/john-lehner/ (retrieved 2026-08-15)
+
+> Following up once. Smaller version: 20 minutes with three analysts on what fund accounting actually does to a trade after they hit send. You built that machinery at State Street and at Eagle. Either format, or a no.
+
+- **Character count: 215 / 300.**
+
+## Standing note attached to AO, AP and AQ
+
+All three are LinkedIn notes because **no public email address exists for any of the three** and this
+file does not pattern-guess addresses. If a real address arrives in any thread, the long-form version
+is the same content in five sentences: the fund and its book, the date/format/duration, the audience,
+the one specific reason it is them, the cheaper fallback, and the one-line out. **Do not construct an
+address from a name and a firm domain to get there faster.**
+
+`[FILL: N]` — the analyst headcount — is **absent from all three bodies on purpose**, for the
+fourteenth consecutive run, because it still does not exist. All three lead with the book instead.
+
+## 2026-08-11: THE CLOUDFLARE WALL HAS A MIRROR — 43 issues of Seton Hall Magazine are readable through the Wayback Machine
+
+**Net-new verified: 3. Net-new unverified: 6. One standing "not recoverable" verdict overturned.** Below the
+5–10 target, reported as-is, nothing padded.
+
+### The finding: `blogs.shu.edu` is Cloudflare-403 to this agent and NOT to web.archive.org
+
+`unverified.md` has carried since 2026-08-03 that **Seton Hall Magazine's PDF archive is the single
+highest-value blocked surface named anywhere in this file** — every issue carries a **HALLmarks
+class-notes section printing `Name 'YY` + new firm + new title**, which is the only known Seton Hall
+surface pairing class years with *employer changes* at volume, i.e. the direct cure for the class-year
+wall. It has been recorded as unreachable for six consecutive passes because **`blogs.shu.edu` is
+Cloudflare-blocked at the domain level**, and the standing action was "Kenneth downloads these in a
+browser."
+
+He does not have to. **The Wayback Machine has crawled the domain and serves the PDFs unblocked.**
+
+```
+curl "http://web.archive.org/cdx/search/cdx?url=blogs.shu.edu%2Fmagazine%2Ffiles*&output=text\
+&fl=original,timestamp&collapse=urlkey&filter=original:.*\.pdf"        # -> 43 issues, 1995-2023
+curl -sL "https://web.archive.org/web/<timestamp>id_/<original-url>" -o issue.pdf
+pdftotext -layout issue.pdf - | grep -i "Seton Hall"
+```
+
+The `id_` suffix on the timestamp is load-bearing: it returns the **original bytes** rather than the
+Wayback HTML wrapper. This is the same class of fix as the SIDEARM S3 unwrap for the athletics
+brochures, and it generalises to **every Cloudflare-blocked Seton Hall surface that existed before
+the block went up** — which includes the **Stillman Exchange**, 403 for eight consecutive passes and
+never once tried through this door.
+
+**Two handling notes that will cost the next writer a pass each if they are not read.**
+
+1. **Seven of the 43 captures are truncated at exactly 1,048,576 bytes** (Spring 2020, Summer 2015,
+   Winter/Spring 2016, Summer 2017, Spring 2012, Winter/Spring 2011, Fall 2014). They are damaged
+   PDFs — `pdftotext` fails with "Couldn't read xref table" — and re-fetching over HTTP/1.1 with
+   `Accept-Encoding: identity` returns the same 1 MB, so **the truncation is in the capture, not the
+   transfer**. The CDX query above uses `collapse=urlkey`, which returns **one** capture per URL;
+   dropping the collapse returns every capture of that file, and a different timestamp may be
+   complete. That is the first job next run — those seven include the two most recent issues.
+2. **`pdftotext -layout` interleaves adjacent magazine columns, and class notes are set in three or
+   four columns.** A joined line therefore stitches together fragments belonging to *different
+   people*. This nearly produced a fabricated person this run: the Fall 2013 line reads
+   `"William M. Staats '76 is a managing director … worked with Saatchi & Saatchi, Interbrand,
+   KPMG Peat Marwick and Goldman Sachs"` — and the agency/Goldman half belongs to **James Orsini '85**
+   in the neighbouring column. **Never read a class note off a joined line. Print the raw lines with
+   `cut -c` and read one column down the page.**
+
+### Perry Mandarino '87 — the add of the run, and the first two-sided clearance the magazine has produced
+
+The magazine gives the class year and a *then*-current seat; the seat has to be re-established
+firm-side. Mandarino is the model of how that closes:
+
+- **Seton Hall side (the year):** Fall 2016 HALLmarks — *"Perry Mandarino '87 will serve as senior
+  managing director and head of corporate restructuring for B. Riley & Co. LLC."*
+- **Firm/industry side (the seat):** The M&A Advisor's December 2022 release announcing him as the
+  **2023 Leadership Award** recipient prints the current title in full — *"Senior Managing Director,
+  Co-Head of Investment Banking, and Head of Restructuring at B. Riley Securities, Inc."*
+- **Currency (the Blackburn check):** **FINRA BrokerCheck, run today — CRD 6639730, filed as PIERINO
+  MANDARINO, `bc_scope` Active, current employments B. RILEY SECURITIES, INC. in New York NY, Red
+  Bank NJ and Asbury Park NJ.** Not a gap-filler this time; a liveness check on a nine-year-old
+  Seton Hall document and a four-year-old press release, and it passed.
+
+**Why he is worth the room.** Every markets seat in this file describes a business that works. He is
+the only person in it whose entire career is what happens when one does not — hundreds of Chapter 11
+and out-of-court proceedings, court-appointed **Examiner, Chief Restructuring Officer and Chapter 11
+Trustee**, Barneys and Polaroid and Brookstone. The fund's analysts pitch equity into a live book and
+have never had anyone explain the seniority stack from the seat that decides where the value stops.
+**He is deliberately NOT a Nov 4 invite** — that list was cut to four on 2026-08-10 and adding a fifth
+is the mistake four consecutive runs correctly refused. **Draft AM is a judge ask**, which needs one
+yes, has no date to negotiate, and is the cheapest format on the standing list.
+
+### Jean M. Stoloff '85 — and the sourcing vein she opens
+
+The New York Fed's officer-promotion releases (`newyorkfed.org/newsevents/news/aboutthefed/YYYY/…`)
+print, for every officer promoted, a career paragraph closing with the degree and the school:
+*"Ms. Stoloff holds a bachelor's degree in computer science from Seton Hall University."* Same house
+style as the FINRA conference-bio PDFs, on a **New York, tier-5, under-asked** population, and it is
+recurring — the Bank publishes one or two of these a year. **It prints the school and not the class
+year**, so on its own it feeds `unverified.md`; Stoloff clears the gate only because Seton Hall's own
+magazine prints her as `'85` and the Fed release independently says she **joined the Bank in 1985**.
+That is the two-sided pattern again, and this vein is built to produce the firm-side half of it.
+
+**Seat honesty, stated plainly: she runs client engagement inside a Technology Group, not a desk.**
+She is here because forty-one years inside the machinery a central bank actually operates —
+core banking systems, then payments solutions — is an answer no one else in this CRM can give, to a
+room that has never asked what its trades settle on. **Draft AN asks for thirty minutes on Zoom and
+nothing larger.**
+
+### The Form ADV Part 2B follow-up, reported honestly: the programme-level vein is thinner than it looked
+
+2026-08-10 named wrap-fee / SMA programme brochure supplements as this run's first job. Worked, and
+the result is a qualified negative:
+
+- **Vanguard re-grepped.** `personal1.vanguard.com/pdf/r130.pdf` (the Personal Advisor Select
+  supplement, 1.4 MB, several hundred adviser bios) contains **exactly one** Seton Hall bio —
+  Barakat, already in this file. `r129`, `r131`, `r132`, `r133` resolve but are **not** brochure
+  supplements (an indemnification form and 13 KB stubs).
+- **Twelve NJ/NY advisers and managers probed for a published Part 2B** — Bleakley/OnePoint,
+  Modera, Summit Financial, RegentAtlantic, Beacon Trust, Condor, Silvercrest, Peapack, Granahan,
+  Mercer, Creative Planning, NYL Investors. **Every one publishes Part 2A and none publishes 2B.**
+  Simon Quick is the exception that produced Belfatto, not the rule.
+- **The SEC-hosted route does not substitute.** `reports.adviserinfo.sec.gov/reports/ADV/<CRD>/PDF/<CRD>.pdf`
+  resolves cleanly and is **Part 1 only** — no bios, no schools. The IAPD firm-search API
+  (`api.adviserinfo.sec.gov/search/firm?query=…&wt=json`) works and is useful for confirming a firm's
+  registration and office address; it does not expose brochure version IDs.
+
+**Verdict: keep Part 2B as a per-firm confirmation tool, not as a discovery vein.** Its yield is one
+name per firm at best and most firms do not publish it. The magazine archive above is the volume vein
+this file has been looking for.
+
+### Three families closed by enumeration this run
+
+- **`shu.edu/scholarships/` — 141 pages, all fetched and text-extracted.** Named endowed scholarships
+  looked like a donor-biography surface (`angelo-a-rancatti-jr-63-68-endowed-scholarship-fund`). They
+  are not: every page is award amount, deadline, eligibility criteria. **Zero career content, zero
+  firms, zero titles.** Closed.
+- **`shu.edu/news/` — 1,979 sitemap URLs, keyword-filtered across the whole family.** The only
+  markets-alumni articles are ones this file already holds (D'Alessandro, Christie, Lovelette,
+  Regents). `welcoming-new-regents` and the Fall 2023 magazine's new-Regents box were both read:
+  the four 2023 appointments are a parking-services founder, a healthcare CFO, an accounting firm CEO
+  and a non-alumna. **The Regents vein stays closed.**
+- **`shu.edu/business/news/` — 309 non-XML slugs.** Every finance-adjacent one not previously read
+  was fetched. The FWA mentoring article names two programme co-chairs (Donna Harris, retired
+  Prudential CPO; Carol Doyle, Merrill Lynch private wealth) and **states no Seton Hall tie for
+  either** — the Matthews rule, they are not alumni and are not logged as such.
+
+### The advancement `honoree-profile-*` family GREW — re-enumerate it, do not trust the 2026-08-07 count
+
+2026-08-07 enumerated seven CIE gala honoree profiles and treated the family as closed. There are now
+**nine**: `honoree-profile-bryan-jakovcic` and `honoree-profile-tim-aumueller` are new, and both are
+**CIE Board of Advisors members who judge Pirates Pitch**. A third new family also exists —
+**`advancement.shu.edu/law/bov-profile-*`**, the **Seton Hall Law Board of Visitors**, which
+2026-08-07 recorded as "no public page exists, 35–50 alumni, absent from the sitemap." Three profiles
+are published today (Larkins '97, Larson, Walsh '89 — J&J, Brunswick, ExxonMobil; **no markets seat
+among them**). **Both families are additive over time. Re-enumerate the advancement sitemap every
+few runs rather than trusting a prior count.**
+
+## Draft — Perry Mandarino '87, B. Riley Securities — judged stock-pitch round, 30-min Zoom (send 2026-08-26)
+
+**Channel:** LinkedIn connection note, 300-character limit. No mailbox recorded, none constructed.
+B. Riley publishes a corporate switchboard and a media-relations line; neither is a door for a student
+fund's first touch.
+
+**Evidence:**
+
+- work — Senior Managing Director, Co-Head of Investment Banking and Head of Restructuring at B. Riley Securities, Inc., with a 35-year career representing stakeholders in hundreds of out-of-court and Chapter 11 proceedings including Polaroid, Disney Stores, New York & Co., Barneys New York and Brookstone — https://maadvisor.com/DITA/2023-DITA/Perry_Mandarino_Leadership_Award_Press_Release.pdf (retrieved 2026-08-11)
+- work — Has served as an Examiner, a Chief Restructuring Officer and a Chapter 11 Trustee, has testified as a qualified expert in U.S. Bankruptcy Courts, and wrote as an expert author in the Wall Street Journal's "The Examiners" series; previously Partner and Practice Leader of PwC's U.S. Business Recovery Services — https://maadvisor.com/DITA/2023-DITA/Perry_Mandarino_Leadership_Award_Press_Release.pdf (retrieved 2026-08-11)
+- event — Named recipient of the 2023 M&A Advisor Leadership Award for his contribution to the bankruptcy and restructuring industry, presented at the 17th Annual Turnaround Awards on 21 March 2023, alongside induction into The M&A Advisor Hall of Fame — https://maadvisor.com/DITA/2023-DITA/Perry_Mandarino_Leadership_Award_Press_Release.pdf (retrieved 2026-08-11)
+- tie — Seton Hall Magazine, Fall 2016 HALLmarks: "Perry Mandarino '87 will serve as senior managing director and head of corporate restructuring for B. Riley & Co. LLC's new restructuring solutions team" — https://web.archive.org/web/20220303071351id_/https://blogs.shu.edu/magazine/files/2016/08/shu-2016-alumni-magazine-single-pages.pdf (retrieved 2026-08-11)
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155,000 live book. Our analysts pitch equities and have never priced one at zero. You ran the Barneys and Polaroid restructurings. 30 minutes on Zoom judging one pitch round - no prep, no deck. A no closes it.
+
+**Why the judge ask and not the panel.** Nov 4 was cut to four invitations on 2026-08-10 and none has
+been sent; a fifth name for that evening moves the date not at all. The judge round needs **one** yes,
+has no room and no date to negotiate, and is the format this file has under-used for eleven passes.
+The note asserts **no class year** — a 1987 line in a cold message reads as a background check — and
+**no degree subject**, because no source read this run prints one.
+
+**Follow-up trigger: no reply by Wed Sept 9 → send the follow-up draft below. No reply by Sept 23 →
+log `quiet`, next touch spring. No third touch.**
+
+## Draft — Perry Mandarino follow-up, the smaller ask (send 2026-09-09 if no reply)
+
+**Channel:** LinkedIn message on the same thread. One follow-up only.
+
+**Evidence:**
+
+- work — Has served as an Examiner, a Chief Restructuring Officer and a Chapter 11 Trustee and has testified as a qualified expert in U.S. Bankruptcy Courts — https://maadvisor.com/DITA/2023-DITA/Perry_Mandarino_Leadership_Award_Press_Release.pdf (retrieved 2026-08-11)
+- work — Thirty-five years in restructuring, including the Barneys New York, Polaroid, Disney Stores and Brookstone proceedings, spanning debt restructurings, leveraged buyouts and recapitalisations — https://maadvisor.com/DITA/2023-DITA/Perry_Mandarino_Leadership_Award_Press_Release.pdf (retrieved 2026-08-11)
+
+> Following up once. Smaller version: 20 minutes telling three analysts what happens to the equity in a Chapter 11 - you have been the examiner and the trustee, so you have watched it from the other chair. They value companies as if that door does not exist. Either format, or a no.
+
+## Draft — Jean M. Stoloff '85, Federal Reserve Bank of New York — 30-minute Zoom (send 2026-09-02)
+
+**Channel:** LinkedIn connection note, 300-character limit. No mailbox recorded, none constructed. The
+New York Fed publishes a press office; a press line is not a channel for a student invitation
+(Sanbower handling).
+
+**Evidence:**
+
+- work — Promoted to Senior Vice President in the client engagement function of the Technology Group at the Federal Reserve Bank of New York, announced 6 February 2018; joined the Bank in 1985 and held positions in the solutions-delivery function focused on the development of core banking and analytical systems — https://www.newyorkfed.org/newsevents/news/aboutthefed/2018/oa180206a (retrieved 2026-08-11)
+- move — Before moving to client engagement she worked in the programme management office on payments solutions, and was promoted to Vice President in January 2011 — https://www.newyorkfed.org/newsevents/news/aboutthefed/2018/oa180206a (retrieved 2026-08-11)
+- tie — The Bank's own release states she "holds a bachelor's degree in computer science from Seton Hall University" and joined in 1985; Seton Hall Magazine prints her as "Jean M. Stoloff '85" — https://web.archive.org/web/20220303073707id_/https://blogs.shu.edu/magazine/files/2018/10/pdfresizer.com-pdf-resize2.pdf (retrieved 2026-08-11)
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155,000 live book. Since 1985 you have been inside the New York Fed's Technology Group - core banking, then payments solutions. Our analysts trade on rails they have never seen. 30 min on Zoom this fall? A no is fine.
+
+**Seat honesty in the ask itself.** She is not billed as a markets speaker and the note does not
+pretend she is one: it names the systems, not a desk. The date is left open because the format needs
+no room and no calendar of the fund's — the cheapest possible ask of the most senior central-bank
+name in this file. The seat line is **eight years old**; confirm she is still at the Bank in the week
+of the send before this goes out.
+
+## 2026-08-10 (second pass): DRAFTS REWRITTEN TO THE RESEARCH CONTRACT — nine primaries, five follow-ups
+
+`areas/network/CRM-SPEC.md` gained an enforced **draft-quality contract** on 2026-08-10. Every
+outreach draft must now carry an `**Evidence:**` block above the message — **≥2 valid items, ≥1 of a
+specific kind (`move` `work` `event` `tie` `interest`)**, each with a checkable `https?://` source or
+a `touchpoint:YYYY-MM-DD` reference — and the body must be free of the `SLOP_PATTERNS` phrase list
+and must name something specific to the person that is not their own name.
+
+**Every URL cited below was fetched on 2026-08-10, in this run.** Nothing is cited from memory of a
+prior pass. Where a fact could not be re-verified today it is not in an evidence block, which is why
+class years appear for Belfatto, Sanbower, Roche, Raghavan and Kelly and do **not** appear for
+Wright, Grier or Ihnken.
+
+**Two structural notes before the drafts.**
+
+1. **`tie — Seton Hall alum` is worthless here and is not used.** It is true of every person in this
+   file. Every `tie` bullet below names a year, a degree programme, a board seat or a contested-year
+   finding — something that had to be looked up about that one person.
+2. **The event is still undated, and the drafts say so honestly.** Nov 4 is a *deconflicted candidate
+   Wednesday* read off Stillman's published calendar (`events.md`), not a booked room. No draft below
+   announces a confirmed event; each proposes the date and says the date is the fund's to move. That
+   is the only honest construction available while `events.md` is empty by design.
+
+The older lettered drafts (AK, W, Q, X, AI, AF, AG, AL, M) remain further down this file as the
+written record of how the ask evolved. **The sections below supersede them for those nine people.**
+
+**Verified against the gate, not asserted to pass it.** Every section below was run through
+`assessDraftQuality` / `researchRefusal` in `jarvis-ui/apps/web/lib/network-parse.mjs` — the same
+functions the cockpit refuses on — on 2026-08-10. **14 of 14 clear.** Character counts are machine
+counts of the parsed body, not estimates:
+
+| Draft | Supersedes | Ask | Channel | Chars | Evidence (valid / specific kinds) |
+|---|---|---|---|---|---|
+| Belfatto | AK | Nov 4 panel, 1st chair | LinkedIn | 291 | 4/4 · work, tie |
+| Belfatto follow-up | AK2 | judge fallback | LinkedIn | 284 | 2/2 · work |
+| Grier | W | Nov 4 panel, 2nd chair | LinkedIn | 281 | 3/3 · work, event, tie |
+| Grier follow-up | W2 | judge fallback | LinkedIn | 277 | 2/2 · work, event |
+| Kruse | Q | Nov 4 panel, 3rd chair | LinkedIn | 282 | 3/3 · event, tie |
+| Kruse follow-up | — | virtual-only fallback | LinkedIn | 232 | 2/2 · event, tie |
+| Kelly | X | Nov 4 panel, 4th chair | LinkedIn | 297 | 3/3 · event, tie |
+| Kelly follow-up | X2 | judge fallback | LinkedIn | 221 | 2/2 · event |
+| Raghavan | AI | judge, 30 min Zoom | LinkedIn | 295 | 3/3 · move, work, event |
+| Raghavan follow-up | — | allocator-side talk | LinkedIn | 272 | 2/2 · work, event |
+| Roche | AF | judge, 30 min Zoom | LinkedIn | 297 | 3/3 · work, tie |
+| Ihnken | AG | 30 min Zoom, morning ET | LinkedIn | 275 | 3/3 · work, event, tie |
+| Sanbower | AL | 30 min Zoom | LinkedIn | 294 | 3/3 · work, tie, interest |
+| Wright | M | 30 min Zoom | LinkedIn | 294 | 3/3 · move, work, interest |
+
+**Handling note that cost a full iteration and will cost the next writer one too:** the parser
+classifies a draft's channel by regex over the `**Channel:**` paragraph, and `\bemail\b` matches
+**anywhere in it** — so the standing house sentence *"no email address has been recorded or
+constructed"* silently reclassified six LinkedIn notes as **email** drafts. A queued draft routes on
+that field. The phrasing is now *"no mailbox recorded, none constructed"*, which says the same thing
+and does not lie to the router. **Never write the word "email" inside a `**Channel:**` paragraph on a
+LinkedIn draft.**
+
+---
+
+## Draft — Joseph A. Belfatto, Simon Quick Advisors — Nov 4 markets panel, first chair (send 2026-08-12)
+
+**Channel:** LinkedIn connection note, 300-character limit. No mailbox has been recorded and none has
+been constructed. Simon Quick publishes a client-meeting scheduler on his bio page; that is a
+client-intake door, not the door for a first touch from a student fund.
+
+**Evidence:**
+
+- work — Ran Global Head of Convertible Bond Sales, Global Head of Equity Sales and Global Head of Fixed Income Sales across seventeen years at Merrill Lynch, beginning in institutional sales in 1984 — https://simonquickadvisors.com/team/joseph-a-belfatto/ (retrieved 2026-08-10)
+- work — Joined HSBC in 2002 as Head of Sales for the Americas, became Global Head of Equities in 2005 based in London and New York, and in 2007 assumed responsibility for the Global Markets business in the Americas — https://simonquickadvisors.com/team/joseph-a-belfatto/ (retrieved 2026-08-10)
+- tie — Form ADV Part 2B, dated March 2026: "Joseph Belfatto was born in 1954. Mr. Belfatto graduated from Seton Hall University in 1976, with a Bachelor of Arts degree in Economics" — https://simonquickadvisors.com/wp-content/uploads/2026/03/SIMON-QUICK-ADVISORS-LLC-ADV-PART-2B.pdf (retrieved 2026-08-10)
+- role — Managing Partner at Simon Quick Advisors, Morristown NJ, which he joined as a Partner in 2007 after a 23-year Wall Street career — https://simonquickadvisors.com/team/joseph-a-belfatto/ (retrieved 2026-08-10)
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155,000 live book. You ran global equity and fixed income sales at Merrill, then Global Markets in the Americas at HSBC. 45 minutes on an alumni panel, Wed Nov 4, 6pm - Bethany Hall or Zoom. Morristown is 25 minutes out.
+
+**Why this note and not the other one.** It names two seats he actually held rather than his current
+wealth-management title, which is the least interesting true thing about him and the tell that a note
+was written off a team page. The last clause removes the only real objection — travel — before he
+raises it. It asserts no class year, because a 1976 line in a cold note reads as a background check.
+
+**Follow-up trigger: no reply by Wed Aug 26 → send the follow-up draft below. No reply by Sept 9 →
+log `quiet`, next touch spring. No third touch.**
+
+---
+
+## Draft — Joseph A. Belfatto follow-up, the judge fallback (send 2026-08-26 if no reply)
+
+**Channel:** LinkedIn message on the same thread. One follow-up only.
+
+**Evidence:**
+
+- work — Twenty-three-year Wall Street career ending as Senior Executive Vice President at HSBC and a member of the Executive Committee for Corporate, Investment Banking and Markets — https://simonquickadvisors.com/wp-content/uploads/2026/03/SIMON-QUICK-ADVISORS-LLC-ADV-PART-2B.pdf (retrieved 2026-08-10)
+- work — Held Global Head of Equity Sales and Global Head of Fixed Income Sales at Merrill Lynch, i.e. ran the organisation that decided which analyst pitches reached a client — https://simonquickadvisors.com/team/joseph-a-belfatto/ (retrieved 2026-08-10)
+
+> Following up once. If the panel is too much: 30 minutes on Zoom judging one stock-pitch round - three analysts, no prep, no deck. Running equity sales at Merrill was deciding which pitches were worth a client's time, so it's nearer your old job than a panel is. A no is a fine answer.
+
+**This fallback is not a downgrade.** If he takes it instead of the panel, the fund has got the better
+of the two events.
+
+---
+
+## Draft — Kevin Grier — Nov 4 markets panel, second chair (send 2026-08-12)
+
+**Channel:** LinkedIn connection note, 300-character limit. No mailbox recorded, none constructed.
+
+**Evidence:**
+
+- event — Panelist at the 14th Annual Patrick M. and Mary Ann Pfaff Murray Student-Athlete Leadership Forum, October 22 2024, Bethany Hall, Seton Hall University — run of show 7pm welcome, 7:05-8pm moderated panel, 8-8:15pm audience dialogue, 8:15-8:30pm small-group networking — https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/shupirates.com/documents/2024/10/17/Leadership_Forum_Brochure_2024.pdf (retrieved 2026-08-10)
+- work — Twenty-plus years building a business in structured products including MBS, ABS, RMBS and CMBS, selling to asset managers, midsize banks, hedge funds and insurance companies; earlier at UBS, Cantor Fitzgerald and five years at Performance Trust Capital Partners as a top producer in structured product sales — https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/shupirates.com/documents/2024/10/17/Leadership_Forum_Brochure_2024.pdf (retrieved 2026-08-10)
+- tie — Bachelor of Science in Finance from Seton Hall University and a BIG EAST scholar athlete in 2003 and 2004; no class year is printed anywhere and none is asserted — https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/shupirates.com/documents/2024/10/17/Leadership_Forum_Brochure_2024.pdf (retrieved 2026-08-10)
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155,000 live book. You did the Murray Leadership Forum panel in Bethany Hall in October 2024. Same room, same 45 minutes: Wed Nov 4, 6pm. Nobody here has heard how securitized product gets sold. Zoom works too.
+
+**Firm handling is unchanged and load-bearing.** He left Mizuho in September 2025 and Bay Crest
+publishes no team page, so the note names **neither firm and no title**. It names the room he already
+stood in and the product he sells. Both are re-verified as of today off the brochure PDF.
+
+**Follow-up trigger: no reply by Wed Aug 26 → follow-up draft below. Quiet Sept 9.**
+
+---
+
+## Draft — Kevin Grier follow-up, the judge fallback (send 2026-08-26 if no reply)
+
+**Channel:** LinkedIn message on the same thread. One follow-up only.
+
+**Evidence:**
+
+- event — Sat on the October 22 2024 Murray Leadership Forum panel in Bethany Hall, a 55-minute moderated panel followed by open audience questions — https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/shupirates.com/documents/2024/10/17/Leadership_Forum_Brochure_2024.pdf (retrieved 2026-08-10)
+- work — Sells structured product — MBS, ABS, RMBS, CMBS — to asset managers, midsize banks, hedge funds and insurance companies — https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/shupirates.com/documents/2024/10/17/Leadership_Forum_Brochure_2024.pdf (retrieved 2026-08-10)
+
+> Following up once. If Nov 4 doesn't work, the smaller ask is 30 minutes on Zoom judging one stock-pitch round - three analysts, no prep. They only ever pitch equities, so CMBS questions would be the least comfortable half hour of their term. Tell me which and I'll stop asking.
+
+---
+
+## Draft — Alison Kruse '15, Bank of America — Nov 4 markets panel, third chair (send 2026-08-12)
+
+**Channel:** LinkedIn connection note, 300-character limit. No mailbox recorded, none constructed.
+
+**Evidence:**
+
+- event — One of seven Seton Hall alumni on the Buccino Leadership Institute's virtual alumni panel on Friday, March 13 2026, alongside Mario Damasceno '18, Andrew Felbinger '11, Andrea Hebel '24, Cristina Hill '20, Ian Mehok '11 and Jessica Moran '23 — https://www.shu.edu/leadership/news/the-buccino-leadership-institute-connects-students-with-alum.html (retrieved 2026-08-10)
+- tie — Serves on Seton Hall's Alumni Board of Directors, which exists to support Alumni Engagement and Philanthropy's mission of engaging alumni with Seton Hall — https://advancement.shu.edu/about/alumni-board.html (retrieved 2026-08-10)
+- role — Director at Bank of America in the Sustainable Banking Solutions Group, within the Global Corporate and Investment Bank, after capital markets roles at HSBC — https://advancement.shu.edu/about/alumni-board.html (retrieved 2026-08-10)
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155,000 live book. You did the Buccino virtual alumni panel on March 13. Same ask, 45 minutes: Wed Nov 4, 6pm, Zoom or Bethany Hall. Our analysts only ever value equity; nobody has shown them the financing side.
+
+**Why she is third chair and not the headline.** Her yes is the most recently demonstrated one in the
+file — five months old, unpaid, virtual, to Seton Hall students. That makes her the highest-probability
+accept, not the highest-billing seat. Sustainable finance inside a CIB is a genuinely different answer
+to "what does your day look like" than Belfatto's or Grier's, which is the point of a panel.
+
+**Follow-up trigger: no reply by Wed Aug 26 → follow-up draft below. Quiet Sept 9.**
+
+---
+
+## Draft — Alison Kruse follow-up, the virtual-only fallback (send 2026-08-26 if no reply)
+
+**Channel:** LinkedIn message on the same thread. One follow-up only.
+
+**Evidence:**
+
+- event — Sat on the Buccino Leadership Institute's virtual alumni panel, Friday March 13 2026, one of seven alumni — https://www.shu.edu/leadership/news/the-buccino-leadership-institute-connects-students-with-alum.html (retrieved 2026-08-10)
+- tie — Alumni Board of Directors member, Seton Hall University — https://advancement.shu.edu/about/alumni-board.html (retrieved 2026-08-10)
+
+> Following up once. If a weeknight in South Orange is the problem, make it the Buccino format - Zoom, 45 minutes, camera on, no travel. If the answer is not this term, say so and I'll ask again in the spring rather than keep writing.
+
+---
+
+## Draft — Aidan Kelly '24, Goldman Sachs Asset Management XIG — Nov 4 markets panel, fourth chair (send 2026-08-12)
+
+**Channel:** LinkedIn connection note, 300-character limit. No mailbox recorded, none constructed.
+
+**Evidence:**
+
+- event — One of five Buccino Leadership Institute graduates on the Institute's annual in-person alumni panel held Friday, April 4, discussing career trajectories with current students — https://www.shu.edu/continuing-education/news/buccino-panel-discussion-hosts-leadership-alumni.html (retrieved 2026-08-10)
+- tie — Printed by Seton Hall as "a 2024 business graduate" of the Buccino Leadership Institute — two years out of Stillman — https://www.shu.edu/continuing-education/news/buccino-panel-discussion-hosts-leadership-alumni.html (retrieved 2026-08-10)
+- role — Analyst with Goldman Sachs Asset Management XIG, the External Investing Group — https://www.shu.edu/continuing-education/news/buccino-panel-discussion-hosts-leadership-alumni.html (retrieved 2026-08-10)
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155,000 live book. XIG diligences external managers; our analysts pitch names into that book - same work, one rung apart. 45 minutes on an alumni panel, Wed Nov 4, 6pm, Zoom or campus. Two years out is the seat our room needs.
+
+**He is the recruiting-realism chair.** Belfatto and Grier describe the top of a career; Kelly
+describes the first eighteen months of one, which is the only part of it a freshman can act on this
+year. He is also the likeliest yes in the file: he has already done a Seton Hall alumni panel and is
+close enough to graduation that the room is still real to him.
+
+**Follow-up trigger: no reply by Wed Aug 26 → follow-up draft below. Quiet Sept 9.**
+
+---
+
+## Draft — Aidan Kelly follow-up, the judge fallback (send 2026-08-26 if no reply)
+
+**Channel:** LinkedIn message on the same thread. One follow-up only.
+
+**Evidence:**
+
+- event — Sat on the Buccino Leadership Institute's annual in-person alumni panel on Friday April 4 with four other graduates — https://www.shu.edu/continuing-education/news/buccino-panel-discussion-hosts-leadership-alumni.html (retrieved 2026-08-10)
+- role — Analyst, Goldman Sachs Asset Management XIG — https://www.shu.edu/continuing-education/news/buccino-panel-discussion-hosts-leadership-alumni.html (retrieved 2026-08-10)
+
+> Following up once. If the panel is too much, 30 minutes on Zoom judging one stock-pitch round works as well - three analysts, no prep. It is roughly XIG diligence pointed at two sophomores. Say no and I'll leave it there.
+
+---
+
+## Draft — Pravina Raghavan, M.B.A. '01, Locus — judged stock-pitch round (send 2026-08-19, only if Draft AE to CIE has produced nothing)
+
+**Channel:** LinkedIn connection note, 300-character limit. No mailbox recorded, none constructed.
+
+**Evidence:**
+
+- event — Susan Scherreik-Hynes, director of Stillman's Center of Innovation and Entrepreneurship, states on the record: "Pravina frequently mentors students and often serves as a judge in the annual Pirates Pitch startup contest" — https://www.shu.edu/business/news/pravina-raghavan-named-ceo-of-locus.html (retrieved 2026-08-10)
+- work — Director of the CDFI Fund at the U.S. Department of the Treasury; previously led the Hollings Manufacturing Extension Partnership at NIST and directed the Division of Small Business and Technology Development at Empire State Development — https://www.shu.edu/business/news/pravina-raghavan-named-ceo-of-locus.html (retrieved 2026-08-10)
+- move — Became Chief Executive Officer of Locus effective September 2, 2025 — https://www.shu.edu/business/news/pravina-raghavan-named-ceo-of-locus.html (retrieved 2026-08-10)
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155,000 live book. Susan Scherreik-Hynes says you often judge Pirates Pitch. Same verb, new asset class: 30 minutes on Zoom judging one stock-pitch round, no prep, no deck. You ran the CDFI Fund; we've never raised a dollar.
+
+**Why she leads the judge lane on evidence rather than seat.** Roche has the better career for this
+room. But the judge ask is cheap enough that seat quality is not the binding variable — reply
+probability is — and hers is the only warmth signal in this CRM where a named Seton Hall officer says
+a specific person does the specific thing being asked.
+
+**Follow-up trigger: no reply by Wed Sept 2 → follow-up draft below. Quiet Sept 16.**
+
+---
+
+## Draft — Pravina Raghavan follow-up (send 2026-09-02 if no reply)
+
+**Channel:** LinkedIn message on the same thread. One follow-up only.
+
+**Evidence:**
+
+- event — Named by Stillman's CIE director as someone who "often serves as a judge in the annual Pirates Pitch startup contest" — https://www.shu.edu/business/news/pravina-raghavan-named-ceo-of-locus.html (retrieved 2026-08-10)
+- work — Ran the CDFI Fund at the U.S. Treasury before becoming CEO of Locus — https://www.shu.edu/business/news/pravina-raghavan-named-ceo-of-locus.html (retrieved 2026-08-10)
+
+> Following up once. If judging is the wrong shape, the other version is 20 minutes of you asking our analysts where a credit fund's capital comes from and who licenses it - the CDFI Fund side of the table. They run a book they were handed. Either format, or a no closes it.
+
+---
+
+## Draft — Gabino Roche Jr. '98, Saphyre — judged stock-pitch round (send 2026-08-19, only if Draft AE has produced nothing)
+
+**Channel:** LinkedIn connection note, 300-character limit. No mailbox recorded, none constructed.
+
+**Evidence:**
+
+- work — Managing Director of Application Development at the New York Stock Exchange; then Senior Vice President at JP Morgan executing transformation programmes in business operations; then product leadership at Clarient overseeing an $80m budget — https://advancement.shu.edu/honoree-profile-gabino-and-stephen-roche.html (retrieved 2026-08-10)
+- work — Founded Saphyre, which uses patent-approved AI to digitise and accelerate pre-trade processes for financial institutions, replacing fax and email workflows; 105 patents and $18.7 million Series A in 2022 — https://advancement.shu.edu/honoree-profile-gabino-and-stephen-roche.html (retrieved 2026-08-10)
+- tie — Seton Hall class of '98, and a member of the Stillman Center of Innovation and Entrepreneurship Board of Advisors, whose members "serve as judges in CIE's three annual campus competitions" — https://www.shu.edu/business/news/two-dynamic-alumni-entrepreneurs-join-cie-board-of-advisors.html (retrieved 2026-08-10)
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155,000 live book. Our analysts hit a button and don't know what happens next. Saphyre is what happens next, and you ran application development at the NYSE first. 30 minutes on Zoom judging one pitch round - no prep, no deck.
+
+**No follow-up is written this pass, deliberately.** He is Hoboken-based and sits on a Seton Hall
+board; if the cold note fails, the correct next move is the internal route through CIE, not a second
+message from a student.
+
+---
+
+## Draft — Justin Ihnken, Enorra_ — 30-minute Zoom talk, morning ET (send 2026-08-26)
+
+**Channel:** LinkedIn connection note, 300-character limit. No mailbox recorded, none constructed.
+
+**Evidence:**
+
+- work — Worked in institutional banking in Manhattan's financial district in fixed income trading and interest rate derivatives, then joined the treasury department at A.P. Moller-Maersk in Copenhagen managing the company's $10 billion debt portfolio and overseeing interest rate risk and derivatives trading — https://www.shu.edu/business/news/two-dynamic-alumni-entrepreneurs-join-cie-board-of-advisors.html (retrieved 2026-08-10)
+- tie — Holds a B.S. in mathematical finance from the Stillman School, the same degree programme Kenneth is in; Seton Hall prints his class year as '14 on this page and '17 on its own honoree profile, so no year is asserted in the note — https://www.shu.edu/business/news/two-dynamic-alumni-entrepreneurs-join-cie-board-of-advisors.html (retrieved 2026-08-10)
+- event — Joined the Stillman CIE Board of Advisors, whose members "serve as mentors and coaches to student entrepreneurs, guest lecture in classes and at skills workshops, and serve as judges in CIE's three annual campus competitions" — https://www.shu.edu/business/news/two-dynamic-alumni-entrepreneurs-join-cie-board-of-advisors.html (retrieved 2026-08-10)
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155,000 live book. I'm in the mathematical finance programme you finished at Stillman. 30 minutes on Zoom this fall on rate risk across Maersk's $10bn debt book? Morning ET - your afternoon in Copenhagen.
+
+**The last clause is the whole draft.** The house 6 p.m. Bethany Hall slot is midnight in Denmark, and
+every other invite in this file would have asked him to work at midnight without noticing. No class
+year appears, because Seton Hall contradicts Seton Hall on his.
+
+---
+
+## Draft — Kaylyn Sanbower '15, U.S. Department of Justice — 30-minute Zoom talk (send 2026-08-19)
+
+**Channel:** LinkedIn connection note, 300-character limit. She is a federal employee; no address has
+been recorded and none may be pattern-guessed, and a DOJ press line is not a channel for a student
+invitation.
+
+**Evidence:**
+
+- tie — In her own words in Seton Hall's In the Lead series: "B.S. in Economics and Mathematical Finance from Seton Hall University in May 2015" — the same degree programme Kenneth is in, and the only uncontested class year of the two Mathematical Finance names in this file — https://www.shu.edu/leadership/news/in-focus-with-kaylyn-sanbower.html (retrieved 2026-08-10)
+- work — Assistant national bank examiner at the Office of the Comptroller of the Currency for roughly two years, then a Ph.D. in Economics at Emory (Spring 2022), now an economist in the Antitrust Division of the U.S. Department of Justice where she supervises the research analyst programme — https://www.shu.edu/leadership/news/in-focus-with-kaylyn-sanbower.html (retrieved 2026-08-10)
+- interest — Her stated approach to seniority: "Ask questions. I have yet to encounter a role or responsibility where I was expected to know everything" — https://www.shu.edu/leadership/news/in-focus-with-kaylyn-sanbower.html (retrieved 2026-08-10)
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155,000 live book. I'm in the Economics and Mathematical Finance programme you finished in May 2015. 30 minutes on Zoom - that degree, to bank examiner at the OCC, to DOJ economist? Our room assumes a bank is the only exit.
+
+**Seat honesty: an antitrust economist is not a markets seat and she is not a Nov 4 panelist.** She is
+the only person in this CRM who can describe a non-bank exit from Kenneth's own degree, to a room that
+assumes there isn't one. The year is named because hers is the one this file can prove.
+
+---
+
+## Draft — Matthew W. Wright, CFA, Disciplina — 30-minute Zoom on how an endowment allocates (send 2026-08-26)
+
+**Channel:** LinkedIn connection note, 300-character limit. No mailbox recorded, none constructed.
+
+**Evidence:**
+
+- work — Chief Investment Officer of Vanderbilt University from 2007 to 2012, running a $4.0 billion endowment, after joining Emory University's $5.0 billion endowment office in 2001 — https://www.disciplina.com/about (retrieved 2026-08-10)
+- move — Founded Disciplina in 2013 and runs it as President and CIO, an OCIO built to give smaller institutions an endowment-office capability — https://www.disciplina.com/about (retrieved 2026-08-10)
+- interest — In his own words: "By making the investment into emerging managers, you expand the opportunity to address a number of social ills that tend to be concentrated in certain diverse groups" — https://www.disciplina.com/about (retrieved 2026-08-10)
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155,000 live book run as a slice of Seton Hall's endowment. You ran Vanderbilt's $4bn endowment before founding Disciplina. 30 minutes on Zoom this fall on how an endowment actually allocates? No room, no travel, your date.
+
+**Lowest-friction ask in the file.** He is in Nashville, so on-campus was never available, and the Zoom
+format means this event needs no room, no date negotiation with Stillman and no travel. No class year
+is asserted: the '89 in the pipeline table comes off a 2015 press release that was not re-fetched
+today, and the drafts only cite what this run verified.
+
+---
+
+## 2026-08-10: THE CLASS-YEAR WALL HAS A DOOR — Form ADV Part 2B, and it opened onto the most senior sell-side seat in this CRM
+
+**Three names cleared the gate. Below the 5–10 target, reported as-is, nothing padded.** One of the
+three is the most important add this file has made since Matthew Wright, and the vein that produced
+him invalidates a standing verdict this CRM has carried since **2026-07-29**.
+
+### The finding: "Stop spending runs on ADV for class years" was right about the SEC and wrong about the firms
+
+`unverified.md` has recorded since 2026-07-29:
+
+> **Nicholson / Barth** — the Form ADV route was tested and is a **dead end by design**: Part 2B
+> brochure supplements (the part that prints education) are generally *delivered to clients, not
+> filed with the SEC*, so they do not appear in IAPD. Only Part 2A is filed, and Part 2A has no
+> analyst bios. **Stop spending runs on ADV for class years.**
+
+Every clause of that is true and the conclusion drawn from it is wrong. Part 2B is not *filed* with
+the SEC — and **a large number of registered investment advisers publish it themselves, as a PDF, on
+their own website**, because it is the document they hand to prospective clients. And Item 2 of Part
+2B, *Educational Background and Business Experience*, is written to a regulatory template that
+produces **exactly the sentence this file has spent eleven passes hunting**:
+
+> *"Joseph Belfatto was born in 1954. Mr. Belfatto graduated from Seton Hall University in 1976, with
+> a Bachelor of Arts degree in Economics…"*
+
+**Read that against the class-year wall table in `unverified.md`.** That table says firm-side
+documents print the school and never the year, and Seton Hall documents print the year and let the
+title go stale. **Form ADV Part 2B is the first document family found that sits on BOTH sides of the
+wall at once** — it is firm-published, so the seat is current and the firm is the employer of record;
+and it is regulator-templated, so the class year is compulsory. It is also **dated on its face** and
+refiled annually, which makes it the only source in this CRM that carries its own freshness stamp.
+
+**How to work it (this is the reusable part, and it is not a phrase search).** Generic phrase queries
+for the ADV sentence lose to the university-SEO trap exactly as they always have — three variants were
+burned this pass. What worked was going **firm-first**: pick an NJ/NY adviser, fetch its published
+`ADV-PART-2B.pdf`, `pdftotext -layout`, `grep -i "Seton Hall"`. One firm, one grep, one answer. The
+same mechanic on **Vanguard's Personal Advisor Select brochure supplement** — a single 1.4 MB PDF
+carrying several hundred adviser bios, each with degree, school and graduation year — produced Barakat
+in one grep. **That document family is the next run's first job**: every large wrap-fee and SMA
+programme publishes one, and each is hundreds of gated-complete bios in a single file.
+
+### Joseph A. Belfatto '76 — and why he is a first chair, not a fourteenth invite
+
+This file's standing and correct position is that **Nov 4 does not need another name**: thirteen
+invites exist for one evening and none has been sent, and three consecutive runs have said that a
+fourteenth makes the roster look healthier and moves the date not at all. That position is not
+abandoned here. What has changed is not the count but the **ordering**, and the honest action is to
+send *fewer, better* invites rather than more of them.
+
+Belfatto ran **global equity sales and global fixed income sales at Merrill Lynch**, then **global
+equities at HSBC**, then **the entire Global Markets business in the Americas** — sales, trading,
+capital markets and risk across every asset class the fund's analysts have ever read about. Every
+other tier-1 name in this CRM sat *on* a desk. He ran the organisation the desks sat inside, at two
+firms, for twenty-three years. And he is in **Morristown, twenty-five minutes from South Orange**,
+which makes the expensive format cheap for him in a way it is not for anyone else in the file.
+
+There is a second, less obvious reason he is the right first chair, and it is about the *ask* rather
+than the seat. **He spent his career on the receiving end of pitches.** A global head of equity sales
+is a person whose whole job was listening to analysts explain why a name was worth putting in front
+of a client, and deciding which ones were. That is the fund's judged pitch round, described from the
+buyer's chair. **Draft AK asks for the panel and Draft AK2 falls back to judging** — and for once the
+fallback is not a downgrade, it is arguably the better-matched ask.
+
+**Nov 4 invite order, superseding the 2026-08-04 table.** This is a re-rank, not an addition:
+
+| # | Name | Seat tier | Draft |
+|---|---|---|---|
+| 1 | **Joseph A. Belfatto '76** | **1 — ran global equity + FI sales (Merrill), Global Markets Americas (HSBC)** | **AK** |
+| 2 | Kevin Grier | 1 — sell-side securitized product sales | W |
+| 3 | Alison Kruse '15 | 4 — DCM / sustainable finance, BofA CIB | Q |
+| 4 | Aidan Kelly '24 | 3 — GSAM XIG; two years out, the recruiting-realism chair | X |
+
+**Everything below that line should not be sent for Nov 4 at all.** Richards, Felbinger, De Almeida,
+Janiak, España and Reddy are good names and none of them is a markets panel headline; converting them
+into judge-lane or spring asks costs nothing and stops the outbox from being a lottery. **Belfatto +
+Grier + Kelly is the panel**: the man who ran the sales organisation, the man who worked the
+securitized desk, and the analyst who left Seton Hall two years ago. Three rungs of one ladder, which
+is a far better hour for a freshman-heavy room than three people describing three unrelated jobs.
+
+### Kaylyn Sanbower '15 — the second person in this CRM who holds Kenneth's degree, and the only one whose year is not contested
+
+Seton Hall's **In the Lead** series, September 2025, prints her as *"a 2015 Seton Hall graduate … who
+majored in mathematical finance and economics,"* and her own words in the body: *"I received a B.S. in
+Economics and Mathematical Finance from Seton Hall University in May 2015."* Degree, subject, month and
+year, from the alumna herself, in a university publication eleven months old. That is the cleanest gate
+clearance since Aidan Kelly.
+
+**Seat honesty, stated plainly: an antitrust economist at the DOJ is not a markets seat and she is not
+a Nov 4 panelist.** She is here for a reason the file should have gone looking for earlier. The Hall
+Street Fund's analysts are, overwhelmingly, students who believe a Mathematical Finance degree has one
+exit and it is a bank. Sanbower took that exact degree to the **Office of the Comptroller of the
+Currency as a national bank examiner**, then to a **Ph.D. at Emory**, then to the **Antitrust
+Division**. Nobody else in this CRM can describe that path, and Ihnken — the only other
+Mathematical Finance name in the file — cannot even be assigned a class year. **Draft AL** asks for
+thirty minutes on Zoom and nothing larger.
+
+### Barakat is logged with the seat stated honestly and is deliberately not drafted to
+
+**Gabriel Palmieri Barakat — B.S. Finance and Information Technology Management, Seton Hall, 2021;
+Financial planner, Vanguard.** Retail financial planning is not on the target-seat list. He is in the
+file for one reason: **his row is the proof that the ADV vein generalises.** He was found by grepping a
+single Vanguard PDF that contains several hundred adviser bios in the gate-complete format, which means
+the vein is not a lucky firm — it is a document *type*. No draft is written to him, and writing one to
+hit a number would be the padding this file has refused for eleven runs.
+
+### What this run did about Nov 4, stated plainly
+
+It **re-ranked it and wrote one invite for the top of that ranking**, which is the first time in five
+runs that anything about Nov 4 has changed. It did not write a second panel note. The binding
+constraint is unchanged and is now in its **twelfth** consecutive run: **the send verb belongs to
+Kenneth.** See `events.md`.
+
+## 2026-08-09: two verified adds — and the CIE correction has a twin the file has not made yet
+
+**Two names cleared the gate. That is below the 5–10 target and it is reported as-is; nothing was
+padded.** Five document families were opened for the first time this pass and four of them are now
+closed by enumeration. The two adds both come from the **same page that produced Roche, Ihnken and
+Cannone on 2026-08-07** — which is the actual finding, and it is uncomfortable.
+
+### The finding: yesterday's correction was applied to three names and should have been applied to seventeen
+
+On 2026-08-07 this file recorded that the 2026-07-31 verdict on the CIE Board of Advisors — *"all 14
+appointees have class years, and not one is in a markets seat"* — was wrong, because **a bare
+"Founder, <company>" roster line is not a seat assessment**. That correction was then used to promote
+exactly the three names the pass happened to be looking at. **The other fourteen roster lines were
+never re-read.** This pass re-read all seventeen, and the same failure was sitting in plain sight:
+
+- The roster prints **"Pravina Raghavan, MBA '01 — CEO, Locus."** Nothing in that line says she ran
+  the **CDFI Fund at the U.S. Treasury**, or that before that she ran the **SBIC programme at the
+  SBA** — the federal programme that licenses and leverages private investment funds — or that she
+  was an **associate at a London investment bank** and **M&A director for Europe and Asia at AT&T**.
+  All of that is in two Stillman news articles, which are different documents.
+
+**The rule generalises past the CIE board and should be written down as a procedure, not an anecdote:
+when a correction is made to how a roster is read, re-read the whole roster in the same pass.**
+Applying a correction only to the rows already in hand leaves the file in exactly the state the
+correction was meant to fix, while recording that the problem was solved.
+
+### Why Raghavan is the best-matched judge-lane invite in this file, ahead of Roche
+
+Roche's warmth rests on the CIE announcement's general statement that board members *"serve as judges
+in CIE's three annual campus competitions."* Raghavan's rests on something stronger and more
+specific: **Seton Hall's own CIE director says, on the record and by name, that she "frequently
+mentors students and often serves as a judge in the annual Pirates Pitch startup contest,"** and
+Seton Hall published a photo caption of her **judging the 2021 competition.** That is a named,
+repeated, unpaid, documented instance of the exact verb the fund is asking for.
+
+**Seat honesty, stated plainly.** CEO of a CDFI is not a markets seat and she is not a Nov 4
+panelist. What she is, is the only person in this CRM who can answer a question no one else in it
+can: **where does a credit fund's capital actually come from, and who decides it gets licensed.**
+For a room that runs a $155k book it was handed and has never raised a dollar of it, that is the
+España talk one level up and from the government side of the table. **Draft AI** asks for the
+30-minute judge slot and nothing larger.
+
+### Catalano is logged with the seat stated honestly, and ranked behind her
+
+**Bill Catalano '86 — Growth Advisor and Investor, WDC Angel Holdings.** Angel investing is not on
+the target-seat list; this is the Felbinger band without a desk in the career behind it. He is in the
+file for two reasons and neither is his seat: he is a **CIE board member**, so a documented recurring
+judge, and he is **NJ-based**. The pitch round wants **two** judges so the analysts get a disagreement
+to watch. He is the second chair, and **Draft AJ** says so implicitly by asking for nothing else.
+
+### Nov 4 got nothing from this run, on purpose, and this is the third consecutive run to say so
+
+Nov 4 needs three panelists, has zero confirmed and zero invites sent, and **thirteen** unsent invites
+now exist for that one evening. Neither name added this pass belongs on a markets panel, and writing a
+fourteenth invite to someone who does would be the fourth consecutive run of the same mistake. Both
+drafts go to the judge lane, which needs **one** yes rather than three. See `events.md`.
+
+### Ihnken's class year: a third Seton Hall source, and it does not settle it
+
+The CIE Board of Advisors roster prints **"Justin Ihnken '17."** That agrees with the honoree profile
+and disagrees with the December 2024 CIE announcement, which printed **'14** twice. **The tally is now
+two Seton Hall pages to one.** The standing rule is not a vote-count and does not change: **when Seton
+Hall contradicts Seton Hall, assert nothing.** Draft AG still names no year. Recorded only so a fourth
+pass does not treat the roster line as new evidence.
 
 ## 2026-08-07: four verified adds — and the file finally has a JUDGE-LANE door, which is what it was short of
 
@@ -787,6 +1774,85 @@ sourced numbers that make the Hall Street Fund a real institution in one line:
 Use the AUM and the CFA Research Challenge record. "A student fund with $155k of
 real money and four CFA Research Challenge titles" is a room worth an alum's
 evening. "Our investment club" is not.
+
+## Drafts written 2026-08-10 — AK and AL. NOTHING HAS BEEN SENT. Kenneth sends every one.
+
+**Why AK is a Nov 4 panel invite when the last four runs refused to write one.** The refusal was
+never about panels; it was about *accumulation* — thirteen unsent invites for one evening, each run
+adding a fourteenth. AK is written as a **re-rank, not an addition**: it goes to the top of the Nov 4
+order and six names below the line are explicitly moved off that evening (see the table above). The
+count of invites Kenneth should send for Nov 4 goes **down**, from thirteen to four.
+
+---
+
+### Draft AK — Joseph A. Belfatto '76, Simon Quick Advisors — Nov 4 markets panel, first chair.
+
+- **Channel: LinkedIn connection note.** **No email address has been recorded or constructed.** Simon
+  Quick publishes a *"Meet with Joseph"* scheduling link on his bio page; that is a client-meeting
+  scheduler and **it is not the right door for this** — do not use it for a first touch. If LinkedIn
+  produces nothing by the follow-up date, the correct escalation is the firm's published general
+  contact, not a guessed mailbox.
+- **Suggested send date: Wed Aug 12, 2026** — with the existing W and X batch, ahead of Labor Day.
+- **Character count: 290 / 300.**
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155k live book. You ran global equity and fixed income sales at Merrill, then Global Markets in the Americas at HSBC. Would you take 45 min on an alumni panel Nov 4, 6pm? Bethany Hall or Zoom - Morristown is 25 min out.
+
+**What it does and what it deliberately does not do.** It names **two specific seats he actually
+held**, not a summary of his career and not his current title — a wealth-management title is the least
+interesting true thing about him and leading with it would tell him the note was written off a team
+page. It names **the date, the duration, the time and the room** in one clause. And the last six words
+do the real work: *"Morristown is 25 min out"* is the only line in this file that removes the actual
+objection before it is raised, and it is the difference between an invite written for one person and a
+template with a name pasted in. It does **not** say "as a fellow Pirate," does not assert his class
+year in the note itself, and does not mention that he graduated *summa cum laude* fifty years ago.
+
+**Follow-up trigger — no reply by Wed Aug 26 → send Draft AK2** (one follow-up only, then stop):
+
+- **Character count: 211 / 300.**
+
+> Following up once. If a panel is too much, the cheaper version is 30 minutes judging one stock-pitch round on Zoom - three pitches, no prep, you ask whatever you want. A no is a fine answer and I won't chase it.
+
+**The fallback is not a consolation prize here and that is worth saying out loud.** A global head of
+equity sales spent twenty-three years being pitched ideas by analysts and deciding which ones were
+worth a client's attention. Judging a stock-pitch round *is his old job*, described from the other
+side of the phone. If he takes AK2 instead of AK, the fund has got the better of the two events.
+
+**No reply by Sept 9 → log `quiet`, next touch spring.** Do not send a third.
+
+---
+
+### Draft AL — Kaylyn Sanbower '15, U.S. Department of Justice — 30-minute Zoom.
+
+- **Channel: LinkedIn connection note.** She is a federal employee; **no address has been recorded and
+  none may be pattern-guessed**, and a DOJ press or general line is not a channel for a student
+  invitation.
+- **Suggested send date: Wed Aug 19, 2026** — staggered a week behind the Nov 4 batch so the reply
+  threads do not collide, same rule as Z and AD.
+- **Character count: 291 / 300.**
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, $155k live book. I'm in the Economics and Mathematical Finance program you finished in 2015. Would you do 30 min on Zoom this fall - that degree to bank examiner to DOJ economist? Our room assumes a bank is the only exit.
+
+**Three deliberate choices.** First, it **names the year**, which almost no draft in this file does —
+because hers is printed once, in her own words, in a Seton Hall publication, and is not contradicted
+anywhere. The standing "assert nothing" rule exists for contested years; this one is not contested and
+treating it as if it were would throw away the most specific true thing available. Second, it opens on
+**the shared degree programme**, which is the only credential a freshman has that is worth anything to
+a Ph.D. economist, and it is true. Third, the closing line — *"our room assumes a bank is the only
+exit"* — is a **statement about the fund's own blind spot rather than a compliment about her**, which
+is the one register in which a student can say "you are unusual" without it reading as flattery.
+
+**It is Zoom-only and says so.** She is in Washington. Offering Bethany Hall would be the Ihnken
+timezone error in its geographic form.
+
+**Follow-up trigger — no reply by Wed Sept 2 → send Draft AL2:**
+
+- **Character count: 198 / 300.**
+
+> Following up once on the Zoom. If a talk is too much, sitting in on one 30-minute pitch round and asking the analysts questions is just as useful to them. If neither works, say so and I'll leave it.
+
+**No reply by Sept 16 → log `quiet`, next touch spring.** Do not send a third.
+
+---
 
 ## Drafts written 2026-08-07 — AE, AF, AG, AH. NOTHING HAS BEEN SENT. Kenneth sends every one.
 

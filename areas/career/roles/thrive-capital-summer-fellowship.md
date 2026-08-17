@@ -1,0 +1,102 @@
+---
+employer: Thrive Capital
+role: Thrive Capital Summer Fellowship
+lane: pe-vc
+status: watch
+term: Summer 2027 (next cycle)
+class_years: "Current college freshman, sophomore, or junior with US work authorization."
+eligible: yes
+location: In-person, New York office
+opens: ""
+closes: 2026-12-01
+date_confidence: estimated
+score: 84
+score_note: Names freshmen and sophomores explicitly, sits in New York, and pays a $40,000 grant plus a $100,000-annualized summer — the largest prize on this board that a rising sophomore can actually reach. Capped only because the 2026 cycle closed 2025-12-01 and the Summer 2027 cycle is not posted; the close date here is the prior cycle's date rolled forward and is ESTIMATED, not stated.
+apply_url: ""
+source_urls:
+  - https://fellows.thrivecap.com/
+lead_urls: []
+crm_link: ""
+packet: none
+sourced: 2026-08-09
+applied: ""
+revisit: 2026-10-01
+---
+
+# Thrive Capital — Thrive Capital Summer Fellowship
+
+> **Put this next to Goldman ELS as a co-priority for the fall calendar sweep.** It is the
+> single largest prize on this board that a rising sophomore is actually eligible for, and the
+> only reason it is not the top item is that its window is four months out.
+
+## Why this fits (or doesn't)
+
+Thrive Capital is a top-tier NYC venture fund (OpenAI, Stripe, Cursor, Ramp, Anduril). Its
+fellowship states its eligibility in one line, verbatim:
+
+> **"Current college freshman, sophomore, or junior with US work authorization."**
+
+That is the second posting found this pass — after Quadrillion — that **names his class
+directly** rather than merely failing to exclude him. The board's standing lesson is that
+bulge brackets exclude people who are too early and student VC funds exclude people who are
+too late. Thrive is in the small third category that asks for early explicitly.
+
+The terms, verbatim and worth reading twice:
+
+- **"$40,000 grant to help offset junior year education costs"**
+- **"Paid internship, annualized at $100,000 salary, from June to August, 2026"**
+- **"10-week paid internship… This is a full-time position for the summer, based in-person at
+  our New York office."**
+
+Note the grant's own framing — *"to offset **junior year** education costs"* — which tells you
+the program is built around selecting **sophomores** and funding the year that follows. He is
+not stretching to fit this; he is the archetype it was designed for.
+
+Against that: this is likely the most oversubscribed venture fellowship in the country, and
+the second stated criterion is *"Deep interest in technology and demonstration of exceptional
+ability"* — a deliberately unbounded bar. His case rests entirely on the two operating
+companies and shipped production software, which is a genuinely uncommon sophomore profile.
+It is a real shot, not a formality.
+
+## Eligibility check
+
+**Eligible — and named.** *"Current college freshman, sophomore, or junior."* Kenneth is class
+of 2029, a sophomore in the fall of 2026, applying for the summer of 2027. He clears it with
+room, and the grant's junior-year framing makes sophomore the ideal application year.
+
+**US work authorization** is a stated requirement.
+
+## Dates — read the confidence flag
+
+The live page is **last cycle's**: *"Thrive Capital Summer Fellowship 2026"*, banner
+**"Application is closed,"** with the published timeline *"Application Deadline, December 1,
+2025 · Interviews Begin, December, 2025 · Fellows Selected, February, 2026."*
+
+So the observed cycle ran: deadline **early December**, interviews immediately after,
+selections in **February**, internship **June–August**.
+
+`closes: 2026-12-01` is that pattern **rolled forward one year and is `date_confidence:
+estimated`.** It is not a stated date and must not be planned around as one. What *is* stated
+is the shape of the cycle, which is enough to set a check schedule.
+
+**`revisit: 2026-10-01`**, then weekly. The page to watch is `fellows.thrivecap.com` — it is a
+single-page site that will simply flip to the 2027 edition, so a change in the year on that
+page is the entire signal.
+
+## Referral path
+
+**None in CRM.** 74 files in `areas/network/contacts/` grepped for "Thrive" — zero matches.
+No ask generated; extro is 23 drafts deep unsent.
+
+## Log
+- 2026-08-09 — **Sourced and verified first-party at `fellows.thrivecap.com`.** Eligibility
+  quoted verbatim: *"Current college freshman, sophomore, or junior with US work
+  authorization."* Terms verified: *"$40,000 grant to help offset junior year education costs"*
+  plus a *"paid internship, annualized at $100,000 salary"*, 10 weeks, in-person at the New
+  York office. **2026 cycle confirmed CLOSED** (deadline 2025-12-01), so this boards as `watch`
+  with an **estimated** 2026-12-01 close rolled forward from the observed cycle — flagged as
+  estimated rather than presented as fact. Scored **84**. This is now the second-highest
+  career-vector calendar item on the board behind Goldman ELS (81) on compass-fit but **ahead
+  of it on prize size**, and unlike Goldman it names his exact class year in a single
+  unambiguous sentence. **Revisit 2026-10-01 and then weekly — run it off the same fall sweep
+  as Goldman ELS, Standard Chartered and Morgan Stanley Early Insights.** No CRM path.

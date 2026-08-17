@@ -143,6 +143,18 @@ published by his own company. **296 characters** (limit 300).
 
 **Prerequisites to send: NONE.**
 
+**Evidence:**
+
+- interest — States the premise of his own program verbatim: "The training that Wall Street firms pay to have delivered to their own analysts should not require you to already have the job." — https://www.theroadtowallstreet.com/ (retrieved 2026-08-10)
+- move — Became program director when Road to Wall Street moved from Rutgers Career Services into Rutgers Business School, per an RBS news item dated 2019-02-18 — https://www.business.rutgers.edu/news/road-wall-street-gets-realignment (retrieved 2026-08-10)
+- interest — On widening the program's intake: "We want that diversity to be represented in the program" — targeting computer science and math students and underrepresented groups — https://www.business.rutgers.edu/news/road-wall-street-gets-realignment (retrieved 2026-08-10)
+- work — Founder of The Road to Wall Street LLC, teaching DCF, LBO, comps and M&A modeling as lead trainer for analyst and associate programs across 30+ institutions — https://www.theroadtowallstreet.com/ (retrieved 2026-08-10)
+
+*(Note, 2026-08-10 — do not cite a career-length number for him. RBS's 2019 item
+says three years in investment banking and five in hedge funds; his own site says
+"20+ years on Wall Street as an M&A Investment Banker." The two do not reconcile,
+so neither number appears in the draft or the evidence.)*
+
 > Ken — cold note. Seton Hall '29, Math Finance, aiming at S&T. I'm not a Rutgers student and I'm not asking for a place in Road to Wall Street. Your line — that the training shouldn't require you to already have the job — is the whole problem I have. One question: what does RWS teach in week one?
 
 **Why 2026-09-15:** his own file already argued September, not later — under the

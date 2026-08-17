@@ -1,0 +1,30 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "6 hours a week. Your CRE team manually opens lease PDFs, pulls expiration dates, and types them into the portfolio tracker — every new deal, every amendment.",
+  "cards": [
+    {
+      "text": "New lease lands in the shared inbox."
+    },
+    {
+      "text": "Associate opens the PDF. Finds page 4."
+    },
+    {
+      "text": "Types the critical date into the master tracker."
+    },
+    {
+      "text": "Sets a calendar alert — if they remember."
+    }
+  ],
+  "outro": "Comment the lease or contract step your team still tracks by hand in a spreadsheet. I'll show you the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 4,
+  "caption": "They thought they had a portfolio-management problem. They had a document-to-tracker seam.\n6 hours a week because lease data lives in PDFs and the critical-dates tracker lives in Excel — and there's a human bridge between them.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#commercialrealestate",
+    "#CRE",
+    "#realestateops",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

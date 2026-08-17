@@ -92,7 +92,14 @@ one step** — the surname is uncommon and the employer is unambiguous. This is 
 is guessable and that is precisely why it is forbidden. No address was published, so
 none exists for this file.
 
-> Will — cold note, no mutual. Seton Hall '29, Math Finance, aiming at S&T. Your Second District tariff piece found ~80% of goods and retail firms passed at least some cost through. I run an ops consultancy working with NJ small businesses. One question: did pass-through track firm size?
+**Evidence:**
+
+- work — Co-authored "Effect of Tariffs on U.S. Small Businesses" on Liberty Street Economics with Asani Sarkar, published 2026-07-09 — https://libertystreeteconomics.newyorkfed.org/2026/07/effect-of-tariffs-on-u-s-small-businesses/ (retrieved 2026-08-10)
+- work — The piece finds "About 80 percent of goods and retail firms, nationally and regionally, reported passing on at least some of the costs to customers", with roughly 60 percent absorbing some internally — https://libertystreeteconomics.newyorkfed.org/2026/07/effect-of-tariffs-on-u-s-small-businesses/ (retrieved 2026-08-10)
+- tie — The Second District scope of that work is New York, New Jersey and Connecticut — the same footprint Kenneth's ops consultancy sells into; 62% of Second District goods firms and 72% of retail firms cited tariff challenges in 2025, against 55% and 67% nationally — https://libertystreeteconomics.newyorkfed.org/2026/07/effect-of-tariffs-on-u-s-small-businesses/ (retrieved 2026-08-10)
+- role — Research Analyst in the Federal Reserve Bank of New York's Research and Statistics Group, per the article byline — https://libertystreeteconomics.newyorkfed.org/2026/07/effect-of-tariffs-on-u-s-small-businesses/ (retrieved 2026-08-10)
+
+> Will — cold note, no mutual. Seton Hall '29, Math Finance, aiming at S&T. Your July 9 tariff piece had ~80% of goods and retail firms passing some cost through, NJ/NY/CT hotter than national. I run an ops consultancy for NJ small businesses. Did pass-through track firm size?
 
 **Honesty check.** Three claims, all true: that the paper reported ~80% pass-through
 among goods and retail firms (verbatim from the post), that Kenneth runs an ops

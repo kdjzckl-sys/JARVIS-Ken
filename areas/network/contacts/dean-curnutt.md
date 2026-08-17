@@ -133,14 +133,37 @@ problem.
 file. *(Added 2026-08-05 under the definition-of-done audit. The draft was rewritten
 in the same pass — see below.)*
 
-> Dean — cold note. Stillman '29, Math Finance, aiming at S&T. You registered at Macro Risk Advisors in September 2008, ten days before Lehman filed. 260+ Alpha Exchange episodes later, one question: what do the guests who've actually survived a blow-up say differently?
+**Evidence:**
+
+- work — Hosts the Alpha Exchange podcast, 265 episodes listed at retrieval, most recent "The Market Disregards Correlation" — https://podcasts.apple.com/us/podcast/alpha-exchange/id1442284870 (retrieved 2026-08-10)
+- interest — The show's stated scope is "the nuanced and complex interactions between economic, monetary, financial, regulatory and geopolitical sources of risk", explicitly avoiding political opinion and single-stock talk — https://podcasts.apple.com/us/podcast/alpha-exchange/id1442284870 (retrieved 2026-08-10)
+- firm — Registered with Macro Risk Advisors LLC under FINRA CRD 2197606, legal name Dean Carl Curnutt, registration status Active, begin date 2009-04-14, branch 411 Fremd Ave Suite 206, Rye NY 10580 — https://api.brokercheck.finra.org/search/individual/2197606 (retrieved 2026-08-10)
+
+*(⚠ Body rewritten 2026-08-10 — the hook was factually wrong, and wrong against
+this file's own cited source. It read "You registered at Macro Risk Advisors in
+September 2008, ten days before Lehman filed." BrokerCheck CRD 2197606 shows a
+registration begin date of **2009-04-14**; the only 2008 date on the record is a
+branch entry beginning 05/09/2008. Neither is September 2008 and neither is ten
+days before Lehman. This file spent two prior passes carefully de-risking the
+*founder* claim next to this line while the date sitting beside it was simply
+untrue. Also note: the frontmatter's firm CRD 148143 and CE_INACTIVE status do
+not match the fetched record (SEC/CRD 67973, Active) — flagged, not silently
+overwritten. The hook is now the back catalogue, which is what Kenneth actually
+looked at.)*
+
+> Dean — cold note. Stillman '29, Math Finance, aiming at S&T. 260+ Alpha Exchange episodes on cross-asset risk, and you keep the show off politics and single names. One question: what do the guests who've actually lived through a blow-up say differently from the ones who haven't?
 
 ### ⚠ Rewritten 2026-08-05 — the original leaked a quarantined fact
 
 The original opening read:
 
-> ~~September 2008 is a strange month **to start a derivatives shop**, and you've
-> been at Macro Risk since.~~ **DO NOT SEND.**
+    ~~September 2008 is a strange month **to start a derivatives shop**, and you've
+    been at Macro Risk since.~~ **DO NOT SEND.**
+
+*(Indented rather than blockquoted, 2026-08-10 — with this quoted, the section
+held two blockquotes and no `**Subject:**` line, so the parser could not tell
+which text was the outgoing message and correctly refused to guess. A superseded
+draft must never look like a candidate.)*
 
 "To start a derivatives shop" **asserts that he founded Macro Risk Advisors.** This
 file's own Notes section quarantines exactly that: *"'Founder and CEO' is the title
@@ -169,11 +192,13 @@ own body of work. No meeting, no referral, no resume, no time commitment beyond
 reading four sentences. This is McKenzie's cold-email template executed exactly —
 named relevance, specific ask, easy out.
 
-**Honesty check.** The note claims two things and both are retrieved facts: that
-he has been at Macro Risk Advisors since September 2008 (BrokerCheck branch ELA
-begin date 09/05/2008) and that Alpha Exchange has 264 episodes (Apple directory
-listing, 2026-07-31). It does **not** claim Kenneth has listened to any specific
-episode, because he hasn't. **Do not upgrade it to "loved your episode with X"
+**Honesty check — rewritten 2026-08-10.** The note now claims two things and both
+were retrieved this run: that Alpha Exchange has 260+ episodes (Apple directory,
+265 listed) and that the show's stated scope excludes political opinion and
+single-stock talk (same page, verbatim). **The September 2008 tenure claim has
+been removed entirely** — see the body note above; BrokerCheck gives a
+registration begin date of 2009-04-14 and the old line was not true. It does
+**not** claim Kenneth has listened to any specific episode, because he hasn't. **Do not upgrade it to "loved your episode with X"
 unless he has actually listened to that episode.**
 
 ## Follow-up trigger
@@ -181,7 +206,7 @@ unless he has actually listened to that episode.**
 **If no reply / no accept by five weeks after send**, send once — and only if
 the connection was accepted. **153 characters.**
 
-> Dean — following up once. Narrower: of the 264, is there an episode you'd point a 19-year-old to first? I'll listen to it before I ask you anything else.
+> Dean — following up once. Narrower: of the back catalogue, is there an episode you'd point a 19-year-old to first? I'll listen to it before I ask you anything else.
 
 **If still nothing four weeks after that** — park him. Next touch no earlier than
 2027-01-19, and only on a real new trigger: an episode Kenneth has genuinely

@@ -111,6 +111,12 @@ networking.
 file said the address was "printed on the programme page, masked in retrieval,"
 which left Kenneth to solve it. It is now a click.
 
+**Evidence:**
+
+- work — Administers the Stillman School of Business Executive Mentorship Program, whose page states eligibility is "exclusively for full-time sophomore, junior, or senior students at Stillman" — https://advancement.shu.edu/get-involved/business-mentorship-program.html (retrieved 2026-08-10)
+- work — That page states "The application is currently open." and lists 38 named alumni mentors, among them Christopher Oelz '83, VP at The GMS Group — https://advancement.shu.edu/get-involved/business-mentorship-program.html (retrieved 2026-08-10)
+- role — Director of Volunteer and Strategic Engagement, Seton Hall University Advancement, and the named contact on the program page — https://advancement.shu.edu/get-involved/business-mentorship-program.html (retrieved 2026-08-10)
+
 **Subject:** Stillman Executive Mentorship — application in, and one thing that would help you match me
 
 > Dorothy —

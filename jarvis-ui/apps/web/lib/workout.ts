@@ -19,6 +19,17 @@ const DOW_FULL = [
 export type Intensity = "high" | "moderate" | "low";
 export const INTENSITIES: Intensity[] = ["high", "moderate", "low"];
 
+/**
+ * The day's planned CNS demand, off the day header (`**Mon** — planned: HIGH`).
+ *
+ * This is a DIFFERENT AXIS from Intensity. CNS is what Bolt planned for the day;
+ * Intensity is how Kenneth feels that morning and which of the three readiness
+ * variants he taps. They must never be mapped onto each other: a LOW-CNS day's
+ * prescribed session is still its `### High` readiness variant — the A-effort
+ * version of an easy day — not its `### Low` one.
+ */
+export type CnsTag = "HIGH" | "LOW" | "OFF";
+
 /** The three readiness-scaled versions of today's session, when Bolt has baked
  *  them into the block. Each value is the markdown body for that intensity. */
 export interface WorkoutVariants {
@@ -40,9 +51,9 @@ export interface TodayWorkout {
   dayAbbr: string;
   date: string; // local YYYY-MM-DD
   phase: string;
-  /** The prescribed CNS tag for today from the template (HIGH/MOD/LOW), if the
-   *  day header carries one. Used to pre-select the matching variant button. */
-  prescribed: Intensity | null;
+  /** Today's planned CNS demand from the day header, when it carries one.
+   *  Displayed as context — it does NOT choose a readiness variant. */
+  cnsTag: CnsTag | null;
   /** Three readiness-scaled options, when the block bakes them in. Null when the
    *  current block predates the variant format — fall back to sectionMarkdown. */
   variants: WorkoutVariants | null;
@@ -114,14 +125,19 @@ function extractDaySection(brief: string, abbr: string): string | null {
   return text || null;
 }
 
-/** Read the CNS tag off a day header line (`**Mon — HIGH CNS.** ...`). OFF/rest
- *  days map to "low". Returns null when the header carries no tag. */
-function prescribedFromHeader(daySection: string | null): Intensity | null {
+/** Read the planned CNS tag off a day header line (`**Mon** — planned: HIGH`).
+ *  Prefers the explicit `planned:` form; falls back to a word scan for headers
+ *  written before the contract. Returns null when the header carries no tag. */
+function cnsFromHeader(daySection: string | null): CnsTag | null {
   if (!daySection) return null;
   const first = daySection.split(/\r?\n/, 1)[0].toUpperCase();
-  if (/\bHIGH\b/.test(first)) return "high";
-  if (/\bMOD(ERATE)?\b/.test(first)) return "moderate";
-  if (/\b(LOW|OFF|REST)\b/.test(first)) return "low";
+  const m = first.match(/PLANNED:\s*(HIGH|LOW|OFF)\b/);
+  if (m) return m[1] as CnsTag;
+  // Legacy headers: check OFF/REST first so "**Sun** — OFF, no high work" can't
+  // read as a HIGH day off its trailing prose.
+  if (/\b(OFF|REST)\b/.test(first)) return "OFF";
+  if (/\bHIGH\b/.test(first)) return "HIGH";
+  if (/\bLOW\b/.test(first)) return "LOW";
   return null;
 }
 
@@ -247,7 +263,7 @@ export async function getTodayWorkout(now: Date = new Date()): Promise<TodayWork
     ? path.basename(briefRel).replace(/\.md$/i, "")
     : null;
   const variants = parseVariants(sectionMarkdown);
-  const prescribed = prescribedFromHeader(sectionMarkdown);
+  const cnsTag = cnsFromHeader(sectionMarkdown);
   const week = await readWeek(now);
 
   return {
@@ -255,7 +271,7 @@ export async function getTodayWorkout(now: Date = new Date()): Promise<TodayWork
     dayAbbr,
     date,
     phase,
-    prescribed,
+    cnsTag,
     variants,
     sectionMarkdown,
     briefRel,

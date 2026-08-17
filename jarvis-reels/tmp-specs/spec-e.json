@@ -1,0 +1,33 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "11 hours a week your ops team spends confirming loads — then chasing carrier invoices that don't match what was agreed on the rate confirmation.",
+  "cards": [
+    {
+      "text": "Load confirmed in the TMS.",
+      "sub": "Rate con emailed manually."
+    },
+    {
+      "text": "Carrier invoice arrives with different line items.",
+      "sub": "Dispute opened in email."
+    },
+    {
+      "text": "AR team waits for resolution.",
+      "sub": "Invoice sits unpaid."
+    },
+    {
+      "text": "Month-end reconciliation takes two days.",
+      "sub": "Because nothing was wired."
+    }
+  ],
+  "outro": "Comment how your team handles a carrier invoice dispute. I'll show you where the seam is. (//workflow)",
+  "secondsPerCard": 2.6,
+  "caption": "For a 6-person freight brokerage doing $3M in gross revenue, 11 hours/week of invoice reconciliation is $28k/year in back-office overhead before you count the cash flow delay on disputed invoices.\nTMS, rate con, carrier invoice, AR — four steps, zero automation.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#freight",
+    "#logistics",
+    "#opsautomation",
+    "#agenticAI",
+    "#freightbroker"
+  ]
+}

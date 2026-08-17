@@ -84,6 +84,7 @@ only.
 ## Touchpoints
 
 - 2026-08-04 — Sourced by extro from MidCap Advisors' own team roster. No contact yet.
+- 2026-08-10 — **Research pass under the draft-quality contract. Result: INSUFFICIENT PUBLIC RECORD — draft left blocked.** Two pages retrieved (`midcapadvisors.com/team`, `midcapadvisors.com/services/sell-side-advisory-team/`); both carry only her title, location and contact details. No specific-kind evidence exists to write. See the block note in the Draft section. The seat itself remains confirmed — this is a research gap, not an identity doubt.
 - 2026-08-06 — **Seat re-verified, UNCHANGED.** `midcapadvisors.com/team` retrieved; title verbatim **"Originations Associate"**, still in the Associates block alongside Chloe Noto, Ryan Belforti, Kevin Murphy and Brian Ginna. ⚠ **The roster has grown from 28 to 31 people since it was first captured.** Her seat did not change, but the page did — **a reminder that "first-party page retrieved once" is a snapshot, not a subscription.** No "as of" date is published on the page.
 
 ## Draft — first touch (email, send 2026-08-26)
@@ -96,6 +97,44 @@ only.
 channel, no platform choice, no pirate overlap, no `bmw` collision, nothing to
 look up, and the message deliberately references no personal fact — so there is
 nothing to verify before it goes.
+
+**⚠ BLOCKED — insufficient public record. 2026-08-10.**
+
+This draft carries **no `**Evidence:**` block, deliberately**, and therefore
+cannot be queued. That is the correct outcome, not an omission to be fixed later.
+
+Her entire verifiable public footprint is a roster line: title "Originations
+Associate", New York NY, direct line and email — plus one page placing that
+roster under the sell-side advisory mandate. That is a `role`, a `firm`, and a
+weak `tie`. The contract needs **two valid items with at least one of a specific
+kind** (`move`/`work`/`event`/`tie`/`interest`), and there is nothing on any
+retrieved page that qualifies: **no bio, no tenure, no education, no deal, no
+talk, no post, no dated anything.**
+
+What was checked this run: `midcapadvisors.com/team` (roster line only) and
+`midcapadvisors.com/services/sell-side-advisory-team/` (firm description, no
+originations scope, no deal-size parameters). Her LinkedIn is the only likely
+remaining source and is not fetchable.
+
+**A search snippet claimed a Lehigh University degree and a prior Oliver James
+Associates role. No page confirming either was retrieved, so neither may be
+used** — a snippet is a claim that a source exists, not a source. If the Lehigh
+line is ever confirmed first-party it becomes a real `tie`, and a good one:
+Katie Kolchin holds two Lehigh degrees.
+
+Two claims in this file's Why-them line are also inference from a job title
+rather than sourced fact, and must not migrate into a message: that MidCap "runs
+a dedicated originations function separate from its deal teams," and that the
+mandate is "lower-middle-market." Neither appears on any page retrieved.
+
+**To unblock:** find one first-party page carrying a dated artifact of her work,
+or a confirmable shared tie. Do not unblock by padding the block with two
+`role`/`firm` items — that is precisely the generic-evidence failure the rule
+exists to catch, and it would pass a parser while telling Kenneth nothing.
+
+The draft below is kept because it is well-built and deliberately references no
+personal fact — it asks about the *job*, not about her. It is one verified fact
+away from sendable.
 
 **Subject:** Deal sourcing, from the intern side — one question
 

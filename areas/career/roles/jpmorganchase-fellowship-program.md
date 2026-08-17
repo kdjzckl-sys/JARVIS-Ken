@@ -1,0 +1,115 @@
+---
+employer: JPMorganChase
+role: JPMorganChase Fellowship Program
+lane: s-and-t
+status: watch
+term: Summer — "five-week paid, full-time summer fellowship held in select JPMorganChase offices"
+class_years: "\"All sophomore students who are interested in the JPMorganChase fellowship program, regardless of background, are welcome to apply.\""
+eligible: yes
+location: "\"select JPMorganChase offices\" — specific locations not published"
+opens: ""
+closes: ""
+date_confidence: estimated
+score: 78
+score_note: JPMorgan is the compass north star and this is an explicitly open-to-all sophomore door into it — the eligibility line names his class in his favour, first-party. Capped because the 2027 cycle is not posted, no dates are published anywhere first-party, and the page does not confirm a Markets/S&T track, so the compass value is strong but unproven.
+apply_url: ""
+source_urls:
+  - https://www.jpmorganchase.com/careers/explore-opportunities/programs/jpmcfellowship
+lead_urls: []
+crm_link: ""
+packet: none
+sourced: 2026-08-11
+applied: ""
+revisit: 2026-10-15
+---
+
+# JPMorganChase — JPMorganChase Fellowship Program
+
+> **`compass.md` names JP Morgan as the north star for the S&T vector. This is the only
+> JPMorgan programme found in six passes whose stated eligibility is his class, open to
+> everyone, with no affinity gate.** It is not open yet. It is a calendar entry — but it is
+> the most compass-aligned calendar entry on the board.
+
+## Why this fits (or doesn't)
+
+**The eligibility line is the entire find, and it is unusually explicit:**
+
+> **"All sophomore students who are interested in the JPMorganChase fellowship program,
+> regardless of background, are welcome to apply."**
+
+That phrasing matters for a specific reason. The programme was created *"in partnership with the
+Office of Black Affairs and the Office of Hispanic & Latino Affairs"* — and this board has
+already rejected several bank sophomore programmes as affinity-gated and therefore not
+available to him (Jefferies' J-NOBLE / J-VETS / J-WIN, JPMorgan's own Advancing Black Pathways
+Fellowship – Markets Track). **This one carries the partnership framing but states in plain
+language that it is open to all sophomores regardless of background.** That is the distinction,
+it is stated first-party, and it is what makes this actionable where the others are not.
+
+Format, first-party: a **five-week paid, full-time summer fellowship** at select offices, with
+*"financial services exposure and education"* and a project-based curriculum.
+
+**The honest caps, and there are two real ones.**
+
+1. **No dates anywhere first-party.** The page states only that *"only locations where this
+   program is currently open will be displayed"* and points at social channels for updates.
+   The 2026 edition reportedly opened around November 2025, which puts the 2027 edition at
+   roughly **November 2026** — that is `estimated`, it is not recorded in the frontmatter as a
+   date, and it must not be planned around as though it were stated.
+2. **The page does not confirm a Markets or Sales & Trading track.** It describes general
+   financial-services exposure. **So the compass value is strong by employer and unproven by
+   division.** Verify the track before he spends essay time on it — a five-week general
+   fellowship at JPM is still worth having, but it should be entered with accurate expectations
+   rather than as an S&T on-ramp that has not been confirmed to exist.
+
+**Why it still scores 78 despite being unopened and untracked:** it is the compass north star,
+it is open to his class explicitly and to everyone, and a JPM credential earned in the sophomore
+summer is the single best possible position from which to enter the **Summer 2028 flagship SA
+cycle**, which is the actual prize. The work between now and 2027 is warmth and reps, and this
+is a rep at the right firm.
+
+## Eligibility check
+
+**Eligible on first-party language.** *"All sophomore students... regardless of background, are
+welcome to apply."*
+
+The class-year mapping: Kenneth is a **sophomore during the 2026-27 academic year**, so the
+edition he applies to is the one recruiting in late 2026 for **Summer 2027**. That is his live
+cycle. **This is also, like Two Sigma's New Seekers Summit and HRT's Inside HRT, a one-shot
+window — a sophomore programme is available to a sophomore once.**
+
+**Dates: none stated first-party.** `opens` and `closes` left empty, `date_confidence:
+estimated` reflecting that the ~November timing is inferred from the prior cycle and is not
+published. **No date is asserted in this file that a source did not state.**
+
+## Referral path
+
+**None in CRM for this programme.** 85 files in `areas/network/contacts/` grepped — no
+JPMorganChase recruiter or programme contact.
+
+**Deliberately NOT actioned, and recorded so a future pass doesn't:** the CRM does contain S&T
+and markets contacts, but none is a JPM referral, and **extro is 23 drafts deep unsent — the
+queue is saturated.** When this programme actually opens (~Oct–Nov 2026), a JPM-specific warm
+path becomes genuinely valuable and that is the right moment to ask extro for **one** targeted
+ask, not now against an unopened application.
+
+## Log
+- 2026-08-11 — **Sourced and verified first-party at
+  `jpmorganchase.com/careers/explore-opportunities/programs/jpmcfellowship`.** Eligibility
+  quoted verbatim: **"All sophomore students who are interested in the JPMorganChase fellowship
+  program, regardless of background, are welcome to apply."** Format quoted first-party:
+  five-week paid full-time summer fellowship at select offices. **No application dates published
+  first-party** — `opens`/`closes` left empty rather than guessed, and the reported ~November
+  opening recorded here as `estimated` context only. Scored **78**: eligibility 32/35 (his class
+  named explicitly and open to all, but the cycle is not open), edge fit 14/25 (a general
+  financial-services fellowship; his founder/AI edge does less work than in `pe-vc`), career
+  vector **19/20** (JPMorgan is the compass north star and this is the best-positioned sophomore
+  entry into it found in six passes), timing 5/10 (not open), logistics 8/10 (offices not
+  specified; NY likely). **Entered as `watch`.** **Two things flagged as verification debt
+  rather than assumed away: the dates, and whether a Markets/S&T track exists at all** — the
+  page confirms neither, and the second one determines how much this is actually worth.
+  **Recorded as materially distinct from the affinity-gated bank programmes this board has
+  already rejected** (Jefferies J-NOBLE/J-VETS/J-WIN, and JPMorgan's own Advancing Black
+  Pathways Fellowship – Markets Track): those gate on background, this one states in plain
+  first-party language that it does not. **Revisit 2026-10-15**, ahead of the estimated
+  November opening, and fold into the fall calendar sweep with Goldman ELS, Thrive, NEA,
+  Morgan Stanley and Standard Chartered.

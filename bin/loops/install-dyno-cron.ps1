@@ -34,8 +34,13 @@ if ($Uninstall) {
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $Script   = Join-Path $RepoRoot "jarvis-ui\apps\web\scripts\dyno-dryrun.mjs"
 $WorkDir  = Join-Path $RepoRoot "jarvis-ui\apps\web"
+# The task runs the WRAPPER, not the node script directly: outbound.json is a
+# snapshot that each refresh destroys, so ground-truth capture has to run in the
+# same cycle, immediately after. See bin/loops/dyno-pass.ps1.
+$Wrapper  = Join-Path $RepoRoot "bin\loops\dyno-pass.ps1"
 
-if (-not (Test-Path $Script)) { Write-Error "dyno dry-run script not found: $Script" }
+if (-not (Test-Path $Script))  { Write-Error "dyno dry-run script not found: $Script" }
+if (-not (Test-Path $Wrapper)) { Write-Error "dyno pass wrapper not found: $Wrapper" }
 
 $node = (Get-Command node -ErrorAction SilentlyContinue).Source
 if (-not $node) { Write-Error "node not found on PATH - install Node.js or add it to PATH." }
@@ -50,9 +55,9 @@ $trigger.Repetition = (New-ScheduledTaskTrigger -Once -At $startAt `
     -RepetitionDuration (New-TimeSpan -Hours 24)).Repetition
 
 $action = New-ScheduledTaskAction `
-    -Execute $node `
-    -Argument "`"$Script`"" `
-    -WorkingDirectory $WorkDir
+    -Execute "powershell.exe" `
+    -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$Wrapper`"" `
+    -WorkingDirectory $RepoRoot
 
 # IgnoreNew so a slow run never stacks; StartWhenAvailable so a missed fire
 # (machine asleep) runs on wake. 10-min cap - the run is ~1s, this is slack.
@@ -80,11 +85,12 @@ Register-ScheduledTask `
     -Trigger $trigger `
     -Settings $settings `
     -Principal $principal `
-    -Description "Dyno outbound dry-run - refreshes areas/auctus/bmw/outbound.json every $IntervalMinutes min, 24/7. Deterministic, zero-token, writes only on change." | Out-Null
+    -Description "Dyno outbound pass - refreshes areas/auctus/bmw/outbound.json then mirrors each verdict into the dyno ground-truth store, every $IntervalMinutes min, 24/7. Deterministic, zero-token, writes only on change." | Out-Null
 
 Write-Host "Registered $TaskName  (every $IntervalMinutes min, 24/7 from $startAt)" -ForegroundColor Green
-Write-Host "  node:   $node"
-Write-Host "  script: $Script"
+Write-Host "  wrapper: $Wrapper"
+Write-Host "  node:    $node"
+Write-Host "  script:  $Script"
 Write-Host ""
 Write-Host "Test it now:   Start-ScheduledTask -TaskName '$TaskName'"
 Write-Host "Uninstall:     powershell -NoProfile -ExecutionPolicy Bypass -File bin\loops\install-dyno-cron.ps1 -Uninstall"

@@ -85,6 +85,18 @@ season. See the resolved note under Notes.
 
 **Prerequisites to send: NONE.**
 
+**Evidence:**
+
+- work — Her centre ran a six-week AI Business Academy, 2026-06-02 to 2026-07-14, 6:00–7:30 PM on Zoom, covering custom ChatGPT assistants, Canva and Buffer, Attio and Zapier, Notion, QuickBooks and Gusto, ending in a Demo Day — https://sbdcwpu.com/ai-business-academy-registration/ (retrieved 2026-08-10)
+- move — Came to the SBDC from the Hudson County Chamber of Commerce, where she was Senior Director of Membership and Finance — https://sbdcwpu.com/about/ (retrieved 2026-08-10)
+- tie — Named a 2024 Leading Woman in Business by NJBiz and to New Jersey's 100 Innovators — https://sbdcwpu.com/about/ (retrieved 2026-08-10)
+- role — Regional Director, MBA, of the NJSBDC at William Paterson University, covering Passaic and Union Counties — https://sbdcwpu.com/about/ (retrieved 2026-08-10)
+
+*(Note, 2026-08-10 — the Why-them line calls the AI Business Academy "delivered
+free." No page supports that: the registration page states "Registration is
+non-refundable" and routes through Eventbrite. Nothing in the draft says free,
+and nothing may.)*
+
 **Subject:** AI Business Academy — one question about what happens after week six
 
 > Melissa —

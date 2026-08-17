@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$5,100 a month. That is what a 12-person CPA firm pays a senior staff accountant to manually compile client monthly close packages from QuickBooks exports, bank reconciliations, and a shared drive full of source documents.",
+  "stat": {
+    "value": "$5,100/mo",
+    "label": "Senior staff accountant labor cost to manually compile monthly close packages across QuickBooks + bank recs + shared drive — at a 12-person CPA firm",
+    "imagePrompt": "dark cinematic overhead of an accountant desk with stacked folders and a keyboard, cold overhead beam, matte black surface, no faces, minimal"
+  },
+  "outro": "Comment the monthly package your team assembles by hand. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a capacity problem. They had a seam problem.\nThe numbers were already reconciled — just scattered across 4 tools that don't talk.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#cpafirm",
+    "#accountingops",
+    "#opsautomation",
+    "#agenticAI",
+    "#monthlyclose"
+  ]
+}

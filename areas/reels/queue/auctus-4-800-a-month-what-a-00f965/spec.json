@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,800 a month — what a mid-size architecture firm loses reconciling project timesheets against billing milestones before each client invoice goes out.",
+  "stat": {
+    "value": "$4,800/mo",
+    "label": "Project timesheets vs. billing milestones — reconciled by hand before every client invoice",
+    "imagePrompt": "dark cinematic top-down of architectural blueprints on matte black surface, single cold blue spotlight, drafting compass and pencil, no faces, minimal depth of field, premium"
+  },
+  "outro": "Comment the billing step your team rebuilds every invoice cycle. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought their project managers were slow. They had a timesheet seam.\nHours logged in the field don't match the phases on the invoice — so every billing cycle, someone bridges the gap manually.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#architecturefirm",
+    "#engineeringfirm",
+    "#projectbilling",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

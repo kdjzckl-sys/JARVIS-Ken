@@ -106,9 +106,11 @@ audit. Two prerequisites existed on this file and both are now resolved.)*
 
 **The destination, literally — five seconds, no lookup:**
 
-> **Open `https://www.shu.edu/profiles/hongfeitang.html` and click the link that
-> reads "Email Hongfei Frank Tang." Your mail client opens with his address
-> already filled in. You never type, search for, or guess an address.**
+**Open `https://www.shu.edu/profiles/hongfeitang.html` and click the link that
+reads "Email Hongfei Frank Tang." Your mail client opens with his address
+already filled in. You never type, search for, or guess an address.**
+*(De-blockquoted 2026-08-10 — a channel instruction must not read as a
+candidate message body.)*
 
 Retrieved and confirmed 2026-08-05: the profile page carries that clickable link
 with a live `mailto:` behind it, and the printed address is obfuscated by
@@ -119,6 +121,12 @@ Identical handling and identical one-click path to `chris-droussiotis.md`.
 Also first-party on the same page: office **Jubilee Hall 645**, phone
 **(973) 761-9151**. **Do not construct an `@shu.edu` pattern** from any other
 Seton Hall address.
+
+**Evidence:**
+
+- tie — Named faculty on Seton Hall's own B.S. Mathematical Finance program page — Kenneth's exact degree — https://www.shu.edu/academics/bs-mathematical-finance.html (retrieved 2026-08-10)
+- work — The concentration requires "Select at least 2, minimum 6 credits" from BFIN 4230 Portfolio Analysis, BFIN 4234 Futures, Options and Other Derivatives, BFIN 4250 Fixed Income Analysis, BFIN 4255 Financial Modeling and BFIN 4262 Corporate Risk Management — https://www.shu.edu/academics/bs-mathematical-finance.html (retrieved 2026-08-10)
+- role — Department Chair and Professor, Department of Finance, and President of the Academy of Applied Analytics and Technology; office Jubilee Hall Room 645, (973) 761-9151 — https://www.shu.edu/profiles/hongfeitang.html (retrieved 2026-08-10)
 
 **Subject:** Math Finance '29 — elective sequence for a markets track
 

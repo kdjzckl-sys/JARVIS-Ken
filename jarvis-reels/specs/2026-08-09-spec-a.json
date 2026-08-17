@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$3,800 a month — what a 4-dentist practice pays in staff hours reconciling insurance EOBs against the billing system, the scheduling software, and the front-desk ledger after every payer cycle.",
+  "stat": {
+    "value": "$3,800/mo",
+    "label": "Staff hours lost reconciling insurance EOBs across 3 disconnected systems — at a 4-dentist practice",
+    "imagePrompt": "dark cinematic overhead of a clean medical office front desk with a closed folder and a thin laptop, cold blue overhead beam, matte black surface, no faces, minimal"
+  },
+  "outro": "Comment the report your front desk rebuilds every month. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a billing problem. They had a reconciliation seam.\nThe billing staff wasn't slow — the payer EOBs and the scheduling system were never wired together.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#dentalops",
+    "#medicaloffice",
+    "#opsautomation",
+    "#agenticAI",
+    "#workflowautomation"
+  ]
+}

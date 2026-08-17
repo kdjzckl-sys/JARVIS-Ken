@@ -1,0 +1,34 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "11 hours a month. That is what a 12-person staffing agency spends manually tracking placement compliance — I-9 deadlines, background check statuses, and start-date confirmations — across email, a spreadsheet, and three recruiter inboxes.",
+  "cards": [
+    {
+      "text": "A placement closes. The recruiter emails the coordinator. The coordinator opens a spreadsheet, updates the status, and sets a calendar reminder for the I-9 deadline.",
+      "imagePrompt": "dark cinematic side view of a clean open-plan office with a single recruiter at a desk, cold overhead light, no faces, minimal"
+    },
+    {
+      "text": "3 days later: a background check comes back. The vendor portal sends an email. The coordinator spots it, cross-references the placement row, and updates the spreadsheet again.",
+      "imagePrompt": "dark cinematic overhead of a laptop screen with a generic email inbox open, cold light, no faces, minimal"
+    },
+    {
+      "text": "Start date arrives. The coordinator calls the client to confirm onboarding. Half the time the client already called the recruiter — and the spreadsheet still says 'pending.'",
+      "imagePrompt": "dark cinematic close-up of a phone handset on a clean desk, cold overhead beam, no faces, minimal"
+    },
+    {
+      "text": "They thought they had a follow-up problem. They had a status-propagation seam. We wire a compliance agent: placement confirmed → I-9 clock starts → background-check portal polled → start-date confirmation queued. No spreadsheet. No missed deadline.",
+      "imagePrompt": "dark cinematic overhead of a clean desk with a closed folder and a thin laptop, cold light, no faces, minimal"
+    }
+  ],
+  "outro": "Comment the compliance report your team rebuilds before every payroll. I'll show you the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a follow-up problem. They had a status-propagation seam.\nEvery missed I-9 or background-check delay traces to the same gap: placement data living in three inboxes with no single source of truth.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#staffingagency",
+    "#recruitingops",
+    "#opsautomation",
+    "#agenticAI",
+    "#workflowautomation"
+  ]
+}

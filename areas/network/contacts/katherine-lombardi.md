@@ -2,7 +2,7 @@
 name: Katherine Lombardi
 network: college
 entry: sourced
-role: Co-President, Little Investment Bankers of Rutgers (LIBOR)
+role: Past Co-President (2023–2024), Little Investment Bankers of Rutgers (LIBOR) — no longer a current officer
 firm: Rutgers Business School — New Brunswick
 how_kenneth_knows: ""
 how_met: cold
@@ -56,6 +56,20 @@ was this file's entire original gate.
 **⚠ Note the salutation is deliberately not "Katherine."** This is a message to an
 organisation. **Do not personalise it.** Personalising it re-introduces the exact
 failure the gate existed to prevent.
+
+**Evidence:**
+
+- interest — LIBOR states its purpose as "We focus on exposing students to careers in finance, and placing them in front-office positions" — https://myrbs.business.rutgers.edu/undergraduate-new-brunswick/libor (retrieved 2026-08-10)
+- work — The club claims over 1,100 alumni on Wall Street and 25+ partnered firms, and calls itself "the largest organization at RBS"; it runs a Student Managed Fund and the Bender Trust, each with a named directorship — https://myrbs.business.rutgers.edu/undergraduate-new-brunswick/libor (retrieved 2026-08-10)
+- tie — Katherine Lombardi is listed as a **past** Co-President of LIBOR for 2023–2024 and Co-Director of Alumni Relations for 2022–2023; the current co-presidents are Samarth Adya and Aadesh Anand — https://www.rulibor.com/alumni (retrieved 2026-08-10)
+
+*(⚠ Correction, 2026-08-10. This file's `role` said "Co-President, LIBOR",
+present tense, sourced to the myRBS page. That page is unmaintained: the club's
+own site files Lombardi under 2023–2024 alumni and names two different current
+co-presidents. The seat is roughly two years stale. The draft survives only
+because it was already addressed to the club inbox and never claimed she holds
+the office — had it opened "as Co-President," it would have been wrong in the
+first line. `role` corrected in frontmatter; see Touchpoints.)*
 
 **Subject:** Seton Hall finance student — how does LIBOR run its student fund?
 
@@ -191,6 +205,7 @@ and expect the counterparty to change every May.
 ## Touchpoints
 
 - 2026-08-05 — Sourced by extro from Rutgers' own myRBS LIBOR page (co-president listing verbatim, club purpose, Student Managed Fund and Bender Trust, published club inbox). **Gated on roster currency. No contact.**
+- 2026-08-10 — **Roster currency resolved, and the gate was right to exist.** The club's own site (rulibor.com/exec, rulibor.com/alumni) retrieved: Lombardi is listed under 2023–2024 alumni, not on the current exec board, whose co-presidents are Samarth Adya and Aadesh Anand. The myRBS page is stale by ~2 years. `role` corrected to past officer. The draft was already inbox-addressed and made no present-tense claim about her seat, so it stands; it must not be re-pointed at her personally as a current officer.
 
 ## Notes
 

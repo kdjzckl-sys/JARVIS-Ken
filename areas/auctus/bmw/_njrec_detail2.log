@@ -1,0 +1,37 @@
+HALLMARK REALTORS -> NO MATCH
+CENTRAL PROPERTY -> NO MATCH
+FOX AND FOXX -> NO MATCH
+ON TRACK REALTY -> NO MATCH
+KURGAN                         | KURGAN BERGEN INC              | ACTIVELY LICENSED 04/09/1979 | exp 06/30/2027 | first ? | 201-939-6200 - | BoR GARABEDIAN,PETER M
+  BLOCKED - cooling 120s + new session
+  BLOCKED - cooling 240s + new session
+  BLOCKED - cooling 360s + new session
+ROSA AGENCY -> GAVE UP (blocked)
+  BLOCKED - cooling 120s + new session
+  BLOCKED - cooling 240s + new session
+  BLOCKED - cooling 360s + new session
+FLOROSTONE -> GAVE UP (blocked)
+  BLOCKED - cooling 120s + new session
+  BLOCKED - cooling 240s + new session
+  BLOCKED - cooling 360s + new session
+YOUR TOWN REALTY -> GAVE UP (blocked)
+  BLOCKED - cooling 120s + new session
+  BLOCKED - cooling 240s + new session
+  BLOCKED - cooling 360s + new session
+JERSEY SUCCESS -> GAVE UP (blocked)
+  BLOCKED - cooling 120s + new session
+  BLOCKED - cooling 240s + new session
+  BLOCKED - cooling 360s + new session
+ALL JERSEY REALTY -> GAVE UP (blocked)
+  BLOCKED - cooling 120s + new session
+  BLOCKED - cooling 240s + new session
+  BLOCKED - cooling 360s + new session
+  rebuild fail HTTPSConnectionPool(host='www-dobi.nj.gov', port=443): Max retries exceeded with url: /DOBI_LicSearch/recSearch.jsp (Caused by NameResolutionError("HTTPSConnection(host='www-dobi.nj.gov', port=443): Failed to resolve 'www-dobi.nj.gov' ([Errno 11001] getaddrinfo failed)"))
+APP REALTY -> GAVE UP (blocked)
+  net err HTTPSConnectionPool(host='www-dobi.nj.gov', port=443): Max retries exceeded with url: /DOBI_LicSearch/recLicenseeSearchServlet (Caused by NameResolutionError("HTTPSConnection(host='www-dobi.nj.gov', port=443): Failed to resolve 'www-dobi.nj.gov' ([Errno 11001] getaddrinfo failed)"))
+  BLOCKED - cooling 120s + new session
+ARCADIA                        | ARCADIA                        | ACTIVELY LICENSED 09/01/1995 | exp 06/30/2027 | first 09/01/1995 | 973-228-7060 - | BoR LEONARD,RICHARD N
+HILLS REALTY -> NO MATCH
+J J ELEK -> NO MATCH
+HEARTH REALTY -> NO MATCH
+saved 9

@@ -71,3 +71,102 @@ No deals in the pipeline show objections, budget cycles named, decision-maker ch
 **Signal changes (1 new since 2026-08-05 sweep):**
 
 1. **Invictus Management** (contacted, fit 42, updated 2026-07-15) — fragment: "Spoke to gk, supposed not interested" — gatekeeper reported disinterest. "Supposed" is ambiguous (GK speaking for DM, not DM directly). Close-lost candidate unless DM reached directly. No email on file; phone: 914-358-5055 / alt 914-358-5075.
+
+---
+## 2026-08-08 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 0 explicit `next_touch` dates set on any deal. Four implicit callbacks from note content (same set as prior sweeps, aging 2 more days):
+
+1. **Stanton Company REALTORS** — stage: proposal. 39d stale (last touch 2026-06-30). Sole proposal in pipeline; no ACV recorded. Direct: 917-536-8257 / office: 973-746-1313. Email: info@stantonrealtors.com. Highest urgency by stage × staleness.
+2. **Hudson Heritage Realty, Inc.** — stage: contacted, fit 50. Note from 2026-07-30: "Dialed twice, no one picked up call back tomorrow july 31." Now 8 days overdue. Direct: 845-497-7717 / main: 845-656-1651. Email: Carole@HudsonHeritageRealty.com.
+3. **Joyce Realty Corp** — stage: contacted, fit 48. Note from 2026-07-30: "dialed twice no one picked up, call tomorrow july 31." Now 8 days overdue. Phone: 845-735-7100 / 914-393-0100. No email (do NOT use pete.sambets@randrealty.com — competitor address). Kevin Joyce: linkedin.com/in/kevin-joyce-59a48624.
+4. **KZA Realty Group, Inc.** — stage: contacted, fit 40. Note: "call back Monday, she is busy" (Kathy Zamechansky, logged 2026-07-02). 37 days overdue. Cell 347-386-9452 (direct). Cruise draft queued 2026-08-06 (no log of send).
+
+**Stale deals** — thresholds applied: Proposal >3d = stale; Contacted >7d = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Proposal (1):** Stanton Company REALTORS — 39d stale, no next_touch.
+- **Contacted (153 of 153):** Entire contacted pool is stale. All 153 trace to the 2026-06-30 contact wave; zero follow-up logged since. 39d stale, no next_touch on any deal. Structural gap unchanged.
+
+**Signal changes (0 new since 2026-08-06 sweep):**
+
+No new interactions, replies, objections, or note changes in the contacted/proposal pipeline since the last run. Activity in the log (2026-08-06 to 2026-08-07) is exclusively dyno sourcing drops and cruise/apex drafts queued for new BMW-sourced leads — none of which are in the active (contacted/proposal) pool. KZA Realty Group updated 2026-08-06 with enrichment detail (contact data corroboration), not a new interaction.
+
+---
+## 2026-08-10 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 0 explicit `next_touch` dates set on any deal. Four implicit callbacks from note content (same set as prior sweeps, aging 2 more days):
+
+1. **Stanton Company REALTORS** — stage: proposal. 41d stale (last touch 2026-06-30). Sole proposal in pipeline; no ACV recorded. Direct: 917-536-8257 / office: 973-746-1313. Email: info@stantonrealtors.com. Highest urgency by stage × staleness.
+2. **Hudson Heritage Realty, Inc.** — stage: contacted, fit 50. Note from 2026-07-30: "call back tomorrow july 31." Now 10 days overdue. Direct: 845-497-7717 / main: 845-656-1651. Email: Carole@HudsonHeritageRealty.com.
+3. **Joyce Realty Corp** — stage: contacted, fit 48. Note from 2026-07-30: "dialed twice no one picked up, call tomorrow july 31." Now 10 days overdue. Phone: 845-735-7100 / 914-393-0100. No email (do NOT use pete.sambets@randrealty.com — competitor address).
+4. **KZA Realty Group, Inc.** — stage: contacted, fit 40. Note: "call back Monday, she is busy" (Kathy Zamechansky, logged 2026-07-02). 39 days overdue. Cell 347-386-9452 (direct). Cruise draft queued 2026-08-06 (no log of send confirming delivery).
+
+**Stale deals** — thresholds applied: Proposal >3d = stale; Contacted >7d = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Proposal (1):** Stanton Company REALTORS — 41d stale, no next_touch.
+- **Contacted (152 of 152):** Entire contacted pool is stale. 150 deals trace to the 2026-06-30 contact wave (41d stale); Hudson Heritage and Joyce are 11d stale (last touch 2026-07-30). No next_touch set on any deal. Structural gap unchanged — follow-up discipline is the lever.
+
+**Signal changes (1 since 2026-08-08 sweep):**
+
+1. **SKNJ Realty LLC** — stage moved to closed/lost. Log entry 2026-08-09: "Not interested, one man army; stage closed + disqualified." Board confirms DQ in Closed(1). No action required — already reflected in deals.json and board.
+
+No new objections, replies, decision-maker changes, budget cycles named, or explicit "not now" in the contacted or proposal pools since 2026-08-08.
+- 2026-08-10 11:21 | [Context from JARVIS/wiki/raw/agents/chairman/2026-08-09-executive-brief.md]
+--- | slug: context-from-jarviswikirawagentschairman2026-08
+
+---
+## 2026-08-11 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 0 explicit `next_touch` dates set on any deal. Four implicit callbacks from note content (aging +1d from yesterday's sweep):
+
+1. **Stanton Company REALTORS** — stage: proposal. 42d stale (last touch 2026-06-30). Sole proposal in pipeline; no ACV recorded. Direct: 917-536-8257 / office: 973-746-1313. Email: info@stantonrealtors.com. Highest urgency by stage × staleness.
+2. **Hudson Heritage Realty, Inc.** — stage: contacted, fit 50. Note from 2026-07-30: "Dialed twice, no one picked up call back tomorrow july 31." Now 11 days overdue. Direct: 845-497-7717 / main: 845-656-1651. Email: Carole@HudsonHeritageRealty.com.
+3. **Joyce Realty Corp** — stage: contacted, fit 48. Note from 2026-07-30: "dialed twice no one picked up, call tomorrow july 31." Now 11 days overdue. Phone: 845-735-7100 / 914-393-0100. No email (do NOT use pete.sambets@randrealty.com — competitor address).
+4. **KZA Realty Group, Inc.** — stage: contacted, fit 40. Note: "call back Monday, she is busy" (Kathy Zamechansky, logged 2026-07-02). ~40 days overdue. Cell 347-386-9452 (direct). Cruise draft queued 2026-08-06 (no confirmed send in log).
+
+**Stale deals** — thresholds applied: Proposal >3d = stale; Contacted >7d = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Proposal (1):** Stanton Company REALTORS — 42d stale, no next_touch.
+- **Contacted (152 of 152):** Entire contacted pool is stale. 150 deals trace to the 2026-06-30 contact wave (42d stale); Hudson Heritage and Joyce are 12d stale (last touch 2026-07-30). No next_touch set on any deal. Structural gap unchanged — follow-up discipline is the lever.
+
+**Signal changes (0 since 2026-08-10 sweep):**
+
+No new log entries dated 2026-08-10 or 2026-08-11. Inbox empty (README only). No new objections, replies, decision-maker changes, budget cycles, or explicit "not now" in the contacted or proposal pools.
+
+---
+## 2026-08-12 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 0 explicit `next_touch` dates set on any deal. Four implicit callbacks from note content (aging +1d from yesterday's sweep):
+
+1. **Stanton Company REALTORS** — stage: proposal. 43d stale (last touch 2026-06-30). Sole proposal in pipeline; no ACV recorded. Direct: 917-536-8257 / office: 973-746-1313. Email: info@stantonrealtors.com. Highest urgency by stage × staleness.
+2. **Hudson Heritage Realty, Inc.** — stage: contacted, fit 50. Note from 2026-07-30: "Dialed twice, no one picked up call back tomorrow july 31." Now 12 days overdue. Direct: 845-497-7717 / main: 845-656-1651. Email: Carole@HudsonHeritageRealty.com.
+3. **Joyce Realty Corp** — stage: contacted, fit 48. Note from 2026-07-30: "dialed twice no one picked up, call tomorrow july 31." Now 12 days overdue. Phone: 845-735-7100 / 914-393-0100. No email (do NOT use pete.sambets@randrealty.com — competitor address).
+4. **KZA Realty Group, Inc.** — stage: contacted, fit 40. Note: "call back Monday, she is busy" (Kathy Zamechansky, logged 2026-07-02). 41 days overdue. Cell 347-386-9452 (direct). Cruise draft queued 2026-08-06 (no confirmed send in log).
+
+**Stale deals** — thresholds applied: Proposal >3d = stale; Contacted >7d = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Proposal (1):** Stanton Company REALTORS — 43d stale, no next_touch.
+- **Contacted (152 of 152):** Entire contacted pool is stale. 150 deals trace to the 2026-06-30 contact wave (43d stale); Hudson Heritage and Joyce are 13d stale (last touch 2026-07-30). No next_touch set on any deal. Structural gap unchanged — follow-up discipline is the lever.
+
+**Signal changes (0 since 2026-08-11 sweep):**
+
+No deals updated on 2026-08-11 or 2026-08-12 in the contacted/proposal pool. Log activity since yesterday is exclusively cruise/apex drafts for new BMW-sourced leads (Lifestyle International, Abacus Avenue, Proper Estates, Pflieger Realty Group) — none in the active contacted/proposal pool. Inbox empty (README only). No new objections, replies, decision-maker changes, budget cycles, or explicit "not now."
+
+---
+## 2026-08-15 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 0 explicit `next_touch` dates set on any deal. Four implicit callbacks from note content (aging +3d from 2026-08-12 sweep):
+
+1. **Stanton Company REALTORS** — stage: proposal. 46d stale (last touch 2026-06-30). Sole proposal in pipeline; no ACV recorded. Direct: 917-536-8257 / office: 973-746-1313. Email: info@stantonrealtors.com. Highest urgency by stage × staleness.
+2. **KZA Realty Group, Inc.** — stage: contacted, fit 40. Note: "call back Monday, she is busy" (Kathy Zamechansky, logged 2026-07-02). ~39 days overdue (callback due ~2026-07-07). Cell 347-386-9452 (direct). Cruise draft queued 2026-08-06 (no confirmed send in log).
+3. **Hudson Heritage Realty, Inc.** — stage: contacted, fit 50. Note from 2026-07-30: "Dialed twice, no one picked up call back tomorrow july 31." 15 days overdue. Direct: 845-497-7717 / main: 845-656-1651. Email: Carole@HudsonHeritageRealty.com.
+4. **Joyce Realty Corp** — stage: contacted, fit 48. Note from 2026-07-30: "dialed twice no one picked up, call tomorrow july 31." 15 days overdue. Phone: 845-735-7100 / 914-393-0100. No email (do NOT use pete.sambets@randrealty.com — competitor address).
+
+**Stale deals** — thresholds applied: Proposal >3d = stale; Contacted >7d = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Proposal (1):** Stanton Company REALTORS — 46d stale, no next_touch.
+- **Contacted (159 of 159):** Entire contacted pool is stale. 157 deals trace to the 2026-06-30 contact wave (46d stale); Hudson Heritage and Joyce are 16d stale (last touch 2026-07-30). No next_touch set on any deal. Structural gap unchanged — follow-up discipline is the lever.
+
+**Signal changes (0 since 2026-08-12 sweep):**
+
+No log entries dated 2026-08-12 through 2026-08-15 in the contacted/proposal pool. Last log activity (2026-08-11) was cruise/apex drafts for new BMW-sourced leads — none of those are in the active contacted/proposal pool. Inbox contains only README. No new objections, replies, decision-maker changes, budget cycles named, or explicit "not now."

@@ -90,6 +90,13 @@ this lane.**
 
 **293 characters** (limit 300, machine-counted 2026-08-02).
 
+**Evidence:**
+
+- interest — In his founder's note dated 2025-07-22 he staked out the anti-sycophancy position verbatim: "Ash isn't ChatGPT — it's designed to challenge you and help you see problems in new ways, not to flatter or befriend." — https://www.talktoash.com/blog/introducing-ash-founder-note (retrieved 2026-08-10)
+- interest — Same note states the access thesis: "support shouldn't require a diagnosis, a label, or a fortune" — https://www.talktoash.com/blog/introducing-ash-founder-note (retrieved 2026-08-10)
+- work — Slingshot AI raised a $93M Series A from Andreessen Horowitz, Radical Ventures and Forerunner Ventures, with angels from ElevenLabs, Shopify, Plaid, Notion and Canva — https://slingshotai.com/careers (retrieved 2026-08-10)
+- work — Writes the Substack "The Cahn Artist" and hosts the "Thinking Machines Podcast", both linked from his own Ash profile — https://www.talktoash.com/people/daniel-reid-cahn (retrieved 2026-08-10)
+
 > Daniel — founder to founder, cold. You wrote that Ash is "designed to challenge you and help you see problems in new ways, not to flatter or befriend." I'm building an identity product on that same bet, and it's exactly where my retention breaks. Does challenging cost you day two, or earn it?
 
 **Hook expiry: NONE — durable.** The hook is a verbatim quote of his own published positioning. **Quotes are the ideal hook shape precisely because they never expire** — a thing someone said stays said. Same construction as `emily-wood.md` Draft 1 after its rewrite, and `ken-freeman.md`.

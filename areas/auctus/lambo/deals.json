@@ -1,6 +1,6 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-08-06",
+  "updated": "2026-08-16",
   "deals": [
     {
       "id": "bond-new-york",
@@ -8964,9 +8964,7 @@
       },
       "channels": {
         "phone": "201-320-4335",
-        "phone_verified": true,
-        "email": "eric.leventhal@compass.com",
-        "drafted": true
+        "phone_verified": true
       },
       "notes": "Direct line; Compass franchise | phone_source: company website Â· Signal: Compass back-office overlay Â· src: https://thepintorealestategroup.com/agents/eric-leventhal Â· Jersey City NJ 07302, NJ",
       "created": "2026-06-30",
@@ -9060,10 +9058,7 @@
       },
       "channels": {
         "phone": "732-264-9511",
-        "phone_verified": true,
-        "linkedin": "linkedin.com/in/lawrence-vecchio-7a787a8/",
-        "drafted": true,
-        "apex": "areas/auctus/apex/drafts/vri-homes-bayonne-lawrence-vecchio.md"
+        "phone_verified": true
       },
       "notes": "Yelp + NJMLS; Larry direct 800-531-2885 | phone_source: Yelp + NJMLS Â· Signal: Independent owner-broker Â· src: https://vrihomes.com/ Â· Bayonne NJ 07002, NJ\n\n[merged 1 duplicate row(s) sharing phone 8005312885] Direct W2 buyer Â· Signal: Independent owner-broker Â· src: https://vrihomes.com/ Â· Bayonne NJ, NJ",
       "created": "2026-06-30",
@@ -9160,11 +9155,7 @@
       },
       "channels": {
         "phone": "201-614-3535",
-        "phone_verified": true,
-        "email": "hvrealtyleads@gmail.com",
-        "linkedin": "linkedin.com/in/isaac-gerges-1955104/",
-        "drafted": true,
-        "cruise": "areas/auctus/cruise/drafts/homevest-realty-isaac-gerges.md"
+        "phone_verified": true
       },
       "notes": "Yelp + Hudson MLS confirm Gerges | phone_source: company website + Yelp Â· Signal: Local independent Â· src: https://www.hvrealty.com/ Â· Bayonne NJ 07002, NJ",
       "created": "2026-06-30",
@@ -9259,10 +9250,7 @@
       },
       "channels": {
         "phone": "973-268-4000",
-        "phone_verified": true,
-        "linkedin": "https://www.linkedin.com/in/alfredo-silva-b2756634",
-        "email": "alsilvaelite@yahoo.com",
-        "drafted": true
+        "phone_verified": true
       },
       "notes": "Al Silva cell 973-715-4254; office main listed | phone_source: Yelp + RealEst-US Â· Signal: Harrison TOD residential Â· src: https://www.eliterealtyharrison.com/ Â· Harrison NJ 07029, NJ",
       "created": "2026-06-30",
@@ -9794,9 +9782,7 @@
       },
       "channels": {
         "phone": "201-518-0900",
-        "phone_verified": true,
-        "linkedin": "https://www.linkedin.com/in/robert-viggiano-977b592/",
-        "drafted": true
+        "phone_verified": true
       },
       "notes": "Bergen-HQ but Hudson active | phone_source: company website + Crunchbase Â· Signal: FinCEN RRE readiness Â· src: https://sunnysidetitle.com/ Â· Hackensack NJ 07601, NJ\n\n[merged 1 duplicate row(s) sharing phone 2015180900] Second DM at Sunnyside | phone_source: company website Â· Signal: Same as above Â· src: https://sunnysidetitle.com/ Â· Hackensack NJ 07601, NJ",
       "created": "2026-06-30",
@@ -14767,10 +14753,7 @@
       },
       "channels": {
         "phone": "856-514-2263",
-        "phone_verified": true,
-        "drafted": true,
-        "draft_channel": "apex",
-        "draft_date": "2026-08-07"
+        "phone_verified": true
       },
       "notes": "Founded 1997, Salem Co, residential+commercial. CORROBORATED firm liveness: uniontitlegroup.com + Instagram(active @uniontitle) + FB + LinkedIn co page. DM single-source (DOBI registrant Michael Dineen); alt Meghan Dineen (family shop). The Discover Pennsville Feature Friday is Dec-2024 = stale, demoted to context not signal. Phone 856-514-2263 (cell 856-812-3942 alt). Open: 'A residential+commercial family shop carries two workflows on one desk - the concierge keeps both sides' clients in the loop without adding a coordinator.' Â· Signal: FS-undated: family shop since 1997 (Michael + Meghan Dineen) residential+commercial = two workflows on one desk; site stale (last Wayback capture 2024-12-19) but active Instagram @uniontitle = social-active/web-stale split. NOTE: Discover Pennsville 'Feature Friday' spotlight is dated 2024-12-13 (stale - NOT a current trigger) Â· BMW fit 4 / signal 2 / reach 3 Â· Pennsville, NJ",
       "created": "2026-06-30",
@@ -15186,10 +15169,7 @@
       },
       "channels": {
         "phone": "917-804-3198",
-        "phone_verified": true,
-        "email": "jeff@accreg.com",
-        "linkedin": "https://www.linkedin.com/in/jeff-grandis-37721951/",
-        "drafted": true
+        "phone_verified": true
       },
       "notes": "Owner Jeff Grandis; direct 917-804-3198 (office 718-375-2065). Investment-property focus. DATED regulatory trigger. Net-new vs master. Â· Signal: NYC FARE Act (eff Jun 11 2025) - investment-property + rental focus; fee now on owner, disclosure/invoicing logic = quick build (2025-06-11) Â· src: DCWP + accordrealestategroup.com Â· BMW fit 4 / signal 4 / reach 5 Â· Brooklyn, NY",
       "created": "2026-06-30",
@@ -15225,7 +15205,7 @@
       },
       "notes": "Owner Chanita Teitz. Queens independent. DATED regulatory trigger. office line. Queens=NOT in master. Net-new vs master. Â· Signal: NYC FARE Act (eff Jun 11 2025) - Queens 1-3 family + co-op/condo rentals = FARE Act fee/disclosure workflow (2025-06-11) Â· src: DCWP + astorbrokerage.com Â· BMW fit 4 / signal 3 / reach 4 Â· Flushing, NY",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-08-08"
     },
     {
       "id": "salmon-real-estate",
@@ -15463,7 +15443,7 @@
       "subtitle": "Sang K. Lee Â· Broker/Owner",
       "stage": "contacted",
       "acv": null,
-      "next_action": "Work / contact",
+      "next_action": "",
       "next_touch": "",
       "source": "bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50",
       "priority": null,
@@ -15478,8 +15458,8 @@
           "need": true,
           "timeline": false
         },
-        "disqualified": false,
-        "reason": ""
+        "disqualified": true,
+        "reason": "Not interested per prior contact note"
       },
       "channels": {
         "phone": "(201) 944-2377",
@@ -15487,7 +15467,7 @@
       },
       "notes": "NJMLS Broker-Owner record (primary). single-source; office line. NAME-ONLY. Net-new vs master. Â· Signal: name-only (no signal) - buyer-rep segment tailwind; Korean-market Fort Lee independent Â· src: njmls.com agent#3421 Â· BMW fit 4 / signal 2 / reach 4 Â· Fort Lee, NJ\n\nNot interested, one man army",
       "created": "2026-06-30",
-      "updated": "2026-07-14"
+      "updated": "2026-08-09"
     },
     {
       "id": "nicholas-real-estate-agency",
@@ -15676,9 +15656,7 @@
       },
       "channels": {
         "phone": "(973) 243-9330",
-        "phone_verified": true,
-        "email": "tekeste@cassrealtors.com",
-        "drafted": "cruise"
+        "phone_verified": true
       },
       "notes": "Independent Essex shop; founder-broker. Multi-source. office line. NAME-ONLY. Net-new vs master. Â· Signal: name-only (no signal) - 20+yr independent Essex (West Orange/Verona/South Orange/Livingston); buyer-rep segment tailwind Â· src: cassrealtors.com + BBB Â· BMW fit 4 / signal 2 / reach 4 Â· West Orange, NJ",
       "created": "2026-06-30",
@@ -16059,9 +16037,7 @@
       },
       "channels": {
         "phone": "347-773-2900",
-        "phone_verified": true,
-        "email": "daniel@damicogroup.org",
-        "linkedin": "linkedin.com/in/thedandamico/"
+        "phone_verified": true
       },
       "notes": "Founder Daniel D'Amico; 347-773-2900=mobile-style direct on firm site. single-source on site. NAME-ONLY. Net-new vs master. Â· Signal: name-only (no signal) - Yonkers/Westchester independent; buyer-rep segment tailwind Â· src: thedamicogroup.com Â· BMW fit 4 / signal 2 / reach 4 Â· Yonkers, NY | email: daniel@damicogroup.org (ZoomInfo+Lead411 domain-confirmed MEDIUM) | linkedin: thedandamico (confirmed 500+conn) | drafted: cruise 2026-08-06",
       "created": "2026-06-30",
@@ -16097,7 +16073,7 @@
       },
       "notes": "Corcoran-affiliated but owner-operated; charter co-owners Lerner/Stroub/Aloia/Friedner. Lerner direct 914-438-7556. Westchester=NOT in master. NAME-ONLY. Net-new vs master. Â· Signal: name-only (no signal) - Lower-Hudson Westchester firm (Tarrytown/Sleepy Hollow/Briarcliff/Irvington/Bronxville); buyer-rep segment tailwind Â· src: corcoranlegends.com + ActiveRain Â· BMW fit 4 / signal 2 / reach 5 Â· Tarrytown, NY",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-08-08"
     },
     {
       "id": "prereal-prendamano-real-estate",
@@ -16156,9 +16132,7 @@
       },
       "channels": {
         "phone": "(718) 442-2880",
-        "phone_verified": true,
-        "email": "gkwonica@wonicarealtors.com",
-        "drafted": true
+        "phone_verified": true
       },
       "notes": "Owner George Wonica Sr. Brokerage+appraisal = data-heavy ops. office line. SI=virgin. NAME-ONLY. Net-new vs master. Â· Signal: name-only (no signal) - family SI brokerage + in-house appraisal (data-heavy ops); FARE Act segment tailwind Â· src: wonicarealtors.com Â· BMW fit 4 / signal 2 / reach 4 Â· Staten Island, NY",
       "created": "2026-06-30",
@@ -16348,9 +16322,7 @@
       },
       "channels": {
         "phone": "(201) 921-7571",
-        "phone_verified": true,
-        "drafted": true,
-        "draft_channel": "cruise"
+        "phone_verified": true
       },
       "notes": "NJMLS Broker-Owner record. Bergen independent. single-source; office line. Â· Signal: NAR/CPEA buyer-rep written-agreement mandate (NJ eff Aug-2024; NJMLS $250 noncompliance fine) - per-deal compliance paperwork = Deal Desk / Compliance Co-Pilot wedge (2026-06-05) Â· src: njmls.com broker-owner listing Â· BMW fit 4 / signal 2 / reach 4 Â· Hackensack, NJ",
       "created": "2026-06-30",
@@ -16540,8 +16512,7 @@
       "channels": {
         "email": "kzama@aol.com",
         "phone": "347-386-9452",
-        "phone_verified": true,
-        "drafted": true
+        "phone_verified": true
       },
       "notes": "Owner/Pres Kathy Zamechansky (35yr, ex-BMAR president); cell 347-386-9452=direct, email verified (office 718-829-5775). Multi-source. Bronx=NOT in master. Â· Signal: Bronx CRE brokerage+consulting expanding into Westchester = growth; past BMAR president; NYC FARE Act (LL119, eff 6/11/2025) flipped rental broker-fee liability to landlords; DCWP enforcing - rental-desk compliance retooling wedge (2026-06-05) Â· src: kzarealty.com + loopnet + zoominfo + patch.com expansion Â· BMW fit 4 / signal 3 / reach 5 Â· Bronx, NY \n\ncall back Monday, she is busy\n\n[merged 1 duplicate row(s) sharing phone 3473869452] Owner/Pres Kathy Zamechansky (35yr, ex-BMAR president). Direct cell 347-386-9452, email verified; office 718-829-5775. DATED expansion. Bronx=NOT in master. Net-new vs master. Â· Signal: Bronx CRE bro",
       "created": "2026-06-30",
@@ -20335,7 +20306,7 @@
       "id": "r-new-york",
       "title": "R New York",
       "subtitle": "Stefani Berkin · President",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -20367,7 +20338,7 @@
       "id": "sutton-equity-sutton-property-management",
       "title": "Sutton Equity / Sutton Property Management",
       "subtitle": "Steven J. Sutton · Principal",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -20428,7 +20399,7 @@
       "id": "coccia-realty-better-homes-gardens-kearny-second-location",
       "title": "Coccia Realty (Better Homes & Gardens) - Kearny second location",
       "subtitle": "Jan R. Kwapniewski · President / Owner",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -20450,7 +20421,8 @@
       },
       "channels": {
         "email": "jan@cocciarealty.com",
-        "phone": "201-997-7000"
+        "phone": "201-997-7000",
+        "phone_verified": true
       },
       "notes": "Secondary office - same DM. Do not double-count owner. · Signal: Same owner as primary Coccia row; multi-location BHGRE; buyer-rep mandate (2026) · src: https://cocciarealty.com/ · BMW fit 4 / signal 2 / reach 4 · Kearny, NJ",
       "created": "2026-08-04",
@@ -20730,7 +20702,8 @@
         "reason": ""
       },
       "channels": {
-        "phone": "845-222-2909"
+        "phone": "845-222-2909",
+        "phone_verified": true
       },
       "notes": "Same office; second DM | phone_source: Compass agent page · Signal: Same as above · src: https://storyresidential.com/team · Hoboken NJ 07030, NJ",
       "created": "2026-08-04",
@@ -21166,7 +21139,7 @@
       },
       "channels": {
         "phone": "201-518-0900",
-        "linkedin": "https://www.linkedin.com/in/robert-viggiano-977b592/"
+        "phone_verified": true
       },
       "notes": "Second DM at Sunnyside | phone_source: company website · Signal: Same as above · src: https://sunnysidetitle.com/ · Hackensack NJ 07601, NJ",
       "created": "2026-08-04",
@@ -21291,7 +21264,8 @@
       },
       "channels": {
         "phone": "201-876-2929",
-        "linkedin": "https://www.linkedin.com/in/tina-shah-97a79256/"
+        "linkedin": "https://www.linkedin.com/in/tina-shah-97a79256/",
+        "phone_verified": true
       },
       "notes": "Same as primary row - kept for DM-direct outreach | phone_source: company website · Signal: Independent JC mortgage broker · src: https://www.getheritageloans.com/team · Jersey City NJ 07307, NJ",
       "created": "2026-08-04",
@@ -21818,7 +21792,8 @@
         "reason": ""
       },
       "channels": {
-        "phone": "855-751-7100"
+        "phone": "855-751-7100",
+        "phone_verified": true
       },
       "notes": "Founder direct via main line | phone_source: company website · Signal: FinCEN RRE readiness · src: https://tworiverstitle.com/contact-us/ · Jersey City NJ, NJ",
       "created": "2026-08-04",
@@ -25793,7 +25768,8 @@
       },
       "channels": {
         "email": "guessed",
-        "phone": "(973) 226-6555"
+        "phone": "(973) 226-6555",
+        "phone_verified": true
       },
       "notes": "Signal: fortunetitle.com/our-leaders + ALTA member profile + BBB https://fortunetitle.com/our-leaders/ · src: 5 · BMW fit 3 / signal 4 / reach 0 · Roseland (Essex), NJ",
       "created": "2026-08-04",
@@ -25803,7 +25779,7 @@
       "id": "kza-realty-group",
       "title": "KZA Realty Group",
       "subtitle": "Kathy Zamechansky · Owner & President",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -25825,7 +25801,8 @@
       },
       "channels": {
         "email": "kzama@aol.com",
-        "phone": "347-386-9452"
+        "phone": "347-386-9452",
+        "phone_verified": true
       },
       "notes": "Owner/Pres Kathy Zamechansky (35yr, ex-BMAR president). Direct cell 347-386-9452, email verified; office 718-829-5775. DATED expansion. Bronx=NOT in master. Net-new vs master. · Signal: Bronx CRE brokerage+consulting announced Westchester-County expansion = growth/new compliance surface; + FARE Act exposure (2025-01-01) · src: patch.com expansion + kzarealty.com + LoopNet · BMW fit 4 / signal 3 / reach 5 · Bronx, NY",
       "created": "2026-08-04",
@@ -25835,7 +25812,7 @@
       "id": "r2m-realty-ready-to-move",
       "title": "R2M Realty (Ready to Move)",
       "subtitle": "Kenyatta Jones-Arietta · Broker/Owner & Founder",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -25867,7 +25844,7 @@
       "id": "mig-real-estate-marin-investment-group",
       "title": "MIG Real Estate (Marin Investment Group)",
       "subtitle": "Anthony Marin · Founder / Broker",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -25926,6 +25903,696 @@
       "notes": "Owner Stuart Davis (BoR), 2nd-gen (mother Rollie Davis founded). LeadingRE member. Multi-source. Middlesex=master-light. office line. · Signal: 'NJ's premier independent brokerage'; offices East Brunswick (Middlesex)+Asbury Park (Monmouth); NAR/CPEA buyer-rep written-agreement mandate (NJ eff Aug-2024; NJMLS $250 noncompliance fine) - per-deal compliance paperwork = Deal Desk / Compliance Co-Pilot wedge (2026-06-05) · src: davisrealtors.net + leadingre.com + bbb.org · BMW fit 4 / signal 2 / reach 4 · East Brunswick, NJ",
       "created": "2026-08-04",
       "updated": "2026-08-04"
+    },
+    {
+      "id": "jj-elek-realty-co",
+      "title": "J.J. Elek Realty Co.",
+      "subtitle": "James J. Elek · Founder / Broker of Record",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-08-11-nj-brokerage-permit-sweep",
+      "priority": null,
+      "qual": {
+        "fit": 44,
+        "intent": 0,
+        "score": 44,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "732-634-9100"
+      },
+      "notes": "Roster verified by BMW directly 2026-08-11: 6 named staff on /staff (Elek BoR, Constance Elek President, Felix Santana Manager/Broker Assoc, + 3 ops) and ~26 producing agents on /agents. 117 Main St, Woodbridge 07095. Non-franchise. Middlesex County. Secondary DM: Constance Elek, President. Ops user: Diana Acevedo, Controller. No email found on site - Hunter/Apollo enrichment required before any email-led sequence. · Signal: name-only (no dated signal). STRUCTURAL QUALIFIER: only firm in this batch with a staffed non-producing back office - Diana Acevedo (Controller), Yamari Pacheco and Marielis Fana (Office Assistants). Proves an existing ops budget line and gives Permit Sweep a day-one user who is not the broker. · src: https://www.jjelekrealty.com/staff (fetched 2026-08-11) · BMW fit 5 / signal 3 / reach 4 · Woodbridge, NJ",
+      "created": "2026-08-12",
+      "updated": "2026-08-12"
+    },
+    {
+      "id": "central-property-realtors",
+      "title": "Central Property Realtors",
+      "subtitle": "Carla Forte · Broker / Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-08-11-nj-brokerage-permit-sweep",
+      "priority": null,
+      "qual": {
+        "fit": 42,
+        "intent": 0,
+        "score": 42,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "973-539-7100"
+      },
+      "notes": "Roster counted by BMW directly 2026-08-11: 21 people, all producing (Sales Associate / Broker Sales Associate / Referral Agent). 17 Pine Street, Morristown 07960. No named ops seat - broker/owner is the coordinator. Morris County. An earlier sweep reported '2 agents' for this firm; that is WRONG - corrected to 21 on a direct roster read. No email on site. · Signal: name-only (no dated signal). Structural: publishes a tight 5-town farm list (Bernardsville, Harding Township, Madison, Morristown, Morris Township) - all in Morris County, which Mercedes verified at ZERO of 39 towns determined for resale-CCO. TownDesk has literally nothing to say here; Permit Sweep works regardless of the town's CCO posture. · BMW fit 5 / signal 2 / reach 4 · Morristown, NJ",
+      "created": "2026-08-12",
+      "updated": "2026-08-12"
+    },
+    {
+      "id": "fox-and-foxx-realty-llc",
+      "title": "Fox and Foxx Realty, LLC",
+      "subtitle": "Donald Weingart · Broker of Record",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-08-11-nj-brokerage-permit-sweep",
+      "priority": null,
+      "qual": {
+        "fit": 42,
+        "intent": 0,
+        "score": 42,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "732-486-3444"
+      },
+      "notes": "Roster verified by BMW directly 2026-08-11: 18 named agents + Donald Weingart as Broker. 940 Amboy Ave Ste 102, Edison 08837. Principals Bob Foxx and Steve Fox (partnership since 1992). Published towns: Edison, Metuchen, Woodbridge, Perth Amboy, Westfield, Princeton. No named ops seat. Middlesex County. info@foxandfoxxrealty.com is a generic inbox, not a DM address. · Signal: name-only (no dated signal). Structural: runs sister companies in land surveying and TITLE INSURANCE (Fox & Foxx Development) - already owns the adjacent closing workflow, so the open-permit punch list plugs into a process they control end to end. Publishes a 6-town farm list. · BMW fit 5 / signal 2 / reach 4 · Edison, NJ",
+      "created": "2026-08-12",
+      "updated": "2026-08-12"
+    },
+    {
+      "id": "kurgan-bergen-realtors",
+      "title": "Kurgan-Bergen Realtors",
+      "subtitle": "Peter Garabedian · President / Broker of Record",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-08-11-nj-brokerage-permit-sweep",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "201-939-6200"
+      },
+      "notes": "Verified by BMW directly 2026-08-11 (HTTP-only site; unreachable via WebFetch, pulled with curl). 41 Park Avenue, Rutherford 07070. Owners Peter Garabedian (President-Broker) and Gene Rochat (Sales Manager) bought the firm from Fred P. Kurgan in 1978. Self-describes as Rutherford's largest independent brokerage. Secondary DM with a VERIFIED DIRECT CELL: Gene Rochat 201-390-6563. Published towns: Clifton, East Rutherford, Hackensack, Hasbrouck Heights, Kearny, Lyndhurst, North Arlington, Nutley, Paramus, Passaic, Ridgewood, Rutherford, Secaucus, Teaneck, Wallington, Wood Ridge. Real published inbox info@kurgan-bergen.com is generic, not a DM address. ONLY Bergen County row in this batch. · Signal: name-only (no dated signal). Structural: publishes a 16-town community list that includes PARAMUS and PASSAIC CITY - both confirmed resale-CCO towns - plus Teaneck, Ridgewood and Clifton, which are undetermined. One firm, 16 municipalities, at least two distinct CCO regimes. Founded 1946; site still runs a 'Celebrating our 70th Anniversary' banner (i.e. last refreshed ~2016) on HTTP-only ColdFusion - no in-house tech function. · BMW fit 4 / signal 2 / reach 4 · Rutherford, NJ",
+      "created": "2026-08-12",
+      "updated": "2026-08-12"
+    },
+    {
+      "id": "rosa-agency-realty-devore-rosa",
+      "title": "Rosa Agency Realty (Devore-Rosa)",
+      "subtitle": "Manuel Rosa Sr. · Founder / Principal",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-08-11-nj-brokerage-permit-sweep",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "973-699-2260"
+      },
+      "notes": "Roster verified by BMW directly 2026-08-11 - 14 named agents each with a published direct mobile. HQ 360 Lafayette St, Newark 07105 (973-589-7550); Belleville branch 18-20 Bloomfield Ave (973-751-1000). Founded 1976. BROKER OF RECORD IS NOT PUBLISHED on the site - Manuel Rosa Sr. is the named founder and is shipped as the principal DM; Manuel Rosa Jr. (973-751-1000) is the second-generation principal and the alternate DM. Confirm BoR on the NJ REC registry before the call. Phone marked verified because 973-699-2260 is Rosa Sr.'s own published direct line. Essex County - Newark is in the target footprint. · Signal: name-only (no dated signal). Structural: 5 offices (Newark HQ, Belleville, Union, Hillside, Kearny) across Essex, Union and Hudson counties on a 14-agent roster - the highest municipality-per-agent ratio in the batch, which is exactly where per-file municipal lookup cost concentrates. · src: https://rosaagencyrealty.com/our-agents/ (fetched 2026-08-11) · BMW fit 4 / signal 2 / reach 4 · Newark, NJ",
+      "created": "2026-08-12",
+      "updated": "2026-08-12"
+    },
+    {
+      "id": "florostone-realty-inc",
+      "title": "FloroStone Realty Inc.",
+      "subtitle": "Grisela Flores · Broker of Record / CEO",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-08-11-nj-brokerage-permit-sweep",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "908-445-5339"
+      },
+      "notes": "Roster verified by BMW directly 2026-08-11: 9 named people, all licensed (individual NJ license numbers published). 429 Chestnut St, Roselle Park 07204. Firm lic. 1539648; Flores lic. 792631. No named ops seat - broker/CEO is the coordinator. Union County. No email on site. · Signal: name-only (no dated signal). Structural: publishes a 5-town farm (Newark, Elizabeth, Roselle, Linden, Edison) spanning four counties - Union, Essex, Bergen and Middlesex - on nine agents. Elizabeth and Newark are dense older housing stock where open-permit history is deepest. · src: https://florostone.com/team (fetched 2026-08-11) · BMW fit 4 / signal 2 / reach 4 · Roselle Park, NJ",
+      "created": "2026-08-12",
+      "updated": "2026-08-12"
+    },
+    {
+      "id": "your-town-realty",
+      "title": "Your Town Realty",
+      "subtitle": "Ronnie Glomb · Broker / Owner (title single-source)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-08-11-nj-brokerage-permit-sweep",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "973-865-5050"
+      },
+      "notes": "Roster verified by BMW directly 2026-08-11: 8 licensed (Aussem, Butt, Carrillo, Glomb, Starcke, Tomlin, Trematore, Tucci). 5 Maple Ave, Morristown 07960. WARNING: the firm's own contact page lists Ronnie Glomb only as 'Real Estate Agent'; his Broker/CEO title is SINGLE-SOURCE from third-party bios - confirm on the NJ REC registry before opening with a title. Second published number 866-295-3322 (toll-free) appears in the footer - reconcile before dialing. Published towns: Morristown, Livingston, Mendham, Randolph, Roxbury. Morris County. · Signal: name-only (no dated signal). Structural: the published 5-town farm includes LIVINGSTON, the one town Mercedes confirmed at A-confidence as SMOKE-ONLY - no CO required for a sale - where the township itself still tells sellers to check for open permits because they 'slow the process of selling your home'. This is the cleanest Permit-Sweep-without-TownDesk account in the batch. · BMW fit 4 / signal 2 / reach 3 · Morristown, NJ",
+      "created": "2026-08-12",
+      "updated": "2026-08-12"
+    },
+    {
+      "id": "jersey-success-realty",
+      "title": "Jersey Success Realty",
+      "subtitle": "Jeff Denholtz, GRI · Broker & Founder",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-08-11-nj-brokerage-permit-sweep",
+      "priority": null,
+      "qual": {
+        "fit": 30,
+        "intent": 0,
+        "score": 30,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "973-691-0022"
+      },
+      "notes": "Phone and address verified by BMW directly 2026-08-11 (389 US-46, Budd Lake 07828). Broker name and the 9-licensee count came from the firm's own agents page via the county sweep, not re-fetched by BMW - treat the count as one-source. No named ops seat. No itemized town list published. Morris County. · Signal: name-only (no dated signal). Structural: self-describes as 'the oldest and most experienced real estate company in Mount Olive Township' and works a Morris/Sussex/Warren spread - three counties, all outside any verified CCO dataset. · BMW fit 3 / signal 2 / reach 4 · Budd Lake (Mount Olive Twp), NJ",
+      "created": "2026-08-12",
+      "updated": "2026-08-12"
+    },
+    {
+      "id": "all-jersey-realty-inc",
+      "title": "All Jersey Realty, Inc.",
+      "subtitle": "Manuela Carvalho · Broker of Record / Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-08-11-nj-brokerage-permit-sweep",
+      "priority": null,
+      "qual": {
+        "fit": 30,
+        "intent": 0,
+        "score": 30,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "908-810-1811 ext. 103"
+      },
+      "notes": "Verified by BMW directly 2026-08-11. 1200 Morris Avenue, Union 07083. AGENT COUNT UNCONFIRMED - the site publishes no roster and refers only to 'my team and I', so the 8-60 band could NOT be confirmed; shipped on ops-heaviness (16-town farm) not headcount. Ext. 103 is Carvalho's published extension, not a separate direct dial. No named ops seat. Union County. · Signal: name-only (no dated signal). Structural: publishes the LONGEST explicit municipality list in the batch - 16 named Union County municipalities plus seven counties (Union, Essex, Middlesex, Monmouth, Ocean, Bergen, Hudson). Sixteen towns, sixteen independently authored resale regimes, and no roster page means no one but the broker is doing the lookups. · src: https://www.alljerseyhomes.net/ (fetched 2026-08-11) · BMW fit 3 / signal 2 / reach 4 · Union, NJ",
+      "created": "2026-08-12",
+      "updated": "2026-08-12"
+    },
+    {
+      "id": "app-realty-nj-app-realty-llc",
+      "title": "APP Realty NJ (APP Realty LLC)",
+      "subtitle": "Ernest 'Ernie' Polej · Broker of Record",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-08-11-nj-brokerage-permit-sweep",
+      "priority": null,
+      "qual": {
+        "fit": 28,
+        "intent": 0,
+        "score": 28,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "973-641-2664"
+      },
+      "notes": "Broker of Record and phone verified by BMW directly on the firm's own site 2026-08-11. 151 Rt 10 East Suite 106, Succasunna 07876. AGENT COUNT UNCONFIRMED - no team page exists (sub-pages 404), so the 8-60 band could NOT be confirmed. No named ops seat. No published town list. Morris County. Ranks low deliberately. · Signal: name-only (no signal). Structural only: states coverage across 'North, Central and South NJ' with no named towns - a statewide-claim shop with no published roster is the profile where per-file municipal lookup is entirely in one person's head. · src: https://www.apprealtynj.com/ (fetched 2026-08-11) · BMW fit 3 / signal 1 / reach 4 · Succasunna (Roxbury Twp), NJ",
+      "created": "2026-08-12",
+      "updated": "2026-08-12"
+    },
+    {
+      "id": "arcadia-realtors",
+      "title": "Arcadia REALTORS",
+      "subtitle": "Richard Leonard · Broker / Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-08-11-nj-brokerage-permit-sweep",
+      "priority": null,
+      "qual": {
+        "fit": 20,
+        "intent": 0,
+        "score": 20,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "973-228-7060"
+      },
+      "notes": "Name and phone read off the firm's own site header by BMW 2026-08-11; the site is JavaScript-only and no roster, town list or ops seat could be rendered. AGENT COUNT UNCONFIRMED - 8-60 band NOT confirmed. Roseland, Essex County. Shipped as a name with a number, not a meeting - qualify size on the call. Ranks low deliberately. · Signal: name-only (no signal). · BMW fit 2 / signal 1 / reach 3 · Roseland, NJ",
+      "created": "2026-08-12",
+      "updated": "2026-08-12"
+    },
+    {
+      "id": "hills-realty",
+      "title": "Hills Realty",
+      "subtitle": "Peter Cagnassola · Broker / Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-08-11-nj-brokerage-permit-sweep",
+      "priority": null,
+      "qual": {
+        "fit": 20,
+        "intent": 0,
+        "score": 20,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "908-658-3400"
+      },
+      "notes": "Broker-owner name, phone and town list verified by BMW directly 2026-08-11. EXACT HQ STREET ADDRESS NOT PUBLISHED - county assigned as Somerset from the stated farm area, not from a published address. AGENT COUNT UNCONFIRMED and the shop reads as very small, possibly BELOW the 8-agent floor - shipped flagged, not asserted. Only Somerset County row in this batch. Most recent dated site content is a syndicated blog post from Aug 2023. Ranks last deliberately. · Signal: name-only (no signal). Structural: publishes an explicit farm list (Bernards Township, Hills Highlands, Hills Village, Hills Village North, Branchburg, Bridgewater, Bedminster) - a townhome/HOA-heavy Somerset farm where open permits on unit alterations are common. · src: https://hillsrealty.com/ (fetched 2026-08-11) · BMW fit 2 / signal 1 / reach 3 · Bernards Twp / Basking Ridge area, NJ",
+      "created": "2026-08-12",
+      "updated": "2026-08-12"
+    },
+    {
+      "id": "wardell-realty-inc",
+      "title": "Wardell Realty Inc.",
+      "subtitle": "Joseph A. Pinto · Broker - Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-08-11-nj-brokerage-permit-sweep",
+      "priority": null,
+      "qual": {
+        "fit": 50,
+        "intent": 0,
+        "score": 50,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "joseph.pinto@wardellrealty.com",
+        "phone": "201-657-9467"
+      },
+      "notes": "NET-NEW this run. 1092 Blanch Ave Norwood 07648 (HQ) + 2nd office 180 North Washington Ave Bergenfield 07621. Firm founded 1938; Pinto in real estate since 1969. Roster + phone + email read off https://wardellrealty.com/our-agents/ by BMW directly 2026-08-12 - every agent publishes a direct dial and a firstname.lastname@wardellrealty.com address, so both phone and email are VERIFIED not pattern-matched. Rare in this cohort. Farm towns published: Allendale, Alpine, Cresskill, Dumont, Emerson, Englewood, Hackensack, Hillsdale, Mahwah, Montvale, New Milford, Northvale, Norwood, Oradell, Paramus, Park Ridge, Ramsey, Ridgewood, River Edge, River Vale, Teaneck, Washington Twp, Westwood (+ Hoboken/JC/Weehawken). SECOND dated trigger in the same farm: Allendale Ord. 26-16 adopted 2026-07-16 amending Ch 100-3 construction permit fees (https://ecode360.com/AL0255/laws). No LinkedIn /in/ identity-matched - blank, not guessed. Non-franchise. Bergen County. · Signal: 2025-03-05 - CRESSKILL (published farm town) amended Ch 207 Art III Certificates of Occupancy and Resale/Rental Certificates by Ord. No. 25-04-1660; the amendment to Sec. 207-31 installed a LEAD-TIME-TIERED resale-certificate fee: $100 if requested >10 business days before inspection / $125 at 4-10 days / $150 at fewer than 4 days / $50 reinspection. The town now literally prices late scheduling. · src: https://ecode360.com/41836408 (Sec. 207-31 fetched by BMW 2026-08-12) · BMW fit 5 / signal 5 / reach 5 · Norwood, NJ",
+      "created": "2026-08-15",
+      "updated": "2026-08-15"
+    },
+    {
+      "id": "orange-key-realty",
+      "title": "Orange Key Realty",
+      "subtitle": "Michael Matthews · Broker/Owner (NJ lic. 0338854)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-08-11-nj-brokerage-permit-sweep",
+      "priority": null,
+      "qual": {
+        "fit": 50,
+        "intent": 0,
+        "score": 50,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "732-742-2570"
+      },
+      "notes": "NET-NEW this run. 863 Georges Rd, Monmouth Junction 08852. Co-owner: Ofir Hillel, Broker/Owner (NJ lic. 0235299), cell 908-720-2303 verified. Office main 732-853-1896. LONGEST published farm list ever recorded by BMW: 137 named municipalities across Middlesex/Monmouth/Somerset/Union - the single best Permit Sweep qualifier in the corpus, because 137 towns is 137 independently authored resale regimes. Roster + phones fetched from https://www.orangekeyrealty.com/agents.php on 2026-08-12 (site 200/271KB); a later re-fetch by BMW hit a Cloudflare 403 rate-limit, so contact fields are SINGLE-SOURCE off that one live pull - re-confirm on dial. Independent, est. 2007, GSMLS + All Jersey MLS. Live /recruit.php recruiting page (\"SURPLUS OF BUYER AND SELLER LEADS\") but UNDATED - not counted as a signal. No LinkedIn /in/ identity-matched. Middlesex County. · Signal: 2026-07-07 / 2026-07-20 / 2026-07-22 - FIVE towns on this firm's published 137-town farm amended permit, inspection or property-maintenance code inside 2026: Highland Park Ord. 26-2132 (2026-07-07, \"AN ORDINANCE AMENDING CHAPTERS 135 AND 303 ... TO ADJUST FEES ... fees for inspections and permits\"); Milltown Ord. 26-1590 (2026-07-20, administrative fees for ALL subcodes); Long Branch Ord. O-16-26 (2026-07-22, adoption of the 2021 International Property Maintenance Code); Bernardsville Ord. 2026-2042 (2026-03-23, CCO fee exemption); Howell Ord. O-26-16 (2026-06-23, per-day fines for continuing housing/rental-code violations). · BMW fit 5 / signal 5 / reach 5 · Monmouth Junction (South Brunswick Twp), NJ",
+      "created": "2026-08-15",
+      "updated": "2026-08-15"
+    },
+    {
+      "id": "patrick-parker-realty",
+      "title": "Patrick Parker Realty",
+      "subtitle": "Patrick Parker · Broker / Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-08-11-nj-brokerage-permit-sweep",
+      "priority": null,
+      "qual": {
+        "fit": 42,
+        "intent": 0,
+        "score": 42,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "201-788-6182"
+      },
+      "notes": "NET-NEW this run. 523 Main St, Bradley Beach 07720 + 2nd office 2000 Bellmore St, Oakhurst (Ocean Twp) 07755. Self-describes verbatim as \"an independent real estate brokerage on the Jersey Shore\" - BMW re-read this on https://www.patrickparkerrealty.com/agents/ 2026-08-12, along with Parker's published 201-788-6182. Main lines 732-455-5252 (Bradley Beach) / 732-538-8826 (Oakhurst). NO ops/transaction-coordinator seat on the roster - the broker-owner absorbs the coordination load. Farm: Asbury Park, Avon By The Sea, Belmar, Bradley Beach, Eatontown, Fair Haven, Little Silver, Long Branch, Monmouth Beach, Neptune, Ocean Grove, Oceanport, Ocean Twp, Rumson, Sea Bright, Sea Girt, Spring Lake, Tinton Falls, Wall Twp. Publishes a dated blog (most recent 2026-07-29) but every post is lifestyle content - NOT counted as a signal. No LinkedIn /in/ identity-matched. Monmouth County. · Signal: 2026-07-22 - LONG BRANCH (published farm town) adopted Ord. No. O-16-26, \"Property Maintenance: Adoption of 2021 International Property Maintenance Code Amendment Ch 262 Art II.\" Three weeks old. A wholesale property-maintenance code replacement resets the standard every pre-listing punch list in that town has to be written against. · BMW fit 4 / signal 4 / reach 5 · Bradley Beach, NJ",
+      "created": "2026-08-15",
+      "updated": "2026-08-15"
+    },
+    {
+      "id": "fast-track-real-estate-co-llc",
+      "title": "Fast Track Real Estate Co. LLC",
+      "subtitle": "Marie Kahvajian · Broker / Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-08-11-nj-brokerage-permit-sweep",
+      "priority": null,
+      "qual": {
+        "fit": 44,
+        "intent": 0,
+        "score": 44,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "201-445-2000"
+      },
+      "notes": "NET-NEW this run. 50 N Franklin Turnpike Ste 209, Ho-Ho-Kus 07423 - RELOCATED from 24 Wyckoff Ave, Waldwick; the Ho-Ho-Kus address first appears in a Wayback snapshot 2026-02-13, but the exact move date could NOT be pinned so it is not sold as the signal. DM names re-confirmed by BMW on the live homepage 2026-08-12: \"Marie Kahvajian | Broker | Owner\" and \"Nicole Kahvajian | Broker Manager\". Founded 2013; 100% woman-owned, WOSB/SBA certified; 30+ yrs in the Saddle River Valley. Second DM: Nicole Kahvajian, Broker Manager / REO Director, LinkedIn https://www.linkedin.com/in/nicole-kahvajian-0a8606150 (identity-matched). Marie's LinkedIn not found - blank, not guessed. Email obfuscated site-wide ([email protected]) so NO email captured - do not pattern-guess. Farm: Upper Saddle River, Franklin Lakes, Ridgewood, Paramus, Englewood, River Vale, Montvale, Bergenfield + Wayne, Montclair, Kinnelon, North Haledon. Non-franchise. Bergen County. · Signal: 2026-01-20 to 2026-08-06 - FIRM-LEVEL (the only firm-level dated signal in the batch): relaunched website plus a biweekly content engine, 26 dated posts running 2026-01-20 through 2026-08-06, confirmed off the firm's own blog sitemap. Two of those posts are operationally revealing: 2026-07-02 \"finding as-is and investment opportunities near Wayne NJ\" and 2026-07-16 \"how a local REO broker manages assets around Montclair.\" They are actively working AS-IS / REO / distressed inventory in WAYNE - the one NJ town whose CCO clock does not start until every open permit is closed. Highest open-permit-risk stock in the highest open-permit-gated town in the footprint. · BMW fit 5 / signal 4 / reach 3 · Ho-Ho-Kus, NJ",
+      "created": "2026-08-15",
+      "updated": "2026-08-15"
+    },
+    {
+      "id": "petra-best-realty-llc",
+      "title": "Petra Best Realty LLC",
+      "subtitle": "Enrique Hernandez · Broker of Record / Founder-Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-08-11-nj-brokerage-permit-sweep",
+      "priority": null,
+      "qual": {
+        "fit": 44,
+        "intent": 0,
+        "score": 44,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "ehernandez@petrabestrealty.com",
+        "phone": "732-841-7029",
+        "linkedin": "https://www.linkedin.com/in/enrique-hernandez-6b287716/"
+      },
+      "notes": "NET-NEW this run. 329 Smith Street, Perth Amboy 08861 + 2nd office 165 New Brunswick Ave, Hopelawn (Woodbridge Twp). Roster, title, direct phone and email ALL re-read by BMW off https://petrabestrealty.com/agents/ on 2026-08-12 (copyright 2026 on page): 'Enrique Hernandez | Broker/Owner | ehernandez@petrabestrealty.com | Office Phone: 732.841.7029 | Cell Phone: 732.841.7029' - office and cell are the same number, so it IS his direct line. Secondary DM: Anthony Hernandez, Broker Manager, cell 732-331-0300, ahernandez@petrabestrealty.com. THIS IS THE J.J. ELEK QUALIFIER REPEATING: 2 named non-producing ops staff (Yadelin Amendola, Fernanda Lara) on a 35-agent roster = a day-one Permit Sweep user who is not the broker, and proof of an existing ops budget line. Only the second such firm found in ~200 screened. Incorporated Sept 2007, MBE, NJ Assoc. of Realtors. Farm list is vague (\"Monmouth Junction, Middlesex, Ocean City, Morris, Essex, Union City, Central NJ\") - no clean town-ordinance match, which is the only reason signal is 2. Non-franchise. Middlesex County. · Signal: name-only (no firm- or town-specific dated signal). Carries the STATEWIDE spine only - P.L. 2025 c.19 (approved 2025-02-03) + DCA guidance published 2026-01-28. · BMW fit 5 / signal 2 / reach 5 · Perth Amboy, NJ",
+      "created": "2026-08-15",
+      "updated": "2026-08-15"
+    },
+    {
+      "id": "driftwood-real-estate-group",
+      "title": "Driftwood Real Estate Group",
+      "subtitle": "Susan Ashmore Montanti · Broker / Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-08-11-nj-brokerage-permit-sweep",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "susanmontanti@gmail.com",
+        "phone": "732-888-0041",
+        "linkedin": "https://www.linkedin.com/in/susanashmoremontanti/"
+      },
+      "notes": "NET-NEW this run. 158 Main Street, Keyport 07735 - address, main line 732-888-0041 and firm inbox TeamMontanti@gmail.com re-read by BMW off https://www.driftwoodrealestatenj.com/team-members/ on 2026-08-12. PHONE DISCIPLINE NOTE: a possible direct line 732-895-5923 was reported but the firm's own roster renders it TRUNCATED ('732-895-592'); rather than reconstruct a digit, the main line ships as main-line and the possible direct is recorded here for Kenneth to try second. Never fabricate a number. HAS A NAMED OPS SEAT: Nina Honningsvaag, Realtor / Office Administrator, direct 732-239-2090 - the third such seat found in ~200 firms and a day-one Permit Sweep user. Christian Montanti (40 yrs construction background) also on roster. Independent boutique opened ~2022. Farm: Union Beach, Middletown, Highlands, Long Branch, Aberdeen, Hazlet, Holmdel, Matawan, Keyport. Non-franchise. Monmouth County. · Signal: 2026-07-22 - LONG BRANCH (published farm town) adopted Ord. No. O-16-26 adopting the 2021 International Property Maintenance Code (Ch 262 Art II). Three weeks old. · src: https://ecode360.com/LO1625/laws (ledger fetched by BMW 2026-08-12) · BMW fit 4 / signal 3 / reach 4 · Keyport, NJ",
+      "created": "2026-08-15",
+      "updated": "2026-08-15"
+    },
+    {
+      "id": "richard-i-wood-agency",
+      "title": "Richard I. Wood Agency",
+      "subtitle": "Lisa D. Smith · Broker of Record AND Office Manager",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-08-11-nj-brokerage-permit-sweep",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "732-223-3333"
+      },
+      "notes": "NET-NEW this run. 535 East Main Street, Manasquan 08736. UNIQUELY CLEAN TARGET: Lisa D. Smith holds the Broker of Record licence AND the Office Manager seat in one person - BMW read this verbatim off https://woodagencyhomes.com/en/about-us-1 on 2026-08-12: 'Lisa D. Smith, The Wood's daughter and the Broker of Record operates the agency and is the Office Manager.' One decision-maker, no gatekeeper, and she personally owns the coordination work Permit Sweep replaces. Family-owned since 1953; her three children (Justin L. Smith, Lauren D. Colligan, Kyle Janelli) are on the roster. AGENT COUNT UNCONFIRMED - the /agents page is a landing page with no roster; third-party directories suggest ~8, at or below the floor. NO DIRECT DIAL PUBLISHED anywhere on the site - main line only, and BMW did not guess one. Email pattern appears in a third-party aggregator only; NOT shipped, because it is not published. Farm covers 33 named Monmouth municipalities. Non-franchise. Monmouth County. · Signal: 2026-07-22 and 2026-06-23 - TWO towns on this firm's published farm changed code in 2026: Long Branch Ord. O-16-26 (2026-07-22) adopting the 2021 International Property Maintenance Code, and Howell Ord. O-26-16 (2026-06-23) authorising PER-DAY fines for continuing violations of the Housing Code and Rental Property chapters - which converts an unresolved property-maintenance item from a one-time penalty into a daily meter. · BMW fit 4 / signal 3 / reach 3 · Manasquan, NJ",
+      "created": "2026-08-15",
+      "updated": "2026-08-15"
+    },
+    {
+      "id": "leconte-realty-corporation",
+      "title": "LeConte Realty Corporation",
+      "subtitle": "Susan LeConte · Broker / Owner & CEO (RE LIC #0569873)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-08-11-nj-brokerage-permit-sweep",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "sales@leconterealty.com",
+        "phone": "201-288-2000",
+        "linkedin": "https://www.linkedin.com/in/susanleconte/"
+      },
+      "notes": "NET-NEW this run. 200 Boulevard, Hasbrouck Heights 07604. DM name, title and licence number re-read by BMW off https://leconterealty.com/ on 2026-08-12: 'Susan LeConte | Broker/Owner | RE LIC #0569873'. 13 agents counted on the same page. NO DIRECT DIAL FOR SUSAN - her agent-page phone fields render as unfilled template placeholders ('3333333333', '6666666666'), so only the main line ships. Other agents DO publish direct dials (e.g. 201-315-6657) - do not misattribute one of those to her. LinkedIn /in/susanleconte/ is identity-matched (headline: 'CEO of LeConte Realty Corporation') - one of only three real /in/ profiles in the whole batch, so apex CAN route on this row. Farm (from their recurring market-report series): Hasbrouck Heights, Wood-Ridge, Rochelle Park, Lodi. NOTE: Hasbrouck Heights DID adopt Ord. 2598 on 2026-03-24 amending Property Maintenance, but BMW read the PDF and it governs FIRE HYDRANT CLEARANCE - deliberately NOT used. Non-franchise. Bergen County. · Signal: 2026-07-21 - LODI (published farm town) adopted Ord. No. 2026-15, a Fees Amendment (Ch 235 / Ch 526). WEAKEST dated signal in the batch and labelled as such: the ordinance also covers towing and storage, and BMW did not read the operative text, so the resale relevance is INFERRED from the ledger subject line, not confirmed. Secondary, firm-level and negative: the blog cadence stopped 2025-08-20 after running roughly monthly - a lapsed-marketing tell, not a growth signal. · BMW fit 4 / signal 2 / reach 4 · Hasbrouck Heights, NJ",
+      "created": "2026-08-15",
+      "updated": "2026-08-15"
+    },
+    {
+      "id": "two-river-realty-llc",
+      "title": "Two River Realty LLC",
+      "subtitle": "Philip VonSchondorf · Broker of Record / Owner (NJ Broker lic. 0903529)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-08-11-nj-brokerage-permit-sweep",
+      "priority": null,
+      "qual": {
+        "fit": 30,
+        "intent": 0,
+        "score": 30,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "732-842-3006"
+      },
+      "notes": "NET-NEW this run. 524 Prospect Avenue, Merrick Building 1st Floor, Little Silver 07739. DM name, title and broker licence 0903529 re-read by BMW off https://tworiverrealty.com/default.asp?f=meetouragents on 2026-08-12. PHONE DISCIPLINE NOTE - THIS IS WHY THE MAIN LINE SHIPS: a cell 732-233-9504 was reported for Philip, but on the live roster the string 732-674-8220 renders against BOTH Philip's block and James Reichard's, and a third number 732-610-1974 sits nearby. The per-person attribution is genuinely ambiguous on the page, so BMW refused to certify any of them as his direct dial and ships the office main line instead. Try 732-233-9504 second, knowing it is uncorroborated. Second broker: James Reichard, Broker Associate. Est. 2009. Farm: Little Silver, Red Bank, Fair Haven, Rumson, Sea Bright, Monmouth Beach, Shrewsbury, Oceanport, Long Branch, Colts Neck, Shadow Lake Village, Cheshire Square. Site carries an UNDATED '15 years in business' line (implies 2024, before the window) - not counted. No email published. Monmouth County. · Signal: 2026-07-22 - LONG BRANCH (published farm town) adopted Ord. No. O-16-26 adopting the 2021 International Property Maintenance Code (Ch 262 Art II). · src: https://ecode360.com/LO1625/laws (ledger fetched by BMW 2026-08-12) · BMW fit 3 / signal 3 / reach 3 · Little Silver, NJ",
+      "created": "2026-08-15",
+      "updated": "2026-08-15"
+    },
+    {
+      "id": "option-1-realty-group-llc",
+      "title": "Option 1 Realty Group LLC",
+      "subtitle": "Albert Zaccone · Broker of Record (Broker lic. #9134899)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-08-11-nj-brokerage-permit-sweep",
+      "priority": null,
+      "qual": {
+        "fit": 30,
+        "intent": 0,
+        "score": 30,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "973-591-9990",
+        "instagram": "https://www.instagram.com/option1realtygroup/"
+      },
+      "notes": "NET-NEW this run. 456 Washington St Suite 3, Newark 07102. Firm lic. #1328475. Roster of 14 counted on https://option1realtygroup.com/meet-the-team (fetched 2026-08-12): Zaccone (BoR) + Irena D Percia (Broker/Manager) + 12 sales associates. Second published number 201-815-1000 appears on Zaccone's own profile card but is NOT labelled a direct dial, so it also ships as main-line. IDENTITY RISK - FLAGGED, NOT RESOLVED, CONFIRM BEFORE OPENING WITH A TITLE: Albert Zaccone's LinkedIn (/in/albert-zaccone-27769b209/) places him at 'Cornerstone Residential and Commercial Realty LLC' in Wallington NJ, and he also surfaces on a Coldwell Banker agent page. He may be a broker-of-record-for-hire across multiple shops. LinkedIn field left BLANK deliberately because identity to Option 1 is not cleanly matched. Verify on the NJ REC registry. Live /join page ('NOW RECRUITING') but UNDATED - not counted as a signal. Sister company: Option 1 Group (construction/development). Non-franchise. Essex County. Only info@ published - no DM email. · Signal: 2026-07-24 - firm-level, marketing-activity only: the firm resumed active listing promotion on its own Instagram after a near-dormant 2024-25, posting 141 Lenox Avenue Irvington ($499,900) with an open house Sunday 26 July 1-4PM, listing agent Sonya Martin; most recent post 2026-08-10; community post 2026-06-19. Prior posts were 2025-07-11 then 2024-11-08, so the cadence ramp from June 2026 is the tell. HONEST LABEL: this is dated marketing activity, NOT an operations event - no dated hire, office move, award or press item was found. · src: https://www.instagram.com/option1realtygroup/ (fetched 2026-08-12) · BMW fit 3 / signal 3 / reach 3 · Newark, NJ",
+      "created": "2026-08-15",
+      "updated": "2026-08-15"
     }
   ]
 }

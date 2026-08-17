@@ -11,7 +11,7 @@ sourced: 2026-07-28
 first_touch: ""
 planned_first_touch: 2026-07-31
 last_touch: ""
-next_touch: 2026-07-31
+next_touch: 2026-08-13
 priority: medium
 pirate_overlap: false
 source_urls:
@@ -65,11 +65,19 @@ intros or money. Ever.
 ## Touchpoints
 
 - 2026-07-28 — Sourced by extro from TechCrunch coverage of the $17M raise. No contact yet.
+- 2026-08-11 — Follow-up trigger rewritten: absolute dates computed off a send that never happened, replaced with windows relative to the send moment. Draft body unchanged and still sendable. Send date restated 07-31 → 08-13. No contact made.
 
-## Draft — first touch (LinkedIn connection note or X DM, send 2026-07-31)
+## Draft — first touch (LinkedIn connection note, OVERDUE since 2026-07-31 — SEND 2026-08-13)
 
 **Channel — RESOLVED 2026-08-05. LinkedIn: `https://www.linkedin.com/in/fainur`.**
-**298 characters** (limit 300).
+**299 characters** (limit 300, re-counted from the file's own bytes 2026-08-11; the
+file previously said 298).
+
+> **⚠ This note is ONE character under the LinkedIn limit.** It sends as written — but
+> it has no margin at all. **Do not edit a single word of this draft without
+> re-counting it**, and if it ever needs a change, cut before adding. A 301-character
+> connection note is silently truncated or rejected by LinkedIn, which would turn the
+> best line in the message into a fragment.
 
 **Hook expiry: NONE — fixed 2026-08-06.** The note cited *"5M character profiles,"* a **live-counting growth number** on a growing product — the same decaying-claim class as `dean-curnutt.md`'s episode count, caught by the same sweep. Hedged to **`5M+`**, a floor claim that stays true as the number grows while preserving the whole point of the hook. **Standing rule: never cite a number that counts up.** Overdue since 07-31; this fix removes any penalty for that delay.
 
@@ -100,6 +108,13 @@ This resolves the channel differently from Quan because the retrieval *succeeded
 here. Quan was withdrawn on empty hands; Nur is unblocked on full ones. **The
 rule is the same rule; only the evidence differs.**
 
+**Evidence:**
+
+- work — Status AI announced $17M in combined seed and Series A funding on 2026-05-19, from Abstract, General Catalyst, Union Square Ventures, Y Combinator and LightShed Partners — https://techcrunch.com/2026/05/19/gamified-social-media-network-status-announces-17m-funding-to-help-usher-in-new-era-of-social-networking/ (retrieved 2026-08-10)
+- work — Platform reports 13 million worlds created and 5 million character profiles — https://techcrunch.com/2026/05/19/gamified-social-media-network-status-announces-17m-funding-to-help-usher-in-new-era-of-social-networking/ (retrieved 2026-08-10)
+- interest — Stated the product thesis in her own words: "the next generation doesn't want to watch stories. They want to engage with the stories and even live inside them." — https://techcrunch.com/2026/05/19/gamified-social-media-network-status-announces-17m-funding-to-help-usher-in-new-era-of-social-networking/ (retrieved 2026-08-10)
+- interest — On the audience that decides adoption: "Our early users were predominantly young women. And this has consistently been the audience that decides which platforms become culture." — https://techcrunch.com/2026/05/19/gamified-social-media-network-status-announces-17m-funding-to-help-usher-in-new-era-of-social-networking/ (retrieved 2026-08-10)
+
 > Fai — founder to founder, cold. I'm building an identity product (persona in, life system out), so Status is the closest working thing to my problem space. The number I keep staring at is 5M+ character profiles. My question is onboarding: how many personas does a user try before they commit to one?
 
 **Trade check:** no pitch, no intro request, no funding ask, no meeting ask.
@@ -113,11 +128,19 @@ a beta is the bad trade this network is most likely to make.
 
 ## Follow-up trigger
 
-**If no reply by 2026-08-21** (3 weeks) — **do not follow up.** She just closed
-a round and is hiring; silence is the expected outcome and a nudge from a cold
+**⚠ REWRITTEN 2026-08-11 — the window was anchored to a send that never happened.** It
+read *"If no reply by 2026-08-21 (3 weeks)"*, counted from the planned 07-31 send. The
+note has never gone out, so the stated three weeks would in practice have been ten
+days. The instruction here is *"do nothing,"* so the damage was smaller than on
+`emily-wood.md` — but it is the same defect and it is fixed the same way. See READ
+FIRST (6) in `areas/network/state.md`.
+
+**If no reply within 3 weeks of the note being sent** — **do not follow up.** She just
+closed a round and is hiring; silence is the expected outcome and a nudge from a cold
 freshman converts a neutral non-answer into a negative impression.
 
-**Re-engage instead on a real event**, no earlier than 2026-10-01, and only if
+**Re-engage instead on a real event**, no earlier than **10 weeks after the note is
+sent**, and only if
 one of these actually happens: Status ships a feature that touches the
 persona-commitment problem, she publishes or goes on a podcast about it, or
 Alt. Ego's beta is live and Kenneth can open with a finding of his own rather

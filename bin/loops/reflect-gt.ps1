@@ -71,13 +71,15 @@ try { $rb = ((Get-Content -LiteralPath $Rubric -Raw) -replace "^\xEF\xBB\xBF",""
       $critBlock = ($rb.criteria | ForEach-Object { "- {0}: {1}" -f $_.name, $_.guide }) -join "`n" } catch { }
 
 # --- 3. Existing lessons (dedup + header split) -----------------------------
-$headerLines=@(); $bullets=@()
-if (Test-Path -LiteralPath $Ledger) {
-  $seen=$false
-  foreach ($ln in (Get-Content -LiteralPath $Ledger -Encoding UTF8)) {
-    if ($ln -match '^\s*-\s*\[') { $seen=$true; $bullets += $ln } elseif (-not $seen) { $headerLines += $ln }
-  }
-} else { $headerLines = @("# Lessons","","## Lessons (newest first)") }
+# PHASE 2: read through ledger-lib; curate.ps1 owns every write to a ledger. The old
+# parser also matched the `## Retired` section and would have resurrected retired
+# lessons on the next age-capped rewrite.
+. (Join-Path $PSScriptRoot "lib\ledger-lib.ps1")
+$led = Read-Ledger $Ledger
+[void](Set-LedgerIds $led)
+if (-not $led.Exists) { $led.Header = @("# Lessons","","## Lessons (newest first)") }
+$ledgerView = Get-LedgerPrompt $led
+if (-not $ledgerView) { $ledgerView = "(none yet)" }
 
 # --- 4. Contrast winners vs duds -------------------------------------------
 $prompt = @"
@@ -94,7 +96,18 @@ $wBlock
 POSTS THAT BOOKED NONE:
 $dBlock
 
-Respond with ONLY the lesson(s), one per line, no bullets/dates/preamble, or exactly NONE.
+LESSONS ALREADY ON FILE (id, then how often the evidence has supported or undercut each):
+$ledgerView
+
+Judge these outcomes against the existing lessons FIRST. A lesson that keeps holding is worth more than a new phrasing of it, so prefer REINFORCE over ADD whenever these outcomes support something already on file.
+
+Respond with ONLY delta operations, one per line, pipe-delimited, no preamble:
+  REINFORCE  | <id> | <what in these outcomes supports it again>
+  CONTRADICT | <id> | <what these outcomes say instead>
+  RETIRE     | <id> | <why it should stop constraining drafts>
+  ADD        | <a concrete, FALSIFIABLE rule the next draft can apply, quoting the tell that proves it>
+
+An ADD must be one complete sentence ending in a period, under 400 characters. If these outcomes change nothing, respond with exactly: NONE
 "@
 
 $out=""
@@ -105,33 +118,29 @@ $ErrorActionPreference=$prev
 if ([string]::IsNullOrWhiteSpace($out)) { NoOp "reflector returned nothing" }
 
 $cands = $out.Trim() -split "`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ }
-$new=@()
+$deltas=@()
 foreach ($c in $cands) {
-  $l = $c -replace '\*\*','' -replace '^\s*-\s*','' -replace '^\[[^\]]*\]\s*',''
-  $l = ($l -replace '(?i)^\s*(new\s+lesson|lesson)\s*[:\-]\s*','')
+  $l = ($c -replace '\*\*','' -replace '^\s*-\s*','')
   $l = (ToAscii $l).Trim()
   if ($l -match '^\s*NONE\s*$') { continue }
   if ($l -match '(?i)^(error|api error|reached max turns|rate limit|overloaded|request failed)') { continue }
-  if ($l.Length -lt 25) { continue }
-  $new += "[GT] $l"
+  # Must be a delta op - prose is the model narrating, and narration became a lesson
+  # under the old newline-split parser.
+  if ($l -notmatch '^(ADD|REINFORCE|CONTRADICT|RETIRE)\s*\|') { continue }
+  $deltas += $l
 }
-if (-not $new) { NoOp "no honest ground-truth distinction found" }
+if (-not $deltas) { NoOp "no honest ground-truth distinction found" }
 
-# --- 5. Dedup, prepend, cap, write -----------------------------------------
-function Norm([string]$s){ (($s.ToLower() -replace '\[gt\]','') -replace '[^a-z0-9 ]','' -replace '\s+',' ').Trim() }
-$existingNorm = $bullets | ForEach-Object { Norm (($_ -replace '^\s*-\s*\[[^\]]*\]\s*','') -replace 'evidence.*$','') }
-$date = Get-Date -Format 'yyyy-MM-dd'
-$added=@()
-foreach ($n in $new) {
-  $nn = Norm $n
-  if ($existingNorm -contains $nn) { continue }
-  $added += "- [$date] $n"; $existingNorm += $nn
-}
-if (-not $added) { NoOp "all ground-truth lessons already on file" }
-$bullets = @($added) + $bullets
-if ($bullets.Count -gt $MaxLessons) { $bullets = $bullets[0..($MaxLessons-1)] }
-$body = ($headerLines -join "`n").TrimEnd() + "`n" + ($bullets -join "`n") + "`n"
-[System.IO.File]::WriteAllText((Resolve-Path -LiteralPath (Split-Path $Ledger)).Path + "\" + (Split-Path $Ledger -Leaf), $body, (New-Object System.Text.UTF8Encoding($false)))
-Write-Output ("reflect-gt: +{0} [GT] lesson(s) from {1} winner / {2} dud posts" -f $added.Count, $winners.Count, $duds.Count)
-$added | ForEach-Object { Write-Output "  $_" }
+# --- 5. Hand the deltas to the curator -------------------------------------
+# -FromGt: these are REAL outcomes (booked calls), so a CONTRADICT here retires a
+# conflicting judge-taste lesson outright. Delta goes via a FILE - `powershell -File`
+# cannot bind a [string[]] (memory/project_ps1_file_array_param_trap.md).
+$curate    = Join-Path $PSScriptRoot "curate.ps1"
+$deltaFile = Join-Path $env:TEMP ("gtcontent-delta-" + [guid]::NewGuid().ToString("N") + ".txt")
+[System.IO.File]::WriteAllText($deltaFile, (($deltas -join "`r`n") + "`r`n"), (New-Object System.Text.UTF8Encoding($false)))
+try {
+  & powershell -NoProfile -ExecutionPolicy Bypass -File $curate `
+      -Ledger $Ledger -DeltaFile $deltaFile -FromGt -Cap $MaxLessons
+} finally { Remove-Item -LiteralPath $deltaFile -Force -ErrorAction SilentlyContinue }
+Write-Output ("reflect-gt: {0} delta(s) from {1} winner / {2} dud posts" -f $deltas.Count, $winners.Count, $duds.Count)
 exit 0

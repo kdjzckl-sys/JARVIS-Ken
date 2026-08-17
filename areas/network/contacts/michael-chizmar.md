@@ -98,7 +98,18 @@ connection request needs no address, and there is no second channel to choose
 between. No email was retrieved and **none may be guessed**; do not construct a
 `palisadecapital.com` pattern. No pirate overlap. Nothing to check first.
 
-> Michael — Stillman '29, Math Finance, twenty minutes down Route 4. You went from junior trader in CooperNeff's convert arb group to running the book at Palisade. Converts are the one desk where the math I'm taking is the job. What did you have to learn that the math didn't cover?
+**Evidence:**
+
+- tie — Prior to Palisade he was a Junior Trader in the convertible arbitrage group and a Risk Analyst in the equity derivatives group at BNP Paribas/CooperNeff — https://palisadecapital.com/people/michael-chizmar (retrieved 2026-08-10)
+- move — Joined Palisade in 2006 and now manages all convertible securities trading operations — the junior-to-VP arc happened entirely in-house — https://palisadecapital.com/people/michael-chizmar (retrieved 2026-08-10)
+- role — Vice President, Convertible Strategies; owns investment and risk analysis for the Convertible Securities and Short Duration Bond strategies — https://palisadecapital.com/people/michael-chizmar (retrieved 2026-08-10)
+- firm — Palisade Capital Management sits at One Bridge Plaza North, Suite 1095, Fort Lee, New Jersey 07024 — https://palisadecapital.com/contact/ (retrieved 2026-08-10)
+
+*(Body corrected 2026-08-10 — "twenty minutes down Route 4" was a drive-time
+inference no page supports. Fort Lee is on the record; the route and the number
+were not.)*
+
+> Michael — Stillman '29, Math Finance, South Orange. You went from junior trader in CooperNeff's convert arb group to running all the convert trading at Palisade. Converts are the one desk where the math I'm taking is the job. What did you have to learn that the math didn't cover?
 
 **Why 2026-08-18:** the week of 08-17 holds only the Gormally send (08-17), so
 this keeps the two-sends-per-week cap and puts a day between two `s-and-t`

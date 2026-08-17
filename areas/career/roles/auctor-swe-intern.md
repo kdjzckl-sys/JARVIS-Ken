@@ -1,0 +1,198 @@
+---
+employer: Auctor
+role: Software Engineering Intern
+lane: ai
+status: open
+term: 10-12 weeks (season not stated)
+class_years: "stated: none"
+eligible: yes
+location: New York City — on-site 5 days/week
+opens: ""
+closes: rolling
+date_confidence: stated
+score: 74
+score_note: Class-agnostic and his exact stack (Python/TypeScript/LLMs), and Auctor's product is what Auctus sells commercially — but capped hard by on-site NYC 5 days/week against a full sophomore courseload, and the term/season is not stated anywhere in the posting.
+apply_url: https://jobs.ashbyhq.com/auctor/9d67c881-3ca7-4616-a059-e94c03e19607
+source_urls:
+  - https://api.ashbyhq.com/posting-api/job-board/auctor?includeCompensation=true
+lead_urls: []
+crm_link: ""
+packet: drafted
+sourced: 2026-08-08
+applied: ""
+revisit: ""
+---
+
+# Auctor — Software Engineering Intern
+
+## Why this fits (or doesn't)
+
+Auctor builds AI that automates documentation, discovery and decision-making for professional
+services and software implementation work. That is not adjacent to what Kenneth does — it *is*
+what Auctus Systems & Ops sells: AI infrastructure dropped into the operations of small and
+mid-market firms. He is simultaneously a plausible engineer and a practitioner of the exact
+problem, which is the same double-qualification that makes Junior a good fit.
+
+The stated bar is unusually favourable. The posting asks for "Solid programming foundations,"
+"Proficiency in Python and TypeScript (or a strong desire to learn)," "Curiosity about LLMs,
+vector databases, and scalable infra," and "A bias for action—hack first, polish second."
+There is **no degree requirement, no class year, no graduation date and no years-of-experience
+floor.** $80.00/hour.
+
+**The honest cap, and it is severe:** "Ability to work on-site in NYC at least 5 days/week."
+Against a full sophomore courseload that is close to impossible during a semester. The posting
+states a 10–12 week duration but **names no season or start date**, so whether this is a fall,
+spring or Summer 2027 seat is genuinely unknown. If it is Summer 2027 it is excellent. If it is
+this fall, he probably cannot take it. That single unknown is what holds the score at 74 rather
+than the mid-80s — and it is a question resolved by applying and asking, not by guessing.
+
+## Eligibility check
+
+**Class of 2029, entering sophomore year.** Eligibility is `stated: none` — the posting contains
+no class-year, graduation-date, degree or YOE language of any kind. Nothing excludes him. This
+is the class-agnostic rolling startup lane the board has repeatedly concluded is the only
+productive route in `ai`, and it is the second confirmed hit in that lane after Junior.
+
+Work authorization is not stated on this posting.
+
+## Referral path
+
+**None in CRM.** Grepped all 66 files in `areas/network/contacts/` for "Auctor" — zero matches.
+No ask generated; extro is 23 drafts deep unsent.
+
+## Packet
+
+**Time to submit: ~10 minutes.** Ashby form, CV upload, short answers below already written.
+
+### Resume bullets — use as-is
+
+- **Founder, Auctus Systems & Ops** — AI consulting practice implementing AI infrastructure into
+  small and mid-market operations. Ship production AI systems for paying clients; built the
+  entire sourcing, qualification and delivery stack myself.
+- **Founder, Alt. Ego** — identity-intelligence platform built end to end in **Next.js,
+  TypeScript, Node and Supabase**, with Python services and LLM-backed analysis behind it.
+  Architected and wrote the system myself; beta targeted 2026.
+- **Investment Banking Intern, Acquisition Network** — M&A deal sourcing across sectors. Screen
+  and qualify targets against investment criteria — document-heavy discovery work of exactly the
+  kind Auctor automates.
+- **Direct field sales, WOW** — carried a quota door to door. Comfortable owning the explanation
+  when a skeptical buyer wants to know why the thing works.
+- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), class of
+  2029 — 3.9 GPA.
+
+### Cover letter — paste
+
+> I sell what you build, so I already know where it breaks.
+>
+> I run Auctus Systems & Ops, an AI consulting practice that implements AI infrastructure into
+> small and mid-market operations. Most of that work is exactly your problem statement:
+> documentation nobody maintains, discovery that lives in one person's head, and decisions that
+> get made slowly because the context is scattered across systems. I've watched what actually
+> fails in production, and it's almost never the model — it's retrieval returning the wrong
+> chunk, prompts that hold until a document is formatted differently, and output nobody can
+> verify against a source.
+>
+> On the engineering side I built Alt. Ego myself, front to back — Next.js and TypeScript on the
+> client, Node and Supabase behind it, Python services and LLM-backed analysis doing the real
+> work — and I'm carrying it to beta. Python and TypeScript are my daily stack, not a course.
+>
+> I'm a Math Finance sophomore rather than a CS major. What I'd trade for the coursework is a
+> production codebase I wrote alone and a client-facing AI practice I run. "Hack first, polish
+> second" is how both of those got built.
+>
+> One question I'd ask up front: the posting lists 10–12 weeks but no season. I'd want to know
+> which term you're hiring for.
+
+### Short answers — paste
+
+**Why Auctor?**
+> Because you're automating a workflow I get paid to fix by hand. My consulting practice drops AI
+> into operations for small and mid-market firms, and the recurring pattern is that the knowledge
+> exists but is undiscoverable — so people rebuild context every time instead of doing the work.
+> That's your wedge. Working on it at the product layer instead of one client at a time is a
+> straight upgrade in leverage, and I'd get to find out where my instincts from the services side
+> are wrong.
+
+**Tell us about something you built.**
+> Alt. Ego. I designed and wrote it end to end — Next.js and TypeScript client, Node and Supabase
+> backend, Python and LLM services for the analytical layer — and it's heading to a 2026 beta. The
+> hardest problem wasn't any component, it was making LLM output verifiable: a system that
+> confidently tells someone something and is wrong is worse than one that says less. That pushed
+> me toward grounding every output in something traceable back to a source, which I'd guess is the
+> same constraint you have when a professional-services team has to defend a document you
+> generated.
+
+**How comfortable are you with Python and TypeScript?**
+> Both are primary. Alt. Ego is TypeScript and Next.js throughout with Python services behind it,
+> and the Auctus tooling is built on the same base. I work in Node on the server and
+> Supabase/Postgres for data and auth. I've shipped and maintained these in production for real
+> users and paying clients, not just in coursework.
+
+**What's your experience with LLMs and vector databases?**
+> Applied rather than academic. I've built retrieval-backed LLM features into Alt. Ego and into
+> client systems at Auctus — chunking and embedding source material, retrieving against it, and
+> keeping outputs traceable to the retrieved source. The lessons that stuck are unglamorous:
+> retrieval quality dominates prompt cleverness, chunking strategy is most of the answer, and
+> anything the user can't verify will eventually be disbelieved even when it's right.
+
+**Tell us about a time you shipped fast and imperfectly.**
+> The whole first version of Auctus's delivery stack. I needed to prove I could actually implement
+> for a client before I had any right to a polished internal system, so I built the minimum thing
+> that let me deliver, used it live, and rewrote the parts that hurt. Doing it in the reverse order
+> would have produced a beautiful tool for a business that didn't exist yet.
+
+**Are you able to work on-site in NYC 5 days/week?**
+> ⚠ **This one needs Kenneth.** Answer honestly — do not overcommit. South Orange to Manhattan is
+> ~35 minutes by train, so it is physically commutable, but **5 days/week during a full sophomore
+> semester alongside two companies is not realistic and saying otherwise sets up a broken
+> commitment.** If the term is Summer 2027 the answer is a clean yes. **Ask which season this is
+> before answering** — the posting doesn't say, and it's a fair question to raise in the
+> application.
+
+### What's missing — you must supply
+
+1. **The CV** — un-hydrated iCloud stub, 26 days open. Download it locally.
+2. **A portfolio or public repo link.** Same binding gap as Junior. The whole argument here is
+   "I ship, look." A live Alt. Ego URL or a public repo outperforms every sentence above.
+3. **The season/term answer** — not stated in the posting. Ask; don't assume.
+4. **Work authorization** — not stated on the posting, so no answer is pre-written.
+
+## Log
+
+- 2026-08-08 — Sourced and verified first-party via Auctor's own Ashby posting API. Eligibility
+  `stated: none` — no class year, degree or YOE floor anywhere. $80/hr, NYC on-site 5 days/week,
+  10–12 weeks, **no season or deadline stated.** Scored 74; capped by the on-site requirement and
+  the unstated term, not by eligibility. Full packet drafted. No CRM referral path (0/66 files).
+  Entered the apply queue, displacing Optiver.
+- 2026-08-09 — **Re-verified first-party via Auctor's Ashby posting API. Still live, all terms
+  unchanged, and one new fact that matters.** *"Software Engineering Intern"*, New York,
+  **$80.00/hour**, *"Join us in New York City for 10–12 weeks"*, *"Ability to work on-site in NYC
+  at least 5 days/week"*, eligibility still `stated: none`. **New: the posting carries a publish
+  date of 2026-04-13** — it has been open roughly four months. Recorded honestly rather than spun,
+  because it cuts both ways: there is no imminent close, so deferring costs little; but a seat
+  open four months is either evergreen or slow-filling, and neither is a strong signal. **The
+  season is still unstated after three passes of looking** — that single unknown is what would
+  move this from 74 to the mid-80s or to a kill. Score held at 74. **Deferred out of the apply
+  queue this pass to make room for Z Fellows.** Not demoted and not killed: the packet below is
+  complete and untouched. The arithmetic, stated plainly — Auctor and Junior are the same lane,
+  the same city, the same ~10-minute cost and mutually exclusive in practice; Junior scores
+  higher, has a stated term, and is the better domain match. Auctor's own packet also tells him
+  the 5-day on-site requirement is not realistic during a semester, which is the same defect that
+  deferred Optiver: **a queue item whose own packet says "don't submit yet" is not a live queue
+  item.** It returns the moment a slot frees or the season confirms as Summer 2027.
+- 2026-08-11 — **Re-verified first-party via Auctor's Ashby posting API. Still listed (`isListed: true`), unchanged: NYC, $80/hr, 10–12 weeks, "Ability to work on-site in NYC at least 5 days/week," no stated deadline.** **Two things this re-verification surfaced that should govern the next decision on it.** First, **the season is still not stated — four consecutive passes of looking.** Second, and new: `publishedAt` is **2026-04-13**, which makes this posting **~4 months old**. Under the board's own freshness heuristic (discard AI-lane postings published before ~2026-06 as likely-expired Summer 2026 inventory), a still-listed but four-month-old intern req with no season is a genuine ambiguity — Ashby `isListed` says live, the publish date says stale. **Not downgraded on that alone**, because a first-party board saying "listed" outranks an inference, but recorded so the next pass does not treat age and listing status as the same signal. Score held at **74**, status held `open`, packet complete and untouched, **still deferred out of the queue behind Junior (75)** for the reasons in the 08-09 entry — unchanged and still correct. **If it is still unlisted-with-no-season by the next pass that considers it, the honest move is `watch`, not a queue slot.**
+- 2026-08-12 — **Re-verified first-party via Auctor's Ashby posting API. Still listed at
+  $80/hour, New York, and one detail re-quoted that this file had not recorded: *"Join us in New
+  York City for 10–12 weeks"* with ***"Housing provided."*** No degree requirement, class year,
+  graduation window or GPA threshold appears anywhere — `stated: none` re-confirmed for the
+  fifth consecutive pass, and it remains one of only three genuinely class-agnostic AI seats on
+  the board.
+  **But `publishedAt` is still 2026-04-13 — now four months old with STILL no season, term or
+  start date stated after five passes.** Ashby's `isListed` and the publish date have now
+  disagreed for three consecutive passes. **That tension is not resolving on its own and it is
+  worth naming as a finding rather than re-recording as a caveat: an evergreen req with no season
+  at a company that has eleven other live postings reads as a pipeline collector, not a seat
+  someone is filling.** Held `open` at **74**, packet complete, **not queued**. **If it is still
+  seasonless on the next `ai`-lane sweep in mid-September, it should be demoted to `watch` rather
+  than carried open indefinitely** — a role that cannot tell you when it starts cannot be
+  scheduled against a courseload.

@@ -56,6 +56,51 @@
       "creds_dir": "%LOCALAPPDATA%\\jarvis\\calendar-mcp\\school-outlook",
       "purposes": ["school", "hall-street-fund"],
       "note": "Seton Hall runs Microsoft 365, so this routes through Azure, NOT Google Cloud. Authorize with: node get-token.mjs microsoft school-outlook (device-code — sign in with the SHU account at microsoft.com/devicelogin). address stays null until Kenneth states it; the device-code flow authenticates by who signs in, so it is not needed. calendars:[\"*\"] reads every calendar in the mailbox — class schedule, club, and org calendars all land in one sweep."
+    },
+
+    "ics-school": {
+      "provider": "ics",
+      "address": null,
+      "label": "Class",
+      "enabled": true,
+      "writable": false,
+      "timezone": "America/New_York",
+      "url_env": "CAL_ICS_SCHOOL",
+      "purposes": ["school"],
+      "note": "Seton Hall course schedule / PirateNet or Canvas calendar feed. Zero OAuth — export or publish the .ics and set the URL with: setx CAL_ICS_SCHOOL \"<https://….ics>\". Independent of school-outlook: this is the class timetable, that is the full M365 mailbox."
+    },
+    "ics-personal": {
+      "provider": "ics",
+      "address": null,
+      "label": "Personal",
+      "enabled": true,
+      "writable": false,
+      "timezone": "America/New_York",
+      "url_env": "CAL_ICS_PERSONAL",
+      "purposes": ["personal", "health", "family"],
+      "note": "iCloud: Calendar app -> right-click the calendar -> Share Calendar -> Public Calendar -> copy the webcal:// link (rewritten to https automatically). Also works for a published Google/Outlook calendar."
+    },
+    "ics-business": {
+      "provider": "ics",
+      "address": null,
+      "label": "Auctus / Alt. Ego",
+      "enabled": true,
+      "writable": false,
+      "timezone": "America/New_York",
+      "url_env": "CAL_ICS_BUSINESS",
+      "purposes": ["auctus", "alt-ego"],
+      "note": "Business calendar as a published feed — read-only, and it needs no Google Cloud project, so it works while google-business is still blocked on OAuth. Swap to the google-business account when that unblocks and you want writes."
+    },
+    "ics-calendly": {
+      "provider": "ics",
+      "address": null,
+      "label": "Booked calls",
+      "enabled": true,
+      "writable": false,
+      "timezone": "America/New_York",
+      "url_env": "CAL_ICS_CALENDLY",
+      "purposes": ["auctus"],
+      "note": "Calendly's .ics feed, so booked client calls land in the merged schedule without waiting on the Calendly MCP keys. Complements jarvis-mcp-calendly (which reads the API); this is just the timeline."
     }
   },
 

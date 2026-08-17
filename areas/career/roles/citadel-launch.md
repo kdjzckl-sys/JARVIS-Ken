@@ -1,0 +1,107 @@
+---
+employer: Citadel / Citadel Securities
+role: Citadel Launch
+lane: s-and-t
+status: unverified
+term: "reported 11 weeks, summer — NOT confirmed first-party"
+class_years: "UNCONFIRMED — reported sophomore-designated; NOT retrieved first-party"
+eligible: unclear
+location: "reported New York, NY — not confirmed"
+opens: ""
+closes: ""
+date_confidence: estimated
+score: 0
+score_note: NOT SCORED — an unverified role cannot be queued at any score, and a provisional number on an unverifiable role hardens into a fact over successive passes (the American Express failure mode). Verify first, score second.
+apply_url: ""
+source_urls: []
+lead_urls:
+  - https://www.citadel.com/careers/students/
+crm_link: ""
+packet: none
+sourced: 2026-08-11
+applied: ""
+revisit: 2026-10-01
+---
+
+# Citadel / Citadel Securities — Citadel Launch (and Discover Citadel)
+
+> ## ⚠ UNVERIFIED — Cloudflare-blocked. DROP-DEAD DATE 2026-10-01.
+>
+> **`source_urls` is empty by design. This cannot enter the apply queue.**
+>
+> Same treatment as `palantir-path.md`, and for the same reason: one consolidated escalation
+> with a date, not a banner that gets louder every pass. **If it is not verified by 2026-10-01
+> it moves to `watch` with a 2027 revisit and hunter stops raising it.**
+
+## What is reported, and from where
+
+**`citadel.com` and `citadelsecurities.com` return HTTP 403 to every fetch method attempted** —
+including with full browser headers — which is a Cloudflare JS challenge, **not a dead page**.
+This is the same signature as OpenAI's edge, and per this board's rules it is not evidence of
+absence and nothing here is killed.
+
+**Reported only, and treated as false until retrieved first-party:**
+- **Citadel Launch** — reported **sophomore-designated**, ~**11 weeks**, **New York**,
+  reported **$4,300–$4,800 per week**
+- **Discover Citadel / Discover Citadel Securities** — reported **first- or second-year**,
+  graduation **Dec 2027 – June 2029** (a window that would include class of 2029). The 2026 NYC
+  event reportedly ran ~April 9–11 with a ~March 6 deadline.
+
+**None of this is recorded as fact and no number above should be planned around.** The score
+field is deliberately `0`.
+
+## Why this matters more than most unverified items
+
+If the reported terms hold, Citadel Launch is a **paid, sophomore-designated, New York, summer
+programme at one of the most significant firms in the markets** — which would make it, on
+compass fit, among the strongest items this board has ever surfaced. The `s-and-t` lane is
+structurally the hardest one for a rising sophomore and it produced **zero live applications
+this month**; a verified sophomore door at Citadel would change that materially.
+
+**That is exactly why it must not be promoted on reported terms.** The stakes cut both ways: a
+wrong eligibility rule here either sends him at something he cannot have, or — worse — stops him
+applying to something he can.
+
+## What CANNOT be done
+
+**No headless browser against Citadel's careers surface.** Barred by this board's hard rules and
+`CLAUDE.md` §6. Held on American Express on 08-09 under identical convenience pressure, and held
+again here. **This needs Kenneth's own browser; there is no agent-reachable path.**
+
+## Referral path
+
+**Adjacency only, and explicitly NOT a referral path.**
+`areas/network/contacts/david-silber.md` is **Citadel Securities**. That is the same employer,
+which makes this the closest thing to a real path on the board — **but it is recorded across
+three role files already (Optiver, Quadrillion, HRT) as an employer-class adjacency not to be
+used as a referral**, and nothing has changed that. **No ask generated: extro is 23 drafts deep
+unsent and the queue is saturated.**
+
+**When this verifies and a cycle actually opens, `david-silber.md` becomes the single best
+referral ask on the entire board** — and at that point it is worth spending extro's one slot on.
+Recorded here as a deliberate future action rather than acted on now against an unverified
+programme with no open date.
+
+## Log
+- 2026-08-11 — **Surfaced by both lane sweeps and held at `unverified` per the gate.**
+  `citadel.com/careers/students/citadel-launch/` returned **HTTP 403**; `citadel.com` and
+  `citadelsecurities.com` return 403 to every method including full browser headers — Cloudflare
+  JS challenge, **not a dead page**, so nothing is killed. `source_urls` **empty**; students
+  landing page in `lead_urls`. **Deliberately NOT scored**, per the Amex precedent. Reported
+  terms recorded above and explicitly disbelieved pending first-party retrieval. **Escalated as
+  ONE consolidated browser check with a DROP-DEAD DATE of 2026-10-01**, carrying out the process
+  fix written into the OpenAI Campus Leads post-mortem the same day. Headless browser explicitly
+  **not** used — barred, same call as Amex and Palantir. **`david-silber.md` (Citadel Securities)
+  named as the strongest latent referral path on the board and deliberately NOT actioned**: extro
+  is saturated, and spending its one available slot against an unverified programme with no open
+  date would be the worst possible use of it. Revisit/drop-dead **2026-10-01**.
+- 2026-08-12 — **One fetch attempted at `citadel.com/careers/students/`. HTTP 403 again
+  (Cloudflare). Restated ONCE, with the number, and not escalated — per the process fix this
+  entry exists to enforce.** **DROP-DEAD 2026-10-01 — 50 DAYS REMAINING.** Status stays
+  `unverified`, `source_urls` stays empty, **score stays deliberately absent.** No headless
+  browser was driven at the careers site; barred by `CLAUDE.md` §6, and the fact that Citadel is
+  the single highest-value unverified item on the board is exactly when that rule earns its keep.
+  Nothing further will be said about this role until the drop-dead date, at which point it moves
+  to `watch` with a 2027 revisit and hunter drops it. **The 60-second browser check is Kenneth's
+  and it is the only thing that can move this.** The queued future referral ask
+  (`areas/network/contacts/david-silber.md`, Citadel Securities) remains unspent and correctly so.

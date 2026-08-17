@@ -11,7 +11,7 @@ sourced: 2026-07-28
 first_touch: ""
 planned_first_touch: 2026-07-29
 last_touch: ""
-next_touch: 2026-07-29
+next_touch: 2026-08-12
 priority: high
 pirate_overlap: false
 source_urls:
@@ -68,16 +68,36 @@ first two touches should land inside two weeks of each other.
 ## Touchpoints
 
 - 2026-07-28 — Sourced by extro from the Bisnow appointment release. No contact yet.
+- 2026-08-11 — Follow-up trigger rewritten: all three branches carried absolute dates that had already expired before the first message was sent, the first of which would have fired on send day. Now relative to the send moment. Draft 1 and Draft 2 bodies unchanged and still sendable. Send date restated 07-29 → 08-12. No contact made.
 
 ## Draft 1 — first touch (LinkedIn connection note, send on sight)
 
-> **REWRITTEN 2026-08-02 — the previous version had a decaying hook and has
-> expired. Send this one.** The original is preserved below, marked do-not-send.
+**REWRITTEN 2026-08-02** — the previous version had a decaying hook and has
+expired. Send this one. The original is preserved below, marked do-not-send.
+*(De-blockquoted 2026-08-10: this editorial note was a `>` run, which made the
+section hold three quotes and no subject line — the parser could not tell which
+text was the message. Notes about a draft are now prose; only the message is
+quoted.)*
 
-**Channel:** LinkedIn connection request with note. **270 characters**
-(limit 300, machine-counted 2026-08-02).
+**Channel:** LinkedIn connection request with note. **284 characters**
+(limit 300, re-counted from the file's own bytes 2026-08-11).
 
-> Emily — cold note, no mutual. You said the next brokerage generation gets built by firms that invest in talent and embrace technology, not by legacy. I build AI ops systems for NJ/NY operators, so that line is the whole reason I'm writing. One useful thing, not a pitch.
+> **⚠ Count corrected 2026-08-11: 270 → 284.** The file claimed *"270 characters
+> (limit 300, machine-counted 2026-08-02)"* and separately that *"length went 271 →
+> 270 characters."* Counting the draft line directly out of this file returns **284**.
+> The message is comfortably under the limit either way, so **nothing about
+> sendability changes** — but a stated machine count that is wrong by 14 characters is
+> a number this CRM was trusting without re-deriving. Any future edit to this note
+> must be re-counted from the file, not from the last recorded figure.
+
+**Evidence:**
+
+- move — Named COO of Trivium Real Estate Advisors with a remit over "operations, technology, recruiting, marketing and strategic growth initiatives", announced in the Bisnow BisWire release dated 2026-06-25 — https://www.bisnow.com/biswire/trivium-real-estate-advisors-2026-06-25-135195 (retrieved 2026-08-10)
+- interest — Her own words on where brokerage advantage comes from: "It will be built by firms that invest in talent, embrace technology, create operational excellence, and deliver a better experience for both clients and brokers." — https://www.bisnow.com/biswire/trivium-real-estate-advisors-2026-06-25-135195 (retrieved 2026-08-10)
+- move — Came to Trivium from LightBox, following LightBox's acquisition of Revere CRE — https://www.bisnow.com/biswire/trivium-real-estate-advisors-2026-06-25-135195 (retrieved 2026-08-10)
+- work — Hosts the podcast "Closing the Deal, Opening Up" and founded two advisory platforms, Huntington Creative and LØFTEN — https://www.bisnow.com/biswire/trivium-real-estate-advisors-2026-06-25-135195 (retrieved 2026-08-10)
+
+> Emily — cold note, no mutual. On the Trivium move you said the next brokerage generation gets built by firms that invest in talent and embrace technology, not by legacy. I build AI ops systems for NJ/NY operators, so that line is the reason I'm writing. One useful thing, not a pitch.
 
 **No ask on touch one.** Deliberate. The ask lives in draft 2.
 
@@ -108,11 +128,22 @@ Length went 271 → 270 characters. Nothing else changed.
 <details>
 <summary>Original draft, superseded 2026-08-02 — do not send</summary>
 
-> Emily — congrats on the COO seat. You said the next brokerage generation gets built by firms that invest in talent and embrace technology, not by legacy. I build AI ops systems for NJ/NY operators. Cold note, no mutual — I'd rather send you one useful thing than a pitch.
+    Emily — congrats on the COO seat. You said the next brokerage generation gets built by firms that invest in talent and embrace technology, not by legacy. I build AI ops systems for NJ/NY operators. Cold note, no mutual — I'd rather send you one useful thing than a pitch.
+
+*(Indented rather than blockquoted, 2026-08-10 — an archived draft must not read
+as a candidate message to the parser.)*
 
 </details>
 
 ## Draft 2 — post-accept DM (send 2–3 days after she accepts; ~110 words)
+
+**Channel:** LinkedIn DM, after she accepts the connection request in Draft 1.
+
+**Evidence:**
+
+- move — Named COO of Trivium Real Estate Advisors on 2026-06-25 with a remit spanning "operations, technology, recruiting, marketing and strategic growth initiatives" — https://www.bisnow.com/biswire/trivium-real-estate-advisors-2026-06-25-135195 (retrieved 2026-08-10)
+- move — Joined from LightBox, which she reached through LightBox's acquisition of Revere CRE — a career spent on technology adoption inside brokerage, not adjacent to it — https://www.bisnow.com/biswire/trivium-real-estate-advisors-2026-06-25-135195 (retrieved 2026-08-10)
+- interest — Said she chose Trivium because it "isn't burdened by decades of hardened bureaucracy or outdated ways of thinking that impede growth and client service" — https://www.bisnow.com/biswire/trivium-real-estate-advisors-2026-06-25-135195 (retrieved 2026-08-10)
 
 > Thanks for connecting. As promised — one thing you can use, not a pitch.
 >
@@ -167,12 +198,25 @@ conditional ("if that's already solved") for exactly this reason.
 
 ## Follow-up trigger
 
-**If no accept by 2026-08-05** — do not re-request on LinkedIn. Switch channel:
-she is a podcast host and conference speaker, so there is a public surface to
+**⚠ REWRITTEN 2026-08-11 — every date in this section had already expired before the
+first message was sent.** It read *"If no accept by 2026-08-05"*, *"doesn't reply to
+draft 2 by 2026-08-12"*, and *"If nothing by 2026-08-26"* — all computed off the
+planned 07-29 send. Draft 1 has never gone out. Read literally, **the first branch
+fires the instant Kenneth sends**, telling him to abandon LinkedIn and switch channel
+on the same day he opened it.
+
+This is the defect the 08-06 sweep fixed inside Draft 2's body and never checked in
+this section. **Standing rule 2 —** *a reply-triggered draft may not contain an
+absolute date* **— applies to trigger blocks, and across the CRM it was never applied
+there.** See READ FIRST (6) in `areas/network/state.md`. All three branches are now
+relative to the send moment.
+
+**If no accept 7 days after Draft 1 goes out** — do not re-request on LinkedIn. Switch
+channel: she is a podcast host and conference speaker, so there is a public surface to
 engage on instead.
 
-**If she accepts but doesn't reply to draft 2 by 2026-08-12**, one follow-up
-with a *different artifact*, not a nudge:
+**If she accepts but doesn't reply to Draft 2 within 7 days of it being sent**, one
+follow-up with a *different artifact*, not a nudge:
 
 > Emily — no reply needed. One more, then I'll leave it: the second-order
 > version of the intake problem is comp sets. Every broker rebuilds the same
@@ -180,9 +224,18 @@ with a *different artifact*, not a nudge:
 > next broker can reuse. If Trivium is hiring into growth, that's the cost that
 > compounds. Around if it's ever useful.
 
-**If nothing by 2026-08-26** — mark `dormant`, next touch 2026-10-06. Do NOT
-escalate to a third message. See the Joseph Brecher file for the sequencing
-rule on the founder-side approach.
+**If nothing 21 days after Draft 1 goes out** — mark `dormant`, and set the next touch
+**8 weeks after that**. Do NOT escalate to a third message. See the Joseph Brecher file
+for the sequencing rule on the founder-side approach.
+
+**Prerequisites to send (both follow-ups): NONE.** Same LinkedIn thread, no lookup.
+**Hook expiry (both follow-ups): NONE.** The deal-intake and comp-set observations are
+structural claims about how multifamily investment sales works. They do not decay.
+
+**⚠ The 90-day window is the one real clock on this file and it is not a draft
+problem.** She started ~June 2026; new COOs make tooling decisions inside their first
+90 days, which puts the close around **late September 2026**. Every day Draft 1 sits
+unsent spends that window. The draft itself is decay-proof — the *opportunity* is not.
 
 ## Notes
 

@@ -26,3 +26,9 @@ These are NOT code work — do not dispatch Stark here, it will HALT:
 
 ## LESSON 4 — /leads/discover was a demo endpoint, now removed
 The `/leads/discover` FastAPI endpoint returned LLM-hallucinated synthetic leads. It was removed in the "retire demo mode" sprint (2026-07-31). The web UI routes to `/leads/find` (real connectors). Do not re-add it.
+
+## Lessons (newest first)
+- [les-00001] helpful=0 harmful=0 seen=2026-08-16 [2026-08-16] Rule:** propsignal-smoke.ps1 runs next build, which takes 3-5 minutes. A gate-runner with a 2-minute timeout will time out and record FAIL even when all code is correct. (full note: section 'LESSON 1 - Gate timeout vs real failure' below)
+- [les-00002] helpful=0 harmful=0 seen=2026-08-16 [2026-08-16] LESSON 2 - All P2 objectives complete as of 2026-07-31. (full note: section 'LESSON 2 - All P2 objectives complete as of 2026-07-31' below)
+- [les-00003] helpful=0 harmful=0 seen=2026-08-16 [2026-08-16] LESSON 3 - Kenneth's-hands items that stop the loop. (full note: section 'LESSON 3 - Kenneth's-hands items that stop the loop' below)
+- [les-00004] helpful=0 harmful=0 seen=2026-08-16 [2026-08-16] LESSON 4 - /leads/discover was a demo endpoint, now removed. (full note: section 'LESSON 4 - /leads/discover was a demo endpoint, now removed' below)

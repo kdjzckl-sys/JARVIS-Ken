@@ -4,7 +4,7 @@ role: Software Engineering Intern — Fall 2026
 lane: ai
 status: open
 term: Fall 2026
-class_years: "stated: none"
+class_years: "CORRECTED 2026-08-12 — NOT none. Posting states: \"Currently pursuing a degree in Computer Science, Software Engineering, or a related field\". No class year or graduation window is stated."
 eligible: yes
 location: New York City (on-site — posting states isRemote false)
 opens: ""
@@ -169,3 +169,27 @@ both sides of what they sell.
   drafted. Queued. Flagged the missing portfolio link as the binding gap for this role
   specifically.
 - 2026-08-07 — **Re-verified first-party via Junior's Ashby posting API.** "Software Engineering Intern — Fall 2026 — New York City" **still present and live** on the job board. Eligibility re-quoted unchanged: *"Currently pursuing a degree in Computer Science, Software Engineering, or a related field"*, work authorization list unchanged, **$40/hr** unchanged, free daily meals / MacBook / mentor / return-offer consideration unchanged. **No deadline stated** — confirmed again, so the rolling read holds. Score unchanged at 75, packet unchanged, stays in the queue. **The binding gap is still the missing public portfolio or repo link**, not the application.
+- 2026-08-08 — **Re-verified first-party via Junior's own Ashby posting API, unchanged.** The rendered Ashby HTML page returned title-only again, so the API route was used per the standing method note. Posting still live on the board (7th of 10 open roles). Re-quoted verbatim: *"Software Engineering Intern — Fall 2026"*, New York City, *"$40/hr compensation"*, *"Currently pursuing a degree in Computer Science, Software Engineering, or a related field"*, work-authorization list unchanged, **no deadline specified.** No changes to the packet. Moves from #5 to #4 in the queue.
+- 2026-08-09 — **Re-verified first-party via Junior's Ashby posting API, unchanged.** *"Software Engineering Intern — Fall 2026"* still live (7th of 10 open postings), New York City, **$40/hr** re-quoted, daily meals and MacBook confirmed, **still no deadline stated**. Score held at 75, packet unchanged. **Moves from #4 to #3** on close-date ordering — the role didn't change, the board moved under it. The standing caveat holds and is now decisive: Junior and Auctor are both on-site NYC engineering seats and are mutually exclusive in practice. **Junior is the one to keep** — it is the better domain match (LLM tooling for investment research, where he is literally the end user), it scores higher, and it is the only one of the two with a stated term. Auctor was deferred out of the queue this pass; Junior stays.
+- 2026-08-11 — **Re-verified first-party via Junior's Ashby posting API. Still listed (`isListed: true`), unchanged: NYC, **$40/hour**, no stated deadline, `publishedAt` **2026-06-30**.** Eligibility re-quoted: *"Currently pursuing a degree in Computer Science, Software Engineering, or a related field"* and *"Comfortable working in TypeScript / JavaScript — Next.js experience is a plus"* — **class year still `stated: none`**, so the class-of-2029 math still does not apply, and the only real joint remains whether Mathematical Finance reads as "a related field." The packet's answer to that is unchanged and still the right one: don't argue the transcript, lead with the shipped codebase. Score held at **75**. Packet complete and unchanged. **Held in the queue, moved up to #4** on Pear's closure. **The binding constraint on this application is still not the posting — it is the missing portfolio/repo link**, which is the one artifact that would carry the "related field" argument by itself. Flagged again in the packet and in the brief.
+- 2026-08-12 — **Re-verified first-party via Junior's Ashby posting API. Still listed. AND A
+  CORRECTION: this board recorded `class_years: \"stated: none\"` and that was wrong.** The
+  posting does carry a degree gate: ***"Currently pursuing a degree in Computer Science,
+  Software Engineering, or a related field."*** It also states ***"Comfortable working in
+  TypeScript / JavaScript"*** — which is his first language, so that half is a strength.
+  `publishedAt` re-read as **2026-06-30**, six weeks old, compensation still not displayed
+  through the API (the $40/hr figure carried on this file was read from the rendered posting on
+  a prior pass and is **not** re-quoted fresh today — flagged rather than restated as current).
+  **This is the second identical correction in two passes** — Melius's *"pursuing a degree in CS
+  (or equivalent)"* gate was caught the same way on 08-11. **The pattern is now explicit: this
+  board has been recording `stated: none` when it means "no CLASS-YEAR statement," and
+  conflating that with "no eligibility statement at all."** They are different fields and a
+  degree gate is exactly the joint that weakens an application from a Math Finance major.
+  **Method fix, applied going forward: `class_years: stated: none` means no class year. A degree
+  or field-of-study requirement gets recorded explicitly even when the class year is silent.**
+  Quadrillion's *"no degree-subject requirement at all"* is now a genuinely differentiating fact
+  rather than a shared baseline — **and it strengthens, not weakens, the 08-11 decision to cut
+  Junior in Quadrillion's favour.** No change to `status: open`; packet preserved and complete.
+  Score held at 75 — the degree gate is a real weakness but "related field" is arguable and he
+  clears the TypeScript bar outright. **Not queued. Remains first in line in the `ai` lane if
+  Quadrillion goes out.**

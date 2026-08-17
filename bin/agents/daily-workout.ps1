@@ -94,6 +94,83 @@ if (-not $sectionText) {
     $sectionText = "No section found for $dow in the current block. Open the full block: $briefRel"
 }
 
+# --- 2b. Split the day into its readiness variants ---------------------------
+# Bolt writes three readiness-scaled versions of every training day under
+# `### High` / `### Moderate` / `### Low` -- see the day-format contract in
+# .claude/agents/bolt.md. Shipping all three verbatim gives Kenneth a wall of
+# three sessions at 6am with no indication of which one to do. So: lead with the
+# prescribed session and push the scaled-down options below a separator.
+#
+# The prescribed session is ALWAYS `### High` -- that is the readiness axis (how
+# he feels), not the CNS axis (the day's planned neural demand). A LOW-CNS day's
+# prescribed session is still its `### High` variant; the CNS tag is reported on
+# its own line as context. Blocks written before the variant format have no
+# `###` headers -- those fall through and ship the whole section unchanged.
+$headerLine = if ($section.Count -gt 0) { $section[0] } else { "" }
+
+$plannedTag = $null
+$tm = [regex]::Match($headerLine, '(?i)planned:\s*(HIGH|LOW|OFF)')
+if ($tm.Success) { $plannedTag = $tm.Groups[1].Value.ToUpper() }
+elseif ($headerLine -match '(?i)\b(OFF|REST)\b') { $plannedTag = "OFF" }
+
+$variants = [ordered]@{}
+$cur = $null
+foreach ($l in $section) {
+    $vm = [regex]::Match($l, '(?i)^\s*###\s+(High|Moderate|Mod|Low)\b')
+    if ($vm.Success) {
+        $cur = switch -Regex ($vm.Groups[1].Value) {
+            '(?i)^mod' { "Moderate" }
+            '(?i)^high' { "High" }
+            default { "Low" }
+        }
+        $variants[$cur] = New-Object System.Collections.Generic.List[string]
+        continue
+    }
+    if ($cur) { $variants[$cur].Add($l) }
+}
+
+function Get-VariantText {
+    param($Bag, [string]$Name)
+    if (-not $Bag.Contains($Name)) { return $null }
+    $t = ($Bag[$Name] -join "`n").Trim()
+    if ($t) { return $t } else { return $null }
+}
+
+$bodyText = $sectionText
+if ($variants.Count -gt 0) {
+    # Prescribed = High. If a day is missing it, fall back to the first present.
+    $today = Get-VariantText $variants "High"
+    if (-not $today) {
+        foreach ($k in $variants.Keys) {
+            $t = Get-VariantText $variants $k
+            if ($t) { $today = $t; break }
+        }
+    }
+    $parts = New-Object System.Collections.Generic.List[string]
+    $parts.Add("TODAY -- do this:")
+    $parts.Add("")
+    $parts.Add($today)
+
+    $alts = New-Object System.Collections.Generic.List[string]
+    foreach ($k in @("Moderate","Low")) {
+        $t = Get-VariantText $variants $k
+        # Skip the one already shipped as today's session.
+        if ($t -and $t -ne $today) {
+            $alts.Add("[$($k.ToUpper())]")
+            $alts.Add($t)
+            $alts.Add("")
+        }
+    }
+    if ($alts.Count -gt 0) {
+        $parts.Add("")
+        $parts.Add("------------------------------------------------------------")
+        $parts.Add("SCALED OPTIONS -- take one only if you're actually beat.")
+        $parts.Add("")
+        $parts.AddRange($alts)
+    }
+    $bodyText = ($parts -join "`n").Trim()
+}
+
 # Phase, for the header line (from the brief frontmatter).
 $phase = "cut"
 $pm = [regex]::Match($brief, '(?im)^phase:\s*(\w+)')
@@ -101,10 +178,12 @@ if ($pm.Success) { $phase = $pm.Groups[1].Value }
 
 # --- 3. Compose the message (ASCII-folded for clean phone rendering) ----------
 $subject = "Workout -- $dow $Date"
+$cnsLine = if ($plannedTag) { "Planned CNS: $plannedTag" } else { "" }
 $raw = @"
 JARVIS -- Training for $dow, $Date  ($phase phase)
+$cnsLine
 
-$sectionText
+$bodyText
 
 --
 Daily non-negotiable: weak-hand 2-ball series FIRST on every court day.

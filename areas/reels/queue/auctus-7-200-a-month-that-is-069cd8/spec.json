@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$7,200 a month. That is what a 40-contractor staffing agency burns reconciling client timesheets against PEO payroll submissions — manually, in a spreadsheet, before every bi-weekly run.",
+  "stat": {
+    "value": "$7,200/mo",
+    "label": "in coordinator hours reconciling client-submitted timesheets against PEO payroll entries before each bi-weekly run — at a 40-contractor staffing agency",
+    "imagePrompt": "dark cinematic overhead of stacked paper timesheets on a glass desk beside a single laptop showing a spreadsheet, one hard diagonal lamp beam, no faces, institutional minimal, dark neutral background"
+  },
+  "outro": "Comment the payroll or timesheet step your team rebuilds from scratch each cycle. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a contractor problem. They had a timesheet-to-PEO seam.\n$7,200 a month because client timesheets arrive in six different formats and someone normalizes them by hand before payroll runs.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#staffingagency",
+    "#payrollops",
+    "#workforcemanagement",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

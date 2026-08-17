@@ -93,6 +93,19 @@ as a channel rather than guessed at. **286 characters** (limit 300).
 
 **Prerequisites to send: NONE.**
 
+**Evidence:**
+
+- work — Rosebud raised a $6M Seed led by Bessemer Venture Partners, announced 2025-06-04, with 776, Initialized Capital, Fuel Capital, Avenir and Tim Ferriss participating — https://www.rosebud.app/blog/rosebud-raises-6m-to-expand-the-worlds-leading-ai-journal (retrieved 2026-08-10)
+- work — Reports 500 million words journaled since its 2023 launch, 30M+ mindful minutes, and 7,500+ paying customers — https://www.rosebud.app/blog/rosebud-raises-6m-to-expand-the-worlds-leading-ai-journal (retrieved 2026-08-10)
+- interest — The stated technical wedge is proprietary long-term memory that detects behavior patterns and grounds recommendations in CBT and ACT — https://www.rosebud.app/blog/rosebud-raises-6m-to-expand-the-worlds-leading-ai-journal (retrieved 2026-08-10)
+- role — Co-founder and CEO of Rosebud, described on his own author page as "a therapist-backed interactive journal" — https://www.rosebud.app/author/chrys-bader (retrieved 2026-08-10)
+
+*(⚠ Note, 2026-08-10 — the Why-them line claims "150,000+ users." That figure is
+on none of this file's three sources. The published numbers are 7,500+ paying
+customers and 500M words journaled. The unsourced figure must not enter a draft,
+and does not. Likewise, his widely-repeated pre-Rosebud history is on no page
+retrieved — do not assert it.)*
+
 > Chrys — building Alt. Ego: assess who someone is, then build the plan around it. Rosebud solved the part I keep failing — people write to it honestly. Mine asks them to act on the read, and retention drops there. Did prescribing ever cost you trust, or is journaling structurally safer?
 
 **Why 2026-09-23:** the two other `alt-ego` first touches are queued 07-31 (Nur) and

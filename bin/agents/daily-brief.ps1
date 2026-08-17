@@ -113,6 +113,21 @@ try {
     }
 } catch { $healthMd = $null }
 
+# --- 1c. Ground-truth status (is the learning layer receiving a signal?) -----
+# Deterministic line from bin/loops/gt-status.ps1 (reads every performance.jsonl).
+# The [GT] seam has silently failed to fire TWICE -- both times invisible because
+# nothing reported an empty store. This surfaces it daily and lists the outcomes
+# Kenneth still owes. Best-effort: if it fails, the brief still ships.
+$gtMd = $null
+try {
+    $gtScript = Join-Path $RepoRoot "bin\loops\gt-status.ps1"
+    if (Test-Path $gtScript) {
+        $gtMd = (& powershell -NoProfile -ExecutionPolicy Bypass -File $gtScript -Markdown 2>$null |
+                 Where-Object { $_ -notmatch '^gt-status:' }) -join "`n"
+        if ([string]::IsNullOrWhiteSpace($gtMd)) { $gtMd = $null }
+    }
+} catch { $gtMd = $null }
+
 # --- 2. Load the morning digest (markets/personal lines) ---------------------
 $digestText = $null
 $digestRel  = $null
@@ -270,6 +285,12 @@ if (-not $briefText) {
 if ($healthMd) {
     [void]$sb.AppendLine("## Loop health")
     [void]$sb.AppendLine($healthMd)
+    [void]$sb.AppendLine("")
+}
+
+if ($gtMd) {
+    [void]$sb.AppendLine("## Learning signal")
+    [void]$sb.AppendLine($gtMd)
     [void]$sb.AppendLine("")
 }
 

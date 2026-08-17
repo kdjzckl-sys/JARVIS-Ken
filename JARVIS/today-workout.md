@@ -1,28 +1,35 @@
 ﻿# Today's Workout
 
-JARVIS -- Training for Friday, 2026-08-07  (cut phase)
+JARVIS -- Training for Saturday, 2026-08-15  (cut phase)
+Planned CNS: LOW
 
-**Fri** -- planned: LOW
-### High
-- **Movement Block -- hip, adductor & posterior chain (10 min):** Copenhagen plank 2×30 s/side · hip abduction machine 3×15 · 45° back extension 3×12 (glute-driven, no lumbar rounding) · Pallof press 2×10/side.
-- **V-taper hypertrophy -- compounds at RPE 7-8, isolation to RPE 8-9 (1 RIR), nothing to failure:**
-  - Lateral raise 4×12-20 @ RPE 8-9, rest 60 s -- **first in the session**, because it's the priority muscle and the movement most likely to get phoned in at the end.
-  - Incline DB press 3×8-12 @ RPE 7-8, rest 2 min *(upper chest -- top of the frame)*.
-  - Wide-grip pulldown 4×10-12 @ RPE 7-8, rest 2 min *(back **width** -- the widest point of the V)*.
-  - Chest-supported / seated row 3×12 @ RPE 7 *(upper-back density)*.
-  - Cable rear-delt fly 3×15-20 @ RPE 8.
-  - **DB farmer carry 3×60 s @ 60-75 lb/hand** -- the DBs cap out well below what you can carry, so this runs on **time, not load**. Traps, grip, posture: a lean 160 should read powerful, not slim.
-  - Triceps 3×12, biceps 3×12 @ RPE 8.
-- **Court -- defense / rebounding / off-ball block (~40 min):** weak-hand 2-ball first, then Stance-Slide Ladder, Mirror Containment, 1v1 Containment, Boxout + Pursuit, Fadeaway/Post-Fade, Off-ball Reads. *(The block most guards skip, which is exactly why it's the edge.)*
-### Moderate
-- **Movement Block in full.**
-- Lateral raise 4×12-20 @ RPE 8-9 (**never cut these**), incline DB press 3×8-12, wide pulldown 3×10-12, rear-delt fly 3×15, one triceps + one biceps movement, 2 sets each.
-- **Drop:** row, farmer carry, extra arm volume.
-- Court: weak-hand 2-ball + Stance-Slide Ladder and Boxout + Pursuit (~25 min).
-### Low
-- **Movement Block in full -- today it's the session.**
-- **Easy pump:** lateral raise 3×15-20 light, band face pull 3×20, cable curl 2×12, pressdown 2×12. All @ RPE 6.
-- Weak-hand 2-ball 15 min + Off-ball Reads walked through + 15 min film.
+TODAY -- do this:
+
+- **The athletic-movement thread (12 min, before you play) -- this is the "move like an athlete" work, and it lives here because it costs nothing on a low day:**
+  - **Skater bounds** 3×6/side (**18 contacts** -- lateral plane, counts toward the weekly tally).
+  - **Single-leg landing sticks** 3×5/side -- hop, land, **hold 2 s** silent. *Deceleration control; the quality that protects knees in live play.*
+  - **Cut mechanics off a cone** 3×6 each direction -- plant on the outside foot, drop the hips, push off. Walk it, then jog it, then game speed.
+  - Carioca + A-skips 2×20 m each.
+- **Live 5v5** -- where the arsenal gets proven. **One-Move Rule:** across the run's games, generate **≥2 shots per game** off a named arsenal move (stepback 3 or hesi pull-up). Criterion: the move is recognizable on film, not a hope.
+- **Film 15 min:** one Anthony Edwards live-dribble creation reel + your own reps. Criterion: write down **3 specific reads you missed** -- not "played bad."
+- **Optional light upper pump, only if genuinely fresh:** lateral raise 3×15-20 + one curl + one triceps, 10 min. Third weekly delt exposure. **First thing to drop, any week, any reason.**
+
+------------------------------------------------------------
+SCALED OPTIONS -- take one only if you're actually beat.
+
+[MODERATE]
+- **Athletic-movement thread (7 min, before you play):** skater bounds 2×6/side (**12 contacts**) · single-leg landing sticks 2×5/side (hop, land, hold 2 s silent) · cut mechanics off a cone 2×6 each direction · carioca + A-skips 2×20 m each.
+- **Live 5v5 or 3v3**, lighter total load. **One-Move Rule still applies:** ≥2 shots per game off a named arsenal move (stepback 3 or hesi pull-up). *Criterion: the move is recognizable on film, not a hope.*
+- **Film 10 min** -- *criterion: write down 3 specific reads you missed.*
+- *No optional upper pump today.*
+
+[LOW]
+- **No live 5v5, no skater bounds.**
+- **Single-leg landing sticks 2×5/side** and **cut mechanics off a cone 2×6 each direction**, walked through at controlled pace only. Deceleration quality, no impact volume.
+- **Solo arsenal reps at controlled pace** -- stepback and hesi pull-up, unguarded, no live defender.
+- **Weak-Hand 2-Ball Series 15 min** -- 2-ball pound 3×30 s · alternating 3×30 s · crossover 3×20 · in-and-out 3×20 · weak-hand-only low pound / figure-8 / front-V 2×30 s each. *Criterion: 30 s continuous, no eye-drop.*
+- **Film 15-20 min** -- the low-cost, high-IQ option when the body's beat. *Criterion: 3 specific reads you missed.*
+- **Full-body mobility 15 min.**
 
 --
 Daily non-negotiable: weak-hand 2-ball series FIRST on every court day.

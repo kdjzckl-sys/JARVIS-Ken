@@ -3,3 +3,4 @@
 - 2026-06-29 10:39 | intersection | slug: intersection
 - 2026-07-28 23:53 | reflexivity (George Soros) — epistemology → market behavior | slug: soros-reflexivity-epistemology-markets
 - 2026-08-02 14:26 | expected value vs. ergodicity (Ole Peters) — time- vs ensemble-averages | slug: ergodicity-vs-expected-value
+- 2026-08-09 09:00 | antifragility (Taleb) — convexity, optionality, barbell | slug: taleb-antifragility-convexity-barbell

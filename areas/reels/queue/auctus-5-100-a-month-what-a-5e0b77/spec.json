@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$5,100 a month — what a 9-advisor RIA pays in ops hours assembling quarterly client performance reports from 4 custodian portals, the CRM, and the risk system before any advisor reviews a single number.",
+  "stat": {
+    "value": "$5,100/mo",
+    "label": "Ops hours lost assembling quarterly client reports across 4 custodian portals, CRM, and risk system — at a 9-advisor RIA",
+    "imagePrompt": "dark cinematic overhead of a clean wealth management office desk with a closed leather portfolio and a thin laptop, cold overhead beam, matte black surface, no faces, minimal"
+  },
+  "outro": "Comment the report your ops team assembles before every client review. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a reporting problem. They had an assembly seam.\nThe ops team wasn't slow — the custodian portals, the CRM, and the risk system were never wired together.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#wealthmanagement",
+    "#RIA",
+    "#opsautomation",
+    "#agenticAI",
+    "#financialops"
+  ]
+}

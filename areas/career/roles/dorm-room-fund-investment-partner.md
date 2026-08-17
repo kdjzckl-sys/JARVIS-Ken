@@ -8,7 +8,7 @@ class_years: "stated: none — 'enrolled or on a gap from a full-time university
 eligible: yes
 location: New York & Midwest team (regional chapter)
 opens: rolling
-closes: 2026-09-11
+closes: 2026-09-17
 date_confidence: stated
 score: 89
 score_note: Highest-scoring open role on the board. No class-year gate, stated verbatim; the program selects for exactly his profile (founder + real sourcing reps + campus network); NY chapter is his region. Capped below 95 only by the 10-15 hrs/week commitment against a sophomore courseload and two companies, and because it is a scout seat, not a credential that compounds directly toward S&T.
@@ -53,9 +53,12 @@ the bar runs the opposite direction from every bulge-bracket posting on this boa
 precisely why it is open to him. International students must attend US or Canadian colleges;
 not a constraint here.
 
-**Deadline, verbatim:** *"September 11, 11:59PM ET"* for the Philly & Southeast, Boston &
-Northeast, and **NY & Midwest** teams. (SF & West Coast is September 25, 11:59PM PT — not his
-chapter.) Applications are reviewed on a **rolling basis**, so the deadline is a backstop,
+**Deadline, verbatim, re-verified 2026-08-12 and IT MOVED:** *"Applications close 09/17 for
+Philly & Southeast, NY & Midwest, and Boston & Northeast, and 10/1 for SF & West Coast"* —
+*"The deadline to apply is 11:59PM ET on 9/17."* **His date is 9/17 (NY & Midwest), not the
+9/11 this board carried through four passes.** Both regional dates moved by exactly six days,
+which is a cycle-wide extension rather than a misread. Applications are reviewed on a
+**rolling basis** (*"Application Opens (Rolling) — Now!"*), so the deadline is a backstop,
 not the decision date. **Applying early is strictly better here** — unlike Optiver, there is
 no cool-off penalty for a weak attempt, and rolling review means late applications compete for
 fewer remaining slots.
@@ -203,3 +206,30 @@ short-form questions).
   Full packet drafted. Referral sweep run: **zero DRF/First Round contacts in CRM**; two
   ecosystem-adjacent contacts found and both recorded as **barred** (`aaron-price.md` blocked,
   `sari-azout.md` staged-no-draft). Queued #2, behind Pear only on close date.
+- 2026-08-08 — **Re-verified first-party at `join.dormroomfund.com`, unchanged.** Deadline *"11:59PM ET on 9/11"* for New York & Midwest confirmed — **34 days remaining.** Applications confirmed open. Eligibility re-quoted unchanged: *"enrolled or on a gap from a full-time university program: college, MBA, PhD, JD, masters', MD"*, recent graduates ineligible, no class-year floor. **New first-party detail captured this pass:** the role lasts *"Until you graduate from your university institution"* — freshmen can serve up to four years. That materially strengthens the fit for a rising sophomore (potentially three years in the seat) and is worth saying in the application. Held at #2 in the queue.
+- 2026-08-09 — **Re-verified first-party at `join.dormroomfund.com`, unchanged. 33 days remaining.** Deadline re-quoted verbatim: *"The deadline to apply is 11:59PM ET on 9/11 for applicants to NY & Midwest, Philly & Southeast, and Boston & Northeast teams, and 11:59PM PT on 9/25 for applicants to SF & West Coast team."* **New precision captured this pass:** the 9/11 date covers *three* teams, not one. NY & Midwest remains his chapter, so 9/11 is his date. Eligibility unchanged: *"you must be enrolled or on a gap from a full-time university program: college, MBA, PhD, JD, masters', MD"*, recent graduates ineligible, **no class-year floor** — the bar points the opposite direction from every bank on this board. Time commitment re-quoted: *"We expect partners to commit roughly 10-15 hours per week."* Tenure re-confirmed: *"Until you graduate from your university institution. That means freshmen have up to four years with us... seniors can finish their final year."* Score held at 89 — still the highest-scoring open role on the board. Packet unchanged and complete. **Becomes #1 in the queue the moment Pear closes tonight.** Reminder that this is reviewed on a rolling basis, so the 9/11 date is a backstop and applying early is strictly better — there is no cool-off penalty here.
+- 2026-08-11 — **Re-verified first-party at `join.dormroomfund.com`. Unchanged on every load-bearing field, and now #1 in the queue.** Deadline re-quoted: *"Applications close 09/11 for Philly & Southeast, NY & Midwest, and Boston & Northeast, and 9/25 for SF & West Coast"* — **11:59PM ET on 9/11 is his date** (NY & Midwest). **31 DAYS REMAINING**, recomputed from today, not carried from the prior pass's 33. Eligibility re-confirmed: enrolled in or on an approved gap from a full-time university program (college, MBA, PhD, JD, master's, MD); **high-school students ineligible and recent graduates ineligible** — a bar pointing the opposite direction from every bulge-bracket posting on this board, which is exactly why it is open to him. Tenure re-confirmed verbatim: *"Until you graduate from your university institution"* — the three-year argument in the packet holds and is worth leading with. Time commitment re-confirmed at **10–15 hours per week**, and confirmed **still reviewed on a rolling basis**, so 9/11 remains a backstop rather than the decision date. **Applying early is strictly better and there is no cool-off penalty — this is the single strongest reason to move it this week rather than in September.** Score held at **89**, packet complete and unchanged. Referral re-checked against all **85** files in `areas/network/contacts/` (up from 74): still zero DRF or First Round contacts, and the two ecosystem-adjacent files remain hard-barred (`aaron-price.md` cold/low/blocked, `sari-azout.md` blocked on lane throughput). Apply cold. **Promoted from #2 to #1 on Pear's closure.**
+- 2026-08-12 — **⭐ THE DEADLINE MOVED. 09/11 → 09/17.** Re-verified first-party at
+  `join.dormroomfund.com` and the page now reads: *"Applications close 09/17 for Philly &
+  Southeast, NY & Midwest, and Boston & Northeast, and 10/1 for SF & West Coast."* More
+  precisely: *"The deadline to apply is 11:59PM ET on 9/17."* **Both dates moved by exactly six
+  days** (9/11→9/17, 9/25→10/1), which is a coherent cycle-wide extension rather than a fetch
+  artifact — that internal consistency is why it is being recorded as `stated` rather than
+  flagged as suspect. **His date is 11:59PM ET on 9/17 (NY & Midwest): 36 DAYS REMAINING**,
+  recomputed from today, not carried. `closes:` updated 2026-09-11 → 2026-09-17.
+  **This is the single most valuable output of this pass and the exact reason deadline
+  re-verification runs before sourcing.** A board that had carried 09-11 forward would have
+  been wrong in the safe direction this time; the same process failing in the other direction
+  is what killed Pear. Everything else re-quoted unchanged: eligibility *"you must be enrolled
+  or on a gap from a full-time university program"* with **no class-year floor** and recent
+  graduates excluded; *"We encourage students of all grades to apply"*; tenure *"Until you
+  graduate from your university institution. That means freshmen have up to four years with
+  us"* — the three-year argument holds; time commitment *"roughly 10-15 hours per week"*;
+  and **"Application Opens (Rolling) — Now!"**, so rolling review is re-confirmed and early
+  still strictly beats late. Score held at **89**. Packet unchanged and complete.
+  **Note the second-order effect of the extension: six extra days does NOT make this less
+  urgent.** Rolling review means the applications read in August are read against a thinner
+  pool than the ones read on 9/17. The extension buys slack, not advantage.
+  Referral re-checked against all **90** CRM files (up from 85) — still zero Dorm Room Fund or
+  First Round matches; `aaron-price.md` and `sari-azout.md` remain hard-barred. Apply cold.
+  **Held at #1 in the queue, and it is now one of only three items on it.**

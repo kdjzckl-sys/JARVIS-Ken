@@ -1,0 +1,74 @@
+---
+name: Jonathan Siegel
+network: s-and-t
+entry: sourced
+role: Chief Economist, Office of the New York City Comptroller
+firm: Office of the New York City Comptroller — Bureau of Budget (New York, NY)
+how_kenneth_knows: ""
+how_met: cold
+status: cold
+sourced: 2026-08-10
+first_touch: ""
+planned_first_touch: ""
+last_touch: ""
+next_touch: ""
+priority: low
+pirate_overlap: false
+blocked_by: jason-bram.md
+source_urls:
+  - https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-115-july-2026/
+---
+
+# Jonathan Siegel
+
+## Gate fields
+
+| Field | Value |
+|---|---|
+| Full name | Jonathan Siegel |
+| Current firm | Office of the New York City Comptroller |
+| Current seat | Chief Economist |
+| Why-them | Named Chief Economist on the masthead of *New York by the Numbers* **No. 115, dated 2026-07-15** — the signed monthly economic and fiscal outlook for New York City. He owns the office's published economic view, so a question about a named finding in a dated issue lands with the person who actually formed it. |
+| Source URL | comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-115-july-2026/ (retrieved 2026-08-10) |
+
+## Why this person matters
+
+Same masthead, same vein as `jason-bram.md`. He is the more senior of the two
+economics seats and therefore the **second** choice, not the first — the
+standing pattern in this CRM is that a working seat one rung down replies and a
+department head does not (`will-gildea.md` is carried as the highest
+reply-probability contact in the board on exactly that reasoning).
+
+He is entered so the seat is on the board and correctly attributed, not because
+he should be written to soon.
+
+## ⛔ Gated — no draft. `blocked_by: jason-bram.md`.
+
+Two reasons, both structural:
+
+1. **One door per office.** Four contacts now sit at the Office of the NYC
+   Comptroller (`aliyah-sahqani.md`, `stephen-corson.md`, `jason-bram.md`, and
+   this file), plus `krista-olson.md`. **Cold notes to two people on the same
+   masthead read as a campaign, not a question.** Bram is the chosen door.
+2. **`retrieved-channel` is unresolved office-wide.** No individual staff email
+   or profile link is published on any retrieved surface.
+
+He fails no verification gate field.
+
+## Cadence
+
+None set. Re-evaluate only if `jason-bram.md` resolves and produces no reply.
+
+## Touchpoints
+
+- 2026-08-10 — Sourced by extro from the *New York by the Numbers* No. 115 masthead (2026-07-15). Gated, no draft. No contact.
+
+## Notes
+
+- ⚠ **Not to be confused with Jeremy Siegel** (Wharton, *Stocks for the Long
+  Run*). Different person entirely. Any message that conflates them ends the
+  relationship on contact.
+- If a channel is ever found, the dated hook available is No. 115's finding
+  that Manhattan **June 2026 rents were up nearly 6% year-over-year and are
+  roughly 35% above pre-pandemic levels**. Cite the issue and its date, never
+  "your latest newsletter."

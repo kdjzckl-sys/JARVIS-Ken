@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$6,100 a month — what a 12-tenant commercial real estate portfolio manager spends manually reconciling CAM estimates against actual expenses across four different lease structures at year-end.",
+  "stat": {
+    "value": "$6,100/mo",
+    "label": "CAM reconciliation across 4 lease structures — manual, every year-end, for a 12-tenant CRE portfolio",
+    "imagePrompt": "dark cinematic overhead of a clean glass-top desk with stacked lease binders, cold blue overhead beam, matte black surface, no faces, minimal"
+  },
+  "outro": "Comment the spreadsheet your ops team rebuilds every year-end. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a lease management problem. They had a data seam.\nThe CAM actuals were already in the accounting system — just disconnected from the lease estimates.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#CRE",
+    "#propertymanagement",
+    "#commercialrealestate",
+    "#opsautomation",
+    "#workflowautomation"
+  ]
+}

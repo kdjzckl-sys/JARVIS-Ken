@@ -112,6 +112,13 @@ latter (*"I'll have read your LBO chapter"*) and was correctly cut for it.
 **Standing obligation, not a gate:** if Kirkos replies yes, the one-pager goes out
 inside 72 hours. Slower than that and the give becomes a liability.
 
+**Evidence:**
+
+- event — The Meadowlands Chamber homepage promotes "ThoughtLeaders Conference 2026 AI for Business Practical Use Workforce Readiness Responsible Adoption" — no date is published on that page or the event detail page, so the draft asserts none — https://meadowlands.org/ (retrieved 2026-08-10)
+- work — Authored "It's Go Time: Businesses Strategize in Meadowlands as FIFA World Cup Nears", dated 2026-01-10, and "Visioning The Future: Why The Meadowlands Needs A Convention Center", dated 2025-12-11 — https://meadowlandsmedia.com/author/jim-kirkos/ (retrieved 2026-08-10)
+- interest — Describes the Chamber's remit as "business education and leadership training; legislative and public affairs advocacy, and workforce development initiatives" — https://meadowlandsmedia.com/author/jim-kirkos/ (retrieved 2026-08-10)
+- role — President / CEO of the Meadowlands Chamber, jkirkos@meadowlands.org, (201) 939-0707 ext 2941 — https://meadowlands.org/contact-us/ (retrieved 2026-08-10)
+
 **Subject:** ThoughtLeaders 2026 — one question, and something you can use
 
 > Jim —

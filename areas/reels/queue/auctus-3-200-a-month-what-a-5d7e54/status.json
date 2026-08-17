@@ -1,0 +1,22 @@
+{
+  "id": "auctus-3-200-a-month-what-a-5d7e54",
+  "slug": "3-200-a-month-what-a",
+  "title": "$3,200 a month — what a multi-location fitness studio spends reconciling membership status changes against payment processor batches before catching billing errors.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a churn problem. They had a billing seam.\nThe membership changes were approved in the CRM — the payment processor just wasn't reading them until someone ran the export.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#fitnessbusiness",
+    "#studioops",
+    "#membershipmanagement",
+    "#opsautomation",
+    "#agenticAI"
+  ],
+  "createdAt": "2026-08-14T17:19:08.848Z",
+  "updatedAt": "2026-08-14T17:19:08.848Z"
+}

@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$2,800 a month — what a $2M/year DTC brand pays someone to manually reconcile returns between the 3PL, Shopify, and the accounting system after every return window closes.",
+  "stat": {
+    "value": "$2,800/mo",
+    "label": "Manual return reconciliation cost at a $2M DTC brand — 3PL, Shopify, and accounting never synced",
+    "imagePrompt": "dark cinematic overhead of a minimalist warehouse desk with a single open laptop showing a blank screen, cold single overhead light, no faces, dark concrete background, spare"
+  },
+  "outro": "Comment how you currently handle a return end-to-end. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a 3PL problem. They had a seam problem.\nReturns arrive at the warehouse. The refund fires in Shopify. The inventory restock happens in a spreadsheet. Accounting reconciles at month-end.\nFour steps, four systems, zero automation.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#ecommerce",
+    "#opsautomation",
+    "#dtcbrand",
+    "#agenticAI",
+    "#workflowautomation"
+  ]
+}

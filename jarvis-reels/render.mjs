@@ -79,7 +79,7 @@ console.error(`[reels] rendering ${spec.brand} reel → ${out}`);
 // which causes the Fraunces delayRender handle to hang on this Windows box.
 const res = spawnSync(
   "npx",
-  ["remotion", "render", "src/index.ts", "PointsReel", out, `--props=${propsPath}`, "--concurrency=1"],
+  ["remotion", "render", "src/index.ts", "PointsReel", out, `--props=${propsPath}`, "--concurrency=1", "--x264-preset=veryfast"],
   { cwd: here, stdio: "inherit", shell: true },
 );
 

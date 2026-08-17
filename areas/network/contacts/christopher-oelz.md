@@ -101,6 +101,12 @@ file's own follow-up already assumes he applies regardless: *"If still nothing b
 two, which is the right moment — the programme is assigning pairs and has not
 finished.
 
+**Evidence:**
+
+- tie — Listed on Seton Hall's Stillman Executive Mentorship roster as "Christopher Oelz | '83 | VP | The GMS Group" — the only broker-dealer seat among the mentors rendered on that page — https://advancement.shu.edu/get-involved/business-mentorship-program.html (retrieved 2026-08-10)
+- role — FINRA CRD 1216642, currently at GMS Group, branch East Hanover NJ 07936, scope Active, industry start date 1984-04-17 — https://api.brokercheck.finra.org/search/individual?query=Oelz&wt=json (retrieved 2026-08-10)
+- work — GMS Group is a tax-free municipal bond specialist running Separately Managed Accounts across revenue bonds, taxable and hybrid munis, and Municipal Utility District bonds — https://www.gmsgroup.com/ (retrieved 2026-08-10)
+
 > Mr. Oelz — Stillman '29, Math Finance. You're on the Stillman Executive Mentorship roster and you're the only fixed income desk on it, so I'm asking you rather than the form. I'm applying this fall. One question first: what does a muni desk teach that a rates desk doesn't?
 
 **Why 2026-09-10:** the fall semester is underway but not yet deep, which is when a

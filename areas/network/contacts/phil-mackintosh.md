@@ -90,7 +90,23 @@ draft's single factual claim — that he has argued the hard part of 24-hour tra
 is settlement and corporate actions — is sourced to the retrieved Tower Research
 seminar recap, which is not quarantined.
 
-> Phil — cold note, no mutual. Stillman '29, Math Finance, aiming at S&T. You've said the hard part of 24-hour trading is settlement and corporate actions processing, not the trading itself. One question: which of those two binds first, and is it a rules problem or a plumbing problem?
+**Evidence:**
+
+- event — Gave a Tower Research Capital seminar on market structure and trading trends; the recap was published 2025-10-23 — https://tower-research.com/seminar-recap-market-structure-and-trading-trends-with-nasdaqs-phil-mackintosh/ (retrieved 2026-08-10)
+- interest — That seminar covered 0DTE options growth, retail vs institutional order-flow segmentation, and the "operational challenges around corporate actions, settlement timing, and trading hours alignment" created by 24-hour trading — https://tower-research.com/seminar-recap-market-structure-and-trading-trends-with-nasdaqs-phil-mackintosh/ (retrieved 2026-08-10)
+- work — Prior seats as Head of Trading Strategy & Analysis at KCG/Virtu Financial, Global Head of Trading Strategy at Credit Suisse, and Head of Index Portfolios at County Investment Management — https://www.sifma.org/people/phil-mackintosh (retrieved 2026-08-10)
+- role — Chief Economist and Senior Vice President at Nasdaq, Inc.; Chartered Accountant, career began at KPMG — https://www.sifma.org/people/phil-mackintosh (retrieved 2026-08-10)
+
+*(Body corrected 2026-08-10 — this is the most serious fix in the batch. The old
+opener read "You've said the hard part of 24-hour trading is settlement and
+corporate actions processing, not the trading itself." That quotation is on no
+page retrieved; the Tower recap explicitly carries no direct quotations from him.
+The draft was putting invented words in a Nasdaq chief economist's mouth. It now
+cites the recap as a recap. Separately: this file's claim that the newsletter was
+renamed Market Makers → The Print could NOT be verified this run — both Nasdaq
+pages timed out — so nothing in the draft references it.)*
+
+> Phil — cold note, no mutual. Stillman '29, Math Finance, aiming at S&T. The Tower Research recap of your market structure seminar put the 24-hour trading problem in corporate actions, settlement timing and hours alignment rather than in the trading. One question: which of those binds first?
 
 **Why 2026-09-08:** the week of 09-07 was completely empty in the send queue, and early
 September is the first genuinely live reply window after the August dead zone. It also

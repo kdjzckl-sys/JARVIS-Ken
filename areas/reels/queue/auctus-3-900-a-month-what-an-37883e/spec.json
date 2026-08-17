@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$3,900 a month — what an employee benefits brokerage spends reconciling carrier eligibility files against client enrollment elections after every open enrollment window.",
+  "stat": {
+    "value": "$3,900/mo",
+    "label": "Enrollment eligibility reconciliation — carrier files manually matched against HR elections to catch plan code mismatches and missing terminations",
+    "imagePrompt": "dark cinematic minimal desk with a slim closed laptop and clean white documents on a dark surface, single soft overhead key light, no faces, premium"
+  },
+  "outro": "Comment the reconciliation your team runs after every open enrollment. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a carrier problem. They had an enrollment seam.\nThe elections were correct — the carrier eligibility files just returned with mismatches no one caught until the first claim.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#employeebenefits",
+    "#benefitsbrokerage",
+    "#hrtech",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

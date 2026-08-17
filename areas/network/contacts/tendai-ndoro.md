@@ -76,8 +76,9 @@ September, and it reopens in December for the spring.
 
 **Channel — UNBLOCKED 2026-08-02. Address retrieved; nothing to look up.**
 
-> **Email `rnsbdc@business.rutgers.edu`, addressed to Dr. Ndoro in the salutation.
-> Send from Kenneth's Seton Hall address.**
+**Email `rnsbdc@business.rutgers.edu`, addressed to Dr. Ndoro in the salutation.
+Send from Kenneth's Seton Hall address.** *(De-blockquoted 2026-08-10 — a channel
+instruction must not read as a candidate message.)*
 
 That address is **published in readable text on the centre's own about page** and
 was retrieved 2026-08-02. It is not a guessed pattern. **No personal address for
@@ -97,6 +98,17 @@ Centre phone, first-party: **(973) 353-5950**. Office: 25 James St, Newark NJ
 address from its published contact page," which was a research task assigned to
 Kenneth and mislabelled as a send. See the 2026-08-02 brief.
 
+**Evidence:**
+
+- tie — Her centre runs a satellite counseling office at Seton Hall University, 400 South Orange Avenue, South Orange NJ 07079 — Kenneth's own campus — staffed Fridays 10:00am–3:00pm — https://www.rnsbdc.com/about-us/ (retrieved 2026-08-10)
+- work — The centre counseled 698 clients one-on-one in 2023, helped 60 clients start a new business, and facilitated $1,603,330 in financing — https://www.rnsbdc.com/about-us/ (retrieved 2026-08-10)
+- interest — Its published service menu already lists "AI integration solutions" alongside cybersecurity and technology and digital marketing and brand development — https://www.rnsbdc.com/about-us/ (retrieved 2026-08-10)
+- role — Regional Director, America's SBDC at Rutgers Newark, covering Essex County from 25 James Street, Newark NJ 07102 — https://njsbdc.com/njsbdc-at-rutgers-university-newark/ (retrieved 2026-08-10)
+
+*(Body corrected 2026-08-10. The draft credited her service list with "IT
+infrastructure," which is not on the page. Her page does list "AI integration
+solutions" — her own words, and a better hook than the one it replaced.)*
+
 **Subject:** Free AI-operations working session for your clients — Seton Hall undergrad, Auctus
 
 > Dr. Ndoro —
@@ -106,8 +118,8 @@ Kenneth and mislabelled as a send. See the 2026-08-02 brief.
 > Systems & Ops. We build AI into the day-to-day operations of small and mid-sized
 > businesses across New Jersey and New York.
 >
-> Your service list already covers IT infrastructure, cybersecurity and digital
-> marketing. The thing owners actually ask about is narrower than "AI": they have
+> Your service list already names AI integration solutions, next to cybersecurity
+> and digital marketing. The thing owners actually ask about is narrower: they have
 > one person retyping the same data between two systems every day, and no idea
 > whether that is automatable or what it would cost to find out.
 >

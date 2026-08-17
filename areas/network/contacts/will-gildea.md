@@ -91,16 +91,34 @@ to an associate does not belong in a general info@ inbox anyway.
 
 ## Draft — first touch (LinkedIn connection note, send 2026-08-12)
 
-**Channel:** LinkedIn connection request with note. **263 characters**
-(limit 300, machine-counted 2026-08-02).
+**Channel:** LinkedIn connection request with note. **247 characters**
+(limit 300, machine-counted 2026-08-08 after the elapsed-time fix below;
+was 263 ch before the edit).
 
-**Hook expiry: 2026-09-01 (soft).** The note says he went into CJS research in *"Sept 2023 … that's the path I'm on, two years back."* On the 08-12 send that is 2 years 11 months — *"two years back"* is already generous, and becomes plainly wrong once September 2026 turns it into three. **Send as staged and it is fine; slip past 09-01 and change "two years back" to "three years back."** Minor, but exactly the class of drift nothing was watching: no single day breaks it, so no alarm ever fires.
+**Hook expiry: NONE — fixed 2026-08-08.** *(Was: 2026-09-01 soft.)* The note used to
+read *"Sept 2023 … that's the path I'm on, **two years back**."* On the 08-12 send
+that is 2 years 11 months — already generous — and it becomes plainly wrong the
+moment September 2026 turns it into three. The 08-06 fix for that class was
+*"hedge the number"*; here the number could not be hedged, so **the elapsed-time
+clause was deleted instead**. The remaining sentence anchors to the *date* Sept 2023,
+which is a fixed historical fact and never moves.
+**Standing rule extended: where a counting number cannot be hedged to a floor, cut
+it — an elapsed-time phrase is a counting number wearing words.** The old fix
+("slip past 09-01 and change two years to three") was a *"check X before sending"*
+clause in disguise, which the definition-of-done forbids. Every draft in this CRM
+slips; a draft that requires an edit on slippage is not finished.
 
 **Prerequisites to send: NONE.** Named individual at a named firm — a LinkedIn
 name search resolves him in seconds. No address to look up, no platform to
 confirm, no pirate overlap, no reading required, no unverified claim in the text.
 
-> Will — cold note, no mutual. Stillman '29, Math Finance, aiming at markets. You went Bucknell econ straight into CJS research in Sept 2023, no detour — that's the path I'm on, two years back. One question: what did you do sophomore year that turned out to matter?
+**Evidence:**
+
+- tie — Joined CJS in September 2023 straight out of Bucknell University with a BA in Economics — undergrad direct into sell-side research, with no detour — https://www.cjssecurities.com/about (retrieved 2026-08-10)
+- work — His desk covers roughly 100 small- and mid-cap names as generalists and runs two annual conferences, in January and July, plus non-deal road shows — https://www.cjssecurities.com/about (retrieved 2026-08-10)
+- role — FINRA CRD 7803912, registration Active at CJS Securities, Inc., White Plains NY branch, industry start date 2023-12-19 — https://api.brokercheck.finra.org/search/individual?query=Gildea&wt=json (retrieved 2026-08-10)
+
+> Will — cold note, no mutual. Stillman '29, Math Finance, aiming at markets. You went Bucknell econ straight into CJS research in Sept 2023, no detour — that's the path I'm on. One question: what did you do sophomore year that turned out to matter?
 
 **Every fact in that note is first-party.** Bucknell, BA Economics, September
 2023, CJS, research — all four are quoted from CJS's own bio line. Nothing is

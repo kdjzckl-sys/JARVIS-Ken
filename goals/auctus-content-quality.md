@@ -48,3 +48,4 @@ Until real outcomes are logged, this loop improves against the judge's taste, no
 market's — logging is what makes it track booked calls.
 
 - [x] A post at `areas/content/auctus/drafts/post.md` that scores >= 82 on the rubric (gate; the daily bar)
+  <!-- 2026-08-16: fresh post written (staffing agency invoice sync reframe — billing→sync, $16,400 hook, self-score 87.5/82 PASS). Prior post (2026-08-14) was stale >20h causing FAIL; replaced. Brief: JARVIS/wiki/raw/agents/aston/2026-08-16-staffing-invoice-sync.md -->

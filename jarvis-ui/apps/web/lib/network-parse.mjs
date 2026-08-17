@@ -24,6 +24,16 @@
  *   2. NEVER INVENT A FIELD. No email is fabricated, no class year inferred, no
  *      count padded. A missing gate field makes a contact un-approvable rather
  *      than being filled in with a guess.
+ *
+ *   3. A DRAFT WITH NO RESEARCH BEHIND IT IS NOT A DRAFT. Every `## Draft` block
+ *      must carry an `**Evidence:**` list naming the specific, sourced facts the
+ *      message is built on, and the message itself must be free of template
+ *      openers. Both are checked here, deterministically, with no LLM in the
+ *      loop — see `assessDraftQuality`. A draft that fails either check is
+ *      BLOCKED from the queue by `recordDecision`, not merely styled differently
+ *      in the UI. Fail closed: no evidence block at all is the strictest fail,
+ *      because "the agent forgot" and "the agent had nothing" are the same fact
+ *      from the reader's side.
  */
 
 /** The four networks, in the priority order the CRM README lists them. */
@@ -100,6 +110,19 @@ export const CADENCE = {
   personal: {
     label: "unscheduled",
     game: "Surfaced, never scheduled",
+    minDays: 0,
+    maxDays: null,
+  },
+  /**
+   * The Hall Street Fund lane. NOT a member of `LANES` — it holds institutional
+   * invitees from `alumni/pipeline.md`, not 1:1 contacts, and it never appears
+   * in the extro roster. It has a null ceiling because every "next touch" in
+   * that file is a CONDITION ("after Glory/Reddy reply", "fall first touch"),
+   * never a date — so nothing in it can go quiet on elapsed time.
+   */
+  fund: {
+    label: "condition-gated — no elapsed-time cadence",
+    game: "One institutional ask, on the fund's platform",
     minDays: 0,
     maxDays: null,
   },
@@ -279,6 +302,474 @@ function sectionText(sections, re) {
   return s ? s.lines.join("\n").trim() : "";
 }
 
+// ── research evidence + slop detection ────────────────────────────────────
+
+/**
+ * The evidence vocabulary. A `**Evidence:**` bullet opens with one of these
+ * words, and the word is not decoration — it is what makes "generic evidence"
+ * detectable at all.
+ *
+ * `role` and `firm` are GENERIC: they restate the gate table, which every
+ * contact already has by definition. A draft whose entire research basis is
+ * "she works at BlackRock as an associate" is exactly the generic message
+ * Kenneth is complaining about, and it would sail through a check that only
+ * counted evidence items. So sufficiency requires at least one SPECIFIC kind —
+ * something that had to be looked up about *this person*, not read off their
+ * job title.
+ */
+export const EVIDENCE_KINDS = /** @type {const} */ ([
+  "role", // current seat / title
+  "firm", // current employer
+  "move", // a recent change — new seat, new firm, promotion, relocation
+  "work", // a paper, deal, product, post, talk, or public artifact they made
+  "event", // something they attended, spoke at, or organized, with a date
+  "tie", // a shared connection, school, cohort, club, or employer
+  "interest", // a stated interest, opinion, or thesis in their own words
+]);
+
+/** Kinds that restate the gate table rather than adding research. */
+export const GENERIC_EVIDENCE_KINDS = /** @type {const} */ (["role", "firm"]);
+
+/** Kinds that required actually researching the person. */
+export const SPECIFIC_EVIDENCE_KINDS = /** @type {const} */ ([
+  "move",
+  "work",
+  "event",
+  "tie",
+  "interest",
+]);
+
+/**
+ * The fund lane's specific kinds — `tie` is DEMOTED here, and only here.
+ *
+ * In the contacts lane a shared school or cohort is genuine signal: it is often
+ * the whole reason the touch is warm, and finding it took work. In the Hall
+ * Street Fund lane it is the ENTRY CONDITION — every person in `pipeline.md` is
+ * a Seton Hall alum by definition, the table already carries a `SHU tie` column
+ * for it, and a `tie` bullet saying so restates the gate for exactly the same
+ * reason `role` and `firm` do. A draft whose only researched fact is "went to
+ * Seton Hall" is the generic fund invitation this gate exists to stop.
+ *
+ * Demoting it does not discard it: a `tie` bullet is still a valid evidence item
+ * and still counts toward the two-item floor (pirate's Belfatto class-year proof
+ * from Form ADV Part 2B is real research and stays on the card). It simply
+ * cannot be the ONLY thing that makes the draft specific.
+ */
+export const ALUMNI_SPECIFIC_EVIDENCE_KINDS = /** @type {const} */ ([
+  "move",
+  "work",
+  "event",
+  "interest",
+]);
+
+/** The lanes the quality gate knows. `fund` applies the alumni threshold. */
+export function specificKindsFor(lane) {
+  return lane === "fund" ? ALUMNI_SPECIFIC_EVIDENCE_KINDS : SPECIFIC_EVIDENCE_KINDS;
+}
+
+/** Minimum valid evidence items before a draft may be queued. */
+export const MIN_EVIDENCE_ITEMS = 2;
+
+/**
+ * Field separator inside an evidence bullet. Em dash is the house style in these
+ * files; the ASCII forms are accepted so a writer that loses the dash on a
+ * copy-paste does not silently produce an unparseable line that then reads as
+ * "no evidence" for a draft that has some.
+ */
+const EVIDENCE_SEP = /\s+(?:—|–|\|{1,2}|--)\s+/;
+
+/** `(retrieved 2026-07-28)` trailing a source. Optional, but recorded when present. */
+const RETRIEVED = /\(\s*retrieved\s+(\d{4}-\d{2}-\d{2})\s*\)/i;
+
+/**
+ * A source string that can actually be checked.
+ *
+ * Two shapes only. An `https?://` URL is the ordinary case — the page the fact
+ * came from. `touchpoint:YYYY-MM-DD` covers a fact that legitimately has no URL
+ * because it came from a conversation: it points at a dated line in the same
+ * file's `## Touchpoints` log, which is verifiable in-file. Anything else — a
+ * bare "LinkedIn", "her profile", "we spoke" — is not a source, it is a claim
+ * that a source exists, and it fails.
+ */
+function evidenceSourceOk(source) {
+  const s = String(source || "")
+    .replace(RETRIEVED, "")
+    .trim();
+  if (/^https?:\/\/\S+$/i.test(s)) return true;
+  return /^touchpoint:\s*\d{4}-\d{2}-\d{2}$/i.test(s);
+}
+
+/** Words that carry no identifying weight even when capitalized. */
+const NOT_A_PROPER_NOUN = new Set([
+  "a", "an", "and", "at", "as", "but", "by", "for", "from", "he", "her", "his",
+  "i", "in", "is", "it", "its", "of", "on", "or", "she", "that", "the", "their",
+  "them", "they", "this", "to", "was", "were", "with", "you", "your",
+  "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
+]);
+
+/** Every `[A-Za-z0-9]+` run, lowercased. The comparison alphabet for grounding. */
+function wordSet(s) {
+  const out = new Set();
+  for (const m of String(s || "").matchAll(/[A-Za-z0-9]+/g)) out.add(m[0].toLowerCase());
+  return out;
+}
+
+/**
+ * Tokens in `s` that identify something — a capitalized word that is not merely
+ * sentence-initial, or any token carrying a digit (a year, a class, a size).
+ * These are what a hyper-personalized message is expected to actually contain.
+ */
+function identifyingTokens(s) {
+  const text = String(s || "");
+  const out = new Set();
+  let first = true;
+  for (const m of text.matchAll(/[A-Za-z0-9][A-Za-z0-9'&.-]*/g)) {
+    const tok = m[0];
+    const bare = tok.replace(/[^A-Za-z0-9]/g, "");
+    if (bare.length < 3) {
+      first = false;
+      continue;
+    }
+    const hasDigit = /\d/.test(bare);
+    const capitalized = /^[A-Z]/.test(tok);
+    const lower = bare.toLowerCase();
+    if (NOT_A_PROPER_NOUN.has(lower)) {
+      first = false;
+      continue;
+    }
+    // A capitalized word in the first position of the string is just a sentence
+    // opener; it is not evidence that the writer named anything.
+    if (hasDigit || (capitalized && !first)) out.add(lower);
+    first = false;
+  }
+  return out;
+}
+
+/**
+ * Is this stated fact specific enough to have required research?
+ *
+ * Deterministic proxy, deliberately crude: a real fact about a person is not
+ * three words long and names something — a firm, a date, a title, a paper. "She
+ * is in finance" fails both halves. This is a floor, not a judgement of quality;
+ * the human still reads the evidence before approving.
+ */
+const MIN_EVIDENCE_FACT_CHARS = 20;
+
+function evidenceFactSpecific(fact) {
+  const t = stripInlineMd(fact);
+  if (t.length < MIN_EVIDENCE_FACT_CHARS) return false;
+  if (identifyingTokens(t).size > 0) return true;
+  // A direct quotation is the strongest evidence there is and often carries no
+  // proper noun at all — an `interest` item is usually the person's own words
+  // about what they want next. A quoted span counts on its own.
+  return /["“'‘]([^"”'’]{12,})["”'’]/.test(t);
+}
+
+/**
+ * Parse the `**Evidence:**` bullet list out of a draft section's lines.
+ *
+ * Shape (documented in `areas/network/CRM-SPEC.md`):
+ *
+ *   **Evidence:**
+ *   - event — Spoke on the Women in Wealth panel at the Feb 2026 O'Brien
+ *     Colloquium — https://shu.edu/… (retrieved 2026-07-28)
+ *   - tie — Seton Hall '17, sits on the SHU Alumni Board — https://… (retrieved 2026-07-28)
+ *
+ * `kind — fact — source`. The FIRST separator ends the kind and the LAST one
+ * opens the source, so a fact may contain dashes of its own. Continuation lines
+ * (indented, no leading bullet) fold back into the item, because these files
+ * hard-wrap at ~78 columns and a wrapped source URL must not be truncated into
+ * an unverifiable fragment.
+ *
+ * Every item is returned whether or not it validates, with its problems
+ * attached. A malformed item is never dropped: dropping it would make a draft
+ * with three broken evidence lines indistinguishable from a draft with none,
+ * and the writer would get no signal about which.
+ */
+export function parseEvidence(lines) {
+  const items = [];
+  let started = false;
+  /** @type {string[]} */
+  const raws = [];
+  for (const raw of lines) {
+    const line = raw.replace(/\s+$/, "");
+    if (!started) {
+      if (/^\s*\*\*evidence:?\*\*:?\s*$/i.test(line)) started = true;
+      continue;
+    }
+    if (!line.trim()) continue;
+    const bullet = /^\s*[-*+]\s+(.*)$/.exec(line);
+    if (bullet) {
+      raws.push(bullet[1].trim());
+      continue;
+    }
+    // Indented continuation of the current bullet — fold it in.
+    if (raws.length && /^\s{2,}\S/.test(line)) {
+      raws[raws.length - 1] += ` ${line.trim()}`;
+      continue;
+    }
+    // Anything else (a new bold key, a blockquote, a heading) ends the list.
+    break;
+  }
+
+  for (const raw of raws) {
+    const parts = raw.split(EVIDENCE_SEP).map((p) => p.trim()).filter(Boolean);
+    /** @type {string[]} */
+    const problems = [];
+
+    if (parts.length < 3) {
+      items.push({
+        kind: "unspecified",
+        fact: stripInlineMd(raw),
+        source: "",
+        retrieved: "",
+        valid: false,
+        problems: ['not in "kind — fact — source" form'],
+      });
+      continue;
+    }
+
+    const kindRaw = stripInlineMd(parts[0]).toLowerCase().replace(/[^a-z]/g, "");
+    const sourceRaw = parts[parts.length - 1];
+    const fact = stripInlineMd(parts.slice(1, -1).join(" — "));
+
+    const kind = /** @type {string[]} */ (EVIDENCE_KINDS).includes(kindRaw)
+      ? kindRaw
+      : "unspecified";
+    if (kind === "unspecified") {
+      problems.push(`"${kindRaw || parts[0]}" is not one of: ${EVIDENCE_KINDS.join(", ")}`);
+    }
+    if (!evidenceFactSpecific(fact)) {
+      problems.push("the stated fact is too short or names nothing specific");
+    }
+    const retrievedMatch = RETRIEVED.exec(sourceRaw);
+    const source = stripUnicodeControls(sourceRaw.replace(RETRIEVED, "").trim());
+    if (!evidenceSourceOk(sourceRaw)) {
+      problems.push("source is not a URL or a touchpoint:YYYY-MM-DD reference");
+    }
+
+    items.push({
+      kind,
+      fact,
+      source,
+      retrieved: retrievedMatch ? retrievedMatch[1] : "",
+      valid: problems.length === 0,
+      problems,
+    });
+  }
+
+  return items;
+}
+
+/**
+ * THE SLOP LIST. Editable in one place, on purpose.
+ *
+ * Every entry is a phrase that signals the message was written from a template
+ * rather than from research — the tells Kenneth named, plus the neighbouring
+ * clichés that travel with them. These are checked against the rendered draft
+ * body server-side, deterministically. No LLM: a non-deterministic gate on a
+ * non-deterministic writer gives you two things that can both be wrong at once,
+ * and this control has to be auditable.
+ *
+ * `openerOnly` patterns are checked against the first sentence-ish span only —
+ * "impressive" is a fine word in the middle of a specific sentence and a tell as
+ * an opening move.
+ */
+export const SLOP_OPENER_CHARS = 140;
+
+export const SLOP_PATTERNS = /** @type {const} */ ([
+  {
+    id: "hope-well",
+    label: '"hope this finds you well"',
+    re: /\bhope\s+(?:that\s+)?(?:this|the|my)?\s*(?:e-?mail|message|note|letter)?\s*(?:finds?\s+you\s+well|you(?:'re|’re| are)\s+doing\s+well|all\s+is\s+well|you\s+are\s+well)\b/i,
+  },
+  {
+    id: "came-across",
+    label: '"I came across your profile"',
+    re: /\bcame\s+across\s+(?:your|you’r?e?|the)\b/i,
+  },
+  {
+    id: "stumbled-upon",
+    label: '"I stumbled upon your…"',
+    re: /\bstumbled\s+(?:up)?on\b/i,
+  },
+  {
+    id: "reach-out",
+    label: '"reaching out"',
+    re: /\breach(?:ing|ed)?\s+out\b/i,
+  },
+  { id: "touch-base", label: '"touch base"', re: /\btouch\s+base\b/i },
+  { id: "circle-back", label: '"circle back"', re: /\bcircle\s+back\b/i },
+  { id: "pick-your-brain", label: '"pick your brain"', re: /\bpick\s+your\s+brain\b/i },
+  { id: "as-a-fellow", label: '"as a fellow …"', re: /\bas\s+a\s+fellow\b/i },
+  {
+    id: "wanted-to-connect",
+    label: '"just wanted to connect / introduce myself"',
+    re: /\b(?:just\s+)?wanted\s+to\s+(?:connect|introduce\s+myself|reach\s+out)\b/i,
+  },
+  {
+    id: "would-love-to",
+    label: '"I\'d love to connect / learn more"',
+    re: /\b(?:i’d|i'd|i\s+would)\s+love\s+to\s+(?:connect|chat|learn\s+more|hear\s+more|get\s+your\s+thoughts)\b/i,
+  },
+  {
+    id: "know-youre-busy",
+    label: '"I know you\'re busy"',
+    re: /\bknow\s+(?:that\s+)?you(?:'re|’re| are)\s+(?:very\s+|super\s+)?busy\b/i,
+  },
+  {
+    id: "corporate-filler",
+    label: "corporate filler (synergy / value-add / passionate about)",
+    re: /\b(?:synerg(?:y|ies|istic)|value[-\s]add(?:ed)?|leverage\s+my|circle\s+of\s+influence|passionate\s+about|in\s+today(?:'s|’s)\s+(?:fast[-\s]paced|ever[-\s]changing|competitive))\b/i,
+  },
+  {
+    id: "superlative-opener",
+    label: "superlative opener (huge fan / incredible / blown away)",
+    openerOnly: true,
+    re: /\b(?:huge\s+fan|big\s+fan|massive\s+fan|blown\s+away|incredible|amazing|inspiring|impressive|awe-?inspiring|love\s+what\s+you(?:'re|’re| are)\s+doing|admire\s+your)\b/i,
+  },
+]);
+
+/**
+ * Assess one parsed draft against the research contract.
+ *
+ * `grounding` carries the contact's own identifying strings — firm, seat, role —
+ * so the last check can ask the question that actually matters: does this
+ * message name anything about THIS PERSON, or would it read identically if you
+ * swapped the name at the top? The contact's own name is deliberately excluded
+ * from the grounding set: every draft opens with it, so counting it would make
+ * the check pass on every template ever written.
+ *
+ * Returns `ok:false` with human-readable `reasons`. Those reasons are what the
+ * API returns on refusal and what the board renders — a blocked draft says why
+ * it is blocked, in the same words, in both places.
+ */
+export function assessDraftQuality(draft, grounding = {}) {
+  const evidence = Array.isArray(draft.evidence) ? draft.evidence : [];
+  const valid = evidence.filter((e) => e.valid);
+  const kinds = new Set(valid.map((e) => e.kind));
+  // The fund lane demotes `tie` — see ALUMNI_SPECIFIC_EVIDENCE_KINDS.
+  const specificKinds = /** @type {string[]} */ (specificKindsFor(grounding.lane));
+  const specific = specificKinds.filter((k) => kinds.has(k));
+
+  /** @type {string[]} */
+  const reasons = [];
+
+  // Structural refusals — nothing to do with research, everything to do with
+  // not queueing a message we cannot identify or deliver.
+  if (draft.bodyAmbiguous) {
+    reasons.push(
+      `the section holds ${draft.quoteRuns} blockquotes and no **Subject:** line to say which is the message — ambiguous, refusing to guess which text goes out`,
+    );
+  }
+  if (!String(draft.body || "").trim()) {
+    reasons.push("no message body in this draft block");
+  }
+  if (draft.channel === "unspecified") {
+    // The queue line carries `channel`, and its consumer routes on it. A draft
+    // that never states how it is delivered — or names two doors and picks
+    // neither — cannot be queued. Inferring one is the same class of mistake as
+    // inventing an email address.
+    reasons.push(
+      draft.channelAmbiguous
+        ? "the **Channel:** declaration offers several channels and picks none — choose one; the queue routes on this field"
+        : "no **Channel:** stated — the draft does not say how it is delivered",
+    );
+  }
+
+  /** @type {string[]} */
+  const evidenceReasons = [];
+  if (evidence.length === 0) {
+    evidenceReasons.push("no **Evidence:** block — the draft states no researched fact at all");
+  } else if (valid.length < MIN_EVIDENCE_ITEMS) {
+    const bad = evidence.length - valid.length;
+    evidenceReasons.push(
+      `only ${valid.length} of ${evidence.length} evidence item(s) validate (need ${MIN_EVIDENCE_ITEMS})` +
+        (bad ? `; ${bad} malformed` : ""),
+    );
+  }
+  if (valid.length >= MIN_EVIDENCE_ITEMS && specific.length === 0) {
+    const restated =
+      grounding.lane === "fund"
+        ? "role/firm/tie — which only restate the pipeline row (every person in this lane is an alum)"
+        : `${GENERIC_EVIDENCE_KINDS.join("/")}, which only restates the gate table`;
+    evidenceReasons.push(
+      `evidence is generic — every item is ${restated}. Need at least one of: ${specificKinds.join(", ")}`,
+    );
+  }
+  const evidenceOk = evidenceReasons.length === 0;
+  reasons.push(...evidenceReasons);
+
+  const body = String(draft.body || "");
+  const opener = body.slice(0, SLOP_OPENER_CHARS);
+  const slop = [];
+  for (const p of SLOP_PATTERNS) {
+    const hay = p.openerOnly ? opener : body;
+    const m = p.re.exec(hay);
+    if (!m) continue;
+    slop.push({ id: p.id, label: p.label, excerpt: m[0] });
+  }
+  for (const s of slop) reasons.push(`template phrase: ${s.label} — "${s.excerpt}"`);
+
+  // Person-specific grounding. Built from the researched facts plus the
+  // contact's firm/seat/role; the name is excluded (see the doc comment).
+  const groundingSource = [
+    grounding.firm || "",
+    grounding.seat || "",
+    grounding.role || "",
+    ...valid.map((e) => e.fact),
+  ].join(" ");
+  const nameTokens = wordSet(grounding.name || "");
+  const groundTokens = [...identifyingTokens(groundingSource)].filter((t) => !nameTokens.has(t));
+  const bodyTokens = wordSet(body);
+  const hits = groundTokens.filter((t) => bodyTokens.has(t));
+  const grounded = hits.length > 0;
+  if (!grounded) {
+    reasons.push(
+      "the message names nothing specific to this person — swap the name at the top and it reads the same",
+    );
+  }
+
+  return {
+    evidence,
+    validCount: valid.length,
+    kinds: [...kinds],
+    specificKinds: specific,
+    evidenceOk,
+    slop,
+    grounded,
+    groundedBy: hits,
+    ok: reasons.length === 0,
+    reasons,
+  };
+}
+
+/**
+ * THE QUEUE REFUSAL. One function, called by the API and rendered by the board,
+ * so the two can never disagree about whether a draft may go out.
+ *
+ * Returns null when the draft may be queued, or `{ code, headline, reasons }`
+ * when it may not. `headline` is deliberately an instruction, not a status —
+ * "unresearched — send back to extro" tells Kenneth what to DO with it, where
+ * "blocked" or a silently missing button would just make it look broken.
+ */
+export function researchRefusal(draft) {
+  const q = draft && draft.quality;
+  if (!q) {
+    return {
+      code: "unassessed",
+      headline: "unassessed — send back to extro",
+      reasons: ["this draft was parsed without a quality assessment"],
+    };
+  }
+  if (q.ok) return null;
+  return {
+    code: "unresearched",
+    headline: "unresearched — send back to extro",
+    reasons: q.reasons,
+  };
+}
+
 // ── drafts ────────────────────────────────────────────────────────────────
 
 /**
@@ -316,14 +807,117 @@ function unwrapQuote(quoteLines) {
   return paras.map((p) => p.join("\n")).join("\n\n").trim();
 }
 
-/** Classify a channel from its stated text, then its heading. Never guesses. */
-function classifyChannel(channelText, heading) {
-  const hay = `${channelText} ${heading}`.toLowerCase();
-  if (/\bemail\b|\bsubject\b/.test(hay)) return "email";
-  if (/linkedin/.test(hay)) return "linkedin";
-  if (/\bx dm\b|\btwitter\b/.test(hay)) return "x";
-  if (/\bdm\b/.test(hay)) return "dm";
-  return "unspecified";
+/**
+ * The channel forms a writer may DECLARE, matched against the opening of a
+ * declaration — never against surrounding prose.
+ *
+ * Order matters only in that each pattern is anchored, so they cannot overlap.
+ */
+const CHANNEL_DECLARATIONS = /** @type {const} */ ([
+  { channel: "linkedin", re: /^linked\s?-?in\b/ },
+  { channel: "email", re: /^e-?mails?\b/ },
+  { channel: "x", re: /^(?:x|twitter)\b/ },
+  { channel: "dm", re: /^(?:dm|direct message)\b/ },
+  { channel: "text", re: /^(?:text|sms|imessage)\b/ },
+  { channel: "phone", re: /^(?:phone|call|voice)\b/ },
+  { channel: "in-person", re: /^in[-\s]person\b/ },
+]);
+
+/**
+ * A declaration's clauses, in order, lowercased.
+ *
+ * Not just the first one: these paragraphs routinely open with a status
+ * preamble the writer added when the channel was resolved — "**Channel —
+ * RESOLVED 2026-08-04: LinkedIn, https://…**". Reading only the leading clause
+ * saw "resolved 2026-08-04" and declared nothing.
+ */
+function clauses(s) {
+  return String(s || "")
+    .replace(/^[\s*_`>]+/, "") // drop any residual emphasis marks before the value
+    .split(/[.;:,()—–]|\s+-\s+/)
+    .map((c) => c.trim().toLowerCase())
+    .filter(Boolean);
+}
+
+/**
+ * A clause that NEGATES is not a declaration.
+ *
+ * This is what keeps clause-scanning from reopening the bug it fixes: without
+ * it, "RESOLVED. Email addresses are not published for this person." would
+ * anchor-match `email` on the second clause and declare the very channel the
+ * sentence says does not exist. `\bnot\b` deliberately does not match "note",
+ * which appears in almost every LinkedIn declaration.
+ */
+const NEGATED_CLAUSE = /\b(?:no|not|never|none|cannot|can't|without|unavailable|unpublished)\b/i;
+
+/**
+ * The channel a draft DECLARES. Never a substring sniff over prose.
+ *
+ * THE BUG THIS REPLACES (found 2026-08-10): the old version lowercased the whole
+ * `**Channel:**` paragraph plus the heading and tested `\bemail\b` anywhere in
+ * it. The CRM's own standing anti-fabrication sentence — "No email address was
+ * retrieved and none may be constructed" — therefore reclassified the draft it
+ * appears in as `channel: "email"`. Measured on the live corpus: FOUR LinkedIn
+ * connection notes were flipped to email, every one of them by the sentence that
+ * exists to prevent fabricating an address. A queued line routes on this field,
+ * so the sentence guaranteeing no address exists was what caused the draft to be
+ * filed as one that needs one.
+ *
+ * Two places count as a declaration, and nothing else does:
+ *   1. The opening clause of the `**Channel:**` paragraph — "LinkedIn connection
+ *      request with note. No email address was retrieved…" declares LinkedIn and
+ *      the rest of the paragraph is commentary the parser must not read.
+ *   2. A channel token opening a parenthetical in the heading — "## Draft —
+ *      first touch (email, OVERDUE since 2026-07-29)". This is the writer
+ *      stating it too, and `chris-droussiotis.md` declares it only here (its
+ *      channel paragraph is a retrieval instruction, not a declaration).
+ *
+ * Anything else is `unspecified`, which the quality gate refuses to queue. Same
+ * doctrine as the ambiguous blockquote: an unrecognized channel is refused, not
+ * guessed.
+ */
+function channelsInClause(clause) {
+  // A declaration may offer ALTERNATIVES — "X DM or LinkedIn connection note".
+  // Each alternative is matched anchored (so prose still cannot declare
+  // anything), and a clause naming two different channels has not chosen one.
+  const found = new Set();
+  for (const alt of String(clause).split(/\s+or\s+|\s*\/\s*/)) {
+    const a = alt.trim();
+    for (const d of CHANNEL_DECLARATIONS) {
+      if (d.re.test(a)) found.add(d.channel);
+    }
+  }
+  return found;
+}
+
+/**
+ * @returns {{channel: string, ambiguous: boolean}}
+ */
+function declaredChannel(channelText, heading) {
+  // The `**Channel:**` paragraph WINS over the heading, and is read first.
+  // Several files carry a heading written before the channel was pinned down
+  // ("first touch (X DM or LinkedIn connection note)") and a paragraph added
+  // later that resolves it ("RESOLVED 2026-08-05. X DM to @quintendf"). The
+  // resolution is the answer; the heading is history.
+  const headingClauses = [];
+  for (const m of String(heading || "").matchAll(/\(([^)]*)\)/g)) {
+    headingClauses.push(...clauses(m[1]));
+  }
+
+  for (const group of [clauses(channelText), headingClauses]) {
+    for (const clause of group) {
+      if (NEGATED_CLAUSE.test(clause)) continue;
+      const found = channelsInClause(clause);
+      if (found.size === 1) return { channel: [...found][0], ambiguous: false };
+      if (found.size > 1) {
+        // "X DM or LinkedIn connection note" — two doors, neither chosen. Taking
+        // the first is exactly the guess this function exists to stop: the queue
+        // line routes on `channel`, so a guessed value is a wrong-channel send.
+        return { channel: "unspecified", ambiguous: true };
+      }
+    }
+  }
+  return { channel: "unspecified", ambiguous: false };
 }
 
 /**
@@ -332,8 +926,13 @@ function classifyChannel(channelText, heading) {
  * "## Why no draft this pass" sections that several files carry are deliberately
  * NOT matched: staging notes are not drafts, and counting them would inflate the
  * queue with messages that were consciously not written.
+ *
+ * `grounding` ({ name, firm, seat, role }) is optional and only affects
+ * `draft.quality`: without it the person-specific check runs on the evidence
+ * facts alone, which is strictly harsher, so omitting it can never make a draft
+ * queueable that would otherwise be blocked. `parseContact` always passes it.
  */
-export function parseDrafts(sections) {
+export function parseDrafts(sections, grounding = {}) {
   const drafts = [];
   for (const s of sections) {
     if (!/^Draft\b/i.test(s.title)) continue;
@@ -345,10 +944,19 @@ export function parseDrafts(sections) {
     let channelText = "";
     const chLines = [];
     let inCh = false;
+    // `**Channel:**` is the canonical marker; `**Channel — …**` also occurs
+    // (chris-droussiotis.md) and was previously not captured at all, so that
+    // file's channel came entirely from its heading.
+    // The closing `**` is optional and consumed when present: `**Channel:** X`
+    // closes the bold before the value, while `**Channel — X**` carries it
+    // inside. Leaving a stray `**` on the front of the value silently defeated
+    // the anchored channel match, which is how every alumni draft read
+    // `unspecified` on the first run of this parser.
+    const CHANNEL_MARKER = /^\*\*Channel\s*(?::|—|–|-)\s*(?:\*\*)?\s*/;
     for (const line of s.lines) {
-      if (/^\*\*Channel:\*\*/.test(line.trim())) {
+      if (CHANNEL_MARKER.test(line.trim())) {
         inCh = true;
-        chLines.push(line.trim().replace(/^\*\*Channel:\*\*\s*/, ""));
+        chLines.push(line.trim().replace(CHANNEL_MARKER, ""));
         continue;
       }
       if (inCh) {
@@ -358,36 +966,83 @@ export function parseDrafts(sections) {
     }
     channelText = stripInlineMd(chLines.join(" "));
 
+    const channelDecl = declaredChannel(channelText, s.title);
+
     const subjMatch = /^\*\*Subject:\*\*\s*(.+)$/m.exec(text);
     const subject = subjMatch ? stripInlineMd(subjMatch[1]) : "";
 
-    // First contiguous blockquote run = the message body. Later quotes in the
-    // file (follow-up triggers) live in their own sections and never land here.
-    const quote = [];
-    let started = false;
-    for (const line of s.lines) {
-      const isQuote = /^\s*>/.test(line);
-      if (isQuote) {
-        started = true;
-        quote.push(line.trim());
-      } else if (started && line.trim() === "") {
-        // A blank line may be interior to the quote; peek is handled by the
-        // loop continuing — a following non-quote line ends it.
-        quote.push(">");
-      } else if (started) {
-        break;
+    /**
+     * WHICH BLOCKQUOTE IS THE MESSAGE.
+     *
+     * This used to take the FIRST contiguous blockquote run in the section, on
+     * the assumption that a draft section holds exactly one quote. That stopped
+     * being true: `chris-droussiotis.md` now opens with a quoted editorial note
+     * ("**REWRITTEN 2026-07-31.** The original draft is preserved below…") and a
+     * quoted channel instruction, and archives the superseded draft as a third
+     * quote further down. Taking the first run meant the parsed "message" was an
+     * editorial note — which is the text the card would have shown Kenneth and
+     * the text `appendDraftQueue` would have written to the outbound queue.
+     *
+     * The rule now, in order:
+     *   1. Exactly one run in the section — that is the message, unambiguously.
+     *   2. Several runs and a `**Subject:**` line — the message is the first run
+     *      that begins AFTER the subject. That is the email shape and it is
+     *      unambiguous.
+     *   3. Several runs and no subject line — AMBIGUOUS. Take the longest run so
+     *      the board still has something to show, and flag it: an ambiguous
+     *      draft is blocked from queueing by the quality gate. Guessing which of
+     *      three quotes becomes an outbound message in Kenneth's name is exactly
+     *      the guess this module is not allowed to make.
+     */
+    const runs = [];
+    let cur = null;
+    s.lines.forEach((line, i) => {
+      if (/^\s*>/.test(line)) {
+        if (!cur) {
+          cur = { start: i, lines: [] };
+          runs.push(cur);
+        }
+        cur.lines.push(line.trim());
+        return;
+      }
+      if (cur && line.trim() === "") {
+        // A blank line may be interior to a quote — hold it as a paragraph
+        // break and let the next line decide whether the run continues.
+        cur.lines.push(">");
+        return;
+      }
+      cur = null;
+    });
+    // Trim trailing paragraph-break placeholders left by the blank-line rule.
+    for (const r of runs) {
+      while (r.lines.length && r.lines[r.lines.length - 1] === ">") r.lines.pop();
+    }
+    const realRuns = runs.filter((r) => r.lines.length > 0);
+
+    let chosen = null;
+    let bodyAmbiguous = false;
+    if (realRuns.length === 1) {
+      chosen = realRuns[0];
+    } else if (realRuns.length > 1) {
+      const subjLine = s.lines.findIndex((l) => /^\*\*Subject:\*\*/.test(l.trim()));
+      chosen = subjLine >= 0 ? realRuns.find((r) => r.start > subjLine) ?? null : null;
+      if (!chosen) {
+        bodyAmbiguous = true;
+        chosen = realRuns.reduce((a, b) => (b.lines.join("").length > a.lines.join("").length ? b : a));
       }
     }
-    const body = unwrapQuote(quote);
+    const body = chosen ? unwrapQuote(chosen.lines) : "";
 
     const statedMatch = /\*\*(\d+)\s+characters\*\*|\b(\d+)\s+characters\b/.exec(text);
     const statedChars = statedMatch ? Number(statedMatch[1] || statedMatch[2]) : null;
     const limitMatch = /limit\s+(\d+)/i.exec(text);
 
-    drafts.push({
+    const draft = {
       index: drafts.length,
       label: s.title,
-      channel: classifyChannel(channelText, s.title),
+      channel: channelDecl.channel,
+      /** The declaration named several channels and chose none. */
+      channelAmbiguous: channelDecl.ambiguous,
       channelNote: channelText,
       subject,
       body,
@@ -395,7 +1050,17 @@ export function parseDrafts(sections) {
       statedChars,
       limit: limitMatch ? Number(limitMatch[1]) : null,
       sendDate: firstDate(s.title),
-    });
+      /** Several candidate blockquotes and no subject line to disambiguate. */
+      bodyAmbiguous,
+      quoteRuns: realRuns.length,
+      evidence: parseEvidence(s.lines),
+      quality: null,
+    };
+    // Quality is computed here, once, so the board and the API can never
+    // disagree about whether a draft is queueable — the same failure mode
+    // `canApprove` is centralized to avoid.
+    draft.quality = assessDraftQuality(draft, grounding);
+    drafts.push(draft);
   }
   return drafts;
 }
@@ -441,6 +1106,15 @@ function isUnresolvedGateValue(v) {
   const t = String(v ?? "").trim();
   if (!t) return true;
   return PLACEHOLDER_SYMBOL.test(t) || PLACEHOLDER_EXACT.test(t) || PLACEHOLDER_PREFIX.test(t);
+}
+
+/**
+ * Which of the five gate keys are unresolved on a gate object. Exported so the
+ * fund lane runs the SAME identity check as the contacts lane rather than a
+ * second copy that can drift from it.
+ */
+export function unresolvedGateFields(gate) {
+  return GATE_FIELDS.filter(([key]) => isUnresolvedGateValue((gate || {})[key])).map(([key]) => key);
 }
 
 /**
@@ -500,7 +1174,14 @@ export function parseContact(slug, text) {
   const sections = parseSections(body);
 
   const gate = { fullName: "", firm: "", seat: "", whyThem: "", sourceUrl: "" };
-  const gateSection = sections.find((s) => /^gate fields$/i.test(s.title));
+  // Prefix match, not exact. `aliyah-sahqani.md` titles the section "Gate fields
+  // — all five PASS. This contact is gated on channel, not on verification.",
+  // and an exact `/^gate fields$/` missed the whole table: all five values read
+  // blank, so a fully-verified contact was reported as an unconfirmed identity.
+  // Fail-closed in the safe direction, but wrong — and it is the same lesson the
+  // 2026-07-29 audit wrote up as P1-1: a control that depends on a
+  // non-deterministic writer hitting one exact string is not a control.
+  const gateSection = sections.find((s) => /^gate fields\b/i.test(s.title));
   if (gateSection) {
     for (const line of gateSection.lines) {
       if (!line.trim().startsWith("|") || isSeparatorRow(line)) continue;
@@ -515,9 +1196,7 @@ export function parseContact(slug, text) {
   }
   // "Present" is not "resolved" — a cell the agent filled with a placeholder is
   // an unconfirmed identity, which is exactly what the gate is for.
-  const gateMissing = GATE_FIELDS.filter(([key]) => isUnresolvedGateValue(gate[key])).map(
-    ([key]) => key,
-  );
+  const gateMissing = unresolvedGateFields(gate);
   const blockedBy = blockReason(data, sections);
 
   const touchpoints = [];
@@ -531,12 +1210,20 @@ export function parseContact(slug, text) {
   }
 
   const lane = typeof data.network === "string" ? data.network : "";
+  const name = String(data.name || gate.fullName || slug);
+  const role = String(data.role || "");
+  const firm = String(data.firm || gate.firm || "");
+  // What a hyper-personalized message is expected to actually reference. Passed
+  // into the draft-quality check so "names nothing about this person" is asked
+  // against this contact, not against a generic vocabulary.
+  const grounding = { name, firm: `${firm} ${gate.firm}`, seat: gate.seat, role };
+
   return {
     slug,
-    name: String(data.name || gate.fullName || slug),
+    name,
     lane,
-    role: String(data.role || ""),
-    firm: String(data.firm || gate.firm || ""),
+    role,
+    firm,
     howMet: String(data.how_met || ""),
     status: String(data.status || ""),
     sourced: String(data.sourced || ""),
@@ -552,7 +1239,7 @@ export function parseContact(slug, text) {
     gateMissing,
     gateComplete: gateMissing.length === 0,
     canApprove: gateMissing.length === 0 && !blockedBy,
-    drafts: parseDrafts(sections),
+    drafts: parseDrafts(sections, grounding),
     touchpoints,
     cadence: cadenceFor(lane),
     prose: {
@@ -627,6 +1314,107 @@ export function parseAlumniPipeline(text) {
       // only when all five gate cells are non-empty.
       verified: cells.slice(0, 5).every((c) => Boolean(c)),
     }));
+}
+
+/**
+ * Normalized name key. Lowercase, parentheticals and class years dropped,
+ * punctuation stripped. Used to join a `## Draft` heading to a pipeline row.
+ */
+export function alumniNameKey(s) {
+  return String(s || "")
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/['’]\d{2}\b/g, " ")
+    .replace(/[^a-z\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Initials and one-letter middle names carry no matching weight. */
+function nameTokens(s) {
+  return alumniNameKey(s)
+    .split(" ")
+    .filter((t) => t.length > 1);
+}
+
+/**
+ * Join a `## Draft — <Name>, <Firm> — <ask>` heading to a pipeline row.
+ *
+ * The heading is prose, so the match is on NAME TOKENS. FIRST AND LAST must both
+ * appear in the heading; middle names and initials are scored but not required,
+ * because the two sides spell them differently — the table carries "Kevin Thomas
+ * Grier" and the heading says "Kevin Grier". Requiring every token dropped that
+ * match and left a real, verified invitee looking unidentified.
+ *
+ * Ties are resolved by how many tokens matched, then by name length. **An
+ * unbroken tie between two DIFFERENT people returns null**, not a coin flip:
+ * this join decides who a fund invitation is addressed to, and guessing between
+ * two alumni is worse than refusing.
+ *
+ * A draft that matches NO row is the important case and is returned with
+ * `row: null`. It is never dropped and never guessed at — a `## Draft` heading
+ * naming someone who is not in the verified pipeline is a message with no
+ * confirmed recipient, and the gate refuses it.
+ */
+function matchAlumniRow(heading, rows) {
+  const hay = ` ${alumniNameKey(heading)} `;
+  const has = (t) => hay.includes(` ${t} `);
+  let best = null;
+  let bestScore = -1;
+  let tied = false;
+  for (const row of rows) {
+    const toks = nameTokens(row.name);
+    if (toks.length < 2) continue; // a single-token name is too weak to match on
+    const first = toks[0];
+    const last = toks[toks.length - 1];
+    if (!has(first) || !has(last)) continue;
+    const score = toks.filter(has).length * 100 + alumniNameKey(row.name).length;
+    if (score > bestScore) {
+      best = row;
+      bestScore = score;
+      tied = false;
+    } else if (score === bestScore && best && alumniNameKey(best.name) !== alumniNameKey(row.name)) {
+      tied = true;
+    }
+  }
+  return tied ? null : best;
+}
+
+/**
+ * Every `## Draft` block in `alumni/pipeline.md`, joined to its pipeline row.
+ *
+ * WHY THIS EXISTS (added 2026-08-10): `parseDrafts` ran only inside
+ * `parseContact` over `contacts/*.md`, so pirate's drafts carried no `quality`
+ * object and `recordDecision` enforced nothing on them. The board presented both
+ * desks as governed by one contract while the fail-closed guarantee covered only
+ * half of it — and pirate was compensating by running the exported gate
+ * functions over this file itself, which puts enforcement in an agent's
+ * discretion, precisely the shape the gate exists to remove.
+ *
+ * `pipeline.md` uses the same draft shape as a contact file (`## Draft — …`,
+ * `**Channel:**`, `**Evidence:**`, a blockquote), so the same parser runs over
+ * it. What differs is identity: there is no frontmatter and no per-person file,
+ * so the recipient comes from the `## Pipeline` table and a draft that cannot be
+ * joined to a verified row is not approvable.
+ */
+export function parseAlumniDrafts(text, rows = []) {
+  const sections = parseSections(clean(text));
+  const out = [];
+  for (const s of sections) {
+    if (!/^Draft\b/i.test(s.title)) continue;
+    const row = matchAlumniRow(s.title, rows);
+    const grounding = {
+      lane: "fund",
+      name: row ? row.name : "",
+      firm: row ? row.firm : "",
+      seat: row ? row.seat : "",
+      role: row ? row.seat : "",
+    };
+    const [draft] = parseDrafts([s], grounding);
+    if (!draft) continue;
+    out.push({ ...draft, index: out.length, row });
+  }
+  return out;
 }
 
 /**
@@ -732,10 +1520,19 @@ export function parseRunState(text, today) {
   }
 
   // Newest structured run line: "- <date> <time> | sourced N / drafted M | slug: x"
+  //
+  // The span between the sourced count and `/ drafted` is deliberately loose.
+  // pirate's 2026-08-10 line reads "sourced 3 verified + 6 unverified + 4
+  // exclusions / drafted 2", and a strict `sourced (\d+) / drafted` skipped it
+  // — so `lastRun` reported 2026-08-06 while the lane had in fact run that
+  // morning. That is the one number on this board whose whole job is to tell
+  // Kenneth the rest of the board is stale, silently reporting the opposite.
+  // The FIRST integer after `sourced` is the count, which is what the line's own
+  // wording means by it; the qualifiers are prose.
   let lastRun = null;
   for (const line of lines) {
     const m =
-      /^-\s+\**(\d{4}-\d{2}-\d{2})\**\s*(\d{2}:\d{2})?\s*\|\s*sourced\s+(\d+)\s*\/\s*drafted\s+(\d+)(?:\s*\|\s*slug:\s*(\S+))?/.exec(
+      /^-\s+\**(\d{4}-\d{2}-\d{2})\**\s*(\d{2}:\d{2})?\s*\|\s*sourced\s+(\d+)\b[^/\n]*\/\s*drafted\s+(\d+)(?:\s*\|\s*slug:\s*(\S+))?/.exec(
         line.trim(),
       );
     if (m) {

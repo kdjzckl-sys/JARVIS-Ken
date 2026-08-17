@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$6,300 a month — what a hotel group spends manually assembling nightly revenue reports from front desk, OTA commission statements, and F&B systems before the GM morning brief.",
+  "stat": {
+    "value": "$6,300/mo",
+    "label": "Revenue reporting seam — PMS, OTA commissions, and F&B POS data manually pulled and assembled into nightly performance reports, every property",
+    "imagePrompt": "dark cinematic overhead of an elegant hotel lobby reception desk at night, minimal key lighting, clean marble counter, no faces, premium minimal"
+  },
+  "outro": "Comment the morning report your team builds manually before 9am every day. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a reporting problem. They had a data seam.\nThe revenue was captured correctly — the front desk, OTAs, and F&B just all lived in separate systems no one had connected.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#hotelbusiness",
+    "#hospitalityops",
+    "#revenuemanagement",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

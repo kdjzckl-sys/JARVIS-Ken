@@ -28,7 +28,7 @@
 
 # Safe post-auth redirect validation — why `new URL(userInput, origin)` is NOT an origin constraint (protocol-relative `//evil.com` and absolute URLs escape it), and the correct allowlist: accept only a single-leading-slash relative path, plus how a wildcard in the Supabase Auth redirect list widens it.  [ultron wow-cockpit-vercel-app 2026-07-08 P2]  [done 2026-07-14]
 
-# Entitlement vs authorization as distinct server-side gates in a two-service (Next BFF + Python engine) architecture — why the paywall must be re-enforced at the privileged engine and not only the BFF, and how CORS is not an authz boundary for non-browser callers.  [ultron other 2026-06-29 P2]
+# Entitlement vs authorization as distinct server-side gates in a two-service (Next BFF + Python engine) architecture — why the paywall must be re-enforced at the privileged engine and not only the BFF, and how CORS is not an authz boundary for non-browser callers.  [ultron other 2026-06-29 P2]  [done 2026-08-08]
 # Defense-in-depth for capability tokens: when a hashed-at-rest secret is also the value passed to the verifier and is readable by the holder via RLS — when does hashing actually buy you anything, and the raw-token-in / hash-stored / never-select-the-hash pattern.  [ultron other 2026-06-29 P3]
 
 # Why Next.js middleware is not a security boundary: the App Router's middleware execution model, Edge Runtime constraints, historical bypass CVEs (CVE-2025-29927 x-middleware-subrequest header injection), and why defense-in-depth requires route-level auth() checks even when middleware appears to be a complete gate.  [ultron wall-street-os 2026-08-06 P1]
@@ -80,9 +80,9 @@
 ## Auto-refilled 2026-08-05
 
 # Atomic writes and lost-update/TOCTOU races on file-backed state stores — why read-modify-write of a whole JSON/Markdown file is a race even when the write itself is os.replace-atomic, and the lock/CAS/append-only designs that fix it (JARVIS runtime/*, deals.json, decisions.json)  [done 2026-08-07]
-Version-range resolution vs lockfile vs node_modules drift — how a caret range silently resolves to an EOL major, what `npm ci` actually guarantees over `npm install`, and how to audit "what's pinned" against "what actually runs"
-Child-process execution safety in Node and PowerShell on Windows — argv-array + shell:false vs shell string, PowerShell quoting/BOM traps, and why command injection is structurally impossible in one form and trivial in the other
-Distributed rate limiting — why in-memory counters silently multiply by instance count, and the atomic token-bucket/sliding-window designs (Redis/Upstash Lua) that survive horizontal scale
+# Version-range resolution vs lockfile vs node_modules drift — how a caret range silently resolves to an EOL major, what `npm ci` actually guarantees over `npm install`, and how to audit "what's pinned" against "what actually runs"  [done 2026-08-09]
+# Child-process execution safety in Node and PowerShell on Windows — argv-array + shell:false vs shell string, PowerShell quoting/BOM traps, and why command injection is structurally impossible in one form and trivial in the other  [done 2026-08-11]
+# Distributed rate limiting — why in-memory counters silently multiply by instance count, and the atomic token-bucket/sliding-window designs (Redis/Upstash Lua) that survive horizontal scale  [done 2026-08-12]
 Structured logging with PII and secret redaction by construction — field allowlists vs regex scrubbing, error-response hygiene, and keeping credentials out of disk logs and stack traces
 OAuth 2.0 scope design and token lifetime as the real trust boundary — least-privilege scope selection, why an in-process `writable:false` flag is not a boundary when the refresh token holds write scope, and revocation/rotation mechanics
 Content Security Policy on the Next.js App Router — nonce-based strict-dynamic CSP, what it actually stops after output encoding, and the report-only rollout path

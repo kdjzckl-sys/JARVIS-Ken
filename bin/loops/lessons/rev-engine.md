@@ -20,3 +20,12 @@ If `LEADS_BACKEND=neon` but `DATABASE_URL` is absent, the system falls back to l
 
 ## 7. org_id scoping: every Neon query carries `org_id = $1` as bound param
 No value interpolation anywhere in SQL. `escapeLike` neutralizes LIKE wildcards. The test suite asserts all of this. Any new Neon query must follow the same pattern and must have assertions in rev-sources-check.ts.
+
+## Lessons (newest first)
+- [les-00001] helpful=0 harmful=0 seen=2026-08-16 [2026-08-16] 1. When all boxes are checked and gate shows FAIL - run the gate first. (full note: section '1. When all boxes are checked and gate shows FAIL - run the gate first' below)
+- [les-00002] helpful=0 harmful=0 seen=2026-08-16 [2026-08-16] 2. Gate = offline verifier (no network required). (full note: section '2. Gate = offline verifier (no network required)' below)
+- [les-00003] helpful=0 harmful=0 seen=2026-08-16 [2026-08-16] 3. Dry-run mode is the gate's step 2. (full note: section '3. Dry-run mode is the gate's step 2' below)
+- [les-00004] helpful=0 harmful=0 seen=2026-08-16 [2026-08-16] 4. safeFetch + throttleHost + robots = the non-negotiable SSRF defense. (full note: section '4. safeFetch + throttleHost + robots = the non-negotiable SSRF defense' below)
+- [les-00005] helpful=0 harmful=0 seen=2026-08-16 [2026-08-16] 5. Evidence gate holds even when LLM failover exhausts all providers. (full note: section '5. Evidence gate holds even when LLM failover exhausts all providers' below)
+- [les-00006] helpful=0 harmful=0 seen=2026-08-16 [2026-08-16] 6. Neon backend fail-safe: null DATABASE_URL -> local, never unscoped. (full note: section '6. Neon backend fail-safe: null DATABASE_URL -> local, never unscoped' below)
+- [les-00007] helpful=0 harmful=0 seen=2026-08-16 [2026-08-16] 7. org_id scoping: every Neon query carries org_id = $1 as bound param. (full note: section '7. org_id scoping: every Neon query carries `org_id = $1` as bound param' below)

@@ -319,3 +319,220 @@ body {
   background: rgba(232, 179, 74, 0.55);
 }
 
+
+/* ── /network — the relationship board ─────────────────────────────────────
+   Scoped to `.nw` so this route can be dense and quiet without touching the
+   rest of the cockpit. It uses the Command Bridge palette but spends it much
+   more sparingly: colour on this board MEANS something (selected / late /
+   cleared) and is never applied for interest. There is no per-lane colour —
+   lane is a word, because a seven-colour rainbow of lanes made every row look
+   equally important, which is the opposite of what this board is for.
+
+   The three text tiers below are all >= 4.5:1 on the page ground (measured, not
+   assumed) — the old --text-faint at 0.36 alpha lands near 2.9:1 and carried
+   real information, so it is not used here. */
+.nw {
+  --nw-ink: #e9e7e1;                        /* primary          ~15:1 */
+  --nw-dim: rgba(233, 231, 225, 0.62);      /* secondary        ~6.2:1 */
+  --nw-mute: rgba(233, 231, 225, 0.52);     /* tertiary, still readable ~4.7:1 */
+  --nw-rule: rgba(233, 231, 225, 0.10);     /* hairline — decorative only */
+  --nw-rule-strong: rgba(233, 231, 225, 0.17);
+  --nw-well: rgba(0, 0, 0, 0.22);           /* recessed ground for quoted text */
+  --nw-sel: #e8b34a;                        /* selection + today. Nothing else. */
+  --nw-flag: #d4694a;                       /* overdue / blocked. Nothing else. */
+  --nw-ok: #6fae6f;                         /* cleared / decided. Nothing else. */
+  --nw-mono: ui-monospace, "Cascadia Mono", "SF Mono", "Segoe UI Mono", Menlo,
+    Consolas, monospace;
+
+  color: var(--nw-ink);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv05" 1;
+}
+
+/* The type scale, as five named steps. Anything on this board is one of these. */
+.nw-label {                       /* eyebrow / column head */
+  font-family: var(--nw-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--nw-mute);
+}
+.nw-meta {                        /* dates, counts, sources, slugs — machine facts */
+  font-family: var(--nw-mono);
+  font-size: 11px;
+  color: var(--nw-dim);
+}
+.nw-body { font-size: 12px; line-height: 1.55; color: var(--nw-dim); }
+.nw-name { font-size: 13px; color: var(--nw-ink); }
+.nw-title { font-size: 15px; color: var(--nw-ink); }
+
+/* Rows: hairline-separated, no cards, no shadow, no radius soup. Weight comes
+   from type and space; a selected row is marked by a solid left edge, which is
+   the only persistent colour in the list. */
+.nw-row {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px 8px 10px;
+  border-left: 2px solid transparent;
+  border-bottom: 1px solid var(--nw-rule);
+  transition: background-color 100ms linear, color 100ms linear;
+}
+.nw-row:hover { background: rgba(233, 231, 225, 0.035); }
+.nw-row[aria-selected="true"] {
+  background: rgba(232, 179, 74, 0.07);
+  border-left-color: var(--nw-sel);
+}
+.nw-row[data-flag="true"] { border-left-color: var(--nw-flag); }
+.nw-row[aria-selected="true"][data-flag="true"] { border-left-color: var(--nw-flag); }
+
+/* A quoted message. Recessed rather than boxed — it is the thing being read,
+   not a card competing with its neighbours. */
+.nw-quote {
+  white-space: pre-wrap;
+  font-size: 13px;
+  line-height: 1.62;
+  color: var(--nw-ink);
+  background: var(--nw-well);
+  border-left: 2px solid var(--nw-rule-strong);
+  padding: 12px 14px;
+}
+
+/* Verdict controls. Text-weight buttons with a hairline; the tone is carried by
+   the border, not by a filled pill. */
+.nw-btn {
+  font-family: var(--nw-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border: 1px solid var(--nw-rule-strong);
+  color: var(--nw-dim);
+  background: transparent;
+  transition: background-color 100ms linear, color 100ms linear,
+    border-color 100ms linear;
+}
+.nw-btn:hover:not(:disabled) { color: var(--nw-ink); border-color: var(--nw-ink); }
+.nw-btn:disabled { opacity: 0.4; }
+.nw-btn[data-tone="go"]:hover:not(:disabled) { color: var(--nw-ok); border-color: var(--nw-ok); }
+.nw-btn[data-tone="stop"]:hover:not(:disabled) { color: var(--nw-flag); border-color: var(--nw-flag); }
+
+.nw-input {
+  font-size: 12px;
+  padding: 5px 9px;
+  background: var(--nw-well);
+  border: 1px solid var(--nw-rule-strong);
+  color: var(--nw-ink);
+}
+.nw-input::placeholder { color: var(--nw-mute); }
+.nw-input:focus { outline: 2px solid var(--nw-sel); outline-offset: -1px; }
+
+/* Desk tabs — an underline, not a chip. */
+.nw-tab {
+  padding: 0 0 7px;
+  border-bottom: 2px solid transparent;
+  color: var(--nw-mute);
+  transition: color 100ms linear, border-color 100ms linear;
+}
+.nw-tab:hover { color: var(--nw-dim); }
+.nw-tab[aria-selected="true"] { color: var(--nw-ink); border-bottom-color: var(--nw-sel); }
+
+/* Dense data table for the rosters. Hairline rows, no zebra, no borders around. */
+.nw-table { width: 100%; border-collapse: collapse; }
+.nw-table th {
+  font-family: var(--nw-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--nw-mute);
+  font-weight: 400;
+  text-align: left;
+  padding: 0 12px 6px 0;
+  border-bottom: 1px solid var(--nw-rule-strong);
+}
+.nw-table td {
+  font-size: 12px;
+  color: var(--nw-dim);
+  padding: 7px 12px 7px 0;
+  border-bottom: 1px solid var(--nw-rule);
+  vertical-align: top;
+}
+.nw-table tbody tr:hover td { background: rgba(233, 231, 225, 0.03); }
+
+/* ── the surfaces we didn't draw ───────────────────────────────────────────
+   Text selection, the caret, the focus ring and the underline under a link all
+   ship with defaults that belong to no design system. On a board that is 90%
+   text this is not a detail: selecting a draft to copy it into Gmail is a
+   PRIMARY action here, and until now it painted in the browser's stock blue,
+   which appears nowhere else in the cockpit.
+
+   The focus ring is the one with teeth. The global `:focus-visible` at the top
+   of this file paints `--accent`, so every focusable thing on this route was
+   ringed in a colour from a different palette — and `--nw-sel` already means
+   "this is the selected row", so the two now agree instead of competing. */
+.nw ::selection {
+  /* Tinted from --nw-sel rather than a gray: on a warm dark ground a neutral
+     selection reads as damage. Ink stays ink so the selected text is still the
+     highest-contrast thing on screen while you drag across it. */
+  background: rgba(232, 179, 74, 0.28);
+  color: var(--nw-ink);
+}
+.nw { caret-color: var(--nw-sel); }
+
+.nw :focus-visible {
+  outline: 2px solid var(--nw-sel);
+  outline-offset: 2px;
+  border-radius: 1px;
+}
+/* Rows and table cells are flush to their neighbours, so a 2px ring at +2px
+   offset is clipped by the next row. Inset it instead. */
+.nw .nw-row:focus-visible,
+.nw .nw-tab:focus-visible { outline-offset: -2px; }
+
+/* A hover underline sitting on the text baseline crosses descenders and reads
+   as a strikethrough at 12–13px. Drop it clear and thin it out. */
+.nw a,
+.nw button { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* ── callouts, without the stripe ──────────────────────────────────────────
+   These were a 2px coloured `border-left` on a tinted ground — the default
+   every AI-built dashboard reaches for, and a costume rather than a structure:
+   the board already carries meaning in hairlines and in the three palette
+   colours, so a fourth device added weight without adding information.
+
+   Same job, no stripe: a tinted ground states the tone, a hairline states the
+   edge, and the label inside carries the colour. Tone comes from `data-tone`,
+   which keeps the colour decision in CSS with the other two. */
+.nw-note {
+  padding: 8px 12px;
+  border: 1px solid var(--nw-rule-strong);
+  background: rgba(233, 231, 225, 0.03);
+}
+.nw-note[data-tone="flag"] {
+  border-color: rgba(212, 105, 74, 0.42);
+  background: rgba(212, 105, 74, 0.07);
+}
+.nw-note[data-tone="ok"] {
+  border-color: rgba(111, 174, 111, 0.38);
+  background: rgba(111, 174, 111, 0.06);
+}
+
+/* Body measure. 12px at 1.55 hits ~68ch around 34rem; past that the eye loses
+   the line return. Applied to prose only — tables and rows set their own width
+   from the data. */
+.nw-measure { max-width: 68ch; }
+
+/* Chevrons and disclosure arrows are DRAWN, not typed. `‹` and `▾` are glyphs
+   from whatever face resolves first, so their weight and size drift from the
+   text beside them and they sit off the optical centre. One stroke width, one
+   size, aligned to the cap height. */
+.nw-chev {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}

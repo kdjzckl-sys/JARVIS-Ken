@@ -117,3 +117,32 @@ relationship, not a near-term ask.
 - A phone number, 732-690-5891, appears on his bio page. It is published first-party.
   **Do not cold-call it** — `college` lane, and a cold call to a founding chairman
   from an undergraduate is the wrong register entirely.
+
+## ✅ Seat re-verified 2026-08-15 — first independent re-check since sourcing
+
+`dakgroup.com/our-team/` retrieved 2026-08-15 renders **"Mark Kuehn – Principal."**
+Seat **confirmed unchanged** 15 days before the staged 2026-10-21 send. He was surfaced
+independently this pass (extro reached the DAK team page from a fresh direction while
+looking for `college`-lane near-peers) and **was correctly refused as a duplicate by the
+one-door rule before any file was written.** The re-verification is the by-product and
+it is worth more than the near-miss.
+
+**⚠ Second finding — DAK's junior bench is the best near-peer pool this CRM has found,
+and it is locked behind this file.** The same retrieval lists, with exact printed
+titles: **Cecilia Zhou** (Senior Analyst), **Shadi Yakoup** (Senior Analyst),
+**Alessandro Negri**, **Keeghan Krause**, **Maxwell Hutchins** (Analysts), plus
+**Jesse Del Buono** (Senior Associate), **Matthew Wisneski** and **Yanni Leakas**
+(Associates). Eight people, one to three years into middle-market M&A, at a firm 40
+minutes from campus — **doing the job Kenneth is doing at Acquisition Network, one rung
+ahead.** Five passes have named the missing near-peer tier as this CRM's real gap; this
+is the densest supply of it yet seen, and **none were entered, because The DAK Group
+gets exactly one door and Kuehn holds it.**
+
+**Consequence, stated plainly:** this file is now blocking eight near-peer contacts, and
+its only blocker is a question extro cannot research — what Kenneth may say publicly
+about his Acquisition Network sourcing work. **Resolving that one Kenneth-answer is now
+the highest-leverage unblock in the `college` lane.** If Kuehn's touch goes out 10-21 and
+resolves, the analyst bench opens. If Kenneth would rather approach a peer than a
+founding chairman, **the honest alternative is to re-scope the door: send Kuehn nothing,
+mark this file dormant, and open DAK at the analyst tier instead.** That is a Kenneth
+decision; extro is staging it, not taking it.

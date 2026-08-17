@@ -19,6 +19,7 @@ $ErrorActionPreference = "Stop"
 $RepoRoot = (Resolve-Path "$PSScriptRoot\..\..").Path
 $Reflect   = Join-Path $PSScriptRoot "reflect.ps1"
 $ReflectGt = Join-Path $PSScriptRoot "reflect-gt.ps1"
+$ReflectGtD= Join-Path $PSScriptRoot "reflect-gt-decisions.ps1"
 $LogPost   = Join-Path $PSScriptRoot "log-post.ps1"
 $LessonDir = Join-Path $PSScriptRoot "lessons"
 $GoalsDir  = Join-Path $RepoRoot "goals"
@@ -46,6 +47,41 @@ try {
     & powershell -NoProfile -ExecutionPolicy Bypass -File $ReflectGt `
         -Store $l.store -Rubric $l.rubric -Ledger $l.ledger -Model sonnet
     & powershell -NoProfile -ExecutionPolicy Bypass -File $LogPost pending -Store $l.store
+  }
+
+  # --- lane 1b: DECISION loops (agents that judge, not write) ----------------
+  # A decision lane has no draft and no rubric - its ground truth is whether an
+  # independent downstream check upheld the call. reflect-gt.ps1 cannot read these
+  # rows (it is keyed on calls_booked and post snapshots), so they go through
+  # reflect-gt-decisions.ps1 instead. Each is fail-safe: below the 2-upheld /
+  # 2-overruled floor it no-ops and writes nothing.
+  $DecisionLanes = @(
+    @{ lane = "bmw"
+       what = "sourcing a lead worth working"
+       store  = "areas\learning\bmw\performance.jsonl"
+       ledger = "bin\loops\lessons\bmw-sourcing.md" }
+    @{ lane = "dyno"
+       what = "verifying whether a lead clears for outbound"
+       store  = "areas\learning\dyno\performance.jsonl"
+       ledger = "bin\loops\lessons\dyno-routing.md" }
+    @{ lane = "clipper"
+       what = "whether a clipping is worth ingesting into the wiki"
+       store  = "areas\learning\clipper\performance.jsonl"
+       ledger = "bin\loops\lessons\clipper-ingest.md" }
+  )
+  # CAPTURE BEFORE REFLECT. clipper's outcomes resolve from the wiki artifact trail,
+  # and a resolver that runs AFTER the reflector means every lane reflects on
+  # yesterday's evidence - the fingerprint then reads "unchanged" and the pass
+  # no-ops on signal that arrived hours earlier. dyno/bmw already capture in
+  # dyno-pass.ps1 for the same reason; clipper has no such cycle of its own.
+  $GtClipper = Join-Path $PSScriptRoot "gt-clipper.ps1"
+  Write-Output "reflect-all[decision]: clipper - resolving outcomes from the wiki trail"
+  & powershell -NoProfile -ExecutionPolicy Bypass -File $GtClipper
+
+  foreach ($d in $DecisionLanes) {
+    Write-Output ("reflect-all[decision]: {0} - ground-truth" -f $d.lane)
+    & powershell -NoProfile -ExecutionPolicy Bypass -File $ReflectGtD `
+        -Store $d.store -Ledger $d.ledger -Lane $d.lane -What $d.what
   }
 
   # --- lane 2: operational loops (any active goal with an artifact) ----------

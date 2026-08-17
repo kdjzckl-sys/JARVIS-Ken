@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$5,400 a month — what a managed IT and telecom reseller spends reconciling carrier billing statements against customer accounts before approving outbound invoicing.",
+  "stat": {
+    "value": "$5,400/mo",
+    "label": "Carrier-to-customer invoice reconciliation — monthly carrier statements manually matched against customer accounts before billing approval runs",
+    "imagePrompt": "dark cinematic wide shot of server rack room with blue LED strips along equipment rows, no people, minimal overhead ceiling light"
+  },
+  "outro": "Comment the carrier charge or service line your team manually verifies before it hits a customer invoice. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a billing error problem. They had a carrier reconciliation seam.\nThe carrier charges and the customer accounts were both current — they just sat in different portals with no automated sync between what was billed and what was invoiced.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#telecom",
+    "#msp",
+    "#opsautomation",
+    "#agenticAI",
+    "#billingreconciliation"
+  ]
+}

@@ -56,7 +56,7 @@ export default async function TrainPage() {
           dayAbbr={w.dayAbbr}
           variantHtml={variantHtml}
           fallbackHtml={fallbackHtml}
-          prescribed={w.prescribed}
+          cnsTag={w.cnsTag}
           blockSlug={w.blockSlug}
           initialWeek={w.week}
         />

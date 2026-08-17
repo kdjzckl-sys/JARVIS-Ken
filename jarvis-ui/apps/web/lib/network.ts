@@ -1,6 +1,8 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { getVaultPath } from "./vault";
+import { emptyCareer, readCareer, type CareerView } from "./career";
+import type { ContactHaystack } from "./career-parse.mjs";
 import {
   LANES,
   cadenceFor,
@@ -9,12 +11,15 @@ import {
   goalGate,
   isSafeSlug,
   parseDecisionKey,
+  parseAlumniDrafts,
   parseAlumniPipeline,
   parseAlumniUnverified,
   parseContact,
   parseEvents,
   parseRunState,
+  researchRefusal,
   slugFromFilename,
+  unresolvedGateFields,
   type AlumniRow,
   type Contact,
   type DecisionValue,
@@ -54,6 +59,9 @@ const REL = {
   alumniUnverified: "areas/network/alumni/unverified.md",
   extroState: "areas/network/extro/state.md",
   pirateState: "areas/network/pirate/state.md",
+  // hunter's files are read through lib/career.ts, which owns their paths. They
+  // are named nowhere in this module on purpose: this file's whole doctrine is
+  // "one writer per file", and career/ has no writer at all.
   decisions: "areas/network/decisions.json",
   draftQueue: "areas/network/draft-queue.jsonl",
 } as const;
@@ -331,9 +339,135 @@ export interface LaneView {
   contacts: ContactView[];
 }
 
+/**
+ * Build the fund lane's decision targets from `alumni/pipeline.md`.
+ *
+ * WHY THESE ARE `ContactView`s. The gate, the worklist and the approval card all
+ * operate on a person who has drafts awaiting a verdict, and that is exactly
+ * what a fund invitee is. Giving the fund lane its own parallel shape would mean
+ * a second copy of the gate logic and the board rendering two contracts — which
+ * is the very split that let pirate's drafts go unenforced in the first place.
+ * So one shape, and every field maps to something the file actually says or is
+ * honestly empty. Nothing here is invented:
+ *
+ *   lane      "fund"  — the discriminator; these never appear in the extro roster
+ *   role/firm the pipeline row's seat and firm
+ *   whyThem   the row's SHU tie, which is why this person is in the lane
+ *   nextTouch ""      — the fund lane's next steps are CONDITIONS, not dates
+ *                       (see FundDesk), so it carries no touch date and can
+ *                       never come "due" on elapsed time
+ */
+function buildFundTargets(pipelineText: string, rows: AlumniRow[]): ContactView[] {
+  const drafts = parseAlumniDrafts(pipelineText, rows);
+
+  // Group by invitee so one person's first touch and follow-up sit on one
+  // target with per-draft verdicts, exactly as a contact's two drafts do.
+  const groups = new Map<string, { row: AlumniRow | null; drafts: typeof drafts }>();
+  let unmatched = 0;
+  for (const d of drafts) {
+    // A draft with no row is its own target: two unidentified drafts are not
+    // evidence they are for the same person, and merging them would invent one.
+    const key = d.row ? `row:${d.row.name}` : `unmatched:${unmatched++}`;
+    const g = groups.get(key);
+    if (g) g.drafts.push(d);
+    else groups.set(key, { row: d.row, drafts: [d] });
+  }
+
+  const out: ContactView[] = [];
+  for (const { row, drafts: list } of groups.values()) {
+    const base = row ? slugifyName(row.name) : "";
+    const slug = `fund-${base || `unidentified-${out.length}`}`;
+
+    const gate = {
+      fullName: row?.name ?? "",
+      firm: row?.firm ?? "",
+      seat: row?.seat ?? "",
+      whyThem: row?.shuTie ?? "",
+      sourceUrl: row?.source ?? "",
+    };
+    const gateMissing = unresolvedGateFields(gate);
+    // A draft that could not be joined to a row has no confirmed recipient at
+    // all. That is a harder failure than an incomplete row, and it blocks every
+    // verdict rather than merely the queue.
+    const blockedBy = row
+      ? ""
+      : "no matching row in the ## Pipeline table — recipient unconfirmed";
+
+    // Per-target draft indices, so a verdict on the follow-up cannot overwrite
+    // the verdict on the first touch. Same file-order caveat as contacts: if
+    // pirate inserts a draft above an existing one, stored indices shift.
+    const indexed = list.map((d, i) => ({ ...d, index: i }));
+
+    out.push({
+      slug,
+      name: row?.name ?? "unidentified invitee",
+      lane: "fund",
+      role: row?.seat ?? "",
+      firm: row?.firm ?? "",
+      howMet: "",
+      status: row?.status ?? "",
+      sourced: "",
+      firstTouch: "",
+      plannedFirstTouch: "",
+      lastTouch: row?.lastTouch ?? "",
+      nextTouch: "",
+      priority: "",
+      pirateOverlap: false,
+      blockedBy,
+      sourceUrls: row?.source ? [row.source] : [],
+      gate,
+      gateMissing,
+      gateComplete: gateMissing.length === 0,
+      canApprove: gateMissing.length === 0 && !blockedBy,
+      drafts: indexed,
+      touchpoints: [],
+      cadence: cadenceFor("fund"),
+      prose: {
+        whyMatters: "",
+        cadence: "",
+        followUp: "",
+        notes: row?.nextTouch ? `Pipeline next step: ${row.nextTouch}` : "",
+        staging: "",
+        overlap: "",
+        hardRule: "",
+      },
+      due: {
+        target: "",
+        daysToTarget: null,
+        ageDays: null,
+        ceiling: null,
+        untouched: !row?.lastTouch,
+        scheduled: false,
+        quiet: false,
+        overdueDays: 0,
+        due: false,
+      },
+      decisions: {},
+      undecidedDrafts: [],
+    } as ContactView);
+  }
+  return out;
+}
+
+/** A pipeline name as a slug the write path will accept. */
+function slugifyName(name: string): string {
+  return String(name)
+    .toLowerCase()
+    .replace(/['’]\d{2}\b/g, " ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 70);
+}
+
 export interface NetworkSnapshot {
   today: string;
   contacts: ContactView[];
+  /**
+   * The fund lane's decision targets, parsed from `alumni/pipeline.md`. Kept
+   * separate from `contacts` so the extro roster and its counts stay contacts —
+   * but they share `awaiting` and the same gate.
+   */
+  fundTargets: ContactView[];
   lanes: LaneView[];
   dueNow: ContactView[];
   awaiting: { contact: ContactView; draftIndex: number }[];
@@ -346,19 +480,48 @@ export interface NetworkSnapshot {
   };
   gate: GoalGate;
   decisionsUpdated: string;
+  /**
+   * hunter's career board, read from `areas/career/`.
+   *
+   * WHY IT RIDES ON THE NETWORK SNAPSHOT. hunter is not a networking agent, but
+   * its most valuable output for this surface is a relationship fact: for five
+   * consecutive passes it has grepped all 85 contact files against every
+   * employer it sourced and written the answer — almost always "**None in
+   * CRM**" — into a role file nobody opens. Those are Kenneth's most qualified
+   * networking targets, each with a fit score and a deadline already attached,
+   * and they were invisible to the board that exists to decide who he contacts.
+   *
+   * It is also where hunter's BARS live: contacts it deliberately refused to
+   * spend (`aaron-price` blocked_by, `joseph-sellitto` hard-gated,
+   * `david-silber` employer-class-only). Those warnings were written so a future
+   * pass would not burn the relationship, and the extro roster is exactly where
+   * that warning has to appear to do its job.
+   */
+  career: CareerView;
   /** Hard errors (e.g. a corrupt decisions.json). Surfaced, never swallowed. */
   errors: string[];
 }
 
-async function readContacts(): Promise<Contact[]> {
+/**
+ * Read every contact file once, returning both the parsed contact and its RAW
+ * TEXT.
+ *
+ * The raw text is not waste. hunter answers "do I already know anyone at this
+ * employer?" by grepping these files whole, and the career board on this same
+ * page answers it too — from this array, so the two cannot drift. Re-reading 85
+ * files in a second pass every 20-second poll to get the same bytes would be the
+ * only alternative.
+ */
+async function readContacts(): Promise<{ contacts: Contact[]; haystacks: ContactHaystack[] }> {
   const dir = abs(REL.contactsDir);
   let names: string[];
   try {
     names = await fs.readdir(dir);
   } catch {
-    return [];
+    return { contacts: [], haystacks: [] };
   }
-  const out: Contact[] = [];
+  const contacts: Contact[] = [];
+  const haystacks: ContactHaystack[] = [];
   for (const name of names.sort()) {
     if (!name.toLowerCase().endsWith(".md")) continue;
     // README.md is the CRM index, not a person. The shipped gate script globs
@@ -371,9 +534,11 @@ async function readContacts(): Promise<Contact[]> {
     } catch {
       continue;
     }
-    out.push(parseContact(slug, text));
+    const parsed = parseContact(slug, text);
+    contacts.push(parsed);
+    haystacks.push({ slug, name: parsed.name, text });
   }
-  return out;
+  return { contacts, haystacks };
 }
 
 /**
@@ -385,7 +550,7 @@ export async function readNetwork(): Promise<NetworkSnapshot> {
   const day = today();
   const errors: string[] = [];
 
-  const [contacts, pipelineText, unverifiedText, eventsText, extroText, pirateText] =
+  const [roster, pipelineText, unverifiedText, eventsText, extroText, pirateText] =
     await Promise.all([
       readContacts(),
       readTextOrEmpty(REL.alumniPipeline),
@@ -394,6 +559,27 @@ export async function readNetwork(): Promise<NetworkSnapshot> {
       readTextOrEmpty(REL.extroState),
       readTextOrEmpty(REL.pirateState),
     ]);
+  const { contacts, haystacks } = roster;
+
+  // hunter's board is read AFTER the contacts, because the coverage sweep needs
+  // their text. A failure here degrades the career panes to empty and leaves the
+  // CRM untouched — hunter's files are not load-bearing for extro or pirate, and
+  // an unreadable role file must not blank the board Kenneth works from.
+  //
+  // Its errors land in `career.errors`, NOT in the snapshot's `errors`, and that
+  // is a decision rather than an oversight: `recordDecision` refuses every write
+  // while `snapshot.errors` is non-empty. That refusal exists to protect
+  // decisions.json from being written over a store we could not read. A typo in
+  // a role file has nothing to do with that store, and letting it freeze extro's
+  // verdicts would give hunter a veto over a lane it does not own.
+  let career = emptyCareer();
+  try {
+    career = await readCareer(day, haystacks);
+  } catch (e) {
+    career.errors.push(
+      `career board unreadable: ${e instanceof Error ? e.message : String(e)}`,
+    );
+  }
 
   let decisionsFile = emptyDecisions();
   try {
@@ -403,6 +589,24 @@ export async function readNetwork(): Promise<NetworkSnapshot> {
     // of decisions, and treating it as one would let the next write erase it.
     errors.push(String(e instanceof Error ? e.message : e));
   }
+
+  const alumni = parseAlumniPipeline(pipelineText);
+  const fundTargetsRaw = buildFundTargets(pipelineText, alumni);
+
+  /**
+   * Fan the flat "<slug>:<index>" store out onto one target. Shared by both
+   * lanes so a fund verdict and a contact verdict are stored, read and cleared
+   * by identical code.
+   */
+  const overlay = (c: ContactView): ContactView => {
+    const decisions: Record<number, DecisionRecord> = {};
+    for (const d of c.drafts) {
+      const rec = decisionsFile.decisions[decisionKey(c.slug, d.index)];
+      if (rec) decisions[d.index] = rec;
+    }
+    const undecided = c.drafts.filter((d) => !decisions[d.index]).map((d) => d.index);
+    return { ...c, decisions, undecidedDrafts: undecided };
+  };
 
   const views: ContactView[] = contacts.map((c) => {
     // Fan the flat "<slug>:<index>" store out into a per-contact, per-draft map
@@ -416,8 +620,28 @@ export async function readNetwork(): Promise<NetworkSnapshot> {
     return { ...c, due: dueState(c, day), decisions, undecidedDrafts: undecided };
   });
 
-  const alumni = parseAlumniPipeline(pipelineText);
-  const unverified = parseAlumniUnverified(unverifiedText);
+  const fundTargets = fundTargetsRaw.map(overlay);
+
+  /**
+   * One slug namespace across both lanes, checked rather than assumed.
+   *
+   * `recordDecision` resolves an incoming slug against contacts and then fund
+   * targets, and `decisions.json` keys on it. If a contact file were ever named
+   * `fund-joseph-a-belfatto.md`, one verdict would silently read as the other's.
+   * The `fund-` prefix makes that require deliberate effort, and this makes it
+   * impossible to miss: a collision is a hard error, which the write path
+   * already refuses to run through.
+   */
+  const contactSlugs = new Set(views.map((c) => c.slug));
+  const collisions = fundTargets.filter((f) => contactSlugs.has(f.slug)).map((f) => f.slug);
+  if (collisions.length) {
+    errors.push(
+      `slug collision between a contact file and a fund invitee: ${collisions.join(", ")}. ` +
+        `Rename the contact file — decisions.json cannot tell the two apart.`,
+    );
+  }
+
+  const unverifiedRows = parseAlumniUnverified(unverifiedText);
   const events = parseEvents(eventsText);
 
   const extroRun = parseRunState(extroText, day);
@@ -437,8 +661,11 @@ export async function readNetwork(): Promise<NetworkSnapshot> {
     .filter((c) => c.due.due)
     .sort((a, b) => (b.due.overdueDays || 0) - (a.due.overdueDays || 0));
 
+  // BOTH LANES. A fund invitation waiting on a verdict is work in exactly the
+  // sense a contact draft is, and the board only tells one story about the
+  // contract if both arrive through the same list.
   const awaiting: { contact: ContactView; draftIndex: number }[] = [];
-  for (const c of views) {
+  for (const c of [...views, ...fundTargets]) {
     for (const idx of c.undecidedDrafts) awaiting.push({ contact: c, draftIndex: idx });
   }
 
@@ -458,11 +685,12 @@ export async function readNetwork(): Promise<NetworkSnapshot> {
   return {
     today: day,
     contacts: views,
+    fundTargets,
     lanes,
     dueNow,
     awaiting,
     alumni,
-    unverified,
+    unverified: unverifiedRows,
     events,
     runs: {
       extro: {
@@ -473,6 +701,7 @@ export async function readNetwork(): Promise<NetworkSnapshot> {
       pirate: { ...pirateRun, parsedDrafts: null, mismatch: false },
     },
     gate: goalGate(contacts.length, verifiedAlumni, extroRun.draftsToday + pirateRun.draftsToday),
+    career,
     decisionsUpdated: decisionsFile.updated,
     errors,
   };
@@ -504,6 +733,10 @@ export interface RecordResult {
  * The approve gate is enforced here, server-side, not merely hidden in the UI:
  * a contact with an unresolved gate field (identity unconfirmed) or a
  * `blocked_by` hard rule is refused outright, for every verdict. Fail closed.
+ *
+ * The RESEARCH gate sits alongside it and blocks `yes` only: a draft with no
+ * sourced evidence, with only generic evidence, or carrying a template opener
+ * cannot be queued at all. See the comment at the check itself.
  */
 export async function recordDecision(
   slug: string,
@@ -528,9 +761,21 @@ export async function recordDecision(
     return { ok: false, status: 409, error: snapshot.errors[0] };
   }
 
-  const contact = snapshot.contacts.find((c) => c.slug === slug);
+  // BOTH LANES resolve here. A fund invitee from `alumni/pipeline.md` is a
+  // decision target on exactly the same terms as a contact file — same identity
+  // gate, same research gate, same queue refusal. Before 2026-08-10 this looked
+  // up `snapshot.contacts` alone, so pirate's drafts had no `quality` object and
+  // this function enforced nothing on them: the fail-closed guarantee covered
+  // one desk while the board presented both as governed by one contract.
+  const contact =
+    snapshot.contacts.find((c) => c.slug === slug) ??
+    snapshot.fundTargets.find((c) => c.slug === slug);
   if (!contact) {
-    return { ok: false, status: 404, error: `no contact "${slug}" in areas/network/contacts/` };
+    return {
+      ok: false,
+      status: 404,
+      error: `no contact "${slug}" in areas/network/contacts/ and no fund invitee by that slug in areas/network/alumni/pipeline.md`,
+    };
   }
   if (!contact.canApprove) {
     const reason = contact.blockedBy
@@ -541,6 +786,31 @@ export async function recordDecision(
   const draft = contact.drafts.find((d) => d.index === draftIndex);
   if (!draft) {
     return { ok: false, status: 404, error: `no draft ${draftIndex} for ${slug}` };
+  }
+
+  /**
+   * THE RESEARCH GATE. Enforced here, server-side, for the same reason the
+   * approve gate is: the client is not the control.
+   *
+   * A draft may only be QUEUED when it carries real, sourced research evidence
+   * and its body is free of template openers (`assessDraftQuality` in
+   * network-parse.mjs). Kenneth's complaint was that the messages read generic;
+   * the structural answer is that a generic message cannot physically reach the
+   * outbound queue, not that the board renders it in a different colour.
+   *
+   * Deliberately scoped to `yes` only. `no`, `hold` and `null` stay open,
+   * because "send this back to extro" IS a decision Kenneth has to be able to
+   * record — blocking every verdict would leave an unresearched draft sitting in
+   * the awaiting list forever with no way to clear it. The refusal names the
+   * reasons verbatim so the board and the API tell the same story.
+   */
+  const refusal = decision === "yes" ? researchRefusal(draft) : null;
+  if (refusal) {
+    return {
+      ok: false,
+      status: 422,
+      error: `${slug} draft ${draftIndex} is ${refusal.headline}. ${refusal.reasons.join("; ")}`,
+    };
   }
 
   // Per-draft key: writing a verdict for draft 1 leaves draft 0's record alone.

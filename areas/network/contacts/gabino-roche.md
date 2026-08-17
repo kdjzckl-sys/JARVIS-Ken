@@ -100,7 +100,19 @@ and the firm: **confirm the first name on the profile before sending.** That is 
 one-glance check inside LinkedIn, not a lookup, but it is the one place on this
 file where a wrong click is possible.
 
-> Gabino — Stillman '29. You're on the Center for Entrepreneurial Studies board, which exists for students like me: I run an AI ops company and I'm aiming at a markets seat. Saphyre is both at once. One question — did the capital markets knowledge come before Saphyre, or out of it?
+**Evidence:**
+
+- event — Inducted into Seton Hall's 2023 Entrepreneur Hall of Fame at a ceremony on 2023-03-29 in South Orange, NJ — https://www.saphyre.com/news/halloffame (retrieved 2026-08-10)
+- work — CEO and Founder of Saphyre, founded 2017, whose product covers pre-trade data management and post-trade simplification for capital-markets firms — https://www.saphyre.com/news/halloffame (retrieved 2026-08-10)
+- tie — Listed as "Gabino Roche '98 – CEO & Founder, Saphyre" among 14 Center for Entrepreneurial Studies advisory board appointees, alongside Abe Kasbo '94 as Chair — https://www.shu.edu/business/news/entrepreneurship-advisory-board-appointments.html (retrieved 2026-08-10)
+
+*(Body rewritten 2026-08-10. The old opener led on a current board seat. The only
+source for it is a 2020 announcement granting a three-year term that expired in
+2023, and no page states present-tense membership — so the note now leads on the
+2023 Hall of Fame induction, which is dated and unambiguous. The board seat stays
+in evidence as the historical `tie` it is, not as a present-tense claim.)*
+
+> Gabino — Stillman '29. Seton Hall inducted you into its Entrepreneur Hall of Fame in March 2023. I'm at the other end of that line: an AI ops company built on campus, aiming at a markets seat. Saphyre is both at once. Did the capital markets knowledge come before Saphyre, or out of it?
 
 **Why 2026-09-02:** first week of the fall semester, when a student reaching out
 reads as motivated rather than idle. It sits clear of the Gormally (08-17) and

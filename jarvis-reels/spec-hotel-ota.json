@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,400 a month — what a boutique hotel spends manually reconciling OTA payouts from Booking.com, Expedia, and Airbnb against the property management system before end-of-month close.",
+  "stat": {
+    "value": "$4,400/mo",
+    "label": "OTA payouts — reconciled by hand against PMS every month across Booking.com, Expedia, and Airbnb",
+    "imagePrompt": "dark cinematic top-down of a single hotel key card on matte black surface, cold blue directional light, no faces, premium minimal editorial"
+  },
+  "outro": "Comment the revenue step your front desk manually patches every month. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a revenue management problem. They had a payout seam.\nThree OTAs. Three payout schedules. One PMS. No automated bridge between them.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#hotel",
+    "#hospitality",
+    "#revenuemanagement",
+    "#OTA",
+    "#agenticAI"
+  ]
+}

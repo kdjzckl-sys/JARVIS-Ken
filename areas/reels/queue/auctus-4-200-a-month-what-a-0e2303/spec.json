@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,200 a month — what a 12-person staffing agency pays its coordinator to manually track I-9 deadlines, background check statuses, and start-date confirmations across email, a spreadsheet, and three recruiter inboxes.",
+  "stat": {
+    "value": "$4,200/mo",
+    "label": "Manual placement-compliance labor at a 12-person staffing agency — I-9, background checks, and start-date confirmations across email, ATS, and vendor portals",
+    "imagePrompt": "dark cinematic overhead of a clean office desk with a single printed spreadsheet and a closed laptop, cold overhead beam, matte black surface, no faces, minimal"
+  },
+  "outro": "Comment the compliance report your team rebuilds before every payroll. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a follow-up problem. They had a status-propagation seam.\nEvery placement closes and the compliance clock starts — but the ATS, the background-check portal, and the start-date calendar are three separate systems nobody wired together.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#staffingagency",
+    "#recruitingops",
+    "#opsautomation",
+    "#agenticAI",
+    "#workflowautomation"
+  ]
+}

@@ -1,0 +1,60 @@
+---
+name: Stephen Corson
+network: s-and-t
+entry: sourced
+role: Senior Research Analyst, Office of the New York City Comptroller
+firm: Office of the New York City Comptroller — Bureau of Budget (New York, NY)
+how_kenneth_knows: ""
+how_met: cold
+status: cold
+sourced: 2026-08-09
+first_touch: ""
+planned_first_touch: ""
+last_touch: ""
+next_touch: ""
+priority: low
+pirate_overlap: false
+blocked_by: aliyah-sahqani.md
+source_urls:
+  - https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-114-june-2026/
+---
+
+# Stephen Corson
+
+## Gate fields — all five PASS. Gated on one-door-per-house, not on verification.
+
+| Field | Value |
+|---|---|
+| Full name | Stephen Corson |
+| Current firm | Office of the New York City Comptroller, Manhattan |
+| Current seat | **"Senior Research Analyst"** — verbatim from the masthead of *New York by the Numbers* No. 114, dated **June 2026** |
+| Why-them | The **second** analyst-track seat on a masthead otherwise made of directors and chiefs. One rung above `aliyah-sahqani.md`, which makes him the correct same-house alternate if her channel never resolves |
+| Source URL | https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-114-june-2026/ (retrieved 2026-08-09) |
+
+## Why this file exists at all
+
+Because the CRM's own discipline says a verified person should be **recorded and
+held**, not discarded and re-sourced later at full cost. Fifteen names cleared this
+masthead; one is live. This is the alternate, and it is written down so that a
+future pass does not spend a retrieval re-finding him.
+
+**`blocked_by: aliyah-sahqani.md`.** He opens **only** if her channel proves
+unretrievable after the personal-surface search described in her file, or if that
+thread goes fully dark. **Never both.** Two cold notes into one twenty-person
+research bureau from the same freshman converts two independent opportunities into
+one visible campaign — the exact failure the six-person NY Fed cohort was gated to
+avoid.
+
+## Quarantined
+
+Everything quarantined on `aliyah-sahqani.md` applies here verbatim: **no
+attribution of any specific newsletter finding to him**, no tenure, no school, no
+prior seat. The masthead assigns no authorship.
+
+Channel is also **unretrieved** for him. Opening this file does not skip that step.
+
+## Touchpoints
+
+- 2026-08-09 — Sourced from the same first-party masthead as `aliyah-sahqani.md`.
+  All five gate fields pass. **Entered gated on one-door-per-house; no draft.** No
+  contact made.

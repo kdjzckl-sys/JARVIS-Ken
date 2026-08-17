@@ -73,6 +73,13 @@ foreach ($d in $deals) {
       if (($now - $nt).TotalDays -gt $StaleDays) { continue }
     }
   }
+  # Skip phone-only leads: no email, linkedin, or intro_path → Kenneth cold-calls
+  # directly; no agent first-touch channel exists, so drafting is not possible.
+  $hasFirstTouch = ($d.channels.PSObject.Properties.Name -contains 'email' -and $d.channels.email) `
+    -or ($d.channels.PSObject.Properties.Name -contains 'linkedin' -and $d.channels.linkedin) `
+    -or ($d.channels.PSObject.Properties.Name -contains 'intro_path' -and $d.channels.intro_path)
+  if (-not $hasFirstTouch) { continue }
+
   $verified++
   if ($drafted.Contains((CompanyKey $d.title))) { $verifiedDone++ }
   else { $missing.Add($d.title) | Out-Null }

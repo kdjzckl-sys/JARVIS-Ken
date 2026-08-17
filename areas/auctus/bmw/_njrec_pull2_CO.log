@@ -1,0 +1,8 @@
+TYPE CO TOTAL: 5151 | resume with 185
+  blocked at 50 - cooling 90s, rebuilding session
+  blocked at 50 - cooling 180s, rebuilding session
+  blocked at 200 - cooling 270s, rebuilding session
+  blocked at 200 - cooling 360s, rebuilding session
+  blocked at 200 - cooling 450s, rebuilding session
+GIVING UP at offset 200 with 185 rows
+DONE CO. unique: 185 -> C:\Users\lionelke\Downloads\JARVIS\areas\auctus\bmw\_njrec_companies_2026-08-12_CO.json

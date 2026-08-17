@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "14 hours a month. That is what an event management firm's ops coordinator burns manually chasing vendor invoices, cross-referencing contracts, and logging payment status into the project tracker after every event.",
+  "stat": {
+    "value": "14 hrs/mo",
+    "label": "Ops coordinator hours manually chasing vendor invoices, reconciling contracts, and updating the project tracker — at an event management firm",
+    "imagePrompt": "dark cinematic overhead of an events clipboard on a polished black desk, single cold overhead beam, minimal, no faces, no clutter"
+  },
+  "outro": "Comment the post-event reconciliation report your ops coordinator rebuilds. I'll show you the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "14 hours a month is not an admin problem. It's a seam problem.\nThe vendor data was already in the contract — just never connected to the payment tracker.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#eventmanagement",
+    "#eventops",
+    "#opsautomation",
+    "#agenticAI",
+    "#workflowautomation"
+  ]
+}

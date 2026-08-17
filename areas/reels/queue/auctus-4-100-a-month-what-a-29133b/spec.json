@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,100 a month — what a regional HVAC contractor loses to billing delays because tech field notes never match the dispatch record before invoices go out.",
+  "stat": {
+    "value": "$4,100/mo",
+    "label": "Billing delays — tech field notes vs. dispatch records misaligned before invoices can ship, every job cycle",
+    "imagePrompt": "dark cinematic close-up of a clean digital tablet and a slim stylus on a matte black workbench, cold industrial overhead beam, no faces, minimal"
+  },
+  "outro": "Comment the job your dispatch team re-processes every week. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a technician problem. They had a handoff seam.\nThe techs were closing jobs correctly — the field notes and dispatch records just never reconciled before billing.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#HVACcontractor",
+    "#fieldservice",
+    "#servicebusiness",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

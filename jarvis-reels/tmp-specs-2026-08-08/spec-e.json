@@ -1,0 +1,15 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,900 a month. That is what a 12-client marketing agency's ops team spends pulling time logs, building invoice summaries, and chasing client approvals before billing runs.",
+  "stat": {
+    "value": "$4,900/mo",
+    "label": "ops hours assembling time-log exports, drafting client invoice summaries, and managing approval chains before billing — at a 12-client retainer agency",
+    "imagePrompt": "dark cinematic overhead of a clean desk with a printed invoice, a slim laptop, and a hard diagonal lamp shadow, dark neutral background, no faces, architectural minimal"
+  },
+  "outro": "Comment the billing or approval step your team rebuilds from scratch each month. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a billing problem. They had a time-tracking-to-invoice seam.\n$4,900 a month because three people touch every invoice before it goes out — and none of the work happens in the same system.\n→ @auctussystemsandops",
+  "hashtags": ["#marketingagency", "#agencyops", "#clientbilling", "#opsautomation", "#agenticAI"]
+}

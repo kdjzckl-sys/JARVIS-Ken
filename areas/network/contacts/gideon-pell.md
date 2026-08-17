@@ -77,6 +77,18 @@ channel — do not cold-call a director.
 
 **Prerequisites to send: NONE.**
 
+**Evidence:**
+
+- work — The Subotnick Center "houses the Baruch Options Data Warehouse, which maintains historical equities and equity options data from the US markets" — https://zicklin.baruch.cuny.edu/faculty-research/centers-institutes/subotnick-financial-services-center/ (retrieved 2026-08-10)
+- work — The Center also operates the Bert W. and Sandra Wasserman Trading Floor, "a fully equipped, simulated trading environment featuring 55 high-end, dual-screen workstations" running Bloomberg, FactSet and LSEG — https://zicklin.baruch.cuny.edu/faculty-research/centers-institutes/subotnick-financial-services-center/ (retrieved 2026-08-10)
+- interest — Stated expertise spans Risk and Capital Management, Financial Technology, Cyber Security, Operational Risk, Quantitative Modeling and Risk Culture and Ethics — https://zicklin.baruch.cuny.edu/faculty-profile/gideon-pell/ (retrieved 2026-08-10)
+- role — Interim Director of the Subotnick Financial Services Center and Lecturer in the Paul H. Chook Department of Information Systems and Statistics — https://zicklin.baruch.cuny.edu/faculty-profile/gideon-pell/ (retrieved 2026-08-10)
+
+*(Note, 2026-08-10 — the Center page states "Students enrolled in undergraduate or
+graduate degree programs at Baruch College are allowed access to the Center."
+That pre-answers the question for *physical* access, which is why the draft asks
+specifically about the data, not the room. Do not broaden it back out.)*
+
 **Subject:** Options Data Warehouse — access question from a Seton Hall Math Finance student
 
 > Mr. Pell —

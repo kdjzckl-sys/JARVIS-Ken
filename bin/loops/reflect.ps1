@@ -67,18 +67,18 @@ increment succeed and would speed or de-risk the next one.
 }
 
 # --- 3. Existing lessons (dedup source + header split) ----------------------
-$headerLines = @(); $bullets = @()
-if (Test-Path -LiteralPath $Ledger) {
-  $all = Get-Content -LiteralPath $Ledger -Encoding UTF8   # PS 5.1 default is ANSI -> mangles non-ASCII on round-trip
-  $seenBullet = $false
-  foreach ($ln in $all) {
-    if ($ln -match '^\s*-\s*\[') { $seenBullet = $true; $bullets += $ln }
-    elseif (-not $seenBullet)    { $headerLines += $ln }
-  }
-} else {
-  $headerLines = @("# Lessons", "", "## Lessons (newest first)")
-}
-$existingText = ($bullets -join "`n")
+# PHASE 2: read through ledger-lib, and DO NOT WRITE from here.
+#
+# The old parser matched any `- [` line, which now includes the `## Retired` section.
+# Left alone it would have read retired lessons back as active, re-capped by age, and
+# resurrected exactly the lessons the curator retired on evidence - while evicting the
+# proven ones. Two writers with different retirement rules is worse than either.
+. (Join-Path $PSScriptRoot "lib\ledger-lib.ps1")
+$led = Read-Ledger $Ledger
+[void](Set-LedgerIds $led)
+if (-not $led.Exists) { $led.Header = @("# Lessons", "", "## Lessons (newest first)") }
+$existingText = Get-LedgerPrompt $led
+if (-not $existingText) { $existingText = "(none yet)" }
 
 # --- 4. Ask the reflector for ONE new, non-duplicate lesson -----------------
 $prompt = @"
@@ -130,22 +130,23 @@ if ($lesson -match '(?i)^(error|api error|reached max turns|rate limit|overloade
 }
 if ($lesson.Length -lt 25) { NoOp "reflector output too thin to be a real lesson" }
 
-# --- 5. Dedup (normalized) --------------------------------------------------
-function Norm([string]$s) { ($s.ToLower() -replace '[^a-z0-9 ]','' -replace '\s+',' ').Trim() }
-$newNorm = Norm ($lesson -replace 'evidence.*$','')
-foreach ($b in $bullets) {
-  $bn = Norm (($b -replace '^\s*-\s*\[[^\]]*\]\s*','') -replace 'evidence.*$','')
-  if ($bn -and ($bn -eq $newNorm)) { NoOp "lesson duplicates an existing one" }
-}
+# --- 5. Shape gate ----------------------------------------------------------
+# Dedup now lives in the curator (Invoke-LedgerDelta checks the ACTIVE and the RETIRED
+# lists), which is strictly better: the old check only saw active bullets, so a lesson
+# retired last week was re-added on the next run, every run, forever.
+if ($lesson.Length -gt 400)        { NoOp "reflector output is a run-on, not one lesson" }
+if ($lesson -match ':\s*$')        { NoOp "reflector output is a header, not a lesson" }
+if ($lesson -notmatch '[.!?]\s*$') { $lesson = $lesson.TrimEnd() + "." }
 
-# --- 6. Prepend (newest first), cap, rewrite --------------------------------
-$date = Get-Date -Format 'yyyy-MM-dd'
-$entry = "- [$date] $lesson"
-$bullets = @($entry) + $bullets
-if ($bullets.Count -gt $MaxLessons) { $bullets = $bullets[0..($MaxLessons-1)] }
-
-$body = ($headerLines -join "`n").TrimEnd() + "`n" + ($bullets -join "`n") + "`n"
-[System.IO.File]::WriteAllText((Resolve-Path -LiteralPath (Split-Path $Ledger)).Path + "\" + (Split-Path $Ledger -Leaf), $body, (New-Object System.Text.UTF8Encoding($false)))
-Write-Output ("reflect: +1 lesson ({0} on file) -> {1}" -f $bullets.Count, (Split-Path $Ledger -Leaf))
-Write-Output ("  {0}" -f $entry)
+# --- 6. Hand it to the curator ----------------------------------------------
+# NOT -FromGt: this is judge-taste, so it must never retire a [GT] lesson.
+# Delta goes via a FILE - `powershell -File` cannot bind a [string[]]
+# (memory/project_ps1_file_array_param_trap.md).
+$curate    = Join-Path $PSScriptRoot "curate.ps1"
+$deltaFile = Join-Path $env:TEMP ("reflect-delta-" + [guid]::NewGuid().ToString("N") + ".txt")
+[System.IO.File]::WriteAllText($deltaFile, ("ADD | " + $lesson + "`r`n"), (New-Object System.Text.UTF8Encoding($false)))
+try {
+  & powershell -NoProfile -ExecutionPolicy Bypass -File $curate `
+      -Ledger $Ledger -DeltaFile $deltaFile -Cap $MaxLessons
+} finally { Remove-Item -LiteralPath $deltaFile -Force -ErrorAction SilentlyContinue }
 exit 0

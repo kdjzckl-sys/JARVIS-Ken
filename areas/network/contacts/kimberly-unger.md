@@ -82,6 +82,13 @@ done rule. The destination is a **named form URL** — `https://stany.org/contac
 page and **extro will not decode it**; the form is the intended and faster path,
 and it is not a lookup task. Nothing here says "check X before sending."
 
+**Evidence:**
+
+- work — STANY publishes four membership tracks, including a dedicated "Student Membership Application - Undergraduate" — the reason this outreach opens with joining rather than asking — https://stany.org/about (retrieved 2026-08-10)
+- role — Chief Executive Officer of STANY since 2011 and Executive Director since 1996; also leads The STANY Foundation since 1999 — https://stany.org/board (retrieved 2026-08-10)
+- interest — STANY's stated purpose includes "To encourage high standards of conduct and ethical practice in the trading division of the investment, security, and banking business." — https://stany.org/about (retrieved 2026-08-10)
+- tie — The 2026 officer slate is Bill Cody (President), David Weisberger (First VP), Jeff Mendl (Second VP), Joseph Sellitto (Secretary) and Mark Davies (Treasurer) — https://stany.org/board (retrieved 2026-08-10)
+
 **Subject:** Undergraduate student membership — Stillman '29, and one question
 
 > Ms. Unger —
@@ -95,8 +102,8 @@ and it is not a lookup task. Nothing here says "check X before sending."
 > 1. What does STANY actually want from a student member? I'd rather do something
 >    useful for the association than be a name on a roster, and I don't know
 >    whether that's turning up at meetings, helping run events, or something else.
-> 2. Which STANY events this fall are worth an undergraduate coming into the city
->    for?
+> 2. Once the fall calendar is set, which STANY events are worth an undergraduate
+>    coming into the city for?
 >
 > I'm not asking for an introduction or a referral. I'm asking how to be a member
 > who's worth having.

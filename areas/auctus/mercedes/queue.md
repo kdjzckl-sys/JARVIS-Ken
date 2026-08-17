@@ -17,10 +17,47 @@
 > reality-grounded steers). Consumed entries get `# `-commented like any other.
 
 <!-- Rolls-steered industries land here. Empty until the first weekly steer. -->
-NJ residential brokerage — CCO town data verification pass: enumerate and verify which NJ municipalities require a full Certificate of Continued Occupancy (CCO) vs smoke/CO cert only across Bergen, Morris, Essex, Union, Middlesex, Monmouth, Passaic, Somerset. Confirmed counts for Bergen (70 towns) and Morris (39) and Essex (22) already in Aston brief; verify these figures against primary sources (municipal codes, NJ DCA, county building dept directories) and complete the remaining counties. This is a DATA VERIFICATION task, not a gap scan — output is the per-town CCO/smoke-only split that backs the "free rule sheet" offered in Aston's 2026-08-07 TownDesk LinkedIn post. PREREQUISITE: post cannot go live without this data existing as a verified, sendable artifact. [chairman 2026-08-07]
+# NJ residential brokerage — CCO town data verification pass: enumerate and verify which NJ municipalities require a full Certificate of Continued Occupancy (CCO) vs smoke/CO cert only across Bergen, Morris, Essex, Union, Middlesex, Monmouth, Passaic, Somerset. Confirmed counts for Bergen (70 towns) and Morris (39) and Essex (22) already in Aston brief; verify these figures against primary sources (municipal codes, NJ DCA, county building dept directories) and complete the remaining counties. This is a DATA VERIFICATION task, not a gap scan — output is the per-town CCO/smoke-only split that backs the "free rule sheet" offered in Aston's 2026-08-07 TownDesk LinkedIn post. PREREQUISITE: post cannot go live without this data existing as a verified, sendable artifact. [chairman 2026-08-07]  (CONSUMED 2026-08-10 → wiki/raw/agents/mercedes/2026-08-10-nj-cco-town-verification.md — PARTIAL: county counts CONFIRMED (Bergen 70 / Morris 39 / Essex 22, 267 total), but per-town CCO/smoke split only 22 of 267 towns (8.2%); Morris 0/39 and Monmouth 0/53. Aston's 2026-08-07 post claim "We built the list" is NOT yet true. Remaining sweep = 15–25 hrs. Kenneth-decision, not an auto-requeue.)
+NJ statewide resale-inspection transition — P.L. 2025 c.19 (approved 2025-02-03) moves EVERY municipal resale-CO / smoke-cert inspection in New Jersey onto LICENSED FIRE INSPECTORS by 2027-02-03, with DCA implementing guidance published 2026-01-28. Surfaced by BMW 2026-08-12 as the strongest dated primary-sourced trigger in the corpus; NO Mercedes brief has analyzed it. SAME buyer (NJ independent brokerage broker-of-record, 8-county ex-Hudson), SAME product envelope (Permit Sweep Gap 3 $800-1.5k/mo + Rule Watch Gap 7 attach) — this is NOT a new vertical. WHY IT MATTERS: the wedge currently sells town-by-town off a dataset that is 8.2% complete (22/267 towns; Morris 0/39, Monmouth 0/53). c.19 is statewide and dated, so it sells in all 564 municipalities INCLUDING smoke-only towns where TownDesk dies, with zero dependency on the 267-row dataset and zero dependency on the 15-25 hrs Mercedes says finishing it costs. Scan for: which municipalities are compliant vs exposed at the 2027-02-03 deadline, what the inspector-supply shortfall does to resale turnaround times, what new AI-gap surface the transition opens (scheduling, routing, fee-schedule churn, fire-bureau vs building-dept split per Gap 12), and the resulting cold-open hooks per county. Note eCode360 returns HTTP 403 to automated fetch; municipal .gov pages fetch clean.  [rolls 2026-08-16]
 NY outer-ring residential brokerage — Fair Housing Ledger / DOS first-contact disclosure (Nassau, Suffolk, Westchester, Rockland, Orange, Putnam)  [rolls 2026-07-29]
 Independent P&C insurance agencies (NJ/NY suburban, 3–8 producers, commercial lines) — renewal automation gap; Aston copy already done (2026-08-02-insurance-renewal-tracking.md); BMW to source leads after monthly spend limit resets  [chairman 2026-08-05]
 
+# REVIEWED 2026-08-16 (W33) by Rolls: ONE entry added (top of block) — NOT a new vertical.
+#   9th consecutive week without opening one. Same buyer, same 8-county footprint, same product
+#   envelope; it is the statewide dated TRIGGER (P.L. 2025 c.19) under the wedge the fleet already
+#   sells. RATIONALE: Monday's cron fires regardless, so the question is what the guaranteed spend
+#   lands on. Untouched it scans the NY outer-ring Fair Housing Ledger track — different state,
+#   different regulator, copy Aston has never written — in the same week the NJ Permit Sweep chain
+#   produced 24 leads with ZERO outreach drafts. That is scattering at the wrong moment. NOTHING
+#   COMMENTED OUT: the NY track [rolls 2026-07-29] and insurance [chairman 2026-08-05] are neither
+#   stale nor consumed, just lower priority — they drop one rank each and stay live.
+#   FLEET: all four workers FRESH — first week that has ever been true. mercedes 08-10 (CCO
+#   verification: county counts CONFIRMED, per-town split only 8.2%, and it DEMOTED its own Gap 1
+#   TownDesk in favor of Gap 3 Permit Sweep because Gap 3 ships <60d with no dataset dependency);
+#   bmw 08-12 (24 shipped / 25 requested, not padded, 15/24 dated signals — up from 0/14 on its own
+#   08-11 run which it graded failed and rebuilt in 24h; surfaced P.L. 2025 c.19); aston 08-14
+#   (Permit Sweep copy, killed its own false "We built the list" claim per Mercedes §1f, 8.2%
+#   coverage disclosed IN the copy); lambo 08-15 (26-day blackout over, board regenerated from live
+#   deals.json, 88-vs-157 contradiction gone). THREE independent honesty self-corrections in one
+#   week — the chain policed itself with no human in the loop.
+#   CONSTRAINT: there is no longer a system constraint. Supply (700 sourced), prioritization (W31
+#   defect FIXED — Wardell #8 / Orange Key #9 / McCann #6 in cold-call-queue.csv), board freshness
+#   (FIXED), copy readiness (3 posting-ready angles, no prereqs) and data honesty are all cleared.
+#   Pipeline: 860 tracked / 700 sourced / 159 contacted (+2 in 18 days) / 1 proposal / 0 won /
+#   0 calls / 0 replies. 0 of 860 deals carry a next_touch or an ACV. Stanton 46d at proposal =
+#   10th consecutive flag. The remaining input is Kenneth's hands, and naming it wrong for a tenth
+#   week would cost more than saying it.
+#   QA FINDING OF THE WEEK: the 22 permit-sweep leads that landed in deals.json 08-12/08-15 have
+#   ZERO outreach drafts — checked all 11 top-ranked names against apex/drafts + cruise/, no
+#   matches. Cause is a timing miss, not a failure: last drafts 08-11, dyno's last routing sweep
+#   08-11 06:30, leads landed 08-12. Meanwhile the 11 staged drafts that DO exist target the
+#   06-30 cohort at 46d cold. The drafts we have are for dead leads; the live leads have none.
+#   BMW dispatched this run — NARROW: the MUNICODE ordinance gap-fill BMW named as its own next
+#   step (eCode360 carries 510 of NJ's 564 munis; that gap is why Woodbridge/Clark/Cranford/
+#   Rutherford/Norwood — home towns of already-shipped leads — show no local trigger). NOT a fresh
+#   sweep: BMW swept this cohort 08-12 and a re-run is double-spend, same call as W31.
+#   Close data still n=0 after nine weeks, so this steer is grounded in lead quality + chain
+#   coherence, NOT in what closes — stated plainly rather than manufacturing a ranking.
 # REVIEWED 2026-07-29 (W31) by Rolls: ONE entry added (above) — and it is NOT a net-new
 #   vertical. 6th consecutive week with no new vertical opened. It is the unbuilt half of the
 #   wedge the fleet opened 07-28: Mercedes's own brief recommends running Gap 5 (Fair Housing

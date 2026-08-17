@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$6,200 a month — what a regional media agency spends reconciling vendor invoices against campaign delivery reports before client billing goes out each month.",
+  "stat": {
+    "value": "$6,200/mo",
+    "label": "Vendor invoices vs. campaign delivery reports — reconciled by hand before every client billing cycle",
+    "imagePrompt": "dark cinematic overhead of a laptop screen showing a bar chart on matte black surface, single cold blue backlight, no faces, premium editorial depth of field"
+  },
+  "outro": "Comment the billing step your account team rebuilds before every client invoice. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought their account managers were stretched. They had a billing seam.\nVendor invoices, platform delivery reports, and client contracts live in three separate systems — so someone bridges them manually every cycle.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#mediaagency",
+    "#advertisingagency",
+    "#campaignbilling",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

@@ -28,10 +28,14 @@ $InboxFile    = Join-Path $RepoRoot "inbox.md"
 $AgentFile    = Join-Path $RepoRoot ".claude\agents\clipper.md"
 $IndexFile    = Join-Path $RepoRoot "JARVIS\wiki\index.md"
 $LogFile      = Join-Path $QueueDir ".watcher.log"
+$GtStore      = Join-Path $RepoRoot "areas\learning\clipper\performance.jsonl"   # LEARNING-SPEC Phase 1
 $ClaudeExe    = if ($env:CLAUDE_EXE) { $env:CLAUDE_EXE } else { "claude.exe" }
 $Model        = "claude-haiku-4-5-20251001"                                              # phase-1 triage brief
 $IngestModel  = if ($env:CLIPPER_INGEST_MODEL) { $env:CLIPPER_INGEST_MODEL } else { "claude-sonnet-4-6" }  # phase-2 wiki write
 $DebounceMs   = 3000
+
+# Shared ground-truth writer (LEARNING-SPEC Phase 1). Dot-sourced, not copied.
+. (Join-Path $RepoRoot "bin\loops\gt-write.ps1")
 
 if (-not (Test-Path $WatchDir))  { throw "Watch dir missing: $WatchDir" }
 if (-not (Test-Path $QueueDir))  { New-Item -ItemType Directory -Path $QueueDir | Out-Null }
@@ -221,6 +225,34 @@ function Get-Recommendation {
     return "UNKNOWN"
 }
 
+function Write-GtRow {
+    # Ground-truth capture (LEARNING-SPEC.md Phase 1). Records the DECISION clipper
+    # made; the OUTCOME (was it right?) stays null until Kenneth overrules or upholds it.
+    #
+    # Only real judgments are recorded -- skip / defer / flagged / ingested. An
+    # ingest-error is an ops failure, not a judgment, and belongs to loop-health; a
+    # row for it would sit pending forever and pollute the overdue nag.
+    #
+    # outcome_value semantics: 1 = decision upheld, 0 = overruled. null = not yet known.
+    #
+    # The row shape and the write itself live in bin/loops/gt-write.ps1 -- one writer
+    # for every lane. A per-lane copy is how the store schema drifts apart, and a
+    # drifted field reads as null in gt-status rather than failing loudly.
+    #
+    # resolver = kenneth: only he can say whether an ingest verdict was right, so
+    # these rows SHOULD reach the overdue nag (unlike dyno's, which resolve from
+    # deals.json and would bury it).
+    param([string]$sourceId, [string]$title, [string]$decision, [string]$artifact)
+    try {
+        [void](Write-GtDecision -Store $GtStore -Id $sourceId -Agent "clipper" `
+            -Surface "wiki-ingest" -Decision $decision -Title $title `
+            -Artifact $artifact -Resolver "kenneth")
+    } catch {
+        # Never let ground-truth capture break the ingest pipeline.
+        Write-Log "  gt-row write failed (non-fatal): $_"
+    }
+}
+
 function Set-QueueStatus {
     # Rewrite the `status:` line in a queue file's frontmatter.
     param([string]$queueFile, [string]$status)
@@ -348,11 +380,13 @@ function Process-Clipping {
         "SKIP" {
             Set-QueueStatus $queueFile "skipped"
             Write-Log "  SKIP -- no wiki write, no inbox entry"
+            Write-GtRow $sourceId $title "skip" "queue/clippings/$sourceId.md"
             # Deliberately quiet: skips shouldn't nag.
         }
         "DEFER" {
             Set-QueueStatus $queueFile "deferred"
             Append-Utf8NoBom $InboxFile "- [$stamp] [CLIP-DEFER] **$title** -- brief at queue/clippings/$sourceId.md"
+            Write-GtRow $sourceId $title "defer" "queue/clippings/$sourceId.md"
             Send-Toast "JARVIS - clipping deferred" $title
         }
         default {
@@ -363,15 +397,30 @@ function Process-Clipping {
                 Append-Utf8NoBom $InboxFile "- [$stamp] [CLIP-REVIEW] **$title** -- auto-ingest errored, run ``/ingest $sourceId`` manually"
                 Write-Log "  ingest pass returned nothing -- flagged for manual /ingest"
                 Send-Toast "JARVIS - clipping ingest failed" $title
+            } elseif ($result -notmatch '(?i)\bINGESTED\b' -and $result -notmatch '(?i)\bFLAGGED\b') {
+                # FAIL-CLOSED (EVAL-STANDARD.md: never go green on ambiguity).
+                # The ingest prompt requires the pass to end with EXACTLY one of
+                # 'INGESTED -> <source-id>' or 'FLAGGED -- <guardrail>'. Anything else
+                # is a failure wearing a success costume. This branch used to be the
+                # `else`, so an API error string ("Can't reach the API server") fell
+                # through to "ingested": queue marked done, inbox line written, toast
+                # fired, and NOTHING written to the wiki. It fired twice on 2026-08-14.
+                Set-QueueStatus $queueFile "ingest-error"
+                $tail = ($result -split "`n" | Where-Object { $_.Trim() } | Select-Object -Last 1)
+                Append-Utf8NoBom $InboxFile "- [$stamp] [CLIP-REVIEW] **$title** -- auto-ingest returned no verdict (``$tail``), run ``/ingest $sourceId`` manually"
+                Write-Log "  ingest pass returned no verdict -- flagged for manual /ingest: $tail"
+                Send-Toast "JARVIS - clipping ingest failed" $title
             } elseif ($result -match '(?i)\bFLAGGED\b') {
                 Set-QueueStatus $queueFile "flagged"
                 Write-Log "  FLAGGED by guardrail: $($result -split "`n" | Select-Object -Last 1)"
                 # The agent already appended its own [CLIP-REVIEW] line to inbox.md.
+                Write-GtRow $sourceId $title "flagged" "queue/clippings/$sourceId.md"
                 Send-Toast "JARVIS - clipping needs review" $title
             } else {
                 Set-QueueStatus $queueFile "ingested"
                 Write-Log "  INGESTED: $($result -split "`n" | Select-Object -Last 1)"
                 Append-Utf8NoBom $InboxFile "- [$stamp] clipping ingested (auto): **$title**"
+                Write-GtRow $sourceId $title "ingest" "queue/clippings/$sourceId.md"
                 Send-Toast "JARVIS - clipping ingested" $title
             }
         }

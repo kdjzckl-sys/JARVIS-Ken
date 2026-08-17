@@ -1,7 +1,7 @@
 ---
 owner: hunter
-updated: 2026-08-07
-live_items: 5
+updated: 2026-08-12
+live_items: 3
 cap: 5
 ---
 
@@ -10,166 +10,102 @@ cap: 5
 **Everything you need is on this page.** No file to open, no lookup. Packets are complete
 and ready to paste. Hunter never submits — the click is yours, always.
 
-Ordered by close date. Capped at 5. **5 live items today — the cap is full.**
+**3 live items. The queue was CUT from 5, not filled to 5.** The reasoning is at the bottom
+under *The queue arithmetic*, and it is the most important thing this pass produced after the
+deadline change below.
 
 ---
 
-## ⏱ TWO 60-SECOND BROWSER CHECKS — do these before anything else
+## ✅ FIRST: today's pass fired, and it caught a deadline that moved
 
-Neither is a packet. Both are things **only you can do**, both take under a minute, and one
-of them expires in 3 days.
+**The 08-10 pass did not run and it cost two roles. Today's pass ran.** Every open and
+unverified role on the board was re-verified first-party before any new sourcing, and that
+re-verification immediately paid for itself:
 
-**1. OpenAI Campus Lead — closes 2026-08-10 · 3 DAYS.**
-Open **https://openai.com/student-collective/** in your own browser. It returns **HTTP 403 to
-automated fetchers** — Cloudflare anti-bot, third failed fetch across two passes. It will load
-fine for you. Confirmed on OpenAI's own domain: the role is "Undergraduate Campus Leads,"
-**"Apply by August 10,"** stipend + funding + credits + API access. **Not confirmed:** the
-eligibility rule. Aggregators say *"must be graduating after December 2027"* — which would
-make you eligible — but hunter did not retrieve that from OpenAI and will not treat it as
-true. **Read the eligibility, tell hunter, get a same-day packet.** Founder-edge is your
-thinnest-competition lane and this is the strongest thing in it.
-Detail: `areas/career/roles/openai-campus-leads.md`
-
-**2. Contrary Venture Partner — new finding this pass, no deadline pressure yet.**
-Open **https://contrary.com/vp-apply**. That URL now **307-redirects to
-`applications.contrary.com`** — Contrary's own applications subdomain, so the route is wired
-and live. The portal is JS-rendered and returns blank to fetchers, so an agent cannot tell
-whether the 2026 cohort is accepting submissions. **If the form loads, this is a score-80 role
-with a ~3-week window and it jumps straight into the queue.** If it says closed, the 08-24
-estimate holds and nothing is lost.
-Detail: `areas/career/roles/contrary-venture-partner.md`
+> ### ⭐ Dorm Room Fund's deadline MOVED: 09/11 → **09/17**
+>
+> `join.dormroomfund.com` now reads, verbatim: *"Applications close **09/17** for Philly &
+> Southeast, NY & Midwest, and Boston & Northeast, and 10/1 for SF & West Coast."*
+> Your date is **11:59PM ET on 9/17**. This board carried 09/11 through four passes.
+> Both regional dates moved by exactly six days, which is a coherent cycle-wide extension
+> rather than a misread — that internal consistency is why it is recorded as fact.
+>
+> **You have 36 days, not 30.** And read the second-order effect honestly: **six extra days
+> does not make this less urgent.** DRF reviews on a rolling basis, so an application read in
+> August competes against a thinner pool than one read on 9/17. **The extension buys slack,
+> not advantage.**
 
 ---
 
-## 🔴 1 — Pear VC · Pear Fellows · **closes Sun 2026-08-09 · 2 DAYS**
+## 🔢 THE WHOLE QUEUE IS 50 MINUTES — THREE ITEMS
 
-**~15 minutes.** Apply at **https://airtable.com/appOpLuCEFZnc97UV/paglABYl3DCPE4odd/form**
+| # | What | Time | Clock |
+|---|---|---|---|
+| 1 | **Dorm Room Fund — Investment Partner** | ~20 min | **36 days** |
+| 2 | **Three express-interest signups** — Jane Street · HRT · Future Founders | **~5 min** | none |
+| 3 | **Emergent Ventures — grant** | ~25 min | rolling |
 
-*(Direct Airtable form — skips the landing page.)*
+**If you do exactly one thing: #2.** Five minutes, nothing to write, no CV, no portfolio, no
+decisions. Three forms. It is on this list ahead of the higher-value item deliberately, because
+after seven passes at zero submissions the goal is not to pick the best application — it is to
+break the zero.
 
-**Deadline re-verified first-party today for the third consecutive pass**, unchanged:
-*"The deadline for our 2026-2027 Fellow cohort is Sunday, August 9th."* Application confirmed
-still open. Fit score **88**. No class-year gate, so none of the 2029 math applies.
-
-**This is the only thing on the board with a real clock you can act on. Two days.**
-
-**On the two blockers:** download the CV, name the investment pick. **If neither happens by
-Saturday, submit anyway.** A submitted application with a generic investment answer beats an
-unsubmitted one, and the deadline does not care about your CV file's iCloud status.
-
-**On referrals — do not use one here.** `areas/network/contacts/justin-quan.md` lists Pear VC
-as an investor in his company, and that file explicitly bars using its investor list as a
-target list. Apply cold; this program is built for cold applications.
-
-### The angle
-
-Scout programs cover Stanford, MIT, Harvard, Berkeley. **Nobody scouts New Jersey.** Lead
-with the region, not the resume — you're offering deal flow Pear structurally cannot see, not
-one more strong applicant.
-
-### Resume bullets — use as-is
-
-- **Founder, Auctus Systems & Ops** — AI consulting practice implementing AI infrastructure
-  into small and mid-market operations. Built the full outbound and delivery stack myself;
-  run a live qualified pipeline across NJ/NY.
-- **Founder, Alt. Ego** — identity-intelligence platform (Next.js, Node, Supabase, TypeScript).
-  Architected and shipped end to end; beta targeted 2026.
-- **Investment Banking Intern, Acquisition Network** — M&A deal sourcing across sectors.
-  Screen and qualify targets against investment criteria; build the case for the ones worth
-  a conversation.
-- **Direct field sales, WOW** — carried a quota in person. Learned to read a buyer in thirty
-  seconds and to hear "no" without flinching.
-- **BS Mathematical Finance, Seton Hall University**, class of 2029 — 3.9 GPA.
-
-### Statement of interest — paste
-
-> I source deals for a living and I build companies on the side, which is most of what a
-> Pear Fellow does.
->
-> At Acquisition Network I screen M&A targets across sectors — the work is deciding, fast
-> and with incomplete information, which companies are worth someone's time. At Auctus I
-> sell AI infrastructure into small and mid-market operators, so I spend my week talking to
-> founders about what is actually broken in their business rather than what they say on a
-> landing page. And I've shipped Alt. Ego myself, front to back, so when a founder tells me
-> what they've built I can tell whether it exists.
->
-> The specific reason to take me: nobody is scouting New Jersey. Pear's fellow network runs
-> through the schools every fund already covers, and the founders I meet — at Seton Hall, in
-> the Newark and Meadowlands operator base, through my own client pipeline — are invisible
-> to that network. I'm not offering better access to a campus you already see. I'm offering
-> a region you don't.
->
-> I want to learn to underwrite what I currently only recognize.
-
-### Short answers — paste
-
-**Why venture capital?**
-> Because I keep doing the work anyway. Building Alt. Ego taught me what it costs to get a
-> product to a beta, and sourcing at Acquisition Network taught me to evaluate a business
-> from the outside in a week. Venture is where those two sit in the same job. I want to
-> learn the underwriting discipline — the part I don't have yet — from people who do it with
-> real money on the line.
-
-**Why Pear?**
-> PearX is the reason. Fellows source into a live accelerator pipeline rather than writing
-> memos into a drawer, which means the work is graded by whether a company got in, not by
-> how good the deck looked. I'd rather be wrong quickly against a real bar than right
-> theoretically.
-
-**What have you built?**
-> Two companies. Auctus Systems & Ops is an AI consulting practice — I built the sourcing,
-> qualification and outbound stack myself and run it against a live NJ/NY pipeline. Alt. Ego
-> is a consumer identity-intelligence platform on Next.js, Node and Supabase, architected and
-> written by me, with a beta targeted for 2026. Both are running now, and the second one
-> taught me more about my own judgment than anything on my transcript.
-
-**What company would you invest in and why?** ⚠ **This one needs you.**
-> Name a specific company — pull one from `areas/alt-ego/bugatti/watchlist.md`. A named pick
-> beats a category argument every time, and hunter will not invent an investment view you'd
-> have to defend in an interview.
->
-> Frame to build on: the consumer AI companies that survive won't be the ones with the best
-> model access — that's rented and it commoditizes on someone else's roadmap. They'll be the
-> ones that accumulate a data asset about the user that gets more valuable the longer you
-> stay, so leaving costs you something real. I'd underwrite retention curves past month six
-> and ignore every install number before that.
-
-### Two things only you can do
-1. Download the CV locally.
-2. Name the investment pick above. **If you can't by Saturday, send it anyway.**
+**If you do two: add #1.** It is the only real clock and the highest-scoring open role you can
+act on.
 
 ---
 
-## 🟠 2 — Dorm Room Fund · Investment Partner · **closes 2026-09-11 · 35 days** — NEW
+## 🔍 THE TWO BROWSER CHECKS — restated once, with numbers, then not mentioned again
+
+Both were attempted again today and both failed again (Citadel: HTTP 403, Cloudflare;
+Palantir: JS-gated sitemap stub). **Per the process fix these get a date, not a louder banner.**
+
+| Program | Drop-dead | Days left |
+|---|---|---|
+| **Palantir Path / Accelerate** — `palantir.com/careers/students/` | 2026-09-15 | **34** |
+| **Citadel Launch / Discover Citadel** — `citadel.com/careers/students/` | 2026-10-01 | **50** |
+
+Open them in your own browser, read the eligibility line, tell hunter. **After those dates each
+moves to `watch` with a 2027 revisit and hunter drops it.** Neither is in the queue and neither
+will be until verified — reported terms are not evidence. **No headless browser was driven at
+either site.**
+
+---
+
+## 🟠 1 — Dorm Room Fund · Investment Partner · **closes 2026-09-17 · 36 DAYS**
 
 **~20 minutes.** Apply at
 **https://airtable.com/appCfqw6GzgU4uyqg/shrJDjG8KU6jHuwte**
 
-**This is the find of the pass and it is now the highest-scoring open role on the board —
-fit 89, above Pear's 88.** Dorm Room Fund is First Round Capital's student-run venture fund.
-Investment Partners source and diligence deals in student-founded companies and **actually
-deploy capital.**
+**Fit 89. Re-verified first-party today at `join.dormroomfund.com` — and the deadline moved
+(see the top of this file). Everything else is unchanged.**
 
-**Deadline, verbatim first-party:** *"September 11, 11:59PM ET"* for the **New York & Midwest**
-team — your chapter. (SF & West Coast is 09-25; not yours.) **Reviewed on a rolling basis**,
-which means the deadline is a backstop, not the decision date — **applying early is strictly
-better here.** Unlike Optiver, there is no cool-off penalty and no reason to wait.
+**Reviewed on a rolling basis**, re-confirmed today (*"Application Opens (Rolling) — Now!"*).
+The 9/17 date is a backstop, not the decision date, and **there is no cool-off penalty here** —
+unlike Optiver. Applying this week is strictly better than applying in September.
 
-**Eligibility, verbatim:** *"enrolled or on a gap from a full-time university program: college,
-MBA, PhD, JD, masters', MD."* **No class-year language anywhere**, and **recent graduates are
-ineligible** — the bar runs the opposite direction from every bulge-bracket posting on this
-board. That's exactly why it's open to you.
+**Eligibility, verbatim:** *"you must be enrolled or on a gap from a full-time university
+program"*, and *"We encourage students of all grades to apply."* **No class-year language
+anywhere. High school students ineligible, recent graduates ineligible** — the bar runs the
+opposite direction from every bulge-bracket posting on this board, which is exactly why it's
+open to you.
 
-**The honest caveat: 10–15 hours per week.** That is heavier than Pear and it lands on a full
-sophomore courseload plus Auctus client work plus Alt. Ego's beta. Applying is cheap;
-accepting is a real decision. It's the only reason this scores 89 and not mid-90s.
+**⭐ The tenure argument, re-verified today.** The role lasts *"Until you graduate from your
+university institution. That means freshmen have up to four years with us."* **As a rising
+sophomore you are close to their maximum-tenure candidate — potentially three years.** Most
+applicants are juniors who give them one. Say it explicitly; it's a real argument a senior
+cannot make.
 
-**Referral: none.** Zero DRF or First Round contacts in `areas/network/contacts/` — grepped
-directly. Two ecosystem-adjacent contacts exist and **both are barred**:
-`areas/network/contacts/aaron-price.md` (TechUnited:NJ — the right node for the NJ argument,
-but `status: cold`, `priority: low`, `blocked_by: anthony-russo.md`) and
-`areas/network/contacts/sari-azout.md` (`blocked_by: alt-ego-lane-throughput`, staged with no
-draft). **No ask generated — extro is 23 drafts deep unsent.** Apply cold.
+**The honest caveat: 10–15 hours per week**, re-quoted today, on a full sophomore courseload
+plus Auctus client work plus Alt. Ego's beta. Applying is cheap; accepting is a real decision.
+It's the only reason this scores 89 and not mid-90s.
+
+**Referral: none.** All **90** files in `areas/network/contacts/` grepped (up from 85) — zero
+DRF or First Round contacts. Two ecosystem-adjacent contacts exist and **both are barred**:
+`areas/network/contacts/aaron-price.md` (TechUnited:NJ — right node for the NJ argument, but
+`status: cold`, `priority: low`, `blocked_by: anthony-russo.md`) and
+`areas/network/contacts/sari-azout.md` (`blocked_by: alt-ego-lane-throughput`). **No ask
+generated — extro is 23 drafts deep unsent.** Apply cold.
 
 ### The one-liner to lead with
 
@@ -210,6 +146,8 @@ draft). **No ask generated — extro is 23 drafts deep unsent.** Apply cold.
 > the Newark and Meadowlands operator base, through my own client pipeline — are invisible to
 > that network. I'm not offering better access to a campus you already have. I'm offering a
 > region you don't.
+>
+> I'm also a sophomore, which means if this works I'm yours for three years rather than one.
 
 ### Short answers — paste
 
@@ -257,7 +195,11 @@ draft). **No ask generated — extro is 23 drafts deep unsent.** Apply cold.
 > Name a specific company — pull one from `areas/alt-ego/bugatti/watchlist.md`. Build it on
 > the trend answer above: name the company, name the retention or usage number you'd want to
 > see, and name what would make you wrong. Hunter will not invent an investment view you'd
-> have to defend in an interview. *(Same pick works for Pear — do it once, use it twice.)*
+> have to defend in an interview.
+>
+> **This is the single highest-leverage unblocked item on the whole board** — it was the
+> shared blocker on Pear too, and Pear is gone. One pick, ten minutes, and it unblocks this
+> application permanently.
 
 **How would you spend 10-15 hours a week?**
 > Honestly: ~5 hours sourcing, ~5 on diligence and memos, the rest on partner meetings. My
@@ -266,311 +208,326 @@ draft). **No ask generated — extro is 23 drafts deep unsent.** Apply cold.
 > costs me almost nothing. The hours I'm genuinely buying are the diligence hours, and those
 > are the ones I'm here for.
 
+**How long would you be able to serve?** ⭐ **Answer this even if they don't ask.**
+> Three years. I'm entering my sophomore year, so if this works I'm on the New York team until
+> I graduate in 2029. That's the practical case for taking a sophomore over a junior: the
+> sourcing network I build for DRF compounds inside the fund instead of leaving with me after
+> two semesters.
+
 ### What's missing — you must supply
-1. **The CV** — download it locally and reconcile against the bullets above.
-2. **The investment pick** — same one as Pear.
+1. **The investment pick** — flagged above. Highest-leverage unblock on the board.
+2. **The CV** — download it locally and reconcile against the bullets above.
 3. **A live Alt. Ego link or public repo**, if one exists.
 4. **The 10-15 hrs/week decision.** This is the real gate, and it's yours, not a packet's.
 
 ---
 
-## 🟡 3 — Jane Street · Bridge · **no deadline, but this one can vanish without notice**
+## 🟡 2 — THREE express-interest signups · **~5 MINUTES TOTAL — nothing to write, no CV**
 
-**~2 minutes. This is a signup, not an application.**
+**All three are the same action type, so they share one slot. Do them back to back.**
+None of these is an application. They put you on notification lists before cycles post.
+
+**The third one is new this pass and it exists because of the 08-10 failure.** Pear and OpenAI
+both died because a window closed before anyone looked. **A notification signup is the cheapest
+possible insurance against that, and hunter now looks for one on every calendar item.** Two
+Sigma was checked for the same thing today and has none — which is why its 10-01 manual check is
+now the highest-consequence date on the fall calendar.
+
+### 2a. Jane Street — Bridge · ~2 min
 
 **https://docs.google.com/forms/d/e/1FAIpQLSeEmL6RNSELTFf_V7EOkIMhpM5FD2LWeQKi7Aaa4qUZzE_i0g/viewform?usp=dialog**
 
-Jane Street publishes **no application URL and no calendar** for Bridge. Sessions are
-announced periodically to the notification list. If you're not on the list, you find out
-after it closed. Two minutes now buys you the option later — that's the whole item.
+Jane Street publishes **no application URL and no calendar** for Bridge. **Bridge states
+"first- and second-year university students," and you enter year two this fall.** FOCUS is
+first-year-only (killed) and FTTP is literally "First-year university students."
 
-**Why it matters:** an earlier pass concluded Jane Street's early lane was closed to you.
-**That was wrong, and this corrects it.** FOCUS is first-year-only (killed) and FTTP is
-literally "First-year university students" — but **Bridge states "first- and second-year
-university students," and you enter year two this fall.** You're eligible.
+**The catch, stated honestly:** Bridge runs two tracks and **Institutional Sales and Trading is
+London only.** New York gets **Strategy and Product** — a genuinely good fit for your
+founder/product profile, but not the trading seat. Sign up anyway; the list costs nothing.
 
-**The catch, stated honestly:** Bridge runs two tracks. **Institutional Sales and Trading is
-London only.** New York gets **Strategy and Product**. The NY track is a genuinely good fit
-for your founder/product profile, but it is not the trading seat. Sign up anyway — being on
-the list costs nothing and the S&T track existing at all is worth knowing about.
+**This has been queued for seven days at a two-minute cost and hasn't been done.**
 
-Nothing to write. No CV needed. Just the form.
+### 2b. Hudson River Trading — Inside HRT · ~2 min
+
+**https://www.hudsonrivertrading.com/student-opportunities/** → find **Inside HRT** → express
+interest.
+
+**Re-verified first-party today. Eligibility: a "three-day immersive program for first and
+second-year students."** NYC, Spring. The 2027 cycle isn't posted yet — the express-interest
+form is live now, which is exactly why this is worth doing today rather than later.
+
+**Why the eligibility is trustworthy here:** on the *same page*, HRT gates **Explore HRT** to
+*"a multi-day program for 2028 graduates"*, its Summer 2027 internships to *"For 2028 Grads"*,
+and its full-time roles to *"graduating... in 2027."* **Four class gates on one page, and Inside
+HRT is the only one naming first- and second-years.** That is an invitation, not an omission.
+
+Stated academic interest is *"computer science, mathematics, or another STEM-related field"* —
+Math Finance reads as a reasonable fit but it's an argument, not a gimme.
+
+### 2c. Future Founders — Fellowship waitlist · ~1 min ⭐ NEW
+
+**https://www.futurefounders.com/fellowship/** → the **"Fellowship Interest"** form → name + email.
+
+First-party, verbatim: *"Applications for the Fellowship are currently closed. **Join our
+waitlist to be the first to know when 2027 applications open up in September 2026.**"*
+
+**Read the honest downgrade before you decide it matters:** this board scored Future Founders
+**79** on 08-11 and **corrected it to 63 today.** The prior-cycle page publishes terms the live
+page omits — **two multi-day in-person retreats in Chicago** (one mid-fall-semester), **weekly
+sessions at a fixed Tuesday 4pm CT slot**, and a demonstrated-traction bar. The "remote,
+courseload-compatible" argument that drove the 79 does not survive that.
+
+**The waitlist is still worth sixty seconds**, and not really because of the fellowship: it
+opens in ~3 weeks, and being on the list is the difference between deciding and finding out
+afterward. That is the exact failure that killed Pear.
+
+**If any form has a free-text field, paste this:**
+
+> Rising sophomore at Seton Hall in Mathematical Finance (3.9). I build production software —
+> I've architected and shipped a full-stack AI platform end to end — and I source M&A deals at
+> Acquisition Network. I'm looking to understand quantitative trading from the inside before
+> the internship cycle opens for my class.
+
+*(For Future Founders, swap the last sentence for: "I run Auctus Systems & Ops, an AI consulting
+practice with live clients, and I'm looking for the operating structure I don't have yet.")*
 
 ---
 
-## 🟢 4 — Optiver · Quantitative Intern (Summer 2027) · **rolling, no deadline**
+## 🟢 3 — Emergent Ventures (Mercatus Center) · grant · **rolling — and the form is now KNOWN**
 
-**~10 minutes for the form — but read the cool-off warning before you submit.**
+**~25 minutes.** Apply at **https://mercatus.tfaforms.net/5099527**
+*(the actual form — reached via "Apply Now" on `mercatus.org/emergent-ventures`)*
 
-**https://www.optiver.com/join-us/jobs/institutional-sales-and-trading/chicago/quantitative-intern-summer-2027/apply**
-*(Austin is the identical posting with identical eligibility if you prefer it.)*
+**Fit 81. Re-verified first-party today. Eligibility, in full:**
 
-**Re-verified 2026-08-07: posting still live**, title and department unchanged. One honest
-note — today's fetch returned navigation only, so the eligibility band and salary below were
-**last quoted first-party on 08-05** and are carried forward, not re-quoted today.
+> **"To be eligible for an EV grant, all applicants must be 13 years of age or older."**
 
-Every bulge-bracket "Summer 2027" seat on this board is class of 2028 and closed to you.
-Optiver wrote a sophomore carve-out into a real paid seat and files it under **Institutional
-Sales and Trading** — the compass, not an adjacency.
+That is the entire bar. Tyler Cowen's grant program at the Mercatus Center. Non-dilutive, no
+interview gauntlet, no deadline.
 
-Eligibility, verbatim from Optiver: *"Expected graduation between December 2027 and June
-2029, **with sophomore standing or higher**."* You clear all three clauses. Base salary
-stated **$70,000–$88,000**, with flights, accommodation and commuting stipends covered.
-
-Fit score **79**. Honest caveat: this is a quant screen — probability, EV, timed mental math.
-Your Math Finance 3.9 and production Python are credible; the founder/AI/M&A profile that
-makes you top-decile at Pear and DRF buys you very little here. Strong-but-normal applicant.
-
-### ⚠ THE 8-MONTH COOL-OFF — this changes when you apply
-
-Also stated on the posting: complete an online assessment or interview for a quantitative
-role at **any** Optiver location, and you cannot reapply for **8 months.**
-
-The form is 10 minutes. The OA lands right behind it. **A blind attempt spends your only
-shot until roughly April 2027.** There is no deadline, so waiting two weeks costs nothing
-and applying prepared is worth far more than applying early. **Hand the drill work to
-`belfort` first** — this is probability and mental math, not banking technicals.
-
-**Everything below is finished. Hold it until the OA prep is done, then send.**
-
-### Resume bullets — use as-is
-
-- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), class of
-  2029 — 3.9 GPA. Coursework centred on probability, stochastic processes and quantitative
-  methods.
-- **Founder, Alt. Ego** — identity-intelligence platform built end to end in TypeScript,
-  Next.js, Node and Supabase, with Python services behind it. Architected and shipped the
-  system myself; beta targeted 2026.
-- **Founder, Auctus Systems & Ops** — AI consulting practice implementing AI infrastructure
-  into small and mid-market operations. Built the sourcing, qualification and delivery stack
-  myself and run it against a live NJ/NY pipeline.
-- **Investment Banking Intern, Acquisition Network** — M&A deal sourcing across sectors.
-  Screen and qualify targets against investment criteria under time pressure with incomplete
-  information.
-- **Direct field sales, WOW** — carried a quota door to door. Decisions made fast, in person,
-  with immediate feedback on whether the read was right.
-
-### Statement of interest — paste
-
-> I want a seat where being wrong is measured in minutes rather than quarters.
+> ### ✅ THE HONESTY FLAG ON THIS PACKET IS CLOSED
 >
-> I'm a Math Finance student at Seton Hall, and most of what I actually do is build. I wrote
-> and shipped Alt. Ego — a consumer platform on Next.js, Node and Supabase with Python
-> services underneath — front to back, myself. I run an AI consulting practice with live
-> clients. And at Acquisition Network I source M&A targets, which is the habit of making a
-> call on a business from incomplete information and then finding out whether the call
-> survived contact.
+> For three passes this item carried a warning that the form's questions could not be read and
+> that the blocks below were written to the program's stated criteria rather than to real
+> prompts. **Today the pass followed "Apply Now" through to the form itself and it rendered in
+> full.** The packet below is now written against the **actual fields, in the actual order.**
+> This was the largest quality defect on the queue and it is fixed.
+
+**⭐ Why this survived a queue cut that removed Quadrillion (91) and HOF (80):** the field list
+has now been read, and **there is no CV upload, no transcript field and no resume field anywhere
+on this form.** That is no longer an inference. Every other packet on this board is blocked
+behind the un-hydrated CV and the missing portfolio link. **This one is blocked behind ten
+minutes of your own arithmetic.**
+
+**Off-compass, and said plainly:** a grant advances **Alt. Ego**, not the S&T vector. That is
+the whole reason it scores 81 instead of higher. But Alt. Ego is the biggest bet on the compass,
+and this is non-dilutive money for it.
+
+**This application should be about Alt. Ego only.** A consulting practice is not a "zero to one,
+highly scalable" idea in EV's sense. Don't try to carry both companies.
+
+**Grant amounts are NOT published first-party.** Third-party sources circulate $10k–$100k
+figures; this board does not record them and you shouldn't assume one.
+
+**Referral: none.** All 90 CRM files grepped for Mercatus, Emergent Ventures and Tyler Cowen —
+zero matches.
+
+### The form, field by field — this is what you will actually see
+
+| Field | What it wants |
+|---|---|
+| Name · Email · Phone · Twitter | Admin. Twitter optional, but EV's ecosystem runs on it |
+| Country · State/Province · City | Admin — New Jersey, USA |
+| **Affected Region** | Dropdown — pick on sight |
+| **Project Topic** | Dropdown — pick on sight |
+| **"How do you describe your idea in a tweet?"** | One line. Almost certainly read first |
+| **"Tell us about your proposal"** | **Max 1500 words.** The main event |
+| **Estimated Budget** | A number. ⚠ Needs you |
+| **Breakdown of Expenses** | Line items. ⚠ Needs you |
+| Supporting documentation | Up to 4 optional file uploads |
+| **Multimedia URL** | One link — **use this for Alt. Ego if a live link exists** |
+| Certifications | Age 13+, grant-use, data consent |
+
+**1500 words is a ceiling, not a target.** EV states it funds people rather than line items.
+The blocks below run well under it deliberately.
+
+### 1. "How do you describe your idea in a tweet?" — paste
+
+> Alt. Ego works out who you actually are, then builds your life around it — assessment,
+> daily execution, and real accountability to other people in one loop, so what you prove
+> changes what the system asks of you next.
+
+### 2. "Tell us about your proposal" — open with this
+
+> Alt. Ego is an identity-intelligence platform: a system that works out who someone actually
+> is, then builds their life around it. Three worlds — Astra (know yourself), Higher-Self
+> (build yourself), Brotherhood (prove yourself). I've architected and written it end to end
+> in Next.js, TypeScript, Node and Supabase with Python and LLM services behind it, and I'm
+> carrying it to beta in 2026.
 >
-> That last part is why market making interests me specifically. Deal sourcing gave me the
-> instinct for probabilistic judgment; it gave me almost none of the rigour, because the
-> feedback loop is months long and noisy. Optiver's is seconds long and clean. I'd rather
-> learn to price risk somewhere the scoreboard is honest.
+> The zero-to-one claim is specific. Self-development software today either measures you
+> (assessments that hand you a label and stop) or instructs you (habit apps that assume you
+> already know who you're trying to become). Nothing closes the loop between the two. Alt. Ego
+> is built so that the assessment layer, the building layer and the accountability layer feed
+> each other — what you prove changes what the system thinks you are, and what it thinks you
+> are changes what it asks of you next.
+
+### 3. Why me — same field, next paragraph
+
+> I'm nineteen, entering my sophomore year at Seton Hall studying Mathematical Finance, and
+> I've already shipped two things rather than proposed them.
 >
-> I'm applying as a sophomore because the posting says I can, and because I'd rather spend
-> the next two years being corrected by people who do this professionally than arrive in
-> 2028 with a polished story and no reps.
+> Alt. Ego I wrote myself — the full stack, including the LLM and retrieval layer. Auctus
+> Systems & Ops is an AI consulting practice I founded and run, implementing AI infrastructure
+> into small and mid-market operations, with live clients. Auctus is not what I'm asking you
+> to fund; it's the evidence that I finish things and that I can sell something hard to
+> someone skeptical. Before either, I carried a sales quota door to door, and I currently
+> source M&A deals at Acquisition Network.
+>
+> What that adds up to: I can build the product, I can sell it, and I've done both under real
+> constraints rather than in a class project.
 
-### Short answers — paste
+### 4. What would make me wrong — same field, close on this
 
-**Why Optiver / why market making?**
-> Because the feedback is immediate and it isn't negotiable. Everything else I do — building
-> product, sourcing deals, selling — has a feedback loop measured in weeks or months, and it
-> is easy to be confidently wrong for a long time inside a loop that slow. Market making is
-> continuous probabilistic decision-making where the market tells you within the day whether
-> your reasoning held. That's the discipline I don't have yet and can't get from a classroom
-> or from my own companies.
+> The honest risk isn't the technology, it's retention. Self-development products get
+> installed on a burst of motivation and abandoned in three weeks, and a system that tells you
+> who you are is only worth something if you're still there in month six. So the number I hold
+> myself to isn't signups, it's whether Brotherhood — the accountability layer — produces
+> enough real obligation to another person that leaving costs something. If it doesn't, I've
+> built a better assessment tool, which is not the thing worth building.
 
-**Why quantitative work, given a finance major and a software background?**
-> They're the same interest at different layers. Math Finance is where I learned to model
-> uncertainty formally; building Alt. Ego is where I learned that a model is worthless until
-> it survives a real system and real users. I'm not choosing between quant and engineering —
-> the roles I want need both, and I'd rather be somewhere that assumes that.
+### 5. "Estimated Budget" + "Breakdown of Expenses" ⚠ **THESE TWO NEED YOU**
 
-**Tell us about something you built.**
-> Alt. Ego, an identity-intelligence platform. I designed the architecture and wrote it —
-> Next.js and TypeScript on the front, Node and Supabase behind it, Python for the analytical
-> services — and I'm carrying it to a 2026 beta. The hardest part wasn't any single component;
-> it was the sequencing decisions, choosing what not to build so that something shippable
-> existed at all. I've also built and run the full outbound and delivery stack for Auctus, my
-> AI consulting practice, which is live with clients now.
-
-**What's a time you were wrong?**
-> Early in Auctus I qualified prospects on how interesting their problem was rather than on
-> whether they had budget and a decision-maker. I built a pipeline that was fun to talk about
-> and didn't convert. Rebuilding the qualification criteria around the two boring variables
-> fixed it. The lesson transferred straight to deal sourcing: the attractive hypothesis and
-> the correct one are different things, and only one of them survives being tested.
-
-**Are you open to full-time opportunities upon graduation?**
-> Yes. *(The posting states this is required. Answer it straight, no hedging.)*
+> Now confirmed to be **two separate fields** — a number, and then line items behind it. That
+> is a higher bar than this packet assumed for three passes, and no packet should invent a
+> budget you'd have to defend to Tyler Cowen.
+>
+> **The shape to fill in:** name the two or three things actually gating the 2026 Alt. Ego beta
+> and what each costs. Likely candidates from your own stack: model-inference and infrastructure
+> cost at beta scale, design help for the three worlds, and buying back your own hours from
+> Auctus client work. **Be specific and be small.** A vague number reads as someone who hasn't
+> thought about it; an inflated one reads worse.
+>
+> **This is ~10 minutes of your own arithmetic and it is now the ONLY thing standing between
+> this application and being sent.**
 
 ### What's missing — you must supply
-1. **The CV** — download it locally, reconcile against the bullets above.
-2. **The OA prep decision** — see the cool-off. This is the one item on the board where
-   applying early is actively worse than applying ready.
-3. **Chicago or Austin** — pick one.
+1. **The Estimated Budget and the Breakdown of Expenses.** The only blocker left.
+2. **A live Alt. Ego link** for the Multimedia URL field, if one exists.
+3. **Two dropdowns to pick on sight** — "Affected Region" and "Project Topic."
+
+*(No longer missing as of today: **the exact application questions.** They've been read.)*
+*(Not required by this form: a CV, a transcript, or a portfolio. There is no upload field for
+any of them.)*
 
 ---
 
-## 🟢 5 — Junior (Junior AI) · Software Engineering Intern — Fall 2026 · **rolling, no deadline**
+## The queue arithmetic — the queue was CUT, and here is the argument
 
-**~12 minutes.** Apply at
-**https://jobs.ashbyhq.com/junior/23ee686b-d305-4ac9-860d-16c99ddb4891**
+**Out: 2. In: 0. Net 3 of a possible 5.** This is the first pass in the board's history where
+the queue shrank on purpose.
 
-**Re-verified first-party 2026-08-07 via Junior's Ashby posting API: still live, still on the
-board, eligibility and $40/hr unchanged, still no deadline stated.**
+**The finding that forced it, restated because it outranks every role on the board:**
 
-**The best edge match on the entire board.** Junior builds LLM tooling for **investment
-research**, sold into top PE firms and the Big 4. ~28 people, London and New York,
-bootstrapped and profitable. You source M&A deals — you are their user. You ship production
-Next.js and TypeScript — you are their engineer. Almost nobody applying has both halves.
+> **Seven passes. Nine complete packets. Queue at cap for five consecutive passes.
+> ZERO submissions.**
 
-Eligibility: **class year `stated: none`.** No graduation-date or year-of-study requirement
-anywhere in the posting. Class-agnostic startup hiring on demonstrated ability — the lane
-where your profile is worth the most. **$40/hr**, plus daily meals, a MacBook and
-return-offer consideration.
+That is hunter reproducing extro's exact failure mode (23 drafts / 0 sent). **Opportunity supply
+has never been the binding constraint**, and on 08-11 the intervention was to price the queue in
+minutes — 76 minutes, with two items costing four minutes combined. **That did not work either.
+Nothing was submitted.**
 
-Fit score **75**. Two honest caps: the degree line asks for "Computer Science, Software
-Engineering, **or a related field**" — Math Finance is arguable, and the shipped work has to
-carry that argument. And it is **on-site NYC** through the fall semester. South Orange to
-Manhattan is ~35 min by train, so it's commutable, but it's real friction against a full
-sophomore courseload and two companies. Hours/week aren't stated — **ask when they reply,
-not before you apply.**
+So the diagnosis was wrong, or at least incomplete. **It is not the time estimate. It is the
+number of decisions.** Five items on a page is five decisions about what to do first, and the
+cheapest response to five decisions is to close the tab. Three items — one of which is
+"click three forms" — is close to zero decisions.
 
-### Resume bullets — use as-is
+**Removed: Quadrillion Labs — SWE Intern, Summer 2027 (91).** Not demoted, not killed, packet
+complete and untouched in `areas/career/roles/quadrillion-labs-swe-intern-s2027.md`. Re-verified
+first-party today via Ashby, unchanged, still the highest-scoring role this board has produced.
 
-- **Founder, Alt. Ego** — identity-intelligence platform built end to end in **Next.js,
-  TypeScript, Node and Supabase**. Architected and wrote the system myself, including the
-  LLM-backed services; carrying it to a 2026 beta.
-- **Founder, Auctus Systems & Ops** — AI consulting practice implementing AI infrastructure
-  into small and mid-market operations. Ship production AI systems for paying clients and
-  built the entire sourcing and delivery stack myself.
-- **Investment Banking Intern, Acquisition Network** — M&A deal sourcing across sectors.
-  Screen and qualify targets against investment criteria — the exact research workflow
-  Junior's product compresses.
-- **Direct field sales, WOW** — carried a quota in person. Comfortable being the one who has
-  to explain the thing to a skeptical buyer.
-- **BS Mathematical Finance, Seton Hall University**, class of 2029 — 3.9 GPA.
+**Removed: HOF Capital — VC Investment Intern Fall 2026 (80).** Same — re-verified live today,
+packet complete and untouched in `areas/career/roles/hof-capital-vc-investment-intern.md`.
 
-### Cover letter — paste
+**Why those two and not others:** both packets name **the same missing artifact** as their
+highest-leverage gap — a public portfolio or repo link, open for 30 days. On HOF that gap isn't
+incidental; the requirement literally being tested is *"experience building software
+applications/infrastructure and/or AI/ML models."* **Sending it without a link argues in a
+sentence what a URL would prove.** Keeping two applications on an action file that both depend
+on an artifact that hasn't moved in a month is how nine packets became zero submissions.
 
-> I'm applying because I'm both the engineer and the user.
->
-> The engineering half: I built Alt. Ego myself — Next.js and TypeScript on the front, Node
-> and Supabase behind it, with LLM-backed services doing the actual work — and I'm carrying
-> it to beta. I also run Auctus, an AI consulting practice where I ship production AI systems
-> for paying clients. So I know what LLM-powered products break on in the real world, which
-> is rarely the model and usually the plumbing around it: retrieval that returns the wrong
-> chunk, prompts that work until a document is formatted differently, output nobody can
-> verify.
->
-> The user half: I source M&A deals at Acquisition Network. Screening targets against
-> investment criteria is exactly the workflow you're compressing, and I've done it by hand,
-> slowly, on the source documents. I have opinions about where the time actually goes.
->
-> I'm a Math Finance major rather than a CS major. What I'd offer instead of the coursework
-> is a production codebase I wrote and a client-facing AI practice I run. If that's a fair
-> trade for you, I'd like to spend the fall building this with you.
+**⚠ The risk, named rather than buried.** Quadrillion is a rolling seat at a twelve-person
+company and **it can fill.** That is a real cost of this decision. It's accepted on one
+argument: a queue converting at zero has an expected yield of zero regardless of what sits on
+it, so the ranking of the fourth and fifth items is not the thing that matters.
 
-### Short answers — paste
+**The pull rule that replaces the two slots — this is the mechanism, not a promise:**
 
-**Why Junior?**
-> Because you're building for a workflow I actually perform. Most AI tooling I could work on
-> would have me guessing at the user; here I've been the user, at a desk, doing the screening
-> by hand. That shortens the loop between "we could build this" and "this is the part that's
-> genuinely slow." The fact that you're bootstrapped and profitable at 28 people also matters
-> to me — I run my own company, and I'd rather learn from people who've had to make the
-> economics work than from people who haven't yet.
+> **Submit anything on this queue, and Quadrillion re-enters at the top of it immediately.**
+> No rewriting, no new pass needed — the packet is finished and sitting in its role file.
+> The queue becomes a pipeline you pull from, not a warehouse you look at.
 
-**Tell us about something you built.**
-> Alt. Ego. I designed and wrote it end to end — Next.js and TypeScript client, Node and
-> Supabase backend, LLM services for the analytical layer — and it's heading to a 2026 beta.
-> The hardest engineering problem wasn't a component, it was making the LLM output verifiable:
-> a system that confidently tells a user something about themselves and is wrong is worse than
-> one that says less. That pushed me toward grounding every output in something traceable,
-> which I gather is the same problem you have when a PE analyst needs to know where a number
-> came from.
+**One sentence from you also puts either of them back today.** Nothing here is a judgment about
+the roles.
 
-**How comfortable are you in TypeScript and Next.js?**
-> They're my primary stack. Alt. Ego is Next.js and TypeScript throughout, and I've built the
-> Auctus tooling on the same base. I'm comfortable in Node and Python on the server and in
-> Supabase/Postgres for data and auth. I've shipped and maintained these in production, not
-> just in coursework projects.
+**Also newly ineligible for the queue, both corrected downward today:**
+- **Scale AI — AI Builder Intern: 74 → 58, `open` → `watch`.** Re-verification pinned the
+  location as **San Francisco**, which prior passes treated as an open question rather than the
+  disqualifier it is. Add the CS/data-science degree gate, still no stated season after four
+  passes, a **$74,400–$93,000 annual** band under an "Intern" title, and a newly-read **90-day
+  reapply cool-off**. Geography doesn't change when the cycle does. Revisit 2026-11-01.
+- **Future Founders — Fellowship: 79 → 63.** See item 2c. Two Chicago retreats and a weekly
+  fixed-time session during term. Waitlist still worth 60 seconds.
 
-**You're not a CS major — why should we take you over one?**
-> You probably shouldn't, on coursework. On evidence of shipping, I'd back myself: I've
-> architected and written a full-stack product alone and I run an AI consulting practice with
-> live clients, which means I've had to make AI systems work for people who don't care how
-> they work. And I bring the domain — I do investment research as a job. A CS major would ramp
-> on your product's problem space; I'm already in it.
+**Still not queued, unchanged reasoning:**
+Optiver (79 — re-verified live and unchanged today at $70–88k; still deferred pending `belfort`,
+and the 8-month cool-off means **applying ready beats applying early**) ·
+Junior (75 — re-verified, **and a correction: it DOES carry a degree gate**, *"pursuing a degree
+in Computer Science, Software Engineering, or a related field"*, which this board had recorded as
+`stated: none`) ·
+Auctor (74 — re-verified live at $80/hr with housing provided, but `publishedAt` is still
+**2026-04-13**, four months old with no season stated after five passes; **demote to `watch` in
+September if it's still seasonless**) ·
+Melius (72 — re-verified; requires *"built something real: a side project people actually used,
+open source contributions"* — **the missing portfolio link written into a requirements list**) ·
+Palantir Year (71 — **fetch returned 403 today, so nothing was re-quoted and that is flagged
+rather than carried forward as current**; still a leave-of-absence decision, not an application
+decision) ·
+SpotHopper (70) · Z Fellows (79 — decision loop closed, one sentence reopens it).
 
-**What are you looking to get out of the fall?**
-> To be the least experienced engineer in the room and code review my way out of it. Working
-> alone on Alt. Ego, my ceiling is my own judgment. I want to see how people who've shipped
-> LLM products at scale make the calls I'm currently making by instinct.
-
-### What's missing — you must supply
-1. **The CV** — download it locally.
-2. **A portfolio or GitHub link.** ⚠ **Highest-leverage missing item on this application.**
-   The whole argument is "I ship, look." A live Alt. Ego URL or a public repo does more here
-   than any sentence above. If neither is public, say so plainly rather than linking
-   something half-built.
-3. **Hours/week and on-site expectations** — not stated. Ask when they reply.
+**Calendar only, not open:** Thrive (84, revisit 10-01) · NEA (82, revisit 09-15 — **its
+first-party page 404'd today; per this board's own rule that is not evidence it was pulled**) ·
+Goldman ELS (81 — **403 today, same rule applies**; weekly checks from 09-01) · Two Sigma New
+Seekers Summit (80, revisit 10-01, **his last eligible year and there is no notification form to
+subscribe to**) · Contrary (80) · JPMorganChase Fellowship (78, revisit 10-15) · Morgan Stanley
+(74, 09-01) · Standard Chartered (72, 10-01) · Virtu (65) · Five Rings (62) · Collide (68,
+2027-04-01) · Kleiner Perkins (55, 10-01) · 8VC (50, 11-01).
 
 ---
 
-## The cap is full — what got pushed out, and why
+## The artifacts still throttling this board
 
-**Dorm Room Fund took the fifth slot.** It was the right trade and here is the arithmetic:
-DRF scores **89** — higher than everything else on the board including Pear — and it carries a
-**real deadline 35 days out**. Nothing was killed to make room; the queue was at 4.
+1. **The CV.** `Kenneth Lionel CV FINAL.pdf` is an un-hydrated iCloud stub — **unreadable since
+   2026-07-13, now 30 days.** Every packet here is built from `compass.md` and `memory.md`
+   instead of your actual resume. **Download it locally.**
+2. **No public portfolio or repo link.** Binding constraint on the `ai` lane and **the direct
+   reason two packets came off this queue today.** Melius's posting now literally lists it as a
+   requirement.
+3. **The investment pick** — one named company unblocks DRF permanently. It was also Pear's
+   blocker, and Pear is gone.
 
-**Deferred again, and named rather than silently skipped:**
-- **Z Fellows** (score **79**, `open`, rolling, no class-year gate, re-verified today). This
-  was slated for "first promotion when a slot frees." **The slot freed and DRF took it** — a
-  rolling role loses to a clocked role of higher score, every time. It also carries a real
-  financial term ($10k investment at a $1B cap, or the program costs $10k) that is your
-  decision, not a packet's. It has no clock, so deferring costs nothing. **Second consecutive
-  pass it's been deferred; if it's deferred a third time, that's a signal to either kill it or
-  make the call.**
-- **SpotHopper BDR** (score **70**, remote, part-time, technically packet-eligible). Held on
-  judgment, unchanged: you already own a stronger version of this credential (WOW, D2D, quota
-  carried in person). **Packet-eligible is permission, not obligation.**
-
-**Not open yet — calendar entries, two of which outrank things in the queue:**
-- **Goldman Sachs Emerging Leaders Series** — score **81**, re-checked today, **unchanged**:
-  *"Applications will open in the fall 2026,"* eligibility *"Undergraduate students graduating
-  between December 2028 - June 2029"* — your class named exactly — with **FICC and Equities
-  (Sales and Trading)** on the division list, described as a five-month series completed during
-  your second year. **Still the most important thing on this board and still not actionable.
-  Weekly checks start 09-01.**
-- **Contrary Venture Partner** — score **80**. See the 60-second browser check at the top; the
-  apply route is live but unreadable by an agent.
-- **Morgan Stanley Early Insights** — verified, S&T track confirmed, 2026 cycle closed, 2027
-  unposted. Revisit 09-01.
-- **Susa Venture Fellows** — "Check back in Summer/Fall 2026." Revisit 09-01.
-- **Kleiner Perkins Fellows** (new, 55) — *"Applications are now closed."* Revisit 10-01.
-- **8VC Fellowship** (new, 50) — closed for both Engineering and Design. Revisit 11-01.
-
-**Dead, recorded so they're never re-sourced:** Battery Ventures Fellowship (**killed this
-pass — three passes, zero first-party evidence it exists under that name**); Underscore VC
-Venture Fellow (new, 45 — Boston on-site, unpaid base, and the page's cohort year contradicts
-its own deadline); Whitney Museum AI Product Engineering (second-years explicitly excluded);
-Jane Street FOCUS and FTTP (first-year only); Goldman Possibilities Series (first-year only);
-Bessemer Fellowship (paused by the firm); .406 Fellowship (closed 07-17); Vencapital (closed
-07-17); Neo Scholars (cycle deadline passed, plus a CS-major requirement); Campus Founders
-Fund Scout (Mountain West regional, not NJ/NY); Anthropic Claude Campus Ambassador (Spring
-2026 closed); Citi / Morgan Stanley / Barclays Summer 2027 seats (all class of 2028).
+**Note which queue items need none of these: #2 and #3.** That is why they are on the page.
 
 ---
 
 ## How this file works
 
-- **≤5 items, ever.** A sixth means something gets deferred or killed, and the pass says which.
-- **Ordered by close date.** Anything ≤14 days pins to the top with days remaining.
+- **≤5 items, ever — and fewer when fewer is honest.** This pass shipped **3**, deliberately.
+- **Ordered by close date.** Anything ≤14 days pins to the top with days remaining as a number.
+  **Nothing is inside 14 days right now.**
 - **Packets are complete and inline.** If you have to open another file to apply, this file
   has failed — that's the exact defect that left extro at 23 drafts and 0 sent.
-- **Hunter never submits.** No auto-apply, no portal automation, no account creation. It
-  writes the packet; you click send. An application is a claim under your name.
+- **Hunter never submits.** No auto-apply, no portal automation, no account creation, no
+  headless browser against a careers site. It writes the packet; you click send.
 - When you submit, tell hunter (`/roles applied <employer>`) so the role file flips to
-  `applied` and the slot frees up.
+  `applied` — **and the pull rule fires: Quadrillion enters the queue.**

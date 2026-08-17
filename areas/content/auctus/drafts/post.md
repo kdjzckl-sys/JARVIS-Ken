@@ -1,13 +1,13 @@
-$22,000 in emergency freight charges last quarter. Not because inventory ran out. Because no one caught the signal before the warehouse called.
+$16,400 in disputed invoices last quarter. Every single one traced back to a timesheet that didn't match what the client had on file.
 
-Regional distributor, 3 core SKUs. The ops manager thought he had an inventory problem. He had a threshold problem.
+They thought they had a billing problem. They had a sync problem.
 
-Reorder point hits. The warehouse flags it in a shared spreadsheet. The spreadsheet lives in a shared drive. The purchasing manager checks it every Tuesday. By Tuesday, the stockout is already happening -- the sales team is quoting lead times they can't hit, and the warehouse is paying 2.4x on rush freight to close the gap.
+The pattern: placements clock in through the ATS. The client tracks hours on their own portal. Reconciliation is a spreadsheet one person rebuilds every Friday afternoon — comparing two exports, manually, placement by placement. When the numbers don't match, the invoice holds. Every week it holds, the 30-day collection clock resets.
 
-We wired a single monitor on the inventory system: SKU drops below reorder point -- purchasing manager gets an instant alert with the SKU, current count, supplier lead time, and a one-click PO draft. Alert fires the day the level breaks, not the day someone opens the file.
+We wired a matching agent between their ATS and their top three client portals. Every Sunday night before the billing run, it pulls hours from both sides, flags every delta above 15 minutes for every active placement, and drops a discrepancy list to the AR lead before anyone touches an invoice.
 
-First 60 days: emergency freight orders dropped from 14 to 2. That is $22,000 recovered on the same inventory, same suppliers, same volume -- zero headcount added.
+Disputed invoices: 23 per quarter to 2. Average collection cycle: 41 days to 28 days.
 
-The $22,000 was not a supply chain problem. It was a signal delay. Data in one system, decision-maker in another, and nothing bridging the gap until it was already expensive.
+The $16,400 is gone. The next $16,400 didn't go out.
 
-Reply "threshold" -- I'll send the exact monitor spec: what event fires, what the alert contains, and how long it took to wire.
+Reply "sync" and I'll send the spec: the two-source pull, the delta logic, and the three ATS integrations we built first. One workflow. Four components. Under two weeks.

@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,700 a month — what a 6-broker freight operation pays a coordinator to manually match load status updates from carrier portals, driver texts, and dispatch emails into the TMS before the customer calls for an update.",
+  "stat": {
+    "value": "$4,700/mo",
+    "label": "Coordinator hours lost matching load status across carrier portals, driver texts, and dispatch emails into the TMS — at a 6-broker freight operation",
+    "imagePrompt": "dark cinematic overhead of a clean logistics office desk with a single closed clipboard and a thin laptop, cold overhead beam, matte black surface, no faces, minimal"
+  },
+  "outro": "Comment the status update your coordinator rebuilds 10 times a day. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a visibility problem. They had a status-aggregation seam.\nThe coordinator wasn't slow — the carrier portals, the driver texts, and the TMS were never wired together.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#freightbroker",
+    "#logisticsops",
+    "#opsautomation",
+    "#agenticAI",
+    "#supplychain"
+  ]
+}

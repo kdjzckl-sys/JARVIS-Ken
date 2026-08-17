@@ -2,8 +2,8 @@
 title: Agentic RL Training
 type: concept
 created: 2026-07-01
-last_updated: 2026-08-03
-sources: [2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution]
+last_updated: 2026-08-13
+sources: [2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera]
 tags: [reinforcement-learning, llm-agents, deep-research, training-paradigm]
 status: stub
 ---
@@ -37,10 +37,44 @@ Average gain: >4% over strong baselines across multiple benchmarks (arXiv:2606.1
 
 Positioning: where LiteResearcher addresses the *environment stability* bottleneck (simulated virtual world avoids noisy real-world retrieval), Role-Agent addresses the *signal quality* bottleneck (self-generated process rewards from world-model prediction alignment, plus failure-driven curriculum). The two are complementary rather than competing. See also [[llm-agent-skill-revision]] (SkillRevise) — AIW's failure-retrieval curriculum is the training-time analog of SkillRevise's trace-grounded per-skill revision.
 
+## ACEvo: adversarial co-evolution of training distribution (2026-08-11)
+
+Third axis: adversarial co-evolution of the training distribution itself. Both the problem generator and the heuristic solver are LLM programs that co-evolve — generator is refined to propose harder instances calibrated to solver's current ceiling; solver is refined on that evolving distribution. Training distribution never saturates.
+
+Orthogonal to LiteResearcher (fixed environment, evolving policy) and Role-Agent (fixed environment, self-generated process rewards). Generator-solver co-evolution makes the evaluation distribution itself a dynamic, adversarially calibrated artifact. Instantiated on routing problems (TSP, OP, CVRP). Abstract only — treat as preliminary. See [[adversarial-curriculum-design]].
+
+## CuSearch: search-depth curriculum (2026-08-12)
+
+Fourth axis: trajectory sampling strategy within a fixed batch. Core claim (load-bearing): per-trajectory search depth is a reliable, annotation-free proxy for retrieval supervision density. Deeper-search trajectories contain more retrieval decision points and thus provide denser direct supervision for the retrieval sub-policy. Standard GRPO samples uniformly — this wastes update budget on shallow, less-informative trajectories. The SDGA operator reallocates the fixed budget toward the deepest trajectories in each batch: SDGA-Auto always picks the deepest available (implicit curriculum as depth distribution shifts upward); SDGA-Phase explicitly advances the threshold as deeper trajectories become abundant. Up to 11.8 exact-match point gain over GRPO on ZeroSearch.
+
+Orthogonal to all three prior axes: LiteResearcher addresses *environment stability*, Role-Agent addresses *process reward signal quality*, ACEvo addresses *training distribution co-evolution*. CuSearch addresses the *sampling strategy within a fixed batch* — which trajectories receive the update budget. No environment change, no extra reward signal, no co-evolution required. Abstract only. See [[search-depth-curriculum]].
+
+## Memory-augmented RL: dual-track memory + retrieval policy (2026-08-12)
+
+Fifth axis: RL applied to the retrieval policy over a structured dual-track memory module. arXiv:2605.19748 addresses CAD generation — a domain with hard geometric constraints that expose a failure mode embedding-based retrieval cannot avoid alone.
+
+The framework exposes the geometric kernel as a structured typed toolchain (callable by the agent) and runs a closed-loop pipeline: design intent understanding → global planning → execution → multi-dimensional verification. Memory is split into two tiers:
+- **Case library**: past CAD examples (instance-level; episodic / hippocampal)
+- **Skill library**: reusable geometric procedures (procedure-level; analogous to neocortical consolidation)
+
+A **dynamic utility retrieval algorithm** governs which items from each tier are surfaced. Rather than ranking by embedding cosine similarity alone, RL trains a retrieval *policy* optimized on downstream task utility — whether the retrieved item actually helped the agent succeed. This directly addresses the **retrieval trap**: examples that are semantically similar but geometrically infeasible rank high on cosine but cause downstream failures. RL penalizes these retrievals at the policy level. Result: online self-correction and continual evolution without extra annotated data.
+
+Positioning against other four axes:
+- LiteResearcher addresses the *environment stability* bottleneck (stable simulated world for RL training).
+- Role-Agent addresses the *signal quality* bottleneck (self-generated process rewards from world-model alignment).
+- ACEvo addresses the *training distribution* bottleneck (adversarial co-evolution keeps the distribution from saturating).
+- CuSearch addresses the *batch sampling* bottleneck (depth-aware reallocation of the update budget within a fixed batch).
+- This axis addresses the *retrieval policy* bottleneck (what gets fetched from a dual-track memory store under hard constraints) — orthogonal to all four.
+
+See [[retrieval-trap]] (founding source). Abstract only.
+
 ## Sources
 
 - [[2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for]] — founding source; abstract only
 - [[2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution]] — Role-Agent dual-role bootstrapping; abstract only
+- [[2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and]] — ACEvo adversarial co-evolution of training distribution; abstract only
+- [[2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag]] — CuSearch search-depth curriculum via SDGA; abstract only
+- [[2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera]] — memory-augmented RL for CAD generation; dual-track memory + RL retrieval policy + retrieval-trap failure mode; abstract only
 
 ## Related
 
@@ -48,3 +82,6 @@ Positioning: where LiteResearcher addresses the *environment stability* bottlene
 - [[auctus-systems-and-ops]] — deployed research agents in this capability space
 - [[dual-role-agent-bootstrapping]] — concept stub for the Role-Agent mechanism
 - [[llm-agent-skill-revision]] — sibling technique (per-skill revision from execution traces)
+- [[adversarial-curriculum-design]] — concept hub for ACEvo's co-evolution paradigm; generator G + solver S co-evolve; evaluation distribution is itself a dynamic, adversarially calibrated artifact
+- [[search-depth-curriculum]] — concept stub for CuSearch's SDGA sampling paradigm; CuSearch is the founding source
+- [[retrieval-trap]] — failure mode introduced by the fifth axis (semantic similarity ≠ feasibility under hard constraints); RL retrieval policy is the fix

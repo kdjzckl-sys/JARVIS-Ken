@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,600 a month. That is what an 8-crew commercial cleaning company pays a billing coordinator to manually cross-reference completed job sheets, client sign-off logs, and the invoicing system before every net-30 billing run.",
+  "stat": {
+    "value": "$4,600/mo",
+    "label": "billing coordinator hours manually cross-referencing job completion sheets, client sign-offs, and invoicing data before each billing cycle — at a commercial cleaning company with 8 crews",
+    "imagePrompt": "dark cinematic overhead of a clipboard with a printed job checklist beside a slim laptop on a matte black desk, single hard diagonal beam, no faces, institutional minimal"
+  },
+  "outro": "Comment the client sign-off or job completion step your billing team rebuilds every month. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they needed a bigger billing team. They had a completion-to-invoice seam.\nThe jobs were done — the data just lived in three places that don't talk.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#commercialcleaning",
+    "#janitorialops",
+    "#fieldserviceops",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

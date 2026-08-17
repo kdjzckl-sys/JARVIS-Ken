@@ -1,0 +1,150 @@
+---
+employer: Future Founders
+role: Fellowship
+lane: founder-edge
+status: watch
+term: "year-long program"
+class_years: "\"open to 18 to 30 year-olds\" · \"School enrollment is not a factor in Fellowship eligibility\""
+eligible: yes
+location: Remote — "Our Fellowship is mostly virtual, so you can participate from anywhere"
+opens: 2026-09-01
+closes: ""
+date_confidence: estimated
+score: 63
+score_note: "CORRECTED DOWN 79 -> 63 on 2026-08-12. The 79 rested on 'remote, school enrollment is not a factor'. The prior-cycle page (/fellowship-3/) publishes the operational terms the overview page omits: TWO multi-day in-person retreats in CHICAGO (one mid-fall-semester), weekly fixed-time sessions Tuesdays 4pm CT, and a demonstrated-traction bar (revenue/customers/partnerships). Same defect class as the Susa kill - disqualifying logistics living on a subpage. Not killed: Auctus gives real traction and two retreats a year is survivable where Susa's biweekly SF travel was not."
+apply_url: https://www.futurefounders.com/fellowship/
+source_urls:
+  - https://www.futurefounders.com/fellowship/
+lead_urls: []
+crm_link: ""
+packet: none
+sourced: 2026-08-11
+applied: ""
+revisit: 2026-09-01
+---
+
+# Future Founders — Fellowship
+
+> **Opens in roughly three weeks. This is the nearest-term calendar item on the board and the
+> only live-soon entry in `founder-edge`, which is one of his two strongest lanes.**
+
+## Why this fits (or doesn't)
+
+**The eligibility clause that makes this work is unusual and worth quoting exactly:**
+
+> **"School enrollment is not a factor in Fellowship eligibility."**
+
+Almost every founder programme this board has examined fails on one of two axes: it wants people
+*leaving* jobs to found something (On Deck, Included VC), or it requires relocation and
+in-person attendance (South Park Commons, Founders Inc., Susa — the last of which was killed on
+exactly this). **Future Founders fails neither.** It is *"mostly virtual, so you can participate
+from anywhere"*, it is a *"FREE PROGRAM; NO EQUITY TAKEN"*, and it does not care that he is a
+full-time sophomore.
+
+**And the entry requirement is the one he genuinely clears:** applicants must be *"a founder and
+equity holder"*, typically in a *"CEO or C-level position"*, and *"a decision maker in the
+startup."* **Auctus Systems & Ops is a real operating company with live clients and revenue** —
+which is a materially stronger entry vehicle than the pre-idea student ventures most applicants
+to founder programmes bring.
+
+**The honest caps.**
+- **It is closed right now.** First-party, verbatim: *"Applications for the Fellowship are
+  currently closed. Join our waitlist to be the first to know when 2027 applications open up in
+  **September 2026**."* So this is a calendar entry, not an application.
+- **There is no money attached.** Free programme, no stipend, no equity taken — the value is
+  network, structure and mentorship, not capital. Against a diagnosed constraint of *time*,
+  a year-long unpaid commitment is a genuine cost and should be entered with open eyes.
+- **Career vector is off-compass.** It advances Auctus and Alt. Ego, not the S&T vector — the
+  same cap that holds Emergent Ventures at 81.
+
+## Eligibility check
+
+**Eligible.** Stated first-party: *"open to 18 to 30 year-olds"*; *"School enrollment is not a
+factor in Fellowship eligibility"*; applicant must be a founder and equity holder, typically
+CEO/C-level, and a decision maker in the startup. **Kenneth clears every one of these through
+Auctus.** No class-year language exists anywhere, so none of the 2029 math applies.
+
+**Dates:** the close is **stated** as currently closed, with reopening stated as **September
+2026**. `opens` recorded as `2026-09-01` with `date_confidence: estimated`, because "September
+2026" is a month rather than a date and this board does not manufacture precision it was not
+given. `closes` left empty.
+
+> ✅ **DISCREPANCY RESOLVED 2026-08-12.** Both URLs were retrieved. `/fellowship-3/` does claim
+> *"Applications for the 2026 cohort are now open"* — **but publishes its own deadline as
+> February 4, 2026 and its programme dates as March 1 – November 30, 2026, both in the past.**
+> It is **last cycle's page left live**, not an open application. `/fellowship/` is canonical.
+>
+> **⚠ AND IT CHANGED THE SCORE.** The stale page carries the operational terms the live page
+> omits: **two multi-day in-person retreats in Chicago** (one of them mid-fall-semester),
+> **weekly sessions at a fixed Tuesday 4pm CT slot**, a **U.S.-HQ requirement**, and a
+> **demonstrated-traction bar (*"revenue, customers, partnerships"*)**. The 79 was scored
+> against the "mostly virtual" marketing line alone. **Corrected to 63.** See the log.
+
+## Referral path
+
+**None in CRM.** 85 files in `areas/network/contacts/` grepped for "Future Founders" — zero
+matches. No ask generated; extro is 23 drafts deep unsent.
+
+## Log
+- 2026-08-11 — **Sourced and verified first-party at `futurefounders.com/fellowship/`.**
+  Eligibility quoted verbatim above, including the load-bearing clause **"School enrollment is
+  not a factor in Fellowship eligibility."** Status quoted verbatim: *"Applications for the
+  Fellowship are currently closed. Join our waitlist to be the first to know when 2027
+  applications open up in September 2026."* Programme terms quoted first-party: *"year-long
+  program"*, *"mostly virtual"*, *"FREE PROGRAM; NO EQUITY TAKEN"*. Scored **79**: eligibility
+  32/35 (clears every stated criterion through Auctus; cycle currently closed), edge fit 21/25
+  (selects for exactly what he is — a founder and equity holder running a real company with
+  clients), career vector 10/20 (advances Auctus/Alt. Ego, not the S&T compass — same cap as
+  Emergent Ventures), timing 6/10 (opens ~3 weeks out), logistics 10/10 (remote, free, no
+  equity, no relocation, explicitly compatible with full-time enrollment). **Entered as `watch`
+  with `revisit: 2026-09-01`** — the nearest-term calendar item on the board. **A discrepancy
+  between `/fellowship/` (closed) and a search-surfaced `/fellowship-3/` (reportedly open) is
+  recorded unresolved rather than guessed at; only the first was retrieved.** **This is also the
+  finding that redeems the `founder-edge` sweep, which otherwise produced zero live openings:
+  the lane is not empty, it is between cohorts, and its cycle opens in September.** No CRM path.
+- 2026-08-12 — **Two findings, and they point opposite ways. The open discrepancy is RESOLVED;
+  the score was WRONG and comes down 79 → 63.**
+
+  **(1) The `/fellowship/` vs `/fellowship-3/` discrepancy is closed.** The 08-11 pass recorded
+  an unresolved conflict — `/fellowship/` said closed, while a search-surfaced `/fellowship-3/`
+  was "reportedly open" — and correctly refused to guess. **Both pages were fetched today.**
+  `/fellowship/` is canonical and states: *"Applications for the Fellowship are currently
+  closed. Join our waitlist to be the first to know when 2027 applications open up in September
+  2026."* `/fellowship-3/` does say *"Applications for the 2026 cohort are now open"* — **but
+  its own stated dates are Applications Due February 4, 2026 and Program Dates March 1 –
+  November 30, 2026.** Both are in the past. **It is last cycle's page left live, not an open
+  application.** Recorded as a reusable instance of the Underscore VC pattern: *a page that says
+  "now open" while publishing dates from a past cycle is stale, and its own dates are the
+  evidence.* Verification debt cleared.
+
+  **(2) The stale page also carried the eligibility terms the live page omits, and they break
+  the score.** `/fellowship-3/` states: **two in-person retreats (April 29–May 2 and November
+  11–14) held in Chicago**, **weekly sessions Tuesdays at 4pm CT**, a **U.S.-headquartered
+  company** requirement, and a **demonstrated-traction bar — *"revenue, customers,
+  partnerships."*** **None of that is on `/fellowship/`, and the 79 was scored against
+  `/fellowship/` alone.** The November retreat lands mid-fall-semester and the weekly session is
+  a fixed 5pm ET slot during term. **The "remote, school enrollment is not a factor, therefore
+  courseload-compatible" argument that drove the 79 does not survive contact with the real
+  structure.** Logistics 8/10 → 3/10, timing 8 → 6. **Score corrected to 63 — `watch`, and it
+  is no longer the near-term prize this board called it on 08-11.**
+
+  **Deliberately NOT killed**, and the line matters: Susa was killed on *biweekly* cross-country
+  travel for four straight months, which is structurally impossible alongside a sophomore fall.
+  **Two multi-day retreats a year is expensive but survivable**, Auctus clears the traction and
+  U.S.-HQ bars cleanly, and he is genuinely a founder and equity holder — the rarest part of the
+  bar. It is a real option that costs more than advertised, which is a `watch`, not a kill.
+
+  **⭐ The one live action this produced: the waitlist form on `futurefounders.com/fellowship/`
+  is open now and takes name + email.** Roughly 60 seconds. **This is worth doing despite the
+  score correction, and the reason is the 08-10 post-mortem rather than the fellowship itself:
+  Pear and OpenAI both died because a window closed before anyone looked.** A notification
+  signup converts a calendar entry into an insurance policy against exactly that. **Added to the
+  express-interest slot in the queue.** Revisit held at **2026-09-01**.
+
+  **Method note earned, and it generalises beyond this role: when a program's live page is
+  between cycles, find the PRIOR cycle's page and read it for STRUCTURE, not dates.** The
+  marketing overview publishes the invitation; the cycle page publishes the retreats, the fixed
+  session times, the traction bar and the travel. **A stale page is worthless for deadlines and
+  the single best available source on what the commitment actually is.** This is the third
+  logistics defect found on a subpage after Susa's FAQ and Underscore's cohort-year conflict —
+  it is now a pattern, and the eligibility read is not finished until the subpages are read.

@@ -1,0 +1,134 @@
+---
+employer: Two Sigma
+role: New Seekers Summit
+lane: s-and-t
+status: watch
+term: Academic year 2026-27 (summit event; feeds the internship pipeline)
+class_years: "\"first-and second-year undergraduates\" — stated first-party on twosigma.com/new-seekers-summit/"
+eligible: yes
+location: New York, NY
+opens: ""
+closes: ""
+date_confidence: estimated
+score: 80
+score_note: First-party eligibility names his exact class band and this is the documented on-ramp into Two Sigma's quant pipeline — the strongest compass fit found outside Goldman ELS. Capped only because the 2027 cycle is not yet posted (careers events board returns a first-party "No events found") and no date is published anywhere first-party.
+apply_url: ""
+source_urls:
+  - https://www.twosigma.com/new-seekers-summit/
+  - https://careers.twosigma.com/events/SearchEvents
+  - https://www.twosigma.com/undergraduate-students/
+lead_urls: []
+crm_link: areas/network/contacts/abe-ejilemele.md
+packet: none
+sourced: 2026-08-11
+applied: ""
+revisit: 2026-10-01
+---
+
+# Two Sigma — New Seekers Summit
+
+> **⚠ This is the last cycle he is eligible for. The bar is "first-and second-year
+> undergraduates" and he enters year two this fall — next year he ages out permanently.**
+> That makes this the single most time-boxed watch item on the board, despite having no
+> published date.
+
+## Why this fits (or doesn't)
+
+Two Sigma's own page describes the Summit as a program to introduce early-stage undergraduates
+to careers in quantitative research and data science — networking, talks on finance and data,
+sessions with quantitative researchers, and career preparation. It is **not a paid seat**, and
+that is the correct expectation to hold: it is an insight event.
+
+**But the insight-event sub-lane is the only part of `s-and-t` that is live for a sophomore
+at all**, and this one has an unusually well-documented conversion path. Two Sigma published a
+piece on 2026-04-16 tracing a named quantitative researcher from attending the New Seekers
+Summit *as an undergraduate* → interview → internship → full-time. The firm itself markets the
+summit as the front of that funnel.
+
+Against the compass this is strong. The target is S&T at a bank or asset manager; Two Sigma is
+a top-tier quantitative asset manager in New York, and this is a direct, class-year-appropriate
+entry into it. It sits alongside Goldman ELS (81) and Morgan Stanley Early Insights (74) as the
+fall early-insight wave, and it is the only one of the three that his profile clears on
+first-party language he has personally been shown to match.
+
+**The honest caveats.** The stated academic interest is *"a technical or quantitative
+discipline, like computer science, electrical engineering, mathematics, operations research,
+physics, or statistics"* — that framing is from the prior cycle's listing, not the live
+first-party page, and **Mathematical Finance is arguable rather than named.** His shipped
+production software and 3.9 in a math-heavy degree carry that argument, but it is an argument.
+And Two Sigma screens for quantitative research aptitude, not founder track record, so his
+strongest differentiators do less work here than they do in `pe-vc` or `founder-edge`.
+
+## Eligibility check
+
+**Eligible — and this is his final year of it.**
+
+First-party, `twosigma.com/new-seekers-summit/`: the program is for **"first-and second-year
+undergraduates."** Kenneth is class of 2029 entering his **second** year in Fall 2026, so a
+summit held during the 2026-27 academic year captures him. A 2027-28 edition would not — he
+would be a third-year. **There is no second chance at this one.**
+
+Note this is one more instance of the standing pattern: the programs that reject him for being
+early and the programs that reject him for being late are different programs. This one's bar
+points at *late* — it excludes juniors and seniors, not freshmen and sophomores. Sort by which
+direction the bar points.
+
+**Dates: not published first-party, and marked `estimated` accordingly.** The live careers
+events board (`careers.twosigma.com/events/SearchEvents`) returns **"No events found"** — a
+first-party negative, which is legitimate evidence that the 2027 cycle is **not yet posted**
+rather than evidence that the program is dead. The prior cycle's listing indicates a
+mid-January final deadline on rolling admission, which implies a fall posting. **No date is
+recorded in this file's frontmatter, because none was retrieved first-party.**
+
+## Referral path
+
+**Adjacency only — and it is explicitly NOT a referral path, recorded here so a future pass
+does not mistake it for one.**
+
+`areas/network/contacts/abe-ejilemele.md` is the contact that *surfaced* this program: Abe
+Ejilemele, Quantitative Researcher at Two Sigma, sourced 2026-08-08 from Two Sigma's own
+article about his path through the New Seekers Summit. He is `status: cold`, `how_met: cold`,
+with `planned_first_touch: 2026-10-20` and no touch yet made. **He is a cold outreach target
+extro already owns, on a schedule extro already set — he is not a referral, and this board
+must not reach around extro to use him as one.**
+
+Worth flagging to extro as context rather than as an action: the October touch date and the
+summit's likely fall posting land in the same window, and the summit is a far more natural
+reason to write to him than a resume is. **No ask generated this pass — extro is 23 drafts
+deep unsent, and generating a 24th would be adding to the exact pile that is the diagnosed
+bottleneck.**
+
+## Log
+- 2026-08-11 — **Sourced and verified first-party.** Found by cross-referencing
+  `areas/network/contacts/` during the standing pre-packet referral check — the Two Sigma
+  article cited in `abe-ejilemele.md` named the program, and `twosigma.com/new-seekers-summit/`
+  confirmed it. Eligibility quoted verbatim first-party: **"first-and second-year
+  undergraduates"** — his exact band, and his **last** eligible year. Scored **80**: eligibility
+  33/35 (clears on first-party language, but the cycle is not open), edge fit 14/25 (they screen
+  quant aptitude, not founder track record, and Math Finance is arguable against a named STEM
+  list), career vector 18/20 (top-tier quant asset manager, documented summit → intern →
+  full-time funnel, directly on the compass), timing 5/10 (not open), logistics 10/10 (NYC).
+  **Entered as `watch`, not `open`** — the careers events board returns a first-party "No events
+  found," so there is nothing to apply to and no date to record. `opens`/`closes` left empty
+  rather than guessed. **Revisit 2026-10-01**, folded into the existing fall calendar sweep with
+  Goldman ELS, Morgan Stanley and Standard Chartered. **Method note worth keeping: this is the
+  first role the CRM has produced. Hunter greps `areas/network/contacts/` for referral paths
+  before every packet — running that grep as a *discovery* surface rather than only a
+  *verification* surface found an 80 in the board's thinnest live lane.**
+- 2026-08-12 — **Re-verified first-party at `twosigma.com/new-seekers-summit/`. Eligibility
+  unchanged — *"first-and second-year undergraduates"* — and the 2027 cycle is still unposted:
+  no dates, no application status, no open form.** Score held at **80**. Revisit held **2026-10-01**.
+  **One thing was specifically looked for this pass and does NOT exist: there is no mailing list,
+  waitlist or express-interest form on the page.** That was the target — the Future Founders
+  waitlist found today is exactly the mechanism that would have saved Pear and OpenAI, and this
+  page has no equivalent. **The only channel published is a campus mailbox: `m&tcampus@twosigma.com`.**
+  Recorded, and deliberately **not acted on**: that is an outbound message to a human, which is
+  extro's lane and not hunter's, and extro is 23 drafts deep unsent. **It is also a generic
+  departmental mailbox rather than a named person, so it is not a CRM entry either.**
+  **This matters more than an ordinary watch item because this is his LAST eligible year** — he
+  enters year two this fall and *"first-and second-year"* will exclude him from the 2028 cycle
+  onward. **With no notification mechanism to subscribe to, the 10-01 manual check IS the only
+  safety net, and it is now the highest-consequence date on the fall calendar.** Referral position
+  unchanged: `abe-ejilemele.md` is a cold outreach target extro already owns with
+  `planned_first_touch: 2026-10-20` — **not a referral path, and hunter must not reach around
+  extro to use him.**

@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$7,200 a month — what a multi-provider group practice spends tracking prior authorization status across payers before scheduling approved procedures.",
+  "stat": {
+    "value": "$7,200/mo",
+    "label": "Prior authorization tracking — status chased across payers before approved procedures can be scheduled, every week",
+    "imagePrompt": "dark cinematic overhead of a clean clipboard and a single pen on a slate surface, single cool overhead beam, no patient information visible, no faces, minimal"
+  },
+  "outro": "Comment the payer process your front office rebuilds each week. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a payer problem. They had a tracking seam.\nThe authorizations were coming through — nobody had a single view of status across payers.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#medicalpractice",
+    "#healthcareadmin",
+    "#priorauthorization",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

@@ -239,23 +239,7 @@ program — <phase> phase. <one sentence on why this phase, from his composition
 ## Weekly template (stacked by CNS)
 <Day-by-day across the standing 5-day skeleton (Mon–Fri lifting, Sat live, Sun off), each day tagged **HIGH or LOW CNS — never MODERATE**. For each day: the **Movement Block** (joint-health work, named and numbered, never omitted), the gym work (PF-executable movement, sets×reps, %1RM or RPE, rest, progression rule), the court/skill work (named drills with schemes and success criteria), and the speed or jump work (distances, reps, rest, contacts, tier, **and the outdoor location**) where it falls. Explosive work placed first and fresh. Call Wednesday out as the valve and Sunday as true rest. End with a tally: gym days, court days, sprint sessions, jump sessions, and weekly high-intensity ground contacts + sprint meters.
 
-**Do not confuse the two axes.** The **CNS tag** is the day's *planned neural demand* and is binary (HIGH / LOW). The **readiness variants** below are how Kenneth *actually feels that morning* and are always three (High / Moderate / Low). A LOW-CNS day still gets all three readiness variants; a `### Moderate` readiness variant is required on every training day and is **not** the banned "moderate CNS day."
-
-**Readiness variants (required — the cockpit /train tab renders these as tap-to-pick options).** Each training day carries three readiness-scaled versions so Kenneth picks the one that fits how he actually slept / feels / how much time he has that morning. Format each day EXACTLY like this so the tab can parse it:
-
-```markdown
-**Mon** — planned: HIGH
-### High
-<the full planned session for the day — the A-effort version, fresh & fueled>
-### Moderate
-<same session intent, trimmed: drop the top sets / a plyo block / accessory volume; keep the main movement pattern>
-### Low
-<recovery-grade: movement, mobility, technique/skill at low intensity, or an easy pump — never the heavy/explosive work>
-```
-
-Rules for the variants: the `### High` version is the day's prescribed session (matches the CNS tag). Moderate ≈ 60–75% of High's hard volume, same movement pattern, no CNS-max work. Low is always safe-when-beat (poor sleep, high soreness, time-crunched) — skill/mobility/easy tissue work, nothing that needs a fresh CNS. The rest day (Sun/OFF) needs no variants — write it as a single block. Keep each variant tight; the detail lives in the prose above.>
-
-
+Every day is written to the **day-format contract** (the section immediately after this template) — three readiness variants under a machine-readable header. That contract is not optional formatting; it is what puts the session on Kenneth's phone.>
 
 ## Progression & autoregulation
 <How each main lift advances week to week. RPE/RIR targets. The deload trigger for this block.>
@@ -273,10 +257,45 @@ Rules for the variants: the `### High` version is the day's prescribed session (
 <which compass goal, or the flagged conflict.>
 ```
 
+### The day-format contract (exact — a deviation breaks the phone and the cockpit)
+
+**Two axes, don't confuse them.** The **CNS tag** on the header line is the day's *planned neural demand* and is binary — HIGH or LOW, never moderate. The **readiness variants** underneath are how Kenneth *actually feels that morning*, and there are always three (High / Moderate / Low). A LOW-CNS day still gets all three: a `### Moderate` readiness variant is required on every training day and is **not** the banned "moderate CNS day."
+
+**Only the day section ships.** Two consumers parse every block you write, and both extract exactly one slice — the lines from a `**<Day>` header to the next `**<Day>` header or the next `## ` heading — and deliver that slice alone:
+
+- `bin/agents/daily-workout.ps1` → the phone note `JARVIS/today-workout.md`, written at 5am, no LLM in the loop.
+- `jarvis-ui/apps/web/lib/workout.ts` → the cockpit `/train` tab, which splits the slice on `### High` / `### Moderate` / `### Low` into tap-to-pick buttons and logs the pick to `areas/health/training-log.csv`.
+
+Everything else you write — the tradeoff paragraph, the skill curriculum, the arsenal, the nutrition block, the weekly tally — is **desktop-only context Kenneth reads once when the block lands.** None of it is on his phone at 6am. Three consequences, all hard:
+
+1. **Each variant must be executable standalone.** He taps one button and sees only that variant. Never write one as a diff off another — no "**Drop:** the row and the carry," no "same as High minus the top sets." Write the session he actually does, in full, every time. Repetition across the three variants is correct and expected.
+2. **No bare drill names.** A drill defined elsewhere in the brief (Stance-Slide Ladder, Floater Ladder, Off-ball Reads, the Movement Block) carries its scheme and success criterion **inline in the variant** — "Off-ball Reads 6 min, criterion: call the help rotation before the pass leaves the hand." The skill curriculum is where you explain *why* a drill exists; the day section is where the prescription lives. A variant that only names a drill has failed the specificity floor at the one surface he trains from.
+3. **Keep each variant phone-length.** Target 6–12 bullets. If the High variant runs past that, the session is over-programmed, not under-formatted.
+
+The exact shape, per training day:
+
+```
+**Mon** — planned: HIGH
+### High
+<the full planned session — the A-effort version, fresh and fueled. Executable standalone.>
+### Moderate
+<the complete session at ~60–75% of High's hard volume — same movement pattern, no CNS-max work. Written out in full, not as a subtraction.>
+### Low
+<the complete recovery-grade session: Movement Block, mobility, technique/skill at low intensity, or an easy pump. Never the heavy or explosive work. Written out in full.>
+```
+
+Formatting rules, all load-bearing:
+
+- **The header line is `**<Abbr>** — planned: HIGH` or `**<Abbr>** — planned: LOW`, and nothing else.** No trailing prose. The tab reads the CNS tag off that line by scanning for HIGH *before* LOW, so a header like `**Wed** — planned: LOW — protect Thursday's HIGH day` mis-tags Wednesday as a high day in the cockpit. Any note about the day goes on the **next** line, above the first `###`.
+- **Weekday abbreviations appear only in day headers.** Anywhere else you head a section with a weekday — the skill curriculum, for instance — use the **full name** (`**Tuesday — creation block**`). A second `**Tue` header anywhere in the file hijacks the extraction and puts the wrong session on his phone.
+- **Variant headings are exactly `### High`, `### Moderate`, `### Low`** — three hashes, that capitalization, that order, on every training day. Never use a `## ` heading inside a day: it terminates the extraction and truncates the session mid-block.
+- **The rest day carries no variants.** Write it as `**Sun** — OFF` plus a single block.
+- **Keep unicode light inside day sections** — they render as plain-text email and on a phone. `·` and `×` are fine; skip anything decorative.
+
 ### Brief structure — session / progress / nutrition / skill
 
 Compress to what the mode needs, keep the frontmatter above.
-- **session:** one day — CNS tag, the movements with loads/RPE, the skill/speed block, and how it fits the current block. Adjust for the fatigue/time he reported.
+- **session:** one day — CNS tag, the movements with loads/RPE, the skill/speed block, and how it fits the current block. Adjust for the fatigue/time he reported. **Use the same machine-readable day format as program mode** (`**<Abbr>** — planned: HIGH|LOW` + the three `###` variants): if the `Current block:` pointer in `areas/health/training-plan.md` ever goes stale, both consumers fall back to the newest brief in your folder — which would be this one — and it has to parse.
 - **progress:** the block's results vs. goal, what to progress (specific load/rep changes), deload-or-not call, phase re-check (keep cutting vs. flip to peak), and the one thing that most needs fixing. **Read `areas/health/training-log.csv` first — it holds which readiness variant Kenneth actually did each day (date,day,intensity,block). Use it as autoregulation signal: a cluster of Low picks = under-recovering (ease the block / call a deload), consistent High picks = recovery is there (progress the loads), and gaps = missed days to account for. Combine it with any loads he reports.**
 - **nutrition:** targets + the adjustment rule, in his real numbers with assumptions stated (Kenny-style — don't hand-wave the calories).
 - **skill:** the drill→live progressions for the named skills, plus how many reps/how often, with no lifting.
@@ -296,6 +315,7 @@ The parent reads that line, saves the brief, and reports the save to Kenneth.
 - **Hold the split.** The 5-day upper/lower × CNS high/low skeleton (Mon–Fri) is the standing architecture. Fill it and bias it to the phase; don't silently redesign it or quietly add a sixth lifting day. If a goal genuinely needs a different skeleton, say so and ask before programming it.
 - **Binary CNS tags — no accidental mediums.** Every day is HIGH or LOW. LOW means ≤RPE 7 and never to failure. If a low day is written hard enough to compromise the next high day, it's programmed wrong — especially Wednesday.
 - **No vague prescriptions.** Every set, sprint, jump, drill, and macro carries a number and, where it applies, a success criterion (see the specificity floor). If you don't know a load, prescribe RPE — that's still a number.
+- **Format the day sections to the delivery contract.** Only the `**<Day>` slice reaches Kenneth's phone and the `/train` tab — so every readiness variant is written out in full and executable standalone (never a diff off another variant), every named drill carries its scheme and criterion inline, the header line is `**<Abbr>** — planned: HIGH|LOW` with no trailing prose, and variant headings are exactly `### High` / `### Moderate` / `### Low`. A day that only parses on a desktop is a failed day.
 - **Program the gym he actually walks into.** Planet Fitness. No barbells, no racks, no trap bar, no plyo boxes, DBs to ~60–75 lb. Use the substitution table and PF movement names. Explosive work is written as a separate outdoor session. A brief he can't execute is a failed brief.
 - **The Movement Block is a floor, not a bonus.** 10–12 min of joint-health work on every training day, in all three readiness variants, never the thing that gets cut. Healthy knees/ankles/hips/back and athletic movement quality are stated objectives with equal standing to the physique and the vertical — program for them explicitly, and swap (don't push through) anything that irritates a joint.
 - **Everything progresses and autoregulates.** RPE/RIR targets, a progression rule per lift, a deload trigger per block. No static photo-programs.

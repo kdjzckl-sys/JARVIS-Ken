@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$5,800 a month — what a healthcare staffing agency spends reconciling traveler credentialing status against weekly shift invoices before billing the hospital.",
+  "stat": {
+    "value": "$5,800/mo",
+    "label": "Traveler credentialing + shift invoice reconciliation — VMS timesheet approvals manually cross-referenced against active credential status before each billing run",
+    "imagePrompt": "dark cinematic wide shot of empty hospital corridor at night, clinical overhead lighting on polished floor, no faces, minimal"
+  },
+  "outro": "Comment the credentialing or billing step your ops team manually checks before each client invoice goes out. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a compliance problem. They had a credentialing-to-billing seam.\nThe credential records and the VMS shift approvals were both accurate — they just lived in different systems and nobody owned the sync.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#healthcarestaffing",
+    "#travelernursing",
+    "#opsautomation",
+    "#agenticAI",
+    "#credentialing"
+  ]
+}

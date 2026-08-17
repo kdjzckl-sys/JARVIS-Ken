@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$5,700 a month — what a 3-engineer managed service provider spends manually pulling closed service tickets from the PSA and matching them against client invoices before billing runs each month.",
+  "stat": {
+    "value": "$5,700/mo",
+    "label": "Closed service tickets vs. client invoices — manually matched monthly at a 3-engineer MSP",
+    "imagePrompt": "dark cinematic overhead of a clean desk with a slim closed notebook and a dark keyboard, cold single overhead beam, matte black surface, no faces, minimal"
+  },
+  "outro": "Comment the report your billing team reassembles every month. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a billing problem. They had a ticket seam.\nThe engineers were closing tickets correctly — the PSA and the invoicing platform just never synced.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#MSP",
+    "#managedservices",
+    "#ITops",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "8 hours a week — that's what your ops lead burns closing the gap between field job completion and the invoice that gets mailed Monday.",
+  "cards": [
+    {
+      "text": "Crew marks the job done in the field app.",
+      "sub": "Operations lead doesn't see it until morning."
+    },
+    {
+      "text": "Invoice gets built by hand in QuickBooks.",
+      "sub": "From a photo of the work order."
+    },
+    {
+      "text": "Schedule sync happens in a group chat.",
+      "sub": "Someone always misses a message."
+    },
+    {
+      "text": "Payment hits the account 3 days late.",
+      "sub": "Because the invoice went out Tuesday, not Friday."
+    }
+  ],
+  "outro": "Comment your field-to-invoice process. I'll show you where the seam is. (//workflow)",
+  "secondsPerCard": 2.6,
+  "caption": "For a commercial cleaning company at $1.5M revenue, 8 hours a week of ops overhead is $18k/year in coordinator time — before you count the late invoices.\nField app, QuickBooks, and the schedule are three different systems that don't talk.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#facilitiesmanagement",
+    "#opsautomation",
+    "#smallbusiness",
+    "#agenticAI",
+    "#fieldservice"
+  ]
+}

@@ -102,7 +102,14 @@ export function readCreds(account) {
     return { ok: true, creds: json, file };
   } catch (e) {
     if (e.code === "ENOENT") {
-      return { ok: false, error: `Not authorized yet — no token at ${file}. Run: node get-token.mjs ${account.provider} ${account.id}` };
+      // `missing` separates "never connected" from "connected and now broken".
+      // Both are unauthorized, but only the second is an incident: a revoked or
+      // corrupt token means a calendar Kenneth BELIEVES is being read isn't.
+      return {
+        ok: false,
+        missing: true,
+        error: `Not authorized yet — no token at ${file}. Run: node get-token.mjs ${account.provider} ${account.id}`,
+      };
     }
     return { ok: false, error: `Cannot read credentials for "${account.id}": ${e.message}` };
   }
@@ -121,12 +128,16 @@ export function authStatus(account) {
     const url = account.url_env ? process.env[account.url_env] : null;
     return url
       ? { authorized: true, via: `env:${account.url_env}` }
-      : { authorized: false, why: `Set the feed URL: setx ${account.url_env ?? "CAL_ICS_<NAME>"} "<https://…ics>"` };
+      : {
+          authorized: false,
+          never_authorized: true,
+          why: `Set the feed URL: setx ${account.url_env ?? "CAL_ICS_<NAME>"} "<https://…ics>"`,
+        };
   }
   const r = readCreds(account);
   return r.ok
     ? { authorized: true, via: r.file, obtained: r.creds.obtained ?? null, scopes: r.creds.scopes ?? null }
-    : { authorized: false, why: r.error };
+    : { authorized: false, never_authorized: r.missing === true, why: r.error };
 }
 
 /** Writes are double-gated: the global env flag AND the per-account writable bit. */

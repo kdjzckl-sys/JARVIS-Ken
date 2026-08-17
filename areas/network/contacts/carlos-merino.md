@@ -86,6 +86,18 @@ until this relationship has resolved one way or the other.
 platform choice, no pirate overlap, no research step, and nothing in the message
 requires Kenneth to prepare anything in advance.
 
+**Evidence:**
+
+- interest — NJITA's stated mission is "Advocating for the secure and ethical adoption of Blockchain, Cryptocurrency, Artificial Intelligence (AI), Web 3.0, and Decentralized Finance (DeFi)" — AI is one of five named areas, not the whole remit — https://njita.org/ (retrieved 2026-08-10)
+- event — Runs a recurring "New Jersey P2P Insights" meetup series, with dated instances on 2026-07-23, 2026-06-24 (Hoboken), 2026-06-13 (Camden) and 2026-04-23 — https://njita.org/events/ (retrieved 2026-08-10)
+- role — Founder & Executive Director of NJITA, a 501(c)(6) nonprofit established in 2024 and based in Hackensack, NJ 07601 — https://njita.org/ (retrieved 2026-08-10)
+
+*(Body re-angled 2026-08-10. The draft treated NJITA as an AI-policy body whose
+membership is "NJ businesses trying to work out what to do about AI." Its own
+mission leads with blockchain and DeFi, and every listed 2026 event is a P2P /
+Bitcoin meetup. The AI fit is real but secondary — so the offer is now aimed at
+the surface that actually runs, the P2P Insights series.)*
+
 **Subject:** NJ founder running AI implementations — offering to be useful to NJITA
 
 > Carlos —
@@ -96,15 +108,16 @@ requires Kenneth to prepare anything in advance.
 > I'm also a Mathematical Finance undergrad at Seton Hall, so I'm cheap, local,
 > and not going anywhere.
 >
-> You founded NJITA to guide how New Jersey adopts this stuff. My read is that
-> advocacy on AI gets discounted unless someone in the room has actually
-> implemented it, and that's the one thing I can offer — a practitioner's account
-> of what NJ operators actually get stuck on, which is almost never the model and
-> almost always the process around it.
+> You founded NJITA to advocate for secure and ethical adoption across blockchain,
+> crypto, AI, Web 3.0 and DeFi. I only have standing on one of those five, and I'd
+> rather say that than pretend otherwise. My read is that advocacy on AI gets
+> discounted unless someone in the room has actually implemented it, and that's
+> the one thing I can offer — a practitioner's account of what NJ operators get
+> stuck on, which is almost never the model and almost always the process.
 >
-> No ask attached to this. If NJITA ever wants a working implementer on a panel,
-> in a member session, or just to sanity-check a policy position against what
-> businesses are really doing, I'd do it.
+> No ask attached to this. If a P2P Insights session ever wants twenty minutes on
+> what AI adoption actually looks like inside a small NJ business — the failures
+> included — I'll build it and show up.
 >
 > Kenneth Lionel
 > Founder, Auctus Systems & Ops · Stillman '29, Seton Hall University

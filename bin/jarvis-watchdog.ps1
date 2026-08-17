@@ -142,17 +142,24 @@ function Clear-Dedup {
     }
 }
 
-# --- Schedule invariant: every time-scheduled task carries jitter -----------
+# --- Schedule invariants: jitter, and no catch-up on tape-pinned tasks ------
 # Not a daemon, but the same kind of self-heal. A powered-off box queues every
 # missed trigger and dumps them in one second on boot; on 2026-07-30 that killed
 # eleven tasks at 10:12:01-10:12:03 (0xFFFF0000, and 0xC000012D - out of commit
 # memory - on dyno), which is what kept extro's loop dark for two days.
 #
-# RandomDelay is the fix, but nine tasks are registered by six different
-# installers and re-registering REPLACES settings - so any of them can silently
-# drop it, exactly how the -WakeToRun fix regressed once before. Re-asserting it
-# here means a regression heals within one tick instead of surviving until the
-# next stampede. Idempotent: a no-op when nothing has drifted.
+# RandomDelay fixes the NORMAL start. It does NOT fix the catch-up start: on
+# 2026-08-16, 28 tasks fired in four seconds (13:36:52-13:36:55) and all died
+# 0xC0000142 WITH their PT15M/PT20M jitter fully intact, because a delay is not
+# re-applied to a run released by -StartWhenAvailable. So apply-jitter.ps1 also
+# clears -StartWhenAvailable on kenny's six tape-pinned market reads, where a
+# replayed run writes a WRONG brief rather than a late one.
+#
+# Both invariants live in that one script because -StartWhenAvailable is set by
+# ten different installers and re-registering REPLACES settings - so any of them
+# can silently revert it, exactly how the -WakeToRun fix regressed twice before.
+# Re-asserting here means a regression heals within one tick instead of
+# surviving until the next stampede. Idempotent: a no-op when nothing drifted.
 try {
     $jitter = Join-Path $RepoRoot "bin\agents\apply-jitter.ps1"
     if (Test-Path $jitter) {
@@ -163,6 +170,33 @@ try {
     }
 } catch {
     Write-Dedup 'jitter' "ERROR apply-jitter - $($_.Exception.Message)"
+}
+
+# --- Catch-up shepherd: the fleet's own backlog release ---------------------
+# apply-jitter above protects only kenny's six tape-pinned reads, because for
+# THEM a replayed run is wrong rather than late. Every other task still needs
+# its missed run - it just must not arrive in the same second as twenty others.
+#
+# So the shepherd takes catch-up away from Windows entirely: it clears
+# -StartWhenAvailable fleet-wide (nothing queues, so nothing can dump), then
+# releases at most ONE missed task per tick, oldest first, and only under the
+# commit ceiling. A parallel stampede becomes a serial drain of ~1 task / 5 min.
+#
+# It also treats a LAUNCH failure (0xC0000142 and friends) as a miss: those
+# advance LastRunTime while producing nothing, so on 08-16 twenty-four tasks
+# looked "ran" while the day's output - daily note included - never existed.
+#
+# Runs quiet; only WARN lines surface. Idempotent, never throws, always exit 0.
+try {
+    $shepherd = Join-Path $RepoRoot "bin\agents\catchup-shepherd.ps1"
+    if (Test-Path $shepherd) {
+        $out = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $shepherd 2>&1
+        $warns = @($out | Where-Object { "$_" -match 'WARN' })
+        if ($warns.Count -gt 0) { Write-Dedup 'catchup' "CATCHUP $($warns -join '; ')" }
+        else { Clear-Dedup 'catchup' }
+    }
+} catch {
+    Write-Dedup 'catchup' "ERROR catchup-shepherd - $($_.Exception.Message)"
 }
 
 # ---------------------------------------------------------------------------

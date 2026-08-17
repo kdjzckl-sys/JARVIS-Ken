@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$3,600 a month — what a 10-person staffing agency pays its coordinator to hand-reconcile placement fees against payroll runs and client invoices every fill cycle.",
+  "stat": {
+    "value": "$3,600/mo",
+    "label": "Manual reconciliation cost at a 10-person staffing agency — ATS, timesheet tool, and QuickBooks never talk",
+    "imagePrompt": "dark cinematic overhead of a minimalist office desk with a single printed spreadsheet and a closed laptop, cold overhead light, matte black surface, no faces, corporate minimal"
+  },
+  "outro": "Comment the report your coordinator rebuilds after every payroll cycle. I'll name the seam it's hiding. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a payroll problem. They had a seam problem.\nThe coordinator wasn't slow — the ATS, the timesheet tool, and QuickBooks were never wired together.\nEvery fill, someone reconciles by hand.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#staffing",
+    "#opsautomation",
+    "#agenticAI",
+    "#smallbusiness",
+    "#workflowautomation"
+  ]
+}

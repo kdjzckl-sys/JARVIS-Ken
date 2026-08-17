@@ -2,25 +2,26 @@
 employer: Susa Ventures
 role: Susa Venture Fellows
 lane: pe-vc
-status: watch
-term: Academic year 2026-27
-class_years: "stated: none — no eligibility text published while the cycle is closed"
-eligible: unclear
-location: Remote / on-campus
+status: killed
+term: September–December (4 months)
+class_years: "stated: none — 'regardless of educational background... or professional experience'"
+eligible: no
+location: San Francisco — regular in-person attendance required
 opens: ""
 closes: ""
-date_confidence: estimated
-score: 72
-score_note: Same campus-scout shape as Pear (88) and Contrary (80), which is his strongest-converting lane. Scored below both only because the page publishes no eligibility text at all right now and the cycle has not opened — this is a placeholder with a check date, not an assessed opportunity.
+date_confidence: stated
+score: 32
+score_note: KILLED on logistics. The FAQ — found first-party this pass, and it is the eligibility text the site did not publish on the landing page — requires fellows be "based in or willing to travel attend regular in person events in San Francisco" over a 4-month Sept–Dec term. That is the same disqualifier that held Underscore VC, and it does not change with the cycle. Edge fit was and remains excellent; logistics zero it out.
 apply_url: ""
 source_urls:
   - https://www.susaventurefellows.com/
+  - https://susaventurefellows.com/faq/
 lead_urls: []
 crm_link: ""
 packet: none
 sourced: 2026-08-05
 applied: ""
-revisit: 2026-09-01
+revisit: ""
 ---
 
 # Susa Ventures — Susa Venture Fellows
@@ -34,19 +35,47 @@ entrepreneurial network rather than class year.
 
 Assessed provisionally. There is no eligibility text on the site to assess against yet.
 
+## ☠ KILLED 2026-08-09 — the FAQ answered the question the landing page wouldn't
+
+For two passes this sat at score 72 with `eligible: unclear`, because the landing page
+published no eligibility text at all. **The FAQ subpage does**, and it disqualifies him:
+
+> *"Any aspiring venture capital investor, **based in or willing to travel attend regular in
+> person events in San Francisco**, regardless of educational background, gender identity,
+> race, sexual orientation, upbringing, or professional experience."*
+
+Two more first-party facts from the same page that make this final:
+
+- The term is **"4 months running from September through December"** — i.e. it runs straight
+  through a full sophomore fall semester.
+- **"Fellows meet as a group once every other week for two hours"** in person at the San
+  Francisco office, plus diligence meetings; **"on average this schedule constitutes 5 hours
+  per week."**
+
+Biweekly in-person attendance in San Francisco, for four months, during the fall semester,
+from South Orange NJ. There is no version of the calendar where that works, and **it will not
+change when the 2026-27 cycle opens** — it is a structural property of the program, not a
+timing accident.
+
+**This is the same ground Underscore VC was held on** (Boston on-site). The board should be
+consistent: a fellowship that requires recurring physical presence on the opposite coast is
+not an opportunity for a NJ student, however well the profile matches.
+
 ## Eligibility check
 
-**Unknown.** The site states the 2025 cohort is finalized and to **"Check back in Summer/Fall
-2026 for updates."** No class-year language, no application, no deadline is published while
-the cycle is closed.
+**Eligible on paper, disqualified on geography.** The stated bar is class-agnostic and
+explicitly disclaims educational background — exactly the "student VC funds gate in the
+opposite direction" pattern this board relies on, and he clears it. The bar he fails is the
+in-person one, and it is non-negotiable and unchanging.
 
-`eligible: unclear` and `class_years: stated: none` are literal here — the page says nothing,
-and per the gate nothing is inferred from the peer programs.
+`eligible: no` is a logistics judgment, not an eligibility-text judgment. Recorded that way
+deliberately so a future pass doesn't read "class-agnostic!" and resurface it.
 
 ## Dates
 
-**"Check back in Summer/Fall 2026 for updates"** — quoted verbatim, and it is the entire
-signal. That window is **now**. `revisit: 2026-09-01`.
+The FAQ still shows a **"July 31, 2024"** deadline and "applications are currently closed,"
+so the page is at least one cycle stale on dates. **That staleness is not why this is killed**
+— the SF requirement is, and that requirement is independent of the date.
 
 ## The lane pattern worth noticing
 
@@ -65,10 +94,29 @@ profile converts best. That combination is why it gets checked every pass.
 
 ## Referral path
 
-None in CRM.
+None in CRM. Moot now.
+
+## The lesson worth keeping
+
+**When a program's landing page publishes no eligibility text, go find the FAQ before scoring
+it.** This role carried a provisional 72 and a recurring check date for two passes on the
+strength of *pattern-matching to Pear and Contrary*, when a single subpage on the same domain
+held the disqualifier the whole time. The gate says eligibility is recorded "as stated" — the
+failure here was not inferring, it was **not looking hard enough for the statement.** Check
+`/faq`, `/apply`, and `join.`/`careers.` subdomains before assigning a placeholder score.
 
 ## Log
 - 2026-08-05 — Sourced during the founder-edge/VC sweep and verified first-party
   (susaventurefellows.com retrieved; 2025 cohort finalized, "Check back in Summer/Fall 2026").
   Scored 72 → `watch`. No eligibility text published, so `eligible: unclear` rather than
   inferred from peer programs. Revisit 2026-09-01.
+- 2026-08-09 — **KILLED, score 72 → 32.** Checked three weeks ahead of the 09-01 revisit date
+  and found `susaventurefellows.com/faq/` — a first-party page prior passes never opened. It
+  publishes the eligibility text the landing page omits, and it disqualifies him:
+  *"based in or willing to travel attend regular in person events in San Francisco."* Term is
+  *"4 months running from September through December"* with fellows meeting *"as a group once
+  every other week for two hours"* in the SF office. Biweekly cross-country travel through a
+  full sophomore fall semester is not feasible, and **the requirement is structural — it will
+  not change when the next cycle opens.** Killed on the same logistics ground as Underscore VC
+  rather than left on a recurring check that could never convert. Reason recorded so no future
+  pass re-sources it off its (genuinely strong) class-agnostic eligibility language.

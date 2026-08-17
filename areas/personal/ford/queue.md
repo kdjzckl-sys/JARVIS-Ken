@@ -13,6 +13,6 @@
 # [done 2026-06-29] The Kelly criterion — mathematical foundation and why practitioners deviate from full Kelly
 # [done 2026-07-28] Reflexivity (George Soros) — how it links epistemology to market behavior
 # [done 2026-08-02] Expected value vs. ergodicity (Ole Peters) — why time-averages diverge from ensemble-averages
-Antifragility (Taleb) — convexity, optionality, and the barbell strategy
+# [done 2026-08-09] Antifragility (Taleb) — convexity, optionality, and the barbell strategy
 The map is not the territory (Korzybski) — mental models and their failure modes
 Stoicism vs. existentialism on agency — a practical synthesis for high-pressure decisions

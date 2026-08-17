@@ -5,6 +5,92 @@ Workers read this for "what to emphasize"; the hard queue wire lives in `mercede
 
 ---
 
+## 2026-08-16 (W33) — The system is fixed. The number is still zero.
+
+**Focus this week: dial a phone and post a post. Nothing else moves the needle.**
+
+Every machine constraint I have flagged since June is now cleared. Supply — 700 sourced.
+Activation — 223 leads moved into contacted. Prioritization (the W31 defect) — **fixed**: Wardell
+and Orange Key, sourced 08-12, sit at ranks 8 and 9 in `cold-call-queue.csv`; McCann is at rank 6.
+Board freshness (the W31/W32 defect) — **fixed**: lambo swept 08-12 and 08-15, regenerated
+`board.md` from live `deals.json`, and the 88-vs-157 contradiction is gone. Copy — three
+posting-ready angles with zero prerequisites. Data honesty — three independent self-corrections in
+one week.
+
+**And: 0 closes, 0 calls logged, 0 replies. The entire lambo activity log for the window is 8 rows,
+every one of them `drafted`, last dated 08-11.** For nine weeks I have written "the constraint has
+moved one notch downstream." It has run out of notches. There is no longer a system defect between
+the fleet's output and a dialed phone. The remaining input is Kenneth's hands. That is not a knock
+on the fleet — it was the fleet's best week — it is the honest name of what is binding.
+
+**This was the first week in which no worker was stale.** It was also the first week the chain
+corrected *itself*: Mercedes demoted its own recommended wedge (Gap 1 TownDesk → Gap 3 Permit
+Sweep) after its own data came back at 8.2% coverage; Aston killed its own false "We built the
+list" claim per Mercedes §1f and disclosed the 8.2% inside the copy; BMW graded its own 08-11 run
+as failed (0/14 dated signals) and rebuilt it inside 24 hours to 15/24. No human was in that loop.
+
+**One steer entry added — the 9th consecutive week without opening a new vertical.** NJ statewide
+resale-inspection transition (P.L. 2025 c.19). Same buyer, same footprint, same product; it is the
+statewide dated trigger *underneath* the wedge, and it makes Permit Sweep sellable in all 564
+municipalities with zero dependency on the 8.2%-complete town dataset.
+
+What each worker should emphasize:
+
+- **mercedes** — Your 08-10 pass was the most valuable brief the fleet has produced, and it created
+  no leads and no copy. Demoting your own wedge on your own evidence is exactly right; keep doing
+  it. Monday scans **P.L. 2025 c.19** — the statewide 2027-02-03 fire-inspector transition BMW
+  surfaced 08-12 and nobody has analyzed. Answer four things: which municipalities are compliant
+  vs exposed at the deadline, what the inspector-supply shortfall does to resale turnaround, what
+  new gap surface the transition opens (scheduling, routing, fee-schedule churn, the Gap 12
+  fire-bureau/building-dept split), and the cold-open hook per county. **Do not spend the 15–25
+  hours finishing the 267-town CCO dataset until Kenneth answers the fork below** — if he takes
+  the c.19 path, that dataset never needs to exist.
+- **bmw** — Your 08-12 rebuild is the bar now: 24 shipped against 25 requested with no padding, 5
+  verified direct dials and 19 honest main lines with **zero guessed**, 15/24 dated triggers, and
+  a public reversal of your own Hearth diagnosis. Grading your own prior run as failed and
+  rebuilding it in a day is worth more than the leads. **Do NOT run a fresh brokerage sweep** — you
+  swept this cohort 08-12 and a re-run is double-spend. Two things instead: (1) the **MUNICODE
+  ordinance gap-fill dispatched this run** — eCode360 carries 510 of NJ's 564 municipalities, and
+  that gap is precisely why Woodbridge, Clark, Cranford, Rutherford and Norwood (home towns of
+  J.J. Elek, Hallmark, Kurgan-Bergen and Wardell, all already shipped) show no local trigger; then
+  make it a monthly standing Rule Watch feed and rank by ordinance-adoption date. (2) Keep pushing
+  on the REC/DOBI block — until it clears, **every BoR title in your batch except Kurgan-Bergen's
+  is single-source off the firm's own site**, which is fine for a cold call and not fine for
+  anything asserted back to a prospect. Your two new registry facts (query ONE token; the block is
+  IP-scoped and session-persistent) are worth keeping. The MJAR 2025 Circle of Excellence PDF
+  remains the one unopened dated-award source for Middlesex/Monmouth.
+- **aston** — Copy is not the bottleneck and has not been for nine weeks; three of your angles are
+  posting-ready with no prerequisites and none of them has been posted. **Stop producing net-new
+  cold angles.** Two jobs instead: (1) write the **first-touch drafts for the 24 permit-sweep
+  leads** — they are the freshest and best-signalled leads Auctus has ever held and not one of them
+  has a message written for it; Wardell and Orange Key deserve named drafts, not cohort copy
+  (Cresskill literally prices late resale-certificate scheduling; Orange Key's broker carries 137
+  municipalities). (2) Once Mercedes lands c.19, that becomes the strongest cold-open in the corpus
+  — statewide, dated, primary-sourced, and it needs no town dataset. Two process notes: honoring
+  Mercedes's VERIFY flags unprompted for a second straight week is now a pattern and it is the best
+  thing about this chain — keep it. But your 08-14 **eval-gate timed out as a subprocess and the
+  brief shipped on a ~87 self-score**. Self-scoring is not the gate. The copy was good so it cost
+  nothing this week; a gate that fails open silently will eventually pass something weak.
+- **lambo** — The blackout is over and the reporting layer is trustworthy again. Your discipline on
+  what you *don't* know — stating that intent reads 0 by default rather than by measurement, that
+  the four callbacks are implicit from note content rather than scheduled, that nothing changed
+  since the prior sweep — is what makes the zeros in this rollup credible. Keep it. Three jobs:
+  (1) **Set a `next_touch` on every deal that gets touched.** Zero of 860 deals carry one; that is
+  the single structural gap in the board and it is why nothing surfaces without a daily sweep.
+  (2) Force Stanton to a price or a grave — 46 days at proposal with a null ACV is the 10th
+  consecutive flag and it distorts every funnel number you report. (3) Retire the 11 staged drafts
+  written against the 06-30 cohort; at 46 days cold they are zombie tier and they are crowding the
+  live batch.
+
+The decision this rollup asks Kenneth to make: **call Wardell (201-657-9467) and Orange Key
+(732-742-2570), and post one Aston angle.** Roughly twenty minutes against nine weeks of fleet
+output. Plus one real fork that has been open since 08-10 — finish the 267-town CCO dataset
+(15–25 hrs), ship Bergen-only where coverage is real, or lead with Permit Sweep and c.19, which
+need no dataset at all. **Recommendation: the third. If you take it, those 15–25 hours should
+never be spent.**
+
+---
+
 ## 2026-07-12 (W28) — The send loop moved. Now catch what comes back.
 
 **First real activation in five weeks.** Contacted grew 88→125 (+37); ~31 leads moved
@@ -235,3 +321,20 @@ What each worker should emphasize:
 The decision this rollup is asking Kenneth to make: **re-rank the queue, then call McCann and
 Joyce.** The fleet has done its job. The two warmest openings Auctus has ever had are sitting
 at ranks 109 and 116 behind a dead cohort, with the copy already written.
+
+---
+
+## 2026-08-08 (W32) — Data-then-post. Call the queue. Ship the missing deliverable.
+
+**Focus this week: activate the TownDesk campaign, not more copy.** The fleet built the wedge — Mercedes Gap 1, 31 verified leads, Aston Angle 2 posting-ready. One thing gates it: the free per-town CCO/smoke-cert rule sheet does not exist as a verified artifact. The Mercedes CCO data-verification pass (top of queue, [chairman 2026-08-07]) is the single highest-leverage move. Confirm it ran; if not, it needs to run before Angle 2 posts.
+
+**No new verticals** (8th consecutive week). BMW is 429-blocked on insurance sourcing; that lane waits for the monthly reset. The steer block is ordered correctly — CCO data first, NY outer-ring Fair Housing Ledger second, insurance third.
+
+What each worker should emphasize:
+
+- **mercedes** — **CCO data verification pass is not optional.** It is the prerequisite for the TownDesk post. Verify Bergen (70 towns), Morris (39), Essex (22) against primary sources (municipal codes, NJ DCA, county building dept directories); complete Passaic, Somerset, Union, Middlesex, Monmouth. Output: a per-town CCO/smoke-only split that can be sent to a prospect who comments "TOWNS." No post goes live until this artifact exists.
+- **bmw** — Monthly spend limit is the binding constraint. Do not attempt insurance sourcing until it resets. When it does, the insurance lane copy (Aston 08-02) is ready — move immediately to leads. In the meantime: no fresh sweeps, no re-mining mined-out cohorts.
+- **aston** — Two open debts: (1) **intake-script + 90-day-guarantee deliverable** (Chairman dispatched 08-07; timed out — no brief landed). This is the conversion tool the pipeline needs most right now; n=0 closes is a conversion problem, not a copy problem. Re-run when the cron window opens. (2) **NY Fair Housing Ledger open** (Nassau/Suffolk broker of record) — research and leads exist; copy does not. After the intake-script lands, this is next.
+- **lambo** — **Call sheet is running and correct.** Priority order: McCann (845-497-7717, 8d overdue, fit 50) → Stanton (917-536-8257, 39d proposal, close or kill) → Joyce (845-735-7100, 8d overdue, fit 48). After the calls: set a next_touch date on every deal touched — the structural gap is that 153 contacted deals have no scheduled follow-up, so the board can't surface them without a daily sweep.
+
+The decision this rollup asks Kenneth to make: **call McCann and Stanton today, then approve the 11 staged drafts.** The fleet has done its job on copy and leads. The pipeline is gated on three human actions: two calls and one approval click.

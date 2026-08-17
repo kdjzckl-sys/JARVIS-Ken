@@ -1,0 +1,34 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "6 hours a week. That is how long a title closer manually tracks open conditions across 14 active files — calling lenders, chasing payoffs, emailing attorneys — because the condition list lives in email threads, not a system.",
+  "cards": [
+    {
+      "text": "File opens. The lender sends a conditions list in the commitment letter. The closer prints it, highlights the open items, and starts working the phones.",
+      "imagePrompt": "dark cinematic overhead of a clean title company desk with a printed document and a thin pen, cold overhead light, no faces, minimal"
+    },
+    {
+      "text": "Day 4: payoff request sent to the bank. Day 7: closer calls to confirm receipt. Day 9: closer calls again. The bank's portal and the email inbox are two separate tracking systems that never talk.",
+      "imagePrompt": "dark cinematic close-up of a phone handset next to a laptop on a clean desk, cold overhead beam, no faces, minimal"
+    },
+    {
+      "text": "Closing day: one condition still open. The lender didn't respond to the email from Tuesday. The closer finds out when the attorney calls 2 hours before the table.",
+      "imagePrompt": "dark cinematic overhead of a clean office desk with a single closed folder, cold blue light, no faces, minimal"
+    },
+    {
+      "text": "They thought they had a communication problem. They had a condition-tracking seam. We wire a condition agent: commitment received → open items extracted → lender/attorney/bank polled on a schedule → closer notified only when status changes.",
+      "imagePrompt": "dark cinematic overhead of a clean title company desk with a laptop and a closed folder, cold overhead beam, no faces, minimal"
+    }
+  ],
+  "outro": "Comment the condition that delayed your last close. I'll name the seam it came from. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a communication problem. They had a condition-tracking seam.\nEvery delayed closing traces to the same gap: open conditions living in email threads with no automated follow-up loop.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#titlecompany",
+    "#realestateclosing",
+    "#opsautomation",
+    "#agenticAI",
+    "#workflowautomation"
+  ]
+}

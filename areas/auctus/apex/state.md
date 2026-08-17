@@ -5,3 +5,4 @@
 - 2026-07-29 11:28 | Mid-week cadence batch: draft human-paced connection requests + first-touch DMs  | slug: mid-week-cadence-batch-draft-human-paced-connect
 - 2026-07-31 15:28 | Draft connection request + first-touch DM for the 2 dyno-cleared, social-identit | slug: draft-connection-request-first-touch-dm-for-the
 - 2026-08-02 14:45 | Draft human-paced connection requests + first-touch DMs for the 9 dyno-cleared,  | slug: draft-human-paced-connection-requests-first-touc
+- 2026-08-11 12:41 | Stage human-paced LinkedIn connection request + first-touch DM for the 2 apex-cl | slug: stage-human-paced-linkedin-connection-request-fi

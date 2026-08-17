@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$3,900 a month — what a mid-volume DTC brand loses manually matching 3PL shortage claims and chargeback disputes back to the original order records.",
+  "stat": {
+    "value": "$3,900/mo",
+    "label": "3PL shortage claims + chargeback disputes — matched by hand to order records every billing cycle",
+    "imagePrompt": "dark cinematic overhead of a single cardboard box on matte black surface, cold blue warehouse beam from above, no faces, minimal motion blur, premium editorial"
+  },
+  "outro": "Comment the ops step that breaks between your warehouse and your bank statement. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a fulfillment problem. They had a reconciliation seam.\nThe 3PL sends shortage reports. The bank sends disputes. Neither talks to the order data automatically.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#ecommerce",
+    "#dtcbrand",
+    "#fulfillment",
+    "#chargebacks",
+    "#agenticAI"
+  ]
+}

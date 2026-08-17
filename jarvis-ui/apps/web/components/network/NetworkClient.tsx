@@ -8,11 +8,14 @@ import { cockpitFetch } from "@/lib/cockpitFetch";
 import { ContactDrawer } from "./ContactDrawer";
 import { DeskSwitch, type DeskDef } from "./DeskSwitch";
 import type { Desk } from "./desk";
-import { ExtroView } from "./ExtroView";
-import { NowView } from "./NowView";
-import { PirateView } from "./PirateView";
-import { ErrorBanner } from "./Primitives";
+import { DraftPane } from "./DraftPane";
+import { FundDesk } from "./FundDesk";
+import { HunterDesk } from "./HunterDesk";
+import { Roster } from "./Roster";
 import { RunStrip } from "./RunStrip";
+import { Chevron, ErrorBanner, Note } from "./ui";
+import { Worklist } from "./Worklist";
+import { buildWorklist, worklistCounts } from "./work";
 
 /**
  * The /network board — Kenneth's relationship CRM, read from markdown.
@@ -21,19 +24,16 @@ import { RunStrip } from "./RunStrip";
  * server-renders `readNetwork()` so the board paints instantly, then this
  * component polls and persists decisions through `/api/network/*`.
  *
- * ORGANIZED AS DESKS, NOT AS A SCROLL. extro and pirate are different shapes of
- * problem — many independent clocks versus one institutional ask blocked on a
- * single missing date — and interleaving them in one column meant neither read.
- * NOW holds the cross-cutting work (what is due, what needs a verdict, and where
- * the two lanes are about to collide on the same person); each desk holds its
- * own. Run health is pinned to the chrome rather than living at the bottom of
- * the scroll, because a lane that has not run makes everything above it stale
- * and that fact should never be off-screen.
+ * THE BOARD ANSWERS ONE QUESTION FIRST: who do I contact right now, and what do
+ * I say. That question gets the whole NOW desk as a master/detail — a queue on
+ * the left, the draft and the research behind it on the right — because the
+ * previous build asked it across three competing panels of identical visual
+ * weight and a contact could appear in two of them at once. The other two desks
+ * are reference, and they are one tab away rather than one scroll down.
  *
  * The poll runs at 20s rather than /pipeline's 6s: the underlying files change
- * on an agent pass (a few times a day), not on a drag, so a faster poll would
- * only re-parse eleven markdown files for nothing. It pauses while a decision is
- * in flight so a tick can never overwrite the response to a click.
+ * on an agent pass (a few times a day), not on a drag. It pauses while a
+ * decision is in flight so a tick can never overwrite the response to a click.
  */
 export function NetworkClient({
   initial,
@@ -44,11 +44,37 @@ export function NetworkClient({
 }) {
   const [snapshot, setSnapshot] = useState<NetworkSnapshot>(initial);
   const [desk, setDesk] = useState<Desk>(initialDesk);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [openSlug, setOpenSlug] = useState<string | null>(null);
   const [pending, setPending] = useState<string | null>(null);
-  const [flash, setFlash] = useState<string>("");
+  const [flash, setFlash] = useState<{ text: string; bad: boolean } | null>(null);
   const busy = useRef(false);
   const lastJson = useRef("");
+
+  const items = useMemo(() => buildWorklist(snapshot), [snapshot]);
+  const counts = useMemo(() => worklistCounts(items), [items]);
+
+  /**
+   * Selection is DERIVED during render, not set in an effect.
+   *
+   * `selectedId` holds only what Kenneth explicitly picked; everything else
+   * falls through to the top of the queue. Two things depend on this being a
+   * derivation:
+   *
+   *   1. First byte. An effect does not run on the server, so seeding the
+   *      selection in one made the whole reading pane render as "select a row"
+   *      in the server HTML — the board would have shipped answering its own
+   *      question only after hydration.
+   *   2. Working the queue down. When a verdict removes the selected row, the
+   *      next row is already selected, so a run of decisions costs no clicks in
+   *      between.
+   */
+  const effectiveId = useMemo(() => {
+    if (selectedId && items.some((i) => i.id === selectedId)) return selectedId;
+    return items.length ? items[0].id : null;
+  }, [selectedId, items]);
+
+  const selected = items.find((i) => i.id === effectiveId) ?? null;
 
   useEffect(() => {
     let cancelled = false;
@@ -60,7 +86,7 @@ export function NetworkClient({
         const data = (await res.json()) as { ok: boolean; snapshot?: NetworkSnapshot };
         if (cancelled || !data.ok || !data.snapshot) return;
         // Skip the setState when a tick brings nothing new, so an idle poll
-        // never re-renders the board.
+        // never re-renders the board under Kenneth's cursor.
         const json = JSON.stringify(data.snapshot);
         if (json === lastJson.current) return;
         lastJson.current = json;
@@ -93,22 +119,23 @@ export function NetworkClient({
           snapshot?: NetworkSnapshot;
           error?: string;
         };
-        // A refusal must be visible. Silently swallowing it would make a blocked
-        // contact look approved, which is the exact failure the gate exists to
-        // prevent.
+        // A refusal must be visible. Swallowing it would make a blocked or
+        // unresearched draft look approved, which is the exact failure both
+        // gates exist to prevent.
         if (!res.ok || !data.ok || !data.snapshot) {
-          setFlash(`refused (${res.status}): ${data.error ?? "unknown error"}`);
+          setFlash({ text: `refused (${res.status}) — ${data.error ?? "unknown error"}`, bad: true });
           return;
         }
         lastJson.current = JSON.stringify(data.snapshot);
         setSnapshot(data.snapshot);
-        setFlash(
-          data.queued
-            ? `queued to draft-queue.jsonl — ${slug}. Nothing sent; send it by hand.`
+        setFlash({
+          text: data.queued
+            ? `queued to draft-queue.jsonl — ${slug}. Nothing was sent; send it by hand.`
             : `recorded ${decision} — ${slug}`,
-        );
+          bad: false,
+        });
       } catch (e) {
-        setFlash(`failed: ${e instanceof Error ? e.message : String(e)}`);
+        setFlash({ text: `failed — ${e instanceof Error ? e.message : String(e)}`, bad: true });
       } finally {
         busy.current = false;
         setPending(null);
@@ -119,7 +146,9 @@ export function NetworkClient({
 
   useEffect(() => {
     if (!flash) return;
-    const id = window.setTimeout(() => setFlash(""), 6000);
+    // A refusal names what to fix and is worth reading twice; a confirmation is
+    // not, so it clears sooner.
+    const id = window.setTimeout(() => setFlash(null), flash.bad ? 12000 : 5000);
     return () => window.clearTimeout(id);
   }, [flash]);
 
@@ -142,97 +171,122 @@ export function NetworkClient({
 
   const desks: DeskDef[] = useMemo(
     () => [
-      {
-        id: "now",
-        label: "Now",
-        // What is actionable today, from both lanes — the count Kenneth can
-        // actually work down to zero.
-        job: "due today + waiting on a verdict",
-        count: snapshot.dueNow.length + snapshot.awaiting.length,
-        unit: "to work",
-        color: "var(--text)",
-      },
-      {
-        id: "extro",
-        label: "extro",
-        job: "1:1 relationships, on their own clocks",
-        count: snapshot.contacts.length,
-        unit: "contacts",
-        color: "var(--accent)",
-      },
-      {
-        id: "pirate",
-        label: "pirate",
-        job: "Hall Street Fund — one institutional ask",
-        count: snapshot.alumni.length,
-        unit: "alumni",
-        color: "var(--accent-2)",
-      },
+      { id: "now", label: "now", count: counts.total, unit: "to work" },
+      { id: "extro", label: "extro", count: snapshot.contacts.length, unit: "contacts" },
+      { id: "pirate", label: "fund", count: snapshot.alumni.length, unit: "alumni" },
+      /**
+       * hunter counts DOORS HE DOESN'T HAVE, not roles.
+       *
+       * The tab number is load, and on this board load means "relationships to
+       * build". Counting the 34 role files would make the tab read as a job
+       * board — the surface `/roles` already is — and the number would barely
+       * move from pass to pass. The gap count is the thing this desk is for and
+       * the thing that changes when hunter finds something.
+       */
+      { id: "hunter", label: "hunter", count: snapshot.career.gaps.length, unit: "no door" },
     ],
-    [snapshot.dueNow.length, snapshot.awaiting.length, snapshot.contacts.length, snapshot.alumni.length],
+    [counts.total, snapshot.contacts.length, snapshot.alumni.length, snapshot.career.gaps.length],
   );
 
   return (
-    <main className="flex h-screen w-screen flex-col overflow-hidden">
-      <header className="shrink-0 px-6 pt-3">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <div className="flex items-baseline gap-4">
+    <main className="nw flex h-screen w-screen flex-col overflow-hidden">
+      <header className="shrink-0 px-5 pt-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+          <div className="flex items-baseline gap-5">
             <Link
               href="/dash"
-              className="text-[12px] uppercase tracking-wide2 text-[var(--text-dim)] hover:text-accent"
+              className="nw-label flex items-center gap-1.5 hover:text-[var(--nw-ink)]"
             >
-              ‹ dashboards
+              <Chevron dir="left" />
+              dashboards
             </Link>
-            <h1 className="text-accent text-[16px] font-medium uppercase tracking-wide2">Network</h1>
+            <h1 className="nw-label" style={{ color: "var(--nw-ink)" }}>
+              network
+            </h1>
+            <span className="nw-meta" style={{ color: "var(--nw-mute)" }}>
+              {snapshot.today}
+            </span>
           </div>
-          <span className="text-[11px] text-[var(--text-faint)]">
+          <span className="nw-meta" style={{ color: "var(--nw-mute)" }}>
             markdown is the source of truth · this board records decisions and queues drafts, it
             never sends
           </span>
         </div>
 
-        <div className="mt-2" style={{ borderBottom: "1px solid var(--accent-edge)" }}>
+        <div className="mt-3" style={{ borderBottom: "1px solid var(--nw-rule-strong)" }}>
           <DeskSwitch desks={desks} active={desk} onSelect={selectDesk} />
         </div>
       </header>
 
+      <div className="shrink-0 px-5 pt-2">
+        <ErrorBanner errors={snapshot.errors} />
+        {flash && (
+          <div className="mb-2">
+            <Note tone={flash.bad ? "flag" : "ok"} role="status">
+              <span className="nw-body nw-measure" style={{ color: "var(--nw-ink)" }}>
+                {flash.text}
+              </span>
+            </Note>
+          </div>
+        )}
+      </div>
+
       <div
-        className="rail-scroll flex-1 space-y-3 overflow-y-auto px-6 pt-3 pb-6"
+        className="min-h-0 flex-1"
         id={`desk-panel-${desk}`}
         role="tabpanel"
         aria-labelledby={`desk-tab-${desk}`}
       >
-        <ErrorBanner errors={snapshot.errors} />
-
-        {flash && (
-          <div
-            className="rounded px-3 py-2 text-[11px]"
-            style={{
-              border: "1px solid var(--accent-edge)",
-              background: "var(--bg-raised)",
-              color: "var(--text-dim)",
-            }}
-            role="status"
-          >
-            {flash}
+        {desk === "now" && (
+          <div className="grid h-full min-h-0 grid-rows-[minmax(0,40%)_minmax(0,60%)] lg:grid-cols-[minmax(280px,26%)_minmax(0,1fr)] lg:grid-rows-1">
+            <div
+              className="min-h-0 lg:h-full"
+              style={{ borderRight: "1px solid var(--nw-rule-strong)" }}
+            >
+              <Worklist
+                items={items}
+                selectedId={effectiveId}
+                onSelect={setSelectedId}
+                lateCount={counts.late}
+              />
+            </div>
+            <div className="min-h-0">
+              <DraftPane
+                item={selected}
+                onDecide={decide}
+                pending={pending}
+                onOpenContact={setOpenSlug}
+              />
+            </div>
           </div>
         )}
 
-        {desk === "now" && (
-          <NowView
-            snapshot={snapshot}
-            onOpen={setOpenSlug}
-            onDecide={decide}
-            pending={pending}
-          />
+        {desk === "extro" && (
+          <div className="rail-scroll h-full overflow-y-auto">
+            <Roster snapshot={snapshot} onOpen={setOpenSlug} />
+          </div>
         )}
-        {desk === "extro" && <ExtroView snapshot={snapshot} onOpen={setOpenSlug} />}
-        {desk === "pirate" && <PirateView snapshot={snapshot} />}
+
+        {desk === "pirate" && (
+          <div className="rail-scroll h-full overflow-y-auto">
+            <FundDesk snapshot={snapshot} />
+          </div>
+        )}
+
+        {desk === "hunter" && (
+          <div className="rail-scroll h-full overflow-y-auto">
+            <HunterDesk snapshot={snapshot} onOpen={setOpenSlug} />
+          </div>
+        )}
       </div>
 
       <RunStrip snapshot={snapshot} />
 
-      <ContactDrawer contact={openContact} onClose={() => setOpenSlug(null)} />
+      <ContactDrawer
+        contact={openContact}
+        hunter={openSlug ? (snapshot.career.referrals[openSlug] ?? []) : []}
+        onClose={() => setOpenSlug(null)}
+      />
     </main>
   );
 }

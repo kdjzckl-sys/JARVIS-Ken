@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,900 a month — what a multi-location outpatient rehab practice spends tracking prior authorization expiration against the visit schedule before submitting insurance claims.",
+  "stat": {
+    "value": "$4,900/mo",
+    "label": "Prior authorization tracking + insurance billing — active auth windows manually verified against the visit schedule before each claim submission",
+    "imagePrompt": "dark cinematic overhead of a physical therapy treatment table in a dim clinical space, single soft spotlight from above, no people, minimal"
+  },
+  "outro": "Comment the insurance authorization or visit step your front desk manually checks before a claim goes out. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a denials problem. They had a prior-auth seam.\nThe authorizations were approved — the visit schedule and the auth expiration windows just never talked to each other until claims came back rejected.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#physicaltherapy",
+    "#outpatientrehab",
+    "#opsautomation",
+    "#agenticAI",
+    "#medicalbilling"
+  ]
+}

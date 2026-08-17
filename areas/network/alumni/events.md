@@ -201,8 +201,10 @@ duration: 45 min + 15 min informal
 location: Bethany Hall Room 118, 6:00-7:00 p.m., or Zoom - offer both, let them pick
 audience: [FILL: N] Hall Street Fund analysts and PMs running a $155k live book
 need: 3 panelists + Kenneth or a Leadership Board member moderating
-confirmed: none - Drafts P, Q, R, T, W, X, Y, AB, AC written, plus AA to Advancement.
-           NOTHING HAS BEEN SENT.
+confirmed: none. SEND LIST RE-RANKED 2026-08-15, STILL FOUR - AO (Potter, FIRST CHAIR),
+           AK (Belfatto, second), W (Grier), Q (Kruse). X (Kelly) moves to the judge lane.
+           Drafts P, R, T, Y, AB, AC remain written and are NOT Nov 4 asks. NOTHING SENT.
+           The Aug 12 send date passed 2026-08-12 with zero sends; AO and AP are dated Aug 17.
 run of show: 6:00 welcome / 6:05-6:50 moderated panel / 6:50-7:00 open audience questions /
              7:00-7:15 small-group networking - lifted from Seton Hall's own 14th Annual
              Murray Leadership Forum brochure, so it is the house structure, not a guess.
@@ -211,6 +213,287 @@ at risk: nothing structural - THREE independent Seton Hall panel precedents now 
          annual, twice in Bethany Hall itself). The only real risk is elapsed time:
          13 weeks to Nov 4 as of 2026-08-03, and zero invites out.
 ```
+
+## 2026-08-10 (second pass) — WHAT AN INVITE MAY HONESTLY PROMISE WHILE THIS FILE IS EMPTY
+
+The `/network` cockpit now states the emptiness of this file as the binding constraint, and it is
+right to. **Nov 4 is not a booked event.** It is a Wednesday that Stillman has *not* programmed,
+read off the university's published LiveWhale calendar, in the room and time slot Stillman uses for
+its own speaker series. No room is held, no faculty sponsor has signed off, and no headcount exists.
+
+Every invite drafted for it is therefore an invitation to an unscheduled event, and the drafts must
+not paper over that. **What a Hall Street Fund speaker ask can honestly promise today:**
+
+| Claim | Status | May a draft say it? |
+|---|---|---|
+| The fund exists and runs a $155,000 live book | sourced, standing | **Yes** |
+| The format — 45 min moderated panel, 6:00–7:00 p.m., Bethany Hall | house pattern, five documented Seton Hall precedents | **Yes**, as the proposed shape |
+| Wednesday November 4, 2026 | a deconflicted candidate date, **not booked** | **Yes, as a proposal that the fund will move** — never as a fixture |
+| The room (Bethany Hall 118) | not reserved | Only as "on campus or Zoom, your pick" |
+| How many analysts will be in the room | **unknown, twelfth consecutive run** | **No.** No draft invents a headcount |
+| Other confirmed panelists | **zero** | **No.** Never imply a roster that does not exist |
+
+The rewritten drafts resolve this by proposing the date and handing back control of it — *"Wed Nov 4,
+6pm — Bethany Hall or Zoom"* with the fund explicitly willing to move — and by leading with the one
+number that is real, the book. **A date the alum can move is a cheaper yes than a date they must
+accept**, so the honest construction is also the higher-converting one. That is not a workaround for
+the missing date; it is the correct ask until the date exists.
+
+**The unblocking action is unchanged and is Kenneth's: confirm one Wednesday and the room, and give
+one headcount.** Until then no draft in this lane may harden.
+
+## 2026-08-15 — THE BINDING CONSTRAINT, in one line
+
+**Nov 4 is 11.4 weeks out, needs 3 panelists, has 0 confirmed, 0 invites sent — and the Aug 12 send
+date on the four-name list PASSED THREE DAYS AGO with nothing sent.** Eighth consecutive run. The
+send verb belongs to Kenneth and it has not been used.
+
+**What changed this run: the first chair, and what an invite is allowed to say.**
+
+### 1. The Nov 4 list is re-ranked, NOT lengthened. It stays at four.
+
+**Raymond D. Potter '89 replaces Aidan Kelly '24 as an invitee and takes the first chair from
+Belfatto.** Five runs have refused to add a fifth name and that refusal still stands — a longer list
+does not move a date that has zero sends against it. **An upgrade is not an addition.**
+
+| # | Name | Seat | Warmth signal | Draft |
+|---|---|---|---|---|
+| 1 | **Raymond D. Potter '89** — **MD, Head of Emerging Markets, Americas, KNG Securities**; 35 yrs; ran EM at Stifel, International Fixed Income at Hapoalim, Americas Credit Trading at Standard Bank | **1 — sell-side S&T, head of desk** | **Sits on the trading room advisory committee of the Stillman School of Business — the fund's own room.** Standing, unpaid, current | **AO** |
+| 2 | Joseph A. Belfatto '76 — ran Global Equity Sales and Global Fixed Income Sales at Merrill; Global Head of Equities and Global Markets Americas at HSBC | 1 — top of the org chart | None on record; Morristown, 25 min away | AK |
+| 3 | Kevin Grier — securitized product sales | 1 | Panelled in **Bethany Hall**, Oct 22 2024 | W |
+| 4 | Alison Kruse '15 — BofA CIB | 4 | Buccino **virtual** panel, Mar 13 2026 | Q |
+
+**Why Potter is the first chair and Belfatto moves to second.** Belfatto is the more senior man and
+has the larger title; **Potter is the better first chair anyway**, for three reasons that are about
+this event rather than about them. He is **currently running a desk** — everything Belfatto describes
+is a business he ran before 2007, and a room of undergraduates gets more from a market that traded
+this morning. His Seton Hall relationship is **live and structural**, not historical: an advisory
+committee attached to the trading room the fund sits in is a standing obligation, and it makes the
+ask nearly impossible to read as cold. And his tie is the **cleanest-sourced in the entire CRM** —
+degree, school by name, and year in one sentence on a conference bio, corroborated by Seton Hall
+Magazine and by FINRA.
+
+**Kelly '24 comes off, and it is not a demotion of him.** Two years out is the right *third* voice on
+a ladder — the 2026-08-10 note built Belfatto + Grier + Kelly as "the person who ran it, the person
+who worked it, and the person who left two years ago." That logic is intact but the ladder now has a
+better top rung and one chair too many. **Kelly moves to the judge lane**, where Draft X's argument
+(XIG diligences external managers, which is what an analyst defending a name does) is if anything a
+better fit than it was for a panel.
+
+### 2. THE FUND HAS HOSTED AN OUTSIDE MARKETS SPEAKER BEFORE. Every draft in this file was written as if it had not.
+
+Seton Hall's own Stillman Exchange, **31 March 2023**: *"Hall Street Fund club members were treated to
+an enlightening and informative talk by **Michael Hamilton, an associate at the Chicago Board of
+Options Exchange (CBOE)**"* — options pricing, using options to manage risk, electronic trading
+platforms, and reading the **VIX**, to an audience *"highly engaged throughout, asking insightful
+questions."*
+
+**This is a published, checkable, Seton-Hall-sourced precedent and the file has never had one.** Add
+it to the honesty table below:
+
+| Claim | Status | May a draft say it? |
+|---|---|---|
+| The fund has hosted an outside markets speaker — an associate from **Cboe** — who talked options pricing, risk and the VIX | **published by Seton Hall's Stillman Exchange, 31 March 2023** | **Yes.** It is the only track record this file can point at |
+| That the fund runs a recurring speaker *series* | **not established — one documented talk** | **No.** One is one |
+| That Hamilton is an alumnus | **the article says nothing of the kind** | **No.** Matthews rule |
+
+**Why this matters more than a name.** Every invite here has had to sell an unscheduled event at an
+untested venue to a stranger. "We had a Cboe associate in to talk options pricing and the VIX, and
+the room asked questions for the whole hour" converts an invitation to a club into an invitation to a
+room that has done this before and behaved well. **Fold it into the next revision of AK, W, Q and the
+judge-lane drafts.** AO does not need it — Potter already advises the room.
+
+### 3. Unchanged and unactioned
+
+1. **`[FILL: N]` is empty for the fourteenth consecutive run.** One number. Ten seconds. All three
+   drafts written this run lead with the book instead, because they have to.
+2. **Route 1 is still un-attempted.** Drafts S, AA and AE are three written internal-routing messages
+   to three different offices; not one has been sent. Between them they would convert **eighteen**
+   sourced senior names.
+3. **A fourth internal door now exists and is the cheapest of the four.** Potter sits on the Stillman
+   **trading room advisory committee**. That committee is a roster, it is attached to the fund's own
+   facility, and Stillman maintains it. **Whether or not Potter replies, asking the Finance department
+   or the fund's faculty advisor for that committee's membership is a one-email ask with a
+   markets-weighted list on the other end** — a better-targeted list than the mentorship roster, which
+   produced five names and one markets seat.
+
+## 2026-08-11 — THE BINDING CONSTRAINT, in one line
+
+**Nov 4 is 11.9 weeks out, needs 3 panelists, has 0 confirmed and 0 invites sent — and the Aug 12 send
+date on the four-name list is TOMORROW.** That is the whole report, for the seventh consecutive run.
+The send verb belongs to Kenneth and it has not been used.
+
+**This run added nothing to Nov 4, deliberately, for the fourth run running.** The list was cut to four
+on 2026-08-10 — **Belfatto (first chair), Grier, Kruse, Kelly** — and a fifth name makes the roster look
+healthier and moves the date not at all. Both new drafts go elsewhere:
+
+- **Draft AM — Perry Mandarino '87** (Senior Managing Director, Co-Head of Investment Banking and Head
+  of Restructuring, **B. Riley Securities**) → the **judged pitch round**, which needs **one** yes, has
+  no room and no date, and is the cheapest format on the standing list.
+- **Draft AN — Jean M. Stoloff '85** (Senior Vice President, client engagement, Technology Group,
+  **Federal Reserve Bank of New York**) → a **30-minute Zoom**, no room, no date, no travel.
+
+**Neither is billed as a markets panelist and neither draft pretends otherwise.** Mandarino is the only
+person in this CRM whose career is what happens when the equity goes to zero; Stoloff is the most
+senior central-bank name in it and runs a technology function, which the draft says in plain words.
+
+Two things unchanged and unactioned:
+
+1. **`[FILL: N]` is empty for the THIRTEENTH consecutive run.** One number, ten seconds.
+2. **Route 1 is still un-attempted.** Drafts S, AA and AE are three written internal-routing messages to
+   three different offices and not one has been sent; between them they would convert **eighteen**
+   sourced senior names and could fill the judge lane several times over from a single reply.
+
+**One item moved from Kenneth's list back onto `pirate`'s.** `events.md` has carried since 2026-08-05
+that the **Stillman Exchange** and the **Seton Hall Magazine archive** are Cloudflare-blocked and
+therefore Kenneth-only browser tasks. **The magazine half is solved** — the Internet Archive mirrors
+`blogs.shu.edu` and all 43 issues are machine-readable (mechanic in `unverified.md`). **The Stillman
+Exchange has never been tried through that same door**, and behind it sits the roster of the Nov 2021
+*Stillman Virtual Panel Series: Women in Business* — three alumnae who have already done an unpaid
+Seton Hall virtual panel, and the direct enabler of the women-in-markets panel this file has flagged as
+unoffered. **That is the first job of the next run.** The Formstack recordings library is still
+Kenneth's, and still two minutes.
+
+## 2026-08-10 — THE BINDING CONSTRAINT, and the first thing about Nov 4 that has changed in five runs
+
+**Nov 4 is 12 weeks out, needs 3 panelists, has 0 confirmed and 0 invites sent — and the Aug 12 send
+date on Drafts W, X, Y, AB and AC is TWO DAYS AWAY.** That is unchanged and it remains the whole
+report. The send verb belongs to Kenneth and it has not been used in six consecutive runs.
+
+**What did change: the Nov 4 invite list got SHORTER, not longer, and it acquired a headline.**
+
+Four consecutive runs have correctly refused to write a fourteenth panel invite on the grounds that
+the gap is not names. That refusal was right and it was also incomplete, because it left thirteen
+unsent notes sitting in an undifferentiated pile. **This run re-ranked them and cut the Nov 4 send
+list from thirteen to four.** The full table is in `pipeline.md`; the short version:
+
+| # | Name | Seat tier | Draft |
+|---|---|---|---|
+| 1 | **Joseph A. Belfatto '76** — ran **Global Equity Sales and Global Fixed Income Sales at Merrill Lynch**, then **Global Head of Equities** and the **Global Markets business in the Americas at HSBC**. Morristown NJ, 25 minutes from campus | **1 — sell-side S&T, at the top of the org chart** | **AK** |
+| 2 | Kevin Grier — securitized product sales; panelled in **Bethany Hall**, Oct 22 2024 | 1 | W |
+| 3 | Alison Kruse '15 — BofA CIB; Buccino **virtual** panel, Mar 13 2026 | 4 | Q |
+| 4 | Aidan Kelly '24 — GSAM XIG; two years out; Buccino in-person panel | 3 | X |
+
+**Everything below that line comes off Nov 4.** Richards, Felbinger, De Almeida, Janiak, España and
+Reddy are all good names and **none of them is a markets-panel headline**. Sending nine additional
+cold notes for one evening does not raise the odds of filling three chairs; it lowers the odds that
+the four that matter get written well and sent on time. Convert those six into judge-lane or spring
+asks. **Fewer, better, sooner.**
+
+**Why Belfatto is a first chair and not a fourteenth body.** Every other tier-1 name in this file sat
+*on* a desk. He ran the sales organisation the desks sat inside — converts, equities and fixed
+income at Merrill; then equities globally and then all of Global Markets in the Americas at HSBC,
+across sales, trading, capital markets and risk. **Belfatto + Grier + Kelly is three rungs of one
+ladder** — the person who ran it, the person who worked it, and the person who left Seton Hall two
+years ago — which is a materially better hour for a freshman-heavy room than three unrelated jobs
+described in sequence. He is also **25 minutes away**, which is the first time the on-campus format
+has been cheap for a first-choice invitee rather than expensive.
+
+**And if he says no to the panel, the fallback is the better event anyway.** Draft AK2 offers the
+judged pitch round. A global head of equity sales spent twenty-three years listening to analysts
+argue for a name and deciding which arguments were worth a client's time. That is the judge seat,
+described from the other side of the phone — and it means the judge lane's seventh invite is also
+its best one, without the lane having grown by a name that was sourced for it.
+
+Two things still true and still unactioned:
+
+1. **`[FILL: N]` is empty for the twelfth consecutive run.** One number. Ten seconds. It is in Draft
+   AK too, by omission — AK gets away with it because it leads with the AUM, but every panel invite
+   in this file is weaker for it.
+2. **Route 1 is still un-attempted.** Drafts S, AA and AE are three written internal-routing emails
+   to three different offices and not one has been sent. Between them they would convert **sixteen**
+   fully-sourced senior names and could fill the judge lane four times over from a single reply.
+
+## 2026-08-09 — THE BINDING CONSTRAINT, in one line
+
+**Nov 4 is 12.1 weeks out, needs 3 panelists, has 0 confirmed and 0 invites sent — and the Aug 12 send
+date on Drafts W, X, Y, AB and AC is THREE DAYS AWAY.** Thirteen panel invites now exist for one evening
+and the outbox has not moved in five consecutive runs.
+
+Nov 4 is the dated event and it therefore set this run's priority — so state plainly what was done about
+it: **nothing, deliberately, for the third run running.** The gap on Nov 4 is not a shortage of names.
+Thirteen invites, six of them to alumni with a documented prior unpaid yes to a Seton Hall panel, is a
+surplus. **The gap is that the send verb belongs to Kenneth and has not been used.** A fourteenth invite
+makes the roster look healthier and moves the date not at all, and neither name added this pass belongs
+on a markets panel anyway (see `pipeline.md` — a CDFI chief executive and an angel investor).
+
+Both new drafts (**AI, AJ**) go to the **judged pitch round**, which needs **one** yes rather than three,
+has no date to negotiate, and is the format both invitees have already performed at this university.
+
+Three things to hold together:
+
+1. **Aug 12 is the last date that matters this month.** Past Labor Day, a securitized-products
+   salesperson's and a bulge-bracket director's September are gone and Nov 4 is a two-chair evening.
+2. **`[FILL: N]` is empty for the eleventh consecutive run.** One number. Ten seconds.
+3. **The judge lane now has six invites (Z, AD, AF, AH, AI, AJ) and one internal route (AE).** It needs
+   one yes. **Raghavan is the best-matched of the six** and the ordering below says why.
+
+### Judge-lane invite order, superseding the 2026-08-07 sequencing
+
+| # | Name | Evidence of a prior unpaid yes to *judging at Seton Hall* | Draft |
+|---|---|---|---|
+| 1 | **Pravina Raghavan, M.B.A. '01** | **Named personally by Seton Hall's CIE director as someone who "often serves as a judge in the annual Pirates Pitch startup contest," plus a published photo caption of her judging the 2021 competition** | **AI** |
+| 2 | Gabino Roche Jr. '98 | CIE board member; Seton Hall names him as a frequent Pirates Pitch judge | AF |
+| 3 | **Bill Catalano '86** | CIE board member — the general "board members serve as judges" statement | **AJ** |
+| 4 | Tanya Kitaigorovski '18 | None — junior seat, correct opening ask | AH |
+| 5 | Erika Ota Liedtke '18 | None | Z |
+| 6 | Jake Kohler '16 | None | AD |
+
+**Raghavan displaces Roche at the top on evidence, not on seat.** Roche has the better career for this
+room by a distance. But the judge ask is cheap enough that seat quality is not the binding variable —
+**reply probability is** — and hers is the only warmth signal in this CRM where a Seton Hall officer
+names a specific person doing the specific thing being asked, twice, in two separate articles.
+
+**Sequencing is unchanged in shape: Draft AE to Susan Scherreik goes first.** She is the CIE founding
+director, she is the person quoted about Raghavan's judging in both articles, and she owns the board
+that Roche, Catalano and Ihnken sit on. **One reply from her can fill this lane four times over.**
+AI and AJ go out **Aug 19 only if AE has produced nothing** — spending the cold approach while the
+warm one is live wastes the better channel.
+
+## NEW — the Women in Business panelists are recoverable after all, and it costs Kenneth two minutes
+
+The 2026-08-05 entry recorded the **"Stillman Virtual Panel Series: Women in Business," Nov 4 2021**,
+run by the Seton Hall Alumni Association with three alumnae and **moderated by Dean Strawser** — and
+recorded the panelists as **"not recoverable,"** because the only account of it lives on the Stillman
+Exchange, which has been Cloudflare-403 for six consecutive passes.
+
+**Advancement has the recording.** `advancement.shu.edu/connect/past-recordings.html` is an on-demand
+library of past virtual alumni events, and it lists by name:
+
+- **Stillman Panel: Wealth Management** — "alumni in various wealth management roles"
+- **Stillman Panel: Women In Business** — "three Stillman School of Business alumnae"
+- **Stillman Panel: Entrepreneurship** — "four entrepreneur alumni"
+- **Stillman Panel: Accounting**, **Stillman Panel: Marketing**, **Stillman Panel: Sports Industry**,
+  **Stillman Panel: Healthcare & Pharma**
+- a basketball panel naming **Michael Nzei '18/M.B.A. '19**, already in `pipeline.md`
+
+**Two things this settles.** First, **Stillman runs a whole series of virtual alumni panels** — this is
+a sixth and seventh documented panel precedent, and the wealth-management edition proves the school has
+already convened a *finance-sector* alumni panel virtually. Nothing about the fund's format needs
+justifying to anyone, ever again. Second, **at least seven rosters of alumni who have already said yes
+to an unpaid Seton Hall virtual panel exist**, and this file has none of the names.
+
+**The catch, and it is Kenneth-shaped:** every "View now" link resolves to one Formstack lead-capture
+form, `setonhall.formstack.com/forms/stillman_alumni_recordings`. The names are behind a form
+submission, not published, so `pirate` may not read them. **Kenneth fills the form once, in a browser,
+and gets access to all of the Stillman recordings.** That is a two-minute action that yields several
+rosters of demonstrated-yes alumni — and it ranks with the Seton Hall Magazine PDF download as the
+highest-value thing on Kenneth's own list.
+
+## A fourth Stillman volunteer channel — the Practice Partner programme (added 2026-08-09)
+
+Stillman runs a **Practice Partner** programme: a professional co-designs and co-teaches a semester
+course alongside a faculty member. The **Fall 2025 cohort is five people** and **none of them is in
+finance** — the collaborations are entrepreneurship, influencer marketing, digital marketing and
+corporate social responsibility.
+
+It is in this file anyway, because **the programme is the asset, not the cohort.** A Practice Partner
+is embedded in a course for a semester, which is a far larger commitment than any format on the
+standing list, and Stillman is already recruiting people to do it for free. **A finance-side Practice
+Partner is the cheapest recurring speaker the fund will ever have access to, and the fund does not have
+to source them — Stillman does.** Add it to the Route 1 ask alongside the endowment Investment
+Committee, the Finance Advisory Board, the Pirates Pitch judge roster and the CIE mentor list.
+Source: https://www.shu.edu/business/news/stillman-announces-2025-practice-partners-cohort.html
 
 ## 2026-08-07 — THE BINDING CONSTRAINT, in one line
 

@@ -37,7 +37,14 @@ import * as icsfeed from "./lib/icsfeed.mjs";
 import { parseWhen, invertIntervals, labelInTz } from "./lib/time.mjs";
 import { busyIntervals, workingWindows } from "./lib/slots.mjs";
 import { extractJoin, classify, splitCurrentNext } from "./lib/meeting.mjs";
-import { sanitizeResult } from "./lib/untrusted.mjs";
+import { sanitizeResult, newNonce, untrustedNote } from "./lib/untrusted.mjs";
+import {
+  renderSchedule,
+  MAX_LISTED_DAYS,
+  parseLocalDate,
+  startOfLocalDay,
+  addLocalDays,
+} from "./lib/schedule.mjs";
 
 const PROVIDERS = { google, microsoft, ics: icsfeed };
 const DAY_MS = 86400000;
@@ -103,9 +110,33 @@ function window(time_min, time_max, defaultDays = 14) {
   return { from, to };
 }
 
-/** Fan out a read across accounts; collect events + per-account errors. */
+/**
+ * Fan out a read across accounts; collect events + per-account errors.
+ *
+ * NOT CONFIGURED is kept separate from ERRORS on purpose. A feed slot that has
+ * never had its URL set is a calendar Kenneth hasn't connected — saying so once,
+ * quietly, is right. An account that IS connected and failed to read is the
+ * dangerous case, because an unreadable calendar looks exactly like an empty
+ * one; that keeps the loud warning. Collapsing the two would either bury a real
+ * outage among four "set this env var" lines, or cry wolf on every read until
+ * every slot is filled.
+ */
 async function gather(accountIds, opts) {
-  const accounts = resolveAccounts(accountIds);
+  const all = resolveAccounts(accountIds);
+
+  // An ICS slot with no URL set is skipped before the provider is called —
+  // otherwise it reports through two different paths (the adapter's own error
+  // and the empty-result auth check) for the same missing env var.
+  const notConfigured = [];
+  const accounts = [];
+  for (const a of all) {
+    if (a.provider === "ics" && !(a.url_env && process.env[a.url_env])) {
+      notConfigured.push(`${a.id} (${a.label}): not connected yet — setx ${a.url_env ?? "CAL_ICS_<NAME>"} "<https://…ics>"`);
+      continue;
+    }
+    accounts.push(a);
+  }
+
   const events = [];
   const errors = [];
   const results = await Promise.all(
@@ -119,16 +150,45 @@ async function gather(accountIds, opts) {
     }),
   );
   for (const { a, r } of results) {
-    if (!r.ok) { errors.push(r.error); continue; }
+    // An account that was NEVER connected reports as not-configured no matter
+    // which of the three routes surfaces it — the adapter returning ok:false,
+    // the adapter returning a soft `errors` array, or a silent empty read.
+    // Classifying at only one of them is why the google accounts kept raising
+    // the "unreadable calendar" alarm for a token that was simply never issued.
+    // Connected-and-now-failing stays loud: that IS an incident.
+    const st = authStatus(a);
+    const neverConnected = !st.authorized && st.never_authorized === true;
+    const soft = r.ok ? (r.errors ?? []) : [];
+
+    if (!r.ok) {
+      if (neverConnected) notConfigured.push(`${a.id} (${a.label}): ${st.why}`);
+      else errors.push(r.error);
+      continue;
+    }
+
     events.push(...r.data);
-    for (const err of r.errors ?? []) errors.push(err);
-    if (!r.data.length && !(r.errors ?? []).length) {
-      const st = authStatus(a);
-      if (!st.authorized) errors.push(`${a.id}: ${st.why}`);
+
+    if (soft.length) {
+      if (neverConnected) notConfigured.push(`${a.id} (${a.label}): ${st.why}`);
+      else for (const err of soft) errors.push(err);
+      continue;
+    }
+
+    if (!r.data.length && !st.authorized) {
+      if (neverConnected) notConfigured.push(`${a.id} (${a.label}): ${st.why}`);
+      else errors.push(`${a.id}: ${st.why}`);
     }
   }
   events.sort((x, y) => String(x.start).localeCompare(String(y.start)));
-  return { accounts, events, errors };
+  return { accounts, events, errors, notConfigured };
+}
+
+/** The trailing block every merged read shares: real failures loud, unset slots quiet. */
+function readNotes({ errors = [], notConfigured = [] } = {}) {
+  return {
+    ...(errors.length ? { errors, warning: READ_WARNING } : {}),
+    ...(notConfigured.length ? { not_configured: notConfigured } : {}),
+  };
 }
 
 const server = new McpServer({ name: "calendar", version: "0.1.0" });
@@ -194,6 +254,87 @@ server.tool(
 // ── Reads ────────────────────────────────────────────────────────────────────
 
 server.tool(
+  "calendar_schedule",
+  "THE DEFAULT VIEW: one combined, day-by-day schedule across EVERY calendar — school, personal, business, subscribed feeds — rendered as a single timeline in one timezone, not grouped by account. Use this for 'what does my day/week look like?'. Overlaps between different calendars are flagged with `!`. Use calendar_list_events instead only when you need structured event objects with ids to act on.",
+  {
+    accounts: accountsArg,
+    time_min: z.string().optional().describe("ISO 8601 or YYYY-MM-DD start. Default: today."),
+    time_max: z.string().optional().describe("ISO 8601 or YYYY-MM-DD end. Default: 7 days out."),
+    days: z
+      .number()
+      .int()
+      .min(1)
+      .max(60)
+      .optional()
+      .describe("Convenience alternative to time_max: render this many days from time_min. Ignored if time_max is given."),
+    timezone: z.string().optional().describe("IANA zone to render the whole schedule in. Default: the config default (Kenneth's local zone). One zone for every account on purpose — a merged timeline in mixed zones is unreadable."),
+    show_empty_days: z.boolean().default(true).describe("Show days with nothing on them. Turn off for a dense agenda over a long window."),
+    show_location: z.boolean().default(true).describe("Append the event location to each line."),
+    include_all_day: z.boolean().default(true).describe("Include all-day events (listed at the top of their day)."),
+  },
+  async ({ accounts, time_min, time_max, days, timezone, show_empty_days, show_location, include_all_day }) => {
+    const cfg = loadConfig();
+    const tz = timezone || cfg.defaults?.timezone || "UTC";
+
+    // Bare dates mean LOCAL calendar days (see lib/schedule.mjs); a full ISO
+    // instant is still honoured verbatim. time_max as a date is INCLUSIVE —
+    // "through Friday" means the end of Friday, not its opening second.
+    const from =
+      (time_min && parseLocalDate(time_min, tz)) ?? parseWhen(time_min) ?? startOfLocalDay(new Date(), tz);
+    const maxLocal = time_max ? parseLocalDate(time_max, tz) : null;
+    const to = time_max
+      ? (maxLocal ? addLocalDays(maxLocal, 1, tz) : parseWhen(time_max))
+      : addLocalDays(from, days ?? 7, tz);
+
+    // Read a day wider on each side so a block that started yesterday or runs
+    // past the window edge still renders its "→" continuation row instead of
+    // vanishing from the day it actually occupies.
+    const { events, errors, notConfigured } = await gather(accounts, {
+      timeMin: new Date(from.getTime() - DAY_MS),
+      timeMax: new Date(to.getTime() + DAY_MS),
+      max: 250,
+    });
+
+    const usable = include_all_day ? events : events.filter((e) => !e.all_day);
+
+    // Trusted display names: from Kenneth's own repo config, never from the
+    // feed's self-declared X-WR-CALNAME. See lib/schedule.mjs.
+    const sources = {};
+    for (const a of allAccounts()) sources[a.id] = a.label;
+
+    const nonce = newNonce();
+    const view = renderSchedule(usable, {
+      from,
+      to,
+      tz,
+      nonce,
+      sources,
+      show_empty_days: show_empty_days && (to - from) / DAY_MS <= MAX_LISTED_DAYS,
+      show_location,
+    });
+
+    return asText({
+      // The legend has to ride along with the pre-rendered text: sanitizeResult
+      // fences by KEY, and `schedule` is one opaque string by the time it gets
+      // there, so the fences inside it were applied by renderSchedule with this
+      // nonce. Without the note the model would see markers it can't interpret.
+      ...(view.fenced ? { _untrusted_note: untrustedNote(nonce) } : {}),
+      window: { from: from.toISOString(), to: to.toISOString(), timezone: tz },
+      days: view.days,
+      events: view.shown,
+      conflicts: view.conflicts,
+      sources: Object.entries(view.per_source).map(([id, count]) => ({
+        account: id,
+        source: sources[id] ?? id,
+        events: count,
+      })),
+      schedule: view.text || "— nothing scheduled in this window —",
+      ...readNotes({ errors, notConfigured }),
+    });
+  },
+);
+
+server.tool(
   "calendar_list_events",
   "Read events across ALL calendar accounts at once, merged and sorted by start time. Each event is tagged with the account it came from. Default window is now → +14 days.",
   {
@@ -205,13 +346,13 @@ server.tool(
   },
   async ({ accounts, time_min, time_max, max, include_all_day }) => {
     const { from, to } = window(time_min, time_max);
-    const { events, errors } = await gather(accounts, { timeMin: from, timeMax: to, max });
+    const { events, errors, notConfigured } = await gather(accounts, { timeMin: from, timeMax: to, max });
     const filtered = (include_all_day ? events : events.filter((e) => !e.all_day)).map(slim);
     return asText({
       window: { from: from.toISOString(), to: to.toISOString() },
       count: filtered.length,
       events: filtered,
-      ...(errors.length ? { errors, warning: READ_WARNING } : {}),
+      ...readNotes({ errors, notConfigured }),
     });
   },
 );
@@ -229,13 +370,13 @@ server.tool(
   async ({ query, accounts, time_min, time_max, max }) => {
     const from = parseWhen(time_min) ?? new Date(Date.now() - 30 * DAY_MS);
     const to = parseWhen(time_max) ?? new Date(Date.now() + 90 * DAY_MS);
-    const { events, errors } = await gather(accounts, { timeMin: from, timeMax: to, max, query });
+    const { events, errors, notConfigured } = await gather(accounts, { timeMin: from, timeMax: to, max, query });
     return asText({
       query,
       window: { from: from.toISOString(), to: to.toISOString() },
       count: events.length,
       events: events.map(slim),
-      ...(errors.length ? { errors, warning: READ_WARNING } : {}),
+      ...readNotes({ errors, notConfigured }),
     });
   },
 );
@@ -251,13 +392,13 @@ server.tool(
   },
   async ({ time_min, time_max, accounts, all_day_blocks }) => {
     const { from, to } = window(time_min, time_max);
-    const { events, errors } = await gather(accounts, { timeMin: from, timeMax: to, max: 250 });
+    const { events, errors, notConfigured } = await gather(accounts, { timeMin: from, timeMax: to, max: 250 });
     const busy = busyIntervals(events, { all_day_blocks, buffer_minutes: 0 });
     return asText({
       window: { from: from.toISOString(), to: to.toISOString() },
       accounts_read: [...new Set(events.map((e) => e.account))],
       busy: busy.map((b) => ({ start: new Date(b.start).toISOString(), end: new Date(b.end).toISOString() })),
-      ...(errors.length ? { errors, warning: READ_WARNING } : {}),
+      ...readNotes({ errors, notConfigured }),
     });
   },
 );
@@ -287,7 +428,7 @@ server.tool(
     const days = p.days || wh.days || ["Mon", "Tue", "Wed", "Thu", "Fri"];
 
     const { from, to } = window(p.time_min, p.time_max);
-    const { events, errors } = await gather(p.accounts, { timeMin: from, timeMax: to, max: 250 });
+    const { events, errors, notConfigured } = await gather(p.accounts, { timeMin: from, timeMax: to, max: 250 });
     const busy = busyIntervals(events, p);
 
     const slots = [];
@@ -317,6 +458,7 @@ server.tool(
       count: slots.length,
       slots,
       ...(errors.length ? { errors, warning: "One or more accounts failed to read — these slots may collide with a calendar that was not checked." } : {}),
+      ...(notConfigured.length ? { not_configured: notConfigured } : {}),
     });
   },
 );
@@ -379,7 +521,7 @@ server.tool(
     // returned (all three providers filter by overlap, not by start time).
     const from = new Date(atMs - DAY_MS);
     const to = new Date(atMs + 14 * DAY_MS);
-    const { events, errors } = await gather(accounts, { timeMin: from, timeMax: to, max: 250 });
+    const { events, errors, notConfigured } = await gather(accounts, { timeMin: from, timeMax: to, max: 250 });
 
     const timed = events.filter((e) => include_all_day || !e.all_day);
     const { current, upcoming } = splitCurrentNext(timed, atMs, graceMs);
@@ -399,7 +541,7 @@ server.tool(
       ...(allDay.length
         ? { all_day: allDay.map((e) => ({ account: e.account, title: e.title, start: e.start, end: e.end })) }
         : {}),
-      ...(errors.length ? { errors, warning: READ_WARNING } : {}),
+      ...readNotes({ errors, notConfigured }),
     });
   },
 );
@@ -427,7 +569,7 @@ server.tool(
 
     const from = new Date(atMs);
     const to = new Date(atMs + horizonMs);
-    const { events, errors } = await gather(accounts, { timeMin: from, timeMax: to, max: 250 });
+    const { events, errors, notConfigured } = await gather(accounts, { timeMin: from, timeMax: to, max: 250 });
 
     const upcoming = events
       .filter((e) => include_all_day || !e.all_day)
@@ -448,7 +590,7 @@ server.tool(
         ...enrich(e, atMs),
         minutes_until: Math.round((Date.parse(e.start) - atMs) / MIN_MS),
       })),
-      ...(errors.length ? { errors, warning: READ_WARNING } : {}),
+      ...readNotes({ errors, notConfigured }),
     });
   },
 );

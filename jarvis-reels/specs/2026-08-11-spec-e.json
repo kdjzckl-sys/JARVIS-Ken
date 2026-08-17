@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,900 a month — what a 3-location veterinary practice spends manually consolidating vendor invoices against inventory orders across every PIMS record before closing the books each month.",
+  "stat": {
+    "value": "$4,900/mo",
+    "label": "Vendor invoices vs. PIMS inventory records — manually consolidated at month-close, across 3 vet locations",
+    "imagePrompt": "dark cinematic overhead of a clean stainless counter with a closed clipboard and a slim pen, cold blue overhead beam, matte black surface, no faces, minimal"
+  },
+  "outro": "Comment the report your office manager rebuilds every month. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a purchasing problem. They had an inventory seam.\nThe vets were ordering correctly — the PIMS and the vendor invoices just lived in separate stacks.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#vetpractice",
+    "#veterinary",
+    "#practicemanagement",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

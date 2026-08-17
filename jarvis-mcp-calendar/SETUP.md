@@ -63,6 +63,36 @@ Reopen the terminal. Done — that account is live. The URL is a capability URL
 (anyone holding it can read the calendar), which is why it lives in an env var
 and never in the repo.
 
+#### The four feed slots that ship configured
+
+The registry already carries four ICS accounts, so filling the lane is four
+`setx` calls and **no config edit**. Each is independent — set one, set all four,
+or set none; whatever is set merges into one schedule.
+
+| Account | Env var | What to point it at |
+|---|---|---|
+| `ics-school` | `CAL_ICS_SCHOOL` | Seton Hall course schedule / Canvas feed |
+| `ics-personal` | `CAL_ICS_PERSONAL` | iCloud Public Calendar link (`webcal://` is fine — rewritten to https) |
+| `ics-business` | `CAL_ICS_BUSINESS` | Auctus / Alt. Ego calendar, published as ICS |
+| `ics-calendly` | `CAL_ICS_CALENDLY` | Calendly's .ics feed — booked client calls |
+
+```powershell
+setx CAL_ICS_SCHOOL   "https://…/course-schedule.ics"
+setx CAL_ICS_PERSONAL "webcal://p12-caldav.icloud.com/published/…"
+```
+
+Reopen the terminal (or restart Claude Code) after any `setx` — the value is
+read from the environment at server start.
+
+**A slot with no URL set is reported as `not_configured`, never as an empty
+calendar.** That distinction is load-bearing: `not_configured` means "you haven't
+connected this yet" and stays quiet, while `errors` means "a calendar that IS
+connected failed to read" and carries the loud warning. A connected-then-broken
+feed (revoked token, dead URL) always lands in `errors` — an unreadable calendar
+must never render as a free afternoon.
+
+Adding a fifth feed is still just a row copied from `_templates` plus one `setx`.
+
 ### Google
 
 Uses the **same Google Cloud project as the Gmail seam** — do
@@ -110,9 +140,10 @@ shows up as a clear consent error, not an empty calendar.
 
 ```powershell
 npm install
-npm run selftest      # 55 credential-free checks: ICS/RRULE/DST/slot math/write gate/join links/meeting boundary
+npm run selftest      # 93 credential-free checks: ICS/RRULE/DST/slot math/write gate/join links/meeting boundary/schedule render/fencing
 # restart Claude Code, then:
 #   calendar_accounts         → every account, authorized true/false
+#   calendar_schedule         → the combined day-by-day view (start here)
 #   calendar_list_events      → merged across all of them
 #   calendar_find_slot        → open times that clear EVERY calendar
 #   calendar_current_meeting  → what you're in now + the join link
@@ -122,6 +153,7 @@ npm run selftest      # 55 credential-free checks: ICS/RRULE/DST/slot math/write
 
 | Tool | What it does |
 |---|---|
+| `calendar_schedule` | **the default view** — one combined day-by-day timeline across every calendar, in one timezone, with cross-calendar overlaps flagged `!` |
 | `calendar_accounts` | what's connected, what's still missing a token |
 | `calendar_list_calendars` | the calendars inside each account, with ids |
 | `calendar_list_events` | merged events across all accounts, sorted, account-tagged |
@@ -136,6 +168,45 @@ npm run selftest      # 55 credential-free checks: ICS/RRULE/DST/slot math/write
 `calendars: ["*"]` on an account reads every calendar in it, not just the
 primary. Working hours and timezone default from `defaults` in the config and
 can be overridden per call.
+
+## The combined schedule
+
+`calendar_schedule` is the one to reach for when the question is "what does my
+day/week look like?". Every other read tool returns event objects tagged with
+their account — right for a program, wrong for a human, because reading it means
+re-sorting several calendars in your head. This renders ONE timeline:
+
+```
+Sep 2 (Wed)
+   9:00a-10:15a    MATH 2011 Lecture  · Class  @ Jubilee Hall 201
+!  1:00p-1:30p     Auctus discovery call  · Auctus / Alt. Ego  @ Zoom
+!  1:15p-2:00p     Hall Street Fund pitch  · Class
+
+Sep 3 (Thu)
+   4:00p-5:00p     Alt. Ego design review  · Auctus / Alt. Ego
+
+Legend: "!" marks an overlap on the merged timeline — 2 events across 2 calendars.
+```
+
+- **The source is a tag, not a grouping level.** Which calendar a thing is on is
+  a detail; when it happens is the point.
+- **`!` is the payoff of merging.** A class on the school feed and a client call
+  on the business feed can never collide *inside* either calendar — only the
+  union shows the clash.
+- **One timezone for the whole view** (`timezone`, default from config). A merged
+  timeline rendered in mixed zones is unreadable.
+- **Bare dates are LOCAL calendar days.** `time_min: "2026-09-02"` means Sep 2
+  where you are, not 00:00 UTC (which is Sep 1, 8pm in New York). `time_max` as a
+  bare date is inclusive — "through Friday" covers all of Friday.
+- Multi-day and past-midnight events appear on every day they occupy, with `→`
+  marking the continuation so a partial row is never read as the real hours.
+- `days: N` is shorthand for `time_max`. Empty days show as
+  `— nothing scheduled —`; turn that off with `show_empty_days: false` for a
+  dense agenda over a long window.
+
+Event titles and locations arrive **fenced** (`«untrusted:NONCE»…«/…»`) even
+inside the rendered string — see below. Anything consuming this for a filename,
+window title, or notification must unfence first.
 
 ## Meeting awareness
 

@@ -2,7 +2,7 @@
 employer: Pear VC
 role: Pear Fellows
 lane: pe-vc
-status: open
+status: closed
 term: Academic year 2026-27
 class_years: "stated: none — undergraduate, MBA and PhD students"
 eligible: yes
@@ -21,10 +21,34 @@ crm_link: ""
 packet: drafted
 sourced: 2026-08-01
 applied: ""
-revisit: ""
+revisit: 2027-06-15
 ---
 
 # Pear VC — Pear Fellows
+
+> ## ⛔ CLOSED — the stated deadline passed 2026-08-09. It appears UNSUBMITTED.
+>
+> **This board missed the 08-10 pass, and this is the role that cost.** `state.md` scheduled
+> `next_pass: 2026-08-10`; it did not run. Pear's stated deadline was 2026-08-09 and there is
+> no `applied` flip, no submission signal anywhere in the repo, and no note from Kenneth.
+> **The honest reading is that it was not submitted.** Five consecutive passes re-verified this
+> deadline correctly and the sixth — the one that would have caught the morning after — never
+> happened. The monitoring was right and the calendar was wrong.
+>
+> **One caveat that is worth 60 seconds and not one minute more.** `pear.vc/fellows` still
+> renders the *unchanged* text *"The deadline for our 2026-2027 Fellow cohort is Sunday, August
+> 9th"* with a live "Apply now" link, and the Airtable form behind it **cannot be status-checked
+> by any fetcher** — it returns Airtable's standard no-JavaScript browser-compatibility notice,
+> which is neither evidence of open nor evidence of closed. Per this board's own rule, a
+> client-rendered page is not evidence of absence. Airtable forms are frequently left accepting
+> past a stated date, and Pear reviews on a rolling basis. **So: if he wants to click it, the
+> packet below is complete and it costs 15 minutes against a non-zero chance.** But it is
+> **off the apply queue**, because a role whose stated deadline has passed and whose form status
+> is unknowable is not a live queue item — it is a long shot, and presenting it as actionable is
+> exactly the credibility failure the queue exists to prevent.
+>
+> **Revisit 2027-06-15** for the 2027-2028 cohort — this cycle's window opened well before
+> August, and next year the board should be watching it by June.
 
 ## Why this fits (or doesn't)
 
@@ -166,3 +190,6 @@ but Pear may ask something different, and any surprise question is the only writ
   CV, name the investment pick.** If neither happens by Saturday, submit anyway with the
   packet as written — a submitted application with a generic investment answer beats an
   unsubmitted one.
+- 2026-08-08 — **Re-verified first-party for the FOURTH consecutive pass.** `pear.vc/fellows` unchanged: *"The deadline for our 2026-2027 Fellow cohort is Sunday, August 9th."* Application confirmed still open ("Apply now"). Eligibility re-quoted: *"undergraduate, MBA, and PhD students"* — no class-year restriction. **1 DAY REMAINING.** No changes to the packet. Held at #1 in the queue.
+- 2026-08-09 — **Re-verified first-party for the FIFTH consecutive pass. TODAY IS THE DEADLINE — 0 DAYS.** `pear.vc/fellows` retrieved again, unchanged: *"The deadline for our 2026-2027 Fellow cohort is Sunday, August 9th."* Application confirmed **still open right now** — the "Apply now" link to the Airtable form is live. Eligibility re-quoted unchanged: *"undergraduate, MBA, and PhD students"*, plus *"The program is highly selective and dedicated to students who are genuinely motivated to support entrepreneurs and develop their skills in venture."* No class-year gate, so none of the class-of-2029 math applies. Score held at 88, packet complete and unchanged. **Held at #1. There will be no sixth re-verification** — after today this closes and the queue slot frees to Z Fellows. Standing instruction restated at full strength: if the CV and the investment pick aren't ready, **submit anyway.** A generic investment answer that gets sent beats a perfect one that doesn't, and the cost of missing is a full year.
+- 2026-08-11 — **CLOSED. Deadline passed two days ago and this appears unsubmitted. The 08-10 pass — the one scheduled to catch exactly this — did not run.** Re-verified first-party today: `pear.vc/programs/dorm/fellows/` and `pear.vc/fellows/` both still render the *unchanged* line *"The deadline for our 2026-2027 Fellow cohort is Sunday, August 9th"* with the "Apply now" link still pointing at the live Airtable URL. **A stale landing page is not evidence the form is open**, and the form itself is unverifiable: the Airtable URL returns Airtable's no-JavaScript browser-compatibility notice to every fetcher — the same client-rendered ambiguity this board already ruled on for Contrary. Not evidence of absence, not evidence of presence. **Status moved `open` → `closed` on the stated deadline**, which is the only authoritative fact available. Packet preserved above and unchanged. **`applied` stays empty — there is no submission signal anywhere in the repo and it would be dishonest to record one.** Proximate cause recorded plainly: a monitor that skipped a day on the day its #1 item expired. Queue slot freed to Emergent Ventures as pre-committed on 08-09. Score held at 88 for the record — the fit was never the problem. **Revisit 2027-06-15**, earlier than the August sweep that found it this year, because this cycle's window was already closing when the board first opened.

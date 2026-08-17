@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$6,200 a month. That is the combined labor cost at a mid-size commercial real estate firm where the property accountant manually reconciles CAM charges across tenant ledgers, vendor invoices, and lease abstracts at year-end.",
+  "stat": {
+    "value": "$6,200/mo",
+    "label": "Property accountant labor cost to manually reconcile CAM charges across tenant ledgers + vendor invoices + lease abstracts — at a CRE firm",
+    "imagePrompt": "dark cinematic overhead of a commercial property management desk with a single lease binder and a calculator, cold overhead beam, matte black surface, no faces, minimal"
+  },
+  "outro": "Comment the annual reconciliation report your accountant assembles by hand. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had an accounting bandwidth problem. They had a seam problem.\nThe CAM data was already in the lease — just locked in an abstract no system could read.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#commercialrealestate",
+    "#propertymanagement",
+    "#opsautomation",
+    "#agenticAI",
+    "#camreconciliation"
+  ]
+}

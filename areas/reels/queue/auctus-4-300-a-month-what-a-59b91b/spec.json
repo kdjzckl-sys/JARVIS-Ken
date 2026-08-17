@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,300 a month — what a 25-caregiver home healthcare agency loses manually reconciling aide visit logs against Medicaid billing records after every 2-week pay cycle.",
+  "stat": {
+    "value": "$4,300/mo",
+    "label": "Aide visit logs vs. Medicaid billing records — manually matched every 2-week cycle at a 25-caregiver agency",
+    "imagePrompt": "dark cinematic overhead of a clean healthcare admin desk with a closed binder and a slim laptop, cold blue overhead beam, matte black surface, no faces, minimal"
+  },
+  "outro": "Comment the form your billing staff rebuilds every cycle. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a compliance problem. They had a scheduling seam.\nThe aides were clocking in correctly — the visit logs and the billing system just never talked.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#homecare",
+    "#homehealth",
+    "#medicaidbilling",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

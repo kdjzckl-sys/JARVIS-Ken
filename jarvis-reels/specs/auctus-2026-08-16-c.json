@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,200 a month — what a commercial print shop spends reconciling job cost estimates against press-run change orders before the final invoice goes to the client.",
+  "stat": {
+    "value": "$4,200/mo",
+    "label": "Job costing reconciliation — press-run changes, materials substitutions, and rush surcharges manually reconciled against original quote before billing",
+    "imagePrompt": "dark cinematic close-up of large industrial print press machinery on dim production floor, single overhead beam light, no faces, minimal"
+  },
+  "outro": "Comment the production change or cost override your team manually reconciles before invoicing a job. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a pricing problem. They had a job-costing seam.\nThe estimates and the press-run actuals were both on file — the change orders, materials swaps, and rush fees just never flowed cleanly into the final invoice.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#printing",
+    "#manufacturing",
+    "#opsautomation",
+    "#agenticAI",
+    "#jobcosting"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$3,800 a month. That is what a 7-person insurance brokerage pays two CSRs to manually track renewal dates, chase carrier quotes, and log follow-up calls across a spreadsheet, an AMS, and their email inbox.",
+  "stat": {
+    "value": "$3,800/mo",
+    "label": "CSR labor cost to manually track policy renewal pipeline across spreadsheet + AMS + email — at a 7-person insurance brokerage",
+    "imagePrompt": "dark cinematic overhead of a clean insurance office desk with a single manila folder and a thin laptop, cold overhead beam, matte black surface, no faces, minimal"
+  },
+  "outro": "Comment the renewal report your CSR rebuilds every week. I'll name the seam it's hiding. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they needed another CSR. They had a seam problem.\nThe renewal dates were already in the AMS — just disconnected from the follow-up queue.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#insurance",
+    "#brokerageops",
+    "#opsautomation",
+    "#agenticAI",
+    "#workflowautomation"
+  ]
+}

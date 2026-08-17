@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$5,500 a month — what a specialty subcontractor spends collecting signed lien waivers and assembling AIA pay applications before each draw request goes to the GC.",
+  "stat": {
+    "value": "$5,500/mo",
+    "label": "Lien waivers + AIA pay applications — chased and assembled by hand every draw cycle",
+    "imagePrompt": "dark cinematic close-up of a construction permit document on matte black surface, single cold blue overhead beam, stamped seal visible, no faces, premium depth of field"
+  },
+  "outro": "Comment the draw-cycle step your project admin rebuilds every time. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought their subs were unresponsive. They had a paperwork seam.\nEvery draw cycle: collect signatures, pull the sworn statement, format the G702 — all manual, all deadline-driven.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#construction",
+    "#subcontractor",
+    "#lienwaiver",
+    "#drawrequest",
+    "#agenticAI"
+  ]
+}

@@ -19,7 +19,7 @@ Sean Purvis / Sureflow Automation — @seanpurvis.ai · sureflowautomation.com �
 
 ## Auto-refilled 2026-07-06
 # Jordan Platten / Affluent.co (@JordanPlatten, affluent.co) — YouTube/LinkedIn agency builder; Affluent Agency runs DFY social media + AI tools; Affluent Academy 4,500+ members; operator and educator in the agency space — COVERED 2026-07-28
-Ravi Abuvala / Scaling With Systems (@raviabuvala, raviabuvala.com) — DFY client acquisition + business systems for service businesses; 60K+ subscribers; offers done-for-you scaling systems
+# Ravi Abuvala / Scaling With Systems (@raviabuvala, raviabuvala.com) — DFY client acquisition + business systems for service businesses; 60K+ subscribers; offers done-for-you scaling systems — COVERED 2026-08-10
 Artisan AI (artisan.co) — AI BDR "Ava" / AI employees for DFY outbound sales automation; $250/mo+; $35M raised; Jordan Belfort partnership
 Liam Ottley / Morningside AI (@liamottley, morningside.ai) — DFY AI agent builds for businesses; 200K+ YouTube subs teaching AI automation agency building; hands-on delivery agency
 Vendasta (vendasta.com) — AI Workforce + white-label DFY digital services platform for local businesses through agency partners; 250+ rebrandable services

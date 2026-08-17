@@ -2,8 +2,8 @@
 title: Repository-Level Code Generation
 type: concept
 created: 2026-07-10
-last_updated: 2026-07-10
-sources: [2026-07-10-projagent-procedural-similarity-retrieval-for-repository-lev]
+last_updated: 2026-08-14
+sources: [2026-07-10-projagent-procedural-similarity-retrieval-for-repository-lev, 2026-08-14-vero-can-ai-agents-build-formally-verified-software-reposito]
 tags: [ai-coding-agents, retrieval, repository, code-generation]
 status: stub
 ---
@@ -26,11 +26,23 @@ ProjAgent's contribution: decompose the target function into **intermediate reas
 
 JARVIS coding agents (Stark, Ultron, the Claude Code layer) all operate against existing repositories. Procedural similarity retrieval is a design pattern for improving context assembly when the relevant prior art in the codebase is procedurally analogous but lexically distant — exactly the situation when implementing a new feature that mirrors an existing pattern in a different module. Static-analysis feedback loops are a repair pattern applicable to any agent writing code in an existing repo.
 
+## Vero: repository-level verified code generation (arXiv:2608.13522)
+
+Extends repository-level code generation to the harder setting of **joint implementation and proof synthesis** — the agent must produce both a working implementation and a machine-checked formal proof of its specification in a single pass. Vero is the first benchmark to evaluate this at the multi-module repository level.
+
+43 multi-module Lean 4 instances sourced from real-world repositories (Python, Dafny, Verus, Coq); domains from cryptographic protocols to distributed systems; each instance has predetermined API interfaces, manually curated formal specifications, and reference implementations. Two evaluation modes: proof-only and code-and-proof.
+
+**load-bearing**: the strongest frontier coding agent fully solves only 27 of 43 instances and closes no specifications on the hardest repositories. Abstract only — model-specific results and per-domain breakdowns not in clipping. Paper #78 in the JARVIS multi-agent cluster.
+
+**Distinction from ProjAgent (paper #38)**: ProjAgent addresses the retrieval bottleneck in unverified code generation. Vero moves to the strictly harder domain: even with perfect context assembly, the agent must generate a machine-checked proof. Together they set the current capability envelope — retrieval-aware generation is necessary but not sufficient for verified synthesis.
+
 # TODO: source needed
-Full paper (arXiv:2607.08691) — abstract only ingested; quantitative results vs. baselines, ablations, REPOCOD dataset details need full-text read.
+Full paper (arXiv:2607.08691) — abstract only ingested; quantitative results vs. baselines, ablations, REPOCOD dataset details need full-text read. Also: full paper (arXiv:2608.13522) for Vero — model-specific results, per-domain breakdowns, and audit mechanism details need full-text read.
 
 ## Connections
 
 - [[jarvis]] — primary deployment environment for coding agents this pattern applies to
 - [[auctus-systems-and-ops]] — Stark/Ultron coding agents build repository-scale deliverables for clients
+- [[verified-code-generation]] — child concept; Vero extends this page's scope from unverified to verified code generation
 - [[2026-07-10-projagent-procedural-similarity-retrieval-for-repository-lev]] — founding source
+- [[2026-08-14-vero-can-ai-agents-build-formally-verified-software-reposito]] — second source; first benchmark for repository-level verified code generation

@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$5,300 a month — what a mid-volume title company spends manually assembling closing disclosures from lender instructions, title commitments, and payoff letters before each settlement date.",
+  "stat": {
+    "value": "$5,300/mo",
+    "label": "Closing disclosures — assembled by hand from lender instructions, title commitments, and payoff letters, every settlement",
+    "imagePrompt": "dark cinematic overhead of a crisp manila folder and a stamped envelope on a matte black surface, single cold blue beam from above, no faces, minimal depth of field"
+  },
+  "outro": "Comment the closing step your team rebuilds every time. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a staffing problem. They had a document seam.\nThe attorneys were fine — the lender instructions, commitments, and payoffs just lived in three separate stacks.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#titlecompany",
+    "#realestateclosing",
+    "#titleindustry",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

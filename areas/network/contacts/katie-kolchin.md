@@ -87,6 +87,13 @@ search on name + named firm alone. Not the `justin-quan.md` disambiguation probl
 edition stays current until roughly mid-October, so **the numbers in this note are
 still live and this draft does not decay before its send date.**
 
+**Evidence:**
+
+- work — SIFMA's 2Q26 Research Quarterly, published 2026-07-16, reports options ADV of 72.8M contracts, +27.3% Y/Y, against equity ADV of 20.2B shares, +9.9% Y/Y — https://www.sifma.org/research/statistics/research-quarterly-equity-and-related (retrieved 2026-08-10)
+- move — Appointed Managing Director, Equity and Options Market Structure in a SIFMA release dated 2025-06-26, moving up from SIFMA Head of Research — https://www.sifma.org/news/press-releases/sifmas-katie-kolchin-cfa-appointed-managing-director-equity-and-options-market-structure (retrieved 2026-08-10)
+- role — Staff advisor to both SIFMA's Equity Markets and Trading Committee and its Listed Options Committee — https://www.sifma.org/news/press-releases/sifmas-katie-kolchin-cfa-appointed-managing-director-equity-and-options-market-structure (retrieved 2026-08-10)
+- tie — Prior research seats at Rosenblatt Securities, Moody's Investors Service, UBS Securities and the Federal Reserve Bank of New York; NYU Stern MBA, CFA charterholder — https://www.sifma.org/news/press-releases/sifmas-katie-kolchin-cfa-appointed-managing-director-equity-and-options-market-structure (retrieved 2026-08-10)
+
 > Katie — cold note. Stillman '29, Math Finance. SIFMA's 2Q26 quarterly has options ADV up 27.3% Y/Y against equities up 9.9%. You staff both the equity and listed options committees: does that gap change what the equity side asks for, or are those still separate arguments?
 
 **Why 2026-08-19:** the week of 08-17 held only the Gormally send, so this fills the

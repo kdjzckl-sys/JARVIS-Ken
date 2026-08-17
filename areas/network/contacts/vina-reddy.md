@@ -101,11 +101,29 @@ The 08-04 note said the window was *"still live as of 2026-08-04"* and stopped
 there — correct, and it never asked the next question, which is *when does it stop
 being live.* **That question is what this ledger exists to answer.**
 
-**If this is not sent by 2026-08-14, do not send it as written** — re-date the
-window to the following two weeks. That is a one-word edit, and it is the only
-item in the CRM currently carrying one.
+**If this is not sent by 2026-08-14, do not send it as written** — use **Variant
+B below, which is already written.**
 
-> Vina — Stillman '29, Math Finance, 3.9. Saw you on the Feb colloquium agenda for the Women in Wealth panel. I'm aimed at markets, not wealth, but you're the closest Seton-Hall-to-BlackRock path I can find. Open to 15 min the week of Aug 17 to ask three questions about how you got that seat?
+⚠ **Repaired 2026-08-10.** For four passes this file said the fix was *"a
+one-word edit"* and left the edit undone, as Kenneth's homework, on a draft
+whose whole selling point is `Prerequisites to send: NONE`. **That is a "check
+X before sending" clause wearing a different hat** — the exact defect the
+08-05 audit caught on `melissa-rosario.md`: *a correction belongs in the
+artifact, not in a note about the artifact.* **Variant B closes it.**
+
+**⚠ Second repair, 2026-08-10.** This note used to be a `>` blockquote sitting
+directly above the message with only a blank line between them. The parser's
+blank-line rule holds a quote run open across blank lines, so the note and the
+message **parsed as one blockquote** — and this editorial text was being carried
+in the message body itself. De-blockquoted. Notes about a draft are prose now.
+
+**Evidence:**
+
+- event — Panelist on "Women in Wealth: Your Career, Your Story, Your Path?" in Workshop III, 2–3:15 p.m., at the 18th Annual Jim and Judy O'Brien Capital Markets Colloquium on 2026-02-11 — https://www.shu.edu/business/capital-markets-colloquium.html (retrieved 2026-08-10)
+- tie — Seton Hall class of 2017, listed on the University's Alumni Board roster as "Vina (Tailor) Reddy '17" — https://advancement.shu.edu/about/alumni-board.html (retrieved 2026-08-10)
+- role — Associate at BlackRock on the COO team in US Wealth Advisory, serving Sales Practices and Operations — https://advancement.shu.edu/about/alumni-board.html (retrieved 2026-08-10)
+
+> Vina — Stillman '29, Math Finance, 3.9. Saw you on the Feb 11 colloquium agenda for the Women in Wealth panel. I'm aimed at markets, not wealth, but you're the closest Seton-Hall-to-BlackRock path I can find. Open to 15 min the week of Aug 17 to ask three questions about how you got that seat?
 
 **Note on honesty:** "Saw you on the Feb colloquium agenda" is exactly true —
 Kenneth found the published agenda. It does **not** claim he attended. Do not
@@ -115,6 +133,46 @@ upgrade this to "I was at your panel" unless he actually was.
 students is a fair trade — this is the population where a time ask is
 appropriate on touch one. The ask is time-boxed, dated, and scoped to three
 questions so she knows exactly what she's agreeing to.
+
+## Draft — first touch, VARIANT B (send only if unsent on 2026-08-14 or later)
+
+**Channel:** LinkedIn connection request with note. **294 characters** (limit
+300, machine-counted 2026-08-10).
+
+**Prerequisites to send: NONE.** Identical destination and identical collision
+status to Variant A above. Nothing to look up, nothing to edit.
+
+**Hook expiry: NONE.** This is the point of the variant. *"In the next two
+weeks"* is exact relative to the moment of sending and can never name a week
+that has already passed — standing rule 2, earned on `emily-wood.md` and applied
+to this file's own follow-up on 2026-08-06. **The rule was applied to the
+follow-up and not to the first touch. That inconsistency is now closed.**
+
+**Which one to send — one rule, no judgement call:**
+
+| Sending on | Send |
+|---|---|
+| **2026-08-10 → 2026-08-13** | **Variant A.** A dated, scoped window is a stronger ask and it is still clean |
+| **2026-08-14 onward** | **Variant B.** Never Variant A |
+
+**Evidence:**
+
+- event — Panelist on "Women in Wealth: Your Career, Your Story, Your Path?" (Workshop III, 2–3:15 p.m.) at the 18th Annual Jim and Judy O'Brien Capital Markets Colloquium on 2026-02-11 — https://www.shu.edu/business/capital-markets-colloquium.html (retrieved 2026-08-10)
+- tie — Seton Hall class of 2017, listed on the University's Alumni Board roster as "Vina (Tailor) Reddy '17" — https://advancement.shu.edu/about/alumni-board.html (retrieved 2026-08-10)
+- role — Associate at BlackRock on the COO team in US Wealth Advisory, serving Sales Practices and Operations — https://advancement.shu.edu/about/alumni-board.html (retrieved 2026-08-10)
+
+> Vina — Stillman '29, Math Finance, 3.9. Saw you on the Feb 11 colloquium agenda for the Women in Wealth panel. I'm aimed at markets, not wealth, but you're the closest Seton-Hall-to-BlackRock path I can find. Open to 15 min in the next two weeks to ask three questions about how you got that seat?
+
+**What changed and what deliberately did not.** Only the window moved — *"the
+week of Aug 17"* → *"in the next two weeks."* The colloquium reference, the
+honest admission that she is not in a markets seat, the three-question scope and
+the 15-minute box are unchanged, because those are what make the ask fair and
+none of them decay. **Variant B is the same message with a durable clock, not a
+softer one.**
+
+**⚠ This is not an additional send.** Variants A and B are two renderings of
+**one** touch. Sending one retires the other. This adds nothing to the
+sends-per-week count and does not touch the queue's over-cap problem.
 
 ## Follow-up trigger
 

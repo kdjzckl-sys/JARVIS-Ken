@@ -94,6 +94,18 @@ confirmed, no pirate overlap, no reading required. This draft is executable the
 moment Kenneth opens his mail client. That is deliberate — see the 2026-08-02
 brief on why the previous 23 drafts were not.
 
+**Evidence:**
+
+- work — CIANJ's AI/Technology for Business Forum is one of the association's 13 professional forums, covering cybercrime, security, software innovations and data centers — https://www.cianj.org/technology-for-business-forum/ (retrieved 2026-08-10)
+- role — President of CIANJ, contactable at arusso@cianj.org / 201-368-2100, and separately CEO and publisher of COMMERCE Magazine — https://www.cianj.org/advocacy/ (retrieved 2026-08-10)
+- tie — Degree in mechanical engineering from New Jersey Institute of Technology; began his career as a senior engineer at the NJ Department of Environmental Protection issuing water-quality permits — https://www.acg.org/newjersey/speakers/anthony-russo (retrieved 2026-08-10)
+- firm — CIANJ represents more than 900 companies and COMMERCE reaches more than 40,000 professionals — https://www.acg.org/newjersey/speakers/anthony-russo (retrieved 2026-08-10)
+
+*(Body corrected 2026-08-10 on two counts. "You publish COMMERCE every month"
+asserted a frequency no fetched page states — the publisher role is confirmed,
+the monthly cadence is not. And the old line implied Russo programs the AI forum;
+its steering committee is chaired by Rashmi Jain of Montclair State. Both fixed.)*
+
 **Subject:** CIANJ's AI forum — a piece on what actually breaks
 
 > Anthony —
@@ -101,10 +113,11 @@ brief on why the previous 23 drafts were not.
 > Cold email, no mutual. I run Auctus Systems & Ops, an AI implementation shop
 > working with small and mid-market operators in New Jersey.
 >
-> CIANJ runs an AI/Technology for Business Forum and you publish COMMERCE every
-> month, so you see the demand side of this more clearly than almost anyone in
-> the state. My read from the supply side: most of the members walking into that
-> forum have already tried something and it didn't stick. The failure is almost
+> CIANJ runs an AI/Technology for Business Forum across 900+ member companies and
+> you publish COMMERCE, so you see the demand side of this more clearly than
+> almost anyone in the state. My read from the supply side: most of the members
+> walking into that forum have already tried something and it didn't stick. The
+> failure is almost
 > never the model. It's that nobody owned the workflow after the pilot ended.
 >
 > An offer first. I'll write you 800 words on the three ways mid-market AI

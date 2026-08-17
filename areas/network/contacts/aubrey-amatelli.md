@@ -80,7 +80,7 @@ invite waits until after 2026-09-15 and gets logged in both CRMs.
 
 **Channel:** LinkedIn connection request with note. **276 characters** (limit 300).
 
-**⚠ Hook expiry: 2026-08-21. Practical send-by: 2026-08-14.** The note proposes *"20 min the week of Aug 17"* — that window closes 08-21, after which the message is not late but **wrong**, naming a week already past. Sent on 08-19 it offers two days' notice, which reads worse than not writing at all. **Second-shortest fuse in the CRM after `vina-reddy.md`, and the same window.** The "you keynoted the Feb colloquium" half is durable — a past event doesn't decay. **If unsent by 08-14, re-date the window; it is a one-word edit.**
+**⚠ Hook expiry: 2026-08-21. Practical send-by: 2026-08-14.** The note proposes *"20 min the week of Aug 17"* — that window closes 08-21, after which the message is not late but **wrong**, naming a week already past. Sent on 08-19 it offers two days' notice, which reads worse than not writing at all. **Second-shortest fuse in the CRM after `vina-reddy.md`, and the same window.** The "you keynoted the Feb colloquium" half is durable — a past event doesn't decay. **If unsent by 08-14, do not send this as written — use Variant B below, which is already written (added 2026-08-10).**
 
 **Prerequisites to send: NONE.** LinkedIn connection request to a named
 individual whose current seat is confirmed on PayRio's own team page — no
@@ -91,7 +91,14 @@ address, no platform choice, pirate collision decided above. The "week of Aug
 under Notes is flagged for *before a live conversation*, not before this note.
 Nothing in the draft references it. Do not treat it as a gate.
 
-> Aubrey — Stillman '29, Math Finance. You keynoted the Feb colloquium; I'm that story ten years earlier, building a company while still on campus. You did a decade at JPM and then left to build PayRio. That order is the exact question I'm sitting on. 20 min the week of Aug 17?
+**Evidence:**
+
+- event — Delivered the lunch keynote, "From Seton Hall to Silicon Valley: Pioneering Payment Solutions", 12:30–1:45 p.m. at the 18th Annual Jim and Judy O'Brien Capital Markets Colloquium on 2026-02-11 — https://www.shu.edu/business/capital-markets-colloquium.html (retrieved 2026-08-10)
+- move — Spent more than a decade at J.P. Morgan, starting in Merchant Services and rising to Executive Director Commercial Banker covering technology and disruptive commerce in Silicon Valley, before founding PayRio — https://payrio.co/meet-the-team/ (retrieved 2026-08-10)
+- tie — Seton Hall class of 2007, listed on the colloquium agenda as "Aubrey Amatelli '07" — https://www.shu.edu/business/capital-markets-colloquium.html (retrieved 2026-08-10)
+- role — Chair of the National Cannabis Industry Association's Banking & Financial Services Committee for the 2025–2026 term — https://payrio.co/meet-the-team/ (retrieved 2026-08-10)
+
+> Aubrey — Stillman '29, Math Finance. Your Feb 11 keynote was From Seton Hall to Silicon Valley. I'm at the front of that line, building a company while still on campus. A decade at JPM, then you left to build PayRio — that order is my question. 20 min the week of Aug 17?
 
 **Trade check:** a 20-minute ask on touch one is appropriate here specifically
 because she has publicly volunteered time to SHU students. The ask is dated,
@@ -101,6 +108,44 @@ which is a rare thing for an alum to meet.
 
 **Honesty check:** "You keynoted the Feb colloquium" is verifiable from the
 published agenda and does **not** claim Kenneth attended. Do not upgrade it.
+
+## Draft — first touch, VARIANT B (send only if unsent on 2026-08-14 or later)
+
+**Channel:** LinkedIn connection request with note. **279 characters** (limit
+300, machine-counted 2026-08-10).
+
+**Prerequisites to send: NONE.** Same destination, same confirmed seat on
+PayRio's own team page, same closed pirate collision as Variant A. The Leaders
+in Payments podcast remains **not** a prerequisite.
+
+**Hook expiry: NONE.** Both halves of this note are now durable. The keynote
+reference never decayed — a past event stays past — and the window is now
+relative, so the message cannot name a week that has already gone.
+
+**Which one to send — one rule, no judgement call:**
+
+| Sending on | Send |
+|---|---|
+| **2026-08-10 → 2026-08-13** | **Variant A.** The dated window is the stronger ask while it is still clean |
+| **2026-08-14 onward** | **Variant B.** Never Variant A |
+
+**Evidence:**
+
+- event — Delivered the lunch keynote, "From Seton Hall to Silicon Valley: Pioneering Payment Solutions", at the 18th Annual Jim and Judy O'Brien Capital Markets Colloquium on 2026-02-11 — https://www.shu.edu/business/capital-markets-colloquium.html (retrieved 2026-08-10)
+- move — More than a decade at J.P. Morgan, ending as Executive Director Commercial Banker for technology and disruptive commerce in Silicon Valley, before founding PayRio — https://payrio.co/meet-the-team/ (retrieved 2026-08-10)
+- tie — Seton Hall class of 2007, listed on the colloquium agenda as "Aubrey Amatelli '07" — https://www.shu.edu/business/capital-markets-colloquium.html (retrieved 2026-08-10)
+
+> Aubrey — Stillman '29, Math Finance. Your Feb 11 keynote was From Seton Hall to Silicon Valley. I'm at the front of that line, building a company while still on campus. A decade at JPM, then you left to build PayRio — that order is my question. 20 min in the next two weeks?
+
+**What changed and what deliberately did not.** Only *"the week of Aug 17"* →
+*"in the next two weeks."* The keynote callback, the "I'm that story ten years
+earlier" framing, the JPM-then-PayRio ordering question and the 20-minute box
+are untouched — the ordering question is the whole reason this contact exists
+and it does not decay.
+
+**⚠ This is not an additional send.** Variants A and B are two renderings of
+**one** touch. Sending one retires the other. Nothing is added to the
+sends-per-week count.
 
 ## Follow-up trigger
 

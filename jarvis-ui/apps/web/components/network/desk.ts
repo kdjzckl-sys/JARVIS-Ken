@@ -8,9 +8,9 @@
  * TypeScript does not catch it — only running the route does.
  */
 
-export type Desk = "now" | "extro" | "pirate";
+export type Desk = "now" | "extro" | "pirate" | "hunter";
 
-export const DESKS: readonly Desk[] = ["now", "extro", "pirate"] as const;
+export const DESKS: readonly Desk[] = ["now", "extro", "pirate", "hunter"] as const;
 
 /** Narrow an untrusted `?desk=` value. Anything else falls back to NOW. */
 export function isDesk(v: unknown): v is Desk {

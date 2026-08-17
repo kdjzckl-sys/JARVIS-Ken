@@ -92,11 +92,24 @@ partner; do not expect a fast reply. One follow-up, then park.
 
 **Prerequisites to send: NONE.**
 
-**Subject: AI implementation referrals — Flaster Greenberg AI practice**
+**Evidence:**
+
+- event — Panelist on the NJBIZ 2026 Artificial Intelligence Panel Discussion, Wednesday 2026-07-29, 1:00–2:30 PM EDT, virtual — https://njbiz.com/event/njbiz-2026-artificial-intelligence-panel-discussion/ (retrieved 2026-08-10)
+- interest — On that panel he framed adoption speed as a function of risk appetite: "Some industries, like legal, finance and banking, are very measured and deliberate and they're going to move a little bit slower and be more concerned about legal pitfalls." — https://njbiz.com/njbiz-panel-ai-risks-rewards-businesses/ (retrieved 2026-08-10)
+- role — Member of the Intellectual Property Department at Flaster Greenberg PC and leader of the firm's Artificial Intelligence, Privacy, and Cybersecurity Practice Group — https://www.flastergreenberg.com/people-Peter-Wakiyama.html (retrieved 2026-08-10)
+- work — Recognized in Best Lawyers in America for Privacy and Data Security Law (2024–2026) and Technology Law (2023–2026); lectures on AI legal issues at Temple, Wharton, Drexel and La Salle — https://www.flastergreenberg.com/people-Peter-Wakiyama.html (retrieved 2026-08-10)
+
+*(Body corrected 2026-08-10. The old second paragraph said the July 29 panel
+covered "the governance and regulatory landscape." The recap does not support
+that — what he actually argued was that adoption pace tracks each organization's
+risk tolerance, and he named legal, finance and banking as the slow movers. The
+draft now uses what he said.)*
+
+**Subject:** AI implementation referrals — Flaster Greenberg AI practice
 
 > Peter — cold email, no mutual. I'm Kenneth Lionel, founder of Auctus Systems & Ops, an AI consultancy that implements AI workflow and operations systems for NJ and NY businesses.
 >
-> Saw you on the NJBIZ AI panel July 29 covering the governance and regulatory landscape. The gap I keep seeing: a client gets the governance framework right, then needs to actually build something and has no clear path to a technical partner.
+> On the NJBIZ panel July 29 you put adoption pace down to risk tolerance, and named legal, finance and banking as the deliberate ones. The gap I keep seeing sits just after that: a client gets comfortable on risk, decides to build, and has no path to a technical partner.
 >
 > One question: when a client of yours is past the governance stage and ready to implement, how does that referral typically work — do they come with a partner already in mind, or do they usually need a recommendation?
 >

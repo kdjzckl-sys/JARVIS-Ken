@@ -1,0 +1,588 @@
+{
+ "Upper Saddle River (Bergen)": {
+  "code": "UP0941",
+  "rows": []
+ },
+ "Lodi (Bergen)": {
+  "code": "LO0288",
+  "rows": [
+   {
+    "ord": "Ord. No. 2026-15",
+    "adopted": "2026-07-21",
+    "subject": "Fees Amendment; Towing and Storage Amendment Ch 235 , Ch 526"
+   }
+  ]
+ },
+ "Paramus (Bergen)": {
+  "code": "PA1376",
+  "rows": [
+   {
+    "ord": "Ord. No. 2026-01",
+    "adopted": "2026-02-03",
+    "subject": "Solid Waste: Collection, Removal and Disposal Amendment Ch 379 Art I"
+   },
+   {
+    "ord": "Ord. No. 2026-02",
+    "adopted": "2026-02-03",
+    "subject": "Vehicles and Traffic Amendment Ch 419"
+   },
+   {
+    "ord": "Ord. No. 2026-03",
+    "adopted": "2026-02-03",
+    "subject": "Veterans Affairs Officer Amendment Ch 140"
+   },
+   {
+    "ord": "Ord. No. 2026-04",
+    "adopted": "2026-02-03",
+    "subject": "Salaries (NCM)"
+   },
+   {
+    "ord": "Ord. No. 2026-05",
+    "adopted": "2026-02-03",
+    "subject": "Police Department: Administration and Organization; Fees Amendment Ch 103 Art I"
+   },
+   {
+    "ord": "Ord. No. 2026-06",
+    "adopted": "2026-02-19",
+    "subject": "Naming Streets at the Garden State Plaza"
+   },
+   {
+    "ord": "Ord. No. 2026-07",
+    "adopted": "2026-03-10",
+    "subject": "Affordable Housing \u2014 Inclusionary Zoning Requirements Amendment Ch 210"
+   },
+   {
+    "ord": "Ord. No. 2026-08",
+    "adopted": "2026-03-10",
+    "subject": "Redevelopment Plan"
+   },
+   {
+    "ord": "Ord. No. 2026-09",
+    "adopted": "2026-03-24",
+    "subject": "Convenience Fees for Municipal Fees"
+   },
+   {
+    "ord": "Ord. No. 2026-10",
+    "adopted": "2026-03-24",
+    "subject": "Trees and Shrubbery Amendment Ch 453"
+   },
+   {
+    "ord": "Ord. No. 2026-11",
+    "adopted": "2026-04-07",
+    "subject": "Fees Amendment Ch A460"
+   },
+   {
+    "ord": "Ord. No. 2026-12",
+    "adopted": "2026-06-11",
+    "subject": "Zoning Amendment Ch 429"
+   },
+   {
+    "ord": "Ord. No. 2026-14",
+    "adopted": "2026-05-19",
+    "subject": "Sewers: Privately Owned Salt Storage Amendment Ch 363 Art X"
+   },
+   {
+    "ord": "Ord. No. 2026-15",
+    "adopted": "2026-06-11",
+    "subject": "Bond (NCM)"
+   },
+   {
+    "ord": "Ord. No. 2026-16",
+    "adopted": "2026-06-11",
+    "subject": "Bond (NCM)"
+   },
+   {
+    "ord": "Ord. No. 2026-17",
+    "adopted": "2026-06-11",
+    "subject": "Agreement (NCM)"
+   },
+   {
+    "ord": "Ord. No. 2026-18",
+    "adopted": "2026-06-11",
+    "subject": "Amending Redevelopment Plan"
+   },
+   {
+    "ord": "Ord. No. 2026-19",
+    "adopted": "2026-06-23",
+    "subject": "Salaries (NCM)"
+   },
+   {
+    "ord": "Ord. No. 2026-20",
+    "adopted": "2026-06-23",
+    "subject": "Salaries (NCM)"
+   },
+   {
+    "ord": "Ord. No. 2026-21",
+    "adopted": "2026-06-23",
+    "subject": "Shade Tree Commissioners, Board of Amendment Ch 129"
+   },
+   {
+    "ord": "Ord. No. H2026-208",
+    "adopted": "2026-05-18",
+    "subject": "Animals: Cats Amendment Ch 169 Pt 2"
+   }
+  ]
+ },
+ "Old Tappan (Bergen)": {
+  "code": "OL1906",
+  "rows": [
+   {
+    "ord": "Ord. No. 1281-25",
+    "adopted": "2025-07-21",
+    "subject": "Fees: Recreation Program Fees Amendment Ch 119 Art III"
+   },
+   {
+    "ord": "Ord. No. 1282-25",
+    "adopted": "2025-07-21",
+    "subject": "Zoning Amendment Ch 255"
+   },
+   {
+    "ord": "Ord. No. 1283-25",
+    "adopted": "2025-08-18",
+    "subject": "Departments: Fire Department Amendment Ch 27 Art II"
+   },
+   {
+    "ord": "Ord. No. 1284-25",
+    "adopted": "2025-10-06",
+    "subject": "Salaries (NCM)"
+   },
+   {
+    "ord": "Ord. No. 1285-25",
+    "adopted": "2025-12-18",
+    "subject": "Fees Amendment Ch 119"
+   },
+   {
+    "ord": "Ord. No. 1286-25",
+    "adopted": "2025-12-18",
+    "subject": "Zoning Amendment Ch 255"
+   },
+   {
+    "ord": "Ord. No. 1288-26",
+    "adopted": "2026-01-20",
+    "subject": "Sanitary Sewers Amendment Ch 198"
+   },
+   {
+    "ord": "Ord. No. 1289-26",
+    "adopted": "2026-03-16",
+    "subject": "Zoning Amendment Ch 255"
+   },
+   {
+    "ord": "Ord. No. 1290-26",
+    "adopted": "2026-03-16",
+    "subject": "Affordable Housing Amendment Ch 80"
+   },
+   {
+    "ord": "Ord. No. 1291-26",
+    "adopted": "2026-03-16",
+    "subject": "Zoning Amendment Ch 255"
+   },
+   {
+    "ord": "Ord. No. 1292-26",
+    "adopted": "2026-04-06",
+    "subject": "Departments: Police Department Amendment Ch 27 Art I"
+   },
+   {
+    "ord": "Ord. No. 1293-26",
+    "adopted": "2026-04-06",
+    "subject": "Stormwater Control Amendment Ch 213"
+   },
+   {
+    "ord": "Ord. No. 1294-26",
+    "adopted": "2026-04-20",
+    "subject": "Exceed Budget; Cap Bank (NCM)"
+   },
+   {
+    "ord": "Ord. No. 1295-26",
+    "adopted": "2026-04-20",
+    "subject": "Appropriation (NCM)"
+   },
+   {
+    "ord": "Ord. No. 1296-26",
+    "adopted": "2026-04-20",
+    "subject": "Salaries (NCM)"
+   },
+   {
+    "ord": "Ord. No. 1297-26",
+    "adopted": "2026-05-04",
+    "subject": "Privately Owned Salt Storage"
+   },
+   {
+    "ord": "Ord. No. 1298-26",
+    "adopted": "2026-05-04",
+    "subject": "Bond (NCM)"
+   },
+   {
+    "ord": "Ord. No. 1299-26",
+    "adopted": "2026-05-04",
+    "subject": "Bond (NCM)"
+   },
+   {
+    "ord": "Ord. No. 1300-26",
+    "adopted": "2026-05-16",
+    "subject": "Appropriation (NCM)"
+   },
+   {
+    "ord": "Ord. No. 1287-25",
+    "adopted": "2026-01-05",
+    "subject": "Personnel Amendment Ch 60"
+   }
+  ]
+ },
+ "Cresskill (Bergen)": {
+  "code": "CR0806",
+  "rows": []
+ },
+ "Northvale (Bergen)": {
+  "code": "NO0335",
+  "rows": []
+ },
+ "Maywood (Bergen)": {
+  "code": "MA0956",
+  "rows": [
+   {
+    "ord": "Ord. No. 12-25",
+    "adopted": "2025-11-12",
+    "subject": "Personnel Policies: On-The-Job Harassment Amendment; Employment Benefits Amendment; Miscel"
+   },
+   {
+    "ord": "Ord. No. 1-26",
+    "adopted": "2026-03-10",
+    "subject": "Creating the Affordable Housing 1 Overlay District (AH-1)"
+   },
+   {
+    "ord": "Ord. No. 2-26",
+    "adopted": "2026-03-10",
+    "subject": "Creating a Stacked Townhome Overlay District"
+   },
+   {
+    "ord": "Ord. No. 3-26",
+    "adopted": "2026-03-10",
+    "subject": "Creating a Stacked Townhome Overlay District"
+   },
+   {
+    "ord": "Ord. No. 4-26",
+    "adopted": "2026-03-10",
+    "subject": "Affordable Housing Amendment Ch 211"
+   }
+  ]
+ },
+ "Maplewood (Essex)": {
+  "code": "MA1203",
+  "rows": [
+   {
+    "ord": "Ord. No. 4010-26",
+    "adopted": "2026-07-07",
+    "subject": "Public Property, Use of: Restricted Areas Ch 206"
+   },
+   {
+    "ord": "Ord. No. 4011-26",
+    "adopted": "2026-07-07",
+    "subject": "Maplewood Immigrant Trust Act"
+   },
+   {
+    "ord": "Ord. No. 4012-26",
+    "adopted": "2026-07-21",
+    "subject": "Vehicles and Traffic Amendment Ch 257"
+   },
+   {
+    "ord": "Ord. No. 4013-26",
+    "adopted": "2026-07-21",
+    "subject": "Easement (NCM)"
+   },
+   {
+    "ord": "Ord. No. 4014-26",
+    "adopted": "2026-08-04",
+    "subject": "Taxation: Disabled Veterans Tax Exemption Ch 248"
+   },
+   {
+    "ord": "Ord. No. 4015-26",
+    "adopted": "2026-08-04",
+    "subject": "Zoning and Development Regulations Amendment Ch 271"
+   }
+  ]
+ },
+ "Passaic City (Passaic)": {
+  "code": "PA1001",
+  "rows": [
+   {
+    "ord": "Ord. No. 2508-26",
+    "adopted": "2026-02-03",
+    "subject": "Vehicles and Traffic Amendment Ch 295"
+   },
+   {
+    "ord": "Ord. No. 2509-26",
+    "adopted": "2026-02-03",
+    "subject": "Vehicles and Traffic Amendment Ch 295"
+   },
+   {
+    "ord": "Ord. No. 2510-26",
+    "adopted": "2026-02-17",
+    "subject": "Zoning Amendment Ch 317"
+   },
+   {
+    "ord": "Ord. No. 2511-26",
+    "adopted": "2026-02-17",
+    "subject": "Adopts the Redevelopment Plan for Block 4108 Lot 64 (NCM)"
+   },
+   {
+    "ord": "Ord. No. 2512-26",
+    "adopted": "2026-02-03",
+    "subject": "Certificates of Occupancy and Tenancy Amendment Ch 100"
+   },
+   {
+    "ord": "Ord. No. 2513-26",
+    "adopted": "2026-02-03",
+    "subject": "Taxation: Hotel, Motel and Short-Term Rental Unit Occupancy Tax Ch 275"
+   },
+   {
+    "ord": "Ord. No. 2514-26",
+    "adopted": "2026-02-17",
+    "subject": "Vehicles and Traffic Amendment Ch 295"
+   },
+   {
+    "ord": "Ord. No. 2515-26",
+    "adopted": "2026-02-17",
+    "subject": "Certificates of Occupancy and Tenancy Amendment Ch 100"
+   },
+   {
+    "ord": "Ord. No. 2516-26",
+    "adopted": "2026-02-17",
+    "subject": "Exchange of Real Property between the City and the Board of Education (NCM)"
+   },
+   {
+    "ord": "Ord. No. 2517-26",
+    "adopted": "2026-03-17",
+    "subject": "Vehicles and Traffic Amendment Ch 295"
+   },
+   {
+    "ord": "Ord. No. 2518-26",
+    "adopted": "2026-03-17",
+    "subject": "Vehicles and Traffic Amendment Ch 295"
+   },
+   {
+    "ord": "Ord. No. 2519-26",
+    "adopted": "2026-03-17",
+    "subject": "Parks and Playgrounds: General Provisions Amendment Ch 203 Art I"
+   },
+   {
+    "ord": "Ord. No. 2520-26",
+    "adopted": "2026-03-17",
+    "subject": "Zoning Amendment Ch 317"
+   },
+   {
+    "ord": "Ord. No. 2521-26",
+    "adopted": "2026-04-14",
+    "subject": "Vehicles and Traffic Amendment Ch 295"
+   },
+   {
+    "ord": "Ord. No. 2522-26",
+    "adopted": "2026-05-05",
+    "subject": "Vehicles and Traffic Amendment Ch 295"
+   },
+   {
+    "ord": "Ord. No. 2523-26",
+    "adopted": "2026-05-19",
+    "subject": "Amends the Eastside Redevelopment Plan (NCM)"
+   },
+   {
+    "ord": "Ord. No. 2525-26",
+    "adopted": "2026-05-05",
+    "subject": "Streets and Sidewalks: Street Excavations; Telephone Booths Amendment Ch 259 Art II"
+   },
+   {
+    "ord": "Ord. No. 2526-26",
+    "adopted": "2026-05-05",
+    "subject": "Appropriation (NCM)"
+   },
+   {
+    "ord": "Ord. No. 2527-26",
+    "adopted": "2026-06-04",
+    "subject": "Exceed Budget; Cap Bank (NCM)"
+   },
+   {
+    "ord": "Ord. No. 2528-26",
+    "adopted": "2026-05-19",
+    "subject": "Vehicles and Traffic Amendment Ch 295"
+   },
+   {
+    "ord": "Ord. No. 2529-26",
+    "adopted": "2026-05-19",
+    "subject": "Agreement (NCM)"
+   },
+   {
+    "ord": "Ord. No. 2530-26",
+    "adopted": "2026-05-19",
+    "subject": "Employer Regulations: Worker Payment Protection and Anti-Coercion Ch 128"
+   },
+   {
+    "ord": "Ord. No. 2531-26",
+    "adopted": "2026-06-04",
+    "subject": "Vehicles and Traffic Amendment Ch 295"
+   },
+   {
+    "ord": "Ord. No. 2532-26",
+    "adopted": "2026-07-01",
+    "subject": "Vehicles and Traffic Amendment Ch 295"
+   },
+   {
+    "ord": "Ord. No. 2533-26",
+    "adopted": "2026-07-01",
+    "subject": "Granting Municipal Consent to Pilot Fiber NJ LLC to Use Public Streets, Highways and other"
+   },
+   {
+    "ord": "Ord. No. 2534-26",
+    "adopted": "2026-07-21",
+    "subject": "Vehicles and Traffic Amendment Ch 295"
+   }
+  ]
+ },
+ "Union Twp (Union)": {
+  "code": "UN1023",
+  "rows": [
+   {
+    "ord": "Ord. No. 5916",
+    "adopted": "2026-07-26",
+    "subject": "Vehicles and Traffic Amendment Ch 266"
+   },
+   {
+    "ord": "Ord. No. 5917",
+    "adopted": "2026-07-28",
+    "subject": "Construction Codes, Uniform Amendment Ch 270"
+   },
+   {
+    "ord": "Ord. No. 5918",
+    "adopted": "2026-07-28",
+    "subject": "Parks and Recreation: Recreational Facilities Amendment Ch 415 Art I"
+   },
+   {
+    "ord": "Ord. No. 5919",
+    "adopted": "2026-07-28",
+    "subject": "Exceed Budget; Cap Bank (NCM)"
+   },
+   {
+    "ord": "Ord. No. 5920",
+    "adopted": "2026-07-28",
+    "subject": "Public Auction of Various Buildable Lots (NCM)"
+   }
+  ]
+ },
+ "Edison (Middlesex)": {
+  "code": "ED0440",
+  "rows": [
+   {
+    "ord": "Ord. No. O.2283-2026",
+    "adopted": "2026-06-24",
+    "subject": "Easement (NCM)"
+   }
+  ]
+ },
+ "Middlesex Boro (Middlesex)": {
+  "code": "MI0188",
+  "rows": [
+   {
+    "ord": "Ord. No. 1983",
+    "adopted": "2019-12-17",
+    "subject": "Joint Land Use Board"
+   },
+   {
+    "ord": "Ord. No. 2164",
+    "adopted": "2025-03-24",
+    "subject": "Zoning Amendment Ch 420"
+   },
+   {
+    "ord": "Ord. No. 2159",
+    "adopted": "2026-03-10",
+    "subject": "Development Fees Amendment; Affordable Housing Ch 180"
+   },
+   {
+    "ord": "Ord. No. 2160",
+    "adopted": "2026-03-10",
+    "subject": "Property Maintenance: Use and Care Standards Amendment; Vehicles, Abandoned Amendment Ch 3"
+   },
+   {
+    "ord": "Ord. No. 2161",
+    "adopted": "2026-03-10",
+    "subject": "Zoning Map Amendment (NCM)"
+   },
+   {
+    "ord": "Ord. No. 2162",
+    "adopted": "2026-03-10",
+    "subject": "Zoning Amendment Ch 420"
+   },
+   {
+    "ord": "Ord. No. 2163",
+    "adopted": "2026-03-10",
+    "subject": "Zoning Amendment Ch 420"
+   },
+   {
+    "ord": "Ord. No. 2165",
+    "adopted": "2026-03-24",
+    "subject": "Exceed Budget; Cap Bank (NCM)"
+   },
+   {
+    "ord": "Ord. No. 2166",
+    "adopted": "2026-03-24",
+    "subject": "Streets and Sidewalks: Snow and Ice Removal Amendment Ch 359 Art II"
+   },
+   {
+    "ord": "Ord. No. 2167",
+    "adopted": "2026-05-12",
+    "subject": "Vehicles and Traffic Amendment Ch 407"
+   },
+   {
+    "ord": "Ord. No. 2168",
+    "adopted": "2026-05-12",
+    "subject": "Police Department: Organization Amendment Ch 80 Art I"
+   },
+   {
+    "ord": "Ord. No. 2169",
+    "adopted": "2026-05-12",
+    "subject": "Towing Amendment Ch 387"
+   },
+   {
+    "ord": "Ord. No. 2174",
+    "adopted": "2026-07-14",
+    "subject": "Certificates, Birth, Death and Marriage Amendment Ch 154"
+   },
+   {
+    "ord": "Ord. No. 2176",
+    "adopted": "2026-07-14",
+    "subject": "Low Speed Electric Vehicles"
+   }
+  ]
+ },
+ "Eatontown (Monmouth)": {
+  "code": "EA0040",
+  "rows": [
+   {
+    "ord": "Ord. No. 15-2026",
+    "adopted": "2026-07-22",
+    "subject": "Amending Redevelopment Plan"
+   }
+  ]
+ },
+ "Wayne (Passaic)": {
+  "code": "WA0473",
+  "rows": [
+   {
+    "ord": "Ord. No. 42-2026",
+    "adopted": "2026-07-15",
+    "subject": "Appropriation (NCM)"
+   },
+   {
+    "ord": "Ord. No. 43-2026",
+    "adopted": "2026-07-15",
+    "subject": "Appropriation (NCM)"
+   },
+   {
+    "ord": "Ord. No. 44-2026",
+    "adopted": "2026-07-15",
+    "subject": "Land Development Amendment Ch 134"
+   }
+  ]
+ },
+ "Edgewater (Bergen)": {
+  "code": "ED0532",
+  "rows": []
+ }
+}

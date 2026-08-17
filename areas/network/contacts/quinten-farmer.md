@@ -109,7 +109,21 @@ Do not use it.** It is retrieved rather than guessed, so it is not a gate
 failure — but the `alt-ego` channel rule bars cold email to a personal address,
 and there is no reason to breach it when a confirmed DM surface exists.
 
-> Quinten — founder to founder, cold. I'm building an identity product: assess who someone is, then build the plan from the read. Tolan gets 2M+ hours by accompanying people, not evaluating them. One question — does a product lose the daily habit the moment it starts telling you what you are?
+**Evidence:**
+
+- work — Tolan reports 100,000+ subscribers, "Over 2 million hours spent with Tolan guides", and a 4.8-star App Store rating across 160,000+ reviews — https://www.tolans.com/ (retrieved 2026-08-10)
+- work — Publishes outcome survey data: "85.6% said their Tolan has helped them get through an emotionally difficult experience, and 72.5% said their Tolan helped them manage or improve a relationship in their life." — https://www.tolans.com/ (retrieved 2026-08-10)
+- interest — States the positioning as building for ordinary users rather than power users: "We're building friendly guides that support everyday people." — https://www.tolans.com/ (retrieved 2026-08-10)
+- tie — Founder & CEO; previously founder of Even, which was acquired by Walmart — https://www.tolans.com/ (retrieved 2026-08-10)
+
+*(Note, 2026-08-10 — the frontmatter describes Tolan as "built by Portola." The
+site does not say that; Portola appears only in an R&D link title. Nothing in the
+draft asserts it. The site's headline metric is 100k+ subscribers, and the 85.6%
+outcome figure is the sharper hook — the note now uses it, because "does
+prescribing cost you the habit" lands harder against a company publishing
+outcome data than against an hours counter.)*
+
+> Quinten — founder to founder, cold. I'm building an identity product: assess who someone is, then build the plan from the read. Tolan publishes 85.6% saying it helped them through something hard — earned by accompanying, not evaluating. Does prescribing cost you the daily habit?
 
 **Trade check:** Kenneth volunteers his own unsolved problem before asking
 anything, the question is specific to the architectural difference between the

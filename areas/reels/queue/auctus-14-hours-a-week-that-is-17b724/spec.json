@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "14 hours a week. That is what a residential HVAC company's dispatcher spends manually tracking which open service calls are still in warranty, which parts are on backorder, and which customers need a follow-up call — across a field service app, a supplier portal, and a shared spreadsheet.",
+  "stat": {
+    "value": "14 hrs/wk",
+    "label": "dispatcher hours manually tracking open warranty calls, parts on backorder, and customer follow-ups across field service app + supplier portal + spreadsheet — at a residential HVAC company",
+    "imagePrompt": "dark cinematic overhead of a minimal desk with a single clipboard and a printed parts list, cold overhead beam, matte black surface, no faces, no clutter"
+  },
+  "outro": "Comment the field service step your dispatcher tracks manually between jobs. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a dispatcher problem. They had an open-loop seam.\nThe warranty was in the field app — the follow-up was in someone's head.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#hvac",
+    "#fieldserviceops",
+    "#serviceops",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

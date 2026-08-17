@@ -1,0 +1,121 @@
+{
+ "Upper Saddle River (Bergen)": {
+  "code": "UP0941",
+  "chapter": "Chapter 40: Certificates of Continued Occupancy - Borough of Upper Saddle River, NJ",
+  "recent_amendments": [],
+  "all_dates_sample": []
+ },
+ "Lodi (Bergen)": {
+  "code": "LO0288",
+  "chapter": "Chapter 191: Certificate of Occupancy or Continued Occupancy - Borough of Lodi, NJ",
+  "recent_amendments": [],
+  "all_dates_sample": []
+ },
+ "Paramus (Bergen)": {
+  "code": "PA1376",
+  "chapter": "Chapter 197: Certificates, Resale of Property and Residential Tenancies Requirements - Borough of Paramus, NJ",
+  "recent_amendments": [],
+  "all_dates_sample": []
+ },
+ "Old Tappan (Bergen)": {
+  "code": "OL1906",
+  "chapter": "Article III: Certificate of Occupancy, Resale and/or Rental Certificates - Borough of Old Tappan, NJ",
+  "recent_amendments": [],
+  "all_dates_sample": [
+   "Adopted   9-5-2023  by  Ord. No. 1237-23",
+   "adopted   8-16-2004  by  Ord. No. 857-04"
+  ]
+ },
+ "Cresskill (Bergen)": {
+  "code": "CR0806",
+  "chapter": "Article III: Certificates of Occupancy and Resale/Rental Certificates - Borough of Cresskill, NJ",
+  "recent_amendments": [
+   "Amended   3-5-2025  by  Ord. No. 25-04-1660"
+  ],
+  "all_dates_sample": [
+   "Amended   3-5-2025  by  Ord. No. 25-04-1660"
+  ]
+ },
+ "Northvale (Bergen)": {
+  "code": "NO0335",
+  "chapter": "Article III: Certificates of Continued Occupancy for Residential Units - Borough of Northvale, NJ",
+  "recent_amendments": [],
+  "all_dates_sample": []
+ },
+ "Maywood (Bergen)": {
+  "code": "MA0956",
+  "chapter": "Chapter 141: Certificate of Continued Occupancy - Borough of Maywood, NJ",
+  "recent_amendments": [],
+  "all_dates_sample": []
+ },
+ "Maplewood (Essex)": {
+  "code": "MA1203",
+  "chapter": "Chapter 204: Property, Transfer of - Township of Maplewood, NJ",
+  "recent_amendments": [],
+  "all_dates_sample": [
+   "Amended   3-19-2019  by  Ord. No. 2952-19",
+   "Amended   5-3-2016  by  Ord. No. 2810-16"
+  ]
+ },
+ "Passaic City (Passaic)": {
+  "code": "PA1001",
+  "chapter": "Chapter 100: Certificates of Occupancy and Tenancy - City of Passaic, NJ",
+  "recent_amendments": [],
+  "all_dates_sample": [
+   "Amended   6-9-2004  by  Ord. No. 1619-04"
+  ]
+ },
+ "Union Twp (Union)": {
+  "code": "UN1023",
+  "chapter": "Article I: Inspections; Certificates of Occupancy - Township of Union, NJ",
+  "recent_amendments": [],
+  "all_dates_sample": [
+   "Amended   10-26-2004  by  Ord. No. 4842"
+  ]
+ },
+ "Edison (Middlesex)": {
+  "code": "ED0440",
+  "chapter": "Chapter 14: Building and Construction - Township of Edison, NJ",
+  "recent_amendments": [],
+  "all_dates_sample": [
+   "amended   5-23-2022  by  Ord. No. O.2145-2022",
+   "amended   8-25-2021  by  Ord. No. O.2113-2021",
+   "amended   9-14-2022  by  Ord. No. O.2152-2022"
+  ]
+ },
+ "Middlesex Boro (Middlesex)": {
+  "code": "MI0188",
+  "chapter": "Chapter 158: Certificates, Sale/Lease - Borough of Middlesex, NJ",
+  "recent_amendments": [],
+  "all_dates_sample": [
+   "adopted 6-26-2018 by Ord. No. 1943"
+  ]
+ },
+ "Eatontown (Monmouth)": {
+  "code": "EA0040",
+  "chapter": "Chapter 116: Certificates of Occupancy - Borough of Eatontown, NJ",
+  "recent_amendments": [],
+  "all_dates_sample": [
+   "Amended   4-13-2005  by  Ord. No. 7-2005",
+   "Amended   8-24-2011  by  Ord. No. 14-2011"
+  ]
+ },
+ "Wayne (Passaic)": {
+  "code": "WA0473",
+  "chapter": "Chapter 100: Residential Certificate of Continued Occupancy - Township of Wayne, NJ",
+  "recent_amendments": [],
+  "all_dates_sample": [
+   "Amended   10-21-2020  by  Ord. No. 41-2020",
+   "amended   10-21-2020  by  Ord. No. 41-2020"
+  ]
+ },
+ "Edgewater (Bergen)": {
+  "code": "ED0532",
+  "chapter": "Article III: Certificates of Continued Occupancy - Borough of Edgewater, NJ",
+  "recent_amendments": [],
+  "all_dates_sample": [
+   "Amended   11-19-2012  by  Ord. No. 1480-2012",
+   "amended   11-19-2012  by  Ord. No. 1480-2012"
+  ]
+ }
+}

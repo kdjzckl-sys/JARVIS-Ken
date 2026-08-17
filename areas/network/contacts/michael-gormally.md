@@ -79,7 +79,14 @@ can Kenneth identify the right profile with certainty from name + named firm alo
 If yes, that is a confirmed destination. If no, gate the contact and write no draft.
 Applied across the whole pre-08-02 cohort on 2026-08-05.
 
-> Michael — cold note, no mutual, so I'll be quick. Stillman '29, Math Finance, NJ. Your PGIM page lists you as portfolio manager AND trader on US High Yield — that combined seat is rare and it's the one I'm trying to understand. One question: what does the trader see that the analyst doesn't?
+**Evidence:**
+
+- role — Executive Director, Portfolio Manager and Trader on PGIM Credit's U.S. High Yield Bond Team — the combined PM-and-trader seat this outreach is built around — https://www.pgim.com/us/en/individual/about-us/biographies/investments/michael-gormally (retrieved 2026-08-10)
+- move — Rose internally at PGIM: previously an analyst in the Portfolio Analysis Group where he managed a team of portfolio analysts dedicated to High Yield — https://www.pgim.com/us/en/individual/about-us/biographies/investments/michael-gormally (retrieved 2026-08-10)
+- work — Oversaw risk monitoring and trading tool implementation for the High Yield team before taking the PM/trader seat — https://www.pgim.com/us/en/individual/about-us/biographies/investments/michael-gormally (retrieved 2026-08-10)
+- tie — Joined PGIM in 2014 from BNY Mellon, where he was a credit analyst; BA Economics from Johns Hopkins, MBA from Notre Dame — https://www.pgim.com/us/en/individual/about-us/biographies/investments/michael-gormally (retrieved 2026-08-10)
+
+> Michael — cold note, no mutual. Stillman '29, Math Finance, NJ. You went from running the High Yield portfolio-analyst team into the PM-and-trader seat on the same book. That combination is rare and it's the one I want to understand. What does the trader see that the analyst didn't?
 
 **Why 2026-08-17 and not today:** mid-to-late August is post-vacation-peak and
 pre-September-rush. Late July is the deadest reply window on a credit desk and
