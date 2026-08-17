@@ -304,8 +304,24 @@ $prevEA = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
 # the model still ATTEMPTED tool calls, each denial burned a turn, and it died on
 # "Reached max turns" without ever answering. Removing the tools from the session makes
 # it answer from the prompt, which is the whole contract here.
-try { $genOut = $null | & claude -p $genPrompt --output-format text --tools none --max-turns 6 --model $GenModel 2>&1 | Out-String }
+#
+# PROMPT GOES VIA STDIN, NOT AS AN ARGUMENT. This prompt is ~19k characters (agent
+# definition + ledger) and Windows caps a command line at 8191. Passed as `-p $prompt`
+# it arrives TRUNCATED, and the failure does not look like truncation - the model
+# reported "I never received aston's lessons ledger, only a truncated agent definition"
+# and asked for tool access to go find it. clipping-watcher.ps1 already documents this
+# exact trap; the reflect-*.ps1 scripts still pass their prompt as an argument and are
+# one large store away from the same silent truncation.
+$prevOutEnc = [Console]::OutputEncoding
+$prevInEnc  = [Console]::InputEncoding
+[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+[Console]::InputEncoding  = New-Object System.Text.UTF8Encoding($false)
+try { $genOut = $genPrompt | & claude -p --output-format text --tools none --max-turns 6 --model $GenModel 2>&1 | Out-String }
 catch { $ErrorActionPreference = $prevEA; Die "generator threw: $_" }
+finally {
+  [Console]::OutputEncoding = $prevOutEnc
+  [Console]::InputEncoding  = $prevInEnc
+}
 $ErrorActionPreference = $prevEA
 if ([string]::IsNullOrWhiteSpace($genOut)) { Die "generator returned nothing." }
 # A CLI/API error string is an OPS failure, not an empty result. Naming it as such is
