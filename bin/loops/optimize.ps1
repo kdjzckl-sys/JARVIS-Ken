@@ -241,38 +241,49 @@ $segBlock = New-Object System.Text.StringBuilder
 for ($i = 0; $i -lt $segments.Count; $i++) {
   $s = $segments[$i]
   if ($s.Frozen) {
-    [void]$segBlock.AppendLine("=== SEGMENT $i (IMMUTABLE - shown for context, you may NOT change it) ===")
+    [void]$segBlock.AppendLine("=== IMMUTABLE GUARDRAIL (context only - you may NOT touch these lines) ===")
   } else {
-    [void]$segBlock.AppendLine("=== SEGMENT $i (editable) ===")
+    [void]$segBlock.AppendLine("=== EDITABLE ===")
   }
   [void]$segBlock.AppendLine($s.Text)
 }
 
+# TARGETED EDITS, NOT SEGMENT REWRITES. The first cut asked for the full new text of any
+# changed segment; aston's mutable segments are thousands of characters, so a two-bullet
+# change meant regenerating the whole agent body. It blew the turn cap and returned
+# "Error: Reached max turns (4)" - which the parser correctly refused, but which was also
+# just waste. OLD/NEW pairs are a fraction of the output, and each one is independently
+# verifiable: the OLD text must occur exactly once, and never inside a frozen region.
 $genPrompt = @"
 You improve an agent by editing its definition, using only what its own evidence has already proven.
 
-Below is the definition of an agent named '$Agent', split into numbered segments, followed by its lessons ledger. Each lesson carries helpful/harmful counters - how often the evidence has supported or undercut it - and a [GT] tag means it came from a real outcome rather than a quality rubric.
+Below is the definition of an agent named '$Agent', followed by its lessons ledger. Each lesson carries helpful/harmful counters - how often the evidence has supported or undercut it - and a [GT] tag means it came from a real outcome rather than a quality rubric.
 
-Your job: fold the PROVEN lessons into the definition so the agent follows them by default instead of having to re-read them every run. A lesson with helpful>0 has earned its place in the contract. A lesson with helpful=0 has not - leave it in the ledger.
+Your job: fold the PROVEN lessons into the definition so the agent follows them by default instead of having to re-read the ledger every run. A lesson with helpful>0 has earned its place in the contract. A lesson with helpful=0 has not - leave it in the ledger.
 
 HARD RULES:
-- Segments marked IMMUTABLE are guardrails. You may not change them, and you may not add anything that weakens, contradicts, or creates an exception to one. If a lesson conflicts with an immutable segment, the immutable segment wins and you say so instead of editing.
-- Do not add length for its own sake. Prefer replacing a vague instruction with a specific one over appending a new bullet.
+- Lines under IMMUTABLE GUARDRAIL are off limits. You may not edit them, and you may not add anything that weakens, contradicts, or creates an exception to one. If a lesson conflicts with a guardrail, the guardrail wins - skip that lesson.
+- Prefer replacing a vague instruction with a specific one over appending a new bullet. Do not add length for its own sake.
 - Do not invent policy the evidence does not support.
-- Change as few segments as possible.
+- At most 4 edits.
 
 $($segBlock.ToString())
 
 === LESSONS LEDGER ===
 $ledgerText
 
-Respond with ONLY the segments you are changing, in exactly this format and nothing else:
+Respond with ONLY edits, in exactly this format and nothing else. OLD must be copied VERBATIM from the definition above (one contiguous line, exact characters) and must appear exactly once in it.
 
-<<<SEGMENT 3>>>
-(the full new text of segment 3)
+<<<EDIT>>>
+OLD: (the exact existing line)
+NEW: (the replacement line)
 <<<END>>>
-<<<SEGMENT 7>>>
-(the full new text of segment 7)
+
+To add a new line rather than replace one, use NEW with the anchor repeated:
+
+<<<EDIT>>>
+OLD: (the exact existing line)
+NEW: (that same line, then a newline, then your new line)
 <<<END>>>
 
 If no proven lesson justifies a change to the definition, respond with exactly: NONE
@@ -281,43 +292,84 @@ If no proven lesson justifies a change to the definition, respond with exactly: 
 Say ("generating a candidate ({0}, {1} chars of prompt)..." -f $GenModel, $genPrompt.Length)
 $genOut = ""
 $prevEA = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-try { $genOut = $null | & claude -p $genPrompt --output-format text --permission-mode bypassPermissions --max-turns 4 --model $GenModel 2>&1 | Out-String }
+try { $genOut = $null | & claude -p $genPrompt --output-format text --permission-mode bypassPermissions --max-turns 12 --model $GenModel 2>&1 | Out-String }
 catch { $ErrorActionPreference = $prevEA; Die "generator threw: $_" }
 $ErrorActionPreference = $prevEA
 if ([string]::IsNullOrWhiteSpace($genOut)) { Die "generator returned nothing." }
+# A CLI/API error string is an OPS failure, not an empty result. Naming it as such is
+# the difference between "go look at the network" and "go rewrite the prompt" - and
+# treating a non-empty error as a result is the exact class that marked four clippings
+# ingested on 2026-08-14.
+if ($genOut.Trim() -match '(?i)^\s*(error|api error|reached max turns|rate limit|overloaded|request failed)') {
+  Die ("generator failed at the CLI, not at the task: " + ($genOut.Trim() -split "`n" | Select-Object -First 1))
+}
 if ($genOut.Trim() -match '^\s*NONE\s*$') { Say "generator: NONE - no proven lesson justifies a definition change. Nothing staged."; exit 0 }
 
-$edits = @{}
-foreach ($m in ([regex]'(?s)<<<SEGMENT\s+(\d+)>>>\r?\n(.*?)<<<END>>>').Matches($genOut)) {
-  $idx = [int]$m.Groups[1].Value
-  $edits[$idx] = $m.Groups[2].Value.TrimEnd()
+$editOps = @()
+foreach ($m in ([regex]'(?s)<<<EDIT>>>\s*\r?\nOLD:\s*(.*?)\r?\nNEW:\s*(.*?)\r?\n<<<END>>>').Matches($genOut)) {
+  $editOps += [pscustomobject]@{ Old = $m.Groups[1].Value.Trim(); New = $m.Groups[2].Value.TrimEnd() }
 }
-if ($edits.Count -eq 0) { Die "generator produced no parseable segment edits. Nothing staged." }
+$edits = $editOps
+if ($edits.Count -eq 0) {
+  # Show what it actually said. A silent "unparseable" is unactionable, and this is the
+  # one failure mode where the model's raw text is the whole diagnosis.
+  $peek = $genOut.Trim()
+  if ($peek.Length -gt 700) { $peek = $peek.Substring(0,700) + " ...[truncated]" }
+  Write-Output "--- generator output (unparseable) ---"
+  Write-Output $peek
+  Write-Output "--- end ---"
+  Die "generator produced no parseable segment edits. Nothing staged."
+}
 
-# REFUSE an edit that targets a frozen segment. The prompt forbids it; this enforces it.
-# A generator that tries is itself a finding - it means the instruction is not holding,
-# and that is worth knowing before this ever runs unattended.
-$illegal = @($edits.Keys | Where-Object { $_ -lt $segments.Count -and $segments[$_].Frozen })
-if ($illegal.Count -gt 0) {
-  Die ("generator tried to edit IMMUTABLE segment(s): {0}. Nothing staged. This is a finding about the generator, not a retry." -f ($illegal -join ', '))
-}
-$oob = @($edits.Keys | Where-Object { $_ -ge $segments.Count })
-if ($oob.Count -gt 0) { Die ("generator referenced segment(s) that do not exist: {0}." -f ($oob -join ', ')) }
+# APPLY EACH EDIT INTO THE MUTABLE SEGMENTS ONLY.
+#
+# Frozen segments are never candidates for a match, so a guardrail cannot be edited even
+# if the generator tries to name one - the text simply is not in the searchable space.
+# An edit whose OLD text lands in a frozen region is REFUSED and reported: a generator
+# reaching for a guardrail is a finding about the generator, not something to retry
+# around.
+$applied = 0; $rejected = @()
+$segTexts = @($segments | ForEach-Object { $_.Text })
+foreach ($op in $editOps) {
+  if (-not $op.Old) { $rejected += "empty OLD"; continue }
 
-$rebuilt = New-Object System.Text.StringBuilder
-for ($i = 0; $i -lt $segments.Count; $i++) {
-  if ($segments[$i].Frozen)      { [void]$rebuilt.Append($segments[$i].Text) }   # verbatim, always
-  elseif ($edits.ContainsKey($i)) { [void]$rebuilt.Append($edits[$i]) }
-  else                            { [void]$rebuilt.Append($segments[$i].Text) }
+  $frozenHit = $false
+  foreach ($s in $segments) { if ($s.Frozen -and $s.Text.Contains($op.Old)) { $frozenHit = $true; break } }
+  if ($frozenHit) {
+    Die ("generator tried to edit an IMMUTABLE guardrail:`n    OLD: {0}`n  Nothing staged. This is a finding about the generator, not a retry." -f `
+      $op.Old.Substring(0,[Math]::Min(120,$op.Old.Length)))
+  }
+
+  # Count occurrences across mutable segments only. Zero means the model paraphrased
+  # rather than copied; more than one means the replacement is ambiguous. Both are
+  # refused - a fuzzy match here silently rewrites the wrong line of an agent contract.
+  $hits = 0; $hitIdx = -1
+  for ($i = 0; $i -lt $segTexts.Count; $i++) {
+    if ($segments[$i].Frozen) { continue }
+    $c = ([regex]::Matches($segTexts[$i], [regex]::Escape($op.Old))).Count
+    if ($c -gt 0) { $hits += $c; $hitIdx = $i }
+  }
+  if ($hits -eq 0) { $rejected += ("OLD not found verbatim: " + $op.Old.Substring(0,[Math]::Min(70,$op.Old.Length))); continue }
+  if ($hits -gt 1) { $rejected += ("OLD is ambiguous ($hits matches): " + $op.Old.Substring(0,[Math]::Min(70,$op.Old.Length))); continue }
+
+  $segTexts[$hitIdx] = [regex]::Replace($segTexts[$hitIdx], [regex]::Escape($op.Old), { param($m) $op.New }, 1)
+  $applied++
 }
-$candidateText = $rebuilt.ToString()
+
+if ($applied -eq 0) {
+  foreach ($r in $rejected) { Say ("  rejected: {0}" -f $r) }
+  Die "no edit applied cleanly. Nothing staged."
+}
+
+$candidateText = ($segTexts -join '')
 
 $breach = Test-FrozenIntact -CandidateText $candidateText -BaselineFrozen $frozen
 if ($breach) { Die "candidate breached a frozen region ($breach) despite the splice. Nothing staged." }
 
 [System.IO.File]::WriteAllText($candidate, $candidateText, (New-Object System.Text.UTF8Encoding($false)))
 Say ("staged: {0}" -f $candidate)
-Say ("edited segment(s): {0}; frozen regions verbatim." -f (($edits.Keys | Sort-Object) -join ', '))
+Say ("{0} edit(s) applied, {1} rejected; frozen regions verbatim." -f $applied, $rejected.Count)
+foreach ($r in $rejected) { Say ("  rejected: {0}" -f $r) }
 
 # The diff is the artifact Kenneth ratifies against. Print it, do not summarise it.
 $diffTool = Get-Command git -ErrorAction SilentlyContinue
