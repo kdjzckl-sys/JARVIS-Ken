@@ -1,5 +1,6 @@
 # Goal: The networking layer runs continuously — new people sourced and touches drafted every day
 owner: extro
+artifact: JARVIS\wiki\raw\agents\extro
 verify: pirate
 gate: cmd `powershell -NoProfile -ExecutionPolicy Bypass -File bin/loops/gates/network-outreach.ps1 -MinContacts 20 -MinDraftsToday 2` exits 0
 status: active

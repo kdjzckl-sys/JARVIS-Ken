@@ -1,5 +1,6 @@
 # Goal: Every opportunity worth having is tracked, and the application is finished before Kenneth sits down
 owner: hunter
+artifact: areas\career\apply-queue.md
 verify: extro
 gate: cmd `powershell -NoProfile -ExecutionPolicy Bypass -File bin/loops/gates/career-pipeline.ps1 -MinRoles 5 -MinLivePackets 1 -MaxStaleDays 3` exits 0
 status: active

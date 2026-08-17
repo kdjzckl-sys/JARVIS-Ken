@@ -150,7 +150,7 @@ Boundaries, in Kenneth's stack:
 
 ## 8. Routing (which model runs what)
 
-Model choice is the biggest cost lever in the stack. It is owned by the **Routing Council** — `chairman` + `rolls` + `maybach` advising, JARVIS holding the pen — convened with `/council`. Constitution: `routing/COUNCIL.md`. Full layer: `routing/README.md`.
+Model choice is the biggest cost lever in the stack. It is owned by the **Routing Council** — `chairman` + `rolls` + `maybach` advising, JARVIS holding the pen — convened with `/council`. Constitution: `routing/COUNCIL.md`. Full layer: `routing/README.md`. The Routing Council is a **standing committee of the Decision Board** (§9): table edits stay here, hard-rule changes go to `/board`.
 
 - **`routing/policy.json` is the standing workload→route table.** `routing/resolve.ps1 -Workload <id>` answers "what model, what effort, what caps." `routing/apply.ps1` writes it into `bin/loops/configs/*.loop.json` — dry-run by default, and it refuses to commit while `ratified_by_kenneth` is false.
 - **The council stages; Kenneth ratifies.** No agent commits a route change.
@@ -166,3 +166,17 @@ As of 2026-08-04, **all 13 production loops are Class A.** The open lane unlocks
 mechanical/classify → Haiku, `effort: low` · production/build/content → Sonnet 5 · judge/verify/security → Opus 5, `effort: high` · Fable 5 and `effort: max` only with a named eval. Output costs ~5× input — try a terser instruction and lower effort *before* downgrading a model. Pin full model ids, never bare aliases: an alias that shifts under a Class A workload is a silent re-route.
 
 Loop `promptTemplate`s are resent every iteration — compress them through `jarvis-voice/prompt-optimizer/prompt-optimizer.md`, taking the **Optimized** version, never the Ultra-Compressed one. Ultra-compression strips the guardrail clauses (`Never auto-send anything`, `stop if blocked`) that are the whole safety story. **Compress instructions, never constraints.**
+
+---
+
+## 9. The Decision Board
+
+Consequential, hard-to-reverse calls — capital, strategy, commitments, architecture, any change to a hard rule — go to the **Decision Board**, convened with `/board`. Constitution: `board/BOARD.md`. The Routing Council (§8) is its standing committee for model routing.
+
+- **Seats are functions, not celebrities.** `chairman` (Operator) · `kenny` (Capital) · `berkshire` (Bear) · `ultron` (Adversary) · `rolls`/`maybach` (Domain) · `ford` (Fresh Eyes, cold — never sees the transcript). JARVIS chairs and **does not vote**.
+- **Procedure:** restate gate → isolated positions → anonymized cross-read → debate capped at 3 rounds → fresh eyes → verdict. Isolation in round one and anonymization before ranking are the two mechanisms doing most of the work; neither costs anything.
+- **Diversity comes from role and isolation, not from vendors.** Every published council framework buys it by routing seats across providers. Class A forbids that here — a decision prompt carries PII, source, and financials. Every seat stays on Claude. Say so in the brief when a verdict is close rather than pretending structural diversity is the same thing.
+- **Protected dissent.** Minority positions survive into the decision verbatim and attributed, never paraphrased, never cut for length. A lone dissenter holding evidence outranks an unchallenged unanimous room.
+- **The verdict opens with what it could not resolve**, before what it settled. The open question is where the risk lives.
+- **The board stages; Kenneth ratifies.** Nothing executes, sends, or spends on a verdict. `decisions/` stays append-only — supersede, never edit (§3 rule 2).
+- **Jurisdiction floor.** Reversible in under a week and cheap to unwind → `/decide`, not `/board`. Convening a board for a cheap call is a way to feel rigorous while getting slower.

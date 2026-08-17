@@ -6,6 +6,8 @@ It exists because model choice is the single biggest cost lever in the stack (`d
 
 The council produces exactly one artifact: **`routing/policy.json`** — the standing workload→route table. Everything else in this directory serves that file.
 
+**The Routing Council is a standing committee of the Decision Board** (`board/BOARD.md`). It keeps its own seats, cadence, and artifact, and `/council` is unchanged. The seam: a routing **table** edit is config and stays here; a change to a routing **hard rule** — the sensitivity gate, the no-global-base-URL rule — is a decision and goes to `/board`. This is §6 of this document read from the other side.
+
 ---
 
 ## 1. Seats
