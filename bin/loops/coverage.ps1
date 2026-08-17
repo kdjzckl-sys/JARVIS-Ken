@@ -72,7 +72,17 @@ foreach ($c in (Get-ChildItem -LiteralPath $ConfigDir -Filter '*.loop.json' -Fil
   } catch { }
   $loop = $c.BaseName -replace '\.loop$',''
 
+  # RUBRIC REUSE. EVAL-STANDARD.md names these shares and reflect-all.ps1 lane 1c now
+  # wires them; without the map, coverage reports "no rubric" for an agent that is being
+  # scored every night, and a report that contradicts what the fleet does gets ignored.
+  $rubricAlias = @{
+    mercedes = "research-quality.rubric.json"; bugatti = "research-quality.rubric.json"
+    spotter  = "research-quality.rubric.json"; vision  = "research-quality.rubric.json"
+    ford     = "research-quality.rubric.json"
+    midas    = "ferrari-content.rubric.json";  pagani  = "ferrari-content.rubric.json"
+  }
   $hasRubric = @($rubrics.Keys | Where-Object { $_ -like "$agent-*" -or $_ -like "$loop*" }).Count -gt 0
+  if (-not $hasRubric -and $rubricAlias.ContainsKey($agent)) { $hasRubric = $rubrics.ContainsKey($rubricAlias[$agent]) }
   $hasLedger = @($ledgers.Keys | Where-Object { $_ -eq $loop -or $_ -like "$agent-*" -or $_ -eq $agent }).Count -gt 0
   # LANE ALIASES. A store is named for the SURFACE it records, not the agent that
   # writes it - aston's posts land in areas/content/auctus, ferrari's in
