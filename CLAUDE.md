@@ -180,3 +180,4 @@ Consequential, hard-to-reverse calls — capital, strategy, commitments, archite
 - **The verdict opens with what it could not resolve**, before what it settled. The open question is where the risk lives.
 - **The board stages; Kenneth ratifies.** Nothing executes, sends, or spends on a verdict. `decisions/` stays append-only — supersede, never edit (§3 rule 2).
 - **Jurisdiction floor.** Reversible in under a week and cheap to unwind → `/decide`, not `/board`. Convening a board for a cheap call is a way to feel rigorous while getting slower.
+- **Every decision carries a kill condition and a check date**, written as `**Kill condition:**` / `**Kill check:** YYYY-MM-DD`. `board/ledger.ps1` scans `decisions/` and buckets them OVERDUE / DUE SOON / UNSCORED / TRACKED / CLOSED — deterministic, Class C, no model. `/weekly` runs it and reports OVERDUE above the area scores. An overdue kill check means a bet was placed, the date came, and nobody looked.

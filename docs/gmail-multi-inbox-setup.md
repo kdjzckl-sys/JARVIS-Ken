@@ -8,8 +8,8 @@ once and stores its own refresh token.
 - `gmail-personal` → `kdjzck.l@gmail.com` (personal)
 - `gmail-business` → `kenneth.lionel73@gmail.com` (Auctus + Alt.Ego, one shared inbox for now)
 
-When Alt.Ego gets its own inbox later, add a third instance — the routing map is built to make
-that a one-line change.
+**Two instances today.** When Alt.Ego gets its own inbox later it becomes three — the routing map
+is built to make that a one-line change. Everything below is written for the two that exist now.
 
 **Server (Ultron-audited, verified 2026-06-21):** `@shinzolabs/gmail-mcp@1.7.4` (MIT).
 npm integrity `sha512-we7F+/K+Bhhh…0dp5A==`. GongRzhe (the popular 1.1k★ default) was
@@ -47,20 +47,30 @@ P0 review. See §4 and §6.
      authorizes separately in Step 5 — enabling the API is per-project, consent is per-account.)
 3. **While you're here, also enable the Google Calendar API and the Google Drive API.** They ride
    the same project, the same OAuth client, and the same consent screen. Enabling them later means
-   a second consent round per account. See `docs/connectors-own-identity.md` §Google for the two
-   extra scopes to add in Step 2.
+   a second consent round per account. Their two scopes are listed inline in Step 2.
 
 ## 2. OAuth consent screen — PUBLISH TO PRODUCTION
 
 1. APIs & Services → **OAuth consent screen**.
 2. User type: **External** → Create.
 3. App name `JARVIS`, your email as support + developer contact. Save.
-4. **Scopes** → Add the minimal three for Gmail (restricted/sensitive, that's expected — plus the
-   Calendar + Drive scopes from `docs/connectors-own-identity.md` §Google if you enabled those APIs):
+4. **Scopes** → Add these five. Google flags them restricted/sensitive — expected, accept and
+   continue. Three for Gmail:
    - `https://www.googleapis.com/auth/gmail.readonly`  — read inbound for triage
    - `https://www.googleapis.com/auth/gmail.labels`    — apply/create the triage taxonomy labels
-   - `https://www.googleapis.com/auth/gmail.compose`   — create drafts (no send tool wired; see §4)
+   - `https://www.googleapis.com/auth/gmail.compose`   — create drafts. **This scope CAN send**
+     (see §4) — the draft-only guarantee is enforced at the tool allowlist, not here.
+
+   Two more if you enabled the Calendar + Drive APIs in Step 1 (rationale:
+   `docs/connectors-own-identity.md` §Google):
+   - `https://www.googleapis.com/auth/calendar.events` — read/write events. Lights up the `google`
+     provider in `jarvis-mcp-calendar/`; its ics + microsoft lanes work without this.
+   - `https://www.googleapis.com/auth/drive.readonly`  — read Drive files. Use plain `drive` only
+     if you later want writes.
+
    Do NOT grant `gmail.send`, `gmail.modify` (broad), or `https://mail.google.com/` (full).
+   `gmail.compose` already carries send capability, so `gmail.send` buys nothing and only widens
+   the blast radius.
 5. **Publishing status → PUBLISH APP → confirm "In production".**  ← do not skip (gotcha #1).
    You can leave it unverified; you'll accept the warning at consent time.
 

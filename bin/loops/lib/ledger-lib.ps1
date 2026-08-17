@@ -39,6 +39,19 @@
 $script:LedgerActiveHeading  = '## Lessons (newest first)'
 $script:LedgerRetiredHeading = '## Retired'
 
+function Resolve-LedgerPath {
+  # POWERSHELL'S CWD IS NOT .NET'S CWD. `cd` moves $PWD; it does not move
+  # [Environment]::CurrentDirectory, which is what every [System.IO.File] call resolves a
+  # relative path against. Mixing Get-Content (PowerShell, correct) with
+  # [System.IO.File]::ReadAllText (.NET, wrong directory) inside one function is how a
+  # ledger read succeeds and the write that follows lands somewhere else - observed here
+  # as 'bin\loops\bin\loops\lessons\aston-content.md'. reflect-all only avoided it by
+  # Push-Location'ing the repo root first, which is luck, not a contract.
+  param([Parameter(Mandatory=$true)][string]$Path)
+  if ([System.IO.Path]::IsPathRooted($Path)) { return $Path }
+  return (Join-Path (Get-Location).ProviderPath $Path)
+}
+
 function ConvertTo-LedgerAscii {
   param([string]$text)
   if ([string]::IsNullOrWhiteSpace($text)) { return "" }
@@ -132,6 +145,7 @@ function Read-Ledger {
   # instructions the agents actually read, and a curator that eats prose is a curator
   # that silently deletes the contract.
   param([Parameter(Mandatory=$true)][string]$Path)
+  $Path = Resolve-LedgerPath $Path
   $res = [pscustomobject]@{
     Header      = @()
     Active      = @()
@@ -338,6 +352,7 @@ function Write-Ledger {
     [Parameter(Mandatory=$true)]$Ledger,
     [int]$MaxRetained = 40
   )
+  $Path = Resolve-LedgerPath $Path
   $sb = New-Object System.Text.StringBuilder
   $header = @($Ledger.Header)
   if ($header.Count -eq 0) {
@@ -378,6 +393,7 @@ function Set-LedgerArtifactFingerprint {
     [Parameter(Mandatory=$true)][string]$Path,
     [Parameter(Mandatory=$true)][string]$Fingerprint
   )
+  $Path = Resolve-LedgerPath $Path
   $enc  = New-Object System.Text.UTF8Encoding($false)
   $line = "<!-- reflect-artifact: $Fingerprint -->"
   if (-not (Test-Path -LiteralPath $Path)) {

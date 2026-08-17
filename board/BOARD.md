@@ -144,6 +144,43 @@ Default is default for a reason. `--full` is for calls that genuinely close a do
 
 `decisions/` is append-only. **A decision is never edited retroactively** (`CLAUDE.md` §2) — a superseding decision cites the one it replaces, and both stay on the record. The record of having been wrong is the most valuable thing in the directory.
 
+### Machine-readable fields
+
+Every board decision carries three lines the ledger parses. Legacy decisions predate them and read as unscored — that's correct, not a bug.
+
+```
+**Status:** accepted | active | superseded | rejected
+**Kill condition:** <one line, checkable against a file or a number>
+**Kill check:** YYYY-MM-DD
+```
+
+A kill condition must be checkable by someone who wasn't in the room. *"If Auctus underperforms"* is not one. *"If verified pipeline is under 40 by the check date"* is. The difference is whether a retro can score it without relitigating what the board meant.
+
+---
+
+## 6a. The ledger (how a decision actually gets scored)
+
+`board/ledger.ps1` scans `decisions/` and buckets every call:
+
+| Bucket | Meaning |
+|---|---|
+| `OVERDUE` | Kill check date has passed with no retro after it. **The loudest signal in the system.** |
+| `DUE SOON` | Kill check lands within 14 days |
+| `UNSCORED` | Older than 30 days, no kill condition on file, never retro'd |
+| `TRACKED` | Kill check is in the future, or already scored after it fired |
+| `CLOSED` | Superseded or rejected |
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File board/ledger.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File board/ledger.ps1 -Json   # machine read
+```
+
+**No LLM.** This is Class C — "which decisions are due for scoring" has a deterministic right answer, and the cheapest route in the catalog is a script (`COUNCIL.md` §3, rule 1).
+
+It runs inside `/weekly`, which reports `OVERDUE` and `DUE SOON` verbatim and prints the `/decision-retro <slug>` lines. **`/weekly` does not run the retros** — it surfaces them and Kenneth chooses. A review that silently absorbs three retros stops being a review.
+
+An `OVERDUE` line means a bet was placed, the date to check it came, and nobody looked. That is the specific failure this whole layer exists to prevent, which is why it prints above the area scores.
+
 ---
 
 ## 7. Hard rules
@@ -167,11 +204,11 @@ Triggers:
 
 - Kenneth calls `/board <decision>`
 - A `chairman` daily run flags a gap-to-ramp that needs a call, not more work
-- A kill condition on a live decision trips
+- `board/ledger.ps1` reports an `OVERDUE` kill check inside `/weekly`
 - A hard rule anywhere in the stack is proposed for change
 - `/weekly` surfaces the same open loop three weeks running — that's an undecided decision wearing a task's clothes
 
-Every ratified decision gets a `/decision-retro` at its kill-condition date. A board with no scoring loop is theater.
+Every ratified decision gets a `/decision-retro` at its kill-condition date, and the ledger is what makes that happen without depending on anyone remembering. A board with no scoring loop is theater; a scoring loop that runs on memory is theater with extra steps.
 
 ---
 
