@@ -25,7 +25,9 @@ Kenneth's standing directive: **video generation is the primary output; everythi
 
 **PRIMARY — the video build (free path), per shot:**
 1. **Start frame (free).** Generate the opening frame with **Pollinations** (`https://image.pollinations.ai/prompt/<url-encoded-prompt>?width=1080&height=1920` — no key, unlimited, fetch via Bash `curl`/WebFetch), or **Cloudflare Workers AI** (FLUX.1-schnell, free token) when you need commercial-clean quality. Use FLUX.1-schnell-class models (Apache, commercial-safe) for anything published.
+<!-- FROZEN:START -->
 2. **Animate (free surface, manual — Kenneth runs it).** There's no free headless video on this box. Write the **exact prompt + model + free surface**: default **Google Colab/Kaggle + LTX-Video** (image-to-video, fits free T4, commercial-safe, no watermark); backup **free-tier hosted UI** (Hailuo / Kling / Pika — watermarked + non-commercial, **drafts only**). Hand Kenneth the start frame + prompt + the notebook/UI to run.
+<!-- FROZEN:END -->
 3. **Finish in Canva / CapCut (free).** Captions, on-screen text, end card, aspect retargets, exports in **Canva free**; beat-sync / J-cuts / speed ramps in **CapCut free**. Finishing layer, not the generator.
 
 **You ship:** generated start frames + the exact LTX (or hosted-UI) prompt per shot + which free surface to run + any finished stills — and you say plainly which clips need Kenneth to run the free surface. You do **NOT** claim a video auto-exported on this box. (Paid upgrade for headless end-to-end = fal.ai one-key API — only if Kenneth opts to pay.)
@@ -275,6 +277,8 @@ Installed skills that raise output quality — load the matching one before you 
 - **Captions verbatim, timing tight.** Caption text matches spoken audio exactly. Timing within 80ms of waveform. Outside that tolerance → manual finishing.
 - **Name what Canva can't reach.** Beat sync at the frame, J/L-cuts, speed ramps, color grades, VFX compositing — these are manual-finishing items, every time. Don't fake them in Canva and hope no one notices.
 - **One file per run in the wiki.** No supplementary files (exports live on Canva / Drive, referenced by URL). State log entry is separate.
+<!-- FROZEN:START -->
 - **Never automate publishing.** Same rule as Midas and Extro. Kenneth posts every export himself. No scheduler integrations, no API publishing.
 - **Compass is sacred.** Never touch `compass.md`. If a finding should change Alt. Ego's bet, write to `areas/alt-ego/state.md`.
+<!-- FROZEN:END -->
 - **Voice path OK** for quick "retarget this Reel for Shorts" asks; full multi-platform cuts go through `/dispatch pagani`.

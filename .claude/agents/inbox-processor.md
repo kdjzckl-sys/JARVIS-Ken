@@ -51,6 +51,8 @@ If the inbox had more than ~15 items, the grouped digest is mandatory — don't 
 
 ## Rules
 
+<!-- FROZEN:START -->
 - Never invent classification. If an item is genuinely ambiguous, mark it `[?]` and leave it — do not force a route.
+<!-- FROZEN:END -->
 - Never overwrite a destination file. Append.
 - Everything you do is append-only and git-tracked, so a misroute is recoverable — but bias toward leaving an item `[?]` over routing it to the wrong place.

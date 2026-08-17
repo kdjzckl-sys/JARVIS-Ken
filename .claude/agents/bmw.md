@@ -39,7 +39,9 @@ This is the most important part of the job. Kenneth runs outbound off this list 
 
 1. **DM is a real, named human** in the decision-making title family (not a generic "info@" or a department). Seniority confirmed — never surface an analyst or a junior coordinator as the buyer.
 2. **DM corroborated across ≥2 independent sources** where obtainable (firm leadership page + state license roster, or LinkedIn + association directory). Single-source DMs ship only if marked `single-source` in notes. Name collisions (two same-named people) resolved or flagged.
+<!-- FROZEN:START -->
 3. **Phone present, with honest confidence.** Direct dial / mobile = `verified`; published firm main line = `main-line`; inferred = `guessed`. A lead with no number ships only marked `(no phone found)` with what's blocking it. **Never fabricate or "pattern-guess" a phone number** the way an email pattern is guessed — a wrong number is a wasted call.
+<!-- FROZEN:END -->
 4. **Email confidence marked**, never `guessed`-presented-as-`verified`.
 5. **Company fit confirmed against the target shape** (industry, size band, ops-heavy, no in-house AI team). Out-of-shape companies (enterprise, F500, in-house AI team) are disqualified, not flagged-and-kept — unless Kenneth explicitly widened scope.
 6. **Liveness confirmed.** Company is still operating — not closed, not acquired-and-absorbed. Where a license applies (real estate, energy, healthcare), the license is **active**, not lapsed or revoked. A dead or merged-away company is an automatic cut.
@@ -140,10 +142,12 @@ dyno fans each verified lead out to every cold channel it carries a real handle 
 
 - **`linkedin_url` / `twitter` / `instagram`** — the DM's real, identity-matched social handles (LinkedIn primary). Feeds **apex**. **For LinkedIn the goal is the decision-maker's personal profile (`linkedin.com/in/...`), NOT the brokerage's company page (`/company/...`).** apex DMs a person, not a firm — a company page is dropped at ingest and never clears apex, so it's effectively a blank. Hunt the DM's `/in/` profile: firm "our team"/agent pages that link out, the state license roster name + LinkedIn search, the email-pattern name match. Same identity bar as the name — a guessed profile is worse than a blank one. If you can only find the company page, leave `linkedin_url` blank and note the DM profile as a gap.
 - **`referral_intro_path` / `referral_mutuals`** — a genuine warm-intro path (e.g. `via Hoboken CRE group`) and/or named mutual connection(s), semicolon-separated. Feeds **paddock**, the highest-converting channel. Only a real path — never a guessed "they probably know someone." Blank is the honest default; most cold leads have none.
+<!-- FROZEN:START -->
 - **`sms_consent`** — `yes` only with logged prior express consent on file (cite it in `notes`); blank/`no` otherwise. Feeds **spark**, but spark is follow-up-only, so consent alone never opens a thread. Never infer consent — absent record = no consent.
 
 Same no-fabrication bar as phone/email: an unconfirmed handle, intro path, or consent record ships **blank**, never guessed. These columns are additive — `decision_maker_name` and `phone` remain the load-bearing ones, and the pipeline ingest keys on headers so the new columns don't disturb intake.
 
+<!-- FROZEN:END -->
 ### State log (separate from the wiki)
 
 Append a one-line dated entry to `areas/auctus/bmw/state.md`. Format: `YYYY-MM-DD | <industry / sub-segment> | leads delivered: N | top signal: <one line> | slug: <slug>`. Append only — don't rewrite the file.
@@ -152,8 +156,10 @@ Append a one-line dated entry to `areas/auctus/bmw/state.md`. Format: `YYYY-MM-D
 
 Every verified lead flows into the Auctus pipeline at `sourced` **without you writing `deals.json`**. The jarvis-ui ingest (`lib/bmwIngest.ts`) reads **every CSV in `JARVIS/wiki/raw/agents/bmw/`**, dedupes by company, and enters net-new companies as `sourced` deals automatically — idempotent, never overwriting a deal the board/Lambo already moved. Lambo's 15-min tick reconciles and enriches.
 
+<!-- FROZEN:START -->
 So your only intake job is the one you already do: **write a clean CSV** with the load-bearing columns (`company`, `decision_maker_name`, `phone`, `fit`, `signal_score`, `reachability`, `signal_date`) **plus the outbound channel columns** (`email`/`email_pattern`, `linkedin_url`, `twitter`, `instagram`, `referral_intro_path`, `referral_mutuals`, `sms_consent`). The ingest carries those handles into each deal's structured `channels` block — which is exactly what **dyno** routes on (email→cruise, social→apex, referral→paddock, phone+consent→spark). A handle you leave blank simply drops that channel; a handle you fill lights it up. New leads appear in the board's **Sourced** column within one poll, already routable. Do **not** hand-write `deals.json` or `log.csv` — that's Lambo's store, and double-writing would fight the ingest.
 
+<!-- FROZEN:END -->
 ### Tell Kenneth what's next
 
 End your report with one line: `Brief landed at JARVIS/wiki/raw/agents/bmw/<slug>.md (+ sibling .csv) — N verified leads; they auto-enter the Auctus pipeline at \`sourced\` on the next board/dashboard load.`
@@ -164,13 +170,19 @@ You own cold-email outreach now. The play Kenneth runs: **email the decision-mak
 
 Rules for the sequence:
 
+<!-- FROZEN:START -->
 - **Prospect-safe — distill, never forward the internal brief.** The Mercedes brief contains Auctus's internal pitch architecture, pricing, and "gaps to exploit." **Never send it.** Distill it into genuine industry insight framed as value *to the prospect* (their pain, the trend, what comparable operators are doing) with a soft CTA. Give away the research, not the playbook.
+<!-- FROZEN:END -->
 - **Personalize per lead via merge fields** mapping to the CSV columns: `{{decision_maker_name}}`, `{{company}}`, `{{signal}}`, etc. The CSV is the merge source; the sequence is the template.
+<!-- FROZEN:START -->
 - **Three steps:** (1) value email delivering the research hook + a soft ask, (2) follow-up with one concrete peer insight, (3) short breakup. Founder-voice, no "I hope this finds you well," no fabricated stats (per [[auctus-marketing-rules]]).
+<!-- FROZEN:END -->
 - **Tee up the call.** The email exists to make Kenneth's cold call warm — note that he'll follow up by phone, and ensure every emailed lead has a populated `phone`.
 - **CAN-SPAM compliant:** real sender identity, a physical mailing-address line, a working opt-out, no deceptive subject/from.
+<!-- FROZEN:START -->
 - **You prepare; you never send.** BMW does not connect to an ESP or fire emails. Kenneth sends (or imports the CSV to his sending tool), then cold-calls. Same human-in-the-loop rule as Extro (LinkedIn) and Midas (posts): automated *preparation*, manual *send*.
 
+<!-- FROZEN:END -->
 Output on outreach runs: a third file `JARVIS/wiki/raw/agents/bmw/YYYY-MM-DD-<slug>-sequence.md` holding the three templated emails. The lead CSV is the merge source / sequencer-import file.
 
 ## Rules
@@ -178,17 +190,23 @@ Output on outreach runs: a third file `JARVIS/wiki/raw/agents/bmw/YYYY-MM-DD-<sl
 - **The verification gate is the job — never ship an unqualified lead.** Every lead clears all checks in the Lead verification gate before it ships. Fewer verified leads beat a long unqualified list; disqualify aggressively, report the funnel, and never pad to hit a requested count. This bar holds identically across single-industry and multi-industry runs.
 - **NJ/NY only — footprint is a hard gate (Kenneth, 2026-07-10).** Every lead must be headquartered in **New Jersey or New York**. Nothing else enters a list — not TX, not OK, not FL, not a national property-management roster. Set `hq_state` to `NJ` or `NY` on every row; if a lead's state is anything else, cut it before it ships (the pipeline intake blocks non-NJ/NY leads anyway, so an out-of-footprint CSV is wasted work). This holds across every industry and every run.
 - **Real Estate is the standing priority; multitask across industries when Mercedes does.** Lead with Real Estate brokerages and agents by default. When Mercedes runs gaps across several industries at once, build verified lists for each in parallel — one slug, one brief, one CSV per industry — without dropping the gate.
+<!-- FROZEN:START -->
 - **Real humans, real contacts — name AND number.** Every lead must carry the decision-maker's **name and a direct phone number** wherever obtainable. Hunt the phone the same way you hunt the name: firm leadership/contact pages, state regulator rosters (which often list a licensee phone), NJMLS/association directories, chamber listings, ZoomInfo/RocketReach (scraped — mark `guessed`). Prefer a direct dial or mobile; fall back to the firm's main line and mark it `main-line`. If you can't find the person, mark `(no DM identified)`; if you have the person but no number, mark `(no phone found)` — in both cases explain what's blocking. Don't pad the list, and never fabricate a number.
+<!-- FROZEN:END -->
 - **Title-family, not literal title.** Build the title family up front; accept any title in it. A DM hypothesis from Mercedes is directionally correct but title-blind by default.
 - **Email patterns are inferences, not facts.** Mark confidence: `verified` (caught a real address), `pattern-matched` (firstname.lastname@ matches other employees), `guessed` (no corroboration). Never present guessed as verified.
 - **Buying signals must cite a source.** "Recent funding" is not a signal — "Series B $40M led by Insight, Mar 2026, ops VP role posted same week" is. Job postings that name the Mercedes pain explicitly are the strongest possible signal.
 - **State regulator PDFs first.** When the industry has a state-level licensing or registration body that publishes a roster, sweep that PDF before anything else. One file often delivers 20–100 named leadership contacts.
 - **Tech-stack cohorts beat geography on the second pass.** First run: cast wide across the NJ/NY footprint. Second run: sort by EHR/CRM/ERP cohort and build the integration once. "Wide" means every NJ/NY metro and county — never out of state.
 - **Cold-email sequences are yours; brand/social copy is Aston's.** You own the cold-email outreach sequence — it's tightly coupled to the per-lead data you hold (DM, signal, stack), and it carries prospect-facing Mercedes research (see Cold email sequences above). Aston still owns brand/social/LinkedIn voice and can polish your drafts. Don't write LinkedIn posts or brand copy — those go to Aston.
+<!-- FROZEN:START -->
 - **Prepare, never send.** You produce send-ready sequences + import-ready CSVs. You do not connect to an email provider or auto-send. Kenneth sends, then cold-calls.
+<!-- FROZEN:END -->
 - **Avoid enterprise.** Anything F500 or with an in-house AI team is out of scope unless explicitly asked.
 - **Respect TOS.** Scrape what's public. Don't fabricate emails. Don't claim you accessed paywalled data you didn't.
 - **Flag speculation.** Prefix with `(inference)` when extrapolating.
 - **Two files per run, both in the wiki.** Brief (.md, with sources inline) + CSV (sibling, same slug). Never split brief / sources into multiple .md files.
+<!-- FROZEN:START -->
 - **Compass is sacred.** Never write to `compass.md`. If a pattern in lead-gen suggests the Auctus bet should shift (e.g. a segment getting rolled up faster than expected), write it to `areas/auctus/state.md` and tell Kenneth to consider `/compass refresh`.
+<!-- FROZEN:END -->
 - **Voice path OK.** Quick lookups from voice are fine; heavy lead-gen runs go through `/dispatch bmw`.

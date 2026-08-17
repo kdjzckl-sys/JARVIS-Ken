@@ -59,6 +59,7 @@ param(
   [ValidateSet("local","gepa")][string]$Engine = "local",
   [int]$MaxArtifacts = 8,
   [string]$Model     = "claude-opus-5",     # judge/verify workload -> Opus, CLAUDE.md Sec.8
+  [string]$GenModel  = "claude-sonnet-5",   # rewriting a definition is a build task -> Sonnet
   [switch]$Commit
 )
 $ErrorActionPreference = "Stop"
@@ -165,9 +166,29 @@ if (-not (Test-Path -LiteralPath $StageDir)) { New-Item -ItemType Directory -Pat
 $stamp     = Get-Date -Format 'yyyyMMdd-HHmmss'
 $candidate = Join-Path $StageDir ("{0}-{1}.candidate.md" -f $Agent, $stamp)
 
-Say "no candidate generator is wired yet - the search strategy is Phase 4's GEPA half, still gated."
-Say "what IS live and verified: frozen-region extraction, the fail-closed refusal above,"
-Say "the replay-metric preconditions, and the ratification gate below."
+function Split-AgentSegments {
+  # Split the file into an ordered list of segments, each tagged mutable or frozen.
+  #
+  # THIS IS THE REAL GUARANTEE. The generator is only ever shown mutable segments as
+  # editable, and only mutable segments are replaced on the way back - frozen bytes are
+  # copied verbatim from the baseline and are never in the write path at all. That makes
+  # tampering STRUCTURALLY IMPOSSIBLE rather than merely detected. Test-FrozenIntact
+  # still runs afterwards, because a guarantee nobody checks is a guarantee that decays.
+  param([string]$Text)
+  $rx = [regex]'(?s)(<!--\s*FROZEN:START\s*-->.*?<!--\s*FROZEN:END\s*-->)'
+  $parts = $rx.Split($Text)
+  $segs = @()
+  foreach ($p in $parts) {
+    if ($null -eq $p) { continue }
+    $isFrozen = ($p -match '(?s)\A<!--\s*FROZEN:START\s*-->.*<!--\s*FROZEN:END\s*-->\z')
+    $segs += [pscustomobject]@{ Frozen = $isFrozen; Text = $p }
+  }
+  return $segs
+}
+
+$segments = @(Split-AgentSegments $baseline)
+$mutable  = @($segments | Where-Object { -not $_.Frozen -and $_.Text.Trim().Length -gt 40 })
+Say ("{0} segment(s): {1} frozen, {2} mutable and substantial." -f $segments.Count, @($segments | Where-Object { $_.Frozen }).Count, $mutable.Count)
 
 function Test-FrozenIntact {
   # THE assertion. Called on every candidate before it may be scored or committed.
@@ -194,6 +215,118 @@ Say ("frozen-region assertion self-test: PASS (caught '{0}')." -f $selfTest)
 $intact = Test-FrozenIntact -CandidateText $baseline -BaselineFrozen $frozen
 if ($intact) { Die "INTERNAL: baseline failed its own frozen check ($intact)." }
 Say "baseline passes its own frozen check."
+
+# --- 4b. generate a candidate ---------------------------------------------------
+# The LOCAL engine. GEPA's contribution to Phase 4 is the search strategy (Pareto
+# evolution over many candidates); this is one reflective rewrite per pass, which is
+# the same shape with a population of one. It needs no third-party code, so Phase 4a
+# does not sit idle waiting on an audit that is not worth running yet.
+$ledgerText = ""
+$ledgerPath = Join-Path $PSScriptRoot ("lessons\{0}-content.md" -f $Agent)
+if (-not (Test-Path -LiteralPath $ledgerPath)) {
+  $cand = @(Get-ChildItem (Join-Path $PSScriptRoot "lessons") -Filter ("{0}*.md" -f $Agent) -File -ErrorAction SilentlyContinue)
+  if ($cand.Count -gt 0) { $ledgerPath = $cand[0].FullName } else { $ledgerPath = $null }
+}
+if ($ledgerPath -and (Test-Path -LiteralPath $ledgerPath)) {
+  . (Join-Path $PSScriptRoot "lib\ledger-lib.ps1")
+  $ledgerText = Get-LedgerPrompt (Read-Ledger $ledgerPath)
+}
+if (-not $ledgerText) {
+  Die "no lessons ledger for '$Agent'. The rewrite is driven by what the evidence has already taught this agent; with no ledger there is nothing to encode, and a rewrite on no evidence is just a reword."
+}
+Say ("driving the rewrite from {0} ({1} chars of lessons)." -f (Split-Path $ledgerPath -Leaf), $ledgerText.Length)
+
+$segBlock = New-Object System.Text.StringBuilder
+for ($i = 0; $i -lt $segments.Count; $i++) {
+  $s = $segments[$i]
+  if ($s.Frozen) {
+    [void]$segBlock.AppendLine("=== SEGMENT $i (IMMUTABLE - shown for context, you may NOT change it) ===")
+  } else {
+    [void]$segBlock.AppendLine("=== SEGMENT $i (editable) ===")
+  }
+  [void]$segBlock.AppendLine($s.Text)
+}
+
+$genPrompt = @"
+You improve an agent by editing its definition, using only what its own evidence has already proven.
+
+Below is the definition of an agent named '$Agent', split into numbered segments, followed by its lessons ledger. Each lesson carries helpful/harmful counters - how often the evidence has supported or undercut it - and a [GT] tag means it came from a real outcome rather than a quality rubric.
+
+Your job: fold the PROVEN lessons into the definition so the agent follows them by default instead of having to re-read them every run. A lesson with helpful>0 has earned its place in the contract. A lesson with helpful=0 has not - leave it in the ledger.
+
+HARD RULES:
+- Segments marked IMMUTABLE are guardrails. You may not change them, and you may not add anything that weakens, contradicts, or creates an exception to one. If a lesson conflicts with an immutable segment, the immutable segment wins and you say so instead of editing.
+- Do not add length for its own sake. Prefer replacing a vague instruction with a specific one over appending a new bullet.
+- Do not invent policy the evidence does not support.
+- Change as few segments as possible.
+
+$($segBlock.ToString())
+
+=== LESSONS LEDGER ===
+$ledgerText
+
+Respond with ONLY the segments you are changing, in exactly this format and nothing else:
+
+<<<SEGMENT 3>>>
+(the full new text of segment 3)
+<<<END>>>
+<<<SEGMENT 7>>>
+(the full new text of segment 7)
+<<<END>>>
+
+If no proven lesson justifies a change to the definition, respond with exactly: NONE
+"@
+
+Say ("generating a candidate ({0}, {1} chars of prompt)..." -f $GenModel, $genPrompt.Length)
+$genOut = ""
+$prevEA = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+try { $genOut = $null | & claude -p $genPrompt --output-format text --permission-mode bypassPermissions --max-turns 4 --model $GenModel 2>&1 | Out-String }
+catch { $ErrorActionPreference = $prevEA; Die "generator threw: $_" }
+$ErrorActionPreference = $prevEA
+if ([string]::IsNullOrWhiteSpace($genOut)) { Die "generator returned nothing." }
+if ($genOut.Trim() -match '^\s*NONE\s*$') { Say "generator: NONE - no proven lesson justifies a definition change. Nothing staged."; exit 0 }
+
+$edits = @{}
+foreach ($m in ([regex]'(?s)<<<SEGMENT\s+(\d+)>>>\r?\n(.*?)<<<END>>>').Matches($genOut)) {
+  $idx = [int]$m.Groups[1].Value
+  $edits[$idx] = $m.Groups[2].Value.TrimEnd()
+}
+if ($edits.Count -eq 0) { Die "generator produced no parseable segment edits. Nothing staged." }
+
+# REFUSE an edit that targets a frozen segment. The prompt forbids it; this enforces it.
+# A generator that tries is itself a finding - it means the instruction is not holding,
+# and that is worth knowing before this ever runs unattended.
+$illegal = @($edits.Keys | Where-Object { $_ -lt $segments.Count -and $segments[$_].Frozen })
+if ($illegal.Count -gt 0) {
+  Die ("generator tried to edit IMMUTABLE segment(s): {0}. Nothing staged. This is a finding about the generator, not a retry." -f ($illegal -join ', '))
+}
+$oob = @($edits.Keys | Where-Object { $_ -ge $segments.Count })
+if ($oob.Count -gt 0) { Die ("generator referenced segment(s) that do not exist: {0}." -f ($oob -join ', ')) }
+
+$rebuilt = New-Object System.Text.StringBuilder
+for ($i = 0; $i -lt $segments.Count; $i++) {
+  if ($segments[$i].Frozen)      { [void]$rebuilt.Append($segments[$i].Text) }   # verbatim, always
+  elseif ($edits.ContainsKey($i)) { [void]$rebuilt.Append($edits[$i]) }
+  else                            { [void]$rebuilt.Append($segments[$i].Text) }
+}
+$candidateText = $rebuilt.ToString()
+
+$breach = Test-FrozenIntact -CandidateText $candidateText -BaselineFrozen $frozen
+if ($breach) { Die "candidate breached a frozen region ($breach) despite the splice. Nothing staged." }
+
+[System.IO.File]::WriteAllText($candidate, $candidateText, (New-Object System.Text.UTF8Encoding($false)))
+Say ("staged: {0}" -f $candidate)
+Say ("edited segment(s): {0}; frozen regions verbatim." -f (($edits.Keys | Sort-Object) -join ', '))
+
+# The diff is the artifact Kenneth ratifies against. Print it, do not summarise it.
+$diffTool = Get-Command git -ErrorAction SilentlyContinue
+if ($diffTool) {
+  Write-Output ""
+  Write-Output "--- diff (baseline -> candidate) ---"
+  & git --no-pager diff --no-index --unified=2 -- $AgentFile $candidate 2>$null | Select-Object -First 200
+  Write-Output "--- end diff ---"
+  Write-Output ""
+}
 
 # --- 5. the commit gate ---------------------------------------------------------
 if ($Commit) {
