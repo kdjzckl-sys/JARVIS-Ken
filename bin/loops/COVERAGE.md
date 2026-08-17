@@ -59,8 +59,26 @@ Same as `altego-mobile`. stark build loop, deterministic gate, ledger `rev-engin
 ### wall-street-os
 
 Same as `altego-mobile`. stark build loop, deterministic gate. **Ledger genuinely
-missing** — it is a real gap and it gets one on its first reflection pass; recorded
-here so it is not mistaken for a deliberate exemption.
+missing, and now explained rather than assumed:** it has no goal file in `goals/`, so
+`reflect-all.ps1` lane 2 never sees it. It gets a ledger when it gets a goal with an
+`artifact:` field. Recorded here so it is not mistaken for a deliberate exemption.
+
+### reflect-all lane 2 was covering nothing (found 2026-08-16)
+
+Not a loop, but it belongs here because it silently broke the whole operational lane.
+
+`reflect-all.ps1` lane 2 iterates active goals and processes any that declare an
+`artifact:` field. **Zero goals declared one.** The lane has therefore processed nothing
+since it was written — the `for` loop ran, matched nothing, and printed nothing, so it
+looked identical to a lane with no work. This is the fourth inert mechanism found in this
+build, after three inert cron installers.
+
+Fixed by adding `artifact:` to the two active goals that have a real prose artifact and
+are not already covered elsewhere: `career-pipeline` -> `areas/career/apply-queue.md`,
+`network-outreach` -> `JARVIS/wiki/raw/agents/extro`. The other four active goals are
+deliberately left without one: `auctus-content` and `auctus-content-quality` are already
+lane 1 (aston), `auctus-pipeline` is a dyno decision lane whose output is JSON with no
+prose to distill, and `ultralearning`'s owner (ford) is covered by lane 1c.
 
 ### ultron
 
@@ -116,11 +134,29 @@ the floor, so it correctly has not written one.
 
 ### studio-content-engine
 
-**pagani loop — rubric available but not wired.** `ferrari-content.rubric.json` is the
-declared reuse target (EVAL-STANDARD.md); repointing it is the Phase 3a work. Ledger
-`studio-content-engine.md` exists. Store is the shared `areas/content/altego` lane,
-which is empty until Kenneth posts — same blocker as every content lane, and it is not
-solvable in code.
+**pagani loop — rubric reuse now WIRED (2026-08-16).** `ferrari-content.rubric.json` is
+the declared reuse target (EVAL-STANDARD.md) and `reflect-all.ps1` lane 1c now runs it
+against `JARVIS/wiki/raw/agents/pagani/`, writing `lessons/pagani-briefs.md`. Ledger
+`studio-content-engine.md` also exists. Store is the shared `areas/content/altego` lane,
+which is empty until Kenneth posts — same blocker as every content lane, not solvable in
+code.
+
+### the six rubric-reuse agents (mercedes / bugatti / spotter / vision / midas / pagani)
+
+Wired 2026-08-16 into `reflect-all.ps1` lane 1c. All six write real briefs to
+`JARVIS/wiki/raw/agents/<agent>/`, so the rubric has something to score. They get rubric
++ ledger (`lessons/<agent>-briefs.md`); the outcome-store third is the verify-claims
+wiring and is still open.
+
+**They are NOT given loop configs.** These agents are dispatched on demand, not looped,
+and standing up six autonomous loops to satisfy a coverage checkbox would add scheduled
+burn for nothing.
+
+**Cost is ~$0 on an idle night.** `reflect.ps1` now fingerprints the newest artifact
+(name + size + mtime) and no-ops without a model call when it has not changed. These six
+produce a brief every few days, so most nights all six skip for free. Without that guard
+this would have been six standing Sonnet calls a night to re-read unchanged files and
+correctly answer NONE.
 
 ### lambo
 

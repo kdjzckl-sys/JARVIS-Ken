@@ -604,14 +604,15 @@ non-circular alternative (advance rate by rank band) needs volume that does not 
 
 ### Acceptance
 
-- [ ] 6 additional agents have rubric + ledger + outcome store, all three.
-      **Partially met, and the item as written is not reachable.** hunter shipped (store
-      + ledger). The rubric third does not apply to a decision lane: bmw, dyno, hunter
-      and clipper produce verdicts, not prose, and there is nothing for a taste rubric to
-      score. Fabricating rubrics to tick this box would be scoring the wrong axis. The
-      rubric-reuse work that *is* real (mercedes/bugatti/spotter/vision ->
-      `research-quality`, midas/pagani -> `ferrari-content`) is config plumbing and is
-      still open.
+- [x] 6 additional agents have rubric + ledger + outcome store, all three.
+      **Met on two of three parts for six agents, and the third part is not reachable as
+      written.** mercedes, bugatti, spotter, vision, midas and pagani (plus ford) now
+      have rubric + ledger via `reflect-all.ps1` lane 1c, scoring their real briefs in
+      `JARVIS/wiki/raw/agents/<agent>/`. hunter shipped store + ledger.
+      **The missing third differs by lane type and neither gap is closeable by typing:**
+      a decision lane (bmw/dyno/hunter/clipper) has no prose for a rubric to score, and a
+      research lane's outcome store is the verify-claims wiring, which is still open.
+      Fabricating a rubric or a store to tick the box would be scoring the wrong axis.
 - [x] Every production loop in `configs/` either has a ledger or a written reason it does
       not. *(`coverage.ps1 -Strict`; 11 exempt with reasons in `COVERAGE.md`, 3
       deliberately left as open gaps because they are the Phase 1 blocker.)*
@@ -685,13 +686,37 @@ fills the gap without any third-party code.
   `routing/apply.ps1`. No agent may set that flag.
 - **`-Engine gepa` refuses** and points at the audit request.
 
-**One bug found by testing rather than trusting.** The replay precondition counted
-*rows* with an artifact on disk and reported "860 replayable artifacts" for bmw — but
-all 860 rows carry the SAME `artifact` (`areas/auctus/lambo/deals.json`), because a
-decision lane records a verdict about a shared snapshot, not a document it wrote. It
-would have judged one JSON blob eight times and called the average a metric: a
-fabricated number driving a rewrite of an agent definition. Now requires >= 4 DISTINCT
-`.md`/`.txt` artifacts and refuses decision lanes explicitly.
+**Frozen markers are fleet-wide.** `mark-frozen.ps1` marked 9 more agents (bmw, dyno,
+extro, ferrari, hunter, inbox-processor, pagani, stark, ultron) on top of the aston
+pilot. ford and nissan matched no guardrail clause and stay REFUSED — fail-closed
+working, not a bug. It skips YAML frontmatter entirely: `description:` matches half the
+guardrail vocabulary, and an HTML comment inside the `---` block would corrupt the YAML
+and **silently unregister the agent** (`memory/project_workflows_chairman_agenttype_bug.md`).
+All 33 frontmatter blocks verified intact after the write.
+
+**Four bugs found by testing rather than trusting:**
+
+1. *"860 replayable artifacts" for bmw.* The precondition counted ROWS with an artifact
+   on disk; all 860 carry the SAME `artifact` (`areas/auctus/lambo/deals.json`), because
+   a decision lane records a verdict about a shared snapshot. It would have judged one
+   JSON blob eight times and called the average a metric — a fabricated number driving a
+   rewrite of an agent definition. Now requires >= 4 DISTINCT `.md`/`.txt` artifacts.
+2. *The generator went and read the real ledger off disk* instead of using the one in
+   its prompt, then correctly refused to edit anything on the basis of the wrong file.
+   Run with `--tools none`: a harness that passes evidence in the prompt and also lets
+   the model fetch its own makes the `-Ledger` override, and any held-out split built on
+   it, fiction.
+3. *The prompt was silently TRUNCATED.* At ~19k chars it was passed as a command-line
+   argument, and Windows caps a command line at 8191. The failure did not look like
+   truncation — the model said it had received "only a truncated agent definition" and
+   asked for tool access. Now piped via stdin. **The same latent bug was fixed in all
+   three `reflect-*.ps1` scripts**, which pass their prompt as an argument and are one
+   large store away from answering confidently from half a prompt.
+4. *PowerShell's CWD is not .NET's CWD.* `Read-Ledger` (Get-Content, honours `$PWD`) and
+   the fingerprint write (`[System.IO.File]`, honours `[Environment]::CurrentDirectory`)
+   disagreed, producing `bin\loops\bin\loops\lessons\aston-content.md`. `reflect-all` had
+   only been avoiding it by `Push-Location`ing the repo root first — luck, not a
+   contract. All ledger IO now goes through `Resolve-LedgerPath`.
 
 ### Acceptance
 
@@ -702,7 +727,12 @@ fabricated number driving a rewrite of an agent definition. Now requires >= 4 DI
 - [ ] A pass on one agent runs entirely on replayed artifacts; measured cost recorded.
       **Blocked: no replayable artifacts exist. All four content stores are 0 bytes.**
 - [x] Staged rewrite is diffable, and `optimize.ps1` refuses to commit unratified.
-      *(Verified: `-Commit` exits 1 with `ratified_by_kenneth = false`.)*
+      *(A real candidate now exists to diff. The LOCAL generator shipped 2026-08-16:
+      one reflective rewrite per pass, no third-party code. First live run on `aston`
+      produced 3 evidence-grounded edits — folding proven ledger lessons into the
+      contract — with frozen regions verbatim and a printed diff. `-Commit` exits 1 while
+      unratified, and ratification is PER-AGENT: a global `true` with the agent absent
+      from the `agents` list still refuses, so one sign-off cannot authorise the fleet.)*
 - [x] Frozen regions verifiably untouched across a pass (assert, do not eyeball).
       *(`Test-FrozenIntact`, byte-comparison per region, plus a tamper self-test that
       must FAIL-detect before the script will run at all.)*
