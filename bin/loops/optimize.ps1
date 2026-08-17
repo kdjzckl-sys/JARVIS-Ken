@@ -138,11 +138,25 @@ if ($Mode -eq 'replay') {
     if ([string]::IsNullOrWhiteSpace($t)) { continue }
     try { $rows += ($t | ConvertFrom-Json) } catch { }
   }
-  $withArtifact = @($rows | Where-Object { $_.artifact -and (Test-Path -LiteralPath (Join-Path $RepoRoot ([string]$_.artifact))) })
-  if ($withArtifact.Count -eq 0) {
-    Die ("store has {0} row(s) but 0 replayable artifacts on disk. The replay metric needs the artifact TEXT, not just the verdict - a decision lane (bmw/dyno/hunter) records a judgment with no prose to re-judge, so it cannot drive a rubric rewrite. Point -Store at a content lane." -f $rows.Count)
+  # DISTINCT artifacts, and they must be prose. Counting rows here is the trap: bmw
+  # has 860 rows whose `artifact` is the SAME file (areas/auctus/lambo/deals.json) on
+  # every single one, because a decision lane records a verdict about a shared
+  # snapshot, not a document it wrote. Counting rows reported "860 replayable
+  # artifacts" and would have judged one JSON blob eight times and called the average
+  # a metric - a fabricated number driving a rewrite of an agent definition.
+  $paths = @{}
+  foreach ($r in $rows) {
+    $a = [string]$r.artifact
+    if (-not $a) { continue }
+    if ([IO.Path]::GetExtension($a) -notin @('.md','.txt')) { continue }   # prose only; a judge cannot score a data file
+    $full = Join-Path $RepoRoot $a
+    if (Test-Path -LiteralPath $full) { $paths[$a] = $full }
   }
-  Say ("{0} replayable artifact(s) of {1} row(s); would judge up to {2}." -f $withArtifact.Count, $rows.Count, $MaxArtifacts)
+  $distinct = $paths.Count
+  if ($distinct -lt 4) {
+    Die ("store has {0} row(s) but only {1} distinct prose artifact(s) on disk. The replay metric re-judges DOCUMENTS the agent wrote; a decision lane (bmw/dyno/hunter) records verdicts about a shared snapshot and has nothing to re-judge. Point -Store at a content lane with at least 4 distinct .md artifacts." -f $rows.Count, $distinct)
+  }
+  Say ("{0} distinct prose artifact(s) across {1} row(s); would judge up to {2}." -f $distinct, $rows.Count, $MaxArtifacts)
   if (-not $Rubric -or -not (Test-Path -LiteralPath $Rubric)) { Die "replay needs -Rubric (the metric function is eval-gate.ps1 + a rubric)." }
 }
 

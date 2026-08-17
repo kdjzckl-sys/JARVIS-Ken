@@ -68,15 +68,22 @@ try {
        what = "whether a clipping is worth ingesting into the wiki"
        store  = "areas\learning\clipper\performance.jsonl"
        ledger = "bin\loops\lessons\clipper-ingest.md" }
+    @{ lane = "hunter"
+       what = "whether Kenneth is eligible for a role and it is worth a packet"
+       store  = "areas\learning\hunter\performance.jsonl"
+       ledger = "bin\loops\lessons\hunter-sourcing.md" }
   )
   # CAPTURE BEFORE REFLECT. clipper's outcomes resolve from the wiki artifact trail,
   # and a resolver that runs AFTER the reflector means every lane reflects on
   # yesterday's evidence - the fingerprint then reads "unchanged" and the pass
   # no-ops on signal that arrived hours earlier. dyno/bmw already capture in
   # dyno-pass.ps1 for the same reason; clipper has no such cycle of its own.
-  $GtClipper = Join-Path $PSScriptRoot "gt-clipper.ps1"
-  Write-Output "reflect-all[decision]: clipper - resolving outcomes from the wiki trail"
-  & powershell -NoProfile -ExecutionPolicy Bypass -File $GtClipper
+  # hunter captures AND resolves in one pass (role files are both the decision record
+  # and the verdict record), so it runs here rather than on a lane cycle of its own.
+  foreach ($cap in @("gt-clipper.ps1","gt-hunter.ps1")) {
+    Write-Output ("reflect-all[decision]: {0} - capture/resolve" -f $cap)
+    & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot $cap)
+  }
 
   foreach ($d in $DecisionLanes) {
     Write-Output ("reflect-all[decision]: {0} - ground-truth" -f $d.lane)

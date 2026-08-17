@@ -3,16 +3,28 @@
 Companion to `LOOPING.md` (how to loop) and `EVAL-STANDARD.md` (when a loop may go
 green). This spec says **how an agent gets better at its job over time**.
 
-Status: **Phase 1 substantially COMPLETE — the seam is firing and has produced lessons.**
-1,724 rows across 7 stores. Three non-content lanes run the full produce -> act -> outcome
-cycle with no human step, and `lessons/bmw-sourcing.md` holds the first two `[GT]` lessons
-this repo has ever emitted. **One acceptance item remains open and cannot be closed by
-code:** the four content stores stay empty until Kenneth posts (the register path is now
-one step, `/posted`) and reports what it booked. See Phase 1 -> Progress.
+Status as of **2026-08-16**:
 
-Phase 2 is unblocked by the "measured result, not a green checkbox" rule in Sec.4 — but
-read the caveat first: every measured outcome today is a **proxy** (`dyno-heuristic-gate`),
-not market truth. Phases 2-4 remain spec only. Kenneth ratifies before each phase starts.
+| Phase | State |
+|---|---|
+| 1 — signal | **COMPLETE except one item only Kenneth can close.** 1,772 rows / 8 stores. |
+| 2 — curate | **SHIPPED.** Ledgers are governed artifacts: ids, counters, delta merge, evidence-based retirement, `[GT]` precedence enforced in code. |
+| 3a — coverage | **SHIPPED (partial, honestly reported).** hunter wired; `coverage.ps1` + `COVERAGE.md` make every gap either wired or explained. |
+| 3b — Agent-Reach | **STAGED, NOT INSTALLED.** `docs/PHASE3B-AGENT-REACH-AUDIT-REQUEST.md`. |
+| 4 — optimize | **SAFETY SCAFFOLDING LIVE, generator STAGED.** `optimize.ps1` refuses unratified commits and fail-closes on unmarked agents. GEPA gated: `docs/PHASE4-GEPA-AUDIT-REQUEST.md`. |
+
+**The one open item, unchanged and uncloseable by code:** the four content stores stay
+0 bytes until Kenneth posts and runs `/posted`. Everything downstream of a content lane
+— the replay metric in Phase 4, the only non-proxy outcome in the fleet — is blocked on
+it. `coverage.ps1` deliberately reports those three loops as unexplained gaps rather
+than exempting them, so the report keeps pointing at the real blocker.
+
+**Read every measured number with its label on.** Every outcome in the fleet today is a
+proxy: `dyno-heuristic-gate` (bmw), `wiki-artifact-trail` (clipper), `role-file-verdict`
+(hunter). Better than an internal rubric, weaker than a booked call. The reflectors are
+told so in their prompts. Phases 2-4 were built on Kenneth's explicit call to proceed on
+proxy evidence, overriding the serial rule in Sec.4 — recorded here because that
+decision is load-bearing for how much the resulting lessons are worth.
 
 ---
 
@@ -342,9 +354,49 @@ to cross the floor immediately. Option (c) is fastest but `backfill` takes expli
 values only and refuses to infer — a fabricated row would teach the loop a lie that
 then OVERRIDES judge-taste lessons, so it needs Kenneth's real dates and outcomes.
 
+**Shipped 2026-08-16 — clipper stops recording and starts measuring.**
+
+clipper had been recording since 2026-08-15 and measuring nothing: 10 rows, 0 resolved.
+A lane that only records sits below the emit floor forever while reading as "covered".
+
+- `gt-clipper.ps1` — the join is direct (a clipping's source-id IS its wiki page's
+  filename). Four states carry signal: `skip|defer|flagged` + a page now exists -> **0**
+  (a human ingested what clipper declined); `ingest` + no page -> **0** (false-green —
+  the same class that marked four clippings ingested on 2026-08-14 while writing
+  nothing, and it is free to detect here); `ingest` + page cited by a LATER independent
+  page -> **1**; `defer|flagged` + no page + the inbox line is gone -> **1** (reviewed
+  and dropped).
+- **Two rules refused, each for a reason.** *"skip + still no page after N days -> right"*
+  is SILENCE, not evidence — Kenneth may never have looked, and paying clipper a win for
+  a clipping nobody read teaches it that skipping is free. *"ingest + page exists ->
+  right"* is CIRCULAR — clipper created that page.
+- **The consequence is load-bearing and is declared in the data.** A `skip` can only ever
+  be *disproven* automatically, so the auto-measured population skews toward duds. Every
+  auto-resolved row carries `outcome_source = "wiki-artifact-trail"`. Without that label
+  the reflector would learn "clipper skips too much" from a sampling artifact.
+- `gt-answer.ps1` — **the missing reply button.** gt-status has surfaced overdue rows in
+  the morning brief since 2026-08-15 and there was no way to answer one.
+  `gt-answer.ps1 list | right | wrong -Id <prefix>` closes it, lane-generic, and refuses
+  an ambiguous id prefix rather than guessing — stamping the wrong row writes a `[GT]`
+  lesson from evidence about a different decision. A nag with no one-step answer is the
+  same design defect that kept these stores at 0 bytes: recording was made *possible*
+  rather than *easy*, so it never happened.
+- Both wired into `reflect-all.ps1` as a capture step that runs BEFORE reflection — a
+  resolver running after the reflector means every lane reflects on yesterday's evidence
+  and the fingerprint then reads "unchanged".
+
+**Today clipper resolves 0 rows automatically, and that is the correct output**: 9 skips
+with no page (silence, refused) and 1 ingest not yet cited. The lane now measures the
+moment any of those four events happens — and Kenneth can settle the 9 skips himself in
+one line each. One of them is worth a look: clipper skipped *"Stripe Clinches over $7B
+Deal to Buy AI Firm OpenRouter"*, which is AI-infra M&A landing squarely in both the
+Auctus and the IB-internship lanes.
+
 ### Acceptance
 
 - [x] Overdue-outcome line appears in the morning brief and clears when answered.
+      *(And is now ANSWERABLE — `gt-answer.ps1`, 2026-08-16. The line named a question
+      with no verb behind it for a day.)*
 - [ ] Every one of the 4 existing `performance.jsonl` stores has >=1 real row.
       *(0/4 — all four are content lanes. The register path now exists end-to-end
       (`/posted` for hand-posted, `logPostedReel` for the cockpit); the first row lands
@@ -409,15 +461,67 @@ one purely on age.
 5. **Ledger is Kenneth-editable and git-versioned.** Unchanged from today — this is a
    feature, not an accident. Hand edits survive the next curate pass.
 
+### Shipped 2026-08-16
+
+- `lib/ledger-lib.ps1` — parse/serialize/merge/retire. The line format keeps the
+  ledgers hand-editable and git-diffable:
+  `- [les-00007] helpful=5 harmful=0 seen=2026-08-16 [GT] [2026-08-14] <text>`
+- `curate.ps1` — applies deltas, then deterministic retirement.
+- `migrate-ledgers.ps1` — 24 lessons across 10 ledgers, 0 lost.
+- `reflect.ps1`, `reflect-gt.ps1`, `reflect-gt-decisions.ps1` all rewired to emit
+  deltas. **They no longer write ledgers at all** — `curate.ps1` is the single writer.
+- Retired lessons move to a `## Retired` section instead of vanishing, and the dedup
+  check reads them. Previously a lesson evicted at cap was re-derived by the next run,
+  every run, forever.
+
+**Deviation from this spec, deliberate: there is no Haiku curator call.** The cost model
+below budgets one. Applying ADD/REINFORCE/CONTRADICT/RETIRE to a parsed ledger is string
+handling with a total order over outcomes — there is no judgment left once the reflector
+has named the target id. CLAUDE.md §8: check Class C (no LLM at all) FIRST, it is the
+cheapest route in the catalog. The judgment that *is* real — "is this a restatement of
+les-00003?" — stays with the reflector, which already has both the evidence and the
+ledger in context. **Marginal cost is one Sonnet call, not two: ~$0.02-0.04, not
+$0.05-0.10.**
+
+**Two defects found by running it rather than trusting it:**
+
+1. *The curator ate prose.* `propsignal-enterprise.md` opens with a status checklist
+   (`- P0 (org provisioning...): DONE`). The parser read all seven as lessons and would
+   have RELOCATED them out of their section on the first write — destroying the document
+   while the round-trip check passed, because that check compared lesson *text*, not
+   position. Fixed two ways: a `- ` line is only a lesson below the lessons heading or if
+   self-identifying (`- [les-…]` / `- [2026-08-14]`), and the migration now runs a
+   line-level containment check over the actual bytes.
+2. *Half the ledgers are not bullets at all.* altego-beta, pagani, propsignal, rev-engine
+   and studio-content-engine are `## heading` + paragraphs + fenced code. Flattening
+   those into one-liners is the same mangling that already bit reflect-gt-decisions, so
+   the migration extracts **one governable claim** per section (the bolded claim these
+   files already use) and leaves every original byte in place above the list. The bullet
+   is a governed pointer; the prose remains the full text.
+
 ### Acceptance
 
-- [ ] All 9 existing ledgers migrated to the id + counter format with no lesson lost.
-- [ ] A curate pass applies a REINFORCE without rewriting unrelated lines (verify by diff).
-- [ ] A lesson with `harmful>helpful` is retired automatically; a 6-month-old lesson with
+- [x] All existing ledgers migrated to the id + counter format with no lesson lost.
+      *(10 ledgers, 24 lessons in / 24 out, 0 aborts, verified by round-trip parse AND
+      byte-level line containment.)*
+- [x] A curate pass applies a REINFORCE without rewriting unrelated lines.
+      *(Verified by `Compare-Object`: exactly two lesson lines changed — the REINFORCE
+      target and one auto-retired `harmful>helpful` row. Every other line byte-identical.)*
+- [x] A lesson with `harmful>helpful` is retired automatically; a 6-month-old lesson with
       `helpful=9 harmful=0` is NOT retired at cap.
-- [ ] A `[GT]` lesson contradicting a judge-taste lesson retires the judge-taste one.
+      *(Fixture: les-00003 retired on evidence; les-00001 (seen 2026-02-10, helpful=9)
+      survived a cap of 6 while five unproven recent lessons were evicted. Eviction ranks
+      on score, then oldest `seen` — age alone never evicts a proven lesson.)*
+- [x] A `[GT]` lesson contradicting a judge-taste lesson retires the judge-taste one.
+      *(`CONTRADICT` with `-FromGt` against a non-GT target retires it outright, no
+      counter race. The ledger headers have claimed this in prose for months; it is now
+      code.)*
 - [ ] Ledger token cost per agent stays under a stated cap (measure with `count_tokens`,
-      not estimate).
+      not estimate). **Cap stated: 1,500 input tokens per ledger per run.** `ledger-tokens.ps1`
+      is written and measures the *agent's view* (active lessons only). **NOT RUN — no
+      `ANTHROPIC_API_KEY` on this box, and it deliberately has no chars/4 fallback.** An
+      estimate wearing a measurement's label is the same failure class as a proxy outcome
+      recorded without its label. Run it when a key is available; `count_tokens` is free.
 
 **Cost:** ~2 extra calls per agent run — Reflector (Sonnet 5) + Curator (Haiku, `effort:
 low`), per the routing law in CLAUDE.md Sec.8. Estimated $0.05-0.10 marginal per run;
@@ -472,12 +576,48 @@ fan-out before anything executes. This is the same shape Ultron already ruled NO
 zero-config subset is separable from that fan-out. **If it is not separable, Phase 3b is
 dropped and Phase 3a ships alone.** Reach is a nice-to-have; the coverage work is not.
 
+### Shipped 2026-08-16
+
+- `gt-hunter.ps1` — the career lane. **43 rows, 4 measured.** Hunter is judged on its
+  ELIGIBILITY CALL, not on whether Kenneth got the job: `eligible=yes + applied` -> 1,
+  `eligible=yes + killed` -> 0, `eligible=no + killed` -> 1, `eligible=no + applied` -> 0.
+  That middle case is a real error class this lane has already committed — the
+  2026-07-13 monitor put Jane Street FOCUS in Tier 1 when it is first-years only.
+  `eligible=unclear` never scores: hunter deliberately declined to decide, and scoring a
+  refusal to decide teaches it to guess.
+- `coverage.ps1` + `COVERAGE.md` — the layer above gt-status. gt-status asks "is signal
+  flowing in this store"; coverage asks "does this loop have a store at all, and if not
+  has anybody written down why". `-Strict` exits 1 on any unexplained gap. Now in the
+  morning brief next to the ground-truth line.
+
+**The honest read it produced: 0 of 14 production loops have all three parts.** Eleven
+now carry a written reason (build loops whose gate is deterministic; routing lanes with
+nothing prose-shaped to score). Three do not, on purpose — the content lanes, whose
+stores are the one thing code cannot fix.
+
+**lambo was NOT wired, and the reasoning is the useful part.** Its judgment is deal
+prioritization. "A high-ranked deal advanced a stage" is **circular** — the rank decides
+which deals Kenneth works, so advancement is caused by the verdict rather than evidence
+about it. That is exactly the rule this spec already rejected for dyno. The
+non-circular alternative (advance rate by rank band) needs volume that does not exist:
+860 deals, 1 at proposal. It gets wired when the far end of the funnel has volume.
+
 ### Acceptance
 
 - [ ] 6 additional agents have rubric + ledger + outcome store, all three.
-- [ ] Every production loop in `configs/` either has a ledger or a written reason it does not.
+      **Partially met, and the item as written is not reachable.** hunter shipped (store
+      + ledger). The rubric third does not apply to a decision lane: bmw, dyno, hunter
+      and clipper produce verdicts, not prose, and there is nothing for a taste rubric to
+      score. Fabricating rubrics to tick this box would be scoring the wrong axis. The
+      rubric-reuse work that *is* real (mercedes/bugatti/spotter/vision ->
+      `research-quality`, midas/pagani -> `ferrari-content`) is config plumbing and is
+      still open.
+- [x] Every production loop in `configs/` either has a ledger or a written reason it does
+      not. *(`coverage.ps1 -Strict`; 11 exempt with reasons in `COVERAGE.md`, 3
+      deliberately left as open gaps because they are the Phase 1 blocker.)*
 - [ ] (3b, conditional) Ultron audit returns GO; install is SHA-pinned; `agent-reach doctor`
       shows only zero-config backends active and no credential file at `~/.agent-reach/config.yaml`.
+      **Audit request written and staged — nothing fetched or executed.**
 - [ ] (3b, conditional) At least one content brief cites a real observed outcome.
 
 **Cost:** ledger + reflection cost scales linearly with agents wired. Reach adds $0 API cost
@@ -526,16 +666,48 @@ prompts. Optimizing the mechanism rather than the content is where compounding l
 last because optimizing a curator that has been merging unvalidated bullets just makes it
 better at being wrong faster.
 
+### Shipped 2026-08-16 — the safety half, without the third-party half
+
+`optimize.ps1` exists and every gate in it is live and tested. What it does NOT have is
+a candidate generator; that is GEPA's job and GEPA is gated. This ordering is deliberate:
+if the audit returns NO-GO, the scaffolding stands and a hand-written mutation operator
+fills the gap without any third-party code.
+
+- **Frozen regions are fail-closed, not opt-in.** An agent file with no
+  `<!-- FROZEN:START -->` marker is REFUSED outright. "Optimize everything not explicitly
+  protected" means every agent added in future is unprotected by default and the failure
+  is silent. Markers applied to the `aston` pilot (2 regions, 283 protected chars).
+- **The assertion self-tests on every run.** Each run tampers with a copy of region 1 and
+  refuses to start unless the check catches it. An assertion nobody has seen fail is an
+  assertion nobody knows works, and this one is the last thing between a
+  metric-maximizing rewrite and a deleted `never auto-send` clause.
+- **`-Commit` is inert while `ratified_by_kenneth` is false**, same contract as
+  `routing/apply.ps1`. No agent may set that flag.
+- **`-Engine gepa` refuses** and points at the audit request.
+
+**One bug found by testing rather than trusting.** The replay precondition counted
+*rows* with an artifact on disk and reported "860 replayable artifacts" for bmw — but
+all 860 rows carry the SAME `artifact` (`areas/auctus/lambo/deals.json`), because a
+decision lane records a verdict about a shared snapshot, not a document it wrote. It
+would have judged one JSON blob eight times and called the average a metric: a
+fabricated number driving a rewrite of an agent definition. Now requires >= 4 DISTINCT
+`.md`/`.txt` artifacts and refuses decision lanes explicitly.
+
 ### Acceptance
 
 - [ ] GEPA installed at a pinned SHA, `task_lm` and `reflection_lm` both pinned Claude ids,
-      Ultron GO on record.
+      Ultron GO on record. **Staged only — `docs/PHASE4-GEPA-AUDIT-REQUEST.md`. Not worth
+      Ultron's time until a content lane has real rows, since replay is the entire cost
+      case and only content lanes are replayable.**
 - [ ] A pass on one agent runs entirely on replayed artifacts; measured cost recorded.
-- [ ] Staged rewrite is diffable, and `optimize.ps1` refuses to commit unratified.
-- [ ] Frozen regions verifiably untouched across a pass (assert, do not eyeball).
+      **Blocked: no replayable artifacts exist. All four content stores are 0 bytes.**
+- [x] Staged rewrite is diffable, and `optimize.ps1` refuses to commit unratified.
+      *(Verified: `-Commit` exits 1 with `ratified_by_kenneth = false`.)*
+- [x] Frozen regions verifiably untouched across a pass (assert, do not eyeball).
+      *(`Test-FrozenIntact`, byte-comparison per region, plus a tamper self-test that
+      must FAIL-detect before the script will run at all.)*
 - [ ] Rubric score on a held-out set improves; if it does not, the phase reports that
-      plainly and stops. A no-improvement result is a valid outcome, not a reason to retune
-      until it passes.
+      plainly and stops. **Not reachable without a generator and a content store.**
 
 **Cost:** one optimization pass per agent per month, replayed. Estimate low tens of dollars;
 measure on the first pass before scheduling a second.

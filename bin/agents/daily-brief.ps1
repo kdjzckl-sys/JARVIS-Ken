@@ -128,6 +128,21 @@ try {
     }
 } catch { $gtMd = $null }
 
+# Coverage sits one level above gt-status: gt-status says whether the signal is
+# flowing per store, coverage says whether a loop has a store at all - or a written
+# reason it does not. An unexamined gap is how this layer reads as "covered" while
+# receiving nothing. Same best-effort contract.
+try {
+    $covScript = Join-Path $RepoRoot "bin\loops\coverage.ps1"
+    if (Test-Path $covScript) {
+        $covMd = (& powershell -NoProfile -ExecutionPolicy Bypass -File $covScript -Markdown 2>$null |
+                  Where-Object { $_ -notmatch '^coverage:' }) -join "`n"
+        if ($covMd -and -not [string]::IsNullOrWhiteSpace($covMd)) {
+            $gtMd = if ($gtMd) { $gtMd + "`n" + $covMd } else { $covMd }
+        }
+    }
+} catch { }
+
 # --- 2. Load the morning digest (markets/personal lines) ---------------------
 $digestText = $null
 $digestRel  = $null

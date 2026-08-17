@@ -1,0 +1,9 @@
+{
+    "ratified_by_kenneth":  false,
+    "note":  "Set true ONLY by Kenneth, by hand. No agent may set this. Mirrors routing/apply.ps1: the council stages, Kenneth ratifies.",
+    "ratified_at":  "",
+    "scope":  "which agents a ratification covers; empty means none",
+    "agents":  [
+
+               ]
+}
