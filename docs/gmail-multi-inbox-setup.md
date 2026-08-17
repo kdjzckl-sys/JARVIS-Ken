@@ -43,15 +43,20 @@ P0 review. See §4 and §6.
 
 1. https://console.cloud.google.com → create a project (e.g. `jarvis-mail`) or reuse one.
 2. APIs & Services → **Library** → search **Gmail API** → **Enable**.
-   - One project + one Gmail API enablement covers all 3 accounts. (Each *account* still
+   - One project + one Gmail API enablement covers both inboxes. (Each *account* still
      authorizes separately in Step 5 — enabling the API is per-project, consent is per-account.)
+3. **While you're here, also enable the Google Calendar API and the Google Drive API.** They ride
+   the same project, the same OAuth client, and the same consent screen. Enabling them later means
+   a second consent round per account. See `docs/connectors-own-identity.md` §Google for the two
+   extra scopes to add in Step 2.
 
 ## 2. OAuth consent screen — PUBLISH TO PRODUCTION
 
 1. APIs & Services → **OAuth consent screen**.
 2. User type: **External** → Create.
 3. App name `JARVIS`, your email as support + developer contact. Save.
-4. **Scopes** → Add the minimal three (restricted/sensitive, that's expected):
+4. **Scopes** → Add the minimal three for Gmail (restricted/sensitive, that's expected — plus the
+   Calendar + Drive scopes from `docs/connectors-own-identity.md` §Google if you enabled those APIs):
    - `https://www.googleapis.com/auth/gmail.readonly`  — read inbound for triage
    - `https://www.googleapis.com/auth/gmail.labels`    — apply/create the triage taxonomy labels
    - `https://www.googleapis.com/auth/gmail.compose`   — create drafts (no send tool wired; see §4)
@@ -63,7 +68,8 @@ P0 review. See §4 and §6.
 
 1. APIs & Services → **Credentials** → Create credentials → **OAuth client ID**.
 2. Application type: **Desktop app**. Name it `jarvis-gmail-desktop`.
-3. **Download JSON.** This is your `client_secret.json` — it's shared by all 3 accounts.
+3. **Download JSON.** This is your `client_secret.json` — one client, shared by both inboxes
+   (and by Calendar + Drive if you enabled those in Step 1). Only the *tokens* are per-account.
 4. Put it OUTSIDE the repo at: `%LOCALAPPDATA%\jarvis\gmail\client_secret.json`
    - PowerShell: `New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\jarvis\gmail" | Out-Null`
    - Never commit it. `.gitignore` already blocks `client_secret*.json` / `token*.json` as a backstop.
@@ -73,12 +79,15 @@ P0 review. See §4 and §6.
 There is no Gmail scope that means "drafts but never send" — `gmail.compose` carries
 `messages.send` capability. So the guardrail lives at the **tool layer**, not the scope:
 
-- The MCP server is configured/selected to expose ONLY read + create-draft verbs — **no send,
-  no trash, no delete.** (Ultron is selecting a server that supports this; pinned version TBD.)
-- hermes-mail's `claude -p --allowedTools` list is frozen to those read/draft tools only
-  (`mail_triage_dispatch.py`). A send verb, even if present, is not in the allowlist.
-- Net: send is unreachable two ways over. Ultron verifies the chosen server has no send path
-  before `.mcp.json` goes live.
+- The selected server — `@shinzolabs/gmail-mcp@1.7.4`, pinned and Ultron-audited 2026-06-21 —
+  **does ship a send verb.** No server in the field omits one. So "the surface can't send" is
+  NOT the guarantee here; see the read-this block at the top of this doc.
+- hermes-mail's `claude -p --allowedTools` list is frozen to read + create-draft verbs only
+  (`mail_triage_dispatch.py`), enumerated **by name**, never a wildcard. The send verb exists in
+  the surface and is deliberately absent from that list.
+- Net: the allowlist omission is the **only** barrier between a poisoned inbound email and an
+  auto-send. Treat any allowlist edit as a P0 review, and see §6 for the fail-closed assertion
+  that backs it up.
 
 ## 5. Authorize each account ONCE (produces the refresh tokens)
 
@@ -108,7 +117,7 @@ confirm (a) the exact verb prefixes per instance, (b) `create_draft` exists, (c)
 trash/delete verbs are present in the server but ABSENT from the allowlist. This is the one
 check Ultron couldn't do without credentials and it's load-bearing.
 
-**`.mcp.json` — three isolated, pinned instances** (verified name `@shinzolabs/gmail-mcp@1.7.4`):
+**`.mcp.json` — two isolated, pinned instances** (verified name `@shinzolabs/gmail-mcp@1.7.4`):
 
 ```json
 {
@@ -147,16 +156,17 @@ EXISTS in the self-hosted surface and is deliberately omitted from the allowlist
 the only barrier to auto-send — any allowlist edit is a P0 review." Add a pre-dispatch assertion
 that fails closed if any `send`/`trash`/`delete` verb appears in the hermes-mail allowlist.
 
-**Routing map** (`config` or `areas/network/inbox-routing.json`): inbox → purpose (personal /
-Auctus / Alt.Ego) → owning agents, plus "reply from the inbox that owns the thread." Built from
-the three real addresses Kenneth provides — not fabricated.
+**Routing map** — DONE, and it is the source of truth: `config/inbox-routing.json`. Maps inbox →
+purpose (personal / Auctus / Alt.Ego) → owning agents, plus "reply from the inbox that owns the
+thread." Edit there, never in agent prompts. Alt.Ego shares `gmail-business` for now; giving it
+its own inbox is a one-line change documented in that file.
 
 **Token health check** (scheduled task): pings each instance; escalates a dead token (`invalid_
 grant`) to Slack via the agent bus before an inbox silently goes dark. Matters most here because
-a single expiry can take all three down at once.
+a single expiry can take both inboxes down at once (shared OAuth client, same consent screen).
 
-**Per-account dispatch:** keep triage one-account-per-`claude -p` (sequential), not all three in
-one mega-context — less inbox text in context = smaller exfil surface if an inbound is poisoned.
+**Per-account dispatch:** keep triage one-account-per-`claude -p` (sequential), not both inboxes
+in one mega-context — less inbox text in context = smaller exfil surface if an inbound is poisoned.
 
 **Decision record:** this swap is a hard-gate change (drafts-only guarantee moves from structural
 to allowlist-enforced). Append a `decisions/2026-06-DD-gmail-selfhosted-mcp.md` capturing the
@@ -165,5 +175,7 @@ three P0 conditions when committing — per the hermes-mail spec, not a quiet wi
 ## 7. Verify (headless)
 
 After wire-up: `claude -p --agent hermes-mail --allowedTools <list>` (the daemon's path) reads
-all three inboxes with no browser prompt. A from-scratch test: confirm a triage run classifies
-mail in each account and that attempting any send is impossible (no tool exists for it).
+both inboxes with no browser prompt. A from-scratch test: confirm a triage run classifies mail in
+each account, and confirm the send path is unreachable — **not** by asserting no send tool exists
+(one does), but by checking the dispatch assertion fails closed when a send verb is added to the
+allowlist, and that hermes-mail cannot name a tool outside it.
