@@ -55,6 +55,7 @@ param(
   [string]$AgentFile = "",
   [string]$Rubric    = "",
   [string]$Store     = "",
+  [string]$Ledger    = "",                  # override; defaults to lessons/<agent>*.md
   [ValidateSet("replay")][string]$Mode   = "replay",
   [ValidateSet("local","gepa")][string]$Engine = "local",
   [int]$MaxArtifacts = 8,
@@ -222,7 +223,7 @@ Say "baseline passes its own frozen check."
 # the same shape with a population of one. It needs no third-party code, so Phase 4a
 # does not sit idle waiting on an audit that is not worth running yet.
 $ledgerText = ""
-$ledgerPath = Join-Path $PSScriptRoot ("lessons\{0}-content.md" -f $Agent)
+$ledgerPath = if ($Ledger) { $Ledger } else { Join-Path $PSScriptRoot ("lessons\{0}-content.md" -f $Agent) }
 if (-not (Test-Path -LiteralPath $ledgerPath)) {
   $cand = @(Get-ChildItem (Join-Path $PSScriptRoot "lessons") -Filter ("{0}*.md" -f $Agent) -File -ErrorAction SilentlyContinue)
   if ($cand.Count -gt 0) { $ledgerPath = $cand[0].FullName } else { $ledgerPath = $null }
@@ -332,10 +333,29 @@ if ($diffTool) {
 if ($Commit) {
   if (-not $ratified) {
     Say "REFUSING TO COMMIT: optimize.control.json has ratified_by_kenneth = false."
-    Say "No agent may set that flag. Kenneth sets it by hand, after reading the staged diff."
+    Say "No agent may set that flag. Kenneth sets it by hand, after reading the staged diff above."
     exit 1
   }
-  Die "ratified, but there is no candidate to commit - the generator half is still gated. Nothing was written."
+  # Ratification is per-agent, not a blanket switch. A single global true would let one
+  # sign-off authorise a rewrite of every agent in the fleet, including ones Kenneth
+  # never looked at.
+  $scoped = @()
+  try { $scoped = @((([System.IO.File]::ReadAllText($Control) -replace "^\xEF\xBB\xBF","") | ConvertFrom-Json).agents) } catch { }
+  if ($scoped -notcontains $Agent) {
+    Say ("REFUSING TO COMMIT: ratified_by_kenneth is true but '{0}' is not in the `agents` list of optimize.control.json." -f $Agent)
+    Say "Ratification is per-agent on purpose - one sign-off must not authorise the whole fleet."
+    exit 1
+  }
+  $backup = "$AgentFile.pre-optimize"
+  Copy-Item -LiteralPath $AgentFile -Destination $backup -Force
+  [System.IO.File]::WriteAllText($AgentFile, $candidateText, (New-Object System.Text.UTF8Encoding($false)))
+  $post = Test-FrozenIntact -CandidateText ([System.IO.File]::ReadAllText($AgentFile, (New-Object System.Text.UTF8Encoding($false)))) -BaselineFrozen $frozen
+  if ($post) {
+    Copy-Item -LiteralPath $backup -Destination $AgentFile -Force
+    Die "post-write frozen check FAILED ($post) - rolled back to the backup."
+  }
+  Say ("COMMITTED to {0} (backup at {1}). Frozen regions verified after the write." -f $AgentFile, (Split-Path $backup -Leaf))
+  exit 0
 }
 
 Say "dry run complete. Nothing was written to $AgentFile."
