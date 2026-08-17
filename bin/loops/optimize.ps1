@@ -292,7 +292,19 @@ If no proven lesson justifies a change to the definition, respond with exactly: 
 Say ("generating a candidate ({0}, {1} chars of prompt)..." -f $GenModel, $genPrompt.Length)
 $genOut = ""
 $prevEA = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-try { $genOut = $null | & claude -p $genPrompt --output-format text --permission-mode bypassPermissions --max-turns 12 --model $GenModel 2>&1 | Out-String }
+# NO TOOLS, DELIBERATELY. The first run used --permission-mode bypassPermissions like
+# the reflectors do, and the generator went and READ bin/loops/lessons/aston-content.md
+# off disk instead of using the ledger text in its prompt - then correctly refused to
+# edit anything, on the basis of the wrong file. A harness that passes evidence in the
+# prompt and also lets the model go find its own evidence is not a harness; the -Ledger
+# override, and any held-out split built on it, become fiction. Same pattern as
+# clipping-watcher's triage pass, which is toolless for the same reason.
+#
+# --tools none, not just "no bypass". Dropping the permission flag alone was not enough:
+# the model still ATTEMPTED tool calls, each denial burned a turn, and it died on
+# "Reached max turns" without ever answering. Removing the tools from the session makes
+# it answer from the prompt, which is the whole contract here.
+try { $genOut = $null | & claude -p $genPrompt --output-format text --tools none --max-turns 6 --model $GenModel 2>&1 | Out-String }
 catch { $ErrorActionPreference = $prevEA; Die "generator threw: $_" }
 $ErrorActionPreference = $prevEA
 if ([string]::IsNullOrWhiteSpace($genOut)) { Die "generator returned nothing." }
