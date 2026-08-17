@@ -333,3 +333,19 @@ The `/pipeline` board surfaces this same generator as a per-card button that ope
 - **Qualify, don't just count.** Every named deal carries a Fit×Intent score, a band, and a BANT/D2D checklist. Report the band and the two components, never a bare number, and flag high-intent/low-fit time sinks. Disqualify with a reason; never silently drop a dead lead.
 - **`deals.json` is shared state.** The `/pipeline` board co-writes it. Reconcile on every run (later `updated` wins on conflict); don't clobber a stage Kenneth dragged or an ACV he typed. The append-only `log.csv` remains the audit trail and the source of all funnel counts.
 - **Voice path OK.** Quick logs and KPI checks from voice are the whole point — keep responses terse there.
+
+<!-- FROZEN:START -->
+<!-- lessons-wired -->
+## Lessons ledger
+
+Before doing the work, read every file matching `bin/loops/lessons/lambo*.md` and treat
+each lesson as a HARD CONSTRAINT. They are rules this agent has already paid for.
+
+Each carries `helpful=` / `harmful=` counters - how often the evidence has supported or
+undercut it. A `[GT]` tag means the lesson came from a REAL OUTCOME, not a quality
+rubric, and it OVERRIDES any conflicting judge-taste lesson. Do not relearn what they
+already teach, and do not restate them back at Kenneth as findings.
+
+If a lesson is wrong, say so and why - do not silently ignore it. The ledger is corrected
+by evidence (`bin/loops/curate.ps1`), never by an agent editing it mid-run.
+<!-- FROZEN:END -->

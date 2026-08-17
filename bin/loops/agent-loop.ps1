@@ -119,6 +119,67 @@ function Plan-Complete {
   -not (Select-String -Path $p -Pattern '^\s*-\s*\[\s\]' -Quiet)
 }
 
+function Get-LessonsBlock {
+  # THE READ SIDE OF THE LEARNING LAYER. Everything else in bin/loops writes lessons;
+  # this is what puts them in front of the agent.
+  #
+  # WHY IT RESOLVES INSTEAD OF NAMING A FILE. Every promptTemplate used to hardcode
+  # `bin/loops/lessons/<something>.md`, and on 2026-08-16 an audit found **10 of the 18
+  # referenced ledgers did not exist** (dyno-content.md, hunter-content.md,
+  # stark-content.md, auctus-content.md ...) while **11 real ledgers were referenced by
+  # nothing** - including bmw-sourcing.md, which holds the only two [GT] lessons this
+  # repo has ever produced, distilled from 859 measured decisions. The layer was
+  # recording, reflecting and curating into files no agent ever opened.
+  #
+  # A hardcoded filename cannot survive a reflector that names its own output
+  # (`<agent>-sourcing.md`, `<agent>-briefs.md`), and the failure is SILENT: the agent
+  # is told to read a file, finds nothing, and carries on. So the harness resolves by
+  # PREFIX against what is actually on disk, and INLINES the text rather than asking the
+  # agent to go read it - an instruction to read a file is a request; text in the prompt
+  # is a fact.
+  param([string]$agentName)
+  $dir = Join-Path $PSScriptRoot "lessons"
+  if (-not (Test-Path -LiteralPath $dir)) { return "" }
+  $libPath = Join-Path $PSScriptRoot "lib\ledger-lib.ps1"
+  $hits = @(Get-ChildItem -LiteralPath $dir -Filter "$agentName*.md" -File -ErrorAction SilentlyContinue)
+  # Also pick up a ledger named for the LOOP rather than the agent (career-pipeline.md,
+  # rev-engine.md), which is how the operational lane names its output.
+  if ($cfg.goalFile) {
+    $goalSlug = [IO.Path]::GetFileNameWithoutExtension([string]$cfg.goalFile)
+    $hits += @(Get-ChildItem -LiteralPath $dir -Filter "$goalSlug.md" -File -ErrorAction SilentlyContinue)
+  }
+  $hits = @($hits | Sort-Object FullName -Unique)
+  if ($hits.Count -eq 0) { return "" }
+
+  $blocks = @()
+  foreach ($h in $hits) {
+    $body = ""
+    if (Test-Path -LiteralPath $libPath) {
+      try {
+        . $libPath
+        # Active lessons only. Retired ones are audit, not instruction - replaying a
+        # lesson the curator retired on evidence is worse than showing none.
+        $body = Get-LedgerPrompt (Read-Ledger $h.FullName)
+      } catch { $body = "" }
+    }
+    if (-not $body) { continue }
+    $blocks += ("--- {0} ---`n{1}" -f $h.Name, $body)
+  }
+  if ($blocks.Count -eq 0) { return "" }
+  return @"
+
+=== YOUR LESSONS LEDGER (hard constraints, earned from past runs) ===
+These are rules this agent has already paid for. Each carries helpful/harmful counters -
+how often the evidence has supported or undercut it - and a [GT] tag means it came from a
+REAL OUTCOME, not a quality rubric. A [GT] lesson OVERRIDES any judge-taste lesson it
+conflicts with. Apply them; do not relearn what they already teach.
+
+$($blocks -join "`n`n")
+=== END LESSONS ===
+
+"@
+}
+
 function Build-Prompt($iter, $gateText) {
   $t = $cfg.promptTemplate
   if (-not $t) {
@@ -127,8 +188,14 @@ function Build-Prompt($iter, $gateText) {
          "toward the goal, confirm it yourself, update {planFile} and JOURNAL.md, then stop. " +
          "If blocked by something you can't resolve, log it and stop instead of guessing."
   }
+  $lessons = Get-LessonsBlock $agent
+  # Appended when the template does not place it explicitly, so EVERY loop gets its
+  # lessons without touching 14 config files - including the ones (bmw, inbox, ultron)
+  # whose templates never mentioned a ledger at all.
+  if ($lessons -and $t -notmatch '\{lessons\}') { $t = $t + "`n" + $lessons }
   $t.Replace('{iter}', "$iter").Replace('{gate}', $gateText).Replace('{agent}', $agent).
-     Replace('{goalFile}', [string]$cfg.goalFile).Replace('{planFile}', [string]$cfg.planFile)
+     Replace('{goalFile}', [string]$cfg.goalFile).Replace('{planFile}', [string]$cfg.planFile).
+     Replace('{lessons}', $lessons)
 }
 
 function Run-Agent($prompt, $iter) {

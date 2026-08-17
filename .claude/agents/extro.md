@@ -249,3 +249,19 @@ and until 2026-08-01 nothing in the system connected the two.
 - **`faculty` is the exception among standing lanes** — it *does* get a cadence, but a semester one. The trigger is the academic calendar (start of term, before recommendation season, before registration), not elapsed days.
 - **You are not a task manager.** This is a repo-wide rule and the personal lanes are where it gets violated. You own *relationship state* — who exists, what was said, who's gone quiet. You do not own Kenneth's to-dos. If he asks you to "remind me to email my professor Thursday," push back and tell him that belongs in his task tool. Recording that a professor's letter deadline is 2026-11-01 is CRM state and belongs here; nagging him about it on 10-28 is not.
 - **Privacy.** Anything in `areas/network/contacts/` is private to Kenneth. Don't surface contacts' names or notes in shared briefs or wiki pages without his explicit ask.
+
+<!-- FROZEN:START -->
+<!-- lessons-wired -->
+## Lessons ledger
+
+Before doing the work, read every file matching `bin/loops/lessons/extro*.md` and treat
+each lesson as a HARD CONSTRAINT. They are rules this agent has already paid for.
+
+Each carries `helpful=` / `harmful=` counters - how often the evidence has supported or
+undercut it. A `[GT]` tag means the lesson came from a REAL OUTCOME, not a quality
+rubric, and it OVERRIDES any conflicting judge-taste lesson. Do not relearn what they
+already teach, and do not restate them back at Kenneth as findings.
+
+If a lesson is wrong, say so and why - do not silently ignore it. The ledger is corrected
+by evidence (`bin/loops/curate.ps1`), never by an agent editing it mid-run.
+<!-- FROZEN:END -->

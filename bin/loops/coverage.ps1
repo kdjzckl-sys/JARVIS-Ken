@@ -101,9 +101,32 @@ foreach ($c in (Get-ChildItem -LiteralPath $ConfigDir -Filter '*.loop.json' -Fil
   $storeRows = $null
   if ($lane -and $stores.ContainsKey($lane)) { $storeRows = $stores[$lane] }
 
+  # THE READ SIDE. A ledger nobody reads is not coverage, it is a file.
+  #
+  # This column exists because that failure ran silently for months: on 2026-08-16, 10 of
+  # 18 ledger paths named in loop promptTemplates pointed at files that did not exist,
+  # and 11 real ledgers - bmw-sourcing.md among them, holding the only two [GT] lessons
+  # in the repo - were referenced by nothing. Recording, reflecting and curating all
+  # worked; the output went into files no agent ever opened. Nothing reported it, because
+  # every other check in this layer measures the WRITE side.
+  #
+  # Read is satisfied two ways: agent-loop.ps1 inlines a resolved ledger for looped runs,
+  # and wire-lessons.ps1 puts a prefix pointer in the agent definition for the dispatch
+  # path. Either counts; both is normal.
+  $agentFile = Join-Path $RepoRoot (".claude\agents\{0}.md" -f $agent)
+  $hasRead = $false
+  if ($agent -and (Test-Path -LiteralPath $agentFile)) {
+    $hasRead = (Get-Content -LiteralPath $agentFile -Raw) -match '<!--\s*lessons-wired\s*-->'
+  }
+  if (-not $hasRead -and $hasLedger) {
+    # agent-loop.ps1 resolves by agent prefix or goal slug; mirror that here.
+    $hasRead = @($ledgers.Keys | Where-Object { $_ -like "$agent*" -or $_ -eq $loop }).Count -gt 0
+  }
+
   $missing = @()
   if (-not $hasRubric)      { $missing += "rubric" }
   if (-not $hasLedger)      { $missing += "ledger" }
+  if ($hasLedger -and -not $hasRead) { $missing += "UNREAD-LEDGER" }
   if ($null -eq $storeRows) { $missing += "store" } elseif ($storeRows -eq 0) { $missing += "store(empty)" }
 
   $reason = Get-Reason $loop
@@ -115,6 +138,7 @@ foreach ($c in (Get-ChildItem -LiteralPath $ConfigDir -Filter '*.loop.json' -Fil
     Lane    = $lane
     Rubric  = $hasRubric
     Ledger  = $hasLedger
+    Read    = $hasRead
     Rows    = $storeRows
     Missing = $missing
     Reason  = $reason
@@ -137,15 +161,16 @@ if ($Markdown) {
 
 Write-Output ("coverage: {0} production loop(s); {1} fully covered; {2} unexplained gap(s)" -f $report.Count, $full.Count, $gaps.Count)
 Write-Output ""
-Write-Output ("{0,-26} {1,-16} {2,-7} {3,-7} {4,-7}  {5}" -f "LOOP","AGENT","RUBRIC","LEDGER","ROWS","STATUS")
+Write-Output ("{0,-26} {1,-16} {2,-7} {3,-7} {4,-6} {5,-6}  {6}" -f "LOOP","AGENT","RUBRIC","LEDGER","READ","ROWS","STATUS")
 foreach ($r in $report) {
   $rowTxt = if ($null -eq $r.Rows) { "-" } else { [string]$r.Rows }
   $status =
     if ($r.Missing.Count -eq 0) { "covered" }
     elseif ($r.Reason)          { "exempt: " + $r.Reason.Substring(0, [Math]::Min(60, $r.Reason.Length)) }
     else                        { "GAP (" + ($r.Missing -join ',') + ") - no reason on file" }
-  Write-Output ("{0,-26} {1,-16} {2,-7} {3,-7} {4,-7}  {5}" -f `
-    $r.Loop, $r.Agent, $(if($r.Rubric){"yes"}else{"no"}), $(if($r.Ledger){"yes"}else{"no"}), $rowTxt, $status)
+  Write-Output ("{0,-26} {1,-16} {2,-7} {3,-7} {4,-6} {5,-6}  {6}" -f `
+    $r.Loop, $r.Agent, $(if($r.Rubric){"yes"}else{"no"}), $(if($r.Ledger){"yes"}else{"no"}), `
+    $(if($r.Read){"yes"}else{"NO"}), $rowTxt, $status)
 }
 
 # Lanes that learn but are not a loop config - they are still coverage, and leaving

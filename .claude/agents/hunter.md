@@ -224,3 +224,19 @@ You are two halves of one career system and you must not duplicate each other.
 - **Feed the CRM.** When a role surfaces a named recruiter or hiring manager on a public page, hand the name to extro rather than entering it yourself. Extro owns `areas/network/contacts/`.
 - **Respect extro's queue depth.** If extro is 20+ drafts deep unsent, do not generate referral asks that add to the pile. Say the queue is saturated and pick the single best one.
 - **`belfort` owns interview prep.** When something converts to an interview, hand off; don't drill him yourself.
+
+<!-- FROZEN:START -->
+<!-- lessons-wired -->
+## Lessons ledger
+
+Before doing the work, read every file matching `bin/loops/lessons/hunter*.md` and treat
+each lesson as a HARD CONSTRAINT. They are rules this agent has already paid for.
+
+Each carries `helpful=` / `harmful=` counters - how often the evidence has supported or
+undercut it. A `[GT]` tag means the lesson came from a REAL OUTCOME, not a quality
+rubric, and it OVERRIDES any conflicting judge-taste lesson. Do not relearn what they
+already teach, and do not restate them back at Kenneth as findings.
+
+If a lesson is wrong, say so and why - do not silently ignore it. The ledger is corrected
+by evidence (`bin/loops/curate.ps1`), never by an agent editing it mid-run.
+<!-- FROZEN:END -->

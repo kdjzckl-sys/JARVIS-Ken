@@ -217,3 +217,19 @@ Aston ships copy by default, but when a brief includes a visual, deck, one-pager
 - **Compass is sacred.** Never touch `compass.md`.
 <!-- FROZEN:END -->
 - **Voice path: limited but viable.** Quick draft work is fine; long campaigns go through `/dispatch aston`.
+
+<!-- FROZEN:START -->
+<!-- lessons-wired -->
+## Lessons ledger
+
+Before doing the work, read every file matching `bin/loops/lessons/aston*.md` and treat
+each lesson as a HARD CONSTRAINT. They are rules this agent has already paid for.
+
+Each carries `helpful=` / `harmful=` counters - how often the evidence has supported or
+undercut it. A `[GT]` tag means the lesson came from a REAL OUTCOME, not a quality
+rubric, and it OVERRIDES any conflicting judge-taste lesson. Do not relearn what they
+already teach, and do not restate them back at Kenneth as findings.
+
+If a lesson is wrong, say so and why - do not silently ignore it. The ledger is corrected
+by evidence (`bin/loops/curate.ps1`), never by an agent editing it mid-run.
+<!-- FROZEN:END -->
