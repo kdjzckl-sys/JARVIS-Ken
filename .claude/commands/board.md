@@ -69,10 +69,22 @@ Write `decisions/YYYY-MM-DD-slug.md`, in this order:
 2. **The call** — recommendation with conditions
 3. **Vote** — per seat, with confidence. Splits stay split; never average dissent into false consensus.
 4. **Protected dissent** — every minority position, **verbatim and attributed**. Never paraphrased, never cut for length.
-5. **Kill condition** — what would mean this was wrong, checkable, with a date
+5. **Kill condition** — what would mean this was wrong. Emit it in exactly this shape, two lines, so `board/ledger.ps1` can find it:
+
+   ```
+   **Kill condition:** <one line, checkable against a file or a number>
+   **Kill check:** YYYY-MM-DD
+   ```
+
+   The condition must be checkable by someone who wasn't in the room. "If Auctus underperforms" is not a kill condition; "if verified pipeline is under 40 by the check date" is. Set the date far enough out that the bet has actually had a chance to play, and near enough that a wrong call doesn't run for a year.
+
 6. **Rejected and why** — what stops the idea returning next month
 
+Also set a `**Status:**` line — `accepted`, `active`, `superseded`, or `rejected`. The ledger reads it to stop chasing closed calls.
+
 Then write the deliberation brief to `JARVIS/wiki/raw/agents/board/YYYY-MM-DD-slug.md`, and carry the kill-condition line into the relevant area state.
+
+Finally, run `powershell -NoProfile -ExecutionPolicy Bypass -File board/ledger.ps1` and confirm the new decision parsed into the ledger with the right kill date. A kill condition the scanner can't see is a kill condition nobody will ever check.
 
 ## Then stop
 

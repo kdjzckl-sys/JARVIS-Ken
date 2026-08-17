@@ -29,6 +29,16 @@ Print as a table or compact list — Kenneth reads numbers fast.
 2. Blocks this week where intent and output diverged.
 3. Non-negotiables (from compass) that were violated this week.
 
+## Decision ledger
+
+Run `powershell -NoProfile -ExecutionPolicy Bypass -File board/ledger.ps1`. Deterministic — no model needed, and no judgement to make about what it returns.
+
+Report the `OVERDUE` and `DUE SOON` lines verbatim, then stop. These are decisions whose kill condition has come due and never got scored.
+
+An overdue kill condition is the loudest signal in the whole review: it means a bet was placed, the date to check it passed, and nobody looked. Surface it above the area scores. `UNSCORED` is softer — mention the count, don't list them unless Kenneth asks.
+
+Do not run the retros here. Print the `/decision-retro <slug>` lines and let Kenneth choose. A weekly review that silently absorbs three retros stops being a weekly review.
+
 ## Next week's themes
 
 Propose 2–3 themes for next week. Each grounded in something specific from this week or the compass. No vague aspirations.
