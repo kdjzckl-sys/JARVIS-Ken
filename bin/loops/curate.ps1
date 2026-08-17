@@ -42,8 +42,9 @@ param(
   [switch]$FromGt,
   [switch]$RetireOnly,
   [switch]$WhatIf,
-  [int]$Cap       = 12,
-  [int]$StaleDays = 90,
+  [int]$Cap         = 12,
+  [int]$StaleDays   = 90,
+  [int]$MaxAddChars = 750,
   [string]$Fingerprint = ""
 )
 $ErrorActionPreference = "Stop"
@@ -76,7 +77,12 @@ if (-not $RetireOnly) {
       # fragment in a [GT] ledger OVERRIDES a good judge-taste lesson, so no lesson
       # beats a mangled one.
       if ($text.Length -lt 25)      { $skipped += "ADD too short: $text"; continue }
-      if ($text.Length -gt 400)     { $skipped += "ADD too long (run-on)"; continue }
+      # Same calibration as reflect.ps1 -MaxLessonChars: measured p90 across the 24 real
+      # lessons on file is 559 and max is 654, because a content lesson carries an
+      # "Evidence:" clause. A 400 cap here would silently drop good ADDs handed over by
+      # a reflector that had already accepted them - two different caps on one pipeline
+      # is how a lesson vanishes with no message anywhere.
+      if ($text.Length -gt $MaxAddChars) { $skipped += ("ADD too long ({0} chars > {1})" -f $text.Length, $MaxAddChars); continue }
       if ($text -match ':\s*$')     { $skipped += "ADD is a header, not a lesson"; continue }
       if ($text -notmatch '[.!?]\s*$') { $skipped += "ADD is not a complete statement"; continue }
       $r = Invoke-LedgerDelta -Ledger $led -Op ADD -Text $text -FromGt:$FromGt -Today $today

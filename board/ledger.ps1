@@ -4,13 +4,19 @@
 
 [CmdletBinding()]
 param(
-    [string] $DecisionsDir = (Join-Path $PSScriptRoot '..\decisions'),
-    [int]    $SoonDays     = 14,   # kill check landing within this window counts as DUE SOON
-    [int]    $StaleDays    = 30,   # never-retro'd and older than this counts as UNSCORED
+    [string] $DecisionsDir,
+    [int]    $SoonDays  = 14,   # kill check landing within this window counts as DUE SOON
+    [int]    $StaleDays = 30,   # never-retro'd and older than this counts as UNSCORED
     [switch] $Json
 )
 
 $ErrorActionPreference = 'Stop'
+
+# $PSScriptRoot is not reliably populated in a param default under -File, so resolve here.
+if (-not $DecisionsDir) {
+    $root = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
+    $DecisionsDir = Join-Path $root '..\decisions'
+}
 
 if (-not (Test-Path $DecisionsDir)) {
     Write-Error "decisions dir not found: $DecisionsDir"

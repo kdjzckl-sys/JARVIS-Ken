@@ -29,7 +29,8 @@ param(
   [Parameter(Mandatory = $true)] [string]$Ledger,    # the lessons markdown file (created if absent)
   [string]$Model = "sonnet",
   [int]$MaxChars = 16000,
-  [int]$MaxLessons = 12                               # cap: keep the newest N, drop the rest
+  [int]$MaxLessons = 12,                              # cap: active lessons retained (curate.ps1 evicts the WEAKEST)
+  [int]$MaxLessonChars = 750                          # run-on guard; see the calibration note below
 )
 $ErrorActionPreference = "Stop"
 function NoOp([string]$msg) { Write-Output ("reflect: no-op - {0}" -f $msg); exit 0 }
@@ -161,7 +162,13 @@ if ($lesson.Length -lt 25) { NoOp "reflector output too thin to be a real lesson
 # Dedup now lives in the curator (Invoke-LedgerDelta checks the ACTIVE and the RETIRED
 # lists), which is strictly better: the old check only saw active bullets, so a lesson
 # retired last week was re-added on the next run, every run, forever.
-if ($lesson.Length -gt 400)        { NoOp "reflector output is a run-on, not one lesson" }
+# CAP CALIBRATED, NOT GUESSED. The first cut reused the gt reflectors' 400, and the very
+# first nightly pass rejected aston's and ford's output as run-ons. Measured across the
+# 24 real lessons on file: p50 = 173, p90 = 559, max = 654 - these lessons carry an
+# "Evidence:" clause, so they are legitimately longer than a decision-lane one-liner. A
+# 400 cap silently blocks the top ~15% of GOOD lessons, which is worse than the run-on it
+# was guarding against: the lane just stops learning and no-ops look normal.
+if ($lesson.Length -gt $MaxLessonChars) { NoOp ("reflector output is a run-on ({0} chars > {1}), not one lesson" -f $lesson.Length, $MaxLessonChars) }
 if ($lesson -match ':\s*$')        { NoOp "reflector output is a header, not a lesson" }
 if ($lesson -notmatch '[.!?]\s*$') { $lesson = $lesson.TrimEnd() + "." }
 
