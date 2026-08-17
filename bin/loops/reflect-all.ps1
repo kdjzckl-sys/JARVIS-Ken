@@ -91,6 +91,38 @@ try {
         -Store $d.store -Ledger $d.ledger -Lane $d.lane -What $d.what
   }
 
+  # --- lane 1c: RUBRIC-REUSE agents (LEARNING-SPEC Phase 3a) ------------------
+  # EVAL-STANDARD.md has named these reuses for months without wiring them:
+  # mercedes/bugatti/spotter/vision reuse research-quality, midas/pagani reuse
+  # ferrari-content. All six write real briefs to JARVIS/wiki/raw/agents/<agent>/, so
+  # the rubric has something to score and reflect.ps1 has something to distill.
+  #
+  # No new loop configs and no new scheduled tasks: these agents are dispatched on
+  # demand, not looped, and standing up six autonomous loops to satisfy a coverage
+  # checkbox would add burn for nothing. They get the rubric + ledger half here; the
+  # outcome store half is the verify-claims wiring, still open.
+  #
+  # COST: reflect.ps1 now fingerprints the artifact, so an agent whose newest brief has
+  # not changed since the last pass costs $0. These six produce a brief every few days,
+  # so most nights all six no-op without a single call.
+  $ReuseAgents = @(
+    @{ agent = "mercedes"; rubric = "bin\loops\rubrics\research-quality.rubric.json" }
+    @{ agent = "bugatti";  rubric = "bin\loops\rubrics\research-quality.rubric.json" }
+    @{ agent = "spotter";  rubric = "bin\loops\rubrics\research-quality.rubric.json" }
+    @{ agent = "vision";   rubric = "bin\loops\rubrics\research-quality.rubric.json" }
+    @{ agent = "ford";     rubric = "bin\loops\rubrics\research-quality.rubric.json" }
+    @{ agent = "midas";    rubric = "bin\loops\rubrics\ferrari-content.rubric.json" }
+    @{ agent = "pagani";   rubric = "bin\loops\rubrics\ferrari-content.rubric.json" }
+  )
+  foreach ($r in $ReuseAgents) {
+    $dir = "JARVIS\wiki\raw\agents\{0}" -f $r.agent
+    if (-not (Test-Path -LiteralPath (Join-Path $RepoRoot $dir))) { continue }
+    $ledger = "bin\loops\lessons\{0}-briefs.md" -f $r.agent
+    Write-Output ("reflect-all[reuse]: {0} -> {1}" -f $r.agent, $ledger)
+    & powershell -NoProfile -ExecutionPolicy Bypass -File $Reflect `
+        -Artifact $dir -Rubric $r.rubric -Ledger $ledger -Model sonnet
+  }
+
   # --- lane 2: operational loops (any active goal with an artifact) ----------
   $contentArtifacts = $ContentLoops | ForEach-Object { $_.artifact }
   $goalFiles = Get-ChildItem -Path $GoalsDir -Filter '*.md' -File | Where-Object { $_.Name -ne 'README.md' }

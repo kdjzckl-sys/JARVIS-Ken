@@ -80,6 +80,19 @@ if (-not $led.Exists) { $led.Header = @("# Lessons", "", "## Lessons (newest fir
 $existingText = Get-LedgerPrompt $led
 if (-not $existingText) { $existingText = "(none yet)" }
 
+# ARTIFACT FINGERPRINT. Same artifact -> same lesson, so re-asking is pure waste. This
+# matters now that the research agents (mercedes/bugatti/spotter/vision/midas/pagani)
+# are in the nightly pass: they produce a brief every few DAYS, so without this each one
+# spends a Sonnet call every night to re-read the same file and correctly answer NONE.
+# Six idle agents x 365 nights is a standing cost for nothing. Proven on the decision
+# lanes, where the evidence fingerprint took a nightly re-derivation down to 1.8s and $0.
+$fp = "{0}|{1}|{2}" -f $item.Name, $item.Length, $item.LastWriteTimeUtc.ToString('yyyyMMddHHmmss')
+$fpLine = "<!-- reflect-artifact: $fp -->"
+if ($led.Exists) {
+  $rawLedger = [System.IO.File]::ReadAllText($Ledger, (New-Object System.Text.UTF8Encoding($false)))
+  if ($rawLedger.Contains($fpLine)) { NoOp "artifact unchanged since last pass ($($item.Name)) - not re-asking" }
+}
+
 # --- 4. Ask the reflector for ONE new, non-duplicate lesson -----------------
 $prompt = @"
 You improve an agent by writing durable lessons. Below is an artifact that ALREADY PASSED the quality bar, the rubric it was judged on, and the lessons already on file.
@@ -102,7 +115,17 @@ Respond with ONLY the lesson as a single line (no bullet, no date, no preamble),
 
 $out = ""
 $prev = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-try { $out = $null | & claude -p $prompt --output-format text --permission-mode bypassPermissions --max-turns 4 --model $Model 2>&1 | Out-String }
+# PROMPT VIA STDIN. Windows caps a command line at 8191 chars; this prompt carries the
+# full evidence distribution plus the ledger and can exceed that on a large store. Passed
+# as an argument it arrives TRUNCATED, and the failure does not look like truncation -
+# the model answers confidently from a partial prompt. Found in optimize.ps1 at ~19k
+# chars, where the model reported receiving "only a truncated agent definition".
+# clipping-watcher.ps1 documents the same trap.
+$prevOutEnc = [Console]::OutputEncoding
+$prevInEnc  = [Console]::InputEncoding
+[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+[Console]::InputEncoding  = New-Object System.Text.UTF8Encoding($false)
+try { $out = $prompt | & claude -p --output-format text --permission-mode bypassPermissions --max-turns 4 --model $Model 2>&1 | Out-String }
 catch { $ErrorActionPreference = $prev; NoOp "reflector threw: $_" }
 $ErrorActionPreference = $prev
 
@@ -123,7 +146,11 @@ $lesson = $lesson.Trim() -replace '\*\*',''                       # drop markdow
 $lesson = $lesson -replace '^\s*-\s*','' -replace '^\[[^\]]*\]\s*',''             # stray bullet/date
 $lesson = $lesson -replace '(?i)^\s*(new\s+lesson|lesson)\s*[:\-]\s*',''          # "New lesson:" preamble
 $lesson = (ToAscii $lesson).Trim()
-if ($lesson -match '^\s*NONE\s*$') { NoOp "reflector found no new lesson" }
+# Stamp BEFORE the NONE check. A NONE on this artifact is a real, reusable answer - it
+# means "nothing new here" - and not recording it is what would make an idle agent
+# re-ask the same question every night forever.
+Set-LedgerArtifactFingerprint -Path $Ledger -Fingerprint $fp
+if ($lesson -match '^\s*NONE\s*$') { NoOp "reflector found no new lesson (artifact fingerprinted; will not re-ask)" }
 # Reject CLI/API error strings leaking in as a "lesson" (e.g. a turn-cap message).
 if ($lesson -match '(?i)^(error|api error|reached max turns|rate limit|overloaded|execution error|request failed)') {
   NoOp "reflector output looks like a CLI error, not a lesson: $lesson"

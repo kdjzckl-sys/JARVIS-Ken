@@ -198,7 +198,17 @@ if ($DryRun) {
 
 $out=""
 $prev=$ErrorActionPreference; $ErrorActionPreference='Continue'
-try { $out = $null | & claude -p $prompt --output-format text --permission-mode bypassPermissions --max-turns 4 --model $Model 2>&1 | Out-String }
+# PROMPT VIA STDIN. Windows caps a command line at 8191 chars; this prompt carries the
+# full evidence distribution plus the ledger and can exceed that on a large store. Passed
+# as an argument it arrives TRUNCATED, and the failure does not look like truncation -
+# the model answers confidently from a partial prompt. Found in optimize.ps1 at ~19k
+# chars, where the model reported receiving "only a truncated agent definition".
+# clipping-watcher.ps1 documents the same trap.
+$prevOutEnc = [Console]::OutputEncoding
+$prevInEnc  = [Console]::InputEncoding
+[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+[Console]::InputEncoding  = New-Object System.Text.UTF8Encoding($false)
+try { $out = $prompt | & claude -p --output-format text --permission-mode bypassPermissions --max-turns 4 --model $Model 2>&1 | Out-String }
 catch { $ErrorActionPreference=$prev; NoOp "reflector threw: $_" }
 $ErrorActionPreference=$prev
 if ([string]::IsNullOrWhiteSpace($out)) { NoOp "reflector returned nothing" }

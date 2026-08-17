@@ -365,6 +365,41 @@ function Write-Ledger {
   [System.IO.File]::WriteAllText($Path, $sb.ToString(), (New-Object System.Text.UTF8Encoding($false)))
 }
 
+function Set-LedgerArtifactFingerprint {
+  # Surgically insert or replace the `<!-- reflect-artifact: ... -->` line. Everything
+  # else is left byte-for-byte.
+  #
+  # WHY THIS IS NOT ROUTED THROUGH curate.ps1, which owns every LESSON write: the
+  # fingerprint has to be stamped even when the reflector answers NONE. NONE means no
+  # deltas, which means curate is never called - so routing it there would leave the
+  # idle case unstamped, and the idle case is the entire reason the fingerprint exists.
+  # It is a comment, not a lesson, so no ownership rule is being bent.
+  param(
+    [Parameter(Mandatory=$true)][string]$Path,
+    [Parameter(Mandatory=$true)][string]$Fingerprint
+  )
+  $enc  = New-Object System.Text.UTF8Encoding($false)
+  $line = "<!-- reflect-artifact: $Fingerprint -->"
+  if (-not (Test-Path -LiteralPath $Path)) {
+    [System.IO.File]::WriteAllText($Path, ("# Lessons`r`n`r`n$line`r`n`r`n" + $script:LedgerActiveHeading + "`r`n"), $enc)
+    return
+  }
+  $text = [System.IO.File]::ReadAllText($Path, $enc)
+  if ($text -match '(?m)^<!--\s*reflect-artifact:.*?-->\s*$') {
+    $text = [regex]::Replace($text, '(?m)^<!--\s*reflect-artifact:.*?-->\s*$', $line, 1)
+  } else {
+    # Put it directly above the lessons heading so it rides in the header on every
+    # subsequent Read-Ledger/Write-Ledger round-trip.
+    $h = [regex]::Escape($script:LedgerActiveHeading)
+    if ($text -match "(?m)^$h\s*$") {
+      $text = [regex]::Replace($text, "(?m)^$h\s*$", ($line + "`r`n" + $script:LedgerActiveHeading), 1)
+    } else {
+      $text = $text.TrimEnd() + "`r`n`r`n" + $line + "`r`n"
+    }
+  }
+  [System.IO.File]::WriteAllText($Path, $text, $enc)
+}
+
 function Get-LedgerPrompt {
   # The view an AGENT gets: active lessons only, ids included so a reflector can
   # reference them, counters included so the agent can weigh a proven lesson over a
