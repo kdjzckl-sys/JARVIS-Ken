@@ -2,7 +2,7 @@
 source_id: 2026-08-18-when-do-explanations-help-in-context-learning-a-comparative
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-18-when-do-explanations-help-in-context-learning-a-comparative.md
 queued: 2026-08-18 14:30:10
-status: pending
+status: ingested
 ---
 
 # Brief: When Do Explanations Help In-Context Learning?

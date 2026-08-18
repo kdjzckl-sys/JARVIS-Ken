@@ -141,3 +141,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-08-18 14:03] clipping ingested (auto): **Matched Outcomes, Divergent Gaze: How Foveated MLLMs Search Compared to Humans**
 [2026-08-18 14:15] pirate SKIPPED — daily budget $30 hit (today: $37.49188165)
 - [2026-08-18 14:15] clipping ingested (auto): **Palmyra x6 Technical Report: An Agentic, Tool-Use Model Post-Trained via Anchored Supervised Fine-Tuning**
+- [2026-08-18 14:30] clipping ingested (auto): **When Do Explanations Help In-Context Learning? A Comparative Study of Natural Language Explanation Types and Faithfulness**

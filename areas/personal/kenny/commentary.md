@@ -1,31 +1,28 @@
-# Markets read — 2026-08-18 midday
+# Markets read — 2026-08-18 pre-close
 
-_As of 12:32 ET._
+_As of 15:03 ET._
 
 ## Tape
 
-The session opened on fumes from last night's green AH futures (+0.11% ES, +0.34% NQ) and immediately ran into the same dual wall: the 30Y holding near yesterday's 19-year high at 5.30%, and WTI sustaining above $84 as Trump rhetoric on Iran/Hormuz sharpened from sanctions to military threat. The single variable running today is the semiconductor tape — PHLX Semiconductor Index down as much as 5%, worst session in two weeks, with Nvidia, Intel, and Broadcom shedding 2-6%. That selloff is not Iran-specific; it is rate-driven multiple compression against a 30Y still north of 5.25%. Nasdaq -1.1% leads, S&P -0.54%, Dow -0.15% (energy and defense are the ballast). The notable reversal from yesterday: GEV, which was up 3.1% on the grid/inflation read-through, is now the single biggest laggard on the watchlist at -5.67% — proof the rate channel is now overriding the inflation-pricing-power argument even for names with $176B backlogs.
+Risk-off, rate-led. The 30Y hit a 19-year intraday high of 5.32% before pulling back to 5.28%; the 10Y is pinned at 4.73%. Those two numbers are running the session — not macro data, not a single earnings miss, but the bond market repricing for "higher for longer" with oil giving it an extra push (WTI $84, +0.47%). Nasdaq is the casualty (-1.32%), S&P is -0.62%, and the Dow is down only -0.15% — the defensive tilt is obvious. Home Depot beat pre-market (stock barely moved), and Klarna is in freefall after cutting guidance, reminding the room that the post-IPO fintech tape is still a minefield. Power hour going into the close with MOC imbalance likely net-sell in Nasdaq/semiconductor names; the Dow's relative flat implies institutional distribution is targeted, not broad.
 
 ## Moves that matter
 
-- **Nasdaq / PHLX SOX** 26,344 (-1.13%) / SOX -5%: Semiconductors are having their worst day in two weeks with no name-specific catalyst — this is long-end rate compression against elevated AI-capex multiples. Nvidia, Intel, Broadcom -2-6%. (Yahoo Finance, accessed 2026-08-18)
-- **30Y / 10Y UST** 5.30% / 4.73%: 30Y held near the 19-year high set yesterday; 10Y up 1bp from yesterday's 4.72% close. 2s10s approximately +50-55bps bear steepener — unchanged from prior read. The long end is not retracing despite AH futures having shown green. (Yahoo Finance Live, accessed 2026-08-18)
-- **GEV** $1,018 (-5.67%): Sharpest reversal on the watchlist — was +3.1% yesterday on the power-grid inflation read-through; today the 30Y is winning over the pricing-power argument. Still +56% YTD, $176B backlog unchanged. Looks like crowded-long rotation into end-of-August risk reduction, not a fundamental break. (Yahoo Finance, accessed 2026-08-18)
-- **WTI / Brent** >$84 / ~$91: Trump escalated to military threat over Strait of Hormuz. Hormuz handles ~20% of global crude — partial disruption scenario is now on the option table. Brent sustaining above $90 loads the Sept 10 CPI print with a hard energy component. (Yahoo Finance Live / CNBC, accessed 2026-08-18)
-- **Gold** $4,429/oz (+0.30%): Down ~$48 from yesterday's $4,477 post-close print. Geopolitical bid intact but rate suppression is real; this is not a fear-bid environment. (Trading Economics, accessed 2026-08-18)
-- **BLK** $1,157 (+0.88%): Clean outperformer on the watchlist. $15.3T AUM fee income is rate-agnostic; iShares benefits from vol-driven ETF flows on a risk-off day. (Yahoo Finance, accessed 2026-08-18)
+- **30Y UST** 5.28% (19-year intraday high 5.32%): The duration signal of the day. A close above 5.32% would be a structural mark — it reprices terminal rates and hits every long-duration asset. Pulling back slightly but not meaningfully off the high. (Yahoo Finance live, accessed 15:03 ET)
+- **Nasdaq** 26,292 (-1.32%): SOX is the drag — NVDA -2%+, AMD -1.63%. AVGO's soft AI guidance from last week (Q3 AI revenue projected $16B vs. $17.2B consensus) is still bleeding through the complex. Not a panic; a controlled unwind of overextended semis. (Yahoo Finance live / TradingView, accessed 15:03 ET)
+- **Klarna** -18 to -22%: Cut guidance post-IPO. Read-through is fintech multiples, not AI infra. IPO pop fades fast when unit economics wobble. (Yahoo Finance live, accessed 15:03 ET)
+- **CEG** +3.40% (ex-dividend date, Q2 beat): $7.5B Q2 revenue, 920 MW new long-term PPAs signed. This is the bifurcation in AI infra — nuclear/power pulling away from silicon on the day. (Search results, accessed 15:03 ET; CEG Q2 EPS $2.55 adj. unverified — single source)
+- **BLK** $1,155.46 (-2.27%): Taking the rate hit in sympathy. Rising long end is mechanically bad for AUM marks and fee income optics. Not fundamental; tracks the 30Y. (Search results, accessed 15:03 ET)
+- **Gold** $4,409 (-1.44%): The counter-intuitive move — yields up, dollar slightly firmer (DXY 97.69, +0.07%), gold gives back yesterday's gains. This is "real rate re-pricing" mode, not flight-to-safety. (Yahoo Finance live, accessed 15:03 ET)
 
 ## AI-infra basket
 
-Red across the basket, rate channel overriding fundamentals. Power/grid (GEV -5.67%) is the surprise — yesterday's inflation/pricing-power bull case got punished as the 30Y held 5.30%. Networking/optical: ANET flat to -3% intraday, weaker alongside semis. Silicon: Nvidia/Broadcom/AMD -2-6%, pure multiple compression, no company-specific trigger. Data-center REITs (DLR, EQIX) face a mechanical headwind — cap rates expand with the long end and 5.30% on the 30Y is a direct NAV compressor. Broadcom's guided Q3 AI semi revenue of $16B (+200% YoY) is the fundamental floor; the tape is ignoring it today. The basket needs either a Hormuz de-escalation or a dovish signal in Wednesday's FOMC minutes to find footing.
+Clean bifurcation: power holding, silicon selling. CEG +3.4% on a concrete revenue + PPA print is the cleanest long in the basket today. ETN +0.11%, PWR +0.58% — grid names bid. Silicon side: NVDA -2%+, AMD -1.63%, while TSM +1.08% and MU +4.13% (memory on its own cycle, outperforming). EQIX -0.99%, VRT -1.03% — DC REITs and interconnect feeling rate pressure on their cap-rate math. GEV at $1,080.21 (daily pct change unconfirmed — watch into close given the CEG/nuclear read-through). The basket is rotating within, not breaking: high-beta silicon being shaken loose, picks-and-shovels physical layer (power, grid, nuclear) catching the bid.
 
 ## Deals & IPOs
 
-- **Klarna (KLAR)** ~$19.50 (-20%): Q2 guidance trim on earnings day — now 51% below the September 2025 IPO price of $40. BNPL in a sustained-high-rate environment is the wrong business model; watch Affirm (AFRM) for contagion read-through.
-- **Teledyne / Varex Imaging** $1.1B (Aug 11): Defense/medical imaging — regulatory review ongoing.
-- **Nielsen / DoubleVerify** $2.15B (Aug 7): Ad-tech consolidation pre-empting AI measurement disruption.
-- Nothing material breaking intraday on Aug 18.
+Nothing material today. The week's deal tape runs a few days stale: Nielsen/DoubleVerify ($2.15B, Aug 7), Teledyne/Varex Imaging ($1.1B, Aug 11), OpenAI/NextSlide (small, Aug 10), Sunoco/Offen Petroleum ($600M, Aug 6). H1 2026 M&A market continues active per White & Case, but nothing priced or announced today that moves the needle. Klarna's guidance cut is the dominant post-IPO story this week — the IPO window is open but still unforgiving on execution misses.
 
 ## The sensitivity
 
-**Hormuz / 30Y feedback loop.** A Trump de-escalation signal within 24-48 hours sends Brent back toward $82-83, pulls the 30Y off 5.30%, and the semiconductor tape bounces 2-3% — Nvidia and the AI-infra basket specifically. The directional magnitude on the adverse flip: confirmed Hormuz disruption or partial closure → Brent breaks $100 → Sept 10 CPI surprise → 10Y pushes 4.85-4.90%, 30Y above 5.40% → AI-basket another 4-6% leg down, GEV and DLR/EQIX hardest hit. Wednesday's FOMC minutes (14:00 ET Aug 19) are the second detonator — the July 29 meeting's 9-3 hawkish dissent record reads very differently against $91 Brent than it did two weeks ago.
+The 30Y yield close vs. 5.32% intraday high. A close print above 5.32% is a 19-year record close — that goes into the overnight financial press and adds 5-10 bps to the long end at tomorrow's open. Read-through: Nasdaq opens an additional -0.5% to -1.0%, EQIX/DLR re-rate on cap-rate math, BLK stays under pressure, and the GEV/CEG nuclear trade is the only clean bid. Flip side: if the 10Y backs off 8 bps to 4.65% into close, tech lifts 0.5-0.8% and today's bear case looks like a one-session shakeout. Watch the 30Y print at 4:00.
