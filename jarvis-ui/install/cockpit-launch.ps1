@@ -288,7 +288,7 @@ function Invoke-Launch {
   $env:PORT = "$port"
 
   $proc = Start-Process -FilePath $node `
-    -ArgumentList @("`"$next`"", 'start', '-p', "$port") `
+    -ArgumentList @("`"$next`"", 'start', '-p', "$port", '-H', '127.0.0.1') `
     -WorkingDirectory $web -WindowStyle Hidden -PassThru `
     -RedirectStandardOutput $srvOut -RedirectStandardError $srvErr
   Log "spawned server PID $($proc.Id)"
