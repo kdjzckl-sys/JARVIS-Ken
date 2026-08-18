@@ -308,3 +308,31 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
 Nothing sent, queued, scheduled or automated on any channel. decisions.json, compass.md, memory.md and decisions/ not touched.
 - 2026-08-17 | sourced 2 / drafted 2 | slug: extro-daily
 <!-- draft-count: 2 -->
+
+### 2026-08-18 — Extro pass 16 (direct invocation)
+
+**Constraint check (READ FIRST):** All READ FIRST rules from 08-10 apply. Binding constraint remains sends, not sourcing — 55+ drafts unsent. Gate FAIL = daily-reset condition only: no 2026-08-18 `<!-- draft-count -->` in either state file. Target: extro = 2, making gate self-sufficient regardless of pirate.
+
+**Run summary:**
+- Sourced this pass: 2 (dave-rible — CEO, UTCA NJ, Wall Township NJ; stephen-donati — EVP & COO, CP Engineers, Sparta NJ)
+- Drafted this pass: 2 (dave-rible.md — email ~105 words, staged 2026-12-08; stephen-donati.md — email ~110 words, staged 2026-12-15)
+- Active pipeline (unsent): 57+
+
+**Work log:**
+
+1. **Gate root cause confirmed.** All 9 checklist items already checked in `goals/network-outreach.md`. Gate FAIL = daily-reset condition only. Lessons ledger `bin/loops/lessons/network-outreach.md` contains no entries past the header. `bin/loops/lessons/extro-content.md` does not exist.
+
+2. **Dave Rible (UTCA NJ CEO, auctus).** Sourced from `utcanj.org/utca-staff/` (staff page, retrieved 2026-08-18) and `utcanj.org/rible-chosen-to-lead-utca/` (appointment announcement, January 23, 2023). All five gate fields pass. Email `dave@utcanj.org` in plaintext. UTCA NJ represents ~1,000 NJ construction/utility contractor firms — exact Auctus ICP. Rible is the highest-leverage referral node in NJ construction. One door per house: first UTCA NJ contact in CRM. ⛔ No footprint issue (Wall Township, NJ). Draft: email ~105 words, one question, staged 2026-12-08. Prerequisites: NONE. Hook expiry: NONE.
+
+3. **Stephen E. Donati, P.E. (CP Engineers, EVP & COO, auctus).** Sourced from `acecnj.org/member_directory/cp-engineers-llc/` (retrieved 2026-08-18) and `cpengineers.com/cp-wins-acecnj-award/`. All five gate fields pass. Email `steve.donati@cpengineers.com` in plaintext. Hook: 2025 ACEC NJ Distinguished Award for "New Sanitary Sewer at Island Beach State Park" (7-mile vacuum sewer system, March 12, 2025 ceremony) — a verifiable, specific named achievement. As COO, he owns the coordination overhead across 25-person multi-discipline firm (civil, water, MEP, environmental, architecture). LinkedIn at `linkedin.com/in/stephen-donati-p-e-79236347/` confirmed via search. One door per house: first CP Engineers contact in CRM. Draft: email ~110 words, one question, staged 2026-12-15. Prerequisites: NONE. Hook expiry: NONE.
+
+4. **Surfaces tried and rejected this pass:**
+   - NJBIZ Law Power List (July 20, 2026): CSG Law, Greenbaum, McCarter, Sills Cummis — all one-doored by prior passes. Offit Kurman: 403. Brach Eichler (John Fanburg): 40+ years experience, too senior.
+   - NJBIZ AI Panel (July 29, 2026): Paul Douglas (Eisner Advisory) — Baton Rouge LA, fails NJ/NY footprint gate. Judy Sailer (Primepoint) — Director of L&D, not buying-decision role.
+   - Construction Executive July 2026: 403.
+
+5. **On-disk verification.** `areas/network/contacts/` confirmed: dave-rible.md and stephen-donati.md both written with complete gate fields, email in Notes, `Prerequisites to send: NONE`, `Hook expiry: NONE`, follow-up triggers. Both carry 3 source URLs minimum. One door per house confirmed for both.
+
+Nothing sent, queued, scheduled or automated on any channel. decisions.json, compass.md, memory.md and decisions/ not touched.
+- 2026-08-18 | sourced 2 / drafted 2 | slug: extro-daily
+<!-- draft-count: 2 -->
