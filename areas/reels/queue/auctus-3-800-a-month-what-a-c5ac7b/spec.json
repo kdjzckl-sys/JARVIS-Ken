@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$3,800 a month — what a mid-market corporate event management firm loses reconciling venue contracts, vendor invoices, and client billing manually after every event.",
+  "stat": {
+    "value": "$3,800/mo",
+    "label": "Event closeout ops — vendor invoices, venue contract credits, and client billing reconciled manually event by event",
+    "imagePrompt": "dark cinematic wide shot of an empty upscale conference room after an event, ambient soft lighting, clean minimal, no people"
+  },
+  "outro": "Comment the vendor invoice or client billing step your team manually closes after an event wraps. I’ll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a vendor management problem. They had a closeout seam.\nEvery event had 12 vendor invoices, 3 venue credits, and a client bill that didn’t match any of them.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#eventmanagement",
+    "#corporateevents",
+    "#opsautomation",
+    "#agenticAI",
+    "#businessops"
+  ]
+}

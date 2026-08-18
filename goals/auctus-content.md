@@ -176,6 +176,19 @@ Rendered queue entries (all status: rendered):
 
 Industries mix: architecture/engineering, DTC e-commerce/3PL, construction subcontractor, boutique hotel/hospitality, media/advertising agency — all fresh verticals not seen in 08-04 through 08-14 batch 1. Format: all 5 stat (agent-session safe). All hooks open with a hard dollar number; contrastive diagnosis in every caption; all outros use //workflow CTA. One Pollinations still succeeded; four fell back to gradient.
 
+## 2026-08-17
+
+Gate result (verified 2026-08-17): `content-drop[auctus]: 8 reels (<= 1d) / min 5 [OK]`
+
+Rendered queue entries (aston batch — all status: rendered):
+- `auctus-5-200-a-month-what-an-20f68a` — Industrial equipment distributor warranty-claim + service-agreement reconciliation ($5,200/mo, stat; Pollinations still)
+- `auctus-4-400-a-month-what-a-995340` — Specialty pharmacy prior-auth + PAP coordination seam ($4,400/mo, stat; Pollinations still)
+- `auctus-3-800-a-month-what-a-c5ac7b` — Corporate event management vendor invoice + client billing reconciliation ($3,800/mo, stat; Pollinations still)
+
+Industries mix: industrial equipment distribution, specialty pharmacy, corporate event management — all fresh verticals not seen in 08-04 through 08-16. Format: all 3 stat (agent-session safe). All hooks open with a hard dollar number; contrastive false-vs-real diagnosis in every caption; all outros use //workflow CTA. Both toolchain prerequisites applied: REMOTION_CHROME_EXECUTABLE_PATH set and port 3002 cleared between renders. Initial 2-minute timeout on reel A was insufficient; re-ran with 10-minute timeout after clearing the stale port.
+
+Toolchain note: 10-minute timeout required for enqueue.mjs (each stat reel = ~90s render); 2-minute default kills mid-render. Gate counts only status="rendered" entries.
+
 ## 2026-08-16
 
 Gate result (verified 2026-08-16): `content-drop[auctus]: 5 reels (<= 1d) / min 5 [OK]`
