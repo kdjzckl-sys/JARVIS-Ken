@@ -120,3 +120,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-17 22:25] pirate SKIPPED — daily budget $30 hit (today: $31.3489648)
 [2026-08-17 22:27] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-08-17-nj-resale-inspection-c19.md (turns=10, cost=$7.7394)
 [2026-08-17 22:30] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-08-17-apply-url-drift-and-the-citi-sophomore-gate.md (turns=8, cost=$7.5883)
+[2026-08-17T22:52:43] [P0] ultron escalation — jarvis: Revolver class gate is a denylist defaulting to Class B - every value that is not the literal A routes to a hosted chamber, and fire() with no class at all fires. NO-GO on unstaging lanes.revolver until fixed.  Brief: JARVIS/wiki/raw/agents/ultron/2026-08-17-revolver-egress-lane.md
