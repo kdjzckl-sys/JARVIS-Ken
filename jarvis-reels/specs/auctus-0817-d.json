@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$5,200 a month — what a residential solar installer spends manually tracking permit approvals, utility interconnection status, and commission payouts across active projects.",
+  "stat": {
+    "value": "$5,200/mo",
+    "label": "Permit + interconnection + commission reconciliation — permit status manually cross-checked against utility queue and sales commission triggers before each payout run",
+    "imagePrompt": "dark cinematic aerial shot of suburban rooftops at dusk with solar panels, soft fading golden-hour light, no faces, minimal"
+  },
+  "outro": "Comment the permit or interconnection step your ops team manually checks before releasing installer commissions. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a utility problem. They had a permit-to-payout seam.\nThe permit approvals and the interconnection confirmations were both tracked — they just lived in three systems and nobody owned the sync.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#solarenergy",
+    "#residentialsolar",
+    "#opsautomation",
+    "#agenticAI",
+    "#cleanenergy"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$7,100 a month — what a lower-middle-market family office spends assembling its 12-company portfolio into a single monthly management report for the investment committee.",
+  "stat": {
+    "value": "$7,100/mo",
+    "label": "Portfolio KPI aggregation — financials, KPIs, and variance notes from 12 portcos compiled by hand into one IC deck every month",
+    "imagePrompt": "dark cinematic overhead of a financial data printout on a matte black desk, single overhead spotlight, no people, minimal"
+  },
+  "outro": "Comment the part of your investor report or portco rollup that someone on your team manually assembles. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a reporting problem. They had a data aggregation seam.\nEvery portfolio company sends its own format. Someone reconciles them by hand before the IC meeting every single month.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#familyoffice",
+    "#privateequity",
+    "#portfoliomanagement",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

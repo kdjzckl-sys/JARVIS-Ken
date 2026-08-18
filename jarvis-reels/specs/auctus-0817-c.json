@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,500 a month — what a mid-size nonprofit spends manually reconciling funder reporting requirements against expense documentation across active grants.",
+  "stat": {
+    "value": "$4,500/mo",
+    "label": "Funder report + expense documentation reconciliation — program budgets manually cross-referenced against receipts and funder templates before every submission",
+    "imagePrompt": "dark cinematic wide shot of empty nonprofit office at night, papers and folders stacked on a desk, soft overhead lighting, no faces, minimal"
+  },
+  "outro": "Comment the grant reporting or expense reconciliation step your team does manually before every funder submission. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a compliance problem. They had a grant-to-report seam.\nThe expense records and the funder templates were both current — they just lived in different systems and nobody owned the sync.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#nonprofit",
+    "#grantmanagement",
+    "#opsautomation",
+    "#agenticAI",
+    "#grantwriting"
+  ]
+}

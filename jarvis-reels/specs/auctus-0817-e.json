@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,100 a month — what a commercial security integrator spends manually matching active monitoring contracts against service dispatch records and monthly recurring billing before invoicing clients.",
+  "stat": {
+    "value": "$4,100/mo",
+    "label": "Monitoring contract + service dispatch + recurring billing reconciliation — contract status manually cross-referenced against dispatch logs and RMR schedules before every invoice run",
+    "imagePrompt": "dark cinematic shot of empty security monitoring control room at night, screens glowing blue-white, no faces, minimal"
+  },
+  "outro": "Comment the monitoring or dispatch step your billing team manually checks before your RMR invoices go out. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a billing problem. They had a contract-to-invoice seam.\nThe monitoring agreements and the dispatch logs were both accurate — they just lived in separate platforms and nobody owned the reconciliation.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#securityintegration",
+    "#alarmsystem",
+    "#opsautomation",
+    "#agenticAI",
+    "#managedservices"
+  ]
+}

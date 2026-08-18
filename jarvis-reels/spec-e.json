@@ -1,25 +1,21 @@
 {
   "brand": "auctus",
-  "template": "points",
-  "hook": "8 hours a week. The time a 15-broker freight brokerage billing team spends reconciling carrier invoices against load confirmations — line by line.",
-  "cards": [
-    {
-      "text": "Rate mismatch: the rate on the carrier invoice rarely matches the load confirmation exactly. The billing team pulls both documents, compares line items, and flags discrepancies — in a shared spreadsheet.",
-      "sub": "Not a billing problem. A TMS-to-invoice seam.",
-      "imagePrompt": "dark cinematic overhead of two open documents side by side on a dark matte desk, single overhead beam, no faces, minimal"
-    },
-    {
-      "text": "Accessorial charges: fuel surcharges, detention, and layover fees arrive on the invoice after the load closes. The billing team verifies each charge against driver notes and load records stored in three separate places.",
-      "imagePrompt": "dark cinematic close-up of a blank notepad with a single pen, resting on a dark surface, single cold lamp, no faces, minimal"
-    },
-    {
-      "text": "Approval loop: disputed invoices go back to the broker who covered the load. The broker pulls the load details from the TMS, replies by email, and the billing team re-enters the approved amount — twice.",
-      "imagePrompt": "dark cinematic overhead of a closed laptop and a single pen on a dark desk, hard diagonal beam, no faces, minimal, architectural"
-    }
-  ],
-  "outro": "Comment the carrier invoice or load reconciliation step your billing team handles by hand each week. I will name the seam. (//workflow)",
+  "template": "stat",
+  "hook": "$3,800 a month — what a commercial landscaping company spends reconciling per-site contract scopes, seasonal change orders, and customer invoice approvals across its maintenance portfolio.",
+  "stat": {
+    "value": "$3,800/mo",
+    "label": "Contract scope + invoice reconciliation — per-site scope variances, seasonal amendments, and billing approvals manually tracked across the account portfolio",
+    "imagePrompt": "dark cinematic aerial of a commercial property entrance at dusk, minimal landscape lighting, no people, clean geometric lines"
+  },
+  "outro": "Comment the contract scope or billing approval step your ops team manually checks before invoicing a commercial account. I'll name the seam. (//workflow)",
   "kicker": "Auctus Systems & Ops",
-  "secondsPerCard": 4,
-  "caption": "8 hours a week. Not because freight billing is complex — because the TMS and the carrier invoice have never been wired together.\n\u2192 @auctussystemsandops",
-  "hashtags": ["#freightbrokerage","#logistics","#opsautomation","#agenticAI","#freightops"]
+  "secondsPerCard": 5,
+  "caption": "They thought they had a billing problem. They had a scope-to-invoice seam.\nEvery property had different amendment history. Nobody could confirm what was billable before the invoice went out.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#landscaping",
+    "#facilitymanagement",
+    "#commercialcontracting",
+    "#opsautomation",
+    "#agenticAI"
+  ]
 }

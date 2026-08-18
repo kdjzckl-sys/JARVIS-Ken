@@ -1,15 +1,21 @@
 {
   "brand": "auctus",
   "template": "stat",
-  "hook": "11 hours a week. That is how long a 150-contractor staffing agency back office spends chasing timesheet approvals before the Friday payroll cutoff.",
+  "hook": "$4,600 a month — what a commercial painting contractor loses tracking open punch lists, change orders, and final invoice approvals across 14 active job sites.",
   "stat": {
-    "value": "11 hrs/wk",
-    "label": "chasing timesheet approvals before the Friday payroll cutoff — at a 150-contractor staffing agency",
-    "imagePrompt": "dark cinematic overhead of a sparse desk with a single spiral notebook closed, a pen resting across it, single overhead beam, dark matte surface, no faces, minimal"
+    "value": "$4,600/mo",
+    "label": "Job closeout tracking — punch list sign-off, change order approvals, and final invoice confirmation manually chased across active sites",
+    "imagePrompt": "dark cinematic close-up of a construction site clipboard on a concrete surface, soft side lighting, no people, minimal"
   },
-  "outro": "Comment the payroll or timesheet step your back office runs by hand each week. I will show you the seam. (//workflow)",
+  "outro": "Comment the job closeout or billing approval step your PM manually chases before an invoice goes out. I'll name the seam. (//workflow)",
   "kicker": "Auctus Systems & Ops",
   "secondsPerCard": 5,
-  "caption": "Not a payroll problem. A timesheet-to-payroll seam.\n11 hours a week funding an approval chase the time-tracking platform could have closed automatically.\n\u2192 @auctussystemsandops",
-  "hashtags": ["#staffingagency","#staffingops","#opsautomation","#agenticAI","#workforcemanagement"]
+  "caption": "They thought they had a project management problem. They had a closeout seam.\nEvery site had its own chain of approvals. Nobody knew which invoices were billable until someone called the GC.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#constructionops",
+    "#contractorlife",
+    "#fieldservice",
+    "#opsautomation",
+    "#agenticAI"
+  ]
 }

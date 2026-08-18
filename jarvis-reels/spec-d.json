@@ -1,15 +1,21 @@
 {
   "brand": "auctus",
   "template": "stat",
-  "hook": "$6,200 a month. That is what a 12-advisor RIA spends assembling quarterly client performance reports from three custodian portals — one spreadsheet at a time.",
+  "hook": "$6,800 a month — what a third-party claims administrator spends manually tracking field supplement approvals, carrier audit requests, and final settlement sign-offs across its open file inventory.",
   "stat": {
-    "value": "$6,200/mo",
-    "label": "assembling quarterly client performance reports from three custodian portals — at a 12-advisor RIA",
-    "imagePrompt": "dark cinematic overhead of a slim closed portfolio on a dark matte desk, single cold beam overhead, no faces, minimal, financial"
+    "value": "$6,800/mo",
+    "label": "Claims file settlement tracking — supplement approvals, carrier audit responses, and settlement confirmations manually managed across the open file inventory",
+    "imagePrompt": "dark cinematic overhead of a stack of insurance claim folders on a matte desk, single narrow spotlight, no people, minimal"
   },
-  "outro": "Comment the client reporting step your ops team assembles by hand each quarter. I will name the seam. (//workflow)",
+  "outro": "Comment the claims step or carrier approval your adjusters manually check to find where a file is stuck. I'll name the seam. (//workflow)",
   "kicker": "Auctus Systems & Ops",
   "secondsPerCard": 5,
-  "caption": "They thought they had a reporting bottleneck. They had a custodian-to-report seam.\n$6,200 a month pulling data from three portals into a spreadsheet that none of them export automatically.\n\u2192 @auctussystemsandops",
-  "hashtags": ["#wealthmanagement","#RIA","#opsautomation","#agenticAI","#financialops"]
+  "caption": "They thought they had a capacity problem. They had a file-tracking seam.\nEvery open claim had a different approval status across three carrier portals. Nobody could see the bottleneck until a check was already late.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#insuranceclaims",
+    "#tpa",
+    "#claimsmanagement",
+    "#opsautomation",
+    "#agenticAI"
+  ]
 }
