@@ -8,6 +8,15 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-08-18] ingest | Matched Outcomes, Divergent Gaze: How Foveated MLLMs Search Compared to Humans (arXiv:2608.16514)
+
+- Source: `raw/web/2026-08-18-matched-outcomes-divergent-gaze-how-foveated-mllms-search-co.md`. arXiv:2608.16514v1 (cs.AI/cs.CogSci cross-list). Abstract only. URL: https://arxiv.org/abs/2608.16514.
+- New pages: `pages/sources/2026-08-18-matched-outcomes-divergent-gaze-how-foveated-mllms-search-co.md` (source, stub); `pages/concepts/mllm-process-alignment.md` (concept stub — outcome alignment ≠ process alignment in MLLM visual cognition; founding source this paper); `pages/concepts/visual-search.md` (concept stub — goal-directed visual search task class; COCO-Search18; founding source this paper).
+- Touched: `[[agentic-evaluation]]` (added source to frontmatter; updated last_updated 2026-08-15→2026-08-18; added D29 section for outcome-vs-process dissociation; added three new connections). `[[jarvis]]` (added source to frontmatter; added paper #81 body entry in ## Sources). `[[auctus-systems-and-ops]]` (added source to frontmatter; added paper #81 body entry in ## Web research). `index.md` (new source row at top; new concept rows [[mllm-process-alignment]] and [[visual-search]] alphabetically; updated [[agentic-evaluation]] entry from D28/28 sources to D29/29 sources).
+- Load-bearing claim: **"The gap sits on a process axis that answer-alignment and saliency metrics do not measure. Because they miss it, such metrics cannot certify human-like vision."** — outcome and saliency metrics are structurally blind to the temporal/serial process axis of MLLM visual search behavior; the process axis is orthogonal and unmeasured by all standard evaluation regimes.
+- §4a connection check: source page links [[jarvis]] (entity) ✓, [[auctus-systems-and-ops]] (entity) ✓. Both entity pages back-reference source in frontmatter and body ✓. [[mllm-process-alignment]] links [[jarvis]] ✓, [[auctus-systems-and-ops]] ✓. [[visual-search]] links [[jarvis]] ✓, [[auctus-systems-and-ops]] ✓. No orphans.
+- Cluster note: paper #81 in the JARVIS multi-agent cluster. D29 in [[agentic-evaluation]] (outcome-vs-process dissociation — domain instantiation of D17 EvalSafetyGap proxy-target divergence thesis). Founding source for [[mllm-process-alignment]] and [[visual-search]].
+
 ## [2026-08-18] ingest | Listen, Reason, and Segment: Aligning LALMs with Editorial Judgment for Media Chapterization (arXiv:2608.16539)
 
 - Source: `raw/web/2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg.md`. arXiv:2608.16539v1 (cs.AI). Abstract only. URL: https://arxiv.org/abs/2608.16539.

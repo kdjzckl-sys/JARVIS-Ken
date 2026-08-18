@@ -135,3 +135,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-18 13:45] hunter SKIPPED — daily budget $30 hit (today: $30.8409269)
 - [2026-08-18 13:50] feed-puller dropped 5 new clipping(s) into the triage queue
 [2026-08-18 14:00] aston SKIPPED — daily budget $30 hit (today: $33.5817004)
+- [2026-08-18 13:52] clipping ingested (auto): **Listen, Reason, and Segment: Aligning LALMs with Editorial Judgment for Media Chapterization**
+[2026-08-18 14:10] extro SKIPPED — daily budget $30 hit (today: $33.5817004)
+[2026-08-18 14:13] extro FAILED — no brief filed (cost $3.91, turns=21, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\extro\2026-08-18T13-58-09.log)

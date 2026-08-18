@@ -2,7 +2,7 @@
 source_id: 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg.md
 queued: 2026-08-18 13:52:37
-status: pending
+status: ingested
 ---
 
 # Brief: AudioChaps—Aligning LALMs to Editorial Judgment for Audio Media Chapterization

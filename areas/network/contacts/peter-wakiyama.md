@@ -9,9 +9,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-07
 first_touch: ""
-planned_first_touch: 2026-08-12
+planned_first_touch: 2026-08-18
 last_touch: ""
-next_touch: 2026-08-12
+next_touch: 2026-08-18
 priority: high
 pirate_overlap: false
 source_urls:
@@ -83,12 +83,33 @@ drafts if possible.
 `auctus` — 2–12 weeks once opened. Institutional pace expected from a law firm
 partner; do not expect a fast reply. One follow-up, then park.
 
-## Draft — first touch (email, send 2026-08-12)
+## ⚠ RE-DATED 2026-08-18 — this is the shortest fuse in the CRM today
+
+This draft was staged for 2026-08-12 and went **six days overdue**. Its hook expires
+**2026-08-19 — tomorrow.** It is re-dated to **2026-08-18, today**, and it is
+sendable as written with nothing to look up and nothing to edit.
+
+**And the "rewrite the opening line" instruction that sat in this file has been
+executed rather than left as homework.** For six days this file said: *send before
+August 19 or rewrite the opening.* That is a "check X before sending" clause wearing
+a different hat — the `melissa-rosario.md` defect, on a draft whose selling point is
+`Prerequisites to send: NONE`. **Variant B below is that rewrite, finished.** A
+mechanical date rule picks between the two:
+
+| Sending on | Send |
+|---|---|
+| **2026-08-18 (today) or 2026-08-19** | **Variant A.** The panel reference is still fresh and it is the stronger opener |
+| **2026-08-20 onward** | **Variant B.** Never Variant A |
+
+**Variant A and Variant B are two renderings of ONE touch.** Sending either retires
+the other. This adds nothing to the sends-per-week count.
+
+## Draft — first touch, VARIANT A (email, send 2026-08-18 or 2026-08-19 only)
 
 **Channel:** Email to `peter.wakiyama@flastergreenberg.com` — published, first-party.
 **~110 words.**
 
-**Hook expiry: 2026-08-19** — send before this date or rewrite the opening line.
+**Hook expiry: 2026-08-19.** After that date use Variant B.
 
 **Prerequisites to send: NONE.**
 
