@@ -152,6 +152,93 @@ agents:
     # `--image` staging TODO is built. Text logging works on every surface.
     multimodal: true
 
+
+  # NOTE: this example file is the ONLY version-controlled copy of the
+  # roster — jarvis-voice/config.yaml is gitignored, so a repo restore
+  # (which deletes gitignored files) resets the live roster to whatever is
+  # here. Leaving the original five here is what would silently resurrect
+  # the 2026-08-17 `Unknown agent` P0. Keep this block in sync with the
+  # live config; jarvis-voice/tests/test_agent_roster_consistency.py fails
+  # loudly if the live roster drifts from the Hermes profiles on disk.
+  # ── Registered 2026-08-17 ──────────────────────────────────────────────
+  # These 11 all have fully-configured Hermes profiles under
+  # %LOCALAPPDATA%\hermes\profiles\<codename>\ but were never listed here,
+  # so SubagentClient.dispatch() raised `KeyError: Unknown agent: <name>`
+  # before Hermes was ever reached. That is the whole story behind the
+  # "Unknown agent: bmw / midas / pagani" bus errors (P0, ~19 days).
+  #
+  # This block is an ALLOWLIST, not a key store. Per subagent_client.py:
+  # "only `codename` and `multimodal` are still meaningful (Hermes owns
+  # model/provider/keys now)". provider/model below MIRROR each Hermes
+  # profile purely as documentation — editing them changes nothing; edit
+  # the profile's config.yaml instead.
+  #
+  # multimodal stays false everywhere: the Hermes dispatch path ignores
+  # images regardless (see the lambo note above). Flip only when the
+  # `--image` staging TODO in subagent_client.py is actually built.
+  #
+  # Agents WITHOUT a Hermes profile (chairman, rolls, maybach, dyno,
+  # cruise, apex, paddock, spark, spotter, hunter, pirate, berkshire,
+  # stark, clipper, belfort) run on `engine: claude`, a different path —
+  # they need no entry here, and adding one would only move the failure
+  # downstream.
+  bmw:
+    provider: nvidia
+    model: meta/llama-3.3-70b-instruct
+    api_key_env: NVIDIA_API_KEY
+    multimodal: false
+  midas:
+    provider: custom
+    model: mistral-large-latest
+    api_key_env: MISTRAL_API_KEY
+    multimodal: false
+  pagani:
+    provider: custom
+    model: mistral-large-latest
+    api_key_env: MISTRAL_API_KEY
+    multimodal: false
+  bolt:
+    provider: nvidia
+    model: meta/llama-3.3-70b-instruct
+    api_key_env: NVIDIA_API_KEY
+    multimodal: false
+  extro:
+    provider: gemini
+    model: gemini-2.5-flash
+    api_key_env: GOOGLE_API_KEY_EXTRO
+    multimodal: false
+  ford:
+    provider: gemini
+    model: gemini-2.5-flash
+    api_key_env: GOOGLE_API_KEY_FORD
+    multimodal: false
+  kenny:
+    provider: gemini
+    model: gemini-2.5-flash
+    api_key_env: GOOGLE_API_KEY_KENNY
+    multimodal: false
+  nissan:
+    provider: custom
+    model: mistral-large-latest
+    api_key_env: MISTRAL_API_KEY
+    multimodal: false
+  structuro:
+    provider: nvidia
+    model: meta/llama-3.3-70b-instruct
+    api_key_env: NVIDIA_API_KEY
+    multimodal: false
+  ultron:
+    provider: nvidia
+    model: meta/llama-3.3-70b-instruct
+    api_key_env: NVIDIA_API_KEY
+    multimodal: false
+  vision:
+    provider: nvidia
+    model: meta/llama-3.3-70b-instruct
+    api_key_env: NVIDIA_API_KEY
+    multimodal: false
+
+
 # ─────────────────────────────────────────────────────────────────────────
 # Orchestrator — intent classifier for post-wake utterances
 # ─────────────────────────────────────────────────────────────────────────
