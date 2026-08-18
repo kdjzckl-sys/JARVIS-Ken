@@ -1,0 +1,255 @@
+/**
+ * The revolver core: pick a chamber, fire, fall through, record.
+ *
+ * Two gates run before any socket opens, in this order, and both fail closed:
+ *
+ *   1. CLASS  - a Class A workload can only reach a chamber whose ceiling is A.
+ *               Today that is exactly one chamber, local-ollama, and it is not
+ *               installed. So Class A cannot leave this box through the
+ *               revolver, by construction rather than by care.
+ *   2. GUARD  - lib/guard.mjs scans the literal bytes of the payload. Class is
+ *               a claim about a workload; the guard is a fact about a string.
+ *
+ * Then selection, then the call. On failure the cylinder advances - a 429 is
+ * not an error, it is the next chamber's turn.
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { REPO_ROOT, getKey, loadKeys } from './keys.mjs';
+import * as guard from './guard.mjs';
+import * as state from './state.mjs';
+import * as ledger from './ledger.mjs';
+
+export const CHAMBERS_FILE = path.join(REPO_ROOT, 'bin', 'revolver', 'chambers.json');
+
+export const EXIT = {
+  OK: 0,
+  BAD_INPUT: 1,
+  BLOCKED_GATE: 2,   // class gate or egress guard
+  NO_CHAMBER: 3,     // route resolves to nothing usable
+  ALL_FAILED: 4,     // every eligible chamber was tried and failed
+};
+
+export function loadChambers() {
+  const raw = fs.readFileSync(CHAMBERS_FILE, 'utf8').replace(/^﻿/, '');
+  return JSON.parse(raw);
+}
+
+/** A ceiling of 'A' carries A and B; a ceiling of 'B' carries only B. */
+function ceilingCarries(ceiling, cls) {
+  if (cls === 'A') return ceiling === 'A';
+  return true;
+}
+
+function resolveBaseUrl(chamber) {
+  const keys = loadKeys();
+  return String(chamber.base_url).replace(/\{([A-Z0-9_]+)\}/g, (_, name) => keys[name] || process.env[name] || `{${name}}`);
+}
+
+function modelDenied(chamber, model) {
+  for (const [pat, why] of Object.entries(chamber.denied_models || {})) {
+    if (model === pat || model.toLowerCase().includes(pat.toLowerCase())) return why;
+  }
+  return null;
+}
+
+/**
+ * Build the ordered firing list for a route.
+ *
+ * @returns {{picks: Array, skipped: Array}} picks are ready to fire, in order.
+ */
+export function select(cfg, routeName, { cls = 'B', st = null, now = Date.now(), only = null } = {}) {
+  const route = cfg.routes?.[routeName];
+  if (!route) throw new Error(`route '${routeName}' not in chambers.json`);
+  const s = st || state.load();
+  const picks = [];
+  const skipped = [];
+
+  // `only` pins the firing list to one chamber:model. The doctor probe uses it
+  // so a dead chamber cannot be masked by a healthy neighbour taking the call.
+  const order = only ? [[only]] : (route.order || []);
+
+  for (const tier of order) {
+    const members = [];
+    for (const ref of tier) {
+      const [chamberId, ...rest] = String(ref).split(':');
+      const model = rest.join(':');
+      const chamber = cfg.chambers?.[chamberId];
+      const note = (reason) => skipped.push({ ref, chamber: chamberId, model, reason });
+
+      if (!chamber) { note('chamber not in catalog'); continue; }
+      if (chamber.status !== 'live') {
+        note(`status '${chamber.status}'${chamber.blocked_on ? ' - ' + chamber.blocked_on.join('; ') : ''}`);
+        continue;
+      }
+      if (!ceilingCarries(chamber.class_ceiling, cls)) {
+        note(`class ${cls} exceeds chamber ceiling ${chamber.class_ceiling}`);
+        continue;
+      }
+      const jur = cfg.policy?.deny_jurisdictions || [];
+      if (jur.includes(chamber.jurisdiction)) { note(`jurisdiction ${chamber.jurisdiction} denied by policy`); continue; }
+      const allowJur = cfg.policy?.allow_jurisdictions;
+      if (Array.isArray(allowJur) && allowJur.length && !allowJur.includes(chamber.jurisdiction)) {
+        note(`jurisdiction ${chamber.jurisdiction} not in allow list`); continue;
+      }
+      if (cfg.policy?.block_if_trains_on_input && String(chamber.trains_on_input).startsWith('yes')) {
+        note('chamber trains on input and policy blocks that'); continue;
+      }
+      const denied = modelDenied(chamber, model);
+      if (denied) { note(`model denied: ${denied}`); continue; }
+      if (!chamber.models?.[model]) { note('model not listed for this chamber'); continue; }
+      if (chamber.key_env && !getKey(chamber.key_env)) { note(`no ${chamber.key_env} on this box`); continue; }
+
+      const avail = state.availability(s, chamberId, chamber.limits, now);
+      if (!avail.available) { note(avail.reason); continue; }
+
+      members.push({
+        ref, chamberId, model, chamber,
+        baseUrl: resolveBaseUrl(chamber),
+        keyEnv: chamber.key_env,
+        lastUsed: state.lastUsed(s, chamberId),
+        usedMinute: avail.usedMinute,
+        usedDay: avail.usedDay,
+      });
+    }
+    // Round-robin inside the tier: least-recently-used first. This is the
+    // rotation that spreads a fixed free quota across chambers instead of
+    // burning the favourite's daily allowance by 9am.
+    members.sort((a, b) => a.lastUsed - b.lastUsed);
+    picks.push(...members);
+  }
+
+  return { picks, skipped, route };
+}
+
+function classifyError(status, err) {
+  if (status === 429) return 'rate_limited';
+  if (status === 401 || status === 403 || status === 404 || status === 400) return 'misconfigured';
+  if (status && status >= 500) return 'transport';
+  if (err && /abort|timeout/i.test(String(err.name || err.message))) return 'transport';
+  return 'transport';
+}
+
+async function callChamber(pick, messages, { maxTokens, temperature, timeoutMs }) {
+  const url = pick.baseUrl.replace(/\/$/, '') + '/chat/completions';
+  const body = {
+    model: pick.model,
+    messages,
+    max_tokens: maxTokens,
+    temperature,
+    stream: false,
+    ...(pick.chamber.request_extra || {}),
+  };
+  const headers = { 'content-type': 'application/json' };
+  if (pick.keyEnv) headers.authorization = `Bearer ${getKey(pick.keyEnv)}`;
+
+  const ac = new AbortController();
+  const timer = setTimeout(() => ac.abort(), timeoutMs);
+  const t0 = Date.now();
+  try {
+    const res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body), signal: ac.signal });
+    const ms = Date.now() - t0;
+    const text = await res.text();
+    if (!res.ok) {
+      return { ok: false, status: res.status, ms, error: text.slice(0, 300) };
+    }
+    let json;
+    try { json = JSON.parse(text); } catch { return { ok: false, status: res.status, ms, error: 'response was not JSON' }; }
+    const content = json?.choices?.[0]?.message?.content ?? '';
+    if (!String(content).trim()) return { ok: false, status: res.status, ms, error: 'empty completion' };
+    return {
+      ok: true, ms, content: String(content),
+      inTok: json?.usage?.prompt_tokens ?? null,
+      outTok: json?.usage?.completion_tokens ?? null,
+    };
+  } catch (e) {
+    return { ok: false, status: 0, ms: Date.now() - t0, error: `${e.name}: ${String(e.message).slice(0, 200)}` };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * Fire the revolver.
+ *
+ * @param {object} o
+ * @param {string} o.route      a route id from chambers.json
+ * @param {string} o.workload   the workload id, for the ledger and the class claim
+ * @param {string} o.prompt     the user-role payload
+ * @param {string} [o.system]   the system-role payload (also guarded)
+ * @param {'A'|'B'|'C'} [o.cls]
+ * @param {string[]} [o.allow]  guard rule ids to downgrade to warnings (recorded)
+ * @returns {Promise<{code:number, ...}>}
+ */
+export async function fire({
+  route, workload = 'ad-hoc', prompt, system = null, cls = 'B',
+  allow = [], maxTokens = null, temperature = 0.2, timeoutMs = 30000,
+  dryRun = false, only = null,
+}) {
+  const cfg = loadChambers();
+  const started = Date.now();
+
+  // --- Gate 1: class ------------------------------------------------------
+  if (cls === 'C') {
+    return { code: EXIT.BAD_INPUT, error: 'Class C means no LLM is needed. Write the script instead - it is the cheapest route in the catalog.' };
+  }
+
+  // --- Gate 2: the egress guard, on the literal outbound bytes ------------
+  const payload = [system, prompt].filter(Boolean).join('\n\n');
+  const verdict = guard.scan(payload, { allow, maxChars: cfg.policy?.max_payload_chars ?? 60000 });
+  if (!verdict.ok) {
+    ledger.append({ workload, route, chamber: null, outcome: 'blocked', ms: Date.now() - started, cls, findings: verdict.findings.map((f) => f.rule) });
+    return { code: EXIT.BLOCKED_GATE, error: 'egress guard blocked the payload', verdict };
+  }
+
+  const { picks, skipped, route: routeSpec } = select(cfg, route, { cls, only });
+  if (!picks.length) {
+    ledger.append({ workload, route, chamber: null, outcome: 'no_chamber', ms: Date.now() - started, cls });
+    return { code: EXIT.NO_CHAMBER, error: `no usable chamber for route '${route}' at class ${cls}`, skipped, verdict };
+  }
+  if (dryRun) return { code: EXIT.OK, dryRun: true, picks: picks.map((p) => p.ref), skipped, verdict };
+
+  const messages = [];
+  if (system) messages.push({ role: 'system', content: system });
+  messages.push({ role: 'user', content: prompt });
+  const cap = maxTokens || routeSpec.max_output_tokens || 1024;
+
+  const attempts = [];
+  const st = state.load();
+
+  for (const pick of picks) {
+    state.recordAttempt(st, pick.chamberId);
+    state.save(st);
+
+    const r = await callChamber(pick, messages, { maxTokens: cap, temperature, timeoutMs });
+
+    if (r.ok) {
+      state.recordSuccess(st, pick.chamberId);
+      state.save(st);
+      const avoidedUsd = ledger.estimateAvoidedUsd(routeSpec.claude_equivalent, r.inTok, r.outTok);
+      ledger.append({
+        workload, route, cls, chamber: pick.chamberId, model: pick.model,
+        outcome: 'ok', ms: r.ms, inTok: r.inTok, outTok: r.outTok,
+        claudeEquivalent: routeSpec.claude_equivalent, avoidedUsd,
+        fellThrough: attempts.length, warnings: verdict.warnings.map((w) => w.rule),
+      });
+      return {
+        code: EXIT.OK, content: r.content, chamber: pick.chamberId, model: pick.model,
+        ms: r.ms, inTok: r.inTok, outTok: r.outTok, avoidedUsd,
+        attempts, skipped, verdict,
+      };
+    }
+
+    const kind = classifyError(r.status, r);
+    const cool = cfg.policy?.cooldown_seconds?.[kind] ?? 60;
+    state.recordFailure(st, pick.chamberId, kind, cool);
+    state.save(st);
+    attempts.push({ chamber: pick.chamberId, model: pick.model, status: r.status, kind, ms: r.ms, error: r.error });
+    ledger.append({ workload, route, cls, chamber: pick.chamberId, model: pick.model, outcome: 'fail', kind, status: r.status, ms: r.ms, error: String(r.error || '').slice(0, 200) });
+  }
+
+  return { code: EXIT.ALL_FAILED, error: 'every eligible chamber failed', attempts, skipped, verdict };
+}
+
+export { guard, state, ledger };

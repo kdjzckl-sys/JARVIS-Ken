@@ -141,3 +141,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-17 19:48] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-17-markets-postclose.md (turns=6, cost=$1.3493)
 - [2026-08-17 20:04] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-08-17 20:08] [CLIP-DEFER] **AI-Generated GitHub Copilot “Autofix” Allowed Compromise of Snowflake's Jira** -- brief at queue/clippings/2026-08-17-ai-generated-github-copilot-autofix-allowed-compromise-of-sn.md
+[2026-08-17T20:48:23] [P1] ultron escalation — alt-ego: Google OAuth returnTo accepts a protocol-relative path - /api/auth/google/start?returnTo=//evil.com hands the victim 14-day session token to an attacker origin. Dormant only because Google creds are not set; the runbook sets them next. 4 P1 total, 0 P0.  Brief: JARVIS/wiki/raw/agents/ultron/2026-08-17-alt-ego-neon-auth.md

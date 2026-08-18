@@ -1,0 +1,94 @@
+/**
+ * Key resolution for the revolver.
+ *
+ * Order matters and is deliberate. A 2026-07-28 repo restore deleted every
+ * gitignored file in the tree, including jarvis-voice/.env - and the keys
+ * survived only because they also live OUTSIDE the repo in %LOCALAPPDATA%\hermes.
+ * So the out-of-repo store is consulted first and treated as the source of
+ * truth; the in-repo .env is a convenience copy that a restore may eat.
+ *
+ * Nothing here logs, prints, or returns a key value. Callers get a string they
+ * put straight in an Authorization header, or null.
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const REPO_ROOT = path.resolve(fileURLToPath(new URL('../../..', import.meta.url)));
+
+function localAppData() {
+  return process.env.LOCALAPPDATA || path.join(process.env.USERPROFILE || '', 'AppData', 'Local');
+}
+
+/** Candidate env files, most authoritative first. */
+export function keyFiles() {
+  const lad = localAppData();
+  return [
+    path.join(lad, 'jarvis', 'revolver', 'keys.env'),  // revolver-owned, survives a restore
+    path.join(lad, 'hermes', '.env'),                  // the fleet key store, survives a restore
+    path.join(REPO_ROOT, 'jarvis-voice', '.env'),      // convenience copy, restore-fragile
+  ];
+}
+
+function parseEnvFile(file) {
+  const out = {};
+  let raw;
+  try {
+    raw = fs.readFileSync(file, 'utf8');
+  } catch {
+    return out;
+  }
+  for (const line of raw.split(/\r?\n/)) {
+    const m = /^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/.exec(line);
+    if (!m) continue;
+    let v = m[2].trim();
+    if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) v = v.slice(1, -1);
+    if (v) out[m[1]] = v;
+  }
+  return out;
+}
+
+let _cache = null;
+
+/** Merged key table: files first (authoritative), then process.env fills gaps. */
+export function loadKeys({ refresh = false } = {}) {
+  if (_cache && !refresh) return _cache;
+  const merged = {};
+  for (const f of keyFiles()) Object.assign(merged, parseEnvFile(f));
+  for (const [k, v] of Object.entries(process.env)) {
+    if (v && !(k in merged)) merged[k] = v;
+  }
+  _cache = merged;
+  return merged;
+}
+
+/** @returns {string|null} the key value, or null when absent/blank. */
+export function getKey(name) {
+  if (!name) return null;
+  const v = loadKeys()[name];
+  return v && String(v).trim() ? String(v).trim() : null;
+}
+
+/** Presence-only report. Never returns or prints a value. */
+export function keyReport(names) {
+  const keys = loadKeys();
+  return names.map((n) => {
+    const v = n ? keys[n] : null;
+    return {
+      env: n,
+      present: Boolean(v && String(v).trim()),
+      length: v ? String(v).trim().length : 0,
+      source: n ? sourceOf(n) : 'n/a (no key required)',
+    };
+  });
+}
+
+function sourceOf(name) {
+  for (const f of keyFiles()) {
+    if (parseEnvFile(f)[name]) return f;
+  }
+  return process.env[name] ? 'process environment' : 'not found';
+}
+
+export { REPO_ROOT };
