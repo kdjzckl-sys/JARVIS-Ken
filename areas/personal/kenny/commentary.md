@@ -1,31 +1,31 @@
-# Markets read — 2026-08-17 post-close
+# Markets read — 2026-08-18 midday
 
-_As of 19:38 ET._
+_As of 12:32 ET._
 
 ## Tape
 
-The Iran 60-day MOU expired at midnight without extension — Trump said he's "not interested" and doesn't foresee the conflict ending, and a senior IRGC official signaled a shift from defense to offense. That is the day's single variable. WTI settled +2.6% at $84.50, Brent +2.7% at $90.87, breaking through the $90 level that has been the running Aug CPI fuse for six weeks and closing there. The energy spike drove broad risk-off: SPX -0.52% to 7,745.06, Dow -0.51% to 53,459.78, Nasdaq -0.32% to 26,644.91. The 30Y hit 5.31%, a fresh 19-year high; 10Y 4.72%, 2s10s ~+52bps bear steepener. Gold flat at $4,477 — not a fear bid, rate-suppressed. AH, futures are marginally green (ES +0.11%, NQ +0.34%) as Iran re-escalation paradoxically compresses Sep hike odds toward ~30% (growth-slowdown read now competing with the inflation read). FOMC minutes Wednesday Aug 19 14:00 ET are the week's detonator.
+The session opened on fumes from last night's green AH futures (+0.11% ES, +0.34% NQ) and immediately ran into the same dual wall: the 30Y holding near yesterday's 19-year high at 5.30%, and WTI sustaining above $84 as Trump rhetoric on Iran/Hormuz sharpened from sanctions to military threat. The single variable running today is the semiconductor tape — PHLX Semiconductor Index down as much as 5%, worst session in two weeks, with Nvidia, Intel, and Broadcom shedding 2-6%. That selloff is not Iran-specific; it is rate-driven multiple compression against a 30Y still north of 5.25%. Nasdaq -1.1% leads, S&P -0.54%, Dow -0.15% (energy and defense are the ballast). The notable reversal from yesterday: GEV, which was up 3.1% on the grid/inflation read-through, is now the single biggest laggard on the watchlist at -5.67% — proof the rate channel is now overriding the inflation-pricing-power argument even for names with $176B backlogs.
 
 ## Moves that matter
 
-- **Brent crude** $90.87 (+2.7%): Iran MOU expired, both sides rejected extension, Tehran threatening offensive shift. The $90 CPI fuse is confirmed lit — Aug CPI (~Sept 10) now loading a real energy component. Hormuz traffic reportedly fell to single digits today. (CNBC, Al Jazeera, newarab.com, accessed 2026-08-17)
-- **30Y UST** 5.31% (fresh 19-yr high): 10Y 4.72%, 2s10s ~+52bps bear steepener. Real estate (DLR, EQIX), long-duration credits, and LBO deal economics all repricing. FOMC minutes Wed carry the 9-3 hawkish dissent from July 29 into this oil-re-escalation backdrop — two-sided read. (Yahoo Finance / U.S. Treasury, accessed 2026-08-17)
-- **GEV** ~$1,072 AH (+3-4% session, close +3.1% from preclose read): Power-grid rotation on energy-inflation read-through. Gas turbine backlog insulated by pricing power; NVDA/SB Energy/OpenAI announced Ohio DSX AI factory (20-yr lease) today — demand signal for the same power grid names. (investing.com AH level unverified; preclose from internal read)
-- **LLY** -2.4% close: GLP-1 competitive share-loss narrative dragging the name. Pharma bid unwinding as defensive rotation flips toward energy. (internal close read, 2026-08-17)
-- **MSFT** -2.8%: Chip-gap narrative — Azure supply constrained vs NVDA allocation flowing to SB Energy/OpenAI Ohio and SpaceX Starmind. Multiple compression on long-end rise. (internal preclose read, 2026-08-17)
-- **VRT** +1.1%: Cleanest basket performer. Physical-layer data-center cooling demand supply-constrained independent of the Iran narrative; held bid even as tech sold off. (internal close read, 2026-08-17)
+- **Nasdaq / PHLX SOX** 26,344 (-1.13%) / SOX -5%: Semiconductors are having their worst day in two weeks with no name-specific catalyst — this is long-end rate compression against elevated AI-capex multiples. Nvidia, Intel, Broadcom -2-6%. (Yahoo Finance, accessed 2026-08-18)
+- **30Y / 10Y UST** 5.30% / 4.73%: 30Y held near the 19-year high set yesterday; 10Y up 1bp from yesterday's 4.72% close. 2s10s approximately +50-55bps bear steepener — unchanged from prior read. The long end is not retracing despite AH futures having shown green. (Yahoo Finance Live, accessed 2026-08-18)
+- **GEV** $1,018 (-5.67%): Sharpest reversal on the watchlist — was +3.1% yesterday on the power-grid inflation read-through; today the 30Y is winning over the pricing-power argument. Still +56% YTD, $176B backlog unchanged. Looks like crowded-long rotation into end-of-August risk reduction, not a fundamental break. (Yahoo Finance, accessed 2026-08-18)
+- **WTI / Brent** >$84 / ~$91: Trump escalated to military threat over Strait of Hormuz. Hormuz handles ~20% of global crude — partial disruption scenario is now on the option table. Brent sustaining above $90 loads the Sept 10 CPI print with a hard energy component. (Yahoo Finance Live / CNBC, accessed 2026-08-18)
+- **Gold** $4,429/oz (+0.30%): Down ~$48 from yesterday's $4,477 post-close print. Geopolitical bid intact but rate suppression is real; this is not a fear-bid environment. (Trading Economics, accessed 2026-08-18)
+- **BLK** $1,157 (+0.88%): Clean outperformer on the watchlist. $15.3T AUM fee income is rate-agnostic; iShares benefits from vol-driven ETF flows on a risk-off day. (Yahoo Finance, accessed 2026-08-18)
 
 ## AI-infra basket
 
-Split within the basket mirrors the broader rotation. Power/grid outperforms: GEV +3.1% on energy-inflation / turbine-backlog pricing, NVDA announced the SB Energy/OpenAI Ohio compute facility (DSX platform, 20-yr contract) which is a demand signal for both silicon and grid capacity. VRT +1.1% is the cleanest compounder. Silicon and hyperscalers underperformed against the 30Y 5.31% rate ceiling — MSFT -2.8%, NVDA held ~$225 but net flat to negative on the session. AH NQ futs +0.34% suggests partial silicon retrace into tomorrow.
+Red across the basket, rate channel overriding fundamentals. Power/grid (GEV -5.67%) is the surprise — yesterday's inflation/pricing-power bull case got punished as the 30Y held 5.30%. Networking/optical: ANET flat to -3% intraday, weaker alongside semis. Silicon: Nvidia/Broadcom/AMD -2-6%, pure multiple compression, no company-specific trigger. Data-center REITs (DLR, EQIX) face a mechanical headwind — cap rates expand with the long end and 5.30% on the 30Y is a direct NAV compressor. Broadcom's guided Q3 AI semi revenue of $16B (+200% YoY) is the fundamental floor; the tape is ignoring it today. The basket needs either a Hormuz de-escalation or a dovish signal in Wednesday's FOMC minutes to find footing.
 
 ## Deals & IPOs
 
-NVDA + SB Energy Ohio computing facility (20-year OpenAI lease, DSX AI factory platform) is the day's deal headline — demand signal for power, silicon, and grid simultaneously. (Benzinga/search, accessed 2026-08-17, unverified single source.) 11 IPO pricings were scheduled today; no single breakout debut registered on the tape. Six more pricings on Tuesday. SpaceX $60B Cursor acquisition (Aug 14) and Bezos Group ~30% Liverpool FC (Aug 14) are the recent M&A anchors with no post-announcement action today.
+- **Klarna (KLAR)** ~$19.50 (-20%): Q2 guidance trim on earnings day — now 51% below the September 2025 IPO price of $40. BNPL in a sustained-high-rate environment is the wrong business model; watch Affirm (AFRM) for contagion read-through.
+- **Teledyne / Varex Imaging** $1.1B (Aug 11): Defense/medical imaging — regulatory review ongoing.
+- **Nielsen / DoubleVerify** $2.15B (Aug 7): Ad-tech consolidation pre-empting AI measurement disruption.
+- Nothing material breaking intraday on Aug 18.
 
 ## The sensitivity
 
-Brent sustained above $90 → August CPI (est. ~Sept 10) carries a hard energy re-inflation component → 10Y breaks 4.80-4.85% → AI basket -4-6%, DLR/EQIX -5-8%, LBO deal math deteriorates further. Magnitude: every $5/bbl sustained adds ~15-20bps to headline CPI MoM and ~5bps to the long end. Counter-flip: Iran Supreme Leader soft signal within 48 hours → WTI retraces $79-80 → 30Y pulls off 5.31% → NQ +1.5-2%. FOMC minutes Wed are the second variable — 3-dissenter hawkish record reads very differently against $90 Brent than it did a week ago.
-
----
-_Sources: Yahoo Finance (SPX/Dow/Nasdaq/VIX/Gold/10Y/30Y close, accessed 2026-08-17); CNBC oil-prices-iran-war-strait-hormuz (WTI/Brent/Iran MOU, accessed 2026-08-17); Al Jazeera / newarab.com (Iran MOU expiry detail, accessed 2026-08-17); Bloomberg oil markets (Aug 18 AH headline, accessed 2026-08-17); Benzinga 61240267 (AH futures/hike odds, accessed 2026-08-17); investing.com GEV AH (unverified single source)._
+**Hormuz / 30Y feedback loop.** A Trump de-escalation signal within 24-48 hours sends Brent back toward $82-83, pulls the 30Y off 5.30%, and the semiconductor tape bounces 2-3% — Nvidia and the AI-infra basket specifically. The directional magnitude on the adverse flip: confirmed Hormuz disruption or partial closure → Brent breaks $100 → Sept 10 CPI surprise → 10Y pushes 4.85-4.90%, 30Y above 5.40% → AI-basket another 4-6% leg down, GEV and DLR/EQIX hardest hit. Wednesday's FOMC minutes (14:00 ET Aug 19) are the second detonator — the July 29 meeting's 9-3 hawkish dissent record reads very differently against $91 Brent than it did two weeks ago.
