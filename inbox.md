@@ -118,3 +118,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-17 22:15] ferrari SKIPPED — daily budget $30 hit (today: $31.3489648)
 [2026-08-17 22:20] extro SKIPPED — daily budget $30 hit (today: $31.3489648)
 [2026-08-17 22:25] pirate SKIPPED — daily budget $30 hit (today: $31.3489648)
+[2026-08-17 22:27] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-08-17-nj-resale-inspection-c19.md (turns=10, cost=$7.7394)
