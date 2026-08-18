@@ -38,8 +38,8 @@
         "llama": "Cerebras serves no llama models - a llama id here 404s. Confirmed 2026-07-11 (rev-engine)."
       },
       "limits": { "rpm": 30, "rpd": null, "tpd": 1000000, "verified": false, "source": "provider free-tier docs; NOT measured on this box" },
-      "min_interval_ms": 4000,
-      "_pace_note": "MEASURED 2026-08-17 on this box: 429 request_quota_exceeded after six calls inside one minute, most back-to-back, while nominally under rpm 30. The documented per-minute number does not describe the burst window. 4s spacing is derived from that observation, not from docs.",
+      "min_interval_ms": 6000,
+      "_pace_note": "MEASURED 2026-08-17 on this box, twice: 429 request_quota_exceeded first after six back-to-back calls, then again after eight calls spaced 4s apart (~15/min) - both nominally under the documented rpm 30. The binding ceiling is therefore NOT the documented rpm; the likely constraint is tokens-per-minute, since gpt-oss-120b spends hidden reasoning tokens on every call. 6s spacing is a conservative response to an unmeasured ceiling, not a known-correct value. OPEN: run a dedicated ramp probe to find the real tpm limit rather than paying 429s to discover it.",
       "notes": "Fastest chamber measured on this box and the current primary for FRIDAY's fast lane. Also serves zai-glm-4.7 - PRC-origin WEIGHTS on a US endpoint, which is a licence question, not a jurisdiction one. Not enabled here."
     },
 
