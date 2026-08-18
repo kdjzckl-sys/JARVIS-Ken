@@ -134,3 +134,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-18 13:38] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-08-18T13-35-48.log) (turns=14, cost=$0.6394)
 [2026-08-18 13:45] hunter SKIPPED — daily budget $30 hit (today: $30.8409269)
 - [2026-08-18 13:50] feed-puller dropped 5 new clipping(s) into the triage queue
+[2026-08-18 14:00] aston SKIPPED — daily budget $30 hit (today: $33.5817004)

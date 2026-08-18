@@ -8,6 +8,15 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-08-18] ingest | Listen, Reason, and Segment: Aligning LALMs with Editorial Judgment for Media Chapterization (arXiv:2608.16539)
+
+- Source: `raw/web/2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg.md`. arXiv:2608.16539v1 (cs.AI). Abstract only. URL: https://arxiv.org/abs/2608.16539.
+- New pages: `pages/sources/2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg.md` (source, stub); `pages/concepts/audio-chapterization.md` (concept stub — editorial-judgment audio segmentation; founding source this paper); `pages/concepts/large-audio-language-models.md` (concept stub — end-to-end audio LLMs; founding source this paper).
+- Touched: `[[agentic-rl-training]]` (added source to frontmatter; updated last_updated 2026-08-13→2026-08-18; added sixth axis section for AudioChaps GRPO; added source to ## Sources; added concept links to ## Related). `[[jarvis]]` (added source to frontmatter; updated last_updated→2026-08-18; added paper #80 body entry in ## Sources). `[[auctus-systems-and-ops]]` (added source to frontmatter; updated last_updated→2026-08-18; added paper #80 body entry). `index.md` (new source row at top; new concept rows [[audio-chapterization]] and [[large-audio-language-models]] alphabetically; updated [[agentic-rl-training]] entry from five axes/5 sources to six axes/6 sources).
+- Load-bearing claim: **"AudioChaps-R1 improves average F1 by 49 points over SOTA LALM (Audio-Flamingo-3-Think); R1-Zero (GRPO without SFT cold start) achieves +33 points."** — GRPO is effective on editorial-judgment audio boundary detection without a supervised warm start, establishing cross-modal generality of the training paradigm.
+- §4a connection check: source page links [[jarvis]] (entity) ✓, [[auctus-systems-and-ops]] (entity) ✓. Both entity pages back-reference source in frontmatter and body ✓. [[audio-chapterization]] links [[jarvis]] ✓, [[auctus-systems-and-ops]] ✓. [[large-audio-language-models]] links [[jarvis]] ✓, [[auctus-systems-and-ops]] ✓. No orphans.
+- Cluster note: paper #80 in the JARVIS multi-agent cluster. Sixth source for [[agentic-rl-training]] (first audio-modality instance of GRPO training). Founding source for [[audio-chapterization]] and [[large-audio-language-models]].
+
 ## [2026-08-15] ingest | HumanTracker: Towards Comprehensive and Human-Aligned Motion Tracking Benchmark (arXiv:2608.13555)
 
 - Source: `raw/web/2026-08-15-humantracker-towards-comprehensive-and-human-aligned-motion.md`. arXiv:2608.13555v1 (cs.AI). Abstract only. URL: https://arxiv.org/abs/2608.13555.

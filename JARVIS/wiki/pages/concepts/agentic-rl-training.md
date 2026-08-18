@@ -2,8 +2,8 @@
 title: Agentic RL Training
 type: concept
 created: 2026-07-01
-last_updated: 2026-08-13
-sources: [2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera]
+last_updated: 2026-08-18
+sources: [2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg]
 tags: [reinforcement-learning, llm-agents, deep-research, training-paradigm]
 status: stub
 ---
@@ -68,6 +68,24 @@ Positioning against other four axes:
 
 See [[retrieval-trap]] (founding source). Abstract only.
 
+## AudioChaps: GRPO for audio chapterization (2026-08-18)
+
+Sixth axis: GRPO applied without SFT cold start to end-to-end LALMs for audio chapterization — the first audio-modality instance of GRPO training in this wiki.
+
+AudioChaps-R1-Zero (GRPO, no SFT cold start) improves average F1 by **33 points** over SOTA LALM (Audio-Flamingo-3-Think). AudioChaps-R1 (full framework) reaches **+49 points**. Training is guided by Chain-of-Thought reasoning over long acoustic contexts, supervised on creator-annotated YouTube chapter boundaries plus a structured CoT dataset for boundary-decision reasoning.
+
+Key design insight: audio chapterization boundaries are defined by subjective editorial judgment, not objective acoustic events — making this a test of GRPO's ability to align models toward approximating human intent rather than detecting measurable signals. GRPO succeeds without an SFT warm start on this task, extending GRPO's validated scope beyond text/code/math domains into long-context audio sequence reasoning.
+
+Positioning against other five axes:
+- LiteResearcher addresses the *environment stability* bottleneck (stable virtual world for RL training).
+- Role-Agent addresses the *process reward signal quality* bottleneck (world-model prediction alignment).
+- ACEvo addresses the *training distribution* bottleneck (adversarial co-evolution).
+- CuSearch addresses the *batch sampling* bottleneck (depth-aware update reallocation).
+- Memory-augmented RL addresses the *retrieval policy* bottleneck (utility-trained retrieval over dual-track memory).
+- AudioChaps addresses *cross-modal generality* — not a new failure mode fix, but a domain validation showing GRPO is modality-agnostic for editorial-alignment task types.
+
+Abstract only. See [[audio-chapterization]] and [[large-audio-language-models]].
+
 ## Sources
 
 - [[2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for]] — founding source; abstract only
@@ -75,6 +93,7 @@ See [[retrieval-trap]] (founding source). Abstract only.
 - [[2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and]] — ACEvo adversarial co-evolution of training distribution; abstract only
 - [[2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag]] — CuSearch search-depth curriculum via SDGA; abstract only
 - [[2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera]] — memory-augmented RL for CAD generation; dual-track memory + RL retrieval policy + retrieval-trap failure mode; abstract only
+- [[2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg]] — AudioChaps; GRPO + CoT for LALM audio chapterization; +49 F1 points over SOTA; first audio-modality GRPO instance; abstract only
 
 ## Related
 
@@ -85,3 +104,5 @@ See [[retrieval-trap]] (founding source). Abstract only.
 - [[adversarial-curriculum-design]] — concept hub for ACEvo's co-evolution paradigm; generator G + solver S co-evolve; evaluation distribution is itself a dynamic, adversarially calibrated artifact
 - [[search-depth-curriculum]] — concept stub for CuSearch's SDGA sampling paradigm; CuSearch is the founding source
 - [[retrieval-trap]] — failure mode introduced by the fifth axis (semantic similarity ≠ feasibility under hard constraints); RL retrieval policy is the fix
+- [[audio-chapterization]] — concept stub for the AudioChaps sixth axis; founding source this paper
+- [[large-audio-language-models]] — concept stub for the LALM model class; founding source this paper
