@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,600 a month — what a commercial painting contractor loses tracking open punch lists, change orders, and final invoice approvals across 14 active job sites.",
+  "stat": {
+    "value": "$4,600/mo",
+    "label": "Job closeout tracking — punch list sign-off, change order approvals, and final invoice confirmation manually chased across active sites",
+    "imagePrompt": "dark cinematic close-up of a construction site clipboard on a concrete surface, soft side lighting, no people, minimal"
+  },
+  "outro": "Comment the job closeout or billing approval step your PM manually chases before an invoice goes out. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a project management problem. They had a closeout seam.\nEvery site had its own chain of approvals. Nobody knew which invoices were billable until someone called the GC.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#constructionops",
+    "#contractorlife",
+    "#fieldservice",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

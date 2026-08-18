@@ -1,0 +1,2 @@
+{"ts":"2026-08-17T21:28:54.9133425-04:00","endpoint":"https://mcp.exa.ai/mcp","server":"exa-search-server","version":"3.2.1","tools":["web_fetch_exa","web_search_exa"],"tool_count":2,"unexpected":[],"missing":[],"ok":true}
+{"ts":"2026-08-17T21:28:55.9400244-04:00","endpoint":"https://mcp.exa.ai/mcp","server":"exa-search-server","version":"3.2.1","tools":["web_fetch_exa","web_search_exa"],"tool_count":2,"unexpected":[],"missing":[],"ok":true}
