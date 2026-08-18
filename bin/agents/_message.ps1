@@ -30,7 +30,15 @@ $script:_MsgCounter = 0
 # the same set to auto-correct. ultron/vision also run claude-engine but keep a
 # Hermes profile, so they're omitted here (either engine works for them).
 $script:_ClaudeOnlyAgents = @(
-    "rolls", "maybach", "dyno", "cruise", "apex", "paddock", "spark", "spotter"
+    "rolls", "maybach", "dyno", "cruise", "apex", "paddock", "spark", "spotter",
+    # Added 2026-08-17 to close the drift this comment warned about. The Python
+    # side already carried chairman + pirate; these 7 were missing from BOTH
+    # sides. Derived by diffing .claude/agents/*.md against
+    # %LOCALAPPDATA%\hermes\profiles\ (NOT ~/.hermes -- the profiles live
+    # under LOCALAPPDATA on this box; the path in the comment above is stale).
+    "chairman", "pirate",
+    "belfort", "berkshire", "clipper", "hermes-mail", "hunter",
+    "inbox-processor", "stark"
 )
 
 function _Get-MsgId {

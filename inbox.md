@@ -139,3 +139,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-17 15:31] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-17-markets-preclose.md (turns=8, cost=$1.6545)
 [2026-08-17 16:26] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-17-markets-close.md (turns=12, cost=$2.0512)
 [2026-08-17 19:48] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-17-markets-postclose.md (turns=6, cost=$1.3493)
+- [2026-08-17 20:04] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-08-17 20:08] [CLIP-DEFER] **AI-Generated GitHub Copilot “Autofix” Allowed Compromise of Snowflake's Jira** -- brief at queue/clippings/2026-08-17-ai-generated-github-copilot-autofix-allowed-compromise-of-sn.md

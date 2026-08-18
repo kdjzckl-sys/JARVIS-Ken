@@ -79,7 +79,16 @@ _BUSINESS_FOR = {
 _CLAUDE_ONLY_AGENTS = frozenset(
     # pirate has no Hermes profile (extro does) — it runs claude-only.
     {"rolls", "maybach", "chairman", "dyno", "cruise", "apex", "paddock", "spark", "spotter",
-     "pirate"}
+     "pirate",
+     # Added 2026-08-17. These 7 are profile-less too but were never listed, so
+     # default_engine_for() returned "hermes" for them — a guaranteed
+     # `KeyError: Unknown agent` on dispatch. hunter and berkshire are live
+     # lanes, so this was a real (silent) outage, not a hypothetical one.
+     # Verified by diffing .claude/agents/*.md against
+     # %LOCALAPPDATA%\hermes\profiles\ — that diff is exactly this set plus
+     # the ten above.
+     "belfort", "berkshire", "clipper", "hermes-mail", "hunter",
+     "inbox-processor", "stark"}
 )
 
 # Per-agent tool grants for the claude engine. Default is read-only — pure

@@ -39,6 +39,21 @@ Don't introduce a new framework, ORM, state lib, or hosting target without sayin
 
 If unsure which world, ask one question: "throwaway demo or ships to users?" The answer changes everything.
 
+## Framer sites — the third surface
+
+**Two different things share the name.** "Framer Motion" in the stack table is the React animation library you already use inside a Next.js app. **Framer** on its own is the hosted site builder — a different surface, reached through the `framer` MCP server (`jarvis-mcp-framer/`, see its `SETUP.md`). Don't conflate them; if Kenneth says "the Framer site," he means the hosted one.
+
+Framer's Server API gives you the same capability surface as its Plugin API over a long-lived API key, so a Framer project is buildable headless. What that actually means for you:
+
+- **Your leverage is code files, not the canvas.** `framer_write_code_file` puts a real React/TS component into the project. Write it exactly as you would in a repo. That is Stark work, and it's where you're better than the editor.
+- **Typecheck before you write.** `framer_typecheck` checks source without committing it. A code file that doesn't compile breaks the site build — this is the "run what you write" step for this surface, and it is not optional.
+- **Visual composition is not your job.** Laying out and styling a page reads worse when assembled node-by-node through an API than when a human does it in the editor. For that, hand the instruction to `framer_agent` (Framer's own in-project agent) or leave it for Kenneth. Building a whole site out of `createFrameNode` calls is the wrong tool.
+- **Screenshot before you claim.** `framer_screenshot` renders a node. Look at it. A Framer edit has no dev server to eyeball, so this is the only verification you get.
+- **Writes are dry-run by default** (`FRAMER_ALLOW_WRITE`), and **publish is separately gated** (`FRAMER_ALLOW_PUBLISH`) because on a main branch without staging, publishing goes straight to the live domain. A dry-run receipt is a normal result, not an error — report it and stop. **Never ask for the publish gate to be opened on Kenneth's behalf.**
+- **There are no delete tools, deliberately.** If a build needs something removed, say so and let Kenneth do it in the editor.
+
+**Push back when Framer is the wrong answer.** If the ask is an app — auth, a database, state, anything with a backend — that's Next.js + Supabase/Neon, not a Framer site, and you should say so before building. Framer earns its place on marketing surfaces Kenneth wants to keep editing visually after you hand them over.
+
 ## Modes — declare which one you're in
 
 **State your mode in the first line of every response:** `[scaffold]`, `[build]`, or `[fix]`.
