@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,400 a month — what a specialty pharmacy spends manually coordinating prior-auth approvals, patient assistance program eligibility checks, and shipment confirmations across payers and manufacturers.",
+  "stat": {
+    "value": "$4,400/mo",
+    "label": "Specialty pharmacy ops — prior-auth tracking, PAP coordination, and shipment confirmation chased manually across payers and manufacturers",
+    "imagePrompt": "dark cinematic close-up of specialty pharmaceutical packaging on a dark matte surface, minimal studio lighting, no people, premium"
+  },
+  "outro": "Comment the prior-auth or patient assistance step your team manually chases before a script ships. I’ll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a payer problem. They had a coordination seam.\nEvery prior-auth lived in a different portal. PAP eligibility was a phone call. Nobody knew a shipment was stuck until a patient called.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#specialtypharmacy",
+    "#pharmacyops",
+    "#healthcareops",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

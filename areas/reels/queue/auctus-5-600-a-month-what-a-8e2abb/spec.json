@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$5,600 a month — what a regional event production company spends reconciling multi-vendor deposits, final settlements, and client billing across its event calendar.",
+  "stat": {
+    "value": "$5,600/mo",
+    "label": "Event settlement reconciliation — vendor deposits, final invoices, and client billing manually cross-referenced after every event",
+    "imagePrompt": "dark cinematic wide shot of an empty event hall with a single spotlight on a center stage, dim ambient glow, no people, minimal"
+  },
+  "outro": "Comment the vendor payment or settlement step your team manually reconciles after every event. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a cash flow problem. They had a settlement seam.\nDeposits, finals, and client invoices never matched without someone physically pulling every vendor contract after the event closed.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#eventproduction",
+    "#eventops",
+    "#venuemanagement",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

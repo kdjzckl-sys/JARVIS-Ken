@@ -188,3 +188,16 @@ Rendered queue entries (all status: rendered):
 - `auctus-4-900-a-month-what-a-7e7635` — Multi-location outpatient rehab prior-auth expiration + claim seam ($4,900/mo, stat)
 
 Industries mix: healthcare staffing, executive search/recruiting, commercial printing, managed IT/telecom, outpatient rehab — all fresh verticals not seen in 08-04 through 08-14 batches. Format: all 5 stat (agent-session safe). All hooks open with a hard dollar number; contrastive false-vs-real diagnosis in every caption; all outros use //workflow CTA. Both toolchain prerequisites applied: REMOTION_CHROME_EXECUTABLE_PATH set and port 3002 cleared between renders.
+
+## 2026-08-17
+
+Gate result (verified 2026-08-17): `content-drop[auctus]: 6 reels (<= 1d) / min 5 [OK]`
+
+Rendered queue entries (all status: rendered):
+- `auctus-7-100-a-month-what-a-fdc1f9` — Family office portfolio KPI aggregation (12 portcos → IC deck, $7,100/mo, stat; Pollinations still)
+- `auctus-4-600-a-month-what-a-d275f3` — Commercial painting contractor job closeout tracking ($4,600/mo, stat; gradient fallback)
+- `auctus-5-600-a-month-what-a-8e2abb` — Regional event production settlement reconciliation ($5,600/mo, stat; Pollinations still)
+- `auctus-6-800-a-month-what-a-bcde66` — Third-party claims administrator file settlement tracking ($6,800/mo, stat; Pollinations still)
+- `auctus-3-800-a-month-what-a-1a71ba` — Commercial landscaping contract scope + invoice reconciliation ($3,800/mo, stat; gradient fallback)
+
+Industries mix: family office/PE, commercial painting contractor, event production, TPA/insurance claims, commercial landscaping — all fresh verticals not seen in 08-04 through 08-16. Format: all 5 stat (agent-session safe). All hooks open with a hard dollar number; contrastive false-vs-real diagnosis in every caption; all outros use //workflow CTA. Both toolchain prerequisites applied: REMOTION_CHROME_EXECUTABLE_PATH set and port 3002 cleared between renders. Spec-e required one retry (Chrome crash exit -1 at frame 33 on first attempt; succeeded on retry after headless Chrome process kill).

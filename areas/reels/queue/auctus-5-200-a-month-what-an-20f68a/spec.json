@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$5,200 a month — what an industrial equipment distributor loses manually tracking open warranty claims, service agreement expirations, and vendor credit approvals across 6 supplier lines.",
+  "stat": {
+    "value": "$5,200/mo",
+    "label": "Warranty-claim + service-agreement ops — claims filed late, credits missed, expirations not flagged until a customer calls",
+    "imagePrompt": "dark cinematic close-up of heavy industrial machinery parts on a steel shelf in a warehouse, soft overhead lighting, no people, minimal"
+  },
+  "outro": "Comment the warranty or service-agreement step your team manually tracks before a vendor credit lands. I’ll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a supplier relationship problem. They had a warranty seam.\nEvery claim had its own portal. Every credit sat in someone’s inbox until the customer called again.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#industrialdistribution",
+    "#equipmentservices",
+    "#fieldservice",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}
