@@ -1,13 +1,13 @@
-$16,400 in disputed invoices last quarter. Every single one traced back to a timesheet that didn't match what the client had on file.
+$24,000 in early-pay discounts. Last quarter. Left in the invoices, uncaptured, because no one saw them in time.
 
-They thought they had a billing problem. They had a sync problem.
+They thought they had a cash flow problem. They had a visibility problem.
 
-The pattern: placements clock in through the ATS. The client tracks hours on their own portal. Reconciliation is a spreadsheet one person rebuilds every Friday afternoon — comparing two exports, manually, placement by placement. When the numbers don't match, the invoice holds. Every week it holds, the 30-day collection clock resets.
+The terms were there. Their vendors offer 2/10 net 30 — pay within 10 days, take 2% off. At $400,000 in monthly payables, that's $8,000 a month on the table. But every invoice arrives as a PDF to a shared inbox. An AP coordinator opens it, keys it into the ERP, sets the due date for net 30, and moves on. The 10-day window closes before the invoice clears approval.
 
-We wired a matching agent between their ATS and their top three client portals. Every Sunday night before the billing run, it pulls hours from both sides, flags every delta above 15 minutes for every active placement, and drops a discrepancy list to the AR lead before anyone touches an invoice.
+We built an extraction agent that reads every incoming invoice PDF, pulls the payment terms, calculates the early-pay deadline, and routes any invoice with a live discount window to the front of the approval queue — before it hits the batch. Invoices that used to wait for Thursday now get approved the same day they arrive.
 
-Disputed invoices: 23 per quarter to 2. Average collection cycle: 41 days to 28 days.
+Early-pay capture rate: 7% to 59% in the first billing cycle.
 
-The $16,400 is gone. The next $16,400 didn't go out.
+The $24,000 didn't leave next quarter.
 
-Reply "sync" and I'll send the spec: the two-source pull, the delta logic, and the three ATS integrations we built first. One workflow. Four components. Under two weeks.
+Reply "terms" and I'll send the spec: the extraction logic, the routing rule, and the ERP field we mapped first.

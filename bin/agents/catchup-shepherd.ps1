@@ -84,6 +84,22 @@ function Write-Line($msg) { if ($VerboseOutput) { Write-Host $msg } }
 #   0xC0000142 STATUS_DLL_INIT_FAILED   - all 28 tasks, 08-16 13:36
 #   0xC000012D STATUS_COMMITMENT_LIMIT  - dyno, 07-30
 #   0xFFFF0000 / 0xC0000017             - the 07-30 cohort
+#   0x800710E0 ERROR_OPERATOR_OR_ADMINISTRATOR_HAS_REFUSED_THE_REQUEST
+#                                       - ~20 tasks, 08-17 11:22:47, added 08-17
+#
+# The 08-17 cohort is why this list gained a fifth code. Chairman, Daily-Brief,
+# Goal-Runner, Reflect-All, Inbox, Lambo, Vision and ~13 more all stamped
+# 11:22:47 with 0x800710E0 and this script reported "nothing missed" all day,
+# because an unlisted code takes the `continue  # it ran` branch. Nothing was
+# replayed: there is no daily note for 2026-08-17 and no chairman brief.
+# 0x800710E0 is HRESULT_FROM_WIN32(4320) -- the SCHEDULER refusing to start the
+# task. It is a refusal to launch, not an app exit, so it satisfies the
+# "image never started" rule below rather than bending it.
+#
+# Safe against the one ambiguous case: Windows also returns 0x800710E0 when it
+# refuses a second instance of an already-running task. Releasing that would be
+# wrong, but the `$task.State -eq "Running"` guard in the scan loop already
+# skips those before the result code is ever read.
 #
 # Deliberately narrow: ONLY codes that mean the image never started. A nonzero
 # APP exit (a script that ran and failed) is a different problem with a
@@ -93,7 +109,7 @@ function Write-Line($msg) { if ($VerboseOutput) { Write-Host $msg } }
 # NEGATIVE Int32 (0xC0000142 -> -1073741502) and Get-ScheduledTaskInfo may hand
 # back either sign, so numeric comparison is a trap. "{0:X8}" is two's-complement
 # for both, which makes the two representations compare equal.
-$launchFailure = @('C0000142', 'C000012D', 'FFFF0000', 'C0000017')
+$launchFailure = @('C0000142', 'C000012D', 'FFFF0000', 'C0000017', '800710E0')
 
 function Get-ResultCode($result) {
     if ($null -eq $result) { return $null }
