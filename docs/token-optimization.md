@@ -168,3 +168,48 @@ This is where Kenneth's day-to-day and the dispatched agents burn tokens. Levers
 - Verbose narration and re-derivation of known facts → output tokens at 5× input, wasted.
 
 _Grounded in the `claude-api` skill (pricing/caching/batch/tokenizer facts current as of 2026-07). Re-check pricing and tokenizer deltas on model launches._
+
+---
+
+## Part G — The revolver (free-tier chambers, Class B only)
+
+Parts A–F make Claude cheaper. This part is about **not calling Claude at all** when something free can do the job — and about why that lever is much smaller than it first looks.
+
+The implementation is `bin/revolver/`; the constitution is `routing/REVOLVER.md`; the catalog is `bin/revolver/chambers.json`. A **chamber** is one free-tier OpenAI-compatible endpoint plus one model on it. A **route** (`rev-classify`, `rev-extract`, `rev-draft`, `rev-reason`, `rev-code`, `rev-long`) is a fit-shaped request with an ordered chamber list behind it. Firing a route walks the list until one answers, rotating within a tier to spread quota.
+
+**It is not a gateway.** No `ANTHROPIC_BASE_URL`, no local proxy, no third party in the path — that is exactly why OmniRoute and Headroom were rejected (`CLAUDE.md` §7) and the constraint has not changed.
+
+### The ceiling, stated first
+
+**All 13 production loops are Class A. The revolver routes none of them.** A hosted free chamber can never carry Class A, so the spend that actually hurts — the goal-runner's ~$114/night — is untouched by this. The one free route that could ever carry a Class A loop is a **local model**, because nothing leaves the box. On a GPU-less machine that caps out near 8B. That is the honest shape of this lever; anything else is wishful arithmetic.
+
+Where it does pay:
+
+1. **New Class B work** — public-web research, generic drafting from a sanitized brief, mechanical classification of public text.
+2. **Governing free lanes that already exist.** FRIDAY's fast lane and the voice intent classifier have been calling these same providers for months, off-budget and un-gated. See `routing/policy.json → revolver.live_unmanaged_lanes`.
+
+### Two fail-closed gates
+
+- **Class gate** — a Class A workload can only reach a chamber whose ceiling is A. Structural, not procedural.
+- **Egress guard** (`lib/guard.mjs`) — scans the literal outbound bytes for PII, credentials, and identity terms and refuses to open a socket on a hit. Class is a claim about a *workload*; the guard is a fact about a *string*. Credential rules are never allowlistable.
+
+### Measured on this box, 2026-08-17
+
+- **Reasoning models return HTTP 200 with empty content when `max_tokens` is small.** The cap is spent on hidden reasoning before a word is written. `gpt-oss-120b` and the Nemotron reasoning variants both do it. Give them 512+. This is the free-tier analogue of the §"Anti-patterns" rule about lowballing `max_tokens`: you pay the call and get nothing.
+- **Documented rpm is not the binding limit.** Cerebras returned `request_quota_exceeded` after 8 calls spaced 4s apart while nominally under rpm 30 — the real ceiling is probably tokens-per-minute. Free tiers enforce a *burst* window, so the revolver paces per chamber (`min_interval_ms`) instead of paying a 429 to discover it. **Open:** run a ramp probe to find the real limit.
+- **Three of four chambers fabricate under extraction pressure.** Given text stating no price and instructed to use `null`, `mistral-small`, `nvidia llama-3.1-8b` and `nemotron-49b` all invented a value; only `cerebras gpt-oss-120b` left it null. **Standing rule: never take an unverified extracted field from this pool.** A free chamber is fine for extraction *only* behind a deterministic gate — which is precisely why Rev Engine's `applyEvidenceGate` exists.
+
+### Picking a chamber costs almost nothing
+
+`eval.mjs` grades most of the battery **deterministically** — string and JSON comparison, no judge, no Claude tokens. Only rubric tasks reach the judge, and that is **one** anonymized Opus call for the whole run (measured: $0.83 for 11 submissions), fired from a **neutral `cwd`** per §F.10. Judges dear, finders cheap — applied to the meta-problem of choosing the finders.
+
+`rank.mjs` stages a proposed firing order; `--commit` is Kenneth's. Correctness 70%, reliability 20%, latency 10% — latency is a tiebreak, never a driver.
+
+### Quick table addition
+
+| Situation | Move |
+|---|---|
+| Mechanical pass on genuinely public text | `rev-classify` / `rev-extract` on the revolver — but gate the output |
+| "Can free models cut my loop bill?" | No. All 13 loops are Class A. Install a local model or change nothing. |
+| A free chamber suddenly "went down" | `node bin/revolver/cli.mjs doctor` — it is usually a drifted model id, not an outage |
+| Free-tier call returned 200 and empty | Reasoning tokens ate `max_tokens`. Raise it; do not blame the chamber. |

@@ -161,6 +161,10 @@ Every workload carries a class. **Class A** — the prompt or output can contain
 
 As of 2026-08-04, **all 13 production loops are Class A.** The open lane unlocks none of them.
 
+### The revolver (the open lane, built in-repo)
+
+`bin/revolver/` is a pool of free-tier inference endpoints for Class B work — no gateway, no base-URL override, keys stay on the box. Constitution: `routing/REVOLVER.md`. Front door: `/revolver`. Two fail-closed gates: the class gate (Class A can only reach a chamber whose ceiling is A — today only an uninstalled local model), and an egress guard that scans the literal outbound bytes for PII and credentials and refuses to open a socket on a hit. Staged until Ultron audits it. **It routes none of the 13 loops** — the only free route that ever could is a local model. Say that before discussing savings, not after.
+
 ### Routing law (from `docs/token-optimization.md`)
 
 mechanical/classify → Haiku, `effort: low` · production/build/content → Sonnet 5 · judge/verify/security → Opus 5, `effort: high` · Fable 5 and `effort: max` only with a named eval. Output costs ~5× input — try a terser instruction and lower effort *before* downgrading a model. Pin full model ids, never bare aliases: an alias that shifts under a Class A workload is a silent re-route.
