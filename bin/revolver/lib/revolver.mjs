@@ -14,6 +14,7 @@
  * not an error, it is the next chamber's turn.
  */
 
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { REPO_ROOT, getKey, loadKeys } from './keys.mjs';
@@ -31,20 +32,113 @@ export const EXIT = {
   ALL_FAILED: 4,     // every eligible chamber was tried and failed
 };
 
-export function loadChambers() {
+/**
+ * The subtree that decides WHERE bytes go and WHICH class may go there.
+ *
+ * Deliberately excludes `routes[*].order`, which is what rank.mjs --commit
+ * rewrites - so re-ranking never invalidates ratification, but changing a
+ * base_url, a ceiling, a status, a key binding or a request_extra does.
+ */
+export function securityDigest(cfg) {
+  const sub = Object.fromEntries(Object.entries(cfg.chambers || {}).map(([id, c]) => [id, {
+    base_url: c.base_url, class_ceiling: c.class_ceiling, status: c.status,
+    key_env: c.key_env ?? null, jurisdiction: c.jurisdiction,
+    request_extra: c.request_extra ?? null, url_vars: c.url_vars ?? null,
+    host: c.host ?? null,
+  }]));
+  return crypto.createHash('sha256').update(JSON.stringify(sub)).digest('hex');
+}
+
+/**
+ * @param {object} [o]
+ * @param {boolean} [o.forFiring] enforce ratification. TRUE on any path that
+ *   opens a socket; false for status / route / guard, which are how Kenneth
+ *   inspects an unratified pool and must keep working while it is cold.
+ *
+ * Ultron P2-2: `ratified_by_kenneth` existed in the file and was read by
+ * nothing - a comment with the shape of a control.
+ */
+export function loadChambers({ forFiring = false } = {}) {
   const raw = fs.readFileSync(CHAMBERS_FILE, 'utf8').replace(/^﻿/, '');
-  return JSON.parse(raw);
+  const cfg = JSON.parse(raw);
+  if (forFiring) {
+    if (cfg.ratified_by_kenneth !== true) {
+      throw new Error('chambers.json is not ratified - the pool is cold. Review it, then: node bin/revolver/cli.mjs ratify --commit');
+    }
+    if (cfg.ratified_digest !== securityDigest(cfg)) {
+      throw new Error('chambers.json security subtree changed since ratification - re-ratify before firing: node bin/revolver/cli.mjs ratify --commit');
+    }
+  }
+  return cfg;
+}
+
+const CLASSES = new Set(['A', 'B', 'C']);
+
+/**
+ * Anything unknown, absent, or malformed is Class A.
+ *
+ * COUNCIL.md section 2: "Class A is the default. A workload with no explicit
+ * class is Class A." The first version of this file inverted that sentence -
+ * it restricted only the literal string 'A' and passed everything else, so
+ * `fire({route, prompt})` with no class at all reached a hosted chamber
+ * (Ultron P0-1, 2026-08-17). Allowlist, default-deny, one place.
+ */
+export function normalizeClass(cls) {
+  if (cls === undefined || cls === null) return 'A';
+  if (typeof cls !== 'string' && typeof cls !== 'number') return 'A';
+  const s = String(cls).trim().toUpperCase();
+  return CLASSES.has(s) ? s : 'A';
 }
 
 /** A ceiling of 'A' carries A and B; a ceiling of 'B' carries only B. */
 function ceilingCarries(ceiling, cls) {
-  if (cls === 'A') return ceiling === 'A';
-  return true;
+  const c = normalizeClass(cls);
+  if (c === 'A') return ceiling === 'A';
+  if (c === 'B') return ceiling === 'A' || ceiling === 'B';
+  return false;                     // Class C never reaches a chamber at all
 }
 
-function resolveBaseUrl(chamber) {
+// Env var names the revolver is permitted to read. Ultron P1-3: loadKeys() was
+// building a 113-entry secret table (it needs nine) and resolveBaseUrl would
+// interpolate ANY of them into an outbound URL - proven live against
+// JARVIS_HTTP_TOKEN and ELEVENLABS_API_KEY. Least privilege, enforced here.
+export const ALLOWED_ENV = new Set([
+  'CEREBRAS_API_KEY', 'MISTRAL_API_KEY', 'NVIDIA_API_KEY', 'GROQ_API_KEY',
+  'GOOGLE_AI_STUDIO_KEY', 'OPENROUTER_API_KEY', 'CLOUDFLARE_API_TOKEN',
+  'CLOUDFLARE_ACCOUNT_ID', 'GITHUB_MODELS_TOKEN',
+]);
+
+const SECRETY = /KEY|TOKEN|SECRET|PASSWORD|PASS|CRED/;
+
+/**
+ * Resolve a chamber's base_url, and refuse anything that could turn a config
+ * edit into credential exfiltration. Throws rather than returning a bad URL -
+ * the caller treats a throw as "this chamber is unusable", which is the
+ * fail-closed direction.
+ */
+function resolveBaseUrl(chamber, chamberId) {
   const keys = loadKeys();
-  return String(chamber.base_url).replace(/\{([A-Z0-9_]+)\}/g, (_, name) => keys[name] || process.env[name] || `{${name}}`);
+  const allowedVars = new Set(chamber.url_vars || []);
+
+  const url = String(chamber.base_url).replace(/\{([A-Z0-9_]+)\}/g, (_, name) => {
+    if (!allowedVars.has(name)) throw new Error(`chamber ${chamberId}: '${name}' is not in that chamber's url_vars allowlist`);
+    if (SECRETY.test(name)) throw new Error(`chamber ${chamberId}: '${name}' looks like a credential and may never be templated into a URL`);
+    const v = keys[name] || process.env[name];
+    if (!v) throw new Error(`chamber ${chamberId}: url var '${name}' is not set`);
+    return v;
+  });
+
+  let u;
+  try { u = new URL(url); } catch { throw new Error(`chamber ${chamberId}: base_url is not a valid URL`); }
+  const loopback = u.hostname === 'localhost' || u.hostname === '127.0.0.1' || u.hostname === '[::1]';
+  if (u.protocol !== 'https:' && !loopback) throw new Error(`chamber ${chamberId}: non-HTTPS base_url would send the key in plaintext`);
+  if (chamber.host && u.host !== chamber.host) throw new Error(`chamber ${chamberId}: host ${u.host} does not match the pinned host ${chamber.host}`);
+
+  // Belt: even through an allowed var, a secret value must never end up in a URL.
+  for (const v of Object.values(keys)) {
+    if (v && String(v).length > 12 && url.includes(v)) throw new Error(`chamber ${chamberId}: a secret value appears in the resolved base_url`);
+  }
+  return url;
 }
 
 function modelDenied(chamber, model) {
@@ -59,7 +153,7 @@ function modelDenied(chamber, model) {
  *
  * @returns {{picks: Array, skipped: Array}} picks are ready to fire, in order.
  */
-export function select(cfg, routeName, { cls = 'B', st = null, now = Date.now(), only = null, ignoreCooldown = false } = {}) {
+export function select(cfg, routeName, { cls = 'A', st = null, now = Date.now(), only = null, ignoreCooldown = false } = {}) {
   const route = cfg.routes?.[routeName];
   if (!route) throw new Error(`route '${routeName}' not in chambers.json`);
   const s = st || state.load();
@@ -104,9 +198,15 @@ export function select(cfg, routeName, { cls = 'B', st = null, now = Date.now(),
       const avail = state.availability(s, chamberId, chamber.limits, now, { ignoreCooldown });
       if (!avail.available) { note(avail.reason); continue; }
 
+      // resolveBaseUrl throws on anything it will not send to. A bad chamber
+      // record must disqualify that chamber, not take down the whole selection.
+      let baseUrl;
+      try { baseUrl = resolveBaseUrl(chamber, chamberId); }
+      catch (e) { note(e.message); continue; }
+
       members.push({
         ref, chamberId, model, chamber,
-        baseUrl: resolveBaseUrl(chamber),
+        baseUrl,
         keyEnv: chamber.key_env,
         lastUsed: state.lastUsed(s, chamberId),
         usedMinute: avail.usedMinute,
@@ -152,13 +252,21 @@ function classifyError(status, err) {
 
 async function callChamber(pick, messages, { maxTokens, temperature, timeoutMs }) {
   const url = pick.baseUrl.replace(/\/$/, '') + '/chat/completions';
+  // Ultron P2-1: request_extra used to be spread LAST, so a chamber record
+  // carrying `messages` could replace the exact bytes the guard cleared.
+  // Reserved keys are stripped and the extras go first - the guarded fields
+  // always win.
+  const RESERVED = new Set(['model', 'messages', 'max_tokens', 'temperature', 'stream']);
+  const extra = Object.fromEntries(
+    Object.entries(pick.chamber.request_extra || {}).filter(([k]) => !RESERVED.has(k)),
+  );
   const body = {
+    ...extra,
     model: pick.model,
     messages,
     max_tokens: maxTokens,
     temperature,
     stream: false,
-    ...(pick.chamber.request_extra || {}),
   };
   // `connection: close` keeps undici from holding a keepalive socket open past
   // the call, which on Windows makes a short-lived CLI process abort noisily at
@@ -222,14 +330,21 @@ async function callChamber(pick, messages, { maxTokens, temperature, timeoutMs }
  * @returns {Promise<{code:number, ...}>}
  */
 export async function fire({
-  route, workload = 'ad-hoc', prompt, system = null, cls = 'B',
+  route, workload = 'ad-hoc', prompt, system = null, cls = 'A',
   allow = [], maxTokens = null, temperature = 0.2, timeoutMs = 30000,
   dryRun = false, only = null, ignoreCooldown = false, maxPaceMs = 3000,
 }) {
-  const cfg = loadChambers();
   const started = Date.now();
 
+  // Ratification is enforced on every path that opens a socket.
+  let cfg;
+  try { cfg = loadChambers({ forFiring: true }); }
+  catch (e) { return { code: EXIT.BAD_INPUT, error: e.message }; }
+
   // --- Gate 1: class ------------------------------------------------------
+  // Normalise ONCE, here, so everything downstream - the gate, the ledger, the
+  // returned object - agrees on the class that was actually enforced.
+  cls = normalizeClass(cls);
   if (cls === 'C') {
     return { code: EXIT.BAD_INPUT, error: 'Class C means no LLM is needed. Write the script instead - it is the cheapest route in the catalog.' };
   }
@@ -238,13 +353,13 @@ export async function fire({
   const payload = [system, prompt].filter(Boolean).join('\n\n');
   const verdict = guard.scan(payload, { allow, maxChars: cfg.policy?.max_payload_chars ?? 60000 });
   if (!verdict.ok) {
-    ledger.append({ workload, route, chamber: null, outcome: 'blocked', ms: Date.now() - started, cls, findings: verdict.findings.map((f) => f.rule) });
+    ledger.append({ workload, route, chamber: null, outcome: 'blocked', ms: Date.now() - started, cls, findings: verdict.findings.map((f) => f.rule), warnings: verdict.warnings.map((w) => w.rule), allowed: verdict.allowed, refusedAllows: verdict.refusedAllows });
     return { code: EXIT.BLOCKED_GATE, error: 'egress guard blocked the payload', verdict };
   }
 
   const { picks, skipped, route: routeSpec } = select(cfg, route, { cls, only, ignoreCooldown });
   if (!picks.length) {
-    ledger.append({ workload, route, chamber: null, outcome: 'no_chamber', ms: Date.now() - started, cls });
+    ledger.append({ workload, route, chamber: null, outcome: 'no_chamber', ms: Date.now() - started, cls, warnings: verdict.warnings.map((w) => w.rule), allowed: verdict.allowed });
     return { code: EXIT.NO_CHAMBER, error: `no usable chamber for route '${route}' at class ${cls}`, skipped, verdict };
   }
   if (dryRun) return { code: EXIT.OK, dryRun: true, picks: picks.map((p) => p.ref), skipped, verdict };
@@ -297,9 +412,10 @@ export async function fire({
     state.recordFailure(st, pick.chamberId, kind, cool);
     state.save(st);
     attempts.push({ chamber: pick.chamberId, model: pick.model, status: r.status, kind, ms: r.ms, error: r.error });
-    ledger.append({ workload, route, cls, chamber: pick.chamberId, model: pick.model, outcome: 'fail', kind, status: r.status, ms: r.ms, error: String(r.error || '').slice(0, 200) });
+    ledger.append({ workload, route, cls, chamber: pick.chamberId, model: pick.model, outcome: 'fail', kind, status: r.status, ms: r.ms, error: String(r.error || '').slice(0, 200), warnings: verdict.warnings.map((w) => w.rule), allowed: verdict.allowed });
   }
 
+  ledger.append({ workload, route, cls, chamber: null, outcome: 'all_failed', ms: Date.now() - started, attempts: attempts.length, warnings: verdict.warnings.map((w) => w.rule), allowed: verdict.allowed });
   return { code: EXIT.ALL_FAILED, error: 'every eligible chamber failed', attempts, skipped, verdict };
 }
 

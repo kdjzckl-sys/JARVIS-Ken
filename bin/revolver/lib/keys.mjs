@@ -49,15 +49,42 @@ function parseEnvFile(file) {
   return out;
 }
 
+/**
+ * The ONLY env names the revolver may hold in memory.
+ *
+ * Ultron P1-3 (2026-08-17): this used to merge every variable from the hermes
+ * store, jarvis-voice/.env, and then the entire ambient process.env - a
+ * 113-entry secret table on this box, for a component that needs nine. That
+ * table was reachable by `resolveBaseUrl`'s templating, which turned a config
+ * edit into a credential-exfiltration primitive (proven live against
+ * JARVIS_HTTP_TOKEN and ELEVENLABS_API_KEY).
+ *
+ * Adding a chamber means adding its env name here AND to ALLOWED_ENV in
+ * revolver.mjs. Two edits is the point: a new secret entering this process is
+ * a deliberate act, not a side effect.
+ */
+export const ALLOWED_ENV = new Set([
+  'CEREBRAS_API_KEY', 'MISTRAL_API_KEY', 'NVIDIA_API_KEY', 'GROQ_API_KEY',
+  'GOOGLE_AI_STUDIO_KEY', 'OPENROUTER_API_KEY', 'CLOUDFLARE_API_TOKEN',
+  'CLOUDFLARE_ACCOUNT_ID', 'GITHUB_MODELS_TOKEN',
+]);
+
 let _cache = null;
 
-/** Merged key table: files first (authoritative), then process.env fills gaps. */
+/**
+ * Merged key table: files first (authoritative), then process.env fills gaps.
+ * Everything outside ALLOWED_ENV is dropped before it is ever stored.
+ */
 export function loadKeys({ refresh = false } = {}) {
   if (_cache && !refresh) return _cache;
   const merged = {};
-  for (const f of keyFiles()) Object.assign(merged, parseEnvFile(f));
+  for (const f of keyFiles()) {
+    for (const [k, v] of Object.entries(parseEnvFile(f))) {
+      if (ALLOWED_ENV.has(k)) merged[k] = v;
+    }
+  }
   for (const [k, v] of Object.entries(process.env)) {
-    if (v && !(k in merged)) merged[k] = v;
+    if (v && ALLOWED_ENV.has(k) && !(k in merged)) merged[k] = v;
   }
   _cache = merged;
   return merged;

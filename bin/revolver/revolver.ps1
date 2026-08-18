@@ -28,7 +28,7 @@ param(
     [Parameter(ParameterSetName = 'Fire')][string]$Prompt,
     [Parameter(ParameterSetName = 'Fire')][string]$PromptFile,
     [Parameter(ParameterSetName = 'Fire')][string]$System,
-    [Parameter(ParameterSetName = 'Fire')][ValidateSet('A','B','C')][string]$Class = 'B',
+    [Parameter(ParameterSetName = 'Fire')][ValidateSet('A','B','C')][string]$Class = 'A',
     [Parameter(ParameterSetName = 'Fire')][int]$MaxTokens = 0,
     [Parameter(ParameterSetName = 'Fire')][string[]]$Allow = @(),
     [Parameter(ParameterSetName = 'Fire')][switch]$Json,

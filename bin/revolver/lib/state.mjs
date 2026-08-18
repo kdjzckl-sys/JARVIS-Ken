@@ -29,15 +29,29 @@ function emptyState() {
   return { version: 1, chambers: {} };
 }
 
+/**
+ * Ultron P3-1: this used to swallow every error and return an empty state, so a
+ * truncated state.json silently forgot every cooldown and the whole 24h quota
+ * window - a chamber parked for 86400s after a `misconfigured` failure came
+ * straight back. "File is absent" and "file is corrupt" are different facts.
+ * The same distinction readDecisions() learned in network.ts on 2026-08-02.
+ */
 export function load() {
+  let raw;
   try {
-    const raw = fs.readFileSync(STATE_FILE, 'utf8').replace(/^﻿/, '');
-    const s = JSON.parse(raw);
-    if (!s || typeof s !== 'object' || !s.chambers) return emptyState();
-    return s;
-  } catch {
-    return emptyState();
+    raw = fs.readFileSync(STATE_FILE, 'utf8').replace(/^﻿/, '');
+  } catch (e) {
+    if (e.code === 'ENOENT') return emptyState();   // first run - genuinely empty
+    throw new Error(`revolver state file is unreadable (${e.code}): ${STATE_FILE}`);
   }
+  if (!raw.trim()) return emptyState();
+  let s;
+  try { s = JSON.parse(raw); }
+  catch { throw new Error(`revolver state file is present but unparseable - refusing to run with no quota or cooldown memory: ${STATE_FILE}`); }
+  if (!s || typeof s !== 'object' || !s.chambers) {
+    throw new Error(`revolver state file has the wrong shape - refusing to silently reset it: ${STATE_FILE}`);
+  }
+  return s;
 }
 
 export function save(state) {

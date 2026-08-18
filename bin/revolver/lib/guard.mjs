@@ -17,12 +17,23 @@
  *   - No network, no filesystem writes, no model. Pure function of the input.
  *   - Every finding names the rule and shows a redacted excerpt, never the
  *     matched secret itself.
+ *
+ * Ultron 2026-08-17 (P1-2): every rule used to be defeated by ordinary
+ * copy-paste. `A<zero-width>uctus`, a Cyrillic homoglyph, an en-dash phone
+ * number and a URL-encoded email all walked straight through. The security
+ * ledger records this exact class as already confirmed-and-fixed once in this
+ * repo (network-parse.mjs, 2026-08-02) - the fix existed in-tree and was not
+ * carried across. So: normalize first, then scan several DECODED VIEWS of the
+ * same bytes, not just the literal string.
  */
 
 const IDENTITY_TERMS_DEFAULT = [
   'kenneth', 'lionel', 'lionelke', 'astanwa',
   'auctus', 'alt. ego', 'alt ego', 'altego', 'propsignal', 'prop signal',
-  'rev engine', 'wall street os', 'hall street fund', 'seton hall',
+  'rev engine', 'revengine', 'leadsignal', 'wall street os', 'jarvis',
+  'astra', 'brotherhood', 'higher-self', 'higher self',
+  'hall street fund', 'hall street', 'stillman', 'seton hall',
+  'acquisition network', 'sureflow', 'twenty',
 ];
 
 /**
@@ -41,18 +52,35 @@ const RULES = [
   { id: 'secret.pem',        severity: 'block', re: /-----BEGIN [A-Z ]*PRIVATE KEY-----/g,        why: 'private key block' },
   { id: 'secret.conn',       severity: 'block', re: /\b(?:postgres|postgresql|mysql|mongodb(?:\+srv)?|redis|amqp):\/\/[^\s:@/]+:[^\s@/]+@/gi, why: 'connection string with inline credentials' },
   { id: 'secret.envassign',  severity: 'block', re: /\b[A-Z0-9_]{3,}(?:_API_KEY|_TOKEN|_SECRET|_PASSWORD|SERVICE_ROLE[A-Z_]*)\s*=\s*\S{8,}/g, why: 'KEY=value assignment carrying a live secret' },
+  // Ultron P1-1: an inline bearer and an unprefixed high-entropy token both
+  // sailed through. Provider key formats change; entropy does not.
+  { id: 'secret.bearer',     severity: 'block', re: /\bauthorization\s*:\s*bearer\s+\S{16,}/gi,   why: 'inline bearer token' },
+  { id: 'secret.entropy',    severity: 'block', re: /\b[A-Za-z0-9_-]{32,}\b/g,                    why: 'high-entropy token-shaped string' },
 
-  // --- PII: the Class A definition, mechanically ---------------------------
+  // --- PII: the Class A definition, mechanically -------------------------
   { id: 'pii.email',         severity: 'block', re: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g, why: 'email address' },
   { id: 'pii.phone.nanp',    severity: 'block', re: /(?:\+?1[\s.-]?)?\(?\b[2-9]\d{2}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b/g, why: 'North American phone number' },
   { id: 'pii.phone.intl',    severity: 'block', re: /\+(?:[2-9]\d{0,2})[\s.-]?\d[\d\s.-]{7,14}\d/g, why: 'international phone number' },
   { id: 'pii.ssn',           severity: 'block', re: /\b\d{3}-\d{2}-\d{4}\b/g,                     why: 'SSN-shaped number' },
+  { id: 'pii.address',       severity: 'block', re: /\b\d{1,6}\s+[A-Z][A-Za-z.'-]+(?:\s+[A-Z][A-Za-z.'-]+)*\s+(?:St|Street|Ave|Avenue|Rd|Road|Blvd|Dr|Drive|Ln|Lane|Way|Ct|Court|Pl|Place|Pkwy|Hwy)\b\.?/g, why: 'street address' },
+  { id: 'pii.card',          severity: 'block', re: /\b(?:\d[ -]?){13,19}\b/g,                    why: 'payment-card-shaped number' },
 
   // --- machine + repo identity -------------------------------------------
   { id: 'host.winpath',      severity: 'block', re: /[A-Za-z]:\\+Users\\+[A-Za-z0-9._-]+/g,       why: 'Windows user path (names the operator)' },
   { id: 'host.unixhome',     severity: 'block', re: /\/(?:home|Users)\/[A-Za-z0-9._-]+/g,          why: 'home directory path (names the operator)' },
   { id: 'host.localappdata', severity: 'block', re: /%LOCALAPPDATA%|%USERPROFILE%/gi,             why: 'local profile path' },
 ];
+
+/**
+ * Rules that can NEVER be downgraded by --allow.
+ *
+ * `secret.*` is obvious. `identity.term` is here because Ultron measured that on
+ * real repo content it was the rule doing ALL the blocking - so allowing it was
+ * a one-flag defeat of the guard's real-world catch rate.
+ */
+function isAllowlistable(ruleId) {
+  return !ruleId.startsWith('secret.') && ruleId !== 'identity.term';
+}
 
 /** Build the identity rule from the configured term list. */
 function identityRule(terms) {
@@ -68,6 +96,46 @@ function identityRule(terms) {
     re: new RegExp(`\\b(?:${escaped.join('|')})\\b`, 'gi'),
     why: 'names Kenneth, a business, or a proprietary product',
   };
+}
+
+// Zero-width, bidi-control and soft-hyphen characters: invisible, and enough to
+// split a word in half so no rule matches it. Written as escapes on purpose -
+// the literal characters are invisible in an editor and unreviewable in a diff.
+const ZERO_WIDTH = /[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF\u00AD]/g;
+// Unicode dashes that read as '-' but are not '-'.
+const DASHES = /[\u2010-\u2015\u2212]/g;
+
+/**
+ * Fold a string to the form the rules are written against.
+ * NFKC also collapses most homoglyph and full-width confusables.
+ */
+function normalize(text) {
+  let s;
+  try { s = text.normalize('NFKC'); } catch { s = text; }
+  return s.replace(ZERO_WIDTH, '').replace(DASHES, '-');
+}
+
+/**
+ * Views of the same bytes that an evader - or an ordinary paste out of a PDF -
+ * could hide content behind. Every rule runs over every view.
+ */
+function views(text) {
+  const out = [{ tag: 'literal', text: normalize(text) }];
+
+  try {
+    const dec = decodeURIComponent(text.replace(/\+/g, ' '));
+    if (dec !== text) out.push({ tag: 'urldecoded', text: normalize(dec) });
+  } catch { /* malformed escapes are not a reason to stop scanning */ }
+
+  for (const m of text.match(/\b[A-Za-z0-9+/]{24,}={0,2}\b/g) || []) {
+    try {
+      const d = Buffer.from(m, 'base64').toString('utf8');
+      // Only keep a decode that produced plausible text; random bytes are noise.
+      if (/^[\x09\x0A\x0D\x20-\x7E]{8,}$/.test(d)) out.push({ tag: 'base64', text: normalize(d) });
+    } catch { /* not valid base64 - nothing to see */ }
+  }
+
+  return out;
 }
 
 /** Redact a match down to shape, so a finding never re-leaks the thing it found. */
@@ -92,56 +160,71 @@ function lineOf(text, index) {
  * @param {string[]} [opts.allow]          rule ids to downgrade to 'warn'. Every
  *                                         entry is echoed into the verdict and
  *                                         the ledger - an allowance is never silent.
+ *                                         secret.* and identity.term are refused.
  * @param {number}   [opts.maxChars]
- * @returns {{ok: boolean, findings: Array, warnings: Array, chars: number, allowed: string[]}}
+ * @returns {{ok: boolean, findings: Array, warnings: Array, chars: number, allowed: string[], refusedAllows: string[]}}
  */
 export function scan(text, opts = {}) {
-  const allow = new Set(opts.allow || []);
+  const requested = opts.allow || [];
+  const allow = new Set(requested.filter(isAllowlistable));
+  const refusedAllows = requested.filter((r) => !isAllowlistable(r));
   const maxChars = opts.maxChars ?? 60000;
   const findings = [];
   const warnings = [];
 
   // Fail-closed on anything that is not a string we can actually inspect.
   if (typeof text !== 'string') {
-    return { ok: false, findings: [{ rule: 'guard.input', why: 'payload is not a string - cannot be inspected', line: 0, excerpt: '' }], warnings: [], chars: 0, allowed: [...allow] };
+    return { ok: false, findings: [{ rule: 'guard.input', why: 'payload is not a string - cannot be inspected', line: 0, view: 'literal', excerpt: '' }], warnings: [], chars: 0, allowed: [...allow], refusedAllows };
   }
+  // The cap measures the LITERAL length - that is what actually goes on the wire.
   if (text.length > maxChars) {
-    findings.push({ rule: 'guard.size', why: `payload is ${text.length} chars, cap is ${maxChars}`, line: 0, excerpt: '' });
+    findings.push({ rule: 'guard.size', why: `payload is ${text.length} chars, cap is ${maxChars}`, line: 0, view: 'literal', excerpt: '' });
   }
 
   const rules = [...RULES];
   const idRule = identityRule(opts.identityTerms || IDENTITY_TERMS_DEFAULT);
   if (idRule) rules.push(idRule);
 
-  for (const rule of rules) {
-    let m;
-    rule.re.lastIndex = 0;
-    let hits = 0;
-    while ((m = rule.re.exec(text)) !== null && hits < 25) {
-      hits++;
-      const finding = {
-        rule: rule.id,
-        why: rule.why,
-        line: lineOf(text, m.index),
-        excerpt: redact(m[0]),
-      };
-      // Credentials are never allowlistable. Everything else can be downgraded
-      // by an explicit, recorded decision.
-      if (allow.has(rule.id) && !rule.id.startsWith('secret.')) warnings.push(finding);
-      else findings.push(finding);
-      if (m[0].length === 0) rule.re.lastIndex++;
+  let scanViews;
+  try {
+    scanViews = views(text);
+  } catch (e) {
+    // An internal failure is a BLOCK. A guard that errors open is not a guard.
+    return { ok: false, findings: [{ rule: 'guard.internal', why: `view construction failed: ${e.message}`, line: 0, view: 'literal', excerpt: '' }], warnings: [], chars: text.length, allowed: [...allow], refusedAllows };
+  }
+
+  const seen = new Set();
+  for (const view of scanViews) {
+    for (const rule of rules) {
+      let m;
+      rule.re.lastIndex = 0;
+      let hits = 0;
+      while ((m = rule.re.exec(view.text)) !== null && hits < 25) {
+        hits++;
+        const excerpt = redact(m[0]);
+        // The same secret found in two views is one finding, not two.
+        const key = `${rule.id}|${excerpt}`;
+        if (seen.has(key)) { if (m[0].length === 0) rule.re.lastIndex++; continue; }
+        seen.add(key);
+
+        const finding = { rule: rule.id, why: rule.why, line: lineOf(view.text, m.index), view: view.tag, excerpt };
+        if (allow.has(rule.id)) warnings.push(finding);
+        else findings.push(finding);
+        if (m[0].length === 0) rule.re.lastIndex++;
+      }
     }
   }
 
-  return { ok: findings.length === 0, findings, warnings, chars: text.length, allowed: [...allow] };
+  return { ok: findings.length === 0, findings, warnings, chars: text.length, allowed: [...allow], refusedAllows };
 }
 
 /** Human-readable one-liner per finding, for CLI output and the ledger. */
 export function formatVerdict(v) {
   const lines = [];
-  for (const f of v.findings) lines.push(`  BLOCK ${f.rule.padEnd(18)} line ${String(f.line).padStart(4)}  ${f.why}  [${f.excerpt}]`);
-  for (const w of v.warnings) lines.push(`  warn  ${w.rule.padEnd(18)} line ${String(w.line).padStart(4)}  ${w.why}  [${w.excerpt}]  (allowed)`);
+  for (const f of v.findings) lines.push(`  BLOCK ${f.rule.padEnd(18)} line ${String(f.line).padStart(4)} [${(f.view || 'literal').padEnd(10)}] ${f.why}  [${f.excerpt}]`);
+  for (const w of v.warnings) lines.push(`  warn  ${w.rule.padEnd(18)} line ${String(w.line).padStart(4)} [${(w.view || 'literal').padEnd(10)}] ${w.why}  [${w.excerpt}]  (allowed)`);
+  for (const r of v.refusedAllows || []) lines.push(`  note  --allow ${r} REFUSED - this rule can never be downgraded`);
   return lines.join('\n');
 }
 
-export const _internals = { RULES, IDENTITY_TERMS_DEFAULT, redact };
+export const _internals = { RULES, IDENTITY_TERMS_DEFAULT, redact, normalize, views, isAllowlistable };

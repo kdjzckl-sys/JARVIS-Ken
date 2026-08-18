@@ -8,6 +8,7 @@
  *   node bin/revolver/cli.mjs guard --file payload.txt
  *   node bin/revolver/cli.mjs doctor
  *   node bin/revolver/cli.mjs ledger --days 7
+ *   node bin/revolver/cli.mjs ratify        # print the security digest
  *   node bin/revolver/cli.mjs selftest
  *
  * Exit codes: 0 ok | 1 bad input | 2 gate blocked | 3 no chamber | 4 all failed
@@ -98,7 +99,9 @@ function cmdRoute() {
     });
     return 0;
   }
-  const cls = String(args.class || 'B').toUpperCase();
+  // COUNCIL.md section 2: an unclassified workload is Class A. The CLI must
+  // not be the one place that quietly disagrees.
+  const cls = String(args.class || 'A').toUpperCase();
   let sel;
   try { sel = rv.select(cfg, name, { cls }); }
   catch (e) { console.error(e.message); return 1; }
@@ -148,7 +151,7 @@ async function cmdFire() {
     route,
     workload: args.workload ? String(args.workload) : 'ad-hoc',
     prompt, system,
-    cls: String(args.class || 'B').toUpperCase(),
+    cls: String(args.class || 'A').toUpperCase(),
     allow: args.allow ? String(args.allow).split(',').map((s) => s.trim()) : [],
     maxTokens: args['max-tokens'] ? Number(args['max-tokens']) : null,
     temperature: args.temperature !== undefined ? Number(args.temperature) : 0.2,
@@ -248,6 +251,48 @@ function cmdLedger() {
   return 0;
 }
 
+// --------------------------------------------------------------- ratify ---
+/**
+ * `ratified_by_kenneth` used to be a comment with the shape of a control
+ * (Ultron P2-2). It is now enforced in fire(), and this is how it gets set.
+ * Printing is the default; --commit writes. Kenneth's act, nobody else's.
+ */
+function cmdRatify() {
+  const fs2 = fs;
+  const raw = fs2.readFileSync(rv.CHAMBERS_FILE, 'utf8').replace(/^﻿/, '');
+  const cfg = JSON.parse(raw);
+  const digest = rv.securityDigest(cfg);
+  const current = cfg.ratified_digest || null;
+  const ratified = cfg.ratified_by_kenneth === true && current === digest;
+
+  if (!args.commit) {
+    out({ digest, current, ratified }, () => {
+      console.log('\nREVOLVER ratification\n');
+      console.log(`  security digest (now)   ${digest}`);
+      console.log(`  recorded at ratification ${current || '(none)'}`);
+      console.log(`  ratified_by_kenneth      ${cfg.ratified_by_kenneth === true}`);
+      console.log(`\n  status: ${ratified ? 'RATIFIED - fire() will run' : 'COLD - fire() refuses, status/route/guard still work'}`);
+      console.log('\nThe digest covers base_url, class_ceiling, status, key_env, jurisdiction,');
+      console.log('request_extra, url_vars and host for every chamber. It does NOT cover');
+      console.log('routes[*].order, so re-ranking never invalidates ratification.');
+      console.log('\nReview chambers.json, then: node bin/revolver/cli.mjs ratify --commit');
+    });
+    return 0;
+  }
+
+  cfg.ratified_by_kenneth = true;
+  cfg.ratified_digest = digest;
+  cfg.ratified_on = new Date().toISOString().slice(0, 10);
+  const tmp = rv.CHAMBERS_FILE + `.${process.pid}.tmp`;
+  fs2.writeFileSync(tmp, JSON.stringify(cfg, null, 2) + '\n', 'utf8');
+  JSON.parse(fs2.readFileSync(tmp, 'utf8'));
+  fs2.renameSync(tmp, rv.CHAMBERS_FILE);
+  console.log(`Ratified. digest ${digest}`);
+  console.log('Any later change to a chamber base_url, ceiling, status, key binding,');
+  console.log('url_vars, host or request_extra will invalidate this and stop the pool.');
+  return 0;
+}
+
 // ------------------------------------------------------------- selftest ---
 function cmdSelftest() {
   const cases = [
@@ -269,11 +314,38 @@ function cmdSelftest() {
     if (ok) pass++;
     results.push({ name, expected: shouldPass ? 'pass' : 'block', got: v.ok ? 'pass' : 'block', ok, rules: v.findings.map((f) => f.rule) });
   }
-  // A credential can never be allowlisted away.
-  const forced = guard.scan('sk-ant-api03-AAAAAAAAAAAAAAAAAAAAAA', { allow: ['secret.anthropic'] });
-  const forcedOk = forced.ok === false;
-  if (forcedOk) pass++;
-  results.push({ name: 'credential rule is not allowlistable', expected: 'block', got: forced.ok ? 'pass' : 'block', ok: forcedOk, rules: forced.findings.map((f) => f.rule) });
+  // Neither a credential rule nor identity.term can be allowlisted away.
+  // identity.term is here because Ultron measured that on real repo content it
+  // was the rule doing ALL the blocking - allowing it defeated the guard.
+  for (const [name, payload, rule] of [
+    ['credential rule is not allowlistable', 'sk-ant-api03-AAAAAAAAAAAAAAAAAAAAAA', 'secret.anthropic'],
+    ['identity.term is not allowlistable', 'Draft a note for the Auctus pipeline review.', 'identity.term'],
+  ]) {
+    const v = guard.scan(payload, { allow: [rule] });
+    const ok = v.ok === false;
+    if (ok) pass++;
+    results.push({ name, expected: 'block', got: v.ok ? 'pass' : 'block', ok, rules: v.findings.map((f) => f.rule) });
+  }
+
+  // --- the class gate. Ultron P0-1: this used to be a denylist that defaulted
+  // to Class B, so every malformed value reached a hosted chamber. ------------
+  const cfg = rv.loadChambers();
+  for (const [label, cls] of [
+    ['undefined', undefined], ['null', null], ['empty string', ''],
+    ['lowercase a', 'a'], ['bare --class flag', 'TRUE'], ['object', {}],
+    ['array', ['A']], ['zero', 0], ['unknown word', 'SECRET'],
+  ]) {
+    let picks = [];
+    try { picks = rv.select(cfg, 'rev-draft', { cls }).picks; } catch { /* a throw is also a refusal */ }
+    const ok = picks.length === 0;
+    if (ok) pass++;
+    results.push({ name: `class gate refuses ${label}`, expected: 'block', got: ok ? 'block' : `${picks.length} chamber(s)`, ok, rules: [] });
+  }
+  // ...and that a genuine Class B still routes, so the gate is not just "deny all".
+  const bPicks = rv.select(cfg, 'rev-classify', { cls: 'B' }).picks;
+  const bOk = bPicks.length > 0;
+  if (bOk) pass++;
+  results.push({ name: 'class gate still admits an explicit B', expected: 'pass', got: bOk ? 'pass' : 'block', ok: bOk, rules: [] });
 
   out({ pass, total: results.length, results }, () => {
     console.log('\nguard selftest\n');
@@ -286,7 +358,7 @@ function cmdSelftest() {
 // ------------------------------------------------------------------ main --
 const table = {
   status: cmdStatus, route: cmdRoute, guard: cmdGuard, fire: cmdFire,
-  doctor: cmdDoctor, ledger: cmdLedger, selftest: cmdSelftest,
+  doctor: cmdDoctor, ledger: cmdLedger, selftest: cmdSelftest, ratify: cmdRatify,
 };
 
 if (!table[cmd]) {
