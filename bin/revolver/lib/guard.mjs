@@ -106,6 +106,64 @@ const ZERO_WIDTH = /[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF\u00AD]/g;
 const DASHES = /[\u2010-\u2015\u2212]/g;
 
 /**
+ * Cyrillic and Greek characters that RENDER as Latin letters.
+ *
+ * NFKC does NOT fold these - they are distinct letters, not compatibility
+ * variants - so one substituted character defeats every literal rule, and
+ * `Аuctus` reads as "Auctus" to a human while matching nothing.
+ * Applied as an extra VIEW rather than to the literal, so a finding still
+ * reports which view it hit.
+ */
+const CONFUSABLES = new Map([
+  ['\u0410', 'A'],
+  ['\u0412', 'B'],
+  ['\u0415', 'E'],
+  ['\u041A', 'K'],
+  ['\u041C', 'M'],
+  ['\u041D', 'H'],
+  ['\u041E', 'O'],
+  ['\u0420', 'P'],
+  ['\u0421', 'C'],
+  ['\u0422', 'T'],
+  ['\u0423', 'Y'],
+  ['\u0425', 'X'],
+  ['\u0430', 'a'],
+  ['\u0435', 'e'],
+  ['\u043E', 'o'],
+  ['\u0440', 'p'],
+  ['\u0441', 'c'],
+  ['\u0443', 'y'],
+  ['\u0445', 'x'],
+  ['\u0456', 'i'],
+  ['\u0458', 'j'],
+  ['\u0455', 's'],
+  ['\u04CF', 'l'],
+  ['\u051B', 'q'],
+  ['\u0391', 'A'],
+  ['\u0392', 'B'],
+  ['\u0395', 'E'],
+  ['\u0396', 'Z'],
+  ['\u0397', 'H'],
+  ['\u0399', 'I'],
+  ['\u039A', 'K'],
+  ['\u039C', 'M'],
+  ['\u039D', 'N'],
+  ['\u039F', 'O'],
+  ['\u03A1', 'P'],
+  ['\u03A4', 'T'],
+  ['\u03A5', 'Y'],
+  ['\u03A7', 'X'],
+  ['\u03BF', 'o'],
+  ['\u03B1', 'a'],
+]);
+
+function deconfuse(text) {
+  let out = '';
+  for (const ch of text) out += CONFUSABLES.get(ch) ?? ch;
+  return out;
+}
+
+/**
  * Fold a string to the form the rules are written against.
  * NFKC also collapses most homoglyph and full-width confusables.
  */
@@ -121,6 +179,9 @@ function normalize(text) {
  */
 function views(text) {
   const out = [{ tag: 'literal', text: normalize(text) }];
+
+  const dc = deconfuse(text);
+  if (dc !== text) out.push({ tag: 'deconfused', text: normalize(dc) });
 
   try {
     const dec = decodeURIComponent(text.replace(/\+/g, ' '));
@@ -227,4 +288,4 @@ export function formatVerdict(v) {
   return lines.join('\n');
 }
 
-export const _internals = { RULES, IDENTITY_TERMS_DEFAULT, redact, normalize, views, isAllowlistable };
+export const _internals = { RULES, IDENTITY_TERMS_DEFAULT, redact, normalize, views, isAllowlistable, deconfuse, CONFUSABLES };

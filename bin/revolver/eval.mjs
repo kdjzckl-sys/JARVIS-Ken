@@ -122,7 +122,10 @@ for (const t of tgts) {
       row.output = r.content.slice(0, 600);
     } else {
       row.graded = 'pending_judge';
-      row.output = r.content.slice(0, 2000);
+      // Strip control and zero-width characters before this text is ever put in
+      // front of a judge - a chamber should not be able to hide a directive in
+      // bytes a human reviewing judge-input.json cannot see (Ultron P2-4).
+      row.output = r.content.slice(0, 2000).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '');
       judged.push({ task: task.id, rubric: task.rubric, prompt: task.prompt, system: task.system, ref: t.ref, output: row.output });
     }
     results.push(row);

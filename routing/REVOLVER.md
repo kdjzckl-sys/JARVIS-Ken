@@ -28,15 +28,21 @@ Both fail closed. Both run before a socket opens.
 
 ### Gate 1 — class
 
-`COUNCIL.md` §2 assigns every workload a class. The revolver enforces it structurally: **a Class A workload can only reach a chamber whose `class_ceiling` is A.**
+`COUNCIL.md` §2 assigns every workload a class. The revolver enforces it as an **allowlist that defaults to deny**: `normalizeClass()` maps anything absent, unknown, or malformed to **Class A**, and a Class A workload can only reach a chamber whose `class_ceiling` is A.
 
-Today exactly one chamber has an A ceiling — `local-ollama`, which is not installed. So **Class A cannot leave this box through the revolver at all**, by construction rather than by care. `./bin/revolver/revolver.ps1 -Route rev-draft -Class A` exits 3 with an empty firing list. That is the design working, not a bug.
+Today exactly one chamber has an A ceiling — `local-ollama`, which is not installed. So Class A cannot leave this box through the revolver at all. `./bin/revolver/revolver.ps1 -Route rev-draft -Class A` exits 3 with an empty firing list. That is the design working, not a bug.
+
+> **This is the paragraph the 2026-08-17 audit rewrote.** It used to claim the gate held *"by construction rather than by care."* It did not: the check restricted only the literal string `'A'` and both entry points defaulted to `'B'`, so `fire({route, prompt})` with no class at all reached a hosted chamber, as did `'a'`, `''`, `{}`, `0`, and a bare `--class` flag. That was **P0-1**. It is now an allowlist, every default is `'A'`, and ten selftest fixtures assert the refusals. Re-read this paragraph as a warning about how easily a denylist reads like a gate.
 
 ### Gate 2 — the egress guard
 
-Class is a claim about a *workload*. The guard is a fact about a *string*.
+Class is a claim about a *workload*. The guard is a fact about a *string* — but only about the shapes it knows, and that scope is the thing to keep honest.
 
-`bin/revolver/lib/guard.mjs` scans the literal bytes about to be sent — system prompt and user prompt concatenated — for emails, phone numbers, API keys and tokens, private keys, connection strings with inline credentials, home-directory paths, and a configurable identity denylist. Any hit blocks the call. No request is made.
+`bin/revolver/lib/guard.mjs` **normalizes first** (NFKC, zero-width and bidi strip, dash fold) and then scans **three views** of the payload — literal, URL-decoded, and base64-decoded — for emails, phone numbers, API keys and tokens, inline bearers, high-entropy strings, private keys, connection strings with inline credentials, street addresses, card-shaped numbers, home-directory paths, and an identity denylist. Any hit blocks the call. No request is made.
+
+The normalization pass exists because without it every rule was defeated by ordinary copy-paste: `A<zero-width>uctus`, a Cyrillic homoglyph, an en-dash phone number and `ops%40acme.com` all walked through (**P1-2**). The security ledger records that same class as already found and fixed once in this repo — `network-parse.mjs`, 2026-08-02. The fix existed in-tree and was not carried across. That is a mental-model gap, not a slip, and it is worth remembering the next time a filter gets written here.
+
+**Known remaining gap (P1-1, tracked):** the guard is strong on *contact identifiers* and weaker on *identity*. `Summarize the ops gaps at Bergen Dental Group for owner Maria Santos` passes — a company plus an owner's name, with no email and no phone, is Class A by §2's own words. The static term list has been widened and `identity.term` is no longer allowlistable, but the real fix is to build the denylist at scan time from `areas/network/` and the pipeline store. **That must land before the first Auctus-adjacent workload is promoted.** `clipper:triage`, whose input is a published article, is the candidate that can go first.
 
 This exists because of the Council's own verdict on the open lane:
 
@@ -45,9 +51,17 @@ This exists because of the Council's own verdict on the open lane:
 
 That objection is correct and it is why the lane was never built before. The guard is the answer to it: a workload can be mislabelled Class B by a tired human at 1am, and the payload still has to get past a regex that does not care whose judgement it was.
 
-**Credential rules are never allowlistable.** Other rules can be downgraded to a warning with `--allow <rule.id>`, and every allowance is written to the ledger. There is no silent exception.
+**`secret.*` and `identity.term` are never allowlistable.** `identity.term` is on that list because the audit measured that on real repo content it was the rule doing *all* the blocking — allowing it was a one-flag defeat of the guard's real-world catch rate. Other rules can be downgraded to a warning with `--allow <rule.id>`; every allowance and every *refused* allowance is written to the ledger, on the failure paths as well as the success path. There is no silent exception.
 
-Verify it yourself: `node bin/revolver/cli.mjs selftest` (10 fixtures, no network) and `node bin/revolver/cli.mjs guard --file <payload>`.
+Verify it yourself: `node bin/revolver/cli.mjs selftest` (21 fixtures, no network — 11 guard, 10 class gate) and `node bin/revolver/cli.mjs guard --file <payload>`.
+
+### Gate 0 — ratification
+
+`fire()` refuses to run unless `chambers.json` carries `ratified_by_kenneth: true` **and** a `ratified_digest` matching a sha256 over the security-relevant subtree (`base_url`, `class_ceiling`, `status`, `key_env`, `jurisdiction`, `request_extra`, `url_vars`, `host`). The pool is cold until Kenneth runs `node bin/revolver/cli.mjs ratify --commit`.
+
+`status`, `route` and `guard` keep working on an unratified file — that is how the pool gets inspected while cold. The digest deliberately excludes `routes[*].order`, so re-ranking never invalidates ratification, but changing where bytes go or which class may go there does.
+
+This exists because `ratified_by_kenneth` was previously read by nothing — a comment with the shape of a control (**P2-2**).
 
 ---
 
