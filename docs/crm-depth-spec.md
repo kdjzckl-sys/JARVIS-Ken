@@ -15,6 +15,9 @@ Redis tenant on a box that is currently at ~5 GB free.
 Order matters. **1 before 3** (a trigger table wants a stable entity to key on). **2 is
 independent** and is the highest value per hour — do it first if only one gets built.
 
+**Status.** Spec 2 is **built** (2026-08-17, `bin/crm/`, 26/26 gate green, dry-run by default,
+blocked only on a Gmail app password). Specs 1 and 3 are specified, not built.
+
 ---
 
 ## Spec 1 — Companies and People as real entities

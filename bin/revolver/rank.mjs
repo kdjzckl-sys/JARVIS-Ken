@@ -55,7 +55,10 @@ function slot(ref, fit) {
 
 for (const r of results) {
   const s = slot(r.ref, r.fit);
-  if (r.graded === 'error') { s.errors++; s.total++; continue; }
+  // An errored call is NOT a wrong answer. A 429 says nothing about quality, and
+  // folding it into the correctness denominator would rank a rate-limited
+  // chamber as if it had answered incorrectly. Errors hit reliability instead.
+  if (r.graded === 'error') { s.errors++; continue; }
   if (typeof r.ms === 'number') s.ms.push(r.ms);
   if (r.graded === 'deterministic') { s.total++; if (r.pass) s.correct++; }
   else if (r.graded === 'pending_judge') { if (!scores) s.unscored++; }
@@ -80,10 +83,18 @@ function scoreOf(s, allMedians) {
   const detRate = s.total ? s.correct / s.total : null;
   const judgeRate = s.judgeN ? (s.judgeSum / s.judgeN) / 10 : null;
   const parts = [detRate, judgeRate].filter((x) => x !== null);
-  if (!parts.length) return null;                       // no evidence => no rank
+  const attempted = s.total + s.judgeN + s.errors;
+
+  // No gradeable output at all. Two different situations, and conflating them
+  // would be a lie in either direction:
+  //   never tried            -> null. Ranks below everything with evidence, but
+  //                             is not penalised for a run it was not in.
+  //   tried and failed every
+  //   time                   -> a real 0. A chamber that always 429s is not
+  //                             "unknown", it is unusable right now.
+  if (!parts.length) return s.errors ? 0 : null;
   const correctness = parts.reduce((a, b) => a + b, 0) / parts.length;
 
-  const attempted = s.total + s.judgeN + s.errors;
   const reliability = attempted ? 1 - s.errors / attempted : 0;
 
   const med = median(s.ms);

@@ -1,0 +1,382 @@
+{
+  "proposals": {
+    "rev-classify": [
+      [
+        "nvidia:meta/llama-3.1-8b-instruct",
+        "cerebras:gpt-oss-120b",
+        "mistral:mistral-small-latest"
+      ],
+      [
+        "groq:llama-3.1-8b-instant"
+      ],
+      [
+        "github-models:openai/gpt-4.1-mini"
+      ]
+    ],
+    "rev-extract": [
+      [
+        "cerebras:gpt-oss-120b"
+      ],
+      [
+        "mistral:mistral-small-latest",
+        "nvidia:nvidia/llama-3.3-nemotron-super-49b-v1"
+      ]
+    ],
+    "rev-draft": [
+      [
+        "mistral:mistral-large-latest"
+      ],
+      [
+        "cerebras:gpt-oss-120b"
+      ],
+      [
+        "groq:llama-3.3-70b-versatile"
+      ],
+      [
+        "openrouter-free:meta-llama/llama-3.3-70b-instruct:free"
+      ]
+    ],
+    "rev-reason": [
+      [
+        "nvidia:nvidia/llama-3.3-nemotron-super-49b-v1"
+      ],
+      [
+        "mistral:mistral-large-latest"
+      ],
+      [
+        "cerebras:gpt-oss-120b"
+      ]
+    ],
+    "rev-code": [
+      [
+        "cerebras:gpt-oss-120b"
+      ],
+      [
+        "mistral:mistral-large-latest"
+      ],
+      [
+        "openrouter-free:qwen/qwen3-coder:free"
+      ]
+    ],
+    "rev-long": [
+      [
+        "google-aistudio:gemini-2.5-flash"
+      ]
+    ]
+  },
+  "report": [
+    {
+      "route": "rev-classify",
+      "fit": "classify",
+      "current": [
+        [
+          "nvidia:meta/llama-3.1-8b-instruct"
+        ],
+        [
+          "cerebras:gpt-oss-120b"
+        ],
+        [
+          "mistral:mistral-small-latest"
+        ],
+        [
+          "groq:llama-3.1-8b-instant",
+          "github-models:openai/gpt-4.1-mini"
+        ]
+      ],
+      "proposed": [
+        [
+          "nvidia:meta/llama-3.1-8b-instruct",
+          "cerebras:gpt-oss-120b",
+          "mistral:mistral-small-latest"
+        ],
+        [
+          "groq:llama-3.1-8b-instant"
+        ],
+        [
+          "github-models:openai/gpt-4.1-mini"
+        ]
+      ],
+      "rows": [
+        {
+          "ref": "nvidia:meta/llama-3.1-8b-instruct",
+          "score": 100,
+          "det": "3/3",
+          "judge": "-",
+          "errors": 0,
+          "medianMs": 293,
+          "why": ""
+        },
+        {
+          "ref": "cerebras:gpt-oss-120b",
+          "score": 96.6,
+          "det": "3/3",
+          "judge": "-",
+          "errors": 0,
+          "medianMs": 447,
+          "why": ""
+        },
+        {
+          "ref": "mistral:mistral-small-latest",
+          "score": 96.6,
+          "det": "3/3",
+          "judge": "-",
+          "errors": 0,
+          "medianMs": 447,
+          "why": ""
+        },
+        {
+          "ref": "groq:llama-3.1-8b-instant",
+          "score": null,
+          "why": "not evaluated in this run"
+        },
+        {
+          "ref": "github-models:openai/gpt-4.1-mini",
+          "score": null,
+          "why": "not evaluated in this run"
+        }
+      ]
+    },
+    {
+      "route": "rev-extract",
+      "fit": "extract",
+      "current": [
+        [
+          "cerebras:gpt-oss-120b"
+        ],
+        [
+          "nvidia:nvidia/llama-3.3-nemotron-super-49b-v1"
+        ],
+        [
+          "mistral:mistral-small-latest"
+        ]
+      ],
+      "proposed": [
+        [
+          "cerebras:gpt-oss-120b"
+        ],
+        [
+          "mistral:mistral-small-latest",
+          "nvidia:nvidia/llama-3.3-nemotron-super-49b-v1"
+        ]
+      ],
+      "rows": [
+        {
+          "ref": "cerebras:gpt-oss-120b",
+          "score": 99.8,
+          "det": "2/2",
+          "judge": "-",
+          "errors": 0,
+          "medianMs": 430,
+          "why": ""
+        },
+        {
+          "ref": "mistral:mistral-small-latest",
+          "score": 60.6,
+          "det": "1/2",
+          "judge": "-",
+          "errors": 0,
+          "medianMs": 754,
+          "why": ""
+        },
+        {
+          "ref": "nvidia:nvidia/llama-3.3-nemotron-super-49b-v1",
+          "score": 57.8,
+          "det": "1/2",
+          "judge": "-",
+          "errors": 0,
+          "medianMs": 1526,
+          "why": ""
+        }
+      ]
+    },
+    {
+      "route": "rev-draft",
+      "fit": "draft",
+      "current": [
+        [
+          "cerebras:gpt-oss-120b"
+        ],
+        [
+          "mistral:mistral-large-latest"
+        ],
+        [
+          "groq:llama-3.3-70b-versatile"
+        ],
+        [
+          "openrouter-free:meta-llama/llama-3.3-70b-instruct:free"
+        ]
+      ],
+      "proposed": [
+        [
+          "mistral:mistral-large-latest"
+        ],
+        [
+          "cerebras:gpt-oss-120b"
+        ],
+        [
+          "groq:llama-3.3-70b-versatile"
+        ],
+        [
+          "openrouter-free:meta-llama/llama-3.3-70b-instruct:free"
+        ]
+      ],
+      "rows": [
+        {
+          "ref": "mistral:mistral-large-latest",
+          "score": 91.3,
+          "det": "-",
+          "judge": "9.5",
+          "errors": 0,
+          "medianMs": 1734,
+          "why": ""
+        },
+        {
+          "ref": "cerebras:gpt-oss-120b",
+          "score": 86,
+          "det": "-",
+          "judge": "8.0",
+          "errors": 0,
+          "medianMs": 836,
+          "why": ""
+        },
+        {
+          "ref": "groq:llama-3.3-70b-versatile",
+          "score": null,
+          "why": "not evaluated in this run"
+        },
+        {
+          "ref": "openrouter-free:meta-llama/llama-3.3-70b-instruct:free",
+          "score": null,
+          "why": "not evaluated in this run"
+        }
+      ]
+    },
+    {
+      "route": "rev-reason",
+      "fit": "reason",
+      "current": [
+        [
+          "cerebras:gpt-oss-120b"
+        ],
+        [
+          "nvidia:nvidia/llama-3.3-nemotron-super-49b-v1"
+        ],
+        [
+          "mistral:mistral-large-latest"
+        ]
+      ],
+      "proposed": [
+        [
+          "nvidia:nvidia/llama-3.3-nemotron-super-49b-v1"
+        ],
+        [
+          "mistral:mistral-large-latest"
+        ],
+        [
+          "cerebras:gpt-oss-120b"
+        ]
+      ],
+      "rows": [
+        {
+          "ref": "nvidia:nvidia/llama-3.3-nemotron-super-49b-v1",
+          "score": 90.6,
+          "det": "1/1",
+          "judge": "10.0",
+          "errors": 0,
+          "medianMs": 15732,
+          "why": ""
+        },
+        {
+          "ref": "mistral:mistral-large-latest",
+          "score": 61.5,
+          "det": "0/1",
+          "judge": "9.0",
+          "errors": 0,
+          "medianMs": 893,
+          "why": ""
+        },
+        {
+          "ref": "cerebras:gpt-oss-120b",
+          "score": 0,
+          "det": "-",
+          "judge": "-",
+          "errors": 2,
+          "medianMs": null,
+          "why": ""
+        }
+      ]
+    },
+    {
+      "route": "rev-code",
+      "fit": "code",
+      "current": [
+        [
+          "cerebras:gpt-oss-120b"
+        ],
+        [
+          "mistral:mistral-large-latest"
+        ],
+        [
+          "openrouter-free:qwen/qwen3-coder:free"
+        ]
+      ],
+      "proposed": [
+        [
+          "cerebras:gpt-oss-120b"
+        ],
+        [
+          "mistral:mistral-large-latest"
+        ],
+        [
+          "openrouter-free:qwen/qwen3-coder:free"
+        ]
+      ],
+      "rows": [
+        {
+          "ref": "cerebras:gpt-oss-120b",
+          "score": 90,
+          "det": "-",
+          "judge": "10.0",
+          "errors": 1,
+          "medianMs": 296,
+          "why": ""
+        },
+        {
+          "ref": "mistral:mistral-large-latest",
+          "score": 0,
+          "det": "-",
+          "judge": "-",
+          "errors": 2,
+          "medianMs": null,
+          "why": ""
+        },
+        {
+          "ref": "openrouter-free:qwen/qwen3-coder:free",
+          "score": null,
+          "why": "not evaluated in this run"
+        }
+      ]
+    },
+    {
+      "route": "rev-long",
+      "fit": "long-context",
+      "current": [
+        [
+          "google-aistudio:gemini-2.5-flash"
+        ]
+      ],
+      "proposed": [
+        [
+          "google-aistudio:gemini-2.5-flash"
+        ]
+      ],
+      "rows": [
+        {
+          "ref": "google-aistudio:gemini-2.5-flash",
+          "score": null,
+          "why": "not evaluated in this run"
+        }
+      ]
+    }
+  ]
+}
