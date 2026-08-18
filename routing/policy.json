@@ -189,10 +189,36 @@
     "_comment": "The free-tier chamber pool. Constitution: routing/REVOLVER.md. Catalog: bin/revolver/chambers.json. Lane entry: catalog.json -> lanes.revolver (status: staged).",
     "status": "staged",
     "blocked_on": [
-      "Ultron audit of the chamber pool + the egress guard (CLAUDE.md section 6 - same gate as any new MCP)",
-      "bin/revolver/chambers.json ratified_by_kenneth is false",
+      "bin/revolver/chambers.json ratified_by_kenneth is false - and it is now ENFORCED in fire(), so the pool is genuinely cold rather than nominally staged",
       "no Class B workload is a scheduled loop yet"
     ],
+
+    "audit": {
+      "_comment": "CLAUDE.md section 6 gate. Ultron audit mode, data-egress + supply-chain scope.",
+      "date": "2026-08-17",
+      "brief": "JARVIS/wiki/raw/agents/ultron/2026-08-17-revolver-egress-lane.md",
+      "verdict": "CONDITIONAL-GO - conditions blocking, not advisory",
+      "counts": { "p0": 1, "p1": 4, "p2": 4, "p3": 3 },
+      "top_finding": "P0-1: the class gate was a DENYLIST defaulting to Class B. Only the literal string 'A' restricted, so fire() with no class at all - plus 'a', '', {}, 0, and a bare --class flag - reached a hosted chamber. COUNCIL.md section 2 says an unclassified workload is Class A. The implementation inverted the constitution.",
+      "closed_same_day": {
+        "P0-1": "normalizeClass() allowlist, every entry point defaults to 'A', 10 selftest fixtures",
+        "P1-2": "NFKC + zero-width strip + dash fold + a 40-entry homoglyph map; scanned across literal / deconfused / URL-decoded / base64 views",
+        "P1-3": "ALLOWED_ENV key allowlist (113 entries -> 9), per-chamber url_vars, credential-name refusal, https-only, pinned host, no-secret-in-URL assertion",
+        "P2-1": "request_extra reserved-key strip, spread first so the guarded messages always win",
+        "P2-2": "ratified_by_kenneth + ratified_digest enforced in fire(); new `cli.mjs ratify`",
+        "P2-3": "block_if_trains_on_input -> true",
+        "P2-4": "judge prompt nonce-fenced with an instruction-hierarchy line; control chars stripped from chamber output",
+        "P3-1": "state.load() distinguishes ENOENT from corrupt instead of failing open",
+        "P3-2": "--allow is ledgered on the failure paths too",
+        "P1-1_partial": "identity.term made non-allowlistable; term list widened; bearer / entropy / address / card rules added"
+      },
+      "open": {
+        "P1-1": "The guard is strong on contact identifiers and weak on IDENTITY - 'the ops gaps at Bergen Dental Group for owner Maria Santos' still passes, and that is Class A by section 2's own words. Real fix is a denylist built at scan time from areas/network/ and the pipeline store. MUST land before the first Auctus-adjacent workload. clipper:triage can go first without it.",
+        "P1-4": "GROQ_API_KEY rotation + the jarvis-voice provider defaults. Independent of everything else - see live_unmanaged_lanes.",
+        "P3-3": "libuv abort observed once on process exit. Fail-closed direction; watch, do not chase."
+      },
+      "no_go_trigger": "Confirmation that the per-agent provider map in jarvis-voice/config.yaml:124-231 is LIVE rather than the dead block MEMORY records. That would make the ungoverned lane several times larger than the two entries below, and closing it should precede opening a new one. NOT verified - listed under the audit's 'Not checked'."
+    },
 
     "headline": [
       "The revolver unlocks NONE of the 13 production loops. All 13 are Class A and a hosted free chamber can never carry Class A. Anyone pitching this as a way to cut the loop bill has not read the class column.",
@@ -210,10 +236,24 @@
         "note": "The latency case is real and measured: claude -p cold start is ~22s bare, ~32s with the calendar server. This is not an argument to rip it out, it is an argument to decide rather than inherit."
       },
       "voice:intent-classifier": {
-        "where": "jarvis-voice config.yaml -> orchestrator.intent_* and intent_fallbacks",
+        "where": "jarvis-voice config.yaml -> orchestrator.intent_* and intent_fallbacks (groq is fallback[2])",
         "sends": "Kenneth's spoken commands to the same provider chain",
         "class_if_assessed_today": "A",
         "why": "A voice command routinely names a prospect, a client, or a business."
+      },
+      "voice:converse-composer": {
+        "_found_by": "Ultron 2026-08-17 - this entry did NOT exist and the audit added it. The table understated the voice lane.",
+        "where": "jarvis-voice config.yaml:78-80 - converse.composer_provider: 'groq', composer_api_key_env: 'GROQ_API_KEY'",
+        "sends": "the /decide and /coach dialogues - Kenneth's actual decisions, deal terms, and money",
+        "class_if_assessed_today": "A",
+        "why": "Higher sensitivity than the intent classifier: an intent utterance may not name a client, a decision dialogue reliably does. And it is wired to GROQ specifically - the key that is known-compromised and unrotated."
+      },
+      "groq_key": {
+        "status": "compromised, unrotated, still on the box (56 chars, from %LOCALAPPDATA%\\hermes\\.env)",
+        "reachable_via_revolver": "NO - verified on all three paths (select, eval targets, doctor). chambers.json marks it blocked and there is no --force.",
+        "reachable_elsewhere": "YES - converse.composer, intent_fallbacks[2], and jarvis-friday fastbrain.py:52-55",
+        "silent_default": "jarvis_voice/config.py hardcodes 'groq' as the default at :304, :306, :336, :352, :356 - omit the YAML key and it routes there with no one deciding to.",
+        "action": "Rotate today (bin/rotate-groq-key.ps1). Independent of the lane, the board, and everything else in this file. A compromised key stays compromised whether or not the lane is governed."
       },
       "options": [
         "Route both through the revolver guard and accept the blocks (kills the transcript feature - the guard will block nearly every real transcript).",
