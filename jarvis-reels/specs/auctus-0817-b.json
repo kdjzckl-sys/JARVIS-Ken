@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$3,700 a month — what an auto body shop loses tracking insurance estimates, supplements, and adjuster approvals manually before releasing a repaired vehicle.",
+  "stat": {
+    "value": "$3,700/mo",
+    "label": "Estimate + supplement + adjuster approval tracking — each vehicle's insurance cycle manually chased before repair authorization and vehicle release",
+    "imagePrompt": "dark cinematic shot of empty auto body shop at night, steel lifts and tools under blue-white industrial lighting, no faces, minimal"
+  },
+  "outro": "Comment the supplement or approval step your service writers manually chase before releasing a vehicle. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had an adjuster problem. They had an estimate-to-release seam.\nThe repair orders and the insurance supplements were both filed — they just lived in inboxes nobody monitored in sync.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#autobody",
+    "#collisionrepair",
+    "#opsautomation",
+    "#agenticAI",
+    "#insuranceops"
+  ]
+}

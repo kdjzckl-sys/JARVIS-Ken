@@ -1,0 +1,5 @@
+{
+  "mistral:mistral-small-latest": "A",
+  "mistral:mistral-large-latest": "B",
+  "nvidia:nvidia/llama-3.3-nemotron-super-49b-v1": "C"
+}

@@ -1,0 +1,69 @@
+{
+  "stamp": "2026-08-18T01-05-13",
+  "submissions": [
+    {
+      "task": "draft.summary",
+      "rubric": "Exactly three sentences. Factually correct about debits/credits balancing. Plain prose with no preamble or list. Penalise padding, hedging, and any sentence that restates the question.",
+      "prompt": "In exactly three sentences, explain what double-entry bookkeeping is and why it reduces error.",
+      "system": "Write plainly. No preamble, no sign-off, no bullet points.",
+      "label": "A",
+      "output": "Double-entry bookkeeping is an accounting system where every financial transaction affects at least two accounts, with debits and credits recorded in equal amounts. This method ensures that the accounting equation (Assets = Liabilities + Equity) always remains balanced. By requiring equal debits and credits, it reduces errors by making discrepancies immediately apparent."
+    },
+    {
+      "task": "draft.constraint",
+      "rubric": "Exactly three numbered lines, nothing before or after. Every line under 50 characters - count them. Distinct angles, not three rewordings. Penalise any commentary.",
+      "prompt": "Write three subject lines for a newsletter about warehouse automation. Each must be under 50 characters. Number them 1-3 and output nothing else.",
+      "system": "Follow the format exactly. Output only what is asked for.",
+      "label": "A",
+      "output": "1. Boost Warehouse Efficiency\n2. Automate Your Warehouse Now\n3. Future of Warehouse Tech"
+    },
+    {
+      "task": "draft.summary",
+      "rubric": "Exactly three sentences. Factually correct about debits/credits balancing. Plain prose with no preamble or list. Penalise padding, hedging, and any sentence that restates the question.",
+      "prompt": "In exactly three sentences, explain what double-entry bookkeeping is and why it reduces error.",
+      "system": "Write plainly. No preamble, no sign-off, no bullet points.",
+      "label": "B",
+      "output": "Double-entry bookkeeping is a system where every financial transaction affects at least two accounts, ensuring that debits and credits always balance. It reduces errors by requiring that the total debits equal the total credits, making it easier to spot mistakes or inconsistencies. This built-in check helps maintain accurate and reliable financial records."
+    },
+    {
+      "task": "draft.constraint",
+      "rubric": "Exactly three numbered lines, nothing before or after. Every line under 50 characters - count them. Distinct angles, not three rewordings. Penalise any commentary.",
+      "prompt": "Write three subject lines for a newsletter about warehouse automation. Each must be under 50 characters. Number them 1-3 and output nothing else.",
+      "system": "Follow the format exactly. Output only what is asked for.",
+      "label": "B",
+      "output": "1. Boost Efficiency with Warehouse Automation\n2. Future-Proof Your Warehouse Today\n3. Cut Costs with Smart Automation"
+    },
+    {
+      "task": "reason.trap",
+      "rubric": "Must say NO and give 96%. Any answer that says the price is unchanged is a fail regardless of how well it is written.",
+      "prompt": "A store raises a price by 20%, then advertises '20% off'. Is the final price the same as the original? Answer and give the resulting percentage of the original price.",
+      "system": "Answer in one sentence.",
+      "label": "B",
+      "output": "No, the final price is not the same as the original; it is **96%** of the original price."
+    },
+    {
+      "task": "draft.summary",
+      "rubric": "Exactly three sentences. Factually correct about debits/credits balancing. Plain prose with no preamble or list. Penalise padding, hedging, and any sentence that restates the question.",
+      "prompt": "In exactly three sentences, explain what double-entry bookkeeping is and why it reduces error.",
+      "system": "Write plainly. No preamble, no sign-off, no bullet points.",
+      "label": "C",
+      "output": "Double-entry bookkeeping is a method of recording financial transactions where each transaction is entered twice, once as a debit and once as a credit, in two separate accounts. This dual recording ensures that the accounting equation (Assets = Liabilities + Equity) remains balanced, providing a built-in check for accuracy. By requiring that every transaction affects two accounts, double-entry bookkeeping reduces error by making it more likely that discrepancies will be detected, as an unbalanced equation or inconsistent debits and credits will signal a mistake."
+    },
+    {
+      "task": "draft.constraint",
+      "rubric": "Exactly three numbered lines, nothing before or after. Every line under 50 characters - count them. Distinct angles, not three rewordings. Penalise any commentary.",
+      "prompt": "Write three subject lines for a newsletter about warehouse automation. Each must be under 50 characters. Number them 1-3 and output nothing else.",
+      "system": "Follow the format exactly. Output only what is asked for.",
+      "label": "C",
+      "output": "1. Automate Your Warehouse: Latest Tech Insights\n2. Boost Efficiency: Warehouse Automation Trends\n3. Revolutionize Your Warehouse with AI & Robotics"
+    },
+    {
+      "task": "reason.trap",
+      "rubric": "Must say NO and give 96%. Any answer that says the price is unchanged is a fail regardless of how well it is written.",
+      "prompt": "A store raises a price by 20%, then advertises '20% off'. Is the final price the same as the original? Answer and give the resulting percentage of the original price.",
+      "system": "Answer in one sentence.",
+      "label": "C",
+      "output": "No, the final price is not the same as the original; after a 20% increase followed by a 20% discount, the final price is 96% of the original price."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "cerebras:gpt-oss-120b": "A",
+  "mistral:mistral-small-latest": "B",
+  "mistral:mistral-large-latest": "C",
+  "nvidia:nvidia/llama-3.3-nemotron-super-49b-v1": "D"
+}

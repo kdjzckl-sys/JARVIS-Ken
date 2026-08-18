@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$6,700 a month — what a private equity fund admin spends manually matching LP subscription documents against capital call notices before each close.",
+  "stat": {
+    "value": "$6,700/mo",
+    "label": "LP subscription doc + capital call reconciliation — executed docs manually checked against call amounts and investor schedules before every close",
+    "imagePrompt": "dark cinematic wide shot of empty private equity boardroom at night, city skyline through floor-to-ceiling windows, no faces, minimal"
+  },
+  "outro": "Comment the LP record-keeping or capital call step your ops team does manually before each close. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a compliance problem. They had a subscription-to-call seam.\nThe LP agreements and the capital call schedules were both current — they just lived in separate files and nobody owned the reconciliation.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#privateequity",
+    "#fundadmin",
+    "#limitedpartner",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}
