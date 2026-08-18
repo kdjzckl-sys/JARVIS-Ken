@@ -25,6 +25,19 @@
       "carries": ["A", "B", "C"],
       "transport": "no LLM - PowerShell / Python / deterministic projection",
       "notes": "The cheapest route in the catalog. Always check this one first."
+    },
+
+    "revolver": {
+      "status": "staged",
+      "carries": ["B"],
+      "transport": "direct HTTPS to a pool of free-tier OpenAI-compatible endpoints, via bin/revolver/cli.mjs. NO base-URL override anywhere - the Claude CLI and every claude -p dispatch are untouched.",
+      "catalog": "bin/revolver/chambers.json",
+      "blocked_on": [
+        "Ultron audit of the chamber pool + the egress guard (CLAUDE.md section 6 - same gate as any new MCP)",
+        "chambers.json ratified_by_kenneth is false",
+        "no Class B workload is a scheduled loop yet - see policy.json revolver.candidates"
+      ],
+      "notes": "The lane OmniRoute was going to be, built in-repo instead: no third-party gateway, no ANTHROPIC_BASE_URL, keys stay on the box. Two fail-closed gates - the class gate (Class A can only reach a chamber whose ceiling is A) and lib/guard.mjs, which scans the literal outbound bytes for PII, credentials, and identity terms and refuses to open a socket on a hit. Free tiers train on input and the pool includes a broker whose downstream jurisdiction is unknown per request, so this lane is Class B forever."
     }
   },
 

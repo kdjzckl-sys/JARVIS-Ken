@@ -61,12 +61,17 @@ function trim(e, now) {
 /**
  * @returns {{available: boolean, reason: string|null, usedMinute: number, usedDay: number}}
  */
-export function availability(state, id, limits, now = Date.now()) {
+export function availability(state, id, limits, now = Date.now(), { ignoreCooldown = false } = {}) {
   const e = trim(entry(state, id), now);
   const usedMinute = e.calls.filter((t) => now - t < MIN_MS).length;
   const usedDay = e.calls.length;
 
-  if (e.cooldownUntil > now) {
+  // Cooldown is right for production - a failing chamber should step aside. It
+  // is wrong for a sweep (eval, doctor), where one early failure would silently
+  // skip every remaining task for that chamber and read as "not evaluated"
+  // rather than as the failure it is. Quota is never ignored: that is the
+  // provider's real ceiling, not our backoff policy.
+  if (!ignoreCooldown && e.cooldownUntil > now) {
     const secs = Math.ceil((e.cooldownUntil - now) / 1000);
     return { available: false, reason: `cooling down ${secs}s (${e.cooldownReason || 'unknown'})`, usedMinute, usedDay };
   }

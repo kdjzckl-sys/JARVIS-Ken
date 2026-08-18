@@ -38,6 +38,8 @@
         "llama": "Cerebras serves no llama models - a llama id here 404s. Confirmed 2026-07-11 (rev-engine)."
       },
       "limits": { "rpm": 30, "rpd": null, "tpd": 1000000, "verified": false, "source": "provider free-tier docs; NOT measured on this box" },
+      "min_interval_ms": 4000,
+      "_pace_note": "MEASURED 2026-08-17 on this box: 429 request_quota_exceeded after six calls inside one minute, most back-to-back, while nominally under rpm 30. The documented per-minute number does not describe the burst window. 4s spacing is derived from that observation, not from docs.",
       "notes": "Fastest chamber measured on this box and the current primary for FRIDAY's fast lane. Also serves zai-glm-4.7 - PRC-origin WEIGHTS on a US endpoint, which is a licence question, not a jurisdiction one. Not enabled here."
     },
 
@@ -92,6 +94,8 @@
         }
       },
       "limits": { "rpm": 60, "rpd": null, "verified": false, "source": "provider free-experiment tier; NOT measured on this box" },
+      "min_interval_ms": 1200,
+      "_pace_note": "MEASURED 2026-08-17 on this box: 429 rate_limited when the two mistral models were driven back-to-back at roughly 1.1 calls/sec. That matches the documented 1 request/second free ceiling, so 1.2s sits just under it.",
       "notes": "Free tier trains on submitted data by design. Class B only - which is already the ceiling."
     },
 
@@ -121,6 +125,8 @@
         "meta/llama-3.3-70b-instruct": "HANGS / times out on the free tier with a VALID key. Measured >25s first token on this box (2026-08-04) and a hard hang in rev-engine (2026-07-11). Do not re-add."
       },
       "limits": { "rpm": 40, "rpd": null, "verified": false, "source": "observed in rev-engine (~40 req/min); NOT re-measured" },
+      "min_interval_ms": 1500,
+      "_pace_note": "No 429 observed in the 2026-08-17 sweep. 1.5s is precautionary, not measured.",
       "notes": "Its 8B is the fastest classification chamber available; its 70B is unusable. Model choice matters more here than anywhere else in the pool."
     },
 

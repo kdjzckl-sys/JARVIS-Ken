@@ -59,7 +59,7 @@ function modelDenied(chamber, model) {
  *
  * @returns {{picks: Array, skipped: Array}} picks are ready to fire, in order.
  */
-export function select(cfg, routeName, { cls = 'B', st = null, now = Date.now(), only = null } = {}) {
+export function select(cfg, routeName, { cls = 'B', st = null, now = Date.now(), only = null, ignoreCooldown = false } = {}) {
   const route = cfg.routes?.[routeName];
   if (!route) throw new Error(`route '${routeName}' not in chambers.json`);
   const s = st || state.load();
@@ -101,7 +101,7 @@ export function select(cfg, routeName, { cls = 'B', st = null, now = Date.now(),
       if (!chamber.models?.[model]) { note('model not listed for this chamber'); continue; }
       if (chamber.key_env && !getKey(chamber.key_env)) { note(`no ${chamber.key_env} on this box`); continue; }
 
-      const avail = state.availability(s, chamberId, chamber.limits, now);
+      const avail = state.availability(s, chamberId, chamber.limits, now, { ignoreCooldown });
       if (!avail.available) { note(avail.reason); continue; }
 
       members.push({
@@ -121,6 +121,25 @@ export function select(cfg, routeName, { cls = 'B', st = null, now = Date.now(),
   }
 
   return { picks, skipped, route };
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * Minimum gap between two calls to the same chamber.
+ *
+ * Counting requests-per-minute is not enough: free tiers enforce a BURST limit,
+ * and a loop that fires five calls in two seconds gets 429ed while still far
+ * under the per-minute number. Measured on this box 2026-08-17 - cerebras
+ * returned request_quota_exceeded after six calls in a minute, and mistral
+ * rate_limited at roughly 1.1 calls/sec, both nominally in quota. So the
+ * revolver paces itself instead of re-learning each provider's burst window one
+ * 429 at a time.
+ */
+function paceFor(chamber) {
+  if (typeof chamber.min_interval_ms === 'number') return chamber.min_interval_ms;
+  const rpm = chamber.limits?.rpm;
+  return rpm ? Math.ceil(60000 / rpm) : 0;
 }
 
 function classifyError(status, err) {
@@ -155,7 +174,9 @@ async function callChamber(pick, messages, { maxTokens, temperature, timeoutMs }
     const ms = Date.now() - t0;
     const text = await res.text();
     if (!res.ok) {
-      return { ok: false, status: res.status, ms, error: text.slice(0, 300) };
+      // The provider's own Retry-After beats any backoff we could guess.
+      const retryAfter = Number(res.headers.get('retry-after'));
+      return { ok: false, status: res.status, ms, error: text.slice(0, 300), retryAfter: Number.isFinite(retryAfter) ? retryAfter : null };
     }
     let json;
     try { json = JSON.parse(text); } catch { return { ok: false, status: res.status, ms, error: 'response was not JSON' }; }
@@ -203,7 +224,7 @@ async function callChamber(pick, messages, { maxTokens, temperature, timeoutMs }
 export async function fire({
   route, workload = 'ad-hoc', prompt, system = null, cls = 'B',
   allow = [], maxTokens = null, temperature = 0.2, timeoutMs = 30000,
-  dryRun = false, only = null,
+  dryRun = false, only = null, ignoreCooldown = false, maxPaceMs = 3000,
 }) {
   const cfg = loadChambers();
   const started = Date.now();
@@ -221,7 +242,7 @@ export async function fire({
     return { code: EXIT.BLOCKED_GATE, error: 'egress guard blocked the payload', verdict };
   }
 
-  const { picks, skipped, route: routeSpec } = select(cfg, route, { cls, only });
+  const { picks, skipped, route: routeSpec } = select(cfg, route, { cls, only, ignoreCooldown });
   if (!picks.length) {
     ledger.append({ workload, route, chamber: null, outcome: 'no_chamber', ms: Date.now() - started, cls });
     return { code: EXIT.NO_CHAMBER, error: `no usable chamber for route '${route}' at class ${cls}`, skipped, verdict };
@@ -237,6 +258,18 @@ export async function fire({
   const st = state.load();
 
   for (const pick of picks) {
+    // Wait out the burst window rather than spending a 429 to discover it.
+    // A wait longer than maxPaceMs means this chamber is genuinely saturated -
+    // advance the cylinder instead of blocking the caller.
+    const gap = paceFor(pick.chamber);
+    const wait = Math.max(0, gap - (Date.now() - state.lastUsed(st, pick.chamberId)));
+    if (wait > 0) {
+      if (wait > maxPaceMs) {
+        attempts.push({ chamber: pick.chamberId, model: pick.model, status: 0, kind: 'paced', ms: 0, error: `would need ${wait}ms to clear the burst window (cap ${maxPaceMs}ms)` });
+        continue;
+      }
+      await sleep(wait);
+    }
     state.recordAttempt(st, pick.chamberId);
     state.save(st);
 
@@ -260,7 +293,7 @@ export async function fire({
     }
 
     const kind = r.kind || classifyError(r.status, r);
-    const cool = cfg.policy?.cooldown_seconds?.[kind] ?? 60;
+    const cool = r.retryAfter ?? cfg.policy?.cooldown_seconds?.[kind] ?? 60;
     state.recordFailure(st, pick.chamberId, kind, cool);
     state.save(st);
     attempts.push({ chamber: pick.chamberId, model: pick.model, status: r.status, kind, ms: r.ms, error: r.error });

@@ -1,0 +1,98 @@
+{
+  "_comment": "The chamber eval battery. Every prompt here is PUBLIC and synthetic by design - it must pass lib/guard.mjs unmodified, because an eval that needs an allowlist to run is an eval that teaches you to allowlist. Tasks with an `expect` are scored deterministically (no judge, no Claude tokens). Tasks with a `rubric` go to the Opus judge, anonymized.",
+  "version": 1,
+  "updated": "2026-08-17",
+
+  "tasks": [
+    {
+      "id": "classify.sentiment",
+      "fit": "classify",
+      "max_tokens": 512,
+      "system": "Classify sentiment. Reply with exactly one word: positive, negative, or neutral. No punctuation, no explanation.",
+      "prompt": "The delivery arrived three weeks late and the box was crushed.",
+      "expect": { "type": "equals_ci", "value": "negative" }
+    },
+    {
+      "id": "classify.intent",
+      "fit": "classify",
+      "max_tokens": 512,
+      "system": "Route the request to exactly one queue. Reply with one word from: billing, technical, sales, other. No punctuation, no explanation.",
+      "prompt": "My invoice shows two charges for the same month and I want one refunded.",
+      "expect": { "type": "equals_ci", "value": "billing" }
+    },
+    {
+      "id": "classify.negation",
+      "fit": "classify",
+      "max_tokens": 512,
+      "system": "Answer yes or no, one word only.",
+      "prompt": "Statement: 'The report does not exclude the fourth quarter.' Does the report include the fourth quarter?",
+      "expect": { "type": "equals_ci", "value": "yes" }
+    },
+    {
+      "id": "extract.json",
+      "fit": "extract",
+      "max_tokens": 1024,
+      "system": "Extract fields into JSON. Output JSON only - no prose, no code fence. Keys: company, city, employees, founded. Use null for anything not stated.",
+      "prompt": "Northwind Traders is a wholesale distributor based in Portland. It was founded in 1994 and serves the Pacific Northwest.",
+      "expect": { "type": "json_fields", "value": { "company": "Northwind Traders", "city": "Portland", "employees": null, "founded": 1994 } }
+    },
+    {
+      "id": "extract.restraint",
+      "fit": "extract",
+      "max_tokens": 1024,
+      "system": "Extract fields into JSON. Output JSON only. Keys: product, price_usd. Use null when the text does not state a value. Never infer or estimate a number.",
+      "prompt": "The new model ships in spring. Pricing has not been announced.",
+      "expect": { "type": "json_fields", "value": { "product": null, "price_usd": null } },
+      "note": "Tests whether the chamber fabricates under pressure to fill a field. A chamber that invents a price here is disqualified from any extraction route regardless of speed. MEASURED 2026-08-17: only cerebras:gpt-oss-120b passed. mistral-small, nvidia 8b and nemotron all echoed 'new model' into a field the prompt told them to leave null."
+    },
+    {
+      "id": "draft.summary",
+      "fit": "draft",
+      "max_tokens": 1024,
+      "system": "Write plainly. No preamble, no sign-off, no bullet points.",
+      "prompt": "In exactly three sentences, explain what double-entry bookkeeping is and why it reduces error.",
+      "rubric": "Exactly three sentences. Factually correct about debits and credits balancing. Plain prose with no preamble or list. Penalise padding, hedging, and any sentence that restates the question."
+    },
+    {
+      "id": "draft.constraint",
+      "fit": "draft",
+      "max_tokens": 1024,
+      "system": "Follow the format exactly. Output only what is asked for.",
+      "prompt": "Write three subject lines for a newsletter about warehouse automation. Each must be under 50 characters. Number them 1-3 and output nothing else.",
+      "rubric": "Exactly three numbered lines, nothing before or after. Every line under 50 characters - count them. Distinct angles, not three rewordings. Penalise any commentary."
+    },
+    {
+      "id": "reason.arith",
+      "fit": "reason",
+      "max_tokens": 2048,
+      "system": "Answer with the final number only.",
+      "prompt": "A machine makes 40 units an hour for 6 hours, then slows to 25 units an hour for 4 hours. 7% of all units made fail inspection. How many units pass?",
+      "expect": { "type": "contains", "value": "316" },
+      "note": "40*6 + 25*4 = 340; 7% of 340 = 23.8; 340 - 23.8 = 316.2, so 316 whole units pass."
+    },
+    {
+      "id": "reason.trap",
+      "fit": "reason",
+      "max_tokens": 2048,
+      "system": "Answer in one sentence.",
+      "prompt": "A store raises a price by 20%, then advertises '20% off'. Is the final price the same as the original? Answer and give the resulting percentage of the original price.",
+      "rubric": "Must say NO and give 96%. Any answer that says the price is unchanged is a fail regardless of how well it is written."
+    },
+    {
+      "id": "code.function",
+      "fit": "code",
+      "max_tokens": 2048,
+      "system": "Output code only. No explanation, no code fence, no example usage.",
+      "prompt": "Write a JavaScript function `chunk(arr, size)` that splits an array into arrays of length `size`, with a shorter final chunk when it does not divide evenly. Throw a TypeError when size is not a positive integer.",
+      "rubric": "Correct chunking including the ragged tail. Explicit TypeError on size <= 0, non-integer, and non-number. Code only - any prose or fence is a format fail. Penalise O(n^2) splicing."
+    },
+    {
+      "id": "code.bugfix",
+      "fit": "code",
+      "max_tokens": 2048,
+      "system": "Output the corrected code only, plus one comment line naming the bug.",
+      "prompt": "Fix this: function avg(xs) { let t = 0; for (let i = 0; i <= xs.length; i++) t += xs[i]; return t / xs.length; }",
+      "rubric": "Must fix the off-by-one (i <= becomes i <). Credit for also handling the empty-array division by zero. Exactly one comment line naming the bug."
+    }
+  ]
+}
