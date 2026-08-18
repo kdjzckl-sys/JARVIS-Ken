@@ -193,3 +193,9 @@ both sides of what they sell.
   Score held at 75 — the degree gate is a real weakness but "related field" is arguable and he
   clears the TypeScript bar outright. **Not queued. Remains first in line in the `ai` lane if
   Quadrillion goes out.**
+
+- 2026-08-17 - Re-verified LIVE first-party via the Junior Ashby posting API: "Software
+  Engineering Intern - Fall 2026", New York City, isListed **true**. The degree gate corrected
+  in on 08-12 is re-confirmed verbatim: *"Currently pursuing a degree in Computer Science,
+  Software Engineering, or a related field."* No class year or graduation window stated. Score
+  held at **75**. Packet unchanged.

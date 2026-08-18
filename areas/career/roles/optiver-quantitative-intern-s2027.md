@@ -194,3 +194,11 @@ https://www.optiver.com/join-us/jobs/institutional-sales-and-trading/austin/quan
   attempt closes it until roughly April 2027.** It remains the one role on the board where
   **applying ready strictly beats applying early.** Book the probability and mental-math drill,
   then queue it. Not queued today; the queue was cut to three.
+
+- 2026-08-17 - Re-verified LIVE first-party at optiver.com. Eligibility re-quoted verbatim and
+  unchanged: *"Currently pursuing a Bachelor's or Master's degree in a STEM field"* and
+  *"Expected graduation between December 2027 and June 2029, with sophomore standing or higher."*
+  No application deadline stated. The 8-month reapply cool-off re-confirmed. Score held at **79**.
+  **Still deferred pending `belfort`** - and that deferral matters more now that the sophomore
+  carve-out is known not to replicate across Optiver's own board. An unprepared attempt closes
+  this door until ~April 2027.

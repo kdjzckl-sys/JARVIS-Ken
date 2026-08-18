@@ -238,3 +238,15 @@ higher-scoring packets were cut.)*
   stay excluded. Score held at **81**. Referral re-checked across all **90** CRM files (up from
   85): still zero matches for Mercatus, Emergent Ventures or Tyler Cowen. **Held in the queue,
   now #3 of 3.**
+
+- 2026-08-17 - Re-verified LIVE first-party at `mercatus.tfaforms.net/5099527`. **The form is
+  still accepting submissions and every field is unchanged** from the 08-12 retrieval: the tweet
+  field, "Tell us about your proposal" capped at *"no longer than 1500 words"*, the two separate
+  budget fields (Estimated Budget / Breakdown of Expenses), the Multimedia URL field, and the
+  13-or-older certification. **Re-confirmed as a read fact, not an inference: there is no CV,
+  resume or transcript upload field** - the form states credentials "are not what will impress
+  us." Score held at **81**. Packet unchanged and complete.
+  **MOVED OFF the live queue this pass** - not on merit, and not demoted. It is `rolling` with no
+  clock, and it is the only queue item whose remaining blocker is Kenneth's own arithmetic (the
+  budget figures). A rolling item with a personal blocker should not hold a slot while a 31-day
+  clock is running. **It is one pull away** - see the pull rule in `apply-queue.md`.

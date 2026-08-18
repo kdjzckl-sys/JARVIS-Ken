@@ -105,3 +105,11 @@ programme with no open date.
   to `watch` with a 2027 revisit and hunter drops it. **The 60-second browser check is Kenneth's
   and it is the only thing that can move this.** The queued future referral ask
   (`areas/network/contacts/david-silber.md`, Citadel Securities) remains unspent and correctly so.
+
+- 2026-08-17 - Browser check attempted **once** and failed again: `citadel.com/careers/students/`
+  returned **HTTP 403**. **Still `unverified`, still NO score, still not promotable.
+  DROP-DEAD 2026-10-01 - 45 DAYS.** Restated once with a number and not escalated. **No headless
+  browser was driven at this site.** The queued future referral stands and remains deliberately
+  unspent: the moment this verifies and a cycle opens,
+  `areas/network/contacts/david-silber.md` (Citadel Securities) is the single best ask on the
+  board - and it is extro's to draft, not hunter's.

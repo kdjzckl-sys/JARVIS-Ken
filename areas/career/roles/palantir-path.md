@@ -104,3 +104,13 @@ Express on 08-09.
   The ATS is reachable and the marketing site is not — the same split that solved Morgan Stanley
   on 08-05. **If Path or Accelerate is ever posted as a Lever requisition it becomes verifiable
   immediately**, so a Lever-board sweep is the cheaper route than retrying the careers page.
+
+- 2026-08-17 - Browser check attempted **once** and failed again: `palantir.com/careers/students/`
+  returned no body content (client-render wall, same as every prior attempt). The 08-12 method
+  note - "when the marketing site never renders but the ATS does, sweep the ATS" - was tried and
+  **is now exhausted as a route**: the Lever requisition 403s and the Lever public API returns a
+  truncated alphabetical slice with no Path/Accelerate requisition visible. That truncation is a
+  fetch artifact and is **not** first-party evidence either way.
+  **Still `unverified`, still NO score, still not promotable. DROP-DEAD 2026-09-15 - 29 DAYS.**
+  Restated once with a number and not escalated. **No headless browser was driven at this site.**
+  This now needs Kenneth's own browser; there is no remaining agent-side route.

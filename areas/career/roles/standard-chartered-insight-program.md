@@ -76,3 +76,15 @@ None. Not open, and no application URL exists yet.
   2026 New York job page confirmed dead first-party. Scored 72 → `watch`. **Revisit 2026-10-01
   and then weekly alongside Goldman ELS** — both are the same sophomore early-insight wave and
   both open in the fall.
+
+- 2026-08-17 - **Not re-fetched first-party this pass, but a SECOND independent aggregator-grade
+  data point surfaced and it points at INELIGIBLE.** A search result for the 2026 Sophomore
+  Insight Program states a **November 28** application deadline and a graduation window of
+  **December 2027 - June 2028** - which is **class of 2028, not Kenneth's class of 2029.** The
+  same page describes the Markets (Sales, Trading & Structuring) coverage and a New York
+  February 4-6 run.
+  **Deliberately NOT demoted on this evidence.** It is aggregator-grade, and this board does not
+  move a score on a snippet in either direction. But it is now the **second** such data point
+  (the first was logged 08-12), and both agree. **This is very likely not his**, and the 10-01
+  first-party check should be treated as a probable kill rather than a routine re-verify. Score
+  held at **72**, `eligible: unclear`, `revisit: 2026-10-01` - unchanged.

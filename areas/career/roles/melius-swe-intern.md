@@ -2,16 +2,16 @@
 employer: Melius
 role: Software Engineering Intern [Spring/Summer 2027]
 lane: ai
-status: open
+status: watch
 term: Spring/Summer 2027
-class_years: "stated: none — the posting states no class year and no years-of-experience floor"
+class_years: "stated: none on class year. BUT a degree gate IS stated: \"Are pursuing a degree in CS (or equivalent)\" — plus an artifact bar: \"have built something real: a side project people actually used, open source contributions, a previous internship where you shipped.\""
 eligible: yes
 location: New York City
 opens: rolling
 closes: rolling
 date_confidence: estimated
-score: 72
-score_note: Passes the eligibility gate cleanly and the "built something real / LLMs beyond the chat box" bar is his resume verbatim, with exceptional pay (~$11K/month all-in). Capped by career vector — AI-native creative tooling for images, video and audio is a domain he has no story in and that points nowhere near the S&T compass — and by the Spring half of the term colliding with the spring semester.
+score: 67
+score_note: Demoted 72 -> 67 on a full first-party re-read — the posting gates on a CS degree AND on a public artifact he does not have. Real stack match, but he fails the screen as written.
 apply_url: https://jobs.ashbyhq.com/melius/b61f063a-4f94-4e50-a4ef-05aaab552280
 source_urls:
   - https://jobs.ashbyhq.com/melius/b61f063a-4f94-4e50-a4ef-05aaab552280
@@ -20,7 +20,7 @@ crm_link: ""
 packet: none
 sourced: 2026-08-09
 applied: ""
-revisit: ""
+revisit: 2026-11-01
 ---
 
 # Melius — Software Engineering Intern [Spring/Summer 2027]
@@ -118,3 +118,25 @@ to look first.** Applying to both would also burn the same recruiter twice for n
   live (`publishedAt` 2026-08-05). It was correctly not boarded on 08-09 for semester collision
   and that call stands. Score held at **72**, `open`, **not queued** — still the one AI role where
   he is the engineer but not the user.
+
+- 2026-08-17 — **Re-verified live via the Melius Ashby posting API — and DEMOTED 72 → 67,
+  `open` → `watch`.** The requisition is still listed. What changed is that this pass read the
+  **full** `descriptionPlain` for the first time (via the sibling Fall/Winter 2026 requisition,
+  which shares the same "YOU'LL FIT IF YOU" block) rather than the summary the board scored on
+  08-11.
+  **Two gates, both stated, both cutting against him:**
+  (1) **Degree gate — *"Are pursuing a degree in CS (or equivalent)."*** He is BS Mathematical
+  Finance. "Or equivalent" is an argument, not a match. The board flagged this on 08-11 but did
+  not price it into the score.
+  (2) **Artifact gate — *"have built something real: a side project people actually used, open
+  source contributions, a previous internship where you shipped."*** He has built real things
+  and has **no public link to any of them.** This is the board's standing portfolio blocker
+  written into the posting as a literal screening criterion.
+  **A role whose own stated screen he fails on two counts does not belong at `open` with a
+  packet-eligible score.** Demoting it is also what closes the board's only "open, ≥70, no
+  packet" gap honestly — the alternative was manufacturing a packet for a screen he doesn't
+  pass. `revisit: 2026-11-01` — reconsider if a public repo/portfolio link ever exists, which
+  would move this materially.
+- 2026-08-17 — Sibling requisition found and boarded separately:
+  `roles/melius-swe-intern-fall-winter-2026.md` (score 59) — Melius is running **two** intern
+  reqs and this board had only one.

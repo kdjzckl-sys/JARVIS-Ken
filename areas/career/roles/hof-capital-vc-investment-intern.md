@@ -249,3 +249,10 @@ he has actually built and shipped AI systems, and he already evaluates companies
   cold. The **"Growth Investment Summer Analyst (Sophomores Only)"** track remains the better
   seat and remains un-boarded — its first-party URL still 410s, so it still fails the gate.
   **Watch Dec 2026 – Mar 2027.**
+
+- 2026-08-17 - Re-verified LIVE first-party at the Workstream posting. Role title, NYC location
+  (1/2 Bond St) and the "3 to 12 months" duration all unchanged; **no application deadline is
+  stated** and the firm "welcomes applications year-round". Also re-quoted: it "does not sponsor
+  visas for international student interns" - not a gate for him. Score held at **80**. Packet
+  unchanged and complete. **Still OFF the queue under the 08-12 pull rule** - no submission
+  since the last pass, so the pull did not fire.

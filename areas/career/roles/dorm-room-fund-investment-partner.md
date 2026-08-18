@@ -12,7 +12,7 @@ closes: 2026-09-17
 date_confidence: stated
 score: 89
 score_note: Highest-scoring open role on the board. No class-year gate, stated verbatim; the program selects for exactly his profile (founder + real sourcing reps + campus network); NY chapter is his region. Capped below 95 only by the 10-15 hrs/week commitment against a sophomore courseload and two companies, and because it is a scout seat, not a credential that compounds directly toward S&T.
-apply_url: https://airtable.com/appCfqw6GzgU4uyqg/shrJDjG8KU6jHuwte
+apply_url: https://airtable.com/appqmPpADYnxsdX19/shrqSqeIWppZTobUN
 source_urls:
   - https://join.dormroomfund.com/
 lead_urls: []
@@ -233,3 +233,26 @@ short-form questions).
   Referral re-checked against all **90** CRM files (up from 85) — still zero Dorm Room Fund or
   First Round matches; `aaron-price.md` and `sari-azout.md` remain hard-barred. Apply cold.
   **Held at #1 in the queue, and it is now one of only three items on it.**
+
+- 2026-08-17 — **⭐ THE APPLY URL CHANGED, and it is a bigger finding than last week's date
+  move.** Re-verified first-party at `join.dormroomfund.com`. **The deadline is UNCHANGED and
+  re-quoted verbatim:** *"The deadline to apply is 11:59PM ET on 9/17 for applicants to NY &
+  Midwest, Philly & Southeast, and Boston & Northeast teams, and 11:59PM PT on 10/1 for
+  applicants to SF & West Coast team."* **31 days.**
+  **But the application link on that page is now `https://airtable.com/appqmPpADYnxsdX19/shrqSqeIWppZTobUN`,
+  and this board carried `https://airtable.com/appCfqw6GzgU4uyqg/shrJDjG8KU6jHuwte` through five
+  passes.** That is a different Airtable base *and* a different form — not a redirect.
+  **Corrected in the frontmatter and everywhere in this file (1 occurrences).**
+  **Why this outranks the 08-12 date move:** a wrong deadline makes him apply late; a wrong
+  apply URL makes him apply *into nothing* while believing he is done. Neither Airtable URL can
+  be distinguished by fetch (both return Airtable's "your browser version is not supported"
+  client-render wall), so the first-party page's own link is the only evidence available — and
+  it is unambiguous. **New standing rule earned: re-verify the APPLY URL, not just the date.**
+  Eligibility re-quoted verbatim and unchanged: *"You must be enrolled or on a gap from a
+  full-time university program: college, MBA, PhD, JD, masters', MD"*, plus *"investment
+  partners must be current students"* (recent graduates excluded — the bar still runs the
+  opposite direction from every bulge-bracket posting on this board). Score held at **89**.
+  Packet unchanged and complete apart from the corrected link. Referral re-checked against all
+  **101** CRM files (up from 90) — still zero Dorm Room Fund or First Round matches;
+  `aaron-price.md` and `sari-azout.md` remain hard-barred. Apply cold.
+  **Held at #1 in the queue and it is now one of only TWO items on it.**

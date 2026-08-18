@@ -196,3 +196,14 @@ No ask generated; extro is 23 drafts deep unsent.
   seasonless on the next `ai`-lane sweep in mid-September, it should be demoted to `watch` rather
   than carried open indefinitely** — a role that cannot tell you when it starts cannot be
   scheduled against a courseload.
+
+- 2026-08-17 - Re-verified LIVE first-party via the Auctor Ashby posting API: "Software
+  Engineering Intern", New York, isListed **true**. **Still seasonless after six passes** - the
+  posting states "10-12 weeks" and "Ability to work on-site in NYC at least 5 days/week" with no
+  season, start date or term. No degree gate and no class-year gate stated. Score held at **74**
+  this pass; **the scheduled September demotion to `watch` stands.**
+  **New argument strengthening that demotion:** today's Melius Fall/Winter 2026 find (scored 59)
+  was disqualified precisely because an in-person 5-day NYC seat running during his fall semester
+  is incompatible with a full sophomore courseload. **Auctor is the same shape with the season
+  left blank** - which means the board cannot rule out that it is the same conflict. A seasonless
+  on-site 5-day requisition is not a neutral unknown; it is an unpriced risk.

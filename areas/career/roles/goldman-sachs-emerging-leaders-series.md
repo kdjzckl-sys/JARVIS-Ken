@@ -81,3 +81,15 @@ ask for a program that has not opened.
   it is not open — timing is the only thing capping it. Revisit weekly from 2026-09-01.
 - 2026-08-07 — **Re-checked. Unchanged and still not open.** *"Applications will open in the fall 2026"*; eligibility band still *"Undergraduate students graduating between December 2028 - June 2029"* — his class, named exactly — with FICC and Equities (Sales and Trading) on the division list, and the program described as a five-month series completed during the second year of study. Score unchanged at 81. Held at `watch`. **This remains the highest career-vector item on the board and the single thing most likely to be missed.** Weekly checks begin 2026-09-01.
 - 2026-08-09 — **Re-verified first-party, unchanged, three weeks ahead of the 09-01 revisit.** Eligibility re-quoted: *"Undergraduate students graduating between December 2028 - June 2029"* — his class named exactly. Division list re-confirmed and it still includes **FICC and Equities (Sales and Trading)**, alongside Asset Management, Engineering, Global Compliance, Operations, Wealth Management, Controllers, Investment Banking and Risk. Timing re-quoted: *"Applications will open in the fall 2026."* **Not open yet.** Score held at 81. **URL note worth keeping:** the older `/careers/students/programs/americas/...` path now returns **404** — Goldman rewrote its student-program URLs to `/careers/students/programs-and-internships/americas/...`, which is the path this file already tracks. Recorded so a future pass that hits a 404 on a Goldman student-program URL checks for the `programs-and-internships` rewrite **before** concluding a program was pulled. That distinction is the same one applied to Optiver this pass: a broken URL is not a first-party negative. **Weekly checks from 2026-09-01 stand.**
+
+- 2026-08-17 - Attempted first-party re-verification at **two** URLs, both **HTTP 403**: the
+  stored `/careers/students/programs/americas/emerging-leaders-series.html` and the newer
+  `/careers/students/programs-and-internships/americas/emerging-leaders-series`. Per the standing
+  rule a 403 is not evidence - **held unchanged at 81, `watch`.**
+  **One thing worth recording without promoting it:** a domain-restricted search over
+  goldmansachs.com returned a snippet matching this file's stored eligibility exactly
+  ("graduating between December 2028 - June 2029", "2nd year of study"). That is **corroboration,
+  not verification** - a snippet is not a retrieved page, and this board does not promote on
+  snippets. It does raise confidence that the stored record has not drifted.
+  **Note the URL has moved** to `/programs-and-internships/` - recorded so the 09-01 check hits
+  the live path rather than the stale one. Check date unchanged: **2026-09-01.**

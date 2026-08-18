@@ -103,3 +103,11 @@ an application logistics question.
   *"Open to all"* — the underrepresented-groups language is an emphasis, not a gate. 2026 cycle
   is closed; no 2027 posting exists. Score 72 → 74. Revisit 2026-09-01 and watch the **tal.net
   board**, not the marketing page.
+
+- 2026-08-17 - Attempted first-party re-verification at
+  `morganstanley.com/people-opportunities/students-graduates/programs/early-insights` (a
+  first-party path surfaced by a domain-restricted search this pass, and **more specific than
+  anything previously recorded here**): the connection was **reset (ECONNRESET)**. A failed
+  connection is not evidence - **held unchanged at 74, `watch`.**
+  **The URL is recorded for the 09-01 check** so the next attempt starts from the specific
+  program path rather than the careers root. Check date unchanged: **2026-09-01.**

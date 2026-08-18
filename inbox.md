@@ -114,3 +114,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-07-30 16:39-16:57 -- ~16 ambient voice captures; background audio from a workout or athletic session. No work intent. All noise -- flag if any line has meaning Kenneth wants to recover.
 [?] 2026-07-31 13:24 -- three voice captures asking JARVIS about "the agent error that just occurred" (context-free; no agent identified). Stale, agent error not identifiable without runtime logs.
 [?] 2026-08-15 13:05 -- "Oh yes!" (voice capture; no context)
+[2026-08-17 22:14] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-08-17T21-51-19.log) (turns=19, cost=$2.2053)
+[2026-08-17 22:15] ferrari SKIPPED — daily budget $30 hit (today: $31.3489648)
+[2026-08-17 22:20] extro SKIPPED — daily budget $30 hit (today: $31.3489648)
+[2026-08-17 22:25] pirate SKIPPED — daily budget $30 hit (today: $31.3489648)

@@ -141,3 +141,14 @@ access.**
   mathematics, or another STEM-related field"*, and **Mathematical Finance is an argument, not a
   gimme.** The free-text blurb in the queue leads with shipped production software for that
   reason. Referral re-checked across all **90** CRM files — zero HRT matches.
+
+- 2026-08-17 - Re-verified LIVE first-party at `hudsonrivertrading.com/student-opportunities/`.
+  **Inside HRT is unchanged and the express-interest form is still live** ("Express Interest" ->
+  `/hrt-job/inside-hrt`). Eligibility re-quoted verbatim: *"three-day immersive program for first
+  and second-year students"*, NYC, Spring, no deadline published.
+  **The deliberate-asymmetry read re-confirmed on the same single page load, for the third pass
+  running:** Software Engineering Internship *"For 2028 Grads"*, Algorithm Development Internship
+  *"For 2028 Grads"*, Explore HRT for *"2028 graduates"* - and **Inside HRT is still the only
+  program on that page naming first- and second-year students.** Four class gates on one page;
+  the exception is an invitation, not an omission. Score held at **79**. Held in the queue as
+  part of the 5-minute signup block.

@@ -132,3 +132,11 @@ saturated.
   applies — writing a packet would manufacture the appearance of a decision that has not been
   made.** One sentence from Kenneth produces a full packet the same pass. Hunter has now said
   this twice and will not raise it again unprompted.
+
+- 2026-08-17 - Attempted first-party re-verification at the Lever requisition: **HTTP 403.**
+  Per this board's standing rule a 403 is NOT evidence of closure - **held unchanged at 71,
+  `open`, and deliberately NOT re-quoted today.** Also attempted the Lever public API
+  (`api.lever.co/v0/postings/palantir`), which returned a **truncated alphabetical slice**
+  (A-titles only) - that is a fetch artifact, not a job list, and it is **not** evidence that
+  the requisition is gone. Still no packet: gated on Kenneth's unmade leave-of-absence decision,
+  and a role gated on an unmade personal decision is not a live queue item.

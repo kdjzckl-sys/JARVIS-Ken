@@ -259,3 +259,12 @@ interview and `belfort` needs context on the room.
   matches. `david-silber.md` remains an employer-class adjacency, **not** a referral path;
   recorded here for the fifth time because the ex-Citadel/Jane Street founding team makes it
   perennially tempting and it is still wrong.
+
+- 2026-08-17 - Re-verified LIVE first-party via the Quadrillion Ashby posting API
+  (`api.ashbyhq.com/posting-api/job-board/quadrillion-labs`): "Software Engineering Intern
+  (Summer 2027)", New York City, isListed **true**. Eligibility re-quoted verbatim and
+  unchanged: *"We prefer sophomores and juniors but are open to frosh."* and *"You must be a
+  current undergraduate at a US or Canadian university."* Score held at **91**. Packet unchanged
+  and complete. **Still OFF the queue under the 08-12 pull rule** - nothing was submitted since
+  the last pass, so the pull did not fire. The risk stays named rather than buried: this is a
+  rolling seat at a twelve-person company and it can fill.
