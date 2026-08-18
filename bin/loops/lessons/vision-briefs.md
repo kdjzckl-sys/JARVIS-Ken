@@ -1,5 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-08-17-nextjs-app-router-authorization-boundaries.md|40382|20260818015836 -->
+<!-- reflect-artifact: 2026-08-17-shadcn-radix-vs-handrolled-component-ownership.md|43283|20260817152604 -->
 ## Lessons (newest first)
+- [les-00002] helpful=0 harmful=0 seen=2026-08-18 [2026-08-18] The owned-artifact size test: when adopting a copy-in code distribution model (vs. a pinned dependency), measure the actual owned file's size/complexity (here: 4,313 chars / ~140 lines of prop-forwarding) and use that as the deciding variable - if what you'd permanently own is small enough to hand-write, the tool's attack surface isn't worth paying for, demonstrated by the artifact's verdict resting on `new-york-v4/dialog.tsx` being trivially reproducible by hand rather than on the CLI's supply-chain risk alone.
 - [les-00001] helpful=0 harmful=0 seen=2026-08-18 [2026-08-18] The router-source claim: an HTTP status code alone is never valid evidence of an authorization gate - only absence of the sensitive data from the response body counts, because `redirect()`/`notFound()` behave differently on flight requests than on HTML requests (redirect is a client-side instruction, not an HTTP redirect, on RSC fetches) - demonstrated by the `/portal` re-verification where all five routes showed plain=307 but `RSC:1`=200, which would have read as "gated" if judged by status code alone.
