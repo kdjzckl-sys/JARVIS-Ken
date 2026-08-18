@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "chambers": {
+    "cerebras": {
+      "calls": [
+        1787014472360,
+        1787014619360
+      ],
+      "cooldownUntil": 0,
+      "cooldownReason": null,
+      "fails": 0,
+      "lastUsed": 1787014620844,
+      "totals": {
+        "ok": 1,
+        "fail": 1
+      }
+    },
+    "mistral": {
+      "calls": [
+        1787014473970,
+        1787014474549,
+        1787014491769
+      ],
+      "cooldownUntil": 0,
+      "cooldownReason": null,
+      "fails": 0,
+      "lastUsed": 1787014492725,
+      "totals": {
+        "ok": 3,
+        "fail": 0
+      }
+    },
+    "nvidia": {
+      "calls": [
+        1787014475029,
+        1787014475523
+      ],
+      "cooldownUntil": 0,
+      "cooldownReason": null,
+      "fails": 0,
+      "lastUsed": 1787014476063,
+      "totals": {
+        "ok": 2,
+        "fail": 0
+      }
+    }
+  }
+}

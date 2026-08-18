@@ -11,7 +11,7 @@
     "block_if_trains_on_input": false,
     "_block_note": "Free tiers are free because the tokens are the product. Class B input is non-sensitive by definition, so training is tolerated but recorded. Flip this to true to hard-block training chambers.",
     "max_payload_chars": 60000,
-    "cooldown_seconds": { "rate_limited": 120, "transport": 60, "misconfigured": 86400 },
+    "cooldown_seconds": { "rate_limited": 120, "transport": 60, "misconfigured": 86400, "truncated": 5 },
     "fail_open_to_claude": false,
     "_fail_note": "All chambers empty => the call FAILS (exit 4). A silent fall-through to Claude would erase the saving and hide a dead pool. Opt in per call with --fallback claude."
   },
@@ -219,7 +219,8 @@
       "fit": "classify",
       "claude_equivalent": "haiku-4-5",
       "description": "Label, tag, route, or boolean-judge a short piece of public text.",
-      "max_output_tokens": 256,
+      "max_output_tokens": 1024,
+      "_cap_note": "1024 not 256: reasoning models (gpt-oss, Nemotron) burn the cap on hidden reasoning before writing a word, and a tight cap returns HTTP 200 with empty content.",
       "order": [
         ["nvidia:meta/llama-3.1-8b-instruct"],
         ["cerebras:gpt-oss-120b"],

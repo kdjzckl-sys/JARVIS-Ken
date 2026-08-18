@@ -141,7 +141,10 @@ async function callChamber(pick, messages, { maxTokens, temperature, timeoutMs }
     stream: false,
     ...(pick.chamber.request_extra || {}),
   };
-  const headers = { 'content-type': 'application/json' };
+  // `connection: close` keeps undici from holding a keepalive socket open past
+  // the call, which on Windows makes a short-lived CLI process abort noisily at
+  // exit instead of exiting cleanly.
+  const headers = { 'content-type': 'application/json', connection: 'close' };
   if (pick.keyEnv) headers.authorization = `Bearer ${getKey(pick.keyEnv)}`;
 
   const ac = new AbortController();
@@ -156,8 +159,23 @@ async function callChamber(pick, messages, { maxTokens, temperature, timeoutMs }
     }
     let json;
     try { json = JSON.parse(text); } catch { return { ok: false, status: res.status, ms, error: 'response was not JSON' }; }
-    const content = json?.choices?.[0]?.message?.content ?? '';
-    if (!String(content).trim()) return { ok: false, status: res.status, ms, error: 'empty completion' };
+    const choice = json?.choices?.[0];
+    const content = choice?.message?.content ?? '';
+    if (!String(content).trim()) {
+      // Reasoning models (gpt-oss, the Nemotron reasoning variants) spend the
+      // output budget on hidden reasoning tokens before they write a word. A
+      // small max_tokens therefore returns HTTP 200 with an empty content
+      // field - which is a CALLER bug, not a dead chamber, and must not be
+      // reported as an outage or cooled down like one.
+      const truncated = choice?.finish_reason === 'length' || Boolean(choice?.message?.reasoning || choice?.message?.reasoning_content);
+      return {
+        ok: false, status: res.status, ms,
+        kind: truncated ? 'truncated' : null,
+        error: truncated
+          ? `empty content, finish_reason=${choice?.finish_reason} - the output cap (${maxTokens}) was consumed by reasoning tokens. Raise max_tokens for this model.`
+          : 'empty completion',
+      };
+    }
     return {
       ok: true, ms, content: String(content),
       inTok: json?.usage?.prompt_tokens ?? null,
@@ -241,7 +259,7 @@ export async function fire({
       };
     }
 
-    const kind = classifyError(r.status, r);
+    const kind = r.kind || classifyError(r.status, r);
     const cool = cfg.policy?.cooldown_seconds?.[kind] ?? 60;
     state.recordFailure(st, pick.chamberId, kind, cool);
     state.save(st);
