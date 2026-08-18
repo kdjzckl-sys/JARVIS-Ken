@@ -24,3 +24,4 @@
 - 2026-08-08 10:00 | [audit mode] Mini-audit (Wire 2): the attack class 'entitlement-vs-authorization | slug: audit-mode-mini-audit-wire-2-the-attack-class-en
 - 2026-08-09 14:43 | [audit mode] Mini-audit (Wire 2): the attack class 'version-range / lockfile / i | slug: audit-mode-mini-audit-wire-2-the-attack-class-ve
 - 2026-08-11 12:48 | [audit mode] Mini-audit (Wire 2): the attack class 'child-process execution safe | slug: audit-mode-mini-audit-wire-2-the-attack-class-ch
+- 2026-08-17 22:05 | [audit mode] Mini-audit (Wire 2): the attack class 'nextjs-app-router-authorizat | slug: audit-mode-mini-audit-wire-2-the-attack-class-ne

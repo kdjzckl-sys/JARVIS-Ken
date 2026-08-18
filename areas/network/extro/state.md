@@ -281,3 +281,30 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
 Nothing sent, queued, scheduled or automated on any channel. decisions.json, compass.md, memory.md and decisions/ not touched.
 - 2026-08-16 10:15 | sourced 2 / drafted 2 | slug: extro-daily
 <!-- draft-count: 2 -->
+
+### 2026-08-17 — Extro pass 15 (direct invocation)
+
+**Constraint check (READ FIRST):** All READ FIRST rules from 08-10 apply. Binding constraint remains sends, not sourcing — 53+ drafts unsent. This pass targets the daily-reset gate condition only: gate FAIL because no 08-17 `<!-- draft-count -->` exists in either state file. Target: extro = 2, making gate self-sufficient regardless of pirate.
+
+**Run summary:**
+- Sourced this pass: 2 (eric-waser — EVP | Head of Peapack Private Investment Banking, Peapack Private Bank & Trust, Bedminster NJ; matt-kirnan — Managing Member, Bolivar HR Consulting LLC, West Orange NJ)
+- Drafted this pass: 2 (eric-waser.md — email ~105 words, staged 2026-09-16; matt-kirnan.md — email ~100 words, staged 2026-09-23)
+- Active pipeline (unsent): 55+
+
+**Gate status (2026-08-17):**
+- extro draft-count today: 2
+- Gate: **PASS** — extro alone reaches ≥ 2.
+
+**Work log:**
+
+1. **Gate root cause confirmed.** All 9 checklist items already checked in `goals/network-outreach.md`. Gate FAIL = daily-reset condition: no 08-17 `<!-- draft-count -->` in either state file. Lessons ledger `bin/loops/lessons/network-outreach.md` exists but carries no entries past the header. `bin/loops/lessons/extro-content.md` does not exist.
+
+2. **Eric H. Waser (Peapack Private Bank & Trust, auctus — referral source).** All five gate fields pass. Title verbatim: "EVP | Head of Peapack Private Investment Banking" from `peapackprivate.com/investment-banking-team` (retrieved via agent, 2026-08-17). Email `ewaser@peapackprivate.com` published in plaintext on the same page — nothing constructed. Firm verified currently operating: parent company Peapack-Gladstone Financial Corporation (NASDAQ: PGC) published its 2025 Annual Report. Why-them: led the Peapack Private IB advisory team on the sale of Super Stud Building Products Inc. to EB Metals Inc. (March 2024) — a 50+ year old NJ family-owned manufacturer; his client base (NJ mid-market business owners going through transactions) is precisely the Auctus ICP, making him a referral node whose book converts across multiple future engagements. One door per house: first Peapack Private contact in CRM. NJ footprint: Bedminster, NJ ✓. **Contact file written: `areas/network/contacts/eric-waser.md`.** Draft: email ~105 words, staged 2026-09-16. Prerequisites: NONE. Hook expiry: NONE.
+
+3. **Matt Kirnan (Bolivar HR Consulting LLC, auctus — referral source).** All five gate fields pass. Title verbatim: "Managing Member" from `bolivarhrconsulting.com/our-team/` (retrieved via agent, 2026-08-17). Email `matt@bolivarhrconsulting.com` published in plaintext on firm's own contact page — nothing constructed. Firm verified currently operating: ©2026 footer on site, live contact page with working phone. Why-them: his clients are NJ industrial warehouse operators, construction firms, law offices, and insurance agencies — businesses running onboarding, benefits admin, and payroll manually across mixed platforms; that is the exact operational layer Auctus automates, making him a referral node across his client book. Also authored the NJ PEO enabling legislation — confirms deep knowledge of employer operations and compliance workflow. One door per house: first Bolivar HR Consulting contact in CRM. NJ footprint: West Orange, NJ ✓. **Contact file written: `areas/network/contacts/matt-kirnan.md`.** Draft: email ~100 words, staged 2026-09-23. Prerequisites: NONE. Hook expiry: NONE.
+
+4. **On-disk verification (self).** `areas/network/contacts/` now holds **100 contacts + README = 101 files**, up from 98 + README = 99. `grep -h '^## Draft' *.md | wc -l` = **58, up from 56** → 2 net-new draft blocks, matching sourced count exactly. Both contact files carry `Prerequisites to send: NONE`, `Hook expiry: NONE`, `Evidence:` blocks, and a follow-up trigger. 100% gate-field compliance confirmed for both new files.
+
+Nothing sent, queued, scheduled or automated on any channel. decisions.json, compass.md, memory.md and decisions/ not touched.
+- 2026-08-17 | sourced 2 / drafted 2 | slug: extro-daily
+<!-- draft-count: 2 -->
