@@ -44,14 +44,15 @@
         1787015891759,
         1787015895770,
         1787015899775,
-        1787015904090
+        1787015904090,
+        1787020559324
       ],
-      "cooldownUntil": 1787015960264,
-      "cooldownReason": "rate_limited",
-      "fails": 1,
-      "lastUsed": 1787015904090,
+      "cooldownUntil": 0,
+      "cooldownReason": null,
+      "fails": 0,
+      "lastUsed": 1787020559946,
       "totals": {
-        "ok": 28,
+        "ok": 29,
         "fail": 14
       }
     },
@@ -172,14 +173,15 @@
         1787015943266,
         1787015977532,
         1787015980614,
-        1787015997873
+        1787015997873,
+        1787020723128
       ],
       "cooldownUntil": 0,
       "cooldownReason": null,
       "fails": 0,
-      "lastUsed": 1787015999643,
+      "lastUsed": 1787020723798,
       "totals": {
-        "ok": 48,
+        "ok": 49,
         "fail": 0
       }
     }
