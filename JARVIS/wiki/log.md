@@ -8,6 +8,15 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-08-18] ingest | When Do Explanations Help In-Context Learning? A Comparative Study of Natural Language Explanation Types and Faithfulness (arXiv:2608.16627)
+
+- Source: `raw/web/2026-08-18-when-do-explanations-help-in-context-learning-a-comparative.md`. arXiv:2608.16627v1 (cs.AI). Abstract only. URL: https://arxiv.org/abs/2608.16627.
+- New pages: `pages/sources/2026-08-18-when-do-explanations-help-in-context-learning-a-comparative.md` (source, stub); `pages/concepts/explanation-augmented-prompting.md` (concept stub — NLE types in ICL prompting; external-LLM-NLEs competitive with human rationales; faithfulness filtering noisy; founding source this paper).
+- Touched: `[[jarvis]]` (added source to frontmatter; added paper #83 body entry in ## Sources). `[[auctus-systems-and-ops]]` (added source to frontmatter; added paper #83 body entry in ## Web research). `index.md` (new source row at top; new concept row [[explanation-augmented-prompting]] alphabetically in Concepts between eval-safety-gap and fincen-rre-rule).
+- Load-bearing claim: **"Externally generated LLM-NLEs often provide strong downstream utility and remain competitive with human rationales where both are available, whereas self-NLEs are more sensitive to the selection strategy."** Faithfulness-based self-NLE selection yields small average gains but can also reduce performance depending on metric, task, and model; different faithfulness metrics disagree substantially on which examples to select.
+- §4a connection check: source page links [[jarvis]] (entity) ✓, [[auctus-systems-and-ops]] (entity) ✓. Both entity pages back-reference source in frontmatter and body ✓. [[explanation-augmented-prompting]] links [[jarvis]] (entity) ✓, [[auctus-systems-and-ops]] (entity) ✓. No orphans.
+- Cluster note: paper #83 in the JARVIS multi-agent cluster. Founding source for [[explanation-augmented-prompting]]. Touches [[agentic-evaluation]] (prompting pipeline design axis — not a new numbered dimension).
+
 ## [2026-08-18] ingest | Palmyra x6 Technical Report: An Agentic, Tool-Use Model Post-Trained via Anchored Supervised Fine-Tuning (arXiv:2608.16620)
 
 - Source: `raw/web/2026-08-18-palmyra-x6-technical-report-an-agentic-tool-use-model-post-t.md`. arXiv:2608.16620v1 (cs.AI). Abstract only. URL: https://arxiv.org/abs/2608.16620.

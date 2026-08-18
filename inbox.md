@@ -140,3 +140,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-18 14:13] extro FAILED — no brief filed (cost $3.91, turns=21, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\extro\2026-08-18T13-58-09.log)
 - [2026-08-18 14:03] clipping ingested (auto): **Matched Outcomes, Divergent Gaze: How Foveated MLLMs Search Compared to Humans**
 [2026-08-18 14:15] pirate SKIPPED — daily budget $30 hit (today: $37.49188165)
+- [2026-08-18 14:15] clipping ingested (auto): **Palmyra x6 Technical Report: An Agentic, Tool-Use Model Post-Trained via Anchored Supervised Fine-Tuning**

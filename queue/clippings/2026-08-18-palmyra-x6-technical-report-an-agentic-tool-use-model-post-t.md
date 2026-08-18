@@ -2,7 +2,7 @@
 source_id: 2026-08-18-palmyra-x6-technical-report-an-agentic-tool-use-model-post-t
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-18-palmyra-x6-technical-report-an-agentic-tool-use-model-post-t.md
 queued: 2026-08-18 14:15:24
-status: pending
+status: ingested
 ---
 
 # Brief: Palmyra x6 - Conservative Tool-Use Post-Training
