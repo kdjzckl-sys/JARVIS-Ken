@@ -2,7 +2,7 @@
 source_id: 2026-08-18-matched-outcomes-divergent-gaze-how-foveated-mllms-search-co
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-18-matched-outcomes-divergent-gaze-how-foveated-mllms-search-co.md
 queued: 2026-08-18 14:03:06
-status: pending
+status: ingested
 ---
 
 # Brief: MLLMs Match Human Outcomes but Diverge on Search Process

@@ -138,3 +138,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-08-18 13:52] clipping ingested (auto): **Listen, Reason, and Segment: Aligning LALMs with Editorial Judgment for Media Chapterization**
 [2026-08-18 14:10] extro SKIPPED — daily budget $30 hit (today: $33.5817004)
 [2026-08-18 14:13] extro FAILED — no brief filed (cost $3.91, turns=21, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\extro\2026-08-18T13-58-09.log)
+- [2026-08-18 14:03] clipping ingested (auto): **Matched Outcomes, Divergent Gaze: How Foveated MLLMs Search Compared to Humans**
+[2026-08-18 14:15] pirate SKIPPED — daily budget $30 hit (today: $37.49188165)

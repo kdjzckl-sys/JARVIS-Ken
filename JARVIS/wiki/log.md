@@ -8,6 +8,15 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-08-18] ingest | Palmyra x6 Technical Report: An Agentic, Tool-Use Model Post-Trained via Anchored Supervised Fine-Tuning (arXiv:2608.16620)
+
+- Source: `raw/web/2026-08-18-palmyra-x6-technical-report-an-agentic-tool-use-model-post-t.md`. arXiv:2608.16620v1 (cs.AI). Abstract only. URL: https://arxiv.org/abs/2608.16620.
+- New pages: `pages/sources/2026-08-18-palmyra-x6-technical-report-an-agentic-tool-use-model-post-t.md` (source, stub); `pages/entities/writer.md` (entity stub — Writer Inc., enterprise AI company); `pages/entities/palmyra-x6.md` (entity stub — the model, BFCL Core 0.785); `pages/concepts/anchored-supervised-fine-tuning.md` (concept stub — KL-anchored SFT on compact verified synthetic trajectories; founding source this paper).
+- Touched: `[[jarvis]]` (added source to frontmatter; added paper #82 body entry in ## Sources). `[[auctus-systems-and-ops]]` (added source to frontmatter; updated last_updated 2026-08-14→2026-08-18; added paper #82 body entry in ## Web research). `[[agentic-rl-training]]` (added [[anchored-supervised-fine-tuning]] to ## Related as non-RL contrast paradigm). `index.md` (new source row at top; new entity rows [[writer]] and [[palmyra-x6]]; new concept row [[anchored-supervised-fine-tuning]]).
+- Load-bearing claim: **"626 trajectories, a single epoch, a low learning rate, and a KL anchor to the frozen base"** achieves the highest BFCL Core score (0.785) and the highest six-benchmark mean in the cohort — conservative, data-minimal ASFT matches or exceeds RL-trained models on enterprise tool-use benchmarks.
+- §4a connection check: source page links [[writer]] (entity) ✓, [[palmyra-x6]] (entity) ✓, [[auctus-systems-and-ops]] (entity) ✓, [[jarvis]] (entity) ✓. All entity pages back-reference source in frontmatter and body ✓. [[anchored-supervised-fine-tuning]] links [[jarvis]] ✓, [[auctus-systems-and-ops]] ✓. No orphans.
+- Cluster note: paper #82 in the JARVIS multi-agent cluster. Founding source for [[writer]], [[palmyra-x6]], [[anchored-supervised-fine-tuning]]. ASFT is the first non-RL post-training axis in the cluster — contrasts with the six RL axes in [[agentic-rl-training]].
+
 ## [2026-08-18] ingest | Matched Outcomes, Divergent Gaze: How Foveated MLLMs Search Compared to Humans (arXiv:2608.16514)
 
 - Source: `raw/web/2026-08-18-matched-outcomes-divergent-gaze-how-foveated-mllms-search-co.md`. arXiv:2608.16514v1 (cs.AI/cs.CogSci cross-list). Abstract only. URL: https://arxiv.org/abs/2608.16514.

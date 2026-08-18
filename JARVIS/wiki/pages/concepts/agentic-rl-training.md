@@ -106,3 +106,4 @@ Abstract only. See [[audio-chapterization]] and [[large-audio-language-models]].
 - [[retrieval-trap]] — failure mode introduced by the fifth axis (semantic similarity ≠ feasibility under hard constraints); RL retrieval policy is the fix
 - [[audio-chapterization]] — concept stub for the AudioChaps sixth axis; founding source this paper
 - [[large-audio-language-models]] — concept stub for the LALM model class; founding source this paper
+- [[anchored-supervised-fine-tuning]] — non-RL contrast paradigm; ASFT achieves BFCL Core SOTA (0.785) with 626 verified synthetic trajectories and KL anchor — no RL infrastructure required; founding model [[palmyra-x6]]; see [[writer]]
