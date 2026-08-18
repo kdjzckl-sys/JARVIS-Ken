@@ -201,3 +201,26 @@ No log entries dated 2026-08-12 through 2026-08-15 in the contacted/proposal poo
 4. **LeConte Realty Corporation** (sourced) — apex draft queued 2026-08-16. New outreach initiated.
 
 No new signals in the contacted or proposal pool — no objections, budget cycles named, decision-maker changes, or explicit "not now" since the 2026-08-15 sweep.
+
+---
+## 2026-08-18 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 0 explicit `next_touch` dates set on any deal. Eight implicit callbacks from note content (aging +1d from 2026-08-17 sweep):
+
+1. **Stanton Company REALTORS** — stage: proposal. 49d stale (last touch 2026-06-30). Sole proposal in pipeline; no ACV recorded. Direct: 917-536-8257 / office: 973-746-1313. Email: info@stantonrealtors.com. Highest urgency by stage × staleness.
+2. **KZA Realty Group, Inc.** — stage: contacted, fit 40. Note: "call back Monday, she is busy" (Kathy Zamechansky, logged 2026-07-02). ~47d overdue (callback due ~2026-07-07). Cell 347-386-9452 (direct). No confirmed send in log.
+3. **Commonwealth Title - Monmouth Agency Inc** — stage: contacted, fit 40. Note (2026-06-30): "Kathy gk, busy week with closings; left phone number for the owners to call next week." ~49d since callback left. Phone: 732-431-0540.
+4. **Hudson Heritage Realty, Inc.** — stage: contacted, fit 50. Note from 2026-07-30: "Dialed twice, no one picked up call back tomorrow july 31." 18d overdue. Direct: 845-497-7717 / main: 845-656-1651. Email: Carole@HudsonHeritageRealty.com.
+5. **Joyce Realty Corp** — stage: contacted, fit 48. Note from 2026-07-30: "dialed twice no one picked up, call tomorrow july 31." 18d overdue. Phone: 845-735-7100 / 914-393-0100. No email (do NOT use pete.sambets@randrealty.com — competitor address).
+6. **Tishler Realty Group** — stage: contacted, fit 44. Note (2026-07-14): "Pricilla - gk, Aaron will call back because she took down information." ~35d, no follow-up logged. Phone: 732-739-0007.
+7. **Lette Management Group** — stage: contacted, fit 44. Note (2026-07-14): "Got an email, send email or call back; in a meeting." ~35d. Email: leads@lettegrp.com / phone: 518-952-0991.
+8. **All Island Property Options** — stage: contacted, fit 44. Note (2026-07-14): "Mya-gk passing my info to Jason, will call back." ~35d. Phone: 631-565-7899.
+
+**Stale deals** — thresholds applied: Proposal >3d = stale; Contacted >7d = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Proposal (1):** Stanton Company REALTORS — 49d stale, no next_touch.
+- **Contacted (159 of 159):** Entire contacted pool is stale. 157 deals trace to the 2026-06-30 contact wave (49d stale); Hudson Heritage and Joyce are 19d stale (last touch 2026-07-30). No next_touch set on any deal in the pipeline. Structural gap unchanged — follow-up discipline is the lever.
+
+**Signal changes (0 since 2026-08-17 sweep):**
+
+No deals in the contacted or proposal pool updated 2026-08-15 through 2026-08-18. Inbox contains only README. No new objections, replies, decision-maker changes, budget cycles named, or explicit "not now."

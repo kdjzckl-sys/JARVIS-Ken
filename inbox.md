@@ -126,3 +126,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-18T12:17:24] [P0] chairman escalation — alt-ego: Hermes Day 21: Midas (21d dark) + Pagani (59d dark) + BMW (2d dark) still Unknown agent. Overnight chain from 08-16 bounced Midas+Pagani again (confirmed in bus). Alt. Ego execution fully dead; Auctus sourcing halted. Day count worsening every morning.  Brief: JARVIS/wiki/raw/agents/maybach/2026-08-16-altego-rollup.md
 [2026-08-18T12:17:24] [P0] chairman escalation — auctus: Stanton 48d at proposal — 12th consecutive flag, final escalation. Phone 917-536-8257 / office 973-746-1313. Give a price and a close date, or mark close-lost TODAY. No further Chairman flags will be raised on this deal after this one.  Brief: JARVIS/wiki/raw/agents/rolls/2026-08-16-auctus-w33-rollup.md
 [2026-08-18 12:20] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-08-18-executive-brief.md (turns=26, cost=$1.41)
+[2026-08-18 12:42] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-18-markets-midday.md (turns=7, cost=$1.3581)
+[2026-08-18 13:05] vision SKIPPED — daily budget $30 hit (today: $30.8409269)
+[2026-08-18 13:15] bmw SKIPPED — daily budget $30 hit (today: $30.8409269)
+[2026-08-18 13:25] inbox-processor SKIPPED — daily budget $30 hit (today: $30.8409269)
+[2026-08-18 13:30] dyno SKIPPED — daily budget $30 hit (today: $30.8409269)
