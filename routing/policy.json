@@ -181,7 +181,66 @@
     "spotter:scan": "Public competitor web, same split as bugatti.",
     "belfort:drill": "Generic IB interview drilling. B unless Kenneth's actual story/resume is in the prompt, which it usually is - then A.",
     "playground:*": "Generic tutoring on public subjects. B.",
-    "verdict": "Every one of these is conditional on the specific prompt, not the agent. That makes an automated open lane hard to enforce and easy to leak through. Recommendation: do not build the lane until one of these becomes a scheduled loop with a fixed, auditable prompt shape."
+    "verdict": "Every one of these is conditional on the specific prompt, not the agent. That makes an automated open lane hard to enforce and easy to leak through. Recommendation: do not build the lane until one of these becomes a scheduled loop with a fixed, auditable prompt shape.",
+    "verdict_superseded": "2026-08-17 - the enforcement half of this objection is answered by bin/revolver/lib/guard.mjs, which scans the literal outbound payload rather than trusting the workload's class label. The scheduling half still stands: none of these are loops yet, so the lane has little to carry. See the revolver block below."
+  },
+
+  "revolver": {
+    "_comment": "The free-tier chamber pool. Constitution: routing/REVOLVER.md. Catalog: bin/revolver/chambers.json. Lane entry: catalog.json -> lanes.revolver (status: staged).",
+    "status": "staged",
+    "blocked_on": [
+      "Ultron audit of the chamber pool + the egress guard (CLAUDE.md section 6 - same gate as any new MCP)",
+      "bin/revolver/chambers.json ratified_by_kenneth is false",
+      "no Class B workload is a scheduled loop yet"
+    ],
+
+    "headline": [
+      "The revolver unlocks NONE of the 13 production loops. All 13 are Class A and a hosted free chamber can never carry Class A. Anyone pitching this as a way to cut the loop bill has not read the class column.",
+      "The only free route that could ever carry a production loop is local-ollama, because nothing leaves the box. It is blocked on installation and on this box having no GPU - not on policy. That is the door; no hosted provider is.",
+      "The immediate value is NOT new capacity. It is governance over free lanes that are ALREADY running ungoverned - see live_unmanaged_lanes."
+    ],
+
+    "live_unmanaged_lanes": {
+      "_comment": "FOUND 2026-08-17 while building the revolver. Both predate it, both were deliberate latency choices, neither is in this table, and by section 2's own definition both carry Class A payloads. Flagged, not changed - this is a hard-rule question for /board, not a table edit.",
+      "friday:fast-lane": {
+        "where": "jarvis-friday/friday/fastbrain.py",
+        "sends": "live meeting transcripts to cerebras / groq / mistral / nvidia on every fast-lane turn",
+        "class_if_assessed_today": "A",
+        "why": "A meeting transcript names clients and prospects. That is the Class A definition verbatim.",
+        "note": "The latency case is real and measured: claude -p cold start is ~22s bare, ~32s with the calendar server. This is not an argument to rip it out, it is an argument to decide rather than inherit."
+      },
+      "voice:intent-classifier": {
+        "where": "jarvis-voice config.yaml -> orchestrator.intent_* and intent_fallbacks",
+        "sends": "Kenneth's spoken commands to the same provider chain",
+        "class_if_assessed_today": "A",
+        "why": "A voice command routinely names a prospect, a client, or a business."
+      },
+      "options": [
+        "Route both through the revolver guard and accept the blocks (kills the transcript feature - the guard will block nearly every real transcript).",
+        "Move both to local-ollama once installed. Nothing leaves the box, the latency argument survives, the class problem disappears.",
+        "Classify them as an explicit accepted exception here, with the reason written down and a kill condition."
+      ],
+      "recommendation": "Take it to /board. It asks whether the sensitivity gate binds a latency-critical local feature, which is a hard rule, not config."
+    },
+
+    "candidates": {
+      "_comment": "Class B eligible IF the payload also clears the guard. Promotion requires: a named reason the input is non-sensitive, a guard run on a real payload, and an eval showing the chosen chamber holds quality. None are promoted today.",
+      "vision:pulse": { "route": "rev-draft", "class": "B", "class_reason": "Public technical research - RFCs, CVEs, official docs. Sources are public by construction.", "status": "candidate" },
+      "ford:pulse": { "route": "rev-draft", "class": "B", "class_reason": "Public-web knowledge research, ONLY when the query names no client and no Kenneth-specific context. Conditional on the prompt, so the guard decides per call.", "status": "candidate" },
+      "playground:*": { "route": "rev-draft", "class": "B", "class_reason": "Generic tutoring on public subjects.", "status": "candidate" },
+      "clipper:triage": { "route": "rev-classify", "class": "B", "class_reason": "Deciding whether a public web clipping is worth ingesting. Input is a published article. This is the strongest candidate in the list: it is mechanical, high-volume, and the input is public by definition.", "status": "candidate" },
+      "revolver:eval": { "route": "per-fit", "class": "B", "class_reason": "The battery is public synthetic text that must pass the guard unmodified.", "status": "live" }
+    },
+
+    "measured_2026_08_17": {
+      "_comment": "First eval run. Evidence dir: runtime/revolver/evals/2026-08-18T01-17-40. Deterministic grading + one anonymized Opus judge pass ($0.83).",
+      "rev-classify": "nvidia:meta/llama-3.1-8b-instruct - 3/3, fastest in the pool",
+      "rev-extract": "cerebras:gpt-oss-120b - the ONLY chamber that did not fabricate. Told to leave a field null when the text stated no value, mistral-small, nvidia-8b and nemotron all invented one. This is exactly the failure Rev Engine's deterministic evidence gate exists to backstop.",
+      "rev-draft": "mistral:mistral-large-latest 9.5 vs cerebras 8.0 on rubric",
+      "rev-reason": "nvidia nemotron-super-49b correct but 15.7s",
+      "rev-code": "cerebras:gpt-oss-120b 10.0 on rubric",
+      "standing_rule": "Never take an unverified extracted field from this pool. A free chamber is fine for extraction only behind a deterministic gate."
+    }
   },
 
   "class_c_candidates": {
