@@ -4,6 +4,8 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-08-18] skip | Claude Code Teaching macOS to Natively Print to the HP Laser 1008a — zero article content captured; clip is title + empty Comments section only
+
 Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
