@@ -10,6 +10,15 @@ Actions: `ingest`, `synthesis`, `lint`, `rename`, `schema-update`.
 
 ---
 
+## [2026-08-18] ingest | When Context Misleads: Intent-Guided Decoding for Robust Retrieval-Augmented Generation (arXiv:2608.16515)
+
+- Source: `raw/web/2026-08-18-when-context-misleads-intent-guided-decoding-for-robust-retr.md`. arXiv:2608.16515v1 (cs.AI). Abstract only. URL: https://arxiv.org/abs/2608.16515.
+- New pages: `pages/sources/2026-08-18-when-context-misleads-intent-guided-decoding-for-robust-retr.md` (source, stub); `pages/concepts/intent-guided-decoding.md` (concept stub — post-retrieval decoding framework: answer-level filtering + token-level correction; arbitrates between retrieved context and parametric memory by user intent; founding source this paper).
+- Touched: `[[conversational-memory]]` (added source to frontmatter; added 13th axis section: post-retrieval trust arbitration, orthogonal to all 12 prior retrieval/storage axes). `[[jarvis]]` (added source to frontmatter; added paper #84 body entry in ## Sources). `[[auctus-systems-and-ops]]` (added source to frontmatter; added paper #84 body entry in ## Web research). `index.md` (new source row at top; new concept row [[intent-guided-decoding]] alphabetically in Concepts; [[conversational-memory]] description updated twelve→thirteen axes + (13 sources)→(14 sources) + 13th axis note added).
+- Load-bearing claim: **"IGD substantially improves factual recovery, achieving gains of up to 65.4 percentage points on factual-conflict benchmarks over Direct RAG, while preserving or improving strict context-following behavior."** Evaluated on three faithful QA + three factual-conflict benchmarks across five LLMs.
+- §4a connection check: source page links [[jarvis]] (entity) ✓, [[auctus-systems-and-ops]] (entity) ✓. Both entity pages back-reference source in frontmatter and body ✓. [[intent-guided-decoding]] links [[jarvis]] ✓, [[auctus-systems-and-ops]] ✓. No orphans.
+- Cluster note: paper #84 in the JARVIS multi-agent cluster. Founding source for [[intent-guided-decoding]]. Adds a 13th axis to [[conversational-memory]] (the first post-retrieval generation-step axis — all 12 prior axes govern retrieval/storage, not decode-time trust arbitration).
+
 ## [2026-08-18] ingest | When Do Explanations Help In-Context Learning? A Comparative Study of Natural Language Explanation Types and Faithfulness (arXiv:2608.16627)
 
 - Source: `raw/web/2026-08-18-when-do-explanations-help-in-context-learning-a-comparative.md`. arXiv:2608.16627v1 (cs.AI). Abstract only. URL: https://arxiv.org/abs/2608.16627.

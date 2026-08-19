@@ -3,10 +3,10 @@ title: Conversational Memory
 type: concept
 created: 2026-06-15
 last_updated: 2026-08-06
-sources: [2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-30-optimization-dynamics-imprint-semantic-specificity-in-contra, 2026-07-14-ragu-a-multi-step-graphrag-engine-with-a-compact-domain-adap, 2026-07-30-ai-assisted-knowledge-access-for-legacy-enterprise-asset-man, 2026-07-30-multimodal-hybrid-retrieval-augmented-generation-for-scienti, 2026-07-30-retrieval-augmented-generation-in-llms-for-mental-health-qua, 2026-07-30-three-sides-of-retrieval-factorial-evidence-for-document-sid, 2026-07-30-when-thinking-before-retrieval-hurts-tracebound-diagnostics, 2026-08-06-contextual-agentic-memory-is-a-memo-not-true-memory, 2026-08-06-memfly-on-the-fly-memory-optimization-via-information-bottle, 2026-08-06-cognifold-always-on-proactive-memory-via-cognitive-folding, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera]
+sources: [2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-30-optimization-dynamics-imprint-semantic-specificity-in-contra, 2026-07-14-ragu-a-multi-step-graphrag-engine-with-a-compact-domain-adap, 2026-07-30-ai-assisted-knowledge-access-for-legacy-enterprise-asset-man, 2026-07-30-multimodal-hybrid-retrieval-augmented-generation-for-scienti, 2026-07-30-retrieval-augmented-generation-in-llms-for-mental-health-qua, 2026-07-30-three-sides-of-retrieval-factorial-evidence-for-document-sid, 2026-07-30-when-thinking-before-retrieval-hurts-tracebound-diagnostics, 2026-08-06-contextual-agentic-memory-is-a-memo-not-true-memory, 2026-08-06-memfly-on-the-fly-memory-optimization-via-information-bottle, 2026-08-06-cognifold-always-on-proactive-memory-via-cognitive-folding, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-when-context-misleads-intent-guided-decoding-for-robust-retr]
 tags: [llm, retrieval, memory, jarvis]
 status: stub
-last_updated: 2026-08-13
+last_updated: 2026-08-18
 ---
 
 # Conversational Memory
@@ -175,6 +175,22 @@ Critical addition over all eleven prior axes: a **dynamic utility retrieval algo
 **Relationship to library-drift-governance:** library-drift addresses *what stays in the skill library* (lifecycle management). The RL retrieval policy addresses *what gets retrieved* at query time. Both problems compound as the library grows; governing each independently is insufficient.
 
 **Application to JARVIS:** JARVIS's hybrid recall retrieves wiki source pages by textual similarity — retrieval-trap is low-risk for knowledge lookup. If JARVIS ever adds a skill-retrieval layer (procedural memory over execution traces), RL-based utility retrieval is the structural design input.
+
+## Intent-guided trust arbitration at decode time (2026-08-18-when-context-misleads-intent-guided-decoding-for-robust-retr)
+
+A thirteenth dimension, orthogonal to all twelve prior axes: **what to do with retrieved context at decode time when that context may be wrong**. arXiv:2608.16515 (IGD) identifies the fixed-trust-policy assumption as the root failure of standard RAG: retrieved context is either always trusted (causing factual errors when context is incorrect) or always ignored (failing to honor the user's source-fidelity intent). IGD proposes arbitrating between retrieved context and parametric memory according to user intent, using answer-level filtering + token-level correction to steer the decoding trajectory.
+
+**load-bearing** (2026-08-18-when-context-misleads-intent-guided-decoding-for-robust-retr): up to 65.4 percentage-point improvement on factual-conflict benchmarks over Direct RAG, while preserving or improving strict context-following behavior simultaneously. Evaluated on three faithful QA + three factual-conflict benchmarks across five LLMs. Abstract only.
+
+**Relationship to all twelve prior axes:** all prior axes operate *before* generation — on what to store, how to retrieve, how to compress, how to enrich, how to preserve structure, how to control the retrieval controller. IGD operates *after* retrieval, at the generation step itself. A system can have optimal verbatim storage, graph extraction, semantic enrichment, ToC-indexed chunking, MemFly compression, and an ARK-style retrieval policy, and still fail at the fixed-trust-policy failure mode. IGD is the generation-step complement to the twelve retrieval-stack axes.
+
+**Relationship to the CLS lookup ceiling (ninth axis):** IGD does not cross the CLS ceiling — it stays within the lookup tier, improving what happens to retrieved content at inference. The generalization ceiling remains for compositionally novel tasks.
+
+**Relationship to safety-critical RAG (sixth axis):** both address what to do with RAG outputs in cases where retrieved content may be harmful or wrong. Safety-critical RAG governs the sensitivity/specificity trade-off in *classification* tasks where flags route to human review. IGD governs the factuality/faithfulness trade-off in *generative* QA tasks — different problem structure, different mechanism, orthogonal.
+
+**Application to JARVIS:** JARVIS's hybrid recall (ripgrep + fastembed + RRF) surfaces retrieved wiki pages as generation context. If a source page contains an outdated or incorrect claim, the current pipeline has no mechanism to override it with parametric knowledge. IGD is the missing generation-step layer. Not yet implemented; candidate upgrade when retrieval begins returning stale or conflicting context at scale. See [[intent-guided-decoding]].
+
+**Application to Auctus:** any Auctus RAG deliverable ingesting external domain documents (regulatory filings, clinical protocols, legacy manuals) faces the faithfulness-vs-factuality trade-off at deploy time. The fixed-trust-policy assumption should be made explicit in every RAG system specification and replaced with an intent-conditioned arbitration layer before deploying in high-stakes domains. See [[intent-guided-decoding]] and [[rag-safety-critical-design]].
 
 ## TODO sources
 
