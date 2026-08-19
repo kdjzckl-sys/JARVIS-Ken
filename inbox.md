@@ -144,3 +144,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-08-18 14:30] clipping ingested (auto): **When Do Explanations Help In-Context Learning? A Comparative Study of Natural Language Explanation Types and Faithfulness**
 [2026-08-18 15:07] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-18-markets-preclose.md (turns=10, cost=$1.4665)
 [2026-08-18 16:28] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-18-markets-close.md (turns=4, cost=$1.2799)
+[2026-08-18 19:54] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-18-markets-postclose.md (turns=7, cost=$1.6302)
+- [2026-08-18 20:10] feed-puller dropped 5 new clipping(s) into the triage queue

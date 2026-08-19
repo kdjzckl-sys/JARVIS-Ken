@@ -1,13 +1,11 @@
-$24,000 in early-pay discounts. Last quarter. Left in the invoices, uncaptured, because no one saw them in time.
+$31,000 in auto-renewal fees. Last year. On contracts they'd already decided to cancel.
 
-They thought they had a cash flow problem. They had a visibility problem.
+They thought they had a vendor problem. They had a tracking problem.
 
-The terms were there. Their vendors offer 2/10 net 30 — pay within 10 days, take 2% off. At $400,000 in monthly payables, that's $8,000 a month on the table. But every invoice arrives as a PDF to a shared inbox. An AP coordinator opens it, keys it into the ERP, sets the due date for net 30, and moves on. The 10-day window closes before the invoice clears approval.
+The agreements were in a shared Drive folder. Renewal dates and cancellation windows lived in a spreadsheet one person maintained. That person left in March. Nobody else knew the 60-day window was closing on four SaaS subscriptions — until the invoices hit.
 
-We built an extraction agent that reads every incoming invoice PDF, pulls the payment terms, calculates the early-pay deadline, and routes any invoice with a live discount window to the front of the approval queue — before it hits the batch. Invoices that used to wait for Thursday now get approved the same day they arrive.
+We built a contract monitoring agent that reads every agreement, extracts renewal dates and cancellation clauses, and sends alerts to the business owner and ops lead at 90, 60, and 30 days out — independent of who owns the spreadsheet.
 
-Early-pay capture rate: 7% to 59% in the first billing cycle.
+Zero missed cancellation windows in Q2. Three contracts cancelled on time. $9,200 in annual fees they stopped paying.
 
-The $24,000 didn't leave next quarter.
-
-Reply "terms" and I'll send the spec: the extraction logic, the routing rule, and the ERP field we mapped first.
+Reply "contracts" and I'll send the build spec: what we extract, how we map the alert timeline, and the one field that determines whether the agent flags a contract or ignores it.
