@@ -171,3 +171,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-08-25 17:05] feed-puller dropped 5 new clipping(s) into the triage queue
 [2026-08-25 17:10] aston SKIPPED — daily budget $30 hit (today: $34.59475435)
 [2026-08-25 17:16] extro SKIPPED — daily budget $30 hit (today: $34.59475435)
+- [2026-08-25 17:08] clipping ingested (auto): **Activation Steering for Aligned Open-ended Generation without Sacrificing Coherence**

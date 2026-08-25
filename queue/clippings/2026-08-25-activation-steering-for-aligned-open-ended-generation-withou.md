@@ -2,7 +2,7 @@
 source_id: 2026-08-25-activation-steering-for-aligned-open-ended-generation-withou
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-25-activation-steering-for-aligned-open-ended-generation-withou.md
 queued: 2026-08-25 17:08:03
-status: pending
+status: ingested
 ---
 
 Awaiting permission to write wiki pages. Once granted, I will complete the ingest by:
