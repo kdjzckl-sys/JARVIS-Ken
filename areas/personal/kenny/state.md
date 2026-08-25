@@ -192,3 +192,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-08-24 12:31 | midday read: Bessent "economic D-Day" Iran sanctions drops WTI -2.7% to $84.73; defensive rotation with MRK +2.4%/LLY +0.9% leads; NVDA pinned $210 pre-Aug 26 earnings; gold $4,665; Warsh JH Friday Aug 28 is the bimodal detonator | slug: markets-midday
 - 2026-08-24 18:21 | postclose read: soft green close S&P +0.4%/7,674 on defensive rotation (XLV +1.3%), NVDA -2.2% pre-binary pin, WTI -2.5% Iran sanctions hold, Warsh JH Aug 28 is the detonator | slug: markets-postclose
 - 2026-08-24 18:28 | postclose read: chip selloff (NVDA -2.91%) splits tape Dow +0.26%/Nasdaq -0.76%; 10Y 4.69% -4bps, gold $4,715, WTI $85 flat; Warsh JH Aug 28 is the bimodal detonator | slug: markets-postclose-2
+- 2026-08-25 16:21 | close read: memory/storage rout (MU -5.8%, SNDK -6.5%) on Canada tariff; SPX -0.3%/NDX -0.8% vs DJIA +0.3%; NVDA +2% day/-0.87% AH pre-Aug 26 binary | slug: markets-close
