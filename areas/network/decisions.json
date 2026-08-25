@@ -1,5 +1,5 @@
 {
-  "updated": "2026-08-10T15:00:17-04:00",
+  "updated": "2026-08-25T15:43:18-04:00",
   "decisions": {
     "cheryl-glory:0": {
       "decision": "hold",
@@ -14,6 +14,26 @@
     "chris-droussiotis:0": {
       "decision": "hold",
       "decided_at": "2026-08-01",
+      "note": "",
+      "kpi": {
+        "sent_at": null,
+        "replied_at": null,
+        "call_booked_at": null
+      }
+    },
+    "vina-reddy:0": {
+      "decision": "no",
+      "decided_at": "2026-08-25",
+      "note": "",
+      "kpi": {
+        "sent_at": null,
+        "replied_at": null,
+        "call_booked_at": null
+      }
+    },
+    "aubrey-amatelli:0": {
+      "decision": "yes",
+      "decided_at": "2026-08-25",
       "note": "",
       "kpi": {
         "sent_at": null,

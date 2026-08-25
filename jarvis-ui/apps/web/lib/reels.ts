@@ -29,6 +29,8 @@ export type ReelRecord = {
   platforms: string[];
   status: ReelStatus;
   caption: string;
+  /** The end-card CTA. Carries the coined //keyword that attribution depends on. */
+  outro: string;
   hashtags: string[];
   feedback?: string;
   createdAt: string;
@@ -150,6 +152,7 @@ function recordFromSpec(id: string, spec: ReelSpec | null, mtime: string): ReelR
     platforms: defaultPlatforms(brand),
     status: "rendered",
     caption: (spec?.caption ?? "").slice(0, CAPTION_MAX),
+    outro: (spec?.outro ?? "").slice(0, CAPTION_MAX),
     hashtags: coerceStringArray(spec?.hashtags),
     createdAt: mtime,
     updatedAt: mtime,
@@ -170,6 +173,7 @@ function normalizeStatus(id: string, raw: Record<string, unknown>, spec: ReelSpe
     platforms: platforms.length ? platforms : defaultPlatforms(brand),
     status: coerceStatus(raw.status),
     caption: ((typeof raw.caption === "string" ? raw.caption : spec?.caption) ?? "").slice(0, CAPTION_MAX),
+    outro: ((typeof raw.outro === "string" ? raw.outro : spec?.outro) ?? "").slice(0, CAPTION_MAX),
     hashtags: raw.hashtags !== undefined ? coerceStringArray(raw.hashtags) : coerceStringArray(spec?.hashtags),
     ...(feedback ? { feedback } : {}),
     createdAt: (typeof raw.createdAt === "string" && raw.createdAt) || mtime,

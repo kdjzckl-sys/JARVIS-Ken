@@ -147,6 +147,21 @@ export const RisingText: React.FC<{
   align?: "flex-start" | "center";
   lineHeight?: number;
   italic?: boolean;
+  /**
+   * Frames of stagger between consecutive words. 0 = every word resolves
+   * together, which is what the hook card requires.
+   *
+   * Why this is a prop and not a constant: at the default 3 frames/word the
+   * last word of an N-word line starts at frame 3*(N-1). The intro scene is
+   * INTRO_SECONDS (2.2s = 66f), so any hook past ~22 words is cut off
+   * mid-sentence before it ever appears — 56% of the Auctus queue on
+   * 2026-08-25, median 4 words never displayed, worst case 26. The format
+   * spec's first non-negotiable ("all hook text appears at 0s, instantly")
+   * was unsatisfiable in code regardless of what any author wrote.
+   * Body cards keep the stagger; it reads well there and they are not the
+   * scroll decision.
+   */
+  stagger?: number;
 }> = ({
   text,
   color,
@@ -158,6 +173,7 @@ export const RisingText: React.FC<{
   align = "flex-start",
   lineHeight = 1.06,
   italic = false,
+  stagger = 3,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();

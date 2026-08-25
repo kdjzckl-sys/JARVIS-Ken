@@ -76,8 +76,19 @@ function toAsciiLabel(s: string): string {
  * reflect-gt treats as unattributable rather than guessing.
  */
 export function extractCtaKeyword(text: string): string {
-  const m = /reply\s+["']([A-Za-z0-9]+)["']/i.exec(text);
-  return m ? m[1].toLowerCase() : "";
+  // Two authored forms have to be recognised here, because a keyword this
+  // function fails to see is an outcome that can never be traced to a reel:
+  //
+  //   1. `(//workflow)` — what the reel generators actually emit (132/168 of
+  //      the Auctus queue on 2026-08-25). This form was NEVER matched by the
+  //      original `reply "X"` regex, so every reel would have logged an empty
+  //      keyword the moment it was posted.
+  //   2. `reply "X"` / `comment "X"` / `DM "X"` — the hand-written LinkedIn
+  //      form, kept so existing drafts keep resolving.
+  const slash = /\/\/([A-Za-z0-9][A-Za-z0-9_-]*)/.exec(text);
+  if (slash) return slash[1].toLowerCase();
+  const quoted = /\b(?:reply|comment|dm|text)\s+["']([A-Za-z0-9][A-Za-z0-9_-]*)["']/i.exec(text);
+  return quoted ? quoted[1].toLowerCase() : "";
 }
 
 /** Read the ids already in the store, so a double-click can't double-log. */
@@ -131,11 +142,19 @@ export async function logPostedReel(
     const snapshotRel = path.join("areas", "content", reel.brand, "archive", `${reel.id}.md`);
     await fs.writeFile(path.join(archiveDir, `${reel.id}.md`), body, { encoding: "utf8" });
 
+    // The coined keyword is authored in the OUTRO end-card, not the caption
+    // (132/168 of the Auctus queue on 2026-08-25 vs 4/209 captions). Reading
+    // only the caption is why this field would have logged empty on every reel.
+    // Caption wins when both carry one — it is what the viewer can still read
+    // after the video ends.
+    const keyword =
+      extractCtaKeyword(body) || extractCtaKeyword(reel.outro ?? "");
+
     const row: PerformanceRow = {
       id: reel.id,
       posted: new Date().toISOString().slice(0, 10),
       platform: reel.platforms[0] ?? "linkedin",
-      cta_keyword: extractCtaKeyword(body),
+      cta_keyword: keyword,
       hook: toAsciiLabel(reel.title || reel.id),
       impressions: null,
       replies: null,
