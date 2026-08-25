@@ -161,3 +161,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-25 05:52] Vision→Ultron (Wire 2): 2026-08-25-regression-tests-that-can-fail applies to auctus, alt-ego, jarvis — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-08-25-regression-tests-that-can-fail.md
 [2026-08-25 05:52] security-ledger.md line 183 (auctus-portal Stripe webhook false-green, P2-2) is marked `open` but Vision verified it FIXED in commits d3c2b49 + 1d3e749 (arming check + `noSig.status === 400`). Append a superseding `fixed` row — ledger is append-only so JARVIS did not edit it.
 [2026-08-25 16:25] vision ran — JARVIS/wiki/raw/agents/vision/2026-08-25-regression-tests-that-can-fail.md (turns=13, cost=$6.3161)
+[2026-08-25 16:28] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-25-markets-close.md (turns=4, cost=$1.3447)
+[2026-08-25T16:30:13] [P1] ultron escalation — gate-code (auctus/propsignal/wow/jarvis): tsc noEmit on warm tsbuildinfo in 4 gates - TS errors ship EXIT:0; live tsbuildinfo confirmed on saas-lead-gen-enterprise  Brief: JARVIS/wiki/raw/agents/vision/2026-08-25-regression-tests-that-can-fail.md
