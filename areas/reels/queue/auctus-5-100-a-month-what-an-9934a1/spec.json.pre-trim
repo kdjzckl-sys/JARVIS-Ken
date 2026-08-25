@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$5,100 a month — what an electrical contractor spends assembling T&M job cost sheets from field logs and material tickets before invoicing the GC.",
+  "stat": {
+    "value": "$5,100/mo",
+    "label": "T&M job costing seam — field hours and materials manually compiled into billing sheets before GC invoice, every active job",
+    "imagePrompt": "dark cinematic close-up of a clean blueprint roll and a slim tablet on dark concrete, single overhead beam, minimal, no faces"
+  },
+  "outro": "Comment the report your office team builds from scratch every billing cycle. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a billing problem. They had a job costing seam.\nThe hours were logged and materials were pulled — the field app and the billing sheet just weren't speaking to each other.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#electricalcontractor",
+    "#construction",
+    "#fieldservice",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

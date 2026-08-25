@@ -1,21 +1,27 @@
 {
   "brand": "auctus",
-  "template": "stat",
-  "hook": "$5,800 a month — what a regional wholesale distributor spends reconciling customer purchase orders against fulfillment confirmations before invoices can ship.",
-  "stat": {
-    "value": "$5,800/mo",
-    "label": "Order-to-invoice reconciliation — POs vs. fulfillment confirmations manually matched before billing, every order cycle",
-    "imagePrompt": "dark cinematic overhead of a clean stainless pallet scale and a slim clipboard on a concrete warehouse floor, single industrial overhead beam, no faces, minimal"
-  },
-  "outro": "Comment the order your ops team double-checks before billing every time. I'll name the seam. (//workflow)",
+  "template": "points",
+  "hook": "$5,800 a month matching POs to what shipped.",
+  "outro": "Comment the order your ops team double-checks before billing every time. I'll name the seam. (//purchaseorder)",
   "kicker": "Auctus Systems & Ops",
   "secondsPerCard": 5,
-  "caption": "They thought they had a warehouse problem. They had a reconciliation seam.\nThe orders were filled correctly — the POs and fulfillment confirmations just lived in separate systems.\n→ @auctussystemsandops",
+  "caption": "They thought they had a warehouse problem. They had a reconciliation seam.\nThe orders were filled correctly — the POs and fulfillment confirmations just lived in separate systems.\n\nComment //purchaseorder and I'll map the same seam in your shop.\n→ @auctussystemsandops",
   "hashtags": [
     "#distribution",
     "#wholesale",
     "#supplychain",
-    "#opsautomation",
-    "#agenticAI"
+    "#auctussystems"
+  ],
+  "cards": [
+    {
+      "text": "A regional wholesale distributor, reconciling purchase orders against fulfillment before invoicing.",
+      "sub": "The mismatch is found after the customer is billed.",
+      "imagePrompt": "dark cinematic overhead of a clean stainless pallet scale and a slim clipboard on a concrete warehouse floor, single industrial overhead beam, no faces, minimal"
+    },
+    {
+      "text": "Order-to-invoice reconciliation — POs vs. fulfillment confirmations manually matched before billing, every order cycle",
+      "sub": "$5,800/mo",
+      "imagePrompt": "dark cinematic overhead of a clean stainless pallet scale and a slim clipboard on a concrete warehouse floor, single industrial overhead beam, no faces, minimal"
+    }
   ]
 }

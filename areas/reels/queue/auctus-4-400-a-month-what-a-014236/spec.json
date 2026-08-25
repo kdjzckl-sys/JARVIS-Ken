@@ -1,21 +1,27 @@
 {
   "brand": "auctus",
-  "template": "stat",
-  "hook": "$4,400 a month — what a 3PL fulfillment center spends matching carrier invoices against shipment confirmations before approving billing.",
-  "stat": {
-    "value": "$4,400/mo",
-    "label": "Carrier invoice reconciliation — WMS shipment counts manually matched against carrier billing before payment approvals, every billing cycle",
-    "imagePrompt": "dark cinematic overhead of an organized shipping dock with stacked parcels and a slim tablet on concrete floor, single industrial overhead beam, no faces, minimal"
-  },
-  "outro": "Comment the vendor bill your team manually validates before approving payment every month. I'll name the seam. (//workflow)",
+  "template": "points",
+  "hook": "$4,400 a month matching invoices to shipments by hand.",
+  "outro": "Comment the vendor bill your team manually validates before approving payment every month. I'll name the seam. (//freight)",
   "kicker": "Auctus Systems & Ops",
   "secondsPerCard": 5,
-  "caption": "They thought they had a carrier problem. They had a reconciliation seam.\nThe carrier charges matched the pickups — the WMS shipment counts and the carrier invoice line items just lived in different systems.\n→ @auctussystemsandops",
+  "caption": "They thought they had a carrier problem. They had a reconciliation seam.\nThe carrier charges matched the pickups — the WMS shipment counts and the carrier invoice line items just lived in different systems.\n\nComment //freight and I'll map the same seam in your shop.\n→ @auctussystemsandops",
   "hashtags": [
     "#3pl",
     "#fulfillment",
     "#logistics",
-    "#opsautomation",
-    "#agenticAI"
+    "#auctussystems"
+  ],
+  "cards": [
+    {
+      "text": "A 3PL fulfillment center, reconciling carrier invoices against shipment confirmations before billing.",
+      "sub": "Both numbers already exist in two systems that never talk.",
+      "imagePrompt": "dark cinematic overhead of an organized shipping dock with stacked parcels and a slim tablet on concrete floor, single industrial overhead beam, no faces, minimal"
+    },
+    {
+      "text": "Carrier invoice reconciliation — WMS shipment counts manually matched against carrier billing before payment approvals, every billing cycle",
+      "sub": "$4,400/mo",
+      "imagePrompt": "dark cinematic overhead of an organized shipping dock with stacked parcels and a slim tablet on concrete floor, single industrial overhead beam, no faces, minimal"
+    }
   ]
 }
