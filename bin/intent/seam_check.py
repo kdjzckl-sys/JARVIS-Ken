@@ -135,7 +135,7 @@ def main():
               "its weight to 0, so the score stops pretending to measure it.")
 
     if thin:
-        print(f"\n{len(thin)} thin type(s) — real data, but below the "
+        print(f"\n{len(thin)} thin type(s) - real data, but below the "
               f"{MIN_RESOLVED}/arm gate, so no measured verdict will ever come: "
               + ", ".join(f"{t}({n})" for t, n in thin))
 
