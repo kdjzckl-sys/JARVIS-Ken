@@ -10,13 +10,19 @@
     4. web build       (next build)
     5. API /healthz    returns HTTP 200 with ok=true (boots the API itself)
     6. offline Python security suite (JWT verifier, require_user, discovery
-       authz, org-isolation guard, rate limit, rentcast gate, raw-lead
-       sanitization, agent LLM-search fencing, discover-kwargs)
+       authz, org-isolation guard, rate limit, rentcast gate, rentcast spend
+       chokepoint, raw-lead sanitization, agent LLM-search fencing,
+       discover-kwargs)
     7. live Supabase tests (with -LiveTests only — RLS cross-tenant, isolation,
        scoring)
     8. connector schema-drift probe (scripts/test_connectors_schema.py): exit 0
        = live keys set + schema clean (PASS); exit 2 = no keys (advisory WARN,
        gate still green); exit 1 = schema drift detected (FAIL, blocking).
+       NOTE: the RentCast probe spends one billable request per gate run (free
+       tier is 50/month) and is now charged to the ledger in
+       connectors/rentcast_budget.py. Set RENTCAST_DRY_RUN=1 to run the gate
+       without spending it — the probe then reports SKIP and step 8 degrades to
+       the advisory exit-2 WARN rather than failing.
 
   LIVE Supabase tests (RLS cross-tenant, per-org isolation, scoring) need a real
   project + service_role and so cannot gate a keyless run. They run ONLY when
@@ -163,6 +169,7 @@ $offline = @(
   "scripts.test_discover_kwargs",
   "scripts.test_rate_limit",
   "scripts.test_rentcast_exclusion_gate",
+  "scripts.test_rentcast_budget",
   "scripts.test_raw_lead_sanitization",
   "scripts.test_agent_llm_search_fencing"
 )
