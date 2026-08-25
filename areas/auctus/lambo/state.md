@@ -377,3 +377,30 @@ No deals in the contacted or proposal pool have been updated 2026-08-23 or 2026-
 1. **Brown Harris Stevens NJ - Hoboken** (note 2026-08-20) — fragment: "Good convo. Uses chatgpt, digital staging for sale rentals and property analysis etc. Wants lead gen because that's something they struggle with." Richard Woodhold, 551-655-4130. Pain explicitly named; no proposal follow-up logged as of today. Proposal-ready.
 
 No new objections, budget cycles named, decision-maker changes, or explicit "not now" in the contacted or proposal pools since the 2026-08-23 sweep. Inbox contains only README.
+
+---
+## 2026-08-25 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 0 explicit `next_touch` dates set on any deal. Top 10 by stage weight × days overdue. Two are pinned to TODAY:
+
+1. **Patrick Parker Realty** — stage: contacted (today). Note 2026-08-25: "8/25: call at 4pm." DUE TODAY AT 4PM. Phone: 201-788-6182 (main). Fit 4/4/5. Signal: Long Branch property-maintenance code adoption 2026-07-22.
+2. **Hometown Title Agency LLC** — stage: contacted. Note 2026-08-19: "Lenin was in a meeting... best way to reach Lenin would be email but he will be back in the office August 24/25." DUE TODAY (last day of window). Lenin Paredes, 908-469-8441. Email: lparedes@hometowntitlenj.com (pattern-inferred, unverified).
+3. **Ed Ryan Real Estate Group** — stage: contacted, intent 45 (HOT — highest in pipeline). Pinned call: 2026-08-20 at 11am. Now 5d overdue. No log entry confirming call happened. Paige Ryan (LIBOR 2027 Secretary/Treasurer-elect), 631-745-7018. No email on file.
+4. **Lette Management Group** — stage: contacted, fit 44, intent 10. Pinned callback: "call later today 8/19/2026." Now 6d overdue. Email: leads@lettegrp.com / phone: 518-952-0991.
+5. **KZA Realty Group, Inc.** — stage: contacted, fit 40. Repinned "after 2pm 2026-08-20" (5d past pin); original callback 2026-07-02 (~54d overdue). Kathy Zamechansky, cell 347-386-9452 (direct).
+6. **Keller Williams Park Views (Secaucus MC)** — stage: contacted, intent 9. Pinned: "Call August 24, Keith will hopefully be there." 1d past. Keith Duffy, 201-939-0050 / keith.duffy@kw.com.
+7. **Commonwealth Title - Monmouth Agency Inc** — stage: contacted, fit 40. Note 2026-06-30: "Kathy gk, busy week with closings; left phone number for the owners to call next week." ~55d since implied callback (~2026-07-07). Phone: 732-431-0540.
+8. **Tishler Realty Group** — stage: contacted, fit 44. Note 2026-07-14: "Pricilla - gk, Aaron will call back because she took down information." ~42d, no follow-up logged. Phone: 732-739-0007.
+9. **Hudson Heritage Realty, Inc.** — stage: contacted, fit 50. Phone exhausted (dialed 2026-07-30, 2026-08-19 — no answer both times). Callback due 2026-07-31 = 25d overdue. Switch to email: Carole@HudsonHeritageRealty.com.
+10. **Joyce Realty Corp** — stage: contacted, fit 48. Callback due 2026-07-31 = 25d overdue. Phone: 845-735-7100 / 914-393-0100. No email (do NOT use pete.sambets@randrealty.com — competitor address).
+
+**Stale deals** — thresholds applied: Contacted >7d = stale. Proposal >3d = stale (0 proposals remain). Sourced backlog not tracked (awaiting first touch by design).
+
+- **Proposal (0):** Stanton Company REALTORS moved to won on 2026-08-24. No proposals in pipeline.
+- **Contacted (~157 of 169):** ~157 deals trace to the 2026-06-30 contact wave = 56d stale. ~12 leads contacted 2026-08-19 are 6d old — NOT yet stale (<7d). Patrick Parker Realty contacted today = 0d. No next_touch set on any deal in the pipeline. Structural gap unchanged — follow-up discipline is the lever.
+
+**Signal changes (3 since 2026-08-24 sweep):**
+
+1. **Stanton Company REALTORS** (stage-change 2026-08-24) — fragment: "stage-change proposal→won via /pipeline board." First won deal in the pipeline. No ACV logged.
+2. **Brown Harris Stevens NJ - Hoboken** (stage-change 2026-08-25) — fragment: "Good convo. Uses chatgpt, digital staging for sale rentals and property analysis etc. Wants lead gen because that's something they struggle with." Moved contacted→meeting. DM: Richard Woodhold, 551-655-4130. Pain explicitly named; proposal-ready.
+3. **Patrick Parker Realty** (sourced→contacted 2026-08-25) — fragment: "8/25: call at 4pm." Time-pinned callback due today. Main: 201-788-6182.

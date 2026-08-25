@@ -1,28 +1,29 @@
 [auctus · board mode]
 
-_Generated 2026-08-24 by `bin/lambo-board.py` from deals.json (updated 2026-08-20, 860 tracked leads). Deterministic projection — edit deals.json, not this file._
+_Generated 2026-08-25 by `bin/lambo-board.py` from deals.json (updated 2026-08-25, 860 tracked leads). Deterministic projection — edit deals.json, not this file._
 
 ## Funnel
-* **sourced**: 690
+* **sourced**: 689
 * **contacted**: 169
-* **proposal**: 1
+* **won**: 1
+* **meeting**: 1
 
-Active (workable): **170** · Sourced backlog (not yet contacted): **690**
+Active (workable): **170** · Sourced backlog (not yet contacted): **689**
 
 ## ⚠ Needs Action
-* **Stanton Company REALTORS** — *proposal*, warm (fit 44 / intent 1 via bmw_signal_note), **55 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Platinum Forbes Global Properties** — *contacted*, warm (fit 46 / intent 12 via expansion), **55 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Hauss & Dwell Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **55 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **MIG Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **55 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **RHO Residential** — *contacted*, warm (fit 48 / intent 9 via news_mention), **55 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **CORE Real Estate** — *contacted*, warm (fit 44 / intent 11 via news_mention), **55 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Hudson Digs Realty LLC** — *contacted*, warm (fit 48 / intent 7 via bmw_signal_note), **55 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **EXIT Realty Urban Living** — *contacted*, warm (fit 48 / intent 7 via hiring_ops), **55 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Mid-Realty Inc** — *contacted*, warm (fit 48 / intent 7 via hiring_growth), **55 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Harper Management** — *contacted*, warm (fit 50 / intent 5 via bmw_signal_note), **55 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* _…and **139** more stale active deals (up to 55d), ranked below. None has a next_touch booked._
+* **Platinum Forbes Global Properties** — *contacted*, warm (fit 46 / intent 12 via expansion), **56 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Hauss & Dwell Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **56 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **MIG Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **56 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **RHO Residential** — *contacted*, warm (fit 48 / intent 9 via news_mention), **56 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **CORE Real Estate** — *contacted*, warm (fit 44 / intent 11 via news_mention), **56 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Hudson Digs Realty LLC** — *contacted*, warm (fit 48 / intent 7 via bmw_signal_note), **56 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **EXIT Realty Urban Living** — *contacted*, warm (fit 48 / intent 7 via hiring_ops), **56 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Mid-Realty Inc** — *contacted*, warm (fit 48 / intent 7 via hiring_growth), **56 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Harper Management** — *contacted*, warm (fit 50 / intent 5 via bmw_signal_note), **56 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Joseph A. Del Forno Inc** — *contacted*, warm (fit 50 / intent 4 via bmw_signal_note), **56 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* _…and **138** more stale active deals (up to 56d), ranked below. None has a next_touch booked._
 
-## Sourced backlog (690)
+## Sourced backlog (689)
 Not individually listed — BMW-sourced leads awaiting a first touch (they move to Contacted on outreach). Full detail in deals.json; ranked call order in cold-call-queue.csv.
 
 ## Contacted (169)
@@ -63,6 +64,7 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Prestige Title Agency Inc** — warm (fit 48 / intent 3 via bmw_signal_note) · email contact@prestigetitle.net · phone (973) 239-0101
 * **Sutton Property Management** — warm (fit 46 / intent 5 via bmw_signal_note) · email info@suttoneg.com · phone (201) 996-1900
 * **DeFino Realtors** — warm (fit 49 / intent 2 via bmw_signal_note) · email adamdefino201@gmail.com · phone 201-693-0103
+* **Patrick Parker Realty** — warm (fit 42 / intent 9) · phone 201-788-6182
 * **BOND New York** — warm (fit 46 / intent 4 via bmw_signal_note) · email firstname.lastname@bondnewyork.com · phone (212) 582-2009
 * **Mirador Real Estate** — warm (fit 46 / intent 4 via bmw_signal_note) · email firstname@miradorny.com · phone 347-657-3416
 * **Boyne Realty** — warm (fit 46 / intent 4 via bmw_signal_note) · email brian@boynerealtyjc.com · phone 201-451-0950
@@ -194,8 +196,15 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **KZA Realty Group, Inc.** — cold (fit 17 / intent 14) · email kzama@aol.com · phone 347-386-9452
 * **Tverdov Housing** — cold (fit 0 / intent 12) · phone (732) 344-0701
 * **Carolinas Dynamic Realty** — cold (fit 0 / intent 12)
-* **Brown Harris Stevens NJ - Hoboken** — cold (fit 7 / intent 4 via bmw_signal_note) · email maria.oblow@bhsusa.com · phone 201-478-6700
 
-## Proposal (1)
+## Won (1)
 * **Stanton Company REALTORS** — warm (fit 44 / intent 1 via bmw_signal_note) · email info@stantonrealtors.com · phone (917) 536-8257
   * Independent since 1922. Office 973-746-1313; cell 917-536-8257=direct. Multi-source. Essex=master-light. NAME-ONLY (no firm-specific dated trigger). Net-new vs master. Â· Signal: name-only (no signal) - NAR/CPEA buyer-rep mandate (NJ eff Aug-2024) segment tailwind only Â· src: stantonrealtors.com + njmls.com + Yelp Â· BMW fit 5 / signal 2 / reach 5 Â· Montclair, NJ
+
+## Meeting (1)
+* **Brown Harris Stevens NJ - Hoboken** — cold (fit 7 / intent 4) · email maria.oblow@bhsusa.com · phone 201-478-6700
+  * Hoboken office; reach via main 201-478-6700. Email pattern needs Hunter verification. Â· Signal: 2020 NJ REALTORS Circle of Excellence Bronze recipient Â· BMW fit 4 / signal 4 / reach 4 Â· Hoboken, NJ 
+
+Nick Gk, Maria wasn't there yet; he'll pass my number to her.
+
+[merged 1 duplicate row(s) sharing phone 2014786700] 200 Washington Street Hoboken. Named producer roster needs NJ DOBI search. Â· Signal: Hoboken office of Halstead brand Â· src: https://www.nystatemls.com/agency/nj/hoboken/halstead-property/3215/ Â· B, 551-655-4130 Richard Woodhold, call Richard later today anytime preferably after 1pm. Good convo. Uses chatgpt, ditigal staging for sale rentals and property analysis etc. Wants lead gen because thats somethin they struggle with

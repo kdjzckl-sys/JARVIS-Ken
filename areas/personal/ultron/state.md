@@ -28,3 +28,4 @@
 - 2026-08-20 15:50 | [audit mode] Mini-audit (Wire 2): the attack class 'trusted-hop-client-ip-deriva | slug: audit-mode-mini-audit-wire-2-the-attack-class-tr
 - 2026-08-23 10:55 | [audit mode] Mini-audit (Wire 2): the attack class 'rate-limiter-retention-horiz | slug: audit-mode-mini-audit-wire-2-the-attack-class-ra
 - 2026-08-24 10:59 | [audit mode] Mini-audit (Wire 2): the attack class 'lost-update / check-then-act | slug: audit-mode-mini-audit-wire-2-the-attack-class-lo
+- 2026-08-25 16:32 | [audit mode] Mini-audit (Wire 2): the attack class 'regression tests that cannot | slug: audit-mode-mini-audit-wire-2-the-attack-class-re

@@ -163,3 +163,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-25 16:25] vision ran — JARVIS/wiki/raw/agents/vision/2026-08-25-regression-tests-that-can-fail.md (turns=13, cost=$6.3161)
 [2026-08-25 16:28] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-25-markets-close.md (turns=4, cost=$1.3447)
 [2026-08-25T16:30:13] [P1] ultron escalation — gate-code (auctus/propsignal/wow/jarvis): tsc noEmit on warm tsbuildinfo in 4 gates - TS errors ship EXIT:0; live tsbuildinfo confirmed on saas-lead-gen-enterprise  Brief: JARVIS/wiki/raw/agents/vision/2026-08-25-regression-tests-that-can-fail.md
+[2026-08-25 16:35] bmw SKIPPED — daily budget $30 hit (today: $34.41253555)
+[2026-08-25 16:45] inbox-processor SKIPPED — daily budget $30 hit (today: $34.41253555)
+[2026-08-25 16:50] dyno SKIPPED — daily budget $30 hit (today: $34.41253555)
