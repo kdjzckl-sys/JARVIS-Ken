@@ -1,0 +1,224 @@
+# Outbound send gate — runbook
+
+The single sanctioned path from a drafted Auctus message to an actual send.
+Everything here is **fail-closed**: when a check cannot be *proven* to pass, the
+batch is denied.
+
+Built 2026-08-23 as the technical backstop that must exist before any send gate
+is opened. It replaces a prompt-only guarantee ("never auto-send", written in
+markdown) with one that holds even if an agent ignores its instructions, is
+prompt-injected by lead data, or is driven by a confused overnight loop.
+
+## The two layers
+
+**Layer 1 — the send verb is denied.** `.claude/settings.json` `permissions.deny`
+blocks the live-capable email send verbs (`Gmail send_message / forward / reply`,
+`Outlook send_mail / send_draft / forward_mail`) project-wide. This applies to
+every agent, subagent, and headless `claude -p` loop regardless of prompt.
+Drafting, reading, and labeling stay open — a draft is the deliverable.
+
+Per the standing rule in `feedback_outbound_agents_need_full_tools`: **do not**
+strip Bash/Write/Read from outbound agents. They need the filesystem and shell to
+write vault briefs and read routing records. The send/dispatch verb is the only
+correct least-privilege target, and it is now the only thing closed.
+
+**Layer 2 — the gate authorizes.** `send_gate.py` is the audited chokepoint. It
+does not transmit; it returns an authorized set, and a transport adapter may
+only transmit what the gate allowed.
+
+## What the gate enforces
+
+| Check | Behavior on failure |
+|---|---|
+| Killswitch file present (`bin/outbound/KILLSWITCH`) | forces dry-run |
+| `AUCTUS_ALLOW_SEND=1` unset | forces dry-run |
+| `--live` not passed | forces dry-run |
+| Config missing / `sender_identity` or `physical_address` unset | **denies the whole batch** |
+| Suppression list file missing | **denies the whole batch** (cannot prove no opt-out) |
+| Lead store missing or malformed | **denies the whole batch** |
+| Recipient on suppression list | denies that message |
+| Recipient absent from the verified lead store | denies that message (no provenance — agents cannot send to an address they typed) |
+| Recipient is a guessed enrichment pattern | denies that message |
+| Body has no opt-out mechanism | denies that message (CAN-SPAM) |
+| Body lacks the configured physical postal address | denies that message (CAN-SPAM) |
+| Daily cap reached | denies the overflow, not the batch |
+| Generic role mailbox (`info@`, `sales@`, …) | **warns**, still authorized |
+
+All three dry-run conditions are independent and any one of them is sufficient.
+Every decision — allow, deny, and batch-level hard stop — appends to
+`audit.jsonl`.
+
+### Why the guessed-pattern check exists
+
+The lead store holds enrichment **patterns** (`firstname.lastname@acme.com`)
+alongside real mailboxes. On 2026-08-23 that was **69 of 245 addresses (28%)**.
+Sending to one is a guaranteed hard bounce. A first automated batch across the
+store would have produced roughly a 28% bounce rate against cruise's own
+`>3% = at-risk` threshold — the sending domain would be dead on day one, before a
+single reply. This is precisely the class of failure a prompt-level rule does not
+catch, because nothing about the draft looks wrong.
+
+## Commands
+
+```bash
+python bin/outbound/send_gate.py status                 # gate state, cap usage
+python bin/outbound/send_gate.py check <email>          # suppression + provenance
+python bin/outbound/send_gate.py suppress <email> --reason "unsubscribed"
+python bin/outbound/send_gate.py authorize --outbox <file.json> [--live]
+```
+
+Outbox shape:
+
+```json
+{ "batch_id": "2026-08-23-brokerage-first-touch",
+  "messages": [
+    { "lead_slug": "acme-realty", "to": "jane@acmerealty.com",
+      "subject": "...", "body": "... Unsubscribe any time. <physical address>" }
+  ] }
+```
+
+**Kill a run in progress:** `touch bin/outbound/KILLSWITCH`. Every subsequent
+authorization drops to dry-run immediately; no restart needed.
+
+## The four pieces
+
+```
+AUCTUS LANE (cruise — commercial email to a verified lead store)
+
+agent drafts  ->  send_gate.py  ->  send_gmail.py     (email, automated)
+                  (authorizes)     (transmits)
+                       |
+                       +--------->  render_linkedin.py  (LinkedIn, paste queue)
+
+
+NETWORK LANE (extro + pirate — 1:1 relationship outreach)
+
+agent drafts  ->  cockpit /network  ->  draft-queue.jsonl  ->  render_queue.py
+                  (Kenneth: Y/N/H)      (append-only)          (per-channel sheets)
+                                                                     |
+                                                                     +-> render_linkedin.py
+```
+
+`send_gate.py` decides. `send_gmail.py` transmits and decides nothing — it only
+accepts a `*.authorized.json` the gate wrote, and re-verifies the killswitch
+before every single message, because the gate may have authorized ten minutes
+ago. `render_linkedin.py` never transmits at all; there is no API to transmit
+through.
+
+### Email transport (`send_gmail.py`)
+
+Sends as `kenneth.lionel73@gmail.com` over Gmail SMTP with an App Password held
+in `AUCTUS_GMAIL_APP_PASSWORD` — env var only, never a file, never an argument
+(argv is visible in `ps`).
+
+| Refusal | Why |
+|---|---|
+| Input is not `*.authorized.json` | the gate must have run; a raw outbox is not authorization |
+| Authorized set older than 30 min | suppression list and cap may have moved since |
+| `authorized_at` in the future | clock skew or tampering |
+| Receipt file unreadable | cannot prove nothing was sent -> refuses rather than risk a double-send |
+| Killswitch appears mid-batch | aborts the remainder, not just the next batch |
+
+Re-running is safe: a `.sent.json` receipt records what actually went out and a
+second run skips those. 20-second spacing between sends — a burst is what
+consumer Gmail flags.
+
+### LinkedIn (`render_linkedin.py`)
+
+No API exists for connection requests, DMs, or people search, so LinkedIn is
+drafted and pasted, not sent. Give an outbox message `"channel": "linkedin"` and
+this renders a checkbox queue with the profile URL and a character count against
+LinkedIn's real limits (300 for a connection note — it truncates silently rather
+than erroring). Drafting was the slow part and that is automated; the paste is
+about eight seconds.
+
+### The network lane (`render_queue.py`)
+
+Different lane, different rules, and it shares only the LinkedIn renderer.
+
+The cockpit's `/network` desk (`:3001/network`) parses every draft out of
+extro's `contacts/*.md` and pirate's `alumni/pipeline.md` and takes Kenneth's
+**Yes / No / Hold** per draft. A `yes` appends one line to
+`areas/network/draft-queue.jsonl`. **Until 2026-08-24 nothing read that file** —
+the approve button fed a queue with no consumer, which is why the queue had
+never been created despite the surface existing since July.
+
+`render_queue.py` is that consumer. It reads the queue, resolves each slug to a
+real person (contacts by filename; pirate's fund lane by reverse lookup of
+`fund-<slugifyName>` against the pipeline table), and writes one paste sheet per
+channel to `areas/network/paste/YYYY-MM-DD-<channel>.md`.
+
+```bash
+python bin/outbound/render_queue.py --dry-run   # what would render
+python bin/outbound/render_queue.py             # render what is new
+python bin/outbound/render_queue.py --all       # ignore receipts, re-render everything
+```
+
+Idempotent: every rendered line is recorded by content hash in
+`draft-queue.rendered.jsonl`, so re-running renders only new approvals. The
+queue itself is never rewritten.
+
+| Channel | Routing |
+|---|---|
+| `linkedin` | handed to `render_linkedin.py` — the char limits stay in one place |
+| `email` | manual sheet stating the address is unknown (see below) |
+| `x` / `dm` / `text` / `phone` / `in-person` | manual sheet for that channel |
+| `unspecified` | **refused** and listed separately — a guessed channel is a wrong-channel send |
+
+**Why the network lane has no automated email path.** Measured on the live
+corpus 2026-08-24: **0 of 122 contacts and 0 alumni rows carry an email
+address**, and pirate's own gate says *"Never guess an email."* `send_gate.py`
+would deny every one of them on provenance regardless. The bottleneck on this
+lane is addresses, not approval tooling — and that is a sourcing decision for
+Kenneth, not something to build around.
+
+**Known friction, stated rather than hidden:** only 22 of ~120 contacts have a
+LinkedIn profile URL anywhere in their file, and the alumni pipeline has none.
+The rest render as `(no profile URL — find manually)`, so the paste is eight
+seconds *after* a name search. Capturing `linkedin:` as a real frontmatter field
+during sourcing would remove that step.
+
+## Status: sender set, one blocker left
+
+Sending identity is `kenneth.lionel73@gmail.com` (set 2026-08-23). Because that
+is a consumer Gmail account, **there is no DNS work and no warmup period** —
+SPF/DKIM/DMARC on `gmail.com` are Google's and already correct. That removes
+about six weeks from the original plan.
+
+The tradeoff it buys instead: there is no throwaway subdomain absorbing the
+reputation risk. A complaint pattern lands on Kenneth's personal mailbox, and a
+suspended Google account takes its recovery-email role for everything else with
+it. That is what `daily_cap: 25` is defending against — not a quota (Gmail's own
+is ~500/day) but a behavioral signature.
+
+Remaining, in order:
+
+1. **Set `physical_address`** in `gate.config.json`. CAN-SPAM requires a real
+   postal address in every commercial email; the gate denies every batch until
+   it is set. Use a PO box or registered agent — do not publish a dorm address
+   to 245 strangers. This is the only hard blocker.
+2. **Generate a Gmail App Password** (2FA must be on):
+   myaccount.google.com -> Security -> 2-Step Verification -> App passwords.
+   Then `setx AUCTUS_GMAIL_APP_PASSWORD "<16 chars>"` and open a new shell.
+3. **Fix the 69 pattern addresses** — enrich to confirmed mailboxes or drop.
+4. **Ultron audits this surface**, per `CLAUDE.md` section 6.
+5. Only then: `setx AUCTUS_ALLOW_SEND 1`.
+
+Run order once live:
+
+```bash
+python bin/outbound/send_gate.py  authorize --outbox <f.json> --live
+python bin/outbound/send_gmail.py --authorized <f.authorized.json> --live
+```
+
+## What this gate does not cover
+
+- **LinkedIn / social.** No API exists for connection requests, DMs, or people
+  search. The compliant `jarvis-mcp-linkedin` server posts to Kenneth's own feed
+  only and has its own `LINKEDIN_ALLOW_POST` fail-safe; it is deliberately left
+  untouched here. Automating LinkedIn *outreach* would require driving a
+  logged-in session — the thing `CLAUDE.md` §6 forbids on account-ban risk.
+- **SMS (spark).** Not built. TCPA exposure is statutory per-message damages;
+  consent provenance would need to be externally auditable, not self-generated.
+- **Application submit (hunter).** No candidate-submit API exists for
+  Workday/Greenhouse; it would be portal automation against bot detection.

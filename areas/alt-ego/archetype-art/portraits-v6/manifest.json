@@ -1,0 +1,86 @@
+{
+ "aesthetic": "hybrid PS1-form / premium cinematic grade",
+ "world": "astra",
+ "accent": "#9D7FFF",
+ "model": "@cf/black-forest-labs/flux-1-schnell",
+ "provider": "cloudflare workers ai",
+ "licence": "Apache-2.0 (commercial-safe)",
+ "size": "1024x1024 generated, padded upward to 1216x1824",
+ "reproducible": false,
+ "note": "Cloudflare accepts prompt only -- no seed, no width/height. These outputs cannot be regenerated identically. Keep them. v6 = v5 with sage/magician/hero regenerated against the app's own house symbols (Open Eye, Hidden Lever, Rising Sun). v5 kept intact.",
+ "spec": "areas/learning/altego-ui/art-spec.md",
+ "archetypes": {
+  "sovereign": {
+   "file": "portraits-v5/sovereign.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a crowned faceless figure seated upright on a tall polygonal throne, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  },
+  "sage": {
+   "file": "portraits-v6/sage.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a hooded faceless figure standing below a wide horizontal almond-shaped outline of glowing violet light, the outline hollow and empty in its centre, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null,
+   "revision": "2026-08-23 house-symbol",
+   "kept_from": "houses-take6"
+  },
+  "warrior": {
+   "file": "portraits-v5/warrior.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, an armoured faceless figure standing with a spear planted in the ground, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  },
+  "creator": {
+   "file": "portraits-v5/creator.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a faceless figure drawing a glowing unfinished polygonal form out of empty air, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  },
+  "magician": {
+   "file": "portraits-v6/magician.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a faceless figure gripping a tall angular handle jutting up from a dark control block and pulling it down, thin threads of violet light spilling from the block, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null,
+   "revision": "2026-08-23 house-symbol",
+   "kept_from": "houses-take5"
+  },
+  "lover": {
+   "file": "portraits-v6/lover.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, two faceless polygonal figures leaning toward a single small point of light between them, a wide brilliant beam of violet light blazing straight up from that point high into the dark, the two figures are low in the frame and clearly separate, never touching and never merging, the light rises between them, the topmost part of the image pure black, no scenery, no walls, no horizon line, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null,
+   "revision": "2026-08-23 phone-panel recompose",
+   "kept_from": "lov-d3",
+   "note": "uses the per-archetype FRAMES override; variants A (column) and B (heart) rejected"
+  },
+  "explorer": {
+   "file": "portraits-v6/explorer.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a lone faceless figure seen from behind walking away down a long narrow road of violet light toward a distant bright point, the figure is small and low in the frame, a narrow lit path leading away from it into deep perspective, one small bright point of light far up the path, everything else pure black, no scenery, no walls, no horizon line, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null,
+   "revision": "2026-08-23 phone-panel recompose",
+   "kept_from": "exp-take2",
+   "note": "uses the per-archetype FRAMES override, not the shared FRAME"
+  },
+  "rebel": {
+   "file": "portraits-v5/rebel.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a faceless figure wearing a shattered crown standing before a cracked wall, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  },
+  "caregiver": {
+   "file": "portraits-v5/caregiver.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a kneeling faceless figure sheltering a small flame in cupped hands, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  },
+  "hero": {
+   "file": "portraits-v6/hero.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a faceless figure standing close and large, a huge pale violet circle of light rising directly behind them, their shoulders overlapping its lower edge, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null,
+   "revision": "2026-08-23 house-symbol",
+   "kept_from": "houses-take5"
+  },
+  "innocent": {
+   "file": "portraits-v5/innocent.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a faceless figure standing open-armed in a single narrow shaft of light, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  },
+  "jester": {
+   "file": "portraits-v5/jester.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a faceless figure holding up a cracked mirror mask at arm's length, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  }
+ }
+}

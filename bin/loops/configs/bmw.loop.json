@@ -4,7 +4,7 @@
   "planFile": null,
   "requirePlanComplete": false,
   "gitCheckpoint": false,
-  "model": "sonnet",
+  "model": "claude-sonnet-5",
   "permissionMode": "bypassPermissions",
   "maxIters": 15,
   "maxUsd": 8,

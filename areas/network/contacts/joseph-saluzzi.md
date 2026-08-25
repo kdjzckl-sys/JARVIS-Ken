@@ -160,6 +160,8 @@ date in any reply-triggered text — standing rule 2.)*
 
 - 2026-08-18 — Sourced by extro from Themis Trading's own management page. Title, bio and plaintext email all retrieved first-party in a single fetch. Two additional partners recorded and deliberately not entered under the one-door rule. Sal Arnuk attribution refused as unsupported by the first-party page. No contact yet.
 
+- 2026-08-23 — **SEAT RE-VERIFIED first-party, HELD.** `themistrading.com/management`, retrieved 2026-08-23: **"Partner & Co-Founder"** — verbatim, unchanged since sourcing on 2026-08-18. Plaintext email **`jsaluzzi@ThemisTrading.com`** still published; firm line 973-665-9600 and the Chatham address (10 Town Square) still printed. The other two partners (**Scott Wilson, "Partner"**; **Paul S. Zajac, "Partner & Co-Founder"**) also unchanged — **Themis remains one-doored by this file; do not source a second.** Draft unaltered, `Prerequisites: NONE` still true. Re-verified because the send is 2026-08-25. No contact.
+
 ## Notes
 
 - **Themis is an agency broker.** It takes no principal risk and does not sell order

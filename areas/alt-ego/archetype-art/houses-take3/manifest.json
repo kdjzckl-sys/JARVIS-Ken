@@ -1,0 +1,29 @@
+{
+ "aesthetic": "hybrid PS1-form / premium cinematic grade",
+ "world": "astra",
+ "accent": "#9D7FFF",
+ "model": "@cf/black-forest-labs/flux-1-schnell",
+ "provider": "cloudflare workers ai",
+ "licence": "Apache-2.0 (commercial-safe)",
+ "size": "1024x1024 generated, padded upward to 1216x1824",
+ "reproducible": false,
+ "note": "Cloudflare accepts prompt only -- no seed, no width/height. These outputs cannot be regenerated identically. Keep them.",
+ "spec": "areas/learning/altego-ui/art-spec.md",
+ "archetypes": {
+  "sage": {
+   "file": "houses-take3/sage.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a hooded faceless figure standing beneath a tall narrow eye-shaped aperture of glowing violet light, head tilted up toward it, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  },
+  "magician": {
+   "file": "houses-take3/magician.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a faceless figure with one hand resting on a single long glowing lever, thin threads of light running from the lever down into the dark, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  },
+  "hero": {
+   "file": "houses-take3/hero.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a faceless figure standing with a large pale violet disc of light rising low behind their shoulders, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  }
+ }
+}

@@ -11,7 +11,7 @@ sourced: 2026-07-28
 first_touch: ""
 planned_first_touch: 2026-07-29
 last_touch: ""
-next_touch: 2026-08-12
+next_touch: 2026-08-20
 priority: high
 pirate_overlap: false
 source_urls:
@@ -68,6 +68,7 @@ first two touches should land inside two weeks of each other.
 ## Touchpoints
 
 - 2026-07-28 — Sourced by extro from the Bisnow appointment release. No contact yet.
+- 2026-08-19 — Reviewed in the daily pass. **Draft 1 unchanged and still sendable** (284 ch, `Prerequisites: NONE`, `Hook expiry: NONE`). Seat NOT re-verified — the Bisnow appointment release is a dated 2026-06-25 artefact and cannot go stale the way a firm bio can, but **no first-party Trivium page confirming her COO seat has ever been retrieved**, which is a real gap on a 22-day-old source. Send date restated 08-12 → **2026-08-20.** **The 90-day new-COO window closes late September; roughly 5 weeks remain of it.** No contact made.
 - 2026-08-11 — Follow-up trigger rewritten: all three branches carried absolute dates that had already expired before the first message was sent, the first of which would have fired on send day. Now relative to the send moment. Draft 1 and Draft 2 bodies unchanged and still sendable. Send date restated 07-29 → 08-12. No contact made.
 
 ## Draft 1 — first touch (LinkedIn connection note, send on sight)

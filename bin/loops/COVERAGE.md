@@ -152,11 +152,23 @@ wiring and is still open.
 and standing up six autonomous loops to satisfy a coverage checkbox would add scheduled
 burn for nothing.
 
-**Cost is ~$0 on an idle night.** `reflect.ps1` now fingerprints the newest artifact
-(name + size + mtime) and no-ops without a model call when it has not changed. These six
-produce a brief every few days, so most nights all six skip for free. Without that guard
-this would have been six standing Sonnet calls a night to re-read unchanged files and
-correctly answer NONE.
+**Cost is ~$0 on an idle night.** `reflect.ps1` fingerprints the last artifact it
+reflected (name + size + mtime) and no-ops without a model call when nothing is newer.
+These six produce a brief every few days, so most nights all six skip for free. Without
+that guard this would have been six standing Sonnet calls a night to re-read unchanged
+files and correctly answer NONE.
+
+**Every new brief is reflected, not just the newest (fixed 2026-08-19).** Until then the
+pass took `Sort-Object LastWriteTime -Descending | Select-Object -First 1`, so an agent
+that wrote two briefs between nightly passes had all but the newest **silently dropped
+and unreachable forever** — vision lost its 08-17 shadcn dossier that way. The mtime tail
+of the stored fingerprint is now a **watermark**: everything above it is reflected,
+oldest-first, and the mark advances only as far as the last artifact actually processed.
+`-MaxArtifacts` (default 3) caps spend per invocation and **defers** the remainder to the
+next pass rather than jumping over it; deferred names are printed, never silently cut.
+`-MaxArtifacts 0` is therefore a zero-cost dry run that lists exactly what would be taken.
+The watermark deliberately does **not** reach backwards — briefs older than the mark that
+were never reflected stay unreflected; point `-Artifact` at an exact path to pull one in.
 
 ### lambo
 

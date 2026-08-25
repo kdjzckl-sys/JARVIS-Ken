@@ -12,7 +12,7 @@ closes: rolling
 date_confidence: stated
 score: 91
 score_note: The highest-scoring role this board has produced. It is the only posting ever found that names SOPHOMORES as the preferred class; it is a Summer 2027 seat, which is his actual cycle; it is in Midtown; it pays $4-6K/week; and the team is ex-HRT, Citadel and Jane Street building for quants — so the AI-lane edge and the S&T compass point the same direction for once. Capped below 100 only by his Python being secondary to TypeScript and by the seat being engineering rather than markets.
-apply_url: https://jobs.ashbyhq.com/quadrillion-labs/a4acc44c-31ce-41a0-ab44-2500487b4d05
+apply_url: https://jobs.ashbyhq.com/quadrillion-labs/a4acc44c-31ce-41a0-ab44-2500487b4d05/application
 source_urls:
   - https://jobs.ashbyhq.com/quadrillion-labs/a4acc44c-31ce-41a0-ab44-2500487b4d05
   - https://api.ashbyhq.com/posting-api/job-board/quadrillion-labs
@@ -268,3 +268,4 @@ interview and `belfort` needs context on the room.
   and complete. **Still OFF the queue under the 08-12 pull rule** - nothing was submitted since
   the last pass, so the pull did not fire. The risk stays named rather than buried: this is a
   rolling seat at a twelve-person company and it can fill.
+- 2026-08-24 - Re-verified LIVE via the Ashby job-board API. **"Software Engineering Intern (Summer 2027)" is still listed**, title verbatim unchanged, New York City. **Apply URL CORRECTED per lesson les-00001:** the board carried the job-description URL; the actual application form is `.../a4acc44c-31ce-41a0-ab44-2500487b4d05/application`. This is a **lower-severity instance than the DRF failure** - the old link resolved to a real page one click from the form, rather than into nothing - but it is the same class of defect and it is now fixed. Score unchanged at **91**, status `open`, still off-queue at pull #2.

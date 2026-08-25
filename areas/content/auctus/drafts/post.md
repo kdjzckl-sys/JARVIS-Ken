@@ -1,11 +1,11 @@
-$31,000 in auto-renewal fees. Last year. On contracts they'd already decided to cancel.
+$11,600 in vendor invoices paid twice or paid above the PO price, caught in a Q2 spot audit, months after the money was already gone.
 
-They thought they had a vendor problem. They had a tracking problem.
+They thought they had a vendor problem. They had a matching problem.
 
-The agreements were in a shared Drive folder. Renewal dates and cancellation windows lived in a spreadsheet one person maintained. That person left in March. Nobody else knew the 60-day window was closing on four SaaS subscriptions — until the invoices hit.
+Three-way match, PO against receiving record against invoice, is supposed to catch this before payment, not after. It works fine at low volume, when one AP clerk can eyeball forty invoices a week. It breaks the moment volume climbs: the clerk starts matching invoice to PO and skipping the receiving record, because checking three documents per invoice doesn't scale to 400 a month. A vendor invoices for 500 units, the PO said 500, but the receiving record says 460 arrived. Nobody catches the 40-unit gap. Paid in full.
 
-We built a contract monitoring agent that reads every agreement, extracts renewal dates and cancellation clauses, and sends alerts to the business owner and ops lead at 90, 60, and 30 days out — independent of who owns the spreadsheet.
+We built a matching agent that pulls the PO, the receiving record, and the invoice for every payment run and checks quantity and price line by line before anything gets approved. Anything outside a set variance threshold gets held with the exact mismatch flagged, not paid and flagged later. Everything inside the threshold clears automatically.
 
-Zero missed cancellation windows in Q2. Three contracts cancelled on time. $9,200 in annual fees they stopped paying.
+First full quarter running it: overpayment leakage on matched vendors went from $11,600 to $400, and that $400 was a legitimate price adjustment, not an error.
 
-Reply "contracts" and I'll send the build spec: what we extract, how we map the alert timeline, and the one field that determines whether the agent flags a contract or ignores it.
+Reply "MATCH" and I'll send the spec: the variance-threshold logic, the hold-vs-pay rule, and the three-way reconciliation format.

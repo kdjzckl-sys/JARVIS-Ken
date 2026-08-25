@@ -224,3 +224,156 @@ No new signals in the contacted or proposal pool — no objections, budget cycle
 **Signal changes (0 since 2026-08-17 sweep):**
 
 No deals in the contacted or proposal pool updated 2026-08-15 through 2026-08-18. Inbox contains only README. No new objections, replies, decision-maker changes, budget cycles named, or explicit "not now."
+
+---
+## 2026-08-19 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 0 explicit `next_touch` dates set on any deal. Top 10 by stage weight × days overdue:
+
+1. **Stanton Company REALTORS** — stage: proposal. 50d stale (last touch 2026-06-30). Sole proposal; no ACV recorded. Direct: 917-536-8257 / office: 973-746-1313. Email: info@stantonrealtors.com. Highest urgency by stage × staleness.
+2. **Commonwealth Title - Monmouth Agency Inc** — stage: contacted, fit 40. Note (2026-06-30): "Kathy gk, busy week with closings; left phone number for the owners to call next week." ~50d since callback left. Phone: 732-431-0540. No follow-up logged.
+3. **Hudson Heritage Realty, Inc.** — stage: contacted, fit 50. Note from 2026-07-30: "Dialed twice, no one picked up call back tomorrow july 31." 19d overdue. Redialed 2026-08-19: "dialed twice no one picked up." Direct: 845-497-7717 / main: 845-656-1651. Email: Carole@HudsonHeritageRealty.com. Persistent no-answer — switch to email.
+4. **Joyce Realty Corp** — stage: contacted, fit 48. Note from 2026-07-30: "dialed twice no one picked up, call tomorrow july 31." 19d overdue. Phone: 845-735-7100 / 914-393-0100. No email (do NOT use pete.sambets@randrealty.com — competitor address).
+5. **Tishler Realty Group** — stage: contacted, fit 44. Note (2026-07-14): "Pricilla - gk, Aaron will call back because she took down information." ~36d, no follow-up logged. Phone: 732-739-0007.
+6. **Lette Management Group** — stage: contacted, fit 44. Note (2026-07-14 + 2026-08-19): "Got an email, send email or call back; in a meeting, call later today 8/19/2026." Email: leads@lettegrp.com / phone: 518-952-0991. Same-day callback open.
+7. **All Island Property Options** — stage: contacted, fit 44, intent 32 (HOT). Note (2026-07-14 + 2026-08-19): "Mya-gk passing my info to Jason, will call back, jason@rentaloptionsmgmt.com is his email. email him, expect call back from him." DM email surfaced today.
+8. **KZA Realty Group, Inc.** — stage: contacted, fit 40. Note refreshed 2026-08-19: "Call tomorrow after 2pm meaning call August 20, 2026." Original request 2026-07-02 (~48d); now pinned to 2026-08-20 after 2pm.
+9. **Wardell Realty Inc.** — stage: contacted (moved today). Note (2026-08-19): "Call back later 8/19." Phone: 201-657-9467 (Joseph Pinto). Fit 5/5/5.
+10. **Orange Key Realty** — stage: contacted (moved today). Note (2026-08-19): "Call back in an hour on 8/19." Cell: 908-720-2303 (Ofir Hillel). Fit 5/5/5.
+
+**Stale deals** — thresholds applied: Proposal >3d = stale; Contacted >7d = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Proposal (1):** Stanton Company REALTORS — 50d stale, no next_touch.
+- **Contacted (164 of 164):** Entire contacted pool is stale. 157 deals trace to the 2026-06-30 contact wave (50d stale); Hudson Heritage and Joyce are 20d stale. Five new contacts added today (Blue Island Homes, HomeQuest, Orange Key, Wardell, Giner — same-day). No next_touch set on any deal. Structural gap unchanged — follow-up discipline is the lever.
+
+**Signal changes (15 since 2026-08-18 sweep — Kenneth was on the phones today):**
+
+1. **Blue Island Homes** (sourced→contacted, note 2026-08-19) — fragment: "Uses Claude for listing, market news, sourcing properties etc. Rest of them use Chatgpt, just ask one final question and then thank then publish it on LinkedIn then pivot to Auctus." Confirmed AI-using DM; explicit instruction to pivot to Auctus. Highest-signal new contact today.
+2. **HomeQuest Realty Group, LLC** (sourced→contacted, note 2026-08-19) — fragment: "Uses it manually, no automation. Uses chatgpt, claude, lovable (website), saves 30 hrs+ per week. Research on properties, accounting, bookeeping, etc. Wants to use Perplexity. sent linkedin Connection." Self-reported 30hr/week AI save but all manual. Auctus automation layer is the direct pitch. LinkedIn connection sent.
+3. **KZA Realty Group, Inc.** (note 2026-08-19) — fragment: "Call tomorrow after 2pm meaning call August 20, 2026." Callback pinned explicitly to tomorrow.
+4. **All Island Property Options** (note 2026-08-19) — fragment: "jason@rentaloptionsmgmt.com is his email. email him, expect call back from him." DM email surfaced for first time; Jason is the decision-maker.
+5. **Lette Management Group** (note 2026-08-19) — fragment: "call later today 8/19/2026." Same-day callback requested.
+6. **Prime Mortgage Company** (note 2026-08-19) — fragment: "Spoke to Hayden gk; Brian is in the office randomly & unpredictable; passing message along. Call 8/20/2026 at 11 am." Callback: 2026-08-20 at 11am.
+7. **Brown Harris Stevens NJ - Hoboken** (note 2026-08-19) — fragment: "551-655-4130 Richard Woodhold, call Richard later today anytime preferably after 1pm." Named DM with direct dial; same-day callback window.
+8. **The Agency Rutherford** (note 2026-08-19) — fragment: "Spoke to Maria gk email them: justinassociates@theagencyre.com, call back later today." Email target + same-day callback.
+9. **Hometown Title Agency LLC** (note 2026-08-19) — fragment: "Lenin was in a meeting left voicemail. best way to reach Lenin would be email but he will be back in the office August 24/25." Email: lparedes@hometowntitlenj.com (pattern-inferred, unverified). Callback August 24-25.
+10. **Keller Williams Park Views (Secaucus MC)** (note 2026-08-19) — fragment: "Spoke to Rosele gk, passing info to Keith. Call August 24, Keith will hopefully be there." Callback pinned 2026-08-24.
+11. **Wardell Realty Inc.** (sourced→contacted + note 2026-08-19) — fragment: "Call back later 8/19." Fit 5/5/5.
+12. **Orange Key Realty** (sourced→contacted + note 2026-08-19) — fragment: "Call back in an hour on 8/19." Cell: 908-720-2303 (Ofir Hillel). Fit 5/5/5.
+13. **Veno Properties** (note 2026-08-19) — fragment: "email ryan@venoproperties.com. Passing the message along to Ryan." Email DM surfaced.
+14. **Bond Street Mortgage LLC** (note 2026-08-19) — fragment: "Spoke to Don gk, very nice. Call him tmr, he's in the office tmr. Called 8/19 dialed twice no one picked up." Don (gk) confirmed in office tomorrow.
+15. **Giner Realty (Giner Real Estate Inc)** (sourced→contacted + note 2026-08-19) — fragment: "8/19: Dialed twice, no one picked up, left voicemail." Await callback.
+
+No objections, budget cycles named, or explicit "not now" in today's contacts. All signals are either positive engagement or no-answer.
+- 2026-08-20 15:34 | [Context from areas/auctus/lambo/state.md]
+- 2026-06-12 10:24 | full mailboxes a | slug: context-from-areasauctuslambostatemd-2026-06-12
+
+---
+## 2026-08-20 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 0 explicit `next_touch` dates set. Top 10 by stage weight × days overdue. Four are time-pinned to today; those lead the list regardless of the formula:
+
+1. **Ed Ryan Real Estate Group** — stage: contacted, intent 45 (HOT). Log 2026-08-19: "11am 8/20 call." Paige Ryan (broker officer-elect, LIBOR board), 631-745-7018. No email, no website. Due **today at 11am**. Highest-signal new contact from yesterday.
+2. **Prime Mortgage Company** — stage: contacted, fit 40, intent 8. Log 2026-08-19: "Call 8/20/2026 at 11 am." Brian Chung, 201-482-8011 / brianchung@primemtgusa.com. Hayden is the gk. Due **today at 11am**.
+3. **KZA Realty Group, Inc.** — stage: contacted, fit 40. Log 2026-08-19: "Call tomorrow after 2pm meaning call August 20, 2026." Kathy Zamechansky, 347-386-9452. Original callback request 2026-07-02 (~49d). Due **today after 2pm**.
+4. **Bond Street Mortgage LLC** — stage: contacted, fit 34. Log 2026-08-19: "Call him tmr, he's in the office tmr. Called 8/19 dialed twice." Don (gk), 201-523-0026. Due **today**.
+5. **Stanton Company REALTORS** — stage: proposal. 51d stale (last touch 2026-06-30). Sole proposal in pipeline; no ACV recorded. Direct: 917-536-8257 / office: 973-746-1313. Email: info@stantonrealtors.com. Highest urgency by stage × staleness.
+6. **Commonwealth Title - Monmouth Agency Inc** — stage: contacted, fit 40. Note (2026-06-30): "busy week with closings; left phone number for the owners to call next week." 51d since callback. Phone: 732-431-0540.
+7. **Tishler Realty Group** — stage: contacted, fit 44. Note (2026-07-14): "Pricilla - gk, Aaron will call back because she took down information." 37d, no follow-up logged. Phone: 732-739-0007.
+8. **Hudson Heritage Realty, Inc.** — stage: contacted, fit 50. Dialed again 2026-08-19: no answer. 21d since July 31 callback due. Email: Carole@HudsonHeritageRealty.com. Persistent no-answer — phone exhausted; switch to email.
+9. **Joyce Realty Corp** — stage: contacted, fit 48. Note 2026-07-30: "call tomorrow july 31." 21d overdue. Phone: 845-735-7100 / 914-393-0100. No email (do NOT use pete.sambets@randrealty.com).
+10. **Lette Management Group** — stage: contacted, fit 44, intent 10. Note 2026-08-19: "call later today 8/19/2026" — missed yesterday. Email: leads@lettegrp.com / phone: 518-952-0991.
+
+**Stale deals** — thresholds: Proposal >3d = stale; Contacted >7d = stale; Sourced backlog not tracked (awaiting first touch by design).
+
+- **Proposal (1):** Stanton Company REALTORS — 51d stale, no next_touch.
+- **Contacted:** ~157 of 169 are stale. The 2026-06-30 contact wave (57 days since the wave, 51d since last touch) accounts for the bulk. ~12 leads contacted 2026-08-19 are 1d old — NOT yet stale (<7d). No next_touch set on any deal in the pipeline. Structural gap unchanged — follow-up discipline is the lever.
+
+**Signal changes (1 since 2026-08-19 sweep):**
+
+1. **Brown Harris Stevens NJ - Hoboken** (note 2026-08-20) — fragment: "Good convo. Uses chatgpt, digital staging for sale rentals and property analysis etc. Wants lead gen because that's something they struggle with." First real conversation completed; explicit pain point surfaced (lead gen). DM: Richard Woodhold, 551-655-4130. Move this deal to proposal-prep — the pain is named, the ask is clear.
+
+---
+## 2026-08-22 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 0 explicit `next_touch` dates set. Top 10 by stage weight × days overdue. Four are time-pinned calls that were due 2026-08-20 and have lapsed:
+
+1. **Stanton Company REALTORS** — stage: proposal. 53d stale (last touch 2026-06-30). Sole proposal in pipeline; no ACV recorded. Direct: 917-536-8257 / office: 973-746-1313. Email: info@stantonrealtors.com. Highest urgency by stage × staleness.
+2. **Ed Ryan Real Estate Group** — stage: contacted, intent 45 (HOT). Pinned call: 2026-08-20 at 11am. Now 2d past. Paige Ryan (LIBOR board officer-elect), 631-745-7018. No email. No-website firm = purest no-tech account in pipeline.
+3. **Prime Mortgage Company** — stage: contacted, intent 8. Pinned call: 2026-08-20 at 11am. Now 2d past. Brian Chung, 201-482-8011 / brianchung@primemtgusa.com. Hayden is gk.
+4. **KZA Realty Group, Inc.** — stage: contacted, fit 40. Pinned call: "after 2pm 2026-08-20" (also ~51d since original 2026-07-02 callback). Now 2d past. Kathy Zamechansky, 347-386-9452.
+5. **Bond Street Mortgage LLC** — stage: contacted, fit 34. Pinned call: "in office tmr [2026-08-20]." Now 2d past. Don (gk), 201-523-0026.
+6. **Lette Management Group** — stage: contacted, fit 44, intent 10. Pinned callback: "later today 8/19/2026" — missed 3d ago. Email: leads@lettegrp.com / phone: 518-952-0991.
+7. **Commonwealth Title - Monmouth Agency Inc** — stage: contacted, fit 40. Note (2026-06-30): "busy week with closings; left phone number for the owners to call next week." 53d since callback left. Phone: 732-431-0540.
+8. **Tishler Realty Group** — stage: contacted, fit 44. Note (2026-07-14): "Pricilla - gk, Aaron will call back because she took down information." ~39d, no follow-up logged. Phone: 732-739-0007.
+9. **Hudson Heritage Realty, Inc.** — stage: contacted, fit 50. Phone exhausted (dialed 2026-07-30, 2026-08-19 — persistent no-answer). 23d overdue on 7/31 callback. Switch to email: Carole@HudsonHeritageRealty.com.
+10. **Joyce Realty Corp** — stage: contacted, fit 48. 23d overdue on 7/31 callback. Phone: 845-735-7100 / 914-393-0100. No email (do NOT use pete.sambets@randrealty.com — competitor address).
+
+**Stale deals** — thresholds applied: Proposal >3d = stale; Contacted >7d = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Proposal (1):** Stanton Company REALTORS — 53d stale, no next_touch.
+- **Contacted (169 total):** ~159 of 169 are stale. The 2026-06-30 contact wave accounts for the bulk (53d stale). ~10 leads contacted 2026-08-19 are 3d old — NOT yet stale (<7d). No next_touch set on any deal in the pipeline. Structural gap unchanged — follow-up discipline is the lever.
+
+**Signal changes (0 since 2026-08-20 sweep):**
+
+No deals in the contacted or proposal pool updated 2026-08-20 through 2026-08-22 with prospect-side signals. Log activity (2026-08-22) is exclusively agent-drafted outbound sequences (HomeQuest, Wardell, KW Park Views, Blue Island, Giner, Veno, Hometown) — no prospect replies, no objections, no new "not now." Inbox contains only README. Brown Harris Stevens (pain: lead gen, DM: Richard Woodhold 551-655-4130) was already captured in the 2026-08-20 sweep; still unactioned as of today.
+
+---
+## 2026-08-23 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 0 explicit `next_touch` dates set on any deal. Top 10 by stage weight × days overdue (proposal = 2×; contacted = 1×; days from last implied-callback note):
+
+1. **Stanton Company REALTORS** — stage: proposal. 54d stale (last touch 2026-06-30). Sole proposal in pipeline; no ACV recorded. Direct: 917-536-8257 / office: 973-746-1313. Email: info@stantonrealtors.com. Highest urgency by stage × staleness.
+2. **Ed Ryan Real Estate Group** — stage: contacted, intent 45 (HOT — highest in pipeline). Pinned call: 2026-08-20 at 11am. Now 3d overdue. No log entry confirming call happened. Paige Ryan (LIBOR 2027 Secretary/Treasurer-elect, broker officer), 631-745-7018. No email on file.
+3. **Lette Management Group** — stage: contacted, fit 44, intent 10. Pinned callback: "call later today 8/19/2026." Now 4d overdue. Email: leads@lettegrp.com / phone: 518-952-0991.
+4. **KZA Realty Group, Inc.** — stage: contacted, fit 40. Callback request logged 2026-07-02 (~52d overdue); repinned "after 2pm 2026-08-20" — now 3d past pin. Kathy Zamechansky, cell 347-386-9452 (direct).
+5. **Commonwealth Title - Monmouth Agency Inc** — stage: contacted, fit 40. Note 2026-06-30: "Kathy gk, busy week with closings; left phone number for the owners to call next week." ~47d since implied callback date (~2026-07-07). Phone: 732-431-0540.
+6. **Tishler Realty Group** — stage: contacted, fit 44. Note 2026-07-14: "Pricilla - gk, Aaron will call back because she took down information." ~40d no follow-up logged. Phone: 732-739-0007.
+7. **Hudson Heritage Realty, Inc.** — stage: contacted, fit 50. Callback due 2026-07-31; dialed again 2026-08-19 — no answer both times. Phone exhausted. 24d overdue. Switch to email: Carole@HudsonHeritageRealty.com.
+8. **Joyce Realty Corp** — stage: contacted, fit 48. Callback due 2026-07-31. 24d overdue. Phone: 845-735-7100 / 914-393-0100. No email on file (do NOT use pete.sambets@randrealty.com — competitor address).
+9. **Prime Mortgage Company** — stage: contacted, fit 40, intent 8. Pinned call: 2026-08-20 at 11am. Now 3d overdue. No log entry confirming call happened. Brian Chung, 201-482-8011 / brianchung@primemtgusa.com. Hayden is gk.
+10. **Bond Street Mortgage LLC** — stage: contacted, fit 34. Pinned call: "in office 2026-08-20." Now 3d overdue. Don (gk), 201-523-0026.
+
+**Stale deals** — thresholds applied: Proposal >3d = stale; Contacted >7d = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Proposal (1):** Stanton Company REALTORS — 54d stale, no next_touch.
+- **Contacted (149 of 169):** ~149 deals are stale. The 2026-06-30 contact wave (157 deals) accounts for the bulk at 54d stale. ~20 leads contacted 2026-08-19 are 4d old — NOT yet stale (<7d). No next_touch set on any deal in the pipeline. Structural gap unchanged — follow-up discipline is the lever.
+
+**Signal changes (0 since 2026-08-22 sweep):**
+
+No log entries for 2026-08-23 in the contacted/proposal pool. Last log activity (2026-08-22) was exclusively agent-drafted outbound sequences — no prospect replies, no objections, no budget cycles named, no explicit "not now." Inbox empty (README only).
+
+Carried-forward unactioned signal: **Brown Harris Stevens NJ - Hoboken** (Richard Woodhold, 551-655-4130) — pain explicitly named 2026-08-20: "Wants lead gen because that's something they struggle with." No proposal follow-up logged as of today. Proposal-ready.
+
+Upcoming pinned callbacks (not yet overdue): **Keller Williams Park Views** — August 24 ("Keith will hopefully be there"), phone 201-939-0050. **Hometown Title Agency LLC** — August 24/25 (Lenin Paredes back in office), email lparedes@hometowntitlenj.com (pattern-inferred, unverified), phone 856-848-3330 listed on board but verify via Lenin's profile.
+- 2026-08-24 10:35 | [Context from areas/auctus/lambo/state.md]
+- 2026-06-12 10:24 | full mailboxes a | slug: context-from-areasauctuslambostatemd-2026-06-12
+
+---
+## 2026-08-24 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 0 explicit `next_touch` dates set on any deal. Two callbacks are pinned to TODAY from prior notes; those lead the list. Top 10 by stage weight × days overdue:
+
+1. **Keller Williams Park Views (Secaucus MC)** — stage: contacted, intent 9 (hiring_ops). Note 2026-08-19: "Spoke to Rosele gk, passing info to Keith. Call August 24, Keith will hopefully be there." DUE TODAY. Keith Duffy, 201-939-0050 / keith.duffy@kw.com.
+2. **Hometown Title Agency LLC** — stage: contacted. Note 2026-08-19: "Lenin was in a meeting left voicemail. best way to reach Lenin would be email but he will be back in the office August 24/25." DUE TODAY. Lenin Paredes, phone 908-469-8441. Email lparedes@hometowntitlenj.com (pattern-inferred, unverified — confirm via LinkedIn: linkedin.com/in/lenin-paredes-6704a348/).
+3. **Stanton Company REALTORS** — stage: proposal. 55d stale (last touch 2026-06-30). Sole proposal in pipeline; no ACV recorded. Direct: 917-536-8257 / office: 973-746-1313. Email: info@stantonrealtors.com. Highest urgency by stage × staleness.
+4. **Ed Ryan Real Estate Group** — stage: contacted, intent 45 (HOT — highest in pipeline). Pinned call: 2026-08-20 at 11am. Now 4d overdue; no log entry confirming call completed. Paige Ryan (LIBOR 2027 Secretary/Treasurer-elect), 631-745-7018. No email on file.
+5. **Lette Management Group** — stage: contacted, fit 44, intent 10. Note 2026-08-19: "call later today 8/19/2026." Now 5d overdue. Email: leads@lettegrp.com / phone: 518-952-0991.
+6. **KZA Realty Group, Inc.** — stage: contacted, fit 40. Callback repinned "after 2pm 2026-08-20" (now 4d past pin); original request 2026-07-02 (~53d overdue). Kathy Zamechansky, cell 347-386-9452 (direct).
+7. **Commonwealth Title - Monmouth Agency Inc** — stage: contacted, fit 40. Note 2026-06-30: "Kathy gk, busy week with closings; left phone number for the owners to call next week." ~54d since implied callback (~2026-07-07). Phone: 732-431-0540.
+8. **Tishler Realty Group** — stage: contacted, fit 44. Note 2026-07-14: "Pricilla - gk, Aaron will call back because she took down information." ~41d, no follow-up logged. Phone: 732-739-0007.
+9. **Hudson Heritage Realty, Inc.** — stage: contacted, fit 50. Phone exhausted (dialed 2026-07-30, 2026-08-19 — persistent no-answer). Callback due 2026-07-31 = 24d overdue. Switch to email: Carole@HudsonHeritageRealty.com.
+10. **Joyce Realty Corp** — stage: contacted, fit 48. Callback due 2026-07-31 = 24d overdue. Phone: 845-735-7100 / 914-393-0100. No email (do NOT use pete.sambets@randrealty.com — competitor address).
+
+**Stale deals** — thresholds applied: Proposal >3d = stale; Contacted >7d = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Proposal (1):** Stanton Company REALTORS — 55d stale, no next_touch.
+- **Contacted (~159 of 169):** ~159 deals are stale. The 2026-06-30 contact wave (157 deals) accounts for the bulk at 55d stale. ~10 leads contacted 2026-08-19 are 5d old — NOT yet stale (<7d). No next_touch set on any deal in the pipeline. Structural gap unchanged — follow-up discipline is the lever.
+
+**Signal changes (0 new since 2026-08-23 sweep):**
+
+No deals in the contacted or proposal pool have been updated 2026-08-23 or 2026-08-24. The most recent prospect-side update remains 2026-08-20 (Brown Harris Stevens NJ - Hoboken). Carried-forward unactioned signal:
+
+1. **Brown Harris Stevens NJ - Hoboken** (note 2026-08-20) — fragment: "Good convo. Uses chatgpt, digital staging for sale rentals and property analysis etc. Wants lead gen because that's something they struggle with." Richard Woodhold, 551-655-4130. Pain explicitly named; no proposal follow-up logged as of today. Proposal-ready.
+
+No new objections, budget cycles named, decision-maker changes, or explicit "not now" in the contacted or proposal pools since the 2026-08-23 sweep. Inbox contains only README.

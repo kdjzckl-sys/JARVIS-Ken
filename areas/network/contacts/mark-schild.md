@@ -14,7 +14,7 @@ last_touch: ""
 next_touch: 2026-09-28
 priority: high
 pirate_overlap: false
-blocked_by: hongfei-frank-tang.md
+blocked_by: xiaoqing-eleanor-xu.md
 source_urls:
   - https://www.shu.edu/finance/faculty.html
 ---
@@ -48,7 +48,7 @@ in senior year, which is exactly when the letters and the nominations happen.
 
 ## ⚠ HARD GATE — blocked behind hongfei-frank-tang.md, no draft written
 
-**`blocked_by: hongfei-frank-tang.md`. This is deliberate under-writing, not an
+**`blocked_by: xiaoqing-eleanor-xu.md`** *(repointed 2026-08-23 — see Touchpoints; the block was `hongfei-frank-tang.md` until Tang was de-staged on 2026-08-22 and stopped holding the Stillman Finance door)*. **This is deliberate under-writing, not an
 omission.**
 
 Four Seton Hall faculty and staff contacts entered this CRM on the same day
@@ -75,6 +75,8 @@ roughly four weeks behind Tang.
 ## Touchpoints
 
 - 2026-07-31 — Sourced by extro from the Seton Hall Department of Finance faculty page. No contact. Gated behind hongfei-frank-tang.md, first touch staged for 2026-09-28.
+
+- 2026-08-23 — **SEAT RE-VERIFIED first-party, HELD, and the blocker was repaired.** `shu.edu/finance/faculty.html`, retrieved 2026-08-23: **"Associate Dean for Student Success and Instructor of Finance"** — verbatim, unchanged since sourcing on 2026-07-31. **Repair: `blocked_by` repointed `hongfei-frank-tang.md` → `xiaoqing-eleanor-xu.md`.** Tang was de-staged on 2026-08-22 when he was found not to be Department Chair, which left this file blocked behind a door nobody holds — the block would have read as satisfied by a file that is itself shelved. Xu holds the Stillman Finance door now (sends 2026-08-31), so the block points at her. **Nothing invented, nothing retrieved beyond the faculty page; the intent of the original block — one door into the Department of Finance — is preserved exactly.** ⚠ **This file remains `blocked_by:` AND staged (2026-09-28) at the same time**, which is the board-wide contradiction found on six files this pass. Left as-is deliberately: resolving it is Kenneth's call, not extro's. No contact.
 
 ## Notes
 

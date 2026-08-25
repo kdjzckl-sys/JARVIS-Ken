@@ -1,0 +1,19 @@
+{
+ "aesthetic": "hybrid PS1-form / premium cinematic grade",
+ "world": "astra",
+ "accent": "#9D7FFF",
+ "model": "@cf/black-forest-labs/flux-1-schnell",
+ "provider": "cloudflare workers ai",
+ "licence": "Apache-2.0 (commercial-safe)",
+ "size": "1024x1024 generated, padded upward to 1216x1824",
+ "reproducible": false,
+ "note": "Cloudflare accepts prompt only -- no seed, no width/height. These outputs cannot be regenerated identically. Keep them.",
+ "spec": "areas/learning/altego-ui/art-spec.md",
+ "archetypes": {
+  "lover": {
+   "file": "lov-c3/lover.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, two faceless polygonal figures leaning toward a single small point of light between them, a narrow beam rising straight up from that point into the dark, the two figures are low in the frame and clearly separate, never touching and never merging, the light rises between them, the topmost part of the image pure black, no scenery, no walls, no horizon line, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  }
+ }
+}

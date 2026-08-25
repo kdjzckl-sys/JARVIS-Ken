@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,600 a month — what an ambulance billing company loses manually reconciling trip documentation, insurance pre-authorization status, and denied-claim appeals across 3 payers.",
+  "stat": {
+    "value": "$4,600/mo",
+    "label": "Trip doc + pre-auth reconciliation — trips coded late, denials not worked, payer portals checked one by one",
+    "imagePrompt": "dark cinematic close-up of medical billing documents and a laptop screen displaying claim data, dim cool blue overhead lighting, no people, minimal"
+  },
+  "outro": "Comment the insurance step your billing team manually tracks between the trip and the payment. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a payer problem. They had a documentation seam.\nEvery trip lived in a different system — CAD, billing software, payer portal. Denials sat until someone manually worked the queue.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#ambulancebilling",
+    "#medicalbilling",
+    "#EMS",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

@@ -90,3 +90,87 @@ _maybach update 2026-07-29 (W31 rollup)_
 - **The moat is DISTRIBUTION, not the feature** — bugatti (verification commoditized/free) and ferrari (the entire verified-accountability cohort has ZERO content operation) converged on this independently from opposite ends. Everyone who can build the feature cannot market it; nobody who can market has built it.
 - **Group-routed forfeited stake is the one unbuilt mechanic** across the whole 07-28 sweep, and the only one that gets stronger with real identity + real relationships — i.e. the one an indie dev with no audience cannot bootstrap.
 - **Brotherhood share artifact:** carries an invite with a RELATIONSHIP in it, visual/exportable/dated, fires on every kept commitment. Not a "Wrapped." (Finch ships no share artifact at 2M DAU; a bare friend code propagates anyway.)
+
+---
+
+_ui learning layer opened 2026-08-22_
+
+## UI design lane (new)
+
+Alt. Ego now has a dedicated UI learning layer at `areas/learning/altego-ui/`
+— parallel to the vision lane, separate from the marketing chain (ferrari /
+midas / pagani). It owns the PRODUCT surfaces, not the content.
+
+- `principles.md` — the vision spec. Four locks from Kenneth (2026-08-22):
+  **cinematic world** feel · **three genuinely distinct worlds** · **moderate
+  motion, CSS only, no WebGL** · **web app first** (`alt-ego-app.html`).
+  Every UI decision checks against this file.
+- `queue.md` — ranked study targets. `sources.md` — the sweep list.
+  `pattern-library.jsonl` — append-only UI findings (4 seeded).
+- `state.md` — run log.
+
+**P0 type drift — RESOLVED 2026-08-22.** The site and app were shipping two
+type systems (`index.html` = Fraunces + Space Grotesk; `alt-ego-app.html` =
+Cormorant Garamond + Inter Tight). Measured all candidates at 17px on void:
+**Cormorant Garamond fails** — 0.67px hairlines and the smallest x-height in the
+field (6.67px vs Inter Tight's 9.33px). **Decision: Fraunces display + Inter
+Tight body, one system, nothing below weight 400 for running text.** Space
+Grotesk retires. See `areas/learning/altego-ui/type-decision.md`. Migration not
+yet applied to the app.
+
+**P0 environment plates — CONDITIONAL PASS 2026-08-22.** Three-layer CSS
+parallax works with no WebGL, no ML segmentation, and no alpha in the source —
+soft band masks plus a ~6% background upscale. Verified on a real render.
+**But only 4 of 12 portraits can feed it** (sovereign, creator, caregiver,
+lover); the other 8 produce ghosting or visible seams. The set was generated
+without a spec — 5 dark grounds, 4 mid, 3 light-mode, subject footprint 26–84%.
+Written up as `areas/learning/altego-ui/art-spec.md` with a deterministic
+build-time gate (`platability-gate.py`).
+
+**Two open calls for Kenneth:**
+- Regenerate all 12 portraits to the art spec, or ship the 4 that pass and
+  design the Astra reveal around a smaller cast.
+- Does hue encode the ARCHETYPE or the WORLD? It can't do both — and today 8 of
+  12 portraits wear solar, which is Brotherhood's accent, so most of Astra's
+  cast is in another world's colour.
+
+
+---
+
+_ui learning layer update 2026-08-24_
+
+## P0 type drift — CLOSED (was "decided 08-22, not applied")
+
+Both surfaces now run **one type system**: Fraunces display + Inter Tight body,
+loaded from one identical variable-range font URL, with `--display` and
+`--serif` aliased to the same face in each file so neither can silently drift
+again. Cormorant Garamond is gone; Space Grotesk retires. 16 running-text rules
+that sat below weight 400 on void were raised.
+
+Measured before it was applied, and the two swaps turned out to be opposites:
+the site's Space Grotesk → Inter Tight is free (15% larger x-height and **12%
+narrower** lines), while the app's Cormorant → Fraunces costs **+22% line
+length** at the same font-size. Verified in a real browser against a
+byte-for-byte pre-migration baseline served beside it — 87 leaf text nodes,
+87/87 matched, at 1036px and 414px. **Nothing clips.** Three elements re-wrap.
+
+Unplanned result: the before/after shows Cormorant gave display and body the
+same visual weight, so nothing read as a title. A decision taken purely on
+hairline legibility bought lock 1 ("cinematic world") as a side effect.
+
+## Two calls for Kenneth (both want an eye, not a measurement)
+
+- **The reveal's essence line** now runs 3 lines instead of 2. Nothing breaks —
+  it is a pacing change on the payoff screen, caused by a type decision, which
+  is the wrong reason to change how the reveal reads. One line restores it.
+- **Palette values are still split.** The type tokens are consolidated; the
+  colour tokens are not. `pearl` is 148° apart between the two files (warm cream
+  vs cool lavender-white) and `void` is violet-tinted in the app, neutral on the
+  site. Deliberately left alone — `tokens-actual.md` calls this a brand call,
+  and unifying it silently would settle it by refactor.
+
+Still open from 08-22, unchanged: regenerate-vs-ship-4 on the archetype cast is
+now moot (12/12 shipped since), but **does hue encode the archetype or the
+world?** is not — two crowns still wear Brotherhood's gold inside Astra's cast.
+
+Detail: `areas/learning/altego-ui/type-decision.md` (§ Applied — 2026-08-24).

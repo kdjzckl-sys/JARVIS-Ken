@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$5,900 a month — what a regional auto auction loses manually reconciling title status, transport release holds, and buyer fee collection across a 400-unit weekly sale.",
+  "stat": {
+    "value": "$5,900/mo",
+    "label": "Auto auction title + transport + buyer fee reconciliation — title status updated by hand per sale, transport holds cleared manually after title confirmation, buyer fees recalculated on conditional titles",
+    "imagePrompt": "dark cinematic auto auction lane office at night with stacked title folders and a monitor showing vehicle status data, cool industrial overhead lighting, no people, minimal"
+  },
+  "outro": "Comment the step your auction tracks manually between the sale close and the buyer driving off the lot. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought the delay was the DMV. It was the title-to-transport release seam.\nEvery conditional title held a transport order. Every hold was cleared by calling the title clerk. Buyer fees got recalculated after the fact on a spreadsheet.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#autoauction",
+    "#vehicleremarking",
+    "#dealeroperations",
+    "#automotiveops",
+    "#agenticAI"
+  ]
+}

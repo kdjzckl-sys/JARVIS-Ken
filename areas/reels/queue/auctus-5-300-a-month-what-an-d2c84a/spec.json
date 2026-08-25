@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$5,300 a month — what an ABA therapy clinic loses manually reconciling insurance prior-auth renewals against active session counts, billed units, and payer EOB postings.",
+  "stat": {
+    "value": "$5,300/mo",
+    "label": "ABA therapy billing seam — prior-auth renewals tracked in spreadsheets, billed units crossed against session logs by hand, EOB variances surfaced days after the denial window",
+    "imagePrompt": "dark cinematic behavioral health clinic with stacked therapy session folders and an insurance portal screen on a desk, moody overhead lighting, no people, minimal"
+  },
+  "outro": "Comment the insurance billing step your clinic reconciles by hand each week. I'll name the seam, the three handoffs it breaks, and the agent that closes it. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a billing lag. They had an auth-to-session seam.\nEvery prior-auth renewal required a manual session-count pull. Every billed unit had to be crossed against a therapy log. EOB variances surfaced days after the denial window closed.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#ABAtherapy",
+    "#behavioralhealth",
+    "#medicalBilling",
+    "#healthcareops",
+    "#agenticAI"
+  ]
+}

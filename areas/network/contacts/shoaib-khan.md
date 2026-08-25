@@ -14,6 +14,7 @@ last_touch: ""
 next_touch: ""
 priority: medium
 pirate_overlap: false
+blocked_by: bad-trade-cold
 source_urls:
   - https://www.nj.gov/treasury/doinvest/
   - https://www.nj.gov/treasury/doinvest/stateinvestments.shtml

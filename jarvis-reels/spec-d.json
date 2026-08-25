@@ -1,21 +1,15 @@
 {
   "brand": "auctus",
   "template": "stat",
-  "hook": "$6,800 a month — what a third-party claims administrator spends manually tracking field supplement approvals, carrier audit requests, and final settlement sign-offs across its open file inventory.",
+  "hook": "$3,900 a month — what a community college loses manually reconciling dual enrollment tuition billing against high school district invoices, financial aid awards, and mid-term headcount changes each term.",
   "stat": {
-    "value": "$6,800/mo",
-    "label": "Claims file settlement tracking — supplement approvals, carrier audit responses, and settlement confirmations manually managed across the open file inventory",
-    "imagePrompt": "dark cinematic overhead of a stack of insurance claim folders on a matte desk, single narrow spotlight, no people, minimal"
+    "value": "$3,900/mo",
+    "label": "Dual enrollment billing seam — district invoices reconciled against SIS headcount by hand, FA awards crossed against billed amounts manually, mid-term add/drops reopened every submitted invoice",
+    "imagePrompt": "dark cinematic college administrative office with stacked dual enrollment billing reports and a student information system on screen, moody overhead lighting, no people, minimal"
   },
-  "outro": "Comment the claims step or carrier approval your adjusters manually check to find where a file is stuck. I'll name the seam. (//workflow)",
+  "outro": "Comment the enrollment billing step your institution reconciles manually each term. I'll name the seam, the three data handoffs it breaks, and the agent that closes it. (//workflow)",
   "kicker": "Auctus Systems & Ops",
   "secondsPerCard": 5,
-  "caption": "They thought they had a capacity problem. They had a file-tracking seam.\nEvery open claim had a different approval status across three carrier portals. Nobody could see the bottleneck until a check was already late.\n→ @auctussystemsandops",
-  "hashtags": [
-    "#insuranceclaims",
-    "#tpa",
-    "#claimsmanagement",
-    "#opsautomation",
-    "#agenticAI"
-  ]
+  "caption": "They thought they had an enrollment problem. They had a billing-headcount seam.\nEvery dual enrollment invoice required a manual headcount pull from the SIS. Financial aid awards had to be crossed against billed tuition by hand. Mid-term adds and drops reopened invoices that were already submitted.\n→ @auctussystemsandops",
+  "hashtags": ["#highereducation", "#dualenrollment", "#highedops", "#communityCollege", "#agenticAI"]
 }

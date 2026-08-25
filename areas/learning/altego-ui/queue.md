@@ -1,0 +1,60 @@
+# Alt. Ego UI — study queue
+
+> One study target per line, ranked. Top uncommented line goes next.
+> Consumed entries get `# `-commented with a `[done YYYY-MM-DD]` stamp.
+> In lane: UI/UX/visual craft for the Alt. Ego product surfaces ONLY.
+> Out of lane: marketing creative (that's ferrari/midas), competitor GTM
+> (bugatti), video production (pagani). If a find is about how a competitor
+> *markets*, it belongs in `areas/alt-ego/pattern-library.jsonl`, not here.
+
+## P0 — blocks everything downstream
+
+# Environment-plate pipeline: can archetype-art be split into 3 parallax layers reliably and free?  [done 2026-08-22 - CONDITIONAL PASS: technique works, 4/12 art qualifies. See art-spec.md]
+
+# Type system decision for the app: Fraunces vs Cormorant Garamond vs a third.  [done 2026-08-22 - DECIDED: Fraunces + Inter Tight. Cormorant fails. See type-decision.md]
+
+# Archetype set regenerated to spec.  [done 2026-08-23 - 12/12 in portraits-v5/, 11/12 on the raw generated region. Cloudflare Workers AI. See regen-status.md]
+
+# Wire the archetype art into the app.  [done 2026-08-23 - three surfaces live: reveal ambient layer, Astra/Archetypes tile on primary + secondary, nav avatar. `assets/archetypes/` + ARCHETYPE_ART_FOCUS in the app. See wiring-notes.md]
+
+# Recompose `explorer`.  [done 2026-08-23 - was the only archetype showing nothing above the phone panel. Regenerated with a per-archetype FRAMES override (the shared FRAME forbids the high light it needed); kept exp-take2. Focus .75 -> .66. Now mid-pack at meanL 12.6 in the visible band, though as a soft haze rather than a hard shape - lit% is still 0.0 at a 25/255 threshold.]
+
+# Recompose `lover`.  [done 2026-08-23 - was meanL 1.0 / 0.51% bright above the phone panel. Four variants: A tall column, B heart outline (rejected outright - Valentine cards on lit stage sets, wrong register and they broke the void), C v5's composition with a narrow rising beam (right image, still only 0.34% bright), D the same beam made brilliant. Kept lov-d3: bgL 0.0, 4.89% bright, above warrior's 2.09%. Focus .67 -> .72.]
+
+# Phone-panel sweep closed.  [2026-08-23 - all twelve now put something in the band above the panel. `explorer` (12.6/0.00%), `hero` (25.2/0.00%) and `innocent` (13.5/0.13%) carry broad glows rather than bright shapes, which is a legitimate second way to read; none are blank. Re-measure with BOTH mean and >120 coverage if the frame scaling or the panel position ever changes.]
+
+Gold, still open. Two crowns (`sovereign`, `rebel`) carry gold -- Brotherhood's accent inside Astra's cast. The v6 `sage` dropped the gold lantern, so this is down from three surfaces to two.
+
+Shadow-archetype art. The twelve shadows (Tyrant, Cynic, Destroyer...) have never been generated, so the shadow card in Astra/Archetypes is the one deliberately art-less surface. Decide whether they get their own cast or stay type-only.
+
+# Apply the type decision.  [done 2026-08-24 - Fraunces + Inter Tight on BOTH surfaces, one identical variable-range font URL, `--display`/`--serif` aliased so neither file can drift again. 16 sub-400 running-text rules raised. Measured first (`swap-delta.py`): the site's sans swap is free (12% NARROWER), the app's serif swap costs +22% line length. Verified against a served pre-migration baseline: 87/87 nodes, zero clipping at 1036px and 414px, 3 re-wraps. Detector proved by canary. See type-decision.md.]
+
+Reveal essence line rhythm - KENNETH'S EYE. `.reveal-essence` went 2 lines -> 3 as a side effect of the type swap. Nothing clips; it is a pacing change on the payoff screen, not a bug. Restore with `font-size: clamp(16px, 2.2vw, 21px)` (the measured x0.875) or accept the new rhythm. Do not decide this from a measurement - look at the reveal.
+
+Palette token values, still split. The type tokens are now consolidated; the COLOUR tokens are not. `index.html` and `alt-ego-app.html` still ship different values for the same roles - `pearl` is 148 degrees apart (warm cream vs cool lavender-white), `void` is violet-tinted in the app and neutral on the site. `tokens-actual.md` flags this as a brand call, not a bug to patch silently, so it was deliberately left alone. This is the remaining half of migration step 5.
+
+## P1 — the three registers
+
+Game UI Database sweep: pull 20–30 screens matching each of the three registers (observatory / instrument / arena). Filter by aesthetic + hex against #9d8cff, #67d3ea, #dcb26f. Extract the *rules* that make each world legible as itself — not the palette, the rules.
+
+Diegetic framing for Astra: study Death Stranding's cuff-link pattern via Interface In Game. Question to answer — what is Alt. Ego's diegetic object? The thing the user looks *at* that makes the interface exist. Astra's reveal has no physical anchor right now and that is why it reads as a webpage.
+
+Reveal-sequence teardown: Mobbin Flows on result-reveal sequences (personality, health, finance onboarding). Specifically the pacing of anticipation — how long the build, how the payload lands, what is withheld. Note: a direct web sweep for this returned nothing usable; it has to come from watching real flows, not from articles.
+
+## P2 — technique, once the registers are set
+
+Grain + depth stack: build one reusable layer recipe (feTurbulence grain → gradient field → vignette mask → parallax transform) as a testable component. Measure paint cost on a mid-tier Android through Capacitor before it goes near a real screen.
+
+View Transitions API for world-to-world travel: crossing between Astra / Higher-Self / Brotherhood is the single most important motion in the app under lock 2. Verify current cross-document support and the Firefox flag state firsthand — do not trust a 2026 blog post about browser support.
+
+Scroll-driven animations for the Astra reveal scroll: replace any JS scroll listener with `view-timeline`. Compositor-run matters more on Capacitor than on desktop.
+
+## P3 — surfaces, once the system exists
+
+Higher-Self instrument register: what a commitment / streak / course-progress screen looks like with finance-native restraint and zero gamification texture. Hard constraint — no confetti, no emoji, no cartoon mascot. The whole category does the opposite, which is the opening.
+
+Brotherhood's two status axes: give visual form to one rank earned by performing and one title earned by carrying someone. Unbuilt across the entire competitor cohort (Ferrari, 2026-07-28). Design problem: the carrying-title must read as *higher* status than the performance rank, or nobody carries.
+
+Brotherhood share artifact: visual, exportable, dated, fires on every kept commitment, carries a relationship in it. Explicitly NOT a Wrapped. Constraint set from the Finch negative result (Ferrari, 2026-07-28).
+
+Empty and losing states: the member who is currently behind is the one who churns. Every competitor designs the winning state. Design the losing one first.

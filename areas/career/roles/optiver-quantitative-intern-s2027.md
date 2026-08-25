@@ -202,3 +202,4 @@ https://www.optiver.com/join-us/jobs/institutional-sales-and-trading/austin/quan
   **Still deferred pending `belfort`** - and that deferral matters more now that the sophomore
   carve-out is known not to replicate across Optiver's own board. An unprepared attempt closes
   this door until ~April 2027.
+- 2026-08-24 - Re-verified LIVE first-party. **Eligibility unchanged and re-quoted verbatim: "Expected graduation between December 2027 and June 2029, with sophomore standing or higher."** The sophomore carve-out holds for a fourth consecutive pass and remains **one requisition, not a pattern.** No application deadline stated. Apply URL re-read and **CONFIRMED CORRECT** (`.../quantitative-intern-summer-2027/apply`) - it was already the application path rather than the posting path. Score unchanged at **79**; still deferred pending `belfort`, because the 8-month cool-off means an unprepared attempt closes this until ~April 2027.

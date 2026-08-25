@@ -4,3 +4,4 @@
 - 2026-07-06 11:05 | Draft compliant SMS follow-ups ONLY for dyno-cleared leads in the attached routi | slug: draft-compliant-sms-follow-ups-only-for-dyno-cle
 - 2026-08-16 | Permit-sweep cohort 08-12/08-15 (22-24 leads) — routed.spark=0, sms_consent field absent from all per_lead records, zero drafts produced. Consent gap flagged to dyno: per_lead schema needs sms_consent key. Prior touches (cruise/apex) not yet sent so early-touch condition also unmet. | slug: 2026-08-16-permit-sweep-cohort-routing-check
 - 2026-08-16 22:45 | Draft compliant SMS follow-ups ONLY for dyno-cleared leads in the attached routi | slug: draft-compliant-sms-follow-ups-only-for-dyno-cle
+- 2026-08-22 10:56 | Draft compliant SMS follow-ups ONLY for dyno-cleared leads in the attached routi | slug: draft-compliant-sms-follow-ups-only-for-dyno-cle

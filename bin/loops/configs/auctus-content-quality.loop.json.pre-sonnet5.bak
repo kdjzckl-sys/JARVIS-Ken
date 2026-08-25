@@ -1,0 +1,16 @@
+{
+    "model":  "claude-sonnet-4-6",
+    "gate":  {
+                 "name":  "auctus-content-quality",
+                 "cmd":  "powershell -NoProfile -ExecutionPolicy Bypass -File bin/loops/gates/eval-gate.ps1 -Artifact areas/content/auctus/drafts/post.md -Rubric bin/loops/rubrics/aston-content.rubric.json -Model sonnet -MaxAgeHours 20"
+             },
+    "projectDir":  "C:\\Users\\lionelke\\Downloads\\JARVIS",
+    "maxIters":  6,
+    "promptTemplate":  "Act as the {agent} subagent (see .claude/agents/{agent}.md). FIRST, if they exist, read your lessons ledgers bin/loops/lessons/auctus-content-quality.md and bin/loops/lessons/aston-content.md and APPLY them - they are hard-won rules from past runs; do not relearn what they already teach. Then read {goalFile} (the goal + its checklist). Latest gate (authoritative): {gate}. Make ONE verified increment toward the FIRST unchecked objective, confirm it yourself, check that box off in {goalFile} only if it is truly done, then stop. Never auto-send anything. If blocked by something only Kenneth can do, note it in the file and stop.",
+    "agent":  "aston",
+    "gitCheckpoint":  false,
+    "goalFile":  "goals/auctus-content-quality.md",
+    "planFile":  "goals/auctus-content-quality.md",
+    "requirePlanComplete":  false,
+    "maxUsd":  5
+}

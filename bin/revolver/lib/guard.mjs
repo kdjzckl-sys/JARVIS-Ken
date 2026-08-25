@@ -65,6 +65,19 @@ const RULES = [
   { id: 'pii.address',       severity: 'block', re: /\b\d{1,6}\s+[A-Z][A-Za-z.'-]+(?:\s+[A-Z][A-Za-z.'-]+)*\s+(?:St|Street|Ave|Avenue|Rd|Road|Blvd|Dr|Drive|Ln|Lane|Way|Ct|Court|Pl|Place|Pkwy|Hwy)\b\.?/g, why: 'street address' },
   { id: 'pii.card',          severity: 'block', re: /\b(?:\d[ -]?){13,19}\b/g,                    why: 'payment-card-shaped number' },
 
+  // --- identity by SHAPE, not by name (Ultron P1-1 residual) --------------
+  // lib/denylist.mjs covers every entity already filed in areas/network/ and
+  // the pipeline store. It cannot cover a prospect sourced ten minutes ago and
+  // not yet written down -- which is exactly the payload a sourcing agent
+  // handles. These two rules catch the CONSTRUCTION rather than the name.
+  //
+  // Both are 'warn', on purpose. Blocking every "<Title Case> Group" would
+  // stop legitimate Class B market commentary, and a guard that blocks honest
+  // work gets switched off. Warn puts them in the ledger where a human can see
+  // the lane is carrying identity-shaped text, without breaking the lane.
+  { id: 'identity.role',     severity: 'warn',  re: /\b(?:owner|founder|co-?founder|ceo|cfo|coo|president|principal|partner|director|manager|dr\.?|doctor)\s+[A-Z][a-z'-]{1,20}(?:\s+[A-Z][a-z'-]{1,20}){0,2}\b/g, why: 'names a specific person by role (identity-shaped)' },
+  { id: 'identity.orgshape', severity: 'warn',  re: /\b(?:[A-Z][A-Za-z&.'-]{1,20}\s+){1,3}(?:Dental|Medical|Orthodontics?|Dermatology|Veterinary|Chiropractic|Optometry|Podiatry|Realty|Roofing|Plumbing|HVAC|Landscaping|Law|Legal|Accounting|Insurance|Group|Associates|Partners|Holdings|Practice|Clinic|Health|Wellness)\b(?:\s+(?:LLC|Inc\.?|PLLC|LLP|Ltd\.?))?/g, why: 'organization-shaped name (identity-shaped)' },
+
   // --- machine + repo identity -------------------------------------------
   { id: 'host.winpath',      severity: 'block', re: /[A-Za-z]:\\+Users\\+[A-Za-z0-9._-]+/g,       why: 'Windows user path (names the operator)' },
   { id: 'host.unixhome',     severity: 'block', re: /\/(?:home|Users)\/[A-Za-z0-9._-]+/g,          why: 'home directory path (names the operator)' },
@@ -243,7 +256,14 @@ export function scan(text, opts = {}) {
   }
 
   const rules = [...RULES];
-  const idRule = identityRule(opts.identityTerms || IDENTITY_TERMS_DEFAULT);
+  // Ultron P1-1: caller-supplied terms ADD to the static list, they do not
+  // replace it. Replacing was a footgun -- a caller passing the dynamic
+  // prospect denylist (lib/denylist.mjs) would silently drop every term naming
+  // Kenneth and his businesses, trading one blind spot for another. Pass
+  // opts.identityTermsOnly to deliberately override instead.
+  const idRule = identityRule(
+    opts.identityTermsOnly || [...IDENTITY_TERMS_DEFAULT, ...(opts.identityTerms || [])],
+  );
   if (idRule) rules.push(idRule);
 
   let scanViews;
@@ -269,7 +289,13 @@ export function scan(text, opts = {}) {
         seen.add(key);
 
         const finding = { rule: rule.id, why: rule.why, line: lineOf(view.text, m.index), view: view.tag, excerpt };
-        if (allow.has(rule.id)) warnings.push(finding);
+        // severity is not decorative. The RULES header says "severity: 'warn'
+        // is recorded in the ledger and lets it through" -- but until
+        // 2026-08-23 only the --allow set could produce a warning, so every
+        // 'warn' rule blocked instead. The header documented behaviour this
+        // loop never implemented. An explicit --allow still downgrades a
+        // block-severity rule, subject to isAllowlistable().
+        if (allow.has(rule.id) || rule.severity === 'warn') warnings.push(finding);
         else findings.push(finding);
         if (m[0].length === 0) rule.re.lastIndex++;
       }

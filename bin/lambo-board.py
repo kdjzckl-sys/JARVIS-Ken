@@ -67,11 +67,48 @@ MAX_STALE_LISTED = 10
 STAGE_URGENCY = {"negotiation": 300, "proposal": 200, "contacted": 0}
 
 
+INTENT_SCORES = REPO_ROOT / "areas" / "auctus" / "intent" / "scores.json"
+
+
 def load_deals() -> dict:
     # utf-8-sig: a PowerShell writer previously stamped a BOM onto this file and
     # a plain utf-8 read threw, which emptied the store and wiped phone_verified
     # on the CSV rebuild. Never read this file without stripping the BOM.
-    return json.loads(DEALS.read_text(encoding="utf-8-sig"))
+    data = json.loads(DEALS.read_text(encoding="utf-8-sig"))
+    return overlay_intent(data)
+
+
+def overlay_intent(data: dict) -> dict:
+    """Fold the intent layer's sidecar (bin/intent/) into the in-memory deals.
+
+    Display-only, exactly like the UI overlay in lib/intentScores.ts: it is never
+    written back. The sidecar exists because writing qual.intent into deals.json
+    makes the BMW ingest treat the deal as hand-qualified and stop refreshing it.
+
+    A missing, half-written, or malformed sidecar is a silent no-op -- the board
+    must render with no intent layer at all.
+    """
+    try:
+        scores = json.loads(INTENT_SCORES.read_text(encoding="utf-8-sig"))
+        leads = scores.get("leads") or {}
+    except Exception:
+        return data
+    for d in data.get("deals") or []:
+        row = leads.get(d.get("id"))
+        if not row or not row.get("intent"):
+            continue
+        q = d.get("qual") or {}
+        if q.get("intent"):
+            continue  # a human-set intent always wins
+        intent = int(row["intent"])
+        score = max(0, min(100, int(q.get("fit") or 0) + intent))
+        q["intent"] = intent
+        q["score"] = score
+        q["band"] = "hot" if score >= 70 else ("warm" if score >= 40 else "cold")
+        comps = row.get("components") or []
+        q["intent_top"] = comps[0]["type"] if comps else ""
+        d["qual"] = q
+    return data
 
 
 def parse_day(value: str | None) -> date | None:
@@ -106,7 +143,9 @@ def qual_label(deal: dict) -> str:
     band = q.get("band") or "?"
     if q.get("disqualified"):
         band = "DQ"
-    return f"{band} (fit {q.get('fit', 0)} / intent {q.get('intent', 0)})"
+    top = q.get("intent_top")
+    why = f" via {top}" if top and q.get("intent") else ""
+    return f"{band} (fit {q.get('fit', 0)} / intent {q.get('intent', 0)}{why})"
 
 
 def deal_line(deal: dict) -> str:

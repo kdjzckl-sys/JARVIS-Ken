@@ -1,0 +1,2434 @@
+[
+  {
+    "id": "bond-new-york",
+    "band": "warm"
+  },
+  {
+    "id": "core-real-estate",
+    "band": "warm"
+  },
+  {
+    "id": "nest-seekers-international",
+    "band": "cold"
+  },
+  {
+    "id": "the-modlin-group",
+    "band": "warm"
+  },
+  {
+    "id": "kleier-residential",
+    "band": "warm"
+  },
+  {
+    "id": "leslie-j-garfield-co",
+    "band": "warm"
+  },
+  {
+    "id": "real-new-york",
+    "band": "warm"
+  },
+  {
+    "id": "mns-real-estate",
+    "band": "warm"
+  },
+  {
+    "id": "platinum-forbes-global-properties",
+    "band": "warm"
+  },
+  {
+    "id": "bohemia-realty-group",
+    "band": "warm"
+  },
+  {
+    "id": "level-group",
+    "band": "warm"
+  },
+  {
+    "id": "sloane-square-nyc",
+    "band": "cold"
+  },
+  {
+    "id": "mirador-real-estate",
+    "band": "warm"
+  },
+  {
+    "id": "manhattan-boutique-real-estate",
+    "band": "cold"
+  },
+  {
+    "id": "exr",
+    "band": "cold"
+  },
+  {
+    "id": "coleman-real-estate",
+    "band": "warm"
+  },
+  {
+    "id": "olshan-realty",
+    "band": "warm"
+  },
+  {
+    "id": "highline-residential",
+    "band": "warm"
+  },
+  {
+    "id": "new-heights-realty",
+    "band": "warm"
+  },
+  {
+    "id": "living-new-york",
+    "band": "warm"
+  },
+  {
+    "id": "value-companies-inc",
+    "band": "warm"
+  },
+  {
+    "id": "top-vine-mortgage-services-llc",
+    "band": "cold"
+  },
+  {
+    "id": "brightwire-loans-llc",
+    "band": "warm"
+  },
+  {
+    "id": "mortgage-xpress-llc",
+    "band": "warm"
+  },
+  {
+    "id": "bms-apartment-management",
+    "band": "cold"
+  },
+  {
+    "id": "resources-real-estate-llc",
+    "band": "warm"
+  },
+  {
+    "id": "brokers-3-realtors-inc",
+    "band": "cold"
+  },
+  {
+    "id": "hallmark-realtors",
+    "band": "warm"
+  },
+  {
+    "id": "on-track-realty",
+    "band": "warm"
+  },
+  {
+    "id": "fox-foxx-realty",
+    "band": "warm"
+  },
+  {
+    "id": "glen-kelly-real-estate-llc",
+    "band": "cold"
+  },
+  {
+    "id": "defelice-realty-group-llc",
+    "band": "cold"
+  },
+  {
+    "id": "dwell-realty-corp",
+    "band": "cold"
+  },
+  {
+    "id": "action-title-research-llc",
+    "band": "warm"
+  },
+  {
+    "id": "coastal-title-agency-inc",
+    "band": "warm"
+  },
+  {
+    "id": "all-jersey-title-llc",
+    "band": "warm"
+  },
+  {
+    "id": "gemini-abstract-llc",
+    "band": "warm"
+  },
+  {
+    "id": "oxford-title-services-inc",
+    "band": "warm"
+  },
+  {
+    "id": "essex-abstracting-associates-llc",
+    "band": "warm"
+  },
+  {
+    "id": "atlantic-coast-abstract-company-inc",
+    "band": "warm"
+  },
+  {
+    "id": "commonwealth-title-monmouth-agency-inc",
+    "band": "warm"
+  },
+  {
+    "id": "allied-title-llc",
+    "band": "warm"
+  },
+  {
+    "id": "kika-abstract-llc",
+    "band": "warm"
+  },
+  {
+    "id": "cornerstone-abstract-title-agency",
+    "band": "cold"
+  },
+  {
+    "id": "monarch-title-agency-inc",
+    "band": "cold"
+  },
+  {
+    "id": "reliant-land-services-llc",
+    "band": "cold"
+  },
+  {
+    "id": "bond-street-mortgage-llc",
+    "band": "cold"
+  },
+  {
+    "id": "faze-one-funding-llc",
+    "band": "cold"
+  },
+  {
+    "id": "block-financial-resources-llc",
+    "band": "cold"
+  },
+  {
+    "id": "hqm-loans-high-quality-mortgage",
+    "band": "warm"
+  },
+  {
+    "id": "rvn-management-llc",
+    "band": "cold"
+  },
+  {
+    "id": "russo-real-estate",
+    "band": "warm"
+  },
+  {
+    "id": "special-properties-brook-hollow-group-inc",
+    "band": "cold"
+  },
+  {
+    "id": "allstate-title-agency-llc",
+    "band": "cold"
+  },
+  {
+    "id": "gem-abstracting-llc",
+    "band": "cold"
+  },
+  {
+    "id": "varnnin-services-inc",
+    "band": "cold"
+  },
+  {
+    "id": "elite-county-abstract-llc",
+    "band": "cold"
+  },
+  {
+    "id": "harrison-realty",
+    "band": "cold"
+  },
+  {
+    "id": "hauss-dwell-real-estate",
+    "band": "warm"
+  },
+  {
+    "id": "hudson-digs-realty-llc",
+    "band": "warm"
+  },
+  {
+    "id": "exit-realty-urban-living",
+    "band": "warm"
+  },
+  {
+    "id": "lifestyle-international-realty-llc",
+    "band": "warm"
+  },
+  {
+    "id": "group-twenty-six-llc",
+    "band": "warm"
+  },
+  {
+    "id": "keller-williams-park-views-secaucus-mc",
+    "band": "warm"
+  },
+  {
+    "id": "costanza-realtors-inc",
+    "band": "warm"
+  },
+  {
+    "id": "mid-realty-inc",
+    "band": "warm"
+  },
+  {
+    "id": "rosa-agency-inc-neno-rosa",
+    "band": "warm"
+  },
+  {
+    "id": "jcity-realty-llc",
+    "band": "warm"
+  },
+  {
+    "id": "joseph-a-del-forno-inc",
+    "band": "warm"
+  },
+  {
+    "id": "integrated-real-estate-and-management-llc",
+    "band": "cold"
+  },
+  {
+    "id": "2sixty-property-management",
+    "band": "cold"
+  },
+  {
+    "id": "galaxy-realty-hudson-one-realty",
+    "band": "warm"
+  },
+  {
+    "id": "bsg-management-company",
+    "band": "warm"
+  },
+  {
+    "id": "rppm-llc",
+    "band": "cold"
+  },
+  {
+    "id": "total-property-concepts",
+    "band": "cold"
+  },
+  {
+    "id": "boyne-realty",
+    "band": "warm"
+  },
+  {
+    "id": "triumph-group-real-estate",
+    "band": "warm"
+  },
+  {
+    "id": "donovan-realty-development-inc",
+    "band": "warm"
+  },
+  {
+    "id": "costanza-providence-real-estate-agency-inc",
+    "band": "cold"
+  },
+  {
+    "id": "re-max-1st-advantage-dekanski-home-selling-team",
+    "band": "warm"
+  },
+  {
+    "id": "michael-cervelli-real-estate-llc-north-bergen-brokerage-offi",
+    "band": "warm"
+  },
+  {
+    "id": "smart-realty-inc",
+    "band": "warm"
+  },
+  {
+    "id": "coccia-realty-inc-better-homes-gardens",
+    "band": "warm"
+  },
+  {
+    "id": "san-philip-real-estate-agency-inc",
+    "band": "warm"
+  },
+  {
+    "id": "berkshire-hathaway-homeservices-mcgeehan-pineiro-realty",
+    "band": "warm"
+  },
+  {
+    "id": "r-fiore-real-estate-llc",
+    "band": "warm"
+  },
+  {
+    "id": "elysian-realty",
+    "band": "warm"
+  },
+  {
+    "id": "renaissance-real-estate-of-hoboken-inc",
+    "band": "warm"
+  },
+  {
+    "id": "realty-one-group-hudson-llc",
+    "band": "cold"
+  },
+  {
+    "id": "douglas-elliman-of-nj-llc",
+    "band": "cold"
+  },
+  {
+    "id": "paul-martin-property-development-llc",
+    "band": "cold"
+  },
+  {
+    "id": "american-living-real-estate",
+    "band": "warm"
+  },
+  {
+    "id": "jc-rental-agency-llc",
+    "band": "cold"
+  },
+  {
+    "id": "american-foreclosures-network",
+    "band": "cold"
+  },
+  {
+    "id": "karen-demarco-real-estate",
+    "band": "warm"
+  },
+  {
+    "id": "hudson-view-realty-llc",
+    "band": "warm"
+  },
+  {
+    "id": "riverfront-realty-corp",
+    "band": "warm"
+  },
+  {
+    "id": "great-realty",
+    "band": "warm"
+  },
+  {
+    "id": "scarpato-real-estate",
+    "band": "warm"
+  },
+  {
+    "id": "twill-realty-llc",
+    "band": "warm"
+  },
+  {
+    "id": "hallmark-real-estate-services-inc",
+    "band": "warm"
+  },
+  {
+    "id": "premier-brokers-real-estate-llc",
+    "band": "warm"
+  },
+  {
+    "id": "jcity-realty-exchange",
+    "band": "cold"
+  },
+  {
+    "id": "pinnacle-real-estate-group-llc",
+    "band": "cold"
+  },
+  {
+    "id": "swensen-heights-realty-inc",
+    "band": "cold"
+  },
+  {
+    "id": "charles-b-swensen-llc-cb-swensen-realty",
+    "band": "cold"
+  },
+  {
+    "id": "norman-ostrow-inc",
+    "band": "cold"
+  },
+  {
+    "id": "di-cristo-real-estate-service",
+    "band": "cold"
+  },
+  {
+    "id": "footprints-realty",
+    "band": "cold"
+  },
+  {
+    "id": "garden-state-prominent-realty",
+    "band": "cold"
+  },
+  {
+    "id": "waterfront-realtors",
+    "band": "cold"
+  },
+  {
+    "id": "advantage-real-estate",
+    "band": "cold"
+  },
+  {
+    "id": "alpha-metro-realty-corp",
+    "band": "cold"
+  },
+  {
+    "id": "americas-elite-group-llc",
+    "band": "cold"
+  },
+  {
+    "id": "apnaghar-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "blvd-realty-group",
+    "band": "cold"
+  },
+  {
+    "id": "blue-skyes-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "code-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "cumberland-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "elevenx",
+    "band": "cold"
+  },
+  {
+    "id": "global-dabu-realty",
+    "band": "cold"
+  },
+  {
+    "id": "jet-realty-advisors",
+    "band": "cold"
+  },
+  {
+    "id": "keyes-red-door-realty-associates-llc",
+    "band": "cold"
+  },
+  {
+    "id": "ocean-drive-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "royal-valley-realty-inc",
+    "band": "cold"
+  },
+  {
+    "id": "silver-and-oak-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "sky-realty-international-llc",
+    "band": "cold"
+  },
+  {
+    "id": "smart-choice-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "soho-west-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "stone-rose-properties",
+    "band": "cold"
+  },
+  {
+    "id": "summit-baldwin-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "terrane-realty-advisors",
+    "band": "cold"
+  },
+  {
+    "id": "top-quality-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "uswoo-nj-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "welcome-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "windsor-warner-llc",
+    "band": "cold"
+  },
+  {
+    "id": "xentry-property-group-llc",
+    "band": "cold"
+  },
+  {
+    "id": "om-realty-om",
+    "band": "cold"
+  },
+  {
+    "id": "accel-real-estate-inc",
+    "band": "cold"
+  },
+  {
+    "id": "agency-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "chelsea-realty-inc",
+    "band": "cold"
+  },
+  {
+    "id": "corporate-realty",
+    "band": "cold"
+  },
+  {
+    "id": "deugen-realty-group-llc",
+    "band": "cold"
+  },
+  {
+    "id": "elite-brokers-llc",
+    "band": "cold"
+  },
+  {
+    "id": "elite-nj",
+    "band": "cold"
+  },
+  {
+    "id": "gold-cliff-real-estate-llc",
+    "band": "cold"
+  },
+  {
+    "id": "h-property-brokers",
+    "band": "cold"
+  },
+  {
+    "id": "hudson-homes-realty",
+    "band": "cold"
+  },
+  {
+    "id": "hudson-river-realty",
+    "band": "cold"
+  },
+  {
+    "id": "hunter-homes-llc",
+    "band": "cold"
+  },
+  {
+    "id": "maridian-real-estate-inc",
+    "band": "cold"
+  },
+  {
+    "id": "midtown-realty-group-llc",
+    "band": "cold"
+  },
+  {
+    "id": "nest-seekers-new-jersey-llc",
+    "band": "warm"
+  },
+  {
+    "id": "nexthome-driven",
+    "band": "cold"
+  },
+  {
+    "id": "onboard-real-estate-new-jersey-llc",
+    "band": "cold"
+  },
+  {
+    "id": "patina-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "prestige-properties",
+    "band": "cold"
+  },
+  {
+    "id": "stack-and-stack-llc",
+    "band": "cold"
+  },
+  {
+    "id": "westside-realty-group-llc",
+    "band": "cold"
+  },
+  {
+    "id": "realty-international-inc",
+    "band": "cold"
+  },
+  {
+    "id": "home-exchange-realtors",
+    "band": "cold"
+  },
+  {
+    "id": "rpm-real-estate",
+    "band": "cold"
+  },
+  {
+    "id": "sapient-realty",
+    "band": "cold"
+  },
+  {
+    "id": "truguide-realtors",
+    "band": "cold"
+  },
+  {
+    "id": "united-nova-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "your-town-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "atlas-nj-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "broadway-realtors",
+    "band": "warm"
+  },
+  {
+    "id": "casas-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "hp-properties",
+    "band": "cold"
+  },
+  {
+    "id": "jeremiahs-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "mi-casa-frontgate-realty",
+    "band": "cold"
+  },
+  {
+    "id": "pandora-real-estate",
+    "band": "cold"
+  },
+  {
+    "id": "palisadium-real-estate-llc",
+    "band": "cold"
+  },
+  {
+    "id": "parkview-real-estate",
+    "band": "cold"
+  },
+  {
+    "id": "nexthome-prime",
+    "band": "warm"
+  },
+  {
+    "id": "park-lane-realty",
+    "band": "cold"
+  },
+  {
+    "id": "new-view-realty",
+    "band": "cold"
+  },
+  {
+    "id": "agresti-realty-ltd",
+    "band": "cold"
+  },
+  {
+    "id": "hudson-view-collection-llc",
+    "band": "cold"
+  },
+  {
+    "id": "home-key-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "victory-linked-realty-inc",
+    "band": "cold"
+  },
+  {
+    "id": "ruiz-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "hernandez-realty",
+    "band": "cold"
+  },
+  {
+    "id": "armas-realty-inc",
+    "band": "cold"
+  },
+  {
+    "id": "e-realty",
+    "band": "cold"
+  },
+  {
+    "id": "h-sosa-solutions-llc",
+    "band": "cold"
+  },
+  {
+    "id": "majarc-llc",
+    "band": "cold"
+  },
+  {
+    "id": "platinum-one-realty-corp",
+    "band": "cold"
+  },
+  {
+    "id": "sokolich-real-estate",
+    "band": "cold"
+  },
+  {
+    "id": "devine-real-estate-llc",
+    "band": "warm"
+  },
+  {
+    "id": "exit-golden-realty-group",
+    "band": "cold"
+  },
+  {
+    "id": "identity-properties-llc",
+    "band": "cold"
+  },
+  {
+    "id": "the-chen-agency-port-imperial-real-estate-studio",
+    "band": "warm"
+  },
+  {
+    "id": "century-21-realty-group-guttenberg",
+    "band": "cold"
+  },
+  {
+    "id": "galaxy-realty-solution",
+    "band": "cold"
+  },
+  {
+    "id": "lighthouse-realty-of-nj",
+    "band": "cold"
+  },
+  {
+    "id": "skye-management",
+    "band": "warm"
+  },
+  {
+    "id": "corner-property-management",
+    "band": "warm"
+  },
+  {
+    "id": "rem-residential",
+    "band": "warm"
+  },
+  {
+    "id": "building-equity-management",
+    "band": "warm"
+  },
+  {
+    "id": "md-squared-property-group",
+    "band": "warm"
+  },
+  {
+    "id": "mv-management-llc",
+    "band": "cold"
+  },
+  {
+    "id": "lone-eagle-management",
+    "band": "warm"
+  },
+  {
+    "id": "tcs-management",
+    "band": "warm"
+  },
+  {
+    "id": "fortune-title-agency",
+    "band": "warm"
+  },
+  {
+    "id": "first-bergen-title-agency",
+    "band": "warm"
+  },
+  {
+    "id": "acres-land-title-agency",
+    "band": "warm"
+  },
+  {
+    "id": "reliant-title-agency",
+    "band": "cold"
+  },
+  {
+    "id": "main-street-title-settlement-services-llc",
+    "band": "cold"
+  },
+  {
+    "id": "tlc-loans",
+    "band": "warm"
+  },
+  {
+    "id": "all-ways-lending",
+    "band": "warm"
+  },
+  {
+    "id": "unmb-home-loans-inc",
+    "band": "cold"
+  },
+  {
+    "id": "xl-rpm",
+    "band": "cold"
+  },
+  {
+    "id": "compass-nj-jc-office",
+    "band": "warm"
+  },
+  {
+    "id": "compass-nj-hoboken-office",
+    "band": "warm"
+  },
+  {
+    "id": "compass-nj-jc-team-branded-entities",
+    "band": "cold"
+  },
+  {
+    "id": "brown-harris-stevens-nj-hoboken",
+    "band": "cold"
+  },
+  {
+    "id": "coldwell-banker-realty-hoboken",
+    "band": "warm"
+  },
+  {
+    "id": "keller-williams-city-life-realty-hoboken",
+    "band": "warm"
+  },
+  {
+    "id": "prominent-properties-sothebys-weehawken",
+    "band": "warm"
+  },
+  {
+    "id": "engel-volkers-hoboken-jersey-city",
+    "band": "warm"
+  },
+  {
+    "id": "team-francesco-christies-international-real-estate-group-hob",
+    "band": "warm"
+  },
+  {
+    "id": "hudson-digs-realty",
+    "band": "cold"
+  },
+  {
+    "id": "century-21-semiao-associates-secaucus",
+    "band": "warm"
+  },
+  {
+    "id": "century-21-semiao-associates-kearny",
+    "band": "warm"
+  },
+  {
+    "id": "re-max-on-the-hudson-hoboken",
+    "band": "warm"
+  },
+  {
+    "id": "realmart-realty-llc",
+    "band": "warm"
+  },
+  {
+    "id": "cushman-wakefield-east-rutherford-multifamily-advisory-group",
+    "band": "cold"
+  },
+  {
+    "id": "cushman-wakefield-east-rutherford-investment-sales-group",
+    "band": "cold"
+  },
+  {
+    "id": "cushman-wakefield-east-rutherford-industrial",
+    "band": "cold"
+  },
+  {
+    "id": "cbre-saddle-brook-newport-leasing-team",
+    "band": "cold"
+  },
+  {
+    "id": "jll-morristown-northeast-industrial",
+    "band": "cold"
+  },
+  {
+    "id": "kislak-company",
+    "band": "warm"
+  },
+  {
+    "id": "marcus-millichap-new-jersey",
+    "band": "warm"
+  },
+  {
+    "id": "gebroe-hammer-associates",
+    "band": "warm"
+  },
+  {
+    "id": "newmark-nj-rutherford",
+    "band": "cold"
+  },
+  {
+    "id": "lee-associates-new-jersey",
+    "band": "cold"
+  },
+  {
+    "id": "pierson-commercial",
+    "band": "warm"
+  },
+  {
+    "id": "levin-management-corporation",
+    "band": "cold"
+  },
+  {
+    "id": "welco-realty-inc",
+    "band": "cold"
+  },
+  {
+    "id": "bussel-realty-corp",
+    "band": "warm"
+  },
+  {
+    "id": "nai-james-e-hanson",
+    "band": "cold"
+  },
+  {
+    "id": "cresa-nj",
+    "band": "cold"
+  },
+  {
+    "id": "hudson-property-management-llc",
+    "band": "cold"
+  },
+  {
+    "id": "quality-urban-properties-inc",
+    "band": "cold"
+  },
+  {
+    "id": "jp-management-llc",
+    "band": "cold"
+  },
+  {
+    "id": "gn-management-developers",
+    "band": "cold"
+  },
+  {
+    "id": "viza-property-management",
+    "band": "cold"
+  },
+  {
+    "id": "mile-square-property-management-llc",
+    "band": "cold"
+  },
+  {
+    "id": "urban-property-managers-llc",
+    "band": "cold"
+  },
+  {
+    "id": "silverman-building-paul-s",
+    "band": "cold"
+  },
+  {
+    "id": "ironstate-development-properties",
+    "band": "cold"
+  },
+  {
+    "id": "bijou-properties",
+    "band": "cold"
+  },
+  {
+    "id": "manhattan-building-company",
+    "band": "cold"
+  },
+  {
+    "id": "lefrak-organization-newport-jersey-city",
+    "band": "cold"
+  },
+  {
+    "id": "veris-residential-inc",
+    "band": "cold"
+  },
+  {
+    "id": "applied-housing-management-co",
+    "band": "cold"
+  },
+  {
+    "id": "151-bay-street-sales",
+    "band": "cold"
+  },
+  {
+    "id": "boutique-realty-jc-office",
+    "band": "cold"
+  },
+  {
+    "id": "boutique-realty-hoboken-office",
+    "band": "cold"
+  },
+  {
+    "id": "trompeter-real-estate-serhant",
+    "band": "cold"
+  },
+  {
+    "id": "the-pinto-group-compass",
+    "band": "cold"
+  },
+  {
+    "id": "hudson-place-realty-now-corcoran-ss",
+    "band": "cold"
+  },
+  {
+    "id": "jc-nb-property-owners",
+    "band": "cold"
+  },
+  {
+    "id": "historic-downtown-property-management",
+    "band": "cold"
+  },
+  {
+    "id": "arc-property-management",
+    "band": "cold"
+  },
+  {
+    "id": "6th-borough-property-management",
+    "band": "cold"
+  },
+  {
+    "id": "gold-coast-property-maintenance",
+    "band": "cold"
+  },
+  {
+    "id": "dvora-life-jersey-city",
+    "band": "cold"
+  },
+  {
+    "id": "two-rivers-title-company-llc",
+    "band": "cold"
+  },
+  {
+    "id": "primetime-title-agency-llc",
+    "band": "cold"
+  },
+  {
+    "id": "sunnyside-title-agency",
+    "band": "cold"
+  },
+  {
+    "id": "landmark-title-agency-inc",
+    "band": "cold"
+  },
+  {
+    "id": "zwiren-title-agency-inc",
+    "band": "cold"
+  },
+  {
+    "id": "vested-land-services-llc",
+    "band": "cold"
+  },
+  {
+    "id": "beacon-title-services-agency",
+    "band": "cold"
+  },
+  {
+    "id": "avalon-cove-apartments-avalonbay",
+    "band": "cold"
+  },
+  {
+    "id": "sjp-properties-hoboken-waterfront",
+    "band": "cold"
+  },
+  {
+    "id": "dvora-175-second-jc",
+    "band": "cold"
+  },
+  {
+    "id": "jc-brokerage-sutherlin-group-compass",
+    "band": "cold"
+  },
+  {
+    "id": "ironstate-development",
+    "band": "cold"
+  },
+  {
+    "id": "lg-realty-property-management",
+    "band": "cold"
+  },
+  {
+    "id": "jsq-realty",
+    "band": "cold"
+  },
+  {
+    "id": "coho-management-llc",
+    "band": "cold"
+  },
+  {
+    "id": "proactive-property-management",
+    "band": "cold"
+  },
+  {
+    "id": "hudson-valley-property-management-inc-hoboken-page",
+    "band": "cold"
+  },
+  {
+    "id": "the-pinto-group",
+    "band": "cold"
+  },
+  {
+    "id": "kv-nj-kensington-vanguard-nj",
+    "band": "cold"
+  },
+  {
+    "id": "elite-title-group-llc",
+    "band": "cold"
+  },
+  {
+    "id": "armour-title-company",
+    "band": "cold"
+  },
+  {
+    "id": "world-wide-land-transfer",
+    "band": "cold"
+  },
+  {
+    "id": "manhattan-tower-holdings",
+    "band": "cold"
+  },
+  {
+    "id": "port-liberte-owner-llc",
+    "band": "cold"
+  },
+  {
+    "id": "the-gotham-panepinto-ironstate",
+    "band": "cold"
+  },
+  {
+    "id": "50-columbus-urban-renewal",
+    "band": "cold"
+  },
+  {
+    "id": "70-columbus-urban-renewal",
+    "band": "cold"
+  },
+  {
+    "id": "90-columbus-urban-renewal",
+    "band": "cold"
+  },
+  {
+    "id": "portside-towers-equity-residential",
+    "band": "cold"
+  },
+  {
+    "id": "urby-jersey-city",
+    "band": "cold"
+  },
+  {
+    "id": "urby-hoboken",
+    "band": "cold"
+  },
+  {
+    "id": "151-bay-street",
+    "band": "cold"
+  },
+  {
+    "id": "charlie-at-hoboken-connect",
+    "band": "cold"
+  },
+  {
+    "id": "1404-willow-avenue-advance",
+    "band": "cold"
+  },
+  {
+    "id": "1200-madison-street-pegasus",
+    "band": "cold"
+  },
+  {
+    "id": "1330-jefferson-street-pegasus",
+    "band": "cold"
+  },
+  {
+    "id": "1300-jefferson-street-pegasus",
+    "band": "cold"
+  },
+  {
+    "id": "park-garden-bijou",
+    "band": "cold"
+  },
+  {
+    "id": "jc-title-shop-11",
+    "band": "cold"
+  },
+  {
+    "id": "jc-title-shop-12",
+    "band": "cold"
+  },
+  {
+    "id": "hoboken-title-shop-5",
+    "band": "cold"
+  },
+  {
+    "id": "national-integrity-title-agency",
+    "band": "warm"
+  },
+  {
+    "id": "counsellors-title-agency",
+    "band": "cold"
+  },
+  {
+    "id": "morris-home-title-agency",
+    "band": "cold"
+  },
+  {
+    "id": "emerald-title-agency",
+    "band": "cold"
+  },
+  {
+    "id": "title-evolution-llc",
+    "band": "cold"
+  },
+  {
+    "id": "quality-title-abstract-agency",
+    "band": "cold"
+  },
+  {
+    "id": "smart-choice-title-agency-llc",
+    "band": "cold"
+  },
+  {
+    "id": "national-title-agency-of-new-jersey",
+    "band": "cold"
+  },
+  {
+    "id": "american-home-title-agency-inc",
+    "band": "cold"
+  },
+  {
+    "id": "hunter-title-agency-inc",
+    "band": "cold"
+  },
+  {
+    "id": "true-value-title-llc",
+    "band": "cold"
+  },
+  {
+    "id": "rw-schrader-title-agency-llc",
+    "band": "cold"
+  },
+  {
+    "id": "angel-title-abstract-inc",
+    "band": "cold"
+  },
+  {
+    "id": "federation-title-agency",
+    "band": "cold"
+  },
+  {
+    "id": "harper-management",
+    "band": "warm"
+  },
+  {
+    "id": "mig-real-estate",
+    "band": "warm"
+  },
+  {
+    "id": "damario-management-inc",
+    "band": "warm"
+  },
+  {
+    "id": "tower-management-service-lp",
+    "band": "warm"
+  },
+  {
+    "id": "atlantic-management-group",
+    "band": "warm"
+  },
+  {
+    "id": "rpm-development-group",
+    "band": "cold"
+  },
+  {
+    "id": "city-standard-data-inc",
+    "band": "warm"
+  },
+  {
+    "id": "scott-title-services-llc",
+    "band": "warm"
+  },
+  {
+    "id": "southern-united-title-agency-llc",
+    "band": "warm"
+  },
+  {
+    "id": "salem-oak-title-agency-inc",
+    "band": "warm"
+  },
+  {
+    "id": "priority-search-services-llc",
+    "band": "cold"
+  },
+  {
+    "id": "mid-state-abstract-company",
+    "band": "warm"
+  },
+  {
+    "id": "homestead-title-agency-inc",
+    "band": "warm"
+  },
+  {
+    "id": "enterprise-search-abstract-inc",
+    "band": "warm"
+  },
+  {
+    "id": "ensure-title-hudson-american-abstract-llc",
+    "band": "cold"
+  },
+  {
+    "id": "accutrack-title-research",
+    "band": "warm"
+  },
+  {
+    "id": "golden-mortgage-corporation",
+    "band": "warm"
+  },
+  {
+    "id": "platinum-abstract-company-llc",
+    "band": "warm"
+  },
+  {
+    "id": "ams-mortgage-services-inc",
+    "band": "warm"
+  },
+  {
+    "id": "greater-nj-mortgage-corp",
+    "band": "warm"
+  },
+  {
+    "id": "independence-search-abstract-co-inc",
+    "band": "warm"
+  },
+  {
+    "id": "afrm-title-abstract-llc",
+    "band": "warm"
+  },
+  {
+    "id": "presidential-title-agency-inc",
+    "band": "warm"
+  },
+  {
+    "id": "riverside-abstract-llc",
+    "band": "cold"
+  },
+  {
+    "id": "union-title-company-llc",
+    "band": "cold"
+  },
+  {
+    "id": "bmg-abstracting-llc",
+    "band": "cold"
+  },
+  {
+    "id": "myny-real-estate",
+    "band": "warm"
+  },
+  {
+    "id": "the-agency-rutherford",
+    "band": "cold"
+  },
+  {
+    "id": "century-21-venture-real-estate",
+    "band": "warm"
+  },
+  {
+    "id": "unify-real-estate-team",
+    "band": "warm"
+  },
+  {
+    "id": "power-realty-group",
+    "band": "warm"
+  },
+  {
+    "id": "tarvin-realtors",
+    "band": "warm"
+  },
+  {
+    "id": "rho-residential",
+    "band": "warm"
+  },
+  {
+    "id": "realty-executives-elite-homes",
+    "band": "warm"
+  },
+  {
+    "id": "signature-realty-nj-llc",
+    "band": "warm"
+  },
+  {
+    "id": "smith-hanten-properties-llc",
+    "band": "warm"
+  },
+  {
+    "id": "brick-mortar-llc",
+    "band": "warm"
+  },
+  {
+    "id": "accord-real-estate-group",
+    "band": "warm"
+  },
+  {
+    "id": "astor-brokerage-ltd",
+    "band": "warm"
+  },
+  {
+    "id": "salmon-real-estate",
+    "band": "warm"
+  },
+  {
+    "id": "spiralny",
+    "band": "warm"
+  },
+  {
+    "id": "exit-realty-lucky-associates",
+    "band": "warm"
+  },
+  {
+    "id": "greater-realty-management",
+    "band": "warm"
+  },
+  {
+    "id": "stanton-company-realtors",
+    "band": "warm"
+  },
+  {
+    "id": "christina-gibbons-group",
+    "band": "warm"
+  },
+  {
+    "id": "bertelsen-realty-management-co",
+    "band": "warm"
+  },
+  {
+    "id": "sknj-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "nicholas-real-estate-agency",
+    "band": "warm"
+  },
+  {
+    "id": "vera-nechama-realty-v-and-n-group",
+    "band": "cold"
+  },
+  {
+    "id": "nj-realty-center",
+    "band": "cold"
+  },
+  {
+    "id": "lattimer-realty",
+    "band": "cold"
+  },
+  {
+    "id": "terrie-oconnor-realtors",
+    "band": "cold"
+  },
+  {
+    "id": "cass-inc-realtors",
+    "band": "cold"
+  },
+  {
+    "id": "daunno-realty-services-llc",
+    "band": "cold"
+  },
+  {
+    "id": "davis-realtors-davis-realty-group",
+    "band": "cold"
+  },
+  {
+    "id": "nj-elite-group-realtors-investors",
+    "band": "cold"
+  },
+  {
+    "id": "sackman-realty",
+    "band": "cold"
+  },
+  {
+    "id": "shire-realty",
+    "band": "cold"
+  },
+  {
+    "id": "barefoot-real-estate",
+    "band": "cold"
+  },
+  {
+    "id": "pollock-properties-group",
+    "band": "cold"
+  },
+  {
+    "id": "ginnel-real-estate",
+    "band": "cold"
+  },
+  {
+    "id": "ragette-real-estate",
+    "band": "cold"
+  },
+  {
+    "id": "home-sweet-home-properties-inc",
+    "band": "cold"
+  },
+  {
+    "id": "ruane-realty-inc",
+    "band": "cold"
+  },
+  {
+    "id": "damico-group-real-estate",
+    "band": "cold"
+  },
+  {
+    "id": "corcoran-legends-realty",
+    "band": "warm"
+  },
+  {
+    "id": "prereal-prendamano-real-estate",
+    "band": "cold"
+  },
+  {
+    "id": "wonica-realtors-appraisers",
+    "band": "cold"
+  },
+  {
+    "id": "hudson-atlantic-realty",
+    "band": "cold"
+  },
+  {
+    "id": "laura-kellett-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "jill-guzman-realty-inc",
+    "band": "cold"
+  },
+  {
+    "id": "wright-bros-real-estate-inc",
+    "band": "cold"
+  },
+  {
+    "id": "gilsenan-company",
+    "band": "cold"
+  },
+  {
+    "id": "blossom-realty",
+    "band": "warm"
+  },
+  {
+    "id": "highview-realty-1-inc",
+    "band": "warm"
+  },
+  {
+    "id": "cooney-bovasso-realty-advisors-inc",
+    "band": "cold"
+  },
+  {
+    "id": "ny-empire-real-estate",
+    "band": "cold"
+  },
+  {
+    "id": "giordano-realty-corp-of-long-island",
+    "band": "cold"
+  },
+  {
+    "id": "signature-premier-properties",
+    "band": "cold"
+  },
+  {
+    "id": "kza-realty-group-inc",
+    "band": "cold"
+  },
+  {
+    "id": "prestige-title-agency-inc",
+    "band": "warm"
+  },
+  {
+    "id": "sutton-property-management",
+    "band": "warm"
+  },
+  {
+    "id": "prime-mortgage-company",
+    "band": "warm"
+  },
+  {
+    "id": "passaic-valley-title-service-inc",
+    "band": "warm"
+  },
+  {
+    "id": "title-agency-of-new-jersey-inc",
+    "band": "warm"
+  },
+  {
+    "id": "hometown-title-agency-llc",
+    "band": "warm"
+  },
+  {
+    "id": "quintessential-mortgage-group-llc",
+    "band": "cold"
+  },
+  {
+    "id": "investment-title",
+    "band": "warm"
+  },
+  {
+    "id": "raymond-p-marzulli-co-inc",
+    "band": "warm"
+  },
+  {
+    "id": "tlc-loans-trinity-lending-company",
+    "band": "warm"
+  },
+  {
+    "id": "henry-j-austin-health-center",
+    "band": "warm"
+  },
+  {
+    "id": "zufall-health-center",
+    "band": "warm"
+  },
+  {
+    "id": "newark-community-health-centers-inc",
+    "band": "warm"
+  },
+  {
+    "id": "vanguard-medical-group",
+    "band": "warm"
+  },
+  {
+    "id": "metropolitan-family-health-network",
+    "band": "warm"
+  },
+  {
+    "id": "bergen-medical-associates",
+    "band": "warm"
+  },
+  {
+    "id": "saint-james-health-inc",
+    "band": "warm"
+  },
+  {
+    "id": "alliance-community-healthcare",
+    "band": "warm"
+  },
+  {
+    "id": "chemed-health-center",
+    "band": "warm"
+  },
+  {
+    "id": "completecare-health-network",
+    "band": "cold"
+  },
+  {
+    "id": "monmouth-family-health-center",
+    "band": "warm"
+  },
+  {
+    "id": "shore-view-property-management",
+    "band": "cold"
+  },
+  {
+    "id": "r2m-realty-inc-ready-to-move",
+    "band": "warm"
+  },
+  {
+    "id": "zona-properties",
+    "band": "warm"
+  },
+  {
+    "id": "hudson-property-services",
+    "band": "warm"
+  },
+  {
+    "id": "all-island-property-options",
+    "band": "warm"
+  },
+  {
+    "id": "lette-management-group",
+    "band": "warm"
+  },
+  {
+    "id": "sterling-property-solutions",
+    "band": "warm"
+  },
+  {
+    "id": "tishler-realty-group",
+    "band": "warm"
+  },
+  {
+    "id": "invictus-management",
+    "band": "warm"
+  },
+  {
+    "id": "veno-properties",
+    "band": "warm"
+  },
+  {
+    "id": "keyrenter-north-jersey",
+    "band": "warm"
+  },
+  {
+    "id": "stevens-property-management",
+    "band": "warm"
+  },
+  {
+    "id": "essential-property-management",
+    "band": "warm"
+  },
+  {
+    "id": "carollo-management",
+    "band": "cold"
+  },
+  {
+    "id": "rondinelli-real-estate",
+    "band": "cold"
+  },
+  {
+    "id": "true-management",
+    "band": "cold"
+  },
+  {
+    "id": "landlord-management",
+    "band": "cold"
+  },
+  {
+    "id": "gateway-arms-realty",
+    "band": "cold"
+  },
+  {
+    "id": "richmond-property-management",
+    "band": "warm"
+  },
+  {
+    "id": "horizon-management",
+    "band": "cold"
+  },
+  {
+    "id": "ewc-property-management",
+    "band": "cold"
+  },
+  {
+    "id": "realty-performance-group",
+    "band": "cold"
+  },
+  {
+    "id": "citadel-property-management",
+    "band": "cold"
+  },
+  {
+    "id": "hudson-heritage-realty-inc",
+    "band": "warm"
+  },
+  {
+    "id": "joyce-realty-corp",
+    "band": "warm"
+  },
+  {
+    "id": "homequest-realty-group-llc",
+    "band": "warm"
+  },
+  {
+    "id": "mission-realty",
+    "band": "warm"
+  },
+  {
+    "id": "q-home-sales",
+    "band": "warm"
+  },
+  {
+    "id": "briante-realty-group-llc",
+    "band": "warm"
+  },
+  {
+    "id": "defino-realtors",
+    "band": "warm"
+  },
+  {
+    "id": "fischer-real-estate-brokers-richard-c-fischer-inc",
+    "band": "warm"
+  },
+  {
+    "id": "the-gallery-residential-brokerage",
+    "band": "warm"
+  },
+  {
+    "id": "the-connolly-agency",
+    "band": "cold"
+  },
+  {
+    "id": "exclusive-properties-realty",
+    "band": "cold"
+  },
+  {
+    "id": "ridgeco-properties-inc",
+    "band": "cold"
+  },
+  {
+    "id": "walter-r-breyer-real-estate-co-inc",
+    "band": "cold"
+  },
+  {
+    "id": "robert-a-mccaffrey-realty-inc",
+    "band": "cold"
+  },
+  {
+    "id": "goodbuy-homes-nj-realty-gbhnj",
+    "band": "cold"
+  },
+  {
+    "id": "abdy-realty-group",
+    "band": "cold"
+  },
+  {
+    "id": "river-realty-services-inc",
+    "band": "cold"
+  },
+  {
+    "id": "lois-schneider-realtor",
+    "band": "cold"
+  },
+  {
+    "id": "david-realty-group",
+    "band": "warm"
+  },
+  {
+    "id": "michelle-david-realty-group",
+    "band": "cold"
+  },
+  {
+    "id": "ed-ryan-real-estate-group",
+    "band": "warm"
+  },
+  {
+    "id": "aliano-real-estate",
+    "band": "warm"
+  },
+  {
+    "id": "leesa-byrnes-realty",
+    "band": "warm"
+  },
+  {
+    "id": "ramsay-realtors-eric-g-ramsay-jr-associates-llc",
+    "band": "cold"
+  },
+  {
+    "id": "cornerstone-properties-of-long-island",
+    "band": "cold"
+  },
+  {
+    "id": "kerrigan-country-realty",
+    "band": "warm"
+  },
+  {
+    "id": "northshore-properties-realty",
+    "band": "cold"
+  },
+  {
+    "id": "hamptons-realty-associates",
+    "band": "cold"
+  },
+  {
+    "id": "jolie-powell-realty",
+    "band": "cold"
+  },
+  {
+    "id": "hampton-estates-realty",
+    "band": "cold"
+  },
+  {
+    "id": "simon-harrison-real-estate",
+    "band": "cold"
+  },
+  {
+    "id": "r-new-york",
+    "band": "warm"
+  },
+  {
+    "id": "sutton-equity-sutton-property-management",
+    "band": "cold"
+  },
+  {
+    "id": "nexthome-prime-north-bergen-office",
+    "band": "cold"
+  },
+  {
+    "id": "coccia-realty-better-homes-gardens-kearny-second-location",
+    "band": "warm"
+  },
+  {
+    "id": "halstead-property-hoboken",
+    "band": "cold"
+  },
+  {
+    "id": "team-francesco-christies-ire-group-hoboken",
+    "band": "warm"
+  },
+  {
+    "id": "cervelli-real-estate-property-management",
+    "band": "cold"
+  },
+  {
+    "id": "silverman-building",
+    "band": "cold"
+  },
+  {
+    "id": "jc-brokerage-jcity-realty",
+    "band": "cold"
+  },
+  {
+    "id": "corcoran-sawyer-smith-jc-hq",
+    "band": "cold"
+  },
+  {
+    "id": "joelle-chilazi-group-compass",
+    "band": "cold"
+  },
+  {
+    "id": "madison-cervelli-north-bergen-retail",
+    "band": "cold"
+  },
+  {
+    "id": "two-rivers-title-hudson-office",
+    "band": "cold"
+  },
+  {
+    "id": "two-rivers-title-cohen-direct",
+    "band": "cold"
+  },
+  {
+    "id": "jp-management-vp",
+    "band": "cold"
+  },
+  {
+    "id": "bijou-properties-second-dm",
+    "band": "cold"
+  },
+  {
+    "id": "mile-square-property-management",
+    "band": "cold"
+  },
+  {
+    "id": "urban-property-managers",
+    "band": "cold"
+  },
+  {
+    "id": "sjp-properties",
+    "band": "cold"
+  },
+  {
+    "id": "sawyer-smith-residential-corcoran-sawyer-smith",
+    "band": "cold"
+  },
+  {
+    "id": "compass-hoboken-jc",
+    "band": "cold"
+  },
+  {
+    "id": "town-title-agency",
+    "band": "cold"
+  },
+  {
+    "id": "hamilton-square-silverman",
+    "band": "cold"
+  },
+  {
+    "id": "union-city-multifamily-owner-1",
+    "band": "cold"
+  },
+  {
+    "id": "west-new-york-multifamily-owner-1",
+    "band": "cold"
+  },
+  {
+    "id": "north-bergen-multifamily-owner-1",
+    "band": "cold"
+  },
+  {
+    "id": "jc-heights-multifamily-owner-1",
+    "band": "cold"
+  },
+  {
+    "id": "jc-heights-multifamily-owner-2",
+    "band": "cold"
+  },
+  {
+    "id": "jc-downtown-multifamily-owner-1",
+    "band": "cold"
+  },
+  {
+    "id": "jc-downtown-multifamily-owner-2",
+    "band": "cold"
+  },
+  {
+    "id": "jc-greenville-multifamily-owner-1",
+    "band": "cold"
+  },
+  {
+    "id": "jc-bergen-lafayette-multifamily-owner-1",
+    "band": "cold"
+  },
+  {
+    "id": "jc-west-side-multifamily-owner-1",
+    "band": "cold"
+  },
+  {
+    "id": "jc-journal-square-multifamily-owner-1",
+    "band": "cold"
+  },
+  {
+    "id": "jc-newport-multifamily-owner-1",
+    "band": "cold"
+  },
+  {
+    "id": "hoboken-multifamily-owner-1",
+    "band": "cold"
+  },
+  {
+    "id": "hoboken-multifamily-owner-2",
+    "band": "cold"
+  },
+  {
+    "id": "hoboken-multifamily-owner-3",
+    "band": "cold"
+  },
+  {
+    "id": "hoboken-multifamily-owner-4",
+    "band": "cold"
+  },
+  {
+    "id": "hoboken-multifamily-owner-5",
+    "band": "cold"
+  },
+  {
+    "id": "hoboken-multifamily-owner-6",
+    "band": "cold"
+  },
+  {
+    "id": "hoboken-multifamily-owner-7",
+    "band": "cold"
+  },
+  {
+    "id": "hoboken-multifamily-owner-8",
+    "band": "cold"
+  },
+  {
+    "id": "hoboken-multifamily-owner-9",
+    "band": "cold"
+  },
+  {
+    "id": "hoboken-multifamily-owner-10",
+    "band": "cold"
+  },
+  {
+    "id": "jc-multifamily-owner-11-4-50-unit-walk-up",
+    "band": "cold"
+  },
+  {
+    "id": "jc-multifamily-owner-12-4-50-unit-walk-up",
+    "band": "cold"
+  },
+  {
+    "id": "jc-multifamily-owner-13-4-50-unit-walk-up",
+    "band": "cold"
+  },
+  {
+    "id": "jc-multifamily-owner-14-4-50-unit-walk-up",
+    "band": "cold"
+  },
+  {
+    "id": "jc-multifamily-owner-15-4-50-unit-walk-up",
+    "band": "cold"
+  },
+  {
+    "id": "jc-multifamily-owner-16-4-50-unit-walk-up",
+    "band": "cold"
+  },
+  {
+    "id": "jc-multifamily-owner-17-4-50-unit-walk-up",
+    "band": "cold"
+  },
+  {
+    "id": "jc-multifamily-owner-18-4-50-unit-walk-up",
+    "band": "cold"
+  },
+  {
+    "id": "jc-multifamily-owner-19-4-50-unit-walk-up",
+    "band": "cold"
+  },
+  {
+    "id": "jc-multifamily-owner-20-4-50-unit-walk-up",
+    "band": "cold"
+  },
+  {
+    "id": "jc-multifamily-owner-21-4-50-unit-walk-up",
+    "band": "cold"
+  },
+  {
+    "id": "jc-multifamily-owner-22-4-50-unit-walk-up",
+    "band": "cold"
+  },
+  {
+    "id": "jc-multifamily-owner-23-4-50-unit-walk-up",
+    "band": "cold"
+  },
+  {
+    "id": "jc-brokerage-7-10-30-agents",
+    "band": "cold"
+  },
+  {
+    "id": "jc-brokerage-8-10-30-agents",
+    "band": "cold"
+  },
+  {
+    "id": "jc-brokerage-9-10-30-agents",
+    "band": "cold"
+  },
+  {
+    "id": "jc-brokerage-10-10-30-agents",
+    "band": "cold"
+  },
+  {
+    "id": "jc-brokerage-11-10-30-agents",
+    "band": "cold"
+  },
+  {
+    "id": "jc-brokerage-12-10-30-agents",
+    "band": "cold"
+  },
+  {
+    "id": "jc-brokerage-13-10-30-agents",
+    "band": "cold"
+  },
+  {
+    "id": "jc-brokerage-14-10-30-agents",
+    "band": "cold"
+  },
+  {
+    "id": "jc-brokerage-15-10-30-agents",
+    "band": "cold"
+  },
+  {
+    "id": "hoboken-brokerage-5-10-30-agents",
+    "band": "cold"
+  },
+  {
+    "id": "hoboken-brokerage-6-10-30-agents",
+    "band": "cold"
+  },
+  {
+    "id": "hoboken-brokerage-7-10-30-agents",
+    "band": "cold"
+  },
+  {
+    "id": "hoboken-brokerage-8-10-30-agents",
+    "band": "cold"
+  },
+  {
+    "id": "hoboken-brokerage-9-10-30-agents",
+    "band": "cold"
+  },
+  {
+    "id": "hoboken-brokerage-10-10-30-agents",
+    "band": "cold"
+  },
+  {
+    "id": "hoboken-brokerage-11-10-30-agents",
+    "band": "cold"
+  },
+  {
+    "id": "hoboken-brokerage-12-10-30-agents",
+    "band": "cold"
+  },
+  {
+    "id": "hoboken-brokerage-13-10-30-agents",
+    "band": "cold"
+  },
+  {
+    "id": "hoboken-brokerage-14-10-30-agents",
+    "band": "cold"
+  },
+  {
+    "id": "blue-island-homes",
+    "band": "warm"
+  },
+  {
+    "id": "hudson-premium-realty",
+    "band": "warm"
+  },
+  {
+    "id": "giner-realty-giner-real-estate-inc",
+    "band": "warm"
+  },
+  {
+    "id": "prestige-property-group-montclair",
+    "band": "warm"
+  },
+  {
+    "id": "schunk-realty-group",
+    "band": "warm"
+  },
+  {
+    "id": "salt-cedar-properties",
+    "band": "warm"
+  },
+  {
+    "id": "premier-homes",
+    "band": "warm"
+  },
+  {
+    "id": "migrate-realty-llc",
+    "band": "warm"
+  },
+  {
+    "id": "hudson-valley-home-connection-llc",
+    "band": "cold"
+  },
+  {
+    "id": "legacy-realty-group",
+    "band": "cold"
+  },
+  {
+    "id": "agency-on-the-ave",
+    "band": "cold"
+  },
+  {
+    "id": "the-arendel-group",
+    "band": "cold"
+  },
+  {
+    "id": "brewster-realtors",
+    "band": "cold"
+  },
+  {
+    "id": "netter-real-estate-inc",
+    "band": "cold"
+  },
+  {
+    "id": "fahey-realtors",
+    "band": "cold"
+  },
+  {
+    "id": "preferred-properties-real-estate",
+    "band": "cold"
+  },
+  {
+    "id": "fortune-realty-group",
+    "band": "cold"
+  },
+  {
+    "id": "premium-group-realty-p-realty-ny",
+    "band": "cold"
+  },
+  {
+    "id": "coccia-real-estate-group-llc",
+    "band": "cold"
+  },
+  {
+    "id": "lacerda-realtors",
+    "band": "cold"
+  },
+  {
+    "id": "whitley-realty",
+    "band": "cold"
+  },
+  {
+    "id": "proper-estates-inc",
+    "band": "cold"
+  },
+  {
+    "id": "pflieger-realty-group-llc",
+    "band": "cold"
+  },
+  {
+    "id": "the-juba-team-realty",
+    "band": "cold"
+  },
+  {
+    "id": "fortune-title-agency-inc",
+    "band": "cold"
+  },
+  {
+    "id": "kza-realty-group",
+    "band": "warm"
+  },
+  {
+    "id": "r2m-realty-ready-to-move",
+    "band": "warm"
+  },
+  {
+    "id": "mig-real-estate-marin-investment-group",
+    "band": "warm"
+  },
+  {
+    "id": "davis-realtors-davis-realty-group-inc",
+    "band": "warm"
+  },
+  {
+    "id": "jj-elek-realty-co",
+    "band": "warm"
+  },
+  {
+    "id": "central-property-realtors",
+    "band": "warm"
+  },
+  {
+    "id": "fox-and-foxx-realty-llc",
+    "band": "warm"
+  },
+  {
+    "id": "kurgan-bergen-realtors",
+    "band": "cold"
+  },
+  {
+    "id": "rosa-agency-realty-devore-rosa",
+    "band": "cold"
+  },
+  {
+    "id": "florostone-realty-inc",
+    "band": "cold"
+  },
+  {
+    "id": "your-town-realty",
+    "band": "cold"
+  },
+  {
+    "id": "jersey-success-realty",
+    "band": "cold"
+  },
+  {
+    "id": "all-jersey-realty-inc",
+    "band": "cold"
+  },
+  {
+    "id": "app-realty-nj-app-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "arcadia-realtors",
+    "band": "cold"
+  },
+  {
+    "id": "hills-realty",
+    "band": "cold"
+  },
+  {
+    "id": "wardell-realty-inc",
+    "band": "warm"
+  },
+  {
+    "id": "orange-key-realty",
+    "band": "warm"
+  },
+  {
+    "id": "patrick-parker-realty",
+    "band": "warm"
+  },
+  {
+    "id": "fast-track-real-estate-co-llc",
+    "band": "warm"
+  },
+  {
+    "id": "petra-best-realty-llc",
+    "band": "warm"
+  },
+  {
+    "id": "driftwood-real-estate-group",
+    "band": "warm"
+  },
+  {
+    "id": "richard-i-wood-agency",
+    "band": "warm"
+  },
+  {
+    "id": "leconte-realty-corporation",
+    "band": "warm"
+  },
+  {
+    "id": "two-river-realty-llc",
+    "band": "cold"
+  },
+  {
+    "id": "option-1-realty-group-llc",
+    "band": "cold"
+  }
+]

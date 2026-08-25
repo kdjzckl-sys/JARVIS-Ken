@@ -165,6 +165,8 @@ meeting as a paying guest.** The chamber runs more than 25 signature events a ye
 turning up is a stronger second touch than a third email. Re-open the thread only in
 person, and then inside 24 hours per the standing rule.
 
+- 2026-08-23 — **SEAT RE-VERIFIED first-party, HELD.** `meadowlands.org/contact-us/`, retrieved 2026-08-23: **"President / CEO"** — verbatim, unchanged since sourcing on 2026-07-31. Plaintext email **`jkirkos@meadowlands.org`** still published. Five other staff still named with titles and addresses (Lisa Trenschel, Judy Ross, Cindy Capitani, Kelsey Sarro, Gabrielle Preziosi) — **one door per house; none entered.** Draft unaltered, `Prerequisites: NONE` still true. Re-verified because the send is 2026-08-27. No contact.
+
 ## Notes
 
 - **~~Write the one-pager before sending.~~ CORRECTED 2026-08-05 — this was a

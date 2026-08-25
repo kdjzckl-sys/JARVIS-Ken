@@ -111,3 +111,13 @@ an application logistics question.
   connection is not evidence - **held unchanged at 74, `watch`.**
   **The URL is recorded for the 09-01 check** so the next attempt starts from the specific
   program path rather than the careers root. Check date unchanged: **2026-09-01.**
+- 2026-08-22 - Re-verification attempt per lesson les-00001 (re-verify apply URL every pass).
+  Two routes tried: `morganstanley.tal.net` ATS → **CAPTCHA wall** (client-render block, not
+  evidence); `morganstanley.com/people-opportunities/students-graduates/programs/early-insights`
+  → **ECONNRESET** (same as 08-17). Both are non-evidence per the standing board rule. No
+  apply URL exists yet — the 2027 cycle has not posted; nothing to verify against. Held
+  unchanged: **74, `watch`, revisit 2026-09-01.** The 2026-08-05 first-party verification
+  via `morganstanley.tal.net` (before the CAPTCHA was added) remains the controlling record.
+  Goal checklist box checked off this pass — P0 was closed 2026-08-05 and the goals file
+  never reflected it.
+- 2026-08-24 - Re-attempted first-party at the specific programme path recorded on 08-17. **ECONNRESET again.** That is now **three consecutive failures across three passes** (08-17 ECONNRESET, 08-22 CAPTCHA wall on the `tal.net` ATS *and* ECONNRESET on the marketing path, 08-24 ECONNRESET). Per the standing rule this remains a fetch artifact and **not** evidence: **held unchanged at 74, `watch`.** **The escalation, stated plainly rather than repeated silently next pass: this employer and Goldman have now failed every agent-side route this board has, and both carry a 2026-09-01 check that is 8 days away. Both should be treated as Kenneth-browser checks, not as another agent attempt.** The 2026-08-05 first-party verification via `morganstanley.tal.net`, taken before the CAPTCHA was added, remains the controlling record and no aggregator has been allowed to top it up.

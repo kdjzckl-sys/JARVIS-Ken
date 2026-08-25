@@ -27,7 +27,7 @@ param(
   [string]$RepoRoot,
   [int]$MaxItersPerGoal = 8,     # usage cut 2026-07-14: 12->8. Paces spend on SHORT goals (unfinished work resumes next night; no work lost). Override with -MaxItersPerGoal 12.
   [double]$MaxUsdPerGoal = 8.0,
-  [string]$Model = "claude-sonnet-4-6",
+  [string]$Model = "claude-sonnet-5",
   # Stuck-loop circuit breaker: refuse to drive a goal whose file already carries
   # this many HALT/BLOCKED markers written by past runs. See the guard below.
   [int]$HaltThreshold = 6,

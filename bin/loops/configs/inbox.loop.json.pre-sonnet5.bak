@@ -1,0 +1,18 @@
+{
+  "agent": "inbox-processor",
+  "goalFile": "inbox.md",
+  "planFile": null,
+  "requirePlanComplete": false,
+  "gitCheckpoint": false,
+  "model": "haiku",
+  "permissionMode": "bypassPermissions",
+  "maxIters": 20,
+  "maxUsd": 3,
+  "maxTurns": 15,
+  "stallWindow": 2,
+  "gate": [
+    { "name": "inbox-empty", "cmd": "powershell -NoProfile -Command \"if (Select-String -Path inbox.md -Pattern '^- \\[ \\]' -Quiet) { exit 1 } else { exit 0 }\"" }
+  ],
+  "promptTemplate": "Act as the inbox-processor subagent (see .claude/agents/inbox-processor.md). Read inbox.md. The gate passes only when no unprocessed '- [ ]' items remain; latest: {gate}. Process the next few unprocessed items: classify each, route it (tag + destination per the JARVIS routing rules), and mark it done by changing '- [ ]' to '- [x]' with a one-line disposition. Leave only genuinely ambiguous or decision-type items unprocessed and flag them clearly for Kenneth. Stop after this batch.",
+  "_note": "ProjectDir is the JARVIS repo root (inbox.md lives there). gitCheckpoint is FALSE on purpose: JARVIS's own Stop hook (auto-commit.ps1) already commits each turn, so the loop must not also branch/commit. Cheap (haiku) — safe to run unattended."
+}

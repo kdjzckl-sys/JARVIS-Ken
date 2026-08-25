@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(streamlit run app.py --server.headless true --server.port 8501 --browser.gatherUsageStats false)",
+      "Bash(curl -s http://localhost:8501*)",
+      "Bash(curl -s http://localhost:3001*)",
+      "Bash(curl -s http://localhost:3030*)",
+      "Bash(curl -s http://localhost:8300*)",
+      "Bash(curl -sL http://localhost:8501*)",
+      "Bash(curl -sL http://localhost:3001*)",
+      "Bash(curl -sL http://localhost:3030*)",
+      "Bash(curl -sL http://localhost:8300*)",
+
+      "WebFetch(domain:federalreserve.gov)",
+      "WebFetch(domain:treasury.gov)",
+      "WebFetch(domain:treasurydirect.gov)",
+      "WebFetch(domain:bls.gov)",
+      "WebFetch(domain:bea.gov)",
+      "WebFetch(domain:fred.stlouisfed.org)",
+      "WebFetch(domain:stlouisfed.org)",
+      "WebFetch(domain:sec.gov)",
+      "WebFetch(domain:eia.gov)",
+      "WebFetch(domain:cmegroup.com)",
+      "WebFetch(domain:bloomberg.com)",
+      "WebFetch(domain:reuters.com)",
+      "WebFetch(domain:cnbc.com)",
+      "WebFetch(domain:marketwatch.com)",
+      "WebFetch(domain:ft.com)",
+      "WebFetch(domain:wsj.com)",
+      "WebFetch(domain:finance.yahoo.com)",
+      "WebFetch(domain:yahoo.com)",
+      "WebFetch(domain:techcrunch.com)",
+      "WebFetch(domain:pitchbook.com)",
+      "WebFetch(domain:crunchbase.com)",
+      "WebFetch(domain:moodys.com)",
+      "WebFetch(domain:spglobal.com)",
+      "WebFetch(domain:ecb.europa.eu)",
+      "WebFetch(domain:bankofengland.co.uk)",
+      "WebFetch(domain:oilprice.com)",
+      "WebFetch(domain:cbre.com)",
+      "WebFetch(domain:jll.com)",
+      "WebFetch(domain:cushmanwakefield.com)",
+      "WebFetch(domain:ncreif.org)",
+
+      "WebFetch(domain:iep.utm.edu)",
+      "WebFetch(domain:plato.stanford.edu)",
+      "WebFetch(domain:en.wikipedia.org)",
+      "WebFetch(domain:wikipedia.org)",
+      "WebFetch(domain:arxiv.org)",
+      "WebFetch(domain:ssrn.com)",
+      "WebFetch(domain:nber.org)",
+      "WebFetch(domain:jstor.org)",
+      "WebFetch(domain:scholar.google.com)",
+      "WebFetch(domain:archive.org)",
+      "WebFetch(domain:escholarship.org)",
+      "WebFetch(domain:onlinelibrary.wiley.com)",
+      "WebFetch(domain:cambridge.org)",
+      "WebFetch(domain:oup.com)",
+      "WebFetch(domain:springer.com)",
+      "WebFetch(domain:nature.com)",
+      "WebFetch(domain:science.org)",
+      "WebFetch(domain:pnas.org)",
+
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git diff:*)",
+      "Bash(git status:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .claude/hooks/compass-protect.ps1"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .claude/hooks/auto-commit.ps1",
+            "timeout": 30,
+            "statusMessage": "Auto-committing changes..."
+          }
+        ]
+      }
+    ]
+  }
+}

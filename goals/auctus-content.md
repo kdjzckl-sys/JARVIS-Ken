@@ -214,3 +214,110 @@ Rendered queue entries (all status: rendered):
 - `auctus-3-800-a-month-what-a-1a71ba` — Commercial landscaping contract scope + invoice reconciliation ($3,800/mo, stat; gradient fallback)
 
 Industries mix: family office/PE, commercial painting contractor, event production, TPA/insurance claims, commercial landscaping — all fresh verticals not seen in 08-04 through 08-16. Format: all 5 stat (agent-session safe). All hooks open with a hard dollar number; contrastive false-vs-real diagnosis in every caption; all outros use //workflow CTA. Both toolchain prerequisites applied: REMOTION_CHROME_EXECUTABLE_PATH set and port 3002 cleared between renders. Spec-e required one retry (Chrome crash exit -1 at frame 33 on first attempt; succeeded on retry after headless Chrome process kill).
+
+## 2026-08-19
+
+Gate result (verified 2026-08-19): `content-drop[auctus]: 5 reels (<= 1d) / min 5 [OK]`
+
+Rendered queue entries (all status: rendered):
+- `auctus-4-600-a-month-what-an-d728f5` — Ambulance billing trip doc + pre-auth reconciliation ($4,600/mo, stat; gradient still)
+- `auctus-3-700-a-month-what-a-e0de6e` — Multi-location pest control route close-out + billing seam ($3,700/mo, stat; Pollinations still)
+- `auctus-5-400-a-month-what-a-76d388` — Regional security guard staffing shift log + payroll + client billing ($5,400/mo, stat; gradient still)
+- `auctus-4-100-a-month-what-a-5e2e9c` — Immigration law firm visa deadline + document + USCIS filing seam ($4,100/mo, stat; gradient still)
+- `auctus-6-100-a-month-what-a-29d08d` — Regional solar installation permit + interconnection + billing seam ($6,100/mo, stat; Pollinations still)
+
+Industries mix: ambulance billing/EMS, pest control field service, security guard staffing, immigration law, solar installation — all fresh verticals not seen in 08-04 through 08-17. Format: all 5 stat (agent-session safe). All hooks open with a hard dollar number; contrastive false-vs-real diagnosis in every caption; all outros use //workflow CTA. Both toolchain prerequisites applied: REMOTION_CHROME_EXECUTABLE_PATH set and port 3002 cleared between renders. Two Pollinations stills succeeded; three fell back to gradient.
+
+## 2026-08-20
+
+Gate result (verified 2026-08-20): `content-drop[auctus]: 5 reels (<= 1d) / min 5 [OK]`
+
+Rendered queue entries (all status: rendered):
+- `auctus-3-600-a-month-what-an-b8686b` — Auto body/collision repair parts invoice + insurance supplement reconciliation ($3,600/mo, stat; gradient still)
+- `auctus-5-100-a-month-what-a-0ed036` — Community bank SBA 7(a) loan origination doc-chase + compliance ($5,100/mo, stat; gradient still)
+- `auctus-4-200-a-month-what-a-e58212` — Charter school federal grant drawdown + expense compliance ($4,200/mo, stat; Pollinations still)
+- `auctus-3-400-a-month-what-a-96a7ea` — Regional non-profit grant compliance + funder reporting seam ($3,400/mo, stat; Pollinations still)
+- `auctus-4-700-a-month-what-a-e5cf5f` — Union general contractor certified payroll + prevailing wage compliance ($4,700/mo, stat; gradient still)
+
+Industries mix: auto body/collision repair, community bank/SBA lending, charter school K-12 finance, non-profit grant management, union contractor certified payroll — all fresh verticals not seen in 08-04 through 08-19. Format: all 5 stat (agent-session safe). All hooks open with a hard dollar number; contrastive false-vs-real diagnosis in every caption; all outros use //workflow CTA. Both toolchain prerequisites applied: REMOTION_CHROME_EXECUTABLE_PATH set and port 3002 cleared between renders. Two Pollinations stills succeeded; three fell back to gradient.
+
+## 2026-08-21
+
+Gate result (verified 2026-08-21): `content-drop[auctus]: 5 reels (<= 1d) / min 5 [OK]`
+
+Rendered queue entries (all status: rendered):
+- `auctus-5-400-a-month-what-a-3108d0` — PEO client payroll + carrier benefits reconciliation ($5,400/mo, stat; Pollinations still)
+- `auctus-4-300-a-month-what-a-30bf0b` — Fire protection contractor inspection + citation + re-inspection billing seam ($4,300/mo, stat; gradient fallback)
+- `auctus-6-700-a-month-what-a-b68f59` — Tower management company ground lease + carrier CPI escalation reconciliation ($6,700/mo, stat; gradient fallback)
+- `auctus-5-900-a-month-what-a-c957d5` — Auto auction title + transport + buyer fee reconciliation ($5,900/mo, stat; gradient fallback)
+- `auctus-3-800-a-month-what-an-47480f` — Outplacement firm sponsor billing + participant headcount reconciliation ($3,800/mo, stat; Pollinations still)
+
+Industries mix: professional employer organization (PEO), fire protection contracting, tower/cell-site management, auto auction/remarketing, outplacement services — all fresh verticals not seen in 08-04 through 08-20. Format: all 5 stat (agent-session safe). All hooks open with a hard dollar number; contrastive false-vs-real diagnosis in every caption; all outros use //workflow CTA. Both toolchain prerequisites applied: REMOTION_CHROME_EXECUTABLE_PATH set and port 3002 cleared between renders. Two Pollinations stills succeeded; three fell back to gradient.
+
+## 2026-08-22
+
+Gate result (verified 2026-08-22): `content-drop[auctus]: 5 reels (<= 1d) / min 5 [OK]`
+
+Rendered queue entries (all status: rendered):
+- `auctus-5-300-a-month-what-an-d2c84a` — ABA therapy clinic prior-auth + session billing + EOB reconciliation seam ($5,300/mo, stat; gradient still)
+- `auctus-6-400-a-month-what-a-ef39af` — PE-backed home services franchise group subfranchisee royalty + marketing fund + territory fee seam ($6,400/mo, stat; Pollinations still)
+- `auctus-5-800-a-month-what-a-4a811d` — Commercial landlord TI allowance draw request + contractor invoice + lien waiver seam ($5,800/mo, stat; gradient still)
+- `auctus-3-900-a-month-what-a-448b07` — Community college dual enrollment tuition billing + district invoice + FA reconciliation seam ($3,900/mo, stat; Pollinations still)
+- `auctus-4-200-a-month-what-a-56dcf9` — Cannabis multi-state operator POS + seed-to-sale + state compliance reconciliation seam ($4,200/mo, stat; Pollinations still)
+
+Industries mix: ABA/behavioral health, PE-backed franchise operations, commercial real estate TI, higher education dual enrollment, cannabis multi-state compliance — all fresh verticals not seen in 08-04 through 08-21. Format: all 5 stat (agent-session safe). All hooks open with a hard dollar number; contrastive false-vs-real diagnosis in every caption; all outros use //workflow CTA with itemized deliverables (seam + three handoffs + agent, per les-00008). Both toolchain prerequisites applied: REMOTION_CHROME_EXECUTABLE_PATH set and port 3002 cleared between renders. Three Pollinations stills succeeded; two fell back to gradient.
+
+## 2026-08-24
+
+Gate result (verified 2026-08-24): `content-drop[auctus]: 5 reels (<= 1d) / min 5 [OK]` (was FAIL/0 at start of run — no reels queued 08-23 or 08-24 until this batch).
+
+Rendered queue entries (all status: rendered):
+- `auctus-4-800-a-month-what-a-1afb36` — Plumbing/mechanical contractor service-ticket-to-invoice reconciliation ($4,800/mo, stat)
+- `auctus-6-200-a-month-what-a-52659c` — Roofing contractor insurance claim-supplement reconciliation ($6,200/mo, stat)
+- `auctus-3-900-a-month-what-a-6eccb0` — Multi-facility self-storage delinquency-to-auction tracking ($3,900/mo, stat)
+- `auctus-5-000-a-month-what-a-9e95ec` — Moving & storage company bill-of-lading-to-invoice reconciliation ($5,000/mo, stat)
+- `auctus-4-400-a-month-what-a-27f262` — Multi-location optometry group vision-EOB-to-lab-invoice reconciliation ($4,400/mo, stat)
+
+Industries mix: plumbing/mechanical contracting, roofing/insurance restoration, self-storage facility operations, moving & storage/logistics, optometry/eye-care — all fresh verticals not seen in 08-04 through 08-22. Format: all 5 stat (agent-session safe, per les-00002). All hooks open with a hard dollar number; contrastive false-vs-real diagnosis in every caption; all outros use //workflow CTA with an itemized ask (per les-00008). Both toolchain prerequisites applied: REMOTION_CHROME_EXECUTABLE_PATH set and port 3002 cleared between all 5 renders (per les-00001).
+
+## 2026-08-25 — BLOCKED (host resource exhaustion, not aston's to fix)
+
+Gate result (verified 2026-08-25): `content-drop[auctus]: 0 reels (<= 1d) / min 5 [SHORT]` — window rolled, FAIL at start of run and still FAIL at end of run.
+
+Drafted 5 fresh-vertical specs (none seen 08-04 through 08-24), all stat format, all hard-dollar hook + contrastive false-vs-real diagnosis + itemized //workflow CTA per les-00008:
+- `jarvis-reels/tmp-spec-2026-08-25-a.json` — Regional waste hauling co., route-ticket-to-tonnage-invoice reconciliation ($4,300/mo)
+- `jarvis-reels/tmp-spec-2026-08-25-b.json` — Funeral home group, pre-need contract vs. AOB insurance payout reconciliation ($3,700/mo)
+- `jarvis-reels/tmp-spec-2026-08-25-c.json` — Marina operator, slip rental vs. winterization/haul-out service-ticket reconciliation ($5,900/mo)
+- `jarvis-reels/tmp-spec-2026-08-25-d.json` — Elevator maintenance co., inspection-certificate-to-service-contract billing reconciliation ($4,800/mo)
+- `jarvis-reels/tmp-spec-2026-08-25-e.json` — Child care center chain, subsidy voucher vs. tuition invoice reconciliation ($3,500/mo)
+
+Render blocked, not drafting. First attempt hit disk-full (`ENOSPC`, 250 MB free) — fixed by clearing the user Temp directory (freed ~3.7 GB). Retried; every subsequent attempt (3x on spec-a alone) failed on **host memory/commit exhaustion**, not disk: x264 `malloc` failures inside the Remotion/ffmpeg encode, then the gate script itself hit `error launching git: The paging file is too small for this operation to complete.` `Get-CimInstance Win32_OperatingSystem` showed ~984 MB physical RAM free of 15.8 GB and only **315 MB of commit headroom against a 46 GB commit limit** — the box's virtual memory is essentially maxed out. Top consumers are ~6 concurrent `claude.exe` fleet processes (~2 GB combined) plus browser/webview processes — none identifiable as safely-killable orphans from here, and killing another agent's live session isn't aston's call to make. Resizing the pagefile or freeing RAM by closing apps is a host-level, cross-fleet change outside this loop's authority.
+
+**Kenneth: this needs either (a) freeing RAM/closing apps on this box, (b) increasing the pagefile, or (c) reducing concurrent fleet load before renders will succeed again.** The 5 drafted specs above are ready to render as soon as headroom exists — just re-run `enqueue.mjs` on each (Chrome path + port-3002-clear prerequisites still apply per les-00001). No checkbox changed this run — nothing rendered, so nothing is actually done.
+
+### 2026-08-25 re-check (aston, second pass)
+
+Gate re-confirmed FAIL: `content-drop[auctus]: 0 reels (<= 1d) / min 5 [SHORT]`. Commit headroom had improved somewhat (315MB → 1049MB free of 46GB commit limit; physical RAM still ~515-618MB free of 15.8GB) — enough to look retryable, so ran one verified attempt on `tmp-spec-2026-08-25-a.json` (waste hauling, $4,300/mo) with both toolchain prerequisites applied (Chrome path set, port 3002 confirmed clear beforehand).
+
+Result: render failed differently this time — not an x264 malloc failure mid-encode, but `Error: Timed out after 30000ms while setting up the headless browser` at 0/252 frames. Queued as `auctus-4-300-a-month-what-a-b601e1` with status `render_failed` (does not count toward the gate).
+
+Investigated whether the failure is fleet-caused and fixable: found 37 `chrome.exe` renderer processes running, which looked like a smoking gun — but all 37 are children of a single PID (13248), i.e. one interactive Chrome browser instance with many tabs, not orphaned/stuck Remotion headless instances from prior failed attempts. This is very likely Kenneth's own live browser session. Not touching it — killing a live interactive session isn't a call this loop gets to make, and it isn't confirmed to be the actual bottleneck anyway (could just as easily be the ~5-6 concurrent `claude.exe` fleet processes holding the remaining commit headroom).
+
+Conclusion unchanged from the first pass: this is host-level resource contention outside aston's authority to fix, now confirmed twice today with two different failure signatures (malloc OOM, then browser-setup timeout) both pointing at the same thin commit/RAM margin. The 5 drafted specs remain valid and unrendered. No checkbox changed — still 0 reels queued today, gate still FAIL. Recommend Kenneth close some Chrome tabs or pause a couple of the concurrent claude.exe fleet loops before the next retry, rather than aston blind-retrying against a resource-starved host.
+
+### 2026-08-25 third pass (aston) — unblocked, gate OK
+
+Commit headroom recovered (checked before retry: commit limit 48.5GB, committed 44.4GB → ~4GB free, vs. ~315MB-1GB earlier today) — host contention had cleared, so retried the 5 specs drafted in the earlier passes rather than drafting fresh ones (still zero repeats against 08-04 through 08-24 verticals).
+
+Gate result (verified 2026-08-25): `content-drop[auctus]: 5 reels (<= 1d) / min 5 [OK]`
+
+Rendered queue entries (all status: rendered):
+- `auctus-4-300-a-month-what-a-b601e1` — Regional waste hauling co., route-ticket-to-tonnage-invoice reconciliation ($4,300/mo, stat)
+- `auctus-3-700-a-month-what-a-be1b75` — Funeral home group, pre-need contract vs. AOB insurance payout reconciliation ($3,700/mo, stat)
+- `auctus-5-900-a-month-what-a-f8fbd1` — Marina operator, slip rental vs. winterization/haul-out service-ticket reconciliation ($5,900/mo, stat)
+- `auctus-4-800-a-month-what-a-9bcddc` — Elevator maintenance co., inspection-certificate-to-service-contract billing reconciliation ($4,800/mo, stat)
+- `auctus-3-500-a-month-what-a-6e0eaf` — Child care center chain, subsidy voucher vs. tuition invoice reconciliation ($3,500/mo, stat)
+
+Industries mix: waste hauling, funeral services, marina/marine services, elevator maintenance, child care — all fresh verticals not seen in 08-04 through 08-24. Format: all 5 stat (agent-session safe, per les-00002). All hooks open with a hard dollar number; contrastive false-vs-real diagnosis in every caption; all outros use itemized //workflow CTA per les-00008. Both toolchain prerequisites applied every render: REMOTION_CHROME_EXECUTABLE_PATH set and port 3002 cleared between all 5 (per les-00001). No render failures this pass — first-attempt success on all 5. Deleted the tmp-spec files after successful enqueue (content now lives in the queue entries).
+
+Root cause confirmed: today's earlier blocks were transient host commit-memory pressure (from concurrent fleet claude.exe processes + an interactive Chrome session), not a code or spec defect — same specs rendered clean once headroom returned. No fix needed on aston's side; nothing to escalate to Kenneth for this run.

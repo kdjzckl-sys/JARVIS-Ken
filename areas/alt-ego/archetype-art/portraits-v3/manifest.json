@@ -1,0 +1,84 @@
+{
+ "aesthetic": "hybrid PS1-form / premium cinematic grade",
+ "world": "astra",
+ "accent": "#9d8cff",
+ "model": "black-forest-labs/FLUX.1-schnell",
+ "provider": "nscale via HF router",
+ "licence": "Apache-2.0 (commercial-safe)",
+ "size": "1216x1824",
+ "spec": "areas/learning/altego-ui/art-spec.md",
+ "archetypes": {
+  "sovereign": {
+   "file": "portraits-v2/sovereign.jpg",
+   "seed": 11,
+   "attempt": 0,
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a crowned faceless figure seated upright on a tall polygonal throne, tiny distant figure at the bottom of the frame, huge empty black space above, pure black background, no scenery, no horizon, no walls, single violet rim light, violet and black only, dark cinematic, volumetric fog."
+  },
+  "sage": {
+   "file": "portraits-v2/sage.jpg",
+   "seed": 23,
+   "attempt": 0,
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a hooded faceless figure holding a single small glowing lantern aloft, tiny distant figure at the bottom of the frame, huge empty black space above, pure black background, no scenery, no horizon, no walls, single violet rim light, violet and black only, dark cinematic, volumetric fog."
+  },
+  "warrior": {
+   "file": "portraits-v2/warrior.jpg",
+   "seed": 1031,
+   "attempt": 1,
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, an armoured faceless figure standing with a spear planted in the ground, tiny distant figure at the bottom of the frame, huge empty black space above, pure black background, no scenery, no horizon, no walls, single violet rim light, violet and black only, dark cinematic, volumetric fog. The figure is very small and distant, occupying only the bottom third of the frame. The top half of the image is completely black and empty."
+  },
+  "creator": {
+   "file": "portraits-v2/creator.jpg",
+   "seed": 37,
+   "attempt": 0,
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a faceless figure drawing a glowing unfinished polygonal form out of empty air, tiny distant figure at the bottom of the frame, huge empty black space above, pure black background, no scenery, no horizon, no walls, single violet rim light, violet and black only, dark cinematic, volumetric fog."
+  },
+  "magician": {
+   "file": "portraits-v2/magician.jpg",
+   "seed": 1041,
+   "attempt": 1,
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a faceless figure standing before a floating lattice of thin glowing threads, tiny distant figure at the bottom of the frame, huge empty black space above, pure black background, no scenery, no horizon, no walls, single violet rim light, violet and black only, dark cinematic, volumetric fog. The figure is very small and distant, occupying only the bottom third of the frame. The top half of the image is completely black and empty."
+  },
+  "explorer": {
+   "file": "portraits-v2/explorer.jpg",
+   "seed": 53,
+   "attempt": 0,
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a lone faceless figure walking away along a narrow path into darkness, tiny distant figure at the bottom of the frame, huge empty black space above, pure black background, no scenery, no horizon, no walls, single violet rim light, violet and black only, dark cinematic, volumetric fog."
+  },
+  "rebel": {
+   "file": "portraits-v2/rebel.jpg",
+   "seed": 59,
+   "attempt": 0,
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a faceless figure wearing a shattered crown standing before a cracked wall, tiny distant figure at the bottom of the frame, huge empty black space above, pure black background, no scenery, no horizon, no walls, single violet rim light, violet and black only, dark cinematic, volumetric fog."
+  },
+  "caregiver": {
+   "file": "portraits-v2/caregiver.jpg",
+   "seed": 61,
+   "attempt": 0,
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a kneeling faceless figure sheltering a small flame in cupped hands, tiny distant figure at the bottom of the frame, huge empty black space above, pure black background, no scenery, no horizon, no walls, single violet rim light, violet and black only, dark cinematic, volumetric fog."
+  },
+  "hero": {
+   "file": "portraits-v2/hero.jpg",
+   "seed": 67,
+   "attempt": 0,
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a faceless figure climbing a narrow flight of polygonal stairs, tiny distant figure at the bottom of the frame, huge empty black space above, pure black background, no scenery, no horizon, no walls, single violet rim light, violet and black only, dark cinematic, volumetric fog."
+  },
+  "lover": {
+   "file": "portraits-v2/lover.jpg",
+   "seed": 47,
+   "attempt": 0,
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, two faceless polygonal figures leaning toward a single small point of light between them, tiny distant figure at the bottom of the frame, huge empty black space above, pure black background, no scenery, no horizon, no walls, single violet rim light, violet and black only, dark cinematic, volumetric fog."
+  },
+  "innocent": {
+   "file": "portraits-v2/innocent.jpg",
+   "seed": 71,
+   "attempt": 0,
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a faceless figure standing open-armed in a single narrow shaft of light, tiny distant figure at the bottom of the frame, huge empty black space above, pure black background, no scenery, no horizon, no walls, single violet rim light, violet and black only, dark cinematic, volumetric fog."
+  },
+  "jester": {
+   "file": "portraits-v2/jester.jpg",
+   "seed": 73,
+   "attempt": 0,
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a faceless figure holding up a cracked mirror mask at arm's length, tiny distant figure at the bottom of the frame, huge empty black space above, pure black background, no scenery, no horizon, no walls, single violet rim light, violet and black only, dark cinematic, volumetric fog."
+  }
+ }
+}

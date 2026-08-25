@@ -11,10 +11,10 @@ sourced: 2026-07-28
 first_touch: ""
 planned_first_touch: 2026-09-01
 last_touch: ""
-next_touch: 2026-09-01
+next_touch: ""
 priority: medium
 pirate_overlap: false
-blocked_by: emily-wood.md
+blocked_by: one-door-trivium-emily-wood-2026-08-23
 source_urls:
   - https://www.bisnow.com/biswire/trivium-real-estate-advisors-2026-06-25-135195
 ---
@@ -79,6 +79,7 @@ which is how the rule gets broken.
 ## Touchpoints
 
 - 2026-07-28 — Sourced by extro from the Bisnow appointment release. No contact. Blocked behind emily-wood.md.
+- 2026-08-23 — **DE-STAGED.** `next_touch` cleared (was 2026-09-01). Executes the standing instruction left by the 2026-08-22 pass ("if the cut has not been applied, de-stage him and close the Trivium one-door breach"); the 2026-08-19 cut has NOT been applied, so the condition held. Closes the breach: **Trivium Real Estate Advisors held two live cold approaches twelve days apart** — `emily-wood.md` (COO, staged 2026-08-20) and this file (Managing Partner, staged 2026-09-01) — at one small brokerage where both notes land in the same office. **Wood keeps the door**; she sends twelve days sooner and the COO seat is the better freshman trade than a co-founder. This file also carried the board's self-contradiction of being `blocked_by:` and staged simultaneously; that is now resolved. **Fully reversible — nobody deleted, every gate field intact, no draft altered.** If Wood does not reply by 2026-10-01, the right route to Brecher is a warm intro through her, not a second cold note. The vacated 2026-09-01 slot was taken by `christine-milano.md` (2026-09-04, same W36), so this pass's queue effect from the pair is zero.
 
 ## Notes
 

@@ -1,0 +1,22 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$3,500 a month — what a multi-location child care center chain spends reconciling state subsidy vouchers against family tuition balances every billing cycle.",
+  "stat": {
+    "value": "$3,500/mo",
+    "label": "Subsidy voucher vs. tuition invoice reconciliation — state voucher amounts matched to each family's balance before the co-pay bill goes out",
+    "imagePrompt": "dark cinematic still of small wooden chairs stacked around an empty classroom table at closing time, single window light, no faces, minimal",
+    "note": "no children or staff depicted"
+  },
+  "outro": "Comment the last family tuition bill your office had to hold for a subsidy mismatch. I'll send the voucher-match rule, the co-pay trigger, and the agent that runs it. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a billing problem. They had a reconciliation seam.\nThe subsidies got approved fine — the voucher amounts and the family tuition balances just lived in two different systems until someone matched them by hand.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#childcare",
+    "#earlyeducation",
+    "#backoffice",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

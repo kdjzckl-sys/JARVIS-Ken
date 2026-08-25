@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$5,100 a month — what a community bank's SBA team loses manually chasing borrower documents, tracking 7(a) compliance conditions, and assembling credit packages for underwriting.",
+  "stat": {
+    "value": "$5,100/mo",
+    "label": "SBA 7(a) loan origination doc-chase — conditions tracked in spreadsheets, borrower follow-up by email, credit package assembled by hand",
+    "imagePrompt": "dark cinematic close-up of a loan file with financial statements and a laptop showing a banking dashboard, low cool-blue lighting, no people, minimal"
+  },
+  "outro": "Comment the borrower doc your team manually tracks between application and approval. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought the bottleneck was underwriting. It was document collection.\nEvery borrower missed a different condition. Every SBA checklist was emailed manually. The loan sat.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#SBAloan",
+    "#communitybank",
+    "#commerciallending",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

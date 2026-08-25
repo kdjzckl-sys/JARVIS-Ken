@@ -1,0 +1,180 @@
+# Alt. Ego UI — run log
+
+> One line per completed run, appended newest-last.
+> Format: `- YYYY-MM-DD — <topic> → <artifact> (mode: <sweep|decode|technique|audit>)`
+
+- 2026-08-22 — Lane opened. Vision locked with Kenneth (cinematic world / three distinct worlds / CSS-only motion / app-first). Source list built and verified; 4 patterns seeded. Found live drift: site and app ship two different type systems. → areas/learning/altego-ui/principles.md (mode: sweep)
+
+- 2026-08-22 - P0-A environment-plate test. 3-layer CSS parallax PROVEN (no WebGL, no segmentation, no alpha in source) - but only 4/12 portraits qualify. Wrote the platability gate + art spec. -> art-spec.md, platability-gate.py, evidence/ (mode: technique)
+- 2026-08-22 - P0-B type test. Measured 10 candidates at 17px on void. Cormorant Garamond FAILS (0.67px hairlines, smallest x-height) and is what the app ships. Decided Fraunces + Inter Tight, one system. -> type-decision.md, type-probe.py (mode: technique)
+
+- 2026-08-22 - Archetype regeneration, run 1. INCOMPLETE: 8/12 generated, 8/8 pass the gate (vs 4/12 before); all dark, all aurora, all 1216x1824. But the PS1 low-poly spine was lost and `sovereign` rendered a literal face - gate-green, brand-wrong. Prompt fixed (STYLE now leads); not re-run. Blocked: HF credits depleted + ZeroGPU queue full; Pollinations now SANA-only (licence-blocked). -> regen-status.md, portraits-v2/ (mode: technique)
+
+<!-- runs appended below -->
+
+## 2026-08-22 — regeneration runs v3 and v4
+
+HF credits reset; re-ran the full set with the corrected style-first prompt.
+
+- **v3**: 12/12 generated, 10/12 gate-pass. Style-first restored facelessness
+  (10/12) but only 4/12 kept the low-poly spine. Diagnosed: "tiny distant
+  figure" satisfies the gate by emptying the frame, and a 40px subject cannot
+  carry a faceted silhouette. Also spawned stray photoreal second figures.
+- **v4**: framing changed to "fills the lower half, close and large"; palette
+  constrained positively ("strictly violet white and black"). **4/4 generated
+  are faceted, faceless, violet and present** — decisively the right recipe.
+  Credits ran dry after 4. 3/4 gate-pass; `magician` fails only because its
+  lattice legitimately occupies the top band.
+
+Findings logged as ui-0011 (a gate that measures absence is gamed by more
+absence), ui-0012 (identity needs pixels), ui-0013 (constrain positively on
+distilled few-step models). Full write-up in `regen-status.md`.
+
+**Blocked on**: HF monthly credits, for the remaining 8 in v4.
+
+## 2026-08-22 — read the actual product
+
+Ran `alt-ego-app.html` via its built-in `?demo=1` shortcut and inspected all
+three worlds. Three findings, all of which change what this lane should do next:
+
+1. **Zero images in the app.** `img` count is 0; no reference to
+   `archetype-art/` or `portraits/` anywhere in the 857KB file. The archetype
+   art has no consuming surface yet (ui-0015).
+2. **The documented palette is not the shipped palette.** No `--aurora` exists;
+   the app uses `--violet #9D7FFF`, `--cyan #6FE2FF`, `--gold #E8B84B`, and
+   every neutral is violet-tinted. `pearl` is 148° off. Corrected in
+   `principles.md`, `art-spec.md` and `platability-gate.py`; full table in
+   `tokens-actual.md` (ui-0014).
+3. **The type decision is unapplied.** The app still loads Cormorant Garamond
+   + Inter Tight. Fraunces is not in it.
+
+Also visually confirmed lock 2's problem first-hand: the three worlds share one
+layout, one type pairing and one card treatment. Only the accent hue changes.
+
+## 2026-08-23 — archetype set complete (v5, Cloudflare)
+
+Kenneth supplied Cloudflare Workers AI credentials. Same FLUX.1-schnell,
+Apache-2.0, free tier. The v4 prompt transferred unchanged.
+
+**All 12 generated in one pass, one prompt, one provider, 51 seconds.**
+12/12 pass the gate as shipped; **11/12 gated against the generated region
+only**, which is the honest number — the 2:3 pad synthesises the top band the
+gate inspects (ui-0018).
+
+Cloudflare's binding accepts `prompt` only: no `seed` (so the set is **not
+reproducible** — these takes are the takes) and no `width`/`height` (always
+1024×1024, padded upward to 1216×1824 by a variance-adaptive edge extension).
+Probed rather than assumed (ui-0017).
+
+Open: `magician` fails for the third run running — its subject reaches the top
+edge, so there is no void to extend and no pad can fix it. Recompose lower or
+ship it square. Gold still appears on two crowns and a lantern.
+
+Set is `areas/alt-ego/archetype-art/portraits-v5/`. Full write-up in
+`regen-status.md`; every rejected route in `image-routes.md`.
+
+## 2026-08-23 — the art is in the product
+
+Until now the set had no consuming surface: `alt-ego-app.html` contained zero
+`<img>` tags and no reference to `archetype-art/`. It now carries the cast on
+**three surfaces** — the reveal screen as an ambient full-bleed layer, the
+Astra/Archetypes primary and secondary cards as a 2:3 tile, and the nav avatar
+as a focus-corrected square crop.
+
+Twelve JPEGs at `assets/archetypes/`, **333KB** total (down from 1378K of
+PNG), referenced by relative path rather than inlined — the app stays a single
+file that works from `file://` when the folder travels with it. **216
+insertions, 2 deletions.** No config or build changes: production already
+serves `/assets` recursively and `build-www.mjs` already copies it into the
+Capacitor bundle.
+
+Verified in a real browser at desktop width and at 414px. The missing-asset
+fallback was tested properly — the first test was defeated by Chrome's disk
+cache and proved nothing (ui-0022).
+
+Three things stayed broken on purpose. `explorer`, `magician` and `jester` sit
+too low in frame to clear a phone's meta panel, which starts at 38% of the
+viewport; scaling harder costs horizontal framing rather than fixing it, so
+they need recomposing. The shadow card is art-less because the twelve shadows
+are an uncreated cast, and lending them their pair's face would invert the
+point. Full write-up in `wiring-notes.md`.
+
+## 2026-08-23 — three portraits realigned to the app's own houses (v6)
+
+Kenneth asked whether the portraits matched the app, specifically the names.
+Keys matched 12/12 exactly. The *symbols* matched 9/12: the subjects had been
+written from the archetype names alone, never from the app's house language,
+so `sage` carried a lantern instead of the Open Eye, `magician` a lattice
+instead of the Hidden Lever, `hero` stairs instead of the Rising Sun.
+
+Regenerated. Round one failed all three — the model has no low-poly vocabulary
+for "aperture", "lever" or "disc rising behind", and returned a cone, a blade
+and a halo. Round two replaced each abstract noun with its geometry and landed
+all three (ui-0023).
+
+Selected on the **generated region**, not the shipped image: `hero` takes 4 and
+6 scored 27.4% and 20.0% top band against an 18% threshold while all nine
+passed the shipped gate at 0.0% (ui-0018 again, now load-bearing rather than
+noted).
+
+`portraits-v6/` is v5 with three files swapped; v5 is intact and, without a
+seed, unrecoverable if it were not. Shipped set now **265KB**. Focus values
+updated in the app (sage .66, magician .70, hero .74) and the nav crops
+re-rendered offline to confirm all three read at 140px.
+
+Two defects closed as side effects: `magician` is paddable to 2:3 for the first
+time in four generations, and the gold count dropped from three surfaces to
+two crowns. Full detail in `wiring-notes.md`.
+
+## 2026-08-23 — the phone-panel sweep, closed
+
+`explorer` then `lover` were recomposed, in that order, because fixing the
+first exposed the second. Both needed a generator change rather than a better
+prompt: the shared FRAME puts every figure below the strip a phone actually
+shows, so the generator grew `FRAMES`, a per-archetype override. Ten of twelve
+still use the shared frame.
+
+`explorer` kept exp-take2 (focus .75 -> .66), `lover` kept lov-d3 after four
+variants (focus .67 -> .72). The heart variant for `lover` was rejected whole:
+the House of the Open Heart made it the literally correct symbol, and every
+take came back a Valentine card on a lit stage set.
+
+All twelve now register above the panel. Three of them — `explorer`, `hero`,
+`innocent` — do it with broad glow rather than bright shape, which is why the
+audit reads mean and >120 coverage together (ui-0026, and ui-0027 for the take
+that passed the eye and failed the measurement).
+
+Shipped set 266KB. `portraits-v6/` now differs from v5 in five files:
+sage, magician, hero, explorer, lover. v5 intact.
+
+## 2026-08-24 — the type decision is applied; the drift is closed
+
+The last P0 that was *decided but not shipped*. Both surfaces now run one type
+system: **Fraunces display + Inter Tight body**, one identical Google Fonts URL,
+`--display` and `--serif` resolving to the same face in both files.
+
+The swap was measured before it was made. `swap-delta.py` reports the two
+numbers that decide whether substituting a family is safe — apparent size and
+line length — and they disagreed sharply:
+
+- the site's **Space Grotesk → Inter Tight** is a free win: 15% larger x-height
+  and **12% narrower** lines, better on both axes at once;
+- the app's **Cormorant → Fraunces** costs **+22% line length** at the same
+  font-size, which is the number that actually breaks layouts (ui-0029).
+
+So the app was the risk, and it was checked against a byte-for-byte
+pre-migration baseline served beside it — 87 leaf text nodes, 87/87 matched by
+DOM path, at 1036px and 414px. **Nothing clips.** Three elements re-wrap; the
+one that matters is `.reveal-essence`, 2 lines → 3, on the reveal screen.
+
+The zero-clip result was not trusted on sight. A canary forcing every Fraunces
+surface +40% made the detector fire on `.world-portal-name` — so the detector
+works and the migration really is clean (ui-0030, the ui-0022 lesson reapplied).
+
+The before/after at 414px is the unplanned finding: Cormorant gave display and
+body the same visual weight, so nothing read as a title. Fraunces separates
+them. A decision taken purely on hairline legibility bought lock 1 as a side
+effect (ui-0031).
+
+Open for Kenneth: whether the reveal's essence line should be scaled back to
+its old two-line rhythm. Full detail appended to `type-decision.md`.

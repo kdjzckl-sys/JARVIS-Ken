@@ -131,7 +131,7 @@ To add a brand-new agent codename:
 2. `jarvis-ui/src/config/agents.ts`: add an entry with codename, business, role, color, position, voiceCapable.
 3. `jarvis-ui/src/components/theater/AgentStatusOverlay.tsx` FALLBACK: extend the agents object (the new codename needs a default snapshot or `mergeWithFallback` will skip it).
 4. `jarvis-ui/src/components/theater/AgentStreams.tsx`: extend `emptyStates()` and `emptySpawnAcc()`.
-5. Add a Hermes profile under `~/.hermes/profiles/<codename>/` with its own `.env`, `config.yaml`, `SOUL.md`.
+5. Add a Hermes profile under `%LOCALAPPDATA%\hermes\profiles\<codename>\` with its own `.env`, `config.yaml`, `SOUL.md`.
 6. Add an entry under `agents:` in `jarvis-voice/config.yaml`.
 
 The tri-point requirement (status_bus + agents.ts + Hermes profile) is the friction. A future improvement is to generate the agents.ts registry from a shared YAML at build time, but it's not built today.

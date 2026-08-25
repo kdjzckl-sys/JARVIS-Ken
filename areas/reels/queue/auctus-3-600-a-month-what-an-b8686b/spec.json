@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$3,600 a month — what an auto body shop loses manually reconciling parts invoices, insurance supplement cycles, and approved supplement status across carriers.",
+  "stat": {
+    "value": "$3,600/mo",
+    "label": "Parts invoice + supplement reconciliation — parts ordered before supplement approved, OEM vs aftermarket disputes reopened by hand",
+    "imagePrompt": "dark cinematic view of auto body shop office with stacked repair orders and a laptop showing insurance estimate data, cool industrial overhead lighting, no people, minimal"
+  },
+  "outro": "Comment the insurance step your shop tracks manually between the estimate and the final payment. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought the delay was the adjuster. It was the supplement cycle.\nEvery supplement reopened a parts order. Every carrier had a different portal. Someone chased approvals by phone.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#autobody",
+    "#collisionrepair",
+    "#bodyshop",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

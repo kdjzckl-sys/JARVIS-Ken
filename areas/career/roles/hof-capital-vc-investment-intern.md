@@ -12,7 +12,7 @@ closes: rolling
 date_confidence: stated
 score: 80
 score_note: The gating requirement is builder experience — "experience building software applications/infrastructure and/or AI/ML models" — which is the one thing he has and almost no sophomore VC applicant does, at a $10B+ AUM firm with a genuinely elite portfolio. Capped by a soft "top-tier university" screen he clears on substance rather than brand, by having no class gate at all (so he competes head-on with juniors and seniors), and by a fall term landing on a full sophomore courseload.
-apply_url: https://www.workstream.us/j/b3ae1199/hof-capital/new-york-27646/venture-capital-investment-intern-fall-2026-66411a4b
+apply_url: https://www.workstream.us/j/b3ae1199/hof-capital/new-york-27646/venture-capital-investment-intern-fall-2026-66411a4b/apply?locale=en
 source_urls:
   - https://www.workstream.us/j/b3ae1199/hof-capital/new-york-27646/venture-capital-investment-intern-fall-2026-66411a4b
 lead_urls: []
@@ -256,3 +256,4 @@ he has actually built and shipped AI systems, and he already evaluates companies
   visas for international student interns" - not a gate for him. Score held at **80**. Packet
   unchanged and complete. **Still OFF the queue under the 08-12 pull rule** - no submission
   since the last pass, so the pull did not fire.
+- 2026-08-24 - Re-verified LIVE first-party on the Workstream posting. Still open, no deadline stated, title and location unchanged. Requirements re-quoted verbatim and unchanged: **"Currently enrolled at a top-tier university"** and **"Experience building software applications/infrastructure and/or AI/ML models."** Class-year language re-confirmed **absent** (`stated: none`). **Apply URL CORRECTED per lesson les-00001** - the board carried the posting URL; the application form is `.../apply?locale=en`. Score unchanged at **80**, pull #3.

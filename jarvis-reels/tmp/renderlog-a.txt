@@ -1,0 +1,335 @@
+[enqueue] rendering auctus-4-300-a-month-what-a-b601e1 …
+[stills] stat: generating "dark cinematic overhead of a stack of paper weig…"
+[stills] stat: failed — falling back to gradient
+[reels] rendering auctus reel → C:\Users\lionelke\Downloads\JARVIS\areas\reels\queue\auctus-4-300-a-month-what-a-b601e1\reel.mp4
+[33m-------------[39m
+[33mVersion mismatch:[39m
+[33mExtra packages with wrong versions:[39m
+[33m  - zod: installed 3.23.8, required 4.3.6[39m
+[33m    See: https://www.remotion.dev/docs/zod-types/[39m
+
+[33mYou may experience breakages such as:[39m
+[33m- React context and hooks not working[39m
+[33m- Type errors and feature incompatibilities[39m
+[33m- Failed renders and unclear errors[39m
+
+[33mTo resolve:[39m
+[33m- Make sure your package.json has all Remotion packages pointing to the same version.[39m
+[33m- Remove the `^` character in front of a version to pin a package.[39m
+[33m- For zod, install exact version 4.3.6 (run: npx remotion add zod).[39m
+[33m- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.[39m
+[33m-------------[39m
+
+Bundling 6%
+Bundling 14%
+Bundling 32%
+Bundling 65%
+Bundling 71%
+Bundling 76%
+Bundling 81%
+Bundling 86%
+Bundling 91%
+Bundling 98%
+Bundling 100%
+Getting composition
+[90mComposition          PointsReel[39m
+[90mCodec                h264[39m
+[90mOutput               C:\Users\lionelke\Downloads\JARVIS\areas\reels\queue\auctus-4-300-a-month-what-a-b601e1\reel.mp4[39m
+[90mConcurrency          1x[39m
+Rendered 0/252
+Rendered 1/252, time remaining: 7m 49s
+Rendered 2/252, time remaining: 5m 42s
+Rendered 3/252, time remaining: 4m 26s
+Rendered 4/252, time remaining: 3m 28s
+Rendered 5/252, time remaining: 2m 54s
+Rendered 6/252, time remaining: 2m 32s
+Rendered 7/252, time remaining: 2m 16s
+Rendered 8/252, time remaining: 2m 2s
+Rendered 9/252, time remaining: 1m 52s
+Rendered 10/252, time remaining: 1m 45s
+Rendered 11/252, time remaining: 1m 39s
+Rendered 12/252, time remaining: 1m 34s
+Rendered 13/252, time remaining: 1m 29s
+Rendered 14/252, time remaining: 1m 25s
+Rendered 15/252, time remaining: 1m 21s
+Rendered 16/252, time remaining: 1m 18s
+Rendered 17/252, time remaining: 1m 15s
+Rendered 18/252, time remaining: 1m 14s
+Rendered 19/252, time remaining: 1m 12s
+Rendered 20/252, time remaining: 1m 10s
+Rendered 21/252, time remaining: 1m 8s
+Rendered 22/252, time remaining: 1m 6s
+Rendered 23/252, time remaining: 1m 5s
+Rendered 24/252, time remaining: 1m 3s
+Rendered 25/252, time remaining: 1m 2s
+Rendered 26/252, time remaining: 1m 1s
+Rendered 27/252, time remaining: 59s
+Rendered 28/252, time remaining: 58s
+Rendered 29/252, time remaining: 57s
+Rendered 30/252, time remaining: 56s
+Rendered 31/252, time remaining: 55s
+Rendered 32/252, time remaining: 54s
+Rendered 33/252, time remaining: 55s
+Rendered 34/252, time remaining: 54s
+Rendered 35/252, time remaining: 53s
+Rendered 36/252, time remaining: 53s
+Rendered 37/252, time remaining: 52s
+Rendered 38/252, time remaining: 52s
+Rendered 39/252, time remaining: 51s
+Rendered 40/252, time remaining: 50s
+Rendered 41/252, time remaining: 49s
+Rendered 42/252, time remaining: 49s
+Rendered 43/252, time remaining: 48s
+Rendered 44/252, time remaining: 47s
+Rendered 45/252, time remaining: 47s
+Rendered 46/252, time remaining: 46s
+Rendered 47/252, time remaining: 46s
+Rendered 48/252, time remaining: 46s
+Rendered 49/252, time remaining: 45s
+Rendered 50/252, time remaining: 45s
+Rendered 51/252, time remaining: 45s
+Rendered 52/252, time remaining: 44s
+Rendered 53/252, time remaining: 44s
+Rendered 54/252, time remaining: 43s
+Rendered 55/252, time remaining: 43s
+Rendered 56/252, time remaining: 42s
+Rendered 57/252, time remaining: 43s
+Rendered 58/252, time remaining: 42s
+Rendered 59/252, time remaining: 42s
+Rendered 60/252, time remaining: 42s
+Rendered 61/252, time remaining: 41s
+Rendered 62/252, time remaining: 41s
+Rendered 63/252, time remaining: 41s
+Rendered 64/252, time remaining: 41s
+Rendered 65/252, time remaining: 41s
+Rendered 66/252, time remaining: 40s
+Rendered 67/252, time remaining: 41s
+Rendered 68/252, time remaining: 41s
+Rendered 69/252, time remaining: 41s
+Rendered 70/252, time remaining: 41s
+Rendered 71/252, time remaining: 41s
+Rendered 72/252, time remaining: 41s
+Rendered 73/252, time remaining: 41s
+Rendered 74/252, time remaining: 41s
+Rendered 75/252, time remaining: 40s
+Rendered 76/252, time remaining: 41s
+Rendered 77/252, time remaining: 41s
+Rendered 78/252, time remaining: 41s
+Rendered 79/252, time remaining: 41s
+Rendered 80/252, time remaining: 40s
+Rendered 81/252, time remaining: 40s
+Rendered 82/252, time remaining: 40s
+Rendered 83/252, time remaining: 40s
+Rendered 84/252, time remaining: 42s
+Rendered 85/252, time remaining: 42s
+Rendered 86/252, time remaining: 42s
+Rendered 87/252, time remaining: 42s
+Rendered 88/252, time remaining: 42s
+Rendered 89/252, time remaining: 42s
+Rendered 90/252, time remaining: 42s
+Rendered 91/252, time remaining: 42s
+Rendered 92/252, time remaining: 42s
+Rendered 93/252, time remaining: 42s
+Rendered 94/252, time remaining: 41s
+Rendered 95/252, time remaining: 41s
+Rendered 96/252, time remaining: 41s
+Rendered 97/252, time remaining: 41s
+Rendered 98/252, time remaining: 41s
+Rendered 99/252, time remaining: 40s
+Rendered 100/252, time remaining: 40s
+Rendered 101/252, time remaining: 40s
+Rendered 102/252, time remaining: 40s
+Rendered 103/252, time remaining: 39s
+Rendered 104/252, time remaining: 39s
+Rendered 105/252, time remaining: 39s
+Rendered 106/252, time remaining: 38s
+Rendered 107/252, time remaining: 38s
+Rendered 108/252, time remaining: 38s
+Rendered 109/252, time remaining: 39s
+Rendered 110/252, time remaining: 39s
+Rendered 111/252, time remaining: 38s
+Rendered 112/252, time remaining: 38s
+Rendered 113/252, time remaining: 37s
+Rendered 114/252, time remaining: 37s
+Rendered 115/252, time remaining: 37s
+Rendered 116/252, time remaining: 37s
+Rendered 117/252, time remaining: 41s
+Rendered 118/252, time remaining: 41s
+Rendered 119/252, time remaining: 40s
+Rendered 120/252, time remaining: 40s
+Rendered 121/252, time remaining: 40s
+Rendered 122/252, time remaining: 39s
+Rendered 123/252, time remaining: 39s
+Rendered 124/252, time remaining: 38s
+Rendered 125/252, time remaining: 38s
+Rendered 126/252, time remaining: 37s
+Rendered 127/252, time remaining: 37s
+Rendered 128/252, time remaining: 37s
+Rendered 129/252, time remaining: 36s
+Rendered 130/252, time remaining: 36s
+Rendered 131/252, time remaining: 36s
+Rendered 132/252, time remaining: 35s
+Rendered 133/252, time remaining: 35s
+Rendered 134/252, time remaining: 34s
+Rendered 135/252, time remaining: 34s
+Rendered 136/252, time remaining: 33s
+Rendered 137/252, time remaining: 33s
+Rendered 138/252, time remaining: 35s
+Rendered 139/252, time remaining: 35s
+Rendered 140/252, time remaining: 35s
+Rendered 141/252, time remaining: 34s
+Rendered 142/252, time remaining: 36s
+Rendered 143/252, time remaining: 35s
+Rendered 144/252, time remaining: 35s
+Rendered 145/252, time remaining: 34s
+Rendered 146/252, time remaining: 34s
+Rendered 147/252, time remaining: 33s
+Rendered 148/252, time remaining: 33s
+Rendered 149/252, time remaining: 32s
+Rendered 150/252, time remaining: 32s
+Rendered 151/252, time remaining: 31s
+Rendered 152/252, time remaining: 30s
+Rendered 153/252, time remaining: 29s
+Rendered 154/252, time remaining: 29s
+Rendered 155/252, time remaining: 29s
+Rendered 156/252, time remaining: 28s
+Rendered 157/252, time remaining: 28s
+Rendered 158/252, time remaining: 28s
+Rendered 159/252, time remaining: 27s
+Rendered 160/252, time remaining: 27s
+Rendered 161/252, time remaining: 27s
+Rendered 162/252, time remaining: 26s
+Rendered 163/252, time remaining: 26s
+Rendered 164/252, time remaining: 26s
+Rendered 165/252, time remaining: 25s
+Rendered 166/252, time remaining: 25s
+Rendered 167/252, time remaining: 25s
+Rendered 168/252, time remaining: 25s
+Rendered 169/252, time remaining: 24s
+Rendered 170/252, time remaining: 24s
+Rendered 171/252, time remaining: 24s
+Rendered 172/252, time remaining: 23s
+Rendered 173/252, time remaining: 23s
+Rendered 174/252, time remaining: 23s
+Rendered 175/252, time remaining: 22s
+Rendered 176/252, time remaining: 22s
+Rendered 177/252, time remaining: 22s
+Rendered 178/252, time remaining: 22s
+Rendered 179/252, time remaining: 21s
+Rendered 180/252, time remaining: 21s
+Rendered 181/252, time remaining: 21s
+Rendered 182/252, time remaining: 20s
+Rendered 183/252, time remaining: 20s
+Rendered 184/252, time remaining: 20s
+Rendered 185/252, time remaining: 19s
+Rendered 186/252, time remaining: 19s
+Rendered 187/252, time remaining: 19s
+Rendered 188/252, time remaining: 18s
+Rendered 189/252, time remaining: 18s
+Rendered 190/252, time remaining: 18s
+Rendered 191/252, time remaining: 18s
+Rendered 192/252, time remaining: 17s
+Rendered 193/252, time remaining: 17s
+Rendered 194/252, time remaining: 17s
+Rendered 195/252, time remaining: 16s
+Rendered 196/252, time remaining: 16s
+Rendered 197/252, time remaining: 16s
+Rendered 198/252, time remaining: 15s
+Rendered 199/252, time remaining: 15s
+Rendered 200/252, time remaining: 15s
+Rendered 201/252, time remaining: 14s
+Rendered 202/252, time remaining: 14s
+Rendered 203/252, time remaining: 14s
+Rendered 204/252, time remaining: 14s
+Rendered 205/252, time remaining: 13s
+Rendered 206/252, time remaining: 13s
+Rendered 207/252, time remaining: 13s
+Rendered 208/252, time remaining: 12s
+Rendered 209/252, time remaining: 12s
+Rendered 210/252, time remaining: 12s
+Rendered 211/252, time remaining: 11s
+Rendered 212/252, time remaining: 11s
+Rendered 213/252, time remaining: 11s
+Rendered 214/252, time remaining: 10s
+Rendered 215/252, time remaining: 10s
+Rendered 216/252, time remaining: 10s
+Rendered 217/252, time remaining: 9s
+Rendered 218/252, time remaining: 9s
+Rendered 219/252, time remaining: 9s
+Rendered 220/252, time remaining: 8s
+Rendered 221/252, time remaining: 8s
+Rendered 222/252, time remaining: 8s
+Rendered 223/252, time remaining: 8s
+Rendered 224/252, time remaining: 7s
+Rendered 225/252, time remaining: 7s
+Rendered 226/252, time remaining: 7s
+Rendered 227/252, time remaining: 6s
+Rendered 228/252, time remaining: 6s
+Rendered 229/252, time remaining: 6s
+Rendered 230/252, time remaining: 5s
+Rendered 231/252, time remaining: 5s
+Rendered 232/252, time remaining: 5s
+Rendered 233/252, time remaining: 5s
+Rendered 234/252, time remaining: 4s
+Rendered 235/252, time remaining: 4s
+Rendered 236/252, time remaining: 4s
+Rendered 237/252, time remaining: 3s
+Rendered 238/252, time remaining: 3s
+Rendered 239/252, time remaining: 3s
+Rendered 240/252, time remaining: 2s
+Rendered 241/252, time remaining: 2s
+Rendered 242/252, time remaining: 2s
+Rendered 243/252, time remaining: 2s
+Rendered 244/252, time remaining: 1s
+Rendered 245/252, time remaining: 1s
+Rendered 246/252, time remaining: 1s
+Rendered 247/252, time remaining: 1s
+Rendered 248/252, time remaining: 0s
+Rendered 249/252, time remaining: 0s
+Rendered 250/252, time remaining: 0s
+Rendered 251/252, time remaining: 0s
+Rendered 252/252
+
+[31mError: FFmpeg quit with code 3752568763  The FFmpeg output was ffmpeg version n7.1 Copyright (c) 2000-2024 the FFmpeg developers[39m
+[31m  built with gcc 10-win32 (GCC) 20220113[39m
+[31m  configuration: --prefix=remotion --target-os=mingw32 --arch=x86_64 --cross-prefix=x86_64-w64-mingw32- --disable-w32threads --disable-os2threads --extra-cflags='-Iremotion/include -Iremotion/include/opus -Iremotion/include/lame -Iremotion/include/vpx' --extra-ldflags=-Lremotion/lib --enable-small --enable-shared --enable-libdav1d --enable-libaom --enable-libzimg --enable-libfdk-aac --disable-static --disable-ffplay --disable-postproc --disable-filters --disable-libxcb --enable-filter=aformat --enable-filter=atrim --enable-filter=acopy --enable-filter=adelay --enable-filter=anullsrc --enable-filter=atempo --enable-filter=apad --enable-filter=amerge --enable-filter=amix --enable-filter=asetrate --enable-filter=asetpts --enable-filter=aresample --enable-filter=concat --enable-filter=loudnorm --enable-filter=colorspace --enable-filter=tinterlace --enable-filter=fieldorder --enable-filter=pan --enable-filter=volume --enable-filter=scale --enable-filter=sine --enable-filter=split --enable-filter=nullsrc --enable-filter=silencedetect --enable-filter=palettegen --enable-filter=paletteuse --enable-filter=zscale --enable-filter=tonemap --enable-filter=copy --disable-doc --disable-debug --enable-gpl --enable-nonfree --disable-encoders --enable-encoder=opus --enable-encoder=aac --enable-encoder=libfdk_aac --enable-encoder=png --enable-encoder=mjpeg --enable-encoder=pcm_s16le --enable-encoder=pcm_s24le --enable-encoder=libx264 --enable-encoder=libx265 --enable-encoder=libaom_av1 --enable-libvpx --enable-encoder=libvpx_vp8 --enable-encoder=libvpx_vp9 --enable-encoder=gif --enable-encoder=libmp3lame --enable-encoder=libopus --enable-encoder=prores_ks --enable-encoder=rawvideo --disable-muxers --enable-muxer='webm,opus,mp4,wav,mp3,mov,matroska,hevc,h264,gif,image2,image2pipe,adts,m4a,mpegts,null,avi' --enable-libx264 --enable-libx265 --enable-libmp3lame --enable-zlib --enable-libopus --disable-demuxers --disable-sdl2 --disable-xlib --enable-demuxer='aac,av1,avi,caf,concat,flac,flv,h264,hevc,image2,image2pipe,matroska,mov,mp3,ogg,pcm_f32le,pcm_f32be,pcm_f64le,pcm_f64be,pcm_s16be,pcm_s16le,pcm_s24be,pcm_s24le,pcm_s32be,pcm_s32le,pcm_u16be,pcm_u16le,pcm_u24le,pcm_u24be,pcm_u32be,pcm_u32le,wav,gif,hls,m4a,mpeg2_videotoolbox,mpeg4_videotoolbox' --disable-decoders --enable-decoder='aac,ac3,flac,h264,hevc,libvpx_vp8,libvpx_vp9,vp8,vp9,mp3,mpeg4,opus,pcm_u8,pcm_f16le,pcm_f24le,pcm_f32le,pcm_f32be,pcm_f64le,pcm_f64be,pcm_s16be,pcm_s16le,pcm_s24be,pcm_s24le,pcm_s32be,pcm_s32le,pcm_s64be,pcm_s64le,pcm_u16be,pcm_u16le,pcm_u24le,pcm_u24be,pcm_u32be,pcm_u32le,prores,theora,vorbis,vp9,mjpeg,gif,png,libdav1d,hls,m4a,rawvideo'[39m
+[31m  libavutil      59. 39.100 / 59. 39.100[39m
+[31m  libavcodec     61. 19.100 / 61. 19.100[39m
+[31m  libavformat    61.  7.100 / 61.  7.100[39m
+[31m  libavdevice    61.  3.100 / 61.  3.100[39m
+[31m  libavfilter    10.  4.100 / 10.  4.100[39m
+[31m  libswscale      8.  3.100 /  8.  3.100[39m
+[31m  libswresample   5.  3.100 /  5.  3.100[39m
+[31mInput #0, image2, from 'C:\Users\lionelke\AppData\Local\Temp\react-motion-render4Ijgwm\element-%03d.jpeg':[39m
+[31m  Duration: 00:00:08.40, start: 0.000000, bitrate: N/A[39m
+[31m  Stream #0:0: Video: mjpeg, yuvj420p(pc, bt470bg/unknown/unknown), 1080x1920 [SAR 1:1 DAR 9:16], 30 fps, 30 tbr, 30 tbn[39m
+[31m[aac @ 00000161205b9b80] Estimating duration from bitrate, this may be inaccurate[39m
+[31mInput #1, aac, from 'C:\Users\lionelke\AppData\Local\Temp\remotion-v4.0.484-assetsvantdyq9z3\remotion-audio-preprocessing\audio.aac':[39m
+[31m  Duration: 00:00:08.45, bitrate: 320 kb/s[39m
+[31m  Stream #1:0: Audio: aac, 48000 Hz, stereo, fltp, 320 kb/s[39m
+[31mStream mapping:[39m
+[31m  Stream #0:0 -> #0:0 (mjpeg (native) -> h264 (libx264))[39m
+[31m  Stream #1:0 -> #0:1 (copy)[39m
+[31mPress [q] to stop, [?] for help[39m
+[31m[swscaler @ 0000016122928fc0] deprecated pixel format used, make sure you did set range correctly[39m
+[31m[libx264 @ 00000161205ba400] using SAR=1/1[39m
+[31m[libx264 @ 00000161205ba400] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2[39m
+[31mx264 [error]: malloc of size 11744448 failed[39m
+[31m[vost#0:0/libx264 @ 0000016122154480] Error while opening encoder - maybe incorrect parameters such as bit_rate, rate, width or height.[39m
+[31m[vf#0:0 @ 000001612214c780] Error sending frames to consumers: Generic error in an external library[39m
+[31m[vf#0:0 @ 000001612214c780] Task finished with error code: -542398533 (Generic error in an external library)[39m
+[31m[vf#0:0 @ 000001612214c780] Terminating thread with return code -542398533 (Generic error in an external library)[39m
+[31m[vost#0:0/libx264 @ 0000016122154480] Could not open encoder before EOF[39m
+[31m[vost#0:0/libx264 @ 0000016122154480] Task finished with error code: -22 (Invalid argument)[39m
+[31m[vost#0:0/libx264 @ 0000016122154480] Terminating thread with return code -22 (Invalid argument)[39m
+[31m[out#0/mp4 @ 00000161220c0340] Nothing was written into output file, because at least one of its streams received no packets.[39m
+[31mframe=    0 fps=0.0 q=0.0 Lsize=       0KiB time=N/A bitrate=N/A speed=N/A    [39m
+[31mConversion failed![39m
+[31m[39m
+[31m    at ChildProcess.<anonymous> (C:\Users\lionelke\Downloads\JARVIS\jarvis-reels\node_modules\@remotion\renderer\dist\stitch-frames-to-video.js:305:24)[39m
+[31m    at Object.onceWrapper (node:events:623:26)[39m
+[31m    at ChildProcess.emit (node:events:508:28)[39m
+[31m    at maybeClose (node:internal/child_process:1101:16)[39m
+[31m    at ChildProcess._handle.onexit (node:internal/child_process:305:5)[39m
+[reels] render failed (exit 1)
+[enqueue] render failed — queued with status "render_failed"

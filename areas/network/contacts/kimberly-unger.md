@@ -64,6 +64,8 @@ the whole point.
 
 ## Touchpoints
 
+- 2026-08-24 — ✅ **SEAT RE-VERIFIED FIRST-PARTY ON THE DAY OF SEND. HELD.** `stany.org/board`, retrieved 2026-08-24: **"CEO/Executive Director"** — verbatim, unchanged. The full officer slate also re-confirmed: Bill Cody (President), David Weisberger (First VP), Jeff Mendl (Second VP), Joseph Sellitto (Secretary), Mark Davies (Treasurer), Brian Kennedy (Past President). **`stany.org/about` remains dead** — it was checked yesterday and is not re-listed as evidence; `stany.org/board` is the only live first-party proof of her seat and is the page to re-check before any future touch. `Prerequisites to send: NONE`; destination is the named form `https://stany.org/contact.php`. **Sendable today, unchanged.** No contact.
+
 - 2026-07-30 — Sourced by extro from STANY's own officers page; student membership categories and mission language confirmed on stany.org/about; office contact confirmed on stany.org/contact.php. No contact yet.
 
 ## Draft — first touch (email, send 2026-08-24)
@@ -133,6 +135,8 @@ slow, not uninterested), send once:
 application anyway.** Membership does not require her personal reply, and turning
 up as an actual member is a far stronger second touch than a third email. Re-open
 the thread only in person or after attending an event.
+
+- 2026-08-23 — **SEAT RE-VERIFIED first-party, HELD.** `https://stany.org/board`, retrieved 2026-08-23: **"CEO/Executive Director"** — Kimberly Unger, CAE. Unchanged since sourcing on 2026-07-30. ⚠ **Two page-state corrections, neither material to the draft:** (1) the page prints the title as **"CEO/Executive Director"**, not "Chief Executive Officer and Executive Director" as this file's `role` field renders it — the `role` field is a paraphrase and the verbatim is what a message may quote; (2) **`stany.org/about` no longer names her, or anyone.** It was one of this file's three source URLs and today returns no names, no titles and no addresses at all. `stany.org/board` is now the only live first-party evidence of her seat — **re-check that page, not `/about`, before any future send.** Re-verified today because her send is 2026-08-24, one day out, and READ FIRST (9) established a re-check does not survive a term boundary. No contact.
 
 ## Notes
 

@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,300 a month — what a fire protection contractor loses manually tracking open citations, re-inspection deadlines, and AHJ sign-off against unbilled service orders.",
+  "stat": {
+    "value": "$4,300/mo",
+    "label": "Fire inspection + citation + re-inspection billing seam — open AHJ citations tracked in spreadsheets, sign-off status updated by hand, billable re-inspections left uninvoiced",
+    "imagePrompt": "dark cinematic fire protection contractor office with inspection reports and violation notices spread on a steel desk, industrial overhead lighting, no people, minimal"
+  },
+  "outro": "Comment the inspection step your team tracks manually from the first visit through the authority sign-off. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought the problem was the customer not paying. It was the AHJ sign-off sitting open.\nEvery open citation paused the final invoice. Every re-inspection got logged in a separate spreadsheet. Nobody knew the billable jobs were stacking.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#fireprotection",
+    "#firesprinkler",
+    "#fieldserviceops",
+    "#contractorops",
+    "#agenticAI"
+  ]
+}

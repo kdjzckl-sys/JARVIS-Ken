@@ -9,16 +9,61 @@ how_met: cold
 status: cold
 sourced: 2026-08-16
 first_touch: ""
-planned_first_touch: 2026-10-28
+planned_first_touch: ""
 last_touch: ""
-next_touch: 2026-10-28
+next_touch: ""
 priority: high
+blocked_by: one-door-palisade-chizmar
 pirate_overlap: false
 source_urls:
   - https://palisadecapital.com/people/dennison-t-veru
 ---
 
 # Dennison T. Veru ("Dan Veru")
+
+## ⛔ DE-STAGED 2026-08-22 — one-door breach at Palisade Capital Management. Reversible.
+
+**Palisade held TWO live sends. The one-door rule permits one.** READ FIRST (8)
+diagnosed this on 2026-08-19, recommended keeping Chizmar, and did not act. Three
+passes have now named it. **This pass executed it.**
+
+| File | Seat | Was staged | Now |
+|---|---|---|---|
+| `michael-chizmar.md` | Vice President, Convertible Strategies | 2026-08-18 | **KEPT — the door** |
+| `dan-veru.md` (this file) | Senior Partner, Chief Investment Officer | 2026-10-28 | **de-staged** |
+
+**Why Veru and not Chizmar — the rule decided the *fact*, three things decided the *direction*:**
+
+1. **Chizmar's seat was re-verified first-party on 2026-08-19** against
+   `palisadecapital.com/about`, on a *different* page from the one he was
+   sourced on. **Veru's has not been re-checked since he was sourced on
+   2026-08-16.** Given what this same pass found on `hongfei-frank-tang.md` — a
+   chair title that went stale inside three days — the re-verified seat is the
+   one that should hold the slot.
+2. **Chizmar sends ten weeks sooner** into a CRM that has sent **zero** messages
+   ever. A slot in October is worth less than a slot in August to a queue whose
+   problem is that nothing leaves it.
+3. **The near-seat is the better trade for a freshman.** A VP on a convertibles
+   book can answer a specific question in two sentences. A Senior Partner and CIO
+   is `monte-tarbox.md` again — the highest-value contact and the one with the
+   least to gain from a cold student note. This CRM has already established that
+   the unlock for that tier is an artifact or a room, not a better note.
+
+**Chizmar reports into Veru's investment organisation at a 47-person firm.** Two
+cold approaches ten weeks apart is not two touches, it is one visible campaign,
+and the second one arrives after the first has already been discussed.
+
+### This is reversible and nobody was deleted
+
+`next_touch: ""`, `blocked_by: one-door-palisade-chizmar`. Every gate field
+survives. **Unblock condition:** Chizmar replies and the relationship becomes
+warm (a warm intro *through* Chizmar to Veru is a completely different and much
+better approach), **or** Chizmar is dropped, in which case this file becomes the
+Palisade door — as a replacement, never an addition.
+
+⚠ **Do not source a third Palisade contact.** The full 33-person roster renders
+with exact titles and is deliberately left alone.
+
 
 ## Gate fields
 
@@ -75,6 +120,8 @@ He is not a recruiter and not a placement program director. He is the first touc
 **If still nothing by 2026-12-16** — mark `dormant`. Next touch no earlier than 2027-02-01 and only on a new concrete publication or public event.
 
 ## Touchpoints
+
+- 2026-08-22 — **De-staged on the one-door rule.** Palisade Capital Management held two live sends (Chizmar 08-18, Veru 10-28); the rule permits one. First touch removed, `blocked_by: one-door-palisade-chizmar`. Fully reversible; no gate field lost. The vacated 2026-10-28 slot was reassigned to `tom-kosinski.md` so the queue total did not move. No contact.
 
 - 2026-08-16 — Sourced by extro from `palisadecapital.com/people/dennison-t-veru` and two published commentary pieces on firm news page. All five gate fields pass. Draft written. No contact yet.
 

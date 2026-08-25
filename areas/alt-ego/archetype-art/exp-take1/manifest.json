@@ -1,0 +1,19 @@
+{
+ "aesthetic": "hybrid PS1-form / premium cinematic grade",
+ "world": "astra",
+ "accent": "#9D7FFF",
+ "model": "@cf/black-forest-labs/flux-1-schnell",
+ "provider": "cloudflare workers ai",
+ "licence": "Apache-2.0 (commercial-safe)",
+ "size": "1024x1024 generated, padded upward to 1216x1824",
+ "reproducible": false,
+ "note": "Cloudflare accepts prompt only -- no seed, no width/height. These outputs cannot be regenerated identically. Keep them.",
+ "spec": "areas/learning/altego-ui/art-spec.md",
+ "archetypes": {
+  "explorer": {
+   "file": "exp-take1/explorer.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a lone faceless figure seen from behind walking away down a long narrow road of violet light toward a distant bright point, the figure is small and low in the frame, a narrow lit path leading away from it into deep perspective, one small bright point of light far up the path, everything else pure black, no scenery, no walls, no horizon line, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  }
+ }
+}

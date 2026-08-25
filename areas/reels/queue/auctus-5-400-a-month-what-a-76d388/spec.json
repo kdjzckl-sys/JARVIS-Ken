@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$5,400 a month — what a regional security guard staffing firm loses manually reconciling shift coverage logs, guard payroll hours, and client invoice line items across 8 accounts.",
+  "stat": {
+    "value": "$5,400/mo",
+    "label": "Shift log + payroll + client billing reconciliation — overtime missed, coverage gaps billed wrong, disputes resolved post-invoice",
+    "imagePrompt": "dark cinematic close-up of a security operations scheduling board with shift cards and a laptop on a dark desk, dim blue-white directional lighting, no people, minimal"
+  },
+  "outro": "Comment the step between your guard's shift log and the client invoice your team manually reconciles. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a payroll problem. They had a shift-reconciliation seam.\nEvery guard's hours lived in a separate system from the client billing. Disputes came after the invoice.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#securitystaffing",
+    "#guardservices",
+    "#staffingoperations",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

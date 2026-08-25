@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,100 a month — what a mid-size immigration law firm loses manually tracking visa expiration deadlines, client document collection status, and USCIS filing confirmations across 60+ active cases.",
+  "stat": {
+    "value": "$4,100/mo",
+    "label": "Visa deadline + document status + filing confirmation seam — deadlines tracked in spreadsheets, document gaps caught late",
+    "imagePrompt": "dark cinematic close-up of legal filing folders with visa stamps and official documents stacked on a dark mahogany desk, soft warm overhead spotlight, no people, minimal"
+  },
+  "outro": "Comment the deadline or document step your immigration team manually tracks between case open and USCIS filing. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a client management problem. They had a deadline-tracking seam.\nEvery case had its own document checklist. Every USCIS response landed in someone's inbox.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#immigrationlaw",
+    "#legalops",
+    "#lawfirmoperations",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

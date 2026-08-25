@@ -3,7 +3,7 @@ employer: Citi (Citigroup)
 role: Early Identification
 lane: s-and-t
 status: watch
-term: "Three weeks, 2-3 hours/day — December and March cohorts"
+term: "Three weeks, 2-3 hours/day - TWO cohorts: December (applications open November) and March (applications open February)"
 class_years: "\"US sophomores enrolled in a four-year bachelor's degree\" — stated first-party. NO graduation window is published on this page."
 eligible: yes
 location: US (virtual)
@@ -17,7 +17,7 @@ source_urls:
   - https://jobs.citi.com/early-career-programs-pre-internships
 lead_urls:
   - https://jobs.citi.com/early-career-programs
-crm_link: ""
+crm_link: areas/network/contacts/dirk-willer.md
 packet: none
 sourced: 2026-08-17
 applied: ""
@@ -74,13 +74,44 @@ confirm in November, because the Markets track is the whole reason this scores 7
 
 ## Referral path
 
-**None in CRM.** All 101 contact files in `areas/network/contacts/` were grepped for Citi and
-Citigroup this pass. The nearest adjacency is `areas/network/contacts/david-silber.md`
-(Citadel Securities) — a different firm entirely and already recorded across five role files as
-an **employer-class adjacency, not a referral path.** Do not reach for it here.
+> ### ⭐ SUPERSEDED 2026-08-24 — THIS BOARD NOW HAS A REAL FIRM-LEVEL MATCH. ITS FIRST.
+>
+> **`areas/network/contacts/dirk-willer.md`** — **Dirk Willer, Managing Director and Global
+> Head of Macro Strategy and Asset Allocation, Citigroup Global Markets Inc.**, New York NY
+> 10013. Regulator-verified in the CRM (FINRA CRD 5030637, status Active, no disclosures).
+>
+> **Why this is categorically different from every "adjacency" this board has logged.** The
+> standing rule — set on `david-silber.md` and repeated across six role files — is that
+> *Citadel Securities is not Citadel*, so an employer-class lookalike is not a referral path.
+> **That rule does not bite here. Citigroup Global Markets *is* Citi.** This is a same-employer
+> match against a boarded, first-party-verified, sophomore-gated programme.
+>
+> **It was invisible until today for a mundane reason: the CRM grew.** Nine passes reported
+> "zero hits" against 90 → 101 files. It is now **121 files**, and Willer (sourced 2026-08-02)
+> falls inside the growth. **The lesson is that a CRM grep is only as good as its date** — a
+> zero-hit result expires, and this board treated one as durable for three passes.
+>
+> **The honest limits, stated before the value.** Willer is a **markets MD, not a campus
+> recruiter** — he does not run Early Identification and cannot wave anyone into it. He is
+> `status: cold`, `how_met: cold`, `priority: medium`, with **`blocked_by: kenneth-confirmation`
+> and no `planned_first_touch` set**, so extro cannot move on him until Kenneth clears that
+> flag. And the programme does not open for **69 days**.
+>
+> **What it is actually worth:** the profile says the S&T lane is won by *the early-insight
+> programme plus the relationship*, not the cold application. This is the first time both
+> halves have pointed at the same firm at the same time.
+>
+> **🔻 HANDOFF TO EXTRO — one ask, named, NOT drafted.** This replaces
+> `david-silber.md` / Citadel Launch as **the single best referral ask on the board**, because
+> Citadel Launch is still `unverified` and may not exist, while Citi Early Identification is
+> first-party verified with a known window. **Hunter has written no outreach and will not** —
+> messages to humans are extro's lane. Extro is **23+ drafts deep unsent**, so this is handed
+> over as *one* ask and explicitly not as a batch.
 
-No ask generated. Extro is 23+ drafts deep unsent; adding to that pile for a programme that
-opens in three months would be waste.
+**Nothing else in the CRM is a path.** All **121** contact files were re-grepped this pass.
+`dana-peterson.md` is **ex-Citi** (North America and then Global Economist) but now sits at The
+Conference Board and is `blocked_by: yelena-shulyatyeva.md` — an alumni adjacency, weaker, and
+not the ask. `david-silber.md` remains barred here for the reason above.
 
 ## Packet
 
@@ -96,3 +127,5 @@ whether Markets is one of the offered lines of business, and (c) the close date.
   Scored 79. Entered as `watch` because applications do not open until November — the score is
   capped by timing, not by fit. Recorded the absence of a published graduation window as an open
   question rather than as permission. `revisit: 2026-11-01`.
+- 2026-08-24 - **Re-verified LIVE first-party - and the board's record was INCOMPLETE, in exactly the way the Melius lesson predicts.** The board carried **one** application window ("applications open in November"). Citi's own page publishes **two cohorts with two separate windows**, quoted verbatim: **March cohort - "applications open in February"**; **December cohort - "applications open in November."** The November date the board had is the December cohort only. **A second calendar entry is therefore required at ~2027-02-01 for the March cohort**, and it was missing.
+- 2026-08-24 - Eligibility re-quoted verbatim and **unchanged: "US sophomores enrolled in a four-year bachelor's degree."** Programme shape re-confirmed: **three weeks, 2-3 hours/day, US (virtual).** Status re-confirmed **NOT OPEN** - both windows are future-dated - so this correctly remains a calendar item and not a queue item, and **timing remains what caps the 79.** The published route is `/early-id`; **that path returns a "Loading Events ....." client-render shell on retrieval and therefore cannot yet be recorded as a verified apply URL** - honest gap, not a link. Check date unchanged: **2026-11-01**, now with **2027-02-01 added.**

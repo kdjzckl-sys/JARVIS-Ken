@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,400 a month — what a multi-location optometry group loses reconciling vision-insurance EOBs against lab invoices for frames and lenses.",
+  "stat": {
+    "value": "$4,400/mo",
+    "label": "EOB-to-lab-invoice ops — insurance pays less than the lab bills, the gap goes unflagged until month-end close",
+    "imagePrompt": "dark cinematic shelf of eyeglass frames with soft reflective lighting, minimal, no people"
+  },
+  "outro": "Comment the EOB or lab-invoice step your billing team reconciles by hand each month. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a pricing problem. They had an EOB seam.\nEvery lab invoice got paid in full while the insurance reimbursement lagged weeks behind and under-matched.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#optometry",
+    "#eyecare",
+    "#healthcareops",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

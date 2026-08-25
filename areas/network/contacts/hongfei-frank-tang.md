@@ -2,17 +2,18 @@
 name: Hongfei Frank Tang
 network: faculty
 entry: sourced
-role: Department Chair and Professor, Department of Finance, Seton Hall University; President of the Academy of Applied Analytics and Technology
+role: Professor of Finance, Department of Finance, Seton Hall University; President of the Academy of Applied Analytics and Technology  # CHAIR TITLE REMOVED 2026-08-22 - no longer chair, re-verified first-party
 firm: Seton Hall University — Stillman School of Business, Department of Finance
 how_kenneth_knows: ""
 how_met: school
 status: cold
 sourced: 2026-07-31
 first_touch: ""
-planned_first_touch: 2026-08-31
+planned_first_touch: ""
 last_touch: ""
-next_touch: 2026-08-31
-priority: high
+next_touch: ""
+priority: medium
+blocked_by: stale-seat-de-staged-2026-08-22
 pirate_overlap: false
 source_urls:
   - https://www.shu.edu/finance/faculty.html
@@ -22,14 +23,68 @@ source_urls:
 
 # Hongfei Frank Tang
 
+## ⛔ STOP — DO NOT SEND THE DRAFT IN THIS FILE. He is no longer Department Chair.
+
+**Re-verified first-party 2026-08-22 on three Seton Hall pages. He renders as
+"Professor of Finance." The Department Chair is now Xiaoqing Eleanor Xu.**
+
+| Page, retrieved 2026-08-22 | Tang renders as |
+|---|---|
+| `shu.edu/profiles/hongfeitang.html` | **"Professor of Finance"** — *no Department Chair designation appears anywhere on the page* |
+| `shu.edu/finance/faculty.html` | **"Professor of Finance"** (Xu: "Department Chair and Professor of Finance") |
+| `shu.edu/academics/bs-mathematical-finance.html` | **"Professor of Finance"** (Xu: "Department Chair and Professor of Finance") |
+
+**On 2026-08-19 the department page was retrieved and recorded him as
+"Department Chair and Professor, Department of Finance."** That is logged in
+READ FIRST (8) as a successful re-verification and it was accurate on the day.
+**The chair moved between 2026-08-19 and 2026-08-22** — precisely when an
+academic-year rotation lands, with fall classes beginning 2026-08-31.
+
+### What this file was about to do
+
+This contact was staged to send **2026-08-31**, nine days after the change, and
+the draft below is written *to a department chair*: it is structured around the
+authority of the seat, and this file's own rationale reads *"Two asks in a first
+email to a chair halves the reply rate on both."* Sending it would have told the
+**former** chair that Kenneth believes he still holds the role — to the one
+person on campus guaranteed to notice, in the first week of the semester.
+
+> **A stale title is a fabrication by this CRM's own gate.** This is the first
+> time source decay has been caught on a live send with days left on the clock,
+> and it was caught only because the seat was re-checked rather than inherited
+> from a three-day-old record. **Do not treat any re-verification as durable for
+> more than a couple of weeks across a term boundary.**
+
+### Disposition — de-staged, not dropped
+
+`next_touch: ""`, `blocked_by: stale-seat-de-staged-2026-08-22`. **Fully
+reversible. Nothing was deleted and every gate field survives.**
+
+**One door per house, and the Stillman Finance department is the house.** Seven
+files already point at one department (Droussiotis, Tang, Xu, Itzkowitz, Xie,
+Schild, and Lee adjacent). The week-one elective question belongs to whoever
+chairs the department, so it moved with the chair:
+**`xiaoqing-eleanor-xu.md` now holds the 2026-08-31 slot.** Net change to the
+send queue: **zero.**
+
+**He is still a legitimate contact and a strong one** — Ph.D., CFA, Professor of
+Finance, named on Kenneth's own program page, President of the Academy of
+Applied Analytics and Technology. **What he is not is the chair, and the draft
+below only worked because it assumed he was.**
+
+**Unblock condition:** a *different* reason to write — his Academy of Applied
+Analytics and Technology role, a retrieved publication, or a course Kenneth
+actually takes with him. Not before spring term, and **never with the draft
+below.** Rewrite from scratch.
+
 ## Gate fields
 
 | Field | Value |
 |---|---|
 | Full name | Hongfei Frank Tang, Ph.D., CFA |
 | Current firm | Seton Hall University — Department of Finance, Stillman School of Business |
-| Current seat | "Department Chair and Professor, Department of Finance, President of the Academy of Applied Analytics and Technology" (verbatim from the department faculty page and his own SHU profile). Office: Jubilee Hall, Room 645. Phone: (973) 761-9151 |
-| Why-them | He **chairs the department that owns Kenneth's own concentration**, and he is named directly on the B.S. Mathematical Finance program page as its faculty. A department chair controls course assignment, competition nominations, research and TA slots, and the recommendation that a markets recruiter actually reads. This is the single highest-leverage academic relationship available to Kenneth, and it costs one email and one office visit. |
+| Current seat | ⛔ **CHANGED.** Was "Department Chair and Professor, Department of Finance, President of the Academy of Applied Analytics and Technology" (verbatim, 2026-07-31, re-confirmed 2026-08-19). **Now renders as "Professor of Finance" on all three first-party pages, retrieved 2026-08-22 — the Department Chair is Xiaoqing Eleanor Xu.** The Academy of Applied Analytics and Technology affiliation still appears on his profile. Office: Jubilee Hall, Room 645. Phone: (973) 761-9151 |
+| Why-them | ⛔ **INVALIDATED 2026-08-22.** The original why-them read *"He chairs the department that owns Kenneth's own concentration — a department chair controls course assignment, competition nominations, research and TA slots, and the recommendation a markets recruiter actually reads."* **That argument was always about the chair, not about him, and the chair is now `xiaoqing-eleanor-xu.md`.** What survives: Ph.D., CFA, Professor of Finance, named on the B.S. Mathematical Finance program page, President of the Academy of Applied Analytics and Technology. That is a real contact but it is **not** the highest-leverage academic relationship on campus, and it does not carry a week-one ask. |
 | Source URL | shu.edu/finance/faculty.html + shu.edu/profiles/hongfeitang.html + shu.edu/academics/bs-mathematical-finance.html (all retrieved 2026-07-31) |
 
 ## Why this person matters
@@ -62,6 +117,8 @@ relationship is maintained in person, not by email.
 
 ## Touchpoints
 
+- 2026-08-22 — **Seat re-verified first-party on three SHU pages and found CHANGED: "Professor of Finance," no longer Department Chair.** Draft marked DO NOT SEND, first touch de-staged from 2026-08-31, priority high → medium. The 08-31 slot and the elective-sequencing question moved to `xiaoqing-eleanor-xu.md`. No contact.
+
 - 2026-07-31 — Sourced by extro from the Seton Hall Department of Finance faculty page, his own SHU profile, and the B.S. Mathematical Finance program page, which names him as faculty of Kenneth's concentration. No contact yet.
 
 ## ⚠ TIMING — RESOLVED 2026-08-05. The date is verified; nothing to look up.
@@ -92,7 +149,7 @@ before the semester exists reads as anxious; the same question in week one reads
 as organised. And do not send it after the add/drop window closes, because the
 question stops being actionable and becomes small talk.
 
-## Draft — first touch (email, send week one of fall classes, target 2026-08-31)
+## ⛔ Draft — SUPERSEDED 2026-08-22, DO NOT SEND (written to a chair; he is not the chair) — first touch (email, send week one of fall classes, target 2026-08-31)
 
 **Channel:** Email from his Seton Hall address. **Not LinkedIn** — he is faculty,
 and a LinkedIn request to your own department chair reads as bizarre. Email is
@@ -126,7 +183,7 @@ Seton Hall address.
 
 - tie — Named faculty on Seton Hall's own B.S. Mathematical Finance program page — Kenneth's exact degree — https://www.shu.edu/academics/bs-mathematical-finance.html (retrieved 2026-08-10)
 - work — The concentration requires "Select at least 2, minimum 6 credits" from BFIN 4230 Portfolio Analysis, BFIN 4234 Futures, Options and Other Derivatives, BFIN 4250 Fixed Income Analysis, BFIN 4255 Financial Modeling and BFIN 4262 Corporate Risk Management — https://www.shu.edu/academics/bs-mathematical-finance.html (retrieved 2026-08-10)
-- role — Department Chair and Professor, Department of Finance, and President of the Academy of Applied Analytics and Technology; office Jubilee Hall Room 645, (973) 761-9151 — https://www.shu.edu/profiles/hongfeitang.html (retrieved 2026-08-10)
+- role — ⛔ **STALE.** Read "Department Chair and Professor, Department of Finance, and President of the Academy of Applied Analytics and Technology" when retrieved 2026-08-10 and again 2026-08-19. **Re-retrieved 2026-08-22: "Professor of Finance," no Department Chair designation anywhere on the page.** Office Jubilee Hall Room 645, (973) 761-9151 — https://www.shu.edu/profiles/hongfeitang.html
 
 **Subject:** Math Finance '29 — elective sequence for a markets track
 
@@ -183,6 +240,8 @@ Re-engage at the **start of the spring term**, and only with something real: wha
 he did with the advice, or a result. A professor who hears "here's what I did
 with what you told me" remembers the student; a professor who hears "checking in"
 does not.
+
+- 2026-08-23 — **RE-VERIFIED first-party, DE-STAGING HOLDS.** `shu.edu/finance/faculty.html`, retrieved 2026-08-23: **"Professor of Finance"** — no Department Chair designation anywhere on the page. Xiaoqing Eleanor Xu is still printed as **"Department Chair and Professor of Finance."** The 2026-08-22 finding is confirmed on a second independent retrieval a day before the term begins and is **not** a transient page error. **This file stays de-staged and its draft stays DO NOT SEND.** No contact.
 
 ## Notes
 

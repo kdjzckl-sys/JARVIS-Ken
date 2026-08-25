@@ -1,7 +1,7 @@
 """Dispatch a task to an agent via the Hermes runtime.
 
 Each agent (Mercedes/Aston/Bugatti/Ferrari/BMW) is a Hermes profile with
-its own .env, config.yaml, and SOUL.md under ~/.hermes/profiles/<code>/.
+its own .env, config.yaml, and SOUL.md under %LOCALAPPDATA%\hermes\profiles\<code>\.
 This module shells out to `hermes --profile <code> --ignore-rules -z <task>`
 and returns the response text.
 
@@ -34,6 +34,7 @@ from pathlib import Path
 from typing import Optional
 
 from .events_bridge import emit as _emit_event
+from . import egress_guard
 from .hybrid_retriever import HybridRetriever
 from .status_bus import get_bus
 
@@ -72,7 +73,7 @@ _BUSINESS_FOR = {
 }
 
 
-# Agents that have NO Hermes profile under ~/.hermes/profiles/. They exist only
+# Agents that have NO Hermes profile under %LOCALAPPDATA%\hermes\profiles\. They exist only
 # as Claude-Code agent defs (.claude/agents/<code>.md), so they MUST run via the
 # `claude -p --agent` engine. default_engine() routes them automatically; a bus
 # message may still override with an explicit "engine" field.
@@ -213,7 +214,8 @@ _CLAUDE_CONCURRENCY = threading.Semaphore(1)
 # Where Hermes installs on Windows. Used to find the launcher if it's not
 # on PATH (PATH inheritance is unreliable from a venv started before
 # install) and to set HERMES_HOME for the dispatch subprocess so profiles
-# resolve to ~/.hermes/profiles/<name>/ on Win.
+# resolve to %LOCALAPPDATA%\hermes\profiles\<name>\ on Win. (~/.hermes exists but holds no
+# profiles/ dir -- do not go looking there.)
 _HERMES_DEFAULT_HOME = Path(os.environ.get("LOCALAPPDATA", "")) / "hermes"
 _HERMES_DEFAULT_EXE = _HERMES_DEFAULT_HOME / "hermes-agent" / "venv" / "Scripts" / "hermes.exe"
 
@@ -402,7 +404,11 @@ class SubagentClient:
     inner Obsidian vault (obsidian-mind + obsidian-second-brain + Kenneth's
     notes). This grounds Hermes's response in actual project context.
 
-    Hermes loads ~/.hermes/profiles/<codename>/{config.yaml,.env,SOUL.md}
+    Hermes loads %LOCALAPPDATA%\hermes\profiles\<codename>\{config.yaml,.env,SOUL.md}
+    -- NOT ~/.hermes/profiles/, which is what this docstring said until
+    2026-08-23. ~/.hermes exists on this box but has no profiles/ dir at
+    all, so the old path silently pointed at nothing and made the profile
+    set look empty when debugging a dispatch.
     and returns the agent's final response on stdout. We treat that response
     as the agent's brief and write it to the vault using the same layout as
     the previous direct-HTTP dispatch.
@@ -483,6 +489,34 @@ class SubagentClient:
             log.info("vault context: %d chars", len(context_block))
         else:
             enriched_task = task
+
+        # ---- egress gate -------------------------------------------------
+        # Hermes profiles route to third-party providers (NVIDIA / Gemini /
+        # Mistral), and `enriched_task` is the task PLUS inlined vault context,
+        # so the bytes about to leave are routinely Class A by COUNCIL.md
+        # section 2's definition -- which CLAUDE.md section 8 says never leave
+        # Anthropic. Until 2026-08-23 nothing checked. The revolver's guard was
+        # wired only into the revolver, which is cold and carries no traffic.
+        #
+        # A hit does NOT fail the dispatch. It reroutes to the claude engine,
+        # which IS Anthropic, so the agent still runs -- it just runs somewhere
+        # this payload is allowed to go. Failing instead would make the guard
+        # the thing that breaks the fleet, and a guard that breaks the fleet
+        # gets switched off.
+        verdict = egress_guard.scan(enriched_task)
+        if verdict.warn_rules:
+            log.info("egress guard: %s passed with warnings %s",
+                     codename, ",".join(sorted(set(verdict.warn_rules))))
+        if not verdict.ok:
+            why = "guard unavailable" if verdict.degraded else ",".join(sorted(set(verdict.rules)))
+            log.warning(
+                "egress guard BLOCKED %s -> hermes (%s); rerouting to the "
+                "claude engine (Anthropic) instead of a third-party provider",
+                codename, why,
+            )
+            bus.set_agent(codename, state="thinking",
+                          last_error=None)
+            return self.dispatch_claude(codename, task)
 
         # cwd matters: Hermes auto-injects CLAUDE.md/AGENTS.md from cwd unless
         # --ignore-rules is passed. We pass it AND launch from a neutral dir

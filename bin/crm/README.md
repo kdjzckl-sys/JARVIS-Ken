@@ -11,6 +11,8 @@ Spec: `docs/crm-depth-spec.md` §"Spec 2". Built 2026-08-17.
 | `mail_activity.py` | the linker (stdlib only — `imaplib`, `email`, `csv`) |
 | `test_mail_activity.py` | 26-case offline gate, no network/mailbox/keys |
 | `mail-activity.ps1` | cron wrapper so it joins the scheduled-task fleet |
+| `due.py` | networking due-queue — reads `contacts/*.md` back, read-only |
+| `connections.py` | LinkedIn connections export -> ranked staging list |
 
 ## What it does
 
@@ -133,3 +135,92 @@ registry entry is **inert** until `install-cron` re-runs, so verify with
 Ultron review. The surface is small (one read-only IMAP session, one append-only
 CSV writer, no LLM, no send verb anywhere) but it is the first component that
 turns external email into pipeline state, and that is worth one adversarial pass.
+
+
+---
+
+# due.py — the networking due-queue
+
+extro writes drafts into `areas/network/contacts/<slug>.md` under `## Draft`
+headings, each with a dated send gate, an `**Evidence:**` block and sometimes a
+hook-expiry condition. Nothing read them back, so a draft that came due three
+weeks ago looked exactly like one gated to October.
+
+`due.py` reads them back. It sends nothing and writes nothing into `contacts/` —
+extro stays the single writer there, per CRM-SPEC.
+
+```bash
+python bin/crm/due.py                      # overdue + due today
+python bin/crm/due.py --horizon 14         # plus the next two weeks
+python bin/crm/due.py --channel linkedin   # one channel
+python bin/crm/due.py --out queue.md       # write instead of print
+```
+
+Draft resolution follows CRM-SPEC literally, **including the ambiguity rule**:
+several blockquotes and no `**Subject:**` line means the draft is blocked, not
+guessed. Nothing here picks which text goes out in Kenneth's name.
+
+A draft is blocked if it has no `**Evidence:**` block, no resolvable message, or
+its contact has no `next_touch` / `planned_first_touch` date.
+
+## Known limits
+
+- **Variant conditionals are not evaluated.** A heading like `VARIANT B (send
+  only if unsent on 2026-08-14 or later)` is prose; both variants list as
+  sendable and Kenneth picks. Parsing that condition would mean guessing at
+  free text, which is the failure this file exists to avoid.
+- **Hook expiry is a heuristic.** It matches `slips past YYYY-MM-DD` and
+  surfaces a `VERIFY FIRST` line. It never blocks — a false positive costs one
+  re-read, a missed stale claim costs a credibility hit with a real person.
+
+
+---
+
+# connections.py — working the 1st-degree network
+
+The CRM holds 121 contacts. **120 are `entry: sourced`. Zero are `entry: known`.**
+extro and pirate have been sourcing strangers for months while an accepted
+1st-degree network sat untouched. The schema has carried an `entry: known` path
+and a `how_kenneth_knows` field since day one; nothing ever used it.
+
+Input is LinkedIn's own data export — the file Kenneth requests and downloads
+himself:
+
+> Settings & Privacy -> Data Privacy -> Get a copy of your data -> **Connections**
+
+Pick Connections specifically rather than the full archive; it is fast-tracked
+and usually lands in ~10 minutes instead of 24 hours. This is not scraping and
+not an API call, so `CLAUDE.md` section 6 is not in play — it is his data,
+handed over on request.
+
+```bash
+python bin/crm/connections.py --csv ~/Downloads/Connections.csv
+python bin/crm/connections.py --csv <f> --tier A        # markets seats only
+python bin/crm/connections.py --csv <f> --out areas/network/connections-triage.md
+```
+
+Tiers are scored off `Position` + `Company`: **A** = an actual markets seat
+(trader, PM, quant, derivatives, fixed income), **B** = finance adjacent (IB,
+credit, asset management, economist, strategist), **C** = everything else.
+Within a tier, Seton Hall ties sort first, then longest-dormant.
+
+It **does not write `contacts/*.md`** — extro is the single writer there per
+CRM-SPEC. It emits a staging list extro converts.
+
+## What the export does not contain
+
+- **No message history.** LinkedIn's Connections export carries name, profile
+  URL, email (only where the person allows it), company, position and connect
+  date. Nothing says whether Kenneth ever spoke to them. "Never spoken to" is an
+  assumption this file states plainly rather than a fact it verified.
+- **Titles are self-reported and stale.** A `Position` from a 2022 connect date
+  is three years old. Tier A is a hypothesis to check on the profile, not a
+  verified seat — the opposite of the regulator-verified `sourced` contacts.
+
+## Known limits
+
+- **Middle initials.** Dedupe drops single-letter tokens, so "Dana Peterson"
+  matches the CRM's "Dana M. Peterson". Nicknames still slip through — a "Mike"
+  in the export will not match a "Michael" in `contacts/`.
+- **Keyword tiering misses seats the title does not name.** Tier C is explicitly
+  labeled "skim this" for that reason.

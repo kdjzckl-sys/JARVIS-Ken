@@ -106,6 +106,11 @@ export const ALLOWED_ENV = new Set([
   'CEREBRAS_API_KEY', 'MISTRAL_API_KEY', 'NVIDIA_API_KEY', 'GROQ_API_KEY',
   'GOOGLE_AI_STUDIO_KEY', 'OPENROUTER_API_KEY', 'CLOUDFLARE_API_TOKEN',
   'CLOUDFLARE_ACCOUNT_ID', 'GITHUB_MODELS_TOKEN',
+  // Added 2026-08-23 research sweep. All five chambers are needs_key; the
+  // names are allowlisted now so keying one later is a single edit, not a
+  // debugging session about why a present key reads as absent.
+  'SAMBANOVA_API_KEY', 'OVH_AI_TOKEN', 'HF_TOKEN', 'OLLAMA_API_KEY',
+  'VERCEL_AI_GATEWAY_KEY',
 ]);
 
 const SECRETY = /KEY|TOKEN|SECRET|PASSWORD|PASS|CRED/;

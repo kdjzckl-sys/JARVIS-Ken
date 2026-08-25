@@ -2,8 +2,8 @@
 title: EvalSafetyGap Framework
 type: concept
 created: 2026-08-04
-last_updated: 2026-08-07
-sources: [2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search]
+last_updated: 2026-08-24
+sources: [2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search, 2026-08-19-every-picture-tells-a-dangerous-story-memory-augmented-multi, 2026-08-24-no-pun-intended-plausible-unknown-names-for-person-centred-l]
 tags: [ai-evaluation, alignment, benchmarking, safety, goodhart, proxy-target-divergence]
 status: stub
 ---
@@ -57,3 +57,7 @@ Dynamic and contamination-resistant benchmarks, pre-specified multi-attempt thre
 - [[ai-governance-legitimacy]] — stream 8 maps onto governance legitimacy
 - [[modality-conditioned-evaluation]] — behavioral robustness layer (layer 2 of the three-layer evidence framework) empirically instantiated: API-only single-run evaluation systematically diverges from deployed Chat UI + search behavior (arXiv:2608.06202, paper #69, D23)
 - [[2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search]] — second source; empirical grounding for the behavioral robustness layer; access modality + search condition as required evaluation dimensions
+- [[multimodal-jailbreaking]] — MemJack: 71.48% ASR against Qwen3-VL-Plus on full unmodified COCO val2017 via benign natural images; new instance of proxy-target divergence — VLM safety alignment is a poor proxy for robustness to natural-image-based attacks; the natural-image attack channel is orthogonal to adversarial-perturbation strategies tested by prior safety benchmarks; paper #88 in JARVIS cluster
+- [[2026-08-19-every-picture-tells-a-dangerous-story-memory-augmented-multi]] — founding source for the multimodal proxy-target divergence instance; arXiv:2604.12616v2; MemJack; paper #88 in JARVIS cluster
+- [[person-name-evaluation-confounds]] — evidential-status conflation (memorization vs retrieval vs name prior vs wrong-person attribution) as a specific proxy-target divergence instance in person-name LLM evaluation; D35 in [[agentic-evaluation]]; PUN protocol; paper #94 in JARVIS cluster
+- [[2026-08-24-no-pun-intended-plausible-unknown-names-for-person-centred-l]] — fourth source; arXiv:2608.21206v1; PUN (Plausible Unknown Names); paper #94 in JARVIS cluster

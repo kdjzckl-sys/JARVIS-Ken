@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$5,000 a month — what a moving and storage company loses reconciling bill-of-lading charges, accessorial fees, and claims across long-haul jobs.",
+  "stat": {
+    "value": "$5,000/mo",
+    "label": "Bill-of-lading-to-invoice ops — accessorials under-billed, claims filed past the window, final invoices don't match the estimate",
+    "imagePrompt": "dark cinematic loading dock at night with stacked furniture pads and moving truck, moody lighting, no people, minimal"
+  },
+  "outro": "Comment the charge or claim step that gets missed between the bill of lading and the final invoice. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had an estimating problem. They had a bill-of-lading seam.\nEvery accessorial charge — stairs, long carry, shuttle — got noted on paper and lost before invoicing.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#movingcompany",
+    "#logistics",
+    "#relocation",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

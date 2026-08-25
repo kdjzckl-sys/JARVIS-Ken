@@ -116,6 +116,8 @@ states the same first-party address.)*
 
 `auctus` lane — not a recurring relationship unless he responds. If he refers a client, hand that referral thread to extro (1:1 relationship) and note the handoff in both files. If he becomes a client, route to Auctus project files.
 
+- 2026-08-23 — **SEAT RE-VERIFIED first-party, HELD.** `rrbb.com/our-team/christopher-l-stout/`, retrieved 2026-08-23: still listed as **"Partner"** at Rosenberg Rich Baker Berman, P.A. and at RRBB Advisors, LLC; credentials **"Christopher L. Stout, CPA, MSA"** unchanged. Plaintext channel intact — **`cstout@rrbb.com`**, **(908) 944-9891**. Draft unaltered, `Prerequisites: NONE` still true. Re-verified because the send is 2026-08-26. No contact.
+
 ## Notes
 
 - **One door per house.** RRBB gets exactly one active contact. **Deliberately not entered from the same NJBIZ panel (08-06 sourcing vein):** the other four panelists are Wakiyama (already in CRM as peter-wakiyama.md), Judy Sailer (Primepoint L&D — not a mid-market decision-maker), Paul Douglas (Eisner Advisory Group — potential future door after Stout resolves), Eleanor Kubacki (EFK Group, Trenton — potential future door). **None of the others are entered while this thread is live.**

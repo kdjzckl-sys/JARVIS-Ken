@@ -75,10 +75,11 @@ invite waits until after 2026-09-15 and gets logged in both CRMs.
 ## Touchpoints
 
 - 2026-07-28 — Sourced by extro from the Feb 2026 SHU Capital Markets Colloquium speaker list, current seat confirmed on PayRio's own team page. No contact yet.
+- 2026-08-24 — **SEAT RE-VERIFIED first-party, HELD.** `https://payrio.co/meet-the-team/`, retrieved 2026-08-24: **"Founder & CEO"** — verbatim match to this file's `role` field (rendered "Founder and CEO"), unchanged since sourcing on 2026-07-28 (27 days). No contact. Re-checked as #2 on the 2026-08-23 pass's ranked re-verification list (13 overdue seats, `vina-reddy.md` was #1, done 2026-08-24 earlier this same day). Note: the "week of Aug 17" first-touch window in Variant A above expired 2026-08-21 — Variant B is now the only sendable draft; Variant A should not be used.
 
 ## Draft — first touch (LinkedIn connection note, send on sight — was 2026-08-03)
 
-**Channel:** LinkedIn connection request with note. **276 characters** (limit 300).
+**Channel:** LinkedIn connection request with note. **271 characters** (limit 300) — re-counted from the file bytes 2026-08-24; this file previously recorded 276.
 
 **⚠ Hook expiry: 2026-08-21. Practical send-by: 2026-08-14.** The note proposes *"20 min the week of Aug 17"* — that window closes 08-21, after which the message is not late but **wrong**, naming a week already past. Sent on 08-19 it offers two days' notice, which reads worse than not writing at all. **Second-shortest fuse in the CRM after `vina-reddy.md`, and the same window.** The "you keynoted the Feb colloquium" half is durable — a past event doesn't decay. **If unsent by 08-14, do not send this as written — use Variant B below, which is already written (added 2026-08-10).**
 
@@ -111,8 +112,8 @@ published agenda and does **not** claim Kenneth attended. Do not upgrade it.
 
 ## Draft — first touch, VARIANT B (send only if unsent on 2026-08-14 or later)
 
-**Channel:** LinkedIn connection request with note. **279 characters** (limit
-300, machine-counted 2026-08-10).
+**Channel:** LinkedIn connection request with note. **274 characters** (limit
+300) — re-counted from the file bytes 2026-08-24; this file previously recorded 279 and labelled it machine-counted. It was not.
 
 **Prerequisites to send: NONE.** Same destination, same confirmed seat on
 PayRio's own team page, same closed pirate collision as Variant A. The Leaders

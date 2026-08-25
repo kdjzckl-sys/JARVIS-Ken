@@ -250,3 +250,4 @@ higher-scoring packets were cut.)*
   clock, and it is the only queue item whose remaining blocker is Kenneth's own arithmetic (the
   budget figures). A rolling item with a personal blocker should not hold a slot while a 31-day
   clock is running. **It is one pull away** - see the pull rule in `apply-queue.md`.
+- 2026-08-24 - Re-verified LIVE - the Mercatus application form at `mercatus.tfaforms.net/5099527` renders and **every field label is unchanged**, including the two that are Kenneth's own blocker (**Estimated Budget**, **Breakdown of Expenses**). Eligibility re-quoted verbatim: **"To be eligible for an EV grant, all applicants must be 13 years of age or older."** New first-party detail captured today: **"Responses are typically sent within a week."** No deadline stated - still `rolling`. Apply URL re-read and **CONFIRMED CORRECT**. Score unchanged at **81**, pull #1.

@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$3,400 a month — what a regional non-profit loses manually tracking grant spending, reconciling foundation vs federal drawdown schedules, and assembling compliance reports for 6 funders.",
+  "stat": {
+    "value": "$3,400/mo",
+    "label": "Grant compliance + funder reporting seam — expense reports built from receipts, each funder tracked in a separate spreadsheet, reports assembled by hand",
+    "imagePrompt": "dark cinematic view of a non-profit finance office desk with grant agreements and a laptop displaying budget data, cool ambient lighting, no people, minimal"
+  },
+  "outro": "Comment the funder deliverable your team builds manually each quarter. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought the strain was the fundraising. It was the reporting.\nEvery grant had different categories, different schedules, different formats. The finance manager rebuilt the same spreadsheet for each funder.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#nonprofit",
+    "#grantmanagement",
+    "#foundationgrants",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

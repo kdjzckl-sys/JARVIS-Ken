@@ -1,0 +1,22 @@
+{
+  "id": "auctus-5-300-a-month-what-an-d2c84a",
+  "slug": "5-300-a-month-what-an",
+  "title": "$5,300 a month — what an ABA therapy clinic loses manually reconciling insurance prior-auth renewals against active session counts, billed units, and payer EOB postings.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a billing lag. They had an auth-to-session seam.\nEvery prior-auth renewal required a manual session-count pull. Every billed unit had to be crossed against a therapy log. EOB variances surfaced days after the denial window closed.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#ABAtherapy",
+    "#behavioralhealth",
+    "#medicalBilling",
+    "#healthcareops",
+    "#agenticAI"
+  ],
+  "createdAt": "2026-08-23T00:23:12.821Z",
+  "updatedAt": "2026-08-23T00:23:12.821Z"
+}

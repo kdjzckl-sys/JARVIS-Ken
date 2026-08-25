@@ -1,0 +1,504 @@
+{
+  "_comment": "The revolver's chamber catalog. A 'chamber' is one free-tier inference endpoint. This file is DATA - selection logic lives in lib/select.mjs, the egress gate in lib/guard.mjs. Edited by the Routing Council (routing/REVOLVER.md), never by an agent mid-run.",
+  "version": 1,
+  "updated": "2026-08-17",
+  "ratified_by_kenneth": false,
+  "policy": {
+    "default_class_ceiling": "B",
+    "allow_jurisdictions": [
+      "US",
+      "EU",
+      "LOCAL",
+      "US_BROKER"
+    ],
+    "deny_jurisdictions": [
+      "CN",
+      "RU"
+    ],
+    "block_if_trains_on_input": true,
+    "_block_note": "TRUE since 2026-08-17 (Ultron P2-3). The old reasoning - 'Class B input is non-sensitive by definition, so training is tolerated' - was circular: Class B is a CLAIM, and the guard exists because the claim can be wrong. Every other finding in this lane degrades gracefully; a prompt absorbed into weights does not. Blocks mistral (yes_free_tier) and google-aistudio. Revisit only when the guard's identity scope (P1-1) lands. NOTE nvidia is 'unknown' and sits tier-1 on rev-classify - read NVIDIA's current NIM terms and resolve it; an unknown on a tier-1 chamber should be read as yes.",
+    "max_payload_chars": 60000,
+    "cooldown_seconds": {
+      "rate_limited": 120,
+      "transport": 60,
+      "misconfigured": 86400,
+      "truncated": 5
+    },
+    "fail_open_to_claude": false,
+    "_fail_note": "All chambers empty => the call FAILS (exit 4). A silent fall-through to Claude would erase the saving and hide a dead pool. Opt in per call with --fallback claude.",
+    "_ratify_note": "ratified_by_kenneth and ratified_digest are ENFORCED in fire() as of 2026-08-17. status / route / guard keep working on an unratified file - that is how the pool is inspected while cold. Set both with: node bin/revolver/cli.mjs ratify --commit"
+  },
+  "chambers": {
+    "cerebras": {
+      "status": "live",
+      "base_url": "https://api.cerebras.ai/v1",
+      "key_env": "CEREBRAS_API_KEY",
+      "operator": "Cerebras Systems",
+      "jurisdiction": "US",
+      "trains_on_input": "no_per_docs",
+      "class_ceiling": "B",
+      "models": {
+        "gpt-oss-120b": {
+          "fit": [
+            "classify",
+            "extract",
+            "draft",
+            "reason",
+            "code"
+          ],
+          "quality_tier": 2,
+          "measured_first_token_s": 0.3,
+          "measured_on": "2026-08-04 (jarvis-friday/friday/fastbrain.py bench, this box)",
+          "validated": true
+        }
+      },
+      "denied_models": {
+        "llama": "Cerebras serves no llama models - a llama id here 404s. Confirmed 2026-07-11 (rev-engine)."
+      },
+      "limits": {
+        "rpm": 30,
+        "rpd": null,
+        "tpd": 1000000,
+        "verified": false,
+        "source": "provider free-tier docs; NOT measured on this box"
+      },
+      "min_interval_ms": 6000,
+      "_pace_note": "MEASURED 2026-08-17 on this box, twice: 429 request_quota_exceeded first after six back-to-back calls, then again after eight calls spaced 4s apart (~15/min) - both nominally under the documented rpm 30. The binding ceiling is therefore NOT the documented rpm; the likely constraint is tokens-per-minute, since gpt-oss-120b spends hidden reasoning tokens on every call. 6s spacing is a conservative response to an unmeasured ceiling, not a known-correct value. OPEN: run a dedicated ramp probe to find the real tpm limit rather than paying 429s to discover it.",
+      "notes": "Fastest chamber measured on this box and the current primary for FRIDAY's fast lane. Also serves zai-glm-4.7 - PRC-origin WEIGHTS on a US endpoint, which is a licence question, not a jurisdiction one. Not enabled here.",
+      "host": "api.cerebras.ai",
+      "url_vars": []
+    },
+    "groq": {
+      "status": "blocked",
+      "blocked_on": [
+        "GROQ_API_KEY is known-compromised and UNROTATED (see bin/rotate-groq-key.ps1 and restore-voice-env.ps1 -SkipGroq). Rotate before this chamber carries any traffic."
+      ],
+      "base_url": "https://api.groq.com/openai/v1",
+      "key_env": "GROQ_API_KEY",
+      "operator": "Groq Inc.",
+      "jurisdiction": "US",
+      "trains_on_input": "no_per_docs",
+      "class_ceiling": "B",
+      "models": {
+        "llama-3.3-70b-versatile": {
+          "fit": [
+            "draft",
+            "reason",
+            "classify"
+          ],
+          "quality_tier": 2,
+          "measured_first_token_s": 0.3,
+          "measured_on": "2026-08-04 (fastbrain bench, this box)",
+          "validated": true
+        },
+        "llama-3.1-8b-instant": {
+          "fit": [
+            "classify",
+            "extract"
+          ],
+          "quality_tier": 3,
+          "validated": false
+        }
+      },
+      "limits": {
+        "rpm": 30,
+        "rpd": 14400,
+        "verified": false,
+        "source": "provider free-tier docs; NOT measured on this box"
+      },
+      "notes": "Rate-limits under sustained load per the 2026-08-04 bench note. Fast when it answers.",
+      "host": "api.groq.com",
+      "url_vars": []
+    },
+    "mistral": {
+      "status": "live",
+      "base_url": "https://api.mistral.ai/v1",
+      "key_env": "MISTRAL_API_KEY",
+      "operator": "Mistral AI",
+      "jurisdiction": "EU",
+      "trains_on_input": "yes_free_tier",
+      "class_ceiling": "B",
+      "models": {
+        "mistral-small-latest": {
+          "fit": [
+            "classify",
+            "extract",
+            "draft"
+          ],
+          "quality_tier": 3,
+          "validated": true,
+          "validated_note": "Working free-tier id in rev-engine's failover chain (2026-07-11)."
+        },
+        "mistral-large-latest": {
+          "fit": [
+            "draft",
+            "reason",
+            "code"
+          ],
+          "quality_tier": 2,
+          "measured_first_token_s": 0.71,
+          "measured_on": "2026-08-04 (fastbrain bench, this box)",
+          "validated": true
+        }
+      },
+      "limits": {
+        "rpm": 60,
+        "rpd": null,
+        "verified": false,
+        "source": "provider free-experiment tier; NOT measured on this box"
+      },
+      "min_interval_ms": 1200,
+      "_pace_note": "MEASURED 2026-08-17 on this box: 429 rate_limited when the two mistral models were driven back-to-back at roughly 1.1 calls/sec. That matches the documented 1 request/second free ceiling, so 1.2s sits just under it.",
+      "notes": "Free tier trains on submitted data by design. Class B only - which is already the ceiling.",
+      "host": "api.mistral.ai",
+      "url_vars": []
+    },
+    "nvidia": {
+      "status": "live",
+      "base_url": "https://integrate.api.nvidia.com/v1",
+      "key_env": "NVIDIA_API_KEY",
+      "operator": "NVIDIA",
+      "jurisdiction": "US",
+      "trains_on_input": "unknown",
+      "class_ceiling": "B",
+      "models": {
+        "meta/llama-3.1-8b-instruct": {
+          "fit": [
+            "classify",
+            "extract"
+          ],
+          "quality_tier": 3,
+          "validated": true,
+          "validated_note": "Fastest classifier on this box per the 2026-08-04 bench note."
+        },
+        "nvidia/llama-3.3-nemotron-super-49b-v1": {
+          "fit": [
+            "draft",
+            "reason",
+            "extract"
+          ],
+          "quality_tier": 2,
+          "validated": true,
+          "validated_note": "The id rev-engine settled on after the 70b hang (2026-07-11)."
+        }
+      },
+      "denied_models": {
+        "meta/llama-3.3-70b-instruct": "HANGS / times out on the free tier with a VALID key. Measured >25s first token on this box (2026-08-04) and a hard hang in rev-engine (2026-07-11). Do not re-add."
+      },
+      "limits": {
+        "rpm": 40,
+        "rpd": null,
+        "verified": false,
+        "source": "observed in rev-engine (~40 req/min); NOT re-measured"
+      },
+      "min_interval_ms": 1500,
+      "_pace_note": "No 429 observed in the 2026-08-17 sweep. 1.5s is precautionary, not measured.",
+      "notes": "Its 8B is the fastest classification chamber available; its 70B is unusable. Model choice matters more here than anywhere else in the pool.",
+      "host": "integrate.api.nvidia.com",
+      "url_vars": []
+    },
+    "google-aistudio": {
+      "status": "needs_key",
+      "blocked_on": [
+        "No valid AI Studio key on this box. The prior Google project returned 403 access-denied, and AQ.-prefixed credentials are NOT AI-Studio keys - a real one starts AIza and comes from aistudio.google.com."
+      ],
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "key_env": "GOOGLE_AI_STUDIO_KEY",
+      "operator": "Google",
+      "jurisdiction": "US",
+      "trains_on_input": "yes_free_tier",
+      "class_ceiling": "B",
+      "models": {
+        "gemini-2.5-flash": {
+          "fit": [
+            "classify",
+            "extract",
+            "draft",
+            "reason",
+            "long-context",
+            "vision"
+          ],
+          "quality_tier": 2,
+          "validated": false
+        },
+        "gemini-2.5-flash-lite": {
+          "fit": [
+            "classify",
+            "extract"
+          ],
+          "quality_tier": 3,
+          "validated": false
+        }
+      },
+      "limits": {
+        "rpm": 10,
+        "rpd": 250,
+        "verified": false,
+        "source": "provider free-tier docs; NOT measured"
+      },
+      "notes": "The only free chamber with a large context window and vision. Google's free tier states submitted data is used to improve their products - Class B only, permanently.",
+      "host": "generativelanguage.googleapis.com",
+      "url_vars": []
+    },
+    "openrouter-free": {
+      "status": "needs_key",
+      "blocked_on": [
+        "No OPENROUTER_API_KEY on this box.",
+        "Requires body-level provider.data_collection=deny before it carries traffic - see request_extra."
+      ],
+      "base_url": "https://openrouter.ai/api/v1",
+      "key_env": "OPENROUTER_API_KEY",
+      "operator": "OpenRouter (a broker - routes to many downstream providers)",
+      "jurisdiction": "US_BROKER",
+      "trains_on_input": "depends_on_downstream",
+      "class_ceiling": "B",
+      "request_extra": {
+        "provider": {
+          "data_collection": "deny",
+          "allow_fallbacks": true
+        }
+      },
+      "models": {
+        "meta-llama/llama-3.3-70b-instruct:free": {
+          "fit": [
+            "draft",
+            "reason"
+          ],
+          "quality_tier": 2,
+          "validated": false
+        },
+        "qwen/qwen3-coder:free": {
+          "fit": [
+            "code"
+          ],
+          "quality_tier": 2,
+          "validated": false
+        }
+      },
+      "limits": {
+        "rpm": 20,
+        "rpd": 50,
+        "verified": false,
+        "source": "provider free-tier docs (rpd rises to ~1000 with a one-time $10 credit); NOT measured"
+      },
+      "notes": "A BROKER, not a provider. The chamber's real jurisdiction is whichever downstream server takes the request - which is why data_collection=deny is mandatory and why this chamber can never rise above Class B no matter what model is asked for.",
+      "host": "openrouter.ai",
+      "url_vars": []
+    },
+    "cloudflare-workers-ai": {
+      "status": "needs_key",
+      "blocked_on": [
+        "Needs CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID. The account already exists (it serves FLUX image gen in the Alt. Ego stack) - only the text lane is unwired."
+      ],
+      "base_url": "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1",
+      "key_env": "CLOUDFLARE_API_TOKEN",
+      "extra_env": [
+        "CLOUDFLARE_ACCOUNT_ID"
+      ],
+      "operator": "Cloudflare",
+      "jurisdiction": "US",
+      "trains_on_input": "no_per_docs",
+      "class_ceiling": "B",
+      "models": {
+        "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
+          "fit": [
+            "draft",
+            "classify"
+          ],
+          "quality_tier": 3,
+          "validated": false
+        }
+      },
+      "limits": {
+        "rpm": null,
+        "rpd": null,
+        "neurons_per_day": 10000,
+        "verified": false,
+        "source": "free daily neuron allowance; NOT measured"
+      },
+      "notes": "Already the image fallback in the Alt. Ego marketing stack. Same account, same token-scope discipline.",
+      "host": "api.cloudflare.com",
+      "url_vars": [
+        "CLOUDFLARE_ACCOUNT_ID"
+      ]
+    },
+    "github-models": {
+      "status": "needs_key",
+      "blocked_on": [
+        "Needs a fine-grained PAT with models:read in GITHUB_MODELS_TOKEN."
+      ],
+      "base_url": "https://models.github.ai/inference",
+      "key_env": "GITHUB_MODELS_TOKEN",
+      "operator": "GitHub / Microsoft",
+      "jurisdiction": "US",
+      "trains_on_input": "no_per_docs",
+      "class_ceiling": "B",
+      "models": {
+        "openai/gpt-4.1-mini": {
+          "fit": [
+            "classify",
+            "extract",
+            "draft"
+          ],
+          "quality_tier": 2,
+          "validated": false
+        }
+      },
+      "limits": {
+        "rpm": 15,
+        "rpd": 150,
+        "verified": false,
+        "source": "provider free-tier docs; NOT measured"
+      },
+      "notes": "Lowest daily ceiling in the pool. A tiebreak chamber, not a workhorse.",
+      "host": "models.github.ai",
+      "url_vars": []
+    },
+    "local-ollama": {
+      "status": "not_installed",
+      "blocked_on": [
+        "Ollama not installed on this box.",
+        "No GPU on this box - CPU inference caps the usable model near 8B and makes anything larger slower than the round trip it replaces."
+      ],
+      "base_url": "http://localhost:11434/v1",
+      "key_env": null,
+      "operator": "local process",
+      "jurisdiction": "LOCAL",
+      "trains_on_input": "no",
+      "class_ceiling": "A",
+      "models": {
+        "llama3.1:8b": {
+          "fit": [
+            "classify",
+            "extract"
+          ],
+          "quality_tier": 3,
+          "validated": false
+        },
+        "qwen2.5-coder:7b": {
+          "fit": [
+            "code"
+          ],
+          "quality_tier": 3,
+          "validated": false
+        }
+      },
+      "limits": {
+        "rpm": null,
+        "rpd": null,
+        "verified": true,
+        "source": "local - bounded by the box, not by a provider"
+      },
+      "notes": "THE STRATEGIC CHAMBER. Nothing leaves the machine, so this is the ONLY free route that can ever carry Class A - and Class A is 13 of 13 production loops. Every hosted chamber in this file is structurally locked out of those loops; this one is not. Blocked on install and the GPU-less quality ceiling, not on policy.",
+      "host": "localhost:11434",
+      "url_vars": []
+    }
+  },
+  "routes": {
+    "_comment": "A route is a fit-shaped request. order[] is the council's preference, most-preferred first. Chambers grouped inside one order[] entry are the same tier and rotate round-robin to spread quota - that rotation is the revolver. claude_equivalent names the Claude route this displaces and is what the ledger prices the saving against.",
+    "rev-classify": {
+      "fit": "classify",
+      "claude_equivalent": "haiku-4-5",
+      "description": "Label, tag, route, or boolean-judge a short piece of public text.",
+      "max_output_tokens": 1024,
+      "_cap_note": "1024 not 256: reasoning models (gpt-oss, Nemotron) burn the cap on hidden reasoning before writing a word, and a tight cap returns HTTP 200 with empty content.",
+      "order": [
+        [
+          "nvidia:meta/llama-3.1-8b-instruct"
+        ],
+        [
+          "cerebras:gpt-oss-120b"
+        ],
+        [
+          "mistral:mistral-small-latest"
+        ],
+        [
+          "groq:llama-3.1-8b-instant",
+          "github-models:openai/gpt-4.1-mini"
+        ]
+      ]
+    },
+    "rev-extract": {
+      "fit": "extract",
+      "claude_equivalent": "haiku-4-5",
+      "description": "Pull named fields out of public text into JSON. Output is schema-checked by the caller, never trusted raw.",
+      "max_output_tokens": 1024,
+      "order": [
+        [
+          "cerebras:gpt-oss-120b"
+        ],
+        [
+          "nvidia:nvidia/llama-3.3-nemotron-super-49b-v1"
+        ],
+        [
+          "mistral:mistral-small-latest"
+        ]
+      ]
+    },
+    "rev-draft": {
+      "fit": "draft",
+      "claude_equivalent": "sonnet-5",
+      "description": "First-pass prose from a sanitized brief. Never final copy - a human or a Claude judge reviews every output.",
+      "max_output_tokens": 4096,
+      "order": [
+        [
+          "cerebras:gpt-oss-120b"
+        ],
+        [
+          "mistral:mistral-large-latest"
+        ],
+        [
+          "groq:llama-3.3-70b-versatile"
+        ],
+        [
+          "openrouter-free:meta-llama/llama-3.3-70b-instruct:free"
+        ]
+      ]
+    },
+    "rev-reason": {
+      "fit": "reason",
+      "claude_equivalent": "sonnet-5",
+      "description": "Multi-step reasoning over public inputs. The weakest fit for free tiers - measure before trusting it.",
+      "max_output_tokens": 4096,
+      "order": [
+        [
+          "cerebras:gpt-oss-120b"
+        ],
+        [
+          "nvidia:nvidia/llama-3.3-nemotron-super-49b-v1"
+        ],
+        [
+          "mistral:mistral-large-latest"
+        ]
+      ]
+    },
+    "rev-code": {
+      "fit": "code",
+      "claude_equivalent": "sonnet-5",
+      "description": "Throwaway or scratch code on NON-proprietary surfaces only. Alt. Ego, PropSignal, Rev Engine and Auctus source are Class A and never reach this route.",
+      "max_output_tokens": 8192,
+      "order": [
+        [
+          "cerebras:gpt-oss-120b"
+        ],
+        [
+          "mistral:mistral-large-latest"
+        ],
+        [
+          "openrouter-free:qwen/qwen3-coder:free"
+        ]
+      ]
+    },
+    "rev-long": {
+      "fit": "long-context",
+      "claude_equivalent": "sonnet-5",
+      "description": "Large public document in, summary out. Only google-aistudio has the window for this today.",
+      "max_output_tokens": 4096,
+      "order": [
+        [
+          "google-aistudio:gemini-2.5-flash"
+        ]
+      ]
+    }
+  }
+}

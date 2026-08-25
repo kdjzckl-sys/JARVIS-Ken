@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$3,800 a month — what an outplacement services firm loses manually reconciling employer sponsor billing against active participant headcounts, service tier assignments, and program completion sign-offs.",
+  "stat": {
+    "value": "$3,800/mo",
+    "label": "Outplacement sponsor billing + participant tracking seam — active headcount reconciled by hand each month, tier changes logged in spreadsheets, completion sign-offs held up final invoices",
+    "imagePrompt": "dark cinematic career transition firm office with stacked participant folders and a billing report on a glass conference table, warm moody overhead lighting, no people, minimal"
+  },
+  "outro": "Comment the billing step your firm manually reconciles against an employer sponsor's active headcount each month. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought it was a billing lag. It was a participant-status seam.\nEvery terminated participant required a manual headcount update. Every tier change reopened the invoice. Program completions sat unsigned until someone followed up.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#outplacement",
+    "#careerservices",
+    "#hrops",
+    "#workforcetransition",
+    "#agenticAI"
+  ]
+}

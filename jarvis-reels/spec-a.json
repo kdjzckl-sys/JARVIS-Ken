@@ -1,21 +1,15 @@
 {
   "brand": "auctus",
   "template": "stat",
-  "hook": "$7,100 a month — what a lower-middle-market family office spends assembling its 12-company portfolio into a single monthly management report for the investment committee.",
+  "hook": "$5,300 a month — what an ABA therapy clinic loses manually reconciling insurance prior-auth renewals against active session counts, billed units, and payer EOB postings.",
   "stat": {
-    "value": "$7,100/mo",
-    "label": "Portfolio KPI aggregation — financials, KPIs, and variance notes from 12 portcos compiled by hand into one IC deck every month",
-    "imagePrompt": "dark cinematic overhead of a financial data printout on a matte black desk, single overhead spotlight, no people, minimal"
+    "value": "$5,300/mo",
+    "label": "ABA therapy billing seam — prior-auth renewals tracked in spreadsheets, billed units crossed against session logs by hand, EOB variances surfaced days after the denial window",
+    "imagePrompt": "dark cinematic behavioral health clinic with stacked therapy session folders and an insurance portal screen on a desk, moody overhead lighting, no people, minimal"
   },
-  "outro": "Comment the part of your investor report or portco rollup that someone on your team manually assembles. I'll name the seam. (//workflow)",
+  "outro": "Comment the insurance billing step your clinic reconciles by hand each week. I'll name the seam, the three handoffs it breaks, and the agent that closes it. (//workflow)",
   "kicker": "Auctus Systems & Ops",
   "secondsPerCard": 5,
-  "caption": "They thought they had a reporting problem. They had a data aggregation seam.\nEvery portfolio company sends its own format. Someone reconciles them by hand before the IC meeting every single month.\n→ @auctussystemsandops",
-  "hashtags": [
-    "#familyoffice",
-    "#privateequity",
-    "#portfoliomanagement",
-    "#opsautomation",
-    "#agenticAI"
-  ]
+  "caption": "They thought they had a billing lag. They had an auth-to-session seam.\nEvery prior-auth renewal required a manual session-count pull. Every billed unit had to be crossed against a therapy log. EOB variances surfaced days after the denial window closed.\n→ @auctussystemsandops",
+  "hashtags": ["#ABAtherapy", "#behavioralhealth", "#medicalBilling", "#healthcareops", "#agenticAI"]
 }

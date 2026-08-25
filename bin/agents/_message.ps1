@@ -24,7 +24,7 @@ $script:_MsgCounter = 0
 
 # Profile-less agents: chiefs of staff + the outbound channel team exist ONLY as
 # Claude-Code agent defs (.claude/agents/<code>.md) -- they have NO Hermes profile
-# under ~/.hermes/profiles/. Dispatching them on the "hermes" engine is dead on
+# under %LOCALAPPDATA%\hermes\profiles\. Dispatching them on the "hermes" engine is dead on
 # arrival ("Unknown agent"). This list MUST stay in sync with
 # jarvis_voice.subagent_client._CLAUDE_ONLY_AGENTS -- the daemon-side router uses
 # the same set to auto-correct. ultron/vision also run claude-engine but keep a

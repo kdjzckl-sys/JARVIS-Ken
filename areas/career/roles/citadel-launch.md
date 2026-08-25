@@ -113,3 +113,4 @@ programme with no open date.
   unspent: the moment this verifies and a cycle opens,
   `areas/network/contacts/david-silber.md` (Citadel Securities) is the single best ask on the
   board - and it is extro's to draft, not hunter's.
+- 2026-08-24 - Re-attempted first-party at `citadel.com/careers/students/`. **HTTP 403.** Per the standing board rule a 403 is a fetch artifact and **not** evidence a programme is dead - **HELD at `unverified`, not demoted, and still deliberately unscored.** **No headless browser was driven at the site.** **DROP-DEAD 2026-10-01 - 38 DAYS.** Referral note unchanged: `areas/network/contacts/david-silber.md` (Citadel Securities) becomes the single best ask on the board the moment this verifies and a cycle opens - deliberately unspent while extro is 23+ drafts deep unsent.

@@ -1,0 +1,308 @@
+{
+  "_comment": "The council's standing workload->route table. Written by /council, applied by routing/apply.ps1, read by routing/resolve.ps1. Never hand-edit a 'class' field without re-running the sensitivity gate in routing/COUNCIL.md section 2.",
+  "version": 1,
+  "convened": "2026-08-04",
+  "seats": ["chairman", "rolls", "maybach", "jarvis"],
+  "ratified_by_kenneth": false,
+
+  "headline": [
+    "All 13 production loops classify A (Claude only). OmniRoute unlocks none of them - every loop touches prospect PII, personal data, credentials, or proprietary source. The open lane is worth building only for the research/drill workloads in 'open_lane_candidates', which are not loops today.",
+    "The live money is a generation behind: 10 of 13 loops pin claude-sonnet-4-6. Moving to claude-sonnet-5 is the single largest quality-per-token change available and costs nothing to try.",
+    "loop:ultron is the top burner (opus, 25 iters, $15 cap). Justified model, unjustified blast radius."
+  ],
+
+  "defaults": {
+    "class": "A",
+    "route": "sonnet-5",
+    "effort": "medium",
+    "optimize": true,
+    "lane_for_class_A": "anthropic"
+  },
+
+  "workloads": {
+
+    "loop:bmw": {
+      "type": "loop", "config": "bin/loops/configs/bmw.loop.json", "agent": "bmw",
+      "class": "A",
+      "class_reason": "Decision-maker names and direct phone numbers. Prospect PII, hard gate.",
+      "current": { "model": "sonnet", "maxIters": 15, "maxUsd": 8 },
+      "route": "sonnet-5", "effort": "medium", "maxIters": 15, "maxUsd": 8,
+      "optimize": true,
+      "rationale": "Sourcing + verification is production work, not judgment. Sonnet 5 holds it. The 'sonnet' alias should be pinned explicitly so a marketplace-side alias shift can't silently re-route a PII workload.",
+      "status": "pending_apply"
+    },
+
+    "loop:auctus-pipeline": {
+      "type": "loop", "config": "bin/loops/configs/auctus-pipeline.loop.json", "agent": "dyno",
+      "class": "A",
+      "class_reason": "Routes verified leads; handles email, phone, consent, DNC state. PII throughout.",
+      "current": { "model": "claude-sonnet-4-6", "maxIters": 6, "maxUsd": 5 },
+      "route": "sonnet-5", "effort": "medium", "maxIters": 6, "maxUsd": 5,
+      "optimize": true,
+      "rationale": "Deterministic gate checks wrapped in an agent. Candidate for partial Class C - see class_c_candidates.",
+      "status": "pending_apply"
+    },
+
+    "loop:network-outreach": {
+      "type": "loop", "config": "bin/loops/configs/network-outreach.loop.json", "agent": "extro",
+      "class": "A",
+      "class_reason": "Kenneth's personal CRM - real named contacts, relationship history.",
+      "current": { "model": "claude-sonnet-4-6", "maxIters": 8, "maxUsd": 8 },
+      "route": "sonnet-5", "effort": "medium", "maxIters": 8, "maxUsd": 8,
+      "optimize": true,
+      "rationale": "Voice-matched drafting needs Sonnet; Haiku loses the register.",
+      "status": "pending_apply"
+    },
+
+    "loop:inbox": {
+      "type": "loop", "config": "bin/loops/configs/inbox.loop.json", "agent": "inbox-processor",
+      "class": "A",
+      "class_reason": "Personal inbox contents.",
+      "current": { "model": "haiku", "maxIters": 20, "maxUsd": 3 },
+      "route": "haiku-4-5", "effort": "low", "maxIters": 20, "maxUsd": 3,
+      "optimize": true,
+      "rationale": "Already correctly routed - classification is exactly Haiku's job. Only change is pinning the full model id instead of the 'haiku' alias. Watch the 200K context ceiling if inbox.md grows.",
+      "status": "pending_apply"
+    },
+
+    "loop:ultron": {
+      "type": "loop", "config": "bin/loops/configs/ultron.loop.json", "agent": "ultron",
+      "class": "A",
+      "class_reason": "Reads auth surfaces, RLS policies, secrets hygiene. The one workload that must never leave Anthropic under any argument.",
+      "current": { "model": "opus", "maxIters": 25, "maxUsd": 15 },
+      "route": "opus-5", "effort": "high", "maxIters": 15, "maxUsd": 15,
+      "optimize": true,
+      "rationale": "Model is right - security judgment is exactly the Opus case, and a missed RLS hole costs more than the tokens. The blast radius is not: 25 iterations at Opus output pricing is the fleet's largest single exposure. Cut to 15 and let the gate decide, per the eval-gated loop discipline. Do NOT lower effort here.",
+      "status": "pending_apply",
+      "flag": "top_burner"
+    },
+
+    "loop:rev-engine": {
+      "type": "loop", "config": "bin/loops/configs/rev-engine.loop.json", "agent": "stark",
+      "class": "A",
+      "class_reason": "Proprietary source plus lead data.",
+      "current": { "model": "claude-sonnet-4-6", "maxIters": 8, "maxUsd": 8 },
+      "route": "sonnet-5", "effort": "medium", "maxIters": 8, "maxUsd": 8,
+      "optimize": true,
+      "rationale": "Agentic coding is Sonnet 5's strongest lane. The nightly enrichment pass underneath it is separately Batch-eligible - see batch_candidates.",
+      "status": "pending_apply"
+    },
+
+    "loop:propsignal-enterprise": {
+      "type": "loop", "config": "bin/loops/configs/propsignal-enterprise.loop.json", "agent": "stark",
+      "class": "A", "class_reason": "Proprietary source.",
+      "current": { "model": "claude-sonnet-4-6", "maxIters": 6, "maxUsd": 5 },
+      "route": "sonnet-5", "effort": "medium", "maxIters": 6, "maxUsd": 5,
+      "optimize": true, "rationale": "Standard build loop.", "status": "pending_apply"
+    },
+
+    "loop:wall-street-os": {
+      "type": "loop", "config": "bin/loops/configs/wall-street-os.loop.json", "agent": "stark",
+      "class": "A", "class_reason": "Proprietary source.",
+      "current": { "model": "claude-sonnet-4-6", "maxIters": 6, "maxUsd": 5 },
+      "route": "sonnet-5", "effort": "medium", "maxIters": 6, "maxUsd": 5,
+      "optimize": true, "rationale": "Standard build loop.", "status": "pending_apply"
+    },
+
+    "loop:altego-mobile": {
+      "type": "loop", "config": "bin/loops/configs/altego-mobile.loop.json", "agent": "stark",
+      "class": "A", "class_reason": "Proprietary Alt. Ego source - the biggest bet in the portfolio.",
+      "current": { "model": "claude-sonnet-4-6", "maxIters": 8, "maxUsd": 8 },
+      "route": "sonnet-5", "effort": "medium", "maxIters": 8, "maxUsd": 8,
+      "optimize": true, "rationale": "Standard build loop.", "status": "pending_apply"
+    },
+
+    "loop:altego-content": {
+      "type": "loop", "config": "bin/loops/configs/altego-content.loop.json", "agent": "ferrari",
+      "class": "A",
+      "class_reason": "Carries Alt. Ego positioning and unreleased product framing pre-beta. Public-facing later does not make it public now.",
+      "current": { "model": "claude-sonnet-4-6", "maxIters": 6, "maxUsd": 5 },
+      "route": "sonnet-5", "effort": "medium", "maxIters": 6, "maxUsd": 5,
+      "optimize": true,
+      "rationale": "Concept generation rewards a stronger model - a weak hook wastes the whole downstream production chain, which is the expensive part.",
+      "status": "pending_apply"
+    },
+
+    "loop:auctus-content": {
+      "type": "loop", "config": "bin/loops/configs/auctus-content.loop.json", "agent": "aston",
+      "class": "A", "class_reason": "Auctus positioning; briefs routinely cite named prospects.",
+      "current": { "model": "claude-sonnet-4-6", "maxIters": 6, "maxUsd": 5 },
+      "route": "sonnet-5", "effort": "medium", "maxIters": 6, "maxUsd": 5,
+      "optimize": true, "rationale": "Voice-matched copy needs Sonnet.", "status": "pending_apply"
+    },
+
+    "loop:auctus-content-quality": {
+      "type": "loop", "config": "bin/loops/configs/auctus-content-quality.loop.json", "agent": "aston",
+      "class": "A", "class_reason": "Same corpus as auctus-content.",
+      "current": { "model": "claude-sonnet-4-6", "maxIters": 6, "maxUsd": 5 },
+      "route": "opus-5", "effort": "high", "maxIters": 4, "maxUsd": 5,
+      "optimize": true,
+      "rationale": "This is a JUDGE loop, not a production loop - it scores output against a rubric. Judges dear, finders cheap. Opus 5 at 4 iterations costs about what Sonnet at 6 did, and a judge that grades softly is worse than no judge.",
+      "status": "pending_apply",
+      "flag": "upgrade"
+    },
+
+    "loop:studio-content-engine": {
+      "type": "loop", "config": "bin/loops/configs/studio-content-engine.loop.json", "agent": "pagani",
+      "class": "A",
+      "class_reason": "Brand-core production tied to Alt. Ego identity. Conservative call - see open_lane_candidates for the shot-list sub-step that may split out as B.",
+      "current": { "model": "claude-sonnet-4-6", "maxIters": 6, "maxUsd": 5 },
+      "route": "sonnet-5", "effort": "medium", "maxIters": 6, "maxUsd": 5,
+      "optimize": true, "rationale": "Standard production loop.", "status": "pending_apply"
+    },
+
+    "goal-runner:default": {
+      "type": "runner", "config": "bin/loops/goal-runner.ps1",
+      "class": "A",
+      "class_reason": "Dispatches into arbitrary goals, several of which are Class A. A shared runner inherits the strictest class it can dispatch.",
+      "current": { "model": "claude-sonnet-4-6" },
+      "route": "sonnet-5", "effort": "medium",
+      "optimize": true,
+      "rationale": "Default for anything not named above. A workload that needs Opus asks for it explicitly.",
+      "status": "pending_apply"
+    },
+
+    "council:seats": {
+      "type": "agents", "agents": ["chairman", "rolls", "maybach"],
+      "class": "A",
+      "class_reason": "Read compass, KPIs, both businesses' full state.",
+      "route": "opus-5", "effort": "high",
+      "optimize": false,
+      "rationale": "Judgment seats, run daily (chairman) or weekly (chiefs). Low frequency, high leverage - the wrong steer costs a week of fleet time, which dwarfs the token delta. optimize:false because their prompts are their agent files, which are already the cache prefix and must stay byte-stable.",
+      "status": "advisory_only"
+    }
+  },
+
+  "open_lane_candidates": {
+    "_comment": "Class B eligible IF OmniRoute is installed AND Ultron clears the lane AND the specific dispatch carries no identifying input. None of these are loops today - they are on-demand agents. Building the lane for them is real but small; judge it against the audit + isolation work it costs.",
+    "ford:pulse": "Public-web knowledge research. B only when the query names no client and no Kenneth-specific context.",
+    "vision:pulse": "Public technical research - RFCs, CVEs, docs. B by construction; sources are public.",
+    "bugatti:landscape": "Public competitor web. Input is B; the Alt. Ego implications section is A - split the run or keep the whole thing A.",
+    "spotter:scan": "Public competitor web, same split as bugatti.",
+    "belfort:drill": "Generic IB interview drilling. B unless Kenneth's actual story/resume is in the prompt, which it usually is - then A.",
+    "playground:*": "Generic tutoring on public subjects. B.",
+    "verdict": "Every one of these is conditional on the specific prompt, not the agent. That makes an automated open lane hard to enforce and easy to leak through. Recommendation: do not build the lane until one of these becomes a scheduled loop with a fixed, auditable prompt shape.",
+    "verdict_superseded": "2026-08-17 - the enforcement half of this objection is answered by bin/revolver/lib/guard.mjs, which scans the literal outbound payload rather than trusting the workload's class label. The scheduling half still stands: none of these are loops yet, so the lane has little to carry. See the revolver block below."
+  },
+
+  "revolver": {
+    "_comment": "The free-tier chamber pool. Constitution: routing/REVOLVER.md. Catalog: bin/revolver/chambers.json. Lane entry: catalog.json -> lanes.revolver (status: staged).",
+    "status": "staged",
+    "blocked_on": [
+      "bin/revolver/chambers.json ratified_by_kenneth is false - and it is now ENFORCED in fire(), so the pool is genuinely cold rather than nominally staged",
+      "no Class B workload is a scheduled loop yet"
+    ],
+
+    "audit": {
+      "_comment": "CLAUDE.md section 6 gate. Ultron audit mode, data-egress + supply-chain scope.",
+      "date": "2026-08-17",
+      "brief": "JARVIS/wiki/raw/agents/ultron/2026-08-17-revolver-egress-lane.md",
+      "verdict": "CONDITIONAL-GO - conditions blocking, not advisory",
+      "counts": { "p0": 1, "p1": 4, "p2": 4, "p3": 3 },
+      "top_finding": "P0-1: the class gate was a DENYLIST defaulting to Class B. Only the literal string 'A' restricted, so fire() with no class at all - plus 'a', '', {}, 0, and a bare --class flag - reached a hosted chamber. COUNCIL.md section 2 says an unclassified workload is Class A. The implementation inverted the constitution.",
+      "closed_same_day": {
+        "P0-1": "normalizeClass() allowlist, every entry point defaults to 'A', 10 selftest fixtures",
+        "P1-2": "NFKC + zero-width strip + dash fold + a 40-entry homoglyph map; scanned across literal / deconfused / URL-decoded / base64 views",
+        "P1-3": "ALLOWED_ENV key allowlist (113 entries -> 9), per-chamber url_vars, credential-name refusal, https-only, pinned host, no-secret-in-URL assertion",
+        "P2-1": "request_extra reserved-key strip, spread first so the guarded messages always win",
+        "P2-2": "ratified_by_kenneth + ratified_digest enforced in fire(); new `cli.mjs ratify`",
+        "P2-3": "block_if_trains_on_input -> true",
+        "P2-4": "judge prompt nonce-fenced with an instruction-hierarchy line; control chars stripped from chamber output",
+        "P3-1": "state.load() distinguishes ENOENT from corrupt instead of failing open",
+        "P3-2": "--allow is ledgered on the failure paths too",
+        "P1-1_partial": "identity.term made non-allowlistable; term list widened; bearer / entropy / address / card rules added"
+      },
+      "open": {
+        "P1-1": "The guard is strong on contact identifiers and weak on IDENTITY - 'the ops gaps at Bergen Dental Group for owner Maria Santos' still passes, and that is Class A by section 2's own words. Real fix is a denylist built at scan time from areas/network/ and the pipeline store. MUST land before the first Auctus-adjacent workload. clipper:triage can go first without it.",
+        "P1-4": "GROQ_API_KEY rotation + the jarvis-voice provider defaults. Independent of everything else - see live_unmanaged_lanes.",
+        "P3-3": "libuv abort observed once on process exit. Fail-closed direction; watch, do not chase."
+      },
+      "no_go_trigger": "Confirmation that the per-agent provider map in jarvis-voice/config.yaml:124-231 is LIVE rather than the dead block MEMORY records. That would make the ungoverned lane several times larger than the two entries below, and closing it should precede opening a new one. NOT verified - listed under the audit's 'Not checked'."
+    },
+
+    "headline": [
+      "The revolver unlocks NONE of the 13 production loops. All 13 are Class A and a hosted free chamber can never carry Class A. Anyone pitching this as a way to cut the loop bill has not read the class column.",
+      "The only free route that could ever carry a production loop is local-ollama, because nothing leaves the box. It is blocked on installation and on this box having no GPU - not on policy. That is the door; no hosted provider is.",
+      "The immediate value is NOT new capacity. It is governance over free lanes that are ALREADY running ungoverned - see live_unmanaged_lanes."
+    ],
+
+    "live_unmanaged_lanes": {
+      "_comment": "FOUND 2026-08-17 while building the revolver. Both predate it, both were deliberate latency choices, neither is in this table, and by section 2's own definition both carry Class A payloads. Flagged, not changed - this is a hard-rule question for /board, not a table edit.",
+      "friday:fast-lane": {
+        "where": "jarvis-friday/friday/fastbrain.py",
+        "sends": "live meeting transcripts to cerebras / groq / mistral / nvidia on every fast-lane turn",
+        "class_if_assessed_today": "A",
+        "why": "A meeting transcript names clients and prospects. That is the Class A definition verbatim.",
+        "note": "The latency case is real and measured: claude -p cold start is ~22s bare, ~32s with the calendar server. This is not an argument to rip it out, it is an argument to decide rather than inherit."
+      },
+      "voice:intent-classifier": {
+        "where": "jarvis-voice config.yaml -> orchestrator.intent_* and intent_fallbacks (groq is fallback[2])",
+        "sends": "Kenneth's spoken commands to the same provider chain",
+        "class_if_assessed_today": "A",
+        "why": "A voice command routinely names a prospect, a client, or a business."
+      },
+      "voice:converse-composer": {
+        "_found_by": "Ultron 2026-08-17 - this entry did NOT exist and the audit added it. The table understated the voice lane.",
+        "where": "jarvis-voice config.yaml:78-80 - converse.composer_provider: 'groq', composer_api_key_env: 'GROQ_API_KEY'",
+        "sends": "the /decide and /coach dialogues - Kenneth's actual decisions, deal terms, and money",
+        "class_if_assessed_today": "A",
+        "why": "Higher sensitivity than the intent classifier: an intent utterance may not name a client, a decision dialogue reliably does. And it is wired to GROQ specifically - the key that is known-compromised and unrotated."
+      },
+      "groq_key": {
+        "status": "compromised, unrotated, still on the box (56 chars, from %LOCALAPPDATA%\\hermes\\.env)",
+        "reachable_via_revolver": "NO - verified on all three paths (select, eval targets, doctor). chambers.json marks it blocked and there is no --force.",
+        "reachable_elsewhere": "YES - converse.composer, intent_fallbacks[2], and jarvis-friday fastbrain.py:52-55",
+        "silent_default": "jarvis_voice/config.py hardcodes 'groq' as the default at :304, :306, :336, :352, :356 - omit the YAML key and it routes there with no one deciding to.",
+        "action": "Rotate today (bin/rotate-groq-key.ps1). Independent of the lane, the board, and everything else in this file. A compromised key stays compromised whether or not the lane is governed."
+      },
+      "options": [
+        "Route both through the revolver guard and accept the blocks (kills the transcript feature - the guard will block nearly every real transcript).",
+        "Move both to local-ollama once installed. Nothing leaves the box, the latency argument survives, the class problem disappears.",
+        "Classify them as an explicit accepted exception here, with the reason written down and a kill condition."
+      ],
+      "recommendation": "Take it to /board. It asks whether the sensitivity gate binds a latency-critical local feature, which is a hard rule, not config."
+    },
+
+    "candidates": {
+      "_comment": "Class B eligible IF the payload also clears the guard. Promotion requires: a named reason the input is non-sensitive, a guard run on a real payload, and an eval showing the chosen chamber holds quality. None are promoted today.",
+      "vision:pulse": { "route": "rev-draft", "class": "B", "class_reason": "Public technical research - RFCs, CVEs, official docs. Sources are public by construction.", "status": "candidate" },
+      "ford:pulse": { "route": "rev-draft", "class": "B", "class_reason": "Public-web knowledge research, ONLY when the query names no client and no Kenneth-specific context. Conditional on the prompt, so the guard decides per call.", "status": "candidate" },
+      "playground:*": { "route": "rev-draft", "class": "B", "class_reason": "Generic tutoring on public subjects.", "status": "candidate" },
+      "clipper:triage": { "route": "rev-classify", "class": "B", "class_reason": "Deciding whether a public web clipping is worth ingesting. Input is a published article. This is the strongest candidate in the list: it is mechanical, high-volume, and the input is public by definition.", "status": "candidate" },
+      "revolver:eval": { "route": "per-fit", "class": "B", "class_reason": "The battery is public synthetic text that must pass the guard unmodified.", "status": "live" }
+    },
+
+    "measured_2026_08_17": {
+      "_comment": "First eval run. Evidence dir: runtime/revolver/evals/2026-08-18T01-17-40. Deterministic grading + one anonymized Opus judge pass ($0.83).",
+      "rev-classify": "nvidia:meta/llama-3.1-8b-instruct - 3/3, fastest in the pool",
+      "rev-extract": "cerebras:gpt-oss-120b - the ONLY chamber that did not fabricate. Told to leave a field null when the text stated no value, mistral-small, nvidia-8b and nemotron all invented one. This is exactly the failure Rev Engine's deterministic evidence gate exists to backstop.",
+      "rev-draft": "mistral:mistral-large-latest 9.5 vs cerebras 8.0 on rubric",
+      "rev-reason": "nvidia nemotron-super-49b correct but 15.7s",
+      "rev-code": "cerebras:gpt-oss-120b 10.0 on rubric",
+      "standing_rule": "Never take an unverified extracted field from this pool. A free chamber is fine for extraction only behind a deterministic gate."
+    }
+  },
+
+  "class_c_candidates": {
+    "_comment": "Deterministic work currently spending LLM tokens. Cheapest possible win - no model needed. Verify each before converting.",
+    "lambo:board-regen": "board.md is a deterministic projection of deals.json. Known-good precedent: regen with plain Python, not an LLM.",
+    "dyno:gate-checks": "ICP fit, email deliverability, phone validity, DNC/consent - these are boolean predicates. The LLM should route on the result, not compute it.",
+    "loop-health / reaper / status rollups": "File aggregation and threshold checks. Script territory.",
+    "pipeline work-rank": "Already a deterministic engine in /pipeline - confirm no LLM call remains in the path."
+  },
+
+  "batch_candidates": {
+    "_comment": "50% off all tokens, up to 1h latency. Stacks with caching and with Haiku. Key results by custom_id, never by position.",
+    "rev-engine:nightly-enrichment": "Overnight by definition. Batch + Haiku + a shared cached system prompt is the cheapest form this job can take.",
+    "bmw:bulk-qualification": "Large lead batches where 'within the hour' is fine.",
+    "clipper:queue-ingest": "queue/clippings backlog processing."
+  },
+
+  "cross_cutting": {
+    "prompt_optimizer": "Every loop's promptTemplate is resent on every iteration - it is the highest-leverage text in the loop. Run each through jarvis-voice/prompt-optimizer/prompt-optimizer.md and store the Optimized (not Ultra-Compressed) version; ultra-compression loses the guardrail clauses ('Never auto-send anything', 'stop if blocked') that are the whole safety story. Compress the instructions, never the constraints.",
+    "cache_shape": "Loop prompts interpolate {gate} - the latest gate result - into the template. If that lands before the stable portion it invalidates the prefix every iteration. Volatile last. Verify with usage.cache_read_input_tokens; a persistent zero means a silent invalidator.",
+    "model_aliases": "Three loops use bare aliases ('opus', 'sonnet', 'haiku'). Pin full model ids. An alias that shifts under a Class A workload is a silent re-route.",
+    "output_discipline": "Output costs ~5x input. Before any downgrade, try a terser output instruction and a lower effort first - same quality, real savings.",
+    "rtk": "Already the front-line lever on tool output (60-90%). Note: `rtk` reports no hook installed on this box - `rtk init -g` would make it automatic rather than advisory."
+  }
+}

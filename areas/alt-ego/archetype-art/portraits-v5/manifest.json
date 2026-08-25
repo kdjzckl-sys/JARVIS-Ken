@@ -1,0 +1,74 @@
+{
+ "aesthetic": "hybrid PS1-form / premium cinematic grade",
+ "world": "astra",
+ "accent": "#9D7FFF",
+ "model": "@cf/black-forest-labs/flux-1-schnell",
+ "provider": "cloudflare workers ai",
+ "licence": "Apache-2.0 (commercial-safe)",
+ "size": "1024x1024 generated, padded upward to 1216x1824",
+ "reproducible": false,
+ "note": "Cloudflare accepts prompt only -- no seed, no width/height. These outputs cannot be regenerated identically. Keep them.",
+ "spec": "areas/learning/altego-ui/art-spec.md",
+ "archetypes": {
+  "sovereign": {
+   "file": "portraits-v5/sovereign.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a crowned faceless figure seated upright on a tall polygonal throne, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  },
+  "sage": {
+   "file": "portraits-v5/sage.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a hooded faceless figure holding a single small glowing lantern aloft, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  },
+  "warrior": {
+   "file": "portraits-v5/warrior.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, an armoured faceless figure standing with a spear planted in the ground, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  },
+  "creator": {
+   "file": "portraits-v5/creator.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a faceless figure drawing a glowing unfinished polygonal form out of empty air, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  },
+  "magician": {
+   "file": "portraits-v5/magician.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a faceless figure standing before a floating lattice of thin glowing threads, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  },
+  "lover": {
+   "file": "portraits-v5/lover.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, two faceless polygonal figures leaning toward a single small point of light between them, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  },
+  "explorer": {
+   "file": "portraits-v5/explorer.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a lone faceless figure walking away along a narrow path into darkness, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  },
+  "rebel": {
+   "file": "portraits-v5/rebel.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a faceless figure wearing a shattered crown standing before a cracked wall, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  },
+  "caregiver": {
+   "file": "portraits-v5/caregiver.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a kneeling faceless figure sheltering a small flame in cupped hands, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  },
+  "hero": {
+   "file": "portraits-v5/hero.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a faceless figure climbing a narrow flight of polygonal stairs, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  },
+  "innocent": {
+   "file": "portraits-v5/innocent.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a faceless figure standing open-armed in a single narrow shaft of light, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  },
+  "jester": {
+   "file": "portraits-v5/jester.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a faceless figure holding up a cracked mirror mask at arm's length, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  }
+ }
+}

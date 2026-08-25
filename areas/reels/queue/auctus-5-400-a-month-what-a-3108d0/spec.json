@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$5,400 a month — what a professional employer organization loses manually reconciling client payroll registers against carrier benefits billing across a 200-employee book.",
+  "stat": {
+    "value": "$5,400/mo",
+    "label": "PEO payroll vs carrier benefits reconciliation — enrollment status mismatches, deduction timing gaps, carrier file rejections resolved by hand every cycle",
+    "imagePrompt": "dark cinematic professional employer organization office with stacked enrollment files and billing reports on a conference table, cool blue overhead lighting, no people, minimal"
+  },
+  "outro": "Comment the payroll step your team reconciles manually against a carrier file every cycle. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a carrier problem. They had an enrollment timing seam.\nEvery new hire sat in a deduction limbo. Every mid-month termination created a credit dispute. Someone rechecked the file manually every cycle.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#peo",
+    "#professionalemployer",
+    "#hrops",
+    "#payrollreconciliation",
+    "#agenticAI"
+  ]
+}

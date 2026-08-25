@@ -1,0 +1,16 @@
+{
+    "model":  "claude-sonnet-4-6",
+    "gate":  {
+                 "name":  "auctus-pipeline",
+                 "cmd":  "powershell -NoProfile -ExecutionPolicy Bypass -File bin/loops/gates/auctus-pipeline-full.ps1"
+             },
+    "projectDir":  "C:\\Users\\lionelke\\Downloads\\JARVIS",
+    "maxIters":  8,
+    "promptTemplate":  "Act as the {agent} subagent (see .claude/agents/{agent}.md). FIRST, if they exist, read your lessons ledgers bin/loops/lessons/auctus-pipeline.md and bin/loops/lessons/dyno-content.md and APPLY them - they are hard-won rules from past runs; do not relearn what they already teach. Then read {goalFile} (the goal + its checklist). Latest gate (authoritative): {gate}. Make ONE verified increment toward the FIRST unchecked objective, confirm it yourself, check that box off in {goalFile} only if it is truly done, then stop. Never auto-send anything. If blocked by something only Kenneth can do, note it in the file and stop.",
+    "agent":  "dyno",
+    "gitCheckpoint":  false,
+    "goalFile":  "goals/auctus-pipeline.md",
+    "planFile":  "goals/auctus-pipeline.md",
+    "requirePlanComplete":  false,
+    "maxUsd":  8
+}

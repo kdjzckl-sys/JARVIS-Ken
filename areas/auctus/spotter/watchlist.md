@@ -21,5 +21,13 @@ Sean Purvis / Sureflow Automation — @seanpurvis.ai · sureflowautomation.com �
 # Jordan Platten / Affluent.co (@JordanPlatten, affluent.co) — YouTube/LinkedIn agency builder; Affluent Agency runs DFY social media + AI tools; Affluent Academy 4,500+ members; operator and educator in the agency space — COVERED 2026-07-28
 # Ravi Abuvala / Scaling With Systems (@raviabuvala, raviabuvala.com) — DFY client acquisition + business systems for service businesses; 60K+ subscribers; offers done-for-you scaling systems — COVERED 2026-08-10
 # Artisan AI (artisan.co) — AI BDR "Ava" / AI employees for DFY outbound sales automation; $250/mo+; $35M raised; Jordan Belfort partnership — COVERED 2026-08-17
-Liam Ottley / Morningside AI (@liamottley, morningside.ai) — DFY AI agent builds for businesses; 200K+ YouTube subs teaching AI automation agency building; hands-on delivery agency
+# Liam Ottley / Morningside AI (@liamottley, morningside.ai) — DFY AI agent builds for businesses; 200K+ YouTube subs teaching AI automation agency building; hands-on delivery agency — COVERED 2026-08-24
+
 Vendasta (vendasta.com) — AI Workforce + white-label DFY digital services platform for local businesses through agency partners; 250+ rebrandable services
+
+## Auto-refilled 2026-08-24
+GoHighLevel (gohighlevel.com) — white-label CRM + AI automation platform powering thousands of DFY agency deliveries; $1.4B valuation; the dominant infrastructure layer every peer in this queue either builds on or competes against
+Instantly.ai (instantly.ai) — AI-powered cold email + outbound platform with a DFY services arm; 15K+ agency clients; competes directly on AI outbound automation layer; closest infrastructure comp to Auctus's cruise channel
+Clay (clay.com) — AI data enrichment + GTM orchestration platform; agencies build DFY outbound packages on it; ~$500M valuation; widely used by the done-for-you outbound automation market
+Relevance AI (relevanceai.com) — no-code AI agent builder with explicit agency/white-label tier; $24M Series A 2024; operators sell AI agent workflow installs built on their platform
+Phantombuster (phantombuster.com) — no-code lead-gen automation; agencies build DFY LinkedIn/email outbound sequences on it; widely used in the social outbound DFY delivery layer

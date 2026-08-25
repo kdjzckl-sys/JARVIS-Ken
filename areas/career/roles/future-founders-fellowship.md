@@ -12,7 +12,7 @@ closes: ""
 date_confidence: estimated
 score: 63
 score_note: "CORRECTED DOWN 79 -> 63 on 2026-08-12. The 79 rested on 'remote, school enrollment is not a factor'. The prior-cycle page (/fellowship-3/) publishes the operational terms the overview page omits: TWO multi-day in-person retreats in CHICAGO (one mid-fall-semester), weekly fixed-time sessions Tuesdays 4pm CT, and a demonstrated-traction bar (revenue/customers/partnerships). Same defect class as the Susa kill - disqualifying logistics living on a subpage. Not killed: Auctus gives real traction and two retreats a year is survivable where Susa's biweekly SF travel was not."
-apply_url: https://www.futurefounders.com/fellowship/
+apply_url: https://www.futurefounders.com/fellowship-interest/
 source_urls:
   - https://www.futurefounders.com/fellowship/
 lead_urls: []
@@ -148,3 +148,5 @@ matches. No ask generated; extro is 23 drafts deep unsent.
   the single best available source on what the commitment actually is.** This is the third
   logistics defect found on a subpage after Susa's FAQ and Underscore's cohort-year conflict —
   it is now a pattern, and the eligibility read is not finished until the subpages are read.
+- 2026-08-24 - Re-verified LIVE first-party. **Status line re-quoted verbatim and unchanged: "Applications for the Fellowship are currently closed. Join our waitlist to be the first to know when 2027 applications open up in September 2026."** **September is now 8 days away, so the waitlist stops being optional insurance and starts being the only thing standing between him and the Pear failure mode.**
+- 2026-08-24 - **Two first-party corrections, both upward on eligibility and both new.** (1) **The apply URL was a navigation instruction and is now a direct link: `https://www.futurefounders.com/fellowship-interest/`.** (2) **Eligibility was never retrieved verbatim before and now is: "The Fellowship is open to ANY young entrepreneur (18-30) who is a founder and equity holder of their company (typically the CEO or C-level position), and who is a decision maker in the startup"** plus **"School enrollment is not a factor in Fellowship eligibility."** Kenneth clears that cleanly on Auctus and Alt. Ego - founder, equity holder, decision maker, age-eligible - and the class-of-2029 math does not apply at all. **The 63 score is NOT raised**, because what caps it was never eligibility: it is the two multi-day in-person Chicago retreats (one mid-fall-semester) and the fixed weekly Tuesday 4pm CT slot. Eligibility being clean does not make Chicago closer.

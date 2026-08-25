@@ -137,6 +137,8 @@ change that touches the challenge-versus-retain line, or a conference where both
 are present. **Do not send a third unprompted message, and never convert this
 thread into a fundraising approach** — he is filed as a peer.
 
+- 2026-08-23 — **SEAT RE-VERIFIED first-party, HELD.** `talktoash.com/people/daniel-reid-cahn`, retrieved 2026-08-23: **"Co-Founder & CEO, Slingshot AI"** — verbatim, unchanged since sourcing on 2026-08-02. Draft unaltered, `Prerequisites: NONE` still true. Re-verified because the send is 2026-08-25 and a seed-stage founder title is exactly the class of fact that moves without notice. No contact.
+
 ## Notes
 
 - Slingshot's corporate domain is thin: `slingshotai.com/team`, `/about` and

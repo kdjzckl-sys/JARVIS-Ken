@@ -105,9 +105,16 @@ try {
   # checkbox would add burn for nothing. They get the rubric + ledger half here; the
   # outcome store half is the verify-claims wiring, still open.
   #
-  # COST: reflect.ps1 now fingerprints the artifact, so an agent whose newest brief has
-  # not changed since the last pass costs $0. These six produce a brief every few days,
-  # so most nights all six no-op without a single call.
+  # COST: reflect.ps1 fingerprints the last artifact it reflected, so an agent with
+  # nothing newer costs $0. These six produce a brief every few days, so most nights all
+  # six no-op without a single call.
+  #
+  # 2026-08-19: -Artifact is a DIRECTORY here, and until today that meant "newest file
+  # only" - an agent that wrote two briefs between passes lost all but the newest,
+  # permanently. reflect.ps1 now walks every artifact above the watermark, oldest-first,
+  # capped at -MaxArtifacts (default 3) with the remainder DEFERRED to the next pass and
+  # named in the output. Worst case per agent per night is therefore 3 Sonnet calls
+  # instead of 1, and only on a night that agent actually produced 3 briefs.
   $ReuseAgents = @(
     @{ agent = "mercedes"; rubric = "bin\loops\rubrics\research-quality.rubric.json" }
     @{ agent = "bugatti";  rubric = "bin\loops\rubrics\research-quality.rubric.json" }

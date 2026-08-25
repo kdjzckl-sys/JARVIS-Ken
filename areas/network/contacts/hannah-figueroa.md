@@ -180,6 +180,8 @@ relationship — long horizon, no cadence engine, an occasional real update rath
 than a ladder of asks. **Never convert this thread into a referral request at
 MidCap.** She is a peer; asking a peer to sponsor you is how you lose the peer.
 
+- 2026-08-23 — **SEAT RE-VERIFIED first-party, HELD.** `midcapadvisors.com/team/`, retrieved 2026-08-23: **"Originations Associate"** — verbatim, unchanged since sourcing on 2026-08-04, and still the only origination-specific seat on the roster (28 named). ⚠ **The roster has expanded and the near-peer bench is now visible: Chloe Noto (Associate), Ryan Belforti (Associate), Kevin Murphy (Associate), Brian Ginna (Associate), Sophia Wei (Analyst), Scott Yenor (Analyst), Jake Liberman (Analyst).** **None entered — MidCap is one-doored by this file.** Recorded so a later pass does not re-source them; if this file is ever dropped, one of them is the replacement door, never an addition. Draft unaltered. Re-verified because the send is 2026-08-26. No contact.
+
 ## Notes
 
 - MidCap Advisors' published roster is unusually deep for a lower-middle-market

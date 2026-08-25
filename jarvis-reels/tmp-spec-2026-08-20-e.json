@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,700 a month — what a union general contractor loses manually computing certified payroll, tracking prevailing wage classifications, and assembling weekly compliance reports across 4 public works projects.",
+  "stat": {
+    "value": "$4,700/mo",
+    "label": "Certified payroll + prevailing wage compliance — hours reclassified by hand each week, wage determinations pulled from SAM.gov, LCP Tracker uploads manual",
+    "imagePrompt": "dark cinematic close-up of construction payroll documents and a laptop displaying wage compliance data, cool industrial overhead lighting, no people, minimal"
+  },
+  "outro": "Comment the prevailing wage step your payroll team tracks manually each Friday. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought the risk was the labor board. It was the weekly close.\nEvery job had different wage determinations. Every craft had different fringe rates. Someone reconciled it manually before the deadline.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#certifiedpayroll",
+    "#prevailingwage",
+    "#constructionpayroll",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

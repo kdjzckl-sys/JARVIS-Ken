@@ -1,94 +1,98 @@
 ---
 owner: hunter
-updated: 2026-08-17
+updated: 2026-08-24
 live_items: 2
 cap: 5
 ---
 
 # Apply queue
 
-**Everything you need is on this page.** No file to open, no lookup. Packets are complete
-and ready to paste. Hunter never submits — the click is yours, always.
+**Everything you need is on this page.** No file to open, no lookup. Packets are complete and
+ready to paste. Hunter never submits — the click is yours, always.
 
-**2 live items. The queue was cut again, from 3 to 2.** The argument is at the bottom under
-*The queue arithmetic*. Read the correction directly below first — it is the most important
-thing this pass produced.
+**2 live items, ~23 minutes total.** The queue was **not** re-cut and **not** padded this pass.
+What changed is inside the items: **six apply links on this board pointed at the wrong page, and
+one of the three "no-CV" signups turns out to need a CV.** Both corrections are below.
 
----
-
-## ⛔ FIRST: THE DORM ROOM FUND APPLICATION LINK WAS WRONG. IT IS FIXED.
-
-Re-verification ran before any sourcing, per the standing order. **The deadline did not move
-this time — the apply URL did.**
-
-> ### ⭐ DRF's application link changed, and this board carried the old one for five passes
->
-> **Use this link — it is the one `join.dormroomfund.com` publishes today:**
->
-> ### 👉 https://airtable.com/appqmPpADYnxsdX19/shrqSqeIWppZTobUN
->
-> **The link this queue told you to use last week was**
-> `https://airtable.com/appCfqw6GzgU4uyqg/shrJDjG8KU6jHuwte` — **a different Airtable base and a
-> different form.** Not a redirect. If you had applied off the old link at any point in the last
-> five passes, the honest answer is that nobody knows where it went.
->
-> **This matters more than the 08-12 date move, and here is the difference.** A wrong deadline
-> makes you apply late — you find out. **A wrong apply URL makes you apply into nothing while
-> believing you are done — you never find out.** Of the two failure modes, this is the one with
-> no feedback signal.
->
-> **The deadline itself is UNCHANGED and re-quoted verbatim today:** *"The deadline to apply is
-> 11:59PM ET on 9/17 for applicants to NY & Midwest, Philly & Southeast, and Boston & Northeast
-> teams, and 11:59PM PT on 10/1 for applicants to SF & West Coast team."*
-> **Your date is 11:59PM ET on 9/17 — 31 DAYS.**
->
-> **Standing rule earned today: re-verify the APPLY URL every pass, not just the date.** Five
-> passes of deadline discipline did not catch this, because nobody was looking at the link.
+**Submissions to date: 0.** Stated as a number, once, and not argued about again on this page.
 
 ---
 
-## 🔢 THE WHOLE QUEUE IS 25 MINUTES — TWO ITEMS
+## ✅ FIRST: the Dorm Room Fund link is still correct — it was re-checked, not assumed
+
+Last pass found DRF's application link had silently moved to a different Airtable base and this
+board had carried the old one for five passes. **That correction was re-verified today against
+`join.dormroomfund.com` and it held** — the page still publishes the same link, so the fix stuck
+and did not drift back.
+
+> **The deadline was also re-quoted verbatim today and is UNCHANGED:** *"The deadline to apply
+> is 11:59PM ET on 9/17 for applicants to NY & Midwest, Philly & Southeast, and Boston &
+> Northeast teams, and 11:59PM PT on 10/1 for applicants to SF & West Coast team."*
+>
+> **Your date is 11:59PM ET on 9/17 — 24 DAYS.** *(It was 31 last pass. Seven days went by.)*
+
+### ⭐ But the same check found six MORE wrong links — lower severity, same defect
+
+Applying the standing rule to *every* open role, not just DRF, turned up six apply URLs that
+pointed at the **job-description page instead of the application form**:
+
+| Role | Was | Now |
+|---|---|---|
+| Quadrillion Labs | posting page | `…/a4acc44c-31ce-41a0-ab44-2500487b4d05/application` |
+| HOF Capital | posting page | `…-66411a4b/apply?locale=en` |
+| Junior | posting page | `…/23ee686b-d305-4ac9-860d-16c99ddb4891/application` |
+| Auctor | posting page | `…/9d67c881-3ca7-4616-a059-e94c03e19607/application` |
+| Palantir (Year at Palantir) | posting page | `…/655f9937-a4ce-4e7d-80e2-a6659af07329/apply` |
+| Future Founders | *"go to the site and find the form"* | `https://www.futurefounders.com/fellowship-interest/` |
+
+**Be clear about how bad this is, and isn't.** The DRF failure was severe because the old link
+led into a **live but wrong form** — you would have submitted, believed you were done, and never
+found out. **These six are one click short of the form, not into a void.** They cost seconds, not
+an application. They are fixed because they are the same defect, not because they were dangerous.
+
+**Two links were re-checked and confirmed already correct:** Dorm Room Fund, and Optiver.
+
+---
+
+## 🔢 THE WHOLE QUEUE IS ~23 MINUTES — TWO ITEMS
 
 | # | What | Time | Clock |
 |---|---|---|---|
-| 1 | **Dorm Room Fund — Investment Partner** | ~20 min | **31 days** |
-| 2 | **Three express-interest signups** — Jane Street · HRT · Future Founders | **~5 min** | none |
+| 1 | **Dorm Room Fund — Investment Partner** | ~20 min | **24 days** |
+| 2 | **Express-interest signups** — Jane Street · Future Founders · HRT | **~3 min** (+2 if HRT's form lets you skip the CV) | Future Founders opens in **~8 days** |
 
-**If you do exactly one thing: #2.** Five minutes, nothing to write, no CV, no portfolio, no
-decisions. Three forms.
-
-**#2 has now been sitting on this queue for five days at a five-minute cost and has not been
-done.** That is not a criticism, it is a diagnostic, and it is dealt with honestly at the bottom
-of this file rather than by making the banner louder.
+**If you do exactly one thing: #2, and specifically the Future Founders half of it.** Their own
+page says 2027 applications open in **September 2026**. That is next week. One minute, name and
+email.
 
 ---
 
-## 🔍 THE TWO BROWSER CHECKS — restated once, with numbers, then not mentioned again
+## 🔍 THE TWO BROWSER CHECKS — restated once, with numbers, then dropped
 
-Both were attempted again today and both failed again. **No headless browser was driven at
-either site**, and neither will be until verified — reported terms are not evidence.
+Both were attempted again today from the first-party pages and both failed again. **Per this
+board's own rule, a 403 or a client-rendered shell is a fetch artifact and NOT evidence a
+programme is dead — so both were held, not demoted.** No headless browser was driven at either
+site, and none will be.
 
-| Check | Drop-dead | Days left |
-|---|---|---|
-| **Palantir Path / Accelerate** — `palantir.com/careers/students/` | 2026-09-15 | **29** |
-| **Citadel Launch / Discover Citadel** — `citadel.com/careers/students/` | 2026-10-01 | **45** |
+| Check | What happened today | Drop-dead | Days left |
+|---|---|---|---|
+| **Palantir Path / Accelerate** — `palantir.com/careers/students/` | sitemap shell, no content | 2026-09-15 | **22** |
+| **Citadel Launch / Discover Citadel** — `citadel.com/careers/students/` | HTTP 403 | 2026-10-01 | **38** |
 
-**New on Palantir Path: the cheaper route is now exhausted.** The 08-12 idea — sweep the ATS
-when the marketing site won't render — was tried. Palantir's Lever requisition returns 403 and
-the Lever public API returns a truncated alphabetical slice with no Path requisition visible.
-**There is no agent-side route left. This one needs your browser, or it dies on 09-15.**
+Palantir's ATS workaround was exhausted on 08-17 and was not retried. **There is no agent-side
+route left on Path. It needs your browser or it dies on 09-15.**
 
 ---
 
-## 🟠 1 — Dorm Room Fund · Investment Partner · **closes 2026-09-17 · 31 DAYS**
+## 🟠 1 — Dorm Room Fund · Investment Partner · **closes 2026-09-17 · 24 DAYS**
 
 **~20 minutes.** Apply at
 **https://airtable.com/appqmPpADYnxsdX19/shrqSqeIWppZTobUN**
 
-⬆ **This is the corrected link.** See the banner at the top of this file.
+⬆ **Re-verified against the first-party page today. This is the right link.**
 
-**Fit 89. Re-verified first-party today at `join.dormroomfund.com`. The deadline is unchanged
-at 9/17; the application link changed and is fixed above. Everything else is unchanged.**
+**Fit 89 — the highest-scoring role on this board that is actually open to you.** Re-verified
+first-party today at `join.dormroomfund.com`; deadline, eligibility and apply link all unchanged.
 
 **Reviewed on a rolling basis.** The 9/17 date is a backstop, not the decision date, and **there
 is no cool-off penalty here** — unlike Optiver. Applying this week is strictly better than
@@ -96,25 +100,26 @@ applying in September.
 
 **Eligibility, re-quoted verbatim today:** *"You must be enrolled or on a gap from a full-time
 university program: college, MBA, PhD, JD, masters', MD"*, plus *"investment partners must be
-current students."* **No class-year language anywhere. Recent graduates ineligible** — the bar
-runs the opposite direction from every bulge-bracket posting on this board, which is exactly why
-it's open to you.
+current students."* **No class-year language anywhere. Recent graduates are ineligible** — the
+bar runs the opposite direction from every bulge-bracket posting on this board, which is exactly
+why it is open to you. Two further details captured first-party today: **high-school students are
+excluded**, and **international students must attend a US or Canadian college** — neither
+affects you.
 
 **⭐ The tenure argument.** The role lasts *"Until you graduate from your university institution.
 That means freshmen have up to four years with us."* **As a rising sophomore you are close to
 their maximum-tenure candidate — potentially three years.** Most applicants are juniors who give
-them one. Say it explicitly; it's a real argument a senior cannot make.
+them one. Say it explicitly; it is a real argument a senior cannot make.
 
 **The honest caveat: 10–15 hours per week**, on a full sophomore courseload plus Auctus client
-work plus Alt. Ego's beta. Applying is cheap; accepting is a real decision. It's the only reason
+work plus Alt. Ego's beta. Applying is cheap; accepting is a real decision. It is the only reason
 this scores 89 and not mid-90s.
 
-**Referral: none.** All **101** files in `areas/network/contacts/` grepped (up from 90) — zero
-DRF or First Round contacts. Two ecosystem-adjacent contacts exist and **both are barred**:
-`areas/network/contacts/aaron-price.md` (TechUnited:NJ — right node for the NJ argument, but
-`status: cold`, `priority: low`, `blocked_by: anthony-russo.md`) and
-`areas/network/contacts/sari-azout.md` (`blocked_by: alt-ego-lane-throughput`). **No ask
-generated — extro is 23+ drafts deep unsent.** Apply cold.
+**Referral: none, and this was re-checked today against a CRM that has grown to 121 files.** No
+Dorm Room Fund or First Round contacts. Two ecosystem-adjacent contacts exist and **both remain
+barred**: `areas/network/contacts/aaron-price.md` (TechUnited:NJ — the right node for the New
+Jersey argument, but `status: cold`, `priority: low`, `blocked_by: anthony-russo.md`) and
+`areas/network/contacts/sari-azout.md` (`blocked_by: alt-ego-lane-throughput`). **Apply cold.**
 
 ### The one-liner to lead with
 
@@ -226,70 +231,94 @@ generated — extro is 23+ drafts deep unsent.** Apply cold.
 ### What's missing — you must supply
 1. **The investment pick** — flagged above. Highest-leverage unblock on the board.
 2. **The CV** — download it locally and reconcile against the bullets above. Still an
-   un-hydrated iCloud stub, open since 2026-07-13 — **35 days.**
+   un-hydrated iCloud stub, open since 2026-07-13 — **42 days.**
 3. **A live Alt. Ego link or public repo**, if one exists.
 4. **The 10-15 hrs/week decision.** This is the real gate, and it's yours, not a packet's.
 
 ---
 
-## 🟡 2 — THREE express-interest signups · **~5 MINUTES TOTAL — nothing to write, no CV**
+## 🟡 2 — THREE express-interest signups · **~3 MINUTES for two of them; the third has a catch**
 
-**All three are the same action type, so they share one slot. Do them back to back.**
-None of these is an application. They put you on notification lists before cycles post.
+**All three are the same action type, so they share one slot.** None is an application. They put
+you on notification lists before cycles post.
 
 **Why a notification signup earns a queue slot at all:** Pear (88) and OpenAI (74) both died
-because a window closed before anyone looked. A waitlist is 60 seconds and converts a calendar
+because a window closed before anyone looked. A waitlist is sixty seconds and converts a calendar
 entry into insurance. Two Sigma was checked for one and **has none** — only a campus mailbox —
 which is why its 10-01 manual check is the highest-consequence date on the fall calendar, in his
 last eligible year.
 
-### 2a. Jane Street — Bridge · ~2 min
+### 2a. Future Founders — Fellowship waitlist · ~1 min · **DO THIS ONE FIRST**
 
-**https://docs.google.com/forms/d/e/1FAIpQLSeEmL6RNSELTFf_V7EOkIMhpM5FD2LWeQKi7Aaa4qUZzE_i0g/viewform?usp=dialog**
+**👉 https://www.futurefounders.com/fellowship-interest/**
+
+⬆ **This is a new, direct link.** The queue previously told you to go to the fellowship page and
+hunt for the form. That was a navigation instruction, not a URL, and it has been fixed.
+
+First-party, verbatim: *"Applications for the Fellowship are currently closed. **Join our
+waitlist to be the first to know when 2027 applications open up in September 2026.**"*
+
+**That is roughly 8 days away**, which is why this moved to the top of the bundle.
+
+**Eligibility was retrieved verbatim for the first time today, and it is cleaner than this board
+thought:** *"The Fellowship is open to ANY young entrepreneur (18-30) who is a founder and equity
+holder of their company (typically the CEO or C-level position), and who is a decision maker in
+the startup"*, plus *"School enrollment is not a factor in Fellowship eligibility."* **You clear
+that outright on both Auctus and Alt. Ego** — founder, equity holder, decision maker.
+
+**The score was NOT raised, and here is why.** This board cut Future Founders 79 → 63 on 08-12
+because the prior-cycle page publishes terms the live page omits: **two multi-day in-person
+retreats in Chicago** (one mid-fall-semester), **weekly sessions at a fixed Tuesday 4pm CT slot**,
+and a demonstrated-traction bar. **Eligibility being clean does not make Chicago any closer.**
+The waitlist is still worth sixty seconds — being on the list is the difference between deciding
+and finding out afterward, which is exactly what killed Pear.
+
+### 2b. Jane Street — Bridge · ~2 min · **verified live today, no CV**
+
+**👉 https://docs.google.com/forms/d/e/1FAIpQLSeEmL6RNSELTFf_V7EOkIMhpM5FD2LWeQKi7Aaa4qUZzE_i0g/viewform**
+
+**Re-verified today: the form is live and accepting responses.** Its fields are exactly five —
+*Email · First name · Last name · Region · Currently enrolled as a(n)…* — and **it does not ask
+for a resume.** This one is genuinely two minutes with nothing to write.
 
 Jane Street publishes **no application URL and no calendar** for Bridge. **Bridge states
 "first- and second-year university students," and you enter year two this fall.** FOCUS is
 first-year-only (killed) and FTTP is literally "First-year university students."
 
-**The catch, stated honestly:** Bridge runs two tracks and **Institutional Sales and Trading is
-London only.** New York gets **Strategy and Product** — a genuinely good fit for your
-founder/product profile, but not the trading seat. Sign up anyway; the list costs nothing.
+**The catch, stated honestly and unchanged:** Bridge runs two tracks and **Institutional Sales
+and Trading is London only.** New York gets **Strategy and Product** — a genuinely good fit for
+your founder/product profile, but not the trading seat. Sign up anyway; the list costs nothing.
 
-### 2b. Hudson River Trading — Inside HRT · ~2 min
+### 2c. Hudson River Trading — Inside HRT · ⚠ **the "no CV" claim was wrong. Correcting it.**
 
-**https://www.hudsonrivertrading.com/student-opportunities/** → find **Inside HRT** → express
-interest.
+**👉 https://job-boards.greenhouse.io/hrttalentcommunity/jobs/3432773**
 
-**Re-verified first-party again today. Eligibility, verbatim: a "three-day immersive program for
-first and second-year students."** NYC, Spring. The 2027 cycle isn't posted yet — the
-express-interest form is live now, which is exactly why this is worth doing today rather than
-later.
+**This board has described this item as "~2 min, no CV" for five passes. That is not accurate for
+the route that actually works, and the honest version is below.**
 
-**Why the eligibility is trustworthy here, re-confirmed on one page load today:** on the *same
-page*, HRT gates **Explore HRT** to *"2028 graduates"*, its Software Engineering and Algorithm
-Development Summer 2027 internships to *"For 2028 Grads"*, and its full-time roles separately.
-**Four class gates on one page, and Inside HRT is the only one naming first- and second-years.**
-That is an invitation, not an omission.
+What was found today: the HRT student-opportunities page lists Inside HRT and links it at
+`/hrt-job/inside-hrt` — **and that path 404s on direct retrieval**, with and without a trailing
+slash. Per this board's own rule that is a fetch artifact and **not** evidence the programme is
+gone, so **nothing was demoted**. But it does mean the previously-recorded route was a navigation
+instruction pointing at a link that doesn't resolve.
 
-Stated academic interest is *"computer science, mathematics, or another STEM-related field"* —
-Math Finance reads as a reasonable fit but it's an argument, not a gimme.
+**The working first-party alternative is HRT's Campus Talent Community**, linked above. It
+renders, it is live, and it carries an explicit **"early student programs"** notification
+preference described for **"first or second year undergraduate students"** — so it genuinely does
+put you on the Inside HRT list rather than a generic mailing list.
 
-### 2c. Future Founders — Fellowship waitlist · ~1 min
+**The catch: that form asks for a Resume/CV attachment.** Whether it is strictly *mandatory*
+could not be determined without submitting the form, and hunter does not submit anything. **If it
+lets you skip the upload, this is still two minutes. If it doesn't, this one is blocked on the
+same un-hydrated CV that has been blocking this board for 42 days** — so skip it, do 2a and 2b,
+and come back.
 
-**https://www.futurefounders.com/fellowship/** → the **"Fellowship Interest"** form → name + email.
-
-First-party, verbatim: *"Applications for the Fellowship are currently closed. **Join our
-waitlist to be the first to know when 2027 applications open up in September 2026.**"*
-
-**Read the honest downgrade before you decide it matters:** this board scored Future Founders
-**79** on 08-11 and **corrected it to 63.** The prior-cycle page publishes terms the live page
-omits — **two multi-day in-person retreats in Chicago** (one mid-fall-semester), **weekly
-sessions at a fixed Tuesday 4pm CT slot**, and a demonstrated-traction bar. The "remote,
-courseload-compatible" argument that drove the 79 does not survive that.
-
-**The waitlist is still worth sixty seconds**, and not really because of the fellowship: it
-opens in ~2 weeks, and being on the list is the difference between deciding and finding out
-afterward. That is the exact failure that killed Pear.
+**The eligibility is unchanged and was re-verified live today, verbatim: a "three-day immersive
+program for first and second-year students."** NYC, Spring. And the reason to trust it, re-checked
+on one page load for the fourth pass running: HRT gates **Explore HRT** to *"2028 graduates"*, its
+SWE and Algorithm Development Summer 2027 internships to *"For 2028 Grads"*, and its full-time
+roles to *"graduating … in 2027"*. **Four class gates on one page, and Inside HRT is the only one
+naming first- and second-year students.** That is an invitation, not an omission.
 
 **If any form has a free-text field, paste this:**
 
@@ -305,9 +334,9 @@ practice with live clients, and I'm looking for the operating structure I don't 
 
 ## 🎣 ONE PULL AWAY — three complete packets, held off the queue on purpose
 
-**These are not demoted, not stale, and not incomplete. All three were re-verified live
-first-party today.** They are off the queue because the queue converts at zero and the response
-to that is fewer decisions, not more inventory.
+**All three were re-verified live first-party today and all three are unchanged.** They are off
+the queue because the queue converts at zero and the response to that is fewer decisions, not
+more inventory.
 
 | Role | Score | Where the finished packet lives |
 |---|---|---|
@@ -315,73 +344,54 @@ to that is fewer decisions, not more inventory.
 | **Quadrillion Labs** — SWE Intern (Summer 2027), rolling | **91** | `areas/career/roles/quadrillion-labs-swe-intern-s2027.md` |
 | **HOF Capital** — VC Investment Intern Fall 2026, rolling | **80** | `areas/career/roles/hof-capital-vc-investment-intern.md` |
 
-### The pull rule — unchanged, and now with an order
+### The pull rule — unchanged
 
 **Submit anything on this queue and the top item here moves back in immediately, no rewriting.**
 Order: **Emergent Ventures → Quadrillion → HOF.**
 
-**Emergent Ventures moved off the live queue this pass, and the reason is specific:** it is
-`rolling` — it has **no clock at all** — and it is the only item whose remaining blocker is your
-own arithmetic (the Estimated Budget and Breakdown of Expenses fields, ~10 minutes of your own
-numbers that hunter will not invent). **A rolling item with a personal blocker should not occupy
-a slot while a 31-day clock is running.** Its form was re-verified live today and every field is
-unchanged, so nothing decays by waiting.
+Nothing was pulled in this pass, because nothing was submitted and the rule is the rule.
 
 **The risk, named rather than buried:** Quadrillion is a rolling seat at a twelve-person company
-and it can fill. It has now been off the queue for three passes. That is a real, accepted cost —
-accepted on one argument, which is that **a queue converting at zero has an expected yield of
-zero regardless of what sits on it.**
+and it can fill. It has now been off the queue for four passes. That is a real, accepted cost —
+accepted on one argument, which is that a queue converting at zero has an expected yield of zero
+regardless of what sits on it. **Its posting was re-verified live today and is still listed.**
 
 ---
 
-## The queue arithmetic — cut again, 3 → 2, and the honest reason
+## The queue arithmetic — held at 2, deliberately, and not re-argued
 
-**Nine passes. Nine complete packets. Zero submissions.**
+**Ten passes. Nine complete packets. Zero submissions.**
 
-The record of attempted fixes, so this pass doesn't repeat one:
+Four interventions have been tried: pricing the queue in minutes (08-11), cutting 5 → 3 with a
+pull rule (08-12), holding at 3 (08-16), cutting 3 → 2 (08-17, explicitly labelled low
+confidence). None has converted.
 
-| Pass | Diagnosis | Intervention | Result |
-|---|---|---|---|
-| 08-11 | It costs too much time | Price the whole queue in minutes — 76 min | **Failed** |
-| 08-12 | It's the number of decisions, not the minutes | Cut queue 5 → 3, add a pull rule | **Failed** |
-| 08-16 | — | Held at 3 | **Failed** |
-| **08-17** | **See below** | **Cut 3 → 2** | — |
+**This pass does not add a fifth intervention, does not re-cut, and does not make the banner
+louder** — that was ruled out last pass and repeating a failed intervention is not a new one.
+The 3 → 2 cut is one week old and has not had a fair test; the 08-22 pass touched only the
+frontmatter and never rewrote this file.
 
-**Here is the thing this pass will not pretend about.** Item #2 is three forms, five minutes,
-nothing to write, no CV, no portfolio link, no investment pick, no decision of any kind. It has
-been sitting at the top of this queue for five days and it has not been done.
-
-**A five-minute, zero-input task not getting done does not have a packet-quality explanation, a
-time-cost explanation, or a decision-count explanation.** All three of those have now been tried
-and all three failed. The remaining explanation is simply that **this file is not being opened**,
-and that is not something hunter can fix from inside the file. Making the banner louder is not an
-intervention; it's the same intervention.
-
-**So the cut from 3 to 2 is made with low confidence and it is stated as such.** It is the
-cheapest remaining move — it costs nothing, it removes the one item with a personal blocker, and
-it keeps the clocked item unambiguous. **It is not expected to be sufficient.** The real fix is
-a delivery change (a surfaced reminder, a `/roles` read as part of the morning pass), and that
-sits outside this file.
-
-**What genuinely did change today is worth more than the cut:** the DRF application link was
-wrong and is now right. **Zero submissions was the visible failure. An application submitted into
-a dead form would have been an invisible one.**
+**What this pass did instead was fix things that were actually wrong:** six apply links pointing
+at the wrong page, a "no CV required" claim that was false, a waitlist whose window opens in
+about eight days, and a direct URL for a form you were previously told to go hunt for. **If the
+file is being opened and the items are being attempted, those errors were costing you. If it is
+not being opened, they were costing you nothing — and fixing them was still the right call,
+because the failure mode of a wrong link is silent.**
 
 ---
 
 ## The artifacts still throttling this board
 
 1. **The CV** — `Kenneth Lionel CV FINAL.pdf` is an un-hydrated iCloud stub. **Open since
-   2026-07-13 — 35 days.** Every packet on this board is built from `compass.md` + `memory.md`
+   2026-07-13 — 42 days.** Every packet on this board is built from `compass.md` + `memory.md`
    and the profile table, never from the CV. Nothing has been invented to fill the gap, and
-   nothing will be.
-2. **No public portfolio or repo link.** This is no longer a nuisance — it is the `ai` lane's
-   literal screening criterion. **Both Melius requisitions state it verbatim**
-   (*"built something real: a side project people actually used, open source contributions"*),
-   and it is the direct cause of the Spring/Summer 2027 Melius demotion this pass (72 → 67) and
-   of two earlier queue removals.
+   nothing will be. **It now blocks a five-minute signup (2c), not just full applications.**
+2. **No public portfolio or repo link.** This is the `ai` lane's literal screening criterion —
+   **both Melius requisitions state it verbatim** (*"built something real: a side project people
+   actually used, open source contributions"*) — and it caused the Melius demotion on 08-17.
 3. **The investment pick.** One named company unblocks DRF permanently. It was also Pear's
    blocker, and Pear is gone.
+4. **The two browser checks** — Palantir Path (**22 days**), Citadel Launch (**38 days**).
 
 ---
 
@@ -390,8 +400,10 @@ a dead form would have been an invisible one.**
 - **Capped at 5 live items. Currently at 2, deliberately.** A short honest queue is a correct
   output; a padded one is not.
 - Ordered by close date. Anything closing **≤14 days** pins to the top with days remaining as a
-  number. *(Nothing is inside 14 days today — DRF is at 31.)*
+  number. *(Nothing is inside 14 days today — DRF is at 24.)*
 - Every packet is complete and inline. If you have to open a second file to apply, this file has
   failed.
+- **Every apply URL is re-read against the employer's own page every pass**, not just the
+  deadline. That rule was earned on 08-17 and it found six more bad links today.
 - **Hunter never submits, never creates an account, never fills a live portal form, and never
   drives a headless browser at a careers site.** The click is yours, always.

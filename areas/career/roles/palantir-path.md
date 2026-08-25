@@ -114,3 +114,4 @@ Express on 08-09.
   **Still `unverified`, still NO score, still not promotable. DROP-DEAD 2026-09-15 - 29 DAYS.**
   Restated once with a number and not escalated. **No headless browser was driven at this site.**
   This now needs Kenneth's own browser; there is no remaining agent-side route.
+- 2026-08-24 - Re-attempted first-party at `palantir.com/careers/students/`. **The page returned a sitemap shell with no programme content - a client-render wall, not a negative.** Per the standing board rule this is a fetch artifact and the role is **HELD at `unverified`, not demoted.** **No headless browser was driven at the site.** The Lever ATS workaround remains exhausted from 08-17 (the requisition 403s and the public API returns a truncated alphabetical slice). **DROP-DEAD 2026-09-15 - 22 DAYS.** There is no agent-side route left; this needs Kenneth's browser or it dies unverified.

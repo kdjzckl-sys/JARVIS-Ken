@@ -16,7 +16,8 @@ apply_url: ""
 source_urls:
   - https://neafellowship.com/
   - https://neafellowship.com/faq
-lead_urls: []
+lead_urls:
+  - https://airtable.com/appZW1wQIX9ki0dUE/pagO7OJO7AH7BBdnY/form   # PRIOR CYCLE (Spring 2026) form - NOT the live apply target
 crm_link: ""
 packet: none
 sourced: 2026-08-09
@@ -97,3 +98,6 @@ Associates" — zero matches. No ask generated; extro is 23 drafts deep unsent.
   seat on the board**, lighter than DRF (10–15 hrs/wk) and the exact opposite of Susa, which
   was killed this same pass for requiring biweekly in-person attendance in San Francisco.
   **Revisit 2026-09-15, then biweekly.** No CRM path.
+- 2026-08-24 - **Re-verified first-party at `neafellowship.com`, and the page is a PRIOR-CYCLE page. Caught by weekday arithmetic, and it is worth recording how.** The page publishes a deadline verbatim as **"Friday, November 7 at 11:59pm PT"** and labels the cohort **"Spring 2026 Cohort."** **November 7 is a Friday in 2025. In 2026 it is a Saturday.** So that sentence describes the cycle that closed on **2025-11-07**, not an upcoming one - taking it at face value would have put a confidently wrong deadline on the board, which is precisely the failure class ROLE-SPEC cites (the "May 2022 read as May 2026" case).
+- 2026-08-24 - **Consequence: the board's existing `~2026-11-06 (est)` is CORRECT and stays `date_confidence: estimated`.** It is not upgraded to `stated`, because no 2027-cycle date has been published. It is also now shown to be *well* derived rather than guessed: the prior cycle closed on the Friday of the first full week of November, and **the equivalent Friday in 2026 is 2026-11-06.** Check date unchanged: **2026-09-15 - 22 days.**
+- 2026-08-24 - **An application URL WAS found and is deliberately NOT recorded as `apply_url`: `https://airtable.com/appZW1wQIX9ki0dUE/pagO7OJO7AH7BBdnY/form`.** It belongs to the closed Spring 2026 cohort. **The DRF failure on 08-17 was exactly this shape - an Airtable form URL that silently became a different base between cycles - so recording a prior-cycle Airtable link as the live apply target would repeat the one mistake this board has already paid for.** It is filed as a lead. **When the 2027 cycle posts, re-read the link off the first-party page rather than reusing this one.** Eligibility unchanged: the page still states no class-year gate beyond "current students", so `stated: none` stands. Held at **82, `watch`.**

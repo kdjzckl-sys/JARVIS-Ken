@@ -11,7 +11,7 @@ sourced: 2026-07-28
 first_touch: ""
 planned_first_touch: 2026-07-29
 last_touch: ""
-next_touch: 2026-08-11
+next_touch: 2026-08-22
 priority: high
 pirate_overlap: false
 source_urls:
@@ -61,10 +61,13 @@ becomes a semester-long weekly/biweekly contact, not a 4-week cold cadence.
 
 ## Touchpoints
 
+- 2026-08-22 — **Seat re-verified first-party for the second time in four days: `shu.edu/finance/faculty.html` still renders "Instructor of Finance." UNCHANGED.** Re-checked because the same retrieval found the department *chair* had changed since 2026-08-19 — his title had not. Draft unaltered and still clean. Send date rolled 08-19 → 08-22; **17 of the 41 usable days remain before the hard 2026-09-08 add/drop cap.** Still unsent. No contact.
+
 - 2026-07-28 — Sourced by extro from SHU Finance faculty page + Columbia SPS bio. No contact yet.
+- 2026-08-19 — **Seat RE-VERIFIED first-party.** `shu.edu/finance/faculty.html` retrieved 2026-08-19 prints **"Christakis Droussiotis - Instructor of Finance"** — unchanged since sourcing on 07-28, and the first independent re-check in 22 days. The draft's role claim is clean. Send date restated 08-11 → **2026-08-19, today.** **This is now 21 days overdue against a hard 2026-09-08 cap — 20 of the 41 usable days remain.** No contact made.
 - 2026-08-11 — Follow-up trigger rewritten: the "if no reply by 2026-08-12" chase would have fired the day after a first email that had not yet been sent. Both branches now relative to the send moment, hard-capped at the 2026-09-08 add/drop deadline. Draft body unchanged — it was already sendable with `Prerequisites: NONE`. Send date restated 07-29 → **2026-08-11, today**. No contact made.
 
-## Draft — first touch (email, OVERDUE since 2026-07-29 — SEND 2026-08-11)
+## Draft — first touch (email, OVERDUE since 2026-07-29 — SEND 2026-08-19, TODAY)
 
 > **REWRITTEN 2026-07-31.** The original draft is preserved below with the three
 > reasons it was replaced. This is the version to send.
@@ -98,7 +101,7 @@ Department switchboard, first-party: **(973) 761-9222**. His office: Jubilee Hal
 
 LinkedIn is the fallback, not the default; he is faculty.
 
-**⚠ Hook expiry: 2026-09-08 — and this draft is already 8 days past its own send date.** It asks *"which of your courses should I register for this fall"* and *"are you holding office hours this fall."* **Seton Hall add/drop closes 2026-09-08** (verified first-party 08-05); classes begin 08-31. After 09-08 the registration question is unanswerable and the email becomes small talk from a stranger. **Overdue since 2026-07-29 — 38 days of the 41-day usable window are now spent.** Send before 2026-08-31 so the answer can still change his schedule. **This is the most time-critical item in the CRM:** it carries both an elapsed overdue count *and* a hard external deadline.
+**⚠ Hook expiry: 2026-09-08 — and this draft is now 21 days past its original send date.** It asks *"which of your courses should I register for this fall"* and *"are you holding office hours this fall."* **Seton Hall add/drop closes 2026-09-08** (verified first-party 08-05); classes begin 08-31. After 09-08 the registration question is unanswerable and the email becomes small talk from a stranger. **Overdue since 2026-07-29. Re-checked 2026-08-19: 20 of the 41 usable days remain, and the seat was re-verified first-party the same morning specifically so this could go out today.** Send before 2026-08-31 so the answer can still change his schedule. **This is the most time-critical item in the CRM:** it carries both an elapsed overdue count *and* a hard external deadline.
 
 **Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
 audit. The channel was already resolved on 08-02; this file simply never carried
@@ -236,6 +239,15 @@ path; email was just the head start.
 **The 2026-09-08 cap overrides both relative windows.** Add/drop closes that day. A
 chase that lands after it asks a question Kenneth can no longer act on, which is worse
 than silence.
+
+- 2026-08-23 — **SEAT RE-VERIFIED first-party, HELD.** `shu.edu/finance/faculty.html`, retrieved 2026-08-23: **"Instructor of Finance"** — unchanged, third consecutive clean re-check (07-28, 08-19, 08-22, 08-23). ⚠ **The page prints his name as "Christakis Droussiotis," not "Chris."** Not material to the draft, which addresses him informally, but recorded because it is a first-party naming fact. **His send date has now passed (2026-08-22) and the hard 2026-09-08 add/drop cap is 16 days out** — this draft has the nearest real expiry on the board. No contact.
+
+## Touchpoint — 2026-08-24
+
+- ✅ **SEAT RE-VERIFIED FIRST-PARTY, HELD — fifth consecutive clean check** (07-28, 08-19, 08-22, 08-23, 08-24). `shu.edu/finance/faculty.html`, retrieved 2026-08-24: **"Christakis Droussiotis - Instructor of Finance."** Xiaoqing Eleanor Xu still prints as **"Department Chair and Professor of Finance"** on the same retrieval, so the 08-22 chair correction holds seven days from the term boundary.
+- ✅ **THE HARD CAP RE-VERIFIED FIRST-PARTY, and it is confirmed.** `shu.edu/academics/academic-calendar.html`, retrieved 2026-08-24, prints verbatim: **"August 31 Monday Classes Begin – Add/Drop and Late Registration begins"** and **"September 8 Tuesday Add/Drop and Late Registration End."** ⚠ **15 days remain, 7 of them before classes start.** This draft asks which course to register for; after 09-08 the question is unanswerable and the email becomes small talk from a stranger. **This is the nearest real expiry on the board and it has now been overdue for 26 days.**
+- ⚠ Retrieval note: `shu.edu/registrar/academic-calendar.html` returns **404**. The working path is `shu.edu/academics/academic-calendar.html`, found by search-then-fetch. **Twelfth confirmation that URL-guessing is dead.**
+- No contact.
 
 ## Notes
 

@@ -1,18 +1,18 @@
 {
-  "updated": "2026-08-17T02:30:04.096Z",
+  "updated": "2026-08-25T16:48:11.178Z",
   "window": {
     "stages": [
       "sourced",
       "contacted"
     ],
-    "leads_in_window": 859
+    "leads_in_window": 858
   },
-  "verified": 258,
-  "blocked": 601,
+  "verified": 256,
+  "blocked": 602,
   "handed_to_lambo": 0,
   "routed": {
     "cruise": {
-      "count": 227,
+      "count": 225,
       "leads": [
         "bond-new-york",
         "core-real-estate",
@@ -3631,23 +3631,6 @@
         "icp": "pass",
         "email": "pass",
         "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "brown-harris-stevens-nj-hoboken",
-      "checks": {
-        "icp": "pass",
-        "email": "pass",
-        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -8420,19 +8403,17 @@
     {
       "lead_id": "kza-realty-group-inc",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "pass",
         "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
       "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
+      "verified": false,
+      "channels": [],
       "followup": false,
-      "blocked_reason": null
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "prestige-title-agency-inc",
@@ -13601,7 +13582,7 @@
   "_engine": {
     "mode": "heuristic-local",
     "blocked_reasons": {
-      "icp": 400,
+      "icp": 401,
       "unreachable": 201
     },
     "note": "Heuristic gate from deal channels/qual/notes — no live deliverability/identity/consent verification (needs enrichment). Nothing was sent."

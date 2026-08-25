@@ -1,0 +1,60 @@
+{
+ "aesthetic": "hybrid PS1-form / premium cinematic grade",
+ "world": "astra",
+ "accent": "#9d8cff",
+ "model": "black-forest-labs/FLUX.1-schnell",
+ "provider": "nscale via HF router",
+ "licence": "Apache-2.0 (commercial-safe)",
+ "size": "1216x1824",
+ "spec": "areas/learning/altego-ui/art-spec.md",
+ "archetypes": {
+  "sovereign": {
+   "file": "portraits-v2/sovereign.jpg",
+   "seed": 11,
+   "attempt": 0,
+   "prompt": "a crowned faceless figure seated upright on a tall polygonal throne. low-poly PlayStation 1 render, faceted polygonal geometry, visible flat polygons, vertex shaded, blank faceless head, no face, no facial features. extreme wide shot, small distant figure low in a tall vertical frame, vast empty space above, pure black void background, no scenery, no horizon, no walls. single violet rim light, violet and black only, cinematic dark grade, volumetric fog."
+  },
+  "sage": {
+   "file": "portraits-v2/sage.jpg",
+   "seed": 23,
+   "attempt": 0,
+   "prompt": "a hooded faceless figure holding a single small glowing lantern aloft. low-poly PlayStation 1 render, faceted polygonal geometry, visible flat polygons, vertex shaded, blank faceless head, no face, no facial features. extreme wide shot, small distant figure low in a tall vertical frame, vast empty space above, pure black void background, no scenery, no horizon, no walls. single violet rim light, violet and black only, cinematic dark grade, volumetric fog."
+  },
+  "warrior": {
+   "file": "portraits-v2/warrior.jpg",
+   "seed": 31,
+   "attempt": 0,
+   "prompt": "an armoured faceless figure standing with a spear planted in the ground. low-poly PlayStation 1 render, faceted polygonal geometry, visible flat polygons, vertex shaded, blank faceless head, no face, no facial features. extreme wide shot, small distant figure low in a tall vertical frame, vast empty space above, pure black void background, no scenery, no horizon, no walls. single violet rim light, violet and black only, cinematic dark grade, volumetric fog."
+  },
+  "creator": {
+   "file": "portraits-v2/creator.jpg",
+   "seed": 37,
+   "attempt": 0,
+   "prompt": "a faceless figure drawing a glowing unfinished polygonal form out of empty air. low-poly PlayStation 1 render, faceted polygonal geometry, visible flat polygons, vertex shaded, blank faceless head, no face, no facial features. extreme wide shot, small distant figure low in a tall vertical frame, vast empty space above, pure black void background, no scenery, no horizon, no walls. single violet rim light, violet and black only, cinematic dark grade, volumetric fog."
+  },
+  "magician": {
+   "file": "portraits-v2/magician.jpg",
+   "seed": 41,
+   "attempt": 0,
+   "prompt": "a faceless figure standing before a floating lattice of thin glowing threads. low-poly PlayStation 1 render, faceted polygonal geometry, visible flat polygons, vertex shaded, blank faceless head, no face, no facial features. extreme wide shot, small distant figure low in a tall vertical frame, vast empty space above, pure black void background, no scenery, no horizon, no walls. single violet rim light, violet and black only, cinematic dark grade, volumetric fog."
+  },
+  "lover": {
+   "file": "portraits-v2/lover.jpg",
+   "seed": 47,
+   "attempt": 0,
+   "prompt": "two faceless polygonal figures leaning toward a single small point of light between them. low-poly PlayStation 1 render, faceted polygonal geometry, visible flat polygons, vertex shaded, blank faceless head, no face, no facial features. extreme wide shot, small distant figure low in a tall vertical frame, vast empty space above, pure black void background, no scenery, no horizon, no walls. single violet rim light, violet and black only, cinematic dark grade, volumetric fog."
+  },
+  "explorer": {
+   "file": "portraits-v2/explorer.jpg",
+   "seed": 53,
+   "attempt": 0,
+   "prompt": "a lone faceless figure walking away along a narrow path into darkness. low-poly PlayStation 1 render, faceted polygonal geometry, visible flat polygons, vertex shaded, blank faceless head, no face, no facial features. extreme wide shot, small distant figure low in a tall vertical frame, vast empty space above, pure black void background, no scenery, no horizon, no walls. single violet rim light, violet and black only, cinematic dark grade, volumetric fog."
+  },
+  "rebel": {
+   "file": "portraits-v2/rebel.jpg",
+   "seed": 59,
+   "attempt": 0,
+   "prompt": "a faceless figure wearing a shattered crown standing before a cracked wall. low-poly PlayStation 1 render, faceted polygonal geometry, visible flat polygons, vertex shaded, blank faceless head, no face, no facial features. extreme wide shot, small distant figure low in a tall vertical frame, vast empty space above, pure black void background, no scenery, no horizon, no walls. single violet rim light, violet and black only, cinematic dark grade, volumetric fog."
+  }
+ }
+}

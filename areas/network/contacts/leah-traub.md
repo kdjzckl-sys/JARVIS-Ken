@@ -15,7 +15,13 @@ next_touch: 2026-08-10
 priority: high
 pirate_overlap: false
 source_urls:
+  # ⛔ DEAD as of 2026-08-24 — returns HTTP 404 on both the financial-advisor and
+  # institutional-investor paths. This was the file's original source URL.
   - https://www.lordabbett.com/en-us/financial-advisor/insights/investment-objectives/2025/the-active-investor-considering-core-and-core-plus-in-the-current-environment.html
+  # ✅ VERIFIED 2026-08-25 — first-party, HTTP 200, text extracted with pdftotext
+  # (mingw64 toolchain has one; the "no PDF parser on this box" finding was wrong).
+  # Confirms the seat verbatim. This is now the file's primary live source.
+  - https://www.lordabbett.com/content/dam/shared-assets/biography/traub-leah/traub-leah-biography.pdf
 ---
 
 # Leah G. Traub
@@ -55,12 +61,25 @@ worth more in early 2027, when the Summer 2028 cycle opens, than she is today.
 
 ## Touchpoints
 
+- 2026-08-25 — ✅ **UNBLOCKED. Seat re-verified first-party via the PDF that blocked her for one day.** `pdftotext` (present on this box at `/mingw64/bin/pdftotext` — the "no PDF parser installed" finding from 08-24 was wrong, not a permanent constraint) extracted the Lord Abbett biography PDF verbatim: *"Leah G. Traub, Ph.D. — Partner & Portfolio Manager — Leah Traub is responsible for overseeing Global Rates and Liquid Products. In addition, she is responsible for the management of the firm's currency team."* This matches the draft's claim exactly, word for word. `blocked_by` cleared. **The draft is sendable as written, unchanged**, per the file's own pre-written success condition. Side finding: the PDF also gives clean, first-party biographical detail not previously on file — joined Lord Abbett 2007, named Partner 2012, prior seat was lead PM for Emerging Markets strategies, prior to that Quantitative Analyst; before Lord Abbett she was a Research Economist at Princeton Economics Group, TA/Lecturer at Rutgers Econ, Research Assistant at NBER, and Assistant Economist in Capital Markets at the **Federal Reserve Bank of New York** (the file's prior "served as an economist at the Federal Reserve" claim, sourced only from a different page, is now confirmed on the primary source too — precise seat, not just "the Fed"). Not added to the draft itself — the existing PhD/Fed hook is already correct and adding detail this late would just be padding a note that's about to send. No contact made.
+- 2026-08-24 — ⛔ **SOURCE URL DEAD. Seat NOT re-verified. Draft placed on HOLD.** The single URL on this file — `lordabbett.com/en-us/financial-advisor/insights/.../the-active-investor-considering-core-and-core-plus-in-the-current-environment.html` — now returns **HTTP 404**, and so does the `institutional-investor` variant of the same path. **Every evidence line in this file cites that one dead page.** A first-party replacement was located and retrieved (`lordabbett.com/content/dam/shared-assets/biography/traub-leah/traub-leah-biography.pdf`, HTTP 200, 335KB) but is a binary PDF this box has no parser for, so the seat could not be confirmed verbatim today. **`blocked_by: dead-source-url-2026-08-24` set; `next_touch` left at 2026-08-10 so she stays visible as overdue rather than disappearing off the board.** ⚠ **This is the second source-decay event in two days** — `stany.org/about` died on 08-23 while the fact survived on a second URL. Traub had no second URL, which is the whole argument for carrying more than one. No contact.
+- 2026-08-24 — **Character count corrected: 261, not 275.** Re-counted from the file's own bytes. The 275 figure was never derived. Under the limit either way; the recorded number was simply wrong.
+
 - 2026-07-30 — Sourced by extro from Lord Abbett's own published commentary page, which states her seat verbatim. No contact yet.
 - 2026-08-06 — **Seat re-verified, UNCHANGED.** `lordabbett.com` Core Plus Bond Fund investment-team roster retrieved; title verbatim **"Partner & Portfolio Manager."** **Freshest "as of" date in the entire CRM** — portfolio data as of 2026-06-30, pricing as of **2026-08-05, one day old.** ⚠ **Correction to a search-snippet claim:** a snippet asserted "31 years of industry experience"; the retrieved fund page says **25**. The retrieved page wins. Neither number is used in the draft and neither should be.
 
-## Draft — first touch (LinkedIn connection note, send 2026-08-10)
+## Draft — first touch (LinkedIn connection note, send-ready as of 2026-08-25)
 
-**Channel:** LinkedIn connection request with note. **275 characters** (limit 300).
+> ## ✅ UNBLOCKED 2026-08-25 — seat re-verified first-party, sendable as written.
+>
+> The hold from 2026-08-24 is resolved. The PDF that couldn't be read then was
+> read today (`pdftotext`, present on this box) and confirms the note's claim
+> verbatim: *"responsible for overseeing Global Rates and Liquid Products... the
+> management of the firm's currency team."* See the 2026-08-25 touchpoint above
+> for the full extraction. Nothing in the note below changed.
+
+
+**Channel:** LinkedIn connection request with note. **261 characters** (limit 300) — re-counted from the file bytes 2026-08-24; this file previously recorded 275, which was never derived.
 
 **Hook expiry: NONE on the hook — but the seat is the exposure.** The note asserts she *"head[s] global rates and liquid products plus the currency team."* That is not a decaying *hook*, it is a **title claim** — and title claims decay silently, with no date attached to warn anyone. See the C2 source-decay ledger. Nothing else in this draft counts or names a window.
 

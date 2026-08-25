@@ -17,6 +17,8 @@
 import fs from 'node:fs';
 import * as rv from './lib/revolver.mjs';
 import * as guard from './lib/guard.mjs';
+import * as deny from './lib/denylist.mjs';
+import { REPO_ROOT } from './lib/keys.mjs';
 import * as state from './lib/state.mjs';
 import * as ledger from './lib/ledger.mjs';
 import { keyReport, keyFiles } from './lib/keys.mjs';
@@ -325,6 +327,38 @@ function cmdSelftest() {
     const ok = v.ok === false;
     if (ok) pass++;
     results.push({ name, expected: 'block', got: v.ok ? 'pass' : 'block', ok, rules: v.findings.map((f) => f.rule) });
+  }
+
+  // --- Ultron P1-1: identity. Two mechanisms, tested separately. ------------
+  // 1. The DENYLIST covers entities already filed in areas/network/ and the
+  //    pipeline store. Before 2026-08-23 the identity rule knew only Kenneth's
+  //    own terms, so a real prospect's name walked straight through.
+  // 2. The SHAPE rules cover the prospect sourced ten minutes ago and not yet
+  //    filed. They warn rather than block on purpose - see guard.mjs.
+  // The benign cases are load-bearing: a denylist that blocks ordinary Class B
+  // work gets switched off, and a guard that is off catches nothing.
+  const dynTerms = deny.identityTerms({ repoRoot: REPO_ROOT }).terms;
+  for (const [name, text, shouldPass, wantWarn] of [
+    ['denylist blocks a filed contact', 'Draft a warm intro note for Aaron Price about the event.', false, false],
+    ['shape rule warns on an unfiled prospect', 'Call notes: spoke with founder Elena Vasquez at Ridgewood Roofing LLC', true, true],
+    ['benign copy edit still passes clean', 'Rewrite this paragraph to be tighter and less passive. Keep it under 80 words.', true, false],
+    ['benign technical still passes clean', 'Explain the difference between a regex lookahead and a lookbehind in JavaScript.', true, false],
+    ['benign market note still passes clean', 'Summarize how enterprise SaaS companies price seat-based plans in 2026.', true, false],
+  ]) {
+    const v = guard.scan(text, { identityTerms: dynTerms });
+    const warned = v.warnings.some((w) => w.rule.startsWith('identity.'));
+    const ok = v.ok === shouldPass && warned === wantWarn;
+    if (ok) pass++;
+    results.push({ name, expected: `${shouldPass ? 'pass' : 'block'}${wantWarn ? '+warn' : ''}`,
+      got: `${v.ok ? 'pass' : 'block'}${warned ? '+warn' : ''}`, ok,
+      rules: v.findings.map((f) => f.rule) });
+  }
+  // The denylist must not silently collapse to nothing - an empty list would
+  // make every case above "pass" for the wrong reason.
+  {
+    const ok = dynTerms.length >= 50;
+    if (ok) pass++;
+    results.push({ name: 'denylist is populated', expected: 'pass', got: `${dynTerms.length} terms`, ok, rules: [] });
   }
 
   // --- the class gate. Ultron P0-1: this used to be a denylist that defaulted

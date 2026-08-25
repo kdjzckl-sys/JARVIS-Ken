@@ -81,6 +81,11 @@ gmail-creds/
 .claude/skills/**/canvas-fonts/
 .claude/skills/**/*.pdf
 
+# Type-probe fonts: variable TTFs (~2.3M) fetched from the Google Fonts repo for
+# areas/learning/altego-ui/{type-probe,swap-delta}.py. Re-fetchable, and kept out
+# of the per-turn auto-commit. Restore with the curl block in that lane's state.md.
+areas/learning/altego-ui/fonts/
+
 # Single Obsidian vault: JARVIS/ (the wiki). A .obsidian at the REPO ROOT means
 # the whole repo was opened as a second vault by accident - ignore it so the
 # per-turn auto-commit hook never re-adds it. Anchored, so JARVIS/.obsidian/

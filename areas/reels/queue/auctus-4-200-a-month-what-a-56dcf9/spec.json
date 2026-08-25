@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,200 a month — what a cannabis multi-state operator loses manually reconciling state compliance reports, point-of-sale transaction logs, and seed-to-sale tracking data across 8 dispensary locations.",
+  "stat": {
+    "value": "$4,200/mo",
+    "label": "Cannabis compliance reconciliation seam — POS logs crossed against seed-to-sale data by hand, state compliance reports built from manual pulls, inventory variances flagged days after the reporting window",
+    "imagePrompt": "dark cinematic cannabis dispensary back-office with compliance audit binders and a point-of-sale dashboard on a desk, moody overhead lighting, no people, minimal"
+  },
+  "outro": "Comment the compliance reconciliation step your dispensary runs manually each month. I'll name the seam, the three data handoffs it breaks, and the agent that closes it. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a compliance risk. They had a seed-to-sale seam.\nEvery state compliance report required pulling POS logs and matching them to seed-to-sale tracking data by hand. Inventory variances surfaced days after the reporting window. 8 locations, 8 manual reconciliation runs every month.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#cannabis",
+    "#dispensaryops",
+    "#cannabisCompliance",
+    "#seedtosale",
+    "#agenticAI"
+  ]
+}

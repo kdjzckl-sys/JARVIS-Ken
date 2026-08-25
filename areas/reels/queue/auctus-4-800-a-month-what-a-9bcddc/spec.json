@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,800 a month — what a regional elevator maintenance company spends reconciling state inspection certificates against service contract billing before invoices can go out.",
+  "stat": {
+    "value": "$4,800/mo",
+    "label": "Inspection-to-invoice reconciliation — state certificate status matched against each unit's service contract before billing clears",
+    "imagePrompt": "dark cinematic photo of a steel elevator equipment room with a single inspection tag hanging from a control panel, narrow overhead light, no faces, minimal"
+  },
+  "outro": "Comment the last invoice your office held for a missing inspection certificate. I'll send the certificate-match rule, the expiration trigger, and the agent that runs it. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a compliance problem. They had a reconciliation seam.\nThe inspections got done fine — the certificate status and the service contract billing just lived in two different systems until someone matched them by hand.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#elevatormaintenance",
+    "#compliance",
+    "#fieldservice",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

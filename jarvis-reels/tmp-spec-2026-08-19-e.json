@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$6,100 a month — what a regional solar installation company loses manually tracking permit approval timelines, utility interconnection applications, and final inspection close-out billing across 30+ active projects.",
+  "stat": {
+    "value": "$6,100/mo",
+    "label": "Permit + interconnection + billing seam — delays unflagged until a crew is scheduled, interconnection status checked manually, invoices held for utility sign-off",
+    "imagePrompt": "dark cinematic close-up of solar installation blueprints and permit documents spread on a dark architectural drafting desk, soft directional blue-white lighting, no people, minimal"
+  },
+  "outro": "Comment the permit or utility step your installation team manually tracks between permit pull and system energization. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a utility problem. They had a permit-tracking seam.\nEvery permit lived in a county portal. Every interconnection application sat in an email thread. Revenue waited.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#solarinstallation",
+    "#cleanenergy",
+    "#constructionops",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

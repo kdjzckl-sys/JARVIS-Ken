@@ -1,21 +1,15 @@
 {
   "brand": "auctus",
   "template": "stat",
-  "hook": "$5,600 a month — what a regional event production company spends reconciling multi-vendor deposits, final settlements, and client billing across its event calendar.",
+  "hook": "$5,800 a month — what a commercial landlord loses manually processing tenant improvement allowance draw requests, matching contractor invoices to lien waivers, and tracking GC completion sign-offs.",
   "stat": {
-    "value": "$5,600/mo",
-    "label": "Event settlement reconciliation — vendor deposits, final invoices, and client billing manually cross-referenced after every event",
-    "imagePrompt": "dark cinematic wide shot of an empty event hall with a single spotlight on a center stage, dim ambient glow, no people, minimal"
+    "value": "$5,800/mo",
+    "label": "TI allowance draw-request seam — contractor invoices matched to lien waivers by hand, completion sign-offs tracked in email threads, draw disbursements delayed by missing documentation",
+    "imagePrompt": "dark cinematic commercial real estate leasing office with construction draw schedules and lien waiver stacks on a conference table, moody overhead lighting, no people, minimal"
   },
-  "outro": "Comment the vendor payment or settlement step your team manually reconciles after every event. I'll name the seam. (//workflow)",
+  "outro": "Comment the draw-request step your team processes manually on a TI buildout. I'll name the seam, the three documentation handoffs it breaks, and the agent that closes it. (//workflow)",
   "kicker": "Auctus Systems & Ops",
   "secondsPerCard": 5,
-  "caption": "They thought they had a cash flow problem. They had a settlement seam.\nDeposits, finals, and client invoices never matched without someone physically pulling every vendor contract after the event closed.\n→ @auctussystemsandops",
-  "hashtags": [
-    "#eventproduction",
-    "#eventops",
-    "#venuemanagement",
-    "#opsautomation",
-    "#agenticAI"
-  ]
+  "caption": "They thought they had a contractor problem. They had a draw-documentation seam.\nEvery TI draw request required matching invoices to lien waivers by hand. Completion sign-offs lived in email threads. Disbursements stalled waiting on a form the GC already submitted.\n→ @auctussystemsandops",
+  "hashtags": ["#commercialrealestate", "#tenantimprovement", "#CREops", "#constructionfinance", "#agenticAI"]
 }

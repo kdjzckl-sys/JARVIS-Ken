@@ -1,0 +1,15 @@
+{
+  "_comment": "Auctus outbound send gate config. The gate is FAIL-CLOSED: null values below deny every batch until they are filled in with real values. Do not invent them.",
+
+  "sender_identity": "kenneth.lionel73@gmail.com",
+  "_sender_identity_help": "The verified sending mailbox, set by Kenneth 2026-08-23. This is a consumer gmail.com account, which means: (a) SPF/DKIM/DMARC are Google's and already correct — there is no DNS work and no warmup period; (b) there is NO custom domain to burn, but also no domain to insulate the account — a spam-complaint pattern puts THIS mailbox at suspension risk, not a throwaway subdomain. Keep volume low and personalization real. MUST NOT be astanwa@gmail.com (a friend's account, see memory project_connectors_own_identity).",
+
+  "physical_address": null,
+  "_physical_address_help": "REQUIRED before anything sends. Valid physical postal address, mandated in every commercial email by CAN-SPAM (15 U.S.C. 7704). The gate denies any message whose body does not contain this exact string. A PO box or registered-agent address is acceptable and is the right call here — do not publish a dorm address to 245 strangers.",
+
+  "daily_cap": 25,
+  "_daily_cap_help": "Hard ceiling on live-authorized sends per UTC day, counted from audit.jsonl. Consumer Gmail's own quota is ~500 recipients/day, so this cap is not about the quota — it is about the complaint rate that gets a personal Google account suspended. 25/day of genuinely personalized mail reads as a person working a list; 200/day reads as a tool.",
+
+  "channel": "email",
+  "gate_version": 1
+}

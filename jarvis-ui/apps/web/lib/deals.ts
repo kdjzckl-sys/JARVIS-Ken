@@ -2,6 +2,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import { getVaultPath } from "./vault";
 import { segmentOf } from "./segment";
+import { readIntentScores, withIntent } from "./intentScores";
 import {
   PIPELINES,
   scoreOf,
@@ -386,8 +387,12 @@ function withSegment(file: DealsFile): DealsFile {
  * derived fields are never persisted back into `deals.json`.
  */
 export async function readDealsWithActivity(key: PipelineKey): Promise<DealsFile> {
-  const [file, activity] = await Promise.all([readDeals(key), readActivity(key)]);
-  return withSegment(withActivity(file, activity));
+  const [file, activity, intent] = await Promise.all([
+    readDeals(key),
+    readActivity(key),
+    readIntentScores(),
+  ]);
+  return withIntent(withSegment(withActivity(file, activity)), intent);
 }
 
 /**

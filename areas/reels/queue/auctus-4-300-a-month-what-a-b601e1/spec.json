@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,300 a month — what a regional waste hauling company spends reconciling driver route tickets against customer tonnage invoices before billing goes out.",
+  "stat": {
+    "value": "$4,300/mo",
+    "label": "Route-to-invoice reconciliation — driver tonnage tickets vs. contracted rates matched by hand before every billing cycle",
+    "imagePrompt": "dark cinematic overhead of a stack of paper weigh tickets on a steel dispatch desk near a truck yard at dusk, single sodium work light, no faces, minimal"
+  },
+  "outro": "Comment the last invoice your billing team held for a tonnage dispute. I'll send the ticket-match rule, the dispute-flag trigger, and the agent that runs it. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a driver problem. They had a reconciliation seam.\nThe routes ran fine — the tonnage tickets and the contracted rates just lived in two different systems until someone matched them by hand.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#wastemanagement",
+    "#logistics",
+    "#fieldservice",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

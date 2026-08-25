@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$6,700 a month — what a regional tower management company loses manually reconciling ground lease rent obligations against carrier CPI escalation clauses and billing disputes.",
+  "stat": {
+    "value": "$6,700/mo",
+    "label": "Tower ground lease vs carrier rent escalation reconciliation — CPI escalation clauses recalculated by hand, rent disputes opened manually, underpayments aged without follow-up",
+    "imagePrompt": "dark cinematic aerial silhouette of a cell tower against a deep blue night sky with soft industrial haze, minimal, no people, clean"
+  },
+  "outro": "Comment the lease clause your team manually recalculates each year against a carrier payment. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought the carrier was short-paying. They had an escalation-clause tracking seam.\nEvery CPI anniversary triggered a manual recalculation. Every billing dispute opened a spreadsheet audit. The underpayments aged until someone had bandwidth.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#towercompany",
+    "#telecomrealestate",
+    "#towerleasing",
+    "#cellsites",
+    "#agenticAI"
+  ]
+}

@@ -12,7 +12,7 @@ closes: rolling
 date_confidence: stated
 score: 75
 score_note: Best edge match on the entire board — Junior builds LLM tooling for investment research sold into PE and Big 4, and he is simultaneously their user (M&A sourcing) and their engineer (production Next.js/TypeScript). Capped by a soft degree-field mismatch (they ask for CS "or a related field") and by an on-site NYC commitment during a full sophomore semester.
-apply_url: https://jobs.ashbyhq.com/junior/23ee686b-d305-4ac9-860d-16c99ddb4891
+apply_url: https://jobs.ashbyhq.com/junior/23ee686b-d305-4ac9-860d-16c99ddb4891/application
 source_urls:
   - https://api.ashbyhq.com/posting-api/job-board/junior?includeCompensation=true
 lead_urls: []
@@ -199,3 +199,4 @@ both sides of what they sell.
   in on 08-12 is re-confirmed verbatim: *"Currently pursuing a degree in Computer Science,
   Software Engineering, or a related field."* No class year or graduation window stated. Score
   held at **75**. Packet unchanged.
+- 2026-08-24 - Re-verified LIVE via the Ashby job-board API; **"Software Engineering Intern - Fall 2026" still listed** (`isListed: true`), New York City. **The CS degree gate is re-confirmed verbatim for a third pass: "Currently pursuing a degree in Computer Science, Software Engineering, or a related field."** Mathematical Finance is an argument against that line, not a match - the cap on the 75 stands. **Apply URL CORRECTED per lesson les-00001** to `.../23ee686b-d305-4ac9-860d-16c99ddb4891/application`.

@@ -71,6 +71,7 @@ in both CRMs. **This collision is closed; it is not an open prerequisite.**
 ## Touchpoints
 
 - 2026-07-28 — Sourced by extro from the SHU Alumni Board roster, cross-confirmed against the Feb 2026 colloquium speaker list. No contact yet.
+- 2026-08-24 — **SEAT RE-VERIFIED first-party, HELD.** `https://advancement.shu.edu/about/alumni-board.html`, retrieved 2026-08-24: **"Vina (Tailor) Reddy '17 — Associate at BlackRock on the COO team in US Wealth Advisory."** Verbatim match to this file's `role`/`firm` fields, unchanged since sourcing on 2026-07-28 (27 days). Independently corroborated via a public LinkedIn result confirming she still lists BlackRock. No contact. Re-checked because she was named in the 2026-08-19 pass's "22+ days unverified" danger list and had never been re-checked since sourcing.
 
 ## Draft — first touch (LinkedIn connection note, send on sight — was 2026-07-30, OVERDUE)
 

@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$3,700 a month — what a multi-location funeral home group spends chasing insurance assignment-of-benefits payouts against pre-need contract balances.",
+  "stat": {
+    "value": "$3,700/mo",
+    "label": "Pre-need contract vs. AOB insurance payout reconciliation — matched line by line before a family's balance can close",
+    "imagePrompt": "dark cinematic close-up of a closed leather ledger and a single brass desk lamp on a mahogany desk, no faces, minimal, dignified and quiet"
+  },
+  "outro": "Comment the last family balance your office held open waiting on an insurer. I'll send the AOB-match rule, the aging trigger, and the agent that runs it. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a collections problem. They had a reconciliation seam.\nThe policies paid out fine — the AOB assignment and the pre-need contract balance just lived in two different systems until someone matched them by hand.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#deathcare",
+    "#familybusiness",
+    "#backoffice",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

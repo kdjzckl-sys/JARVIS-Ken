@@ -12,7 +12,7 @@ closes: rolling
 date_confidence: stated
 score: 74
 score_note: Class-agnostic and his exact stack (Python/TypeScript/LLMs), and Auctor's product is what Auctus sells commercially — but capped hard by on-site NYC 5 days/week against a full sophomore courseload, and the term/season is not stated anywhere in the posting.
-apply_url: https://jobs.ashbyhq.com/auctor/9d67c881-3ca7-4616-a059-e94c03e19607
+apply_url: https://jobs.ashbyhq.com/auctor/9d67c881-3ca7-4616-a059-e94c03e19607/application
 source_urls:
   - https://api.ashbyhq.com/posting-api/job-board/auctor?includeCompensation=true
 lead_urls: []
@@ -207,3 +207,4 @@ No ask generated; extro is 23 drafts deep unsent.
   is incompatible with a full sophomore courseload. **Auctor is the same shape with the season
   left blank** - which means the board cannot rule out that it is the same conflict. A seasonless
   on-site 5-day requisition is not a neutral unknown; it is an unpriced risk.
+- 2026-08-24 - Re-verified LIVE via the Ashby job-board API; **"Software Engineering Intern" still listed**, New York. **Still seasonless** - re-confirmed first-party that the posting carries **no class year and no term or season**, only *"Join us in New York City for 10-12 weeks and help build the next generation of AI-powered workflow tools."* That is the third consecutive pass with no season stated, and **the September demotion decision stands**: a seasonless intern requisition at a startup is as likely to be a Fall 2026 seat colliding with his semester as a Summer 2027 one, and a packet cannot resolve which. **Apply URL CORRECTED per lesson les-00001** to `.../9d67c881-3ca7-4616-a059-e94c03e19607/application`. Score unchanged at **74**.

@@ -1,6 +1,8 @@
 """Brain endpoint — the web orb's local intelligence.
 
-Two layers, no cloud cost beyond the free Groq tier:
+Two layers, no cloud cost beyond the free provider tier configured in
+jarvis-voice/config.yaml (cerebras as of 2026-08-23; groq was removed by
+Ultron P1-4 -- known-compromised, unrotated key):
 
 1. COMMANDS route through the jarvis-voice orchestrator (recall, agent
    dispatch, shell, explicit vault captures) — same brain the desktop daemon
@@ -70,8 +72,11 @@ class _NullSpeaker:
 @lru_cache(maxsize=1)
 def _config():
     """Load jarvis-voice config + .env once."""
-    # Load the daemon's .env so GROQ_API_KEY (classifier, recall composer, AND
-    # the conversational reply) and agent keys are present.
+    # Load the daemon's .env so the configured provider key (classifier, recall
+    # composer, AND the conversational reply) and agent keys are present.
+    # This module hardcodes no provider -- it inherits whatever
+    # jarvis-voice/config.yaml names, which is why removing groq there was
+    # sufficient to move this path too.
     try:
         from dotenv import load_dotenv
         env_path = _JV_DIR / ".env"

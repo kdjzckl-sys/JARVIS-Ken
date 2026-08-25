@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "updated": "2026-08-22",
+  "ratified_by_kenneth": false,
+  "_doc": "The intent weight table. weight = points at age 0. half_life_days = days for that contribution to halve. cap = max points this type can contribute per lead no matter how many times it fires. tier = data provenance (see docs/intent-layer.md S2): 1st = Kenneth's own property, 2nd = a named counterparty's property, 3rd = inferred from public/aggregate. Tier 1 outranks tier 3 by design -- an aggregated bidstream guess is not the same evidence as somebody replying to an email.",
+  "scale_max": 50,
+  "surge": {
+    "_doc": "Bombora's actual innovation is not the signal, it is the BASELINE. A lead with 3 signals/month forever is not in-market; a lead that jumps from 0 to 3 is. recent_window_days of activity is compared against the lead's own trailing per-window average over baseline_window_days; the total score is multiplied by the result, clamped.",
+    "enabled": true,
+    "recent_window_days": 30,
+    "baseline_window_days": 180,
+    "min_multiplier": 1.0,
+    "max_multiplier": 1.5
+  },
+  "signals": {
+    "inbound_reply": {
+      "weight": 20,
+      "half_life_days": 30,
+      "cap": 20,
+      "tier": 1,
+      "desc": "The lead answered. The only signal that is not an inference.",
+      "idf": false
+    },
+    "site_visit": {
+      "weight": 18,
+      "half_life_days": 14,
+      "cap": 18,
+      "tier": 1,
+      "desc": "Identified visit to an Auctus property (pricing page, proposal link, portal). Requires the first-party pixel; see docs/intent-layer.md S5.",
+      "idf": false
+    },
+    "email_engagement": {
+      "weight": 11,
+      "half_life_days": 21,
+      "cap": 14,
+      "tier": 1,
+      "desc": "Opens/clicks on a cruise sequence. Weak alone, strong as a repeat.",
+      "idf": false
+    },
+    "content_engagement": {
+      "weight": 6,
+      "half_life_days": 30,
+      "cap": 10,
+      "tier": 1,
+      "desc": "Engaged an Auctus post/DM/profile view. apex + extro surface these.",
+      "idf": false
+    },
+    "funding": {
+      "weight": 14,
+      "half_life_days": 180,
+      "cap": 14,
+      "tier": 3,
+      "desc": "Raise, acquisition, or new capital. Budget just appeared.",
+      "idf": true
+    },
+    "leadership_change": {
+      "weight": 10,
+      "half_life_days": 180,
+      "cap": 12,
+      "tier": 3,
+      "desc": "New COO/ops/tech leader. New buyers rewrite the stack in their first 120 days.",
+      "idf": true
+    },
+    "hiring_ops": {
+      "weight": 12,
+      "half_life_days": 90,
+      "cap": 14,
+      "tier": 3,
+      "desc": "Open req for ops/admin/coordinator/transaction roles. Auctus's whole pitch is that this req should not exist.",
+      "idf": true
+    },
+    "hiring_tech": {
+      "weight": 9,
+      "half_life_days": 90,
+      "cap": 10,
+      "tier": 3,
+      "desc": "Open req for tech/automation/data. They are already trying to solve it in-house.",
+      "idf": true
+    },
+    "hiring_growth": {
+      "weight": 7,
+      "half_life_days": 90,
+      "cap": 9,
+      "tier": 3,
+      "desc": "Headcount growth generally. Volume is about to strain manual process.",
+      "idf": true
+    },
+    "expansion": {
+      "weight": 9,
+      "half_life_days": 180,
+      "cap": 10,
+      "tier": 3,
+      "desc": "New office, new market, merger, portfolio growth.",
+      "idf": true
+    },
+    "tech_install": {
+      "weight": 8,
+      "half_life_days": 180,
+      "cap": 10,
+      "tier": 3,
+      "desc": "Added or dropped a CRM/automation/AI tool. Budget line exists, vendor loyalty is in play.",
+      "idf": true
+    },
+    "regulatory": {
+      "weight": 8,
+      "half_life_days": 365,
+      "cap": 10,
+      "tier": 3,
+      "desc": "A dated compliance trigger that forces a process rewrite (FARE Act, LL119). Segment-wide, so it lifts a cohort, not one lead -- keep the weight modest.",
+      "idf": true
+    },
+    "news_mention": {
+      "weight": 4,
+      "half_life_days": 60,
+      "cap": 8,
+      "tier": 3,
+      "desc": "Any other press. Presence, not intent. Low weight on purpose.",
+      "idf": true
+    },
+    "bmw_signal_note": {
+      "weight": 5,
+      "half_life_days": 120,
+      "cap": 8,
+      "tier": 3,
+      "desc": "BMW's own 0-5 signal sub-score, carried over from the sourcing brief. A prior, not evidence -- it is a judgment, and it is scaled to the score it carried.",
+      "idf": false
+    }
+  },
+  "idf": {
+    "_doc": "Inverse-prevalence dampening. A signal 36% of the pipeline shares (every NYC brokerage carries the FARE Act) tells you almost nothing about WHICH lead to call -- it is market timing, not lead discrimination. Effective weight is scaled by log(N/(1+n))/log(N), clamped. Types with idf:false are exempt: tier-1 first-party signals are rare and inherently discriminating, and bmw_signal_note already varies by magnitude.",
+    "enabled": true,
+    "floor": 0.25,
+    "ceiling": 1.0
+  }
+}

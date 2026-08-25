@@ -1,7 +1,7 @@
 {
   "_comment": "The revolver's chamber catalog. A 'chamber' is one free-tier inference endpoint. This file is DATA - selection logic lives in lib/select.mjs, the egress gate in lib/guard.mjs. Edited by the Routing Council (routing/REVOLVER.md), never by an agent mid-run.",
   "version": 1,
-  "updated": "2026-08-17",
+  "updated": "2026-08-23",
   "ratified_by_kenneth": false,
   "policy": {
     "default_class_ceiling": "B",
@@ -159,7 +159,7 @@
       "key_env": "NVIDIA_API_KEY",
       "operator": "NVIDIA",
       "jurisdiction": "US",
-      "trains_on_input": "unknown",
+      "trains_on_input": "yes_hosted_endpoints",
       "class_ceiling": "B",
       "models": {
         "meta/llama-3.1-8b-instruct": {
@@ -195,7 +195,12 @@
       "_pace_note": "No 429 observed in the 2026-08-17 sweep. 1.5s is precautionary, not measured.",
       "notes": "Its 8B is the fastest classification chamber available; its 70B is unusable. Model choice matters more here than anywhere else in the pool.",
       "host": "integrate.api.nvidia.com",
-      "url_vars": []
+      "url_vars": [],
+      "_trains_prior": "unknown",
+      "_trains_note": "RESOLVED 2026-08-23, conservatively. policy._block_note asked for exactly this: 'read NVIDIA's current NIM terms and resolve it; an unknown on a tier-1 chamber should be read as yes.' What the read actually found: NVIDIA's Technology Access ToU and the general privacy policy were both fetched and NEITHER answers the question -- there is no primary clause either way. Multiple independent secondary sources state the free hosted endpoints record inputs and outputs and use them to improve NVIDIA models, and that self-hosted NIM is the private option. A developer-forum answer confirms only the self-hosted half. So this is NOT a confirmed yes -- it is an unresolved unknown on a tier-1 chamber, which this file's own rule says to read as yes. The value starts with 'yes' so the training gate blocks it. Downgrade ONLY on a primary NVIDIA source.",
+      "blocked_on": [
+        "Training gate: trains_on_input reads as yes (see _trains_note). Was tier-1 on rev-classify until 2026-08-23."
+      ]
     },
     "google-aistudio": {
       "status": "needs_key",
@@ -392,6 +397,183 @@
       "notes": "THE STRATEGIC CHAMBER. Nothing leaves the machine, so this is the ONLY free route that can ever carry Class A - and Class A is 13 of 13 production loops. Every hosted chamber in this file is structurally locked out of those loops; this one is not. Blocked on install and the GPU-less quality ceiling, not on policy.",
       "host": "localhost:11434",
       "url_vars": []
+    },
+    "sambanova": {
+      "status": "needs_key",
+      "base_url": "https://api.sambanova.ai/v1",
+      "key_env": "SAMBANOVA_API_KEY",
+      "operator": "SambaNova Systems (Palo Alto, US)",
+      "jurisdiction": "US",
+      "trains_on_input": "no_per_vendor_claim",
+      "_trains_note": "NOT the same evidence class as cerebras/groq 'no_per_docs'. The claim 'SambaCloud never sees or collects any of your data or user prompts' comes from a SambaNova marketing page, not the Cloud EULA. The EULA itself was not read to that question. Treat as a vendor claim pending a ToS read; it passes the training gate today only because the gate tests for a leading 'yes'.",
+      "models": {
+        "Meta-Llama-3.3-70B-Instruct": {
+          "fit": [
+            "classify",
+            "extract",
+            "draft",
+            "reason"
+          ],
+          "quality_tier": 2,
+          "validated": false,
+          "_note": "Model id NOT fired on this box. Verify against cloud.sambanova.ai before enabling."
+        }
+      },
+      "limits": {
+        "rpm": 20,
+        "rpd": 20,
+        "tpd": 200000,
+        "verified": false,
+        "source": "Research sweep 2026-08-23 (WebSearch + vendor docs). Limits are PROVIDER-CLAIMED, not measured on this box."
+      },
+      "blocked_on": [
+        "No SAMBANOVA_API_KEY on this box.",
+        "rpd 20 is twenty requests PER DAY -- this is a spare-tyre chamber, not a lane. Do not place it above a chamber with real daily headroom.",
+        "Read the SambaCloud EULA and downgrade trains_on_input if the vendor claim is not in it."
+      ],
+      "host": "api.sambanova.ai",
+      "url_vars": [],
+      "class_ceiling": "B"
+    },
+    "ovh-ai-endpoints": {
+      "status": "needs_key",
+      "base_url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+      "key_env": "OVH_AI_TOKEN",
+      "operator": "OVHcloud (Roubaix, FR)",
+      "jurisdiction": "EU",
+      "trains_on_input": "unknown",
+      "_trains_note": "OVH is an EU cloud that markets GDPR/sovereignty hard, which makes a no-train posture likely -- but likely is not read. UNKNOWN until the AI Endpoints terms are read. Per policy._block_note, an unknown must not sit tier-1.",
+      "models": {
+        "Meta-Llama-3_3-70B-Instruct": {
+          "fit": [
+            "classify",
+            "extract",
+            "draft"
+          ],
+          "quality_tier": 2,
+          "validated": false,
+          "_note": "Model id NOT verified. OVH uses underscore-separated ids; confirm before enabling."
+        }
+      },
+      "limits": {
+        "rpm": 2,
+        "rpd": null,
+        "tpd": null,
+        "verified": false,
+        "source": "Research sweep 2026-08-23 (WebSearch + vendor docs). Limits are PROVIDER-CLAIMED, not measured on this box. 2 RPM is the anonymous/no-signup rate; an account may raise it."
+      },
+      "blocked_on": [
+        "No OVH_AI_TOKEN on this box.",
+        "trains_on_input is unknown -- resolve before this carries traffic.",
+        "2 RPM anonymous is below the pace of any current route."
+      ],
+      "notes": "The only EU-jurisdiction candidate found that is not already blocked on training (mistral is).",
+      "host": "oai.endpoints.kepler.ai.cloud.ovh.net",
+      "url_vars": [],
+      "class_ceiling": "B"
+    },
+    "huggingface-router": {
+      "status": "needs_key",
+      "base_url": "https://router.huggingface.co/v1",
+      "key_env": "HF_TOKEN",
+      "operator": "Hugging Face (New York, US) -- broker",
+      "jurisdiction": "US_BROKER",
+      "trains_on_input": "depends_on_downstream",
+      "_trains_note": "Same shape as openrouter-free: HF routes to third-party inference providers, so the training answer is whichever provider actually served the token. A broker cannot inherit a no-train guarantee it does not control.",
+      "models": {
+        "meta-llama/Meta-Llama-3.1-8B-Instruct": {
+          "fit": [
+            "classify",
+            "extract"
+          ],
+          "quality_tier": 3,
+          "validated": false
+        }
+      },
+      "limits": {
+        "rpm": null,
+        "rpd": null,
+        "tpd": null,
+        "verified": false,
+        "source": "Research sweep 2026-08-23 (WebSearch + vendor docs). Limits are PROVIDER-CLAIMED, not measured on this box. Credit-metered: ~$0.10/month of included credit, not a request cap."
+      },
+      "blocked_on": [
+        "No HF_TOKEN on this box (needs the 'Make calls to Inference Providers' permission).",
+        "Broker: needs a per-request downstream pin before it can carry anything, same condition openrouter-free carries.",
+        "$0.10/month of credit is a rounding error -- confirm it buys enough calls to matter."
+      ],
+      "host": "router.huggingface.co",
+      "url_vars": [],
+      "class_ceiling": "B"
+    },
+    "ollama-cloud": {
+      "status": "needs_key",
+      "base_url": "https://ollama.com/v1",
+      "key_env": "OLLAMA_API_KEY",
+      "operator": "Ollama (US)",
+      "jurisdiction": "US",
+      "trains_on_input": "unknown",
+      "models": {
+        "gpt-oss:20b": {
+          "fit": [
+            "classify",
+            "extract",
+            "draft"
+          ],
+          "quality_tier": 3,
+          "validated": false
+        }
+      },
+      "limits": {
+        "rpm": null,
+        "rpd": null,
+        "tpd": null,
+        "verified": false,
+        "source": "Research sweep 2026-08-23 (WebSearch + vendor docs). Limits are PROVIDER-CLAIMED, not measured on this box. Session/weekly limits are UNPUBLISHED -- that alone is a reason to keep it low-tier."
+      },
+      "blocked_on": [
+        "No OLLAMA_API_KEY on this box.",
+        "trains_on_input unknown.",
+        "Unpublished limits: a chamber whose ceiling cannot be read cannot be paced, and the cerebras _pace_note is what paying 429s to discover a ceiling looks like."
+      ],
+      "notes": "Distinct from local-ollama. That one is LOCAL/ceiling A because the weights run on this box; this is Ollama's HOSTED service and is ceiling B like any other vendor.",
+      "host": "ollama.com",
+      "url_vars": [],
+      "class_ceiling": "B"
+    },
+    "vercel-ai-gateway": {
+      "status": "needs_key",
+      "base_url": "https://ai-gateway.vercel.sh/v1",
+      "key_env": "VERCEL_AI_GATEWAY_KEY",
+      "operator": "Vercel (San Francisco, US) -- broker",
+      "jurisdiction": "US_BROKER",
+      "trains_on_input": "depends_on_downstream",
+      "models": {
+        "openai/gpt-oss-120b": {
+          "fit": [
+            "classify",
+            "extract",
+            "draft"
+          ],
+          "quality_tier": 2,
+          "validated": false
+        }
+      },
+      "limits": {
+        "rpm": null,
+        "rpd": null,
+        "tpd": null,
+        "verified": false,
+        "source": "Research sweep 2026-08-23 (WebSearch + vendor docs). Limits are PROVIDER-CLAIMED, not measured on this box. Renewing monthly credit rather than a request cap."
+      },
+      "blocked_on": [
+        "No VERCEL_AI_GATEWAY_KEY on this box.",
+        "Broker: downstream training posture is not Vercel's to promise.",
+        "base_url NOT verified against Vercel's current docs."
+      ],
+      "host": "ai-gateway.vercel.sh",
+      "url_vars": [],
+      "class_ceiling": "B"
     }
   },
   "routes": {
@@ -404,9 +586,6 @@
       "_cap_note": "1024 not 256: reasoning models (gpt-oss, Nemotron) burn the cap on hidden reasoning before writing a word, and a tight cap returns HTTP 200 with empty content.",
       "order": [
         [
-          "nvidia:meta/llama-3.1-8b-instruct"
-        ],
-        [
           "cerebras:gpt-oss-120b"
         ],
         [
@@ -415,8 +594,18 @@
         [
           "groq:llama-3.1-8b-instant",
           "github-models:openai/gpt-4.1-mini"
+        ],
+        [
+          "nvidia:meta/llama-3.1-8b-instruct"
+        ],
+        [
+          "sambanova:Meta-Llama-3.3-70B-Instruct",
+          "ovh-ai-endpoints:Meta-Llama-3_3-70B-Instruct",
+          "ollama-cloud:gpt-oss:20b",
+          "huggingface-router:meta-llama/Meta-Llama-3.1-8B-Instruct"
         ]
-      ]
+      ],
+      "_tail_note": "Last tier added 2026-08-23. Every member is needs_key and unvalidated, so today they are skipped with a note. Placed last on purpose: keying one changes the tail of the order, never the head."
     },
     "rev-extract": {
       "fit": "extract",
@@ -428,12 +617,17 @@
           "cerebras:gpt-oss-120b"
         ],
         [
+          "mistral:mistral-small-latest"
+        ],
+        [
           "nvidia:nvidia/llama-3.3-nemotron-super-49b-v1"
         ],
         [
-          "mistral:mistral-small-latest"
+          "sambanova:Meta-Llama-3.3-70B-Instruct",
+          "ovh-ai-endpoints:Meta-Llama-3_3-70B-Instruct"
         ]
-      ]
+      ],
+      "_tail_note": "Last tier added 2026-08-23. Every member is needs_key and unvalidated, so today they are skipped with a note. Placed last on purpose: keying one changes the tail of the order, never the head."
     },
     "rev-draft": {
       "fit": "draft",
@@ -452,8 +646,13 @@
         ],
         [
           "openrouter-free:meta-llama/llama-3.3-70b-instruct:free"
+        ],
+        [
+          "sambanova:Meta-Llama-3.3-70B-Instruct",
+          "vercel-ai-gateway:openai/gpt-oss-120b"
         ]
-      ]
+      ],
+      "_tail_note": "Last tier added 2026-08-23. Every member is needs_key and unvalidated, so today they are skipped with a note. Placed last on purpose: keying one changes the tail of the order, never the head."
     },
     "rev-reason": {
       "fit": "reason",
@@ -465,12 +664,17 @@
           "cerebras:gpt-oss-120b"
         ],
         [
+          "mistral:mistral-large-latest"
+        ],
+        [
           "nvidia:nvidia/llama-3.3-nemotron-super-49b-v1"
         ],
         [
-          "mistral:mistral-large-latest"
+          "sambanova:Meta-Llama-3.3-70B-Instruct",
+          "vercel-ai-gateway:openai/gpt-oss-120b"
         ]
-      ]
+      ],
+      "_tail_note": "Last tier added 2026-08-23. Every member is needs_key and unvalidated, so today they are skipped with a note. Placed last on purpose: keying one changes the tail of the order, never the head."
     },
     "rev-code": {
       "fit": "code",
@@ -486,8 +690,13 @@
         ],
         [
           "openrouter-free:qwen/qwen3-coder:free"
+        ],
+        [
+          "ollama-cloud:gpt-oss:20b",
+          "vercel-ai-gateway:openai/gpt-oss-120b"
         ]
-      ]
+      ],
+      "_tail_note": "Last tier added 2026-08-23. Every member is needs_key and unvalidated, so today they are skipped with a note. Placed last on purpose: keying one changes the tail of the order, never the head."
     },
     "rev-long": {
       "fit": "long-context",
@@ -500,5 +709,41 @@
         ]
       ]
     }
-  }
+  },
+  "denied_operators": {
+    "_comment": "Free providers found by the 2026-08-23 research sweep and deliberately NOT made chambers. Recorded so the next sweep does not re-litigate them. A provider absent from both this list and chambers{} simply has not been looked at.",
+    "z-ai-zhipu": {
+      "jurisdiction": "CN",
+      "why": "policy.deny_jurisdictions. GLM-4.x-Flash free tier."
+    },
+    "modelscope": {
+      "jurisdiction": "CN",
+      "why": "policy.deny_jurisdictions. Alibaba; also requires real-name verification."
+    },
+    "siliconflow": {
+      "jurisdiction": "CN",
+      "why": "policy.deny_jurisdictions. Also requires identity verification."
+    },
+    "cohere": {
+      "jurisdiction": "CA",
+      "why": "CA is not in policy.allow_jurisdictions. Independently disqualifying: the free tier is NON-COMMERCIAL use only, and every workload in this repo serves a business. That is a licence breach, not a rate limit."
+    },
+    "aion-labs": {
+      "jurisdiction": "IL",
+      "why": "IL is not in policy.allow_jurisdictions."
+    },
+    "llm7-io": {
+      "jurisdiction": "GB",
+      "why": "GB is not in policy.allow_jurisdictions and is not EU post-Brexit. Add GB to the allowlist deliberately at /board if it is ever wanted -- do not widen the gate by relabelling the chamber."
+    },
+    "kilo-code": {
+      "jurisdiction": "US",
+      "why": "US and plausible (200 req/hr), but operator, model set and training posture are all unread. Candidate for the next sweep, not this one."
+    },
+    "together-ai": {
+      "jurisdiction": "US",
+      "why": "Free-model availability could not be confirmed as a STANDING tier rather than trial credit. Unresolved, so not added."
+    }
+  },
+  "_research_note": "Sweep 2026-08-23. The structural finding is more useful than the chamber count: a no-credit-card free tier is very often funded BY the prompts, so 'free' and policy.block_if_trains_on_input=true are in direct tension. That is why this sweep added five chambers and made the pool SMALLER in practice -- resolving nvidia's unknown to yes took the last tier-1 chamber off rev-classify and left cerebras alone. The honest read is that the free lane's realistic ceiling is one or two genuinely-no-train vendors plus a local model, not a deep rotation."
 }

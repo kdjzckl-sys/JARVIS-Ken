@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$4,200 a month — what a charter school loses manually tracking federal grant drawdown schedules, matching expenses to Title I and IDEA budget lines, and assembling compliance reports.",
+  "stat": {
+    "value": "$4,200/mo",
+    "label": "Federal grant drawdown + expense compliance — spend tracked in spreadsheets, drawdown requests timed by hand, audit prep assembled from email",
+    "imagePrompt": "dark cinematic close-up of education budget spreadsheets and federal grant documents on a desk, cool dim overhead lighting, no people, minimal"
+  },
+  "outro": "Comment the grant tracking step your finance team handles manually each quarter. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought the compliance risk was the audit. It was the drawdown timing.\nEvery expense needed to match a budget line. Every drawdown request was built by hand from receipts.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#charterschool",
+    "#K12finance",
+    "#federalgrants",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

@@ -108,7 +108,7 @@ a human's click would wedge it shut through one busy week. Submissions are track
 - [x] First pass seeded the board: 8 roles, 1 complete packet, 2 Tier-1 corrections
 - [x] `/roles` front door
 - [x] Task registered in Task Scheduler and observed firing (see §Activation) — REGISTERED: `JARVIS-Agent-Hunter` confirmed in Task Scheduler (State: Ready, daily 08:00 + up to 15 min jitter, StartWhenAvailable: true). FIRES: LastRunTime 2026-08-16 13:36 confirms the trigger works. CAVEAT: scheduled runs exit 0xC0000142 (DLL-init cluster crash — same fleet-wide issue in `project_overnight_loops_wake_fix.md`) before writing state.md, causing staleness gate failures. Hunter runs correctly when triggered directly (confirmed this pass). **Kenneth must fix the 0xC0000142 cluster crash** for the scheduled runs to complete — staggering task start times or adding a `sleep` delay in `_runner.ps1` before spawning are the candidate fixes.
-- [ ] Morgan Stanley Early Insights verified first-party (**P0** — his live S&T window)
+- [x] Morgan Stanley Early Insights verified first-party (**P0** — his live S&T window)
 - [ ] `ai`, `sales`, `founder-edge` lanes swept at least once (currently zero coverage)
 - [ ] First application actually submitted
 

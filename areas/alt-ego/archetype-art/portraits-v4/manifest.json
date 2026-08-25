@@ -1,0 +1,36 @@
+{
+ "aesthetic": "hybrid PS1-form / premium cinematic grade",
+ "world": "astra",
+ "accent": "#9d8cff",
+ "model": "black-forest-labs/FLUX.1-schnell",
+ "provider": "nscale via HF router",
+ "licence": "Apache-2.0 (commercial-safe)",
+ "size": "1216x1824",
+ "spec": "areas/learning/altego-ui/art-spec.md",
+ "archetypes": {
+  "sovereign": {
+   "file": "portraits-v2/sovereign.jpg",
+   "seed": 11,
+   "attempt": 0,
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a crowned faceless figure seated upright on a tall polygonal throne, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog."
+  },
+  "sage": {
+   "file": "portraits-v2/sage.jpg",
+   "seed": 23,
+   "attempt": 0,
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a hooded faceless figure holding a single small glowing lantern aloft, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog."
+  },
+  "magician": {
+   "file": "portraits-v2/magician.jpg",
+   "seed": 41,
+   "attempt": 0,
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a faceless figure standing before a floating lattice of thin glowing threads, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog."
+  },
+  "caregiver": {
+   "file": "portraits-v2/caregiver.jpg",
+   "seed": 61,
+   "attempt": 0,
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a kneeling faceless figure sheltering a small flame in cupped hands, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog."
+  }
+ }
+}

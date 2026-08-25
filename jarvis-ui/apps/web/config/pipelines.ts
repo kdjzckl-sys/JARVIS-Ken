@@ -85,6 +85,23 @@ export interface Deal {
    */
   segment?: "corporate" | "franchisee" | "independent";
   brand?: string; // franchise brand when segment === "franchisee"/"corporate", else ""
+  /**
+   * Derived, display-only — the intent layer (`bin/intent/`, sidecar at
+   * areas/auctus/intent/scores.json), overlaid on the read path by
+   * lib/intentScores.ts and NEVER persisted to deals.json. Present only when
+   * signals scored the deal AND `qual.intent` was still the machine default;
+   * a human-set intent always wins and leaves these undefined.
+   */
+  intent_source?: "signals";
+  intent_surge?: number; // baseline-relative multiplier applied to the score
+  intent_signals?: number; // how many signals stand behind it
+  intent_top?: Array<{
+    type: string;
+    points: number;
+    age_days: number;
+    evidence: string;
+    source: string;
+  }>;
 }
 
 export interface DealsFile {

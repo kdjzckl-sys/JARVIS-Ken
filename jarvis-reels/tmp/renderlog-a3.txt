@@ -1,0 +1,6 @@
+[enqueue] rendering auctus-4-300-a-month-what-a-b601e1 …
+[stills] stat: generating "dark cinematic overhead of a stack of paper weig…"
+[stills] stat: failed — falling back to gradient
+[reels] rendering auctus reel → C:\Users\lionelke\Downloads\JARVIS\areas\reels\queue\auctus-4-300-a-month-what-a-b601e1\reel.mp4
+[reels] render failed (exit 4294963202)
+[enqueue] render failed — queued with status "render_failed"

@@ -12,9 +12,10 @@ closes: ""
 date_confidence: stated
 score: 79
 score_note: HRT's own page names his exact class band — "first and second-year students" — and the express-interest form is live TODAY, which is the entire action. Capped by edge fit (an HFT shop screens quantitative and CS aptitude, not founder track record) and by the fact that this is an interest registration, not an application, so it buys an option rather than a seat.
-apply_url: https://www.hudsonrivertrading.com/student-opportunities/
+apply_url: https://job-boards.greenhouse.io/hrttalentcommunity/jobs/3432773
 source_urls:
   - https://www.hudsonrivertrading.com/student-opportunities/
+  - https://job-boards.greenhouse.io/hrttalentcommunity/jobs/3432773
 lead_urls: []
 crm_link: ""
 packet: drafted
@@ -79,19 +80,35 @@ zero matches. **No ask generated; extro is 23 drafts deep unsent.**
 
 ## Packet
 
-**Time to submit: ~2 minutes. There is nothing to write.**
+> **⚠ CORRECTED 2026-08-24. This packet said "~2 minutes, no CV" for five passes and that is
+> not true of the route that actually works.** The correction is below; the old text is not
+> preserved because it was wrong, and the reasoning is in the Log.
 
-**Go to:** https://www.hudsonrivertrading.com/student-opportunities/ → find **Inside HRT** →
-**express interest.**
+**Time to submit: ~2 minutes IF the form lets you skip the resume upload. Otherwise it is
+blocked on the CV.**
 
-That is the entire action. No CV, no cover letter, no essays. The form registers him for
-notification when the 2027 Spring cycle opens.
+**Go to:** **https://job-boards.greenhouse.io/hrttalentcommunity/jobs/3432773** — HRT's **Campus
+Talent Community**, and tick the **"early student programs"** notification preference. HRT
+describes that preference as covering **"first or second year undergraduate students"**, which is
+why this is a real route onto the Inside HRT list rather than a generic mailing list.
 
-**Do this in the same sitting as the Jane Street Bridge signup.** They are the same action type,
-the same two minutes, and the same logic: these programmes publish no calendar, announce
-periodically to their list, and if you are not on the list you find out after it closed. **Four
-minutes total buys options on two top-tier firms in the lane where he currently has the least
-access.**
+**Why not the obvious link.** The student-opportunities page lists Inside HRT and links it at
+`/hrt-job/inside-hrt` — **and that path 404s on direct retrieval**, with and without a trailing
+slash. Per this board's own rule that is a fetch artifact and **not** evidence the programme is
+gone, so nothing was demoted; but it does mean the route this file previously gave was a
+navigation instruction pointing at a link that does not resolve.
+
+**The catch, stated rather than buried: the Talent Community form asks for a Resume/CV
+attachment.** Whether it is strictly mandatory could not be determined without submitting the
+form, and **hunter does not submit anything, ever.** If it lets you skip the upload, this is
+still two minutes. If it does not, this is blocked on the same un-hydrated CV that has blocked
+this board since 2026-07-13 — **42 days** — and it should be skipped rather than stared at.
+
+**Do the Jane Street Bridge signup in the same sitting.** That one was re-verified live today,
+has exactly five fields (*Email · First name · Last name · Region · Currently enrolled as a(n)…*)
+and **does not ask for a resume** — so it is the genuinely frictionless half of the pair. The
+shared logic is unchanged: these programmes publish no calendar, announce to their list, and if
+you are not on the list you find out after it closed.
 
 ### If the form asks for a one-liner, paste this
 
@@ -152,3 +169,6 @@ access.**
   program on that page naming first- and second-year students.** Four class gates on one page;
   the exception is an invitation, not an omission. Score held at **79**. Held in the queue as
   part of the 5-minute signup block.
+- 2026-08-24 - Re-verified LIVE first-party. **Eligibility unchanged, re-quoted verbatim: "Inside HRT is a three-day immersive program for first and second-year students."** The four-gates-on-one-page read re-confirmed for a fourth pass - SWE and Algo Dev Summer 2027 both **"For 2028 Grads"**, Explore HRT **"2028 graduates"**, full-time **"graduating from a bachelor's, master's, or PhD program in 2027"** - and Inside HRT remains the only listing naming first- and second-year students. Location re-confirmed **New York City**, Spring.
+- 2026-08-24 - **APPLY-URL PROBLEM FOUND HERE, and it is a partial one - stated honestly rather than papered over.** The board carried a *navigation instruction* ("go to `/student-opportunities/` and find the Inside HRT button"), not a URL at all, which is precisely the blind spot lesson les-00001 exists to close. The page's own Inside HRT href is **`/hrt-job/inside-hrt`** - and that path **404s on direct retrieval, with and without a trailing slash.** Per the standing board rule a 404 on a linked subpage is a fetch artifact, **not evidence the programme is gone**, and the parent page still lists it live; **held unchanged.**
+- 2026-08-24 - **A verified working first-party alternative WAS found: HRT's Campus Talent Community at `https://job-boards.greenhouse.io/hrttalentcommunity/jobs/3432773`** (301 redirect from the older `boards.greenhouse.io` host). It renders, it is live, and it carries an explicit **"early student programs"** notification preference described for **"first or second year undergraduate students"** - so it is a real route onto the Inside HRT notification list rather than a guess. **The honest cost: that form asks for a Resume/CV attachment.** The apply queue has described this item as "~2 min, no CV" for five passes. **That is no longer accurate for the route that actually works**, and the queue has been corrected rather than left flattering. Score unchanged at **79**.

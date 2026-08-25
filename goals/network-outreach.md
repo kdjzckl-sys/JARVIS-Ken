@@ -97,3 +97,12 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
 - **Sending** every drafted message. The loop fills the queue; the send verb is his.
 - Adding real event dates to `areas/network/alumni/events.md` — until a dated event exists,
   pirate works general first touches and does NOT invent an event name or date.
+- **Naming `entry: known` contacts.** Five+ weeks running, `0/120` contacts are `entry:
+  known` — every file is a cold `entry: sourced` stranger. By design (`areas/network/contacts/README.md`)
+  extro cannot fill this tier itself: no web enrichment, no inference, "the source is
+  Kenneth." Needs, per person: **name · `how_kenneth_knows` (one line) · why they
+  matter.** Six people, ~15 minutes, once — professors, a manager, teammates, anyone
+  already in his life worth tracking here. Drop it in `inbox.md` or say the names and
+  extro writes the files same pass. Flagged repeatedly in `areas/network/state.md`
+  (READ FIRST blocks 4 through 11) with no movement — moving it here so it's visible
+  without reading a 2,600-line run log.

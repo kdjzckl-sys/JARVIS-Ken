@@ -50,7 +50,10 @@ BASE_URLS = {
 #                                               thing on the box for classification
 DEFAULT_CHAIN = [
     ("cerebras", "gpt-oss-120b", "CEREBRAS_API_KEY"),
-    ("groq", "llama-3.3-70b-versatile", "GROQ_API_KEY"),
+    # ("groq", "llama-3.3-70b-versatile", "GROQ_API_KEY"),  <- REMOVED 2026-08-23,
+    # Ultron P1-4. This chain carries LIVE MEETING TRANSCRIPTS on every fast-lane
+    # turn, and it carried them to Groq on a known-compromised, unrotated key.
+    # Restore only after rotation, and only if the latency case still holds.
     ("mistral", "mistral-large-latest", "MISTRAL_API_KEY"),
     ("nvidia", "meta/llama-3.1-8b-instruct", "NVIDIA_API_KEY"),
 ]

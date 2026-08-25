@@ -301,12 +301,12 @@ def load_config(path: Path | str) -> Config:
             barge_in_enabled=bool(cv.get("barge_in_enabled", True)),
             barge_in_threshold=float(cv.get("barge_in_threshold", 0.08)),
             barge_in_sustain_ms=int(cv.get("barge_in_sustain_ms", 350)),
-            composer_provider=str(cv.get("composer_provider", "groq")),
-            composer_model=str(cv.get("composer_model", "llama-3.3-70b-versatile")),
-            composer_api_key_env=str(cv.get("composer_api_key_env", "GROQ_API_KEY")),
+            composer_provider=_require_provider(cv, "composer_provider", "converse.composer"),
+            composer_model=str(cv.get("composer_model", "")),
+            composer_api_key_env=_require_provider(cv, "composer_api_key_env", "converse.composer"),
             composer_base_url=str(
                 cv.get("composer_base_url")
-                or _PROVIDER_DEFAULTS.get(str(cv.get("composer_provider", "groq")), "")
+                or _PROVIDER_DEFAULTS.get(str(cv.get("composer_provider", "")), "")
             ),
         ),
         agents=_parse_agents(raw.get("agents", {})),
@@ -317,6 +317,30 @@ def load_config(path: Path | str) -> Config:
         http=_parse_http(raw.get("http", {})),
         aec=_parse_aec(raw.get("aec", {})),
     )
+
+
+
+class ProviderNotConfigured(ValueError):
+    """Raised when an inference path has no explicit provider configured.
+
+    Ultron P1-4 (2026-08-23). These fields used to default to groq +
+    GROQ_API_KEY. That meant deleting a line from config.yaml did not disable a
+    third-party path -- it silently moved traffic onto a known-compromised key.
+    A missing provider is now a startup error, because the failure this prevents
+    is invisible and the failure it causes is not.
+    """
+
+
+def _require_provider(src: dict, key: str, where: str) -> str:
+    val = str((src or {}).get(key, "") or "").strip()
+    if not val:
+        raise ProviderNotConfigured(
+            f"{where}.{key} is not set in config.yaml. It has no default: an "
+            f"unset inference provider used to fall back to groq, which is the "
+            f"exact silent-third-party-egress path Ultron P1-4 closed. Set it "
+            f"explicitly, or disable {where}."
+        )
+    return val
 
 
 _PROVIDER_DEFAULTS = {
@@ -333,7 +357,12 @@ def _parse_agents(raw: dict) -> dict[str, AgentEntry]:
     out: dict[str, AgentEntry] = {}
     for codename, body in (raw or {}).items():
         body = body or {}
-        provider = str(body.get("provider", "groq"))
+        # Documentation only -- Hermes owns model/provider/keys for these
+        # (see subagent_client.py). Defaulted to "" rather than a real provider:
+        # until 2026-08-23 this said "groq", which made an agent with no provider
+        # field read as a Groq agent in every dump and diagnostic. It never routed
+        # anywhere, but it made the config lie about where traffic went.
+        provider = str(body.get("provider", ""))
         out[codename] = AgentEntry(
             codename=codename,
             provider=provider,
@@ -349,11 +378,11 @@ def _parse_agents(raw: dict) -> dict[str, AgentEntry]:
 
 def _parse_orchestrator(raw: dict) -> OrchestratorSettings:
     raw = raw or {}
-    provider = str(raw.get("intent_provider", "groq"))
+    provider = _require_provider(raw, "intent_provider", "orchestrator")
     return OrchestratorSettings(
         intent_mode=str(raw.get("intent_mode", "hybrid")),
         intent_model=str(raw.get("intent_model", "llama-3.3-70b-versatile")),
-        intent_api_key_env=str(raw.get("intent_api_key_env", "GROQ_API_KEY")),
+        intent_api_key_env=_require_provider(raw, "intent_api_key_env", "orchestrator"),
         intent_base_url=str(raw.get("intent_base_url") or _PROVIDER_DEFAULTS.get(provider, "")),
         confirm_destructive=bool(raw.get("confirm_destructive", True)),
         intent_fallbacks=_parse_intent_fallbacks(raw.get("intent_fallbacks")),

@@ -28,12 +28,16 @@ the date is no longer a blind guess. See "Fall 2026 — the real calendar" below
    fall 2026 speaker series runs **6:00–7:00 p.m. in Bethany Hall Room 118**, and
    the taken dates are known. Four deconflicted Wednesday 6 p.m. slots are listed
    below. Kenneth picks one and confirms the fund can hold the room.
-2. **The audience number — still open, still blocking.** How many analysts and PMs
-   actually sit in the room? Every draft carries `[FILL: N]` because `pirate` will
-   not invent a headcount. The fund now has three *sourced* numbers to lean on
-   instead (**$155k AUM**, four CFA Research Challenge titles, 850 students/sem
-   through the trading room), so a draft is no longer naked without it — but the
-   headcount is the single line that makes the room feel real to an alum.
+**RESOLVED 2026-08-19 and removed from the needs list above: the audience number.** Fourteen runs asked
+Kenneth for the analyst headcount. This run went looking for it instead, and the honest answer is that it
+is not published: the fund's *Our Team* page has **never been captured by the Internet Archive**
+(`/hallstreetfund/staff/` 404s), no Seton Hall or fund page prints a member count, and the only figure on
+the open web is a contact-data vendor's estimate, which the gate does not accept. **Every draft in the CRM
+has been rewritten to stand without it** - on the fund's own published governance (equity long-only vs the
+S&P 500, $155,000 of the University endowment, **results reported to the Board of Regents biannually**) and
+on Stillman's own description of the room the fund meets in weekly (**12 Bloomberg terminal positions,
+capacity 30 students**, 850+ students a semester). See the 2026-08-19 block below. **Kenneth is no longer
+blocking this file on a number** - the one field still genuinely his is the date and the room, above.
 
 Every draft in the 2026-07-29 brief carries `[FILL: date]` and `[FILL: N]` as
 explicit placeholders. One find-and-replace each.
@@ -128,7 +132,10 @@ fill on their own.
 format: panel (single-firm alumni panel, 3-4 alumni + 1 moderator)
 duration: 45 min + 15 min informal
 location: Bethany Hall Room 118, 6:00-7:00 p.m. (Stillman's house format) — or Zoom
-audience: [FILL: N] Hall Street Fund analysts and PMs running a $155k live book
+audience: Hall Street Fund analysts and PMs running $155,000 of the University endowment,
+          equity long-only vs the S&P 500, reported to the Board of Regents twice a year; the fund
+          meets weekly in Stillman's 12-terminal, 30-seat Center for Securities Trading. HEADCOUNT
+          RETIRED 2026-08-19 - unpublished and no longer asked for
 need: 3 panelists + Kenneth or a Leadership Board member moderating
 confirmed: none yet — drafts I, J, L written; Reddy already has Draft B
 at risk: nothing structural. This format has already run at Seton Hall.
@@ -199,12 +206,28 @@ which now includes **Felbinger (San Francisco)**, Wright (Nashville) and Keller 
 format: panel (mixed-firm alumni panel, 3-4 alumni + 1 moderator) - Zoom or Bethany Hall 118
 duration: 45 min + 15 min informal
 location: Bethany Hall Room 118, 6:00-7:00 p.m., or Zoom - offer both, let them pick
-audience: [FILL: N] Hall Street Fund analysts and PMs running a $155k live book
+audience: Hall Street Fund analysts and PMs running $155,000 of the University endowment,
+          equity long-only vs the S&P 500, reported to the Board of Regents twice a year; the fund
+          meets weekly in Stillman's 12-terminal, 30-seat Center for Securities Trading. HEADCOUNT
+          RETIRED 2026-08-19 - unpublished and no longer asked for
 need: 3 panelists + Kenneth or a Leadership Board member moderating
-confirmed: none. SEND LIST RE-RANKED 2026-08-15, STILL FOUR - AO (Potter, FIRST CHAIR),
-           AK (Belfatto, second), W (Grier), Q (Kruse). X (Kelly) moves to the judge lane.
-           Drafts P, R, T, Y, AB, AC remain written and are NOT Nov 4 asks. NOTHING SENT.
-           The Aug 12 send date passed 2026-08-12 with zero sends; AO and AP are dated Aug 17.
+confirmed: none. SUPERSEDED 2026-08-24 - LIST LENGTHENED TO FIVE, see the 2026-08-24 block below.
+           (historical) LIST UNCHANGED AT FOUR, RE-DATED AGAIN 2026-08-22 - AO (Potter, FIRST CHAIR,
+           send Mon 2026-08-24), AK (Belfatto, second, send Wed 2026-08-26), W (Grier, third,
+           send Wed 2026-08-26), Q (Kruse, fourth, send Wed 2026-08-26). AP (Redhead, re-engage)
+           sends Mon 2026-08-24. TWO ALTERNATES, NOT FIVE INVITES: (1) Paul E. D'Andrea '86,
+           Morgan Stanley & Co. LLC, designated 2026-08-19; (2) Chris Saltaformaggio, Managing
+           Director and Portfolio Manager, NYL Investors, Co-Head of the Flatiron CLO platform,
+           designated 2026-08-22 - an ACTIVE buy-side credit PM in New York, seat off an SEC
+           filing dated 30 April 2026. Each takes a vacated chair and their drafts (AT, AW) are
+           rewritten as panel asks at that point.
+           X (Kelly) is in the judge lane. Drafts P, R, T, Y, AB, AC remain written and are NOT
+           Nov 4 asks. NOTHING SENT. Three send dates lapsed before this run re-dated them:
+           Aug 12 on the four-name batch, Aug 17 on AO and AP.
+audience UPDATE 2026-08-19: the [FILL: N] headcount is RETIRED. Use the room and the governance
+           instead - $155,000 of the University endowment, equity long-only vs the S&P 500,
+           results reported to the Board of Regents twice a year, worked out of Stillman's
+           12-terminal / 30-seat Center for Securities Trading.
 run of show: 6:00 welcome / 6:05-6:50 moderated panel / 6:50-7:00 open audience questions /
              7:00-7:15 small-group networking - lifted from Seton Hall's own 14th Annual
              Murray Leadership Forum brochure, so it is the house structure, not a guess.
@@ -241,6 +264,315 @@ the missing date; it is the correct ask until the date exists.
 
 **The unblocking action is unchanged and is Kenneth's: confirm one Wednesday and the room, and give
 one headcount.** Until then no draft in this lane may harden.
+
+## 2026-08-24 — THE BINDING CONSTRAINT, in one line
+
+**Nov 4 is 72 days / 10.3 weeks out, needs 3 panelists, has 0 confirmed and 0 invites sent — eleventh
+consecutive run — BUT for the first time in four runs NOTHING HAS LAPSED: AO (Potter, first chair),
+AP (Redhead) and AU (the internal Finance-department ask) are dated Mon 2026-08-24, and today IS
+Monday 2026-08-24.** The send verb belongs to Kenneth and today is the day it was scheduled for.
+
+**That is the whole difference between this run and the last three, and it is worth stating precisely.**
+The 08-19 run re-dated six expired asks; four of them expired again within seventy-two hours; the 08-22
+run re-dated those four to today. **The treadmill stops if and only if Kenneth sends today.** If Aug 24
+passes with nothing sent, the 08-22 instruction stands and should be executed rather than softened:
+**stop writing panel invites for Nov 4 and move the whole roster to the judged pitch round**, which
+needs one yes instead of three and has no date to miss.
+
+### THE NOV 4 LIST IS LENGTHENED — four to five — for the first time in eight runs
+
+```
+### Hall Street Fund - Markets Alumni Panel - Wed Nov 4, 2026
+format: panel (mixed-firm alumni panel, 3-4 alumni + 1 moderator) - Zoom or Bethany Hall 118
+duration: 45 min + 15 min informal
+location: Bethany Hall Room 118, 6:00-7:00 p.m., or Zoom - offer both, let them pick
+audience: Hall Street Fund analysts and PMs running $155,000 of the University endowment,
+          equity long-only vs the S&P 500, reported to the Board of Regents twice a year; the fund
+          meets weekly in Stillman's 12-terminal, 30-seat Center for Securities Trading.
+          HEADCOUNT RETIRED 2026-08-19 - unpublished and no longer asked for
+need: 3 panelists + Kenneth or a Leadership Board member moderating
+confirmed: none. LIST LENGTHENED TO FIVE 2026-08-24 -
+           AO (Potter, FIRST CHAIR, send Mon 2026-08-24 = TODAY)
+           AK (Belfatto, second, send Wed 2026-08-26)
+           W  (Grier, third, send Wed 2026-08-26)
+           Q  (Kruse, fourth, send Wed 2026-08-26)
+           AY (FERRARO, FIFTH, send Wed 2026-08-26) <- NET-NEW, sourced and drafted this run
+           AP (Redhead, re-engage) sends Mon 2026-08-24.
+           TWO ALTERNATES, unchanged: (1) Paul E. D'Andrea '86, Morgan Stanley & Co. LLC
+           (designated 2026-08-19); (2) Chris Saltaformaggio, MD and PM, NYL Investors, Co-Head
+           of the Flatiron CLO platform (designated 2026-08-22). Each takes a vacated chair and
+           their drafts (AT, AW) are rewritten as panel asks at that point.
+           X (Kelly) is in the judge lane. Drafts P, R, T, Y, AB, AC remain written and are NOT
+           Nov 4 asks. NOTHING SENT.
+run of show: 6:00 welcome / 6:05-6:50 moderated panel / 6:50-7:00 open audience questions /
+             7:00-7:15 small-group networking - lifted from Seton Hall's own 14th Annual
+             Murray Leadership Forum brochure, so it is the house structure, not a guess.
+at risk: nothing structural - THREE independent Seton Hall panel precedents exist, plus the
+         seven-edition Stillman Virtual Panel Series on Advancement's recordings page. The only
+         real risk is elapsed time: 72 days, eleven runs, zero invites out.
+```
+
+**Why the eight-run refusal to lengthen is reversed, in one paragraph.** The refusal was "a longer
+list has never moved a date with zero sends against it," and the reasoning stands. What changed is the
+premise — that every additional name would be the same *kind* of name. **Joseph W. Ferraro III '94 is
+President of MIAX Products and SVP / Deputy General Counsel of Miami International Holdings (NYSE:
+MIAX), headquartered in Princeton, New Jersey.** The four existing invitees all sit on the buy or sell
+side of a trade. **He sits on the venue** — he is currently managing index-product relationships and
+building out a Bloomberg equity index derivatives franchise, with MIAX Futures set to launch futures
+on the Bloomberg 500 Index. That is tier 5 on the target list, **the band this file's own brief calls
+"under-asked and often more willing to say yes,"** and it is the one answer to "what is your job" that
+nobody else on the roster can give. He is also NJ-local, and his title is dated **10 November 2025** —
+the freshest firm-side seat on the Nov 4 list, fresher than Grier's, whose current Bay Crest title is
+not published anywhere.
+
+**The bar for a sixth name is now explicit: a seat nobody on the list already occupies.** Seniority
+alone does not qualify. Another sell-side sales seat does not qualify.
+
+### Two things this run found that make every INTERNAL ask stronger — fold them into AA, AE, S, AU and AV
+
+The Seton Hall Magazine archive, swept in full this run, establishes three checkable facts that none
+of the five internal drafts currently cites:
+
+1. **The Trading Room Advisory Board is not a new idea being proposed to the Finance department — it
+   has existed since the Center's founding and the University's own magazine has been photographing it
+   since 2005.** Summer 2004 names the Center's Advisory Committee ("Stillman alumni and friends…
+   bringing realism to the design of the Trading Room and the curriculum"); Winter 2006 and Summer 2006
+   both name "Trading Room Advisory Board members" attending Center events. **Draft AU, which asks the
+   department for that committee's roster, should say this.** It converts the ask from "does this exist"
+   to "we know it exists, please send the list."
+   Sources: `blogs.shu.edu/magazine/files/2011/01/2006-summer-magazine.pdf` · `.../summer2004.pdf`
+2. **Stillman rang the NASDAQ closing bell on 31 October 2005** for the Center's first anniversary,
+   broadcast on CNBC, with students, faculty, alumni and Trading Room Advisory Board members present
+   (Kos Pharmaceuticals sponsored it; **Robert Baldini '53**, then a Regent, secured it).
+3. **Stillman won the NYSSA Investment Research Challenge in 2006 AND 2007** — the only school to win
+   it twice at that point — beating Columbia, Yale, NYU, Rutgers and Fordham, and **rang the NYSE
+   opening bell on 2 May 2006.** This sits alongside the CFA Institute Research Challenge record
+   already in this file (New York Local Finals wins; global final in Prague).
+
+**Why #3 matters for an invite and not just for pride:** every panel and judge draft in this CRM has
+had to sell an *unscheduled* event to a stranger on the strength of one Cboe talk. "Stillman students
+won the NYSSA Investment Research Challenge twice and rang the NYSE opening bell" is a second,
+independent, checkable piece of evidence that this room does equity research at a level worth an
+alum's evening. **It may be said. What may NOT be said is that the Hall Street Fund won it** — the
+magazine credits the Stillman School, and the fund is a different body.
+
+### A NEW HARVEST TARGET, and it is the warmest population this file has ever identified
+
+Seton Hall Magazine, Summer 2006, names the five students on that winning team: **Mark Stodden,
+Matthew Walters, Yvonne Huang, Brad Muller and David Meisner.** A second five-person roster exists for
+the 2007 win and its names are not printed.
+
+**None of them clears the verification gate** — the magazine attaches no class years to them, and the
+one tempting FINRA candidate (a Matthew Walters at Susquehanna Financial Group in New York, right
+vintage, right city) has **nothing linking it to Seton Hall**, so the merge is refused. All five are in
+`unverified.md`.
+
+**The unblocking action is one email and it is Kenneth's, and it should be added to Draft AU:** ask the
+CFA Research Challenge faculty advisor or the Finance department to name the 2006 and 2007 NYSSA teams.
+**That single reply could convert up to ten twenty-year markets careers belonging to people who won an
+equity-research competition wearing Seton Hall's name.** No cold-sourcing pass this file has ever run
+has had that expected value.
+
+### Unchanged and unactioned
+
+1. **The internal-routing lane still stands at FIVE written asks and ZERO sent** — AA (Advancement,
+   Dorothy Lee), AE (CIE, Susan Scherreik), S (Associate Dean Mark Schild), AU (Finance department /
+   trading-room advisory committee), AV (the Stillman Panel series). **Thirteen runs.** Between them
+   they would convert twenty-plus fully-sourced senior names and could fill both the panel and the
+   judge lane from a single reply. **It remains the largest unrealised asset in this CRM.**
+2. **The judge lane now holds ELEVEN written invitations and none has been sent** — Z, AD, AF, AH, AI,
+   AJ, AM, AT, **BA (new this run — Brian C. Joho, M.B.A. '98, Pershing LLC, Jersey City)**, plus X and
+   the AE internal route. It needs **one** yes.
+3. **`[FILL: N]` remains retired, not filled.** Still the correct outcome.
+4. **The Formstack recordings form is still Kenneth's, and still two minutes.** Seven rosters of alumni
+   who have already said yes to an unpaid Seton Hall virtual panel sit behind one form submission at
+   `setonhall.formstack.com/forms/stillman_alumni_recordings`.
+
+
+## 2026-08-22 — THE BINDING CONSTRAINT, in one line
+
+**Nov 4 is 74 days / 10.6 weeks out, needs 3 panelists, has 0 confirmed and 0 invites sent — TENTH
+consecutive run — and FOUR MORE send dates lapsed in the three days since the last pass: AO (Potter,
+first chair), AP (Redhead), AU (the internal Finance-department ask) and AL (Sanbower) were all dated
+Wed 2026-08-19 and today is Sat 2026-08-22.** The send verb belongs to Kenneth and it has not been
+used.
+
+**Read that failure precisely, because it is not the same failure as the first nine runs.** Nine runs
+reported "nothing sent." This one reports something worse and more fixable: **the file re-dated six
+expired asks on Aug 19 and four of them expired again within seventy-two hours.** The re-dating is
+not the fix. It is the symptom being managed.
+
+### What this run did about it
+
+**1. Re-dated the four, and compressed the calendar convention rather than preserving it.**
+
+| Draft | Was | Now |
+|---|---|---|
+| **AO — Potter, Nov 4 FIRST CHAIR** | 2026-08-19 (lapsed) | **Mon 2026-08-24** |
+| **AP — Redhead, re-engage** | 2026-08-19 (lapsed) | **Mon 2026-08-24** |
+| **AU — INTERNAL, Finance dept / trading room advisory committee** | 2026-08-19 (lapsed) | **Mon 2026-08-24** |
+| **AL — Sanbower '15** | 2026-08-19 (lapsed) | **Wed 2026-09-02** |
+| AO2 / AP2 follow-ups | 2026-09-02 | **Wed 2026-09-09** |
+| AK Belfatto · W Grier · Q Kruse | Wed 2026-08-26 | **unchanged** |
+
+**The Monday is deliberate.** Every send date in this file has been a Wednesday because the first one
+was. That is a habit, not a rule, and at 74 days out it was costing two days per re-dating to keep.
+**AO and AP go Monday; the AK/W/Q batch stays Wednesday.** The anchor-first sequence survives at a
+two-day gap instead of a seven-day one.
+
+**2. Nov 4 gets a SECOND ALTERNATE. The invite list is still four.**
+
+Seven runs have refused to lengthen it. That refusal stands — a longer list has never moved a date
+with zero sends against it. But **four chairs behind one alternate is a thin bench**, and this run
+surfaced a better-matched second: **Chris Saltaformaggio — Managing Director and Portfolio Manager,
+NYL Investors, and Co-Head of the Flatiron CLO platform.** An *active* buy-side credit PM in New York,
+seat printed in an SEC filing dated 30 April 2026. Draft AW asks him for a 30-minute Zoom; **if a
+chair vacates, AW is rewritten as a panel ask.** He is not a fifth invite.
+
+**3. Wrote the FIFTH internal door — and it is the first internal ask aimed at the event itself.**
+
+AA, AE, S and AU all ask an office for a **roster**. **None of them asks anyone to run the event.**
+
+Advancement's on-demand library was re-read in full this run and is **live and unchanged**. The Seton
+Hall Alumni Association has produced and recorded **seven Stillman alumni panels**: Accounting,
+Entrepreneurship, Sports Industry, **Women In Business**, **Wealth Management**, Marketing, and
+Healthcare & Pharma. The Women in Business edition was **moderated by Dean Strawser** himself.
+Source: https://advancement.shu.edu/connect/past-recordings.html (retrieved 2026-08-22)
+
+**Seven professions and not one of them is the trading floor.** Wealth Management is the closest and
+it is a different job. **Draft AV asks the office that already manufactures this product to
+manufacture the eighth edition, on markets**, with the fund supplying the audience, the moderator and
+the questions — and offering to hand over a shortlist of alumni currently on desks in New York.
+
+Why this ranks above a fifth cold name, in one line: **a panel produced by the Alumni Association is
+an invitation an alum receives from the University, not from a nineteen-year-old** — and the series
+already has a production process, a recording pipeline, and a list of alumni who have said yes to
+this exact format seven times.
+
+**Three degradations, each smaller than the last:** co-produce it → let the fund run it under the
+Stillman Panel name → just name whoever produced the Wealth Management edition. The last one is free.
+
+**The internal-routing lane now stands at FIVE written asks and ZERO sent — AA (Advancement, Dorothy
+Lee), AE (CIE, Susan Scherreik), S (Associate Dean Mark Schild), AU (Finance department), AV (the
+Stillman Panel series). Twelve runs. Between them they would convert nineteen fully-sourced senior
+names and could fill both the panel and the judge lane from a single reply.**
+
+### Unchanged and unactioned
+
+1. **Nothing has been sent, for the tenth consecutive run**, and the file has now demonstrated that
+   its own re-dating discipline decays inside a week. If Aug 24 passes without a send, the honest
+   next step is not another re-dating — it is to stop writing panel invites for Nov 4 and move the
+   whole roster to the judged pitch round, which needs one yes instead of three and has no date to
+   miss.
+2. **The judge lane holds eight written invitations and none has been sent** (Z, AD, AF, AH, AI, AJ,
+   AM, AT — plus X in the same lane).
+3. `[FILL: N]` remains **retired, not filled**, and that is still the correct outcome.
+
+## 2026-08-19 — THE BINDING CONSTRAINT, in one line
+
+**Nov 4 is 77 days / 11.0 weeks out, needs 3 panelists, has 0 confirmed and 0 invites sent — ninth
+consecutive run — and THREE send dates have now lapsed: Aug 12 on the four-name panel batch, Aug 17 on
+Drafts AO and AP.** The send verb belongs to Kenneth and it has not been used.
+
+**What this run did about it, stated plainly: it stopped the file manufacturing expired asks.** Six
+drafts carried send dates in the past. All six are re-dated to real upcoming Wednesdays and their seats
+were re-verified against live sources this morning, so a send this week asserts only what is currently
+true. The full re-dating table is in `pipeline.md`. The short version:
+
+| Draft | Was | Now |
+|---|---|---|
+| **AO — Potter, first chair** | 2026-08-17 (lapsed) | **2026-08-19, today** |
+| **AP — Redhead, re-engage** | 2026-08-17 (lapsed) | **2026-08-19, today** |
+| **AK Belfatto · W Grier · Q Kruse** | 2026-08-12 (lapsed) | **2026-08-26** |
+| AI Raghavan · AF Roche · AJ Catalano (judge lane) | 2026-08-19, conditional | **2026-09-02**, same condition |
+| X Kelly (judge lane, off Nov 4) | 2026-08-12 (lapsed) | **2026-09-16** |
+
+**The Nov 4 list is UNCHANGED at four and now has an alternate.** Potter (first chair), Belfatto, Grier,
+Kruse. **Paul E. D'Andrea '86** — Morgan Stanley & Co. LLC, FINRA-active since October 1987, published by
+Seton Hall in 2000 as a VP in the equity division of capital markets at Salomon Smith Barney and before
+that assistant VP of **sales trading** — is the **designated alternate**. He is not a fifth invite. If
+Potter or Belfatto declines, his Draft AT is rewritten as a panel ask and he takes the vacated chair.
+**That is the first time this file has had a replacement rather than a longer list**, and it is the
+correct answer to seven runs of refusing to lengthen the roster: the risk was never that the list was
+short, it was that a single decline emptied a chair with no bench behind it.
+
+## 2026-08-19 — `[FILL: N]` IS RETIRED AFTER FOURTEEN RUNS. It is not knowable, and it is not needed.
+
+Fourteen consecutive runs recorded the analyst headcount as the one blocking field and asked Kenneth for
+it. **This run went and looked for it instead of asking again.**
+
+**It is not published.** The Hall Street Fund's own site carries an *Our Team* page in its navigation.
+The Internet Archive has **never captured that page** — the only attempt (`/hallstreetfund/staff/`,
+2025-04-10) returns 404 — and every page that *is* captured prints no roster and no member count. The
+only headcount anywhere on the open web is a contact-data vendor's "24 employees," which is an
+aggregator's estimate and is not an acceptable source under the gate.
+
+**And it is no longer needed, because the fund's own material carries four claims that do the same job
+better.** All four are checkable, all four describe the institution rather than the turnout:
+
+| Claim | Source | May a draft say it? |
+|---|---|---|
+| The SMIF is an **equity, long-only fund benchmarked on the S&P 500**; the capital is **part of the Seton Hall University endowment**; **results are reported to the Board of Regents biannually** | the fund's own portfolio page | **Yes — and this is the single most useful sentence found for this file since the Cboe precedent** |
+| **$155,000** AUM, "a gift of The Stillman School of Business and the University Endowment Board" | the fund's own home page | **Yes** |
+| The Investment Club **meets weekly in the Center for Securities Trading and Business Analytics** — fifth floor of Jubilee Hall, **12 dedicated Bloomberg terminal positions, total room capacity 30 students** | Stillman's own Center pages | **Yes.** This sizes the room honestly without inventing the turnout |
+| **850+ students a semester** use the room, including **500+ finance majors**; Seton Hall CFA Research Challenge teams have made the Final Four **14 times in 17 years** | Stillman | **Yes** |
+| Hall Street Fund **members are trained in equity research through a workshop ladder**, and those who demonstrate capability are appointed to the **Fund Leadership Board**; portfolio managers enrol in **BFIN 1004 / BFIN 1005** | the fund's own home page | **Yes** — this is the structure an alum is being asked to address |
+| **How many analysts will be in the room on Nov 4** | **unpublished, and unreachable without Kenneth** | **No. No draft in this file asks for it any more** |
+
+Sources: https://web.archive.org/web/20240620153301id_/https://blogs.shu.edu/hallstreetfund/ ·
+https://web.archive.org/web/20250410001311id_/https://blogs.shu.edu/hallstreetfund/__trashed/ ·
+https://www.shu.edu/trading/about.html · https://www.shu.edu/trading/index.html ·
+https://www.shu.edu/business/news/expansion-of-the-stillman-school-trading-room.html
+
+**Why "reported to the Board of Regents biannually" outranks a headcount.** A headcount answers "will
+anyone show up." That sentence answers "does this matter," and it is the harder question. It also lands
+on a governance chain that three names in `pipeline.md` are personally attached to — **Henry D'Alessandro
+is Chair of the Board of Regents**, and **Mary Pat Christie** and **Matthew Wright** are Regents. An
+invite that tells an alum the students' results go to the Regents twice a year is not describing a club.
+
+**All three drafts that still carried `[FILL: N]` in their message bodies have been rewritten.** The
+placeholder now appears in zero message bodies across the whole CRM. It survives in this file only as a
+record of a field that was carried for fourteen runs and then **retired rather than filled** — which is
+the correct outcome for a blocker that no amount of sourcing was ever going to clear.
+
+## 2026-08-19 — THE FOURTH INTERNAL DOOR IS NOW A WRITTEN ASK (Draft AU)
+
+`events.md` flagged on 2026-08-15 that the **Stillman trading room advisory committee** is the cheapest of
+the four internal doors — a one-email ask, to a roster that is markets-selected by construction and
+attached to the fund's own physical room. **It was flagged and not written. It is now written.**
+
+**Draft AU** goes to the **Chair of the Department of Finance and the fund's faculty advisor**, copied to
+the dean's office, and asks for the committee's membership. It cites Potter's own published statement
+that he sits on it. Kenneth takes the addresses off the live Seton Hall directory; `pirate` has recorded
+none and constructed none.
+
+**It carries its own fallback, which is the point.** If the roster is not something the department
+circulates, the ask degrades to "forward this to the committee chair" or "name the two or three members
+who have spoken to students before" — and a one-line no is explicitly invited.
+
+**It is sent whether or not Potter replies**, and the two do not conflict: one is an alum being asked for
+an evening, the other is a department being asked for a list. The committee route also survives a Potter
+decline, which the Nov 4 roster currently does not.
+
+**The internal-routing lane now stands at four written asks and zero sent** — AA (Advancement, Dorothy
+Lee), AE (CIE, Susan Scherreik), S (Mark Schild, Associate Dean), AU (Finance department). Between them
+they would convert **eighteen** fully-sourced senior names and could fill the judge lane several times
+from a single reply. **That is the largest unrealised asset in this CRM and it has been for eleven runs.**
+
+## 2026-08-19 — A NEW SOURCING SURFACE: SEC fund prospectuses (485BPOS / 497 / 497K)
+
+Recorded here as well as in `pipeline.md` because it changes what the next run should do with its time.
+EDGAR full-text search returns **portfolio-manager biographies that name the university**, in filings
+dated to the month. It is the exact mirror of the Seton Hall Magazine archive — the magazine gives a
+**class year on a dead seat**, a prospectus gives a **live seat with no year** — and pairing them is the
+two-sided rule with both halves coming from primary documents for the first time.
+
+One pass produced **three PGIM portfolio managers in Newark, twenty minutes from campus**: Rory Cummings
+'05 (verified and drafted), **Johnny Mak** and **Edward J. Lithgow, CFA** (both blocked on class year, and
+both now the best-sourced rows in `unverified.md` — a 2026 filing beats any Seton Hall page for freshness).
+
+**Restrict future work to `485BPOS`, `497` and `497K`.** `N-CSR` and `10-K` hits on "Seton Hall
+University" are overwhelmingly municipal-bond issuer references, not people.
 
 ## 2026-08-15 — THE BINDING CONSTRAINT, in one line
 
@@ -521,7 +853,8 @@ Three things to hold together:
 format: pitch-judging (1-2 external alumni judges, remote)
 duration: 30 min
 location: Zoom
-audience: [FILL: N] Hall Street Fund analysts pitching names into a $155k live book
+audience: Hall Street Fund analysts pitching names into $155,000 of the University endowment,
+          reported to the Board of Regents twice a year. HEADCOUNT RETIRED 2026-08-19
 need: 1 judge (2 is better - the analysts get a disagreement to watch)
 confirmed: none - Drafts Z, AD, AF, AH written, plus AE to Stillman's CIE. NOTHING SENT.
 at risk: almost nothing. No room, no date negotiation, no travel, no prep for the judge.
@@ -877,7 +1210,10 @@ Two consequences:
 ### Hall Street Fund — Endowment Allocation Session — Wed Oct 14 or Wed Nov 4, 2026
 format: Zoom speaker (the alum is in Nashville — on-campus was never available)
 duration: 30-45 min + Q&A
-audience: [FILL: N] Hall Street Fund analysts and PMs running a $155k live book
+audience: Hall Street Fund analysts and PMs running $155,000 of the University endowment,
+          equity long-only vs the S&P 500, reported to the Board of Regents twice a year; the fund
+          meets weekly in Stillman's 12-terminal, 30-seat Center for Securities Trading. HEADCOUNT
+          RETIRED 2026-08-19 - unpublished and no longer asked for
 need: 1 speaker
 confirmed: none — Draft M written, not yet sent
 at risk: nothing. Single speaker, cheapest realistic format, no room booking required.
@@ -943,7 +1279,8 @@ Colloquium agenda is worth reading each February.
 format: pitch-judging (1 external alumni judge, remote)
 duration: 30 min
 location: Zoom
-audience: [FILL: N] Hall Street Fund analysts pitching names into a $155k live book
+audience: Hall Street Fund analysts pitching names into $155,000 of the University endowment,
+          reported to the Board of Regents twice a year. HEADCOUNT RETIRED 2026-08-19
 need: 1 judge
 confirmed: none - Draft Z written, not yet sent
 at risk: almost nothing. No room, no date negotiation, no travel, no prep for the judge.

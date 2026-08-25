@@ -1,0 +1,11 @@
+# Auctus outbound suppression list — do not contact.
+#
+# One lowercase email address per line. Everything after '#' is a comment.
+# The send gate REQUIRES this file to exist; if it is missing, every batch is
+# denied (a missing list cannot prove a recipient has not opted out).
+#
+# Add an address with:
+#   python bin/outbound/send_gate.py suppress someone@example.com --reason "unsubscribed"
+#
+# CAN-SPAM requires honoring an opt-out within 10 business days. Never remove an
+# address from this list without a written request from that address.

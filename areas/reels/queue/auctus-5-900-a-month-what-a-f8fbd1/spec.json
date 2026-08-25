@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$5,900 a month — what a marina operator spends reconciling slip rental invoices against winterization and haul-out service tickets before season-end billing.",
+  "stat": {
+    "value": "$5,900/mo",
+    "label": "Slip rental vs. service-ticket reconciliation — haul-out, storage, and winterization charges matched to each slip before the season-end invoice ships",
+    "imagePrompt": "dark cinematic wide shot of empty boat slips and a stack of service tags on a dock cleat at dusk, still water, no faces, minimal"
+  },
+  "outro": "Comment the last season-end invoice your office had to hold for a missing service ticket. I'll send the slip-match rule, the missing-ticket trigger, and the agent that runs it. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a seasonal staffing problem. They had a reconciliation seam.\nThe boats got hauled and stored fine — the service tickets and the slip invoices just lived in two different systems until someone matched them by hand.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#marina",
+    "#hospitality",
+    "#seasonalbusiness",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

@@ -2,8 +2,8 @@
 title: Containment Verification
 type: concept
 created: 2026-07-01
-last_updated: 2026-07-01
-sources: [2026-07-01-containment-verification-ai-safety-guarantees-independent-of, 2026-08-04-labguard-grounding-natural-language-laboratory-rules-into-ru]
+last_updated: 2026-08-24
+sources: [2026-07-01-containment-verification-ai-safety-guarantees-independent-of, 2026-08-04-labguard-grounding-natural-language-laboratory-rules-into-ru, 2026-08-19-efficient-dynamic-shielding-for-parametric-safety-specificat, 2026-08-24-aid-guard-stateful-authorization-for-delegated-agent-effects]
 tags: [ai-safety, formal-verification, agentic-frameworks]
 status: stub
 ---
@@ -36,9 +36,29 @@ For [[auctus-systems-and-ops]]: any multi-agent client deliverable operates via 
 
 Containment verification assumes safety requirements are already expressed in a form amenable to formal reasoning. LabGuard (arXiv:2606.31045, paper #57 in the JARVIS cluster) fills the gap upstream: it compiles human-authored natural-language safety rules (SOPs, manuals, protocols) into a typed executable intermediate representation (LabGuard-IR) before deploying them as runtime monitors at the controller boundary. The two complement each other: NL compilation is the specification input layer; containment verification is the proof layer that the resulting boundary policy holds for all model actions. See [[nl-runtime-safety-compilation]].
 
+## Adjacent runtime-adaptive enforcement axis
+
+[[dynamic-safety-shielding]] (arXiv:2505.22104v2, paper #87 in the JARVIS cluster) extends the safety-stack thread to address specification evolution at runtime. Containment verification assumes a stable specification — the boundary policy is verified against a fixed set of safety requirements. Dynamic shielding addresses the orthogonal problem: when the safety specification itself changes at runtime (new obstacles discovered, compliance rules updated, environment reveals new constraints), it enables sub-second online adaptation without recomputation by exploiting maximal permissiveness of standard safety shields. The two are complementary:
+
+- **Containment verification** (this page): structural proof that the framework boundary enforces safety for all model actions, for a fixed specification
+- **Dynamic shielding**: efficient online adaptation when the specification changes, without requiring full shield recomputation
+
+For JARVIS: the two mechanisms cover orthogonal risks. Containment verification closes the path where a misaligned model violates a known safety specification. Dynamic shielding closes the path where the safety specification itself evolves after deployment. A complete safety layer needs both.
+
+## Effect-lifecycle binding layer (fourth source)
+
+[[stateful-authorization-effects]] (AID-Guard, arXiv:2608.21159, paper #92 in the JARVIS multi-agent cluster) adds the fourth layer to the safety stack — the delivery/retry dimension. Prior three sources in this concept page address a stable specification assumed to be faithfully executed: formal action-boundary proof (paper #18), NL rule compilation to runtime monitors (#57), and dynamic shielding for specification evolution at runtime (#87). None address what happens when the approved action's *delivery* fails and the agent retries.
+
+AID-Guard's specific failure mode: a response is lost mid-flight → agent retries an already-approved request → provider executes it a second time → one approval produces two real-world effects. This is distinct from the model acting outside its boundary (containment verification's domain) and from the safety specification changing (dynamic shielding's domain). It is a delivery/idempotency problem in the authorization lifecycle.
+
+AID-Guard closes this by extending authorization to the commit step (revalidate at commit, not just admission), holding exactly one reservation under ambiguity, and requiring a terminal result or certified no-effect with a delivery fence before releasing or allowing a successor. Tested on Stripe and Resend; zero duplicate effects across 40 successor schedules + 30 race conditions + 10 crash-recovery schedules.
+
+**Immediate Auctus relevance**: the Auctus client portal's Stripe checkout has a documented redirect-loss → retry failure mode (memory: "Stripe Checkout (redirect NEVER marks paid)"; Ultron hasn't audited payments). AID-Guard's Stripe protocol evaluation directly addresses this surface. Auctus delivery checklist surface #23.
+
 ## Connections
 
-- [[jarvis]] — direct application: JARVIS dispatch layer and action-boundary enforcement
-- [[auctus-systems-and-ops]] — tenth surface on Auctus multi-agent delivery checklist
+- [[jarvis]] — direct application: JARVIS dispatch layer and action-boundary enforcement; MCP tool calls with retry logic are in scope for effect-lifecycle binding
+- [[auctus-systems-and-ops]] — tenth surface on Auctus multi-agent delivery checklist (formal proof); surface #23 (effect-lifecycle binding for Stripe/Resend provider calls)
 - [[pocketflow]] — the minimalist agentic LLM framework instantiated and verified in the founding source
 - [[nl-runtime-safety-compilation]] — the upstream NL specification input layer that feeds this verification paradigm
+- [[stateful-authorization-effects]] — the concept page for the effect-lifecycle binding layer added by AID-Guard

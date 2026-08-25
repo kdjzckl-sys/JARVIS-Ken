@@ -8,6 +8,6 @@ Outcome source for every lesson below: `dyno-heuristic-gate` — a deterministic
 check, NOT market truth. Better than an internal rubric, weaker than a booked call.
 
 ## Lessons (newest first)
-<!-- gt-fingerprint: w=258 d=601 -->
-- [les-00001] helpful=0 harmful=0 seen=2026-08-15 [GT] [2026-08-15] Sourcing a lead with fit=0 gets blocked by dyno's ICP check under this heuristic gate essentially every time - all sampled icp-blocks show fit=0, accounting for 400 of the 601 overrules; stop sourcing fit=0 leads. Evidence: verified across the full store - 390 rows carry fit=0 and 0 of them ever cleared.
-- [les-00002] helpful=0 harmful=0 seen=2026-08-15 [GT] [2026-08-15] Warm-band leads clear the heuristic gate ~84% of the time (139/165) vs ~17% for cold-band (119/694) - prioritize warm-band candidates, since cold band is disproportionately killed by unreachable/icp checks in this proxy, not by real market response.
+<!-- gt-fingerprint: w=256 d=603 -->
+- [les-00001] helpful=1 harmful=0 seen=2026-08-19 [GT] [2026-08-15] Sourcing a lead with fit=0 gets blocked by dyno's ICP check under this heuristic gate essentially every time - all sampled icp-blocks show fit=0, accounting for 400 of the 601 overrules; stop sourcing fit=0 leads. Evidence: verified across the full store - 390 rows carry fit=0 and 0 of them ever cleared.
+- [les-00002] helpful=1 harmful=0 seen=2026-08-19 [GT] [2026-08-15] Warm-band leads clear the heuristic gate ~84% of the time (139/165) vs ~17% for cold-band (119/694) - prioritize warm-band candidates, since cold band is disproportionately killed by unreachable/icp checks in this proxy, not by real market response.

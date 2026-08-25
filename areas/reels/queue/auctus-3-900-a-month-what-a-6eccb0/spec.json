@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$3,900 a month — what a multi-facility self-storage operator loses tracking delinquent units, lien notices, and auction timelines across 8 sites.",
+  "stat": {
+    "value": "$3,900/mo",
+    "label": "Delinquency-to-auction ops — lien notices sent late, auction dates missed, units re-rented before the balance is written off",
+    "imagePrompt": "dark cinematic corridor of self-storage unit doors, receding perspective, moody overhead lighting, no people, minimal"
+  },
+  "outro": "Comment the delinquency or lien step your office manager tracks in a spreadsheet. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a collections problem. They had a lien-timeline seam.\nEvery delinquent unit needed its own notice date tracked by hand, so past-due balances sat until someone remembered to check.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#selfstorage",
+    "#propertymanagement",
+    "#collections",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

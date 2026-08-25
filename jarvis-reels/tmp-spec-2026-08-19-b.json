@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "$3,700 a month — what a multi-location pest control company loses manually reconciling service route completions, chemical usage logs, and customer billing across 4 branches.",
+  "stat": {
+    "value": "$3,700/mo",
+    "label": "Route completion + chemical log + billing seam — services not billed same-day, branch close-out assembled manually",
+    "imagePrompt": "dark cinematic close-up of a field technician route clipboard and a tablet displaying service logs on a steel desk, dim warehouse overhead lighting, no people, minimal"
+  },
+  "outro": "Comment the step between your technician completing a job and your customer receiving an invoice. I'll name the seam. (//workflow)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a scheduling problem. They had a close-out seam.\nEvery route completed in the field. Every invoice assembled in the office — hours later.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#pestcontrol",
+    "#fieldservice",
+    "#serviceoperations",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}
