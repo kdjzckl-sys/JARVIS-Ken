@@ -158,3 +158,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-25T15:41:23] [kenneth answered flag 20260729-132134-maybach-0] (recorded, no relay): ok
 [2026-08-25T15:41:40] [kenneth answered flag 20260823-213643-ultron-0] (recorded, no relay): we finished that
 [2026-08-25T15:41:55] [kenneth answered flag 20260824-103430-chairman-0] (recorded, no relay): yes that correct we put alt. ego to a halt
+[2026-08-25 05:52] Vision→Ultron (Wire 2): 2026-08-25-regression-tests-that-can-fail applies to auctus, alt-ego, jarvis — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-08-25-regression-tests-that-can-fail.md
+[2026-08-25 05:52] security-ledger.md line 183 (auctus-portal Stripe webhook false-green, P2-2) is marked `open` but Vision verified it FIXED in commits d3c2b49 + 1d3e749 (arming check + `noSig.status === 400`). Append a superseding `fixed` row — ledger is append-only so JARVIS did not edit it.
