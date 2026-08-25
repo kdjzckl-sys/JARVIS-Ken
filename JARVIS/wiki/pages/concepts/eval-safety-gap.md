@@ -2,8 +2,8 @@
 title: EvalSafetyGap Framework
 type: concept
 created: 2026-08-04
-last_updated: 2026-08-24
-sources: [2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search, 2026-08-19-every-picture-tells-a-dangerous-story-memory-augmented-multi, 2026-08-24-no-pun-intended-plausible-unknown-names-for-person-centred-l]
+last_updated: 2026-08-25
+sources: [2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search, 2026-08-19-every-picture-tells-a-dangerous-story-memory-augmented-multi, 2026-08-24-no-pun-intended-plausible-unknown-names-for-person-centred-l, 2026-08-25-activation-steering-for-aligned-open-ended-generation-withou]
 tags: [ai-evaluation, alignment, benchmarking, safety, goodhart, proxy-target-divergence]
 status: stub
 ---
@@ -61,3 +61,5 @@ Dynamic and contamination-resistant benchmarks, pre-specified multi-attempt thre
 - [[2026-08-19-every-picture-tells-a-dangerous-story-memory-augmented-multi]] — founding source for the multimodal proxy-target divergence instance; arXiv:2604.12616v2; MemJack; paper #88 in JARVIS cluster
 - [[person-name-evaluation-confounds]] — evidential-status conflation (memorization vs retrieval vs name prior vs wrong-person attribution) as a specific proxy-target divergence instance in person-name LLM evaluation; D35 in [[agentic-evaluation]]; PUN protocol; paper #94 in JARVIS cluster
 - [[2026-08-24-no-pun-intended-plausible-unknown-names-for-person-centred-l]] — fourth source; arXiv:2608.21206v1; PUN (Plausible Unknown Names); paper #94 in JARVIS cluster
+- [[activation-steering]] — alignment brittleness has linear activation-space structure; StTP/StMP recover alignment at runtime by projecting misaligned tokens across a logistic regression decision boundary — this is the tractable recovery path the framework predicts should exist but previously lacked a runtime implementation; strengthens the behavioral robustness layer (layer 2) with a model-internal mechanism; OOD generalization (MASK + AuditBench + Among Us + emergent-misalignment restoration) confirms the structural claim is not distribution-specific
+- [[2026-08-25-activation-steering-for-aligned-open-ended-generation-withou]] — fifth source; arXiv:2604.08169v3; OOD generalization of honesty direction (MASK + AuditBench + Among Us deception suppression + emergent-misalignment restoration); alignment brittleness is linear in activation space (tractable at runtime); paper #95 in JARVIS cluster
