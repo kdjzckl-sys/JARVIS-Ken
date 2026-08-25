@@ -73,9 +73,12 @@ The recommendation, and it is not a close call:
 1. **Pause the production loop.** `run-reels-today.ps1` is adding 5/day to a queue
    with a zero drain rate. Producing more inventory is currently the only thing the
    system does well and the only thing it does not need.
-2. **Ship 10 Auctus reels over 2 weeks** — one a day, weekdays. Pick from the 74
-   whose hooks were *not* truncated, since those are the only ones the render bug
-   didn't damage. Filter: `jq 'select(.brand=="auctus" and .hook_truncated==false)' corpus.jsonl`.
+2. **Ship 10 Auctus reels over 2 weeks** — one a day, weekdays. The postable set is
+   smaller than the queue suggests: of 168 Auctus reels, 94 have truncated hooks and
+   another 45 have no rendered mp4 on disk, leaving **29 shippable today**. Alt. Ego
+   has **5**. The ranked list is `ship-shortlist.md` (`python bin/reels/shortlist.py`).
+   Everything else needs a re-render — which is now worth doing anyway, since the
+   render fix means a re-render is what un-truncates the other 94.
 3. **Give each one a unique CTA keyword** before posting (§5). Without that the
    whole exercise produces no attributable data.
 4. **Mark each posted in the cockpit** so `logPostedReel` fires. That is now the

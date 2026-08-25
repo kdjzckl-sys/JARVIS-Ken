@@ -52,6 +52,7 @@ The spec is good. It has never met a viewer.
 |---|---|
 | `corpus.jsonl` | One row per reel: hook, archetype, render metrics, tags, CTA. Regenerate with `python bin/reels/audit.py --json areas/learning/reels/corpus.jsonl` |
 | `findings.md` | The measured audit, with the numbers and the four chain breaks |
+| `ship-shortlist.md` | The 34 reels postable today, ranked. Regenerate with `python bin/reels/shortlist.py` |
 | `playbook.md` | The corrected rules — 2026 IG mechanics + per-brand direction |
 | `sources.md` | Citations for every external claim |
 
