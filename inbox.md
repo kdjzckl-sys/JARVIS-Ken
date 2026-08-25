@@ -172,3 +172,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-25 17:10] aston SKIPPED — daily budget $30 hit (today: $34.59475435)
 [2026-08-25 17:16] extro SKIPPED — daily budget $30 hit (today: $34.59475435)
 - [2026-08-25 17:08] clipping ingested (auto): **Activation Steering for Aligned Open-ended Generation without Sacrificing Coherence**
+[2026-08-25 17:38] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-25-markets-postclose.md (turns=9, cost=$1.2308)

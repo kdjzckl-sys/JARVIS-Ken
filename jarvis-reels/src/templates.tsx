@@ -1,14 +1,27 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { BRANDS, type ReelSpec } from "./schema";
-import { RisingText, SceneWrap, ImageLayer } from "./shared";
+import { RisingText, SceneWrap, ImageLayer, SAFE_TOP, SAFE_BOTTOM } from "./shared";
 import { displayStack, bodyStack } from "./fonts";
 
 /** Fraunces reads best at 600; Space Grotesk at 700. */
 const displayWeight = (brand: ReelSpec["brand"]) => (brand === "auctus" ? 600 : 700);
 
+/**
+ * The text column. Centres content inside Instagram's SAFE AREA rather than
+ * inside the raw 1080x1920 frame — the optical centre of what a viewer can
+ * actually see sits ~135px above the geometric centre, because the bottom
+ * fifth is under the caption block. A tall card centred on the raw frame runs
+ * its last lines underneath Instagram's own UI.
+ */
 const LeftPad: React.FC<{ children: React.ReactNode; pad?: number }> = ({ children, pad = 72 }) => (
-  <AbsoluteFill style={{ padding: `0 ${pad}px`, justifyContent: "center", alignItems: "flex-start" }}>
+  <AbsoluteFill
+    style={{
+      padding: `${SAFE_TOP}px ${pad}px ${SAFE_BOTTOM}px`,
+      justifyContent: "center",
+      alignItems: "flex-start",
+    }}
+  >
     {children}
   </AbsoluteFill>
 );

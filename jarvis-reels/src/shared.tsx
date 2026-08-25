@@ -15,6 +15,27 @@ import { bodyStack } from "./fonts";
 /** Frames of enter/exit blend on every scene — the "transition". */
 export const TRANSITION = 8;
 
+/**
+ * Instagram Reels safe area, in px on the 1080x1920 canvas.
+ *
+ * Instagram paints its own UI over the video: the username, caption, audio
+ * line and CTA occupy roughly the bottom fifth, and the like/comment/share/save
+ * rail occupies a strip down the right. Anything the reel draws underneath
+ * those is simply not visible to a viewer.
+ *
+ * The chrome was sitting at bottom:70 / bottom:96 with right:72 — entirely
+ * inside the caption block and partly under the action rail. The wordmark,
+ * kicker and progress bar have therefore been rendering behind Instagram's
+ * own interface on every reel produced so far.
+ *
+ * These are the widely-published working figures, not numbers Instagram
+ * publishes as a spec, so they are named constants: adjust once here if a
+ * real device check disagrees.
+ */
+export const SAFE_BOTTOM = 400; // caption / audio / CTA block
+export const SAFE_TOP = 130;    // status bar + occasional top affordances
+export const SAFE_RIGHT = 200;  // like / comment / share / save rail
+
 type Brand = keyof typeof BRANDS;
 
 // ── persistent background ─────────────────────────────────────────────────
@@ -61,8 +82,23 @@ export const ImageLayer: React.FC<{
         src={image}
         style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${scale})`, filter: "saturate(0.9)" }}
       />
+      {/*
+        Scrim. The old ramp thinned to 99 (60%) at the 38% mark — and LeftPad
+        centres every text block vertically, so the copy sat at the exact point
+        where the image showed through most. White display type at 60% scrim
+        over an unpredictable generated photo is the worst contrast case in the
+        composition, and it is where 100% of the reading happens.
+
+        Now the middle band is the STRONGEST part of the ramp (D9 = 85%), with
+        the thinner region pushed to the top and bottom thirds where only the
+        chrome lives. The image still reads — it is a texture behind the type,
+        which is all it was ever doing.
+      */}
       <AbsoluteFill
-        style={{ background: `linear-gradient(180deg, ${b.bg}E6 0%, ${b.bg}99 38%, ${b.bg}F2 100%)` }}
+        style={{
+          background:
+            `linear-gradient(180deg, ${b.bg}CC 0%, ${b.bg}D9 28%, ${b.bg}E6 50%, ${b.bg}D9 72%, ${b.bg}F2 100%)`,
+        }}
       />
     </AbsoluteFill>
   );
@@ -80,7 +116,7 @@ export const Chrome: React.FC<{ brand: Brand; progress: number; kicker?: string 
       <div
         style={{
           position: "absolute",
-          top: 64,
+          top: SAFE_TOP,
           left: 72,
           fontFamily: bodyStack,
           fontSize: 28,
@@ -97,9 +133,9 @@ export const Chrome: React.FC<{ brand: Brand; progress: number; kicker?: string 
         <div
           style={{
             position: "absolute",
-            bottom: 96,
+            bottom: SAFE_BOTTOM + 26,
             left: 72,
-            right: 72,
+            right: SAFE_RIGHT,
             fontFamily: bodyStack,
             fontSize: 24,
             fontWeight: 500,
@@ -114,9 +150,9 @@ export const Chrome: React.FC<{ brand: Brand; progress: number; kicker?: string 
       <div
         style={{
           position: "absolute",
-          bottom: 70,
+          bottom: SAFE_BOTTOM,
           left: 72,
-          right: 72,
+          right: SAFE_RIGHT,
           height: 4,
           borderRadius: 4,
           backgroundColor: `${b.muted}33`,
@@ -151,17 +187,33 @@ export const RisingText: React.FC<{
    * Frames of stagger between consecutive words. 0 = every word resolves
    * together, which is what the hook card requires.
    *
-   * Why this is a prop and not a constant: at the default 3 frames/word the
-   * last word of an N-word line starts at frame 3*(N-1). The intro scene is
-   * INTRO_SECONDS (2.2s = 66f), so any hook past ~22 words is cut off
-   * mid-sentence before it ever appears — 56% of the Auctus queue on
+   * Why this is a prop and not a constant: at a flat 3 frames/word the last
+   * word of an N-word line starts at frame 3*(N-1). The intro scene is
+   * INTRO_SECONDS (2.2s = 66f), so any hook past ~22 words was cut off
+   * mid-sentence before it ever appeared — 56% of the Auctus queue on
    * 2026-08-25, median 4 words never displayed, worst case 26. The format
    * spec's first non-negotiable ("all hook text appears at 0s, instantly")
    * was unsatisfiable in code regardless of what any author wrote.
-   * Body cards keep the stagger; it reads well there and they are not the
-   * scroll decision.
    */
   stagger?: number;
+  /**
+   * Hard ceiling, in frames, on how long the whole line takes to finish
+   * entering. The per-word step is shrunk to fit inside it.
+   *
+   * The flat 3-frame stagger was also eating the READING time on body cards,
+   * which is a quieter version of the same bug. Measured 2026-08-25: a median
+   * 17-word Auctus card in a 3.8s scene left **1.33s** to actually read once
+   * the entrance and exit transitions were subtracted — 735 effective wpm,
+   * against ~250 wpm for comfortable on-screen reading. 95% of Auctus scenes
+   * and 97% of Alt. Ego scenes were over that line; 29% and 42% respectively
+   * gave under one second.
+   *
+   * 12 frames = 0.4s: short lines keep the cascade that makes the motion feel
+   * designed, long lines collapse toward simultaneous instead of stealing the
+   * scene. This caps the cost of the effect instead of letting it scale with
+   * word count.
+   */
+  maxEntranceFrames?: number;
 }> = ({
   text,
   color,
@@ -174,10 +226,16 @@ export const RisingText: React.FC<{
   lineHeight = 1.06,
   italic = false,
   stagger = 3,
+  maxEntranceFrames = 12,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const words = text.split(" ");
+  // Shrink the per-word step so the whole line finishes entering within
+  // maxEntranceFrames. Fractional steps are fine — spring() takes a real frame
+  // offset. A one-word line has no gap to distribute.
+  const step =
+    words.length > 1 ? Math.min(stagger, maxEntranceFrames / (words.length - 1)) : 0;
   return (
     <div
       style={{
@@ -197,7 +255,7 @@ export const RisingText: React.FC<{
       }}
     >
       {words.map((w, i) => {
-        const s = spring({ frame: frame - delay - i * stagger, fps, config: { damping: 200, stiffness: 120 } });
+        const s = spring({ frame: frame - delay - i * step, fps, config: { damping: 200, stiffness: 120 } });
         return (
           <span key={i} style={{ display: "inline-block", transform: `translateY(${(1 - s) * 40}px)`, opacity: s }}>
             {w}
