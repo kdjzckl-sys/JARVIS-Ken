@@ -52,7 +52,8 @@ The spec is good. It has never met a viewer.
 |---|---|
 | `corpus.jsonl` | One row per reel: hook, archetype, render metrics, tags, CTA. Regenerate with `python bin/reels/audit.py --json areas/learning/reels/corpus.jsonl` |
 | `findings.md` | The measured audit, with the numbers and the four chain breaks |
-| `ship-shortlist.md` | The 34 reels postable today, ranked. Regenerate with `python bin/reels/shortlist.py` |
+| `ship-shortlist.md` | The 40 copy-ready reels (37 Alt. Ego, 3 Auctus), ranked. Regenerate with `python bin/reels/shortlist.py` |
+| `build-spec.md` | Readability word budgets (enforced in code) + the Auctus format change |
 | `playbook.md` | The corrected rules — 2026 IG mechanics + per-brand direction |
 | `sources.md` | Citations for every external claim |
 
@@ -70,8 +71,10 @@ rule that could not be satisfied by authoring, only by changing code.
    `RisingText` staggered every word by 3 frames. The intro is 2.2s = 66 frames,
    so the last word of an N-word hook started at frame 3(N−1) and anything past
    ~22 words never appeared at all. 56% of Auctus hooks were being cut
-   mid-sentence. `stagger` is now a prop; the hook passes `0`, body cards keep
-   the original 3 and still read well.
+   mid-sentence. `stagger` is now a prop and the hook passes `0`. (Body cards
+   initially kept the flat 3 — the readability pass below then capped their
+   total entrance instead, because the same stagger was eating their reading
+   time.)
 
 2. **`jarvis-ui/apps/web/lib/performance.ts` — `extractCtaKeyword` recognises the
    authored format.** It matched `reply "WORD"`, a pattern that appears in zero
@@ -89,6 +92,28 @@ rule that could not be satisfied by authoring, only by changing code.
 Both surfaces typecheck clean, non-incrementally (`tsc --noEmit --incremental false`,
 275 files / 8 files, exit 0). Forced non-incremental deliberately — see
 `project_false_green_gate_tsbuildinfo`.
+
+### Readability pass — second round, same day
+
+The first round fixed hook *truncation*. Measuring the reels that survived it
+showed a second, quieter version of the same bug: the word stagger was eating
+the reading time on body cards too. **0 of 209 reels were fully readable** —
+median effective demand 735 wpm (Auctus) and 804 (Alt. Ego) against a ~250 wpm
+ceiling; 29% and 42% of scenes gave under one second to read.
+
+Six further changes, all in `jarvis-reels/src/` — full table in `build-spec.md`:
+entrance capped at 0.40s regardless of word count; `INTRO_SECONDS` 2.2 → **3.0**
+(the duration at which the spec's own ≤9-word hook rule is achievable — it never
+was at 2.2s); `STAT_SECONDS` 3.8 → **4.8**; `readableSeconds()` floors every
+scene at the time its text needs, capped at 8s; the image scrim rebuilt so its
+strongest band sits where the centred text sits rather than its weakest; and the
+chrome moved out from under Instagram's caption block and action rail, where it
+had been rendering invisibly on every reel ever produced.
+
+Result: **Alt. Ego 0/41 → 40/41 readable. Auctus 0/168 → 3/168.** Auctus is not
+a code problem any more — 97.6% of its hooks remain over budget at 23 words
+against a 9-word budget, and no renderer change fixes that. Verified by two
+rendered stills, not only by typecheck.
 
 **Not fixed, needs a generator change, see `playbook.md` §5:** 132 of 168 Auctus
 reels share the single keyword `workflow`. Attribution is keyword-based, so one

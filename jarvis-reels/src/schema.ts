@@ -87,9 +87,34 @@ export type ReelSpec = z.infer<typeof reelSchema>;
 export const FPS = 30;
 export const WIDTH = 1080;
 export const HEIGHT = 1920;
-export const INTRO_SECONDS = 2.2;
+/**
+ * Scene durations, in seconds.
+ *
+ * These are reading budgets, not pacing preferences. A scene's duration is not
+ * its reading time: subtract the text entrance (12f = 0.40s, capped in
+ * RisingText) and the exit blend (TRANSITION 8f = 0.27s) and ~0.67s of every
+ * scene is unavailable. At 250 wpm — comfortable on-screen reading while a
+ * video plays — the remaining window buys:
+ *
+ *     2.2s ->  6 words     3.0s ->  9 words     4.0s -> 13 words
+ *     2.6s ->  8 words     3.5s -> 11 words     4.8s -> 17 words
+ *
+ * INTRO was 2.2s, a 6-word budget, while the format spec's hook rule is
+ * "<=9 words". The spec and the renderer were never reconciled: the rule was
+ * unachievable at the duration the renderer gave it. 3.0s is the duration that
+ * makes the written rule true. Measured 2026-08-25, before this change: 100%
+ * of Auctus hooks and 76% of Alt. Ego hooks were over budget, and **0 of 209
+ * reels were fully readable**.
+ *
+ * STAT was 3.8s (13 words) against a median stat label of 17 words. 4.8s buys
+ * the 17 the template is actually authored to.
+ *
+ * Changing these changes total reel length. That is the intended trade: a reel
+ * nobody can read is not shorter, it is wasted.
+ */
+export const INTRO_SECONDS = 3.0;
 export const OUTRO_SECONDS = 2.4;
-export const STAT_SECONDS = 3.8;
+export const STAT_SECONDS = 4.8;
 export const QUOTE_SECONDS = 4.4;
 
 export type Brand = { bg: string; bgSoft: string; accent: string; text: string; muted: string; wordmark: string };
@@ -114,11 +139,54 @@ export const BRANDS: Record<ReelSpec["brand"], Brand> = {
 };
 
 /** Seconds of body content for a spec, before intro/outro are added. */
+/** Comfortable on-screen reading speed while a video plays. A ceiling, not a target. */
+export const READ_WPM = 250;
+/**
+ * Seconds of every scene that are NOT reading time: the text entrance
+ * (RisingText.maxEntranceFrames, 12f) plus the scene exit blend (TRANSITION, 8f).
+ * Duplicated as literals rather than imported — shared.tsx imports from this
+ * module, so importing back would be circular. Keep the three in sync.
+ */
+export const DEAD_SECONDS = (12 + 8) / FPS;
+/** Longest a single card may stretch to fit its text before we stop compensating. */
+export const MAX_CARD_SECONDS = 8;
+
+/**
+ * The seconds a block of text actually needs, floored at the authored duration.
+ *
+ * Author-set durations were being trusted absolutely, and they were wrong: on
+ * 2026-08-25 the median Alt. Ego card carried 16 words in a 3.2s scene, whose
+ * real reading window (3.2 - 0.67) buys 9 words. 97% of Alt. Ego scenes and 92%
+ * of Auctus scenes demanded faster-than-comfortable reading, and **0 of 209
+ * reels were fully readable**.
+ *
+ * Growing the scene to fit the text makes that class of bug unauthorable: a
+ * long card yields a longer scene instead of an unreadable one. Capped at
+ * MAX_CARD_SECONDS so one runaway card cannot produce a two-minute reel — the
+ * audit flags anything that hits the cap, because that card needs cutting, not
+ * more time.
+ */
+export function readableSeconds(text: string | undefined, authored: number): number {
+  const wordCount = (text ?? "").trim().split(/\s+/).filter(Boolean).length;
+  if (!wordCount) return authored;
+  const needed = (wordCount / READ_WPM) * 60 + DEAD_SECONDS;
+  return Math.min(Math.max(authored, needed), MAX_CARD_SECONDS);
+}
+
+/** Seconds for one points card, including its optional sub-line. */
+export function cardSeconds(spec: ReelSpec, card: { text?: string; sub?: string }): number {
+  const text = [card.text, card.sub].filter(Boolean).join(" ");
+  return readableSeconds(text, spec.secondsPerCard ?? 2.6);
+}
+
 function bodySeconds(spec: ReelSpec): number {
-  if (spec.template === "stat") return STAT_SECONDS;
+  if (spec.template === "stat") {
+    return readableSeconds(spec.stat?.label, STAT_SECONDS);
+  }
   if (spec.template === "quote") return QUOTE_SECONDS;
-  const cards = spec.cards?.length ?? 1;
-  return Math.max(1, cards) * (spec.secondsPerCard ?? 2.6);
+  const cards = spec.cards ?? [];
+  if (!cards.length) return Math.max(1, 1) * (spec.secondsPerCard ?? 2.6);
+  return cards.reduce((sum, c) => sum + cardSeconds(spec, c), 0);
 }
 
 /** Total frames for a spec — intro + body + outro. */

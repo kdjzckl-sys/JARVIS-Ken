@@ -32,17 +32,56 @@ ABOVE_FOLD_MAX = 125        # IG truncates ~125 chars; spec targets 110-118
 # the pipeline, not preferences. RisingText staggers word i by STAGGER_FRAMES*i,
 # so a hook whose word count exceeds the intro window is physically truncated.
 FPS = 30
-INTRO_SECONDS = 2.2
+INTRO_SECONDS = 3.0
 OUTRO_SECONDS = 2.4
-STAT_SECONDS = 3.8
+STAT_SECONDS = 4.8
 QUOTE_SECONDS = 4.4
 DEFAULT_SPC = 2.6
-STAGGER_FRAMES = 3          # shared.tsx: spring({ frame: frame - delay - i * 3 })
+STAGGER_FRAMES = 3          # shared.tsx: spring({ frame: frame - delay - i * step })
 INTRO_FRAMES = int(round(INTRO_SECONDS * FPS))
 OUTRO_FRAMES = int(round(OUTRO_SECONDS * FPS))
 # last word index whose animation even BEGINS before the intro cuts away
 MAX_WORDS_ONSCREEN = (INTRO_FRAMES - 1) // STAGGER_FRAMES + 1
 MAX_OUTRO_WORDS = (OUTRO_FRAMES - 1) // STAGGER_FRAMES + 1
+
+# ---------------------------------------------------------------- readability
+# A scene's duration is not its reading time. Subtract the entrance (now capped
+# at MAX_ENTRANCE_FRAMES by RisingText) and the exit blend, and what remains is
+# the window a viewer actually has to read.
+#
+# 250 wpm is comfortable silent reading; on-screen scanning while a video plays
+# is at or below that, so it is used as a ceiling, not a target. Measured before
+# the 2026-08-25 fix: median EFFECTIVE 735 wpm (Auctus) and 804 (Alt. Ego), with
+# 95% and 97% of scenes over the ceiling.
+MAX_ENTRANCE_FRAMES = 12    # shared.tsx RisingText.maxEntranceFrames
+TRANSITION_FRAMES = 8       # shared.tsx: export const TRANSITION = 8
+READ_WPM = 250
+
+
+def read_window(scene_seconds):
+    """Seconds actually available to read, after entrance and exit."""
+    return max(scene_seconds - MAX_ENTRANCE_FRAMES / float(FPS) - TRANSITION_FRAMES / float(FPS), 0.1)
+
+
+def word_budget(scene_seconds):
+    """Words a scene of this length can carry at READ_WPM."""
+    return int(read_window(scene_seconds) * READ_WPM / 60.0)
+
+
+MAX_CARD_SECONDS = 8.0      # schema.ts MAX_CARD_SECONDS
+
+
+def readable_seconds(text, authored):
+    """Mirror of schema.ts readableSeconds(): a scene grows to fit its text.
+
+    Must track the TS implementation exactly — if these drift, the audit reports
+    durations the renderer does not produce.
+    """
+    n = len(words(text))
+    if not n:
+        return authored
+    needed = (n / float(READ_WPM)) * 60.0 + (MAX_ENTRANCE_FRAMES + TRANSITION_FRAMES) / float(FPS)
+    return min(max(authored, needed), MAX_CARD_SECONDS)
 MASS_GENERIC = set(["motivation", "mindset", "success", "inspiration",
                     "brotherhood", "entrepreneur", "hustle", "business",
                     "ai", "marketing"])
@@ -152,15 +191,39 @@ def analyze(rid, spec, status, path):
     last_word_frame = STAGGER_FRAMES * max(nw - 1, 0)
     ow = len(words(outro))
 
-    # ---- true composition duration (schema.ts durationInFramesFor)
+    # ---- scenes, at the durations the renderer will actually give them.
+    # schema.ts readableSeconds() grows a scene to fit its own text, so a scene's
+    # length is derived, not authored. Mirror that here or the audit reports
+    # durations the renderer does not produce.
     tmpl = spec.get("template", "?")
-    if tmpl == "stat":
-        body = STAT_SECONDS
+    scenes = []
+    if tmpl == "stat" and isinstance(spec.get("stat"), dict):
+        lab = spec["stat"].get("label") or ""
+        scenes.append((lab, readable_seconds(lab, STAT_SECONDS)))
+    elif tmpl == "quote" and isinstance(spec.get("quote"), dict):
+        q = spec["quote"]
+        scenes.append((q.get("text") or q.get("label") or "", QUOTE_SECONDS))
+    for c in cards:
+        if isinstance(c, dict) and c.get("text"):
+            t = c["text"] + ((" " + c["sub"]) if c.get("sub") else "")
+            scenes.append((t, readable_seconds(t, spc or DEFAULT_SPC)))
+
+    if scenes:
+        body = sum(s for _, s in scenes)
     elif tmpl == "quote":
         body = QUOTE_SECONDS
     else:
-        body = (spc or DEFAULT_SPC) * len(cards)
+        body = (spc or DEFAULT_SPC) * max(len(cards), 1)
     total = round(INTRO_SECONDS + body + OUTRO_SECONDS, 1)
+    # a scene pinned at the cap is one whose text needs cutting, not more time
+    capped = sum(1 for _, s in scenes if s >= MAX_CARD_SECONDS - 1e-6)
+    # the hook is a scene too, and the most important one
+    hook_wpm = (nw / read_window(INTRO_SECONDS)) * 60.0 if nw else 0.0
+    scene_wpm = [(len(words(t)) / read_window(s)) * 60.0 for t, s in scenes if words(t)]
+    # readable_seconds() lands a grown scene at exactly READ_WPM, which float
+    # arithmetic renders as 250.00000000000003. Tolerate half a wpm so a scene
+    # the renderer just fixed is not reported as still broken.
+    over = [w for w in scene_wpm if w > READ_WPM + 0.5]
 
     return {
         "id": rid,
@@ -186,6 +249,14 @@ def analyze(rid, spec, status, path):
         "hook_resolve_seconds": round(last_word_frame / float(FPS), 2),
         "outro_words": ow,
         "outro_truncated": ow > MAX_OUTRO_WORDS,
+        "hook_wpm": round(hook_wpm),
+        "hook_budget": word_budget(INTRO_SECONDS),
+        "hook_over_budget": nw > word_budget(INTRO_SECONDS),
+        "n_scenes": len(scene_wpm),
+        "worst_scene_wpm": round(max(scene_wpm)) if scene_wpm else 0,
+        "scenes_over_budget": len(over),
+        "scenes_capped": capped,
+        "readable": (not over) and hook_wpm <= READ_WPM + 0.5,
         "outro": outro,
         "outro_kind": outro_kind(outro),
         "n_tags": len(tags),
@@ -288,6 +359,31 @@ def report(rows, brands=None):
         ot = sum(1 for r in b if r["outro_truncated"])
         print("    outros truncated (limit %d words): %d/%d  %s"
               % (MAX_OUTRO_WORDS, ot, n, pct(ot, n)))
+
+        # ---- the readability gate: can a human read it in the time given
+        hb = word_budget(INTRO_SECONDS)
+        hw_over = sum(1 for r in b if r["hook_over_budget"])
+        sc_over = sum(1 for r in b if r["scenes_over_budget"])
+        readable = sum(1 for r in b if r["readable"])
+        wpms = [r["hook_wpm"] for r in b if r["hook_wpm"]]
+        worst = [r["worst_scene_wpm"] for r in b if r["worst_scene_wpm"]]
+        print("\n  READABILITY (ceiling %d wpm; entrance %.2fs + exit %.2fs are not reading time)"
+              % (READ_WPM, MAX_ENTRANCE_FRAMES / float(FPS), TRANSITION_FRAMES / float(FPS)))
+        print("    the %.1fs intro leaves %.2fs to read = a %d-word hook budget"
+              % (INTRO_SECONDS, read_window(INTRO_SECONDS), hb))
+        if wpms:
+            print("    hook demands:  median %d wpm | worst %d wpm"
+                  % (statistics.median(wpms), max(wpms)))
+        print("    hooks over budget:        %d/%d  %s" % (hw_over, n, pct(hw_over, n)))
+        if worst:
+            print("    body scenes: worst-scene demand median %d wpm | worst %d wpm"
+                  % (statistics.median(worst), max(worst)))
+        print("    reels with >=1 scene over: %d/%d  %s" % (sc_over, n, pct(sc_over, n)))
+        cap = sum(1 for r in b if r.get("scenes_capped"))
+        if cap:
+            print("    scenes pinned at the %.0fs cap:  %d/%d  %s  <- text needs CUTTING"
+                  % (MAX_CARD_SECONDS, cap, n, pct(cap, n)))
+        print("    FULLY READABLE:            %d/%d  %s" % (readable, n, pct(readable, n)))
 
         print("\n  HOOK ARCHETYPE MIX (spec: >=3 distinct/batch, >=1 A, <=40%% E)")
         ac = collections.Counter(r["archetype"] for r in b)

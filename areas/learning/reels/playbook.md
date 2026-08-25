@@ -73,12 +73,18 @@ The recommendation, and it is not a close call:
 1. **Pause the production loop.** `run-reels-today.ps1` is adding 5/day to a queue
    with a zero drain rate. Producing more inventory is currently the only thing the
    system does well and the only thing it does not need.
-2. **Ship 10 Auctus reels over 2 weeks** — one a day, weekdays. The postable set is
-   smaller than the queue suggests: of 168 Auctus reels, 94 have truncated hooks and
-   another 45 have no rendered mp4 on disk, leaving **29 shippable today**. Alt. Ego
-   has **5**. The ranked list is `ship-shortlist.md` (`python bin/reels/shortlist.py`).
-   Everything else needs a re-render — which is now worth doing anyway, since the
-   render fix means a re-render is what un-truncates the other 94.
+2. **Ship 10 reels over 2 weeks** — one a day, weekdays. **The readability pass
+   inverted which brand is ready**, so this step changed on 2026-08-25: measured
+   against the word budgets the renderer can actually deliver, **Alt. Ego has 37
+   copy-ready reels and Auctus has 3.** 164 Auctus hooks are over the 9-word
+   budget at a median of 23 words, and no re-render fixes that — it needs a person
+   to cut words.
+
+   So: **lead with Alt. Ego**, which can post immediately, and run the Auctus hook
+   rewrite in parallel. Ranked list in `ship-shortlist.md`
+   (`python bin/reels/shortlist.py`). Every mp4 in the queue predates the fixes and
+   needs one re-render first — cheap, and it is what un-truncates the hooks and
+   moves the chrome out from under Instagram's UI.
 3. **Give each one a unique CTA keyword** before posting (§5). Without that the
    whole exercise produces no attributable data.
 4. **Mark each posted in the cockpit** so `logPostedReel` fires. That is now the

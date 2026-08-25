@@ -6,6 +6,8 @@ import {
   OUTRO_SECONDS,
   STAT_SECONDS,
   QUOTE_SECONDS,
+  cardSeconds,
+  readableSeconds,
   type ReelSpec,
 } from "./schema";
 import { Background, Chrome, AudioBed, TransitionSfx } from "./shared";
@@ -32,17 +34,21 @@ export const Reel: React.FC<ReelSpec> = (spec) => {
 
   // Body scenes per template.
   const body: Scene[] = [];
+  // Scene lengths come from readableSeconds(), so a scene grows to fit the time
+  // its own text needs to be read. Must stay in lockstep with bodySeconds() in
+  // schema.ts, which computes the composition length the same way — if these two
+  // disagree the scene track over- or under-fills the composition.
   if (spec.template === "stat") {
-    const d = Math.round(STAT_SECONDS * FPS);
+    const d = Math.round(readableSeconds(spec.stat?.label, STAT_SECONDS) * FPS);
     body.push({ d, node: <StatScene spec={spec} durationInFrames={d} /> });
   } else if (spec.template === "quote") {
     const d = Math.round(QUOTE_SECONDS * FPS);
     body.push({ d, node: <QuoteScene spec={spec} durationInFrames={d} /> });
   } else {
-    const cardF = Math.round((spec.secondsPerCard ?? 2.6) * FPS);
-    (spec.cards ?? []).forEach((card, i) =>
-      body.push({ d: cardF, node: <PointsCard spec={spec} card={card} index={i} durationInFrames={cardF} /> }),
-    );
+    (spec.cards ?? []).forEach((card, i) => {
+      const d = Math.round(cardSeconds(spec, card) * FPS);
+      body.push({ d, node: <PointsCard spec={spec} card={card} index={i} durationInFrames={d} /> });
+    });
   }
 
   const bodyF = body.reduce((n, s) => n + s.d, 0);
