@@ -27,11 +27,14 @@ Aim Detailing
 Aire Serv of the Mid-Hudson Valley
 AKO Builders and Home Improvements
 Aladdin Plumbing Corp.
+Alchemy
 Alex VIP Barber Shop
 Align Pilates
 All Across the Island Tire & Auto Repair
 All City Collision
 All Heart Baking Co.
+All Island Auto Company
+All Island Pro Inc.
 All Nassau Auto Sales and Repair
 All Weather Heating & Cooling
 Allways Moving & Storage
@@ -67,6 +70,7 @@ Auto Obsessions Inc.
 Auto Pro Collision
 Auto Repair Authority Inc.
 Auto Restoration of Long Island
+Autoloft Customz & Collision
 Autotech Collision Service
 Autoworks Inc.
 B&S Auto Body Inc. (B&S Collision)
@@ -80,6 +84,7 @@ Barry's Auto Body
 Bavarian Auto Repair
 Bay Diagnostic
 Beacon Pilates
+Bedford Books
 Beechwood Auto Body
 Bella Cleaning Inc.
 Bellantoni Landscape
@@ -107,6 +112,7 @@ Borsella & Mastro Auto Body
 Borst Landscape & Design
 BOUT Boxing & Fitness
 Boxe Studios
+Breathe Inspiring Gifts
 Bronx 222 Automotive Repair Inc.
 Bronx Auto Repair Corp
 Bronx River Books
@@ -125,6 +131,7 @@ Bubbles & Mane
 Buddha Belly Records
 Bullfrog Pest Management
 By Land & Sea
+C&C Automotive Repair Services
 Cachet Boutique
 Caci Barbershop & Reptilium
 CafÃ© con Libros
@@ -227,6 +234,7 @@ Empire State Electrical
 Environmina Pest Control
 Essential Auto Care
 Essential Plumbing & Heating
+Ethos Auto Body
 Evolution Detailing Studio
 Exclusive Auto Detailing & Ceramic Coating
 Exclusive Auto Detailing & Coating
@@ -266,6 +274,8 @@ G&B Collision Center
 G&G Custom Auto Body
 Gallery Kitchen & Bath
 GallettAir Inc.
+Gary Duff Designs
+Gentleman's Barber Spa
 Get Rolling Mobile Tire
 Giannini Landscaping
 Gioia by Gianna
@@ -319,6 +329,7 @@ Hudson Valley Detail
 Hudson Valley HVAC
 Hudson Valley Marshmallow Co
 Hudson Valley Masonry (Jose Z Construction)
+Hudson Valley Mechanical, Plumbing & Heating
 Hudson Valley Mobile Detailing & Ceramic Coating
 Hudson Valley Mobile Tire Inc
 Hudson Valley Native Landscaping
@@ -333,6 +344,9 @@ Hummingbird Jewelers
 Hunts Point Service Station
 Hylan Auto Service LLC
 Hyperbole
+idPearl Boutique
+Immaculate Detailz
+Immigrant Auto Repair Shop
 Indar Auto Body and Collision Inc.
 Industry City Tires (Jimmy's Rims & Tires)
 Intelligent Fitness
@@ -343,6 +357,7 @@ Island Park Car Wash LLC
 Island Shine Mobile Auto Spa
 IslandWide Commercial Roofing
 Ivory & Main
+J & F Chatsworth Auto Body
 J & J Automotive Repair LLC
 JamHandy LLC
 JC Landscaping & Design
@@ -387,6 +402,7 @@ KS Detailing & Ceramic Coating
 KS Renovation Group
 Kulture Vibes Barbershop
 L & B Auto Repair
+L&L Electrical, Inc.
 La Sorella Boutique
 Labriola Landscaping
 Land of Barbers
@@ -398,6 +414,7 @@ Laser & SkinCare MedSpa of Westchester at B Spa Salon
 Launch Boutique
 Lawn King of Nassau Inc.
 Lawn Masters of NY
+Lazos Auto Repair
 Le Petit Paris
 LEIF
 L'ENSEMBLE
@@ -418,6 +435,7 @@ Liz's Book Bar
 Locale Barbershop
 Lockwood
 Locust Valley Bookstore
+Lofty Pigeon Books
 Long Island Creative Contracting, Inc.
 Long Island Detailing Pros LLC
 Long Island Exterminating Co., Inc.
@@ -440,6 +458,7 @@ Majestic Mobile Car Wash & Detailing
 Malfettone Electric
 Managed Fitness
 Mannino Electric, Inc.
+Manscapers
 Manzer's Landscape
 MAP Coatings & Films (Mostafa's Auto Detailing)
 Mario Forgione Ltd.
@@ -449,10 +468,12 @@ Mastroddi Auto Body, Inc.
 Matthey Automotive
 Maximum Results Fitness
 Maxwell Excavating
+Mazel-Tov Movers
 Mazzacone Plumbing & Heating
 MCAS Roofing & Contracting
 Men On The Move
 Merritt Bookstore
+Metro Contractors
 Metro Tire Co. of Queens
 Metropolis Moving
 MiCo Beauty Bar
@@ -462,6 +483,7 @@ MINHS Automotive
 MishMish Cafe
 MJ Auto Repair
 MK Best Roofing
+MMPC (M&M Environmental)
 Mola Auto Collision
 Molino Plumbing & Heating LLC
 Monti's Barbershop
@@ -539,6 +561,7 @@ Peak Construction
 Peekskill Pilates
 Peekskill Strength CrossFit
 Pelham Plumbing & Heating Corp.
+Perfect Bodies Auto Body
 Perfect Moving
 Perfect Pitch Roofing Corp.
 Perry's Auto Detailing
@@ -578,6 +601,7 @@ Quality Auto Care
 Quality Auto Service of Rockland Inc.
 Queen of Swords
 Queens Prodigy
+QuirkShop
 R. Dana Pest Control Corp.
 Rabble Rise Doughnuts (fka Montclair Bread Co)
 Ranshaw Plumbing & Heating
@@ -595,12 +619,14 @@ RICHARD salon
 Richmond Plumbing and Heating Co.
 Ride + Reflect
 Ride and Shine Detail
+Right Angle Roofing & Siding
 Rinaldi Plumbing Services LLC
 Ritz Renovation Inc.
 Riviera Electric Corp
 Rob's Mobile Wash & Detail
 ROC Pilates
 Rockaway Beach Bakery
+Roland's Auto Body Shop
 Roof4Roof
 Rough Draft Bar & Books
 Route 303 Auto Body
@@ -620,6 +646,7 @@ Santini's Landscaping and Construction
 Sartina Boutique
 Saturday Candy Co.
 Saujette
+Say More Boutique
 Scaran
 Scarsdale Automotive Service Inc.
 Schubert's Auto Body
@@ -649,7 +676,9 @@ Sparkles Carwash & Quick Lube
 Split Rock Books
 SPOTLESS Gutter Cleaning & Repair, Inc.
 Stanza Books
+Staten Island Wash & Repair Center
 Straightline Collision Inc.
+Strong Island Electric
 STRONG Pilates Commack
 Studio Pilates South Slope
 Studio Soleil
@@ -663,6 +692,7 @@ Superior Automotive Repair
 Superior Elevation Records
 Superior Plumbing, Heating & Mechanical
 Sven Moving
+Sweet Lou Moves You
 Sweet Tambourine
 Sweetbakes Cafe
 T.F. O'Brien Cooling & Heating
@@ -675,6 +705,7 @@ Tedrow's Mobile Detailing
 Teggy's Elite Detailing
 Temperature Control Systems Inc.
 The Bakery
+The Bay Butcher
 The Brooklyn Wellness Club
 The Bug Stops Here, Inc.
 The Car Guys MotorGroup
@@ -682,8 +713,10 @@ The Chisel
 The Common Good
 The Dreaming Tree Massage & Wellness
 The Fit In
+The Floral Society
 The Fountain Bookshop
 The Gentleman's Lab
+The Gluten Free Treat Shop
 The Greener Cleaner, LLC
 The Herrera Brothers HVAC (Strong Island Air)
 the hom market
@@ -710,6 +743,7 @@ The Wonder Wash - Auto Spa & Express Lube
 The World's Borough Bookshop
 The Yoga House
 Thermodynamix LLC
+THINK Construction
 Throggs Neck Auto Center
 Tiny Raccoon Books
 Tire Country
@@ -729,9 +763,11 @@ U.Santini Moving & Storage
 Ultimate Auto Detailing LLC
 Ultimate Pest Control
 Unique European Skincare
+Up in the Clouds Slime & Doh Co.
 Urban Classics Auto Repair
 Urbanxterminator
 US Chimney Corp
+USA Auto Repair
 USA Car Wash & Detailing
 Vaccaro Brothers Kitchen & Bath
 Valley Auto Repair, LLC

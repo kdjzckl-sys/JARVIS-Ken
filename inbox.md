@@ -146,3 +146,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-18 16:28] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-18-markets-close.md (turns=4, cost=$1.2799)
 [2026-08-18 19:54] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-18-markets-postclose.md (turns=7, cost=$1.6302)
 - [2026-08-18 20:10] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-08-18 20:17] clipping ingested (auto): **When Context Misleads: Intent-Guided Decoding for Robust Retrieval-Augmented Generation**

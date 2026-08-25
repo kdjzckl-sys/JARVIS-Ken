@@ -2,7 +2,7 @@
 source_id: 2026-08-18-when-context-misleads-intent-guided-decoding-for-robust-retr
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-18-when-context-misleads-intent-guided-decoding-for-robust-retr.md
 queued: 2026-08-18 20:17:32
-status: pending
+status: ingested
 ---
 
 # Brief: Intent-Guided Decoding for Robust RAG
