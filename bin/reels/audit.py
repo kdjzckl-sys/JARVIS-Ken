@@ -126,6 +126,14 @@ def classify_hook(hook):
             return ("A", "2nd-person negation-reframe") if REFRAME.search(h) \
                 else ("A-", "2nd-person accusation, no reframe")
         return ("E", "category negation (enemy)")
+    # A2 is an addition to the spec's A-F taxonomy, not part of it. A plain
+    # second-person statement of the reader's own situation ("Your GC invoice is
+    # waiting on someone's handwriting") carries no negation, so A/E cannot see
+    # it -- yet it is second-person and self-identifying, which is the property
+    # that matters for sends. Reported separately from A so the distinction
+    # stays visible rather than being quietly folded into the send-native count.
+    if SECOND_PERSON.search(h):
+        return "A2", "2nd-person statement"
     return "-", "unclassified"
 
 SEND_VERB = re.compile(r"\bsend (?:this|it)\b", re.I)
@@ -148,7 +156,7 @@ KEYWORD_QUOTED_RX = re.compile(
 
 
 def extract_keyword(*texts):
-    """Caption first, then outro — the same precedence logePostedReel uses."""
+    """Caption first, then outro — the same precedence logPostedReel uses."""
     for t in texts:
         m = KEYWORD_RX.search(t or "")
         if m:
@@ -411,7 +419,7 @@ def report(rows, brands=None):
         names = {}
         for r in b:
             names[r["archetype"]] = r["archetype_name"]
-        for k in ["A", "A-", "B", "C", "D", "E", "F", "-"]:
+        for k in ["A", "A2", "A-", "B", "C", "D", "E", "F", "-"]:
             if ac.get(k):
                 bar = "#" * int(30.0 * ac[k] / n)
                 print("    %-3s %-30s %4d  %s  %s"

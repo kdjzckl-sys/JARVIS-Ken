@@ -166,13 +166,54 @@ Now compare what sits unposted in the queue:
 > "11 hours a week. That is how long a 150-contractor staffing agency back office
 > spends chasing timesheet approvals before the Friday payroll cutoff."
 
-**The reel factory already solved the copy problem.** Specific, numeric,
-industry-named, operator-recognisable. It is a large improvement on the only
+**The reel factory solved the STRUCTURE of the copy problem.** Specific,
+industry-named, operator-recognisable - a real improvement in shape over the
+abstraction that shipped in March.
+
+**But see 6b: the numbers in those hooks are fabricated.** The form was right
+and the substance was invented, which is worse than the March copy, not better -
+vague-but-true survives a prospect's question in a way specific-but-false does
+not. It is a large improvement on the only
 content that ever actually shipped — and none of it has been posted.
 
 That is the finding to sit with. The system's output quality is not what is
 holding this back. The output has been strictly better than the shipped baseline
 since June, and the shipped baseline is what the market has been judging.
+
+---
+
+## 6b. The figures are fabricated - standing risk on the other 157
+
+Found 2026-08-25 while rewriting the 11 copy-ready reels. **The Auctus dollar
+amounts are not measured client data.**
+
+- **42 distinct dollar figures across 95 hooks**, all clustered in a $2,400-$6,200
+  band with no source anywhere in the repo.
+- **27 of those figures are reused across unrelated verticals.** `$3,800` is
+  simultaneously a dentist practice, a fitness studio, a 7-person insurance firm,
+  a commercial landscaping company, a corporate event manager and an outplacement
+  service. `$4,400` is a boutique hotel, an optometry group, a specialty pharmacy
+  and a 3PL.
+- `$6,200` traces to a **real** Aston case study (2026-08-09, email routing, a
+  part-time employee handling 140 emails/day) - but in the reel corpus it was
+  re-attached to a **roofing contractor** chasing insurance adjusters. The number
+  is real; the context it is now presented in is not.
+
+Auctus sells to skeptical owner-operators on a two-person trust sale. One
+prospect asking *"where's that number from?"* ends the conversation. The exposure
+scales with distribution, so this is a blocker on posting, not a cleanup item.
+
+**Fixed for the 11 rebuilt reels**: every unsourced figure is now a second-person
+mechanism claim the viewer verifies against their own week - which needs no
+citation and, separately, converts the hook to the archetype that drives sends.
+The one number kept is **60.8% of leasing calls unanswered**, which traces to the
+2026-06-22 Mercedes brief and NAA industry data, with attribution now in the caption.
+
+**NOT fixed on the other 157.** Any reel pulled from the queue outside the
+rebuilt 11 carries this defect until its hook is rewritten.
+
+The generator prompt in `goals/auctus-content.md` still produces them, so this
+recurs every day the loop runs. That is the real fix and it has not been made.
 
 ---
 
