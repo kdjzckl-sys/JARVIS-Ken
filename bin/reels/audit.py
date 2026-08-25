@@ -136,7 +136,27 @@ FOLLOW_BAIT = re.compile(r"\bfollow for more\b", re.I)
 RELATIONSHIP = re.compile(
     r"\bto the (?:one|person|friend|guy|man|founder|operator|owner)\b|"
     r"\bto your\b|\bto one of your\b", re.I)
-KEYWORD_RX = re.compile(r"\(//(\w+)\)")
+# Must mirror extractCtaKeyword() in jarvis-ui/apps/web/lib/performance.ts, which
+# is what actually writes cta_keyword at post time. An earlier version of this
+# regex required parentheses -- `(//workflow)` -- while production accepted a bare
+# `//workflow`, so the audit reported 0/11 attributable on reels whose keywords
+# production would have extracted fine. An audit stricter than the thing it audits
+# reports failures that do not exist.
+KEYWORD_RX = re.compile(r"(?:^|[^:\w/])//([A-Za-z0-9][A-Za-z0-9_-]*)")
+KEYWORD_QUOTED_RX = re.compile(
+    r"\b(?:reply|comment|dm|text)\s+[\"']([A-Za-z0-9][A-Za-z0-9_-]*)[\"']", re.I)
+
+
+def extract_keyword(*texts):
+    """Caption first, then outro — the same precedence logePostedReel uses."""
+    for t in texts:
+        m = KEYWORD_RX.search(t or "")
+        if m:
+            return m.group(1).lower()
+        m = KEYWORD_QUOTED_RX.search(t or "")
+        if m:
+            return m.group(1).lower()
+    return ""
 
 
 def words(s):
@@ -183,7 +203,8 @@ def analyze(rid, spec, status, path):
     code, aname = classify_hook(hook)
     above_fold = caption.split("\n")[0] if caption else ""
     n_branded = sum(1 for t in tags if t in branded_set)
-    kwm = KEYWORD_RX.search(outro)
+    # caption first, then outro — mirrors logPostedReel's precedence exactly
+    cta_kw = extract_keyword(caption, outro)
 
     # ---- renderer truth: how much of the hook is ever on screen
     nw = len(words(hook))
@@ -268,7 +289,7 @@ def analyze(rid, spec, status, path):
         "above_fold_chars": len(above_fold),
         "above_fold_ok": 0 < len(above_fold) <= ABOVE_FOLD_MAX,
         "caption_chars": len(caption),
-        "cta_keyword": kwm.group(1) if kwm else "",
+        "cta_keyword": cta_kw,
     }
 
 

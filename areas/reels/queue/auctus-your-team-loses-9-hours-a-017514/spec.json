@@ -1,6 +1,6 @@
 {
   "brand": "auctus",
-  "hook": "Your team loses 9 hours a week to copy-paste.",
+  "hook": "Your team's real job this week was copy-paste.",
   "cards": [
     {
       "text": "Every quote re-typed by hand.",
@@ -13,15 +13,21 @@
     {
       "text": "A report nobody has time to build.",
       "sub": "So the decision waits."
+    },
+    {
+      "text": "Wired: the data moves itself. The report is waiting.",
+      "sub": "Nobody re-types anything."
     }
   ],
-  "outro": "We wire the agent that does it while you sleep.",
-  "secondsPerCard": 2.6,
-  "caption": "Most ops teams aren't slow. They're buried in work software should be doing. Here's the 9 hours we give back. → Auctus Systems & Ops",
+  "outro": "Comment //copypaste with the step your team still runs by hand.",
+  "secondsPerCard": 4.0,
+  "caption": "Your team's real job this week was copy-paste.\n\nNot the work you hired them for. Quotes re-typed between three systems, follow-ups that never went out, a report that never got built.\n\nComment //copypaste and I'll map the same seam in your shop.\n-> @auctussystemsandops",
   "hashtags": [
-    "#AI",
     "#opsautomation",
     "#smallbusiness",
-    "#agenticAI"
-  ]
+    "#businessops",
+    "#auctussystems"
+  ],
+  "template": "points",
+  "kicker": "Auctus Systems & Ops"
 }

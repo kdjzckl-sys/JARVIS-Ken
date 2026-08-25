@@ -1,11 +1,11 @@
 {
   "brand": "auctus",
   "template": "points",
-  "hook": "$5,100 a month building job costs from paper.",
-  "outro": "Comment the report your office team builds from scratch every billing cycle. I'll name the seam. (//jobcost)",
+  "hook": "Your GC invoice is waiting on someone's handwriting.",
+  "outro": "Comment //jobcost with the step your team still runs by hand.",
   "kicker": "Auctus Systems & Ops",
-  "secondsPerCard": 5,
-  "caption": "They thought they had a billing problem. They had a job costing seam.\nThe hours were logged and materials were pulled — the field app and the billing sheet just weren't speaking to each other.\n\nComment //jobcost and I'll map the same seam in your shop.\n→ @auctussystemsandops",
+  "secondsPerCard": 4.0,
+  "caption": "Your GC invoice is waiting on someone's handwriting.\n\nT&M job costing runs on paper tickets that have to be found, read and re-typed before anything can be billed. The job finished days ago. The invoice didn't.\n\nComment //jobcost and I'll map the same seam in your shop.\n-> @auctussystemsandops",
   "hashtags": [
     "#electricalcontractor",
     "#construction",
@@ -14,13 +14,18 @@
   ],
   "cards": [
     {
-      "text": "An electrical contractor, assembling T&M cost sheets from field logs and material tickets.",
-      "sub": "Every invoice to the GC waits on someone's handwriting.",
+      "text": "Field hours land on a paper ticket.",
+      "sub": "Materials land on another.",
       "imagePrompt": "dark cinematic close-up of a clean blueprint roll and a slim tablet on dark concrete, single overhead beam, minimal, no faces"
     },
     {
-      "text": "T&M job costing seam — field hours and materials manually compiled into billing sheets before GC invoice, every active job",
-      "sub": "$5,100/mo",
+      "text": "The office rebuilds the cost sheet before every invoice.",
+      "sub": "From scratch, each time.",
+      "imagePrompt": "dark cinematic close-up of a clean blueprint roll and a slim tablet on dark concrete, single overhead beam, minimal, no faces"
+    },
+    {
+      "text": "Wired: field entry builds the sheet live.",
+      "sub": "Invoice ready when the job is.",
       "imagePrompt": "dark cinematic close-up of a clean blueprint roll and a slim tablet on dark concrete, single overhead beam, minimal, no faces"
     }
   ]

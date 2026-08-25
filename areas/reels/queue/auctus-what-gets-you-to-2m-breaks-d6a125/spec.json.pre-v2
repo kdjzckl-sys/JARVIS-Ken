@@ -1,0 +1,31 @@
+{
+  "brand": "auctus",
+  "hook": "WHAT GETS YOU TO $2M BREAKS AT $5M.",
+  "cards": [
+    {
+      "text": "The same systems. The same team. A different ceiling.",
+      "sub": "Scaling is not doing more of what worked.",
+      "imagePrompt": "dark cinematic architectural ceiling fracture minimal abstract dark gray concrete tension"
+    },
+    {
+      "text": "Every $1M jump reveals a new constraint.",
+      "sub": "The answer is rarely 'hire more.'",
+      "imagePrompt": "dark cinematic grid progression fracture point minimal abstract black structural pressure"
+    },
+    {
+      "text": "Most ops gaps aren't effort problems.",
+      "sub": "They're architecture problems.",
+      "imagePrompt": "dark cinematic blueprint constraint structure minimal abstract geometry precision black"
+    }
+  ],
+  "outro": "If you haven't found where it breaks, you're already past it.",
+  "secondsPerCard": 3,
+  "caption": "The $1M playbook stops working at $5M. Not because your team got worse. Because the architecture didn't scale. → Auctus Systems & Ops",
+  "hashtags": [
+    "#opsautomation",
+    "#businessgrowth",
+    "#smallbusiness",
+    "#agenticAI",
+    "#scalingup"
+  ]
+}

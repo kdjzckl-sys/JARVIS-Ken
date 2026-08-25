@@ -1,31 +1,37 @@
 {
   "brand": "auctus",
-  "hook": "YOUR CLIENTS AREN'T PAYING FOR YOUR SERVICE.",
+  "hook": "Your clients aren't paying for the work.",
   "cards": [
     {
-      "text": "They're paying to stop worrying.",
-      "sub": "Certainty is the product. Everything else is delivery.",
+      "text": "They're paying to stop checking on it.",
+      "sub": "Certainty is the product.",
       "imagePrompt": "dark cinematic single light source calm minimal abstract black white clarity"
     },
     {
-      "text": "Most firms optimize for output. Not confidence.",
-      "sub": "Deliverables don't retain clients. Clarity does.",
+      "text": "Most firms optimise output. Clients buy confidence.",
+      "sub": "Different things.",
       "imagePrompt": "dark cinematic balance scale weight precision minimal abstract black geometry"
     },
     {
-      "text": "The firms that keep clients longest remove the most uncertainty.",
-      "sub": "Not the most friction.",
+      "text": "Churn isn't bad work. It's silence.",
+      "sub": "They stopped being sure.",
+      "imagePrompt": "dark cinematic void horizon depth minimal abstract clean black line"
+    },
+    {
+      "text": "Wired: status they can see without asking you.",
+      "sub": "The check-in stops.",
       "imagePrompt": "dark cinematic void horizon depth minimal abstract clean black line"
     }
   ],
-  "outro": "Certainty is the real deliverable.",
-  "secondsPerCard": 3,
-  "caption": "Clients don't churn because the work was bad. They churn because they weren't sure it was working. → Auctus Systems & Ops",
+  "outro": "Comment //certainty with the step your team still runs by hand.",
+  "secondsPerCard": 4.0,
+  "caption": "Your clients aren't paying for the work.\n\nClients rarely churn because the work was bad. They churn because they were never sure it was working, and asking felt like nagging.\n\nComment //certainty and I'll map the same seam in your shop.\n-> @auctussystemsandops",
   "hashtags": [
     "#clientretention",
+    "#professionalservices",
     "#opsautomation",
-    "#agenticAI",
-    "#realestate",
-    "#businessops"
-  ]
+    "#auctussystems"
+  ],
+  "template": "points",
+  "kicker": "Auctus Systems & Ops"
 }

@@ -28,17 +28,17 @@ changes nothing — the renderer already gives every scene all the time it can.
 
 | # | words | secs | hook | id |
 |---|---|---|---|---|
-| 1 | 7 | 17.8 | 60.8% of your leasing calls go unanswered. | `auctus-60-8-of-leasing-calls-go-3bbbcd` |
-| 2 | 7 | 17.0 | YOUR CLIENTS AREN'T PAYING FOR YOUR SERVICE. | `auctus-your-clients-aren-t-paying-for-912c48` |
-| 3 | 8 | 16.8 | 11 hours a week chasing timesheets nobody approved. | `auctus-11-hours-a-week-that-is-ad6898` |
-| 4 | 8 | 17.1 | $5,100 a month building job costs from paper. | `auctus-5-100-a-month-what-an-9934a1` |
-| 5 | 8 | 15.9 | $5,800 a month matching POs to what shipped. | `auctus-5-800-a-month-what-a-8e01d8` |
-| 6 | 8 | 15.6 | $6,200 a month chasing adjusters, supplements, and invoices. | `auctus-6-200-a-month-what-a-52659c` |
-| 7 | 8 | 16.9 | WHAT GETS YOU TO $2M BREAKS AT $5M. | `auctus-what-gets-you-to-2m-breaks-d6a125` |
-| 8 | 9 | 26.6 | 11 hours a week retyping closed-won deals by hand. | `auctus-11-hours-a-week-your-revenue-61d037` |
-| 9 | 9 | 16.6 | $4,400 a month matching invoices to shipments by hand. | `auctus-4-400-a-month-what-a-014236` |
-| 10 | 9 | 18.0 | $5,400 a month chasing renewals your AMS already has. | `auctus-5-400-a-month-that-is-c5bad9` |
-| 11 | 9 | 14.4 | Your team loses 9 hours a week to copy-paste. | `auctus-your-team-loses-9-hours-a-017514` |
+| 1 | 7 | 21.4 | 60.8% of your leasing calls go unanswered. | `auctus-60-8-of-leasing-calls-go-3bbbcd` |
+| 2 | 7 | 21.4 | Your clients aren't paying for the work. | `auctus-your-clients-aren-t-paying-for-912c48` |
+| 3 | 8 | 17.4 | Your GC invoice is waiting on someone's handwriting. | `auctus-5-100-a-month-what-an-9934a1` |
+| 4 | 8 | 21.4 | What got you to $2M breaks at $5M. | `auctus-what-gets-you-to-2m-breaks-d6a125` |
+| 5 | 8 | 21.4 | Your team's real job this week was copy-paste. | `auctus-your-team-loses-9-hours-a-017514` |
+| 6 | 9 | 17.4 | Your timesheets are approved. Payroll just can't see them. | `auctus-11-hours-a-week-that-is-ad6898` |
+| 7 | 9 | 21.4 | Your CRM and your accounting tool have never met. | `auctus-11-hours-a-week-your-revenue-61d037` |
+| 8 | 9 | 17.4 | Your carrier invoice and your WMS never get compared. | `auctus-4-400-a-month-what-a-014236` |
+| 9 | 9 | 17.4 | You're calling carriers for data your AMS already has. | `auctus-5-400-a-month-that-is-c5bad9` |
+| 10 | 9 | 17.4 | You find the mismatch after the customer is billed. | `auctus-5-800-a-month-what-a-8e01d8` |
+| 11 | 9 | 17.4 | Your supplement is late. It lives in three inboxes. | `auctus-6-200-a-month-what-a-52659c` |
 
 ## altego — 37 copy-ready
 

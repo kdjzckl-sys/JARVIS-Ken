@@ -2,9 +2,9 @@
   "brand": "auctus",
   "template": "points",
   "hook": "60.8% of your leasing calls go unanswered.",
-  "outro": "A line that answers every call the moment it rings closes that gap. No new hires. (//leasing)",
+  "outro": "Comment //leasing with the step your team still runs by hand.",
   "kicker": "Auctus Systems & Ops",
-  "caption": "The vacancy isn't waiting for your team to catch up. → Auctus Systems & Ops\n\nComment //leasing and I'll map the same seam in your shop.\n→ @auctussystemsandops",
+  "caption": "60.8% of your leasing calls go unanswered.\n\n62% of leasing inquiries land outside business hours, and a 5-minute response converts 21x better than a next-day callback. That lead doesn't wait - it calls the next unit on the list.\n\n(Figures: NAA / industry leasing data, via the 2026-06-22 market brief.)\n\nComment //leasing and I'll map the same seam in your shop.\n-> @auctussystemsandops",
   "hashtags": [
     "#propertymanagement",
     "#realestate",
@@ -13,13 +13,21 @@
   ],
   "cards": [
     {
-      "text": "62% of leasing inquiries land after the office closes.",
-      "sub": "Not a staffing problem. An hours problem."
+      "text": "62% of inquiries land after the office closes.",
+      "sub": "Nobody's manning 9pm."
     },
     {
-      "text": "Of leasing inquiry calls at the average property management firm go unanswered — not because the team is lazy, but because the system isn't built to catch after-hours volume.",
-      "sub": "60.8%"
+      "text": "A 5-minute response converts 21x better than next-day.",
+      "sub": "The renter doesn't wait."
+    },
+    {
+      "text": "Not a staffing problem. An hours problem.",
+      "sub": "You can't hire your way out."
+    },
+    {
+      "text": "Wired: a line that answers, qualifies, books the tour.",
+      "sub": "Before anyone clocks in."
     }
   ],
-  "secondsPerCard": 4
+  "secondsPerCard": 4.0
 }

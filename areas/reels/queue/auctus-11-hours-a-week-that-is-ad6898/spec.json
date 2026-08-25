@@ -1,11 +1,11 @@
 {
   "brand": "auctus",
   "template": "points",
-  "hook": "11 hours a week chasing timesheets nobody approved.",
-  "outro": "Comment the payroll or timesheet step your back office runs by hand each week. I will show you the seam. (//timesheet)",
+  "hook": "Your timesheets are approved. Payroll just can't see them.",
+  "outro": "Comment //timesheet with the step your team still runs by hand.",
   "kicker": "Auctus Systems & Ops",
-  "secondsPerCard": 5,
-  "caption": "Not a payroll problem. A timesheet-to-payroll seam.\n11 hours a week funding an approval chase the time-tracking platform could have closed automatically.\n\nComment //timesheet and I'll map the same seam in your shop.\n→ @auctussystemsandops",
+  "secondsPerCard": 4.0,
+  "caption": "Your timesheets are approved. Payroll just can't see them.\n\nThe approval already happened in the time-tracking platform. Payroll runs off a spreadsheet that never hears about it, so Friday becomes a chase for a decision somebody already made.\n\nComment //timesheet and I'll map the same seam in your shop.\n-> @auctussystemsandops",
   "hashtags": [
     "#staffingagency",
     "#staffingops",
@@ -14,13 +14,18 @@
   ],
   "cards": [
     {
-      "text": "A 150-contractor staffing agency back office, every Friday before the payroll cutoff.",
-      "sub": "The approvals already exist. They're just not where payroll can see them.",
+      "text": "Approvals live in the time-tracking platform.",
+      "sub": "Payroll runs off a spreadsheet.",
       "imagePrompt": "dark cinematic overhead of a sparse desk with a single spiral notebook closed, a pen resting across it, single overhead beam, dark matte surface, no faces, minimal"
     },
     {
-      "text": "chasing timesheet approvals before the Friday payroll cutoff — at a 150-contractor staffing agency",
-      "sub": "11 hrs/wk",
+      "text": "So Friday is a chase for something already done.",
+      "sub": "Twice, if anyone forgets.",
+      "imagePrompt": "dark cinematic overhead of a sparse desk with a single spiral notebook closed, a pen resting across it, single overhead beam, dark matte surface, no faces, minimal"
+    },
+    {
+      "text": "Wired: approval status writes straight to the payroll file.",
+      "sub": "The chase stops existing.",
       "imagePrompt": "dark cinematic overhead of a sparse desk with a single spiral notebook closed, a pen resting across it, single overhead beam, dark matte surface, no faces, minimal"
     }
   ]

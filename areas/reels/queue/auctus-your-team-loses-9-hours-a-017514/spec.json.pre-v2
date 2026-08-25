@@ -1,0 +1,27 @@
+{
+  "brand": "auctus",
+  "hook": "Your team loses 9 hours a week to copy-paste.",
+  "cards": [
+    {
+      "text": "Every quote re-typed by hand.",
+      "sub": "Same data, three systems."
+    },
+    {
+      "text": "Follow-ups that never get sent.",
+      "sub": "The lead goes cold."
+    },
+    {
+      "text": "A report nobody has time to build.",
+      "sub": "So the decision waits."
+    }
+  ],
+  "outro": "We wire the agent that does it while you sleep.",
+  "secondsPerCard": 2.6,
+  "caption": "Most ops teams aren't slow. They're buried in work software should be doing. Here's the 9 hours we give back. → Auctus Systems & Ops",
+  "hashtags": [
+    "#AI",
+    "#opsautomation",
+    "#smallbusiness",
+    "#agenticAI"
+  ]
+}

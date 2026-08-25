@@ -1,31 +1,37 @@
 {
   "brand": "auctus",
-  "hook": "WHAT GETS YOU TO $2M BREAKS AT $5M.",
+  "hook": "What got you to $2M breaks at $5M.",
   "cards": [
     {
-      "text": "The same systems. The same team. A different ceiling.",
-      "sub": "Scaling is not doing more of what worked.",
+      "text": "Same team. Same tools. A new ceiling.",
+      "sub": "Nothing broke. It outgrew.",
       "imagePrompt": "dark cinematic architectural ceiling fracture minimal abstract dark gray concrete tension"
     },
     {
-      "text": "Every $1M jump reveals a new constraint.",
-      "sub": "The answer is rarely 'hire more.'",
+      "text": "Every jump exposes a seam the last one hid.",
+      "sub": "Usually a handoff.",
       "imagePrompt": "dark cinematic grid progression fracture point minimal abstract black structural pressure"
     },
     {
-      "text": "Most ops gaps aren't effort problems.",
-      "sub": "They're architecture problems.",
+      "text": "It's rarely an effort problem. It's architecture.",
+      "sub": "More people won't fix it.",
+      "imagePrompt": "dark cinematic blueprint constraint structure minimal abstract geometry precision black"
+    },
+    {
+      "text": "Wired: the handoff gets a system, not a hire.",
+      "sub": "The ceiling moves.",
       "imagePrompt": "dark cinematic blueprint constraint structure minimal abstract geometry precision black"
     }
   ],
-  "outro": "If you haven't found where it breaks, you're already past it.",
-  "secondsPerCard": 3,
-  "caption": "The $1M playbook stops working at $5M. Not because your team got worse. Because the architecture didn't scale. → Auctus Systems & Ops",
+  "outro": "Comment //ceiling with the step your team still runs by hand.",
+  "secondsPerCard": 4.0,
+  "caption": "What got you to $2M breaks at $5M.\n\nNot because the team got worse. Because the same manual handoffs that were survivable at $2M become the constraint at $5M, and hiring against them just adds people to a broken seam.\n\nComment //ceiling and I'll map the same seam in your shop.\n-> @auctussystemsandops",
   "hashtags": [
     "#opsautomation",
     "#businessgrowth",
     "#smallbusiness",
-    "#agenticAI",
-    "#scalingup"
-  ]
+    "#auctussystems"
+  ],
+  "template": "points",
+  "kicker": "Auctus Systems & Ops"
 }

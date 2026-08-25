@@ -1,11 +1,11 @@
 {
   "brand": "auctus",
   "template": "points",
-  "hook": "$6,200 a month chasing adjusters, supplements, and invoices.",
-  "outro": "Comment the claim or supplement step that stalls before the adjuster signs off. I'll name the seam. (//supplement)",
+  "hook": "Your supplement is late. It lives in three inboxes.",
+  "outro": "Comment //supplement with the step your team still runs by hand.",
   "kicker": "Auctus Systems & Ops",
-  "secondsPerCard": 5,
-  "caption": "They thought they had an adjuster problem. They had a supplement seam.\nEvery scope change lived in an email thread instead of the claim file, so the crew got paid for the original bid, not the real job.\n\nComment //supplement and I'll map the same seam in your shop.\n→ @auctussystemsandops",
+  "secondsPerCard": 4.0,
+  "caption": "Your supplement is late. It lives in three inboxes.\n\nApprovals in email, material costs in texts, scope changes in someone's truck. The supplement isn't late because anyone is slow - it's late because no single record exists to file it from.\n\nComment //supplement and I'll map the same seam in your shop.\n-> @auctussystemsandops",
   "hashtags": [
     "#roofing",
     "#insuranceclaims",
@@ -14,13 +14,18 @@
   ],
   "cards": [
     {
-      "text": "A roofing contractor, tracking insurance approvals and material tickets across active claims.",
-      "sub": "Three inboxes, no single source of truth.",
+      "text": "Adjuster approvals arrive by email.",
+      "sub": "Material costs arrive by text.",
       "imagePrompt": "dark cinematic shot of roofing shingles stacked on a rooftop at dusk, moody dramatic lighting, no people, minimal"
     },
     {
-      "text": "Claim-supplement ops — supplements filed late, material costs outpacing approved scope, adjuster calls repeated",
-      "sub": "$6,200/mo",
+      "text": "Scope changes live in somebody's truck.",
+      "sub": "Nothing reconciles.",
+      "imagePrompt": "dark cinematic shot of roofing shingles stacked on a rooftop at dusk, moody dramatic lighting, no people, minimal"
+    },
+    {
+      "text": "Wired: one claim record every trade writes to.",
+      "sub": "The supplement files on time.",
       "imagePrompt": "dark cinematic shot of roofing shingles stacked on a rooftop at dusk, moody dramatic lighting, no people, minimal"
     }
   ]

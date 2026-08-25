@@ -1,0 +1,27 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "$5,400 a month chasing renewals your AMS already has.",
+  "outro": "Comment the renewal or carrier follow-up step your team runs by hand each month. I will name the seam. (//renewals)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a follow-up problem. They had an AMS-to-carrier seam.\n$5,400 a month funding a confirmation chase the agency management system and the carrier portals could close automatically.\n\nComment //renewals and I'll map the same seam in your shop.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#insuranceagency",
+    "#commercialinsurance",
+    "#opsautomation",
+    "#auctussystems"
+  ],
+  "cards": [
+    {
+      "text": "A 15-producer commercial lines agency, calling carriers for confirmations already on file.",
+      "sub": "The data is in the system. Nobody trusts it enough to look.",
+      "imagePrompt": "dark cinematic overhead of a clean desk with a single closed laptop and a slim desk lamp casting a hard diagonal shadow, dark neutral background, no faces, minimal, architectural"
+    },
+    {
+      "text": "in staff hours chasing carrier renewal confirmations the agency management system already has on file — at a 15-producer commercial lines agency",
+      "sub": "$5,400/mo",
+      "imagePrompt": "dark cinematic overhead of a clean desk with a single closed laptop and a slim desk lamp casting a hard diagonal shadow, dark neutral background, no faces, minimal, architectural"
+    }
+  ]
+}

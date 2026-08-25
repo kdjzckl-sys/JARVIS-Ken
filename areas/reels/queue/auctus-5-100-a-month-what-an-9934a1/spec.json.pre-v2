@@ -1,0 +1,27 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "$5,100 a month building job costs from paper.",
+  "outro": "Comment the report your office team builds from scratch every billing cycle. I'll name the seam. (//jobcost)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a billing problem. They had a job costing seam.\nThe hours were logged and materials were pulled — the field app and the billing sheet just weren't speaking to each other.\n\nComment //jobcost and I'll map the same seam in your shop.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#electricalcontractor",
+    "#construction",
+    "#fieldservice",
+    "#auctussystems"
+  ],
+  "cards": [
+    {
+      "text": "An electrical contractor, assembling T&M cost sheets from field logs and material tickets.",
+      "sub": "Every invoice to the GC waits on someone's handwriting.",
+      "imagePrompt": "dark cinematic close-up of a clean blueprint roll and a slim tablet on dark concrete, single overhead beam, minimal, no faces"
+    },
+    {
+      "text": "T&M job costing seam — field hours and materials manually compiled into billing sheets before GC invoice, every active job",
+      "sub": "$5,100/mo",
+      "imagePrompt": "dark cinematic close-up of a clean blueprint roll and a slim tablet on dark concrete, single overhead beam, minimal, no faces"
+    }
+  ]
+}

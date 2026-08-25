@@ -1,0 +1,25 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "60.8% of your leasing calls go unanswered.",
+  "outro": "A line that answers every call the moment it rings closes that gap. No new hires. (//leasing)",
+  "kicker": "Auctus Systems & Ops",
+  "caption": "The vacancy isn't waiting for your team to catch up. → Auctus Systems & Ops\n\nComment //leasing and I'll map the same seam in your shop.\n→ @auctussystemsandops",
+  "hashtags": [
+    "#propertymanagement",
+    "#realestate",
+    "#opsautomation",
+    "#auctussystems"
+  ],
+  "cards": [
+    {
+      "text": "62% of leasing inquiries land after the office closes.",
+      "sub": "Not a staffing problem. An hours problem."
+    },
+    {
+      "text": "Of leasing inquiry calls at the average property management firm go unanswered — not because the team is lazy, but because the system isn't built to catch after-hours volume.",
+      "sub": "60.8%"
+    }
+  ],
+  "secondsPerCard": 4
+}
