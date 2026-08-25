@@ -197,7 +197,7 @@ export const RisingText: React.FC<{
       }}
     >
       {words.map((w, i) => {
-        const s = spring({ frame: frame - delay - i * 3, fps, config: { damping: 200, stiffness: 120 } });
+        const s = spring({ frame: frame - delay - i * stagger, fps, config: { damping: 200, stiffness: 120 } });
         return (
           <span key={i} style={{ display: "inline-block", transform: `translateY(${(1 - s) * 40}px)`, opacity: s }}>
             {w}

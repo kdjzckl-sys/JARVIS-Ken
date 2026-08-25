@@ -85,7 +85,10 @@ export function extractCtaKeyword(text: string): string {
   //      keyword the moment it was posted.
   //   2. `reply "X"` / `comment "X"` / `DM "X"` — the hand-written LinkedIn
   //      form, kept so existing drafts keep resolving.
-  const slash = /\/\/([A-Za-z0-9][A-Za-z0-9_-]*)/.exec(text);
+  // The leading (?:^|[^:\w/]) guard keeps `https://example.com` from resolving
+  // to the keyword "example" — a URL in a caption would otherwise poison the
+  // attribution field with a hostname.
+  const slash = /(?:^|[^:\w/])\/\/([A-Za-z0-9][A-Za-z0-9_-]*)/.exec(text);
   if (slash) return slash[1].toLowerCase();
   const quoted = /\b(?:reply|comment|dm|text)\s+["']([A-Za-z0-9][A-Za-z0-9_-]*)["']/i.exec(text);
   return quoted ? quoted[1].toLowerCase() : "";

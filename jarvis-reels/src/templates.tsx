@@ -26,6 +26,10 @@ export const Intro: React.FC<{ spec: ReelSpec; durationInFrames: number }> = ({ 
           size={100}
           fontFamily={displayStack(spec.brand)}
           weight={displayWeight(spec.brand)}
+          // Format spec, first non-negotiable: the hook resolves at frame 0.
+          // The 3-frame word stagger made that impossible and silently
+          // truncated long hooks before the intro cut. See RisingText.stagger.
+          stagger={0}
         />
       </LeftPad>
     </SceneWrap>
