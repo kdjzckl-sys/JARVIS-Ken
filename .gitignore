@@ -129,3 +129,4 @@ runtime/services/*.lock
 
 # routing config backups (written by routing/apply.ps1)
 routing/backups/
+bin/reels/__pycache__/
