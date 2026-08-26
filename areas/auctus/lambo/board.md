@@ -1,6 +1,6 @@
 [auctus · board mode]
 
-_Generated 2026-08-25 by `bin/lambo-board.py` from deals.json (updated 2026-08-25, 860 tracked leads). Deterministic projection — edit deals.json, not this file._
+_Generated 2026-08-26 by `bin/lambo-board.py` from deals.json (updated 2026-08-26, 860 tracked leads). Deterministic projection — edit deals.json, not this file._
 
 ## Funnel
 * **sourced**: 689
@@ -11,17 +11,17 @@ _Generated 2026-08-25 by `bin/lambo-board.py` from deals.json (updated 2026-08-2
 Active (workable): **170** · Sourced backlog (not yet contacted): **689**
 
 ## ⚠ Needs Action
-* **Platinum Forbes Global Properties** — *contacted*, warm (fit 46 / intent 12 via expansion), **56 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Hauss & Dwell Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **56 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **MIG Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **56 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **RHO Residential** — *contacted*, warm (fit 48 / intent 9 via news_mention), **56 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **CORE Real Estate** — *contacted*, warm (fit 44 / intent 11 via news_mention), **56 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Hudson Digs Realty LLC** — *contacted*, warm (fit 48 / intent 7 via bmw_signal_note), **56 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **EXIT Realty Urban Living** — *contacted*, warm (fit 48 / intent 7 via hiring_ops), **56 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Mid-Realty Inc** — *contacted*, warm (fit 48 / intent 7 via hiring_growth), **56 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Harper Management** — *contacted*, warm (fit 50 / intent 5 via bmw_signal_note), **56 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Joseph A. Del Forno Inc** — *contacted*, warm (fit 50 / intent 4 via bmw_signal_note), **56 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* _…and **138** more stale active deals (up to 56d), ranked below. None has a next_touch booked._
+* **Platinum Forbes Global Properties** — *contacted*, warm (fit 46 / intent 12 via expansion), **57 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Hauss & Dwell Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **57 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **MIG Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **57 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **RHO Residential** — *contacted*, warm (fit 48 / intent 9 via news_mention), **57 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **CORE Real Estate** — *contacted*, warm (fit 44 / intent 11 via news_mention), **57 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Hudson Digs Realty LLC** — *contacted*, warm (fit 48 / intent 7 via bmw_signal_note), **57 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **EXIT Realty Urban Living** — *contacted*, warm (fit 48 / intent 7 via hiring_ops), **57 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Mid-Realty Inc** — *contacted*, warm (fit 48 / intent 7 via hiring_growth), **57 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Harper Management** — *contacted*, warm (fit 50 / intent 5 via bmw_signal_note), **57 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Joseph A. Del Forno Inc** — *contacted*, warm (fit 50 / intent 4 via bmw_signal_note), **57 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* _…and **138** more stale active deals (up to 57d), ranked below. None has a next_touch booked._
 
 ## Sourced backlog (689)
 Not individually listed — BMW-sourced leads awaiting a first touch (they move to Contacted on outreach). Full detail in deals.json; ranked call order in cold-call-queue.csv.

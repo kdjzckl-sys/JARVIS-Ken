@@ -404,3 +404,30 @@ No new objections, budget cycles named, decision-maker changes, or explicit "not
 1. **Stanton Company REALTORS** (stage-change 2026-08-24) — fragment: "stage-change proposal→won via /pipeline board." First won deal in the pipeline. No ACV logged.
 2. **Brown Harris Stevens NJ - Hoboken** (stage-change 2026-08-25) — fragment: "Good convo. Uses chatgpt, digital staging for sale rentals and property analysis etc. Wants lead gen because that's something they struggle with." Moved contacted→meeting. DM: Richard Woodhold, 551-655-4130. Pain explicitly named; proposal-ready.
 3. **Patrick Parker Realty** (sourced→contacted 2026-08-25) — fragment: "8/25: call at 4pm." Time-pinned callback due today. Main: 201-788-6182.
+
+---
+## 2026-08-26 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 0 explicit `next_touch` dates set on any deal. Top 10 by stage weight × days overdue. No proposals remain (Stanton won 2026-08-24). Meeting stage (BHS) moved today — no callback due yet. All overdue are contacted:
+
+1. **Lette Management Group** — stage: contacted, fit 44, intent 10. Pinned callback: "call later today 8/19/2026." Now 7d overdue. Email: leads@lettegrp.com / phone: 518-952-0991.
+2. **Ed Ryan Real Estate Group** — stage: contacted, intent 45 (HOT — highest in pipeline). Pinned call: 2026-08-20 at 11am. Now 6d overdue; no log confirming call happened. Paige Ryan (LIBOR 2027 Secretary/Treasurer-elect), 631-745-7018. No email on file.
+3. **KZA Realty Group, Inc.** — stage: contacted, fit 40. Callback repinned "after 2pm 2026-08-20" (6d past pin); original request 2026-07-02 (~55d overdue). Kathy Zamechansky, cell 347-386-9452 (direct).
+4. **Prime Mortgage Company** — stage: contacted, fit 40, intent 8. Pinned call: 2026-08-20 at 11am. Now 6d overdue. Brian Chung, 201-482-8011 / brianchung@primemtgusa.com. Hayden is gk.
+5. **Bond Street Mortgage LLC** — stage: contacted, fit 34. Pinned "in office 2026-08-20." Now 6d past. Don (gk), 201-523-0026.
+6. **Keller Williams Park Views (Secaucus MC)** — stage: contacted, intent 9 (hiring_ops). Pinned: "Call August 24, Keith will hopefully be there." Now 2d overdue. Keith Duffy, 201-939-0050 / keith.duffy@kw.com.
+7. **Hometown Title Agency LLC** — stage: contacted. Pinned window "August 24/25" (Lenin back in office). Now 1-2d past window. Lenin Paredes, 908-469-8441. Email: lparedes@hometowntitlenj.com (pattern-inferred, unverified).
+8. **Patrick Parker Realty** — stage: contacted. Call pinned 4pm on 2026-08-25. No log entry confirming call happened. 1d overdue. Phone: 201-788-6182 (main).
+9. **Commonwealth Title - Monmouth Agency Inc** — stage: contacted, fit 40. Note 2026-06-30: "Kathy gk, busy week with closings; left phone number for the owners to call next week." ~50d since implied callback (~2026-07-07). Phone: 732-431-0540.
+10. **Tishler Realty Group** — stage: contacted, fit 44. Note 2026-07-14: "Pricilla - gk, Aaron will call back because she took down information." ~43d, no follow-up logged. Phone: 732-739-0007.
+
+**Stale deals** — thresholds applied: Contacted >7d = stale; Meeting >7d = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Meeting (1):** Brown Harris Stevens NJ - Hoboken — moved to meeting 2026-08-26 (today). Not yet stale (<7d).
+- **Contacted (~158 of 169):** ~157 deals trace to the 2026-06-30 contact wave = 57d stale. The 12 leads contacted 2026-08-19 are 7d old today — exactly at the staleness threshold. Patrick Parker Realty (contacted 2026-08-25) = 1d, not stale. No next_touch set on any deal. Structural gap unchanged — follow-up discipline is the lever.
+
+**Signal changes (1 since 2026-08-25 sweep):**
+
+1. **Brown Harris Stevens NJ - Hoboken** (stage-change 2026-08-26, today) — fragment: "Good convo. Uses chatgpt, digital staging for sale rentals and property analysis etc. Wants lead gen because that's something they struggle with." Moved contacted→meeting. DM: Richard Woodhold, 551-655-4130. Pain explicitly named (lead gen). Proposal-ready — this is the only active meeting in the pipeline and needs a proposal drafted.
+
+No new log entries dated 2026-08-26 in the contacted pool. No new objections, replies, decision-maker changes, budget cycles named, or explicit "not now" since the 2026-08-25 sweep. Inbox contains only README.

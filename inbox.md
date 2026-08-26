@@ -190,3 +190,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-26 16:30] vision SKIPPED — daily budget $30 hit (today: $46.85004605)
 [2026-08-26 16:35] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-26-markets-close.md (turns=7, cost=$1.3154)
 [2026-08-26T16:45:48] [P1] chairman escalation — hermes: Rolls timed out 3 consecutive dispatches (08-25 x1, 08-26 x2) — same Hermes profile failure pattern as Midas/Pagani/BMW; W34 rollup never landed  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-26-executive-brief.md
+[2026-08-26 16:47] chairman ran — `wiki/raw/agents/chairman/2026-08-26-executive-brief.md (turns=20, cost=$1.1744)
+[2026-08-26 16:50] inbox-processor SKIPPED — daily budget $30 hit (today: $46.85004605)
+[2026-08-26 16:55] bugatti SKIPPED — daily budget $30 hit (today: $46.85004605)
