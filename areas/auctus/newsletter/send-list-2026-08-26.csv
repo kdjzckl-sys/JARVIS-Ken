@@ -1,0 +1,177 @@
+segment,vertical,address_type,company,contact,email,phone,stage,band,fit,intent,source,id
+HOT,real-estate,person,"KZA Realty Group, Inc.",Kathy Zamechansky · Owner & President,kzama@aol.com,347-386-9452,contacted,cold,17,14,bmw:2026-06-05-nj-nymetro-re-expansion-50,kza-realty-group-inc
+HOT,other,person,Prime Mortgage Company,Brian Chung · Principal,brianchung@primemtgusa.com,(201) 482-8011,contacted,warm,40,8,bmw:2026-05-26-nj-nymetro-landlord-ops-title-expansion,prime-mortgage-company
+HOT,other,person,Brown Harris Stevens NJ - Hoboken,Maria Oblow · Sales Associate,maria.oblow@bhsusa.com,201-478-6700,meeting,cold,7,4,bmw:master,brown-harris-stevens-nj-hoboken
+HOT,real-estate,role,Stanton Company REALTORS,Richard Stanton · 3rd-Generation Broker/Owner,info@stantonrealtors.com,(917) 536-8257,won,warm,44,0,bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50,stanton-company-realtors
+HOT,real-estate,role,Lette Management Group,Nicolette Viscusi · Owner/Operator,leads@lettegrp.com,518-952-0991,contacted,warm,44,10,bmw:2026-07-14-njny-residential-pm-frontdesk,lette-management-group
+HOT,real-estate,role,Mission Realty,Amy Werner · Broker/Managing Partner,info@myrealestatemission.com,201-359-5843,contacted,warm,40,20,bmw:2026-07-28-njny-boutique-brokerage-towndesk,mission-realty
+WARM,real-estate,person,Coldwell Banker Realty - Hoboken,Jill Biggs · Team Leader / Founder Jill Biggs Group,jill.biggs@cbrealty.com,973-495-6038,contacted,warm,50,0,bmw:master,coldwell-banker-realty-hoboken
+WARM,real-estate,person,Harper Management,Bob Harper · Principal / Managing Member,bob@harpermgt.com,973-674-5700,contacted,warm,50,0,bmw:2026-06-16-nj-ex-hudson-rentcontrol-pm,harper-management
+WARM,real-estate,person,"Hudson Heritage Realty, Inc.","Carole M. McCann · Licensed Real Estate Broker (founder/owner, est. 1991)",carole@hudsonheritagerealty.com,845-656-1651,contacted,warm,50,0,bmw:2026-07-28-njny-boutique-brokerage-towndesk,hudson-heritage-realty-inc
+WARM,real-estate,person,Wardell Realty Inc.,Joseph A. Pinto · Broker - Owner,joseph.pinto@wardellrealty.com,201-657-9467,contacted,warm,50,0,bmw:2026-08-11-nj-brokerage-permit-sweep,wardell-realty-inc
+WARM,real-estate,person,DeFino Realtors,Adam DeFino · Broker of Record (third generation),adamdefino201@gmail.com,201-693-0103,contacted,warm,49,0,bmw:2026-07-28-njny-boutique-brokerage-towndesk,defino-realtors
+WARM,real-estate,person,JCity Realty LLC,Natalie Miniard · Principal Broker / Co-Owner / Broker of Record,natalie@jcityrealty.com,201-714-7777,contacted,warm,48,0,bmw:master,jcity-realty-llc
+WARM,real-estate,person,Keller Williams City Life Realty Hoboken,Paige Wilgocki · Team Leader / CEO,paige.wilgocki@kw.com,201-659-8600,contacted,warm,48,0,bmw:master,keller-williams-city-life-realty-hoboken
+WARM,real-estate,person,Salmon Real Estate,Christine DeHart · Broker / Owner,christine@salmonrealestate.com,917-417-9450,contacted,warm,48,0,bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50,salmon-real-estate
+WARM,real-estate,person,Boyne Realty,Brian Henry · Broker / Owner,brian@boynerealtyjc.com,201-451-0950,contacted,warm,46,0,bmw:master,boyne-realty
+WARM,real-estate,person,Coccia Realty Inc (Better Homes & Gardens),Jan R. Kwapniewski · President / Owner / Broker,jan@cocciarealty.com,201-997-7000,contacted,warm,46,0,bmw:master,coccia-realty-inc-better-homes-gardens
+WARM,real-estate,person,Elysian Realty,Robert Brennan · Licensed Real Estate Broker / Owner,elysianrealty@gmail.com,201-420-6636,contacted,warm,46,0,bmw:master,elysian-realty
+WARM,real-estate,person,AFRM Title & Abstract LLC,Carrie Cooper · Business Management / Principal Contact (clearance + orders),cooper@afrmtitle.com,732-360-9501,contacted,warm,46,0,bmw:2026-06-09-nj-title-mortgage-registry,afrm-title-abstract-llc
+WARM,real-estate,person,Zona Properties,Richard Zona · Owner & President,dick.zona@zonaproperties.com,585-506-9430,contacted,warm,46,0,bmw:2026-07-14-njny-residential-pm-frontdesk,zona-properties
+WARM,real-estate,person,"HomeQuest Realty Group, LLC",Rachele Jeanlouis · Broker of Record and Owner,rachelejeanlouis@homequestgrp.com,908-392-4644,contacted,warm,46,0,bmw:2026-07-28-njny-boutique-brokerage-towndesk,homequest-realty-group-llc
+WARM,real-estate,person,Power Realty Group,Brian Morgenweck · Broker / Owner,bmorgenweck@gmail.com,(201) 546-0040,contacted,warm,44,0,bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50,power-realty-group
+WARM,real-estate,person,The Gallery Residential Brokerage,John Meechan · Broker/Owner,meechanbroker@gmail.com,732-904-0614,contacted,warm,44,0,bmw:2026-07-28-njny-boutique-brokerage-towndesk,the-gallery-residential-brokerage
+WARM,real-estate,person,Century 21 Semiao & Associates - Kearny,Oscar Alban · Broker Associate,oscar.alban@century21.com,201-991-1300,contacted,warm,40,0,bmw:master,century-21-semiao-associates-kearny
+WARM,real-estate,person,Keller Williams Park Views (Secaucus MC),Keith Duffy · Team Leader,keith.duffy@kw.com,201-939-0050,contacted,cold,38,0,bmw:master,keller-williams-park-views-secaucus-mc
+WARM,real-estate,person,RE/MAX 1st Advantage - Dekanski Home Selling Team,Robert Dekanski · Team Leader / Broker Associate,robert@dekanski.com,800-691-0485,contacted,cold,38,0,bmw:master,re-max-1st-advantage-dekanski-home-selling-team
+WARM,real-estate,person,Lattimer Realty,Jeffrey Lattimer Sr. · Broker/Owner,jeffreyslattimer@aol.com,973-768-2942,contacted,cold,38,0,bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50,lattimer-realty
+WARM,real-estate,person,Richmond Property Management,Matthew Nichol · Owner,matthew@richmondpm.com,718-351-4013,contacted,cold,38,0,bmw:2026-07-14-njny-residential-pm-frontdesk,richmond-property-management
+WARM,real-estate,person,Ruiz Realty LLC,(no DM identified) · Broker / Owner,ruizrealtynj@gmail.com,201-362-0566,contacted,cold,36,0,bmw:master,ruiz-realty-llc
+WARM,other,person,Independence Search & Abstract Co. Inc.,Sanal Perveev · Title Searcher / Principal (DOBI registrant),independenceabst@aol.com,732-299-2787,contacted,warm,44,0,bmw:2026-06-09-nj-title-mortgage-registry,independence-search-abstract-co-inc
+WARM,other,person,HQM Loans (High Quality Mortgage),John V. Fornino · Owner / President,jfornino@hqmloans.com,(201) 452-2708,contacted,warm,42,0,bmw:master,hqm-loans-high-quality-mortgage
+WARM,other,person,Golden Mortgage Corporation,Ted W. Ark · President,tark@goldmortgage.com,908-722-9217,contacted,warm,40,0,bmw:2026-06-09-nj-title-mortgage-registry,golden-mortgage-corporation
+WARM,other,person,AMS Mortgage Services Inc.,Manny Morgado · Vice President / Newark Branch Manager,mmorgado@amsmtg.com,973-344-9090,contacted,warm,40,0,bmw:2026-06-09-nj-title-mortgage-registry,ams-mortgage-services-inc
+WARM,other,person,Quintessential Mortgage Group LLC,Ashley Ramos · Branch Manager,aramos@qmgllc.com,862-213-5084,contacted,cold,34,0,bmw:2026-05-26-nj-nymetro-landlord-ops-title-expansion,quintessential-mortgage-group-llc
+WARM,real-estate,role,Hauss & Dwell Real Estate,Julio Gallardo · Broker / Founder,info@haussdwell.com,551-372-0078,contacted,warm,50,0,bmw:master,hauss-dwell-real-estate
+WARM,real-estate,role,MIG Real Estate,Anthony Marin · CEO / Founder,info@mig.properties,973-771-5170,contacted,warm,50,0,bmw:2026-06-16-nj-ex-hudson-rentcontrol-pm,mig-real-estate
+WARM,real-estate,role,Hudson Digs Realty LLC,Michael Dibi · Broker of Record,hiring@hudsondigsrealty.com,201-749-2056,contacted,warm,48,0,bmw:master,hudson-digs-realty-llc
+WARM,real-estate,role,EXIT Realty Urban Living,Sunil Chillar · Broker / Owner,success@joinexitrealtyurbanliving.com,201-954-0292,contacted,warm,48,0,bmw:master,exit-realty-urban-living
+WARM,real-estate,role,Costanza Realtors Inc,Ben Costanza · President / Broker of Record,info@costanzarealtors.com,201-339-1300,contacted,warm,48,0,bmw:master,costanza-realtors-inc
+WARM,real-estate,role,D'Amario Management Inc.,Gina D'Amario-Aubin · Owner / Principal,office@damarioproperties.net,973-345-7117,contacted,warm,48,0,bmw:2026-06-16-nj-ex-hudson-rentcontrol-pm,damario-management-inc
+WARM,real-estate,role,BSG Management Company,Raymond Eshaghoff · Principal / Broker,info@bsgmanagement.com,201-869-1155,contacted,warm,46,0,bmw:master,bsg-management-company
+WARM,real-estate,role,Michael Cervelli Real Estate LLC (North Bergen brokerage office),Michael Cervelli · Founder / Broker,info@realestatenj.com,201-868-6300,contacted,warm,46,0,bmw:master,michael-cervelli-real-estate-llc-north-bergen-brokerage-offi
+WARM,real-estate,role,Smart Realty Inc,Lennard Schwartz Charles · Broker / Owner,info@smart-realty.com,201-886-0800,contacted,warm,46,0,bmw:master,smart-realty-inc
+WARM,real-estate,role,R. Fiore Real Estate LLC,Raymond J. Fiore · Broker / Owner,info@rfiore.com,201-963-0088,contacted,warm,46,0,bmw:master,r-fiore-real-estate-llc
+WARM,real-estate,role,Scarpato Real Estate,Salvatore Scarpato · Broker / Owner,info@scarpatorealestate.com,201-868-7300,contacted,warm,46,0,bmw:master,scarpato-real-estate
+WARM,real-estate,role,Sutton Property Management,,info@suttoneg.com,(201) 996-1900,contacted,warm,46,0,bmw:2026-05-26-nj-nymetro-landlord-ops-title-expansion,sutton-property-management
+WARM,real-estate,role,Triumph Group Real Estate,Mohamed Eisa · Founding Partner,info@triumphbrokerage.com,201-918-4222,contacted,warm,44,0,bmw:master,triumph-group-real-estate
+WARM,real-estate,role,San Philip Real Estate Agency Inc,Tony San Philip · Broker / Owner,info@sanphiliprealtors.com,201-339-7500,contacted,warm,44,0,bmw:master,san-philip-real-estate-agency-inc
+WARM,real-estate,role,Riverfront Realty Corp,Carolyn Criscitiello · Owner / Broker,info@riverfrontrealty.com,201-868-2828,contacted,warm,44,0,bmw:master,riverfront-realty-corp
+WARM,real-estate,role,Twill Realty LLC,George Twill · Owner / President / Broker,info@twillrealty.com,201-798-1005,contacted,warm,44,0,bmw:master,twill-realty-llc
+WARM,real-estate,role,Bertelsen Realty & Management Co.,Nils H. Bertelsen · Broker/Owner (CRB CRS),info@bertelsenrealty.com,201-772-4505,contacted,warm,44,0,bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50,bertelsen-realty-management-co
+WARM,real-estate,role,Nicholas Real Estate Agency,Nicholas Tselepis · Broker/Owner,info@nicholasrealestate.com,(973) 725-3778,contacted,warm,44,0,bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50,nicholas-real-estate-agency
+WARM,real-estate,role,Lifestyle International Realty LLC,(no DM identified) · Broker of Record,info@lifestyleir.com,201-559-5770,contacted,cold,38,0,bmw:master,lifestyle-international-realty-llc
+WARM,real-estate,role,Great Realty,Fernando Tafur · Owner / Broker,info@greatrealty1.com,201-866-1500,contacted,cold,38,0,bmw:master,great-realty
+WARM,real-estate,role,Tarvin Realtors,Everett Roy Tarvin II · Owner / Broker,contact@tarvinrealtors.com,(201) 444-0690,contacted,cold,38,0,bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50,tarvin-realtors
+WARM,real-estate,role,"R2M Realty, Inc. (Ready to Move)",Kenyatta Jones-Arietta · Broker/Owner & Founder,info@ready2mov.com,845-358-2000,contacted,cold,38,0,bmw:2026-06-05-nj-nymetro-re-expansion-50,r2m-realty-inc-ready-to-move
+WARM,real-estate,role,Swensen Heights Realty Inc,(no DM identified) · Broker of Record,info@swensenheightsrealty.com,253-3346,contacted,cold,36,0,bmw:master,swensen-heights-realty-inc
+WARM,real-estate,role,Vera & Nechama Realty (V and N Group),Nechama Polak · Co-Owner / Principal Broker,info@vera-nechama.com,201-692-3700,contacted,cold,36,0,bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50,vera-nechama-realty-v-and-n-group
+WARM,real-estate,role,Davis Realtors (Davis Realty Group),Stuart Davis · Broker-Owner / Broker of Record,info@davisrealtors.net,732-254-6700,contacted,cold,36,0,bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50,davis-realtors-davis-realty-group
+WARM,real-estate,role,RVN Management LLC,Richard LaBarbiera · Principal / Owner,info@rvnmanagement.com,(201) 845-9999,contacted,cold,34,0,bmw:master,rvn-management-llc
+WARM,other,role,Joseph A. Del Forno Inc,Paul Del Forno · Broker / Principal,info@delfornorealestate.com,201-432-7000,contacted,warm,50,0,bmw:master,joseph-a-del-forno-inc
+WARM,other,role,Rosa Agency Inc (Neno-Rosa),Augusto (Augie) Neno · Owner / Broker,info@rosaagency.com,201-997-7860,contacted,warm,48,0,bmw:master,rosa-agency-inc-neno-rosa
+WARM,other,role,Prestige Title Agency Inc,"Raymond Loffredo · President, Esq.",contact@prestigetitle.net,(973) 239-0101,contacted,warm,48,0,bmw:2026-05-26-nj-nymetro-landlord-ops-title-expansion,prestige-title-agency-inc
+WARM,other,role,Group Twenty Six LLC,Richard Capac · Partner / Broker,info@grouptwentysix.com,201-969-2626,contacted,warm,46,0,bmw:master,group-twenty-six-llc
+WARM,other,role,Passaic Valley Title Service Inc,Dave Pietkiewicz · President,info@pvts.com,(973) 773-3535,contacted,warm,46,0,bmw:2026-05-26-nj-nymetro-landlord-ops-title-expansion,passaic-valley-title-service-inc
+WARM,other,role,Title Agency of New Jersey Inc,Patrick Santosuosso · President & Senior Title Officer,mail@taofnj.net,(973) 253-2399,contacted,warm,46,0,bmw:2026-05-26-nj-nymetro-landlord-ops-title-expansion,title-agency-of-new-jersey-inc
+WARM,other,role,Southern United Title Agency LLC,Rene't Kondras · Principal (DOBI registrant),info@southernunitedtitle.com,856-810-0880,contacted,warm,42,0,bmw:2026-06-09-nj-title-mortgage-registry,southern-united-title-agency-llc
+WARM,other,role,SPiRALNY,Marcel Bellucci · Founder / CEO / Principal Broker,info@spiralny.com,917-532-6019,contacted,warm,40,0,bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50,spiralny
+WARM,other,role,Hometown Title Agency LLC,Lenin Paredes · Owner & CEO,title@hometowntitlenj.com,(908) 469-8441,contacted,warm,40,0,bmw:2026-05-26-nj-nymetro-landlord-ops-title-expansion,hometown-title-agency-llc
+WARM,other,role,Investment Title,Brian Teel · President & CEO,info@investmenttitle.com,(800) 340-1993,contacted,warm,40,0,bmw:2026-05-26-nj-nymetro-landlord-ops-title-expansion,investment-title
+WARM,other,role,Platinum Abstract Company LLC,Marnie Clauss · Office Manager / Licensed NJ-PA Title Producer,admin@platinumtitlenj.com,856-797-3535,contacted,cold,38,0,bmw:2026-06-09-nj-title-mortgage-registry,platinum-abstract-company-llc
+COLD,real-estate,person,Team Francesco / Christie's International Real Estate Group Hoboken,Francesco Mazzaferro · CEO / Team Leader / Broker of Record,francesco@teamfrancesco.com,,sourced,warm,50,0,bmw:master,team-francesco-christies-international-real-estate-group-hob
+COLD,real-estate,person,Compass NJ (JC office),Joelle Chilazi · Team Leader / Joelle Chilazi Group,joelle.chilazi@compass.com,,sourced,warm,48,0,bmw:master,compass-nj-jc-office
+COLD,real-estate,person,Compass NJ (Hoboken office),Matt Perasso · Team Leader,matt.perasso@compass.com,,sourced,warm,48,0,bmw:master,compass-nj-hoboken-office
+COLD,real-estate,person,The Chen Agency / Port Imperial Real Estate Studio,Nelson Chen · President / Broker,nelson@chenagency.com,,sourced,warm,46,0,bmw:master,the-chen-agency-port-imperial-real-estate-studio
+COLD,real-estate,person,Corner Property Management,Tony Nardone · Founder & CEO,tnardone@cp-management.com,,sourced,warm,44,0,bmw:master,corner-property-management
+COLD,real-estate,person,Petra Best Realty LLC,Enrique Hernandez · Broker of Record / Founder-Owner,ehernandez@petrabestrealty.com,732-841-7029,sourced,warm,44,0,bmw:2026-08-11-nj-brokerage-permit-sweep,petra-best-realty-llc
+COLD,real-estate,person,MD Squared Property Group,Michael Mintz · Founder & CEO,michael@mdsquaredpropertygroup.com,,sourced,warm,42,0,bmw:master,md-squared-property-group
+COLD,real-estate,person,"Briante Realty Group, LLC",Angela J. Briante · Licensed Principal Broker,abriante@brianterealtygroup.com,914-806-1950,sourced,warm,42,0,bmw:2026-07-28-njny-boutique-brokerage-towndesk,briante-realty-group-llc
+COLD,real-estate,person,David Realty Group,David Barbosa · Broker,dbarbosa@davidrealtygroup.com,973-296-2709,sourced,warm,42,0,bmw:2026-07-28-njny-boutique-brokerage-towndesk,david-realty-group
+COLD,real-estate,person,Aliano Real Estate,Nicholas Aliano Jr. · Broker,naliano1@yahoo.com,631-745-7821,sourced,warm,42,0,bmw:2026-07-28-njny-boutique-brokerage-towndesk,aliano-real-estate
+COLD,real-estate,person,Leesa Byrnes Realty,Leesa Byrnes · Broker/Owner,lbyrnes@leesabrealty.com,631-589-2000,sourced,warm,42,0,bmw:2026-07-28-njny-boutique-brokerage-towndesk,leesa-byrnes-realty
+COLD,real-estate,person,Kerrigan Country Realty,Denise 'Dee' Kerrigan Perfido · Licensed Real Estate Broker,dee@kerriganrealty.com,516-819-8569,sourced,warm,42,0,bmw:2026-07-28-njny-boutique-brokerage-towndesk,kerrigan-country-realty
+COLD,real-estate,person,Lone Eagle Management,Ron Debiasse Jr. · Founder,ron@loneeaglemanagement.com,,sourced,warm,40,0,bmw:master,lone-eagle-management
+COLD,real-estate,person,Century 21 Semiao & Associates - Secaucus,Frank DeMaria · Broker,frank.demaria@century21.com,,sourced,warm,40,0,bmw:master,century-21-semiao-associates-secaucus
+COLD,real-estate,person,RE/MAX On The Hudson Hoboken,Sean Shallis · Manager,sean.shallis@remax.net,,sourced,warm,40,0,bmw:master,re-max-on-the-hudson-hoboken
+COLD,real-estate,person,Bussel Realty Corp,Steve Bussel · Founder / President,steve@bussel.com,,sourced,warm,40,0,bmw:master,bussel-realty-corp
+COLD,real-estate,person,Fischer Real Estate Brokers (Richard C. Fischer Inc.),Thomas M. Fischer · Broker of Record,tom@fischerbrokers.com,908-685-9444,sourced,warm,40,0,bmw:2026-07-28-njny-boutique-brokerage-towndesk,fischer-real-estate-brokers-richard-c-fischer-inc
+COLD,real-estate,person,Prominent Properties Sotheby's - Weehawken,Lisa M. Cataldi · Broker Associate,lisa.cataldi@prominentproperties.com,201-223-4207,sourced,cold,38,0,bmw:master,prominent-properties-sothebys-weehawken
+COLD,real-estate,person,Realmart Realty LLC,Gary Ragusa · Co-Founder,gary@realmart.com,,sourced,cold,38,0,bmw:master,realmart-realty-llc
+COLD,real-estate,person,Lois Schneider Realtor,Karen Schneider · President,kschneider@lsrnj.com,908-277-1398,sourced,cold,38,0,bmw:2026-07-28-njny-boutique-brokerage-towndesk,lois-schneider-realtor
+COLD,real-estate,person,Driftwood Real Estate Group,Susan Ashmore Montanti · Broker / Owner,susanmontanti@gmail.com,732-888-0041,sourced,cold,38,0,bmw:2026-08-11-nj-brokerage-permit-sweep,driftwood-real-estate-group
+COLD,real-estate,person,Compass NJ (JC team-branded entities),The Bolcar Team · Compass team,thebolcarteam@compass.com,,sourced,cold,36,0,bmw:master,compass-nj-jc-team-branded-entities
+COLD,real-estate,person,Rondinelli Real Estate,Vincent Rondinelli · Principal Broker & President,rondinellire@gmail.com,716-681-1926,sourced,cold,36,0,bmw:2026-07-14-njny-residential-pm-frontdesk,rondinelli-real-estate
+COLD,real-estate,person,Exit Golden Realty Group,(no DM identified) · Broker of Record,alex@exitgolden.com,201-997-4425,sourced,cold,34,0,bmw:master,exit-golden-realty-group
+COLD,real-estate,person,"Robert A. McCaffrey Realty, Inc.",Bill Hussung · Principal Broker/Owner,bhussung@mccaffreyrealty.com,845-265-4113,sourced,cold,34,0,bmw:2026-07-28-njny-boutique-brokerage-towndesk,robert-a-mccaffrey-realty-inc
+COLD,real-estate,person,GoodBuy Homes NJ Realty (GBHNJ),"Malik Crichlow · Founder (broker-of-record status inferred, not published)",mrmalikcrichlow@gmail.com,973-277-6745,sourced,cold,34,0,bmw:2026-07-28-njny-boutique-brokerage-towndesk,goodbuy-homes-nj-realty-gbhnj
+COLD,real-estate,person,Simon Harrison Real Estate,Simon C. Harrison · Limited Liability Broker (NY DOS license class),simonthebroker@aol.com,917-822-6652,sourced,cold,34,0,bmw:2026-07-28-njny-boutique-brokerage-towndesk,simon-harrison-real-estate
+COLD,real-estate,person,Douglas Elliman of NJ LLC,Lisa Poggi · Broker / Manager,lisa.poggi@elliman.com,,sourced,cold,30,0,bmw:master,douglas-elliman-of-nj-llc
+COLD,real-estate,person,Levin Management Corporation,Matthew Harding · President / CEO,matthew.harding@levinmgt.com,,sourced,cold,30,0,bmw:master,levin-management-corporation
+COLD,real-estate,person,Welco Realty Inc,Jeffrey Howard · President,jeffrey.howard@welcorealty.com,,sourced,cold,30,0,bmw:master,welco-realty-inc
+COLD,real-estate,person,Shore View Property Management,Brian Johnson · Owner,brian@shoreviewpm.com,732-642-6285,sourced,cold,30,0,bmw:2026-07-08-property-management-targets-netnew,shore-view-property-management
+COLD,real-estate,person,Hamptons Realty Associates,Denise E. Rosko · Owner/Broker,drosko@hamptonsrealtyassoc.com,516-220-1230,sourced,cold,28,0,bmw:2026-07-28-njny-boutique-brokerage-towndesk,hamptons-realty-associates
+COLD,real-estate,person,Netter Real Estate Inc.,James A. Netter · Chairman / Owner / Broker,jan@netterrealestate.com,(631) 661-5100,sourced,cold,28,0,bmw:2026-08-04-nj-ny-boutique-brokerage-towndesk,netter-real-estate-inc
+COLD,real-estate,person,Premium Group Realty (P Realty NY),Diego Rodriguez · Licensed R.E. Broker & General Manager,drodriguez@prealtyny.com,(631) 703-8146,sourced,cold,28,0,bmw:2026-08-04-nj-ny-boutique-brokerage-towndesk,premium-group-realty-p-realty-ny
+COLD,real-estate,person,Lighthouse Realty of NJ,(no DM identified) · Broker of Record,vincentalu@aol.com,732-884-8151,sourced,cold,26,0,bmw:master,lighthouse-realty-of-nj
+COLD,real-estate,person,Michelle David Realty Group,Michelle David · Broker-Owner,michelle@michelledavidgroup.com,908-208-3775,sourced,cold,26,0,bmw:2026-07-28-njny-boutique-brokerage-towndesk,michelle-david-realty-group
+COLD,real-estate,person,Mile Square Property Management LLC,Steve · Principal,steve@milesquarepm.com,201-356-7320,sourced,cold,0,0,bmw:master,mile-square-property-management-llc
+COLD,real-estate,person,Story Residential (Compass),Padraic Gallagher · Managing Broker,padraic.gallagher@compass.com,845-222-2909,sourced,cold,0,0,bmw:master,story-residential-compass
+COLD,real-estate,person,Access Homes Realty,Gustavo Santacruz · Broker/CEO,gustavo@accessrealtynj.com,201-766-2565,sourced,cold,0,0,bmw:master,access-homes-realty
+COLD,real-estate,person,Exit On The Hudson Realty,Annette Rubin · Broker/Owner,annetterubin@exitonthehudson.com,201-437-0411,sourced,cold,0,0,bmw:master,exit-on-the-hudson-realty
+COLD,real-estate,person,The Property Shop Inc,Vicky Sucato · Owner/Broker,vickysucato@aol.com,201-339-7555,sourced,cold,0,0,bmw:master,the-property-shop-inc
+COLD,real-estate,person,Howard Hanna Rand Realty - Jersey City Journal Square,Office Manager,anthony.armagno@randrealty.com,(201) 659-7101,sourced,cold,0,0,bmw:master,howard-hanna-rand-realty-jersey-city-journal-square
+COLD,real-estate,person,MEM Property Management,Martin Laderman · President / Founder,martin.laderman@memproperty.com,,sourced,cold,0,0,bmw:2026-07-11-property-management-target-list,mem-property-management
+COLD,other,person,Engel & Volkers Hoboken / Jersey City,Lisa Troyano-Ascolese · Owner / Licensed Partner / Broker of Record,lisa.troyano@evrealestate.com,,sourced,warm,50,0,bmw:master,engel-volkers-hoboken-jersey-city
+COLD,other,person,Kislak Company,Davis Briones · Senior Broker / Hudson County Multifamily Specialist,davis.briones@kislakrealty.com,,sourced,warm,50,0,bmw:master,kislak-company
+COLD,other,person,Fortune Title Agency,Nick Timpanaro; Nicole Timpanaro · Founder/President; 3rd-gen leadership,nicole@fortunetitle.com,,sourced,warm,48,0,bmw:master,fortune-title-agency
+COLD,other,person,First Bergen Title Agency,Allen Meccia Jr. · Managing Member,ameccia@firstbergentitle.com,,sourced,warm,48,0,bmw:master,first-bergen-title-agency
+COLD,other,person,TLC Loans,John V. Fornino · Founder,john@tlcloans.com,,sourced,warm,48,0,bmw:master,tlc-loans
+COLD,other,person,TLC Loans (Trinity Lending Company),John Fornino · Owner,jfornino@tlc-loans.com,,sourced,warm,48,0,bmw:2026-05-26-nj-nymetro-landlord-ops-title-expansion,tlc-loans-trinity-lending-company
+COLD,other,person,Team Francesco / Christie's IRE Group Hoboken,Robert Harris · Broker Associate / Managing Partner,robert@teamfrancesco.com,,sourced,warm,48,0,bmw:master,team-francesco-christies-ire-group-hoboken
+COLD,other,person,Marcus & Millichap New Jersey,Jonathan Zamora · Senior Director of Investments,jonathan.zamora@marcusmillichap.com,,sourced,warm,44,0,bmw:master,marcus-millichap-new-jersey
+COLD,other,person,CHEMED Health Center,Dr. Dovid Friedman · Chief Executive Officer,dfriedman@chemedhealth.org,,sourced,warm,44,0,bmw:2026-05-19-healthcare-front-office,chemed-health-center
+COLD,other,person,R.E.M. Residential,Rick Elezi · CEO,rick@remny.com,,sourced,warm,42,0,bmw:master,rem-residential
+COLD,other,person,Gebroe-Hammer Associates,Greg Pine · Executive Vice President,gpine@gebroehammer.com,,sourced,warm,42,0,bmw:master,gebroe-hammer-associates
+COLD,other,person,Q Home Sales,"Kayla Wiederman · Broker/Office Manager, New Jersey Broker",kayla.wiederman@qhomesales.com,845-709-0818,sourced,warm,42,0,bmw:2026-07-28-njny-boutique-brokerage-towndesk,q-home-sales
+COLD,other,person,Acres Land Title Agency,Peter A. Uzzolino · President & CEO,puzzolino@acrestitle.com,,sourced,warm,40,0,bmw:master,acres-land-title-agency
+COLD,other,person,All Ways Lending,Ryan Murray · President,ryan@allwayslending.com,,sourced,cold,38,0,bmw:master,all-ways-lending
+COLD,other,person,Pierson Commercial,Jason Pierson · Founder / President,jason@piersonre.com,,sourced,cold,38,0,bmw:master,pierson-commercial
+COLD,other,person,Cushman & Wakefield East Rutherford - Multifamily Advisory Group,Niko Nicolaou · Vice Chairman / Co-Head Northeast Multifamily Advisory Group,niko.nicolaou@cushwake.com,,sourced,cold,32,0,bmw:master,cushman-wakefield-east-rutherford-multifamily-advisory-group
+COLD,other,person,Cushman & Wakefield East Rutherford - Industrial,Stan Danzig · Vice Chair / Industrial,stan.danzig@cushwake.com,,sourced,cold,30,0,bmw:master,cushman-wakefield-east-rutherford-industrial
+COLD,other,person,JLL Morristown - Northeast Industrial,David Knee · Vice Chairman / Northeast Industrial,david.knee@jll.com,,sourced,cold,30,0,bmw:master,jll-morristown-northeast-industrial
+COLD,other,person,Newmark NJ Rutherford,Al Petrillo · Executive Managing Director,al.petrillo@nmrk.com,,sourced,cold,28,0,bmw:master,newmark-nj-rutherford
+COLD,other,person,Cushman & Wakefield East Rutherford - Investment Sales Group,Andy (Andrew J.) Merin · Executive Vice Chairman / Investment Sales Group Head,andrew.merin@cushwake.com,,sourced,cold,26,0,bmw:master,cushman-wakefield-east-rutherford-investment-sales-group
+COLD,other,person,CBRE Saddle Brook - Newport leasing team,Howard Fiddle · Vice Chairman,howard.fiddle@cbre.com,,sourced,cold,26,0,bmw:master,cbre-saddle-brook-newport-leasing-team
+COLD,other,person,NAI James E. Hanson,Peter Hanson · Chairman,peter.hanson@naihanson.com,,sourced,cold,26,0,bmw:master,nai-james-e-hanson
+COLD,other,person,Able Title Agency LLC,Thomas Lobue · Principal/VP Bus Dev,t.lobue@able-title.com,201-610-1110,sourced,cold,0,0,bmw:master,able-title-agency-llc
+COLD,other,person,Barry's Auto Body,,barrysautobody@gmail.com,718-948-8585,sourced,cold,0,0,bmw:2026-07-08-wow-ny-automotive,barrys-auto-body
+COLD,other,person,Deluxe Detailing NYC,,mike@deluxedetailingnyc.com,516-712-7104,sourced,cold,0,0,bmw:2026-07-08-wow-ny-automotive,deluxe-detailing-nyc
+COLD,other,person,LIT Long Island Tire,,litire389@gmail.com,516-855-8473,sourced,cold,0,0,bmw:2026-07-08-wow-ny-automotive,lit-long-island-tire
+COLD,other,person,Salerno Service Station,,salernoss1959@gmail.com,800-558-8093,sourced,cold,0,0,bmw:2026-07-08-wow-ny-automotive,salerno-service-station
+COLD,other,person,YP Auto Detail,,yp.autodetail@gmail.com,516-325-5866,sourced,cold,0,0,bmw:2026-07-08-wow-ny-automotive,yp-auto-detail
+COLD,other,person,Fresh Details,,douglasp@freshdetails.net,845-393-1116,sourced,cold,0,0,bmw:2026-07-08-wow-ny-automotive,fresh-details
+COLD,real-estate,role,Skye Management,,info@skyemanage.com,,sourced,warm,48,0,bmw:master,skye-management
+COLD,real-estate,role,Building Equity Management,Brian Reilly; Michael Vinocur · Owners,info@buildingequitymgmt.com,,sourced,warm,46,0,bmw:master,building-equity-management
+COLD,real-estate,role,Donovan Realty & Development Inc,Thomas Donovan · Owner / President / Founder,info@donovanrealtygroup.com,,sourced,warm,44,0,bmw:master,donovan-realty-development-inc
+COLD,real-estate,role,Renaissance Real Estate of Hoboken Inc,Demetrius Thompson · Broker / Owner,info@renaissancerealtors.com,,sourced,warm,44,0,bmw:master,renaissance-real-estate-of-hoboken-inc
+COLD,real-estate,role,Hallmark Real Estate Services Inc,Carl (Hallmark owner) · Owner / Broker,info@hallmarkrealestateservices.net,,sourced,warm,44,0,bmw:master,hallmark-real-estate-services-inc
+COLD,real-estate,role,Galaxy Realty / Hudson One Realty,(no DM identified) · Broker / Principal,info@hudsononerealty.com,,sourced,cold,38,0,bmw:master,galaxy-realty-hudson-one-realty
+COLD,real-estate,role,Karen DeMarco Real Estate,Karen DeMarco · Broker / Owner,info@karendemarco.com,,sourced,cold,38,0,bmw:master,karen-demarco-real-estate
+COLD,real-estate,role,Devine Real Estate LLC,Tina Devine · Broker / Owner,info@kdevinehomes.com,,sourced,cold,38,0,bmw:master,devine-real-estate-llc
+COLD,real-estate,role,Exclusive Properties Realty,Monis Young · Broker; founder of Exclusive Properties Realty,info@exclusivepropertiesrealty.com,201-796-7777,sourced,cold,38,0,bmw:2026-07-28-njny-boutique-brokerage-towndesk,exclusive-properties-realty
+COLD,real-estate,role,LeConte Realty Corporation,Susan LeConte · Broker / Owner & CEO (RE LIC #0569873),sales@leconterealty.com,201-288-2000,sourced,cold,36,0,bmw:2026-08-11-nj-brokerage-permit-sweep,leconte-realty-corporation
+COLD,real-estate,role,Harrison Realty,(no DM identified) · Broker of Record,info@harrisonrealtynj.com,973-484-8100,sourced,cold,30,0,bmw:master,harrison-realty
+COLD,real-estate,role,Halstead Property Hoboken,(no DM identified) · Office,info@halsteadproperty.com,,sourced,cold,28,0,bmw:master,halstead-property-hoboken
+COLD,real-estate,role,Jill Guzman Realty Inc.,Jill Guzman · Owner / Broker of Record,info@jillguzmanrealty.com,(908) 353-6611,sourced,cold,14,0,bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50,jill-guzman-realty-inc
+COLD,real-estate,role,Hudson Property Management LLC,Michael Bellino · President/Managing Member,info@hudsonpm.com,201-884-1398,sourced,cold,0,0,bmw:master,hudson-property-management-llc
+COLD,real-estate,role,Abacus Avenue Property Management LLC,Managing Partner,info@abacusavenue.com,201-793-8000,sourced,cold,0,0,bmw:master,abacus-avenue-property-management-llc
+COLD,real-estate,role,GN Management & Developers,Principal,info@gnmgt.com,201-266-0456,sourced,cold,0,0,bmw:master,gn-management-developers
+COLD,real-estate,role,Viza Property Management,Thomas Visaggio · Principal,info@vizapropertymanagement.com,551-209-2540,sourced,cold,0,0,bmw:master,viza-property-management
+COLD,real-estate,role,Panepinto Properties,Joseph Panepinto Sr · President/CEO,info@panprop.com,201-521-9000,sourced,cold,0,0,bmw:master,panepinto-properties
+COLD,real-estate,role,Bijou Properties,Larry Bijou · Managing Partner,info@bijouproperties.com,201-222-2580,sourced,cold,0,0,bmw:master,bijou-properties
+COLD,real-estate,role,Madison Adams Real Estate,Broker,office@madisonadams.com,201-760-1100,sourced,cold,0,0,bmw:master,madison-adams-real-estate
+COLD,real-estate,role,6th Borough Property Management,Joseph Cecala · President/Owner,info@6thboroughpm.com,201-335-8809,sourced,cold,0,0,bmw:master,6th-borough-property-management
+COLD,real-estate,role,Gold Coast Property Maintenance,Owner,service@goldcpm.com,551-689-9582,sourced,cold,0,0,bmw:master,gold-coast-property-maintenance
+COLD,real-estate,role,Advance Realty Investors,Principal,info@advancere.com,908-719-3000,sourced,cold,0,0,bmw:master,advance-realty-investors
+COLD,real-estate,role,JC Brokerage - JCity Realty,Lisa Yamamoto · Broker,info@jcityrealty.com,201-714-7777,sourced,cold,0,0,bmw:master,jc-brokerage-jcity-realty
+COLD,other,role,Lee & Associates New Jersey,(no DM identified) · Broker,info@lee-associates.com,,sourced,cold,36,0,bmw:master,lee-associates-new-jersey
+COLD,other,role,NextHome Prime,Lionel Cruz · Agent / Office Lead,info@thenexthomelink.com,,sourced,cold,34,0,bmw:master,nexthome-prime
+COLD,other,role,LeFrak Organization (Newport Jersey City),Newport Site Manager,info@lefrak.com,212-708-6600,sourced,cold,0,0,bmw:master,lefrak-organization-newport-jersey-city
+COLD,other,role,Landmark Title Agency Inc,Ralph C Bisesi · President/Founder,info@landmarktitleagency.com,201-683-8300,sourced,cold,0,0,bmw:master,landmark-title-agency-inc
+COLD,other,role,Hudson United Title Services,Title Officer,title@hudsonunited.com,845-638-2000,sourced,cold,0,0,bmw:master,hudson-united-title-services
+COLD,other,role,Greenway Mortgage Funding Corp,Owner,leads@greenwaylending.com,888-616-9885,sourced,cold,0,0,bmw:master,greenway-mortgage-funding-corp
+COLD,other,role,NYC Mobile Auto Detailing,,info@nycmobileautodetailing.com,212-335-0390,sourced,cold,0,0,bmw:2026-07-08-wow-ny-automotive,nyc-mobile-auto-detailing
+COLD,other,role,Elite Motorsports,,sales@elitemotorsport.net,631-775-6634,sourced,cold,0,0,bmw:2026-07-08-wow-ny-automotive,elite-motorsports
+COLD,other,role,Johnny's Auto Body,,info@johnnysautobody.com,718-442-7786,sourced,cold,0,0,bmw:2026-07-08-wow-ny-automotive,johnnys-auto-body
+COLD,other,role,KS Detailing & Ceramic Coating,,info@ksdetailing.com,516-260-0555,sourced,cold,0,0,bmw:2026-07-08-wow-ny-automotive,ks-detailing-ceramic-coating
