@@ -46,6 +46,56 @@ cinematic/finance-native, faceless. NEVER auto-posts, NEVER auto-DMs — draft +
 - [x] Reels lead with an **interactive CTA** that invites the viewer to type their workflow/
       problem (comment prompt), not a passive "learn more" — the reply is the conversion event.
 
+## HARD CONSTRAINTS — added 2026-08-25 after the corpus audit
+
+These four are pass/fail. A reel that breaks any of them does not count toward the
+daily gate. Each traces to a measured defect in the 209 reels already produced —
+full evidence in `areas/learning/reels/findings.md` and `areas/learning/video-craft/`.
+
+**1. NEVER invent a dollar figure or a time figure.**
+The corpus carried **42 distinct dollar amounts across 95 reels, 27 of them reused
+across unrelated verticals** — `$3,800` was simultaneously a dentist practice, a
+fitness studio, a 7-person insurance firm, a landscaping company, an event manager
+and an outplacement service. Those numbers were generated, not measured. Auctus
+sells on a two-person trust sale; one prospect asking *"where's that from?"* ends
+the deal, and the exposure scales with every post.
+
+- A number may appear ONLY if it traces to a citable source (a Mercedes brief, a
+  named industry body, a real Auctus engagement) **and** that source is written
+  into `stat.source`, the schema field that exists for exactly this and was
+  populated in **1 of 209** reels.
+- No source? Write a **second-person mechanism claim** the viewer verifies against
+  their own week instead: *"Your timesheets are approved. Payroll just can't see
+  them."* This needs no citation and is the archetype that drives sends.
+- Never attach a real number from one context to a different vertical. `$6,200`
+  came from a genuine email-routing case study and was re-used on a roofing
+  contractor. That is worse than an invented number.
+
+**2. A UNIQUE CTA keyword per reel, and it must appear in the CAPTION.**
+132 of 168 reels shared the single keyword `workflow`. Attribution is keyword-based,
+so one keyword across 132 reels means a booked call traces to *the batch* and never
+to *a reel* — the learning layer can never learn which seam or industry converts.
+Coin the keyword from the reel's own subject: `//timesheet`, `//pnl`, `//freight`,
+`//renewals`. It must be in the caption (which persists), not only the end card
+(which shows for 2.4s). This preserves the interactive-CTA directive above — the
+ask is still "type your workflow" — it just makes the reply traceable.
+
+**3. Every scene gets an `imagePrompt`.**
+**40% of Auctus body scenes (119 of 296) had none** and rendered as text on a bare
+gradient. Combined with the fact that ffmpeg detects **zero** visual cuts in the
+corpus, those stretches are a static dark field with words changing on it. Stills
+are free (Pollinations FLUX, baked at render) — there is no reason to ship a blank scene.
+
+**4. Respect the word budgets.** The renderer gives a 3.0s intro and 4s cards; at a
+250 wpm ceiling that is **9 words for the hook and 13 per card** (text + sub combined).
+Median hook length was 23 words, and **0 of 209 reels were fully readable**. Check
+with `python bin/reels/audit.py` — "FULLY READABLE" is the number that matters.
+
+**Optional, and worth reaching for:** a scene may now carry `video` (a clip path)
+and `hardCut: true`. A screen recording of the actual system running is the format
+the competitor library says Auctus should own, and it is the only thing that answers
+"can this kid actually build it." See `areas/learning/video-craft/craft-spec.md`.
+
 ## RESOLVED — 2026-08-04
 
 Render toolchain blocker cleared. Chrome headless shell timeout only affects scheduled (non-interactive) sessions — enqueue.mjs runs cleanly from an interactive Claude Code session. Disk-full hit at spec-e (5 MB free); fixed by deleting 2 MB partial mp4 + 2,394 stale user temp files, freeing 100 MB. All 5 specs then rendered successfully.

@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { BRANDS, type ReelSpec } from "./schema";
-import { RisingText, SceneWrap, ImageLayer, SAFE_TOP, SAFE_BOTTOM } from "./shared";
+import { RisingText, SceneWrap, SceneBackground, SAFE_TOP, SAFE_BOTTOM } from "./shared";
 import { displayStack, bodyStack } from "./fonts";
 
 /** Fraunces reads best at 600; Space Grotesk at 700. */
@@ -55,12 +55,17 @@ export const PointsCard: React.FC<{
   card: NonNullable<ReelSpec["cards"]>[number];
   index: number;
   durationInFrames: number;
-}> = ({ spec, card, index, durationInFrames }) => {
+  hardOut?: boolean;
+}> = ({ spec, card, index, durationInFrames, hardOut }) => {
   const b = BRANDS[spec.brand];
   return (
     <>
-      <ImageLayer brand={spec.brand} image={card.image} durationInFrames={durationInFrames} />
-      <SceneWrap durationInFrames={durationInFrames}>
+      <SceneBackground
+        brand={spec.brand} image={card.image} video={card.video}
+        videoStartFrom={card.videoStartFrom} durationInFrames={durationInFrames}
+        hardCut={card.hardCut} hardOut={hardOut}
+      />
+      <SceneWrap durationInFrames={durationInFrames} hardCut={card.hardCut} hardOut={hardOut}>
         <LeftPad>
           <div
             style={{
@@ -80,6 +85,11 @@ export const PointsCard: React.FC<{
             size={80}
             fontFamily={displayStack(spec.brand)}
             weight={displayWeight(spec.brand)}
+            // Body cards hold longest, so they are where static type costs the
+            // most. Karaoke keeps the eye moving across the whole hold without
+            // touching the reading budget.
+            karaoke
+            durationInFrames={durationInFrames}
           />
           {card.sub ? (
             <div style={{ marginTop: 26 }}>
@@ -98,8 +108,12 @@ export const StatScene: React.FC<{ spec: ReelSpec; durationInFrames: number }> =
   const st = spec.stat!;
   return (
     <>
-      <ImageLayer brand={spec.brand} image={st.image} durationInFrames={durationInFrames} />
-      <SceneWrap durationInFrames={durationInFrames}>
+      <SceneBackground
+        brand={spec.brand} image={st.image} video={st.video}
+        videoStartFrom={st.videoStartFrom} durationInFrames={durationInFrames}
+        hardCut={st.hardCut}
+      />
+      <SceneWrap durationInFrames={durationInFrames} hardCut={st.hardCut}>
         <LeftPad>
           <RisingText
             text={st.value}
@@ -119,6 +133,8 @@ export const StatScene: React.FC<{ spec: ReelSpec; durationInFrames: number }> =
               weight={displayWeight(spec.brand)}
               delay={8}
               maxWidth={880}
+              karaoke
+              durationInFrames={durationInFrames}
             />
           </div>
           {st.source ? (
@@ -138,8 +154,12 @@ export const QuoteScene: React.FC<{ spec: ReelSpec; durationInFrames: number }> 
   const q = spec.quote!;
   return (
     <>
-      <ImageLayer brand={spec.brand} image={q.image} durationInFrames={durationInFrames} />
-      <SceneWrap durationInFrames={durationInFrames}>
+      <SceneBackground
+        brand={spec.brand} image={q.image} video={q.video}
+        videoStartFrom={q.videoStartFrom} durationInFrames={durationInFrames}
+        hardCut={q.hardCut}
+      />
+      <SceneWrap durationInFrames={durationInFrames} hardCut={q.hardCut}>
         <LeftPad pad={84}>
           <div
             style={{

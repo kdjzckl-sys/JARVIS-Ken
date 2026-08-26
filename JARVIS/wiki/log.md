@@ -4,6 +4,14 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-08-25] ingest | ATP-Bench: Towards Agentic Tool Planning for MLLM Interleaved Generation (arXiv:2603.29902)
+
+- Source: `raw/web/2026-08-25-atp-bench-towards-agentic-tool-planning-for-mllm-interleaved.md`. arXiv:2603.29902v2 (cs.AI). Abstract only.
+- New pages: `pages/sources/2026-08-25-atp-bench-towards-agentic-tool-planning-for-mllm-interleaved.md` (source); `pages/entities/atp-bench.md` (new entity stub — 7,702 QA pairs incl. 1,592 VQA, 8 categories, 25 visual-critical intents, MAM evaluation, GitHub: Qwen-Applications/ATP-Bench); `pages/concepts/mllm-agentic-tool-planning.md` (new concept stub — MLLM as central controller for generation/retrieval tool selection; MAM evaluation methodology decouples planning from execution; D37 in [[agentic-evaluation]]; paper #96 in JARVIS cluster).
+- Updated pages: `pages/concepts/agentic-evaluation.md` (added source to frontmatter; added full D37 section + 3 connection entries for [[atp-bench]], [[mllm-agentic-tool-planning]], founding source); `pages/entities/jarvis.md` (source added to frontmatter); `pages/entities/auctus-systems-and-ops.md` (source added to frontmatter). `index.md` (new source row at top of Sources section; new entity row [[atp-bench]] after [[atomic-habits]]; new concept row [[mllm-agentic-tool-planning]] before [[mllm-process-alignment]]).
+- Connection check: source → [[atp-bench]] (entity, 1 hop) ✓; source → [[jarvis]] (entity, 1 hop) ✓; source → [[auctus-systems-and-ops]] (entity, 1 hop) ✓; [[atp-bench]] → [[auctus-systems-and-ops]] ✓; [[mllm-agentic-tool-planning]] → [[atp-bench]] (entity) ✓. All paths to entity in ≤1 hop. §4a satisfied. No orphans.
+- Cluster note: paper #96 in JARVIS multi-agent cluster. D37 in [[agentic-evaluation]] hierarchy (MLLM Agentic Tool Planning for interleaved generation). Load-bearing: "models struggle with coherent interleaved planning and exhibit significant variations in tool-use behavior" — 10 SOTA MLLMs evaluated. Founding source for [[atp-bench]] and [[mllm-agentic-tool-planning]].
+
 ## [2026-08-25] ingest | Activation Steering for Aligned Open-ended Generation without Sacrificing Coherence (arXiv:2604.08169)
 
 - Source: `raw/web/2026-08-25-activation-steering-for-aligned-open-ended-generation-withou.md`. arXiv:2604.08169v3 (cs.AI). Abstract only. URL: https://arxiv.org/abs/2604.08169.

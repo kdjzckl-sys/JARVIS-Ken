@@ -45,9 +45,17 @@ export const Reel: React.FC<ReelSpec> = (spec) => {
     const d = Math.round(QUOTE_SECONDS * FPS);
     body.push({ d, node: <QuoteScene spec={spec} durationInFrames={d} /> });
   } else {
-    (spec.cards ?? []).forEach((card, i) => {
+    const cards = spec.cards ?? [];
+    cards.forEach((card, i) => {
       const d = Math.round(cardSeconds(spec, card) * FPS);
-      body.push({ d, node: <PointsCard spec={spec} card={card} index={i} durationInFrames={d} /> });
+      // A cut needs BOTH sides: this scene leaves without a fade whenever the
+      // next one enters on a hard cut. Fading out into the background and then
+      // hard-entering still reads as a dip, not a cut.
+      const hardOut = Boolean(cards[i + 1]?.hardCut);
+      body.push({
+        d,
+        node: <PointsCard spec={spec} card={card} index={i} durationInFrames={d} hardOut={hardOut} />,
+      });
     });
   }
 

@@ -59,16 +59,23 @@ export const Background: React.FC<{ brand: Brand }> = ({ brand }) => {
   );
 };
 
-/** Scene-edge opacity for a background layer, honouring hard cuts. */
+/**
+ * Scene-edge opacity for a background layer, honouring hard cuts.
+ *
+ * The two edges are computed SEPARATELY and combined. A single four-point
+ * interpolate looks tidier but collapses to `[0, 0, ...]` when the in-edge is a
+ * hard cut, and Remotion requires a strictly increasing input range — that
+ * throws at render time, which typechecking cannot catch.
+ */
 function edgeOpacity(frame: number, durationInFrames: number, hardIn: boolean, hardOut: boolean) {
-  const inAt = hardIn ? 0 : TRANSITION;
-  const outAt = hardOut ? durationInFrames : durationInFrames - TRANSITION;
-  return interpolate(
-    frame,
-    [0, inAt, outAt, durationInFrames],
-    [hardIn ? 1 : 0, 1, 1, hardOut ? 1 : 0],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
-  );
+  const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+  const fadeIn = hardIn
+    ? 1
+    : interpolate(frame, [0, TRANSITION], [0, 1], clamp);
+  const fadeOut = hardOut
+    ? 1
+    : interpolate(frame, [durationInFrames - TRANSITION, durationInFrames], [1, 0], clamp);
+  return Math.min(fadeIn, fadeOut);
 }
 
 // ── per-scene background still (optional) ─────────────────────────────────
@@ -295,6 +302,16 @@ export const RisingText: React.FC<{
    * word count.
    */
   maxEntranceFrames?: number;
+  /**
+   * Sweep emphasis across the line in time with the scene, so the eye has
+   * something to track for the whole hold rather than type that settles in
+   * 0.4s and then sits completely still. Requires `durationInFrames`.
+   */
+  karaoke?: boolean;
+  /** How far an inactive word sits back. 1 = no effect. */
+  karaokeDim?: number;
+  /** Scene length in frames — only read when `karaoke` is on. */
+  durationInFrames?: number;
 }> = ({
   text,
   color,
@@ -308,6 +325,9 @@ export const RisingText: React.FC<{
   italic = false,
   stagger = 3,
   maxEntranceFrames = 12,
+  karaoke = false,
+  karaokeDim = 0.42,
+  durationInFrames = 0,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -337,8 +357,38 @@ export const RisingText: React.FC<{
     >
       {words.map((w, i) => {
         const s = spring({ frame: frame - delay - i * step, fps, config: { damping: 200, stiffness: 120 } });
+        // Karaoke: the active word is fully lit, the rest sit back. `read`
+        // spreads the line across the scene's READING window (not its entrance),
+        // so the eye is given something to track for the whole hold instead of
+        // the type settling in 0.4s and then going completely static.
+        //
+        // This is the cheapest real movement available in this architecture —
+        // no new asset, no model, no extra render cost — and it is what the
+        // 2026 caption model asks for: a small number of words emphasised at a
+        // time rather than a whole block held.
+        //
+        // It changes only WHEN emphasis lands. Scene duration is still set by
+        // readableSeconds(), so the reading budget is untouched: re-run
+        // bin/reels/audit.py and "FULLY READABLE" must not move.
+        let lit = 1;
+        if (karaoke && words.length > 1) {
+          const per = (durationInFrames - delay) / words.length;
+          const active = (frame - delay) / Math.max(per, 1);
+          const dist = Math.abs(active - i);
+          lit = interpolate(dist, [0, 1.6], [1, karaokeDim], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          });
+        }
         return (
-          <span key={i} style={{ display: "inline-block", transform: `translateY(${(1 - s) * 40}px)`, opacity: s }}>
+          <span
+            key={i}
+            style={{
+              display: "inline-block",
+              transform: `translateY(${(1 - s) * 40}px)`,
+              opacity: s * lit,
+            }}
+          >
             {w}
           </span>
         );
