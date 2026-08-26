@@ -59,6 +59,18 @@ export const Background: React.FC<{ brand: Brand }> = ({ brand }) => {
   );
 };
 
+/** Scene-edge opacity for a background layer, honouring hard cuts. */
+function edgeOpacity(frame: number, durationInFrames: number, hardIn: boolean, hardOut: boolean) {
+  const inAt = hardIn ? 0 : TRANSITION;
+  const outAt = hardOut ? durationInFrames : durationInFrames - TRANSITION;
+  return interpolate(
+    frame,
+    [0, inAt, outAt, durationInFrames],
+    [hardIn ? 1 : 0, 1, 1, hardOut ? 1 : 0],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+  );
+}
+
 // ── per-scene background still (optional) ─────────────────────────────────
 // Crossfades in/out at the scene edges with a slow Ken-Burns push, layered
 // over the persistent gradient. Absent image → nothing, gradient shows through.
@@ -66,17 +78,14 @@ export const ImageLayer: React.FC<{
   brand: Brand;
   image?: string;
   durationInFrames: number;
-}> = ({ brand, image, durationInFrames }) => {
+  hardCut?: boolean;
+  hardOut?: boolean;
+}> = ({ brand, image, durationInFrames, hardCut = false, hardOut = false }) => {
   const b = BRANDS[brand];
   const frame = useCurrentFrame();
   if (!image) return null;
   const scale = interpolate(frame, [0, durationInFrames], [1.08, 1.18], { extrapolateRight: "clamp" });
-  const opacity = interpolate(
-    frame,
-    [0, TRANSITION, durationInFrames - TRANSITION, durationInFrames],
-    [0, 1, 1, 0],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
-  );
+  const opacity = edgeOpacity(frame, durationInFrames, hardCut, hardOut);
   return (
     <AbsoluteFill style={{ opacity }}>
       <Img
@@ -125,17 +134,14 @@ export const VideoLayer: React.FC<{
   video?: string;
   startFrom?: number;
   durationInFrames: number;
-}> = ({ brand, video, startFrom, durationInFrames }) => {
+  hardCut?: boolean;
+  hardOut?: boolean;
+}> = ({ brand, video, startFrom, durationInFrames, hardCut = false, hardOut = false }) => {
   const b = BRANDS[brand];
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (!video) return null;
-  const opacity = interpolate(
-    frame,
-    [0, TRANSITION, durationInFrames - TRANSITION, durationInFrames],
-    [0, 1, 1, 0],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
-  );
+  const opacity = edgeOpacity(frame, durationInFrames, hardCut, hardOut);
   const src = video.startsWith("data:") || video.startsWith("http")
     ? video
     : staticFile(video);
@@ -164,11 +170,19 @@ export const SceneBackground: React.FC<{
   video?: string;
   videoStartFrom?: number;
   durationInFrames: number;
-}> = ({ brand, image, video, videoStartFrom, durationInFrames }) =>
+  hardCut?: boolean;
+  hardOut?: boolean;
+}> = ({ brand, image, video, videoStartFrom, durationInFrames, hardCut, hardOut }) =>
   video ? (
-    <VideoLayer brand={brand} video={video} startFrom={videoStartFrom} durationInFrames={durationInFrames} />
+    <VideoLayer
+      brand={brand} video={video} startFrom={videoStartFrom}
+      durationInFrames={durationInFrames} hardCut={hardCut} hardOut={hardOut}
+    />
   ) : (
-    <ImageLayer brand={brand} image={image} durationInFrames={durationInFrames} />
+    <ImageLayer
+      brand={brand} image={image}
+      durationInFrames={durationInFrames} hardCut={hardCut} hardOut={hardOut}
+    />
   );
 
 // ── chrome: wordmark, kicker, progress bar ────────────────────────────────
@@ -337,18 +351,41 @@ export const RisingText: React.FC<{
 export const SceneWrap: React.FC<{
   durationInFrames: number;
   slide?: boolean;
+  /**
+   * Enter on a HARD CUT — full opacity at frame 0, no spring, no slide.
+   *
+   * The default blend is why ffmpeg detected ZERO visual cuts across the whole
+   * rendered corpus on 2026-08-25: an 8-frame cross-fade between two text cards
+   * over the same background never moves frame-to-frame difference past even a
+   * 2% threshold, so a 14-second reel with five scenes registers as one
+   * continuous shot. A blend is not a cut, to a detector or to a viewer.
+   *
+   * A pattern interrupt is a hard discontinuity. Set this on the scenes that
+   * should be one — the short-form model is roughly one per 10-15s of runtime.
+   */
+  hardCut?: boolean;
+  /**
+   * Leave on a hard cut — no exit fade. Set by Reel.tsx on the scene BEFORE a
+   * hardCut scene. Without it the outgoing scene still dips to the background
+   * over 8 frames, so the boundary is a dip-to-black rather than a cut and the
+   * discontinuity is softened away again.
+   */
+  hardOut?: boolean;
   children: React.ReactNode;
   style?: React.CSSProperties;
-}> = ({ durationInFrames, slide = true, children, style }) => {
+}> = ({ durationInFrames, slide = true, hardCut = false, hardOut = false, children, style }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const enter = spring({ frame, fps, config: { damping: 200, stiffness: 110 } });
-  const exit = interpolate(frame, [durationInFrames - TRANSITION, durationInFrames], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const spr = spring({ frame, fps, config: { damping: 200, stiffness: 110 } });
+  const enter = hardCut ? 1 : spr;
+  const exit = hardOut
+    ? 0
+    : interpolate(frame, [durationInFrames - TRANSITION, durationInFrames], [0, 1], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      });
   const opacity = Math.max(0, enter * (1 - exit));
-  const y = slide ? (1 - enter) * 26 - exit * 34 : 0;
+  const y = slide && !hardCut ? (1 - enter) * 26 - exit * 34 : 0;
   return (
     <AbsoluteFill style={{ transform: `translateY(${y}px)`, opacity, ...style }}>{children}</AbsoluteFill>
   );
