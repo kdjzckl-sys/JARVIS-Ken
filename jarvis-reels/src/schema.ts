@@ -13,7 +13,17 @@ import { z } from "zod";
  * chosen template's payload is present before it spends time rendering frames.
  */
 
-const stillFields = {
+/**
+ * Fields every scene shares — background and cut behaviour.
+ *
+ * `video` was added 2026-08-25. Before it, a scene could only take a still, and
+ * that single omission made an entire content pillar unbuildable: no screen
+ * recording, no b-roll, no founder clip could enter the composition no matter
+ * what anyone authored. ffmpeg detected ZERO visual cuts across the rendered
+ * corpus, because every "scene change" was a cross-blend between two text cards
+ * over the same treatment — a slideshow, not an edit.
+ */
+const sceneFields = {
   image: z
     .string()
     .optional()
@@ -22,6 +32,27 @@ const stillFields = {
     .string()
     .optional()
     .describe("Optional text prompt for a free background still; render.mjs fetches it from Pollinations and bakes it into `image`."),
+  video: z
+    .string()
+    .optional()
+    .describe(
+      "Optional background CLIP — a path under public/ or a data URI. Takes precedence " +
+      "over `image`. This is how a screen recording, b-roll, or a founder clip enters " +
+      "the reel; it is the only route to real motion in the composition.",
+    ),
+  videoStartFrom: z
+    .number()
+    .min(0)
+    .optional()
+    .describe("Seconds into `video` to start from — trims a long screen recording without re-encoding it."),
+  hardCut: z
+    .boolean()
+    .optional()
+    .describe(
+      "Enter this scene on a HARD CUT instead of the default 8-frame cross-blend. " +
+      "A blend is invisible to a viewer and to scene detection; a hard cut is what a " +
+      "pattern interrupt actually is. Aim for at least one per 12s of runtime.",
+    ),
 };
 
 export const reelSchema = z.object({
@@ -38,7 +69,7 @@ export const reelSchema = z.object({
       z.object({
         text: z.string().min(1).describe("The card's main line."),
         sub: z.string().optional().describe("Optional smaller supporting line."),
-        ...stillFields,
+        ...sceneFields,
       }),
     )
     .max(6)
@@ -51,7 +82,7 @@ export const reelSchema = z.object({
       value: z.string().min(1).describe("The big number / phrase, e.g. '9 hours' or '3x'."),
       label: z.string().min(1).describe("What the number means — the line under it."),
       source: z.string().optional().describe("Optional small attribution beneath the label."),
-      ...stillFields,
+      ...sceneFields,
     })
     .optional()
     .describe("Payload for the 'stat' template."),
@@ -61,7 +92,7 @@ export const reelSchema = z.object({
     .object({
       text: z.string().min(1).describe("The quote / POV line — the hero of the frame."),
       attribution: z.string().optional().describe("Who said it, or the byline."),
-      ...stillFields,
+      ...sceneFields,
     })
     .optional()
     .describe("Payload for the 'quote' template."),
