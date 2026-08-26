@@ -279,3 +279,67 @@ no focal guess, so it has no failure mode (see "The deep card is a tile").
 
 `js server/check-html-js.mjs` green after the focus edit. Screenshots in
 `evidence/2026-08-25-reveal-{sovereign,rebel}-v7-414.jpeg`.
+
+## Addendum 5: the pad arithmetic, settled — and the gate was the wrong gate
+
+The 800px pad in Addendum 2 is wrong, and the constraint the lane has been
+composing against was derived from it.
+
+`pad_to_23` resizes the 1024 square to **1216x1216 first**, then pads to 1824.
+The pad is therefore **608 rows, not 800**, and the generated content occupies
+the bottom 1216. Addendum 2 did the arithmetic on the raw 1024 square as if no
+upscale happened.
+
+The band itself was re-measured in the live app rather than re-derived. At
+414x686 the art layer is the full viewport, `background-size: auto 152%`,
+bottom-anchored, and the meta panel starts at **y=250.4** — not 264; the
+Fraunces migration moved it up 14px. So:
+
+```
+visible image fraction   0.342 – 0.582      (Addendum 2 had 0.342–0.592)
+padded                   y624 – y1061
+generated crop           rows 16 – 453 of 1216
+RAW SQUARE               y13 – y381  =  the top 36% of the image
+```
+
+Not "generated y184–280, a 96px strip". The real strip is **368px, almost four
+times wider**, and it starts at the very top of the frame.
+
+### The gate and the phone want the same pixels for opposite reasons
+
+The platability gate fails an image when more than 18% of its **top 30%** —
+raw y0–307 — deviates from the background. The phone shows raw y13–381. These
+are the same pixels. The gate calls content there *subject intrusion*; the
+phone-panel requirement calls it *visible* and demands it.
+
+On the shipped set the two measurements correlate **+0.42**. That is the proof,
+not a coincidence: both read the same region, so the correlation is positive by
+construction, and an image cannot score well on both. `hero` is the clean case
+— the worst plate score in the cast (33.1%) and the second-strongest band mean
+(15.3).
+
+`explorer` is the cost. It was recomposed across four takes and required a new
+`FRAMES` escape hatch in the generator purely to get light high in frame — the
+exact thing the shared FRAME forbids because the gate penalises it. It still
+measures 0.00% lit. Four takes and a generator feature spent fighting a
+constraint the shipped surface does not want.
+
+### What the pad actually needs
+
+Not a clean top 30%. `pad_to_23` replicates the **top 8 rows** per column and
+blurs in proportion to their variance. Measured across the shipped twelve, that
+figure is ≤2.9 for ten of them; `innocent` (15.4) and `lover` (26.3) are the
+outliers and both pad cleanly, because the adaptive blur is doing its job.
+
+### Consequences
+
+- `platability-gate.py` is unchanged and still correct **for its own question**:
+  can this be split into three parallax plates. That is a P2 technique that has
+  never shipped.
+- It was being used as the **selection gate for shipping**, which it is not.
+  `take-audit.py` now reports `plateTop` as advisory and never blocks on it,
+  reports `padEdge` (the real pad requirement) instead, and carries the band
+  derivation in its header so it cannot drift back into folklore.
+- Compositions no longer have to hide in the bottom half. The next recompose
+  should use the full top 36% deliberately rather than escaping the frame rule
+  one archetype at a time.
