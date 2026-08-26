@@ -223,13 +223,23 @@ Focus values moved: **sovereign .51 → .59, rebel .64 → .66**. Verified in a
 real browser at 414x686 on both surfaces (`evidence/2026-08-25-reveal-*`), and
 the nav crops offline at 140px. Shipped set 276KB.
 
-**Open, and flagged rather than fixed:** the pad arithmetic in
-`wiring-notes.md` does not reconcile. `pad_to_23` upscales to 1216 before
-padding, so the pad is **608** rows, not the 800 the notes derive from the raw
-1024 square — which would make the phone-visible strip far wider than the 96px
-the lane has been designing against. Measuring the generated region at pad 608
-also scores the shipped `hero` at 33.1% top band against the 7.1% recorded when
-it was selected. One of those two numbers is wrong and it is not obvious which.
-It does not affect this swap — both new images were measured the same way as
-the incumbents they replace, and both beat them — but the next composition
-change should settle it first.
+**Settled in the same session** (it was flagged as open first, then closed).
+The pad is **608** rows, not 800: `pad_to_23` upscales the square to 1216
+before padding, and the notes did the arithmetic without the upscale. The band
+was then re-MEASURED in the live app instead of re-derived — panel top is
+y=250.4, not 264, because the Fraunces migration moved it up 14px — giving a
+phone-visible strip of **raw y13–381, the top 36% of the image**, roughly four
+times the 96px the lane had been composing against.
+
+The bigger finding is what that exposes. The platability gate fails content in
+raw y0–307; the phone SHOWS raw y13–381. Same pixels, opposite requirements,
+**+0.42 correlated** across the shipped twelve — positive because both read the
+same region, which is exactly why no image can satisfy both. The gate was
+answering a parallax-plating question that has never shipped, and the shared
+prompt FRAME was written to obey it. `explorer` cost four takes and a new
+generator escape hatch fighting that, and still measures 0.00% lit (ui-0037).
+
+`take-audit.py` now reports `plateTop` as advisory, blocks only on what can
+actually stop a ship, and reports `padEdge` — the top-8-row variance that
+`pad_to_23` genuinely depends on — in its place. All twelve are clean under it.
+`platability-gate.py` is untouched: it answers its own question correctly.
