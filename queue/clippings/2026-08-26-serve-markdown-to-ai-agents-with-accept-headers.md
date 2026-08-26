@@ -2,7 +2,7 @@
 source_id: 2026-08-26-serve-markdown-to-ai-agents-with-accept-headers
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-26-serve-markdown-to-ai-agents-with-accept-headers.md
 queued: 2026-08-26 17:12:07
-status: pending
+status: ingest-error
 ---
 
 # Brief: Serve Markdown to AI Agents with Accept Headers
