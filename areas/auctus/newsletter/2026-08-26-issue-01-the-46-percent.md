@@ -19,6 +19,52 @@ status: draft — Kenneth sends manually
 
 ---
 
+## LINKEDIN POST — Tuesday 07:00
+
+*Standalone. No link in the body — LinkedIn throttles it. Link goes in the first comment.*
+
+---
+
+82% of real estate agents now use AI.
+
+46% say it has made no noticeable difference to their business.
+
+Both numbers are real. NAR surveyed 49,233 Realtors for the second one. Seventeen percent reported a significant positive impact. Forty-six percent reported nothing.
+
+Near-total adoption. Half the users getting nothing out of it.
+
+That is not a technology failure. Look at what the industry actually bought it for.
+
+Listing descriptions: 82% of agents, up from 58% two years ago. Blogs, social posts, email campaigns: 74%. Social media planning: 49%.
+
+All of it is content generation. The cheapest thing to automate, and the thing with the least effect on whether a file closes on time.
+
+Meanwhile those same agents name their top concerns as output accuracy (63%) and compliance exposure (49%).
+
+Nobody loses sleep over a listing description. They lose it over the paperwork. And the paperwork is the part nobody automated.
+
+Now look one industry over.
+
+Property management pointed AI at operations instead of marketing. Adoption there went from 20% to 58% in a single year — half the brokerage rate.
+
+The results inverted. 77% of AI-using operators reduced operating expenses. 85% improved lead-to-lease conversion. Adopters project 31% portfolio growth this year against 12% for everyone else.
+
+Same industry. Same eighteen months. Opposite outcomes.
+
+The variable isn't the model or the vendor or the budget. It's whether the AI was pointed at content, or at a workflow with a deadline and a penalty attached.
+
+Try this. Two columns, this week.
+
+Left: what AI genuinely finished faster for you in the last 30 days.
+
+Right: the recurring work that still runs on one person's memory and a phone call to an office that stops answering at three.
+
+The right column is your actual bottleneck.
+
+It is never listing descriptions.
+
+---
+
 ## VARIANT A — COLD
 
 *For the 106 never-contacted records (72 person-addressed, 34 role). Sender should be a person, not a brand.*
