@@ -1,53 +1,36 @@
 ---
 agent: kenny
-query: Markets Intelligence post-close read, 2026-08-26 ~17:31 ET
-date: 2026-08-26
-subject: NVDA earnings AH reversal / software sweep / Warsh JH setup
 output_type: other
-top_number: NVDA $217.77 AH (+3.87%) — sell-the-news reversed
-sensitivity_driver: Warsh JH keynote Friday Aug 28 (hawkish surprise = 10Y 4.75-4.80%, -5-8% NVDA)
 data_freshness: 2026-08-26
+session: postclose
+created: 2026-08-26T18:29:00-05:00
 ---
 
 # Markets read — 2026-08-26 post-close
 
-_As of 17:31 ET._
+_As of 18:29 ET._
 
 ## Tape
 
-The sell-the-news reversed. NVDA dropped ~1.6% in the first minutes after the print — the expected supply from positioned longs — then staged a clean V-reversal and sits at $217.77 (+$8.11, +3.87% AH) as of this read, against a regular close of $209.66. The magnitude of the beat (revenue $96.2B +106% YoY, EPS $2.22 beat vs $2.09 consensus, Q3 guide $105.8-110.1B midpoint $108B) and Jensen Huang's "AI has reached its inflection point — it's doing useful work" commentary were enough to shake loose the supply overhang within the hour. Simultaneously, a software sweep validated the broader AI-spending cycle: CRM +14% AH on strong guidance, CRWD +11% AH on record net new ARR, OKTA +19% AH. A day that opened with macro anxiety (PCE +3.7% YoY, consumer confidence 89.4, 10Y stuck at 4.65%) closes with the AI cycle thesis fully re-endorsed by earnings. The question that carries into Thursday: does the 4.65% 10Y and Warsh's Friday JH speech provide a ceiling that prevents the basket from fully following NVDA through the open?
+Risk-on into the NVDA print, but with a ceiling. SPX closed +0.3% (7,677.24) and NDX +0.7% (26,151.31) as semis led a broad tech rebound — the 10Y slid 7bps to 4.625%, giving equities just enough rate relief to add to yesterday's damage-repair. The single variable driving the day was NVDA event risk: the tape was a pre-positioning trade all session, with AMD +4.9% and MU +2.5% front-running the beat. Post-close, NVDA dropped a massive print — $96.2B revenue (+106% YoY) against $92B consensus, Q3 guide $108B vs $104.2B expected — and the AH reaction is a polite +1.45% ($213.70 from $210.65 close). That muted move is the story. One remaining binary: Fed Chair Warsh's Jackson Hole keynote is **Friday Aug 28**, not today — the symposium starts tomorrow, and that speech is the rate-market setup not yet priced.
 
 ## Moves that matter
 
-- **NVDA** $217.77 AH (+$8.11, +3.87%): V-reversal from -1.6% initial reaction. Q2 revenue $96.2B beat $92.3B consensus by $3.9B; Q3 guide midpoint $108B is +17% sequentially. The read-through is that hyperscaler capex orders remain intact and supply is no longer the bottleneck — demand is the ceiling, and that ceiling keeps moving up.
-- **CRM** +14% AH: Salesforce guided ahead on the back of AI-driven enterprise software demand. Enterprise discretionary spend was the bear case for software post-FOMC hawkishness; this kills that for Q3.
-- **CRWD** +11% AH: Net new ARR $255.8M (+32% YoY), total ARR $5.51B. Cybersecurity is not discretionary when AI is expanding the attack surface — this is what that thesis looks like in numbers.
-- **OKTA** +19% AH: Identity security outperformed materially. Three security names moving double digits on the same night reinforces a unified theme: AI is expanding the security TAM faster than the macro can compress multiples.
-- **LLY** $1,257.35 AH (-$1.95, -0.16%): Essentially flat AH after the -7% session body blow from three pipeline kills (frontotemporal dementia gene therapy, CD19 antibody, radioligand therapy). The damage was done in the session; AH stabilization means sellers are tapped out at current levels, not that the pipeline concerns are resolved.
-- **WTI** $80.78 (-1.92%): Iran sanctions came in less aggressive than markets priced. Hormuz premium partially unwound. Below $83, the CPI-feed pressure from energy starts to fade — a modest dovish input for Warsh Friday.
+- **NVDA** $210.65 regular / $213.70 AH (+1.45% AH): Beat by $4.2B on revenue, beat on EPS ($2.22 vs $2.09), guided Q3 to $108B — and AH barely moved. Stock had already snapped a 7-session skid during the regular session (+2.2%). This is textbook "priced in" — the bar was $92B, the number was $96.2B, and the move is <2%. Watch whether the AH drifts or fades into tomorrow's open. (Sources: CNBC live updates, Vantage Markets, MarketBeat, accessed 2026-08-26.)
+- **AMD** ~+4.9% / **MU** ~+2.5% regular session: Pre-positioning into the NVDA print. If NVDA AH holds flat tomorrow at open, expect this sympathy trade to give back some. (Source: Yahoo Finance market summary, accessed 2026-08-26.)
+- **10Y Treasury** 4.625% (-7bps): Second consecutive day of yield decline from the Aug 21 peak of 4.75%. Relief rally, not a regime shift — Warsh's Friday speech is the next read on whether the curve continues to normalize. 2Y last confirmed at ~4.17%, implying 2s10s ~+45bps (steeper). (Sources: Yahoo Finance, Forbes, accessed 2026-08-26.)
+- **GEV** $1,059 (+0.91%): Quietly tracking with the AI power thesis. No fresh catalyst — the power-grid beneficiary bid holding through NVDA week. (Source: CNN Markets, accessed 2026-08-26.)
+- **Gold** $4,593.74 (-1.38%): Gave back ground as the dollar firmed (DXY 99.15, +0.24%). A DXY push toward 100 + rising yields post-Warsh is the near-term headwind. (Source: TradingEconomics, accessed 2026-08-26.)
+- **WTI** $83.11 (-0.11%) / **Copper** $6.61 (+0.03%): Commodities flat — demand uncertainty without a catalyst. Consumer confidence printed at 89.4 (7-month low, missed 90.2 estimate), a soft demand signal sitting underneath this rally. (Sources: TradingEconomics, Yahoo Finance, accessed 2026-08-26.)
 
 ## AI-infra basket
 
-NVDA +3.87% AH on a $96.2B beat with a $108B Q3 guide sets a constructive open for the full basket Thursday. Sympathy candidates: AVGO (downstream Blackwell supply chain), ANET (data-center networking directly tied to hyperscaler build-out cadence), VRT (power delivery inside the rack). Power/grid names (VST, CEG, ETN, PWR) get a read-through from the guide — $108B in quarterly chip revenue doesn't flow without proportional data-center power commitment. Contradicting signal: 10Y at 4.65% with hot PCE is a multiple headwind for anything trading >30x. If NVDA's guide was in-line rather than blowout-above (whisper likely $110-112B), the higher-beta names CRDO and COHR may open with muted sympathy.
+Silicon got the hard confirmation tonight. NVDA's data-center line hit $89B (+117% YoY) against $86.3B consensus — the hyperscaler capex thesis confirmed, with AWS announcing 2 million GPU purchases plus Vera CPU integration as the forward demand anchor. Huang's FY2028 guide of 70% YoY growth is the long-duration signal for the whole buildout — power demand, interconnect, REITs all get a re-rating if that number is real. GEV ($1,059, +0.91%) held the power/grid bid. Specific prints on ANET, VRT, CRDO, COHR, DLR, EQIX not confirmed in live pulls this run.
 
 ## Deals & IPOs
 
-No new M&A or IPO flow crossed AH. Pure earnings night. Notable AH movers: NVDA, CRM (+14%), CRWD (+11%), OKTA (+19%), ANF (+36%). ANF is a consumer discretionary data point — not AI-infra relevant but magnitude signals that high-expectation consumer names are not being universally punished. Nothing actionable for the watchlist on the deal front.
+AWS / NVDA: 2 million GPU order + Vera CPU integration announced alongside earnings — the largest hyperscaler capex commitment tied to the Rubin chip cycle. Demand-visibility event for the silicon and power sub-baskets. IPO: Southern Cross Acquisition II (SCATU) debuted on NASDAQ ($75M SPAC, $10/unit) — not market-moving. Nothing confirmed material intraday. (Sources: DealRoom, Renaissance Capital, IPOScoop, accessed 2026-08-26.)
 
 ## The sensitivity
 
-Warsh's Jackson Hole keynote, Friday Aug 28. Hot PCE (+3.7% YoY printed today) is the ammunition for a hawkish surprise. If Warsh signals higher-for-longer with no September cut, the 10Y reprices toward 4.75-4.80% and growth multiples compress. That trade takes NVDA from $217.77 AH back toward $205-210 at Thursday's open and pressures the entire AI basket regardless of tonight's beat. If Warsh is neutral/data-dependent, NVDA holds the gain and the basket gets a clean risk-on open. Directional magnitude: hawkish Warsh surprise = -5 to -8% on NVDA from current AH; dovish/neutral = +2 to +3% follow-through at Thursday's open. The binary resolves Friday but positioning begins Thursday PM.
-
-## Sources
-
-Accessed 2026-08-26.
-
-1. **Yahoo Finance (NVDA quote).** https://finance.yahoo.com/quote/NVDA/ — NVDA AH price $217.77 (+3.87%), regular close $209.66. Tier: primary.
-2. **Yahoo Finance (earnings live).** https://finance.yahoo.com/markets/live/earnings-live-updates-q2-nvidia-115314802.html — NVDA Q2 specifics, CRM/CRWD/OKTA AH moves. Tier: primary.
-3. **TradingEconomics (WTI, Gold).** https://tradingeconomics.com/commodity/crude-oil / https://tradingeconomics.com/commodity/gold — WTI $80.78 (-1.92%), Gold $4,629.65 (-0.61%). Tier: primary.
-4. **TradingEconomics / CNBC (10Y).** https://tradingeconomics.com/united-states/government-bond-yield — 10Y 4.65%. Tier: primary.
-5. **TradingKey (LLY AH).** https://www.tradingkey.com/news/market-movers/262133341-market-movers-lly-20260826 — LLY AH $1,257.35 (-0.16%). Tier: trade.
-6. **Vantage Markets (NVDA session).** https://www.vantagemarkets.com/en/market-analysis/nvda-stock-price-earnings-august-26-2026/ — NVDA regular session context. Tier: trade.
-7. **TheStreet / Yahoo Finance (CRM, CRWD).** https://www.thestreet.com/stock-market-today/stock-market-today-dow-jones-sp-500-nasdaq-updates-aug-26-2026 / Yahoo Finance earnings live — software AH reaction confirmation. Tier: trade.
-8. **Kiplinger (NVDA earnings live).** https://www.kiplinger.com/investing/live/nvidia-earnings-live-updates-and-commentary-august-2026 — NVDA Q2 earnings context. Tier: trade.
-9. **Global Economy Briefing (DXY).** https://www.riotimesonline.com/global-economy-briefing-august-26-2026/ — DXY ~99. Tier: scraped.
+**Warsh at Jackson Hole Friday morning (Aug 28, ~10:00 ET)** is the single flip variable. The 10Y at 4.625% has backed off the 4.75% Aug 21 peak on the assumption Warsh softens toward cuts or signals a pause. If he doubles down — no cut signal, emphasis on sticky inflation — the 10Y retests 4.70–4.75%, DXY clears 100, and the muted NVDA AH move becomes the setup for a broad tech leg down. A 50bps rate repricing maps to roughly 8–10% compression on high-multiple semis/AI names from current levels. The NVDA AH reaction not delivering a gap-up keeps the setup fragile until Warsh speaks Friday.

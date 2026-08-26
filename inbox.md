@@ -198,3 +198,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-08-26 17:12] [CLIP-REVIEW] **Serve Markdown to AI Agents with Accept Headers** -- auto-ingest returned no verdict (`SKIPPED — null clip, no article content extracted (body was only "Comments")`), run `/ingest 2026-08-26-serve-markdown-to-ai-agents-with-accept-headers` manually
 [2026-08-26 17:15] hunter SKIPPED — daily budget $30 hit (today: $47.87921105)
 [2026-08-26 17:20] pirate SKIPPED — daily budget $30 hit (today: $47.87921105)
+[2026-08-26 17:38] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-26-markets-postclose.md (turns=9, cost=$1.3279)
