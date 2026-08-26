@@ -186,3 +186,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-26 10:28] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-08-26-executive-brief.md (turns=24, cost=$1.2771)
 - [2026-08-26 12:50] Hey Jarvis, can you hear me?
 [2026-08-26 15:23] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-26-markets-preclose.md (turns=8, cost=$1.2351)
+[2026-08-26 15:54] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-26-markets-preclose.md (turns=8, cost=$1.784)
+[2026-08-26 16:30] vision SKIPPED — daily budget $30 hit (today: $46.85004605)

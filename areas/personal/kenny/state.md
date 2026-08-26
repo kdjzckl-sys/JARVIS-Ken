@@ -197,3 +197,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-08-25 18:29 | post-close read: SPX -0.3%/NDX -0.8% Canada-tariff memory rout (MU -5.8%, SNDK -6.5%), INTU -11% AH guide demolition, NVDA binary tomorrow + Warsh JH Aug 28 | slug: markets-postclose
 - 2026-08-26 15:16 | preclose read: tape pinned flat (SPX +0.01%/NDX -0.12%) in NVDA hostage mode, AMD +4.91% is the pre-positioning tell, 10Y 4.65% -4bps relief, NVDA AC tonight + Warsh JH Aug 28 are the co-variable detonators | slug: markets-preclose
 - 2026-08-26 15:44 | preclose read: risk-neutral NVDA hostage tape, AMD +4.91% RJ upgrade leads, PCE +3.7% loads 40% hike odds, NVDA ATM straddle 5.4% implied vs 7.4% realized — straddle underpriced | slug: markets-preclose
+- 2026-08-26 16:29 | close read: NVDA beat ($96.2B/+97% YoY, Q3 $108B guide) slips AH sell-the-news; Nasdaq +0.7%/SPX +0.3% close, LLY -7% pipeline kills, 10Y holds 4.65% post-PCE, AMD +4.91% session standout | slug: markets-close
