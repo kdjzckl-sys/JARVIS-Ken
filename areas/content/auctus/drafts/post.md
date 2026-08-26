@@ -1,11 +1,11 @@
-$11,600 in vendor invoices paid twice or paid above the PO price, caught in a Q2 spot audit, months after the money was already gone.
+$34,200 in bad debt written off last year, all from customers who were already over their credit limit when the order shipped.
 
-They thought they had a vendor problem. They had a matching problem.
+They thought they had a bad-debt problem. They had a credit-hold problem.
 
-Three-way match, PO against receiving record against invoice, is supposed to catch this before payment, not after. It works fine at low volume, when one AP clerk can eyeball forty invoices a week. It breaks the moment volume climbs: the clerk starts matching invoice to PO and skipping the receiving record, because checking three documents per invoice doesn't scale to 400 a month. A vendor invoices for 500 units, the PO said 500, but the receiving record says 460 arrived. Nobody catches the 40-unit gap. Paid in full.
+Every order is supposed to check against the customer's credit limit before it ships. In practice, sales reps override the hold with an email to accounting: "ship it, they're good for it." At ten orders a week, someone reads every email. At sixty, reps start shipping first and looping accounting in after, because waiting on a reply costs the deal more than the risk feels worth. By the time AR runs the aging report, the customer is $12,000 past limit and 90 days out.
 
-We built a matching agent that pulls the PO, the receiving record, and the invoice for every payment run and checks quantity and price line by line before anything gets approved. Anything outside a set variance threshold gets held with the exact mismatch flagged, not paid and flagged later. Everything inside the threshold clears automatically.
+We built a credit-hold agent that checks the customer's open AR balance against their approved limit at the moment the order is placed, not at month-end reconciliation. Orders inside the limit release automatically. Orders outside it hold and route to whoever owns that account for a yes or no, logged, before the warehouse touches it.
 
-First full quarter running it: overpayment leakage on matched vendors went from $11,600 to $400, and that $400 was a legitimate price adjustment, not an error.
+Six months in: write-offs on held accounts dropped from $34,200 to $2,100, and the $2,100 was one approved override that went bad, not a hold that got skipped.
 
-Reply "MATCH" and I'll send the spec: the variance-threshold logic, the hold-vs-pay rule, and the three-way reconciliation format.
+Reply "HOLD" and I'll send the spec: the credit-limit check logic, the auto-hold trigger, and the approval-release format.
