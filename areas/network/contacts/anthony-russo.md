@@ -185,6 +185,7 @@ standing rule.
   channels are not accounts.
 
 ## Touchpoints
+- 2026-08-26 — **`HELD` in the event-decay sweep — durable hook confirmed, and the flip side named.** `cianj.org/technology-for-business-forum/` retrieved 2026-08-26: the forum exists and is standing, **but no 2026 event dates are published on it**, and no fall 2026 CIANJ calendar was retrieved. This file declared the hook durable and it is — **the corollary, which was never stated, is that there is also no dated event to upgrade to.** A durable hook and a dead calendar are the same page. ⚠ New first-party detail: the forum is chaired by **Rashmi Jain, "Chair and Professor, Dept. of Information Management and Business Analytics," Montclair State University**, with a nine-member steering committee. **Not entered as a contact** — one door into CIANJ and Russo holds it. No contact made.
 
 - 2026-08-02 — Sourced from CIANJ's first-party staff and forum pages. No contact
   made.

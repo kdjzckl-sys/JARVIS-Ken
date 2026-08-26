@@ -82,6 +82,7 @@ roughly concurrent with the application window. **Every `s-and-t` contact
 sourced from 2026-08-04 forward is staged inside August or September.**
 
 ## Touchpoints
+- 2026-08-26 — **`HELD` in the event-decay sweep — and it closes this file's own declared exposure.** `palisadecapital.com/people/michael-chizmar` retrieved 2026-08-26: **"Vice President, Convertible Strategies"** — verbatim, unchanged. This file warned that *"the note asserts he is running the book at Palisade now — a title claim with no date on it."* **That claim is now dated: true as of 2026-08-26.** First re-verification since sourcing 2026-08-04. No contact made.
 
 - 2026-08-04 — Sourced by extro from Palisade Capital Management's own team bio page. No contact yet.
 - 2026-08-06 — **Seat re-verified, UNCHANGED.** `palisadecapital.com/people/michael-chizmar` retrieved; title verbatim **"Vice President, Convertible Strategies"** — matches the recorded seat exactly. Bio confirms he is responsible for all convertible securities trading, joined Palisade 2006, prior BNP Paribas/CooperNeff — **which independently corroborates the draft's CooperNeff-to-Palisade career arc.** ⚠ **Retrieval note for future passes: `www.palisadecapital.com` fails TLS** (cert altnames cover only the apex, `adv.` and `crs.`). **Use the apex domain with no `www` or the fetch dies before HTTP.**

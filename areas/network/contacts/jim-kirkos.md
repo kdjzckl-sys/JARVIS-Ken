@@ -75,6 +75,7 @@ clock: programming decisions get made well before the event, so the value of thi
 decays as the fall progresses.
 
 ## Touchpoints
+- 2026-08-26 — **`COULD NOT RETRIEVE` in the event-decay sweep — third consecutive check, same result, and the send is tomorrow.** `meadowlands.org/signature-events/` retrieved 2026-08-26: ThoughtLeaders Conference is described, **no date is published, and no 2026 event carries a date anywhere on the page.** The draft asserts the chamber *"is running"* the conference — present tense — which today can be neither confirmed nor refuted. **This file's ~2026-09-30 estimate remains an estimate and is now the third pass to say so.** Classified `COULD NOT RETRIEVE` rather than `HELD`: a claim that survives because nobody can check it has not been verified. **The 08-27 send still sits ahead of any plausible late-September date and the draft correctly asserts no date of its own — no fix required, but the assertion is unbacked and should be read that way.** No contact made.
 
 - 2026-07-31 — Sourced by extro. Seat and published email verified on the chamber's own contact page; the AI conference verified on the chamber's own homepage. No contact yet.
 

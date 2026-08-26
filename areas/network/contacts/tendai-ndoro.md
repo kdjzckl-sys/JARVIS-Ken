@@ -69,6 +69,7 @@ programming gets set in late August, so the useful window is now through mid
 September, and it reopens in December for the spring.
 
 ## Touchpoints
+- 2026-08-26 — **CLASSIFIED `DEAD HOOK` in the event-decay sweep, and this one is entirely self-inflicted.** ✅ **Seat re-verified first-party**, `rnsbdc.com/about-us/` retrieved 2026-08-26: **"Regional Director, America's SBDC at Rutgers Newark"** — unchanged. ⚠ One hedge worth recording: the page describes her as *"currently contracted"* in the role, which is softer than a staff listing; noted, not acted on. ⛔ **The draft's ask is dead.** It closes *"open to 20 minutes the week of Aug 24 to see whether it fits your fall calendar?"* — **that week is now.** This file's own practical send-by was **2026-08-21**, five days gone. Sending as written offers same-week notice to a regional director, which reads worse than not writing. ⛔ **Nothing new replaces it** — no fall 2026 event calendar is published on the page, and none was retrieved. **The free-working-session offer is durable; only the window needs moving. Draft 5 below re-dates it to the week of Sept 21 and changes nothing else.** No contact made.
 
 - 2026-07-30 — Sourced by extro from the centre's own About page, which states her title verbatim, its client metrics, its service areas, and the Seton Hall satellite office. No contact yet.
 

@@ -58,6 +58,7 @@ resolves, she does not get pinged again until there is a real reason (a thank-yo
 after the program, or a second-year application).
 
 ## Touchpoints
+- 2026-08-26 — **`HELD` in the event-decay sweep — and this is the HELD that should worry him most.** `advancement.shu.edu/get-involved/business-mentorship-program.html` retrieved 2026-08-26: **"The application is currently open."** Her title is unchanged — **"Director of Volunteer and Strategic Engagement"** — and the eligibility line is verbatim intact: *"This initiative is exclusively for full-time sophomore, junior, or senior students at Stillman, offering a unique opportunity to be paired with Seton Hall alumni."* ⛔ **Still no published deadline, 26 days after this file first flagged that as the highest-risk expiry in the CRM.** The application held open through 22 days of being overdue, which proves nothing about tomorrow — an unbounded expiry cannot be de-risked by having survived. **The eligibility clock, however, moved in his favour: classes begin 2026-08-31, which is when he becomes a sophomore and the word "exclusively" starts including him.** No contact made.
 
 - 2026-07-31 — Sourced by extro from the Stillman Executive Mentorship Program page on Seton Hall's advancement site, which names her as the primary contact. No contact yet.
 
