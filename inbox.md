@@ -193,3 +193,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-26 16:47] chairman ran — `wiki/raw/agents/chairman/2026-08-26-executive-brief.md (turns=20, cost=$1.1744)
 [2026-08-26 16:50] inbox-processor SKIPPED — daily budget $30 hit (today: $46.85004605)
 [2026-08-26 16:55] bugatti SKIPPED — daily budget $30 hit (today: $46.85004605)
+[2026-08-26 17:06] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-08-26T17-00-36.log) (turns=15, cost=$0.9037)
+- [2026-08-26 17:10] feed-puller dropped 5 new clipping(s) into the triage queue

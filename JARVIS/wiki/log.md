@@ -4,6 +4,8 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-08-26] skip | Serve Markdown to AI Agents with Accept Headers — null clip (body contains only "Comments"; article content was never fetched from acceptmarkdown.com)
+
 ## [2026-08-25] ingest | Reinforcing the World's Edge: A Continual Learning Problem in the Multi-Agent-World Boundary (arXiv:2603.06813)
 
 - Source: `raw/web/2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in.md`. arXiv:2603.06813v2 (cs.AI). Abstract only.
