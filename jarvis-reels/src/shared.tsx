@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   Audio,
   Img,
+  OffthreadVideo,
   interpolate,
   spring,
   staticFile,
@@ -103,6 +104,72 @@ export const ImageLayer: React.FC<{
     </AbsoluteFill>
   );
 };
+
+// ── per-scene background CLIP ─────────────────────────────────────────────
+/**
+ * The route real motion takes into a reel: a screen recording, b-roll, or a
+ * founder clip. Takes precedence over ImageLayer when a scene sets `video`.
+ *
+ * Deliberately NOT Ken-Burnsed. The still layer zooms because a static image
+ * with no movement reads as dead; a clip already moves, and pushing in on it
+ * both fights its own motion and crops it. Whatever the footage does is the
+ * motion.
+ *
+ * The scrim matches ImageLayer's so display type stays legible over either
+ * background — same ramp, strongest through the middle where the text sits.
+ * Screen recordings are the worst case here (bright UI, fine text of their own),
+ * so the scrim is not optional.
+ */
+export const VideoLayer: React.FC<{
+  brand: Brand;
+  video?: string;
+  startFrom?: number;
+  durationInFrames: number;
+}> = ({ brand, video, startFrom, durationInFrames }) => {
+  const b = BRANDS[brand];
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (!video) return null;
+  const opacity = interpolate(
+    frame,
+    [0, TRANSITION, durationInFrames - TRANSITION, durationInFrames],
+    [0, 1, 1, 0],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+  );
+  const src = video.startsWith("data:") || video.startsWith("http")
+    ? video
+    : staticFile(video);
+  return (
+    <AbsoluteFill style={{ opacity }}>
+      <OffthreadVideo
+        src={src}
+        startFrom={startFrom ? Math.round(startFrom * fps) : undefined}
+        muted
+        style={{ width: "100%", height: "100%", objectFit: "cover" }}
+      />
+      <AbsoluteFill
+        style={{
+          background:
+            `linear-gradient(180deg, ${b.bg}CC 0%, ${b.bg}D9 28%, ${b.bg}E6 50%, ${b.bg}D9 72%, ${b.bg}F2 100%)`,
+        }}
+      />
+    </AbsoluteFill>
+  );
+};
+
+/** Whichever background a scene declares — clip wins over still. */
+export const SceneBackground: React.FC<{
+  brand: Brand;
+  image?: string;
+  video?: string;
+  videoStartFrom?: number;
+  durationInFrames: number;
+}> = ({ brand, image, video, videoStartFrom, durationInFrames }) =>
+  video ? (
+    <VideoLayer brand={brand} video={video} startFrom={videoStartFrom} durationInFrames={durationInFrames} />
+  ) : (
+    <ImageLayer brand={brand} image={image} durationInFrames={durationInFrames} />
+  );
 
 // ── chrome: wordmark, kicker, progress bar ────────────────────────────────
 export const Chrome: React.FC<{ brand: Brand; progress: number; kicker?: string }> = ({
