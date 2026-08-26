@@ -21,12 +21,21 @@ structural: **the thing the copy sits inside is not edited video.**
 
 ## The headline
 
-**ffmpeg detects zero visual cuts in the rendered reels.**
+**No boundary in the corpus is strong enough to be perceived as an interrupt.**
 
-Not "few." Zero — re-run at scene thresholds 0.30, 0.15, 0.08, 0.04 and 0.02, the
-answer stays 0. A 14-second Alt. Ego reel with five authored scene boundaries
-registers as **one continuous shot**, because a cross-blend between two text cards
-over the same still is not visually a cut. It only looks like one in the spec.
+The first pass said "ffmpeg detects ZERO cuts," which was too strong and was
+partly an instrument bug — `-v error` suppressed the very output being counted,
+so the reader returned 0 for every file including ones with real cuts (findings
+§9). Re-measured properly: blend boundaries score **0.02–0.08**, against **0.15**
+for the weakest thing a viewer registers and **0.4+** for a real footage cut. A
+14-second Alt. Ego reel with five authored boundaries still reads as **one
+continuous shot** — the conclusion held, the number was wrong.
+
+**Then the second pass found the real ceiling, and it was not the missing video
+field.** It is the scrim: at 80–95% brand background through the middle band,
+85–95% of every frame is the same colour, so even a total background swap can
+only move the remainder. Same reel, same cut, scrim as the only variable:
+**peak 0.148 → 0.918.**
 
 Against the 2026 short-form benchmark — **one pattern interrupt every 10–15
 seconds**, and viewers beginning to scroll after ~12–15s of an unchanged frame —
@@ -40,11 +49,15 @@ ImageLayer   scale 1.08 -> 1.18 across a scene    a 9% slow zoom
 Background   scale 1.04 -> 1.12 over 300 frames   an 8% drift
 Text         per-word rise + fade, capped 0.40s
 Scene edges  8-frame cross-blend
-Camera moves none.  Cuts within a scene: none.  Live footage: NOT SUPPORTED
+Camera moves none.  Cuts within a scene: none.
+Live footage SUPPORTED since 08-25 (`video` + VideoLayer)
+Scrim        per-scene 0-1, default 1 — the ceiling on cut strength
 ```
 
-That is a competently-made animated slide deck. It is not a video edit, and the
-gap is structural rather than a matter of taste — see `findings.md` §2.
+That was a competently-made animated slide deck. The vocabulary to be an edit
+now exists — a clip, a real cut, a scrim that can get out of the way — and the
+remaining gap is authorship, not capability: **no shipped reel uses any of it
+yet.** See `findings.md` §§9–11.
 
 ---
 
@@ -56,7 +69,7 @@ gap is structural rather than a matter of taste — see `findings.md` §2.
 | Motion | stills + slow zoom | real generated motion (LTX) |
 | Runs | headless, automated, daily | **manual** — this box has no GPU |
 | Resolution | 1080×1920 | **512×896** (a quarter) |
-| Can consume the other's output? | **No** — `schema.ts` accepts `image` only, there is no video field | n/a |
+| Can consume the other's output? | **Yes, since 2026-08-25** — `schema.ts` scenes take `video` | n/a |
 
 The automated pipeline produces slideshows. The manual pipeline produced real
 motion once, at the wrong resolution, and it has sat in `.tmp/altego-reel/` ever
@@ -91,12 +104,18 @@ prints bpps, labelled as not a motion signal, so the dead end stays visible.
 
 ## Open
 
-- **Nothing here has been changed yet.** This pass is measurement only. The reels
-  lane's fixes were code defects against written rules; these are capability gaps,
-  and closing them is a build decision with real cost — `craft-spec.md` puts them
-  in dependency order rather than assuming them.
+- **Built and measured since the first pass:** `video` + `VideoLayer` (§2),
+  karaoke captions (§3), hard cuts (§4), a per-scene `scrim` (0–1, default 1 so
+  the 209-reel corpus is untouched), and the generator constraints (§5, written
+  into `goals/auctus-content.md`). Every one verified on a rendered file, not
+  asserted. See findings §§9–11.
+- **§1 is the only thing left, and it costs one OBS take.** Nothing blocks a
+  screen recording now. It is the highest-value item in the lane, it needs no
+  model, and it is the only format that answers "can this kid actually build it."
+  Author it at `scrim: 0.3` with `hardCut: true` — at the default scrim the demo
+  is erased, which was the second blocker nobody had found.
+- **Still nothing has been posted**, so no craft measurement has met an outcome.
+  Same root blocker as the reels lane, and it is Kenneth's call, not code.
 - **`pagani.md` contradicts itself.** Its description says `NO HIGGSFIELD` and the
   brief template at line 161 carries a `higgsfield_jobs:` field. One of those is
   stale; Kenneth decides which.
-- **No craft measurement has ever been compared against an outcome**, because
-  nothing has posted. Same root blocker as the reels lane.
