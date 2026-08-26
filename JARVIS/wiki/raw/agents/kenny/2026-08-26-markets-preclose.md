@@ -1,37 +1,62 @@
 ---
 agent: kenny
+query: Markets Intelligence pre-close read, 2026-08-26
+date: 2026-08-26
+subject: US equity / rates / FX / commodities / AI-infra basket
 output_type: other
-data_freshness: 2026-08-26
-session: preclose
+top_number: NVDA options pricing 5.4% implied move (ORATS) vs 7.4% realized — straddle underpriced ~140bps
+sensitivity_driver: NVDA Q2 FY2027 earnings AH + Fed Chair Warsh Jackson Hole keynote
+data_freshness: 2026-08-26 (live pull 15:43-15:44 ET)
 ---
 
 # Markets read — 2026-08-26 pre-close
 
-_As of ~15:16 ET. Index levels reflect midday (11:47 AM ET) prints — most recent confirmed; power-hour drift not re-verified._
+_As of 15:44 ET._
 
 ## Tape
 
-SPX essentially pinned (+0.01% at 7,678), Nasdaq -0.12% at 26,117, DJIA -0.18% at 53,480 — the whole tape is in NVDA hostage mode ahead of tonight's AC print. AMD (+4.91%) is the tell: the smart money is pre-positioning in the best liquid proxy rather than NVDA itself, which has gone dead-flat as dealers pin it at the options center of gravity (~$212-213, mid-range between the $195-200 put floor and $220 call wall). MU (+2.48%) recovering yesterday's -5.8% Canada-tariff hit, suggesting the memory complex isn't pricing a fresh tariff shock on top of tonight — it's leaning risk-on into the number. LLY -3.57% is the only clean sell today: profit-taking after a multi-week surge, despite management raising 2026 guidance to $86B revenue / $36 EPS non-GAAP. Biopharma rotation out, semis/AI rotation in. The single variable is NVDA Q2 FY2027 (ended July 26): consensus $92.28B revenue, $2.09 EPS — nearly doubling YoY.
+Risk-neutral. The whole tape is parked in NVDA hostage mode ahead of the Q2 FY2027 print after the bell. The macro read from this morning was unambiguously uncomfortable: July PCE came in at +3.7% YoY / +0.2% MoM vs. consensus +0.1% / +3.6% (CBS News/Fox Business, accessed 15:44 ET) — hotter than expected on both cuts, with core PCE at +3.3% YoY. That print bumped implied Fed funds futures pricing to ~40% odds of a rate hike at the next FOMC meeting (implied probability per market pricing, per PCE reaction coverage, Forbes 2026-08-26, accessed 15:44 ET). Consumer confidence simultaneously dropped to 89.4, a 7-month low. The equity market's response: shrug and wait. AMD (+4.9%) and MU (+2.5%) are front-running an NVDA beat; the semi complex is doing the heavy lifting while the rest of the tape idles. The single variable is tonight's NVDA number — consensus $92.28B revenue / $2.09 EPS (Bloomberg), first shot at the $100B quarterly milestone.
 
 ## Moves that matter
 
-- **SPX 7,678 (+0.01%) / NDX 26,117 (-0.12%)**: Classic pre-binary pin. Low-volume consolidation; MOC imbalance direction will tell you which side is hedging more aggressively into close. (Yahoo Finance, accessed 2026-08-26)
-- **AMD $479.18 (+4.91%)**: Largest mover in the AI-silicon bucket. Not a sympathy drift — this is active pre-positioning; AMD is the best liquid long to own if NVDA beats and options gamma unwind. Watch it print back to flat if NVDA misses tonight. (Yahoo Finance, accessed 2026-08-26)
-- **MU $932.97 (+2.48%)**: Reclaiming yesterday's -5.8% Canada-tariff rout. The memory complex pricing a beat-and-raise tonight, which would lift the data-center DRAM demand outlook. If NVDA guide disappoints on Blackwell ramp, MU resets to yesterday's lows immediately. (Yahoo Finance, accessed 2026-08-26)
-- **LLY -3.57%**: Guide raise to $86B rev / $36 EPS non-GAAP wasn't enough; the crowded GLP-1 trade is purging overextended longs. MRK -1.80% in tandem. Neither is systemic — sector-specific rotation, not macro stress. (TradingKey, accessed 2026-08-26)
-- **10Y 4.65% (-4bps today) / 30Y 5.18% / 2s10s +35bps**: Rates giving modest relief off the Aug 21 peak at 4.75%. Positively sloped curve at +35bps and the yield pullback are duration-supportive for tech multiples into tonight — removes one headwind vs yesterday's setup. (primerates.com, accessed 2026-08-26)
-- **Gold $4,629.65 (-0.61%) / WTI $83.11 (-0.11%) / DXY 99.15 (+0.24%)**: Gold giving back small — risk-on positioning, not macro de-risking. DXY near a 3-month low despite today's +24bp bid; expanded debt buyback program and fiscal distrust are the structural weight. Oil flat, no incremental energy catalyst. (riotimesonline.com Global Economy Briefing, accessed 2026-08-26)
+- **SPX 7,685.62 (+0.11%) / NDX 26,156 (+0.02%) / DJIA 53,524 (-0.10%) / RUT 3,009 (-0.05%) / VIX 15.30 (-0.97%):** Muted tape, bifurcated. Tech barely green on semi pre-positioning; Dow and small-caps slightly red on macro drag from hot PCE. VIX at 15.30 is notably low for an NVDA print night — options vol is cheap relative to the catalyst size (see Sensitivity). [Source: Yahoo Finance real-time, accessed 15:43 ET]
+
+- **AMD $479.18 (+4.91%):** Raymond James upgraded to Strong Buy, raised PT to $641 from $565, citing 44% 5-year CAGR in the AI server CPU market ($201B TAM by 2030). This is the highest-conviction directional bet in the AI-silicon complex that isn't subject to NVDA's own pre-earnings gamma pinning. If NVDA beats tonight, AMD's upgrade thesis gets confirmed; it's the primary liquid beneficiary of NVDA earnings spillover. [Source: StartupHub AI Stocks Daily, accessed 15:44 ET]
+
+- **10Y 4.67% / 2Y 4.20% / 30Y 5.18% / 2s10s +47bps:** The 10Y is up ~4bps intraday from Tuesday's 4.625% close (settled after a -7bp day). PCE is pushing the 2Y toward repricing near-term hike risk; the 30Y anchored at 5.18% reflects the fiscal risk premium. 2s10s at +47bps is positively sloped — a meaningful steepener relative to where the curve sat earlier this year. The curve geometry is not distressed, but the PCE data adds upward pressure to the 2Y specifically. [Source: Yahoo Finance midday / Forbes Aug 26 Treasury Rates / FRED DGS2, DGS30; 2s10s = 4.67% minus 4.20%, computed this run]
+
+- **DXY 99.15 (+0.24%) / EUR/USD ~1.1670 / USD/JPY ~159.05 / GBP/USD ~1.3640:** PCE bid the dollar modestly. EUR/USD holding above 1.165 because the ECB is also expected to hike (2.25%→2.50% priced for September); dollar strength is not one-sided. USD/JPY is under yen pressure from Japan's services PPI accelerating to +3.6% YoY — BoJ rate hike to 1.25% now priced for September, compressing the dollar carry advantage. This is competitive global tightening, not a pure DXY strengthening story. [Source: MQL5 FX Analysis Aug 26, accessed 15:44 ET; DXY from Trading Economics, accessed 15:44 ET. EUR/USD, GBP/USD, USD/JPY: single-source — treat as directionally indicative, unverified from second source this session]
+
+- **Gold ~$4,640 (-0.8%) / WTI $82.07 Oct futures (-0.35%) / Brent $87.41 (-3.1% from prior, AM data) / Copper $6.75/lb (+0.59%, near ATH +52.75% YoY) / Nat Gas $2.84/MMBtu (+2.37%):** Gold giving back small on risk-on positioning ahead of NVDA, not macro stress. Brent's -3.1% move is the notable outlier — morning data per Fortune (7:15 AM ET, accessed 15:44 ET); may have partially recovered by now. Copper at or near all-time highs is the physical confirmation of the AI-buildout thesis: grid expansion + hyperscaler capex = sustained raw copper demand. [Source: Yahoo Finance midday for Gold/WTI; Fortune for Brent; Trading Economics for Copper and Nat Gas, all accessed 15:44 ET]
+
+- **LLY ~$1,251 (-3.6%) / MRK $156.45 (-1.8%):** Healthcare is the day's clear underperformer. LLY gave up 3.6% despite management raising 2026 revenue guidance to ~$86B — the crowded GLP-1 position is purging overextended longs into a tape where all incremental risk appetite is flowing to AI-silicon. Not systemic; sector-specific rotation. MRK following in sympathy. [Source: Google Finance / Yahoo Finance, accessed 15:44 ET]
 
 ## AI-infra basket
 
-Silicon is the clear winner today: AMD +4.91%, TSM +1.78%, MU +2.48%, NVDA flat (dealer-pinned at ~$212, options center of gravity). AVGO -0.56% is the lone outlier. Power/grid: GEV +0.91% quietly green. Data-center REITs (DLR, EQIX) carry strong fundamental backdrops but are rate-sensitive; need 10Y to stay south of 4.70% to hold multiples. The basket's direction resolves tonight: Blackwell ramp commentary and Q3 data-center revenue guide set the posture for every name here for the next 30 days.
+Silicon leading: NVDA +2.2%, AMD +4.9% (Raymond James catalyst), MU +2.5%, with pre-positioning dominant ahead of tonight's print. Power/grid is structurally supported with actual contract newsflow: CEG signed 920 MW of nuclear PPAs with investment-grade hyperscalers; VST locked $1B via its Helix JV with NVIDIA directly. DoE projects AI data centers at 12% of US electrical demand by 2028 (per 247WallSt citing DoE data, accessed 15:44 ET) — Constellation's CEO noted 2026 capex pacing 75% higher YoY. GEV price is flagged as conflicting across sources ($935 per MacroTrends vs. $1,149 per one other source) — treat GEV direction as unverified from this session's pull, though the power/grid basket is broadly bid. Basket resolves tonight: Blackwell ramp confirmation and Q3 data-center guide will set the trajectory for every name here for the next 30 days.
 
 ## Deals & IPOs
 
-- **CRWD + CRM also reporting AC tonight** alongside NVDA — three prints, three potential gap opens Thursday. CRM cloud/SaaS guide could layer a separate signal on top of NVDA direction.
-- **Madison Air / Airflow Technologies $5.4B** — cooling infrastructure acquisition; HVAC-to-data-center read-through consistent with physical-layer AI buildout thesis.
-- **SpaceX IPO** (largest public offering on record) + **Anthropic and OpenAI** (both confidentially filed) are the pipeline items to track; no Aug 26 pricing event confirmed.
+Nothing material priced or debuting August 26. Recent pipeline: Madison Air / Airflow Technologies $5.4B (Aug 18) — HVAC/cooling infrastructure for data centers, clean read-through to the physical-layer AI buildout thesis. Nasdaq / LeveL Markets deal (Aug 11). Forward calendar: SpaceX IPO (would be the largest public offering on record) plus Anthropic and OpenAI confidential filings are the dominant pipeline items — no pricing event confirmed this session.
 
 ## The sensitivity
 
-**NVDA Q2 AC print is the single flip variable for the next 48 hours.** Options price ±5.6-5.9% ($286-313B market cap swing); historical realized average is ±7.4% — vol is likely underpriced. Call wall $220, put floor $195-200 (200-DMA). Beat-and-raise on Blackwell data-center guide: NVDA opens $220-224, AMD/TSM/MU add 3-5%, NDX gaps +2-3% Thursday. Miss or in-line guide with Blackwell-ramp caution: NVDA breaks $200 toward $195, MU resets -5%, AI-infra basket gives back the week, NDX tests 25,900. The Aug 28 Warsh Jackson Hole keynote then runs the second leg regardless of the NVDA number — a hawkish fiscal signal there drives 10Y back toward 4.75% and compounds any miss scenario with multiple compression. That sequencing risk is not in current vol pricing.
+**NVDA tonight is the binary.** The at-the-money straddle on NVDA options expiring Aug 27 prices a 5.4% implied move in either direction (derived from straddle premium relative to spot, per ORATS data as cited in CryptoDailyUK, accessed 15:44 ET). NVDA's 12-quarter trailing average realized post-earnings move is 7.4% (ORATS). The gap: implied 5.4% vs. realized 7.4% — the straddle is approximately 1.4 percentage points under-priced relative to historical norms, meaning buyers of the straddle at current levels have positive historical edge. A beat-and-raise on Blackwell ramp (Q3 data-center guide above $90B): NVDA opens +7%+ toward $227-228, AMD/MU/TSM add 3-5%, NDX gaps +2-3% Thursday. Miss or cautious Blackwell guide: NVDA breaks toward $198-200 (prior support levels per recent price history), AMD reverses its +4.9% upgrade gain, MU retests Monday's low, AI-infra basket gives back the week. Second-leg risk: Fed Chair Warsh keynote at Jackson Hole later this week (referenced in CBS News/Yahoo Finance coverage, Aug 26). A hawkish signal — endorsing the hike path given sticky PCE at 3.7% — pushes 10Y back toward 4.75% and compounds any NVDA miss with growth-multiple compression. That sequencing risk is not priced in VIX at 15.30.
+
+## Sources
+
+Accessed 2026-08-26, 15:43-15:44 ET.
+
+1. **Yahoo Finance real-time quotes.** https://finance.yahoo.com/quote/%5EGSPC/ — SPX, NDX, DJIA, VIX, LLY, NVDA intraday levels. Tier: primary.
+2. **Yahoo Finance Markets Midday Aug 26.** https://finance.yahoo.com/markets/stocks/articles/stock-market-midday-aug-26-164743533.html — mid-session breadth, sector moves, Gold, WTI intraday. Tier: primary.
+3. **CBS News / Fox Business — July PCE.** https://www.cbsnews.com/news/july-pce-inflation-index-federal-reserve/ and https://www.foxbusiness.com/economy/july-2026-pce-inflation — PCE +3.7% YoY, core +3.3%, comparison to consensus. Tier: primary.
+4. **Forbes — Fed hike probability / PCE reaction.** https://www.forbes.com/sites/tylerroush/2026/08/26/feds-preferred-inflation-meter-unchanged-in-july-heres-why-interest-rates-hikes-are-now-more-likely/ — Fed rate hike odds post-PCE. Tier: primary.
+5. **Forbes — Treasury Rates Aug 24/26.** https://www.forbes.com/advisor/investing/treasury-rates/ — 2Y 4.199%, 5Y 4.35%, 30Y 5.181%. Tier: primary.
+6. **FRED DGS2 / DGS30.** https://fred.stlouisfed.org/series/DGS2, https://fred.stlouisfed.org/series/dgs30 — cross-reference for 2Y, 30Y. Tier: primary.
+7. **StartupHub AI Stocks Daily Aug 26.** https://www.startuphub.ai/ai-news/ai-trading-signals/2026/ai-stock-signals-2026-08-26 — AMD price, Raymond James upgrade details. Tier: trade.
+8. **CryptoDailyUK — NVDA implied move.** https://cryptodaily.co.uk/2026/08/nvidia-options-implied-move-q2-fy27-earnings — 5.4% ATM straddle implied move, ORATS 7.4% realized average. Tier: trade.
+9. **MQL5 FX Analysis Aug 26.** https://www.mql5.com/en/blogs/post/774812 — EUR/USD, GBP/USD, USD/JPY levels and central bank drivers. Tier: trade.
+10. **Trading Economics.** https://tradingeconomics.com/commodity/copper, https://tradingeconomics.com/commodity/natural-gas — Copper $6.75/lb, Nat Gas $2.84. Tier: primary.
+11. **Fortune — Oil Aug 26.** https://fortune.com/article/price-of-oil-08-26-2026/ — Brent $87.41 (7:15 AM ET). Tier: primary.
+12. **247WallSt / DoE.** https://247wallst.com/investing/2026/08/16/3-nuclear-energy-stocks-riding-the-ai-power-surge-in-august/ — CEG 920 MW PPAs, VST Helix JV $1B, DoE 12% data-center demand projection. Tier: trade.
+13. **Convex — IG/HY OAS.** https://convextrade.com/metrics/bamlh0a0hym2 and https://convextrade.com/metrics/bamlc0a0cm — HY OAS ~275bps (Aug 20), IG OAS ~80bps (Jul 30). Tier: primary (note: not same-day data).
