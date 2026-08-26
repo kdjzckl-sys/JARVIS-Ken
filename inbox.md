@@ -178,3 +178,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-08-25 20:16] clipping ingested (auto): **ATP-Bench: Towards Agentic Tool Planning for MLLM Interleaved Generation**
 - [2026-08-25 20:31] clipping ingested (auto): **Reinforcing the World's Edge: A Continual Learning Problem in the Multi-Agent-World Boundary**
 [2026-08-26 00:18] extro ran — JARVIS/wiki/raw/agents/extro/2026-08-25-daily-networking-pass.md (turns=15, cost=$12.9404)
+[2026-08-26 10:08] extro SKIPPED — daily budget $30 hit (today: $45.26491835)
