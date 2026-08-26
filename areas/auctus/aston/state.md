@@ -98,3 +98,5 @@ One line per run. Format: `YYYY-MM-DD | <campaign / topic> | platform | angle pi
 - 2026-08-22 10:31 | [Context from JARVIS/wiki/raw/agents/spotter/2026-08-17-sureflow-diff-artisan-ai | slug: context-from-jarviswikirawagentsspotter2026-08-1
 - 2026-08-25 14:51 | [Context from JARVIS/wiki/raw/agents/chairman/2026-08-25-executive-brief.md]
 --- | slug: context-from-jarviswikirawagentschairman2026-08
+- 2026-08-26 16:46 | [Context from JARVIS/wiki/raw/agents/chairman/2026-08-26-executive-brief.md]
+--- | slug: context-from-jarviswikirawagentschairman2026-08

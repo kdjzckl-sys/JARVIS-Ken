@@ -174,3 +174,28 @@ now moot (12/12 shipped since), but **does hue encode the archetype or the
 world?** is not — two crowns still wear Brotherhood's gold inside Astra's cast.
 
 Detail: `areas/learning/altego-ui/type-decision.md` (§ Applied — 2026-08-24).
+
+---
+
+_Chairman update 2026-08-26 (addendum — Kenneth answers from 08-25)_
+
+## FORMAL HALT — 2026-08-26
+
+**Alt. Ego is on hold as of 2026-08-25.** Kenneth replied to chairman flag `20260824-103430`: "yes that correct we put alt. ego to a halt."
+
+Interpretation: content operations paused until Hermes is fixed (Midas/Pagani/BMW all Unknown agent, 29d dark). Resume requires Stark to fix the Hermes profiles AND Kenneth to make the 3 pending one-liners.
+
+**Three Kenneth decisions captured (relay when Alt. Ego resumes):**
+
+1. **Face/faceless — confirmed faceless.** Reply to flag `20260816-183853-maybach-0`: "ok how do we do that." Kenneth accepts faceless approach (Ferrari 08-21: 3-1 for faceless, active ingredient = COMPARABILITY + ZERO FRICTION). Wants implementation path. Relay to ferrari + midas when Hermes is fixed.
+
+2. **Wedge re-anchor — confirmed peer-attestation.** Reply to flag `20260729-132134-maybach-0`: "ok." Peer-attested status + forfeited stake routes to GROUP + distribution as real moat. The AI-verification wedge is retired. Relay to midas + maybach when Alt. Ego resumes.
+
+3. **Copy register — still open.** Aspirational → unflinching has NOT been explicitly confirmed; it has not been denied either. The three flag answers do not include this one. Leave open.
+
+**What unblocks the halt:**
+- Stark fixes Hermes profiles for Midas + Pagani + BMW (and Rolls, which is also timing out)
+- Kenneth makes the copy register call (one-liner)
+- Kenneth confirms TikTok/X/Reddit handles + converts @altdotego to Business/Creator
+
+**Compass note:** 3 consecutive ramp misses (Jul-15, Jul-22, Aug-24) with 0 posts. Compass refresh needed once the halt lifts — existing Alt. Ego milestones are fiction.
