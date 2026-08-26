@@ -41,9 +41,9 @@ The plate gate is not the ship gate - USE THE FULL TOP 36%. The platability top-
 
 ## P1 — the three registers
 
-Game UI Database sweep: pull 20–30 screens matching each of the three registers (observatory / instrument / arena). Filter by aesthetic + hex against #9d8cff, #67d3ea, #dcb26f. Extract the *rules* that make each world legible as itself — not the palette, the rules.
+# Game UI Database sweep.  [done 2026-08-25 - swept by SCREEN CATEGORY, not by hex: Character Intro (223) = Astra, Skill Tree (704) = Higher-Self, Leaderboards (593) = Brotherhood. ~30-40 read closely each. Hex filtering was skipped deliberately - the brief asks for rules, and palette is the thing that is explicitly NOT doing the work. Result is `registers.md`: worlds are separated by MATERIAL, permitted-simultaneous-truths, and USER ROLE; density/motion/type/light are downstream of those (ui-0038). Note the hexes in the old line were the stale site values anyway - see tokens-actual.md.]
 
-Diegetic framing for Astra: study Death Stranding's cuff-link pattern via Interface In Game. Question to answer — what is Alt. Ego's diegetic object? The thing the user looks *at* that makes the interface exist. Astra's reveal has no physical anchor right now and that is why it reads as a webpage.
+# Diegetic framing for Astra.  [answered 2026-08-25 by the same sweep - did not need its own pass. The reveal's missing ingredient is a MATERIAL: in the corpus a name is always a physical object (inked on vellum, painted on a wall) lit by the scene's own light. Alt. Ego's diegetic object is already in the product - THE CHART, as a surface the reveal happens on. See registers.md + ui-0039.]
 
 Reveal-sequence teardown: Mobbin Flows on result-reveal sequences (personality, health, finance onboarding). Specifically the pacing of anticipation — how long the build, how the payload lands, what is withheld. Note: a direct web sweep for this returned nothing usable; it has to come from watching real flows, not from articles.
 
@@ -59,7 +59,7 @@ Scroll-driven animations for the Astra reveal scroll: replace any JS scroll list
 
 Higher-Self instrument register: what a commitment / streak / course-progress screen looks like with finance-native restraint and zero gamification texture. Hard constraint — no confetti, no emoji, no cartoon mascot. The whole category does the opposite, which is the opening.
 
-Brotherhood's two status axes: give visual form to one rank earned by performing and one title earned by carrying someone. Unbuilt across the entire competitor cohort (Ferrari, 2026-07-28). Design problem: the carrying-title must read as *higher* status than the performance rank, or nobody carries.
+Brotherhood's two status axes — NOW A BUILD PROBLEM, STOP SWEEPING (2026-08-25). One rank earned by performing, one title earned by carrying someone, and the carrying-title must read as *higher* status or nobody carries. All 593 leaderboard screens rank a single scalar; the corpus has no second axis that outranks the first (ui-0040), which matches Ferrari 2026-07-28 on the competitor cohort. Take the three structural rules that DO transfer — a GLOBAL/LOCAL reference-group toggle, your own row always pinned, and a season clock so standing decays — and invent the rest.
 
 Brotherhood share artifact: visual, exportable, dated, fires on every kept commitment, carries a relationship in it. Explicitly NOT a Wrapped. Constraint set from the Finch negative result (Ferrari, 2026-07-28).
 

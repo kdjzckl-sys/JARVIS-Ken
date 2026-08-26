@@ -243,3 +243,45 @@ generator escape hatch fighting that, and still measures 0.00% lit (ui-0037).
 actually stop a ship, and reports `padEdge` — the top-8-row variance that
 `pad_to_23` genuinely depends on — in its place. All twelve are clean under it.
 `platability-gate.py` is untouched: it answers its own question correctly.
+
+## 2026-08-25 — the three registers, pressure-tested (lock 2)
+
+First run in this lane that attacks **lock 2** instead of the art pipeline
+under it. Swept Game UI Database by screen CATEGORY rather than by hex —
+Character Intro (223) for Astra, Skill Tree (704) for Higher-Self, Leaderboards
+(593) for Brotherhood, ~30–40 read closely in each. Hex filtering was skipped on
+purpose: the brief asks for the rules, and palette is precisely the thing that
+is not doing the work.
+
+Deliverable is **`registers.md`**. The register table in `principles.md` is not
+wrong — it is downstream. What actually separates one world from another is
+**what the interface is made of**, **how many things may be true at once**, and
+**what the user IS on that screen** (witness → operator → competitor). Density,
+motion, type and light fall out of those three. Alt. Ego separates its worlds by
+accent hue alone, which is the whole of why lock 2 is failing (ui-0038).
+
+Two queue items closed as a side effect and one moved lanes:
+
+- **Astra's diegetic object is answered** and did not need its own pass. In the
+  corpus a name is always a physical object — inked on vellum in Bayonetta,
+  spray-painted on the wall behind the character in Borderlands — lit by the
+  scene's own light. Alt. Ego's object is already in the product: **the chart**,
+  as a surface the reveal happens *on*. The reveal reads as a webpage because it
+  is type on a dark div (ui-0039).
+- **The copy register is now an evidence question, not a taste question.** The
+  reveal format is invariantly name + a short declarative claim, and the claim
+  is usually unflattering: "BROUGHT A KNIFE TO A GUN FIGHT", "21 KILLED BY AGE
+  21". Ferrari's aspirational → unflinching recommendation is corroborated.
+  Still Kenneth's call; the evidence is now on one side of it.
+- **Brotherhood's two status axes move from the research queue to the build
+  queue.** All 593 leaderboard screens rank a single scalar; nothing shows a
+  second axis that outranks the first. A sweep that returns nothing has still
+  answered something — the form is unbuilt, and more sweeping is procrastination
+  (ui-0040). Three structural rules do transfer: a GLOBAL/LOCAL reference-group
+  toggle, your own row always pinned, and a season clock so standing decays.
+
+Also worth stating plainly: the leaderboard category is where the reference
+corpus turns hardest against this brand — coin icons, mascots, plastic green.
+The one restrained example in the sample (Alien Rage: RANK / ONLINE ID / SCORE
+in tabular numerals on near-black, zero ornament) is the proof the serious
+version exists and is rare.

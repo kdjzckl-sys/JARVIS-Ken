@@ -73,6 +73,16 @@ to be pressure-tested against references:
 
 The accents already exist in `index.html`. The *rules* don't exist anywhere yet.
 
+> **Revision 2026-08-25 — pressure-tested, and this table is downstream.**
+> Swept against ~100 game screens (Character Intro / Skill Tree / Leaderboards).
+> The table is not wrong, but all five of its rows are consequences of three
+> earlier choices: **what the interface is made of**, **how many things may be
+> true at once**, and **what the user IS on that screen** — witness, operator,
+> competitor. Decide those first and these rows write themselves. Full spec,
+> with the evidence behind each rule, in `registers.md`. The accent row is the
+> weakest line here: hue separates nothing on its own, and shipping three worlds
+> that differ only by accent is the current state of lock 2's failure.
+
 ---
 
 ## Standing constraints (carried in from compass / area state — not new)
