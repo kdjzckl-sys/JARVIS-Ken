@@ -185,3 +185,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-26T10:27:15] [P1] chairman escalation — alt-ego: Compass refresh needed: 3 consecutive ramp misses (Jul-15, Jul-22, Aug-24) — Alt. Ego milestones are fiction; reset to realistic checkpoints from Hermes-fix date  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-26-executive-brief.md
 [2026-08-26 10:28] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-08-26-executive-brief.md (turns=24, cost=$1.2771)
 - [2026-08-26 12:50] Hey Jarvis, can you hear me?
+[2026-08-26 15:23] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-26-markets-preclose.md (turns=8, cost=$1.2351)
