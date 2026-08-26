@@ -157,3 +157,45 @@ than a question. The third is by far the strongest.
 - Cross-reference: `bugatti` tracks Status AI at the landscape level. Extro
   owns only the 1:1 relationship. Do not duplicate bugatti's competitive
   analysis in a message to her — it would read as surveillance.
+
+
+## Draft 4 - REWRITE, 2026-08-26 (NEW LIVE EVENT; supersedes the staged note)
+
+**Channel: LinkedIn - or X, if that is where she is actually active.** WARNING: **extro did
+not retrieve a channel for her and is not inferring one.** Kenneth checks which surface she
+posts on before sending; for a consumer-AI founder that is a thirty-second look, and guessing
+it is the same class of error as guessing an email.
+
+**287 characters** - derived with `len()` against the literal string below on 2026-08-26,
+before this number was typed.
+
+**Why this replaces the staged note.** The staged version leads with *"5M+ character
+profiles"* - a hedged counting number, which this file already fixed once on 2026-08-06 for
+exactly that reason. It is safe but it is not news. **Status closed additional funding
+reported 2026-08-19 - $10,499,998 across seven investors - and her draft sat 13 days overdue
+while it happened.** A raise six days old is a dated, specific, unambiguously-current reason
+to write.
+
+WARNING: **the raise is cited to AlleyWatch, which is reporting a Form D.** The primary is on
+`sec.gov`, which is walled and was not retrieved. **The note says "reported," not "filed," and
+names no investor** - because a secondary source is enough to justify writing and not enough
+to assert details back to the founder.
+
+**The question asserts nothing about Status's product.** It offers her two options and lets
+her pick one, which is answerable in a line and flattering to be asked. **It does not ask for
+a metric she has no reason to give a stranger.**
+
+**Hook expiry: soft, ~2026-10-01.** A raise is fresh for roughly six weeks. If this slips past
+October, drop the first sentence and lead with the question alone - it stands on its own.
+
+**Prerequisites to send: confirm the channel. See above.**
+
+**Suggested send: 2026-09-03.** **Follow-up trigger: no reply by 2026-10-01 -> do not follow up. See below.**
+
+> Fai - cold, no mutual. Saw the $10.4M close reported last week. I'm building a consumer identity product and about to hit the persona-onboarding problem Status solved at 5M+ profiles. One question, one line: did you beat the blank page with templates, or by dropping people into a world?
+
+### Follow-up: NONE, deliberately
+
+**A founder six days off a raise is at her least available all year.** No reply means
+"not now," not "didn't see it." **Re-approach in 2027 with a product to show**, which is a
+completely different and much better trade than this one. Nothing further staged.

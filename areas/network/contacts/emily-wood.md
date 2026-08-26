@@ -248,3 +248,46 @@ unsent spends that window. The draft itself is decay-proof — the *opportunity*
 - Trivium is a `bmw` account-level target as well as an extro relationship.
   Extro owns the Emily Wood relationship; bmw owns any list-level work on the
   firm. Coordinate before anything else at Trivium gets contacted.
+
+
+## Draft 3 - REWRITE, 2026-08-26 (NEW LIVE EVENT; supersedes Draft 1 as the recommended send)
+
+**Channel: LinkedIn connection note. 284 characters** - derived with `len()` against the
+literal string below on 2026-08-26, before this number was typed.
+
+**Why this replaces Draft 1.** Draft 1 is not broken - it quotes something she said and
+carries `Hook expiry: NONE`, and it remains a valid fallback. But it was built from a single
+Bisnow appointment release, and the event-decay sweep found that **she hosts a podcast about
+commercial real estate** - *"Closing the Deal, Opening Up | Uncovering the Foundations of
+Commercial Real Estate's Visionaries"* - which existed before she was ever sourced and which
+nobody on this board had looked for. **A person's own show is a better opening than a
+press release about them**, because engaging with it proves he looked and costs her nothing
+to receive.
+
+**It deliberately does not congratulate her on the COO appointment and does not mention the
+GlobeSt award.** This file's own history records a congratulations hook being ripped out on
+2026-08-02 for decaying. Awards and appointments are things that happened *to* her. The show
+is a thing she *makes*.
+
+**The ask is nothing.** A first LinkedIn note to a sitting COO that asks for zero minutes is
+the fair trade; the ask lives in the follow-up, after she has accepted.
+
+**Hook expiry: NONE.** The show is durable. WARNING: **no specific episode date was
+retrieved** - do not reference an episode, a guest, or a number of episodes. Reference the
+show's stated framing only, which is what this note does.
+
+**Prerequisites to send: NONE.**
+
+**Suggested send: 2026-09-01.** **Follow-up trigger: connection accepted and no message by 2026-09-15 -> the DM below.**
+
+> Emily - cold note, no mutual. I'm a Seton Hall freshman running an AI ops shop in NJ. Found Closing the Deal, Opening Up while reading up on Trivium - the Art of Doing framing is what proptech pitches always skip. Building the same muscle at much smaller scale. Following, not asking.
+
+### Follow-up DM - send 2026-09-15 if accepted and quiet
+
+**Now the ask, and it is one question with a one-line answer.**
+
+> Emily - one question, since you've sat on both sides of it. When a brokerage adopts a new
+> tool and it fails, is it more often the tool or the fact that nobody owned the rollout?
+> I keep seeing the second and I'd rather know if I'm wrong before I build a thesis on it.
+>
+> Kenneth

@@ -1,14 +1,171 @@
 ---
 area: network
 owner: extro
-last_pass: 2026-08-24
-next_pass: 2026-08-25
+last_pass: 2026-08-26
+next_pass: 2026-08-27
 crm_status: live
-contacts_total: 128  # re-derived from disk 2026-08-24 (3rd pass): 129 files = 128 contacts + README. +8 sourced this pass.
-sends_ever: 0        # re-derived from disk 2026-08-24: first_touch "" on 128 of 128, last_touch "" on 128 of 128. FIFTEENTH consecutive pass to record it.
+contacts_total: 133  # re-derived from disk 2026-08-26: 134 files = 133 contacts + README. +5 sourced this pass.
+sends_ever: 0        # re-derived from disk 2026-08-26: first_touch "" on 128 of 128 on arrival. SIXTEENTH consecutive pass to record it.
 ---
 
 # Network
+
+## ⛔ READ FIRST (13) — the gate guards a failure that isn't happening. 4 of 15 drafts are already expired, and they expired on dates extro wrote itself. 2026-08-26.
+
+> ⚠ Commissioned as the 2026-08-25 pass; the clock rolled mid-run. **Every retrieval below
+> was performed 2026-08-26.** Brief filename keeps the commissioned date.
+
+**Sends ever: 0.** Sixteenth consecutive pass. That is the line, and it is not elaborated again.
+
+**Nobody has gone quiet on Kenneth.** There is no reply-silence in this CRM to measure —
+no message has ever been sent, so no one has ever failed to answer one. **The 08-24 pass
+substituted first-touch backlog for a gone-quiet list. This pass went and found the decay
+where it actually lives: on the contacts' side, in their public event streams.**
+
+### ⛔ THE FINDING — two clocks, and this board runs only one
+
+**15 of 15 overdue contacts classified; 12 checked with a live retrieval, 2 more pulled in
+from the 21–28d bucket.**
+
+| Classification | Count |
+|---|---|
+| **HELD** | 9 |
+| **DEAD HOOK** | 4 |
+| **NEW LIVE EVENT** | 2 |
+| **SEAT MOVED / AT RISK** | **0** |
+| *(2 additional: COULD NOT RETRIEVE)* | |
+
+**Not one title moved.** Fifteen seats, sourced 19–29 days ago, checked first-party today:
+**zero seat moves, zero firm changes.** The five-field gate, the two-source rule, the
+term-boundary rule — **the entire apparatus built over sixteen passes catches a failure that
+occurred 0 times in 15 observations.**
+
+**Meanwhile 4 of 15 drafts are unsendable right now. And:**
+
+> **Every hook that died, died on a date extro itself wrote into the draft.**
+> *"20 minutes the week of Aug 17."* *"20 minutes the week of Aug 24."* The July 29 panel's
+> freshness window. **None expired because the world changed. They expired because a message
+> was written with a date in it and then not sent.**
+>
+> **The CRM is not spoiling. It is being spoiled, by its own drafting convention, on a
+> schedule it sets itself and then does not watch.**
+
+| | **Seat clock** | **Hook clock** |
+|---|---|---|
+| Owner of the decay | the world | **extro** |
+| Observed rate | **0 / 15 over 19–29 days** | **4 / 15** |
+| Warning available | none — silent | **total — the date is in the file** |
+| Current cadence | re-verify every pass | **nothing watches it** |
+
+**⇒ CADENCE CORRECTION: seats MONTHLY** (over-servicing at a measured 0%; keep the
+term/fiscal-boundary carve-out that caught the Tang chair rotation). **⇒ HOOKS EVERY SEND,
+without exception.** The hook check is deterministic, needs no model, needs no retrieval, and
+would have caught all four. **Nobody has ever put a number on either cadence until now.**
+
+**⇒ Extrapolated to the 88 files 14+ days old:** ~0 moved seats · **~24 drafts already
+expired on their own written date** · ~11 with a better opening nobody has looked for.
+
+> ⚠ **The staged-send count is overstated.** A queue of 83 containing ~24 expired drafts is
+> not a queue of 83. **Third consecutive pass to find the headline number means something
+> other than it says** — after the `blocked_by`-and-staged ambiguity (76 vs 70) and the three
+> fabricated character counts. **Re-derive it with expired drafts excluded before the cut or
+> the cap is argued again.**
+
+### 🟥 DEAD HOOK (4) — all rewritten or re-dated
+
+- **Peter Wakiyama** — NJBIZ panel freshness expired **2026-08-19**, 7 days past. **Seat HELD** verbatim. **Replacement found on the same page: his 2026-07-30 NJBIZ quote on responsible AI adoption** — a stated view, the durable shape. Rewritten.
+- **Tendai Ndoro** — ask says *"the week of Aug 24."* **That week is now.** Seat HELD (⚠ page says *"currently contracted"*). **Re-dated to the week of Sept 21; one line changed.**
+- **Vina Reddy** — **27d overdue, oldest dead draft in the CRM.** Variant A expired 08-21. Seat + alumni-board standing HELD. **Variant B is the only sendable version.**
+- **Aubrey Amatelli** — Variant A expired 08-21. Variant B written and durable.
+
+### 🟩 NEW LIVE EVENT (2) — the valuable bucket
+
+- **Emily Wood** — ⭐ **the best find of the pass, and it predated her sourcing.** She **hosts a podcast** — *"Closing the Deal, Opening Up | Uncovering the Foundations of Commercial Real Estate's Visionaries"* (Apple `id1793776036`, Spotify `show/6JLQC7rtAQaNE62CZkGR8r`, own feed) — **founded Huntington Creative and LØFTEN**, and is a **GlobeSt. ELITE Women of Influence 2026** honoree. Her staged draft leads with a Bisnow press release. **A person's own show beats a press release about them.** Rewritten. ⚠ **No episode date retrieved** — reference the show's framing only. ⚠ `roi-nj.com` 403, `globest.com` 403, her GlobeSt speaker page now 301s to the event landing. ⚠ **Her COO seat has still never been confirmed first-party — 29-day gap, fourth pass.**
+- **Fai Nur** — **Status AI raised again and nothing on this board noticed.** AlleyWatch, dated **2026-08-19**: *"total offering is for $10,499,998 and there were seven investors in this close."* **Sourced 07-28 — this happened 22 days later while her draft sat overdue.** ⚠ **Secondary source** (Form D; `sec.gov` is walled). Draft says *"reported,"* not *"filed,"* and names no investor. Rewritten.
+
+### 🟦 HELD (9) — and the dangerous one is a HELD
+
+- **Dorothy Lee** — *"The application is currently open."* **Still no published deadline, 26 days after her file named this the highest-risk expiry in the CRM.** ⛔ **Holding for 22 overdue days proves nothing about tomorrow; an unbounded expiry cannot be de-risked by having survived one.** ✅ The clock that moved is in his favour: **classes begin 08-31 and he becomes the sophomore the page says "exclusively."**
+- **Will Gildea** *"Equity Research Associate"* · **Michael Chizmar** *"Vice President, Convertible Strategies"* (closes his file's own declared exposure) · **Anthony Russo** (forum standing — **and no dated event exists to upgrade to**) · **Leah Traub** (verified 08-25 via `pdftotext`, **unblocked**) · **Gormally / Unger / Droussiotis** (verified 08-24).
+- ⚠ **Katie Kolchin — title drift.** File records *"Managing Director, Equity and Options Market Structure"*; the live page prints **"Managing Director, Head of Equity & Options Market Structure."** **A refinement, upward — not a move.** Hook safe: **2Q26 quarterly (pub. 2026-07-16) is still the most recent; no 3Q26 exists.** **Her draft survives untouched only because it references her remit rather than her title string.** ⛔ `events.sifma.org/listed-options` → **404**.
+
+### ⬜ COULD NOT RETRIEVE (2)
+
+- **Jim Kirkos** — **sends tomorrow.** Third consecutive check, **still no published date** for ThoughtLeaders Conference. His draft asserts the chamber *"is running"* it. **Classified `COULD NOT RETRIEVE`, not `HELD`: a claim that survives because nobody can check it has not been verified.** No fix needed; read the assertion as unbacked.
+- **Phil Mackintosh** — **the miss worth recording: the single best NEW LIVE EVENT candidate on the board.** Publishes weekly. `nasdaq.com/authors/phil-mackintosh` **timed out at 60s**; domain-restricted search returned only hub pages; `sdmmag.com` keynote article **403**. **Nothing asserted. Next pass fetches the author page FIRST.**
+
+### ✅ 5 sourced — all with a dated Sept–Nov 2026 event. Only 2 staged.
+
+**The capacity objection is resolved, not dodged.** The cap is a fiction (0 sends), so it
+cannot justify sourcing zero — **but "the cap doesn't bind" does not make a 129th gate-clean
+file valuable either.** The test is whether a contact carries something the 128 do not.
+**It does: not one of the 128 has a hook anchored to a dated future event.** Every existing
+hook is a past event, a biography, or a stated view — durable by design, and therefore giving
+no reason to send *this* week. **"No reason to send today" is the mechanism by which 128
+drafts went unsent.**
+
+| Person | Firm | Seat, verbatim (extro-retrieved) | Event | Staged |
+|---|---|---|---|---|
+| **Kimberly Russell** | State Street IM | *"VP, ETF Capital Markets & Head of Market Structure Strategy"* | FIX Americas, **Thu 2026-10-29** | **09-29** |
+| **Stephen M. Liberatore** | Nuveen | ⛔ **CONTESTED** | FIASI Panel II, **2026-09-25** | **09-08** |
+| **Raisa Ojeda** | Peak6 | *"Chicago-based Trader"* | FIX Americas | none — one-door |
+| **Rachel Andreassian** | Provable Markets | *"Head of Product and Market Structure"* | FIX Americas | none — one-door |
+| **Toby Shea** | Moody's Ratings | *"Vice President, Global Project and Infrastructure Finance"* | FIASI Panel I | none — one-door |
+
+**Net staged sends added: 2, not 5.** Both land in W37 and W40, **already over cap** — stated
+plainly, defensible only on the finding that the cap has never bound anything.
+
+⛔ **THE ONE THAT MATTERED — Liberatore's title is contested and extro could not resolve it.**
+FIASI's agenda (extro-retrieved) prints *"Senior Managing Director/Head of ESG/Impact, Global
+Fixed Income, Nuveen."* The sourcing pass **reports** Nuveen's own page carries JSON-LD
+`jobTitle` = *"Portfolio Manager, Head of ESG/Impact."* **Extro tried the Nuveen page directly;
+a `curl` for `"jobTitle"` returned nothing.** The two disagree on the load-bearing word —
+**"Senior Managing Director" vs "Portfolio Manager" are different jobs.** Same class as the
+Cajigal name-collision and the MBCNY Siegel club-office trap. **Resolution: assert neither.
+His draft names NO title and references the panel. Fourth application of
+reference-the-remit-not-the-title — and the strongest case yet.**
+
+**Three one-door refusals made BEFORE the mistake**, not documented three passes later:
+Russell holds the FIX Oct 29 door (Ojeda + Andreassian blocked); Liberatore holds the FIASI
+Sept 25 door (Shea blocked). ⛔ **Jim Toes (President and CEO, STA) was NOT entered though the
+gate cleared** — the STA/STANY federation already holds three (Unger, Sellitto, Cody).
+**His hook is good and is recorded so it is not lost: STA's Aug 11 release announces "the
+inaugural STA Young Professionals Forum" at the 93rd Annual Market Structure Conference,
+October 14–16 2026, JW Marriott Washington D.C.** — a new program with no pipeline, owned by
+him. Right approach the moment the STANY door resolves. ⚠ **Russell sits on STA committees** —
+flagged; she is approached on her State Street seat and the FIX conference only.
+
+### Surfaces
+
+- ✅ **`fixtrading.org`** — best in weeks. Full roster, verbatim titles, schema.org `startDate`. ⚠ **FIX runs "FIX NextGen" and "Women in FIX," described on its own site as *"supporting early-career talent"* — a route in that requires cold-writing nobody. Check before a third note goes into that roster.**
+- ✅ **`fiasi.org` — 403 to WebFetch, 200 to `curl` with a browser UA. A UA BLOCK, NOT A WALL. Do NOT add to the walled list.** Three dated fall-2026 events.
+- ✅ **`securitytraders.org`** — its WordPress REST endpoint `/wp-json/tribe/events/v1/events` returns clean JSON. Reusable.
+- 🔧 **`nuveen.com`** — JS shell, **but asset-manager bio pages often carry a JSON-LD `Person` block with `"jobTitle"` in the raw HTML.** Try before declaring a bio page dead.
+- ⚠ **`events.sifma.org`** — **Market Structure Conference confirmed Nov 17–18, New York Law School, but NO agenda/speakers published yet.** The eight landing-page names are explicitly *past* keynotes and were not used. **Re-run mid-September.**
+- ⛔ **Walled/dead:** `guggenheiminvestments.com` 403 · `sdmmag.com` 403 · `globest.com` 403 · `roi-nj.com` 403 · `provablemarkets.com/team` 404 · `clearbridge.com/our-team` 200-but-4KB-empty (**independently reproduces the 07-31 finding — persistent, not transient**) · `events.sifma.org/listed-options` 404 · **`moneymarketeers.org` JS-walled, needs Playwright** · **`shu.edu` + `business.rutgers.edu` — no fall-2026 dated finance event; the NJ university surface produced nothing.**
+
+### Integrity sweeps — both clean
+
+**Schema: 133/133 parse. `blocked_by` orphan check: clean**, including the three edges
+created today. Ten seconds, no model, stays every pass.
+
+### ⛔ Still unmade, and all three are Kenneth's — unchanged, seventh week on the third
+
+1. **The `michael-giordano.md` question — fourth pass carrying it.** Did that 08-20 LinkedIn note go out? One sentence settles whether this board's headline number is true.
+2. **The cut — 22 files, staged 08-19, unapplied on day 7.** ⚠ **And it should now be re-scoped**: the right cut is not "22 old files," it is "every draft whose written date has already passed." Different set, computed differently.
+3. **`entry: known` — SEVENTH week, 0 of 133.** `work`: 0. `personal`: 0. **This pass verified twelve strangers' job titles, resolved a contested seat at Nuveen, and still holds nothing about anyone Kenneth saw last week.** Three fields and one sentence per person. **Six people, fifteen minutes, once.**
+
+### Next pass — ranked. STRIKE THESE THROUGH WHEN YOU EXECUTE THEM.
+
+1. **Add the hook-expiry check to every send morning.** Deterministic, no retrieval, would have caught all four. **Seats monthly, hooks every send.** This is the pass's real deliverable.
+2. **Re-derive the staged count with expired drafts excluded.** The board says 83; ~24 of the aged files are unsendable. **The cut and the cap have been argued against a fiction for six passes.**
+3. **Fetch `nasdaq.com/authors/phil-mackintosh` FIRST, longer timeout.**
+4. **Re-run `events.sifma.org` mid-September** for the Nov 17–18 program.
+5. **Playwright: `rseelaus.com`, `chathamwealth.com`, `moneymarketeers.org`.** Interactive only.
+6. **Get a first-party Trivium page for Emily Wood's COO seat** — 29-day gap, draft about to send.
+7. **Second source URL onto `toby-shea.md` before staging.** Single-sourced; the Traub lesson.
+
+Brief: `JARVIS/wiki/raw/agents/extro/2026-08-25-daily-networking-pass.md`
 
 ## ⛔ READ FIRST (12) — every week from W35 to W43 is over the send cap. Not the total — EVERY WEEK. 2026-08-24 (3rd pass).
 

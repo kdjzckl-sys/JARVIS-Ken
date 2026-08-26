@@ -186,3 +186,59 @@ client — not a pitch deck, a one-paragraph description.
 - **Best Lawyers in America (Privacy and Data Security 2024–2026; Technology Law
   2023–2026)** — recognized. Do not reference awards in the first email; it reads
   as flattery and takes space.
+
+
+## Draft - REWRITE, 2026-08-26 (supersedes the panel-hook draft; DEAD HOOK repair)
+
+**Channel: email.** Copy his address off `flastergreenberg.com/people-Peter-Wakiyama.html` -
+it is printed first-party on that page. **Do not type a guessed `@flastergreenberg.com`
+pattern; a convention is not an address.** Send from Kenneth's Auctus address, not his
+school address - this is a business-to-business note, not a student note.
+
+**Why this replaces the staged draft.** The staged version leads with the NJBIZ AI panel of
+**2026-07-29**. This file set that hook's freshness expiry at **2026-08-19** and today is
+**2026-08-26** - seven days past, on a send that was staged for 08-12 and never left. The
+panel is not *wrong*, it is *late*, and "I saw you on a panel a month ago" reads as a note
+that sat in a drafts folder, which is exactly what happened.
+
+**The replacement hook is a stated view, not a dated event** - his 2026-07-30 NJBIZ quote on
+responsible AI adoption and risk management, listed on his own firm page and re-retrieved
+2026-08-26. **A thing someone said stays said.** This is the fourth time this CRM has fixed a
+decaying hook by swapping a dated event for a quote (`emily-wood.md` Draft 1,
+`daniel-reid-cahn.md`, `ken-freeman.md`) and it should now be the default construction.
+
+**Hook expiry: NONE.**
+**Prerequisites to send: copy the email address off his bio page. One click.**
+
+**Suggested send: 2026-09-02.** **Follow-up trigger: no reply by 2026-09-23 -> Variant B below.**
+
+**Subject:** The gap right after the governance memo
+
+> Peter -
+>
+> Cold email, no mutual connection, so I'll be direct about why I'm writing.
+>
+> You were quoted in NJBIZ on July 30 on responsible AI adoption and risk management. I work
+> the half that starts the day after that conversation ends - I run Auctus Systems & Ops, an
+> AI implementation shop in New Jersey. The pattern is narrow enough to be worth telling you:
+> clients who arrive with the governance and vendor-data questions already settled ship in
+> weeks. The ones without spend the first month relitigating what the model is allowed to
+> touch, and they blame the build for it.
+>
+> I'm not asking you for referrals. Offer first: I'll write you a one-page technical scoping
+> checklist - the build-side questions a client should be able to answer before they sign
+> anything with anyone - yours to hand out, free, whether or not we ever work together.
+>
+> Worth 15 minutes the week of September 14?
+>
+> Kenneth Lionel
+> Founder, Auctus Systems & Ops
+
+### Variant B - if no reply by 2026-09-23
+
+**Send 2026-09-24. One line, no second ask. Then stop.**
+
+> Peter - following up once and then I'll leave it. The scoping checklist is written either
+> way; say the word and I'll send it with no meeting attached.
+>
+> Kenneth

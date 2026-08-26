@@ -167,3 +167,28 @@ to another NJSBDC centre; the network is small and she would hear about it.
 - `bmw` collision watch: NJSBDC is a referral channel, not an account. If bmw ever
   builds a list off SBDC client directories, that routes through here first —
   same rule as Trivium.
+
+
+## Draft - RE-DATED 2026-08-26 (DEAD HOOK repair; body unchanged)
+
+**One line changed. Nothing else.** The 2026-08-13 draft above is well-built and its evidence
+is intact - the failure is entirely in its closing date. It proposed *"20 minutes the week of
+Aug 24"*; **that week is now**, and this file's own practical send-by was 2026-08-21. Sending
+as written offers same-week notice to a regional director.
+
+**The fix is to move the window, not to rewrite the message.** Recorded as a repair rather
+than a new draft so the diff stays visible.
+
+**Replace the closing line with:**
+
+> Open to 20 minutes the week of September 21 to see whether it fits your fall calendar?
+
+**New hook expiry: 2026-09-25. New practical send-by: 2026-09-14.**
+**Suggested send: 2026-09-02** - 19 days' notice, and it lands after the semester has settled
+rather than in the week her centre is busiest.
+**Follow-up trigger: no reply by 2026-09-23 -> resend once to the same inbox with the subject
+line unchanged and the first two sentences only. Then stop.**
+
+WARNING: **standing note for every future re-date on this file - the offer is durable, the
+window is not.** Anything that names a week must be re-derived against the send date every
+single time this draft is touched. This is the second time the window has decayed unattended.
