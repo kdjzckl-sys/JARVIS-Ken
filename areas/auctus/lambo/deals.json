@@ -1,6 +1,6 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-08-25",
+  "updated": "2026-08-26",
   "deals": [
     {
       "id": "bond-new-york",
@@ -6807,7 +6807,7 @@
       "next_action": "Work / contact",
       "next_touch": "",
       "source": "bmw:master",
-      "priority": null,
+      "priority": "yellow",
       "qual": {
         "fit": 7,
         "intent": 4,
@@ -6828,7 +6828,7 @@
       },
       "notes": "Hoboken office; reach via main 201-478-6700. Email pattern needs Hunter verification. Â· Signal: 2020 NJ REALTORS Circle of Excellence Bronze recipient Â· BMW fit 4 / signal 4 / reach 4 Â· Hoboken, NJ \n\nNick Gk, Maria wasn't there yet; he'll pass my number to her.\n\n[merged 1 duplicate row(s) sharing phone 2014786700] 200 Washington Street Hoboken. Named producer roster needs NJ DOBI search. Â· Signal: Hoboken office of Halstead brand Â· src: https://www.nystatemls.com/agency/nj/hoboken/halstead-property/3215/ Â· B, 551-655-4130 Richard Woodhold, call Richard later today anytime preferably after 1pm. Good convo. Uses chatgpt, ditigal staging for sale rentals and property analysis etc. Wants lead gen because thats somethin they struggle with ",
       "created": "2026-06-30",
-      "updated": "2026-08-25"
+      "updated": "2026-08-26"
     },
     {
       "id": "coldwell-banker-realty-hoboken",

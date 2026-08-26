@@ -27,10 +27,15 @@ const LeftPad: React.FC<{ children: React.ReactNode; pad?: number }> = ({ childr
 );
 
 // ── intro (hook) — shared by every template ────────────────────────────────
-export const Intro: React.FC<{ spec: ReelSpec; durationInFrames: number }> = ({ spec, durationInFrames }) => {
+export const Intro: React.FC<{
+  spec: ReelSpec;
+  durationInFrames: number;
+  /** Leave without a fade because the first body scene enters on a hard cut. */
+  hardOut?: boolean;
+}> = ({ spec, durationInFrames, hardOut }) => {
   const b = BRANDS[spec.brand];
   return (
-    <SceneWrap durationInFrames={durationInFrames}>
+    <SceneWrap durationInFrames={durationInFrames} hardOut={hardOut}>
       <LeftPad>
         <div style={{ width: 64, height: 6, backgroundColor: b.accent, marginBottom: 40, borderRadius: 6 }} />
         <RisingText
@@ -62,7 +67,7 @@ export const PointsCard: React.FC<{
     <>
       <SceneBackground
         brand={spec.brand} image={card.image} video={card.video}
-        videoStartFrom={card.videoStartFrom} durationInFrames={durationInFrames}
+        videoStartFrom={card.videoStartFrom} scrim={card.scrim} durationInFrames={durationInFrames}
         hardCut={card.hardCut} hardOut={hardOut}
       />
       <SceneWrap durationInFrames={durationInFrames} hardCut={card.hardCut} hardOut={hardOut}>
@@ -89,6 +94,13 @@ export const PointsCard: React.FC<{
             // most. Karaoke keeps the eye moving across the whole hold without
             // touching the reading budget.
             karaoke
+            // Karaoke dim and a light scrim do NOT compose: the inactive words
+            // sit at 42% over a background that is now bright, and they stop
+            // being readable. Measured on a scrim-0.3 clip scene — the lit
+            // words were fine, the dimmed ones were not. So the dim floor
+            // rises as the scrim comes down: the movement survives, the
+            // contrast does too.
+            karaokeDim={0.42 + (1 - (card.scrim ?? 1)) * 0.42}
             durationInFrames={durationInFrames}
           />
           {card.sub ? (
@@ -110,7 +122,7 @@ export const StatScene: React.FC<{ spec: ReelSpec; durationInFrames: number }> =
     <>
       <SceneBackground
         brand={spec.brand} image={st.image} video={st.video}
-        videoStartFrom={st.videoStartFrom} durationInFrames={durationInFrames}
+        videoStartFrom={st.videoStartFrom} scrim={st.scrim} durationInFrames={durationInFrames}
         hardCut={st.hardCut}
       />
       <SceneWrap durationInFrames={durationInFrames} hardCut={st.hardCut}>
@@ -156,7 +168,7 @@ export const QuoteScene: React.FC<{ spec: ReelSpec; durationInFrames: number }> 
     <>
       <SceneBackground
         brand={spec.brand} image={q.image} video={q.video}
-        videoStartFrom={q.videoStartFrom} durationInFrames={durationInFrames}
+        videoStartFrom={q.videoStartFrom} scrim={q.scrim} durationInFrames={durationInFrames}
         hardCut={q.hardCut}
       />
       <SceneWrap durationInFrames={durationInFrames} hardCut={q.hardCut}>

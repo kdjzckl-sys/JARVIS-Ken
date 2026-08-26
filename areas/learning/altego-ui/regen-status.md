@@ -78,6 +78,30 @@ gets the 300px cap. **Measured step across the join: < 2.3 / 255.**
    hue check. Contamination or warmth is a brand call.
 4. **`explorer`** reads small and less faceted than the rest.
 
+## 2026-08-25 — v7: the two crowns
+
+Item 3 above ("gold is still creeping in") is closed, and so is a defect it
+never mentioned: v6 `sovereign`'s crown carried a **Christian cross finial**.
+
+- `rebel`: 3 takes on disk from 08-24, all clean on palette. Kept **reb-x2** —
+  broken violet-stone circlet suspended above the head. **reb-x3 was the better
+  image and was rejected**: its ring encircles the head and `hero` already owns
+  a violet disc behind the head, so at nav-crop size they collide (ui-0035).
+- `sovereign`: the two 08-24 takes both came back **bare-headed** — the prompt
+  had described a band without naming an object — and sov-x2 also lost the
+  flat-shaded spine. Four fresh takes with `circlet` (the noun `rebel` already
+  proved): **sov-y1** kept. The circlet landed as a collar rather than on the
+  head, which is accepted: the house symbol is the Iron Throne, and this is the
+  first take where the throne actually carries it.
+
+Selection ran on `take-audit.py` — generated-region top band, phone-band mean
+AND lit%, and salience-weighted warm share, in one table. Neither pick was made
+on a single number, and the gold metric itself was found blind to the crown it
+was written for (ui-0033), so the palette call was made by eye.
+
+Set is `portraits-v7/` (v6 with two files swapped; v5 and v6 intact). Shipped
+to the app at 800x1200 q80 via `ship-art.py`.
+
 ## Commands
 
 ```

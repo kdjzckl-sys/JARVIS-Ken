@@ -78,6 +78,31 @@ function edgeOpacity(frame: number, durationInFrames: number, hardIn: boolean, h
   return Math.min(fadeIn, fadeOut);
 }
 
+/**
+ * The scrim ramp, as one definition instead of two identical literals.
+ *
+ * Stops: thin at the top and bottom thirds where only chrome lives, STRONGEST
+ * through the middle band where LeftPad centres every text block. White display
+ * type over an unpredictable generated photo is the worst contrast case in the
+ * composition, and the middle is where 100% of the reading happens.
+ *
+ * `scrim` scales the whole ramp. It exists because the default is tuned for a
+ * generated still — texture that should sit back — and a screen recording is
+ * the opposite case: the footage IS the content. At the full ramp a demo is
+ * erased, which would have made the proof-of-mechanism pillar unshippable even
+ * after `video` landed.
+ */
+const SCRIM_STOPS: ReadonlyArray<readonly [number, number]> = [
+  [0, 0xcc], [28, 0xd9], [50, 0xe6], [72, 0xd9], [100, 0xf2],
+];
+
+export function scrimGradient(bg: string, scrim = 1): string {
+  const hex = (n: number) =>
+    Math.round(Math.max(0, Math.min(255, n))).toString(16).padStart(2, "0");
+  const stops = SCRIM_STOPS.map(([pct, a]) => `${bg}${hex(a * scrim)} ${pct}%`).join(", ");
+  return `linear-gradient(180deg, ${stops})`;
+}
+
 // ── per-scene background still (optional) ─────────────────────────────────
 // Crossfades in/out at the scene edges with a slow Ken-Burns push, layered
 // over the persistent gradient. Absent image → nothing, gradient shows through.
@@ -87,7 +112,8 @@ export const ImageLayer: React.FC<{
   durationInFrames: number;
   hardCut?: boolean;
   hardOut?: boolean;
-}> = ({ brand, image, durationInFrames, hardCut = false, hardOut = false }) => {
+  scrim?: number;
+}> = ({ brand, image, durationInFrames, hardCut = false, hardOut = false, scrim = 1 }) => {
   const b = BRANDS[brand];
   const frame = useCurrentFrame();
   if (!image) return null;
@@ -114,7 +140,7 @@ export const ImageLayer: React.FC<{
       <AbsoluteFill
         style={{
           background:
-            `linear-gradient(180deg, ${b.bg}CC 0%, ${b.bg}D9 28%, ${b.bg}E6 50%, ${b.bg}D9 72%, ${b.bg}F2 100%)`,
+            scrimGradient(b.bg, scrim),
         }}
       />
     </AbsoluteFill>
@@ -143,7 +169,8 @@ export const VideoLayer: React.FC<{
   durationInFrames: number;
   hardCut?: boolean;
   hardOut?: boolean;
-}> = ({ brand, video, startFrom, durationInFrames, hardCut = false, hardOut = false }) => {
+  scrim?: number;
+}> = ({ brand, video, startFrom, durationInFrames, hardCut = false, hardOut = false, scrim = 1 }) => {
   const b = BRANDS[brand];
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -163,7 +190,7 @@ export const VideoLayer: React.FC<{
       <AbsoluteFill
         style={{
           background:
-            `linear-gradient(180deg, ${b.bg}CC 0%, ${b.bg}D9 28%, ${b.bg}E6 50%, ${b.bg}D9 72%, ${b.bg}F2 100%)`,
+            scrimGradient(b.bg, scrim),
         }}
       />
     </AbsoluteFill>
@@ -179,15 +206,16 @@ export const SceneBackground: React.FC<{
   durationInFrames: number;
   hardCut?: boolean;
   hardOut?: boolean;
-}> = ({ brand, image, video, videoStartFrom, durationInFrames, hardCut, hardOut }) =>
+  scrim?: number;
+}> = ({ brand, image, video, videoStartFrom, durationInFrames, hardCut, hardOut, scrim }) =>
   video ? (
     <VideoLayer
-      brand={brand} video={video} startFrom={videoStartFrom}
+      brand={brand} video={video} startFrom={videoStartFrom} scrim={scrim}
       durationInFrames={durationInFrames} hardCut={hardCut} hardOut={hardOut}
     />
   ) : (
     <ImageLayer
-      brand={brand} image={image}
+      brand={brand} image={image} scrim={scrim}
       durationInFrames={durationInFrames} hardCut={hardCut} hardOut={hardOut}
     />
   );

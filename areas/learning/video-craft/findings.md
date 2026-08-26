@@ -158,3 +158,87 @@ currently constituted.** A screen recording, though, needs no model at all — s
   constantly and still be boring. Zero cuts is decisive; a good number is not.
 - **The 5 orphaned LTX clips were not viewed**, only probed. Their quality is unrated.
 - **Nothing here is changed yet.** Measurement only.
+
+---
+
+## 9. Correction — the instrument was pinned to zero (2026-08-25, second pass)
+
+**§1's headline was an artifact.** `scene_changes()` ran ffmpeg as
+`select='gt(scene,T)',showinfo` under `-v error` and counted `pts_time` in
+stderr. `showinfo` logs at ffmpeg's **INFO** level, which `-v error` suppresses.
+The function therefore returned **0 for every file ever passed to it**, including
+files containing real hard cuts. The five-threshold sweep (0.30 / 0.15 / 0.08 /
+0.04 / 0.02) that made the result look robust could never have found anything:
+it varied the parameter while the reader stayed broken.
+
+Re-measured with `metadata=print:file=-`, which writes to stdout and is
+independent of log level:
+
+| file | deltas >0.04 | interrupts >0.15 | peak |
+|---|---|---|---|
+| corpus reel (blends only) | 0–3 | **0** | 0.021–0.083 |
+| proof reel, `hardCut`, full scrim | 2 | **0** | 0.148 |
+| proof reel, `hardCut` + `scrim: 0.3` | 2 | **2** | **0.918** |
+
+**The conclusion in §1 survives — but it survived by luck, not by measurement.**
+Blend boundaries do register a faint delta (the still underneath genuinely
+changes) at roughly a tenth the score of a real cut. "Zero cuts" was too strong;
+"no boundary strong enough to be perceived as an interrupt" is the true claim,
+and it is the one the tool now reports. The threshold constants are named and
+justified in the tool: `CUT_DELTA` 0.04 (anything changed), `CUT_INTERRUPT` 0.15
+(changed enough to reset attention).
+
+**Principle: before believing a zero, vary the instrument, not just its
+parameter.** A threshold sweep reads like strong evidence and proves nothing
+when the reader cannot return anything else.
+
+---
+
+## 10. The scrim, not the missing video field, was the ceiling on cut strength
+
+`video` and `hardCut` both work — measured, not asserted. But **a hard cut at
+the default scrim is still not an interrupt**: it peaks at 0.148, against 0.15
+for the weakest thing a viewer registers and 0.4+ for a real footage cut.
+
+The reason is arithmetic. The scrim ramps 80% → 95% brand background through the
+middle band. At that strength, 85–95% of every frame is the same colour no matter
+what is behind it, so a *total* background swap can only move the remaining
+fraction. **The composition was built to look uniform, and uniform is the
+opposite of a pattern interrupt.**
+
+Same reel, same cut, scrim as the only variable: **0.148 → 0.918.** A 6× change
+in edit strength from one number.
+
+This also settles §1 (screen recording), which was assumed to be blocked only on
+the schema. It was blocked twice: at the full scrim a demo is not merely dimmed,
+it is *erased* — and a screen recording is the one clip type whose content is
+the entire point. `scrim` is now a per-scene field (0–1, default 1, so nothing in
+the 209-reel corpus changes).
+
+**Two things that do not compose, measured:** karaoke dim (inactive words at 42%)
+over a light scrim is unreadable — the lit words were fine, the dimmed ones were
+not. `PointsCard` now raises the dim floor as the scrim comes down
+(`0.42 + (1 - scrim) * 0.42`), so the movement survives and so does the contrast.
+Any new emphasis effect has to be re-checked against a light scrim; the two
+controls interact and neither one's default anticipates the other.
+
+---
+
+## 11. What is now built, and what it cost
+
+| craft-spec item | status | evidence |
+|---|---|---|
+| §2 `video` field + `VideoLayer` | **built** | proof reel composites a clip; `OffthreadVideo`, no Ken-Burns |
+| §3 word-synced captions (karaoke) | **built** | visible sweep; `audit.py` FULLY READABLE unchanged |
+| §4 hard cuts | **built, insufficient alone** | needs a light scrim to clear 0.15 — see §10 |
+| §5 Auctus artwork + fabricated figures | **written into the generator** | `goals/auctus-content.md` hard constraints |
+| §1 screen recording | **unblocked, not shot** | the only remaining cost is one OBS take |
+
+A hard cut needs BOTH sides: the outgoing scene must leave without a fade or the
+boundary is still a dip through the background. The first pass wired that for
+card→card but not for **hook→first card** — the most valuable cut in the reel,
+the first interrupt after the scroll-stopper. Fixed; `Intro` now takes `hardOut`.
+
+Readability did not regress: **ALTEGO 40/41 (97.6%), AUCTUS 11/168 (6.5%)** —
+the 11 are the rebuilt reels, and the other 157 still fail on hook length, which
+is a copy problem in the corpus and not a renderer problem.

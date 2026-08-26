@@ -178,3 +178,58 @@ effect (ui-0031).
 
 Open for Kenneth: whether the reveal's essence line should be scaled back to
 its old two-line rhythm. Full detail appended to `type-decision.md`.
+
+## 2026-08-25 — the two crowns, closed (v7)
+
+The last open P0 on the art: `rebel` carried Brotherhood's gold inside Astra's
+cast, and `sovereign` wore a **Christian cross finial** — a specific religious
+claim in a secular identity product, and nothing any prompt asked for.
+
+Five takes were already on disk from 08-24 and had never been selected. Both
+sovereign takes failed on craft, not palette: dropping the noun "crown" to
+escape its cross prior removed the head ornament **entirely**, and one take
+lost the flat-shaded PS1 spine with it (ui-0034). Re-ran sovereign four times
+with `circlet` — the noun `rebel` had already proved renders a bare stone ring
+— and it landed, along with a far better throne than any prior generation.
+
+Shipped **`portraits-v7/`** = v6 with two files swapped: `rebel` ← reb-x2,
+`sovereign` ← sov-y1. v6 and v5 intact; there is still no seed.
+
+- `rebel`: broken violet-stone circlet suspended **above** the head, one
+  fragment adrift. Band presence 41.7 mean / 15.19% lit — the most visible
+  image in the cast by 5x, which is worth watching if the reveal ever gets
+  tighter typography over it.
+- `sovereign`: no crown at all now. The house symbol is the Iron Throne and
+  the throne finally carries it — high back, broad armrests, stepped dais.
+  The circlet rendered as a collar rather than on the head; accepted, because
+  it removes the two-crowned-figures collision with `rebel` permanently.
+
+**`reb-x3` was rejected despite being the best take on palette** — its ring
+encircles the head, and `hero` already owns a violet disc directly behind the
+head, so at a 140px nav crop they would read as the same image (ui-0035). The
+defect under repair was itself a cast collision; trading it for a new one is
+not a fix.
+
+Three things closed as side effects. The gold audit's salience metric **does
+not fire on the crown it was written for** — 1.1% against a 12% threshold
+(ui-0033), so the gold call was made by eye and the metric is now known-blind.
+The shipped assets turned out not to be the portraits at all but 800x1200 q80
+progressive JPEGs, a recipe written down nowhere; recovered byte-exact and
+scripted as `ship-art.py` (ui-0036). And `take-audit.py` now prints the three
+measurements that decide a swap in one table, so a selection can no longer be
+made on one number.
+
+Focus values moved: **sovereign .51 → .59, rebel .64 → .66**. Verified in a
+real browser at 414x686 on both surfaces (`evidence/2026-08-25-reveal-*`), and
+the nav crops offline at 140px. Shipped set 276KB.
+
+**Open, and flagged rather than fixed:** the pad arithmetic in
+`wiring-notes.md` does not reconcile. `pad_to_23` upscales to 1216 before
+padding, so the pad is **608** rows, not the 800 the notes derive from the raw
+1024 square — which would make the phone-visible strip far wider than the 96px
+the lane has been designing against. Measuring the generated region at pad 608
+also scores the shipped `hero` at 33.1% top band against the 7.1% recorded when
+it was selected. One of those two numbers is wrong and it is not obvious which.
+It does not affect this swap — both new images were measured the same way as
+the incumbents they replace, and both beat them — but the next composition
+change should settle it first.

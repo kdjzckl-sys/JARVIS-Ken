@@ -2,8 +2,8 @@
 title: Agentic RL Training
 type: concept
 created: 2026-07-01
-last_updated: 2026-08-18
-sources: [2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg]
+last_updated: 2026-08-25
+sources: [2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in]
 tags: [reinforcement-learning, llm-agents, deep-research, training-paradigm]
 status: stub
 ---
@@ -86,6 +86,23 @@ Positioning against other five axes:
 
 Abstract only. See [[audio-chapterization]] and [[large-audio-language-models]].
 
+## Formal degradation theory: invariant core and survival horizon (arXiv:2603.06813)
+
+Seventh axis: a formal theory of *when* learned RL structures degrade in multi-agent settings — not a new training method, but the theoretical foundation for understanding the durability of anything the prior six axes produce.
+
+The central insight: in a stationary decentralized Markov game, the joint game is stationary but the focal agent faces a continual RL problem as peers update. The **invariant core** — maximal abstract patterns in successful focal trajectories — is the reusable structure at stake. The conditioning theorem gives a worst-case-tight degradation bound: peer-policy drift ε → coverage loss ≤ ε/p₀ (sharp), yielding a certified Ω(1/η) survival horizon. Under an explicit effective-conflict condition → matching Θ(1/η) first-exit law.
+
+Implications for the prior six axes:
+- LiteResearcher's learned search strategies degrade as the information environment evolves (peers = web/retrieval landscape).
+- Role-Agent's WIA world-model predictions degrade as the opponent adapts.
+- CuSearch's depth-based sampling assumes a stable trajectory distribution — peer drift invalidates this.
+- Memory-augmented RL's dual-track memory entries age out as the task environment shifts.
+- AudioChaps GRPO alignment degrades as editorial standards drift.
+
+The survival-horizon bound provides the principled expiry criterion: once ε × (1/p₀) exceeds the coverage margin, a cached behavior pattern should be re-derived. This connects directly to [[library-drift-governance]] — the governance-side failure mode this theory explains from first principles.
+
+Abstract only. See [[invariant-core]] and [[continual-rl-multi-agent]] for concept pages.
+
 ## Sources
 
 - [[2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for]] — founding source; abstract only
@@ -94,6 +111,7 @@ Abstract only. See [[audio-chapterization]] and [[large-audio-language-models]].
 - [[2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag]] — CuSearch search-depth curriculum via SDGA; abstract only
 - [[2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera]] — memory-augmented RL for CAD generation; dual-track memory + RL retrieval policy + retrieval-trap failure mode; abstract only
 - [[2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg]] — AudioChaps; GRPO + CoT for LALM audio chapterization; +49 F1 points over SOTA; first audio-modality GRPO instance; abstract only
+- [[2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in]] — invariant core + survival horizon; formal degradation theory for RL structures in decentralized Markov games; conditioning theorem (sharp bound ε/p₀); two registered 64-stream studies; abstract only
 
 ## Related
 
@@ -107,3 +125,6 @@ Abstract only. See [[audio-chapterization]] and [[large-audio-language-models]].
 - [[audio-chapterization]] — concept stub for the AudioChaps sixth axis; founding source this paper
 - [[large-audio-language-models]] — concept stub for the LALM model class; founding source this paper
 - [[anchored-supervised-fine-tuning]] — non-RL contrast paradigm; ASFT achieves BFCL Core SOTA (0.785) with 626 verified synthetic trajectories and KL anchor — no RL infrastructure required; founding model [[palmyra-x6]]; see [[writer]]
+- [[invariant-core]] — the reusable-structure object the seventh axis formalizes; survival bound is the degradation criterion
+- [[continual-rl-multi-agent]] — the problem framing: stationary Markov game → focal-agent continual RL problem
+- [[library-drift-governance]] — governance-side failure mode that the invariant-core expiry bound explains from first principles

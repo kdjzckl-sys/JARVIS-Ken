@@ -34,6 +34,18 @@ export const Reel: React.FC<ReelSpec> = (spec) => {
 
   // Body scenes per template.
   const body: Scene[] = [];
+  // Whether the FIRST body scene enters on a hard cut. The intro has to know,
+  // because a cut needs both sides: if the hook fades out and the first card
+  // hard-enters, the boundary is still a dip through the background and ffmpeg
+  // scores it near zero. The hook -> first card boundary is also the single
+  // most valuable cut in the reel — it is the first pattern interrupt after
+  // the scroll-stopper.
+  const firstHardIn =
+    spec.template === "stat"
+      ? Boolean(spec.stat?.hardCut)
+      : spec.template === "quote"
+        ? Boolean(spec.quote?.hardCut)
+        : Boolean((spec.cards ?? [])[0]?.hardCut);
   // Scene lengths come from readableSeconds(), so a scene grows to fit the time
   // its own text needs to be read. Must stay in lockstep with bodySeconds() in
   // schema.ts, which computes the composition length the same way — if these two
@@ -64,7 +76,7 @@ export const Reel: React.FC<ReelSpec> = (spec) => {
   const outroF = Math.max(Math.round(OUTRO_SECONDS * FPS), durationInFrames - introF - bodyF);
 
   const scenes: Scene[] = [
-    { d: introF, node: <Intro spec={spec} durationInFrames={introF} /> },
+    { d: introF, node: <Intro spec={spec} durationInFrames={introF} hardOut={firstHardIn} /> },
     ...body,
     { d: outroF, node: <Outro spec={spec} durationInFrames={outroF} /> },
   ];

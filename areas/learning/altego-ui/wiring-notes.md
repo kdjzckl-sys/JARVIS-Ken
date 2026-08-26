@@ -243,3 +243,39 @@ frame, used by `explorer` and `lover`. Both needed light where the shared
 FRAME demands black. It is an escape hatch, not a default: ten of twelve
 still use the shared frame, and the override still has to leave the top 184px
 clean or nothing pads.
+
+## Addendum 4: what production actually serves, and the v7 swap
+
+`assets/archetypes/` is **not** the portrait set. The twelve shipped files are
+**800x1200 progressive JPEG at quality 80** — about a fifth of the masters'
+bytes — and that recipe was recorded nowhere. It was recovered by re-encoding
+an untouched portrait at candidate qualities until the byte count matched the
+shipped file exactly: `warrior`, 23104 bytes, q80, byte-for-byte. It is now
+`ship-art.py --set portraits-v7`, with `--check` to print what would change
+before anything is written.
+
+That check is the point. Encoding at the wrong quality does not fail loudly —
+it rewrites all twelve files and buries a two-file change in a twelve-file
+diff. The v7 ship reported exactly two changed files, which is what proved the
+recipe right before it wrote anything (ui-0036).
+
+The swap: `rebel` ← reb-x2, `sovereign` ← sov-y1. Focus **sovereign .51 → .59,
+rebel .64 → .66**, both chosen off an offline 140px nav-crop contact sheet at
+four candidate values rather than by eye on the full frame.
+
+Verified in a browser at 414x686 against the measured panel top (y=264), on the
+reveal's ambient layer for both:
+
+- `sovereign` now puts the throne's high back and the head above the panel
+  where v6 put a crown. Nothing was lost by removing the crown.
+- `rebel`'s broken circlet fills the visible band completely — 41.7 mean and
+  **15.19% lit coverage**, against a previous cast maximum of 3.22% (`jester`).
+  It is by a wide margin the brightest reveal in the set. Nothing clips and the
+  essence line still reads over it, but this is the one image to re-check if
+  the reveal's typography ever gets lighter or larger.
+
+The Astra card needs no verification: it is a whole 2:3 tile under `cover` with
+no focal guess, so it has no failure mode (see "The deep card is a tile").
+
+`js server/check-html-js.mjs` green after the focus edit. Screenshots in
+`evidence/2026-08-25-reveal-{sovereign,rebel}-v7-414.jpeg`.

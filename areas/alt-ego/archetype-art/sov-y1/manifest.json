@@ -1,0 +1,19 @@
+{
+ "aesthetic": "hybrid PS1-form / premium cinematic grade",
+ "world": "astra",
+ "accent": "#9D7FFF",
+ "model": "@cf/black-forest-labs/flux-1-schnell",
+ "provider": "cloudflare workers ai",
+ "licence": "Apache-2.0 (commercial-safe)",
+ "size": "1024x1024 generated, padded upward to 1216x1824",
+ "reproducible": false,
+ "note": "Cloudflare accepts prompt only -- no seed, no width/height. These outputs cannot be regenerated identically. Keep them.",
+ "spec": "areas/learning/altego-ui/art-spec.md",
+ "archetypes": {
+  "sovereign": {
+   "file": "sov-y1/sovereign.jpg",
+   "prompt": "low poly 3D render, flat shaded polygons, PS1 PlayStation 1 graphics, untextured faceted mesh, angular geometry, blank featureless head, no face, no eyes, a faceless figure seated upright and large on a tall angular polygonal throne with a high back and broad armrests, wearing a plain unbroken circlet of violet stone low around the head, the circlet smooth and bare, its top edge a single flat line, the figure fills the lower half of the frame, close and large, upper half of the image completely empty black, pure black background, no scenery, no horizon, no walls, no distant background figures, lit only by violet light, colour palette strictly violet white and black, monochrome violet, no green, no gold, no orange, dark cinematic, volumetric fog.",
+   "seed": null
+  }
+ }
+}

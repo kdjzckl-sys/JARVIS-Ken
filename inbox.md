@@ -175,3 +175,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-25 17:38] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-25-markets-postclose.md (turns=9, cost=$1.2308)
 [2026-08-25 18:35] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-25-markets-postclose.md (turns=4, cost=$1.0941)
 - [2026-08-25 20:13] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-08-25 20:16] clipping ingested (auto): **ATP-Bench: Towards Agentic Tool Planning for MLLM Interleaved Generation**
+- [2026-08-25 20:31] clipping ingested (auto): **Reinforcing the World's Edge: A Continual Learning Problem in the Multi-Agent-World Boundary**

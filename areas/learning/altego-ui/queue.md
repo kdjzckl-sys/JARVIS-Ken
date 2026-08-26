@@ -23,7 +23,9 @@
 
 # Phone-panel sweep closed.  [2026-08-23 - all twelve now put something in the band above the panel. `explorer` (12.6/0.00%), `hero` (25.2/0.00%) and `innocent` (13.5/0.13%) carry broad glows rather than bright shapes, which is a legitimate second way to read; none are blank. Re-measure with BOTH mean and >120 coverage if the frame scaling or the panel position ever changes.]
 
-Gold, still open. Two crowns (`sovereign`, `rebel`) carry gold -- Brotherhood's accent inside Astra's cast. The v6 `sage` dropped the gold lantern, so this is down from three surfaces to two.
+# Gold, closed.  [done 2026-08-25 - both crowns gone. `rebel` -> reb-x2 (broken violet-stone circlet above the head), `sovereign` -> sov-y1 (no crown at all; the throne carries the house). Shipped as portraits-v7. NOTE: the gold-audit metric did NOT fire on the crown it was written for (1.1% vs a 12% threshold, ui-0033) - the call was made by eye, and that metric is known-blind to a single small bright object until it counts connected components.]
+
+# Christian cross on `sovereign`.  [done 2026-08-25 - v6's crown carried a cross finial. Two 08-24 takes that dropped the noun "crown" came back bare-headed (ui-0034); `circlet` fixed it in one pass.]
 
 Shadow-archetype art. The twelve shadows (Tyrant, Cynic, Destroyer...) have never been generated, so the shadow card in Astra/Archetypes is the one deliberately art-less surface. Decide whether they get their own cast or stay type-only.
 
@@ -32,6 +34,8 @@ Shadow-archetype art. The twelve shadows (Tyrant, Cynic, Destroyer...) have neve
 Reveal essence line rhythm - KENNETH'S EYE. `.reveal-essence` went 2 lines -> 3 as a side effect of the type swap. Nothing clips; it is a pacing change on the payoff screen, not a bug. Restore with `font-size: clamp(16px, 2.2vw, 21px)` (the measured x0.875) or accept the new rhythm. Do not decide this from a measurement - look at the reveal.
 
 Palette token values, still split. The type tokens are now consolidated; the COLOUR tokens are not. `index.html` and `alt-ego-app.html` still ship different values for the same roles - `pearl` is 148 degrees apart (warm cream vs cool lavender-white), `void` is violet-tinted in the app and neutral on the site. `tokens-actual.md` flags this as a brand call, not a bug to patch silently, so it was deliberately left alone. This is the remaining half of migration step 5.
+
+Pad arithmetic does not reconcile - SETTLE BEFORE THE NEXT RECOMPOSE. `wiring-notes.md` derives a 800px pad from the raw 1024 square, but `pad_to_23` upscales to 1216 first, so the pad is 608 and the phone-visible strip is generated y13-398, not the 96px y184-280 the lane has been designing against. Measuring the generated region at pad 608 also scores the SHIPPED `hero` at 33.1% top band against the 7.1% recorded at selection. One of those is wrong. Cheap to settle: save the raw pre-pad square next to every take and measure that directly instead of re-deriving it from the shipped file.
 
 ## P1 — the three registers
 

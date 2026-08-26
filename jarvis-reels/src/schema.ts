@@ -45,6 +45,18 @@ const sceneFields = {
     .min(0)
     .optional()
     .describe("Seconds into `video` to start from — trims a long screen recording without re-encoding it."),
+  scrim: z
+    .number()
+    .min(0)
+    .max(1)
+    .optional()
+    .describe(
+      "How strongly to darken the background, 0-1, default 1 (the full scrim). " +
+      "The default is tuned for a GENERATED STILL, which is texture behind the type " +
+      "and is meant to sit back. A screen recording is the opposite case: the footage " +
+      "IS the content, and at full scrim it is erased. Use ~0.3 for a demo clip, and " +
+      "keep the copy short — light scrim means less contrast headroom for type.",
+    ),
   hardCut: z
     .boolean()
     .optional()

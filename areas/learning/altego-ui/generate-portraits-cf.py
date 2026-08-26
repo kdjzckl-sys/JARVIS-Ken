@@ -57,7 +57,16 @@ ARCHETYPES = [
     # House of the Iron Throne is carried by the THRONE, and the head only needs a
     # plain band. Negatives do not hold on schnell (ui-0013), so the absence of an
     # ornament is stated positively, as a smooth unbroken band.
-    ("sovereign", 11, "a faceless figure seated upright on a tall angular polygonal throne, wearing a smooth plain unbroken band of violet stone low around the head, the band bare and flat with a clean empty silhouette above it"),
+    #
+    # 2026-08-25. That revision lost the head ornament ENTIRELY -- both takes came
+    # back bare-headed, and one of them dropped the flat-shaded spine for a smooth
+    # render. "band ... around the head" is not a noun the model has an object for,
+    # so it rendered nothing; and with the subject under-specified it also spent its
+    # freedom on the throne, which collapsed to a slab. `rebel` had already proved
+    # the noun that works: CIRCLET renders a clean violet-stone ring with no finial
+    # and no metal prior. Same lesson as ui-0023 -- name the object, then constrain
+    # its geometry; do not describe an object you have not named.
+    ("sovereign", 11, "a faceless figure seated upright and large on a tall angular polygonal throne with a high back and broad armrests, wearing a plain unbroken circlet of violet stone low around the head, the circlet smooth and bare, its top edge a single flat line"),
     # 2026-08-23 house-symbol revision. Was: "a hooded faceless figure holding a
     # single small glowing lantern aloft" -- generic sage iconography that missed
     # the app's own House of the Open Eye. STYLE says "no eyes" to keep the head

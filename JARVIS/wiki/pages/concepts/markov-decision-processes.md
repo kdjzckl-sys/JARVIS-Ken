@@ -2,8 +2,8 @@
 title: Markov Decision Processes
 type: concept
 created: 2026-07-01
-last_updated: 2026-07-10
-sources: [2026-07-01-prospect-theory-behavior-from-bellman-optimality-in-mdps-wit, 2026-07-10-multi-modal-multi-environment-machine-teaching-for-robust-re]
+last_updated: 2026-08-25
+sources: [2026-07-01-prospect-theory-behavior-from-bellman-optimality-in-mdps-wit, 2026-07-10-multi-modal-multi-environment-machine-teaching-for-robust-re, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in]
 tags: [reinforcement-learning, decision-theory, ai, control-theory]
 status: stub
 ---
@@ -32,9 +32,15 @@ Sutton, R.S. & Barto, A.G. *Reinforcement Learning: An Introduction* (2nd ed., 2
 
 This pairs with the catastrophic-absorbing-states insight: under a *known* reward with catastrophic absorbers, Bellman optimality produces prospect-theory-like behavior; under an *unknown* reward inferred via IRL, modality choice and environment coverage determine whether the inferred reward generalizes. Two complementary lenses on MDP reward structure. See [[reward-learning-irl]].
 
+## Decentralized Markov games and the focal-agent continual RL problem (arXiv:2603.06813)
+
+(2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in) extends the single-agent MDP setting to decentralized multi-agent Markov games. The joint game is stationary, but the focal agent's effective rewards and dynamics drift as peers update their policies — each peer's policy update induces a new MDP for the focal agent. The invariant core (see [[invariant-core]]) represents reusable structure in successful focal trajectories; the conditioning theorem bounds how fast it degrades: drift ε → coverage loss ≤ ε/p₀ (sharp). This connects the formalism of MDPs to the continual RL literature via a certifiable survival horizon.
+
 ## Connections
 
-- [[jarvis]] — multi-agent agentic systems are MDP-grounded or RL-adjacent; catastrophic-state behavior insight applies; reward-learning axis adds alignment methodology
+- [[jarvis]] — multi-agent agentic systems are MDP-grounded or RL-adjacent; catastrophic-state behavior insight applies; reward-learning axis adds alignment methodology; decentralized Markov game framing applies to the JARVIS fleet
 - [[prospect-theory]] — the behavioral theory whose signatures emerge from MDP structure under catastrophic states
 - [[reward-learning-irl]] — concept hub for IRL and multi-environment machine teaching; this page is the MDP formalism backbone
 - [[llm-reward-hacking]] — downstream of IRL: once a reward is learned, it can be exploited; reward hacking is the post-learning failure mode
+- [[invariant-core]] — reusable focal-agent structure whose degradation rate is bounded by the conditioning theorem
+- [[continual-rl-multi-agent]] — problem framing that elevates the MDP non-stationarity to a certifiable continual RL problem

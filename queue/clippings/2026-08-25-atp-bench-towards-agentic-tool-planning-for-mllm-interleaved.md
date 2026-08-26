@@ -2,7 +2,7 @@
 source_id: 2026-08-25-atp-bench-towards-agentic-tool-planning-for-mllm-interleaved
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-25-atp-bench-towards-agentic-tool-planning-for-mllm-interleaved.md
 queued: 2026-08-25 20:16:24
-status: pending
+status: ingested
 ---
 
 # Brief: ATP-Bench – Agentic Tool Planning for MLLM Interleaved Generation
