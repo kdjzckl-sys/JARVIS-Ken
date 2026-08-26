@@ -195,3 +195,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-08-24 18:28 | postclose read: chip selloff (NVDA -2.91%) splits tape Dow +0.26%/Nasdaq -0.76%; 10Y 4.69% -4bps, gold $4,715, WTI $85 flat; Warsh JH Aug 28 is the bimodal detonator | slug: markets-postclose-2
 - 2026-08-25 16:21 | close read: memory/storage rout (MU -5.8%, SNDK -6.5%) on Canada tariff; SPX -0.3%/NDX -0.8% vs DJIA +0.3%; NVDA +2% day/-0.87% AH pre-Aug 26 binary | slug: markets-close
 - 2026-08-25 18:29 | post-close read: SPX -0.3%/NDX -0.8% Canada-tariff memory rout (MU -5.8%, SNDK -6.5%), INTU -11% AH guide demolition, NVDA binary tomorrow + Warsh JH Aug 28 | slug: markets-postclose
+- 2026-08-26 15:16 | preclose read: tape pinned flat (SPX +0.01%/NDX -0.12%) in NVDA hostage mode, AMD +4.91% is the pre-positioning tell, 10Y 4.65% -4bps relief, NVDA AC tonight + Warsh JH Aug 28 are the co-variable detonators | slug: markets-preclose
