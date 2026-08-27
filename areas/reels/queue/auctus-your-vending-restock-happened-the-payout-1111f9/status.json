@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-vending-restock-happened-the-payout-1111f9",
+  "slug": "your-vending-restock-happened-the-payout",
+  "title": "Your vending restock happened. The payout lagged.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a shrinkage problem. They had a matching seam.\nThe machines restocked on schedule — the payout just reconciled against a separate log, days later.\n→ @auctussystemsandops (//restock)",
+  "hashtags": [
+    "#vendingops",
+    "#micromarket",
+    "#retailops",
+    "#opsautomation",
+    "#agenticAI"
+  ],
+  "createdAt": "2026-08-27T14:38:13.245Z",
+  "updatedAt": "2026-08-27T14:38:13.245Z"
+}

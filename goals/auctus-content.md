@@ -371,3 +371,20 @@ Rendered queue entries (all status: rendered):
 Industries mix: waste hauling, funeral services, marina/marine services, elevator maintenance, child care — all fresh verticals not seen in 08-04 through 08-24. Format: all 5 stat (agent-session safe, per les-00002). All hooks open with a hard dollar number; contrastive false-vs-real diagnosis in every caption; all outros use itemized //workflow CTA per les-00008. Both toolchain prerequisites applied every render: REMOTION_CHROME_EXECUTABLE_PATH set and port 3002 cleared between all 5 (per les-00001). No render failures this pass — first-attempt success on all 5. Deleted the tmp-spec files after successful enqueue (content now lives in the queue entries).
 
 Root cause confirmed: today's earlier blocks were transient host commit-memory pressure (from concurrent fleet claude.exe processes + an interactive Chrome session), not a code or spec defect — same specs rendered clean once headroom returned. No fix needed on aston's side; nothing to escalate to Kenneth for this run.
+
+## 2026-08-27
+
+Gate at start of run: `content-drop[auctus]: 0 reels (<= 1d) / min 5 [SHORT]` — FAIL, window rolled, nothing queued 08-26 or 08-27.
+
+Gate result (verified 2026-08-27): `content-drop[auctus]: 5 reels (<= 1d) / min 5 [OK]`
+
+Rendered queue entries (all status: rendered, first-attempt success on all 5, no retries):
+- `auctus-your-ready-mix-tickets-close-billing-25b00f` — Ready-mix concrete supplier, weight-ticket-to-invoice reconciliation (//batch)
+- `auctus-your-prior-auth-expired-nobody-saw-bb2346` — Dialysis clinic chain, prior-authorization renewal tracking (//authgap)
+- `auctus-your-transcript-shipped-the-invoice-didn-8c7c36` — Court reporting/deposition agency, delivery-to-invoice seam (//transcript)
+- `auctus-your-equipment-came-back-the-waiver-de9d09` — Equipment rental yard, return-condition-to-waiver-billing seam (//waiver)
+- `auctus-your-vending-restock-happened-the-payout-1111f9` — Vending/micro-market operator, restock-to-payout reconciliation (//restock)
+
+**Constraint fix this run:** every batch since 08-04 opened with a hard dollar or hour figure per vertical — none traced to a citable source (`stat.source` populated in 1/209 reels per the 08-25 corpus audit), which is exactly what HARD CONSTRAINT #1 bans. This run switched to the second-person mechanism-claim hook the constraint prescribes as the fallback ("Your ready-mix tickets close. Billing still waits.") instead of inventing a new number — no fabricated stat in any of the 5. Also applied constraint #2 (a unique CTA keyword — `//batch`, `//authgap`, `//transcript`, `//waiver`, `//restock` — present in both the outro AND the caption, not the shared `//workflow` keyword used by 132/168 prior reels) and constraint #4 (every hook ≤9 words, every stat value+label ≤13 words combined — checked by hand against the 250wpm/3.0s-intro/4s-card budget; prior batches, including 08-25's, ran hooks 2-3x that length). Constraint #3 (imagePrompt on every scene) already held — all 5 stat cards carry one. Industries mix: ready-mix concrete, dialysis/healthcare, court reporting/legal, equipment rental, vending/micro-market — fresh verticals, no repeats 08-04 through 08-25. Format: all 5 stat (agent-session safe, per les-00002). Toolchain prerequisites applied: REMOTION_CHROME_EXECUTABLE_PATH set, port 3002 cleared before the batch (per les-00001).
+
+Note for the next run: only this run's 5 reels are confirmed compliant with all 4 hard constraints — the 08-04 through 08-25 batches in this log predate or drifted from that discipline (fabricated $/hr stats, shared `//workflow` keyword, over-length hooks) and should not be treated as a template to copy from.

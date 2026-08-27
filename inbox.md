@@ -205,3 +205,10 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-08-27 10:02] clipping ingested (auto): **Simthesizer: An Agent-Driven Simulation Framework for LLM Serving Systems**
 - [2026-08-27 10:16] clipping ingested (auto): **StrokeGuard: A Multi-Agent Guided System for Prehospital Stroke Assessment**
 [2026-08-27 10:35] extro ran — JARVIS/wiki/raw/agents/extro/2026-08-27-daily-networking-pass.md (turns=9, cost=$12.9663)
+[2026-08-27T10:45:27] [P0] chairman escalation — jarvis: Hermes Day 30: Midas + Pagani + BMW all Unknown agent — Alt. Ego content chain dead, sourcing halted  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-27-executive-brief.md
+[2026-08-27T10:45:40] [P1] chairman escalation — auctus: BHS Woodhold: first meeting-stage deal in 10 weeks — call Richard today and send proposal before it decays  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-27-executive-brief.md
+[2026-08-27T10:45:40] [P1] chairman escalation — auctus: Post 'Who Signs It' Angle 1 to LinkedIn today — no prereqs, 100% NJ coverage, strongest NJ post in the corpus  Brief: JARVIS/wiki/raw/agents/aston/2026-08-22-nj-c19-who-signs-it.md
+[2026-08-27T10:45:40] [P1] chairman escalation — auctus: Proof page: 5th consecutive Spotter flag — now at Morningside named-client bar; aston dispatched today for draft  Brief: JARVIS/wiki/raw/agents/spotter/2026-08-24-sureflow-diff-liam-ottley-morningside-ai.md
+[2026-08-27T10:45:57] [P1] chairman escalation — auctus: 7 overdue callbacks on today's call sheet — Ed Ryan HOT (intent 45, 6d overdue), Lette 7d, KZA 55d, Prime 6d, Bond 6d, KW Parks 2d, Patrick Parker 1d  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-27-executive-brief.md
+[2026-08-27T10:45:57] [P1] chairman escalation — auctus: 11+ staged outreach drafts 27+ days stale — approve or kill; leads colder every day  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-27-executive-brief.md
+[2026-08-27T10:45:57] [P1] chairman escalation — auctus: Stanton WON 2026-08-24 (first close ever) but ACV is null — log the deal value to make pipeline metrics meaningful  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-27-executive-brief.md

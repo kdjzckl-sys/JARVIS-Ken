@@ -60,6 +60,19 @@ WOW_B = {
  ],
 }
 
+SHU_FIN = dict(left="Seton Hall University, Finance Office  |  South Orange, NJ",
+               right="Oct 2025 – Apr 2026",
+               sub="Student Intern Worker")
+SHU_FIN_B = {
+ # PLACEHOLDER. Kenneth has not yet said what this role involved and nothing in the
+ # repo records it. Per ROLE-SPEC's no-fabrication rule this stays visibly unwritten
+ # rather than filled with plausible finance-office duties.
+ "todo": [
+  "[ TODO — what did you actually do here? Reconciliations, AP/AR, student billing, "
+  "budget reporting, journal entries? Who did you report to, and roughly what volume? ]",
+ ],
+}
+
 ALTEGO = dict(left="Alt. Ego  |  Hoboken, NJ", right="Jan 2026 – Present", sub="Founder")
 ALTEGO_B = {
  "full": [
