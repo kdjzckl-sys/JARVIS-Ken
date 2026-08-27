@@ -11,7 +11,7 @@ sourced: 2026-07-30
 first_touch: ""
 planned_first_touch: 2026-08-13
 last_touch: ""
-next_touch: 2026-08-13
+next_touch: 2026-09-02
 priority: high
 pirate_overlap: false
 source_urls:
@@ -69,11 +69,12 @@ programming gets set in late August, so the useful window is now through mid
 September, and it reopens in December for the spring.
 
 ## Touchpoints
+- 2026-08-27 — **DURABLE REWRITE. The 08-26 re-date is superseded.** That repair swapped *"the week of Aug 24"* for *"the week of September 21"* and booked a fresh hook expiry of 2026-09-25 — **the same defect with a later fuse.** The closing line is now *"in the next two weeks"* and carries no absolute date, so it cannot expire again. Also caught: *"fall calendar"* was a second, slower expiry inside the same sentence and is replaced by *"programming calendar"*. Seat not re-checked this pass (last first-party check 2026-08-26, held). `next_touch` moved 2026-08-13 → 2026-09-02. No contact made.
 - 2026-08-26 — **CLASSIFIED `DEAD HOOK` in the event-decay sweep, and this one is entirely self-inflicted.** ✅ **Seat re-verified first-party**, `rnsbdc.com/about-us/` retrieved 2026-08-26: **"Regional Director, America's SBDC at Rutgers Newark"** — unchanged. ⚠ One hedge worth recording: the page describes her as *"currently contracted"* in the role, which is softer than a staff listing; noted, not acted on. ⛔ **The draft's ask is dead.** It closes *"open to 20 minutes the week of Aug 24 to see whether it fits your fall calendar?"* — **that week is now.** This file's own practical send-by was **2026-08-21**, five days gone. Sending as written offers same-week notice to a regional director, which reads worse than not writing. ⛔ **Nothing new replaces it** — no fall 2026 event calendar is published on the page, and none was retrieved. **The free-working-session offer is durable; only the window needs moving. Draft 5 below re-dates it to the week of Sept 21 and changes nothing else.** No contact made.
 
 - 2026-07-30 — Sourced by extro from the centre's own About page, which states her title verbatim, its client metrics, its service areas, and the Seton Hall satellite office. No contact yet.
 
-## Draft — first touch (email, send 2026-08-13)
+## Draft — first touch (email) — ⛔ SUPERSEDED 2026-08-27, closing line only
 
 **Channel — UNBLOCKED 2026-08-02. Address retrieved; nothing to look up.**
 
@@ -93,7 +94,7 @@ university centre director.
 Centre phone, first-party: **(973) 353-5950**. Office: 25 James St, Newark NJ
 07102.
 
-**Hook expiry: 2026-08-28. Practical send-by: 2026-08-21.** The email closes *"open to 20 minutes the week of Aug 24 to see whether it fits your fall calendar?"* — that window closes 08-28. Send 08-13 gives 11 days' notice, which is clean. The free-working-session offer itself is durable and undated; **only the meeting window decays.** If this slips past 08-21, re-date the window rather than sending on short notice.
+⛔ **EXPIRED — hook expiry was 2026-08-28, practical send-by 2026-08-21. Do NOT send this closing line.** Use the durable rewrite at the bottom of this file; everything above the closing line is unchanged and still correct. Original note follows for the diff: The email closes *"open to 20 minutes the week of Aug 24 to see whether it fits your fall calendar?"* — that window closes 08-28. Send 08-13 gives 11 days' notice, which is clean. The free-working-session offer itself is durable and undated; **only the meeting window decays.** If this slips past 08-21, re-date the window rather than sending on short notice.
 
 **Prerequisites to send: NONE.** Previously this draft said "pull the centre's
 address from its published contact page," which was a research task assigned to
@@ -169,26 +170,38 @@ to another NJSBDC centre; the network is small and she would hear about it.
   same rule as Trivium.
 
 
-## Draft - RE-DATED 2026-08-26 (DEAD HOOK repair; body unchanged)
+## Draft - DURABLE REWRITE, 2026-08-27 (supersedes both the 08-13 draft and the 08-26 re-date)
 
-**One line changed. Nothing else.** The 2026-08-13 draft above is well-built and its evidence
-is intact - the failure is entirely in its closing date. It proposed *"20 minutes the week of
-Aug 24"*; **that week is now**, and this file's own practical send-by was 2026-08-21. Sending
-as written offers same-week notice to a regional director.
+⛔ **The 2026-08-26 "repair" re-committed the exact defect it was repairing.** It replaced
+*"the week of Aug 24"* with *"the week of September 21"* and wrote a **new** hook expiry of
+2026-09-25. That is not a fix; it is the same failure with a later fuse. This file has now
+decayed twice on a date extro itself chose, and the second decay was **scheduled by the repair.**
 
-**The fix is to move the window, not to rewrite the message.** Recorded as a repair rather
-than a new draft so the diff stays visible.
+**The rule this file finally applies: a first-touch ask may not contain an absolute date.**
+The offer is durable and undated; only the meeting window ever decayed, and a *relative*
+window is exact at the moment of sending and can never name a week that has already passed.
+The message body above is otherwise well-built and its evidence is intact - **nothing changes
+except the closing line.**
 
 **Replace the closing line with:**
 
-> Open to 20 minutes the week of September 21 to see whether it fits your fall calendar?
+> Open to 20 minutes in the next two weeks to see whether it fits your programming calendar?
 
-**New hook expiry: 2026-09-25. New practical send-by: 2026-09-14.**
-**Suggested send: 2026-09-02** - 19 days' notice, and it lands after the semester has settled
-rather than in the week her centre is busiest.
-**Follow-up trigger: no reply by 2026-09-23 -> resend once to the same inbox with the subject
-line unchanged and the first two sentences only. Then stop.**
+**Hook expiry: NONE - and this time the label is derived, not asserted.** The literal string
+contains no month, no week, and no year. *"The next two weeks"* is measured from the moment
+Kenneth hits send. *"Programming calendar"* replaces *"fall calendar"*, which would itself
+have stopped parsing at the end of the fall term - a second, slower expiry nobody had noticed
+sitting inside the same sentence.
 
-WARNING: **standing note for every future re-date on this file - the offer is durable, the
-window is not.** Anything that names a week must be re-derived against the send date every
-single time this draft is touched. This is the second time the window has decayed unattended.
+**Suggested send: on sight.** There is no longer a date to compute a notice period against,
+which is the entire point. The offer - a free 45-minute working session for her clients -
+carries the message on its own.
+
+**Follow-up trigger: if no reply 21 days after sending**, resend once to the same inbox,
+subject line unchanged, first two sentences only. Then stop. **Do not escalate to a third
+email and do not route around her to another NJSBDC centre** - the network is small and she
+would hear about it.
+
+STANDING RULE FOR THIS FILE: **do not re-date this draft again.** If a future pass finds
+itself moving a week forward, it is repeating the 08-26 mistake. The window is relative now
+and requires no maintenance.

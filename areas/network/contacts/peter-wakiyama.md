@@ -207,10 +207,21 @@ responsible AI adoption and risk management, listed on his own firm page and re-
 decaying hook by swapping a dated event for a quote (`emily-wood.md` Draft 1,
 `daniel-reid-cahn.md`, `ken-freeman.md`) and it should now be the default construction.
 
-**Hook expiry: NONE.**
+⛔ **`Hook expiry: NONE` was FALSE when written, and it was corrected 2026-08-27.** The
+08-26 rewrite declared no expiry while its own closing line read *"Worth 15 minutes the week
+of September 14?"* — **a hard-dated window inside a draft labelled undated.** The label was
+asserted, not derived from the string. **This is the same class of defect as the three
+fabricated character counts:** a metadata value recorded without being checked against the
+artifact it describes. Consequence: a scan of the `Hook expiry` field alone would have
+reported this file clean while it quietly expired on **2026-09-18**.
+
+**Hook expiry: NONE — corrected, and now derived.** The closing line below contains no month,
+no week and no year. Verified against the literal string, not asserted.
+
 **Prerequisites to send: copy the email address off his bio page. One click.**
 
-**Suggested send: 2026-09-02.** **Follow-up trigger: no reply by 2026-09-23 -> Variant B below.**
+**Suggested send: on sight.** There is no date to compute a notice period against, which is
+the point. **Follow-up trigger: no reply 21 days after sending -> Variant B below.**
 
 **Subject:** The gap right after the governance memo
 
@@ -229,14 +240,18 @@ decaying hook by swapping a dated event for a quote (`emily-wood.md` Draft 1,
 > checklist - the build-side questions a client should be able to answer before they sign
 > anything with anyone - yours to hand out, free, whether or not we ever work together.
 >
-> Worth 15 minutes the week of September 14?
+> Worth 15 minutes in the next couple of weeks?
 >
 > Kenneth Lionel
 > Founder, Auctus Systems & Ops
 
-### Variant B - if no reply by 2026-09-23
+*(Closing line rewritten 2026-08-27: "the week of September 14" → "in the next couple of
+weeks." Nothing else in the body changed — the quote hook, the offer-first scoping checklist
+and the explicit no-referral-ask are all durable and were already correct.)*
 
-**Send 2026-09-24. One line, no second ask. Then stop.**
+### Variant B - if no reply 21 days after the first send
+
+**One line, no second ask. Then stop.**
 
 > Peter - following up once and then I'll leave it. The scoping checklist is written either
 > way; say the word and I'll send it with no meeting attached.
