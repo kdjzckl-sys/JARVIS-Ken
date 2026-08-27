@@ -304,7 +304,7 @@ def render_issue(iss, published, prev_iss, next_pub):
 """
 
 
-def render_hub(pub, sched):
+def render_hub(pub, sched, preview_links=False):
     parts = []
     for iss in reversed(pub):  # newest first
         parts.append(f"""    <a class="idx-item" href="/newsletter/{iss['slug']}">
@@ -315,14 +315,23 @@ def render_hub(pub, sched):
       </span>
     </a>""")
     for iss in sched:
-        parts.append(f"""    <div class="sched-item">
-      <span class="when"><span class="num">Issue {iss['n']:02d} &middot; scheduled</span>{short_date(iss['date'])}</span>
+        # --preview-links makes unpublished rows clickable for local reading. The
+        # pages stay noindex either way; this only affects the hub, and the next
+        # ship-tuesday run re-renders without it, so a stray preview hub self-heals.
+        tag = "a" if preview_links else "div"
+        href = f' href="/newsletter/{iss["slug"]}"' if preview_links else ""
+        note = " &middot; preview" if preview_links else ""
+        parts.append(f"""    <{tag} class="sched-item"{href}>
+      <span class="when"><span class="num">Issue {iss['n']:02d} &middot; scheduled{note}</span>{short_date(iss['date'])}</span>
       <span>
         <h3>{esc(iss['title'])}</h3>
         <p>{iss['card']}</p>
       </span>
-    </div>""")
+    </{tag}>""")
     listing = "\n\n".join(parts)
+    if preview_links:
+        listing = ("    <!-- LOCAL PREVIEW BUILD - scheduled issues are linked. "
+                   "Do not commit this hub. -->\n" + listing)
 
     latest = pub[-1] if pub else None
     read_current = (f'<a class="cta ghost" href="/newsletter/{latest["slug"]}">Read the current issue</a>'
@@ -470,6 +479,8 @@ def main():
                     help="treat this as today (YYYY-MM-DD)")
     ap.add_argument("--all-published", action="store_true",
                     help="render every issue as published — LOCAL PREVIEW ONLY, never commit the result")
+    ap.add_argument("--preview-links", action="store_true",
+                    help="make scheduled issues clickable on the hub, for reading the run locally")
     args = ap.parse_args()
     today = d(args.date)
 
@@ -497,7 +508,8 @@ def main():
         (OUT / f"{iss['slug']}.html").write_text(
             render_issue(iss, published, prev_iss, next_pub), encoding="utf-8", newline="\n")
 
-    (OUT / "index.html").write_text(render_hub(pub, sched), encoding="utf-8", newline="\n")
+    (OUT / "index.html").write_text(render_hub(pub, sched, args.preview_links),
+                                    encoding="utf-8", newline="\n")
     n = update_sitemap(pub)
 
     print(f"rendered {len(ISSUES)} issues -> {OUT}")
@@ -509,6 +521,9 @@ def main():
         print(f"\nnext up: Issue {nxt['n']:02d} \u2014 {nxt['title']} \u2014 {long_date(nxt['date'])}")
     if args.all_published:
         print("\n!! --all-published: every issue rendered as live. Do NOT commit this output.")
+    if args.preview_links:
+        print("\n!! --preview-links: scheduled issues are linked on the hub. Local reading only;")
+        print("   re-run without the flag (ship-tuesday.ps1 always does) before committing.")
 
 
 if __name__ == "__main__":

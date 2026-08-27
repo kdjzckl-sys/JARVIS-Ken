@@ -24946,7 +24946,7 @@
       "id": "schunk-realty-group",
       "title": "Schunk Realty Group",
       "subtitle": "James W. Schunk · LLC Broker / Founder",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -24954,8 +24954,8 @@
       "priority": null,
       "qual": {
         "fit": 44,
-        "intent": 0,
-        "score": 44,
+        "intent": 3,
+        "score": 47,
         "band": "warm",
         "checklist": {
           "budget": false,
@@ -24969,9 +24969,9 @@
       "channels": {
         "phone": "914-557-1202"
       },
-      "notes": "Office 914-788-6339. Family firm (William Schunk, Nicholas Schunk also on roster). Site publishes 40+ municipality area pages spanning Westchester, Putnam, Dutchess, Rockland, Orange + Fairfield CT. CAVEAT: that is marketing surface, not confirmed transaction footprint - do not quote it back to them as fact. Even discounted, the widest declared multi-town footprint in the run. · Signal: Live We're Hiring nav item and an Operations Manager position type in the roster filter - an ops seat exists. UNDATED, so formally no dated signal. · src: https://schunkrealty.com · BMW fit 5 / signal 3 / reach 4 · Peekskill, NY",
+      "notes": "Office 914-788-6339. Family firm (William Schunk, Nicholas Schunk also on roster). Site publishes 40+ municipality area pages spanning Westchester, Putnam, Dutchess, Rockland, Orange + Fairfield CT. CAVEAT: that is marketing surface, not confirmed transaction footprint - do not quote it back to them as fact. Even discounted, the widest declared multi-town footprint in the run. · Signal: Live We're Hiring nav item and an Operations Manager position type in the roster filter - an ops seat exists. UNDATED, so formally no dated signal. · src: https://schunkrealty.com · BMW fit 5 / signal 3 / reach 4 · Peekskill, NY\n\n8/27:Dialed, left voicemail ",
       "created": "2026-08-04",
-      "updated": "2026-08-04"
+      "updated": "2026-08-27"
     },
     {
       "id": "salt-cedar-properties",

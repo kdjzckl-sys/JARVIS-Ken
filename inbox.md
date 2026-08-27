@@ -213,3 +213,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-27T10:45:57] [P1] chairman escalation — auctus: 11+ staged outreach drafts 27+ days stale — approve or kill; leads colder every day  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-27-executive-brief.md
 [2026-08-27T10:45:57] [P1] chairman escalation — auctus: Stanton WON 2026-08-24 (first close ever) but ACV is null — log the deal value to make pipeline metrics meaningful  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-27-executive-brief.md
 [2026-08-27 10:49] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-08-27-executive-brief.md (turns=36, cost=$1.7282)
+[2026-08-27 11:03] Vision→Ultron (Wire 2): schema-code-drift-startup-assertions applies to auctus, alt-ego, jarvis — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-08-27-schema-code-drift-startup-assertions.md
