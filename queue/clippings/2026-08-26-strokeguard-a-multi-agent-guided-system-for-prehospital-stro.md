@@ -2,7 +2,7 @@
 source_id: 2026-08-26-strokeguard-a-multi-agent-guided-system-for-prehospital-stro
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-26-strokeguard-a-multi-agent-guided-system-for-prehospital-stro.md
 queued: 2026-08-27 10:16:14
-status: pending
+status: ingested
 ---
 
 # Brief: StrokeGuard – Dual-Channel Agent Decomposition for Healthcare
