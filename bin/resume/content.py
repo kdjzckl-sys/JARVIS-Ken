@@ -31,20 +31,21 @@ AUCTUS_B = {
  ],
 }
 
-ACQ = dict(left="Acquisition Network  |  Hoboken, NJ", right="Oct 2025 – Present",
+ACQ = dict(left="Acquisition Network  |  Hoboken, NJ", right="Oct 2025 – Mar 2026",
            sub="Investment Banking Intern — Deal Sourcing")
+# Role ENDED Mar 2026 (confirmed by Kenneth 2026-08-27) — every bullet is past tense.
 ACQ_B = {
  "full": [
-  "Screen 150+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials, working through CIMs, P&Ls, and full financial statements to assess business quality, earnings durability, and acquisition fit.",
+  "Screened 150+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials, working through CIMs, P&Ls, and full financial statements to assess business quality, earnings durability, and acquisition fit.",
   "Advanced 70+ opportunities to the pre-LOI stage by synthesizing diligence findings, weighing downside and upside drivers, and prioritizing the pipeline against mandate criteria.",
  ],
  "deep": [
-  "Screen 150+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials, working through CIMs, P&Ls, and full financial statements to assess business quality, earnings durability, customer concentration, and acquisition fit.",
+  "Screened 150+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials, working through CIMs, P&Ls, and full financial statements to assess business quality, earnings durability, customer concentration, and acquisition fit.",
   "Advanced 70+ opportunities to the pre-LOI stage by synthesizing diligence findings, weighing downside and upside drivers, and prioritizing the pipeline against mandate criteria.",
-  "Maintain the sector-level view behind sourcing decisions — where fragmentation, succession risk, and multiple spreads make a vertical worth working — and translate it into the week's target list.",
+  "Held the sector-level view behind sourcing decisions — where fragmentation, succession risk, and multiple spreads made a vertical worth working — and translated it into the week's target list.",
  ],
  "short": [
-  "Screen 150+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials via CIMs, P&Ls, and full financial statements; advanced 70+ to the pre-LOI stage.",
+  "Screened 150+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials via CIMs, P&Ls, and full financial statements; advanced 70+ to the pre-LOI stage.",
  ],
 }
 
