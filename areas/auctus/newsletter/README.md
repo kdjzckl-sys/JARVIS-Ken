@@ -152,18 +152,51 @@ value, because that is how the list grows.
 - **CAN-SPAM:** physical address and one-click unsubscribe in the footer of every
   send. B2B to business addresses is the lane; stay in it.
 
-## The five issues
+## Arc 1 — where the money leaks (issues 01–05)
 
-| # | Title | The number | Thesis | CTA rung |
-|---|---|---|---|---|
-| 01 | The 46% | 46% report no impact | Adoption is universal, impact is not — the split is content vs. workflow | Self-test |
-| 02 | The 45 Hours | 45 hrs/transaction, 30 on paperwork | The admin load per file is fixed while sides per agent fall | Self-test |
-| 03 | The Filing Clock | June 30, and 100+ ordinances | The deadlines with penalties attached are the automatable work | Reply |
-| 04 | The FARE Act Year | $5,454 saved, leases +22% | A law nobody could stop became an advantage for whoever adapted first | Reply |
-| 05 | Shadow AI | 90% vs 40% | Your staff already deployed AI; you just don't govern it | Diagnostic |
+| # | Send | Title | The number | Thesis | CTA rung |
+|---|---|---|---|---|---|
+| 01 | 08-26 | The 46% | 46% report no impact | Adoption is universal, impact is not — the split is content vs. workflow | Self-test |
+| 02 | 09-09 | The 45 Hours | 45 hrs/transaction, 30 on paperwork | The admin load per file is fixed while sides per agent fall | Self-test |
+| 03 | 09-23 | The Filing Clock | June 30, and 100+ ordinances | The deadlines with penalties attached are the automatable work | Reply |
+| 04 | 10-07 | The FARE Act Year | $5,454 saved, leases +22% | A law nobody could stop became an advantage for whoever adapted first | Reply |
+| 05 | 10-21 | Shadow AI | 90% vs 40% | Your staff already deployed AI; you just don't govern it | Diagnostic |
 
 The arc: **diagnosis → cost → local trigger → proof it pays → the decision.**
 Read in order they build one argument. Read alone each stands up.
+
+## Arc 2 — why the fix doesn't stick (issues 06–10)
+
+| # | Send | Title | The number | Thesis | CTA rung |
+|---|---|---|---|---|---|
+| 06 | 11-03 | Nineteen Days | 19 days in force; 41.7% cash | A federal rule took effect, was vacated, and is on appeal — build the intake step during the pause | Self-test |
+| 07 | 11-17 | The $275 Million | $275.1M / 12,368 files; 86% by wire | The fraud writes better than your process verifies; "we always call" is a habit, not a control | Self-test |
+| 08 | 12-01 | The 13% | 13% delayed, 7% explained | The unexplained half of every late settlement is a handoff nobody owns | Reply |
+| 09 | 12-15 | The 71% | 71%; 33% against 17% | Your people use a different tool than the one you pay for, and get double the gain from it | Reply |
+| 10 | **2027-01-05** | The 5% | 5%, and the three traits | The projects that worked shared three process choices, none of them technological | Diagnostic |
+
+The arc: **new obligation → new threat → chronic defect → why your last fix failed
+→ the decision.** Arc 1 argues the bottleneck is real. Arc 2 argues that knowing
+where it is has never been the hard part.
+
+**Issue 10 deliberately skips Tuesday 2026-12-29** — dead week between the
+holidays, the worst B2B send of the year, and the worst possible place to put the
+only price in ten issues. Twenty-one days instead of fourteen, landing on the
+first working Tuesday of 2027 with the budget question already open. Skip silently;
+do not apologise for the gap in the copy.
+
+**Every arc-2 issue goes to the full list.** The domain warm-up finished during
+arc 1 — by Issue 05 all 176 were receiving. No batching from 06 onward, plus
+whatever LinkedIn has added to the list in the interim.
+
+**Where the numbers came from.** Arc 1 ran mostly on the `areas/learning/re-ai/`
+layer's research. Arc 2 is new primary research — the FinCEN court record, the FBI
+IC3 2025 report, NAR's monthly RCI, the Inman Intel Index, Zylo's 2026 index, ATTOM
+Q1 2026. Each issue file carries its own `## Sources` block with dates and sample
+sizes. **Two figures are live and must be re-pulled at send time:** the RCI
+delayed-settlement share (Issue 08, published monthly) and the FinCEN appellate
+posture (Issue 06 — a Fifth Circuit ruling before 11-03 rewrites that issue
+entirely, and turns the held-back penalty figures into the lede).
 
 ## Running it
 
@@ -175,3 +208,12 @@ Read in order they build one argument. Read alone each stands up.
 - After each send, log opens/replies. Five issues in, the reply rate by segment is
   the first real conversion data this list will ever produce — and per
   `areas/learning/re-ai/state.md`, this business currently has none.
+- **Ten issues in, that log is the input to arc 3.** Arcs 1 and 2 were both written
+  from research, because there was nothing else to write them from. Issues 06–09
+  carry two self-tests and two reply asks; what comes back — which number got
+  replies, which segment opened, which test people actually ran — should pick the
+  arc-3 topics outright. That would be the first time this newsletter is written
+  from measured reader behaviour instead of from a literature review, and it is
+  worth more than any individual issue in it.
+- **Do not start arc 3 before that data exists.** Writing five more from research
+  is the easy move and it forfeits the only thing ten sends buy you.

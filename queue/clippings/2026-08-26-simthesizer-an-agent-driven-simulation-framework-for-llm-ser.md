@@ -2,7 +2,7 @@
 source_id: 2026-08-26-simthesizer-an-agent-driven-simulation-framework-for-llm-ser
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-26-simthesizer-an-agent-driven-simulation-framework-for-llm-ser.md
 queued: 2026-08-27 10:02:48
-status: pending
+status: ingested
 ---
 
 # Brief: Simthesizer/Borg: Agent-Driven LLM Serving Simulator Framework

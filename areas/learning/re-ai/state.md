@@ -28,6 +28,9 @@ joined against the live Auctus pipeline (`areas/auctus/lambo/deals.json`).
 
 ## Feeds
 
-- Consumed by: `areas/auctus/newsletter/` (Issue 01, 2026-08-26)
+- Consumed by: `areas/auctus/newsletter/` — arc 1 (Issues 01-05) drew on this run.
+  Arc 2 (Issues 06-10, 2026-11-03 to 2027-01-05) is new primary research and does
+  NOT depend on this layer: FinCEN court record, FBI IC3 2025, NAR RCI monthly,
+  Inman Intel Index (n=435), Zylo 2026, ATTOM Q1 2026.
 - Reads: `deals.json`, `JARVIS/wiki/pages/sources/2026-05-20-mercedes-real-estate.md`,
   `docs/learning-layers-audit.md`

@@ -101,24 +101,17 @@ you didn't run, on their own time, and your tool lost it.** The one they chose
 opens faster, needs no second login, and did the specific thing they needed at
 nine on a Sunday night.
 
-**The general-economy version of the same finding.** Zylo's 2026 index — built on
-more than 40 million software licenses and $75 billion in spend under management —
-found organizations leave **36% of their SaaS licenses unused**, with median
-software spend of **$9,455 per employee**. Those are enterprise figures and the
-dollar amount does not travel to a 14-agent brokerage; I'm citing the **ratio**,
-not the invoice. Better than a third of purchased seats going untouched is the
-normal condition of buying software, not an exception.
+**The general-economy version.** Zylo's 2026 index — built on more than 40 million
+software licenses and $75 billion in spend under management — found organizations
+leave **36% of their SaaS licenses unused.** Those are enterprise figures; I'm
+citing the **ratio**, not the invoice. More than a third of purchased seats going
+untouched is the normal condition of buying software, not an exception.
 
-Which connects to something from earlier on this list. MIT's NANDA study found
-**95% of enterprise AI pilots produced no measurable return** — and the surviving
-5% were distinguished not by better tools but by whether anyone owned making the
-tool enter an actual workflow.
-
-**So the reframe.** Every one of these numbers is measuring the same thing from a
-different angle: **buying is not implementing.** The purchase is the cheap part.
-The last mile — the specific task, the specific person, the specific moment in the
-week where the new way has to be easier than the old way — is the entire product,
-and it is the part nobody sells you.
+**So the reframe.** All of these numbers measure the same thing from different
+angles: **buying is not implementing.** The purchase is the cheap part. The last
+mile — the specific task, the specific person, the specific moment in the week
+where the new way has to be easier than the old way — is the entire product, and
+it is the part nobody sells you.
 
 **The test. One conversation each with three people.**
 
