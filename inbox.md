@@ -199,3 +199,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-26 17:15] hunter SKIPPED — daily budget $30 hit (today: $47.87921105)
 [2026-08-26 17:20] pirate SKIPPED — daily budget $30 hit (today: $47.87921105)
 [2026-08-26 17:38] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-26-markets-postclose.md (turns=9, cost=$1.3279)
+[2026-08-26 18:33] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-26-markets-postclose.md (turns=8, cost=$0.9531)
+- [2026-08-26 20:01] feed-puller dropped 5 new clipping(s) into the triage queue
+[2026-08-27 09:49] kenny FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed

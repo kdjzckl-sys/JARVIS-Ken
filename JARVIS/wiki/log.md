@@ -4,6 +4,13 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-08-26] ingest | Simthesizer: An Agent-Driven Simulation Framework for LLM Serving Systems (arXiv:2608.24650)
+
+- New source page: `pages/sources/2026-08-26-simthesizer-an-agent-driven-simulation-framework-for-llm-ser.md`
+- New entity stub: `pages/entities/borg-simulator.md` — Borg framework; composable serving simulator + Synthesizer coding agent; 2.51% throughput error vs. 6.03% on prior simulators; up to 284.96× faster than LLMServingSim2.0
+- New concept stub: `pages/concepts/llm-serving-simulation.md` — agent-driven development as the structural fix for the simulator-deployment gap
+- Updated `pages/entities/jarvis.md` and `pages/entities/auctus-systems-and-ops.md` (frontmatter + Sources sections); paper #98 in JARVIS multi-agent cluster
+
 ## [2026-08-26] skip | Serve Markdown to AI Agents with Accept Headers — null clip (body contains only "Comments"; article content was never fetched from acceptmarkdown.com)
 
 ## [2026-08-25] ingest | Reinforcing the World's Edge: A Continual Learning Problem in the Multi-Agent-World Boundary (arXiv:2603.06813)

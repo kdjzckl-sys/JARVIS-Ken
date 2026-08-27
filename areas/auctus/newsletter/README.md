@@ -45,7 +45,16 @@ two issues.
 
 ## Cadence
 
-**Every other Tuesday, 7:00am ET.** Ten weeks of runway in the five issues below.
+**Every other Tuesday, 7:00am ET.** Twenty weeks of runway across the ten issues
+below — two arcs of five.
+
+> **Open defect — the arc-1 dates are Wednesdays.** `2026-08-26` is a Wednesday, as
+> are `09-09`, `09-23`, `10-07` and `10-21`. All five files say "Tue 07:00 ET." The
+> correct Tuesdays for that run are **08-25, 09-08, 09-22, 10-06, 10-20**. Two ways
+> out: shift the five dates back one day (frontmatter + filenames + this table), or
+> change the promise to Wednesday and leave them. Kenneth's call — it decides what
+> day the brand owns. **Arc 2 below is written on real Tuesdays**, which means
+> whichever way arc 1 goes, the two arcs must be reconciled before Issue 06 sends.
 
 Biweekly is the honest number for a solo founder carrying a full course load. A
 weekly that slips to monthly reads as a business that stalled. Ship the five, then
@@ -89,6 +98,18 @@ Do not open with the ask. Three rungs, in order:
    a day." Low friction, and every reply is an intent signal worth more than a click.
 3. **Issue 05 — the diagnostic.** $2,500, one week, fixed fee, credited against the
    build. calendly.com/kenneth-lionel73/strategy-call
+
+**Arc 2 resets the ladder to the bottom and climbs it again** — 06–07 self-test,
+08–09 reply, 10 the diagnostic. It does not open where arc 1 closed. A list that
+asks for money in five consecutive issues stops being a newsletter and becomes a
+sequence, and the people who didn't buy at Issue 05 are exactly the people who
+need another five issues of being given something first.
+
+One change in arc 2: **the reply rungs promise a written answer back.** Issue 07
+offers a one-page wire-verification step to anyone who replies; Issue 08 promises
+an honest read on the two causes they send. Both are real deliverables and both
+must be answered personally within 48 hours. An unanswered reply CTA converts an
+intent signal into proof the sender doesn't read his own inbox.
 
 The diagnostic is mentioned in every issue's footer. It is *the* ask in exactly one.
 
