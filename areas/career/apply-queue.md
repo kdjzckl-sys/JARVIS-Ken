@@ -123,7 +123,7 @@ Jersey argument, but `status: cold`, `priority: low`, `blocked_by: anthony-russo
 
 ### The one-liner to lead with
 
-> Sophomore at Seton Hall who sources M&A deals professionally, runs two companies, and is
+> Sophomore at Seton Hall who has sourced M&A deals professionally, runs two companies, and is
 > applying to cover the New Jersey founder base the NY chapter currently can't see.
 
 ### Resume bullets — use as-is
@@ -133,11 +133,12 @@ Jersey argument, but `status: cold`, `priority: low`, `blocked_by: anthony-russo
   stack myself; run a live qualified pipeline across NJ/NY.
 - **Founder, Alt. Ego** — identity-intelligence platform (Next.js, TypeScript, Node, Supabase).
   Architected and shipped the product end to end; beta targeted 2026.
-- **Investment Banking Intern, Acquisition Network** — M&A deal sourcing across sectors.
-  Screen and qualify targets against investment criteria and build the case for the ones worth
-  a conversation.
-- **Direct field sales, WOW** — carried a quota door to door. Learned to read a buyer in the
-  first thirty seconds and to hear "no" without flinching.
+- **Investment Banking Intern, Acquisition Network** (Oct 2025 – Mar 2026) — M&A deal sourcing
+  across sectors. Screened and qualified 150+ lower middle-market targets against investment
+  criteria and advanced 70+ to pre-LOI.
+- **Business Development Intern (Outbound), WOW Brand** (Jul 2026 – present) — rebuilt guest
+  acquisition from manual prospecting into a systematic process; grew the verified NY
+  small-business owner pool from 61 to 960+, each with a researched outreach packet.
 - **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), class of
   2029 — 3.9 GPA.
 
@@ -145,8 +146,8 @@ Jersey argument, but `status: cold`, `priority: low`, `blocked_by: anthony-russo
 
 > I already do two-thirds of this job, and I want the third part.
 >
-> At Acquisition Network I source M&A targets across sectors — screening businesses against
-> investment criteria and deciding, quickly and with incomplete information, which ones are
+> At Acquisition Network I sourced M&A targets across sectors — screening businesses against
+> investment criteria and deciding, quickly and with incomplete information, which ones were
 > worth someone's time. At Auctus, my AI consulting practice, I spend my week inside small and
 > mid-market operators' actual workflows, so I hear what's broken from the people running it
 > rather than from a landing page. And I built Alt. Ego myself, front to back, which means
@@ -323,8 +324,8 @@ naming first- and second-year students.** That is an invitation, not an omission
 **If any form has a free-text field, paste this:**
 
 > Rising sophomore at Seton Hall in Mathematical Finance (3.9). I build production software —
-> I've architected and shipped a full-stack AI platform end to end — and I source M&A deals at
-> Acquisition Network. I'm looking to understand quantitative trading from the inside before
+> I've architected and shipped a full-stack AI platform end to end — and I sourced M&A deals at
+> Acquisition Network through March 2026. I'm looking to understand quantitative trading from the inside before
 > the internship cycle opens for my class.
 
 *(For Future Founders, swap the last sentence for: "I run Auctus Systems & Ops, an AI consulting
