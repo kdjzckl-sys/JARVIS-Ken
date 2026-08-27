@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-prior-auth-expired-nobody-saw-bb2346",
+  "slug": "your-prior-auth-expired-nobody-saw",
+  "title": "Your prior auth expired. Nobody saw it.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a compliance problem. They had a tracking seam.\nThe care was fine — the authorization renewal dates sat in a spreadsheet nobody checked until the claim came back denied.\n→ @auctussystemsandops (//authgap)",
+  "hashtags": [
+    "#healthcareops",
+    "#dialysis",
+    "#priorauth",
+    "#opsautomation",
+    "#agenticAI"
+  ],
+  "createdAt": "2026-08-27T14:34:33.405Z",
+  "updatedAt": "2026-08-27T14:34:33.405Z"
+}

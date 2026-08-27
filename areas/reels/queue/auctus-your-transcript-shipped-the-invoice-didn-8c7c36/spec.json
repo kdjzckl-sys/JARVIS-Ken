@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your transcript shipped. The invoice didn't.",
+  "stat": {
+    "value": "Shipped ≠ Paid",
+    "label": "Delivered transcripts and billed invoices live in separate systems",
+    "imagePrompt": "dark cinematic overhead of a court reporter's stenography machine and a stack of bound transcripts on a mahogany desk under a single desk lamp, no faces, minimal"
+  },
+  "outro": "Comment the last transcript that shipped before it was billed. I'll send the delivery-to-invoice rule, the billing trigger, and the agent that runs it. (//transcript)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a delivery problem. They had a billing seam.\nThe transcripts shipped on time — the invoice just lived in a different system than the delivery log.\n→ @auctussystemsandops (//transcript)",
+  "hashtags": [
+    "#courtreporting",
+    "#legalops",
+    "#deposition",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

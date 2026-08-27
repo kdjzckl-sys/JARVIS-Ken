@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your equipment came back. The waiver didn't clear.",
+  "stat": {
+    "value": "Returned ≠ Cleared",
+    "label": "Condition photos and waiver billing reconciled after the fact",
+    "imagePrompt": "dark cinematic wide shot of a fenced equipment rental yard at dusk with a single floodlight over a row of returned excavators, no faces, minimal"
+  },
+  "outro": "Comment the last return that sat before the waiver cleared. I'll send the condition-check rule, the waiver trigger, and the agent that runs it. (//waiver)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a damage problem. They had a timing seam.\nThe equipment came back fine — the waiver billing just ran days after the return, not at the counter.\n→ @auctussystemsandops (//waiver)",
+  "hashtags": [
+    "#equipmentrental",
+    "#fieldservice",
+    "#assetmanagement",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-transcript-shipped-the-invoice-didn-8c7c36",
+  "slug": "your-transcript-shipped-the-invoice-didn",
+  "title": "Your transcript shipped. The invoice didn't.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a delivery problem. They had a billing seam.\nThe transcripts shipped on time — the invoice just lived in a different system than the delivery log.\n→ @auctussystemsandops (//transcript)",
+  "hashtags": [
+    "#courtreporting",
+    "#legalops",
+    "#deposition",
+    "#opsautomation",
+    "#agenticAI"
+  ],
+  "createdAt": "2026-08-27T14:35:55.653Z",
+  "updatedAt": "2026-08-27T14:35:55.653Z"
+}
