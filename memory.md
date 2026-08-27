@@ -20,7 +20,7 @@ Long-term continuity. What JARVIS should keep remembering about Kenneth and the 
 Durable facts pulled from Kenneth's ChatGPT saved memory. Conflicts with the starter block were reconciled before saving; stale/ephemeral items were dropped.
 
 - School: **Seton Hall University** (Stillman School of Business), South Orange NJ. **B.S. in Mathematical Finance**, expected class of 2029, GPA 3.8. Hoboken NJ resident; Hoboken High School class of 2025 (prior: HS for Climate Justice 2022–23, St. John's Prep 2021–22). *(Degree confirmed by Kenneth 2026-06-16.)*
-- Languages: English & Spanish fluent; Tamil conversational.
+- Languages: **English (fluent), Tamil (fluent), Spanish (elementary).** *(Corrected by Kenneth 2026-08-27 during the resume rebuild — the 2026-06-16 ChatGPT import had Tamil and Spanish inverted, and the wrong version had been sitting on the resume as "Tamil (Fluent)" with Spanish absent.)*
 - Auctus economics: standard offer is **~$5–6k initial fee + ~$2k/mo retainer**; founded Jan 2026; origin wedge was local Hoboken/Jersey City professional-services + real estate (later scaled to the SMB→enterprise framing in the starter block).
 - Concurrent roles beyond Acquisition Network (IB intern, deal sourcing, Oct 2025–present): **Hall Street Fund / SMIF** (Equity Research Analyst / Portfolio Manager / Freshman Ambassador), **Consult Your Community** (Business Analyst, ex-IMPACT), **Stillman Exchange** (staff writer), **Chess Club captain**.
 - Interests/hobbies beyond training: competitive chess, trumpet, music production, cooking, pool, reading — alongside the known lacrosse/basketball/lifting.

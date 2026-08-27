@@ -1,0 +1,114 @@
+# -*- coding: utf-8 -*-
+"""Content blocks. Every number traces to a file in the JARVIS repo or to
+Kenneth's prior resume. Nothing invented."""
+
+NAME = "Kenneth Lionel"
+CONTACT = "Hoboken, NJ  |  917-703-1115  |  lionelke@shu.edu  |  linkedin.com/in/kenneth-lionel73"
+
+EDU = dict(
+    left="Seton Hall University, Stillman School of Business  |  South Orange, NJ",
+    right="Expected May 2029",
+    sub="Bachelor of Science in Mathematical Finance  |  GPA: 3.9 / 4.0",
+    honors="Business and Service Leadership Scholarship; 2x High School Chess Champion",
+)
+
+AUCTUS = dict(left="Auctus Systems & Ops  |  Hoboken, NJ", right="Jan 2026 – Present", sub="Founder")
+AUCTUS_B = {
+ "full": [
+  "Founded an AI implementation consultancy for NJ/NY small and mid-market businesses, sold on a fixed build fee plus a monthly retainer; closed the first paying client out of a pipeline built entirely in-house.",
+  "Built the outbound engine end to end — sourcing, decision-maker verification, and multi-channel outreach — producing 860+ verified NJ/NY targets and advancing 169 into active outreach.",
+  "Design LLM-assisted workflows that structure unstructured operating data and shorten decision cycles, layering onto the systems clients already run rather than replacing them.",
+ ],
+ "short": [
+  "Founded an AI implementation consultancy for NJ/NY small and mid-market businesses; closed the first paying client from a self-built pipeline of 860+ verified targets.",
+  "Design LLM-assisted workflows that structure unstructured operating data and shorten client decision cycles.",
+ ],
+ "tech": [
+  "Founded an AI implementation consultancy for NJ/NY small and mid-market businesses, sold on a fixed build fee plus a monthly retainer; closed the first paying client out of a pipeline built entirely in-house.",
+  "Architected and shipped the outbound system on Next.js, Node, and Postgres — a multi-agent sourcing, verification, and routing pipeline that has produced 860+ verified targets and moved 169 into active outreach.",
+  "Built a deterministic evidence gate that scores and filters every lead before it can be contacted, plus an intent layer that ranks the pipeline on observed buying signals rather than static firmographics.",
+  "Design LLM-assisted workflows that structure unstructured operating data and shorten decision cycles, layering onto the systems clients already run.",
+ ],
+}
+
+ACQ = dict(left="Acquisition Network  |  Hoboken, NJ", right="Oct 2025 – Present",
+           sub="Investment Banking Intern — Deal Sourcing")
+ACQ_B = {
+ "full": [
+  "Screen 150+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials, working through CIMs, P&Ls, and full financial statements to assess business quality, earnings durability, and acquisition fit.",
+  "Advanced 70+ opportunities to the pre-LOI stage by synthesizing diligence findings, weighing downside and upside drivers, and prioritizing the pipeline against mandate criteria.",
+ ],
+ "deep": [
+  "Screen 150+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials, working through CIMs, P&Ls, and full financial statements to assess business quality, earnings durability, customer concentration, and acquisition fit.",
+  "Advanced 70+ opportunities to the pre-LOI stage by synthesizing diligence findings, weighing downside and upside drivers, and prioritizing the pipeline against mandate criteria.",
+  "Maintain the sector-level view behind sourcing decisions — where fragmentation, succession risk, and multiple spreads make a vertical worth working — and translate it into the week's target list.",
+ ],
+ "short": [
+  "Screen 150+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials via CIMs, P&Ls, and full financial statements; advanced 70+ to the pre-LOI stage.",
+ ],
+}
+
+WOW = dict(left="WOW Brand  |  New York, NY", right="Jul 2026 – Present",
+           sub="Business Development Intern — Outbound")
+WOW_B = {
+ "full": [
+  "Rebuilt guest acquisition from manual prospecting into a systematic sourcing process, growing the verified pool of NY small-business owners from 61 to 960+ — every record carrying a named owner, a direct phone line, and a sourced hook.",
+  "Wrote 960+ individually researched outreach packets (invite email plus call script, each built on a specific detail about that owner's business), replacing a generic-template motion the team ran by hand.",
+ ],
+ "short": [
+  "Rebuilt guest acquisition from manual prospecting into a systematic process, growing the verified NY owner pool from 61 to 960+ with an individually researched outreach packet for each.",
+ ],
+}
+
+ALTEGO = dict(left="Alt. Ego  |  Hoboken, NJ", right="Jan 2026 – Present", sub="Founder")
+ALTEGO_B = {
+ "full": [
+  "Building a consumer identity-intelligence platform organized into three product worlds — self-assessment, structured development, and community — targeting a 2026 beta.",
+  "Own product strategy, AI workflow design, and go-to-market; lead the technical architecture on a Next.js and Postgres stack with an LLM-driven personalization layer.",
+ ],
+ "short": [
+  "Building a consumer identity-intelligence platform (self-assessment, structured development, community) toward a 2026 beta; own product strategy, AI workflow design, and go-to-market.",
+ ],
+}
+
+HSF = dict(left="Hall Street Fund (Student-Managed Investment Fund)  |  South Orange, NJ",
+           right="Aug 2025 – Present",
+           sub="Equity Research Analyst, Portfolio Manager, Freshman Ambassador")
+HSF_B = {
+ "full": [
+  "Produce healthcare-sector equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.",
+  "Develop sector views and support portfolio management alongside improvements to the fund's research process.",
+ ],
+ "markets": [
+  "Produce healthcare-sector equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.",
+  "Develop sector views from company filings, sell-side estimates, and macro data, and defend them against committee challenge.",
+  "Support portfolio management and drive improvements to the fund's research and pitch process.",
+ ],
+ "short": [
+  "Produce healthcare-sector equity research and pitch ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.",
+ ],
+}
+
+STILLMAN = dict(left="Stillman Exchange  |  South Orange, NJ", right="Aug 2025 – Present",
+                sub="Staff Writer")
+STILLMAN_B = {
+ "full": ["Publish equity and macro research on market-moving events, translating corporate and economic developments into concise, thesis-driven analysis."],
+ "markets": ["Publish equity and macro research on market-moving events — rate decisions, earnings, and policy — translating them into concise, thesis-driven analysis on a weekly deadline."],
+}
+
+CYC = dict(left="Consult Your Community  |  South Orange, NJ", right="Aug 2025 – Present",
+           sub="Business Analyst, ex-IMPACT team")
+CYC_B = {
+ "full": ["Structure client analysis and recommendations for the Cramer Connect engagement, turning qualitative findings into clear strategic frameworks and data-informed decisions."],
+}
+
+PROJ = {
+ "p72": ("Point72 Case Study (Oct 2025): ", "Built a three-statement model, DCF, and comparable company analysis on Li Auto Inc. in a four-person team; delivered a Buy-rated pitch grounded in valuation, sensitivity, and risk/reward analysis."),
+ "crowe": ("Crowe National Case Competition (Oct 2025): ", "Developed and presented AuraFlow in a four-person team — full business model, go-to-market strategy, and a $1.1M budget plan."),
+}
+
+SKILLS_TECHNICAL = ("Technical: ", "Financial statement analysis; valuation (DCF, comparable companies, precedent transactions); three-statement modeling; equity research; M&A accretion/dilution; Excel; PowerPoint; AI prompt engineering; LLM workflow design.")
+SKILLS_BUILD = ("Technical: ", "Next.js, React, TypeScript, Node, Postgres/Supabase; multi-agent LLM system design; prompt engineering; API integration; Excel; financial statement analysis and valuation (DCF, comps).")
+CERTS = ("Certifications & Training: ", "Strategy Consulting (BCG); Markets & Securities Services (Citi); Envestnet on Campus; Forage virtual programs — Bank of America Global Markets S&T, Citi Markets Quantitative Analysis, J.P. Morgan Risk Management, CBRE Commercial Real Estate.")
+LANGS = ("Languages: ", "English (fluent), Tamil (fluent), Spanish (elementary).")
+INTERESTS = ("Interests: ", "Basketball, strength training, competitive chess (2x high school champion), trumpet, biographical film, reading in psychology and philosophy, Indian classical dance and music.")
