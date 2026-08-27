@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your prior auth expired. Nobody saw it.",
+  "stat": {
+    "value": "Expired ≠ Caught",
+    "label": "Authorization renewals tracked in a spreadsheet nobody watches",
+    "imagePrompt": "dark cinematic shot of a dialysis clinic reception desk with a stack of insurance authorization forms under a dim overhead light, muted teal and navy tones, no faces, minimal"
+  },
+  "outro": "Comment the last authorization your team caught late. I'll send the renewal-tracking rule, the expiration-alert trigger, and the agent that runs it. (//authgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a compliance problem. They had a tracking seam.\nThe care was fine — the authorization renewal dates sat in a spreadsheet nobody checked until the claim came back denied.\n→ @auctussystemsandops (//authgap)",
+  "hashtags": [
+    "#healthcareops",
+    "#dialysis",
+    "#priorauth",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

@@ -1,11 +1,12 @@
 ---
 area: network
 owner: extro
-last_pass: 2026-08-26
-next_pass: 2026-08-27
+last_pass: 2026-08-27
+next_pass: 2026-08-28
 crm_status: live
-contacts_total: 133  # re-derived from disk 2026-08-26: 134 files = 133 contacts + README. +5 sourced this pass.
-sends_ever: 0        # re-derived from disk 2026-08-26: first_touch "" on 128 of 128 on arrival. SIXTEENTH consecutive pass to record it.
+contacts_total: 138  # re-derived from disk 2026-08-27: 139 files = 138 contacts + README. +5 sourced this pass.
+sends_ever: 0        # re-derived from disk 2026-08-27: first_touch "" on 138 of 138. SEVENTEENTH consecutive pass to record it.
+staged_sends: 81     # CORRECTED 2026-08-27: 86 dated - 5 blocked_by = 81 sendable. Expired-draft deduction = 0 (was 4, all repaired this pass, NOT ~24).
 ---
 
 # Network
