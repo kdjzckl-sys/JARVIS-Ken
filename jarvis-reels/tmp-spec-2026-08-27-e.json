@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your vending restock happened. The payout lagged.",
+  "stat": {
+    "value": "Restocked ≠ Paid",
+    "label": "Restock counts and commission payouts reconciled from two logs",
+    "imagePrompt": "dark cinematic close-up of a vending machine restock cart with coin trays and a clipboard under a flickering fluorescent light in a break room, no faces, minimal"
+  },
+  "outro": "Comment the last restock that beat the payout. I'll send the count-match rule, the payout trigger, and the agent that runs it. (//restock)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a shrinkage problem. They had a matching seam.\nThe machines restocked on schedule — the payout just reconciled against a separate log, days later.\n→ @auctussystemsandops (//restock)",
+  "hashtags": [
+    "#vendingops",
+    "#micromarket",
+    "#retailops",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}
