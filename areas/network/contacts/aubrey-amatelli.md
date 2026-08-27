@@ -74,10 +74,14 @@ invite waits until after 2026-09-15 and gets logged in both CRMs.
 
 ## Touchpoints
 
+- 2026-08-27 — **VARIANT A RETIRED.** Expired 2026-08-21; the durable version ("20 min in the next two weeks") is promoted to primary and the two-branch routing table is gone. **No message text changed.** Seat not re-checked this pass (last first-party check 2026-08-24, held). No contact made.
+
 - 2026-07-28 — Sourced by extro from the Feb 2026 SHU Capital Markets Colloquium speaker list, current seat confirmed on PayRio's own team page. No contact yet.
 - 2026-08-24 — **SEAT RE-VERIFIED first-party, HELD.** `https://payrio.co/meet-the-team/`, retrieved 2026-08-24: **"Founder & CEO"** — verbatim match to this file's `role` field (rendered "Founder and CEO"), unchanged since sourcing on 2026-07-28 (27 days). No contact. Re-checked as #2 on the 2026-08-23 pass's ranked re-verification list (13 overdue seats, `vina-reddy.md` was #1, done 2026-08-24 earlier this same day). Note: the "week of Aug 17" first-touch window in Variant A above expired 2026-08-21 — Variant B is now the only sendable draft; Variant A should not be used.
 
-## Draft — first touch (LinkedIn connection note, send on sight — was 2026-08-03)
+## Draft — first touch, VARIANT A — ⛔ RETIRED 2026-08-27. DO NOT SEND. Kept for the diff only.
+
+> **This variant expired 2026-08-21 and is 6 days dead. Variant B, below, is the send.**
 
 **Channel:** LinkedIn connection request with note. **271 characters** (limit 300) — re-counted from the file bytes 2026-08-24; this file previously recorded 276.
 
@@ -110,7 +114,7 @@ which is a rare thing for an alum to meet.
 **Honesty check:** "You keynoted the Feb colloquium" is verifiable from the
 published agenda and does **not** claim Kenneth attended. Do not upgrade it.
 
-## Draft — first touch, VARIANT B (send only if unsent on 2026-08-14 or later)
+## Draft — first touch — ✅ THE SEND (was "Variant B"; promoted to primary 2026-08-27)
 
 **Channel:** LinkedIn connection request with note. **274 characters** (limit
 300) — re-counted from the file bytes 2026-08-24; this file previously recorded 279 and labelled it machine-counted. It was not.
@@ -123,12 +127,8 @@ in Payments podcast remains **not** a prerequisite.
 reference never decayed — a past event stays past — and the window is now
 relative, so the message cannot name a week that has already gone.
 
-**Which one to send — one rule, no judgement call:**
-
-| Sending on | Send |
-|---|---|
-| **2026-08-10 → 2026-08-13** | **Variant A.** The dated window is the stronger ask while it is still clean |
-| **2026-08-14 onward** | **Variant B.** Never Variant A |
+**No choice remains to make.** Every date from 2026-08-14 onward resolved to this draft, and
+today is 2026-08-27. **This is the only sendable first touch on this file.**
 
 **Evidence:**
 

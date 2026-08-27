@@ -63,13 +63,27 @@ below.
 
 ## Touchpoints
 
+- 2026-08-27 — **PRE-EMPTIVE DURABLE REPAIR — the only file in the sweep whose expiry label was honest.** It correctly recorded hook expiry 2026-10-02 and practical send-by 2026-09-25, and was still on a path to expire; an accurate warning is not a fix. Closing line *"15 min the week of Sept 28"* → *"15 min, most weeks work?"*. **295 ch, `len()`-derived** (was 298). Staged send unchanged at 2026-09-16. Seat not re-checked this pass. No contact made.
+
 - 2026-07-30 — Sourced by extro from Verasoni's own team page (title verbatim) cross-confirmed against Seton Hall's advisory-board announcement (class years, board seat). No contact yet.
 
 ## Draft — first touch (LinkedIn connection note, send 2026-09-16)
 
-**Channel:** LinkedIn connection request with note. **298 characters** (limit 300).
+**Channel:** LinkedIn connection request with note. **295 characters** (limit 300) — derived
+with `len()` against the literal draft string on 2026-08-27, after the closing-line rewrite.
+Was 298 before.
 
-**Hook expiry: 2026-10-02.** The note proposes *"15 min the week of Sept 28"*; that window closes 10-02. Send date 09-16 leaves 12 days' notice — clean. **Practical send-by: 2026-09-25.** After 10-02 the ask names a week already gone.
+✅ **Hook expiry: NONE — repaired 2026-08-27, pre-emptively.** This file was the only one in
+the sweep that had labelled its expiry **honestly**: it recorded 2026-10-02, computed the
+practical send-by at 2026-09-25, and was right on both. **It was still going to expire.** An
+accurate expiry date is a better warning than a false one and it is not a fix — the four
+drafts that died in this CRM died with their expiry dates written correctly in the file above
+them. **The margin here was 36 days rather than the 6 that killed Reddy and Amatelli, which
+buys time and changes nothing else.**
+
+Closing line rewritten *"15 min the week of Sept 28"* → *"15 min, most weeks work?"*. The
+time-box survives, the week does not. **Staged send stays 2026-09-16 and is now a scheduling
+convenience, not a deadline.**
 
 **Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
 audit. Channel re-checked in the same pass — see below.)*
@@ -101,7 +115,7 @@ strictly worse than the LinkedIn note. **And do not guess a verasoni.com address
 member of the Board of Advisors" — so present-tense board membership is
 first-party and the draft's phrasing holds. Do not upgrade him to "Chair.")*
 
-> Abe — Stillman '29, and I run an AI ops consultancy (Auctus) while I'm still on campus. You sit on the Center for Entrepreneurial Studies board and Verasoni serves the mid-market. Agencies keep getting asked to do AI work they don't build. That's the reason I'm writing. 15 min the week of Sept 28?
+> Abe — Stillman '29, and I run an AI ops consultancy (Auctus) while I'm still on campus. You sit on the Center for Entrepreneurial Studies board and Verasoni serves the mid-market. Agencies keep getting asked to do AI work they don't build. That's the reason I'm writing. 15 min, most weeks work?
 
 **Why 2026-09-16:** two weeks after the Gabino Roche touch (09-02). Both were
 sourced off the **same Seton Hall advisory-board page** and both are SHU alumni on

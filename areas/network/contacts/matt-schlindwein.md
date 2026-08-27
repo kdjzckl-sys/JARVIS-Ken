@@ -85,24 +85,35 @@ correctly-diagnosed workflow. Touch one gives, touch two asks.
 
 **Channel:** LinkedIn connection request with note to `https://www.linkedin.com/in/mattschlindwein`.
 
-**281 characters** (limit 300, counted 2026-08-12).
+**278 characters** (limit 300) — derived with `len()` against the literal draft string on
+2026-08-27, after the closing-line rewrite below. Was 281 before the rewrite.
 
 **Evidence:**
 
 - work — "President of Development and Construction, Greek Real Estate Partners" — promoted per the firm's own press release; industrial real estate owner, operator and developer, East Brunswick NJ — https://www.greekrep.com/matt-schlindwein-promoted-to-president-of-development-and-construction/ (retrieved 2026-08-12)
 - role — "2025–2026 President, New Jersey CREDA (Commercial Real Estate Development Association)" — confirmed from his bio on the CREDA Global bio page — https://www.credaglobal.org/about-us/bio-detail-page/?bio=e2812c43-614b-48e4-b05d-990388163902 (retrieved 2026-08-12)
 
-> Kenneth Lionel — Auctus Systems; we help RE developers automate the paper layer. Your development and construction track runs on draw schedules, submittal logs and lease review — all manual today. 15-min call on whether any of that is a real cost for your team? Open week of Sep 8.
+> Kenneth Lionel — Auctus Systems; we help RE developers automate the paper layer. Your development and construction track runs on draw schedules, submittal logs and lease review — all manual today. 15-min call on whether any of that is a real cost for your team? Open most weeks.
 
 **Trade check:** The named pain (draw schedules, submittal logs, lease review) is structural — every NJ industrial developer runs these workflows. The ask is whether any of those are a real cost for his team, not a claim that they are. No assertion of portfolio size, client names, or specific numbers. Quarantine honored.
 
 **Honesty check:** "We help RE developers automate the paper layer" — true. "Development and construction track runs on draw schedules, submittal logs and lease review" — fair characterization of construction-management workflows; not a claim about this firm's specific operations. CREDA not mentioned.
 
-**Hook expiry: NONE.** The named workflows are structural to industrial real estate development; they do not decay.
+⛔ **`Hook expiry: NONE` was FALSE as written, corrected 2026-08-27.** The reasoning was
+half-right: the named workflows *are* structural and do not decay. But the closing line read
+*"Open week of Sep 8"* — **a hard-dated window in a note declared undated**, which would have
+gone wrong the moment the 09-08 send slipped by a week, and 19 sends in this CRM are already
+overdue. The label described the hook and silently ignored the ask. **Rewritten to "Open most
+weeks."**
+
+**Hook expiry: NONE — corrected, and now derived against the literal string.** No month, no
+week, no year in the note. Both halves are durable: the workflows are structural, and the
+availability is relative.
 
 **Prerequisites to send: NONE.** LinkedIn URL confirmed first-party, no pirate overlap, nothing Kenneth needs to look up before sending.
 
-**Staged: 2026-09-08.** Week of Sep 8 is open in the send queue.
+**Staged: 2026-09-08** — and the date is now a queue-scheduling convenience rather than a
+constraint. **If it slips, the note is still correct**, which was not true before this repair.
 
 ## Follow-up trigger
 
@@ -110,12 +121,21 @@ correctly-diagnosed workflow. Touch one gives, touch two asks.
 
 **If he accepts but doesn't reply within 5 days of the connection being accepted**, one follow-up DM:
 
-> Following up once. Same ask: 15 min the week of Sep 22. If automating the paper layer in NJ industrial development is not worth the conversation, say no and I'll close it.
+> Following up once. Same ask: 15 min in the next two weeks. If automating the paper layer in NJ industrial development is not worth the conversation, say no and I'll close it.
 
-**Prerequisites to send follow-up: NONE. Hook expiry (follow-up): NONE.**
+⛔ **Corrected 2026-08-27 — and this one was the worse of the two.** It read *"15 min the week
+of Sep 22."* **This is a reply-triggered message**: it fires only when he accepts the
+connection, on a date Kenneth does not control. If he accepts on 09-24 — entirely plausible —
+the follow-up would have proposed a week already gone. **A reply-triggered draft may not
+contain an absolute date** — the rule earned on `emily-wood.md` Draft 2 and applied to
+`vina-reddy.md`'s follow-up on 2026-08-06. **It was never applied here.**
+
+**Prerequisites to send follow-up: NONE. Hook expiry (follow-up): NONE — now true.**
 
 **If still nothing after the follow-up** — mark `dormant`, next touch no earlier than 2027-02-01 and only on a real trigger (new press release, a mutual introduction, or a named NJ industrial deal).
 
 ## Touchpoints
+
+- 2026-08-27 — **DURABLE REPAIR, two lines, both mislabelled `Hook expiry: NONE`.** Draft 1 closed *"Open week of Sep 8"* → **"Open most weeks"** (278 ch, `len()`-derived, was 281). The accept-triggered follow-up said *"15 min the week of Sep 22"* → **"in the next two weeks"** — that one fires on a date Kenneth does not control, so an absolute date in it was always wrong. Seat not re-checked this pass. `next_touch` unchanged at 2026-09-08, but the note now survives a slip. No contact made.
 
 - 2026-08-11 — Sourced by extro from Greek Real Estate Partners' own leadership page and the New Jersey CREDA officers page, both retrieved first-party. All five gate fields pass. **Entered GATED on `retrieved-channel`; no draft written.** No contact made.

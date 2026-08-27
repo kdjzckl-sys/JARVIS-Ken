@@ -69,12 +69,19 @@ until 2026-09-01 or until extro's touch resolves, whichever is later.** Logged
 in both CRMs. **This collision is closed; it is not an open prerequisite.**
 
 ## Touchpoints
+
+- 2026-08-27 — **VARIANT A RETIRED.** It expired 2026-08-21 and sat on for six days as the file's headline draft, with a routing table above it that had no live branch left. The durable version ("15 min in the next two weeks") is promoted to primary. **No message text changed** — this is a file-state repair so Kenneth cannot reach for the dead one. Seat not re-checked this pass (last first-party check 2026-08-24, held). Still 28 days overdue and still the oldest unsent draft in the CRM. No contact made.
 - 2026-08-26 — **`DEAD HOOK` in the event-decay sweep. Seat and standing both held; the draft's own date window did not.** ✅ The two durable facts are re-confirmed: she serves on the SHU Alumni Board, and she spoke at the 18th Annual Jim & Judy O'Brien Capital Markets Colloquium on **"Women in Wealth: Your Career, Your Story, Your Path?"** (`shu.edu/business/capital-markets-colloquium.html` and `shu.edu/documents/jim-judy-o-brien-capital-markets-colloquium-bios.pdf`, surfaced 2026-08-26; seat last verified first-party 2026-08-24, held). ⛔ **Variant A is expired.** Its hook expiry was **2026-08-21**, five days gone, on a send staged for 2026-07-30 that is now **27 days overdue — the oldest dead draft in the CRM.** **Variant B carries `Hook expiry: NONE` and is the only sendable version.** ⛔ **No fall 2026 colloquium or alumni-board event was retrieved** — nothing new replaces it. No contact made.
 
 - 2026-07-28 — Sourced by extro from the SHU Alumni Board roster, cross-confirmed against the Feb 2026 colloquium speaker list. No contact yet.
 - 2026-08-24 — **SEAT RE-VERIFIED first-party, HELD.** `https://advancement.shu.edu/about/alumni-board.html`, retrieved 2026-08-24: **"Vina (Tailor) Reddy '17 — Associate at BlackRock on the COO team in US Wealth Advisory."** Verbatim match to this file's `role`/`firm` fields, unchanged since sourcing on 2026-07-28 (27 days). Independently corroborated via a public LinkedIn result confirming she still lists BlackRock. No contact. Re-checked because she was named in the 2026-08-19 pass's "22+ days unverified" danger list and had never been re-checked since sourcing.
 
-## Draft — first touch (LinkedIn connection note, send on sight — was 2026-07-30, OVERDUE)
+## Draft — first touch, VARIANT A — ⛔ RETIRED 2026-08-27. DO NOT SEND. Kept for the diff only.
+
+> **This variant expired 2026-08-21 and is 6 days dead. Variant B, below, is the send.**
+> It is no longer presented as a choice: the "which one to send" table that used to govern
+> this file resolved to Variant B on every date from 2026-08-14 onward, so the table has no
+> live branch left. Retiring A removes the last way to reach for it by mistake.
 
 **Channel:** LinkedIn connection request with note. **291 characters** (limit 300).
 
@@ -136,7 +143,7 @@ students is a fair trade — this is the population where a time ask is
 appropriate on touch one. The ask is time-boxed, dated, and scoped to three
 questions so she knows exactly what she's agreeing to.
 
-## Draft — first touch, VARIANT B (send only if unsent on 2026-08-14 or later)
+## Draft — first touch — ✅ THE SEND (was "Variant B"; promoted to primary 2026-08-27)
 
 **Channel:** LinkedIn connection request with note. **294 characters** (limit
 300, machine-counted 2026-08-10).
@@ -150,12 +157,8 @@ that has already passed — standing rule 2, earned on `emily-wood.md` and appli
 to this file's own follow-up on 2026-08-06. **The rule was applied to the
 follow-up and not to the first touch. That inconsistency is now closed.**
 
-**Which one to send — one rule, no judgement call:**
-
-| Sending on | Send |
-|---|---|
-| **2026-08-10 → 2026-08-13** | **Variant A.** A dated, scoped window is a stronger ask and it is still clean |
-| **2026-08-14 onward** | **Variant B.** Never Variant A |
+**No choice remains to make.** Every date from 2026-08-14 onward resolved to this draft, and
+today is 2026-08-27. **This is the only sendable first touch on this file.**
 
 **Evidence:**
 

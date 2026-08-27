@@ -85,6 +85,14 @@ stops needing a cadence at all.
 from Kenneth's **founder** address — *not* his Seton Hall address. This is an
 Auctus approach, not a student one, and the campus tie does no work here.
 
+✅ **Closing line made durable 2026-08-27.** It read *"15 minutes the week of Sept 21 ... the
+fall calendar"* — an absolute window with a **hard** expiry of 2026-09-25, sitting inside a
+draft whose expiry was labelled only **SOFT**. Now *"in the next two weeks ... your programming
+calendar"*: relative, exact at the moment of sending, and it cannot name a week that has
+already passed. *"Fall calendar"* was a second, slower expiry in the same sentence — it stops
+parsing at the end of the term — and is gone too. **Staged send stays 2026-09-09 and is now a
+scheduling convenience rather than a deadline.**
+
 **Hook expiry: SOFT — decays over roughly two months.** The hook is that he is new
 in the seat and still setting an agenda. True in September, thin by December. **If
 unsent by 2026-11-15, cut the "ninety seconds" framing and lead with the workshop
@@ -122,8 +130,8 @@ re-verified 2026-08-24. Nothing to look up, nothing to decode, no platform choic
 > works, you keep running it and I don't need to be on the invite. If it doesn't,
 > your members spent 45 minutes in a room you'd already booked.
 >
-> Open to 15 minutes the week of Sept 21 to see whether it fits the fall
-> calendar?
+> Open to 15 minutes in the next two weeks to see whether it fits your
+> programming calendar?
 >
 > Kenneth Lionel
 > Founder, Auctus Systems & Ops
@@ -157,6 +165,8 @@ not route around him to Curnan or DiMarco** — the staff is six people and he w
 hear about it inside a day.
 
 ## Touchpoints
+
+- 2026-08-27 — **DURABLE REPAIR.** Closing line *"15 minutes the week of Sept 21 ... the fall calendar"* → *"in the next two weeks ... your programming calendar"*. Caught in a re-sweep after this pass's repairs: the file was **eight days old and therefore outside the 14-day sweep window**, which is how a brand-new draft was already carrying a hard 2026-09-25 expiry under a label that said only SOFT. **The defect is being written into new drafts, not just sitting in old ones.** Seat not re-checked this pass (verified first-party 2026-08-24). No contact made.
 
 - 2026-08-24 — Sourced by extro. Seat verified verbatim as **"President & CEO"** on `business.princetonmercerchamber.org/staff`, **re-retrieved independently by extro the same day.** Email address confirmed printed in plaintext. All five gate fields pass, channel retrieved. Staged 2026-09-09. No contact.
 
