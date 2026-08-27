@@ -124,4 +124,5 @@ SKILLS_TECHNICAL = ("Technical: ", "Financial statement analysis; valuation (DCF
 SKILLS_BUILD = ("Technical: ", "Next.js, React, TypeScript, Node, Postgres/Supabase; multi-agent LLM system design; prompt engineering; API integration; Excel; financial statement analysis and valuation (DCF, comps).")
 CERTS = ("Certifications & Training: ", "Strategy Consulting (BCG); Markets & Securities Services (Citi); Envestnet on Campus; Forage virtual programs — Bank of America Global Markets S&T, Citi Markets Quantitative Analysis, J.P. Morgan Risk Management, CBRE Commercial Real Estate.")
 LANGS = ("Languages: ", "English (fluent), Tamil (fluent), Spanish (elementary).")
-INTERESTS = ("Interests: ", "Basketball, strength training, competitive chess (2x high school champion), trumpet, biographical film, reading in psychology and philosophy, Indian classical dance and music.")
+# "2x high school champion" was dropped here — it already appears under Honors & Awards.
+INTERESTS = ("Interests: ", "Basketball, strength training, competitive chess, trumpet, reading in psychology and philosophy, Indian classical dance and music.")

@@ -1,7 +1,7 @@
 ---
 publication: The Bottleneck — Auctus Systems & Ops
 issue: 06
-send date: 2026-11-03 (Tue 07:00 ET)
+send date: 2026-10-06 (Tue 07:00 ET)
 thesis: A federal reporting rule took effect, was vacated nineteen days later, and is on appeal — the operators building the intake step during the pause are the only ones who won't scramble
 the number: 19 days in force — and 41.7% of purchases are cash
 segments: full list (176)

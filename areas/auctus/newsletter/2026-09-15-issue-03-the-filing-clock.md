@@ -1,7 +1,7 @@
 ---
 publication: The Bottleneck — Auctus Systems & Ops
 issue: 03
-send date: 2026-09-23 (Tue 07:00 ET)
+send date: 2026-09-15 (Tue 07:00 ET)
 thesis: The automatable work is the work with a date and a penalty; nobody sells software for it because the rules are hyper-local
 the number: June 30 in Hoboken, April 1 in New Brunswick, 100+ ordinances statewide
 segments: HOT/WARM (70) + cold batches 1–2 (~60)

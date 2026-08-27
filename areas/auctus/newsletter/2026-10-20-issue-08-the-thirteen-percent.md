@@ -1,7 +1,7 @@
 ---
 publication: The Bottleneck — Auctus Systems & Ops
 issue: 08
-send date: 2026-12-01 (Tue 07:00 ET)
+send date: 2026-10-20 (Tue 07:00 ET)
 thesis: One file in eight settles late, and the published cause explains only half of it — the unexplained half is a handoff inside your own shop that nobody owns
 the number: 13% delayed, 7% explained
 segments: full list (176)

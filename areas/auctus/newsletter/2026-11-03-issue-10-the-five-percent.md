@@ -1,7 +1,7 @@
 ---
 publication: The Bottleneck — Auctus Systems & Ops
 issue: 10
-send date: 2027-01-05 (Tue 07:00 ET) — deliberately skips Tue 2026-12-29
+send date: 2026-11-03 (Tue 07:00 ET)
 thesis: The projects that worked share three traits, all three are process choices rather than technology choices, and the diagnostic is those three traits sold as a week
 the number: 5% — and the three things they did
 segments: full list (176 + whatever LinkedIn has added)
@@ -12,11 +12,10 @@ arc: 2 (issues 06–10) — closes both arcs
 
 # Issue 10 — The 5%
 
-**Send-date note:** the biweekly Tuesday after 2026-12-15 is **2026-12-29** — dead
-week between the holidays, the worst B2B send of the year, and a poor place to put
-the only price in ten issues. Skip it silently (per the cadence rule: skip, don't
-apologise) and send **2027-01-05**. Twenty-one days instead of fourteen, landing on
-the first working Tuesday of the year, when the budget question is already open.
+**Send-date note:** under the weekly cadence this lands **2026-11-03** — ten
+consecutive Tuesdays from 09-01, no gaps, no holiday collisions. The run finishes
+before Thanksgiving, which is the right place for it: the ask goes out while the
+year still has a quarter left to act in, not into a December inbox.
 
 ---
 

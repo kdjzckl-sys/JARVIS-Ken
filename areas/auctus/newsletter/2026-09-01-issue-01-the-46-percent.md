@@ -1,7 +1,7 @@
 ---
 publication: The Bottleneck — Auctus Systems & Ops
 issue: 01
-date: 2026-08-26
+date: 2026-09-01
 thesis: Adoption is universal, impact is not; the gap is content vs. workflow
 audience: NJ/NY-metro real-estate operators — brokers of record, property managers, title and mortgage shops
 variants: COLD (never engaged) · HOT (contacted, replied, or met)

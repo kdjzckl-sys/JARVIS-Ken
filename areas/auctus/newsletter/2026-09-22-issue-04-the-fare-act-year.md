@@ -1,7 +1,7 @@
 ---
 publication: The Bottleneck — Auctus Systems & Ops
 issue: 04
-send date: 2026-10-07 (Tue 07:00 ET)
+send date: 2026-09-22 (Tue 07:00 ET)
 thesis: Regulation is a workflow event, not a catastrophe — the operators who rebuilt process fastest took the volume
 the number: $5,454 saved upfront, leases +22% YoY, rents +1.1%
 segments: HOT/WARM (70) + cold batches 1–3 (~90)

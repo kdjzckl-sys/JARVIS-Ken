@@ -1,7 +1,7 @@
 ---
 publication: The Bottleneck — Auctus Systems & Ops
 issue: 07
-send date: 2026-11-17 (Tue 07:00 ET)
+send date: 2026-10-13 (Tue 07:00 ET)
 thesis: The fraud got better at writing faster than the closing process got better at verifying; the only control that still works is a boring step nobody has written down
 the number: $275.1 million, 12,368 complaints — and 86%
 segments: full list (176)

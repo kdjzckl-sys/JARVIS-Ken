@@ -45,21 +45,30 @@ two issues.
 
 ## Cadence
 
-**Every other Tuesday, 7:00am ET.** Twenty weeks of runway across the ten issues
-below — two arcs of five.
+**Every Tuesday, 7:00am ET.** Ten consecutive Tuesdays: **2026-09-01 through
+2026-11-03**. No gaps, no holiday collisions, the run finishing before
+Thanksgiving.
 
-> **Open defect — the arc-1 dates are Wednesdays.** `2026-08-26` is a Wednesday, as
-> are `09-09`, `09-23`, `10-07` and `10-21`. All five files say "Tue 07:00 ET." The
-> correct Tuesdays for that run are **08-25, 09-08, 09-22, 10-06, 10-20**. Two ways
-> out: shift the five dates back one day (frontmatter + filenames + this table), or
-> change the promise to Wednesday and leave them. Kenneth's call — it decides what
-> day the brand owns. **Arc 2 below is written on real Tuesdays**, which means
-> whichever way arc 1 goes, the two arcs must be reconciled before Issue 06 sends.
+Weekly, decided 2026-08-27, superseding the biweekly plan. The original objection
+to weekly was that a solo founder carrying a course load can't sustain it and a
+weekly that decays to monthly reads as a business that stalled. **That objection
+doesn't apply to this run, because all ten issues are already written.** Weekly
+only compresses the calendar; it asks for no additional drafting.
 
-Biweekly is the honest number for a solo founder carrying a full course load. A
-weekly that slips to monthly reads as a business that stalled. Ship the five, then
-decide whether to continue at that pace — and if you skip, skip silently and send
-the next one on schedule rather than apologizing for the gap.
+It applies fully from **Issue 11 onward**. Ten weeks of shipping builds an
+expectation, and the first missed Tuesday after a perfect run is more visible than
+never having promised weekly at all. The arc-3 decision (below) is therefore also
+a cadence decision — and dropping back to biweekly at Issue 11 is a legitimate
+answer, provided it's decided rather than discovered.
+
+**Dates are real Tuesdays.** An earlier version of this file dated arc 1 to
+Wednesdays (`08-26`, `09-09`, `09-23`, `10-07`, `10-21`) while promising Tuesday.
+Fixed 2026-08-27: every file renamed and re-dated. Verify with `date -d <date> +%A`
+before adding any issue — the day the brand owns is a promise in the header of the
+index page.
+
+If a Tuesday is ever missed, skip it silently and send the next one on schedule.
+Never apologise for the gap in the copy.
 
 ## Segmentation — one issue, two openers
 
@@ -147,6 +156,13 @@ value, because that is how the list grows.
 - **Warm the domain.** Issue 01 goes to the 70 hot/warm only. Add cold in batches
   of ~25–30 from Issue 02 onward. A domain with no send history that opens with 176
   cold messages gets filtered before anyone reads a word.
+- **Weekly halves the warm-up runway — do not compress the batches to compensate.**
+  Domain reputation warms on elapsed days and volume-per-day, not on issue numbers.
+  Under biweekly, the ramp to the full 176 took ten weeks; weekly reaches it in
+  five. Keep the batch size at 25–30 and let the full list arrive at Issue 05
+  rather than Issue 03. If bounces or spam complaints appear at any step, hold the
+  batch size flat for an extra week — a filtered domain costs more than a slow ramp,
+  and the 176 are the only real addresses this business has.
 - **Role addresses get the COLD body only.** A shared inbox has no prior conversation
   to reference, so the warm opener is nonsense there.
 - **CAN-SPAM:** physical address and one-click unsubscribe in the footer of every
@@ -156,11 +172,11 @@ value, because that is how the list grows.
 
 | # | Send | Title | The number | Thesis | CTA rung |
 |---|---|---|---|---|---|
-| 01 | 08-26 | The 46% | 46% report no impact | Adoption is universal, impact is not — the split is content vs. workflow | Self-test |
-| 02 | 09-09 | The 45 Hours | 45 hrs/transaction, 30 on paperwork | The admin load per file is fixed while sides per agent fall | Self-test |
-| 03 | 09-23 | The Filing Clock | June 30, and 100+ ordinances | The deadlines with penalties attached are the automatable work | Reply |
-| 04 | 10-07 | The FARE Act Year | $5,454 saved, leases +22% | A law nobody could stop became an advantage for whoever adapted first | Reply |
-| 05 | 10-21 | Shadow AI | 90% vs 40% | Your staff already deployed AI; you just don't govern it | Diagnostic |
+| 01 | 09-01 | The 46% | 46% report no impact | Adoption is universal, impact is not — the split is content vs. workflow | Self-test |
+| 02 | 09-08 | The 45 Hours | 45 hrs/transaction, 30 on paperwork | The admin load per file is fixed while sides per agent fall | Self-test |
+| 03 | 09-15 | The Filing Clock | June 30, and 100+ ordinances | The deadlines with penalties attached are the automatable work | Reply |
+| 04 | 09-22 | The FARE Act Year | $5,454 saved, leases +22% | A law nobody could stop became an advantage for whoever adapted first | Reply |
+| 05 | 09-29 | Shadow AI | 90% vs 40% | Your staff already deployed AI; you just don't govern it | Diagnostic |
 
 The arc: **diagnosis → cost → local trigger → proof it pays → the decision.**
 Read in order they build one argument. Read alone each stands up.
@@ -169,21 +185,15 @@ Read in order they build one argument. Read alone each stands up.
 
 | # | Send | Title | The number | Thesis | CTA rung |
 |---|---|---|---|---|---|
-| 06 | 11-03 | Nineteen Days | 19 days in force; 41.7% cash | A federal rule took effect, was vacated, and is on appeal — build the intake step during the pause | Self-test |
-| 07 | 11-17 | The $275 Million | $275.1M / 12,368 files; 86% by wire | The fraud writes better than your process verifies; "we always call" is a habit, not a control | Self-test |
-| 08 | 12-01 | The 13% | 13% delayed, 7% explained | The unexplained half of every late settlement is a handoff nobody owns | Reply |
-| 09 | 12-15 | The 71% | 71%; 33% against 17% | Your people use a different tool than the one you pay for, and get double the gain from it | Reply |
-| 10 | **2027-01-05** | The 5% | 5%, and the three traits | The projects that worked shared three process choices, none of them technological | Diagnostic |
+| 06 | 10-06 | Nineteen Days | 19 days in force; 41.7% cash | A federal rule took effect, was vacated, and is on appeal — build the intake step during the pause | Self-test |
+| 07 | 10-13 | The $275 Million | $275.1M / 12,368 files; 86% by wire | The fraud writes better than your process verifies; "we always call" is a habit, not a control | Self-test |
+| 08 | 10-20 | The 13% | 13% delayed, 7% explained | The unexplained half of every late settlement is a handoff nobody owns | Reply |
+| 09 | 10-27 | The 71% | 71%; 33% against 17% | Your people use a different tool than the one you pay for, and get double the gain from it | Reply |
+| 10 | 11-03 | The 5% | 5%, and the three traits | The projects that worked shared three process choices, none of them technological | Diagnostic |
 
 The arc: **new obligation → new threat → chronic defect → why your last fix failed
 → the decision.** Arc 1 argues the bottleneck is real. Arc 2 argues that knowing
 where it is has never been the hard part.
-
-**Issue 10 deliberately skips Tuesday 2026-12-29** — dead week between the
-holidays, the worst B2B send of the year, and the worst possible place to put the
-only price in ten issues. Twenty-one days instead of fourteen, landing on the
-first working Tuesday of 2027 with the budget question already open. Skip silently;
-do not apologise for the gap in the copy.
 
 **Every arc-2 issue goes to the full list.** The domain warm-up finished during
 arc 1 — by Issue 05 all 176 were receiving. No batching from 06 onward, plus
@@ -195,7 +205,7 @@ IC3 2025 report, NAR's monthly RCI, the Inman Intel Index, Zylo's 2026 index, AT
 Q1 2026. Each issue file carries its own `## Sources` block with dates and sample
 sizes. **Two figures are live and must be re-pulled at send time:** the RCI
 delayed-settlement share (Issue 08, published monthly) and the FinCEN appellate
-posture (Issue 06 — a Fifth Circuit ruling before 11-03 rewrites that issue
+posture (Issue 06 — a Fifth Circuit ruling before 10-06 rewrites that issue
 entirely, and turns the held-back penalty figures into the lede).
 
 ## Running it

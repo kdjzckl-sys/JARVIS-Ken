@@ -100,3 +100,4 @@ One line per run. Format: `YYYY-MM-DD | <campaign / topic> | platform | angle pi
 --- | slug: context-from-jarviswikirawagentschairman2026-08
 - 2026-08-26 16:46 | [Context from JARVIS/wiki/raw/agents/chairman/2026-08-26-executive-brief.md]
 --- | slug: context-from-jarviswikirawagentschairman2026-08
+- 2026-08-27 10:49 | [Context from JARVIS/wiki/raw/agents/spotter/2026-08-24-sureflow-diff-liam-ottle | slug: context-from-jarviswikirawagentsspotter2026-08-2

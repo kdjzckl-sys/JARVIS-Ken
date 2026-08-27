@@ -1,7 +1,7 @@
 ---
 publication: The Bottleneck — Auctus Systems & Ops
 issue: 02
-send date: 2026-09-09 (Tue 07:00 ET)
+send date: 2026-09-08 (Tue 07:00 ET)
 thesis: Admin hours per file are fixed while sides per agent fall — the paperwork share of the job is rising
 the number: 45 hours per transaction, 30 of them paperwork
 segments: HOT/WARM (70) + first cold batch (~30)

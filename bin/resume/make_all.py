@@ -27,7 +27,9 @@ def skills(r, technical, include_interests=True):
 
 # ---------------------------------------------------------------- MASTER
 def master():
-    r = Resume(body_pt=10, name_pt=20, head_pt=11)
+    # 9.5pt: the Finance Office entry + a two-bullet Alt. Ego pushed this to 2 pages at 10pt,
+    # spilling only the last four lines. Structure is Kenneth's call, so the size gives way.
+    r = Resume(body_pt=9.5, name_pt=19, head_pt=10.5)
     r.header(C.NAME, C.CONTACT)
     education(r)
     r.section("Internships & Part-Time Experience")
