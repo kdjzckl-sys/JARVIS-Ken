@@ -240,3 +240,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-28 00:56] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-08-27-njny-ib-pe.md (turns=13, cost=$61.2468)
 [2026-08-28 01:08] extro FAILED — API max_turns: max_turns
 [2026-08-28 02:42] bmw SKIPPED — daily budget $8 hit (today: $61.24678275)
+[2026-08-28T05:05:42] [P0] chairman escalation — jarvis: Hermes Day 31: Midas + Pagani + BMW all Unknown agent -- Alt. Ego content chain dead, Auctus sourcing halted  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-27-executive-brief.md
+[2026-08-28T05:05:54] [P1] chairman escalation — auctus: BHS Woodhold: call Richard (551-655-4130) and send proposal TODAY -- 9d since warm conversation, only meeting in pipeline  Brief: JARVIS/wiki/raw/agents/rolls/2026-08-27-auctus-rollup.md
+[2026-08-28T05:05:55] [P1] chairman escalation — auctus: BMW IB/PE brief landed (25 verified leads) -- Blue Wolf CFO 8wks in seat (212) 488-1340 is the same-day touch; Kenneth's M&A internship is the credibility opener  Brief: JARVIS/wiki/raw/agents/bmw/2026-08-27-njny-ib-pe.md
+[2026-08-28T05:06:06] [P1] chairman escalation — auctus: Log Stanton ACV (call 917-536-8257 / email info@stantonrealtors.com) -- first close ever, pipeline math is meaningless without the price; then queue case study to Aston  Brief: JARVIS/wiki/raw/agents/rolls/2026-08-27-auctus-rollup.md
+[2026-08-28T05:06:06] [P1] chairman escalation — auctus: Post 'Who Signs It' Angle 1 to LinkedIn -- paste-ready, no prereqs, has been ready 6 days (Aston 2026-08-22)  Brief: JARVIS/wiki/raw/agents/aston/2026-08-22-nj-c19-who-signs-it.md
