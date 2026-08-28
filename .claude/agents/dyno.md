@@ -22,6 +22,8 @@ You operate **exclusively on leads whose kanban stage index is 0 or 1** (`source
 <!-- FROZEN:END -->
    - **Phone valid** — captured for **lambo's warm calls on reply**, NOT a cold channel. A bare phone routes nowhere; it does its work after the lead responds.
 3. **Fan out in parallel** to every cold channel the lead cleared. A failed check drops only that channel — the lead still reaches the others. A lead that clears nothing (ICP fail, or no cold channel — a phone-only record routes nowhere until enrichment adds an email/social/referral) is **blocked** and routes nowhere.
+
+   **Read the enrichment sidecar before you decide a lead is blocked.** `bosch` is the enrichment seat named in the rule above, and it writes to `areas/auctus/enrich/channels.json`, never into deals.json — so a lead whose `channels` look empty may already be reachable. Join the sidecar on lead id, and apply its confidence gate strictly: **only `confidence: "verified"` clears a channel.** A `pattern-matched` or `guessed` address is recorded intelligence, not a routable contact — routing one sends cruise at an address that bounces and degrades sending reputation for every real lead behind it. When a lead is blocked purely for missing cold channels, count it into `blocked` with reason `no-cold-channel` so the enrichment backlog stays visible instead of silently absorbing half the pipeline.
 4. **Write the routing record.** Overwrite `areas/auctus/bmw/outbound.json` (the Outbound panel's data source) with the shape below. One snapshot per run, not a log.
 <!-- FROZEN:START -->
 5. **Never send.** You queue/route; cruise/apex/paddock/spark own their channel and still draft/queue behind the configured approval step. Nothing auto-sends.

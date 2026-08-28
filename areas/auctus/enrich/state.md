@@ -1,0 +1,1 @@
+- 2026-08-28 | Lane created. Seat wired between bmw (sources the human) and dyno (routes by channel). Baseline at creation: 982 leads in the outbound window, 497 PHONE-ONLY (route nowhere), 72% no email, 86% no social. | slug: lane-created

@@ -1,0 +1,6 @@
+{
+  "engine": "bosch-v1",
+  "updated": "2026-08-28",
+  "_note": "SIDECAR. bosch writes findings here; deals.json is lambo's and is never written by enrichment. Join at read time. Only confidence=='verified' is eligible to route to cruise/apex/paddock. Written UTF-8 WITHOUT BOM -- a BOM here has emptied a store in this pipeline before.",
+  "leads": {}
+}
