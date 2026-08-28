@@ -25,6 +25,23 @@ interface WindowState {
   reason: string;
 }
 
+interface StatBucket {
+  key: string;
+  raw_key: number;
+  dials: number;
+  connects: number;
+  rate: number;
+  basis: "prior" | "blended" | "observed";
+}
+interface DialStats {
+  n_calls: number;
+  maturity: string;
+  by_hour: StatBucket[];
+  by_day: StatBucket[];
+  by_attempt: StatBucket[];
+  recommend: { hours: string[]; days: string[]; basis: string };
+}
+
 type ScriptState =
   | { status: "idle" }
   | { status: "loading" }
@@ -56,6 +73,8 @@ export function DialConsole() {
   const [busy, setBusy] = useState(false);
   const [showKeys, setShowKeys] = useState(false);
   const [filter, setFilter] = useState<"" | "fresh" | "callbacks">("");
+  const [stats, setStats] = useState<DialStats | null>(null);
+  const [best, setBest] = useState<{ dials: number; meetings: number }>({ dials: 0, meetings: 0 });
 
   // Session counters — the only honest measure of whether this is working.
   const [stat, setStat] = useState({ dials: 0, connects: 0, meetings: 0 });
@@ -95,6 +114,41 @@ export function DialConsole() {
   useEffect(() => {
     void loadQueue();
   }, [loadQueue]);
+
+  // Learning layer. Fetched once per session — the priors and the tape do not
+  // move mid-hour, and re-polling it would be noise.
+  useEffect(() => {
+    fetch("/api/dial/stats", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => d.ok && setStats(d.stats))
+      .catch(() => {});
+  }, []);
+
+  // Personal records. PUTPAD ranks you against other callers; solo, the only
+  // honest leaderboard is you against your own best day. Stored per-browser.
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("auctus.dial.best");
+      if (raw) setBest(JSON.parse(raw));
+    } catch {
+      /* private window / blocked storage — records are a nicety, not state */
+    }
+  }, []);
+  useEffect(() => {
+    if (stat.dials === 0) return;
+    const next = {
+      dials: Math.max(best.dials, stat.dials),
+      meetings: Math.max(best.meetings, stat.meetings),
+    };
+    if (next.dials !== best.dials || next.meetings !== best.meetings) {
+      setBest(next);
+      try {
+        localStorage.setItem("auctus.dial.best", JSON.stringify(next));
+      } catch {
+        /* ignore */
+      }
+    }
+  }, [stat, best]);
 
   // Re-check the calling window every minute so the block engages on its own at
   // 21:00 rather than only on reload.
@@ -242,6 +296,18 @@ export function DialConsole() {
     [stat],
   );
 
+  // What the learning layer says about the hour Kenneth is actually in. This is
+  // the PUTPAD-style coaching surface: not "dial more", but "this specific hour
+  // converts at X, and here is whether that is your data or a published prior".
+  const hourCoach = useMemo(() => {
+    if (!stats || !win) return null;
+    const b = stats.by_hour.find((h) => h.raw_key === win.hour);
+    if (!b) return null;
+    const ranked = [...stats.by_hour].sort((x, y) => y.rate - x.rate);
+    const rank = ranked.findIndex((h) => h.raw_key === win.hour) + 1;
+    return { bucket: b, rank, of: ranked.length, top: ranked[0] };
+  }, [stats, win]);
+
   const script = current ? scripts[current.id] : undefined;
 
   if (loading) {
@@ -256,8 +322,12 @@ export function DialConsole() {
         <span className="text-slate-400">
           {cursor + 1} of {queue.length} loaded · {totalEligible} eligible
         </span>
-        <span className="ml-auto flex gap-4 tabular-nums">
-          <Stat label="dials" value={String(stat.dials)} />
+        <span className="ml-auto flex items-center gap-4 tabular-nums">
+          <span className="flex items-baseline gap-1">
+            <span className="text-2xl font-bold text-emerald-400">{stat.dials}</span>
+            <span className="text-[10px] uppercase tracking-wide text-slate-500">live dials</span>
+          </span>
+          <Stat label="best day" value={String(best.dials)} />
           <Stat label="dials/hr" value={rates.dialsPerHour.toFixed(1)} />
           <Stat
             label="connect"
@@ -272,6 +342,45 @@ export function DialConsole() {
       )}
       {win && win.callable && win.reason && <Banner tone="warn">{win.reason}</Banner>}
       {err && <Banner tone="block">{err}</Banner>}
+
+      {hourCoach && (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-slate-800 px-6 py-2 text-xs">
+          <span className="text-slate-500">This hour</span>
+          <span
+            className={`font-semibold ${
+              hourCoach.rank <= 3 ? "text-emerald-400" : hourCoach.rank >= 9 ? "text-rose-400" : "text-amber-400"
+            }`}
+          >
+            {(hourCoach.bucket.rate * 100).toFixed(0)}% connect
+          </span>
+          <span className="text-slate-500">
+            rank {hourCoach.rank}/{hourCoach.of} · best is {hourCoach.top.key} at{" "}
+            {(hourCoach.top.rate * 100).toFixed(0)}%
+          </span>
+          <span
+            className={`rounded border px-1.5 py-0.5 ${
+              hourCoach.bucket.basis === "observed"
+                ? "border-emerald-500/40 text-emerald-300"
+                : hourCoach.bucket.basis === "blended"
+                  ? "border-amber-500/40 text-amber-300"
+                  : "border-slate-600 text-slate-400"
+            }`}
+            title={
+              hourCoach.bucket.basis === "prior"
+                ? "No calls logged in this hour yet — this is a published B2B benchmark, not your data."
+                : `${hourCoach.bucket.dials} of your own calls in this hour.`
+            }
+          >
+            {hourCoach.bucket.basis}
+            {hourCoach.bucket.dials > 0 ? ` · n=${hourCoach.bucket.dials}` : ""}
+          </span>
+          {stats && stats.n_calls === 0 && (
+            <span className="text-slate-500">
+              — nothing learned yet; every number here is a benchmark until you log calls.
+            </span>
+          )}
+        </div>
+      )}
 
       <div className="flex flex-wrap gap-2 px-6 py-3">
         {(["", "fresh", "callbacks"] as const).map((f) => (

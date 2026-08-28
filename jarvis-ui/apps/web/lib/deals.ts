@@ -779,7 +779,13 @@ export async function logCall(
         toStage,
         csvCell(deal.acv),
         csvCell(deal.source),
-        csvCell(`[${outcome.dispositionKey}] ${detail} · via /dial`),
+        // `t=HH:MM` is the hour-of-day the call was placed, in ET. The log's
+        // `date` column is date-only, and hour-of-day is the single most
+        // actionable thing the learning layer can learn (published B2B data puts
+        // the best and worst hours ~2x apart). Rather than widen the 8-column
+        // schema every reader depends on, the time rides in the note where
+        // bin/dial/learn.py parses it.
+        csvCell(`[${outcome.dispositionKey}] t=${etHourMinute()} ${detail} · via /dial`),
       ].join(",") + "\n";
     let existing = "";
     try {
@@ -809,6 +815,18 @@ export async function logCall(
   deal.updated = today();
   await writeDeals(key, file);
   return deal;
+}
+
+/** HH:MM in America/New_York — the called party's clock, per the NJ/NY footprint. */
+function etHourMinute(): string {
+  const p = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(new Date());
+  const g = (t: string) => p.find((x) => x.type === t)?.value ?? "00";
+  return `${g("hour")}:${g("minute")}`;
 }
 
 /** YYYY-MM-DD, n days out. Local-noon anchored so DST can't shift the date. */
