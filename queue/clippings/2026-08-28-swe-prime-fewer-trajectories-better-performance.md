@@ -2,7 +2,7 @@
 source_id: 2026-08-28-swe-prime-fewer-trajectories-better-performance
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-28-swe-prime-fewer-trajectories-better-performance.md
 queued: 2026-08-28 08:29:40
-status: pending
+status: ingested
 ---
 
 # Brief: SWE-Prime trajectory filtering outperforms full-data SFT
