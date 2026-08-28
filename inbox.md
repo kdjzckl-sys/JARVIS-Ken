@@ -257,3 +257,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-08-28 08:09] clipping ingested (auto): **Do Language Models Follow Occam's Razor? An Evaluation of Parsimony in Inductive and Abductive Reasoning**
 - [2026-08-28 08:16] [CLIP-DEFER] **Learning to Predict, Discover, and Reason in High-Dimensional Event Sequences** -- brief at queue/clippings/2026-08-28-learning-to-predict-discover-and-reason-in-high-dimensional.md
 [2026-08-28 08:20] aston SKIPPED — daily budget $30 hit (today: $69.03214365)
+- [2026-08-28 08:18] clipping ingested (auto): **RedEvoAgent: Automatic Red-Teaming Agent with Experience-Driven Skill Evolution**

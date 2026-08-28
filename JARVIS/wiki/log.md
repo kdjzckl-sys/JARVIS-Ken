@@ -4,6 +4,17 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-08-28] ingest | SWE-Prime: Fewer Trajectories, Better Performance (arXiv:2608.27449)
+
+- New source page: `pages/sources/2026-08-28-swe-prime-fewer-trajectories-better-performance.md`
+- New entity stub: `pages/entities/swe-bench.md` (canonical coding-agent benchmark; SWE-Bench Verified + SWE-Bench Pro; evaluation surface for [[repository-level-code-generation]])
+- Updated `pages/concepts/anchored-supervised-fine-tuning.md` (second source added; SWE-Prime section added — segment-level loss masking as the data-minimal SFT mechanism; [[swe-bench]] added to Connections; last_updated → 2026-08-28)
+- Updated `pages/concepts/repository-level-code-generation.md` (third source added; SWE-Prime section added — SFT training-data quality as third axis alongside retrieval (ProjAgent) and verification (Vero); [[swe-bench]] and new source added to Connections; last_updated → 2026-08-28)
+- Updated `pages/entities/auctus-systems-and-ops.md` (source added to frontmatter; Auctus delivery surface #31 comment added — trajectory+segment quality filtering over raw dataset size)
+- Updated `pages/entities/jarvis.md` (source added to frontmatter)
+- Updated `index.md` (new source row at top of Sources section; new entity row for [[swe-bench]] in Entities section)
+- Connection check: source → [[auctus-systems-and-ops]] (entity, 1 hop) ✓; source → [[jarvis]] (entity, 1 hop) ✓; source → [[swe-bench]] (entity, 1 hop) ✓; [[swe-bench]] → [[auctus-systems-and-ops]] (entity, 1 hop) ✓; [[swe-bench]] → [[jarvis]] (entity, 1 hop) ✓; [[anchored-supervised-fine-tuning]] → [[auctus-systems-and-ops]] ✓; [[repository-level-code-generation]] → [[auctus-systems-and-ops]] ✓. §4a satisfied. No orphans.
+
 ## [2026-08-28] ingest | RedEvoAgent: Automatic Red-Teaming Agent with Experience-Driven Skill Evolution (arXiv:2608.27439)
 
 - New source page: `pages/sources/2026-08-28-redevoagent-automatic-red-teaming-agent-with-experience-driv.md`

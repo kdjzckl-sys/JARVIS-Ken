@@ -3,9 +3,10 @@ title: Repository-Level Code Generation
 type: concept
 created: 2026-07-10
 last_updated: 2026-08-14
-sources: [2026-07-10-projagent-procedural-similarity-retrieval-for-repository-lev, 2026-08-14-vero-can-ai-agents-build-formally-verified-software-reposito]
-tags: [ai-coding-agents, retrieval, repository, code-generation]
+sources: [2026-07-10-projagent-procedural-similarity-retrieval-for-repository-lev, 2026-08-14-vero-can-ai-agents-build-formally-verified-software-reposito, 2026-08-28-swe-prime-fewer-trajectories-better-performance]
+tags: [ai-coding-agents, retrieval, repository, code-generation, sft, swe-bench]
 status: stub
+last_updated: 2026-08-28
 ---
 
 # Repository-Level Code Generation
@@ -39,10 +40,25 @@ Extends repository-level code generation to the harder setting of **joint implem
 # TODO: source needed
 Full paper (arXiv:2607.08691) — abstract only ingested; quantitative results vs. baselines, ablations, REPOCOD dataset details need full-text read. Also: full paper (arXiv:2608.13522) for Vero — model-specific results, per-domain breakdowns, and audit mechanism details need full-text read.
 
+## SWE-Prime: SFT training-data quality for SWE-Bench (arXiv:2608.27449)
+
+Third source for this concept; orthogonal axis — SFT training data quality rather than retrieval or verification.
+
+[[swe-bench]] (SWE-Bench Pro and SWE-Bench Verified) is the primary evaluation surface for repository-level coding agent research. SWE-Prime's finding that a 10% quality-filtered trajectory subset outperforms the full resolved dataset (+12.2% Pro / +24.2% Verified) establishes a new lever: **training data quality filtering is a higher-leverage investment than dataset size** for SWE-Bench performance. This is complementary to ProjAgent's retrieval-side improvement and Vero's verification-side extension — together they bound the current capability envelope:
+
+1. **Retrieval side** (ProjAgent): better context assembly improves generation quality
+2. **Verification side** (Vero): even with good context, joint implementation+proof synthesis is hard (27/43 instances solved)
+3. **Training-data side** (SWE-Prime): better SFT supervision via segment-level filtering raises the SWE-Bench ceiling
+
+Abstract only — base model, architecture, per-segment ablations not reported in clipping.
+
 ## Connections
 
 - [[jarvis]] — primary deployment environment for coding agents this pattern applies to
-- [[auctus-systems-and-ops]] — Stark/Ultron coding agents build repository-scale deliverables for clients
+- [[auctus-systems-and-ops]] — Stark/Ultron coding agents build repository-scale deliverables for clients; SWE-Prime informs fine-tuning practice (Auctus delivery surface #31)
+- [[swe-bench]] — the canonical evaluation surface for this concept; new entity stub spun from 2026-08-28 ingest
+- [[anchored-supervised-fine-tuning]] — parent concept for the data-minimal SFT direction; SWE-Prime is a second data point
 - [[verified-code-generation]] — child concept; Vero extends this page's scope from unverified to verified code generation
 - [[2026-07-10-projagent-procedural-similarity-retrieval-for-repository-lev]] — founding source
 - [[2026-08-14-vero-can-ai-agents-build-formally-verified-software-reposito]] — second source; first benchmark for repository-level verified code generation
+- [[2026-08-28-swe-prime-fewer-trajectories-better-performance]] — third source; SFT training-data quality lever for SWE-Bench

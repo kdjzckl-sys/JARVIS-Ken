@@ -2,7 +2,7 @@
 source_id: 2026-08-28-redevoagent-automatic-red-teaming-agent-with-experience-driv
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-28-redevoagent-automatic-red-teaming-agent-with-experience-driv.md
 queued: 2026-08-28 08:18:47
-status: pending
+status: ingested
 ---
 
 # Brief: Adaptive Red-Teaming via Skill Evolution
