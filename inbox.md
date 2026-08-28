@@ -239,3 +239,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-08-27 20:43] clipping ingested (auto): **When Do Supervised UQ Ensembles Improve LLM Hallucination Detection? A Robustness Study**
 [2026-08-28 00:56] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-08-27-njny-ib-pe.md (turns=13, cost=$61.2468)
 [2026-08-28 01:08] extro FAILED — API max_turns: max_turns
+[2026-08-28 02:42] bmw SKIPPED — daily budget $8 hit (today: $61.24678275)
