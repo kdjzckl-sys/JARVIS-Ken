@@ -12,6 +12,7 @@
  */
 import { readDealsWithActivity, callAttemptsById } from "@/lib/deals";
 import { buildQueue, callingWindow, pipelineKeyOrDefault } from "@/lib/dialer";
+import { readEnrichment } from "@/lib/enrichment";
 
 export const dynamic = "force-dynamic";
 
@@ -29,18 +30,27 @@ export async function GET(req: Request) {
   try {
     const file = await readDealsWithActivity(key);
     const attempts = await callAttemptsById(key, file.deals);
+    // Join the bosch sidecar so a harvested number actually reaches the console.
+    // Enrichment never writes deals.json, so this read is the ONLY path from a
+    // recovered phone to a dialable lead.
+    const enriched = await readEnrichment();
+    const phones = new Map(
+      [...enriched].flatMap(([id, e]) =>
+        e.phone ? [[id, { value: e.phone.value, confidence: e.phone.confidence }] as const] : [],
+      ),
+    );
     const queue = buildQueue(file.deals, todayISO(), attempts, {
       freshOnly: filter === "fresh",
       callbacksOnly: filter === "callbacks",
       includeCorporate,
       limit,
-    });
+    }, phones);
 
     // The unfiltered total matters on screen: if the queue is 12 long, the answer
     // to "more calls per hour" is a bigger list, not a faster console.
-    const totalEligible = buildQueue(file.deals, todayISO(), attempts, {
-      includeCorporate,
-    }).length;
+    const all = buildQueue(file.deals, todayISO(), attempts, { includeCorporate }, phones);
+    const totalEligible = all.length;
+    const fromEnrichment = all.filter((t) => t.phoneSource === "enrichment").length;
 
     return Response.json({
       ok: true,
@@ -49,6 +59,7 @@ export async function GET(req: Request) {
       queue,
       returned: queue.length,
       totalEligible,
+      fromEnrichment,
     });
   } catch (err) {
     return Response.json(

@@ -27,10 +27,10 @@ the pipeline and emits a work queue. bosch does the finding; lambo owns
 deals.json; this file owns neither.
 
 USAGE
-  python bin/enrich/queue.py                     # top 25, human-readable
-  python bin/enrich/queue.py --limit 50 --json   # machine-readable for an agent
-  python bin/enrich/queue.py --gap email         # only leads missing an email
-  python bin/enrich/queue.py --stats             # pipeline-wide reachability read
+  python bin/enrich/gaps.py                     # top 25, human-readable
+  python bin/enrich/gaps.py --limit 50 --json   # machine-readable for an agent
+  python bin/enrich/gaps.py --gap email         # only leads missing an email
+  python bin/enrich/gaps.py --stats             # pipeline-wide reachability read
 """
 from __future__ import annotations
 
@@ -140,7 +140,11 @@ def assess(deal: dict, enriched: dict):
     has_social = bool(ch.get("linkedin") or pch.get("linkedin")
                       or ch.get("instagram") or ch.get("x") or ch.get("twitter"))
     has_referral = bool(ch.get("referral") or pch.get("referral"))
-    has_phone = bool(str(ch.get("phone") or "").strip())
+    # A harvested phone counts. phones.py writes it to the sidecar and never to
+    # deals.json, so reading only the deal record would keep calling a lead
+    # "phone-only unreachable" after we already found its number.
+    side_phone = (pch.get("phone") or {}).get("value", "")
+    has_phone = bool(str(ch.get("phone") or "").strip() or str(side_phone).strip())
 
     gaps = []
     if not has_email:
@@ -228,7 +232,7 @@ def main() -> int:
     rows = rows[: args.limit]
 
     if args.as_json:
-        json.dump({"generated_by": "bin/enrich/queue.py", "count": len(rows),
+        json.dump({"generated_by": "bin/enrich/gaps.py", "count": len(rows),
                    "queue": rows}, sys.stdout, indent=1)
         print()
         return 0

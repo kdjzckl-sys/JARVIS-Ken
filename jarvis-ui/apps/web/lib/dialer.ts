@@ -138,6 +138,9 @@ export interface CallTarget {
   phone: string;
   phoneDisplay: string;
   phoneConfidence: PhoneConfidence;
+  /** Where the number came from — surfaced so a harvested number is never
+   *  mistaken for one bmw verified by hand. */
+  phoneSource: "pipeline" | "enrichment";
   rank: number;
   band: string;
   score: number;
@@ -182,6 +185,13 @@ export function buildQueue(
   today: string,
   attemptsById: Map<string, number>,
   opts: QueueOptions = {},
+  /**
+   * Enrichment sidecar: lead id -> a dialable number bosch harvested. deals.json
+   * is never written by enrichment, so without this join a recovered number is
+   * invisible to the console and the work was wasted. Accepts `verified` and
+   * `main-line`; the acceptance rule lives in lib/enrichment.ts.
+   */
+  enrichedPhones: Map<string, { value: string; confidence: string }> = new Map(),
 ): CallTarget[] {
   const stages = PIPELINES.auctus.stages;
   const stageIndex = new Map(stages.map((s, i) => [s.key, i]));
@@ -189,8 +199,13 @@ export function buildQueue(
 
   const out: CallTarget[] = [];
   for (const deal of deals) {
-    const phone = normalizePhone((deal.channels || {}).phone || "");
+    const enriched = enrichedPhones.get(deal.id);
+    // deals.json wins when it has one — it is the human-curated store. The
+    // sidecar only fills a genuine hole.
+    const ownPhone = normalizePhone((deal.channels || {}).phone || "");
+    const phone = ownPhone || normalizePhone(enriched?.value || "");
     if (!phone) continue;
+    const usedEnriched = !ownPhone;
     if (deal.qual?.disqualified) continue;
     if (DO_NOT_CONTACT.test(`${deal.notes || ""} ${deal.next_action || ""}`)) continue;
     if (String(deal.source || "").startsWith("enterprise:")) continue;
@@ -211,7 +226,13 @@ export function buildQueue(
       stage: deal.stage,
       phone,
       phoneDisplay: formatPhone(phone),
-      phoneConfidence: phoneConfidence(deal),
+      // A number that came from the sidecar carries the sidecar's own honest
+      // label (a contact-page number is `main-line`, not a DM direct dial) —
+      // not the deal-notes heuristic, which knows nothing about it.
+      phoneConfidence: usedEnriched
+        ? ((enriched?.confidence as PhoneConfidence) ?? "main-line")
+        : phoneConfidence(deal),
+      phoneSource: usedEnriched ? "enrichment" : "pipeline",
       rank: autoPriorityScore(deal, today),
       band: deal.qual?.band || "cold",
       score: deal.qual?.score ?? 0,

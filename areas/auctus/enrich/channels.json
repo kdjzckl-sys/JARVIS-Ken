@@ -2,5 +2,366 @@
   "engine": "bosch-v1",
   "updated": "2026-08-28",
   "_note": "SIDECAR. bosch writes findings here; deals.json is lambo's and is never written by enrichment. Join at read time. Only confidence=='verified' is eligible to route to cruise/apex/paddock. Written UTF-8 WITHOUT BOM -- a BOM here has emptied a store in this pipeline before.",
-  "leads": {}
+  "leads": {
+    "donovan-realty-development-inc": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(201) 960-9835",
+          "confidence": "main-line",
+          "method": "read from firm site — tel: link on the firm's own page",
+          "sources": [
+            "https://donovanrealtygroup.com/contact"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "hallmark-real-estate-services-inc": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(201) 392-8200",
+          "confidence": "main-line",
+          "method": "read from firm site — tel: link on the firm's own page",
+          "sources": [
+            "https://hallmarkrealestateservices.net/about"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "the-chen-agency-port-imperial-real-estate-studio": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(201) 346-8888",
+          "confidence": "main-line",
+          "method": "read from firm site — tel: link on the firm's own page",
+          "sources": [
+            "https://chenagency.com/contact"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "corner-property-management": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(973) 376-3925",
+          "confidence": "main-line",
+          "method": "read from firm site — tel: link on the firm's own page",
+          "sources": [
+            "https://cp-management.com/contact"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "rem-residential": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(212) 260-8060",
+          "confidence": "main-line",
+          "method": "read from firm site — NJ/NY number on the firm's contact page",
+          "sources": [
+            "https://remny.com/contact"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "reliant-title-agency": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(732) 580-5536",
+          "confidence": "main-line",
+          "method": "read from firm site — NJ/NY number on the firm's contact page",
+          "sources": [
+            "https://www.nj.gov/dobi/division_insurance/titlesearch/registry.html"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "kislak-company": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(732) 750-3000",
+          "confidence": "main-line",
+          "method": "read from firm site — NJ/NY number on the firm's contact page",
+          "sources": [
+            "https://kislakrealty.com/contact-us"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "gebroe-hammer-associates": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(973) 994-4500",
+          "confidence": "main-line",
+          "method": "read from firm site — tel: link on the firm's own page",
+          "sources": [
+            "https://gebroehammer.com/contact"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "levin-management-corporation": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(908) 755-2401",
+          "confidence": "main-line",
+          "method": "read from firm site — NJ/NY number on the firm's contact page",
+          "sources": [
+            "https://levinmgt.com/contact"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "welco-realty-inc": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(914) 576-7500",
+          "confidence": "main-line",
+          "method": "read from firm site — NJ/NY number on the firm's contact page",
+          "sources": [
+            "https://welcorealty.com/contact"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "nai-james-e-hanson": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(201) 488-5800",
+          "confidence": "guessed",
+          "method": "read from firm site, but NOT reproducible on re-fetch 2026-08-28 — the cited URL now redirects to a JS-rendered page serving no phone. Demoted so it cannot route; re-verify by hand before dialing.",
+          "sources": [
+            "https://naihanson.com/contact"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "the-boutique-real-estate-group": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(201) 433-5500",
+          "confidence": "main-line",
+          "method": "read from firm site — tel: link on the firm's own page",
+          "sources": [
+            "https://boutiquerealty.com/"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "henry-j-austin-health-center": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(609) 278-5900",
+          "confidence": "main-line",
+          "method": "read from firm site — tel: link on the firm's own page",
+          "sources": [
+            "https://henryjaustin.org/contact"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "vanguard-medical-group": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(973) 696-6687",
+          "confidence": "main-line",
+          "method": "read from firm site — NJ/NY number on the firm's contact page",
+          "sources": [
+            "https://vanguardmedgroup.com/contact"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "saint-james-health-inc": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(973) 789-8111",
+          "confidence": "main-line",
+          "method": "read from firm site — NJ/NY number on the firm's contact page",
+          "sources": [
+            "https://saintjameshealth.com/contact"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "chemed-health-center": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(732) 364-6666",
+          "confidence": "main-line",
+          "method": "read from firm site — tel: link on the firm's own page",
+          "sources": [
+            "https://chemedhealth.org/contact"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "completecare-health-network": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(856) 451-4700",
+          "confidence": "main-line",
+          "method": "read from firm site — NJ/NY number on the firm's contact page",
+          "sources": [
+            "https://completecarenj.org/contact"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "monmouth-family-health-center": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(732) 923-7100",
+          "confidence": "main-line",
+          "method": "read from firm site — tel: link on the firm's own page",
+          "sources": [
+            "https://mfhcnj.org/contact"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "mem-property-management": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(201) 798-1080",
+          "confidence": "main-line",
+          "method": "read from firm site — tel: link on the firm's own page",
+          "sources": [
+            "https://memproperty.com/contact"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "mile-square-property-management": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(201) 356-7320",
+          "confidence": "main-line",
+          "method": "read from firm site — NJ/NY number on the firm's contact page",
+          "sources": [
+            "https://www.milesquarepm.com/"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "sjp-properties": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(212) 335-2200",
+          "confidence": "main-line",
+          "method": "read from firm site — tel: link on the firm's own page",
+          "sources": [
+            "https://sjpproperties.com/clients/hoboken-nj/"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "provident-legacy-realtors-musharbash-i": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(201) 401-6567",
+          "confidence": "main-line",
+          "method": "read from firm site — tel: link on the firm's own page",
+          "sources": [
+            "https://issa.providentlegacyrealtors.com/"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "the-sutherlin-group": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(551) 998-8485",
+          "confidence": "main-line",
+          "method": "read from firm site — tel: link on the firm's own page",
+          "sources": [
+            "https://sutherlingroup.com/"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "town-title-agency": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(201) 996-1099",
+          "confidence": "main-line",
+          "method": "read from firm site — tel: link on the firm's own page",
+          "sources": [
+            "https://towntitle.us/"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    }
+  }
 }

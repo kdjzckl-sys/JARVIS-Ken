@@ -20,7 +20,7 @@ If the argument is empty, default to the top 25 by queue rank. Never ask Kenneth
 1. **Read the pipeline first, before any model work.** This is Class C and free:
 
    ```
-   python bin/enrich/queue.py --stats
+   python bin/enrich/gaps.py --stats
    ```
 
    Report the reachability read as the opening line — how many leads are in the outbound window, how many are PHONE-ONLY and therefore route nowhere today. That number is the whole justification for the run; if it isn't moving across runs, say so plainly.
