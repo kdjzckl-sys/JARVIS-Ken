@@ -2,7 +2,7 @@
 source_id: 2026-08-28-do-language-models-follow-occams-razor-an-evaluation-of-pars
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-28-do-language-models-follow-occams-razor-an-evaluation-of-pars.md
 queued: 2026-08-28 08:09:31
-status: pending
+status: ingested
 ---
 
 # Brief: Occam's Razor in LLM Reasoning

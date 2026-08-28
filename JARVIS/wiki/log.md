@@ -4,6 +4,16 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-08-28] ingest | RedEvoAgent: Automatic Red-Teaming Agent with Experience-Driven Skill Evolution (arXiv:2608.27439)
+
+- New source page: `pages/sources/2026-08-28-redevoagent-automatic-red-teaming-agent-with-experience-driv.md`
+- New concept stub: `pages/concepts/agentic-red-teaming.md` (automated adversarial testing of LLM execution harnesses; experience-driven skill evolution via tool-effectiveness profiling + DTA + validation ratchet; D43 in [[agentic-evaluation]]; Auctus delivery surface #30)
+- Updated `pages/concepts/agentic-evaluation.md` (source added to frontmatter; D43 section added — experience-driven red-teaming of agentic execution harnesses; paper #105 in JARVIS cluster)
+- Updated `pages/entities/auctus-systems-and-ops.md` (source added to frontmatter; Auctus delivery surface #30 comment added — agentic red-teaming with evolving skills required for any multi-agent client build deployed in a tool-execution harness; static jailbreak batteries insufficient)
+- Updated `pages/entities/jarvis.md` (source added to frontmatter)
+- Updated `index.md` (new source row at top of Sources section; new concept row at top of Concepts section)
+- Connection check: source → [[auctus-systems-and-ops]] (entity, 1 hop) ✓; source → [[jarvis]] (entity, 1 hop) ✓; [[agentic-red-teaming]] → [[auctus-systems-and-ops]] (entity, 1 hop) ✓; [[agentic-red-teaming]] → [[jarvis]] (entity, 1 hop) ✓. §4a satisfied. No orphans.
+
 ## [2026-08-28] ingest | Do Language Models Follow Occam's Razor? An Evaluation of Parsimony in Inductive and Abductive Reasoning (arXiv:2509.03345)
 
 - New source page: `pages/sources/2026-08-28-do-language-models-follow-occams-razor-an-evaluation-of-pars.md`
