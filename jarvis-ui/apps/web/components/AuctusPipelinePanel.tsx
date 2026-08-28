@@ -36,9 +36,14 @@ export function AuctusPipelinePanel() {
         <span className="cmd-head flex items-center gap-2">
           <span className="live-dot" /> Ops · Auctus
         </span>
-        <Link href="/pipeline" className="text-[10px] uppercase tracking-wide2 text-[var(--text-dim)] hover:text-accent">
-          pipeline ›
-        </Link>
+        <span className="flex items-center gap-3">
+          <Link href="/dial" className="text-[10px] uppercase tracking-wide2 text-[var(--text-dim)] hover:text-accent">
+            dial ›
+          </Link>
+          <Link href="/pipeline" className="text-[10px] uppercase tracking-wide2 text-[var(--text-dim)] hover:text-accent">
+            pipeline ›
+          </Link>
+        </span>
       </div>
       {!board.hasData ? (
         <span className="text-[11px] text-[var(--text-faint)]">no pipeline data yet</span>

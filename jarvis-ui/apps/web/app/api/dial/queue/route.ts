@@ -1,0 +1,59 @@
+/**
+ * GET /api/dial/queue — the ranked call order for the speed-dial console.
+ *
+ * Read-only and deterministic: no model, no key, no cost. Same deals in, same
+ * order out. Unguarded like the board's other read routes; it changes nothing.
+ *
+ * Query params:
+ *   limit=40            how many to hand the console (it prefetches ahead)
+ *   filter=fresh        never-dialed only
+ *   filter=callbacks    previously dialed only
+ *   includeCorporate=1  override the company-owned-office exclusion
+ */
+import { readDealsWithActivity, callAttemptsById } from "@/lib/deals";
+import { buildQueue, callingWindow, pipelineKeyOrDefault } from "@/lib/dialer";
+
+export const dynamic = "force-dynamic";
+
+function todayISO(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+export async function GET(req: Request) {
+  const url = new URL(req.url);
+  const key = pipelineKeyOrDefault(url.searchParams.get("pipeline"));
+  const limit = Math.min(200, Math.max(1, Number(url.searchParams.get("limit")) || 40));
+  const filter = url.searchParams.get("filter") || "";
+  const includeCorporate = url.searchParams.get("includeCorporate") === "1";
+
+  try {
+    const file = await readDealsWithActivity(key);
+    const attempts = await callAttemptsById(key, file.deals);
+    const queue = buildQueue(file.deals, todayISO(), attempts, {
+      freshOnly: filter === "fresh",
+      callbacksOnly: filter === "callbacks",
+      includeCorporate,
+      limit,
+    });
+
+    // The unfiltered total matters on screen: if the queue is 12 long, the answer
+    // to "more calls per hour" is a bigger list, not a faster console.
+    const totalEligible = buildQueue(file.deals, todayISO(), attempts, {
+      includeCorporate,
+    }).length;
+
+    return Response.json({
+      ok: true,
+      pipeline: key,
+      window: callingWindow(),
+      queue,
+      returned: queue.length,
+      totalEligible,
+    });
+  } catch (err) {
+    return Response.json(
+      { ok: false, error: `Could not build the call queue: ${(err as Error).message}` },
+      { status: 500 },
+    );
+  }
+}

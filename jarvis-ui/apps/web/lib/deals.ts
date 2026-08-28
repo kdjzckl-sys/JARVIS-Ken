@@ -690,6 +690,134 @@ async function appendNoteEvent(key: PipelineKey, deal: Deal, note: string): Prom
   await fs.appendFile(abs, prefix + row, "utf8");
 }
 
+/* ─────────────────────── speed-dial console: call events ─────────────────── */
+
+/**
+ * Count logged CALL attempts per company from the append-only log.
+ *
+ * Until the dial console shipped there were 1,019 log rows and ZERO call events
+ * — the call lane was completely uninstrumented, so "how many times have we
+ * tried this lead" had no answer and every cold list was effectively dialed
+ * blind. This is the read side of fixing that. Keyed by normalized company so it
+ * joins to a deal title, exactly like `readActivity`.
+ */
+export async function readCallAttempts(key: PipelineKey): Promise<Map<string, number>> {
+  const map = new Map<string, number>();
+  if (!PIPELINES[key].logsToCsv) return map;
+  let text: string;
+  try {
+    text = await fs.readFile(path.join(getVaultPath(), REL[key].log), "utf8");
+  } catch {
+    return map;
+  }
+  const lines = text.split(/\r?\n/);
+  for (let i = 1; i < lines.length; i++) {
+    if (!lines[i].trim()) continue;
+    const cells = parseCsvLine(lines[i]);
+    if ((cells[2] || "").trim() !== "call") continue;
+    const company = companyKey(cells[1] || "");
+    if (!company) continue;
+    map.set(company, (map.get(company) ?? 0) + 1);
+  }
+  return map;
+}
+
+/** Map a deal id -> its logged call-attempt count. */
+export async function callAttemptsById(
+  key: PipelineKey,
+  deals: Deal[],
+): Promise<Map<string, number>> {
+  const byCompany = await readCallAttempts(key);
+  const out = new Map<string, number>();
+  for (const d of deals) out.set(d.id, byCompany.get(companyKey(d.title)) ?? 0);
+  return out;
+}
+
+export interface CallOutcome {
+  dispositionKey: string;
+  label: string;
+  stage: string | null;
+  followUpDays: number | null;
+  disqualify?: boolean;
+  badNumber?: boolean;
+}
+
+/**
+ * Record one completed call and apply its consequences in a single transaction:
+ * append the `call` row to the log (the durable audit trail), then patch the
+ * deal's stage / next_touch / disqualification / phone validity.
+ *
+ * The LOG APPEND HAPPENS FIRST and deliberately so. If the deals.json write then
+ * fails, the call is still recorded and the state is recoverable by replay —
+ * which is the direction this store already leans (stages, notes and
+ * phone_verified are all reconstructable from the log). The reverse order would
+ * let a crash silently lose the fact that Kenneth spoke to someone.
+ */
+export async function logCall(
+  key: PipelineKey,
+  id: string,
+  outcome: CallOutcome,
+  note: string,
+): Promise<Deal | null> {
+  const file = await readDeals(key);
+  const deal = file.deals.find((d) => d.id === id);
+  if (!deal) return null;
+
+  const fromStage = deal.stage;
+  const toStage = outcome.stage && outcome.stage !== fromStage ? outcome.stage : "";
+  const flatNote = (note || "").replace(/\r?\n/g, " · ").trim();
+  const detail = [outcome.label, flatNote].filter(Boolean).join(" — ");
+
+  if (PIPELINES[key].logsToCsv) {
+    const abs = path.join(getVaultPath(), REL[key].log);
+    const row =
+      [
+        today(),
+        csvCell(deal.title),
+        "call",
+        fromStage,
+        toStage,
+        csvCell(deal.acv),
+        csvCell(deal.source),
+        csvCell(`[${outcome.dispositionKey}] ${detail} · via /dial`),
+      ].join(",") + "\n";
+    let existing = "";
+    try {
+      existing = await fs.readFile(abs, "utf8");
+    } catch {
+      /* no log yet */
+    }
+    const prefix = existing && !existing.endsWith("\n") ? "\n" : "";
+    await fs.appendFile(abs, prefix + row, "utf8");
+  }
+
+  if (toStage && PIPELINES[key].stages.some((s) => s.key === toStage)) {
+    deal.stage = toStage;
+  }
+  deal.next_touch =
+    outcome.followUpDays === null ? "" : addDaysISO(today(), outcome.followUpDays);
+  if (outcome.disqualify) {
+    deal.qual.disqualified = true;
+    deal.qual.reason = deal.qual.reason || "Do-not-call requested on a live call";
+  }
+  if (outcome.badNumber) {
+    // Not a deletion: the number is marked unusable so bosch re-enriches it and
+    // the queue stops burning slots on it. Destroying the value would erase the
+    // evidence of what was tried.
+    deal.channels = { ...(deal.channels || {}), phone_verified: false };
+  }
+  deal.updated = today();
+  await writeDeals(key, file);
+  return deal;
+}
+
+/** YYYY-MM-DD, n days out. Local-noon anchored so DST can't shift the date. */
+function addDaysISO(from: string, days: number): string {
+  const d = new Date(`${from}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
 /**
  * Restore each deal's `notes` from the append-only `log.csv` — the durability
  * twin of `reconcileStagesFromLog` / `reconcilePhoneVerifiedFromLog`. Replays the

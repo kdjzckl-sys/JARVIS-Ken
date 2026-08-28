@@ -1,18 +1,18 @@
 {
-  "updated": "2026-08-28T15:30:05.125Z",
+  "updated": "2026-08-28T17:30:04.572Z",
   "window": {
     "stages": [
       "sourced",
       "contacted"
     ],
-    "leads_in_window": 995
+    "leads_in_window": 994
   },
-  "verified": 282,
+  "verified": 281,
   "blocked": 713,
   "handed_to_lambo": 0,
   "routed": {
     "cruise": {
-      "count": 239,
+      "count": 238,
       "leads": [
         "bond-new-york",
         "core-real-estate",
@@ -13617,23 +13617,6 @@
     },
     {
       "lead_id": "atlantic-westchester-inc",
-      "checks": {
-        "icp": "pass",
-        "email": "pass",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "efk-group",
       "checks": {
         "icp": "pass",
         "email": "pass",
