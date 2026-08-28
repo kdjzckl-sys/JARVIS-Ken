@@ -51,12 +51,12 @@ ISSUES = [
         card="Adoption in real estate is effectively finished and half the users report no impact at all. The reason is visible in what the industry actually bought it for — and one industry over, the same eighteen months produced the opposite result.",
     ),
     dict(
-        n=2, slug="the-45-hours", date="2026-09-08", read=6,
-        title="The 45 Hours",
-        h1="Nine sides.<br><em>405 hours.</em>",
-        standfirst="A transaction is a fixed 45 hours of work, 30 of it paperwork. Sides per agent are falling and the hours per file are not — so the admin load per dollar earned rises in a slow year, exactly when nobody can afford it.",
-        blurb="NAR puts a residential transaction at 45 hours, 30 of them paperwork. Nine sides is 405 hours a year. The hours per file don't fall when the market does.",
-        card="A transaction is a fixed 45 hours of work, 30 of it paperwork. The typical agent closed nine sides last year, down from ten. Sides fall; hours per file don't — so the admin load per dollar earned rises in a slow year, exactly when nobody can afford it.",
+        n=2, slug="the-179", date="2026-09-08", read=6,
+        title="The 179",
+        h1="179 tasks.<br>59 after somebody <em>says yes.</em>",
+        standfirst="NAR publishes a numbered list of every task an agent may perform in a transaction. The numbering says something the total doesn't — and the count per file doesn't fall when sides per agent do.",
+        blurb="NAR's own list runs to 179 numbered tasks. Items 121 to 179 — fifty-nine of them — happen after the contract is already signed.",
+        card="NAR publishes a numbered list of every task an agent may perform in a residential transaction. Items 121 to 179 — fifty-nine of them — happen after somebody already said yes. The typical Realtor closed nine sides last year, down from ten. Sides fall; the list doesn't.",
     ),
     dict(
         n=3, slug="the-filing-clock", date="2026-09-15", read=7,
@@ -99,12 +99,12 @@ ISSUES = [
         card="The FBI logged 12,368 real estate fraud complaints and $275.1 million in losses last year. Business email compromise came second across all internet crime at $3.04 billion, 86% of it moving by wire. The old advice was to spot the red flags. That advice is dead, and what replaces it is a step most shops have never written down.",
     ),
     dict(
-        n=8, slug="the-13-percent", date="2026-10-20", read=6,
-        title="The 13%",
-        h1="One file in eight settles late.<br>Half of it has <em>no published cause.</em>",
-        standfirst="NAR asks the same question every month and the answer barely moves. It breaks out one reason and stops. The unexplained half is not the market — it is a handoff inside your own shop that nobody owns.",
-        blurb="Around 13% of contracts settle late every month. NAR attributes about 7% to appraisals and publishes no cause for the rest.",
-        card="NAR asks the same question every month and gets the same answer: around 13% of contracts settle late. It breaks out one cause — appraisals, about 7% — and publishes nothing for the rest. That unexplained half isn't the market. It's a handoff nobody owns, and it repeats.",
+        n=8, slug="the-12-percent", date="2026-10-20", read=6,
+        title="The 12%",
+        h1="One file in eight settles late.<br>Appraisals explain <em>six of a hundred.</em>",
+        standfirst="NAR asks the same question every month, measures exactly one cause, and that cause accounts for six percent of the delays. The unexplained ninety-four percent is a handoff inside your own shop that nobody owns.",
+        blurb="12% of contracts settle late. NAR's one published cause explains 6% of those delays — read the denominator — and nothing accounts for the rest.",
+        card="NAR asks the same question every month and gets the same answer: around 12% of contracts settle late. It measures exactly one cause, and read carefully, that cause explains six delays in every hundred. Nothing accounts for the other ninety-four. That isn't the market — it's a handoff nobody owns.",
     ),
     dict(
         n=9, slug="the-71-percent", date="2026-10-27", read=6,
@@ -194,7 +194,15 @@ def render_issue(iss, published, prev_iss, next_pub):
     body = (BODIES / f"{iss['n']:02d}-{iss['slug']}.html").read_text(encoding="utf-8").strip()
 
     banner = ""
-    if not published:
+    if iss.get("hold"):
+        banner = f"""
+<div class="callout">
+  <span class="label">On hold &mdash; failed source audit</span>
+  <p>This issue does <strong>not</strong> publish on its date. It failed the source audit of 2026-08-27 and is blocked in the build until it is rewritten.</p>
+  <p><strong>Reason:</strong> {esc(iss['hold'])}</p>
+</div>
+"""
+    elif not published:
         banner = f"""
 <div class="callout">
   <span class="label">Not published yet</span>
@@ -321,6 +329,8 @@ def render_hub(pub, sched, preview_links=False):
         tag = "a" if preview_links else "div"
         href = f' href="/newsletter/{iss["slug"]}"' if preview_links else ""
         note = " &middot; preview" if preview_links else ""
+        if iss.get("hold"):
+            note = " &middot; ON HOLD" + (" &middot; preview" if preview_links else "")
         parts.append(f"""    <{tag} class="sched-item"{href}>
       <span class="when"><span class="num">Issue {iss['n']:02d} &middot; scheduled{note}</span>{short_date(iss['date'])}</span>
       <span>
@@ -497,7 +507,12 @@ def main():
         sys.exit(f"site repo not found: {SITE}")
     OUT.mkdir(parents=True, exist_ok=True)
 
-    pub = [i for i in ISSUES if args.all_published or d(i["date"]) <= today]
+    held = [i for i in ISSUES if i.get("hold")]
+    # A held issue NEVER publishes, whatever its date says and whatever flags are
+    # passed. Source audit failures are the one thing that must not be overridable
+    # from a scheduled job - see areas/auctus/newsletter/FACT-CHECK.md.
+    pub = [i for i in ISSUES
+           if not i.get("hold") and (args.all_published or d(i["date"]) <= today)]
     sched = [i for i in ISSUES if i not in pub]
 
     for idx, iss in enumerate(ISSUES):
@@ -513,11 +528,17 @@ def main():
     n = update_sitemap(pub)
 
     print(f"rendered {len(ISSUES)} issues -> {OUT}")
+    if held:
+        print(f"  ON HOLD:   {len(held)}  " + ", ".join(f"{i['n']:02d}" for i in held)
+              + "   (blocked from publishing regardless of date)")
+        for i in held:
+            print(f"    {i['n']:02d} {i['title']}: {i['hold'][:90]}")
     print(f"  published: {len(pub)}  " + (", ".join(f"{i['n']:02d}" for i in pub) or "none"))
     print(f"  scheduled: {len(sched)}  " + (", ".join(f"{i['n']:02d}@{i['date']}" for i in sched) or "none"))
     print(f"  sitemap:   {n} newsletter urls")
-    if sched:
-        nxt = sched[0]
+    upcoming = [i for i in sched if not i.get("hold")]
+    if upcoming:
+        nxt = upcoming[0]
         print(f"\nnext up: Issue {nxt['n']:02d} \u2014 {nxt['title']} \u2014 {long_date(nxt['date'])}")
     if args.all_published:
         print("\n!! --all-published: every issue rendered as live. Do NOT commit this output.")

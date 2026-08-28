@@ -58,8 +58,57 @@ $global:JarvisAgentRegistry = @(
         At             = "06:00"
         MaxInputTokens = 500000
         MaxTurns       = 20   # capped 2026-06-12 (was 30) - bound runaway lead-gen cost (hit ~$9/run at 30)
+        # $8/day sub-budget carved OUT of the shared $JarvisDailyBudgetUsd pool,
+        # added 2026-08-27 alongside the nightly vertical rotation below. It is on
+        # THIS entry, not that one, and the placement is load-bearing: _runner.ps1
+        # resolves a multi-task agent with `Select-Object -First 1`, so the FIRST
+        # bmw entry governs Model, budget and MaxTurns for EVERY bmw fire. A
+        # DailyBudgetUsd on the nightly entry would have been advisory and silently
+        # never applied - the same trap already documented on Chairman-Digest.
+        # $8 is also a tightening, not a loosening: bmw was previously uncapped
+        # against the shared pool, which is how the 2026-07-31 run spent $37.38
+        # (125% of the entire fleet cap) and locked out dyno for the day. The
+        # sub-budget is SHARED across all bmw fires per day.
+        DailyBudgetUsd = 8.00
         Autoresearch   = @{ Mode = "window" }
         Description    = "Auctus lead-gen — target list + decision-makers for latest Mercedes industry."
+    },
+    # -- bmw (SECOND TaskName) - nightly vertical rotation, added 2026-08-27.
+    #    Kenneth asked for standing overnight lead-gen across eight financial
+    #    verticals plus real estate. One agent cannot hold nine verticals in one
+    #    run without either padding or going shallow, so the lane is picked
+    #    DETERMINISTICALLY by weekday in bin/loops/nightly-vertical.py (Class C, no
+    #    LLM, ~40ms) and the model is handed one lane per night:
+    #      Wed accounting | Thu IB+PE | Fri hedge funds+S&T | Sat VC+startups
+    #      Sun financial services | Mon real estate (standing priority)
+    #    TUESDAY IS DELIBERATELY ABSENT - the weekly Mercedes-driven run above owns
+    #    it, so the two bmw fires never land on the same day and never split the $8.
+    #
+    #    02:40 is chosen clear of every other night task: autoresearch staggers
+    #    00:00-00:33, reaper 00:17, dyno-outbound 00:00, boutique-filter 01:15,
+    #    goal-runner 02:00, reflect-all 03:30. Keep it clear - the 2026-07-30
+    #    catch-up dump fired 25 tasks in three seconds because RandomDelay does not
+    #    cover catch-up starts.
+    #
+    #    Cache safety: bmw's TTL is 240min and this template composes a
+    #    byte-identical prompt every night (the lane comes from the script at
+    #    RUNTIME, not the template), so the 4h window is the only thing stopping a
+    #    replay from serving Wednesday's accounting brief as Thursday's IB brief.
+    #    4h cannot span the 24h gap between two nightly fires. Do NOT raise bmw's
+    #    CacheTtlMinutes past ~12h without re-reading this.
+    #
+    #    Model/budget/MaxTurns all come from the entry above (First-1 resolution);
+    #    the fields here are advisory and are omitted rather than written as a lie.
+    #    bmw is in $JarvisAgentRequiresBrief, so a night that files no brief logs
+    #    status=error reason=no_brief instead of a false green.
+    @{
+        Agent          = "bmw"
+        TaskName       = "JARVIS-Agent-Bmw-Nightly"
+        PromptTemplate = "bmw-nightly-verticals.md"
+        DaysOfWeek     = @("Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "Monday")
+        At             = "02:40"
+        MaxInputTokens = 500000
+        Description    = "Auctus lead-gen - nightly vertical rotation (accounting / IB+PE / hedge funds+S&T / VC+startups / financial services / real estate)."
     },
     @{
         Agent          = "bugatti"

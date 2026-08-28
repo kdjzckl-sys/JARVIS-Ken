@@ -34,7 +34,7 @@ def master():
     education(r)
     r.section("Internships & Part-Time Experience")
     role(r, C.WOW, C.WOW_B["full"])
-    role(r, C.SHU_FIN, C.SHU_FIN_B["todo"])
+    role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
     role(r, C.ACQ, C.ACQ_B["full"])
     r.section("Professional Experience")
     role(r, C.AUCTUS, C.AUCTUS_B["full"])
@@ -51,7 +51,7 @@ def master():
 
 # ------------------------------------------------------------ MARKETS / S&T
 def markets():
-    r = Resume(body_pt=10, name_pt=20, head_pt=11)
+    r = Resume(body_pt=9.5, name_pt=19, head_pt=10.5)
     r.header(C.NAME, C.CONTACT)
     education(r)
     r.section("Markets & Investment Experience")
@@ -62,28 +62,31 @@ def markets():
     r.bullets([
         "Built a three-statement model, DCF, and comparable company analysis; delivered a Buy-rated pitch grounded in valuation, sensitivity, and an explicit risk/reward case.",
     ])
-    r.section("Professional Experience")
+    r.section("Internships & Part-Time Experience")
+    role(r, C.WOW, C.WOW_B["short"])
+    role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
     role(r, C.ACQ, C.ACQ_B["full"])
+    r.section("Professional Experience")
     role(r, C.AUCTUS, C.AUCTUS_B["short"])
     role(r, C.ALTEGO, C.ALTEGO_B["short"])
-    role(r, C.WOW, C.WOW_B["short"])
     r.section("Leadership")
     role(r, C.CYC, C.CYC_B["full"])
-    r.section("Projects")
-    r.bullets_lead([C.PROJ["crowe"]])
     skills(r, C.SKILLS_TECHNICAL)
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - MARKETS S&T.docx"))
 
 
 # --------------------------------------------------------------- IB / M&A
 def banking():
-    r = Resume(body_pt=10, name_pt=20, head_pt=11)
+    r = Resume(body_pt=9.5, name_pt=19, head_pt=10.5)
     r.header(C.NAME, C.CONTACT)
     education(r)
-    r.section("Professional Experience")
+    r.section("Internships & Part-Time Experience")
     role(r, C.ACQ, C.ACQ_B["deep"])
-    role(r, C.AUCTUS, C.AUCTUS_B["short"])
+    role(r, C.SHU_FIN, C.SHU_FIN_B["full"])
     role(r, C.WOW, C.WOW_B["short"])
+    r.section("Professional Experience")
+    role(r, C.AUCTUS, C.AUCTUS_B["short"])
+    role(r, C.ALTEGO, C.ALTEGO_B["short"])
     r.section("Leadership")
     role(r, C.HSF, C.HSF_B["markets"])
     role(r, C.CYC, C.CYC_B["full"])
@@ -96,14 +99,15 @@ def banking():
 
 # ------------------------------------------------------- AI / FOUNDER-EDGE
 def founder():
-    r = Resume(body_pt=10, name_pt=20, head_pt=11)
+    r = Resume(body_pt=9.5, name_pt=19, head_pt=10.5)
     r.header(C.NAME, C.CONTACT)
     education(r)
     r.section("Founded Companies")
     role(r, C.AUCTUS, C.AUCTUS_B["tech"])
     role(r, C.ALTEGO, C.ALTEGO_B["full"])
-    r.section("Professional Experience")
+    r.section("Internships & Part-Time Experience")
     role(r, C.WOW, C.WOW_B["full"])
+    role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
     role(r, C.ACQ, C.ACQ_B["short"])
     r.section("Leadership")
     role(r, C.HSF, C.HSF_B["short"])

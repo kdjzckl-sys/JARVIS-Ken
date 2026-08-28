@@ -14,7 +14,7 @@ export type AgentLiveMap = Record<AgentCodename, AgentLiveState>;
 export interface CommsLogEntry {
   id: string;
   ts: number;
-  kind: "dispatched" | "handoff" | "complete" | "error";
+  kind: "dispatched" | "handoff" | "complete" | "error" | "expired";
   agent: AgentCodename; // subject / target
   from?: AgentCodename; // handoff source
   task?: string;
@@ -32,6 +32,20 @@ export interface HandoffPing {
 }
 
 const LOG_CAP = 60;
+
+/**
+ * A `dispatched` agent is cleared by agent.complete / agent.error — but not
+ * every dispatch path emits one. `/api/dispatch` (the cockpit prompt box)
+ * announces the dispatch on the bus and returns WITHOUT running the agent, so
+ * nothing downstream ever completes it. With no ceiling the agent stays lit
+ * forever and the central orb keeps wearing that agent's palette until the tab
+ * reloads — the orb reporting fleet activity that ended, or never started.
+ *
+ * So dispatched state expires on its own. 10 minutes sits above the longest
+ * real agent run and well below "I left the tab open".
+ */
+const DISPATCH_TTL_MS = 10 * 60 * 1000;
+const DISPATCH_SWEEP_MS = 15_000;
 
 const INITIAL: AgentLiveMap = {
   mercedes: { kind: "idle" },
@@ -64,7 +78,8 @@ interface RawEvent {
 
 /**
  * Subscribe to the event bus on ws://localhost:8300. Tracks per-agent live
- * state derived from agent.dispatched / agent.complete / agent.error.
+ * state derived from agent.dispatched / agent.complete / agent.error, plus a
+ * local expiry for dispatches that never report back (DISPATCH_TTL_MS).
  *
  * Reconnects with a short backoff if the bus drops. Safe to leave mounted
  * even when the bus is offline — state stays idle until events arrive.
@@ -80,6 +95,52 @@ export function useAgentEvents(): {
   const [log, setLog] = useState<CommsLogEntry[]>([]);
   const [lastHandoff, setLastHandoff] = useState<HandoffPing | null>(null);
   const seq = useRef(0);
+
+  // Mirror of `agents` so the sweep below can read current state without
+  // re-creating its interval on every event.
+  const agentsRef = useRef(agents);
+  agentsRef.current = agents;
+
+  // Expire stale `dispatched` state (see DISPATCH_TTL_MS). Independent of the
+  // bus connection: a dispatch orphaned by a dropped bus is exactly the case
+  // this exists to clear.
+  useEffect(() => {
+    const sweep = window.setInterval(() => {
+      const now = Date.now();
+      const stale = (Object.keys(agentsRef.current) as AgentCodename[]).filter(
+        (code) => {
+          const s = agentsRef.current[code];
+          return s.kind === "dispatched" && now - s.since > DISPATCH_TTL_MS;
+        },
+      );
+      if (stale.length === 0) return;
+
+      setAgents((m) => {
+        const next = { ...m };
+        for (const code of stale) {
+          // Re-check against the live map: a fresh dispatch for the same agent
+          // may have landed since the ref was read.
+          const s = m[code];
+          if (s.kind === "dispatched" && now - s.since > DISPATCH_TTL_MS) {
+            next[code] = { kind: "idle" };
+          }
+        }
+        return next;
+      });
+
+      setLog((l) => {
+        const rows: CommsLogEntry[] = stale.map((code) => ({
+          id: `expired:${now}:${code}:${seq.current++}`,
+          ts: now,
+          kind: "expired" as const,
+          agent: code,
+        }));
+        const next = [...l, ...rows];
+        return next.length > LOG_CAP ? next.slice(next.length - LOG_CAP) : next;
+      });
+    }, DISPATCH_SWEEP_MS);
+    return () => window.clearInterval(sweep);
+  }, []);
 
   useEffect(() => {
     const url = process.env.NEXT_PUBLIC_EVENT_BUS_URL || "ws://localhost:8300";

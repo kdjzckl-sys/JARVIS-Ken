@@ -163,7 +163,7 @@ call where Kenneth explains exactly what Auctus implements and for what type of
 client — not a pitch deck, a one-paragraph description.
 
 ## Touchpoints
-
+- 2026-08-28 - **UNBLOCKED. The live rewrite's `Prerequisites to send` was a lookup this file had already solved.** The 08-26 rewrite told Kenneth to *"copy the email address off his bio page"* while Variant A, ~110 lines above in the same file, already recorded `peter.wakiyama@flastergreenberg.com` as published first-party with `Prerequisites: NONE`. **Re-verified today:** `flastergreenberg.com/people-Peter-Wakiyama.html` retrieved 2026-08-28 - address confirmed, phone **267.817.1214**, seat verbatim *"Shareholder Peter T. Wakiyama is a member of the Intellectual Property Department and leads the Artificial Intelligence, Privacy, and Cybersecurity Practice Group."* **Prerequisites now NONE and the address is written into the draft block.** This is the `melissa-rosario.md` defect - a correction living in a note about the artifact instead of in the artifact - re-committed by a rewrite that did not read its own file. 10 days overdue. No contact made.
 - 2026-08-27 — **The 08-26 rewrite carried a FALSE `Hook expiry: NONE`.** Its closing line read *"Worth 15 minutes the week of September 14?"* — a hard-dated window in a draft labelled undated, which would have expired 2026-09-18 with nothing watching it, because the field said there was nothing to watch. Closing line → *"in the next couple of weeks"*; the label is now derived from the literal string rather than asserted. The July 30 NJBIZ quote hook and the offer-first scoping checklist are unchanged and were already durable. Seat not re-checked this pass (last first-party check 2026-08-26, held). No contact made.
 - 2026-08-26 — **CLASSIFIED `DEAD HOOK` in the event-decay sweep. The hook is expired by this file's own clock, and the seat is fine.** ✅ **Seat re-verified first-party**, `flastergreenberg.com/people-Peter-Wakiyama.html` retrieved 2026-08-26: *"Shareholder Peter T. Wakiyama"* who *"leads the Artificial Intelligence, Privacy, and Cybersecurity Practice Group"* and is *"a member of the Board of Directors."* **Unchanged, verbatim.** ⛔ **But the hook died on 2026-08-19** — the freshness window this file declared for the NJBIZ 2026 AI Panel (July 29, 2026) — and today is **seven days past it**, on a send that was already staged for 08-12 and never went. **What replaces it, found on the same retrieval:** the firm's page lists him quoted in **NJBIZ on 2026-07-30 on responsible AI adoption and risk management**. That is a *stated view*, not a dated event — the durable hook shape this CRM keeps re-learning (`emily-wood.md` Draft 1, `daniel-reid-cahn.md`, `ken-freeman.md`). **Draft 2 below is built on the quote, not the panel.** Also confirmed on the page: three further 2026 speaking engagements (RIMS RiskWorld 2026-05-06; ACC-GP Hot Topics 2026-05-19; AAAE 2026-04-09) — **all older than the dead one; none is an upgrade.** No contact made.
 
@@ -220,7 +220,32 @@ reported this file clean while it quietly expired on **2026-09-18**.
 **Hook expiry: NONE — corrected, and now derived.** The closing line below contains no month,
 no week and no year. Verified against the literal string, not asserted.
 
-**Prerequisites to send: copy the email address off his bio page. One click.**
+**Prerequisites to send: NONE. — CORRECTED 2026-08-28.**
+
+> ⛔ **This line previously read *"copy the email address off his bio page. One click."*
+> That was a defect, and it is the `melissa-rosario.md` defect exactly: a correction
+> handed to Kenneth in a note about the artifact instead of being written into the
+> artifact.**
+>
+> **The address was already in this file.** Variant A, ~110 lines above, records
+> `peter.wakiyama@flastergreenberg.com` as *"published, first-party"* and declares
+> `Prerequisites to send: NONE`. **The 08-26 rewrite re-introduced a lookup that the
+> same file had already resolved on 08-12** — because it re-derived the channel from
+> scratch instead of reading its own earlier section.
+>
+> ✅ **Re-verified first-party 2026-08-28.** `flastergreenberg.com/people-Peter-Wakiyama.html`
+> retrieved today: **`peter.wakiyama@flastergreenberg.com`**, phone **267.817.1214**,
+> and the seat prints verbatim as *"Shareholder Peter T. Wakiyama is a member of the
+> Intellectual Property Department and leads the Artificial Intelligence, Privacy, and
+> Cybersecurity Practice Group."* **Address, phone and seat all confirmed. Nothing to
+> look up. This draft is sendable as written.**
+>
+> ⇒ **Standing rule, restated because it was violated by the process built to enforce
+> it: a rewrite must read the whole file first.** A superseding draft that
+> re-discovers a solved problem does not supersede — it regresses.
+
+**Send to:** `peter.wakiyama@flastergreenberg.com` (first-party, re-verified
+2026-08-28). **Do not construct a pattern address; use this one.**
 
 **Suggested send: on sight.** There is no date to compute a notice period against, which is
 the point. **Follow-up trigger: no reply 21 days after sending -> Variant B below.**

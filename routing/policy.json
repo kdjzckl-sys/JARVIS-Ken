@@ -376,6 +376,24 @@
         "date": "2026-08-23",
         "verified": "claude -p --model accepted the pinned id"
       }
+    },
+    "agent:bmw-nightly": {
+      "type": "agent-task",
+      "config": "bin/agents/registry.ps1 -> JARVIS-Agent-Bmw-Nightly",
+      "agent": "bmw",
+      "class": "A",
+      "class_reason": "Decision-maker names and direct phone numbers across six verticals. Prospect PII, hard gate - identical to loop:bmw.",
+      "current": {
+        "model": "claude-sonnet-5",
+        "maxTurns": 20,
+        "dailyBudgetUsd": 8.0
+      },
+      "route": "sonnet-5",
+      "effort": "medium",
+      "optimize": true,
+      "rationale": "Nightly vertical rotation added 2026-08-27 at Kenneth's request (six nights, one vertical each). Sourcing + verification is production work, not judgment - same call as loop:bmw, so it inherits that route. Model/budget/MaxTurns are NOT set on this task's own registry entry and cannot be: _runner.ps1 resolves a multi-task agent with Select-Object -First 1, so the weekly JARVIS-Agent-Bmw entry governs both fires. The $8/day sub-budget was added to that governing entry and is SHARED across all bmw fires per day.",
+      "status": "staged",
+      "staged_note": "RECORDED, NOT RATIFIED. Written by JARVIS on 2026-08-27 so a live Class A lane is not running outside the routing table. It changes no existing route - it documents the route the new task already inherits. Run /council to ratify or re-route."
     }
   },
   "open_lane_candidates": {

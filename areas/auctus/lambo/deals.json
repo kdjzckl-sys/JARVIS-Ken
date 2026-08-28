@@ -26593,6 +26593,1882 @@
       "notes": "NET-NEW this run. 456 Washington St Suite 3, Newark 07102. Firm lic. #1328475. Roster of 14 counted on https://option1realtygroup.com/meet-the-team (fetched 2026-08-12): Zaccone (BoR) + Irena D Percia (Broker/Manager) + 12 sales associates. Second published number 201-815-1000 appears on Zaccone's own profile card but is NOT labelled a direct dial, so it also ships as main-line. IDENTITY RISK - FLAGGED, NOT RESOLVED, CONFIRM BEFORE OPENING WITH A TITLE: Albert Zaccone's LinkedIn (/in/albert-zaccone-27769b209/) places him at 'Cornerstone Residential and Commercial Realty LLC' in Wallington NJ, and he also surfaces on a Coldwell Banker agent page. He may be a broker-of-record-for-hire across multiple shops. LinkedIn field left BLANK deliberately because identity to Option 1 is not cleanly matched. Verify on the NJ REC registry. Live /join page ('NOW RECRUITING') but UNDATED - not counted as a signal. Sister company: Option 1 Group (construction/development). Non-franchise. Essex County. Only info@ published - no DM email. · Signal: 2026-07-24 - firm-level, marketing-activity only: the firm resumed active listing promotion on its own Instagram after a near-dormant 2024-25, posting 141 Lenox Avenue Irvington ($499,900) with an open house Sunday 26 July 1-4PM, listing agent Sonya Martin; most recent post 2026-08-10; community post 2026-06-19. Prior posts were 2025-07-11 then 2024-11-08, so the cadence ramp from June 2026 is the tell. HONEST LABEL: this is dated marketing activity, NOT an operations event - no dated hire, office move, award or press item was found. · src: https://www.instagram.com/option1realtygroup/ (fetched 2026-08-12) · BMW fit 3 / signal 3 / reach 3 · Newark, NJ",
       "created": "2026-08-15",
       "updated": "2026-08-15"
+    },
+    {
+      "id": "ent-arthur-j-gallagher",
+      "title": "Arthur J. Gallagher",
+      "subtitle": "Wall Street OS -- Corporate M&A / Merger & Acquisition group",
+      "stage": "sourced",
+      "acv": 60000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 78,
+        "intent": 0,
+        "score": 78,
+        "band": "hot",
+        "checklist": {
+          "budget": true,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune #305 ($13.94B revenue). | ENTRY POINT: Corporate M&A / Merger & Acquisition group -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: 48 acquisitions in 2024; sources independent agencies with aging principals and no succession = DPI OwnershipReadiness | RISK: Digesting AssuredPartners ($13.8B) + Woodruff Sawyer ($1.2B) | MY SIDE: first contract $60-120k/yr, priced against DealCloud enterprise corp-dev deployment ($50-150k); justified by deal count, not by seat count. | THEIR SIDE: 48 acquisitions closed in 2024. At that cadence the sourcing function is a standing, funded operation, not a project. If the product surfaces ONE additional proprietary agency per year and that agency clears one turn of EBITDA below an auction, the saving on a $10M-EBITDA target at ~10x is ~$10M. Software at $60-120k is rounding error against that -- this is the strongest ROI case on the list. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md | PRESSURE-TEST (2026-08-28): the '~10x' multiple in the THEIR SIDE arithmetic is now EVIDENCED, not modelled. AJG's own CFO Doug Howell, on the 2026-07-30 Q2 2026 earnings call (transcript: fool.com), stated US retail/benefits tuck-ins price around 9x EBITDA, with the Q2 2026 blended average at 11.3x (up from 9.4x in Q1) driven by synergy-heavy deals -- 'we're clearly down below 11 times, 10 times on the multiple' once synergies are backed out. He also flagged the seller market has reset down from a prior 15-17x EBITDAC peak. So the original ~10x assumption sits inside the real disclosed range; the arithmetic holds. Also evidenced: Q2 2026 alone closed 7 tuck-ins (~$63M annualized revenue) against a pipeline of 30+ term sheets (~$500M annualized revenue), and AJG estimates ~$10B of M&A capacity over the next two years -- confirms THEIR SIDE's 'standing, funded operation' claim with real numbers, not just the 2024 deal count. UNRESOLVED: AJG does not disclose a proprietary-sourced vs. competitive-auction multiple split, so the 'one turn of EBITDA saved by avoiding an auction' mechanic is still a modelling assumption, not a disclosed figure -- the multiple is evidenced, the savings mechanism is not. src: Gallagher (AJG) Q2 2026 Earnings Call Transcript, fool.com, 2026-07-30.",
+      "created": "2026-08-27",
+      "updated": "2026-08-28"
+    },
+    {
+      "id": "ent-brown-brown",
+      "title": "Brown & Brown",
+      "subtitle": "Wall Street OS -- M&A / Corporate Development",
+      "stage": "sourced",
+      "acv": 45000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 70,
+        "intent": 0,
+        "score": 70,
+        "band": "hot",
+        "checklist": {
+          "budget": true,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: M&A / Corporate Development -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: ~30-40 agency tuck-ins per year; closed $9.8B Accession Risk in 2025 | RISK: Smaller corp-dev bench; may run sourcing through bankers | MY SIDE: first contract $45-90k/yr, priced against Grata / Sourcescrub corp-dev seat pricing. | THEIR SIDE: ~30-40 agency tuck-ins a year. Same succession-driven sourcing thesis as Gallagher, with a thinner corp-dev bench -- which argues FOR tooling rather than against it. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-marsh-mclennan",
+      "title": "Marsh & McLennan",
+      "subtitle": "Wall Street OS -- Marsh McLennan Agency (MMA) not corporate",
+      "stage": "sourced",
+      "acv": 50000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 66,
+        "intent": 0,
+        "score": 66,
+        "band": "hot",
+        "checklist": {
+          "budget": true,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune #157 ($26.98B revenue). | ENTRY POINT: Marsh McLennan Agency (MMA) not corporate -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: MMA is the tuck-in vehicle sourcing sub-$50M agencies | RISK: MMC corporate IT governance is heavy | MY SIDE: first contract $50-100k/yr, priced against DealCloud team deployment inside MMA, not corporate MMC. | THEIR SIDE: MMA is the tuck-in vehicle sourcing sub-$50M agencies. Same auction-avoidance economics as Gallagher, one rung smaller. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-republic-services",
+      "title": "Republic Services",
+      "subtitle": "Wall Street OS -- Corporate Development / area tuck-in teams",
+      "stage": "sourced",
+      "acv": 45000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 72,
+        "intent": 0,
+        "score": 72,
+        "band": "hot",
+        "checklist": {
+          "budget": true,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune #252 ($16.59B revenue). | ENTRY POINT: Corporate Development / area tuck-in teams -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Rolls up owner-operated local haulers invisible to Capital IQ | RISK: Long-cycle industrial procurement | MY SIDE: first contract $45-90k/yr, priced against Grata / Sourcescrub corp-dev seat pricing, uplifted for exclusivity. | THEIR SIDE: Rolls up owner-operated local haulers -- private, no banker, and genuinely absent from Capital IQ. Nobody is selling them origination software, so this is a greenfield budget line rather than a displacement fight. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-waste-management",
+      "title": "Waste Management",
+      "subtitle": "Wall Street OS -- Corporate Development",
+      "stage": "sourced",
+      "acv": 35000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 68,
+        "intent": 0,
+        "score": 68,
+        "band": "hot",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune #168 ($25.20B revenue). | ENTRY POINT: Corporate Development -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Same hauler-rollup motion at larger scale | RISK: More centralized than Republic | MY SIDE: first contract $35-75k/yr, priced against Grata / Sourcescrub / DealCloud corp-dev seat pricing ($25-150k). | THEIR SIDE: Corp-dev analyst time is the cheap half. The real number is auction avoidance: a proprietary (non-brokered) deal typically clears 1-2 turns of EBITDA below a banker-run process, so ONE additional proprietary tuck-in per year is worth multiples of any software price. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-roper-technologies",
+      "title": "Roper Technologies",
+      "subtitle": "Wall Street OS -- Corporate Development",
+      "stage": "sourced",
+      "acv": 35000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 68,
+        "intent": 0,
+        "score": 68,
+        "band": "hot",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune #460 ($7.90B revenue). | ENTRY POINT: Corporate Development -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Canonical serial acquirer of vertical software | RISK: Buys $1B+ banker-intermediated assets; not origination-starved | MY SIDE: first contract $35-75k/yr, priced against Grata / Sourcescrub / DealCloud corp-dev seat pricing ($25-150k). | THEIR SIDE: Corp-dev analyst time is the cheap half. The real number is auction avoidance: a proprietary (non-brokered) deal typically clears 1-2 turns of EBITDA below a banker-run process, so ONE additional proprietary tuck-in per year is worth multiples of any software price. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-danaher",
+      "title": "Danaher",
+      "subtitle": "Wall Street OS -- Corporate Development",
+      "stage": "sourced",
+      "acv": 35000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 68,
+        "intent": 0,
+        "score": 68,
+        "band": "hot",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune #175 ($24.57B revenue). | ENTRY POINT: Corporate Development -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: DBS-driven repeatable acquisition process | RISK: Large-cap targets only | MY SIDE: first contract $35-75k/yr, priced against Grata / Sourcescrub / DealCloud corp-dev seat pricing ($25-150k). | THEIR SIDE: Corp-dev analyst time is the cheap half. The real number is auction avoidance: a proprietary (non-brokered) deal typically clears 1-2 turns of EBITDA below a banker-run process, so ONE additional proprietary tuck-in per year is worth multiples of any software price. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-emerson-electric",
+      "title": "Emerson Electric",
+      "subtitle": "Wall Street OS -- Corporate Development",
+      "stage": "sourced",
+      "acv": 35000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 68,
+        "intent": 0,
+        "score": 68,
+        "band": "hot",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune #229 ($18.02B revenue). | ENTRY POINT: Corporate Development -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Industrial automation tuck-ins | RISK: Post-AspenTech digestion | MY SIDE: first contract $35-75k/yr, priced against Grata / Sourcescrub / DealCloud corp-dev seat pricing ($25-150k). | THEIR SIDE: Corp-dev analyst time is the cheap half. The real number is auction avoidance: a proprietary (non-brokered) deal typically clears 1-2 turns of EBITDA below a banker-run process, so ONE additional proprietary tuck-in per year is worth multiples of any software price. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-parker-hannifin",
+      "title": "Parker Hannifin",
+      "subtitle": "Wall Street OS -- Corporate Development",
+      "stage": "sourced",
+      "acv": 35000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 68,
+        "intent": 0,
+        "score": 68,
+        "band": "hot",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune #213 ($19.85B revenue). | ENTRY POINT: Corporate Development -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Long history of industrial tuck-ins | RISK: Conservative IT | MY SIDE: first contract $35-75k/yr, priced against Grata / Sourcescrub / DealCloud corp-dev seat pricing ($25-150k). | THEIR SIDE: Corp-dev analyst time is the cheap half. The real number is auction avoidance: a proprietary (non-brokered) deal typically clears 1-2 turns of EBITDA below a banker-run process, so ONE additional proprietary tuck-in per year is worth multiples of any software price. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-hca-healthcare",
+      "title": "HCA Healthcare",
+      "subtitle": "Wall Street OS -- Physician practice / ASC acquisition",
+      "stage": "sourced",
+      "acv": 35000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 68,
+        "intent": 0,
+        "score": 68,
+        "band": "hot",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune #59 ($75.60B revenue). | ENTRY POINT: Physician practice / ASC acquisition -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Buys small owner-run physician groups and surgery centers | RISK: Healthcare compliance overlay on vendors | MY SIDE: first contract $35-75k/yr, priced against Grata / Sourcescrub / DealCloud corp-dev seat pricing ($25-150k). | THEIR SIDE: Corp-dev analyst time is the cheap half. The real number is auction avoidance: a proprietary (non-brokered) deal typically clears 1-2 turns of EBITDA below a banker-run process, so ONE additional proprietary tuck-in per year is worth multiples of any software price. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-houlihan-lokey",
+      "title": "Houlihan Lokey",
+      "subtitle": "Wall Street OS -- Corporate Finance / sponsor coverage",
+      "stage": "sourced",
+      "acv": 60000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 62,
+        "intent": 0,
+        "score": 62,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Corporate Finance / sponsor coverage -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: #1 US mid-market M&A by deal count; $2.39B advisory fees | RISK: Mature internal CRM - displacement not gap-fill | MY SIDE: first contract $60-140k/yr, priced against DealCloud multi-team deployment. | THEIR SIDE: #1 in US mid-market M&A by deal count, $2.39B advisory fees. Fee per mandate is large enough that a single incremental mandate pays for a firmwide license many times over. Offsetting risk: a mature internal CRM means this is displacement, and displacement sales are long. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-jefferies",
+      "title": "Jefferies",
+      "subtitle": "Wall Street OS -- Sector coverage teams",
+      "stage": "sourced",
+      "acv": 40000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 56,
+        "intent": 0,
+        "score": 56,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune #377 ($10.82B revenue). | ENTRY POINT: Sector coverage teams -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Aggressive growth; less legacy tooling than bulge bracket | RISK: Sophisticated buyer will interrogate DPI methodology | MY SIDE: first contract $40-120k/yr, priced against DealCloud team deployment ($50-150k) at one coverage group. | THEIR SIDE: Coverage bankers are paid on mandates won. Surfacing private targets ahead of a competing pitch converts directly into mandate share. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-raymond-james",
+      "title": "Raymond James",
+      "subtitle": "Wall Street OS -- IB / private client coverage",
+      "stage": "sourced",
+      "acv": 40000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 56,
+        "intent": 0,
+        "score": 56,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune #264 ($15.91B revenue). | ENTRY POINT: IB / private client coverage -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Deep mid-market private-company relationships | RISK: Conservative vendor-risk posture | MY SIDE: first contract $40-120k/yr, priced against DealCloud team deployment ($50-150k) at one coverage group. | THEIR SIDE: Coverage bankers are paid on mandates won. Surfacing private targets ahead of a competing pitch converts directly into mandate share. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-stifel-financial",
+      "title": "Stifel Financial",
+      "subtitle": "Wall Street OS -- Investment banking (KBW / Miller Buckfire)",
+      "stage": "sourced",
+      "acv": 40000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 56,
+        "intent": 0,
+        "score": 56,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Investment banking (KBW / Miller Buckfire) -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Mid-market coverage; acquisitive itself | RISK: none recorded | MY SIDE: first contract $40-120k/yr, priced against DealCloud team deployment ($50-150k) at one coverage group. | THEIR SIDE: Coverage bankers are paid on mandates won. Surfacing private targets ahead of a competing pitch converts directly into mandate share. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-piper-sandler",
+      "title": "Piper Sandler",
+      "subtitle": "Wall Street OS -- Healthcare / FIG coverage",
+      "stage": "sourced",
+      "acv": 40000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 56,
+        "intent": 0,
+        "score": 56,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Healthcare / FIG coverage -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Deal-count heavy mid-market native | RISK: Small IT budget per team | MY SIDE: first contract $40-120k/yr, priced against DealCloud team deployment ($50-150k) at one coverage group. | THEIR SIDE: Coverage bankers are paid on mandates won. Surfacing private targets ahead of a competing pitch converts directly into mandate share. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-nasdaq",
+      "title": "Nasdaq",
+      "subtitle": "Wall Street OS -- Nasdaq Private Market / corporate solutions",
+      "stage": "sourced",
+      "acv": 40000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 56,
+        "intent": 0,
+        "score": 56,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune #443 ($8.26B revenue). | ENTRY POINT: Nasdaq Private Market / corporate solutions -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Sells workflow software to the buy-side - OEM channel | RISK: More likely partner or acquirer than buyer | MY SIDE: first contract $40-120k/yr, priced against DealCloud team deployment ($50-150k) at one coverage group. | THEIR SIDE: Coverage bankers are paid on mandates won. Surfacing private targets ahead of a competing pitch converts directly into mandate share. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-kkr",
+      "title": "KKR",
+      "subtitle": "Wall Street OS -- Sourcing / origination",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Partner / exit track -- not an outreach target",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 32,
+        "intent": 0,
+        "score": 32,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune #145 ($28.89B revenue). | ENTRY POINT: Sourcing / origination -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Large-scale origination team | RISK: Has in-house origination; buys large | MY SIDE: no seat revenue -- n/a | THEIR SIDE: In-house origination already built. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-apollo-global-management",
+      "title": "Apollo Global Management",
+      "subtitle": "Wall Street OS -- Direct origination (credit)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Partner / exit track -- not an outreach target",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 32,
+        "intent": 0,
+        "score": 32,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune #132 ($32.10B revenue). | ENTRY POINT: Direct origination (credit) -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Proprietary origination IS their differentiation | RISK: Very high bar | MY SIDE: no seat revenue -- n/a | THEIR SIDE: In-house origination already built. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-blackstone",
+      "title": "Blackstone",
+      "subtitle": "Wall Street OS -- Sourcing / BXG",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Partner / exit track -- not an outreach target",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 32,
+        "intent": 0,
+        "score": 32,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune #289 ($14.45B revenue). | ENTRY POINT: Sourcing / BXG -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Scale sourcing; also owns Tricon | RISK: Built internally already | MY SIDE: no seat revenue -- n/a | THEIR SIDE: In-house origination already built. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-carlyle-ares-tpg-blue-owl",
+      "title": "Carlyle / Ares / TPG / Blue Owl",
+      "subtitle": "Wall Street OS -- Deal origination",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Partner / exit track -- not an outreach target",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 32,
+        "intent": 0,
+        "score": 32,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Deal origination -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Real ICP is lower-middle-market PE and search funds - not Fortune-scale | RISK: Fortune-scale alts already built this | MY SIDE: no seat revenue -- n/a | THEIR SIDE: In-house origination already built. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-s-p-global",
+      "title": "S&P Global",
+      "subtitle": "Wall Street OS -- Market Intelligence",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Partner / exit track -- not an outreach target",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 30,
+        "intent": 0,
+        "score": 30,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune #274 ($15.34B revenue). | ENTRY POINT: Market Intelligence -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Owns Capital IQ + Preqin | RISK: This is an EXIT not a customer | MY SIDE: no seat revenue -- n/a | THEIR SIDE: Exit / partner track, not a customer. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-intercontinental-exchange",
+      "title": "Intercontinental Exchange",
+      "subtitle": "Wall Street OS -- Mortgage Technology / data",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Partner / exit track -- not an outreach target",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 30,
+        "intent": 0,
+        "score": 30,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune #324 ($12.64B revenue). | ENTRY POINT: Mortgage Technology / data -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Owns Black Knight; buys workflow software | RISK: Competitor or acquirer | MY SIDE: no seat revenue -- n/a | THEIR SIDE: Exit / partner track, not a customer. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-moody-s",
+      "title": "Moody's",
+      "subtitle": "Wall Street OS -- Analytics (Orbis / BvD)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Partner / exit track -- not an outreach target",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 30,
+        "intent": 0,
+        "score": 30,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune #465 ($7.72B revenue). | ENTRY POINT: Analytics (Orbis / BvD) -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Private-company data | RISK: Competitor on the data layer | MY SIDE: no seat revenue -- n/a | THEIR SIDE: Exit / partner track, not a customer. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-msci-factset-thomson-reuters",
+      "title": "MSCI / FactSet / Thomson Reuters",
+      "subtitle": "Wall Street OS -- Data & analytics",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Partner / exit track -- not an outreach target",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 30,
+        "intent": 0,
+        "score": 30,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Data & analytics -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Same category | RISK: Partner or acquirer | MY SIDE: no seat revenue -- n/a | THEIR SIDE: Exit / partner track, not a customer. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-goldman-sachs",
+      "title": "Goldman Sachs",
+      "subtitle": "Wall Street OS -- IB coverage",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Do not work. Recorded so it is not re-added.",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 10,
+        "intent": 0,
+        "score": 10,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": true,
+        "reason": "Dealogic + proprietary internal platform; build-not-buy; TPRM unclearable"
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune #35 ($125.10B revenue). | ENTRY POINT: IB coverage -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: - | RISK: Dealogic + proprietary internal platform; build-not-buy; TPRM unclearable | MY SIDE: no seat revenue -- n/a | THEIR SIDE: Disqualified on fit and procurement. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-morgan-stanley",
+      "title": "Morgan Stanley",
+      "subtitle": "Wall Street OS -- IB coverage",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Do not work. Recorded so it is not re-added.",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 10,
+        "intent": 0,
+        "score": 10,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": true,
+        "reason": "Same as Goldman"
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune #38 ($119.66B revenue). | ENTRY POINT: IB coverage -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: - | RISK: Same as Goldman | MY SIDE: no seat revenue -- n/a | THEIR SIDE: Disqualified on fit and procurement. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-jpmorgan-chase",
+      "title": "JPMorgan Chase",
+      "subtitle": "Wall Street OS -- IB coverage",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Do not work. Recorded so it is not re-added.",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 10,
+        "intent": 0,
+        "score": 10,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": true,
+        "reason": "Same as Goldman"
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune #12 ($280.35B revenue). | ENTRY POINT: IB coverage -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: - | RISK: Same as Goldman | MY SIDE: no seat revenue -- n/a | THEIR SIDE: Disqualified on fit and procurement. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-bank-of-america",
+      "title": "Bank of America",
+      "subtitle": "Wall Street OS -- IB coverage",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Do not work. Recorded so it is not re-added.",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 10,
+        "intent": 0,
+        "score": 10,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": true,
+        "reason": "Same as Goldman"
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune #20 ($191.57B revenue). | ENTRY POINT: IB coverage -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: - | RISK: Same as Goldman | MY SIDE: no seat revenue -- n/a | THEIR SIDE: Disqualified on fit and procurement. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-citigroup",
+      "title": "Citigroup",
+      "subtitle": "Wall Street OS -- IB coverage",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Do not work. Recorded so it is not re-added.",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 10,
+        "intent": 0,
+        "score": 10,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": true,
+        "reason": "Same as Goldman"
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune #24 ($168.30B revenue). | ENTRY POINT: IB coverage -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: - | RISK: Same as Goldman | MY SIDE: no seat revenue -- n/a | THEIR SIDE: Disqualified on fit and procurement. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-wells-fargo",
+      "title": "Wells Fargo",
+      "subtitle": "Wall Street OS -- IB coverage",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Do not work. Recorded so it is not re-added.",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 10,
+        "intent": 0,
+        "score": 10,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": true,
+        "reason": "Same as Goldman"
+      },
+      "notes": "PRODUCT: Wall Street OS. | Fortune #37 ($123.53B revenue). | ENTRY POINT: IB coverage -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: - | RISK: Same as Goldman | MY SIDE: no seat revenue -- n/a | THEIR SIDE: Disqualified on fit and procurement. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-d-r-horton",
+      "title": "D.R. Horton",
+      "subtitle": "PropSignal -- Division land acquisition managers",
+      "stage": "sourced",
+      "acv": 25000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 76,
+        "intent": 0,
+        "score": 76,
+        "band": "hot",
+        "checklist": {
+          "budget": true,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune #124 ($34.25B revenue). | ENTRY POINT: Division land acquisition managers -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: $5.9B land + finished lots bought FY2025; $26.0B lots controlled; 87000+ closings 2025 | RISK: Decentralized = ~100 separate sales | MY SIDE: first contract $25-45k/yr, priced against Division-scale land data (CoStar Land / Lightbox), priced per division. | THEIR SIDE: Bought $5.9B of land and finished lots in FY2025 and controls $26.0B of lots. Spread across ~100 divisions that is roughly $50-60M of land per division per year. A 2% price edge on that spend is ~$1M per division. A $25-45k license against a $1M edge is the easiest yes on the list -- and the division manager can approve it without corporate procurement. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-lennar",
+      "title": "Lennar",
+      "subtitle": "PropSignal -- Division land teams + Millrose land-banking",
+      "stage": "sourced",
+      "acv": 25000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 70,
+        "intent": 0,
+        "score": 70,
+        "band": "hot",
+        "checklist": {
+          "budget": true,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune #125 ($34.19B revenue). | ENTRY POINT: Division land teams + Millrose land-banking -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: 82500+ closings 2025; land-light strategy makes sourcing the constraint | RISK: Millrose may move land decisions off-platform | MY SIDE: first contract $25-45k/yr, priced against Division-scale land data, priced per division. | THEIR SIDE: 82,500+ closings in 2025 on a deliberately land-light model, which makes sourcing -- not capital -- the binding constraint. Same per-division arithmetic as D.R. Horton. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-pultegroup",
+      "title": "PulteGroup",
+      "subtitle": "PropSignal -- Division land acquisition",
+      "stage": "sourced",
+      "acv": 18000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 66,
+        "intent": 0,
+        "score": 66,
+        "band": "hot",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune #239 ($17.31B revenue). | ENTRY POINT: Division land acquisition -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: #3 builder diversified across product types | RISK: none recorded | MY SIDE: first contract $18-35k/yr, priced against Division-scale land/parcel data (Regrid, LandGlide, CoStar Land) $10-40k. | THEIR SIDE: Land is bought at a negotiated price. A 2-3% price edge on a single $5M parcel is $100-150k -- several times the annual license -- and a division buys many parcels a year. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-nvr",
+      "title": "NVR",
+      "subtitle": "PropSignal -- Land development / lot-option teams",
+      "stage": "sourced",
+      "acv": 18000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 66,
+        "intent": 0,
+        "score": 66,
+        "band": "hot",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune #384 ($10.44B revenue). | ENTRY POINT: Land development / lot-option teams -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Pure lot-option model - sourcing IS the business model | RISK: Asset-light; may see land data as a partner's job | MY SIDE: first contract $18-35k/yr, priced against Division-scale land/parcel data (Regrid, LandGlide, CoStar Land) $10-40k. | THEIR SIDE: Land is bought at a negotiated price. A 2-3% price edge on a single $5M parcel is $100-150k -- several times the annual license -- and a division buys many parcels a year. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-toll-brothers",
+      "title": "Toll Brothers",
+      "subtitle": "PropSignal -- Land acquisition (luxury)",
+      "stage": "sourced",
+      "acv": 18000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 66,
+        "intent": 0,
+        "score": 66,
+        "band": "hot",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune #374 ($10.97B revenue). | ENTRY POINT: Land acquisition (luxury) -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Luxury/infill land is where off-market distress signal has edge | RISK: Smaller land volume | MY SIDE: first contract $18-35k/yr, priced against Division-scale land/parcel data (Regrid, LandGlide, CoStar Land) $10-40k. | THEIR SIDE: Land is bought at a negotiated price. A 2-3% price edge on a single $5M parcel is $100-150k -- several times the annual license -- and a division buys many parcels a year. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-taylor-morrison",
+      "title": "Taylor Morrison",
+      "subtitle": "PropSignal -- Division land teams",
+      "stage": "sourced",
+      "acv": 18000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 66,
+        "intent": 0,
+        "score": 66,
+        "band": "hot",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune #456 ($8.12B revenue). | ENTRY POINT: Division land teams -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Same motion | RISK: none recorded | MY SIDE: first contract $18-35k/yr, priced against Division-scale land/parcel data (Regrid, LandGlide, CoStar Land) $10-40k. | THEIR SIDE: Land is bought at a negotiated price. A 2-3% price edge on a single $5M parcel is $100-150k -- several times the annual license -- and a division buys many parcels a year. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-meritage-homes",
+      "title": "Meritage Homes",
+      "subtitle": "PropSignal -- Division land teams",
+      "stage": "sourced",
+      "acv": 18000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 66,
+        "intent": 0,
+        "score": 66,
+        "band": "hot",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Division land teams -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Same motion smaller - faster decision | RISK: Smaller budget | MY SIDE: first contract $18-35k/yr, priced against Division-scale land/parcel data (Regrid, LandGlide, CoStar Land) $10-40k. | THEIR SIDE: Land is bought at a negotiated price. A 2-3% price edge on a single $5M parcel is $100-150k -- several times the annual license -- and a division buys many parcels a year. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-kb-home",
+      "title": "KB Home",
+      "subtitle": "PropSignal -- Division land teams",
+      "stage": "sourced",
+      "acv": 18000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 66,
+        "intent": 0,
+        "score": 66,
+        "band": "hot",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Division land teams -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Same motion smaller | RISK: Smaller budget | MY SIDE: first contract $18-35k/yr, priced against Division-scale land/parcel data (Regrid, LandGlide, CoStar Land) $10-40k. | THEIR SIDE: Land is bought at a negotiated price. A 2-3% price edge on a single $5M parcel is $100-150k -- several times the annual license -- and a division buys many parcels a year. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-tri-pointe-homes",
+      "title": "Tri Pointe Homes",
+      "subtitle": "PropSignal -- Division land teams",
+      "stage": "sourced",
+      "acv": 18000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 66,
+        "intent": 0,
+        "score": 66,
+        "band": "hot",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Division land teams -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Same motion smaller | RISK: Smaller budget | MY SIDE: first contract $18-35k/yr, priced against Division-scale land/parcel data (Regrid, LandGlide, CoStar Land) $10-40k. | THEIR SIDE: Land is bought at a negotiated price. A 2-3% price edge on a single $5M parcel is $100-150k -- several times the annual license -- and a division buys many parcels a year. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-century-communities",
+      "title": "Century Communities",
+      "subtitle": "PropSignal -- Division land teams",
+      "stage": "sourced",
+      "acv": 15000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 72,
+        "intent": 0,
+        "score": 72,
+        "band": "hot",
+        "checklist": {
+          "budget": true,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Division land teams -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Same motion smaller - best winnable first logo | RISK: Smaller budget | MY SIDE: first contract $15-30k/yr, priced against Division-scale land data at F1000 builder scale. | THEIR SIDE: Same land-sourcing arithmetic at smaller scale, but the decision is faster and the logo still reads as enterprise to the next buyer. Cheapest path to a reference customer on this list. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-m-i-homes",
+      "title": "M/I Homes",
+      "subtitle": "PropSignal -- Division land teams",
+      "stage": "sourced",
+      "acv": 18000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 66,
+        "intent": 0,
+        "score": 66,
+        "band": "hot",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Division land teams -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Same motion smaller | RISK: Smaller budget | MY SIDE: first contract $18-35k/yr, priced against Division-scale land/parcel data (Regrid, LandGlide, CoStar Land) $10-40k. | THEIR SIDE: Land is bought at a negotiated price. A 2-3% price edge on a single $5M parcel is $100-150k -- several times the annual license -- and a division buys many parcels a year. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-lgi-homes",
+      "title": "LGI Homes",
+      "subtitle": "PropSignal -- Land acquisition",
+      "stage": "sourced",
+      "acv": 18000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 66,
+        "intent": 0,
+        "score": 66,
+        "band": "hot",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Land acquisition -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Entry-level volume builder; heavy raw-land sourcing | RISK: Smaller budget | MY SIDE: first contract $18-35k/yr, priced against Division-scale land/parcel data (Regrid, LandGlide, CoStar Land) $10-40k. | THEIR SIDE: Land is bought at a negotiated price. A 2-3% price edge on a single $5M parcel is $100-150k -- several times the annual license -- and a division buys many parcels a year. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-dream-finders-homes",
+      "title": "Dream Finders Homes",
+      "subtitle": "PropSignal -- Land acquisition",
+      "stage": "sourced",
+      "acv": 18000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 66,
+        "intent": 0,
+        "score": 66,
+        "band": "hot",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Land acquisition -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Fast-growing; asset-light lot options | RISK: Smaller budget | MY SIDE: first contract $18-35k/yr, priced against Division-scale land/parcel data (Regrid, LandGlide, CoStar Land) $10-40k. | THEIR SIDE: Land is bought at a negotiated price. A 2-3% price edge on a single $5M parcel is $100-150k -- several times the annual license -- and a division buys many parcels a year. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-marcus-millichap",
+      "title": "Marcus & Millichap",
+      "subtitle": "PropSignal -- Private client group / research",
+      "stage": "sourced",
+      "acv": 50000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 74,
+        "intent": 0,
+        "score": 74,
+        "band": "hot",
+        "checklist": {
+          "budget": true,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Private client group / research -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: ~1700 agents cold-calling private middle-market owners; direct productivity multiplier | RISK: Thin margins; already runs proprietary owner databases | MY SIDE: first contract $50-95k/yr, priced against Per-seat agent tooling, 50-100 seat regional pilot at $75/seat/mo. | THEIR SIDE: ~1,700 agents whose whole job is cold-calling private middle-market owners. M&M's private-client book is largely $1-10M assets; at a 2-3% commission a single $5M transaction grosses roughly $100-150k. One incremental listing per agent per year across even a 60-agent pilot region dwarfs the license. ASSUMPTION: commission rate and incremental-listing lift are modelled, not observed -- validate in the pilot before quoting them back. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-cbre-group",
+      "title": "CBRE Group",
+      "subtitle": "PropSignal -- Investment Properties / Valuation & Advisory",
+      "stage": "sourced",
+      "acv": 28000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 54,
+        "intent": 0,
+        "score": 54,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune #109 ($40.55B revenue). | ENTRY POINT: Investment Properties / Valuation & Advisory -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Largest CRE firm globally | RISK: Large internal data-science org; long cycle | MY SIDE: first contract $28-60k/yr, priced against Capital-markets team data seat, CoStar/Lightbox adjacent. | THEIR SIDE: Investment-sales teams win on being first to a motivated owner. Owner-intent scoring compresses time-to-first-call. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-jll",
+      "title": "JLL",
+      "subtitle": "PropSignal -- Capital Markets",
+      "stage": "sourced",
+      "acv": 28000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 54,
+        "intent": 0,
+        "score": 54,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune #164 ($26.12B revenue). | ENTRY POINT: Capital Markets -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Second-largest CRE firm | RISK: JLL Technologies builds in-house | MY SIDE: first contract $28-60k/yr, priced against Capital-markets team data seat, CoStar/Lightbox adjacent. | THEIR SIDE: Investment-sales teams win on being first to a motivated owner. Owner-intent scoring compresses time-to-first-call. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-cushman-wakefield",
+      "title": "Cushman & Wakefield",
+      "subtitle": "PropSignal -- Capital Markets",
+      "stage": "sourced",
+      "acv": 28000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 54,
+        "intent": 0,
+        "score": 54,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Capital Markets -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Rebuilding after lean cycle; open to outside tooling | RISK: Cost discipline is the current mandate | MY SIDE: first contract $28-60k/yr, priced against Capital-markets team data seat, CoStar/Lightbox adjacent. | THEIR SIDE: Investment-sales teams win on being first to a motivated owner. Owner-intent scoring compresses time-to-first-call. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-newmark",
+      "title": "Newmark",
+      "subtitle": "PropSignal -- Capital Markets",
+      "stage": "sourced",
+      "acv": 28000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 54,
+        "intent": 0,
+        "score": 54,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Capital Markets -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: $70.4B investment sales 2025 (#4 nationally) | RISK: none recorded | MY SIDE: first contract $28-60k/yr, priced against Capital-markets team data seat, CoStar/Lightbox adjacent. | THEIR SIDE: Investment-sales teams win on being first to a motivated owner. Owner-intent scoring compresses time-to-first-call. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-colliers",
+      "title": "Colliers",
+      "subtitle": "PropSignal -- Capital Markets",
+      "stage": "sourced",
+      "acv": 28000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 54,
+        "intent": 0,
+        "score": 54,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Capital Markets -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: $69.5B investment sales 2025 up from $59.8B | RISK: Canadian-domiciled - not on US Fortune list | MY SIDE: first contract $28-60k/yr, priced against Capital-markets team data seat, CoStar/Lightbox adjacent. | THEIR SIDE: Investment-sales teams win on being first to a motivated owner. Owner-intent scoring compresses time-to-first-call. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-compass-international-holdings-compass-anywhere",
+      "title": "Compass International Holdings (Compass + Anywhere)",
+      "subtitle": "PropSignal -- Product / agent tools",
+      "stage": "sourced",
+      "acv": 45000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 50,
+        "intent": 0,
+        "score": 50,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Product / agent tools -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: ~340000 agents but Compass already ships in-house Likely-to-Sell listing-intent model and is deploying it across acquired Anywhere brands as of Jul 2026 | RISK: THEY BUILT IT - no standalone subscription no API license no per-seat pricing for non-Compass agents; recruiting moat not a product line | MY SIDE: first contract $45-90k/yr, priced against Per-seat agent tooling at $75/seat/mo, 50-100 seat pilot. | THEIR SIDE: Licensed as a platform add-on the brokerage resells to its agents, so distribution is theirs and acquisition cost is near zero. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-exp-world-holdings",
+      "title": "eXp World Holdings",
+      "subtitle": "PropSignal -- Agent services",
+      "stage": "sourced",
+      "acv": 45000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 50,
+        "intent": 0,
+        "score": 50,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Agent services -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Cloud-native; buys agent-facing tools; moves fast | RISK: Agent-funded model - will want it free to them | MY SIDE: first contract $45-90k/yr, priced against Per-seat agent tooling at $75/seat/mo, 50-100 seat pilot. | THEIR SIDE: Licensed as a platform add-on the brokerage resells to its agents, so distribution is theirs and acquisition cost is near zero. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-keller-williams",
+      "title": "Keller Williams",
+      "subtitle": "PropSignal -- KW Labs / Command",
+      "stage": "sourced",
+      "acv": 45000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 50,
+        "intent": 0,
+        "score": 50,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: KW Labs / Command -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Partners at the data layer | RISK: Private; build-first culture | MY SIDE: first contract $45-90k/yr, priced against Per-seat agent tooling at $75/seat/mo, 50-100 seat pilot. | THEIR SIDE: Licensed as a platform add-on the brokerage resells to its agents, so distribution is theirs and acquisition cost is near zero. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-re-max-holdings",
+      "title": "RE/MAX Holdings",
+      "subtitle": "PropSignal -- Booj / agent tech",
+      "stage": "sourced",
+      "acv": 45000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 50,
+        "intent": 0,
+        "score": 50,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Booj / agent tech -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Franchise model = fast distribution once signed | RISK: Small revenue base tight budget | MY SIDE: first contract $45-90k/yr, priced against Per-seat agent tooling at $75/seat/mo, 50-100 seat pilot. | THEIR SIDE: Licensed as a platform add-on the brokerage resells to its agents, so distribution is theirs and acquisition cost is near zero. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-homeservices-of-america-berkshire",
+      "title": "HomeServices of America (Berkshire)",
+      "subtitle": "PropSignal -- Brokerage operations",
+      "stage": "sourced",
+      "acv": 45000,
+      "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 50,
+        "intent": 0,
+        "score": 50,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune #7 ($371.44B revenue). | ENTRY POINT: Brokerage operations -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Berkshire subsidiary autonomy - opco decides no Omaha approval | RISK: Conservative operator | MY SIDE: first contract $45-90k/yr, priced against Per-seat agent tooling at $75/seat/mo, 50-100 seat pilot. | THEIR SIDE: Licensed as a platform add-on the brokerage resells to its agents, so distribution is theirs and acquisition cost is near zero. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-invitation-homes",
+      "title": "Invitation Homes",
+      "subtitle": "PropSignal -- Acquisitions",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Do not work. Recorded so it is not re-added.",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 12,
+        "intent": 0,
+        "score": 12,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": true,
+        "reason": "Guiding $250M acquisitions vs $550M dispositions 2026 - turning NET SELLER"
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Acquisitions -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: - | RISK: Guiding $250M acquisitions vs $550M dispositions 2026 - turning NET SELLER | MY SIDE: no seat revenue -- n/a | THEIR SIDE: No sourcing problem to sell into. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-amh-american-homes-4-rent",
+      "title": "AMH (American Homes 4 Rent)",
+      "subtitle": "PropSignal -- Acquisitions",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Do not work. Recorded so it is not re-added.",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 12,
+        "intent": 0,
+        "score": 12,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": true,
+        "reason": "92% of Q3-2025 acquisitions came from its own in-house homebuilder"
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Acquisitions -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: - | RISK: 92% of Q3-2025 acquisitions came from its own in-house homebuilder | MY SIDE: no seat revenue -- n/a | THEIR SIDE: No sourcing problem to sell into. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-progress-residential-pretium",
+      "title": "Progress Residential (Pretium)",
+      "subtitle": "PropSignal -- Acquisitions",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Do not work. Recorded so it is not re-added.",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 12,
+        "intent": 0,
+        "score": 12,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": true,
+        "reason": "Industry-wide shift off scatter-site"
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Acquisitions -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: 90000+ homes across 30 metros | RISK: Industry-wide shift off scatter-site | MY SIDE: no seat revenue -- n/a | THEIR SIDE: No sourcing problem to sell into. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-tricon-residential-blackstone",
+      "title": "Tricon Residential (Blackstone)",
+      "subtitle": "PropSignal -- Acquisitions",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Do not work. Recorded so it is not re-added.",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 12,
+        "intent": 0,
+        "score": 12,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": true,
+        "reason": "Same scatter-site retreat"
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Acquisitions -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: - | RISK: Same scatter-site retreat | MY SIDE: no seat revenue -- n/a | THEIR SIDE: No sourcing problem to sell into. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-costar-group",
+      "title": "CoStar Group",
+      "subtitle": "PropSignal -- Corporate development",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Partner / exit track -- not an outreach target",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 30,
+        "intent": 0,
+        "score": 30,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Corporate development -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Owns Homes.com / Apartments.com / LoopNet | RISK: THE ACQUIRER not the customer | MY SIDE: no seat revenue -- n/a -- not a software sale | THEIR SIDE: Data partnership or acquisition conversation. No seat revenue. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-fidelity-national-financial",
+      "title": "Fidelity National Financial",
+      "subtitle": "PropSignal -- Title + data",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Partner / exit track -- not an outreach target",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 30,
+        "intent": 0,
+        "score": 30,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune #290 ($14.45B revenue). | ENTRY POINT: Title + data -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Property data at scale | RISK: Competitor on the data layer | MY SIDE: no seat revenue -- n/a -- not a software sale | THEIR SIDE: Data partnership or acquisition conversation. No seat revenue. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-first-american-financial",
+      "title": "First American Financial",
+      "subtitle": "PropSignal -- Data & Analytics",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Partner / exit track -- not an outreach target",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 30,
+        "intent": 0,
+        "score": 30,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Data & Analytics -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Runs a data-licensing business you could buy FROM | RISK: Competitor or supplier | MY SIDE: no seat revenue -- n/a -- not a software sale | THEIR SIDE: Data partnership or acquisition conversation. No seat revenue. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-ice-black-knight",
+      "title": "ICE (Black Knight)",
+      "subtitle": "PropSignal -- Mortgage Technology",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Partner / exit track -- not an outreach target",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 30,
+        "intent": 0,
+        "score": 30,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune #324 ($12.64B revenue). | ENTRY POINT: Mortgage Technology -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Owns the mortgage-servicing data spine | RISK: Competitor or supplier | MY SIDE: no seat revenue -- n/a -- not a software sale | THEIR SIDE: Data partnership or acquisition conversation. No seat revenue. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-cotality-ex-corelogic",
+      "title": "Cotality (ex-CoreLogic)",
+      "subtitle": "PropSignal -- Data",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Partner / exit track -- not an outreach target",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 30,
+        "intent": 0,
+        "score": 30,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Data -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Property-data incumbent | RISK: Supplier or competitor | MY SIDE: no seat revenue -- n/a -- not a software sale | THEIR SIDE: Data partnership or acquisition conversation. No seat revenue. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-rocket-companies",
+      "title": "Rocket Companies",
+      "subtitle": "PropSignal -- Servicing / data",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Partner / exit track -- not an outreach target",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 30,
+        "intent": 0,
+        "score": 30,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Servicing / data -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Owns delinquency data - IS the distress signal | RISK: Data partnership not a software sale | MY SIDE: no seat revenue -- n/a -- not a software sale | THEIR SIDE: Data partnership or acquisition conversation. No seat revenue. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-uwm-holdings",
+      "title": "UWM Holdings",
+      "subtitle": "PropSignal -- Servicing / data",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Partner / exit track -- not an outreach target",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 30,
+        "intent": 0,
+        "score": 30,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Servicing / data -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Same | RISK: Data partnership not a software sale | MY SIDE: no seat revenue -- n/a -- not a software sale | THEIR SIDE: Data partnership or acquisition conversation. No seat revenue. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-mr-cooper-group",
+      "title": "Mr. Cooper Group",
+      "subtitle": "PropSignal -- Servicing",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Partner / exit track -- not an outreach target",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 30,
+        "intent": 0,
+        "score": 30,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Servicing -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Largest non-bank servicer - delinquency data owner | RISK: Data partnership not a software sale | MY SIDE: no seat revenue -- n/a -- not a software sale | THEIR SIDE: Data partnership or acquisition conversation. No seat revenue. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
+    },
+    {
+      "id": "ent-pennymac",
+      "title": "PennyMac",
+      "subtitle": "PropSignal -- Servicing",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Partner / exit track -- not an outreach target",
+      "next_touch": "",
+      "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
+      "priority": null,
+      "qual": {
+        "fit": 30,
+        "intent": 0,
+        "score": 30,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "PRODUCT: PropSignal. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Servicing -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Same | RISK: Data partnership not a software sale | MY SIDE: no seat revenue -- n/a -- not a software sale | THEIR SIDE: Data partnership or acquisition conversation. No seat revenue. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
+      "created": "2026-08-27",
+      "updated": "2026-08-27"
     }
   ]
 }

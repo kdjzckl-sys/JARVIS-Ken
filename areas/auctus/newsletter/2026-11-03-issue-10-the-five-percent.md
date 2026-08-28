@@ -33,7 +33,7 @@ Almost nobody read the other half of the finding, which is the useful half.
 
 The 5% that worked were not distinguished by better models, bigger budgets, or smarter staff. They shared three traits.
 
-One. They bought from outside rather than building internally. Vendor tools with a real implementation partnership succeeded around 67% of the time. Internal builds ran at roughly a third of that.
+One. They bought from outside rather than building internally. Strategic partnerships accounted for 66% of successful deployments; internal builds, 33%. Twice the rate, in MIT's own words.
 
 Two. They pointed it at back-office friction, not at customer-facing flash. The unglamorous, repeating, deadline-bearing work — not the marketing.
 
@@ -79,8 +79,8 @@ is the half worth keeping.
 smarter people.** They shared three traits.
 
 **One — they bought from outside instead of building internally.** Tools purchased
-from a vendor with a genuine implementation partnership succeeded roughly **67%**
-of the time. Internally built tools ran at about a third of that rate. Not because
+from a vendor with a genuine implementation partnership accounted for **66%** of
+successful deployments; internally built tools, **33%**. Twice the rate. Not because
 the internal person is less capable — because an internal build has no
 implementation discipline attached, no outcome agreed before work starts, and
 nobody whose actual job is making it land.
@@ -95,6 +95,16 @@ was before.
 **Read those three again and notice what is missing.** None of them is a
 technology decision. All three are process decisions, made before anything is
 purchased, by someone whose job is to make sure the thing actually lands.
+
+**One caveat, because the report makes it itself.** MIT is explicit that the
+correlation between external partnerships and success "does not necessarily prove
+causation" — firms that buy rather than build may simply differ in procurement
+sophistication or technical capacity. The study is also preliminary, not
+peer-reviewed, and drawn from 52 interviewed organisations. I am not going to
+pretend it is stronger than it is. What it does establish is that the surviving
+cohort is distinguished by *process* variables rather than by which model they
+licensed — and that pattern is worth acting on even at the strength it actually
+has.
 
 That is the whole difference between the 5% and the 95%. It is not the tool. It
 was never the tool.
@@ -112,13 +122,13 @@ test you can run yourself, without me.
 Here is what we covered.
 
 - **The 46%** — near-universal AI adoption, half of users reporting no impact at all
-- **The 45 hours** — the admin load per file is fixed while sides per agent fall
+- **The 179** — the task count per file is fixed while sides per agent fall
 - **The filing clock** — the automatable work is the work with a date and a penalty
 - **The FARE Act year** — a law nobody could stop became an advantage for whoever adapted first
 - **Shadow AI** — 90% of companies have staff using AI; 40% have bought any
 - **Nineteen days** — a federal reporting rule took effect, was vacated, and is on appeal
 - **$275 million** — real estate wire fraud, and why "we always call" isn't a control
-- **The 13%** — one file in eight settles late, and half of it has no published cause
+- **The 12%** — one file in eight settles late, and 94% of it has no published cause
 - **The 71%** — your people use a different tool than the one you pay for
 
 **Every number in that list is third-party and checkable.** Not one of them is a
@@ -157,8 +167,7 @@ Auctus Systems & Ops · (917) 703-1115
 auctussystemsops.com
 
 *Source: MIT Project NANDA, "The GenAI Divide: State of AI in Business 2025"
-(July 2025 — 150 executive interviews, 350 employee surveys, 300 public
-deployments).*
+(July 2025 — 52 organisations interviewed, 153 senior-leader survey responses, 300+ public initiatives reviewed).*
 
 ---
 
@@ -202,7 +211,7 @@ lines — they've read them.*
 
 ## Sources
 
-- MIT Project NANDA, *The GenAI Divide: State of AI in Business 2025*, July 2025 — 95% of enterprise GenAI pilots produced no measurable return; vendor-purchased tools with an implementation partnership succeeded ~67% of the time vs roughly one-third that rate for internal builds; the surviving cohort characterised by external purchase, back-office focus, and workflow-change measurement — https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf
+- MIT Project NANDA, *The GenAI Divide: State of AI in Business 2025*, July 2025 — 95% of enterprise GenAI pilots produced no measurable return; strategic partnerships 66% of successful deployments vs 33% for internal builds; the surviving cohort characterised by external purchase, back-office focus, and workflow-change measurement — https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf
 - Inman Intel Index, 2026-04-22 to 2026-05-05, n=435 — 71% / 33% vs 17% — carried forward from Issue 09
 - All other figures in the recap carry their sources in Issues 01–09
 

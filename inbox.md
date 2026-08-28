@@ -214,3 +214,28 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-27T10:45:57] [P1] chairman escalation — auctus: Stanton WON 2026-08-24 (first close ever) but ACV is null — log the deal value to make pipeline metrics meaningful  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-27-executive-brief.md
 [2026-08-27 10:49] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-08-27-executive-brief.md (turns=36, cost=$1.7282)
 [2026-08-27 11:03] Vision→Ultron (Wire 2): schema-code-drift-startup-assertions applies to auctus, alt-ego, jarvis — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-08-27-schema-code-drift-startup-assertions.md
+[2026-08-27 11:04] vision ran — JARVIS/wiki/raw/agents/vision/2026-08-27-schema-code-drift-startup-assertions.md (turns=12, cost=$6.6803)
+[2026-08-27 11:09] pirate SKIPPED — daily budget $30 hit (today: $33.19005005)
+[2026-08-27T11:14:40] [P1] ultron escalation — auctus-portal, alt-ego: db:push false success: CREATE TABLE IF NOT EXISTS silently skips column widening while reporting schema applied  Brief: JARVIS/wiki/raw/agents/vision/2026-08-27-schema-code-drift-startup-assertions.md
+[2026-08-27 15:22] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-27-markets-preclose.md (turns=3, cost=$1.2315)
+[2026-08-27 19:18] inbox-processor SKIPPED — daily budget $30 hit (today: $39.23339205)
+- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-08-27.md — overnight fleet rollup
+[2026-08-27 19:21] dyno SKIPPED — daily budget $30 hit (today: $39.23339205)
+[2026-08-27 19:22] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-08-27.md (turns=19, cost=$0.8937)
+- [2026-08-27 19:31] feed-puller dropped 5 new clipping(s) into the triage queue
+[2026-08-27 19:31] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-08-27T19-25-58.log) (turns=12, cost=$0.9035)
+[2026-08-27 19:32] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-08-27-njny-ib-pe.md (turns=4, cost=$7.9079)
+[2026-08-27 19:35] hunter SKIPPED — daily budget $30 hit (today: $40.33232425)
+[2026-08-27 19:41] ferrari SKIPPED — daily budget $30 hit (today: $40.33232425)
+[2026-08-27 19:45] extro SKIPPED — daily budget $30 hit (today: $40.33232425)
+[2026-08-27 19:50] pirate SKIPPED — daily budget $30 hit (today: $40.33232425)
+[2026-08-27 19:59] kenny FAILED — no brief filed (cost $0.71, turns=9, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-08-27T19-55-55.log)
+- [2026-08-27 20:13] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-08-27 20:15] clipping ingested (auto): **Automatic Model Card Generation Using an LLM**
+- [2026-08-27 20:21] [CLIP-REVIEW] **Evaluating Deep Multivariate Imputation Models on Wearable Device Data** -- auto-ingest returned no verdict (`SKIPPED — single-participant epilepsy monitoring study; clinical wearable sensor domain is structurally separate from Auctus's admin-focused healthcare front-office wedge; no live thread benefits; no honest entity link available without forcing a connection the content doesn't support.`), run `/ingest 2026-08-27-evaluating-deep-multivariate-imputation-models-on-wearable-d` manually
+- [2026-08-27 20:25] clipping ingested (auto): **FraudBench: Protocol-Sensitive Benchmarking of Adversarial Robustness for Financial Risk Assessment**
+- [2026-08-27 20:40] Alright, I'm just gonna move
+- [2026-08-27 20:35] clipping ingested (auto): **The RAT: A Unified Bayesian Model for RAG Evaluation**
+- [2026-08-27 20:43] clipping ingested (auto): **When Do Supervised UQ Ensembles Improve LLM Hallucination Detection? A Robustness Study**
+[2026-08-28 00:56] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-08-27-njny-ib-pe.md (turns=13, cost=$61.2468)
+[2026-08-28 01:08] extro FAILED — API max_turns: max_turns

@@ -431,3 +431,42 @@ No new objections, budget cycles named, decision-maker changes, or explicit "not
 1. **Brown Harris Stevens NJ - Hoboken** (stage-change 2026-08-26, today) — fragment: "Good convo. Uses chatgpt, digital staging for sale rentals and property analysis etc. Wants lead gen because that's something they struggle with." Moved contacted→meeting. DM: Richard Woodhold, 551-655-4130. Pain explicitly named (lead gen). Proposal-ready — this is the only active meeting in the pipeline and needs a proposal drafted.
 
 No new log entries dated 2026-08-26 in the contacted pool. No new objections, replies, decision-maker changes, budget cycles named, or explicit "not now" since the 2026-08-25 sweep. Inbox contains only README.
+
+---
+## 2026-08-27 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 0 explicit `next_touch` dates set on any deal. Top 10 by stage weight × days overdue (contacted = 1×; days from last implied-callback note or pin):
+
+1. **Commonwealth Title - Monmouth Agency Inc** — contacted, fit 40. Note 2026-06-30: "Kathy gk, busy week with closings; left phone number for the owners to call next week." ~51d since implied callback (~2026-07-07). Phone: 732-431-0540. No follow-up logged.
+2. **Tishler Realty Group** — contacted, fit 44. Note 2026-07-14: "Pricilla - gk, Aaron will call back because she took down information." ~44d, no follow-up logged. Phone: 732-739-0007.
+3. **KZA Realty Group, Inc.** — contacted, fit 40. Callback repinned "after 2pm 2026-08-20" (7d past pin); original request 2026-07-02 (~56d overdue). Kathy Zamechansky, cell 347-386-9452 (direct).
+4. **Lette Management Group** — contacted, fit 44, intent 10. Pinned "call later today 8/19/2026." Now 8d overdue. Email: leads@lettegrp.com / phone: 518-952-0991.
+5. **Ed Ryan Real Estate Group** — contacted, intent 45 (HOT — highest in pipeline). Pinned 2026-08-20 at 11am. Now 7d overdue; no log entry confirming call completed. Paige Ryan (LIBOR 2027 Secretary/Treasurer-elect), 631-745-7018. No email on file.
+6. **Prime Mortgage Company** — contacted, fit 40, intent 8. Pinned 2026-08-20 at 11am. Now 7d overdue. Brian Chung, 201-482-8011 / brianchung@primemtgusa.com. Hayden is gk.
+7. **Bond Street Mortgage LLC** — contacted, fit 34. Pinned "in office 2026-08-20." 7d past. Don (gk), 201-523-0026.
+8. **Keller Williams Park Views (Secaucus MC)** — contacted, intent 9 (hiring_ops). Pinned "Call August 24, Keith will hopefully be there." 3d overdue. Keith Duffy, 201-939-0050 / keith.duffy@kw.com.
+9. **Hometown Title Agency LLC** — contacted. Pinned window "August 24/25" (Lenin back in office). 2-3d past window. Lenin Paredes, 908-469-8441.
+10. **Patrick Parker Realty** — contacted. Call pinned "4pm 2026-08-25." 2d overdue; no log confirming call completed. Phone: 201-788-6182 (main).
+
+**Stale deals** — thresholds applied: Contacted >7d = stale; Meeting >7d = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Meeting (1):** Brown Harris Stevens NJ - Hoboken — moved to meeting 2026-08-26 (yesterday). NOT yet stale (1d). Pain named: lead gen. Proposal-ready.
+- **Contacted (~169 of 189):** The 2026-06-30 contact wave (~157 deals) = 58d stale. The 2026-08-19 batch (~12 deals) crossed the 7d threshold today. Today's new contacts (2026-08-27, ~20 deals) = 0d — NOT stale. No next_touch set on any deal in the pipeline. Structural gap unchanged — follow-up discipline is the lever.
+
+**Signal changes (since 2026-08-26 sweep — Kenneth was on the phones today 2026-08-27, 17 new contacts made):**
+
+1. **Modera Wealth Management** (sourced→contacted, note 2026-08-27) — fragment: "very busy call back either late afternoon or tomorrow." BMW flags as best lead in today's batch: new COO (business-integrations background) at acquisitive 19-office RIA; firm bought two companies in July 2026 alone. Phone: (201) 768-4600 — ask for Kapoor by name. Still callable today late afternoon.
+2. **Aliano Real Estate** (sourced→contacted, note 2026-08-27) — fragment: "Chatgpt - Changing photos · 6 months · Haven't looked into other tools, other use cases: descriptions, looking to build your own crm · -Saving money · naliano1@yahoo.com to newsletter." Self-enrolled for newsletter. Named unmet use cases (CRM, descriptions). Strongest engagement signal of the day. Add naliano1@yahoo.com to newsletter.
+3. **Q Home Sales** (sourced→contacted, note 2026-08-27) — fragment: "Uses Chatgpt, Claude 1 year & a half for photo cleanups, streamline follow-up." Confirmed AI user. Callback 8/28. Kayla Wiederman, 845-709-0818.
+4. **Briante Realty Group, LLC** (sourced→contacted, note 2026-08-27) — fragment: "Call back later today afternoon." Live callback window still open today. Phone: 914-806-1950.
+5. **TCS Management** (sourced→contacted, note 2026-08-27) — fragment: "info@tcsmgt.com email them asap." Email action requested. Email today, not tomorrow.
+6. **Hudson Premium Realty** (sourced→contacted, note 2026-08-27) — fragment: "25 years: available tools are good, Bring him on for speaker event for HSF & Real Estate club." Soft objection (tools feel sufficient). NOT an Auctus close path — route to pirate/extro for HSF speaker-event ask. Phone: (845) 427-4270. Callback "will call back shortly" (Ronald Garafalo, NYSAR 2026 President).
+7. **J.J. Elek Realty Co.** (sourced→contacted, note 2026-08-27) — fragment: "Call 8/28 afternoon." Pinned callback tomorrow.
+8. **Fox and Foxx Realty, LLC** (sourced→contacted, note 2026-08-27) — fragment: "Call back at 12:15pm · left info." Left contact info; callback 12:15pm tomorrow.
+9. **LeConte Realty Corporation** (sourced→contacted, note 2026-08-27) — fragment: "Call tomorrow morning." Pinned 8/28 morning.
+10. **Petra Best Realty LLC** (sourced→contacted, note 2026-08-27) — fragment: "8/28: Call around 2pm today." Pinned 2pm tomorrow.
+11–17. **Fast Track Real Estate Co. LLC / Schunk Realty Group / Driftwood Real Estate Group / Premier Homes / Richard I. Wood Agency / Central Property Realtors / David Realty Group / Leesa Byrnes Realty / Kerrigan Country Realty / Atlantic Management Group** — voicemails left or GK contacts; Richard I. Wood "busy, touch base mid September"; Atlantic Management "Call next week."
+
+No objections, explicit "not now," or budget cycles named in today's contacts. All signals are positive engagement or no-answer voicemails.
+
+Carried-forward unactioned signal: **Brown Harris Stevens NJ - Hoboken** (meeting) — "Wants lead gen because that's something they struggle with." Richard Woodhold, 551-655-4130. No proposal drafted yet.

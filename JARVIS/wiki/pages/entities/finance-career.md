@@ -3,9 +3,10 @@ title: Finance Career
 type: entity
 created: 2026-05-20
 last_updated: 2026-07-15
-sources: [2026-07-01-prospect-theory-behavior-from-bellman-optimality-in-mdps-wit, 2026-07-08-fomc-minutes-june-2026, 2026-07-14-berkshire-winmark-fire-safety-rollup, 2026-07-15-measurement-risk-in-supervised-financial-nlp-rubric-and-metr]
+sources: [2026-07-01-prospect-theory-behavior-from-bellman-optimality-in-mdps-wit, 2026-07-08-fomc-minutes-june-2026, 2026-07-14-berkshire-winmark-fire-safety-rollup, 2026-07-15-measurement-risk-in-supervised-financial-nlp-rubric-and-metr, 2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro]
 tags: [career, finance, sales-and-trading, asset-management, life-area]
 status: stub
+last_updated: 2026-08-27
 ---
 
 # Finance Career
@@ -50,6 +51,7 @@ As LLMs become credible readers of earnings calls, investor-relations Q&A, forwa
 - [[2026-07-08-fomc-minutes-june-2026]] — June 2026 FOMC minutes: hawkish hold at 3½–3¾%, easing bias removed, inflation re-accelerating in the staff May estimate, near-even rate-path split. Live macro input for the S&T track; feeds [[kenny]]. Attaches to the new [[federal-reserve]] hub.
 - [[2026-07-14-berkshire-winmark-fire-safety-rollup]] — first [[berkshire]] investment-scout brief. Establishes this entity as the hub for Kenneth's investing / portfolio web (distinct from the operating-business webs under [[auctus-systems-and-ops]] / [[alt-ego]]). Surfaced [[winmark]] (Lane-3 watch) and the [[margin-of-safety]] discipline that governs the whole lane.
 - [[2026-07-15-measurement-risk-in-supervised-financial-nlp-rubric-and-metr]] — arXiv:2604.27374; benchmark measurement risk in supervised financial NLP; metric-identifiability audit; rubric sensitivity on JF-ICR; abstract only.
+- [[2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro]] — arXiv:2608.24551v1; FraudBench; evaluation protocol as a second measurement variable orthogonal to metric identifiability; ~765× feasible-flip gap between post-hoc filtering and constraint-integrated attack generation on Lending Club data (same budget, same model); model-family ranking reversals under black-box evaluation; abstract only.
 
 ## Investing / portfolio (Berkshire scout feed)
 

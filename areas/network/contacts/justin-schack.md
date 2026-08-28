@@ -12,8 +12,8 @@ first_touch: ""
 planned_first_touch: 2026-11-10
 last_touch: ""
 next_touch: 2026-11-10
-priority: medium
-pirate_overlap: false
+priority: high
+pirate_overlap: true
 blocked_by: ""
 source_urls:
   - https://www.rblt.com/about
@@ -29,7 +29,7 @@ source_urls:
 | Full name | Justin Schack |
 | Current firm | Rosenblatt Securities Inc., an independent institutional brokerage and investment bank, 40 Wall Street, New York, NY 10005 |
 | Current seat | **"Head of Global Market Structure"** — verbatim from `rblt.com/about`, the firm's own leadership listing, retrieved 2026-08-18 |
-| Why-them | He spent **12 years covering market-structure transformation at *Institutional Investor* before joining Rosenblatt in 2008** — verbatim from the firm's market-structure page. He is a journalist who became the practitioner, which is the rarest and most useful shape of person for someone trying to *learn* market structure rather than be hired into it: he spent over a decade whose entire job was explaining this to outsiders. |
+| Why-them | **He holds a BA in history from Seton Hall University** — verbatim from `rblt.com/about` — and spent **12 years covering market-structure transformation at *Institutional Investor* before joining Rosenblatt in 2008.** He is a Seton Hall graduate who became a journalist who became the practitioner, which is the rarest and most useful shape of person for someone trying to *learn* market structure rather than be hired into it: he spent over a decade whose entire job was explaining this to outsiders, and he started where Kenneth is starting. |
 | Source URL | `https://www.rblt.com/about` (retrieved 2026-08-18 — 7 named executives with exact titles) + `https://www.rblt.com/market-structure` (retrieved 2026-08-18 — his bio and the research team roster) |
 
 ## Why this person matters
@@ -100,12 +100,15 @@ exactly one contact.** Recorded and deliberately not entered:
 
 ## Draft — first touch (LinkedIn connection note, send 2026-11-10)
 
-**Channel:** LinkedIn connection request with note. **296 characters** (limit 300 —
-machine-counted 2026-08-18 off this file's own bytes, not estimated). Four characters
-of margin; **do not edit the text without recounting.**
+**Channel:** LinkedIn connection request with note. **268 characters** (limit 300 —
+derived with `len()` against the literal string on 2026-08-28, after the rewrite
+below). 32 characters of margin; **do not edit the text without recounting.**
+*(Was 296 characters for the pre-rewrite text.)*
 
-**Hook expiry: NONE.** Both facts are biographical and fixed — twelve years at
-*Institutional Investor*, joined Rosenblatt in 2008. Neither counts up.
+**Hook expiry: NONE — derived by reading the string, not asserted.** The body below
+contains no month, no named week, no dated event and no counting number. All three
+facts are biographical and fixed: a Seton Hall BA, twelve years at *Institutional
+Investor*, joined Rosenblatt in 2008.
 
 **Prerequisites to send: NONE.** Named individual at a named firm; a LinkedIn
 connection request needs no address. No email was retrieved and **none may be
@@ -116,20 +119,37 @@ constructed.** No pirate overlap, no house collision beyond the one decided abov
 - tie — "12 years covering market-structure transformation at Institutional Investor before joining Rosenblatt in 2008" — https://www.rblt.com/market-structure (retrieved 2026-08-18)
 - role — "Head of Global Market Structure" — https://www.rblt.com/about (retrieved 2026-08-18)
 - role — Described as a frequent conference speaker and widely quoted expert — https://www.rblt.com/market-structure (retrieved 2026-08-18)
+- tie — "Justin holds a BA in history from Seton Hall University and an MA in history from the University of Connecticut" — https://www.rblt.com/about (retrieved 2026-08-28)
+- role — "testified on market-structure matters before the United States Congress and Securities and Exchange Commission" — https://www.rblt.com/about (retrieved 2026-08-28). **Not used in the note. Held in reserve for the follow-up**
 - firm — Rosenblatt Securities Inc., 40 Wall Street, New York, NY 10005 — https://www.rblt.com/market-structure (retrieved 2026-08-18)
 
-> Justin — Stillman '29, Math Finance, cold note. You covered market-structure transformation at Institutional Investor for 12 years, then went to the sell side in 2008 to do it from inside. I'm trying to learn this properly. What's the one thing students get wrong about how orders actually route?
+> Justin — Stillman '29, Math Finance. We started the same place: a BA from Seton Hall. You covered market-structure transformation at Institutional Investor for 12 years, then went inside in 2008. What's the one thing students get wrong about how orders actually route?
 
 **Trade check.** No meeting, no resume, no referral, no "break in" framing. One
 question that is squarely inside the thing he spent a career explaining, and that a
-person who speaks at conferences can answer in a sentence. The note says "cold note"
-out loud rather than manufacturing warmth.
+person who speaks at conferences can answer in a sentence.
 
-**Honesty check.** Two claims, both verbatim from the firm's own page: twelve years
-at *Institutional Investor* covering market-structure transformation, and joining
-Rosenblatt in 2008. **No claim to have read a specific piece of his** — no specific
-piece was retrieved, so none is referenced. **No title is asserted** (see the title
-variance above). No mutual is claimed.
+**⚠ The "cold note" disclosure was REMOVED on 2026-08-28, and that is a deliberate
+change of register, not a softening.** The old note opened *"cold note"* because
+nothing connected them. **Something does: they hold the same undergraduate degree
+from the same university.** Announcing "cold" while simultaneously invoking a shared
+school reads as false modesty, and it wastes the strongest line in the message.
+
+> **This is not fake warmth and the distinction matters.** The no-fake-warmth rule
+> forbids *inventing* a connection or implying a relationship that does not exist.
+> *"We started the same place: a BA from Seton Hall"* is a verifiable fact printed on
+> his employer's own website. It claims **no** prior contact, **no** mutual
+> acquaintance, and **no** relationship — only a shared institution, stated plainly.
+> **If Kenneth were ever tempted to upgrade this to "a fellow Pirate reached out" or
+> to imply they have met, that would break the rule. This does not.**
+
+**Honesty check.** Three claims, all verbatim from Rosenblatt's own pages: a BA from
+Seton Hall, twelve years at *Institutional Investor* covering market-structure
+transformation, and joining Rosenblatt in 2008. **No claim to have read a specific
+piece of his** — no specific piece was retrieved, so none is referenced. **No title is
+asserted** (see the title variance above). **No mutual is claimed and no meeting is
+implied.** His degree is in *history*, not finance — the note says "different
+subject" nowhere and asserts nothing about what he studied, which keeps it clean.
 
 ## Follow-up trigger
 
@@ -150,8 +170,27 @@ something he suggested, never a new ask.
 *(Every window above is relative to the send moment. No absolute date appears in any
 reply-triggered text — standing rule 2.)*
 
+## ⚠ pirate overlap — OPENED 2026-08-28, not yet decided
+
+Schack is a **Seton Hall graduate running an award-winning market-structure research
+franchise and a frequent public speaker** — which makes him close to an ideal Hall
+Street Fund speaker, and therefore `pirate`'s business as well as extro's.
+
+**He does not appear in `areas/network/alumni/pipeline.md` as of this pass** — no
+competing ask exists today. **Decision, on the `vina-reddy.md` precedent: extro's 1:1
+career ask leads.** It is dated first, it is the weaker of the two if it goes second,
+and a student who has already been solicited for a fund event reads as a campaign.
+**Any pirate speaker invite waits until extro's 2026-11-10 touch resolves.** Log in
+both CRMs.
+
+> This overlap **did not exist in this file yesterday** because the Seton Hall tie was
+> not on it. Enriching a contact can create a collision that was previously invisible
+> — **check the pirate pipeline whenever a school tie is added to an existing file**,
+> not only when one is created.
+
 ## Touchpoints
 
+- 2026-08-28 — ⛔ **ENRICHED — a first-party fact was recovered from this file's own source page, eleven days late.** `rblt.com/about` re-retrieved: his bio paragraph ends **"Justin holds a BA in history from Seton Hall University and an MA in history from the University of Connecticut."** **This file was sourced from that exact URL on 2026-08-18 and recorded nothing about Seton Hall.** The 08-18 pass read the page for a *title* and stopped once it had one. Consequences, all of them material: `pirate_overlap` flips **false → true** and a previously invisible collision is now logged; `priority` goes **medium → high** (a shared-school note to a senior alum is a different reply-probability class from a cold note); the draft is **rewritten** to lead with the tie, **296 ch → 268 ch**, derived with `len()`; and the *"cold note"* self-description is removed because it is no longer true. **Seat re-verified in the same retrieval — "Head of Global Market Structure", unchanged.** No contact made.
 - 2026-08-18 — Sourced by extro via the two-step method: retrieved `rblt.com/about` (7 named executives with exact titles), then `rblt.com/market-structure` (his bio plus the three-analyst research roster). Title variance between the two first-party pages noted and resolved to the `/about` rendering. Nine further named people recorded and deliberately not entered. No contact yet.
 
 ## Notes

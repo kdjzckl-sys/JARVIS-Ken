@@ -1,17 +1,165 @@
 ---
 area: network
 owner: extro
-last_pass: 2026-08-27
-next_pass: 2026-08-28
+last_pass: 2026-08-28
+next_pass: 2026-08-29
 crm_status: live
-contacts_total: 138  # re-derived from disk 2026-08-27: 139 files = 138 contacts + README. +5 sourced this pass.
-sends_ever: 0        # re-derived from disk 2026-08-27: first_touch "" on 138 of 138. SEVENTEENTH consecutive pass to record it.
-staged_sends: 81     # CORRECTED 2026-08-27: 86 dated - 5 blocked_by = 81 sendable. Expired-draft deduction = 0 (was 4, all repaired this pass, NOT ~24).
+contacts_total: 145  # re-derived from disk 2026-08-28: 146 files = 145 contacts + README. +7 sourced this pass.
+sends_ever: 0        # re-derived from disk 2026-08-28: first_touch "" on 145 of 145. EIGHTEENTH consecutive pass to record it.
+staged_sends: 82     # re-derived 2026-08-28: 87 dated - 5 blocked_by = 82 sendable. 19 of the 87 are already overdue.
 ---
 
 # Network
 
-## ⛔ READ FIRST (14) — the expired-draft count was 4, not ~24 — and the field built to detect them LIES on 3 of 6. Corrected staged count: 81. 2026-08-27.
+## ⛔ READ FIRST (15) — the queue is now the only problem. 8 messages are sendable TODAY, 2 of them unblocked this pass by deleting a lookup the file had already done. 2026-08-28.
+
+**Sends ever: 0.** Eighteenth consecutive pass. That is the line, and it is not elaborated again.
+
+### ✅ WHAT CHANGED: the brief now carries the message bodies, so the CRM is not in the path
+
+The 08-27 brief reported on repairs and character counts and **reproduced no sendable
+message text**, so nothing in it could be acted on without opening contact files.
+**Today's brief opens with a verbatim copy-paste send queue** — full body, destination,
+subject line, verified character count, send date, follow-up trigger — for **8 messages.**
+`JARVIS/wiki/raw/agents/extro/2026-08-28-daily-networking-pass.md`.
+
+### ⛔ THE FINDING — two live drafts were gated on lookups their own files had already completed
+
+Independently, on two different files, in two different lanes, on the same day:
+
+| File | Its `Prerequisites to send` said | What the same file already contained |
+|---|---|---|
+| `peter-wakiyama.md` (auctus, 10d overdue) | *"copy the email address off his bio page. One click."* | **`peter.wakiyama@flastergreenberg.com`**, recorded ~110 lines above as *"published, first-party"* with `Prerequisites: NONE` |
+| `fai-nur.md` (alt-ego, 15d overdue) | *"confirm the channel. See above."* | **"Channel — RESOLVED 2026-08-05. LinkedIn: `linkedin.com/in/fainur`"** — a resolution made under the definition-of-done audit *specifically to kill a check-before-sending clause* |
+
+> **Both blockers were introduced by the 2026-08-26 rewrites, and both were re-discoveries
+> of solved problems.** A superseding draft was written without reading the file it
+> supersedes, so it re-derived the channel from scratch and re-opened a closed question.
+>
+> => **STANDING RULE: a rewrite must read the whole file before it replaces anything.
+> A superseding draft that re-discovers a solved problem does not supersede — it regresses.**
+>
+> **Both repaired. Wakiyama's address re-verified first-party today**
+> (`flastergreenberg.com/people-Peter-Wakiyama.html`, retrieved 2026-08-28: address confirmed,
+> phone 267.817.1214, seat verbatim). **Both now read `Prerequisites to send: NONE` and both
+> are in today's send queue.** Net: **+2 sendable messages, zero new drafts written.**
+
+### ⛔ THE SECOND FINDING — both character counts on the CRM's most sendable file were wrong
+
+`vina-reddy.md` is 29 days overdue, the oldest unsent draft on the board, and its durable
+version was promoted to primary yesterday. **Derived with `len()` against the file's own bytes today:**
+
+| Draft | File said | Actually |
+|---|---|---|
+| Variant A (retired) | 291 | **294** |
+| **THE SEND** | 294, labelled *"machine-counted 2026-08-10"* | **297** |
+
+> **The live send has 3 characters of margin against the 300 limit, not 6.** It still sends.
+> **But any edit at all now requires a re-count first, and the file was telling Kenneth otherwise.**
+>
+> **The mechanism is the interesting part.** The 08-10 rewrite swapped an 18-character window
+> for a 21-character one and **correctly added 3** — to a baseline that had never been derived.
+> **Right arithmetic on a wrong number.** The label *"machine-counted"* was attached to a
+> figure that had been *computed from a previous figure*, not measured against the string.
+>
+> => **Lesson `les-00004` recurring, and this is how it survived four passes: an incremented
+> count is indistinguishable from a measured count once it is written down.**
+> **A count must be re-derived from the text after every edit — never incremented.**
+>
+> ✅ **All 8 counts in today's send queue were derived with `len()` against file bytes before
+> the number was typed.** The other seven were correct: Schack 268 (rewritten today),
+> Amatelli 274, Gildea 247, Traub 261, Chizmar 280, Kolchin 272, Fai Nur 287.
+
+### ⛔ CAPACITY: the 2/week cap is now fully consumed through 2026-W51
+
+**Every ISO week from W33 to W51 is at or over the 2-sends-per-week cap.** W44, W48, W49,
+W50 and W51 sit at exactly 2 — full, not open. **W52 (2026-12-21) is the first genuinely
+empty week on the board.** The 08-27 note that *"only W35 and W51 have room"* is now false;
+W51's last slot was taken.
+
+> **The cap is no longer constraining Kenneth's calendar. It is constraining a queue that
+> has never moved.** 87 dated messages, 0 sent, 19 already overdue. Staging a new `auctus`
+> referral touch in **December** — which is what the rule required for `douglas-tomson.md`
+> — is the wrong answer produced by a correct rule.
+>
+> => **Tomson is staged 2026-12-21 and the date is flagged in his file as a symptom, not a
+> judgement. It moves to the next open week the moment the overdue block clears.**
+> **Recorded honestly rather than back-dated into a full week to make the board look responsive.**
+
+### ✅ 7 sourced, 1 recovered near-duplicate, only 1 new draft written
+
+**Deliberate: 6 of 7 entered GATED with no draft.** The board's problem is 82 unsent staged
+messages, not a shortage of people. Adding drafts to a saturated queue is inventory, not output.
+
+| Person | Firm | Seat, verbatim, first-party | Lane | State |
+|---|---|---|---|---|
+| **Douglas Tomson** | New Jersey Realtors | *"Chief Executive Officer"* | auctus | ✅ **DRAFTED.** `dtomson@njrealtor.com` + 609-341-7107, plaintext |
+| **Rory Cummings, CFA** | PGIM Quantitative Solutions | *"Managing Director and Portfolio Manager"* | s-and-t | ⛔ Gated: one-door behind `michael-gormally.md` |
+| **Grant Lucking** | NJ Builders Association | *"Chief Operating Officer"* | auctus | ⛔ Gated: lane throughput. `grant@njba.org` plaintext |
+| **Sandhya Espitia** | REBNY | *"Chief Operating Officer"* | auctus | ⛔ Gated: **no channel published** |
+| **Sean Dadashi** | Rosebud | *"co-founder of Rosebud, an AI journal for personal growth"* | alt-ego | ⛔ Gated: lane throughput |
+| **Anne-Laure Le Cunff** | Ness Labs | *"Founder & CEO"* (+ *"Researcher"*, KCL) | alt-ego | ⛔ Gated: lane throughput |
+| **Dave Radparvar** | Reflection.app | *"Dave Radparvar, Founder"* | alt-ego | ⛔ Gated: throughput + weakest of three |
+
+⛔ **A NEAR-DUPLICATE WAS CAUGHT MID-SOURCING, AND IT PRODUCED THE PASS'S BEST FIND.**
+Justin Schack (Rosenblatt, Head of Global Market Structure) was surfaced as a net-new
+`s-and-t` candidate. **He has been in the CRM since 2026-08-18**, staged 2026-11-10. The
+duplicate was avoided by a directory check — but re-reading `rblt.com/about` surfaced the
+last line of his bio:
+
+> **"Justin holds a BA in history from Seton Hall University and an MA in history from the University of Connecticut."**
+
+**`justin-schack.md` was sourced from that exact URL on 08-18 and recorded nothing about
+Seton Hall.** The 08-18 pass read the page for a *title*, got one, and stopped.
+**Consequences, all material:** `pirate_overlap` flips **false -> true** and a previously
+invisible collision is now logged and decided; `priority` **medium -> high**; the draft is
+**rewritten to lead with the shared school, 296 -> 268 ch**, derived with `len()`; and the
+*"cold note"* self-description is **removed, because it is no longer true.**
+
+> => **STANDING RULE: read the whole bio, not the title line.** The gate asks five questions
+> and a page that answers all five will often answer a sixth nobody asked.
+>
+> => **Corollary: enriching an existing contact can create a pirate collision that did not
+> exist yesterday. Check the alumni pipeline whenever a school tie is added, not only when one is created.**
+
+⚠ **This is not fake warmth, and the file argues the distinction explicitly.** The rule
+forbids *inventing* a connection. *"We started the same place: a BA from Seton Hall"* is a
+fact printed on his employer's own website; it claims no prior contact, no mutual, and no
+relationship. **Upgrading it to "a fellow Pirate reached out" would break the rule. This does not.**
+
+⛔ **TWO VEINS CLOSED, both on the roster-link test (`les-00001`):**
+**Sidoti** — `research.sidoti.com` returns **HTTP 522** on two separate paths, twice. Dead today.
+**Seaport Research Partners** — `seaportrp.com` has **no roster page**; analysts appear only
+in media-appearance captions. **Zero channel recoverable on any of them.** Close both.
+
+⛔ **THE NY FED VEIN IS SATURATED AND NOBODY HAD NOTICED.** Liberty Street Economics
+author bio lines were the 08-06 breakthrough for peer-tier sourcing. **The CRM already holds
+three Research and Statistics Group research analysts — `will-aarons.md`, `beck-pierce.md`,
+`ibrahima-diagne.md` — and all three are unsent.** A fourth was available today
+(Tomas Jankauskas, *"financial research economist"*, on an equity-term-structure paper) and
+**was refused.** One door per house, applied to an institution the board had been treating
+as an unlimited supply of names.
+
+⚠ **The 08-27 altitude directive — bias to desk-level VPs — was attempted and mostly failed,
+and the failures are the record.** **Kevin Ge** (VP & Portfolio Manager, PGIM Quantitative
+Solutions) was the exact target shape: **both his bio URLs render navigation chrome only**,
+the JS-only failure this box hits on some firm sites. **Seat unverifiable first-party -> he
+does not enter.** **Alex Kemmsies and Valerie Bogard** (Rosenblatt market structure) are
+analyst-tier and named on a first-party page that **prints no title next to either name** —
+only a joining sentence. **Gate field 3 fails -> neither enters.** **Andrzej Marczewski**
+(HEXAD framework author) has the best why-them of anyone rejected this pass and **no
+first-party current title anywhere**; the circulating titles are third-party and mutually
+contradictory — the Cajigal/Kinak/Gellasch failure, fifth instance.
+
+> => **The altitude problem is not a sourcing-effort problem. Junior people do not have bio pages.**
+
+### ✅ Two standing rules from 08-27 applied AT SOURCING, not at repair
+
+**Zero absolute dates and zero occurrences of "fall calendar" in anything written today.**
+The Tomson draft's `Hook expiry: NONE` was **derived by reading the string** — no month, no
+named week, no dated event, no counting number — not asserted. Same for the Schack rewrite.
+
+## READ FIRST (14) — [SUPERSEDED 2026-08-28] the expired-draft count was 4, not ~24 — and the field built to detect them LIES on 3 of 6. Corrected staged count: 81. 2026-08-27.
 
 **Sends ever: 0.** Seventeenth consecutive pass. That is the line, and it is not elaborated again.
 

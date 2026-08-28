@@ -6,11 +6,11 @@
      spotify show search: "The Breakdown Blockworks David Canellis".
      Kenny OVERWRITES this file each run. Do not hand-edit. -->
 
-**Source:** The Breakdown (Blockworks · David Canellis) · **Pulled:** 2026-07-28 · **Latest episode:** 2026-07-06
+**Source:** The Breakdown (Blockworks · David Canellis) · **Pulled:** 2026-08-27 · **Latest episode:** 2026-07-06
 
 ## The through-line
 
-Three weeks of episodes converge on one theme: **the regulatory and structural
+Three episodes in this batch converge on one theme: **the regulatory and structural
 plumbing around digital assets is repricing faster than the assets themselves.**
 Every episode in the window is a governance/licensing/market-structure story, not
 a price story. For a markets read, that says positioning risk here is *policy*
@@ -61,9 +61,18 @@ event-risk pricing source alongside options-implied moves.
 
 ## Gaps / honesty
 
-- The show's most recent episode in this pull is **2026-07-06** — three weeks
-  stale as of this write. Either the feed paused or the search index lagged.
-  Kenny re-pulls each run and this header date will move when fresher audio lands.
+- **This is the second consecutive pull returning the same 5 episodes.** The
+  Spotify MCP's index has not advanced past **2026-07-06** across two separate
+  search attempts today (2026-08-27). The feed is **52 days stale** as of this
+  write. Either the Spotify episode index is lagging for this show, or the
+  connector is caching an old result. Kenny re-pulls each run and this header
+  date will move when fresher audio lands.
+- The second search used a differently-phrased query per protocol
+  (`"Blockworks The Breakdown podcast August 2026 episodes"`); both searches
+  returned identical URIs, de-duplicated. No new episodes surfaced.
+- Content in the sections above is unchanged from the 2026-07-28 write because
+  the underlying episode set is unchanged. It is kept rather than blanked per the
+  standing rule (no fabricated episodes in place of a real pull).
 - These reads are built from **episode descriptions and show notes**, not full
   transcripts. Timestamps and specific numbers quoted above come from the show's
   own copy. Nothing here is inferred beyond what the show stated.

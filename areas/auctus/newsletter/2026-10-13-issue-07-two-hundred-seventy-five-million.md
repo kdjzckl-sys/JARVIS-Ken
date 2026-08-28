@@ -22,7 +22,7 @@ The FBI's 2025 Internet Crime Report puts real estate fraud at 12,368 complaints
 
 Business email compromise — the scheme that targets closings specifically — was second in total losses across every category of internet crime. $3.04 billion. 24,768 complaints.
 
-86% of that money moved by wire or ACH. Which is the part that matters, because wire and ACH are fast and mostly unrecoverable by the time anyone notices.
+86% of reported BEC transactions moved by wire transfer or ACH. Which is the part that matters, because wire and ACH are fast and mostly unrecoverable by the time anyone notices.
 
 One case in the report: a Missouri senior closing on a home got an email from what appeared to be the title company, with wire instructions, for more than $1.3 million.
 
@@ -69,7 +69,7 @@ email compromise** — the scheme built specifically around intercepting a closi
 came **second in total losses across every category of internet crime**:
 **$3.04 billion** across **24,768 complaints**.
 
-**86% of BEC losses moved by wire transfer or ACH.** That is the number that
+**86% of reported BEC transactions moved by wire transfer or ACH.** That is the number that
 decides outcomes. Wire and ACH are fast and largely unrecoverable by the time
 anybody notices, which is usually at the table.
 

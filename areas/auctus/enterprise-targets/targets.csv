@@ -1,0 +1,68 @@
+rank_id,product,tier,company,fortune_rank,fortune_verified,revenue_usd_b,business_unit,fit_thesis,disqualifier,action_2026
+1,wall-street-os,1-serial-acquirer,Arthur J. Gallagher,305,yes,13.94,Corporate M&A / Merger & Acquisition group,48 acquisitions in 2024; sources independent agencies with aging principals and no succession = DPI OwnershipReadiness,Digesting AssuredPartners ($13.8B) + Woodruff Sawyer ($1.2B),WORK FIRST
+2,wall-street-os,1-serial-acquirer,Brown & Brown,,no,,M&A / Corporate Development,~30-40 agency tuck-ins per year; closed $9.8B Accession Risk in 2025,Smaller corp-dev bench; may run sourcing through bankers,Work
+3,wall-street-os,1-serial-acquirer,Marsh & McLennan,157,yes,26.98,Marsh McLennan Agency (MMA) not corporate,MMA is the tuck-in vehicle sourcing sub-$50M agencies,MMC corporate IT governance is heavy,Work
+4,wall-street-os,1-serial-acquirer,Republic Services,252,yes,16.59,Corporate Development / area tuck-in teams,Rolls up owner-operated local haulers invisible to Capital IQ,Long-cycle industrial procurement,WORK FIRST
+5,wall-street-os,1-serial-acquirer,Waste Management,168,yes,25.20,Corporate Development,Same hauler-rollup motion at larger scale,More centralized than Republic,Work
+6,wall-street-os,1-serial-acquirer,Roper Technologies,460,yes,7.90,Corporate Development,Canonical serial acquirer of vertical software,Buys $1B+ banker-intermediated assets; not origination-starved,DEPRIORITIZE
+7,wall-street-os,1-serial-acquirer,Danaher,175,yes,24.57,Corporate Development,DBS-driven repeatable acquisition process,Large-cap targets only,Deprioritize
+8,wall-street-os,1-serial-acquirer,Emerson Electric,229,yes,18.02,Corporate Development,Industrial automation tuck-ins,Post-AspenTech digestion,Monitor
+9,wall-street-os,1-serial-acquirer,Parker Hannifin,213,yes,19.85,Corporate Development,Long history of industrial tuck-ins,Conservative IT,Monitor
+10,wall-street-os,1-serial-acquirer,HCA Healthcare,59,yes,75.60,Physician practice / ASC acquisition,Buys small owner-run physician groups and surgery centers,Healthcare compliance overlay on vendors,Monitor
+11,wall-street-os,2-middle-market-ib,Houlihan Lokey,,no,,Corporate Finance / sponsor coverage,#1 US mid-market M&A by deal count; $2.39B advisory fees,Mature internal CRM - displacement not gap-fill,Work
+12,wall-street-os,2-middle-market-ib,Jefferies,377,yes,10.82,Sector coverage teams,Aggressive growth; less legacy tooling than bulge bracket,Sophisticated buyer will interrogate DPI methodology,Work
+13,wall-street-os,2-middle-market-ib,Raymond James,264,yes,15.91,IB / private client coverage,Deep mid-market private-company relationships,Conservative vendor-risk posture,Work
+14,wall-street-os,2-middle-market-ib,Stifel Financial,,no,,Investment banking (KBW / Miller Buckfire),Mid-market coverage; acquisitive itself,,Work
+15,wall-street-os,2-middle-market-ib,Piper Sandler,,no,,Healthcare / FIG coverage,Deal-count heavy mid-market native,Small IT budget per team,Work
+16,wall-street-os,2-middle-market-ib,Nasdaq,443,yes,8.26,Nasdaq Private Market / corporate solutions,Sells workflow software to the buy-side - OEM channel,More likely partner or acquirer than buyer,Partner track
+17,wall-street-os,3-alts,KKR,145,yes,28.89,Sourcing / origination,Large-scale origination team,Has in-house origination; buys large,Deprioritize
+18,wall-street-os,3-alts,Apollo Global Management,132,yes,32.10,Direct origination (credit),Proprietary origination IS their differentiation,Very high bar,Deprioritize
+19,wall-street-os,3-alts,Blackstone,289,yes,14.45,Sourcing / BXG,Scale sourcing; also owns Tricon,Built internally already,Deprioritize
+20,wall-street-os,3-alts,Carlyle / Ares / TPG / Blue Owl,,no,,Deal origination,Real ICP is lower-middle-market PE and search funds - not Fortune-scale,Fortune-scale alts already built this,Deprioritize
+21,wall-street-os,4-acquirer,S&P Global,274,yes,15.34,Market Intelligence,Owns Capital IQ + Preqin,This is an EXIT not a customer,Exit track
+22,wall-street-os,4-acquirer,Intercontinental Exchange,324,yes,12.64,Mortgage Technology / data,Owns Black Knight; buys workflow software,Competitor or acquirer,Exit track
+23,wall-street-os,4-acquirer,Moody's,465,yes,7.72,Analytics (Orbis / BvD),Private-company data,Competitor on the data layer,Monitor
+24,wall-street-os,4-acquirer,MSCI / FactSet / Thomson Reuters,,no,,Data & analytics,Same category,Partner or acquirer,Monitor
+25,wall-street-os,killed,Goldman Sachs,35,yes,125.10,IB coverage,-,Dealogic + proprietary internal platform; build-not-buy; TPRM unclearable,KILLED for 2026
+26,wall-street-os,killed,Morgan Stanley,38,yes,119.66,IB coverage,-,Same as Goldman,KILLED for 2026
+27,wall-street-os,killed,JPMorgan Chase,12,yes,280.35,IB coverage,-,Same as Goldman,KILLED for 2026
+28,wall-street-os,killed,Bank of America,20,yes,191.57,IB coverage,-,Same as Goldman,KILLED for 2026
+29,wall-street-os,killed,Citigroup,24,yes,168.30,IB coverage,-,Same as Goldman,KILLED for 2026
+30,wall-street-os,killed,Wells Fargo,37,yes,123.53,IB coverage,-,Same as Goldman,KILLED for 2026
+31,propsignal,1-homebuilder-land,D.R. Horton,124,yes,34.25,Division land acquisition managers,$5.9B land + finished lots bought FY2025; $26.0B lots controlled; 87000+ closings 2025,Decentralized = ~100 separate sales,WORK FIRST
+32,propsignal,1-homebuilder-land,Lennar,125,yes,34.19,Division land teams + Millrose land-banking,82500+ closings 2025; land-light strategy makes sourcing the constraint,Millrose may move land decisions off-platform,Work
+33,propsignal,1-homebuilder-land,PulteGroup,239,yes,17.31,Division land acquisition,#3 builder diversified across product types,,Work
+34,propsignal,1-homebuilder-land,NVR,384,yes,10.44,Land development / lot-option teams,Pure lot-option model - sourcing IS the business model,Asset-light; may see land data as a partner's job,Work
+35,propsignal,1-homebuilder-land,Toll Brothers,374,yes,10.97,Land acquisition (luxury),Luxury/infill land is where off-market distress signal has edge,Smaller land volume,Work
+36,propsignal,1-homebuilder-land,Taylor Morrison,456,yes,8.12,Division land teams,Same motion,,Work
+37,propsignal,1-homebuilder-land,Meritage Homes,,no,,Division land teams,Same motion smaller - faster decision,Smaller budget,WORK FIRST
+38,propsignal,1-homebuilder-land,KB Home,,no,,Division land teams,Same motion smaller,Smaller budget,Work
+39,propsignal,1-homebuilder-land,Tri Pointe Homes,,no,,Division land teams,Same motion smaller,Smaller budget,Work
+40,propsignal,1-homebuilder-land,Century Communities,,no,,Division land teams,Same motion smaller - best winnable first logo,Smaller budget,WORK FIRST
+41,propsignal,1-homebuilder-land,M/I Homes,,no,,Division land teams,Same motion smaller,Smaller budget,WORK FIRST
+42,propsignal,1-homebuilder-land,LGI Homes,,no,,Land acquisition,Entry-level volume builder; heavy raw-land sourcing,Smaller budget,Work
+43,propsignal,1-homebuilder-land,Dream Finders Homes,,no,,Land acquisition,Fast-growing; asset-light lot options,Smaller budget,WORK FIRST
+44,propsignal,2-cre-brokerage,Marcus & Millichap,,no,,Private client group / research,~1700 agents cold-calling private middle-market owners; direct productivity multiplier,Thin margins; already runs proprietary owner databases,WORK FIRST
+45,propsignal,2-cre-brokerage,CBRE Group,109,yes,40.55,Investment Properties / Valuation & Advisory,Largest CRE firm globally,Large internal data-science org; long cycle,NOT 2026
+46,propsignal,2-cre-brokerage,JLL,164,yes,26.12,Capital Markets,Second-largest CRE firm,JLL Technologies builds in-house,NOT 2026
+47,propsignal,2-cre-brokerage,Cushman & Wakefield,,no,10.50,Capital Markets,Rebuilding after lean cycle; open to outside tooling,Cost discipline is the current mandate,Work
+48,propsignal,2-cre-brokerage,Newmark,,no,,Capital Markets,$70.4B investment sales 2025 (#4 nationally),,Work
+49,propsignal,2-cre-brokerage,Colliers,,no,,Capital Markets,$69.5B investment sales 2025 up from $59.8B,Canadian-domiciled - not on US Fortune list,Work
+50,propsignal,3-resi-channel,Compass International Holdings (Compass + Anywhere),,no,,Product / agent tools,~340000 agents but Compass already ships in-house Likely-to-Sell listing-intent model and is deploying it across acquired Anywhere brands as of Jul 2026,THEY BUILT IT - no standalone subscription no API license no per-seat pricing for non-Compass agents; recruiting moat not a product line,KILLED for 2026
+51,propsignal,3-resi-channel,eXp World Holdings,,no,,Agent services,Cloud-native; buys agent-facing tools; moves fast,Agent-funded model - will want it free to them,Work
+52,propsignal,3-resi-channel,Keller Williams,,no,,KW Labs / Command,Partners at the data layer,Private; build-first culture,Monitor
+53,propsignal,3-resi-channel,RE/MAX Holdings,,no,,Booj / agent tech,Franchise model = fast distribution once signed,Small revenue base tight budget,Work
+54,propsignal,3-resi-channel,HomeServices of America (Berkshire),7,yes,371.44,Brokerage operations,Berkshire subsidiary autonomy - opco decides no Omaha approval,Conservative operator,Work
+55,propsignal,4-killed-sfr,Invitation Homes,,no,,Acquisitions,-,Guiding $250M acquisitions vs $550M dispositions 2026 - turning NET SELLER,KILLED for 2026
+56,propsignal,4-killed-sfr,AMH (American Homes 4 Rent),,no,,Acquisitions,-,92% of Q3-2025 acquisitions came from its own in-house homebuilder,KILLED for 2026
+57,propsignal,4-killed-sfr,Progress Residential (Pretium),,no,,Acquisitions,90000+ homes across 30 metros,Industry-wide shift off scatter-site,KILLED for 2026
+58,propsignal,4-killed-sfr,Tricon Residential (Blackstone),,no,,Acquisitions,-,Same scatter-site retreat,KILLED for 2026
+59,propsignal,5-data-incumbent,CoStar Group,,no,,Corporate development,Owns Homes.com / Apartments.com / LoopNet,THE ACQUIRER not the customer,Exit track
+60,propsignal,5-data-incumbent,Fidelity National Financial,290,yes,14.45,Title + data,Property data at scale,Competitor on the data layer,Monitor
+61,propsignal,5-data-incumbent,First American Financial,,no,,Data & Analytics,Runs a data-licensing business you could buy FROM,Competitor or supplier,Supplier track
+62,propsignal,5-data-incumbent,ICE (Black Knight),324,yes,12.64,Mortgage Technology,Owns the mortgage-servicing data spine,Competitor or supplier,Supplier track
+63,propsignal,5-data-incumbent,Cotality (ex-CoreLogic),,no,,Data,Property-data incumbent,Supplier or competitor,Supplier track
+64,propsignal,5-data-incumbent,Rocket Companies,,no,,Servicing / data,Owns delinquency data - IS the distress signal,Data partnership not a software sale,Partner track
+65,propsignal,5-data-incumbent,UWM Holdings,,no,,Servicing / data,Same,Data partnership not a software sale,Partner track
+66,propsignal,5-data-incumbent,Mr. Cooper Group,,no,,Servicing,Largest non-bank servicer - delinquency data owner,Data partnership not a software sale,Partner track
+67,propsignal,5-data-incumbent,PennyMac,,no,,Servicing,Same,Data partnership not a software sale,Partner track

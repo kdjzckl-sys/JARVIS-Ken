@@ -2,11 +2,11 @@
 title: Agentic Evaluation
 type: concept
 created: 2026-06-16
-last_updated: 2026-08-26
-sources: [2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-01-replicatorbench-benchmarking-llm-agents-for-replicability-in, 2026-07-01-dont-gamble-gamble-analytical-framework-adrs, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de, 2026-07-03-omnigaia-towards-native-omni-modal-ai-agents, 2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf, 2026-07-03-prescience-a-dataset-and-benchmark-for-scientific-forecastin, 2026-07-08-data-analysis-in-the-wild-benchmarking-large-language-models, 2026-07-08-an-experimental-design-approach-to-evaluating-agentic-ais-au, 2026-07-08-platonic-representations-for-poverty-mapping-unified-vision, 2026-07-08-when-assisting-one-disempowers-another, 2026-07-15-nesy-route-a-neuro-symbolic-benchmark-for-constrained-route, 2026-07-16-discovering-ordinary-differential-equations-with-llm-based-q, 2026-07-31-firstresearch-auditable-question-formation-for-llm-scientifi, 2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-04-the-self-correction-illusion-role-relabeling-gates-explicit, 2026-08-04-m3mad-bench-multi-dimensional-evaluation-of-multi-agent-deba, 2026-08-06-the-yokai-learning-environment-tracking-beliefs-over-space-a, 2026-08-06-risk-is-not-the-target-a-monotonic-framework-for-evaluating, 2026-08-07-benchmarking-the-benchmarks-evaluating-benchmarks-for-conver, 2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search, 2026-08-11-lego-puzzles-how-good-are-mllms-at-multi-step-spatial-reason, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-when-does-critique-improve-ai-assisted-theoretical-physics-s, 2026-08-14-vero-can-ai-agents-build-formally-verified-software-reposito, 2026-08-15-humantracker-towards-comprehensive-and-human-aligned-motion, 2026-08-18-matched-outcomes-divergent-gaze-how-foveated-mllms-search-co, 2026-08-19-does-unification-come-at-a-cost-uni-safebench-a-safety-bench, 2026-08-19-llm-enhancement-with-domain-expert-mental-model-to-reduce-ll, 2026-08-19-every-picture-tells-a-dangerous-story-memory-augmented-multi, 2026-08-19-ha-vln-2-0-an-open-benchmark-and-leaderboard-for-human-aware, 2026-08-21-chronoagentic-a-code-based-multi-agent-world-simulator-for-p, 2026-08-24-no-pun-intended-plausible-unknown-names-for-person-centred-l, 2026-08-25-activation-steering-for-aligned-open-ended-generation-withou, 2026-08-25-atp-bench-towards-agentic-tool-planning-for-mllm-interleaved, 2026-08-26-strokeguard-a-multi-agent-guided-system-for-prehospital-stro]
+last_updated: 2026-08-27
+sources: [2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-01-replicatorbench-benchmarking-llm-agents-for-replicability-in, 2026-07-01-dont-gamble-gamble-analytical-framework-adrs, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de, 2026-07-03-omnigaia-towards-native-omni-modal-ai-agents, 2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf, 2026-07-03-prescience-a-dataset-and-benchmark-for-scientific-forecastin, 2026-07-08-data-analysis-in-the-wild-benchmarking-large-language-models, 2026-07-08-an-experimental-design-approach-to-evaluating-agentic-ais-au, 2026-07-08-platonic-representations-for-poverty-mapping-unified-vision, 2026-07-08-when-assisting-one-disempowers-another, 2026-07-15-nesy-route-a-neuro-symbolic-benchmark-for-constrained-route, 2026-07-16-discovering-ordinary-differential-equations-with-llm-based-q, 2026-07-31-firstresearch-auditable-question-formation-for-llm-scientifi, 2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-04-the-self-correction-illusion-role-relabeling-gates-explicit, 2026-08-04-m3mad-bench-multi-dimensional-evaluation-of-multi-agent-deba, 2026-08-06-the-yokai-learning-environment-tracking-beliefs-over-space-a, 2026-08-06-risk-is-not-the-target-a-monotonic-framework-for-evaluating, 2026-08-07-benchmarking-the-benchmarks-evaluating-benchmarks-for-conver, 2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search, 2026-08-11-lego-puzzles-how-good-are-mllms-at-multi-step-spatial-reason, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-when-does-critique-improve-ai-assisted-theoretical-physics-s, 2026-08-14-vero-can-ai-agents-build-formally-verified-software-reposito, 2026-08-15-humantracker-towards-comprehensive-and-human-aligned-motion, 2026-08-18-matched-outcomes-divergent-gaze-how-foveated-mllms-search-co, 2026-08-19-does-unification-come-at-a-cost-uni-safebench-a-safety-bench, 2026-08-19-llm-enhancement-with-domain-expert-mental-model-to-reduce-ll, 2026-08-19-every-picture-tells-a-dangerous-story-memory-augmented-multi, 2026-08-19-ha-vln-2-0-an-open-benchmark-and-leaderboard-for-human-aware, 2026-08-21-chronoagentic-a-code-based-multi-agent-world-simulator-for-p, 2026-08-24-no-pun-intended-plausible-unknown-names-for-person-centred-l, 2026-08-25-activation-steering-for-aligned-open-ended-generation-withou, 2026-08-25-atp-bench-towards-agentic-tool-planning-for-mllm-interleaved, 2026-08-26-strokeguard-a-multi-agent-guided-system-for-prehospital-stro, 2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro, 2026-08-27-the-rat-a-unified-bayesian-model-for-rag-evaluation, 2026-08-27-when-do-supervised-uq-ensembles-improve-llm-hallucination-de]
 tags: [ai-evaluation, benchmarking, multi-agent, quality-control]
 status: stub
-last_updated: 2026-08-25
+last_updated: 2026-08-27
 ---
 
 # Agentic Evaluation
@@ -637,6 +637,8 @@ This extends the evaluation hierarchy to a **thirty-seventh dimension — MLLM a
 - [[atp-bench]] — entity hub for D37; 7,702 QA pairs (incl. 1,592 VQA) across 8 categories + 25 visual-critical intents; MAM decouples planning quality from execution and tool backends; paper #96 in JARVIS cluster
 - [[mllm-agentic-tool-planning]] — concept hub for D37; MLLM-as-controller autonomously selecting generation vs. retrieval at each visual slot; founding source arXiv:2603.29902 (paper #96)
 - [[2026-08-25-atp-bench-towards-agentic-tool-planning-for-mllm-interleaved]] — founding source for D37; arXiv:2603.29902v2; 10 SOTA MLLMs all struggle with coherent interleaved planning; MAM evaluation independent of execution and tool backends; paper #96 in JARVIS cluster
+- [[bayesian-rag-evaluation]] — concept hub for D40; Bayesian conditional decomposition of RAG pipeline evaluation; annotation-allocation finding: retrieval-success > task-success for estimating policy adherence; founding source arXiv:2608.24753 (paper #102 in JARVIS cluster)
+- [[2026-08-27-the-rat-a-unified-bayesian-model-for-rag-evaluation]] — founding source for D40; arXiv:2608.24753v1; 27 RAG configurations; conditional decomposition reveals behavioral differences hidden by marginal metrics; retrieval-success annotation dominates task-success for policy-adherence estimation; LLM-as-judge as calibrated noisy observations; paper #102 in JARVIS cluster
 
 ## D38: Domain-specific UX evaluation of multi-agent guided clinical tasks — MATES-9 / StrokeGuard (arXiv:2608.24555)
 
@@ -659,3 +661,98 @@ The evaluation gap this dimension captures: standard SaaS UX metrics (SUS, UMUX-
 - [[jarvis]] — multistep AI-guided workflows (goal-runner, intake flows) share the structural profile MATES-9 targets
 - [[auctus-systems-and-ops]] — Auctus delivery checklist surface #25: domain-specific UX evaluation gate for multi-agent clinical/administrative workflow deployments
 - [[2026-08-26-strokeguard-a-multi-agent-guided-system-for-prehospital-stro]] — founding source for D38; arXiv:2608.24555v1; StrokeGuard; MATES-9 +10.83 points (+23.8%) vs. paper FAST form; paper #99 in JARVIS multi-agent cluster
+
+## D39: Protocol-Sensitive Adversarial Robustness Evaluation for Financial ML (2026-08-27)
+
+Where D1–D38 evaluate agentic AI across capability, safety, reasoning quality, evaluation methodology, and UX dimensions, D39 surfaces a protocol-design failure mode specific to **financial tabular ML adversarial robustness evaluation**: the evaluation protocol used to enforce domain constraints produces dramatically different robustness conclusions under an identical perturbation budget.
+
+FraudBench (arXiv:2608.24551, paper #101 in JARVIS multi-agent cluster) introduces three matched evaluation protocols for the same dataset–model–attack–defence configuration:
+
+1. **Unconstrained attacks** — no domain feasibility constraints
+2. **Post-hoc feasibility filtering** — attacks generated without constraints, infeasible examples removed afterward
+3. **Deployment-aware constraint-integrated attacks** — domain constraints inside attack generation; attacker mutability masking separates which features can be perturbed from which produce feasible flips
+
+**The protocol gap (load-bearing)**: On Lending Club Loan Data, white-box setting, same perturbation budget — post-hoc → **3.7 feasible-flipped examples on average**; constraint-integrated → **2,832.3 feasible flips** (~765× difference). Same model, same dataset.
+
+**What makes this distinct from all prior evaluation dimensions**: D1–D38 evaluated reasoning quality, retrieval, bias, capability ceilings, coordination paradigms, benchmark design, and UX metrics — all within settings where the evaluation *method* is applied to a fixed model output or behavior. D39 shows that in adversarial ML, the evaluation *protocol* is itself a degrees-of-freedom variable that changes not just the measurement precision but the fundamental conclusion about which models are robust and by how much. Post-hoc constraint enforcement is structurally not equivalent to deployment-aware constraint integration — they are different threat models producing different attack distributions.
+
+**Relationship to D17 (EvalSafetyGap)**: D39 is a concrete domain instantiation of the proxy-target divergence thesis in the financial tabular adversarial ML domain. The proxy is the robustness score under whichever protocol is chosen; the true target is deployed model robustness against financially plausible adversarial examples. Protocol choice determines how far the proxy diverges from the target — making the protocol specification a first-class part of the evaluation report.
+
+**Relationship to [[supervised-financial-nlp]]**: that concept established metric identifiability as one measurement-design variable in financial benchmarks. D39 adds evaluation protocol as an orthogonal second variable — both are required reporting dimensions for defensible financial ML evaluation claims.
+
+Abstract only — quantitative results are from the abstract; treat as preliminary pending full paper.
+
+**## Connections**
+
+- [[supervised-financial-nlp]] — second source; financial ML benchmark discipline; adds evaluation protocol as orthogonal measurement variable alongside metric identifiability
+- [[eval-safety-gap]] — D39 is a financial tabular instance of proxy-target divergence; protocol defines the proxy; ~765× gap under same budget
+- [[finance-career]] — adversarial robustness in credit-risk and fraud detection; AI-in-finance model selection
+- [[auctus-systems-and-ops]] — Auctus delivery checklist surface #27: financial AI robustness evaluation must specify the protocol
+- [[2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro]] — founding source for D39; arXiv:2608.24551v1; FraudBench; three-protocol comparison; Lending Club ~765× feasible-flip gap; IEEE-CIS feasibility/capability separation; black-box model-family rank reversal; paper #101 in JARVIS multi-agent cluster
+
+## D40: Bayesian Conditional Decomposition of RAG Evaluation (2026-08-27)
+
+Where D1–D39 evaluate agentic AI across capability, safety, reasoning quality, evaluation methodology, UX, and protocol-design dimensions, arXiv:2608.24753v1 surfaces a structural failure mode specific to **RAG pipeline evaluation**: marginal task-success metrics conflate three distinct component behaviors, hiding behavioral differences between configurations that a Bayesian conditional decomposition would reveal.
+
+The RAT (Retrieval-Augmented Testing) framework jointly models retrieval success, abstention behavior, and answer correctness, factorized according to the pipeline's information flow — producing conditional distributions instead of marginal accuracy scores.
+
+**Applied scope**: 27 RAG configurations (3 datasets × 3 retrievers × 3 generators).
+
+**load-bearing**: "The conditional decomposition reveals substantial behavioral differences between systems that appear equivalent under marginal metrics." Two configurations with identical marginal task-success rates can differ substantially in retrieval success rates, abstention calibration, and conditional generation quality.
+
+**Annotation-allocation finding**: "Retrieval-success annotations are more informative than task-success annotations for estimating policy adherence" — with an information-theoretic explanation for the asymmetry. Task success is the downstream outcome practitioners target, but labeling the retrieval component is the higher-leverage annotation budget decision. Practical implication: when annotation budget is limited, annotate retrieval outcomes rather than only final answers.
+
+**LLM-as-judge integration**: LLM-as-a-judge annotations treated as calibrated noisy observations within the same probabilistic model — practitioners can mix human labels with cheaper automated assessments without discarding the conditional structure.
+
+**Relationship to D17 (EvalSafetyGap)**: D40 is a RAG-domain instantiation of the proxy-target divergence thesis. The marginal task-success proxy conceals the true target (policy adherence). The annotation-allocation asymmetry is the information-theoretic mechanism for why this specific proxy diverges.
+
+**Relationship to D3 (ReplicatorBench)**: ReplicatorBench identified retrieval capability as the upstream bottleneck for research-agent replication tasks. D40 identifies retrieval-success annotation as the higher-leverage evaluation signal — both findings center the retrieval layer as load-bearing.
+
+**Relationship to [[intent-guided-decoding]]**: IGD (arXiv:2608.16515) addresses the retrieval-context vs. parametric-memory arbitration at inference time. D40 provides the evaluation framework for assessing pipelines that include that arbitration.
+
+Abstract only — treat quantitative findings as preliminary pending full paper. Paper #102 in the JARVIS multi-agent cluster.
+
+**## Connections**
+
+- [[bayesian-rag-evaluation]] — concept hub for D40; founding source arXiv:2608.24753 (paper #102)
+- [[eval-safety-gap]] — D40 is a RAG-domain proxy-target divergence instance; marginal task-success hides behavioral differences that conditional decomposition reveals
+- [[auctus-systems-and-ops]] — Auctus delivery checklist surface #28: RAG evaluation in deliverables must include retrieval-success annotation
+- [[jarvis]] — JARVIS hybrid recall (keyword + semantic RRF) is a RAG architecture; D40 is the principled evaluation methodology
+- [[intent-guided-decoding]] — sibling RAG concept; IGD arbitrates retrieval-context vs. parametric memory; D40 evaluates that kind of pipeline
+- [[2026-08-27-the-rat-a-unified-bayesian-model-for-rag-evaluation]] — founding source for D40; arXiv:2608.24753v1; 27 configurations; behavioral differences hidden by marginal metrics; annotation-allocation asymmetry with information-theoretic explanation; paper #102 in JARVIS multi-agent cluster
+
+## D41: Supervised UQ Ensemble Hallucination Detection in Closed-Book Settings (2026-08-27)
+
+Where D1–D40 evaluate agentic AI across capability, safety, reasoning quality, evaluation methodology, UX, protocol design, and RAG pipeline structure, D41 surfaces a practical quality-gate methodology for the most challenging evaluation setting: **detecting LLM hallucinations in closed-book inference without retrieval, tools, or reference documents**.
+
+arXiv:2608.24492 (paper #103 in JARVIS multi-agent cluster) studies supervised ensembling of heterogeneous Uncertainty Quantification (UQ) scorer outputs — training a classifier over these signals on a small domain-specific labeled dataset, then applying it to out-of-sample hallucination classification.
+
+**Scope**: four LLMs × nine datasets × three generation regimes (short-form QA, long-form generation, code generation). Three axes: sample efficiency, in-domain dataset transfer, and generation regime dependence.
+
+**Core findings (load-bearing)**:
+- Supervised ensembles outperform the best individual scorer in **30 of 32 settings** — near-universal improvement
+- Gains realized from **as few as 100 labeled instances** — operationally achievable in domain-specific client deployments without a large annotation pipeline
+- Ensemble advantage holds under distribution shift: outperforms best non-ensemble scorer in **23 of 28 in-domain transfer settings**
+- **Sampling-based black-box ensembles are nearly as effective as full ensembles** — model internals not required; production deployability without white-box access
+- **Single-generation white-box ensembles offer limited benefit** — single-pass internal signals are insufficient; UQ diversity (across sampling runs / scorer types) drives gains more than whitebox depth
+
+**What makes this distinct from all prior evaluation dimensions**: D1–D40 evaluate AI agent behavior, pipeline structure, benchmark quality, and alignment from the *outside* — measuring what comes out, how it performs, or whether it matches a reference. D41 evaluates a *detection methodology* targeting the specific failure mode where the LLM confidently produces an incorrect answer and no external ground truth is available. This is the quality-gate problem at the bottom of every closed-book agentic system.
+
+**Relationship to D17 (EvalSafetyGap)**: hallucination is the canonical output-layer proxy-target failure — the LLM's confidence signal (or fluency) is the proxy, while factual correctness is the true target. D41 documents the detection methodology that partially resolves the proxy failure without retrieval.
+
+**Relationship to D40 (Bayesian RAG)**: D40 provides the evaluation framework for RAG pipelines where retrieval IS available. D41 is the methodological complement for the no-retrieval closed-book regime — together they cover both retrieval and retrieval-free deployment contexts.
+
+**Relationship to D31 (Expert Mental Model)**: EMM/CPE addresses the case where tacit expert knowledge is structurally absent from any retrieval corpus — also a closed-book hallucination regime. D41's UQ ensemble method is the runtime detection layer for that failure mode.
+
+Abstract only — treat quantitative findings as preliminary pending full paper.
+
+**## Connections**
+
+- [[hallucination-detection-uq]] — concept hub for D41; UQ ensemble methodology; 100-label threshold; black-box > white-box single-generation; founding source arXiv:2608.24492
+- [[eval-safety-gap]] — D41 targets the output-layer instance of proxy-target divergence (hallucination); D17 is the meta-framework; D41 is the practical detection fix
+- [[auctus-systems-and-ops]] — Auctus delivery checklist surface #29: for client-facing LLM deployments in closed-book settings, supervised UQ ensemble is the practical hallucination detection gate
+- [[jarvis]] — JARVIS subagent output quality gate; applies to any dispatch output where ground truth is unavailable at inference time
+- [[supervised-financial-nlp]] — adjacent supervised evaluation discipline; 100-label sample-efficiency finding generalizes across supervised NLP evaluation problems
+- [[2026-08-27-when-do-supervised-uq-ensembles-improve-llm-hallucination-de]] — founding source for D41; arXiv:2608.24492v1; 30/32 settings; 100-label threshold; 23/28 transfer settings; sampling-based black-box nearly as effective as full ensemble; paper #103 in JARVIS cluster
+- [[hallucination-detection-uq]] — concept hub for D41; supervised UQ ensemble methodology for closed-book hallucination detection; 100-label threshold; black-box > white-box single-generation; founding source arXiv:2608.24492 (paper #103 in JARVIS cluster)
+- [[2026-08-27-when-do-supervised-uq-ensembles-improve-llm-hallucination-de]] — founding source for D41; arXiv:2608.24492v1; 30/32 settings improved over best individual scorer; 100-label sample-efficiency threshold; sampling-based black-box nearly as effective as full ensemble; single-generation white-box insufficient; paper #103 in JARVIS cluster

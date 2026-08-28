@@ -1,0 +1,5 @@
+{
+  "nvidia:google/diffusiongemma-26b-a4b-it": "A",
+  "nvidia:openai/gpt-oss-20b": "B",
+  "nvidia:deepseek-ai/deepseek-v4-pro-0813": "C"
+}

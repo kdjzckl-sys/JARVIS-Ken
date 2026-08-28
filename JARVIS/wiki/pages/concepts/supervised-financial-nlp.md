@@ -3,9 +3,10 @@ title: Supervised Financial NLP
 type: concept
 created: 2026-07-15
 last_updated: 2026-07-15
-sources: [2026-07-15-measurement-risk-in-supervised-financial-nlp-rubric-and-metr]
-tags: [financial-nlp, benchmarks, evaluation, llm]
+sources: [2026-07-15-measurement-risk-in-supervised-financial-nlp-rubric-and-metr, 2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro, 2026-08-27-when-do-supervised-uq-ensembles-improve-llm-hallucination-de]
+tags: [financial-nlp, benchmarks, evaluation, llm, adversarial-robustness]
 status: stub
+last_updated: 2026-08-27
 ---
 
 # Supervised Financial NLP
@@ -24,12 +25,43 @@ Three failure modes identified on JF-ICR (253-item Japanese financial implicit-c
 
 **Implication**: a model "winning" a supervised financial benchmark may be an artifact of metric choice, not capability. A metric-identifiability audit is required before any benchmark-based model-selection claim is defensible. Abstract only — treat as preliminary until full paper reviewed.
 
+## Evaluation protocol sensitivity (arXiv:2608.24551)
+
+Second axis on financial ML benchmark discipline. Where arXiv:2604.27374 established that **metric choice** is a measurement variable (rubric wording → 70–83% inter-rubric agreement; metric identifiability audit required before ranking claims), arXiv:2608.24551 (FraudBench) establishes **evaluation protocol** as an orthogonal second variable.
+
+Three protocols compared on identical dataset–model–attack–defence configurations in financial fraud and credit-risk detection:
+
+1. Unconstrained attacks (no domain constraints)
+2. Post-hoc feasibility filtering (attacks run, infeasible examples filtered after)
+3. Deployment-aware constraint-integrated attacks (domain constraints inside the attack generator, attacker mutability masking)
+
+**Protocol gap**: On Lending Club Loan Data (white-box), same perturbation budget — post-hoc → 3.7 feasible-flipped examples; constraint-integrated → 2,832.3 feasible-flipped examples. ~765× difference. Same model, same dataset.
+
+**IEEE-CIS result**: feasibility and attacker capability are separable axes; collapsing them conflates two distinct threat dimensions.
+
+**Black-box finding**: protocol choice can reverse model-family robustness rankings.
+
+**Design implication**: financial ML robustness evaluations must specify the evaluation protocol explicitly and report predictive degradation and attack feasibility jointly. Abstract only — treat as preliminary until full paper reviewed.
+
+See [[2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro]] for the source page.
+
+## Sample efficiency in supervised NLP evaluation
+
+Third axis on supervised NLP evaluation discipline. Where arXiv:2604.27374 established **metric identifiability** as a measurement variable and arXiv:2608.24551 established **evaluation protocol** as an orthogonal second variable, arXiv:2608.24492 (D41 in [[agentic-evaluation]]) establishes **sample efficiency** as a third: supervised ensemble classifiers over UQ signals require as few as 100 domain-specific labeled instances to achieve consistent improvement over individual scorers. Abstract only — treat as preliminary.
+
+**Implication for financial NLP**: small labeled datasets are common in capital-markets AI tooling (scarce analyst-labeled examples, proprietary datasets). The 100-label threshold makes domain-adaptive supervised evaluation feasible without large annotation campaigns.
+
+See [[2026-08-27-when-do-supervised-uq-ensembles-improve-llm-hallucination-de]] for the source page.
+
 ## Connections
 
-- [[finance-career]] — financial NLP benchmark quality directly relevant to AI-in-finance tooling for S&T and capital markets
-- [[agentic-evaluation]] — metric-identifiability audit is a general benchmark governance technique applicable beyond financial NLP
+- [[finance-career]] — financial NLP and ML benchmark quality directly relevant to AI-in-finance tooling for S&T and capital markets
+- [[agentic-evaluation]] — metric-identifiability audit and evaluation protocol specification are general benchmark governance techniques applicable beyond financial NLP; D39 in the cluster; D41 adds sample-efficiency threshold for supervised evaluation
+- [[eval-safety-gap]] — evaluation protocol sensitivity is a concrete instance of proxy-target divergence: the protocol defines the proxy; true adversarial robustness is the target
+- [[hallucination-detection-uq]] — sibling supervised evaluation methodology; UQ ensemble sample efficiency (100 labels) generalizes to domain-specific supervised NLP tasks; founding source arXiv:2608.24492 (D41)
 
 ## TODO: source needed
 
 - Non-LLM-era sources on financial NLP benchmark design (FinBERT, FLUE, FLANG, FinGPT eval)
 - Primary sources on the JF-ICR corpus and Japanese financial disclosure language
+- Full text of FraudBench when available — abstract-only currently

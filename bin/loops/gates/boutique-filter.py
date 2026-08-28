@@ -149,6 +149,17 @@ def main():
     for d in deals:
         if d["_segment"] == "corporate":
             continue
+        # Fortune 100/500/1000 enterprise product targets (PropSignal / Wall
+        # Street OS) are loaded into the same store by
+        # bin/auctus/load-enterprise-targets.py, but they are NOT part of the
+        # Auctus consulting dial motion: they are central-procurement accounts
+        # worked through a named business unit, not cold-called off a sheet.
+        # They carry no brand token, so the ownership classifier reads them as
+        # `independent` -- guard on source instead. Without this they stay out
+        # only by accident (no phone on file); the moment BMW verifies a direct
+        # dial for one, it would land in the daily call sheet.
+        if str(d.get("source", "")).startswith("enterprise:"):
+            continue
         if d.get("stage") not in ("sourced", "contacted"):
             continue
         phone = (d.get("channels") or {}).get("phone") or ""

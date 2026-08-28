@@ -12,9 +12,7 @@
 6th Borough Property Management
 70 Columbus Urban Renewal
 90 Columbus Urban Renewal
-AFRM Title & Abstract LLC
-AMS Mortgage Services Inc.
-ARC Property Management
+A Neumann & Associates, LLC
 Abacus Avenue Property Management LLC
 Abdy Realty Group
 Able Title Agency LLC
@@ -29,6 +27,7 @@ Advance Realty
 Advance Realty Investors
 Advanced Property Management Inc
 Advantage Real Estate
+AFRM Title & Abstract LLC
 Agency Realty LLC
 Agresti Realty Ltd
 Alarca Realty
@@ -46,14 +45,17 @@ American Federal Mortgage
 American Foreclosures Network
 American Home Title Agency Inc.
 American Living Real Estate
+AMS Mortgage Services Inc.
 Angel Title & Abstract Inc.
 Apnaghar Realty LLC
 Applied Housing Management Co
+ARC Property Management
 Armas Realty Inc
 Armour Title Company
 Ashoka Lion
 Association Advisors New Jersey
 Astor Brokerage Ltd
+ATL Partners
 Atlantic Coast Abstract Company Inc
 Atlantic Management
 Atlantic Management Group
@@ -61,11 +63,6 @@ Atlantic Management Group LLC
 Atlas NJ Realty LLC
 Avalon Cove Apartments (AvalonBay)
 Awaye Realty Management LLC
-BLVD Realty Group
-BMG Abstracting LLC
-BMS Apartment Management
-BOND New York
-BSG Management Company
 Barefoot Real Estate
 Barry's Auto Body
 Bayonne Brokerage 4
@@ -89,7 +86,12 @@ Blossom Realty
 Blue Crown Properties
 Blue Hill Realty
 Blue Skyes Realty LLC
+Blue Wolf Capital Partners LLC
+BLVD Realty Group
+BMG Abstracting LLC
+BMS Apartment Management
 Bohemia Realty Group
+BOND New York
 Bond Street Mortgage LLC
 Boutique Realty (Hoboken office)
 Boutique Realty (JC office)
@@ -104,17 +106,15 @@ Brooklyn Property Managers
 Brown Harris Stevens NJ - Hoboken
 Brownstone Property Group
 Bryant Properties LLC
+BSG Management Company
 Building Equity Management
 Bussel Realty Corp
-CBRE Saddle Brook - Newport leasing team
-CHEMED Health Center
-CMS Property Management
-CORE Real Estate
 Cabrera Property Management
 Carolinas Dynamic Realty
 Carollo Management
 Casas Realty LLC
 Cass Inc. Realtors
+CBRE Saddle Brook - Newport leasing team
 Century 21 Innovative Realty - Hoboken
 Century 21 Innovative Realty - JC
 Century 21 Realty Group (Guttenberg)
@@ -128,10 +128,12 @@ Cervelli Real Estate & PM (Bayonne)
 Cervelli Real Estate & Property Management
 Cervelli Real Estate & Property Management - Bayonne
 Cervelli Real Estate & Property Mgmt
+CFO Consulting Partners, LLC
 Charles B Swensen LLC / C.B. Swensen Realty
 Charlie at Hoboken Connect
 Chase Home Lending JC
 Chelsea Realty Inc
+CHEMED Health Center
 Chicago Title NJ
 Chris Breezy Customs
 Christie's Hoboken second team
@@ -142,9 +144,12 @@ Citadel Property Management
 Citiside Property Management
 Citizens Bank Mortgage Hoboken
 City Standard Data Inc.
+Clarion Capital Partners, LLC
+CMA (Carl Marks Advisors)
+CMS Property Management
 Coastal Title Agency Inc
-Coccia Realty (BHG)
 Coccia Realty (Better Homes & Gardens) - Kearny second location
+Coccia Realty (BHG)
 Coccia Realty Inc (Better Homes & Gardens)
 Code Realty LLC
 Coho Management LLC
@@ -155,6 +160,8 @@ Colorado Realty and Property Management Inc
 Commonwealth Title - Monmouth Agency Inc
 Compass Bayonne
 Compass Hoboken/JC
+Compass New Jersey - Hoboken office
+Compass New Jersey - JC office
 Compass NJ (Hoboken office)
 Compass NJ (JC office)
 Compass NJ (JC team-branded entities)
@@ -162,15 +169,15 @@ Compass NJ Northeast Hoboken
 Compass NJ South West Hoboken
 Compass NJ Southeast Hoboken
 Compass NJ Weehawken
-Compass New Jersey - Hoboken office
-Compass New Jersey - JC office
 CompleteCare Health Network
 Connection Property Management of NJ
+Conversant Capital LLC
 Cooney Bovasso Realty Advisors, Inc.
 Corcoran Hoboken
 Corcoran Legends Realty
-Corcoran Sawyer Smith (JC HQ)
 Corcoran Sawyer Smith (former Liberty Realty)
+Corcoran Sawyer Smith (JC HQ)
+CORE Real Estate
 Corner Property Management
 Cornerstone Abstract & Title Agency
 Cornerstone Properties of Long Island
@@ -181,19 +188,19 @@ Costanza Realtors Inc
 Counsellors Title Agency
 Cresa NJ
 CrossCountry Mortgage Hoboken
+CSG Partners, LLC
 Cumberland Realty LLC
 Cushman & Wakefield East Rutherford - Industrial
 Cushman & Wakefield East Rutherford - Investment Sales Group
 Cushman & Wakefield East Rutherford - Multifamily Advisory Group
 D & H Auto Body
 D'Amario Management Inc.
-DVORA 175 Second JC
-DVORA Life Jersey City
 Damico Group Real Estate
 Daunno Realty Services LLC
 David Realty Group
 Davis Realtors (Davis Realty Group)
 Davis Realtors (Davis Realty Group, Inc.)
+DBD Investment Bank
 DeFelice Realty Group LLC
 DeFino Realtors
 Deluxe Detailing NYC
@@ -204,14 +211,10 @@ Di Cristo Real Estate Service
 Diamond Finish Detailing
 Donovan Realty & Development Inc
 Douglas Elliman of NJ LLC
+DVORA 175 Second JC
+DVORA Life Jersey City
 Dwell Realty Corp
 E Realty
-EPIRE
-EPIRE Development
-EWC Property Management
-EXIT On The Hudson Realty (Annette cell)
-EXIT Realty Urban Living
-EXR
 Ed Ryan Real Estate Group
 ElevenX
 Elite Brokers LLC
@@ -221,21 +224,26 @@ Elite NJ
 Elite Title Group LLC
 Elysian Realty
 Emerald Title Agency
+Empire Valuation Consultants, LLC
 Engel & Volkers Hoboken / Jersey City
 Ensure Title (Hudson American Abstract LLC)
 Enterprise Search & Abstract Inc.
+EPIRE
+EPIRE Development
 Essential Auto Care
 Essential Property Management
 Essex Abstracting Associates LLC
+EWC Property Management
 Excalibur Homes
 Exclusive Auto Detailing & Coating
 Exclusive Properties Realty
 Exit Elite Realty Group
 Exit Golden Realty Group
 Exit On The Hudson Realty
+EXIT On The Hudson Realty (Annette cell)
 Exit Realty Lucky Associates
-FM Home Loans - Rutherford
-FNF NJ Agency
+EXIT Realty Urban Living
+EXR
 Faze One Funding LLC
 Federation Title Agency
 First Alliance - Bayonne
@@ -243,6 +251,8 @@ First Alliance Home Mortgage
 First Bergen Title Agency
 First Jersey Title Services
 Fischer Real Estate Brokers (Richard C. Fischer Inc.)
+FM Home Loans - Rutherford
+FNF NJ Agency
 Footprints Realty
 Fort Funding Corp
 Fortune Title Agency
@@ -252,10 +262,10 @@ Foursquare Property Management
 Fox & Foxx Realty
 Fresh Details
 G.E.M. Abstracting LLC
-GN Management & Developers
 Galaxy Realty / Hudson One Realty
 Galaxy Realty Solution
 Garden State Prominent Realty
+Garnett Station Partners
 Gateway Arms Realty
 Gebroe-Hammer Associates
 Gemini Abstract LLC
@@ -264,10 +274,12 @@ Ginnel Real Estate
 Giordano Realty Corp. of Long Island
 Glen Kelly Real Estate LLC
 Global Dabu Realty
+GN Management & Developers
 Gold Cliff Real Estate LLC
 Gold Coast Property Maintenance
 Golden Mortgage Corporation
 GoodBuy Homes NJ Realty (GBHNJ)
+Graycliff Partners LP
 Great Realty
 Greater NJ Mortgage Corp
 Greater Realty Management
@@ -280,8 +292,6 @@ Guttenberg Brokerage 1
 Guttenberg Multifamily Owner 1
 H Property Brokers
 H. Sosa Solutions LLC
-HP Properties
-HQM Loans (High Quality Mortgage)
 Hallmark Real Estate Services Inc
 Hallmark Realtors
 Halo Realty (Hoboken branch)
@@ -292,6 +302,7 @@ Hampshire Real Estate Companies
 Hampton Estates Realty
 Hamptons Realty Associates
 Harborside 8 (Panepinto)
+HarbourView Equity Partners, LLC
 Harper Management
 Harrison Brokerage 1
 Harrison Multifamily Owner 1
@@ -333,22 +344,25 @@ Home Key Realty LLC
 Home Sweet Home Properties Inc.
 Home Sweet Home Properties, Inc.
 HomeQuest Realty Group, LLC
-HomeRiver Group (DFW office)
 HomeRiver Group (Dallas/Fort Worth office)
-HomeVest Realty
+HomeRiver Group (DFW office)
 Homestead Title Agency Inc.
 Hometown Title Agency LLC
+HomeVest Realty
 Horizon Management
 Howard Hanna Rand Realty - Hoboken
 Howard Hanna Rand Realty - JC Downtown
 Howard Hanna Rand Realty - Jersey City
 Howard Hanna Rand Realty - Jersey City Journal Square
 Howard Hanna Rand Realty - Journal Square
+HP Properties
+HQM Loans (High Quality Mortgage)
 Hudson Atlantic Realty
 Hudson Digs Realty
 Hudson Digs Realty LLC
 Hudson Gold Team
 Hudson Heritage Realty, Inc.
+Hudson Hill Capital
 Hudson Homes Realty
 Hudson Mortgage Broker 4
 Hudson Mortgage Broker 5
@@ -371,6 +385,7 @@ Hunter Homes LLC
 Hunter Title Agency Inc.
 Identity Properties LLC
 Independence Search & Abstract Co. Inc.
+InTandem Capital Partners
 Integrated Real Estate and Management LLC
 Investment Title
 Invictus Management
@@ -416,16 +431,12 @@ JC/NB Property Owners
 JCity Realty Exchange
 JCity Realty LLC
 JDA Group LLC
-JLL Morristown - Northeast Industrial
-JP Management LLC
-JP Management VP
-JSQ Realty
-JWB Real Estate Capital
 Jeremiah's Realty LLC
 Jerry & Son Auto Service
 Jet Realty Advisors
 Jill Guzman Realty Inc.
 Jill Guzman Realty, Inc.
+JLL Morristown - Northeast Industrial
 Joelle Chilazi Group (Compass)
 Johnny's Auto Body
 Jolie Powell Realty
@@ -433,16 +444,10 @@ Joseph A. Del Forno Inc
 Joseph Panepinto Properties co-projects
 Journal Squared (KRE)
 Joyce Realty Corp
-KRE Group (Kushner Real Estate)
-KRE Group (Schenkman LinkedIn)
-KRE Group (Schenkman)
-KRE Group second DM
-KS Detailing & Ceramic Coating
-KV NJ (Kensington Vanguard NJ)
-KW City Life Hoboken second team
-KW City Life JC second team
-KZA Realty Group
-KZA Realty Group, Inc.
+JP Management LLC
+JP Management VP
+JSQ Realty
+JWB Real Estate Capital
 Karen DeMarco Real Estate
 Kearny Brokerage 1
 Kearny Multifamily Owner 1
@@ -458,38 +463,43 @@ Keyrenter North Jersey
 Kika Abstract LLC
 Kislak Company
 Kleier Residential
-LCOR Inc
-LCOR Inc (Charlie at Hoboken Connect)
-LG Realty & Property Management
-LI Car Guys
-LIT Long Island Tire
+KRE Group (Kushner Real Estate)
+KRE Group (Schenkman LinkedIn)
+KRE Group (Schenkman)
+KRE Group second DM
+KS Detailing & Ceramic Coating
+KV NJ (Kensington Vanguard NJ)
+KW City Life Hoboken second team
+KW City Life JC second team
+KZA Realty Group
+KZA Realty Group, Inc.
 Landlord Management
 Landmark Title Agency Inc
 Lattimer Realty
 Laura Kellett Realty LLC
 Laura Kellett Realty, LLC
-LeFrak Organization (Newport Jersey City)
+LCOR Inc
+LCOR Inc (Charlie at Hoboken Connect)
 Lee & Associates New Jersey
 Leesa Byrnes Realty
+LeFrak Organization (Newport Jersey City)
 Leiter Property Management
 Leslie J. Garfield & Co
 Lette Management Group
 Level Group
 Levin Management Corporation
+LG Realty & Property Management
+LI Car Guys
 Liberty Realty (now Corcoran SS)
 Lifestyle International Realty LLC
 Lighthouse Realty of NJ
+LIT Long Island Tire
 Living New York
+loanDepot Hoboken
 Lois Schneider Realtor
 Lone Eagle Management
 Luxury Mortgage
 Luxury Mortgage Corp
-MD Squared Property Group
-MEM Property Management
-MIG Real Estate
-MIG Real Estate (Marin Investment Group)
-MNS Real Estate
-MV Management LLC
 Madison Adams Real Estate
 Madison Cervelli (North Bergen retail)
 Main Street Title & Settlement Services LLC
@@ -501,6 +511,8 @@ Marcus & Millichap New Jersey
 Maridian Real Estate Inc
 Maxfield Property Management CRMC
 McCaw Property Management
+MD Squared Property Group
+MEM Property Management
 Metropolitan Family Health Network
 Mi Casa Frontgate Realty
 Michael Cervelli Real Estate LLC (North Bergen brokerage office)
@@ -508,28 +520,25 @@ Michelle David Realty Group
 Mid Realty Inc
 Mid-Realty Inc
 Mid-State Abstract Company
+MidCap Advisors, LLC
 Midtown Realty Group LLC
+MIG Real Estate
+MIG Real Estate (Marin Investment Group)
 Mile Square Property Management
 Mile Square Property Management LLC
 Mill Creek Residential (Jersey City regional)
 Mirador Real Estate
 Mission Realty
+MNS Real Estate
 Monarch Title Agency Inc
 Monmouth Family Health Center
 Morris Home Title Agency
 Mortgage World Bankers
 Mortgage World Bankers Inc (NJ branch)
 Mortgage Xpress LLC
+MV Management LLC
 MyNY Real Estate
 NAI James E. Hanson
-NJ Elite Group Realtors & Investors
-NJ Elite Group, Realtors & Investors
-NJ Lenders Corp
-NJ Lenders Corp - Hoboken
-NJ Realty Center
-NJ Standard Management
-NY Empire Real Estate
-NYC Mobile Auto Detailing
 Namdar Group
 National Integrity Title Agency
 National Title Agency of New Jersey
@@ -540,19 +549,29 @@ New Jersey Mortgage Services
 New View Realty
 Newark Community Health Centers, Inc.
 Newmark NJ Rutherford
+NexPhase Capital LP
 NextHome Driven
 NextHome Prime
 NextHome Prime (North Bergen office)
 Nicholas Real Estate Agency
+NJ Elite Group Realtors & Investors
+NJ Elite Group, Realtors & Investors
+NJ Lenders Corp
+NJ Lenders Corp - Hoboken
+NJ Realty Center
+NJ Standard Management
 Norman Ostrow Inc
 North Bergen Brokerage 1
 North Bergen Brokerage 2
 North Bergen Multifamily Owner 1
 Northshore Properties Realty
-OM Realty (OM)
+NY Empire Real Estate
+NYC Mobile Auto Detailing
 Ocean Drive Realty LLC
+OceanSound Partners
 Old Republic Title - Hoboken
 Olshan Realty
+OM Realty (OM)
 On Track Realty
 Onboard Real Estate New Jersey LLC
 Out Fast Property Management LLC
@@ -581,13 +600,14 @@ Pollock Properties Group
 Port Liberte Owner LLC
 Portside Towers (Equity Residential)
 Power Realty Group
-PreReal - Prendamano Real Estate
 Premier Brokers Real Estate LLC
+PreReal - Prendamano Real Estate
 Presidential Title Agency Inc.
 Prestige Properties
 Prestige Title Agency Inc
 Prime Mortgage Company
 PrimeTime Title Agency LLC
+Princeton Equity Group
 Priority Search Services LLC
 Proactive Property Management
 Prominent Properties Sotheby's - Hoboken
@@ -606,6 +626,10 @@ R.E.M. Residential
 R.W. Schrader Title Agency LLC
 R2M Realty (Ready to Move)
 R2M Realty, Inc. (Ready to Move)
+Ragette Real Estate
+Ramsay Realtors (Eric G. Ramsay Jr. Associates LLC)
+Rate (Guaranteed Rate) Hoboken
+Raymond P Marzulli Co Inc
 RCA Management LLC
 RE/MAX 1st Advantage - Dekanski Home Selling Team
 RE/MAX On The Hudson
@@ -617,15 +641,6 @@ RE/MAX Signature Homes
 RE/MAX Villa (North Bergen)
 RE/MAX Villa Realtors (JC)
 REAL New York
-RHO Residential
-RPM Development Group
-RPM Real Estate
-RPPM LLC
-RVN Management LLC
-Ragette Real Estate
-Ramsay Realtors (Eric G. Ramsay Jr. Associates LLC)
-Rate (Guaranteed Rate) Hoboken
-Raymond P Marzulli Co Inc
 Real Property Management (Charlotte
 Real Property Management (Charlotte)
 Realmart Realty LLC
@@ -639,6 +654,7 @@ Reliant Land Services LLC
 Reliant Title Agency
 Renaissance Real Estate of Hoboken Inc
 Resources Real Estate LLC
+RHO Residential
 Richmond Property Management
 Ridgeco Properties Inc.
 River Realty Services, Inc.
@@ -651,14 +667,13 @@ Rondinelli Real Estate
 Rosa Agency Inc (Neno-Rosa)
 Roseland Residential Trust
 Royal Valley Realty Inc
+RPM Development Group
+RPM Real Estate
+RPPM LLC
 Ruane Realty Inc.
 Ruiz Realty LLC
 Russo Real Estate
-SGI Property Management
-SJP Properties
-SJP Properties (Hoboken Waterfront)
-SKNJ Realty LLC
-SPiRALNY
+RVN Management LLC
 Sackman Realty
 Saint James Health, Inc.
 Salem Oak Title Agency Inc.
@@ -674,6 +689,7 @@ Sculptor Real Estate
 Secaucus Brokerage 1
 Secaucus Multifamily Owner 1
 Service Star Realty
+SGI Property Management
 Shamco Management (Shamah Properties)
 Shamco Management Corp.
 Shire Realty
@@ -685,6 +701,10 @@ Silverman
 Silverman Building
 Silverman Building - Paul S
 Simon Harrison Real Estate
+SJP Properties
+SJP Properties (Hoboken Waterfront)
+SK Capital Partners
+SKNJ Realty LLC
 Sky Realty International LLC
 Skye Management
 Sloane Square NYC
@@ -699,11 +719,14 @@ Sotheby's Weehawken second team
 Southern United Title Agency LLC
 Special Properties (Brook Hollow Group Inc)
 Specialized Property Management
+SPiRALNY
 Stack and Stack LLC
 Stanton Company REALTORS
+Star Mountain Capital
 Sterling Property Solutions
 Stevens Property Management
 Stone Rose Properties
+Stone-Goff Partners
 Story Residential (Compass)
 Story Residential - Alli
 Summit Baldwin Realty LLC
@@ -714,15 +737,12 @@ Sutton Equity / Sutton Property Management
 Sutton Property Management
 Swensen Heights Realty Inc
 T&H Realty Services Inc
-TCS Management
-TLC Loans
-TLC Loans (Trinity Lending Company)
-TPG Management
 Tarvin Realtors
 Taylor Management
 Taylor Management Company
-Team Francesco / Christie's IRE Group Hoboken
+TCS Management
 Team Francesco / Christie's International Real Estate Group Hoboken
+Team Francesco / Christie's IRE Group Hoboken
 Terrane Realty Advisors
 Terrie O'Connor Realtors
 The Agency Hoboken
@@ -746,6 +766,8 @@ The Trompeter Group at SERHANT
 Tishler Realty Group
 Title Agency of New Jersey Inc
 Title Evolution LLC
+TLC Loans
+TLC Loans (Trinity Lending Company)
 Toll Brothers City Living
 Toll Brothers City Living NJ
 Top Quality Realty LLC
@@ -753,22 +775,21 @@ Top Vine Mortgage Services LLC
 Total Property Concepts
 Tower Management Service L.P.
 Town Title Agency
+TPG Management
 Tristar Mortgage Corp
 Triumph Group Real Estate
 Trompeter Cell (Mark direct)
 Trompeter Real Estate (SERHANT)
 Trompeter Real Estate - Napoles
-TruGuide Realtors
 True Management
 True Value Title LLC
+TruGuide Realtors
 Tverdov Housing
 Twill Realty LLC
 Two Rivers Title (Cohen direct)
 Two Rivers Title - Powell
 Two Rivers Title Company LLC
 Two Rivers Title Hudson office
-UNMB Home Loans Inc.
-USWOO NJ Realty LLC
 Unify Real Estate Team
 Union City Brokerage 1
 Union City Brokerage 2
@@ -776,12 +797,12 @@ Union City Multifamily Owner 1
 Union Title Company LLC
 United Nova Realty LLC
 Universal Property Management
+UNMB Home Loans Inc.
 Urban Property Managers
 Urban Property Managers LLC
 Urby Hoboken
 Urby Jersey City
-VRI Homes
-VRI Homes - Bayonne office
+USWOO NJ Realty LLC
 Value Companies
 Value Companies Inc
 Value Companies Inc.
@@ -791,9 +812,13 @@ Veno Properties
 Vera & Nechama Realty (V and N Group)
 Veris Residential Inc
 Vested Land Services LLC
+Victor Capital Partners
 Victory Linked Realty Inc
 Viking Residential
 Viza Property Management
+VRI Homes
+VRI Homes - Bayonne office
+VSS Capital Partners
 Walter R. Breyer Real Estate Co., Inc.
 Waterfront Realtors
 Weehawken Brokerage 1
@@ -815,12 +840,12 @@ Wonica Realtors & Appraisers
 World Wide Land Transfer
 Wright Bros. Real Estate Inc.
 Wright Bros. Real Estate, Inc.
-XL-RPM
 Xentry Property Group LLC
-YP Auto Detail
+XL-RPM
+Young America Capital, LLC
 Your Town Realty LLC
+YP Auto Detail
 Zona Properties
 Zufall Health Center
 Zwiren Title Agency Inc
 Zwiren Title Agency Inc.
-loanDepot Hoboken

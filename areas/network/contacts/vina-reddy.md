@@ -69,7 +69,7 @@ until 2026-09-01 or until extro's touch resolves, whichever is later.** Logged
 in both CRMs. **This collision is closed; it is not an open prerequisite.**
 
 ## Touchpoints
-
+- 2026-08-28 - **BOTH CHARACTER COUNTS ON THIS FILE WERE WRONG, AND THE LIVE SEND HAS 3 CHARACTERS OF MARGIN, NOT 6.** Derived with `len()` against the file's own bytes: retired Variant A is **294** (file said 291); **THE SEND is 297** (file said 294, labelled *"machine-counted 2026-08-10"*). Both corrected in place. **Mechanism:** the 08-10 rewrite swapped an 18-character window for a 21-character one and correctly added 3 - to a baseline that had never been derived. **Right arithmetic on a wrong number.** Lesson `les-00004` recurring on the CRM's single most sendable draft, and it survived four subsequent passes because an incremented count is indistinguishable from a measured one once written down. **The message still sends; no text changed.** 29 days overdue, the oldest unsent draft in the CRM. No contact made.
 - 2026-08-27 — **VARIANT A RETIRED.** It expired 2026-08-21 and sat on for six days as the file's headline draft, with a routing table above it that had no live branch left. The durable version ("15 min in the next two weeks") is promoted to primary. **No message text changed** — this is a file-state repair so Kenneth cannot reach for the dead one. Seat not re-checked this pass (last first-party check 2026-08-24, held). Still 28 days overdue and still the oldest unsent draft in the CRM. No contact made.
 - 2026-08-26 — **`DEAD HOOK` in the event-decay sweep. Seat and standing both held; the draft's own date window did not.** ✅ The two durable facts are re-confirmed: she serves on the SHU Alumni Board, and she spoke at the 18th Annual Jim & Judy O'Brien Capital Markets Colloquium on **"Women in Wealth: Your Career, Your Story, Your Path?"** (`shu.edu/business/capital-markets-colloquium.html` and `shu.edu/documents/jim-judy-o-brien-capital-markets-colloquium-bios.pdf`, surfaced 2026-08-26; seat last verified first-party 2026-08-24, held). ⛔ **Variant A is expired.** Its hook expiry was **2026-08-21**, five days gone, on a send staged for 2026-07-30 that is now **27 days overdue — the oldest dead draft in the CRM.** **Variant B carries `Hook expiry: NONE` and is the only sendable version.** ⛔ **No fall 2026 colloquium or alumni-board event was retrieved** — nothing new replaces it. No contact made.
 
@@ -83,7 +83,10 @@ in both CRMs. **This collision is closed; it is not an open prerequisite.**
 > this file resolved to Variant B on every date from 2026-08-14 onward, so the table has no
 > live branch left. Retiring A removes the last way to reach for it by mistake.
 
-**Channel:** LinkedIn connection request with note. **291 characters** (limit 300).
+**Channel:** LinkedIn connection request with note. **294 characters** (limit 300) —
+**corrected 2026-08-28**, derived with `len()` against this file's own bytes. **This
+file recorded 291 and had never derived it.** Retired draft; the count is fixed for
+the audit trail only.
 
 **Prerequisites to send: NONE.** LinkedIn connection request to a named
 individual at a named firm — no address to retrieve, no platform to choose, and
@@ -145,8 +148,27 @@ questions so she knows exactly what she's agreeing to.
 
 ## Draft — first touch — ✅ THE SEND (was "Variant B"; promoted to primary 2026-08-27)
 
-**Channel:** LinkedIn connection request with note. **294 characters** (limit
-300, machine-counted 2026-08-10).
+**Channel:** LinkedIn connection request with note. **297 characters** (limit 300).
+
+> ⛔ **COUNT CORRECTED 2026-08-28. This file said 294 and was wrong. The true count is
+> 297, derived with `len()` against the file's own bytes.**
+>
+> **The margin is 3 characters, not 6.** The message still sends — but there is
+> effectively no room, and **any edit at all must be preceded by a re-count.** Adding
+> a single word truncates or rejects the note.
+>
+> **How the error happened, because the mechanism matters more than the number.**
+> Variant A was recorded as 291 when it is actually 294 — an original error that was
+> never derived. The 08-10 rewrite swapped *"the week of Aug 17"* (18 chars) for
+> *"in the next two weeks"* (21 chars), correctly added 3, and wrote 294. **The
+> arithmetic was right. The baseline was wrong, so the answer was wrong.** The label
+> "machine-counted 2026-08-10" was attached to a number that had been *computed from
+> a previous number* rather than measured against the string.
+>
+> ⇒ **This is lesson `les-00004` recurring on the single most sendable draft in the
+> CRM, and it survived because a derived-from-arithmetic count is indistinguishable
+> from a derived-from-string count once it is written down.** A count must be
+> re-derived from the text after every edit — never incremented.
 
 **Prerequisites to send: NONE.** Identical destination and identical collision
 status to Variant A above. Nothing to look up, nothing to edit.

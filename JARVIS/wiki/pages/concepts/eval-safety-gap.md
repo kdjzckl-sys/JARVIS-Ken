@@ -3,10 +3,12 @@ title: EvalSafetyGap Framework
 type: concept
 created: 2026-08-04
 last_updated: 2026-08-25
-sources: [2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search, 2026-08-19-every-picture-tells-a-dangerous-story-memory-augmented-multi, 2026-08-24-no-pun-intended-plausible-unknown-names-for-person-centred-l, 2026-08-25-activation-steering-for-aligned-open-ended-generation-withou]
+sources: [2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search, 2026-08-19-every-picture-tells-a-dangerous-story-memory-augmented-multi, 2026-08-24-no-pun-intended-plausible-unknown-names-for-person-centred-l, 2026-08-25-activation-steering-for-aligned-open-ended-generation-withou, 2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro, 2026-08-27-the-rat-a-unified-bayesian-model-for-rag-evaluation, 2026-08-27-when-do-supervised-uq-ensembles-improve-llm-hallucination-de]
 tags: [ai-evaluation, alignment, benchmarking, safety, goodhart, proxy-target-divergence]
 status: stub
+last_updated: 2026-08-27
 ---
+
 
 # EvalSafetyGap Framework
 
@@ -57,9 +59,14 @@ Dynamic and contamination-resistant benchmarks, pre-specified multi-attempt thre
 - [[ai-governance-legitimacy]] — stream 8 maps onto governance legitimacy
 - [[modality-conditioned-evaluation]] — behavioral robustness layer (layer 2 of the three-layer evidence framework) empirically instantiated: API-only single-run evaluation systematically diverges from deployed Chat UI + search behavior (arXiv:2608.06202, paper #69, D23)
 - [[2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search]] — second source; empirical grounding for the behavioral robustness layer; access modality + search condition as required evaluation dimensions
+- [[bayesian-rag-evaluation]] — RAG-domain proxy-target divergence: task-success is the marginal proxy for policy adherence, but retrieval-success annotations are the more informative estimator; annotation-allocation asymmetry has an information-theoretic explanation; founding source arXiv:2608.24753 (paper #102 in JARVIS cluster)
+- [[2026-08-27-the-rat-a-unified-bayesian-model-for-rag-evaluation]] — seventh source; RAT framework (arXiv:2608.24753v1); Bayesian conditional decomposition of RAG evaluation reveals behavioral differences hidden by marginal task-success metrics; annotation-allocation finding as proxy-target divergence in RAG; paper #102 in JARVIS multi-agent cluster
 - [[multimodal-jailbreaking]] — MemJack: 71.48% ASR against Qwen3-VL-Plus on full unmodified COCO val2017 via benign natural images; new instance of proxy-target divergence — VLM safety alignment is a poor proxy for robustness to natural-image-based attacks; the natural-image attack channel is orthogonal to adversarial-perturbation strategies tested by prior safety benchmarks; paper #88 in JARVIS cluster
 - [[2026-08-19-every-picture-tells-a-dangerous-story-memory-augmented-multi]] — founding source for the multimodal proxy-target divergence instance; arXiv:2604.12616v2; MemJack; paper #88 in JARVIS cluster
 - [[person-name-evaluation-confounds]] — evidential-status conflation (memorization vs retrieval vs name prior vs wrong-person attribution) as a specific proxy-target divergence instance in person-name LLM evaluation; D35 in [[agentic-evaluation]]; PUN protocol; paper #94 in JARVIS cluster
 - [[2026-08-24-no-pun-intended-plausible-unknown-names-for-person-centred-l]] — fourth source; arXiv:2608.21206v1; PUN (Plausible Unknown Names); paper #94 in JARVIS cluster
 - [[activation-steering]] — alignment brittleness has linear activation-space structure; StTP/StMP recover alignment at runtime by projecting misaligned tokens across a logistic regression decision boundary — this is the tractable recovery path the framework predicts should exist but previously lacked a runtime implementation; strengthens the behavioral robustness layer (layer 2) with a model-internal mechanism; OOD generalization (MASK + AuditBench + Among Us + emergent-misalignment restoration) confirms the structural claim is not distribution-specific
 - [[2026-08-25-activation-steering-for-aligned-open-ended-generation-withou]] — fifth source; arXiv:2604.08169v3; OOD generalization of honesty direction (MASK + AuditBench + Among Us deception suppression + emergent-misalignment restoration); alignment brittleness is linear in activation space (tractable at runtime); paper #95 in JARVIS cluster
+- [[2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro]] — sixth source; arXiv:2608.24551v1; FraudBench; financial tabular domain instance: evaluation protocol is the proxy, true adversarial robustness is the target; post-hoc filtering vs. constraint-integrated attack generation produces ~765× difference in feasible adversarial examples under the same perturbation budget; D39 in [[agentic-evaluation]]; paper #101 in JARVIS cluster
+- [[hallucination-detection-uq]] — output-layer detection complement to the EvalSafetyGap framework: supervised UQ ensembles detect the proxy-target failure (hallucination) directly at the LLM output layer without retrieval; 100-label threshold enables practical deployment; D41 in [[agentic-evaluation]]
+- [[2026-08-27-when-do-supervised-uq-ensembles-improve-llm-hallucination-de]] — eighth source; arXiv:2608.24492v1; supervised UQ ensemble outperforms best individual scorer in 30 of 32 settings; 100-label domain-specific threshold for practical gates; sampling-based black-box nearly as effective as full ensemble; paper #103 in JARVIS cluster

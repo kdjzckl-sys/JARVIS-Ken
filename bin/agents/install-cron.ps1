@@ -52,9 +52,26 @@ foreach ($entry in $global:JarvisAgentRegistry) {
         New-ScheduledTaskTrigger -Weekly -DaysOfWeek $entry.DaysOfWeek -At $entry.At -RandomDelay (New-TimeSpan -Minutes $delayMin)
     }
 
+    # -PromptTemplate is passed EXPLICITLY, and it has to be. _runner.ps1 resolves
+    # a multi-task agent with `Select-Object -First 1` (line ~174) and then falls
+    # back to that first entry's PromptTemplate unless the arg overrides it. So
+    # every second TaskName for an agent silently ran the FIRST entry's prompt.
+    # That was not theoretical: JARVIS-Agent-Chairman-Digest (06:00) was declared
+    # with chairman-morning-digest.md and had been executing chairman-daily.md --
+    # the 05:00 steer prompt -- every morning since it was registered, because the
+    # registry field was never handed to the runner. Found 2026-08-27 while adding
+    # JARVIS-Agent-Bmw-Nightly, which would have run bmw-weekly.md for the same
+    # reason. Passing it here makes each task self-describing and is a no-op for
+    # every agent whose entries share one template (kenny's six market fires all
+    # name kenny-markets.md).
+    $argLine = "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$Runner`" -Agent $($entry.Agent)"
+    if ($entry.PromptTemplate) {
+        $argLine += " -PromptTemplate `"$($entry.PromptTemplate)`""
+    }
+
     $action = New-ScheduledTaskAction `
         -Execute "powershell.exe" `
-        -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$Runner`" -Agent $($entry.Agent)" `
+        -Argument $argLine `
         -WorkingDirectory $RepoRoot
 
     # -WakeToRun is load-bearing, not a nicety. This box sits in Modern Standby

@@ -12,6 +12,7 @@ import { AGENT_PALETTES } from "@/lib/agentPalette";
  *   handoff      from -> JARVIS -> to      (one agent handed work to another)
  *   complete     agent done
  *   error        agent failed
+ *   expired      dispatched, never reported back (cleared locally)
  *
  * Task text is rendered as plain string content (React auto-escapes), so an
  * untrusted task string cannot inject markup. (For multi-line markdown we'd
@@ -78,6 +79,13 @@ function Route({ entry }: { entry: CommsLogEntry }) {
         <span className="inline-flex items-baseline gap-1.5">
           <Tag code={entry.agent} />
           <span style={{ color: "var(--danger, #f87171)" }}>error</span>
+        </span>
+      );
+    case "expired":
+      return (
+        <span className="inline-flex items-baseline gap-1.5">
+          <Tag code={entry.agent} />
+          <span style={{ color: "var(--text-faint)" }}>no completion — cleared</span>
         </span>
       );
     default:

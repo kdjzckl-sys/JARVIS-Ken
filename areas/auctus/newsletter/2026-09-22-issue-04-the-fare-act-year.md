@@ -25,7 +25,7 @@ The data is in. Here's what actually happened.
 
 Rents on broker-represented units rose about 1.1% attributable to the law. Roughly $38 a month on an average broker-listed apartment.
 
-Renters saved an average of $5,454 in upfront cost at signing. Average move-in cost fell from $12,942 to $7,537 — down 41.8%.
+Renters saved an average of $5,454 in upfront cost at signing. Average move-in cost fell from $12,951 to $7,537 — down 41.8%.
 
 And volume went the other way from the predictions. Signed leases up 10% year-over-year in September, 9% in October, 22% in November — the strongest November since 2020.
 
@@ -76,7 +76,7 @@ against listings that never did: **6.4%** annual asking-rent growth versus
 law was a rounding error against it.
 
 **Upfront cost.** Renters saved an average of **$5,454** at lease signing. Average
-move-in cost fell from **$12,942 to $7,537** — down **41.8%**.
+move-in cost fell from **$12,951 to $7,537** — down **41.8%**.
 
 **Volume.** This is the number the predictions got exactly backwards. Signed
 leases rose **10%** year-over-year in September 2025, **9%** in October, and
@@ -169,5 +169,5 @@ effective June 11, 2025.*
 ## Sources
 
 - StreetEasy, *One year after the FARE Act, NYC's housing shortage still drives rent growth* (2026) — 6.4% vs 4.8% annual asking-rent growth; ~1.1% / ~$38 attributable increase — https://streeteasy.com/blog/nyc-rental-market-update-one-year-after-fare-act/
-- StreetEasy, *Six months in: housing shortage — not FARE Act — appears to be primary driver of rent increases* — upfront move-in cost $12,942 → $7,537 (−41.8%); $5,454 average saving; signed-lease volume Sept +10%, Oct +9%, Nov +22% YoY — https://streeteasy.com/blog/fare-act-six-months-market-impacts/
+- StreetEasy, *Six months in: housing shortage — not FARE Act — appears to be primary driver of rent increases* — upfront move-in cost $12,951 → $7,537 (−41.8%); $5,454 average saving; signed-lease volume Sept +10%, Oct +9%, Nov +22% YoY — https://streeteasy.com/blog/fare-act-six-months-market-impacts/
 - NYC DCWP, *The FARE Act is now in effect* — Local Law 119 of 2024, effective 2025-06-11 — https://www.nyc.gov/site/dca/news/018-25/dcwp-the-fare-act-now-effect

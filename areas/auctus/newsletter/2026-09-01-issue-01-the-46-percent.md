@@ -35,7 +35,7 @@ Near-total adoption. Half the users getting nothing out of it.
 
 That is not a technology failure. Look at what the industry actually bought it for.
 
-Listing descriptions: 82% of agents, up from 58% two years ago. Blogs, social posts, email campaigns: 74%. Social media planning: 49%.
+Listing descriptions: 82% of agents, up from 58% two years ago. Blogs, social posts, email campaigns: 74%.
 
 All of it is content generation. The cheapest thing to automate, and the thing with the least effect on whether a file closes on time.
 
@@ -94,8 +94,8 @@ Near-total adoption. Half the users report the tool changed nothing.
 **Here is why, and it is not the technology.**
 
 Look at what the industry actually bought it for. Listing descriptions: 82%, up
-from 58% in two years. Blogs, social posts, email campaigns: 74%. Social planning:
-49%. Every leading use case is content generation — the cheapest thing to
+from 58% in two years. Blogs, social posts, email campaigns: 74%. Every leading
+use case is content generation — the cheapest thing to
 automate, and the thing with the least effect on whether a file closes on time.
 
 Meanwhile the same agents say they trust AI *least* exactly where the money is.
@@ -117,7 +117,7 @@ model or the vendor. It is whether the AI was pointed at content, or at a workfl
 with a deadline and a penalty attached.
 
 **MIT put a number on it.** Project NANDA's *GenAI Divide* study (July 2025 —
-150 executive interviews, 350 employee surveys, 300 deployments) found **95% of
+52 organisations interviewed, 153 senior-leader survey responses, 300+ public initiatives reviewed) found **95% of
 enterprise AI pilots produced zero measurable return** on $30–40 billion of spend.
 The cause was not model quality. It was workflow integration and no defined
 outcome before the build started. The 5% that worked shared three traits: they
@@ -187,7 +187,7 @@ NAR's 2025 Technology Survey: **82% of agents use AI. 46% report no noticeable
 impact.** Near-total adoption, half the users getting nothing.
 
 The reason shows up in what the industry bought it for — listing descriptions
-(82%), blogs and email (74%), social planning (49%). All content. Meanwhile the
+(82%), blogs and email (74%). All content. Meanwhile the
 same agents rank their top concerns as output accuracy (63%) and compliance
 exposure (49%) — the work they have *not* automated.
 

@@ -63,6 +63,7 @@ one message and is worth sending; it should not be chased.
 intros or money. Ever.
 
 ## Touchpoints
+- 2026-08-28 - **UNBLOCKED. Same defect as `peter-wakiyama.md`, same sweep, same day.** Draft 4's `Prerequisites to send: confirm the channel` re-opened a question this file closed on **2026-08-05**, where it records verbatim *"Channel - RESOLVED 2026-08-05. LinkedIn: `https://www.linkedin.com/in/fainur`."* That resolution was made under the definition-of-done audit precisely to kill a check-before-sending clause; the 08-26 rewrite reinstated it. **Prerequisites now NONE; destination is the confirmed LinkedIn profile.** The X-vs-LinkedIn preference is preserved but demoted to a preference, which is what it always was. Draft 4 re-counted from bytes: **287 characters**, matching the recorded figure. **Two independent instances of superseding-draft-does-not-read-its-own-file in one day is a pattern.** 15 days overdue, oldest unsent in the `alt-ego` lane. No contact made.
 - 2026-08-26 — **CLASSIFIED `NEW LIVE EVENT` in the event-decay sweep.** **Status AI closed additional funding that this board never saw.** AlleyWatch's Startup Daily Funding Report dated **2026-08-19** (`alleywatch.com/2026/08/the-alleywatch-startup-daily-funding-report-8-19-2026/`, retrieved 2026-08-26) reports a new SEC filing: *"the total offering is for $10,499,998 and there were seven investors in this close."* **She was sourced 2026-07-28 — this happened 22 days after she entered the CRM, her draft went 13 days overdue, and nothing on the board was watching her side of the relationship.** ⚠ **Secondary source.** AlleyWatch is reporting a Form D; the primary is on `sec.gov`, which is on this CRM's walled-domain list and was not retrieved. The **amount and the report date are cited to AlleyWatch and must not be re-attributed to the SEC.** The same report lists five founders (Nur, Amit Bhatnagar, Blossom Okonkwo, Great Okonkwo, Pritesh Kadiwala) against the three on file — **not corrected here**, because a funding-report founder list is not a first-party roster. **A dated raise six days old is a sharper opening than the hedged "5M+ character profiles" counting number the staged draft leads with.** Draft 4 written below. No contact made.
 
 - 2026-07-28 — Sourced by extro from TechCrunch coverage of the $17M raise. No contact yet.
@@ -185,14 +186,58 @@ to assert details back to the founder.
 her pick one, which is answerable in a line and flattering to be asked. **It does not ask for
 a metric she has no reason to give a stranger.**
 
-**Hook expiry: soft, ~2026-10-01.** A raise is fresh for roughly six weeks. If this slips past
-October, drop the first sentence and lead with the question alone - it stands on its own.
+**Hook expiry: NONE — CORRECTED 2026-08-28. It previously read `soft, ~2026-10-01`, and that was asserted, not derived.**
 
-**Prerequisites to send: confirm the channel. See above.**
+> ⛔ **The body said *"Saw the $10.4M close reported last week."* The report is dated
+> 2026-08-19. It was already NINE DAYS old today, and this draft is staged to send in
+> September — at which point *"last week"* is not stale, it is FALSE.**
+>
+> **`Hook expiry: ~2026-10-01` was measuring the wrong thing.** It measured how long a
+> raise stays *interesting* (about six weeks, which is right) and never looked at the
+> literal string, which contained a **relative-time claim with a seven-day fuse.**
+> **The label was a judgement about the news; the defect was in the sentence.**
+>
+> ⇒ ***"Last week" is a counting number wearing words*** — the exact rule earned on
+> `will-gildea.md`, where an un-hedgeable elapsed-time clause was cut rather than
+> patched. Same class, one lane over, unnoticed for two days.
+>
+> ✅ **Repaired: *"reported last week"* -> *"reported in August."*** This is the
+> `katie-kolchin.md` construction — anchor the claim to a **named, dated period** so it
+> **ages into a historical citation instead of becoming wrong.** Sent in September it
+> reads as precise; sent in October it still reads as precise.
+>
+> ✅ **Re-counted with `len()` after the edit: 287 characters — unchanged.** The
+> replacement is the same length as the original, so the margin against the 300 limit is
+> exactly what it was. **Counted, not assumed, because the two strings looking similar is
+> not evidence that they are the same length.**
+
+**The `"reported"` hedge is preserved deliberately.** The source is AlleyWatch reporting a
+Form D, not the SEC filing itself. *"Reported"* is what makes the sentence honest and it
+must not be dropped in any future edit.
+
+**Prerequisites to send: NONE. — CORRECTED 2026-08-28.**
+
+> ⛔ **This line previously read *"confirm the channel. See above."* — and the channel
+> was already resolved in this same file, 21 days earlier.**
+>
+> The section above this draft reads, verbatim: **"Channel — RESOLVED 2026-08-05.
+> LinkedIn: `https://www.linkedin.com/in/fainur`."** That resolution was made under the
+> definition-of-done audit specifically to close a *"check the channel before sending"*
+> clause. **The 08-26 rewrite re-opened it.**
+>
+> **Same defect as `peter-wakiyama.md`, found in the same sweep, on the same date, from
+> the same cause: a superseding draft written without reading the file it supersedes.**
+> Two independent instances is a pattern, not an accident.
+>
+> **Send to `https://www.linkedin.com/in/fainur` as a connection request with the note
+> below.** The honest caveat from the old line is preserved and demoted to what it
+> actually is — a *preference*, not a blocker: if Kenneth happens to know she is more
+> active on X, X is a fine substitute. **Not knowing that does not stop the send**,
+> because the LinkedIn profile is confirmed and a confirmed profile is a destination.
 
 **Suggested send: 2026-09-03.** **Follow-up trigger: no reply by 2026-10-01 -> do not follow up. See below.**
 
-> Fai - cold, no mutual. Saw the $10.4M close reported last week. I'm building a consumer identity product and about to hit the persona-onboarding problem Status solved at 5M+ profiles. One question, one line: did you beat the blank page with templates, or by dropping people into a world?
+> Fai - cold, no mutual. Saw the $10.4M close reported in August. I'm building a consumer identity product and about to hit the persona-onboarding problem Status solved at 5M+ profiles. One question, one line: did you beat the blank page with templates, or by dropping people into a world?
 
 ### Follow-up: NONE, deliberately
 

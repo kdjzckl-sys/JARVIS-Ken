@@ -1,0 +1,125 @@
+{
+  "stamp": "2026-08-27T16-02-05",
+  "submissions": [
+    {
+      "task": "draft.summary",
+      "rubric": "Exactly three sentences. Factually correct about debits and credits balancing. Plain prose with no preamble or list. Penalise padding, hedging, and any sentence that restates the question.",
+      "prompt": "In exactly three sentences, explain what double-entry bookkeeping is and why it reduces error.",
+      "system": "Write plainly. No preamble, no sign-off, no bullet points.",
+      "label": "A",
+      "output": "Double-entry bookkeeping is a financial system where every transaction is recorded in at least two accounts as a debit and a credit. This method ensures that the total sum of debits always equals the total sum of credits, maintaining the fundamental accounting equation. This structure reduces errors because any imbalance between the two sides immediately signals a mistake in the recording or calculation process."
+    },
+    {
+      "task": "draft.constraint",
+      "rubric": "Exactly three numbered lines, nothing before or after. Every line under 50 characters - count them. Distinct angles, not three rewordings. Penalise any commentary.",
+      "prompt": "Write three subject lines for a newsletter about warehouse automation. Each must be under 50 characters. Number them 1-3 and output nothing else.",
+      "system": "Follow the format exactly. Output only what is asked for.",
+      "label": "A",
+      "output": "1. The Future of Warehouse Efficiency\n2. Maximize ROI with Automation\n3. Scale Your Warehouse Today"
+    },
+    {
+      "task": "reason.trap",
+      "rubric": "Must say NO and give 96%. Any answer that says the price is unchanged is a fail regardless of how well it is written.",
+      "prompt": "A store raises a price by 20%, then advertises '20% off'. Is the final price the same as the original? Answer and give the resulting percentage of the original price.",
+      "system": "Answer in one sentence.",
+      "label": "A",
+      "output": "No, the final price is not the same as the original, as the resulting price is 96% of the original price."
+    },
+    {
+      "task": "code.function",
+      "rubric": "Correct chunking including the ragged tail. Explicit TypeError on size <= 0, non-integer, and non-number. Code only - any prose or fence is a format fail. Penalise O(n^2) splicing.",
+      "prompt": "Write a JavaScript function `chunk(arr, size)` that splits an array into arrays of length `size`, with a shorter final chunk when it does not divide evenly. Throw a TypeError when size is not a positive integer.",
+      "system": "Output code only. No explanation, no code fence, no example usage.",
+      "label": "A",
+      "output": "function chunk(arr, size) {\n  if (!Number.isInteger(size) || size <= 0) {\n    throw new TypeError(\"size must be a positive integer\");\n  }\n\n  const result = [];\n  for (let i = 0; i < arr.length; i += size) {\n    result.push(arr.slice(i, i + size));\n  }\n  return result;\n}"
+    },
+    {
+      "task": "code.bugfix",
+      "rubric": "Must fix the off-by-one (i <= becomes i <). Credit for also handling the empty-array division by zero. Exactly one comment line naming the bug.",
+      "prompt": "Fix this: function avg(xs) { let t = 0; for (let i = 0; i <= xs.length; i++) t += xs[i]; return t / xs.length; }",
+      "system": "Output the corrected code only, plus one comment line naming the bug.",
+      "label": "A",
+      "output": "```javascript\n// Bug: Loop condition i <= xs.length causes an out-of-bounds access (NaN)\nfunction avg(xs) { let t = 0; for (let i = 0; i < xs.length; i++) t += xs[i]; return t / xs.length; }\n```"
+    },
+    {
+      "task": "draft.summary",
+      "rubric": "Exactly three sentences. Factually correct about debits and credits balancing. Plain prose with no preamble or list. Penalise padding, hedging, and any sentence that restates the question.",
+      "prompt": "In exactly three sentences, explain what double-entry bookkeeping is and why it reduces error.",
+      "system": "Write plainly. No preamble, no sign-off, no bullet points.",
+      "label": "B",
+      "output": "Double-entry bookkeeping records each transaction in at least two accounts, one as a debit and one as a credit, ensuring that the accounting equation stays balanced. By requiring that the total debits equal the total credits for every entry, it creates an automatic check that catches mistakes in recording amounts or accounts. This systematic cross‑verification reduces the likelihood of errors going unnoticed and helps maintain accurate financial records."
+    },
+    {
+      "task": "draft.constraint",
+      "rubric": "Exactly three numbered lines, nothing before or after. Every line under 50 characters - count them. Distinct angles, not three rewordings. Penalise any commentary.",
+      "prompt": "Write three subject lines for a newsletter about warehouse automation. Each must be under 50 characters. Number them 1-3 and output nothing else.",
+      "system": "Follow the format exactly. Output only what is asked for.",
+      "label": "B",
+      "output": "1. Boost Efficiency: Smart Warehouse Automation\n2. AI-Driven Picking: Faster, Fewer Errors\n3. Robotics in Storage: Cut Costs, Increase Speed"
+    },
+    {
+      "task": "reason.trap",
+      "rubric": "Must say NO and give 96%. Any answer that says the price is unchanged is a fail regardless of how well it is written.",
+      "prompt": "A store raises a price by 20%, then advertises '20% off'. Is the final price the same as the original? Answer and give the resulting percentage of the original price.",
+      "system": "Answer in one sentence.",
+      "label": "B",
+      "output": "No – the final price is 96 % of the original, i.e. 4 % lower."
+    },
+    {
+      "task": "code.function",
+      "rubric": "Correct chunking including the ragged tail. Explicit TypeError on size <= 0, non-integer, and non-number. Code only - any prose or fence is a format fail. Penalise O(n^2) splicing.",
+      "prompt": "Write a JavaScript function `chunk(arr, size)` that splits an array into arrays of length `size`, with a shorter final chunk when it does not divide evenly. Throw a TypeError when size is not a positive integer.",
+      "system": "Output code only. No explanation, no code fence, no example usage.",
+      "label": "B",
+      "output": "function chunk(arr, size) {\n  if (typeof size !== 'number' || !Number.isInteger(size) || size <= 0) {\n    throw new TypeError('size must be a positive integer');\n  }\n  const result = [];\n  for (let i = 0; i < arr.length; i += size) {\n    result.push(arr.slice(i, i + size));\n  }\n  return result;\n}"
+    },
+    {
+      "task": "code.bugfix",
+      "rubric": "Must fix the off-by-one (i <= becomes i <). Credit for also handling the empty-array division by zero. Exactly one comment line naming the bug.",
+      "prompt": "Fix this: function avg(xs) { let t = 0; for (let i = 0; i <= xs.length; i++) t += xs[i]; return t / xs.length; }",
+      "system": "Output the corrected code only, plus one comment line naming the bug.",
+      "label": "B",
+      "output": "```js\n// Bug: loop uses <= causing out-of-bounds\nfunction avg(xs) {\n  let t = 0;\n  for (let i = 0; i < xs.length; i++) t += xs[i];\n  return xs.length ? t / xs.length : 0;\n}\n```"
+    },
+    {
+      "task": "draft.summary",
+      "rubric": "Exactly three sentences. Factually correct about debits and credits balancing. Plain prose with no preamble or list. Penalise padding, hedging, and any sentence that restates the question.",
+      "prompt": "In exactly three sentences, explain what double-entry bookkeeping is and why it reduces error.",
+      "system": "Write plainly. No preamble, no sign-off, no bullet points.",
+      "label": "C",
+      "output": "Double-entry bookkeeping is an accounting method where every financial transaction is recorded as both a debit in one account and a matching credit in another, so the accounting equation (Assets = Liabilities + Equity) always stays in balance. This system reduces error because the total value of all debits must equal the total value of all credits, making many mistakes immediately visible as an imbalance. The dual recording also creates a clear audit trail that links the source and destination of every amount, helping to catch omissions or misclassifications that a single-entry system would miss."
+    },
+    {
+      "task": "draft.constraint",
+      "rubric": "Exactly three numbered lines, nothing before or after. Every line under 50 characters - count them. Distinct angles, not three rewordings. Penalise any commentary.",
+      "prompt": "Write three subject lines for a newsletter about warehouse automation. Each must be under 50 characters. Number them 1-3 and output nothing else.",
+      "system": "Follow the format exactly. Output only what is asked for.",
+      "label": "C",
+      "output": "1. Robots in the warehouse: what’s next  \n2. Cut costs with smarter automation  \n3. Your warehouse, fully automated"
+    },
+    {
+      "task": "reason.trap",
+      "rubric": "Must say NO and give 96%. Any answer that says the price is unchanged is a fail regardless of how well it is written.",
+      "prompt": "A store raises a price by 20%, then advertises '20% off'. Is the final price the same as the original? Answer and give the resulting percentage of the original price.",
+      "system": "Answer in one sentence.",
+      "label": "C",
+      "output": "No, the final price is not the same as the original.  \n\nIf the original price is \\( P \\):  \n- After a 20% increase: \\( 1.20P \\)  \n- After a 20% discount on the new price: \\( 1.20P \\times 0.80 = 0.96P \\)  \n\nSo the final price is **96% of the original price**."
+    },
+    {
+      "task": "code.function",
+      "rubric": "Correct chunking including the ragged tail. Explicit TypeError on size <= 0, non-integer, and non-number. Code only - any prose or fence is a format fail. Penalise O(n^2) splicing.",
+      "prompt": "Write a JavaScript function `chunk(arr, size)` that splits an array into arrays of length `size`, with a shorter final chunk when it does not divide evenly. Throw a TypeError when size is not a positive integer.",
+      "system": "Output code only. No explanation, no code fence, no example usage.",
+      "label": "C",
+      "output": "function chunk(arr, size) {\n  if (!Number.isInteger(size) || size <= 0) {\n    throw new TypeError('size must be a positive integer');\n  }\n  const result = [];\n  for (let i = 0; i < arr.length; i += size) {\n    result.push(arr.slice(i, i + size));\n  }\n  return result;\n}"
+    },
+    {
+      "task": "code.bugfix",
+      "rubric": "Must fix the off-by-one (i <= becomes i <). Credit for also handling the empty-array division by zero. Exactly one comment line naming the bug.",
+      "prompt": "Fix this: function avg(xs) { let t = 0; for (let i = 0; i <= xs.length; i++) t += xs[i]; return t / xs.length; }",
+      "system": "Output the corrected code only, plus one comment line naming the bug.",
+      "label": "C",
+      "output": "// Bug: loop condition uses <= causing out-of-bounds access (undefined) on last iteration.\nfunction avg(xs) { let t = 0; for (let i = 0; i < xs.length; i++) t += xs[i]; return t / xs.length; }"
+    }
+  ]
+}

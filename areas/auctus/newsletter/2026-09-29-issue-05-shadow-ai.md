@@ -3,7 +3,7 @@ publication: The Bottleneck — Auctus Systems & Ops
 issue: 05
 send date: 2026-09-29 (Tue 07:00 ET)
 thesis: AI is already in the business, unsanctioned and ungoverned; the fix is routing it, and when you do buy, buy rather than build
-the number: 90% vs 40% — and 67% vs 33%
+the number: 90% vs 40% — and 66% vs 33%
 segments: full list (176)
 cta rung: the diagnostic — $2,500, one week, credited to the build
 proof posture: MIT Project NANDA + RPR survey data only
@@ -39,7 +39,7 @@ What works is boring: name the two or three things it's genuinely good at in you
 
 And the second finding from the same study, for whenever you do decide to buy something:
 
-Tools bought from a vendor with a real implementation partnership succeeded about 67% of the time. Internal builds succeeded at roughly a third of that rate.
+Tools bought from a vendor with a real implementation partnership accounted for 66% of successful deployments. Internal builds, 33%. MIT's own summary: strategic partnerships are twice as likely to succeed as internal builds.
 
 The instinct to have a tech-savvy agent build it in-house over a few weekends is the single most reliable way to end up in the 95% of AI projects that return nothing.
 
@@ -101,8 +101,8 @@ most of the exposure closed, and it costs a meeting.
 **The second finding, for when you do decide to buy something.**
 
 The same study found that tools **purchased from a vendor with a real
-implementation partnership succeeded about 67% of the time — roughly two to three
-times the rate of internally built tools.** Against a backdrop where 95% of
+implementation partnership accounted for **66%** of successful deployments against
+**33%** for internal builds — twice as likely to succeed, in MIT's own summary.** Against a backdrop where 95% of
 enterprise AI pilots produced no measurable return at all.
 
 Which means the most common instinct in a small shop — have the tech-savvy agent
@@ -145,7 +145,7 @@ Auctus Systems & Ops · (917) 703-1115
 auctussystemsops.com
 
 *Sources: MIT Project NANDA, "The GenAI Divide: State of AI in Business 2025"
-(July 2025 — 150 executive interviews, 350 employee surveys, 300 deployments) ·
+(July 2025 — 52 organisations interviewed, 153 senior-leader survey responses, 300+ public initiatives reviewed) ·
 RPR AI Adoption Survey, February 2026 (n=225 NAR members).*
 
 ---
@@ -187,5 +187,5 @@ RPR AI Adoption Survey, February 2026 (n=225 NAR members).*
 
 ## Sources
 
-- MIT Project NANDA, *The GenAI Divide: State of AI in Business 2025*, July 2025 — 40% purchased official subscriptions vs 90%+ reporting personal-tool use; vendor-purchased + implementation partnership ~67% success vs ~2–3x lower for internal builds; 95% of pilots no measurable return — https://venturebeat.com/ai/mit-report-misunderstood-shadow-ai-economy-booms-while-headlines-cry-failure and https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf
+- MIT Project NANDA, *The GenAI Divide: State of AI in Business 2025*, July 2025 — 40% purchased official subscriptions vs 90%+ reporting personal-tool use; strategic partnerships 66% of successful deployments vs 33% internal builds — 'twice as likely to succeed'; the report explicitly cautions this correlation does not prove causation; 95% of pilots no measurable return — https://venturebeat.com/ai/mit-report-misunderstood-shadow-ai-economy-booms-while-headlines-cry-failure and https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf
 - RPR, *82% of Real Estate Agents Use AI. The Real Gap Is Confidence*, 2026-02-12 (n=225) — compliance/legal 49%, Fair Housing 28%, accuracy 63% — https://blog.narrpr.com/tips/real-estate-agents-use-ai/

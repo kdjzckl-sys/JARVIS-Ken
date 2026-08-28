@@ -83,6 +83,31 @@ Do **not** write two newsletters. Each issue has one body. What changes:
 Every issue file below carries the body plus a `WARM/HOT SWAP` block containing
 the replacement opener and CTA. That is the whole difference.
 
+## Source audit — read this before sending anything
+
+**`FACT-CHECK.md` is the standing audit.** Run 2026-08-27 against primary sources
+(the NAR, FBI and MIT PDFs were downloaded and read, not taken from coverage).
+
+Result: **Issues 02 and 08 failed and were rebuilt on 2026-08-27** — 02 on NAR's own
+numbered 179-task list (counted from the PDF) instead of an hours figure nobody
+publishes, 08 on the correct denominator and the current July 2026 reading. Five
+more issues took corrections. Three verified clean. **No issue is currently held.**
+
+**Holds are enforced in code, not by memory.** `bin/newsletter/build.py` supports a
+`hold="reason"` field on any issue: a held issue never publishes regardless of its
+date, `--all-published` cannot override it, the page renders a red hold banner, and
+the weekly job prints the reason loudly on every run. Both 2026-08-27 holds have
+been cleared by rebuilding the issues. **If an issue ever fails a check again, add
+the field rather than relying on remembering.**
+
+Two lessons worth keeping:
+
+- **Every error found came from trusting a summary instead of the source.** Three
+  of them were invisible in the coverage and only appeared in the original PDF.
+- **Watch for colliding percentages.** This run had three different 68%s, two 49%s
+  and two 82%s across four surveys. Every mutation traced to a number drifting away
+  from its label.
+
 ## Proof posture — the rule that does not bend
 
 **Auctus has zero closed-client results to cite. No issue will ever claim one.**
@@ -124,8 +149,11 @@ The diagnostic is mentioned in every issue's footer. It is *the* ask in exactly 
 
 ## Distribution — the newsletter is the second use of the writing
 
-Each issue ships in two forms, in this order:
+Each issue ships in three forms, in this order:
 
+0. **The website, Tuesday 6:45am** — `auctussystemsops.com/newsletter`. Automated;
+   see below. The page is live before either post goes out, so the LinkedIn
+   comment and the email footer both have somewhere real to point.
 1. **LinkedIn post, Tuesday 7:00am.** The compressed version — hook, evidence,
    one line of translation, soft CTA. This is where cold reach actually happens;
    the list is 176 people and LinkedIn is not.
@@ -134,6 +162,36 @@ Each issue ships in two forms, in this order:
 Every issue file below contains both. The LinkedIn version is not a teaser for the
 email — it stands alone. Someone who only ever reads the posts should still get
 value, because that is how the list grows.
+
+### The website pipeline
+
+The markdown in this folder is the **source for the email and the LinkedIn post**.
+The web version of each issue is a separate, hand-written editorial rewrite —
+tables instead of paragraphs of figures, callouts, linked sources — because a page
+someone lands on cold reads differently from an email opened by someone who
+subscribed.
+
+| Where | What |
+|---|---|
+| `bin/newsletter/bodies/NN-slug.html` | The web body of each issue. Edit here. |
+| `bin/newsletter/build.py` | Renders all ten pages, the hub, and the sitemap block into the site repo. Metadata (title, date, standfirst, read time, hub blurb) lives in the `ISSUES` list at the top. |
+| `bin/newsletter/ship-tuesday.ps1` | Build, then commit and push the site repo. The push is the publish — Vercel redeploys on every push to `main`. |
+| Task `JARVIS-Newsletter-Ship` | Tuesdays 06:45 + up to 3 min jitter. **Registered DISABLED.** |
+
+**An issue goes live when its send date arrives** — nothing else. Future issues
+still render, marked `noindex` with a preview banner, and are listed on the hub as
+plain scheduled rows rather than links. So the job is safe to run any day: it only
+ever publishes what is already due.
+
+```
+python bin/newsletter/build.py                      # render as of today
+python bin/newsletter/build.py --preview-links      # + make scheduled rows clickable, local reading only
+pwsh bin/newsletter/ship-tuesday.ps1 -DryRun        # what would publish
+Enable-ScheduledTask -TaskName JARVIS-Newsletter-Ship   # arm the weekly publish
+```
+
+**The automation publishes the website only.** The email send to the 176 stays
+manual, forever — nothing in `bin/newsletter/` touches a mailbox. Do not add that.
 
 ## The list
 
@@ -173,7 +231,7 @@ value, because that is how the list grows.
 | # | Send | Title | The number | Thesis | CTA rung |
 |---|---|---|---|---|---|
 | 01 | 09-01 | The 46% | 46% report no impact | Adoption is universal, impact is not — the split is content vs. workflow | Self-test |
-| 02 | 09-08 | The 45 Hours | 45 hrs/transaction, 30 on paperwork | The admin load per file is fixed while sides per agent fall | Self-test |
+| 02 | 09-08 | The 179 | 179 tasks; 59 after the contract | The task count per file is fixed while sides per agent fall | Self-test |
 | 03 | 09-15 | The Filing Clock | June 30, and 100+ ordinances | The deadlines with penalties attached are the automatable work | Reply |
 | 04 | 09-22 | The FARE Act Year | $5,454 saved, leases +22% | A law nobody could stop became an advantage for whoever adapted first | Reply |
 | 05 | 09-29 | Shadow AI | 90% vs 40% | Your staff already deployed AI; you just don't govern it | Diagnostic |
@@ -187,7 +245,7 @@ Read in order they build one argument. Read alone each stands up.
 |---|---|---|---|---|---|
 | 06 | 10-06 | Nineteen Days | 19 days in force; 41.7% cash | A federal rule took effect, was vacated, and is on appeal — build the intake step during the pause | Self-test |
 | 07 | 10-13 | The $275 Million | $275.1M / 12,368 files; 86% by wire | The fraud writes better than your process verifies; "we always call" is a habit, not a control | Self-test |
-| 08 | 10-20 | The 13% | 13% delayed, 7% explained | The unexplained half of every late settlement is a handoff nobody owns | Reply |
+| 08 | 10-20 | The 12% | 12% delayed; 6% of those explained | The unexplained 94% of every late settlement is a handoff nobody owns | Reply |
 | 09 | 10-27 | The 71% | 71%; 33% against 17% | Your people use a different tool than the one you pay for, and get double the gain from it | Reply |
 | 10 | 11-03 | The 5% | 5%, and the three traits | The projects that worked shared three process choices, none of them technological | Diagnostic |
 

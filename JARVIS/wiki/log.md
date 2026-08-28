@@ -4,6 +4,50 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-08-27] ingest | When Do Supervised UQ Ensembles Improve LLM Hallucination Detection? A Robustness Study (arXiv:2608.24492)
+
+- New source page: `pages/sources/2026-08-27-when-do-supervised-uq-ensembles-improve-llm-hallucination-de.md`
+- New concept stub: `pages/concepts/hallucination-detection-uq.md` (supervised UQ ensemble methodology; 100-label threshold; black-box > white-box single-generation; D41 in [[agentic-evaluation]])
+- Updated `pages/concepts/agentic-evaluation.md` (source added to frontmatter; D41 section added — closed-book hallucination detection; 30/32 settings; 100-label sample-efficiency; two connection entries added; paper #103 in JARVIS cluster)
+- Updated `pages/concepts/eval-safety-gap.md` (source added to frontmatter; two connection entries added — [[hallucination-detection-uq]] and source page as output-layer proxy-target detection complement)
+- Updated `pages/concepts/supervised-financial-nlp.md` (source added to frontmatter; third axis section added — sample efficiency; connection entry added for [[hallucination-detection-uq]])
+- Updated `pages/entities/auctus-systems-and-ops.md` (source added to frontmatter; comment added — Auctus delivery checklist surface #29)
+- Updated `pages/entities/jarvis.md` (source added to frontmatter)
+- Updated `index.md` (new source row at top of Sources section; new concept row in Concepts section)
+- Connection check: source → [[auctus-systems-and-ops]] (entity, 1 hop) ✓; source → [[jarvis]] (entity, 1 hop) ✓; [[hallucination-detection-uq]] → [[auctus-systems-and-ops]] (entity, 1 hop) ✓; [[hallucination-detection-uq]] → [[jarvis]] (entity, 1 hop) ✓. §4a satisfied. No orphans.
+
+## [2026-08-27] ingest | The RAT: A Unified Bayesian Model for RAG Evaluation (arXiv:2608.24753)
+
+- New source page: `pages/sources/2026-08-27-the-rat-a-unified-bayesian-model-for-rag-evaluation.md`
+- New concept stub: `pages/concepts/bayesian-rag-evaluation.md` (Bayesian conditional decomposition of RAG pipelines; annotation-allocation asymmetry; LLM-as-judge as calibrated noisy observations)
+- Updated `pages/concepts/agentic-evaluation.md` (source added to frontmatter; D40 section added — Bayesian RAG evaluation; annotation-allocation finding; two connection entries added; last_updated → 2026-08-27; paper #102 in JARVIS cluster)
+- Updated `pages/concepts/eval-safety-gap.md` (source added to frontmatter; two connection entries added — [[bayesian-rag-evaluation]] and the source page itself as RAG-domain proxy-target divergence instance)
+- Updated `pages/entities/auctus-systems-and-ops.md` (source added to frontmatter; comment added — Auctus delivery checklist surface #28)
+- Updated `pages/entities/jarvis.md` (source added to frontmatter)
+- Updated `index.md` (new source row at top of Sources section; new concept row in Concepts section)
+- Connection check: source → [[auctus-systems-and-ops]] (entity, 1 hop) ✓; source → [[jarvis]] (entity, 1 hop) ✓; [[bayesian-rag-evaluation]] → [[auctus-systems-and-ops]] (entity, 1 hop) ✓; [[bayesian-rag-evaluation]] → [[jarvis]] (entity, 1 hop) ✓. §4a satisfied. No orphans.
+
+## [2026-08-27] ingest | FraudBench: Protocol-Sensitive Benchmarking of Adversarial Robustness for Financial Risk Assessment (arXiv:2608.24551)
+
+- New source page: `pages/sources/2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro.md`
+- Updated `pages/concepts/supervised-financial-nlp.md` (second source added; new section on evaluation protocol sensitivity — adds protocol as an orthogonal second measurement variable to metric identifiability; updated last_updated to 2026-08-27)
+- Updated `pages/concepts/eval-safety-gap.md` (sixth source added; FraudBench as financial tabular domain instance of proxy-target divergence; connection entry added; updated last_updated)
+- Updated `pages/concepts/agentic-evaluation.md` (source added to frontmatter; D39 section added at end — protocol-sensitive adversarial robustness evaluation for financial ML; updated last_updated to 2026-08-27; paper #101 in JARVIS cluster)
+- Updated `pages/entities/auctus-systems-and-ops.md` (source added to frontmatter; comment added — Auctus delivery checklist surface #27)
+- Updated `pages/entities/finance-career.md` (source added to frontmatter; Sources section entry added; updated last_updated)
+- Updated `pages/entities/jarvis.md` (source added to frontmatter)
+- Updated `index.md` (new source row at top of Sources section)
+- Connection check: source → [[auctus-systems-and-ops]] (entity, 1 hop) ✓; source → [[finance-career]] (entity, 1 hop) ✓; source → [[jarvis]] (entity, 1 hop) ✓; [[supervised-financial-nlp]] → [[finance-career]] (entity, 1 hop) ✓; [[eval-safety-gap]] → [[auctus-systems-and-ops]] (entity, 1 hop) ✓. All paths to entity in ≤1 hop from source. §4a satisfied. No orphans.
+
+## [2026-08-27] skip | Evaluating Deep Multivariate Imputation Models on Wearable Device Data (arXiv:2608.24436) — single-participant epilepsy monitoring study; clinical wearable domain is structurally separate from Auctus's admin-focused healthcare wedge; no live thread benefits; forced entity link would be dishonest.
+
+## [2026-08-27] ingest | Automatic Model Card Generation Using an LLM (arXiv:2608.24807)
+
+- New source page: `pages/sources/2026-08-27-automatic-model-card-generation-using-an-llm.md`
+- New entity stub: `pages/entities/hugging-face.md` — dominant open-weight ML model hub; benchmark corpus for MCTidy/MCGenie evaluation (48 model cards)
+- New concept stub: `pages/concepts/model-cards.md` — structured ML documentation format; LLM generation viable at scale (mean semantic similarity ~0.9); generation quality depends strongly on associated papers; Auctus delivery checklist surface #26
+- Updated `pages/entities/auctus-systems-and-ops.md` (source added to frontmatter); paper #100 in JARVIS multi-agent cluster; index.md updated with new source, entity, and concept rows
+
 ## [2026-08-26] ingest | Simthesizer: An Agent-Driven Simulation Framework for LLM Serving Systems (arXiv:2608.24650)
 
 - New source page: `pages/sources/2026-08-26-simthesizer-an-agent-driven-simulation-framework-for-llm-ser.md`

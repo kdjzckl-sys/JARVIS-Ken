@@ -61,16 +61,26 @@ WOW_B = {
  ],
 }
 
-SHU_FIN = dict(left="Seton Hall University, Finance Office  |  South Orange, NJ",
+SHU_FIN = dict(left="Seton Hall University, Accounts Payable  |  South Orange, NJ",
                right="Oct 2025 – Apr 2026",
-               sub="Student Intern Worker")
+               sub="Student Intern Worker, Finance Office")
 SHU_FIN_B = {
- # PLACEHOLDER. Kenneth has not yet said what this role involved and nothing in the
- # repo records it. Per ROLE-SPEC's no-fabrication rule this stays visibly unwritten
- # rather than filled with plausible finance-office duties.
- "todo": [
-  "[ TODO — what did you actually do here? Reconciliations, AP/AR, student billing, "
-  "budget reporting, journal entries? Who did you report to, and roughly what volume? ]",
+ # Written from EXACTLY two things Kenneth stated (2026-08-27): (1) paperwork filing and
+ # printing, (2) managed all vendor invoices going in and out. The public posting for this
+ # role lists only "filing, sorting, collating documents, maintaining records, light office
+ # duties, running errands" — the invoice ownership is his, not the posting's, so it leads.
+ # NOT claimed, because he has not said so: Unimarket/Banner Finance system names, W-9/1099
+ # handling, reconciliations, journal entries, budget reporting, or any volume figure.
+ # Systems + department confirmed by Kenneth 2026-08-27: worked in Accounts Payable, used
+ # both Banner Finance and Unimarket. Still NOT claimed: W-9/1099 handling, reconciliations,
+ # journal entries, budget reporting, or any volume figure — he has not given those.
+ # Volume (70–100 invoices/day) stated by Kenneth 2026-08-27.
+ "full": [
+  "Processed 70–100 vendor invoices per day through Accounts Payable, inbound and outbound, working in Unimarket and Banner Finance.",
+  "Ran document control for the invoice cycle — filing, printing, and collating the paperwork supporting each payment.",
+ ],
+ "short": [
+  "Processed 70–100 vendor invoices per day through Accounts Payable, inbound and outbound, in Unimarket and Banner Finance; ran the document control — filing, printing, collating — behind each payment.",
  ],
 }
 
@@ -121,7 +131,7 @@ PROJ = {
  "crowe": ("Crowe National Case Competition (Oct 2025): ", "Developed and presented AuraFlow in a four-person team — full business model, go-to-market strategy, and a $1.1M budget plan."),
 }
 
-SKILLS_TECHNICAL = ("Technical: ", "Financial statement analysis; valuation (DCF, comparable companies, precedent transactions); three-statement modeling; equity research; M&A accretion/dilution; Excel; PowerPoint; AI prompt engineering; LLM workflow design.")
+SKILLS_TECHNICAL = ("Technical: ", "Financial statement analysis; valuation (DCF, comps, precedent transactions); three-statement modeling; equity research; M&A accretion/dilution; accounts payable (Banner Finance, Unimarket); Excel; AI prompt engineering and LLM workflow design.")
 SKILLS_BUILD = ("Technical: ", "Next.js, React, TypeScript, Node, Postgres/Supabase; multi-agent LLM system design; prompt engineering; API integration; Excel; financial statement analysis and valuation (DCF, comps).")
 CERTS = ("Certifications & Training: ", "Strategy Consulting (BCG); Markets & Securities Services (Citi); Envestnet on Campus; Forage virtual programs — Bank of America Global Markets S&T, Citi Markets Quantitative Analysis, J.P. Morgan Risk Management, CBRE Commercial Real Estate.")
 LANGS = ("Languages: ", "English (fluent), Tamil (fluent), Spanish (elementary).")
