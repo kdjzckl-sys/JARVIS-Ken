@@ -1,5 +1,5 @@
 {
-  "updated": "2026-08-28T14:53:48.906Z",
+  "updated": "2026-08-28T15:30:05.125Z",
   "window": {
     "stages": [
       "sourced",
@@ -13581,7 +13581,1172 @@
       "blocked_reason": null
     },
     {
+      "lead_id": "blue-wolf-capital-partners-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "stone-goff-partners",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise",
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "atlantic-westchester-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "efk-group",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "oneill-logistics",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "midcap-advisors-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise",
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "csg-partners-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise",
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "levitt-fuirst-associates-ltd",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "thalle-industries-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "clarion-capital-partners-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "tompkins-excavating-corp",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "murphy-brothers-contracting-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "thompson-bender",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "garnett-station-partners",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "a-neumann-associates-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "bright-energy-services",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "ny-hospitality-group",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "albert-palancia-insurance-agency-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "modera-wealth-management",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "alma-bank",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "smolin-lupin-co",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "rrbb-rosenberg-rich-baker-berman",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "botwinick-company-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "cma-carl-marks-advisors",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "young-america-capital-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "graycliff-partners-lp",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "atl-partners",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "landmark-hospitality",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "foya-hospitality-group",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "victor-capital-partners",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "intandem-capital-partners",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "conversant-capital-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "nexphase-capital-lp",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "hudson-hill-capital",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "dbd-investment-bank",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "lmc-lmc-advisors",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "inspiria-outdoor-advertising",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "cuddy-feder-llp",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "cfo-consulting-partners-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "sax-advisory-group",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "triple-t-hospitality",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "sk-capital-partners",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "oceansound-partners",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "the-dak-group",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "siebert-williams-shank-co",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "wiss-company-llp",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": true,
+      "verified": true,
+      "channels": [
+        "paddock"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "municipal-credit-union-mcu",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "falcon-rappaport-berkman-llp",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "primepoint-hrms-payroll",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "moreys-piers-beachfront-water-parks-resorts",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "stage-left-steak-catherine-lombardi",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "empire-valuation-consultants-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "vss-capital-partners",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "harbourview-equity-partners-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "star-mountain-capital",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "primary-venture-partners",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "archer-greiner-pc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "eagle-business-machines-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "business-council-of-westchester-bcw",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "princeton-equity-group",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "chatham-asset-management-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "palladium-equity-partners-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "maxim-group-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "academy-securities-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "inserra-supermarkets-incl-inserra-price-rite",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "socium-fund-services",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "new-jersey-food-council-njfc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "new-jersey-restaurant-hospitality-association-njrha",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "new-jersey-hospital-association-njha",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "newark-venture-partners",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
       "lead_id": "ent-arthur-j-gallagher",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "ent-d-r-horton",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "ent-marcus-millichap",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "ent-republic-services",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "ent-century-communities",
       "checks": {
         "icp": "pass",
         "email": "fail",
@@ -13611,22 +14776,7 @@
       "blocked_reason": "unreachable"
     },
     {
-      "lead_id": "ent-marsh-mclennan",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "ent-republic-services",
+      "lead_id": "ent-lennar",
       "checks": {
         "icp": "pass",
         "email": "fail",
@@ -13731,322 +14881,7 @@
       "blocked_reason": "unreachable"
     },
     {
-      "lead_id": "ent-houlihan-lokey",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "ent-jefferies",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "ent-raymond-james",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "ent-stifel-financial",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "ent-piper-sandler",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "ent-nasdaq",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "ent-kkr",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "ent-apollo-global-management",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "ent-blackstone",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "ent-carlyle-ares-tpg-blue-owl",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "ent-s-p-global",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "ent-intercontinental-exchange",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "ent-moody-s",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "ent-msci-factset-thomson-reuters",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "ent-goldman-sachs",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
-    },
-    {
-      "lead_id": "ent-morgan-stanley",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
-    },
-    {
-      "lead_id": "ent-jpmorgan-chase",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
-    },
-    {
-      "lead_id": "ent-bank-of-america",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
-    },
-    {
-      "lead_id": "ent-citigroup",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
-    },
-    {
-      "lead_id": "ent-wells-fargo",
-      "checks": {
-        "icp": "fail",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
-    },
-    {
-      "lead_id": "ent-d-r-horton",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "ent-lennar",
+      "lead_id": "ent-marsh-mclennan",
       "checks": {
         "icp": "pass",
         "email": "fail",
@@ -14166,21 +15001,6 @@
       "blocked_reason": "unreachable"
     },
     {
-      "lead_id": "ent-century-communities",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "fail",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
       "lead_id": "ent-m-i-homes",
       "checks": {
         "icp": "pass",
@@ -14226,7 +15046,82 @@
       "blocked_reason": "unreachable"
     },
     {
-      "lead_id": "ent-marcus-millichap",
+      "lead_id": "ent-houlihan-lokey",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "ent-jefferies",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "ent-raymond-james",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "ent-stifel-financial",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "ent-piper-sandler",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "ent-nasdaq",
       "checks": {
         "icp": "pass",
         "email": "fail",
@@ -14391,9 +15286,9 @@
       "blocked_reason": "unreachable"
     },
     {
-      "lead_id": "ent-invitation-homes",
+      "lead_id": "ent-kkr",
       "checks": {
-        "icp": "fail",
+        "icp": "pass",
         "email": "fail",
         "phone": "fail",
         "social": "fail",
@@ -14403,12 +15298,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "icp"
+      "blocked_reason": "unreachable"
     },
     {
-      "lead_id": "ent-amh-american-homes-4-rent",
+      "lead_id": "ent-apollo-global-management",
       "checks": {
-        "icp": "fail",
+        "icp": "pass",
         "email": "fail",
         "phone": "fail",
         "social": "fail",
@@ -14418,12 +15313,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "icp"
+      "blocked_reason": "unreachable"
     },
     {
-      "lead_id": "ent-progress-residential-pretium",
+      "lead_id": "ent-blackstone",
       "checks": {
-        "icp": "fail",
+        "icp": "pass",
         "email": "fail",
         "phone": "fail",
         "social": "fail",
@@ -14433,12 +15328,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "icp"
+      "blocked_reason": "unreachable"
     },
     {
-      "lead_id": "ent-tricon-residential-blackstone",
+      "lead_id": "ent-carlyle-ares-tpg-blue-owl",
       "checks": {
-        "icp": "fail",
+        "icp": "pass",
         "email": "fail",
         "phone": "fail",
         "social": "fail",
@@ -14448,7 +15343,67 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "icp"
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "ent-s-p-global",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "ent-intercontinental-exchange",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "ent-moody-s",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "ent-msci-factset-thomson-reuters",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
     },
     {
       "lead_id": "ent-costar-group",
@@ -14586,898 +15541,9 @@
       "blocked_reason": "unreachable"
     },
     {
-      "lead_id": "thalle-industries-inc",
+      "lead_id": "ent-invitation-homes",
       "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "tompkins-excavating-corp",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "bright-energy-services",
-      "checks": {
-        "icp": "pass",
-        "email": "pass",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "ny-hospitality-group",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "albert-palancia-insurance-agency-inc",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "inspiria-outdoor-advertising",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "eagle-business-machines-inc",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "atlantic-westchester-inc",
-      "checks": {
-        "icp": "pass",
-        "email": "pass",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "levitt-fuirst-associates-ltd",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "murphy-brothers-contracting-inc",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "thompson-bender",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "cuddy-feder-llp",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "business-council-of-westchester-bcw",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "blue-wolf-capital-partners-llc",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "pass",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "apex"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "clarion-capital-partners-llc",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "pass",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "apex"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "garnett-station-partners",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "pass",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "apex"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "stone-goff-partners",
-      "checks": {
-        "icp": "pass",
-        "email": "pass",
-        "phone": "pass",
-        "social": "pass",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise",
-        "apex"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "midcap-advisors-llc",
-      "checks": {
-        "icp": "pass",
-        "email": "pass",
-        "phone": "pass",
-        "social": "pass",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise",
-        "apex"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "atl-partners",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "pass",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "apex"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "graycliff-partners-lp",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "pass",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "apex"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "victor-capital-partners",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "cma-carl-marks-advisors",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "pass",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "apex"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "young-america-capital-llc",
-      "checks": {
-        "icp": "pass",
-        "email": "pass",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "nexphase-capital-lp",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "hudson-hill-capital",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "pass",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "apex"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "vss-capital-partners",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "pass",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "apex"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "conversant-capital-llc",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "harbourview-equity-partners-llc",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "empire-valuation-consultants-llc",
-      "checks": {
-        "icp": "pass",
-        "email": "pass",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "cfo-consulting-partners-llc",
-      "checks": {
-        "icp": "pass",
-        "email": "pass",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "princeton-equity-group",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "pass",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "apex"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "csg-partners-llc",
-      "checks": {
-        "icp": "pass",
-        "email": "pass",
-        "phone": "pass",
-        "social": "pass",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise",
-        "apex"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "a-neumann-associates-llc",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "pass",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "apex"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "intandem-capital-partners",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "pass",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "apex"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "sk-capital-partners",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "oceansound-partners",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "star-mountain-capital",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "dbd-investment-bank",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "maxim-group-llc",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "academy-securities-inc",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "chatham-asset-management-llc",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "palladium-equity-partners-llc",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "primary-venture-partners",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "newark-venture-partners",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "modera-wealth-management",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "alma-bank",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "smolin-lupin-co",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "rrbb-rosenberg-rich-baker-berman",
-      "checks": {
-        "icp": "pass",
-        "email": "pass",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "botwinick-company-llc",
-      "checks": {
-        "icp": "pass",
-        "email": "pass",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "sax-advisory-group",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "the-dak-group",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "siebert-williams-shank-co",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "wiss-company-llp",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": true,
-      "verified": true,
-      "channels": [
-        "paddock"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "socium-fund-services",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "landmark-hospitality",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "foya-hospitality-group",
-      "checks": {
-        "icp": "pass",
-        "email": "pass",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "triple-t-hospitality",
-      "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "fail",
         "social": "fail",
@@ -15487,14 +15553,14 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
-      "lead_id": "archer-greiner-pc",
+      "lead_id": "ent-amh-american-homes-4-rent",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
-        "phone": "pass",
+        "phone": "fail",
         "social": "fail",
         "compliance": "pass"
       },
@@ -15502,14 +15568,14 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
-      "lead_id": "inserra-supermarkets-incl-inserra-price-rite",
+      "lead_id": "ent-progress-residential-pretium",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
-        "phone": "pass",
+        "phone": "fail",
         "social": "fail",
         "compliance": "pass"
       },
@@ -15517,14 +15583,14 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
-      "lead_id": "new-jersey-food-council-njfc",
+      "lead_id": "ent-tricon-residential-blackstone",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
-        "phone": "pass",
+        "phone": "fail",
         "social": "fail",
         "compliance": "pass"
       },
@@ -15532,14 +15598,14 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
-      "lead_id": "new-jersey-restaurant-hospitality-association-njrha",
+      "lead_id": "ent-goldman-sachs",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
-        "phone": "pass",
+        "phone": "fail",
         "social": "fail",
         "compliance": "pass"
       },
@@ -15547,65 +15613,14 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
-      "lead_id": "efk-group",
+      "lead_id": "ent-morgan-stanley",
       "checks": {
-        "icp": "pass",
-        "email": "pass",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "oneill-logistics",
-      "checks": {
-        "icp": "pass",
-        "email": "pass",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "municipal-credit-union-mcu",
-      "checks": {
-        "icp": "pass",
-        "email": "pass",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "lmc-lmc-advisors",
-      "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
-        "phone": "pass",
+        "phone": "fail",
         "social": "fail",
         "compliance": "pass"
       },
@@ -15613,14 +15628,14 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
-      "lead_id": "falcon-rappaport-berkman-llp",
+      "lead_id": "ent-jpmorgan-chase",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
-        "phone": "pass",
+        "phone": "fail",
         "social": "fail",
         "compliance": "pass"
       },
@@ -15628,14 +15643,14 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
-      "lead_id": "primepoint-hrms-payroll",
+      "lead_id": "ent-bank-of-america",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
-        "phone": "pass",
+        "phone": "fail",
         "social": "fail",
         "compliance": "pass"
       },
@@ -15643,14 +15658,14 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
-      "lead_id": "new-jersey-hospital-association-njha",
+      "lead_id": "ent-citigroup",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
-        "phone": "pass",
+        "phone": "fail",
         "social": "fail",
         "compliance": "pass"
       },
@@ -15658,14 +15673,14 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
-      "lead_id": "moreys-piers-beachfront-water-parks-resorts",
+      "lead_id": "ent-wells-fargo",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
-        "phone": "pass",
+        "phone": "fail",
         "social": "fail",
         "compliance": "pass"
       },
@@ -15673,22 +15688,7 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "stage-left-steak-catherine-lombardi",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "fail",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     }
   ],
   "_engine": {
