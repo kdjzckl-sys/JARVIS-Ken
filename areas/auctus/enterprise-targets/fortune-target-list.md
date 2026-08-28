@@ -393,6 +393,133 @@ it through.
 
 ---
 
+## 7. First-touch outreach drafts — top two accounts only (2026-08-28)
+
+Goal checklist's next objective, scoped exactly as written: **top two accounts only**
+(§3 ranking — #1 Gallagher, #2 D.R. Horton), **draft-only, never send.**
+
+**Reachability constraint that shapes both drafts:** per BMW's lesson ledger
+(`bin/loops/lessons/bmw-sourcing.md`, les-00003), an unreachable channel should not be
+treated as if it clears the gate. Both accounts carry a **verified phone** (branch/HQ
+main line, confirmed live, ask for the person by name) but an **unverified email**
+(pattern guess in both cases — Gallagher's is a guessed pattern off aggregator data,
+D.R. Horton's is a masked ZoomInfo address implying a pattern). That makes **phone the
+primary channel for both** — the call script below is the actual first touch. The email
+draft is included as a queued backup only, explicitly marked not to send until the
+address clears deliverability verification (a paid data seat, or a reply-derived address
+from the call).
+
+No warm path exists for either account (§6) — both proceed cold.
+
+### Account 1 — Arthur J. Gallagher, Corporate M&A / Wall Street OS
+
+**Target:** David Bauer, VP M&A, Northeast & Mid-Atlantic Regions. **Phone (primary
+channel):** (518) 869-3535 — Capital Bauer Gallagher branch office, Albany, NY. Branch
+line, not a direct extension — ask for David Bauer by name.
+
+**Call script — cold open (~30 sec), if he answers or a gatekeeper puts you through:**
+
+> "Hi, this is Kenneth Lionel calling for David Bauer. I'll be quick — I work with corp-dev
+> teams that run a high-volume acquisition motion, and Gallagher's regional M&A group is
+> doing something like 48 deals a year company-wide. The pain point I solve is finding the
+> next proprietary agency — the ones where the principal is aging out with no succession
+> plan — before it goes to auction and the multiple gets bid up. Is that still the kind of
+> sourcing gap on your desk, or has that moved to someone else on the team?"
+
+**If voicemail (~20 sec):**
+
+> "David, Kenneth Lionel calling. I work with acquisitive corp-dev teams on proprietary deal
+> sourcing — specifically surfacing agencies with a succession gap before they hit a
+> competitive process. Given Gallagher's pace of tuck-ins, thought it was worth a fifteen-
+> minute conversation. My number is [Kenneth's outbound line] — or I'll try again in a few
+> days. Thanks."
+
+**The number he'll ask "so what":** don't lead with it on the call, have it ready if asked.
+One incremental proprietary agency sourced per year, avoiding a one-turn-of-EBITDA auction
+premium on a $10M-EBITDA target at the evidenced ~9–11x range, is worth roughly $10M. A
+$60–120k software license is rounding error against that — cite the AJG's-own-CFO figures
+(Q2 2026 earnings call) if pressed on the multiple, not the modelled savings mechanic, which
+stays labeled an assumption (per the pressure-test note in deals.json).
+
+**Backup email (queued, NOT verified, do not send):**
+
+Subject: proprietary agency sourcing ahead of the auction
+
+David — Kenneth Lionel here. I work with acquisitive corp-dev teams on one specific gap:
+finding the next independent agency with an aging, unsuccessioned principal before it goes
+to a competitive process. At Gallagher's pace — every incremental proprietary find avoids a
+full-turn EBITDA premium versus an auctioned deal — the arithmetic works even at a modest
+hit rate. Worth 15 minutes? I'll follow up by phone either way.
+
+Kenneth Lionel
+Auctus Systems & Ops
+[physical mailing address]
+Reply STOP to opt out.
+
+> **DO NOT SEND.** Address is `david_bauer@ajg.com` — a pattern guess (Clay/LeadIQ ~84%
+> domain pattern), not a confirmed mailbox. Title itself is aggregator-sourced, not
+> primary-confirmed (see §5). Hold until the phone call either confirms the address or
+> produces a reply-derived one.
+
+### Account 2 — D.R. Horton, Eastern PA Division / PropSignal
+
+**Target:** Sarah Rietmulder, Director of Land Acquisition, D.R. Horton Eastern
+Pennsylvania Division. **Phone (primary channel):** (215) 375-5075 — Eastern PA Division
+office, Harleysville, PA. Branch line, not a direct extension — ask for Sarah Rietmulder by
+name.
+
+**Call script — cold open (~30 sec):**
+
+> "Hi, this is Kenneth Lionel calling for Sarah Rietmulder. I'll be brief — I work with
+> division-level land acquisition teams at production homebuilders, specifically on
+> surfacing off-market and distressed parcels before they hit MLS or a broker list. D.R.
+> Horton's Eastern PA division is obviously buying at real volume — is finding parcels
+> earlier still something your team is chasing manually, or has that changed?"
+
+**If voicemail (~20 sec):**
+
+> "Sarah, Kenneth Lionel calling. I work with division land teams on surfacing off-market
+> parcels and owner-intent signals ahead of the broker list — something worth a short call
+> given the volume your division is running. My number is [Kenneth's outbound line], or
+> I'll try again in a few days. Thanks."
+
+**Framing note, keep to the call:** the pitch leans on the evidenced spend base — $8.5B
+FY2025 land investment across 92 divisions, ~$92M/division/year (D.R. Horton's own FY2025
+10-K + Q4 earnings call) — not on the 2% price-edge figure, which stays an explicit
+assumption on this call, never attributed to D.R. Horton. Frame it as "if this shaves even
+a small percentage off sourcing cost or timeline" rather than citing a number DHI never
+disclosed.
+
+**Backup email (queued, NOT verified, do not send):**
+
+Subject: off-market parcels ahead of the broker list
+
+Sarah — Kenneth Lionel here. I work with division-level land acquisition teams at
+production homebuilders on one specific gap: surfacing off-market and distressed parcels —
+with an ownership/intent read — before they reach a broker's list. Given the volume your
+division is running, even a modest edge on timing or price is worth real dollars. Worth 15
+minutes? I'll follow up by phone either way.
+
+Kenneth Lionel
+Auctus Systems & Ops
+[physical mailing address]
+Reply STOP to opt out.
+
+> **DO NOT SEND.** Address pattern is unconfirmed — ZoomInfo shows only a masked
+> `s***@drhorton.com`, so even the domain pattern (first-initial-last vs. first.last) isn't
+> established. Title is aggregator/social-only, not primary-confirmed (see §5). Hold until
+> the phone call either confirms the address or produces a reply-derived one.
+
+### What this does not do
+
+This does not mark either account outreach-ready — that status still requires a verified
+email or a completed call. It gives Kenneth a script to place two verified-reachable calls
+today. Both scripts avoid citing any unevidenced figure as if D.R. Horton or Gallagher
+disclosed it (the 2% land edge and the EBITDA-avoidance mechanic stay framed as the caller's
+assumption, per the pressure-test flags already logged in `deals.json`).
+
+---
+
 ## Sources
 
 - [Fortune Announces 2026 Fortune Global 500 List](https://fortunemedia.mediaroom.com/2026-07-28-Fortune-Announces-2026-Fortune-Global-500-List)
