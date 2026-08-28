@@ -118,7 +118,7 @@ The play is not selling 340,000 seats. It is licensing PropSignal as an agent-fa
 
 | # | Company | Fortune | Business unit | Why it fits | Disqualifier / risk |
 |---|---|---|---|---|---|
-| 38 | **Compass International Holdings** (Compass + Anywhere, closed Jan 2026) | Standalone Compass FY2025 revenue was ~$1.6–1.69B — below cutoff alone. Post-merger pro-forma quarterly run-rate (Q1 2026 combined ~$2.7B/quarter) implies the combined entity will clear Fortune 500 revenue going forward, but a Fortune list is built off *prior full-year* actuals, so the combined entity won't appear on a ranked Fortune list until 2027 (off FY2026 results). Moot either way — row is killed below on product-conflict grounds, not Fortune status | Product / agent tools | ~340,000 agents, enormous distribution — **but Compass already ships "Likely-to-Sell,"** an in-house model flagging homeowners with listing intent inside 12 months, and as of July 2026 is deploying that platform across the acquired Anywhere brands | **KILLED. They built the product.** No standalone subscription, no API license, no per-seat pricing for non-Compass agents — it is a recruiting moat, not a product line, so they neither license it out nor license one in |
+| 38 | **Compass International Holdings** (Compass + Anywhere, closed Jan 2026) | Standalone Compass FY2025 revenue was ~$1.6–1.69B — below cutoff alone. Post-merger pro-forma quarterly run-rate (Q1 2026 combined ~$2.7B/quarter) implies the combined entity will clear Fortune 500 revenue going forward, but a Fortune list is built off *prior full-year* actuals, so the combined entity won't appear on a ranked Fortune list until 2027 (off FY2026 results). Moot either way — row is killed below on product-conflict grounds, not Fortune status | Product / agent tools | ~340,000 agents, enormous distribution — **but Compass already ships "Likely-to-Sell,"** an in-house model flagging homeowners with listing intent inside 12 months, and as of July 2026 is deploying that platform across the acquired Anywhere brands | **KILLED. They built the product.** No standalone subscription, no API license, no per-seat pricing for non-Compass agents — it is a recruiting moat, not a product line, so they neither license it out nor license one in. Revisit trigger and current check: see §8 Trigger 2 (not fired as of 2026-08-28) |
 | 39 | **eXp World Holdings** | F1000 ($4.8B FY2025 rev., co. release — clears cutoff comfortably on commission pass-through volume; ordinal rank unconfirmed) | Agent services | Cloud-native, buys agent-facing tools, moves fast | Agent-funded tooling model — they will want it free to them |
 | 40 | **Keller Williams** | **UNVERIFIABLE — treat as off-list.** Private, does not disclose consolidated annual revenue (only sales-volume/transaction-count metrics are public); Fortune requires public financial disclosure to rank a company. No revenue figure exists to check against the cutoff | KW Labs / Command | Builds in-house but partners at the data layer | Private; build-first culture |
 | 41 | **RE/MAX Holdings** | **OFF-LIST, definitively.** $291.6M FY2025 revenue (SEC/co. release) — franchise-royalty model, not eXp's commission-pass-through model, so revenue stays tiny despite brand scale. Far below the ~$2.0B cutoff | Booj / agent tech | Franchise model = fast distribution once signed | Small revenue base, tight budget |
@@ -135,7 +135,7 @@ The target set that looks perfect and is actually dead in 2026. **Do not spend a
 | 45 | **Progress Residential** (Pretium) | Private | 90,000+ homes across 30 metros, same industry-wide shift away from scatter-site |
 | 46 | **Tricon Residential** (Blackstone **#289**) | via BX | Same |
 
-*Revisit only if the scatter-site acquisition cycle turns — watch INVH quarterly guidance as the trigger.*
+*Revisit only if the scatter-site acquisition cycle turns — watch INVH quarterly guidance as the trigger. See §8 Trigger 1 for the current-quarter check (not fired as of 2026-08-28).*
 
 ### Tier 5 — Data and servicing incumbents: partners, competitors, or acquirers
 
@@ -520,6 +520,59 @@ assumption, per the pressure-test flags already logged in `deals.json`).
 
 ---
 
+## 8. Trigger watch — revisit conditions on the two killed rows (2026-08-28)
+
+Two rows in this list are killed for 2026, not permanently. Each carries a named,
+checkable trigger. Checked both this pass against the most recent primary source
+available; **neither has fired.** Re-check on the cadence noted per trigger, not every
+night — this is a quarterly-cycle watch, not a daily one.
+
+### Trigger 1 — INVH flips to net buyer (unkills Tier 4, rows 43–46: Invitation Homes,
+AMH, Progress Residential, Tricon)
+
+**Status: NOT FIRED, and moved further from firing this quarter.** Invitation Homes' Q2
+2026 earnings call (2026-08-07) left full-year 2026 acquisition guidance **unchanged** at
+$250M wholly-owned (homebuilder-sourced) + $100M via JV, while **raising** full-year
+disposition guidance by $300M at the midpoint to $850M — a wider net-seller gap than the
+$250M/$550M figure this list was built on, not a narrower one.
+
+One forward-looking data point worth tracking, not acting on: management said on the same
+call it expects a **"thaw" in the acquisition market** — more sellers and smaller
+portfolios coming to market as regulatory uncertainty settles. That is a stated
+expectation, not a guidance change. The check that actually fires this trigger is a future
+quarter where **acquisition guidance is raised or disposition guidance is cut** —
+watch the Q3 2026 print (due ~early November 2026) for that, not the "thaw" language
+itself.
+
+**Next check:** INVH Q3 2026 earnings release, ~2026-11.
+
+### Trigger 2 — Compass opens the "Likely-to-Sell" / Home Platform stack to non-Compass
+agents (unkills row 38, Compass International Holdings, Tier 3)
+
+Correction to the goal checklist's own numbering: this list's current row count has
+Compass at **#38** (Tier 3), not #50 — #50 is ICE/Black Knight (Tier 5), an unrelated
+row. Logging the correct row rather than silently matching a wrong number.
+
+**Status: NOT FIRED.** Compass's Q2 2026 materials (earnings slides, 2026-08) show the
+platform rollout is still expanding **internally** — nearly 50,000 more owned-brokerage
+agents get access by end of September 2026 (~80,000 total), with **franchise agents**
+(still Compass-affiliated, not outside brokerages) slated for **early 2027**. No
+disclosure of an API, license, or per-seat product for agents outside the Compass/Anywhere
+network. The kill reason from row 121 — "no standalone subscription, no API license, no
+per-seat pricing for non-Compass agents" — still holds exactly as stated.
+
+The real thaw signal to watch for is not "more Compass agents get the tool" (that's the
+status quo direction) but **Compass or Anywhere announcing any external licensing,
+franchise-outside, or API surface** for Likely-to-Sell / Make-Me-Sell. Nothing in the
+2026-08 materials points that direction.
+
+**Next check:** Compass Q3 2026 earnings call (~2026-11) and any product/press
+announcement in between — this one can move on non-earnings news, so a quarterly-only
+check could miss it; a standing WebSearch for "Compass Likely to Sell license API" is
+cheap enough to run at each monthly BMW pass on this goal, if the goal is reactivated.
+
+---
+
 ## Sources
 
 - [Fortune Announces 2026 Fortune Global 500 List](https://fortunemedia.mediaroom.com/2026-07-28-Fortune-Announces-2026-Fortune-Global-500-List)
@@ -543,4 +596,6 @@ assumption, per the pressure-test flags already logged in `deals.json`).
 - [Rocket Companies Q4/FY2025 results](https://ir.rocketcompanies.com/news-and-events/press-releases/press-release-details/2026/Rocket-Companies-Announces-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx) · [Fortune company profile: Rocket Companies](https://fortune.com/company/rocket-companies/)
 - [UWM Holdings Q4/FY2025 results](https://investors.uwm.com/news-and-events/news/news-details/2026/UWM-Holdings-Corporation-Announces-Fourth-Quarter--Full-Year-2025-Results/default.aspx) · [Fortune company profile: UWM Holdings](https://fortune.com/company/uwm-holdings/)
 - [PennyMac Financial Services Q4/FY2025 results](https://www.businesswire.com/news/home/20260129293884/en/PennyMac-Financial-Services-Inc.-Reports-Fourth-Quarter-and-Full-Year-2025-Results) · [Fortune company profile: PennyMac Financial Services](https://fortune.com/company/pennymac-financial-services/)
+- [Invitation Homes (INVH) Q2 2026 Earnings Call Transcript](https://www.fool.com/earnings/call-transcripts/2026/08/07/invitation-homes-invh-q2-2026-earnings-call-transcript/) — unchanged $250M/$100M JV acquisition guidance, disposition guidance raised $300M to $850M, management's "thaw" comment (§8 Trigger 1)
+- [Compass Q2 2026 slides: AI tools drive agent productivity](https://www.investing.com/news/company-news/compass-q2-2026-slides-record-ebitda-ai-tools-drive-agent-productivity-93CH-4836223) — Home Platform rollout still internal-only, franchise agents not until early 2027 (§8 Trigger 2)
 - [Fortune company profile: Mr. Cooper Group](https://fortune.com/company/mr-cooper-group/) · [Rocket Companies closes $14.2B Mr. Cooper acquisition](https://ir.rocketcompanies.com/news-and-events/press-releases/press-release-details/2025/Rocket-Companies-Closes-14-2-Billion-Acquisition-of-Mr--Cooper/default.aspx)
