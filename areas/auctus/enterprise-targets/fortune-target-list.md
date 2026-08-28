@@ -342,6 +342,57 @@ function nationally rather than guessing which division to approach first.
 
 ---
 
+## 6. Warm-path mapping — the five priority accounts (2026-08-28)
+
+Cross-referenced all five named decision-makers (David Bauer/Gallagher, Sarah Rietmulder/
+D.R. Horton, John Chang/Marcus & Millichap, Brian Bales/Republic Services, Thomas Lofquist/
+M/I Homes) and all five company names against both CRMs Kenneth actually has:
+
+- `areas/network/contacts/` (extro — 137 individual contact files, personal 1:1 network)
+- `areas/network/alumni/pipeline.md` + `unverified.md` + `events.md` (pirate — Seton Hall
+  alumni CRM, ~2,300 lines combined)
+
+**Method:** grepped both trees for each of the five full names, each of the five company
+names (plus common variants — "DR Horton," "MI Homes," "Marcus and Millichap"), and a set
+of industry-adjacent keywords (insurance brokerage, homebuilder/land acquisition, commercial
+real estate brokerage — CBRE/Cushman/JLL/Colliers — waste/environmental services, corporate
+development).
+
+**Result: zero direct hits.** No contact in either CRM works at, or is named alongside,
+any of the five companies. No contact shares a name with any of the five decision-makers.
+
+**Closest adjacent contacts found (NOT warm paths — logged so nobody re-derives this):**
+
+| Contact | Firm/role | Why it's adjacent, and why it doesn't count |
+|---|---|---|
+| Andrew Mancini | President of Development & Construction, Greek Real Estate Partners; 2026 President, NJ CREDA | NJ real-estate development, but Greek REP is a private developer, not a public homebuilder — no link to D.R. Horton or M/I Homes |
+| Emily Wood | COO, Trivium Real Estate Advisors | Real estate advisory, not brokerage-of-record — no link to Marcus & Millichap |
+| Daniel Kennedy | President & CEO, Colliers Engineering & Design | Same brand family as Colliers (CRE brokerage) in name only — Colliers Engineering & Design is a separate, independent engineering firm, not the Colliers brokerage house, and has no relationship to Marcus & Millichap |
+| Ayisha Miles | CEO, NAIOP New Jersey / NJ CREDA | Runs the NJ commercial real estate trade association — a plausible *future* door into the broader CRE developer/broker community, but not a hop to any of the five named accounts |
+| Matt Schlindwein | Director of Operations, CREDA NJ | Same association, same caveat as Miles |
+| Mark Kuehn | Principal, The DAK Group; Founding Chairman, ACG NJ | NJ middle-market M&A convening node — closest thing to a corp-dev hop, but DAK and ACG NJ have no documented tie to Gallagher's or Republic Services' M&A teams specifically |
+
+None of the six clears "inside the account or one hop away" — they are same-industry, not
+same-company or same-deal. Recording them here (rather than silently dropping the search)
+so a future pass doesn't re-run this exact grep sweep from zero.
+
+**Conclusion:** no warm path exists today for any of the five priority accounts. The two
+CRMs that exist are NJ real-estate-development and Seton Hall alumni networks — neither
+has organic reach into insurance-brokerage M&A (Gallagher), production homebuilder land
+teams (D.R. Horton, M/I Homes), national CRE brokerage research/PCG (Marcus & Millichap),
+or a waste-services corp-dev office (Republic Services). This is a genuine gap, not a
+search failure — extending it would require either (a) LinkedIn 2nd-degree search against
+Kenneth's own connections (outside CRM scope, would need Kenneth or extro's LinkedIn access
+directly), or (b) treating the NJ CREDA/NAIOP relationship (Miles, Schlindwein, Mancini) as
+a long-horizon door into the broader CRE community that might eventually produce one indirect
+intro — not a near-term warm path to any of the five named individuals.
+
+**Recommendation:** the next unchecked objective (draft first-touch outreach for the top two
+accounts) should proceed as a cold approach, not a warm intro — there is nothing to route
+it through.
+
+---
+
 ## Sources
 
 - [Fortune Announces 2026 Fortune Global 500 List](https://fortunemedia.mediaroom.com/2026-07-28-Fortune-Announces-2026-Fortune-Global-500-List)
