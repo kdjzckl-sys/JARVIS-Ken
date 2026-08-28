@@ -4,6 +4,17 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-08-28] ingest | Do Language Models Follow Occam's Razor? An Evaluation of Parsimony in Inductive and Abductive Reasoning (arXiv:2509.03345)
+
+- New source page: `pages/sources/2026-08-28-do-language-models-follow-occams-razor-an-evaluation-of-pars.md`
+- New concept stub: `pages/concepts/llm-parsimony.md` (Occam's Razor as hypothesis-quality criterion in LLM non-deductive reasoning; seventh axis in [[llm-reasoning-quality]]; D42 in [[agentic-evaluation]])
+- Updated `pages/concepts/agentic-evaluation.md` (source added to frontmatter; D42 section added — parsimony in non-deductive reasoning; ICL+RLVR don't close gap; paper #104 in JARVIS cluster)
+- Updated `pages/concepts/llm-reasoning-quality.md` (source added to frontmatter; parsimony axis section added as seventh orthogonal dimension for non-deductive multi-hypothesis tasks)
+- Updated `pages/entities/auctus-systems-and-ops.md` (source added to frontmatter)
+- Updated `pages/entities/jarvis.md` (source added to frontmatter)
+- Updated `index.md` (new source row at top of Sources section; new concept row in Concepts section)
+- Connection check: source → [[auctus-systems-and-ops]] (entity, 1 hop) ✓; source → [[jarvis]] (entity, 1 hop) ✓; [[llm-parsimony]] → [[auctus-systems-and-ops]] (entity, 1 hop) ✓; [[llm-parsimony]] → [[jarvis]] (entity, 1 hop) ✓. §4a satisfied. No orphans.
+
 ## [2026-08-27] ingest | When Do Supervised UQ Ensembles Improve LLM Hallucination Detection? A Robustness Study (arXiv:2608.24492)
 
 - New source page: `pages/sources/2026-08-27-when-do-supervised-uq-ensembles-improve-llm-hallucination-de.md`

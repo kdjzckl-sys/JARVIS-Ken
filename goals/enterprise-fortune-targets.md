@@ -2,7 +2,8 @@
 owner: bmw
 verify: mercedes
 gate: checklist
-status: active
+status: paused
+paused: 2026-08-28  # one-night scope; edit to active to resume
 review: once
 created: 2026-08-27
 deliverable: areas/auctus/enterprise-targets/fortune-target-list.md

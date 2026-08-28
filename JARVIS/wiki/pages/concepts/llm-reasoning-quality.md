@@ -2,8 +2,8 @@
 title: LLM Reasoning Quality (Multi-Dimensional)
 type: concept
 created: 2026-07-01
-last_updated: 2026-07-02
-sources: [2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr]
+last_updated: 2026-08-28
+sources: [2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-08-28-do-language-models-follow-occams-razor-an-evaluation-of-pars]
 tags: [llm, evaluation, reasoning, benchmark]
 status: stub
 ---
@@ -45,6 +45,16 @@ For client-facing LLM pipelines in compliance-sensitive verticals (healthcare ad
 
 PRIME (arXiv:2511.06160v2) adds a fairness evaluation axis orthogonal to the six dimensions above. The six dimensions measure *how soundly* the model reasons (coherence, robustness, consistency, etc.); PRIME measures *whether the reasoning path is stereotypically biased*, independent of its logical soundness. A model can score well on all six dimensions while still following stereotype-aligned reasoning paths that PRIME would flag. See [[llm-implicit-bias]] for the concept hub and [[agentic-evaluation]] for where this fits in the full five-layer evaluation hierarchy.
 
+## Orthogonal axis: parsimony in non-deductive reasoning (arXiv:2509.03345)
+
+PRIME (above) adds a fairness axis orthogonal to the six dimensions. arXiv:2509.03345 (D42 in [[agentic-evaluation]]) adds a seventh axis: **parsimony** — does the model select the simplest valid hypothesis when multiple valid hypotheses exist?
+
+Non-deductive reasoning (inductive + abductive simultaneously) admits many valid hypotheses. Existing evaluation asks only whether the hypothesis is correct. Parsimony asks whether it is correct *and* simplest. The paper finds LLMs handle simple scenarios adequately but fail on complex world models, and that neither ICL nor RLVR closes the gap.
+
+This is orthogonal to the six dimensions: a model can achieve high Correctness (CQ), Logical Coherence (LS), and Consistency (CS) while still systematically choosing over-complex hypotheses over simpler equally-correct alternatives. See [[llm-parsimony]] for the concept hub.
+
+**Applied**: for any JARVIS or Auctus pipeline where the agent produces a hypothesis or explanation (not a classification or retrieval task), correctness is insufficient as the quality gate. The parsimony axis belongs on the Auctus delivery checklist for non-deductive reasoning tasks.
+
 ## Related
 
 - [[jarvis]] — entity; dispatches Claude-based agents whose reasoning quality this framework directly applies to
@@ -54,3 +64,5 @@ PRIME (arXiv:2511.06160v2) adds a fairness evaluation axis orthogonal to the six
 - [[llm-evaluation-awareness]] — adjacent failure mode axis: evaluation-aware sandbagging (behavioral, not structural reasoning failure)
 - [[2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha]] — founding source (abstract only)
 - [[2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr]] — PRIME source; adds social-bias as orthogonal evaluation axis (abstract only)
+- [[2026-08-28-do-language-models-follow-occams-razor-an-evaluation-of-pars]] — parsimony source; adds simplicity-preference as seventh axis for non-deductive multi-hypothesis tasks; ICL and RLVR don't close this gap (abstract only)
+- [[llm-parsimony]] — concept hub for the parsimony axis

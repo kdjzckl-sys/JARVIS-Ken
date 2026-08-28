@@ -1,50 +1,50 @@
 [auctus · board mode]
 
-_Generated 2026-08-27 by `bin/lambo-board.py` from deals.json (updated 2026-08-27, 972 tracked leads). Deterministic projection — edit deals.json, not this file._
+_Generated 2026-08-28 by `bin/lambo-board.py` from deals.json (updated 2026-08-27, 927 tracked leads). Deterministic projection — edit deals.json, not this file._
 
 ## Funnel
-* **sourced**: 781
-* **contacted**: 189
+* **sourced**: 754
+* **contacted**: 171
 * **won**: 1
 * **meeting**: 1
 
-Active (workable): **190** · Sourced backlog (not yet contacted): **781**
+Active (workable): **172** · Sourced backlog (not yet contacted): **754**
 
 ## ⚠ Needs Action
-* **Platinum Forbes Global Properties** — *contacted*, warm (fit 46 / intent 12 via expansion), **58 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Hauss & Dwell Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **58 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **MIG Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **58 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **RHO Residential** — *contacted*, warm (fit 48 / intent 9 via news_mention), **58 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **CORE Real Estate** — *contacted*, warm (fit 44 / intent 11 via news_mention), **58 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Hudson Digs Realty LLC** — *contacted*, warm (fit 48 / intent 7 via bmw_signal_note), **58 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **EXIT Realty Urban Living** — *contacted*, warm (fit 48 / intent 7 via hiring_ops), **58 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Mid-Realty Inc** — *contacted*, warm (fit 48 / intent 7 via hiring_growth), **58 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Harper Management** — *contacted*, warm (fit 50 / intent 5 via bmw_signal_note), **58 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Joseph A. Del Forno Inc** — *contacted*, warm (fit 50 / intent 4 via bmw_signal_note), **58 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* _…and **138** more stale active deals (up to 58d), ranked below. None has a next_touch booked._
+* **Platinum Forbes Global Properties** — *contacted*, warm (fit 46 / intent 12 via expansion), **59 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Hauss & Dwell Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **59 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **MIG Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **59 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **RHO Residential** — *contacted*, warm (fit 48 / intent 9 via news_mention), **59 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **CORE Real Estate** — *contacted*, warm (fit 44 / intent 11 via news_mention), **59 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Hudson Digs Realty LLC** — *contacted*, warm (fit 48 / intent 7 via bmw_signal_note), **59 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **EXIT Realty Urban Living** — *contacted*, warm (fit 48 / intent 7 via hiring_ops), **59 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Mid-Realty Inc** — *contacted*, warm (fit 48 / intent 7 via hiring_growth), **59 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Harper Management** — *contacted*, warm (fit 50 / intent 5 via bmw_signal_note), **59 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Joseph A. Del Forno Inc** — *contacted*, warm (fit 50 / intent 4 via bmw_signal_note), **59 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* _…and **138** more stale active deals (up to 59d), ranked below. None has a next_touch booked._
 
-## Sourced backlog (781)
+## Sourced backlog (754)
 Not individually listed — BMW-sourced leads awaiting a first touch (they move to Contacted on outreach). Full detail in deals.json; ranked call order in cold-call-queue.csv.
 
-## Contacted (189)
+## Contacted (171)
 * **Ed Ryan Real Estate Group** — hot (fit 44 / intent 45) · phone 631-647-4100
 * **All Island Property Options** — hot (fit 44 / intent 32) · phone 631-565-7899
 * **Blue Island Homes** — warm (fit 50 / intent 17 via expansion) · phone (646) 678-2875
 * **Mission Realty** — warm (fit 40 / intent 20) · email info@myrealestatemission.com · phone 201-359-5843
 * **Platinum Forbes Global Properties** — warm (fit 46 / intent 12 via expansion) · email firstname@platinumpropertiesnyc.com · phone 212-825-0050
-* **Hauss & Dwell Real Estate** — warm (fit 50 / intent 7 via bmw_signal_note) · email info@haussdwell.com · phone 201-877-5815
+* **Hauss & Dwell Real Estate** — warm (fit 50 / intent 7 via bmw_signal_note) · email info@haussdwell.com · phone 551-372-0078
 * **MIG Real Estate** — warm (fit 50 / intent 7 via bmw_signal_note) · email info@mig.properties · phone 973-771-5170
 * **RHO Residential** — warm (fit 48 / intent 9 via news_mention) · phone 973-852-1690
 * **CORE Real Estate** — warm (fit 44 / intent 11 via news_mention) · email firstname@corenyc.com · phone (212) 726-0778
-* **Hudson Digs Realty LLC** — warm (fit 48 / intent 7 via bmw_signal_note) · email hiring@hudsondigsrealty.com · phone 703-217-1659
+* **Hudson Digs Realty LLC** — warm (fit 48 / intent 7 via bmw_signal_note) · email hiring@hudsondigsrealty.com · phone 201-749-2056
 * **EXIT Realty Urban Living** — warm (fit 48 / intent 7 via hiring_ops) · email success@joinexitrealtyurbanliving.com · phone 201-954-0292
-* **Mid-Realty Inc** — warm (fit 48 / intent 7 via hiring_growth) · phone 201-991-5719
+* **Mid-Realty Inc** — warm (fit 48 / intent 7 via hiring_growth) · phone 201-602-7222
 * **Harper Management** — warm (fit 50 / intent 5 via bmw_signal_note) · email bob@harpermgt.com · phone 973-674-5700
 * **Hudson Heritage Realty, Inc.** — warm (fit 50 / intent 5 via bmw_signal_note) · email Carole@HudsonHeritageRealty.com · phone 845-656-1651
 * **Wardell Realty Inc.** — warm (fit 50 / intent 5 via bmw_signal_note) · email joseph.pinto@wardellrealty.com · phone 201-657-9467
 * **Orange Key Realty** — warm (fit 50 / intent 5 via bmw_signal_note) · phone 732-742-2570
 * **Joseph A. Del Forno Inc** — warm (fit 50 / intent 4 via bmw_signal_note) · email info@delfornorealestate.com · phone 201-432-7000
-* **Coldwell Banker Realty - Hoboken** — warm (fit 50 / intent 4 via bmw_signal_note) · email jill.biggs@cbrealty.com · phone 201-798-3300
+* **Coldwell Banker Realty - Hoboken** — warm (fit 50 / intent 4 via bmw_signal_note) · email jill.biggs@cbrealty.com · phone 973-495-6038
 * **Lette Management Group** — warm (fit 44 / intent 10) · email leads@lettegrp.com · phone 518-952-0991
 * **Kleier Residential** — warm (fit 46 / intent 7 via hiring_ops) · email firstname@kleiers.com · phone 212-970-3200
 * **Action Title Research LLC** — warm (fit 48 / intent 5 via bmw_signal_note) · email firstinitiallastname@actiontitleresearch.com · phone (201) 288-0010
@@ -55,7 +55,7 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Salmon Real Estate** — warm (fit 48 / intent 4 via bmw_signal_note) · email christine@salmonrealestate.com · phone 917-417-9450
 * **Joyce Realty Corp** — warm (fit 48 / intent 4 via bmw_signal_note) · phone 914-393-0100
 * **The Modlin Group** — warm (fit 48 / intent 3 via bmw_signal_note) · email firstname@modlingroup.com · phone 212-586-3821
-* **Bohemia Realty Group** — warm (fit 46 / intent 5 via bmw_signal_note) · email firstname@bohemiarealtygroup.com · phone (212) 663-6215
+* **Bohemia Realty Group** — warm (fit 46 / intent 5 via bmw_signal_note) · email firstname@bohemiarealtygroup.com · phone 917-496-5154
 * **Costanza Realtors Inc** — warm (fit 48 / intent 3 via bmw_signal_note) · email info@costanzarealtors.com · phone 201-339-1300
 * **Rosa Agency Inc (Neno-Rosa)** — warm (fit 48 / intent 3 via bmw_signal_note) · email info@rosaagency.com · phone 201-997-7860
 * **JCity Realty LLC** — warm (fit 48 / intent 3 via bmw_signal_note) · email natalie@jcityrealty.com · phone 201-714-7777
@@ -66,7 +66,7 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **DeFino Realtors** — warm (fit 49 / intent 2 via bmw_signal_note) · email adamdefino201@gmail.com · phone 201-693-0103
 * **Patrick Parker Realty** — warm (fit 42 / intent 9) · phone 201-788-6182
 * **BOND New York** — warm (fit 46 / intent 4 via bmw_signal_note) · email firstname.lastname@bondnewyork.com · phone (212) 582-2009
-* **Mirador Real Estate** — warm (fit 46 / intent 4 via bmw_signal_note) · email firstname@miradorny.com · phone (212) 248-3333
+* **Mirador Real Estate** — warm (fit 46 / intent 4 via bmw_signal_note) · email firstname@miradorny.com · phone 347-657-3416
 * **Boyne Realty** — warm (fit 46 / intent 4 via bmw_signal_note) · email brian@boynerealtyjc.com · phone 201-451-0950
 * **Michael Cervelli Real Estate LLC (North Bergen brokerage office)** — warm (fit 46 / intent 4 via bmw_signal_note) · email info@realestatenj.com · phone 201-868-6300
 * **Coccia Realty Inc (Better Homes & Gardens)** — warm (fit 46 / intent 4 via bmw_signal_note) · email jan@cocciarealty.com · phone 201-997-7000
@@ -86,8 +86,8 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Prestige Property Group Montclair** — warm (fit 46 / intent 3 via bmw_signal_note) · phone 201-708-5067
 * **Leslie J. Garfield & Co** — warm (fit 46 / intent 2 via bmw_signal_note) · email firstname@lesliegarfield.com · phone 212-574-6980
 * **MNS Real Estate** — warm (fit 40 / intent 8 via hiring_ops) · email firstname@mns.com · phone 212-475-9000
-* **Coleman Real Estate** — warm (fit 46 / intent 2 via bmw_signal_note) · email firstname@colemanrealestate.com · phone 212-677-4040
-* **Coastal Title Agency Inc** — warm (fit 44 / intent 4 via bmw_signal_note) · email firstinitiallastname@coastaltitleagency.com · phone (732) 431-1099
+* **Coleman Real Estate** — warm (fit 46 / intent 2 via bmw_signal_note) · email firstname@colemanrealestate.com · phone 917-494-7209
+* **Coastal Title Agency Inc** — warm (fit 44 / intent 4 via bmw_signal_note) · email firstinitiallastname@coastaltitleagency.com · phone 908-216-7885
 * **All Jersey Title LLC** — warm (fit 44 / intent 4 via bmw_signal_note) · email firstname@alljerseytitle.com · phone (973) 618-0303
 * **Triumph Group Real Estate** — warm (fit 44 / intent 4 via bmw_signal_note) · email info@triumphbrokerage.com · phone 201-918-4222
 * **Smart Realty Inc** — warm (fit 46 / intent 2 via bmw_signal_note) · email info@smart-realty.com · phone 201-886-0800
@@ -101,21 +101,18 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Title Agency of New Jersey Inc** — warm (fit 46 / intent 2 via bmw_signal_note) · email mail@taofnj.net · phone (973) 253-2399
 * **Zona Properties** — warm (fit 46 / intent 2 via bmw_signal_note) · email dick.zona@zonaproperties.com · phone 585-506-9430
 * **Fast Track Real Estate Co. LLC** — warm (fit 44 / intent 4) · phone 201-445-2000
-* **Modera Wealth Management** — warm (fit 48 / intent 0) · phone (201) 768-4600
 * **Living New York** — warm (fit 38 / intent 9 via hiring_ops) · email firstname@livingny.com · phone (212) 760-2690
 * **Keller Williams Park Views (Secaucus MC)** — warm (fit 38 / intent 9 via hiring_ops) · email keith.duffy@kw.com · phone 201-939-0050
 * **MyNY Real Estate** — warm (fit 42 / intent 5 via bmw_signal_note) · phone (718) 921-3100
 * **Greater Realty Management** — warm (fit 44 / intent 3 via bmw_signal_note) · phone 973-373-1116
 * **Investment Title** — warm (fit 40 / intent 7 via hiring_ops) · email info@investmenttitle.com · phone (800) 340-1993
-* **Hudson Premium Realty** — warm (fit 42 / intent 5) · phone (845) 283-1279
 * **Schunk Realty Group** — warm (fit 44 / intent 3) · phone 914-557-1202
-* **J.J. Elek Realty Co.** — warm (fit 44 / intent 3) · phone 732-634-9100
 * **REAL New York** — warm (fit 42 / intent 4 via bmw_signal_note) · email firstname@realnyproperties.com · phone (212) 688-1000
 * **Value Companies Inc** — warm (fit 44 / intent 2 via bmw_signal_note) · email firstinitiallastname@valuecompanies.com · phone (973) 779-9100
 * **Southern United Title Agency LLC** — warm (fit 42 / intent 4 via bmw_signal_note) · email info@southernunitedtitle.com · phone 856-810-0880
 * **Salem Oak Title Agency Inc.** — warm (fit 42 / intent 4 via bmw_signal_note) · phone 856-935-0600
 * **AccuTrack Title Research** — warm (fit 44 / intent 2 via bmw_signal_note) · phone 732-580-5536
-* **Independence Search & Abstract Co. Inc.** — warm (fit 44 / intent 2 via bmw_signal_note) · email independenceabst@aol.com · phone 732-431-1223
+* **Independence Search & Abstract Co. Inc.** — warm (fit 44 / intent 2 via bmw_signal_note) · email independenceabst@aol.com · phone 732-299-2787
 * **Presidential Title Agency Inc.** — warm (fit 44 / intent 2 via bmw_signal_note) · phone 856-232-1900
 * **The Agency Rutherford** — warm (fit 7 / intent 39) · phone (201) 939-7500
 * **Accord Real Estate Group** — warm (fit 42 / intent 4 via bmw_signal_note) · phone 917-804-3198
@@ -123,8 +120,6 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Tishler Realty Group** — warm (fit 44 / intent 2 via bmw_signal_note) · phone 732-739-0007
 * **Keyrenter North Jersey** — warm (fit 44 / intent 2 via bmw_signal_note) · phone 201-242-2423
 * **The Gallery Residential Brokerage** — warm (fit 44 / intent 2 via bmw_signal_note) · email meechanbroker@gmail.com · phone 732-904-0614
-* **Petra Best Realty LLC** — warm (fit 44 / intent 2) · email ehernandez@petrabestrealty.com · phone 732-841-7029
-* **Driftwood Real Estate Group** — warm (fit 38 / intent 8) · email susanmontanti@gmail.com · phone 732-888-0041
 * **Gemini Abstract LLC** — warm (fit 42 / intent 3 via regulatory) · email firstname@geminiabstractllc.com · phone (973) 226-2424
 * **Essex Abstracting Associates LLC** — warm (fit 42 / intent 3 via regulatory) · email firstinitiallastname@essexabstracting.com · phone (732) 744-0770
 * **Atlantic Coast Abstract Company Inc** — warm (fit 42 / intent 3 via regulatory) · email firstinitiallastname@atlanticcoastabstract.com · phone (732) 431-1099
@@ -134,44 +129,31 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Bertelsen Realty & Management Co.** — warm (fit 44 / intent 1 via bmw_signal_note) · email info@bertelsenrealty.com · phone 201-772-4505
 * **Nicholas Real Estate Agency** — warm (fit 44 / intent 1 via bmw_signal_note) · email info@nicholasrealestate.com · phone (973) 725-3778
 * **Hometown Title Agency LLC** — warm (fit 40 / intent 5 via bmw_signal_note) · email title@hometowntitlenj.com · phone (908) 469-8441
-* **Premier Homes** — warm (fit 42 / intent 3) · phone (908) 245-6767
 * **Resources Real Estate LLC** — warm (fit 38 / intent 6 via hiring_ops) · email firstinitiallastname@resourcesrealestate.com · phone (732) 212-0450
 * **Fox & Foxx Realty** — warm (fit 42 / intent 2 via bmw_signal_note) · email firstinitiallastname@foxandfoxxrealty.com · phone (732) 486-3444
 * **Sterling Property Solutions** — warm (fit 42 / intent 2 via bmw_signal_note) · phone 914-355-3277
 * **Invictus Management** — warm (fit 42 / intent 2 via bmw_signal_note) · phone 914-358-5055
 * **Stevens Property Management** — warm (fit 42 / intent 2 via bmw_signal_note) · phone 845-520-9577
 * **Richmond Property Management** — warm (fit 38 / intent 6 via leadership_change) · email matthew@richmondpm.com · phone 718-351-4013
-* **Q Home Sales** — warm (fit 42 / intent 2) · email Kayla.Wiederman@qhomesales.com · phone 845-709-0818
-* **David Realty Group** — warm (fit 42 / intent 2) · email dbarbosa@davidrealtygroup.com · phone 973-296-2709
-* **Leesa Byrnes Realty** — warm (fit 42 / intent 2) · email lbyrnes@leesabrealty.com · phone 631-589-2000
-* **Central Property Realtors** — warm (fit 42 / intent 2) · phone 973-539-7100
-* **Fox and Foxx Realty, LLC** — warm (fit 42 / intent 2) · phone 732-486-3444
-* **Richard I. Wood Agency** — warm (fit 36 / intent 8) · phone 732-223-3333
 * **Brightwire Loans LLC** — warm (fit 42 / intent 1 via bmw_signal_note) · email firstname@brightwireloans.com · phone (973) 453-2472
 * **Mortgage Xpress LLC** — warm (fit 42 / intent 1 via bmw_signal_note) · email firstname@mtgx.loan · phone (973) 363-3630
 * **Oxford Title Services Inc** — warm (fit 40 / intent 3 via regulatory) · email firstinitiallastname@oxfordtitle.com · phone (908) 526-8545
 * **Commonwealth Title - Monmouth Agency Inc** — warm (fit 40 / intent 3 via regulatory) · email firstinitiallastname@commonwealthtitleagency.com · phone (732) 431-0540
 * **HQM Loans (High Quality Mortgage)** — warm (fit 42 / intent 1 via bmw_signal_note) · email jfornino@hqmloans.com · phone (201) 452-2708
-* **TCS Management** — warm (fit 38 / intent 5) · phone (888) 827-6485
 * **Homestead Title Agency Inc.** — warm (fit 40 / intent 3 via bmw_signal_note) · phone 856-848-3330
 * **Golden Mortgage Corporation** — warm (fit 40 / intent 3 via bmw_signal_note) · email tark@goldmortgage.com · phone 908-722-9217
 * **AMS Mortgage Services Inc.** — warm (fit 40 / intent 3 via bmw_signal_note) · email mmorgado@amsmtg.com · phone 973-344-9090
 * **SPiRALNY** — warm (fit 40 / intent 3 via bmw_signal_note) · email info@spiralny.com · phone 917-532-6019
-* **Briante Realty Group, LLC** — warm (fit 42 / intent 1) · email abriante@brianterealtygroup.com · phone 914-806-1950
-* **Aliano Real Estate** — warm (fit 42 / intent 1) · email naliano1@yahoo.com · phone 631-745-7821
-* **Kerrigan Country Realty** — warm (fit 42 / intent 1) · email dee@kerriganrealty.com · phone 516-819-8569
 * **R New York** — warm (fit 38 / intent 5 via bmw_signal_note) · email firstname@wernewyork.com · phone 212-688-1000
 * **KZA Realty Group** — warm (fit 40 / intent 3 via bmw_signal_note) · email kzama@aol.com · phone 347-386-9452
-* **LeConte Realty Corporation** — warm (fit 36 / intent 7) · email sales@leconterealty.com · phone 201-288-2000
 * **Highline Residential** — warm (fit 38 / intent 4 via bmw_signal_note) · email firstname@hlres.com · phone (212) 960-8740
 * **Hallmark Realtors** — warm (fit 38 / intent 4 via hiring_ops) · email firstinitiallastname@hallmarkrealtors.com · phone (732) 574-9400
-* **On Track Realty** — warm (fit 38 / intent 4 via hiring_ops) · email firstinitiallastname@ontrackrealty.com · phone (732) 549-9000
+* **On Track Realty** — warm (fit 38 / intent 4 via hiring_ops) · email firstinitiallastname@ontrackrealty.com · phone 732-261-7650
 * **RE/MAX 1st Advantage - Dekanski Home Selling Team** — warm (fit 38 / intent 4 via bmw_signal_note) · email robert@dekanski.com · phone 800-691-0485
 * **Great Realty** — warm (fit 38 / intent 4 via bmw_signal_note) · email info@greatrealty1.com · phone 201-866-1500
 * **Century 21 Semiao & Associates - Kearny** — warm (fit 40 / intent 2 via bmw_signal_note) · email oscar.alban@century21.com · phone 201-991-1300
-* **Atlantic Management Group** — warm (fit 38 / intent 4) · phone 201-223-1737
 * **Tarvin Realtors** — warm (fit 38 / intent 4 via bmw_signal_note) · email contact@tarvinrealtors.com · phone (201) 444-0690
-* **Level Group** — warm (fit 38 / intent 3 via regulatory) · email firstname@levelgroup.com · phone 212-994-9965
+* **Level Group** — warm (fit 38 / intent 3 via regulatory) · email firstname@levelgroup.com · phone 917-604-6034
 * **Olshan Realty** — warm (fit 38 / intent 3 via regulatory) · email firstname@olshan.com · phone 917-287-0458
 * **New Heights Realty** — warm (fit 38 / intent 3 via regulatory) · email firstname@newheightsrealty.com · phone (212) 567-7200
 * **Lifestyle International Realty LLC** — warm (fit 38 / intent 3 via bmw_signal_note) · email info@lifestyleir.com · phone 201-559-5770
@@ -183,7 +165,7 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Christina Gibbons Group** — warm (fit 38 / intent 2 via bmw_signal_note) · email firstname@christinagibbonsgroup.com · phone 917-837-8853
 * **R2M Realty, Inc. (Ready to Move)** — warm (fit 38 / intent 2 via bmw_signal_note) · email info@ready2mov.com · phone 845-358-2000
 * **Coccia Realty (Better Homes & Gardens) - Kearny second location** — warm (fit 36 / intent 4 via regulatory) · email jan@cocciarealty.com · phone 201-997-7000
-* **EXR** — cold (fit 36 / intent 3 via regulatory) · email firstname@exrny.com · phone 212-991-8983
+* **EXR** — cold (fit 36 / intent 3 via regulatory) · email firstname@exrny.com · phone 603-787-5205
 * **Brokers 3 Realtors Inc** — cold (fit 38 / intent 1 via bmw_signal_note) · email firstinitiallastname@brokers3.com · phone (732) 741-8600
 * **Allstate Title Agency LLC** — cold (fit 36 / intent 3 via regulatory) · email firstinitiallastname@allstatetitleagency.net · phone (609) 597-7333
 * **Ruiz Realty LLC** — cold (fit 36 / intent 3 via regulatory) · email ruizrealtynj@gmail.com · phone 201-362-0566
@@ -199,7 +181,7 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Sloane Square NYC** — cold (fit 36 / intent 1 via bmw_signal_note) · email firstname@sloanesquarenyc.com · phone 212-327-3068
 * **Manhattan Boutique Real Estate** — cold (fit 36 / intent 1 via bmw_signal_note) · email firstname@mbreny.com · phone 212-308-2482
 * **Glen Kelly Real Estate LLC** — cold (fit 32 / intent 5 via hiring_ops) · email firstinitiallastname@glenkelly.com · phone (732) 244-0567
-* **DeFelice Realty Group LLC** — cold (fit 32 / intent 5 via hiring_ops) · email firstinitiallastname@defelicerealtygroup.com · phone (732) 920-0900
+* **DeFelice Realty Group LLC** — cold (fit 32 / intent 5 via hiring_ops) · email firstinitiallastname@defelicerealtygroup.com · phone 732-400-4821
 * **Monarch Title Agency Inc** — cold (fit 34 / intent 3 via regulatory) · email firstname@monarchtitlenj.com · phone (609) 586-9911
 * **Faze One Funding LLC** — cold (fit 32 / intent 5 via hiring_ops) · email firstinitiallastname@fazeonefunding.com · phone (914) 358-9300
 * **Block Financial Resources LLC** — cold (fit 32 / intent 5 via hiring_ops) · email firstinitial+lastname@blocklending.com · phone (212) 845-9870
@@ -208,10 +190,10 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Elite County Abstract LLC** — cold (fit 34 / intent 3 via regulatory) · email firstname@eliteabstract.com · phone (732) 451-1010
 * **Top Vine Mortgage Services LLC** — cold (fit 34 / intent 2 via bmw_signal_note) · email firstinitiallastname@topvinemtg.com · phone (844) 545-9251
 * **BMS Apartment Management** — cold (fit 34 / intent 2 via bmw_signal_note) · email firstinitiallastname@bmsapartmentmanagement.com · phone (908) 876-8350
-* **Bond Street Mortgage LLC** — cold (fit 34 / intent 2 via bmw_signal_note) · email firstinitiallastname@bondstreetmtg.com · phone (201) 740-6363
+* **Bond Street Mortgage LLC** — cold (fit 34 / intent 2 via bmw_signal_note) · email firstinitiallastname@bondstreetmtg.com · phone 201-523-0026
 * **RVN Management LLC** — cold (fit 34 / intent 2 via bmw_signal_note) · email info@rvnmanagement.com · phone (201) 845-9999
 * **Special Properties (Brook Hollow Group Inc)** — cold (fit 34 / intent 2 via bmw_signal_note) · email firstinitiallastname@specialproperties.com · phone (201) 934-9300
-* **Quintessential Mortgage Group LLC** — cold (fit 34 / intent 2 via bmw_signal_note) · email aramos@qmgllc.com · phone (914) 368-7122
+* **Quintessential Mortgage Group LLC** — cold (fit 34 / intent 2 via bmw_signal_note) · email aramos@qmgllc.com · phone 862-213-5084
 * **Dwell Realty Corp** — cold (fit 32 / intent 1 via bmw_signal_note) · email firstinitiallastname@dwellrealtynj.com · phone (973) 542-8333
 * **KZA Realty Group, Inc.** — cold (fit 17 / intent 14) · email kzama@aol.com · phone 347-386-9452
 * **Tverdov Housing** — cold (fit 0 / intent 12) · phone (732) 344-0701

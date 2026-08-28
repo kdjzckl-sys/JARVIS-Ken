@@ -251,3 +251,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-28 05:31] vision SKIPPED — daily budget $30 hit (today: $65.15341645)
 [2026-08-28 06:04] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-08-28.md (turns=20, cost=$1.0206)
 [2026-08-28 06:15] inbox-processor SKIPPED — daily budget $30 hit (today: $65.15341645)
+[2026-08-28 07:35] lambo FAILED — API max_turns: max_turns
+- [2026-08-28 08:07] feed-puller dropped 5 new clipping(s) into the triage queue
+[2026-08-28 08:12] hunter SKIPPED — daily budget $30 hit (today: $66.62505565)
