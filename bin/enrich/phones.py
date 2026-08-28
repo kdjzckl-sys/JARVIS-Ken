@@ -92,8 +92,19 @@ def save_sidecar(doc: dict) -> None:
 # and worse, the number you find is usually the brand's corporate HQ line (this
 # happened: a NJ Douglas Elliman office resolved to Elliman's Manhattan HQ).
 # Mirror of lib/segment.ts CORPORATE_OWNED — keep the two in sync.
+#
+# The CRE names on the second line are NOT yet in lib/segment.ts, which only
+# knows the residential brands. They belong to the same failure class: three
+# leads here resolved to cushwake.com, and a global brokerage's site returns a
+# corporate contact page, not the local office's line. Added here because this
+# script's job is to not harvest garbage; NOT added to segment.ts, because that
+# would silently reclassify leads already sitting in Kenneth's dial queue --
+# that reclassification is his call, not this script's.
 CORPORATE_BRANDS = re.compile(
-    r"\b(compass|corcoran|howard\s+hanna|nest\s+seekers|douglas\s+elliman)\b", re.I
+    r"\b(compass|corcoran|howard\s+hanna|nest\s+seekers|douglas\s+elliman|"
+    r"cushman|cushwake|cbre|\bjll\b|colliers|newmark|marcus\s*&?\s*millichap|"
+    r"avison\s+young|savills)\b",
+    re.I,
 )
 
 
@@ -119,27 +130,123 @@ def gap_leads(deals: list) -> list:
 URL_IN_NOTES = re.compile(r"https?://[^\s,;)\]]+")
 # Directory/aggregator hosts: their contact page yields THEIR number, not the
 # firm's. Fetching them is how you end up dialing ZoomInfo.
+#
+# The regional MLS and trade-press entries were added after a near miss: 31 of
+# the 79 "reachable" leads had NO email, so their only candidate URL came from
+# a bmw note -- and that note cited the NJ MLS office finder. The harvester was
+# fetching www.rmlsnj.com/FindOffice as if it were 31 different firms' own
+# sites. It wrote nothing only because that page happens not to publish a
+# matching number; one redesign and it would have stamped the MLS switchboard
+# onto 31 leads at `main-line` confidence. Named entries are the belt; the
+# frequency guard below is the braces.
 BAD_HOSTS = re.compile(
-    r"(zoominfo|rocketreach|linkedin|facebook|instagram|twitter|x\.com|yelp|"
-    r"bbb\.org|mapquest|yellowpages|manta|crunchbase|indeed|glassdoor|"
-    r"realtor\.com|zillow|trulia|redfin|homes\.com)",
+    # NOTE the word boundaries on the short/generic entries. Unanchored, they
+    # eat real firm domains as substrings: `homes\.com` matched vrihomes.com
+    # (a genuine NJ independent, refused as a directory), and `x\.com` would
+    # have taken matrix.com or phoenix.com the same way. A guard that silently
+    # deletes real leads is worse than the miss it prevents.
+    r"(zoominfo|rocketreach|linkedin|facebook|instagram|twitter|\bx\.com|yelp|"
+    r"bbb\.org|mapquest|yellowpages|\bmanta\b|crunchbase|indeed|glassdoor|"
+    r"realtor\.com|zillow|trulia|redfin|\bhomes\.com|"
+    # regional MLS / association office finders -- a shared roster, not a firm
+    r"rmlsnj|njmls|garden\s*state\smls|gsmls|hgar\.com|onekey|ridgewoodmls|"
+    # trade press: an article ABOUT the firm is not the firm's contact page
+    r"re-nj\.com|multihousingnews|globest|bisnow|therealdeal|commercialobserver)",
+    re.I,
+)
+
+# A firm's own domain is unique to that firm by construction. So a host that
+# turns up as the candidate URL for several DIFFERENT leads is, definitionally,
+# a directory / aggregator / franchise roster -- whatever its name. This guard
+# is name-independent, which is the point: it catches the NEXT regional MLS
+# without anyone having to know it exists. Threshold is 3, not 2, because one
+# legitimate two-agent team site (teamfrancesco.com) legitimately serves two
+# leads and should not be blocked.
+SHARED_HOST_MIN = 3
+
+# Hosts that structurally CANNOT be a private firm's own contact page, however
+# few leads cite them. The frequency guard above cannot see these -- they are
+# one-off citations, not shared rosters -- so they need naming.
+#
+# This exists because of a live miss: a bmw note for Skye Management cited a
+# City of Newark page, and the harvester dutifully returned (973) 733-4311, the
+# city's main switchboard, as the firm's line at `main-line` confidence. A
+# government, university, or newsroom number is never the number you want to
+# dial, and the lead is more damaging than a blank: blank is honest.
+# NOTE: `.us` is deliberately NOT here. It is an ordinary commercial TLD -- an
+# early version of this pattern blocked it and threw away towntitle.us, a real
+# NJ title agency's own website, along with a good number.
+NEVER_FIRM = re.compile(
+    r"(\.gov$|\.gov\.|\.mil$|\.edu$|\.edu\.|"
+    r"nj\.gov|ny\.gov|state\.nj|state\.ny|"
+    r"patch\.com|nj\.com|silive|northjersey\.com|lohud|amny|"
+    r"nytimes|wsj\.com|bloomberg|reuters|prnewswire|businesswire)",
     re.I,
 )
 
 
-def candidate_urls(lead: dict) -> list:
-    """Firm-owned URLs to try, best first. Never a directory/aggregator."""
+def host_of(url: str) -> str:
+    return (urlparse(url).netloc or "").lower().removeprefix("www.")
+
+
+def shared_hosts(leads: list) -> set:
+    """Hosts serving >= SHARED_HOST_MIN distinct leads -> treat as aggregators."""
+    seen = {}
+    for x in leads:
+        for u in candidate_urls(x):
+            seen.setdefault(host_of(u), set()).add(x.get("id"))
+    return {h for h, ids in seen.items() if len(ids) >= SHARED_HOST_MIN}
+
+
+def candidate_urls(lead: dict, blocked: set | None = None,
+                   filter_hosts: bool = True) -> list:
+    """
+    Firm-owned URLs to try, best first. Never a directory/aggregator.
+
+    `filter_hosts=False` returns the UNFILTERED candidates. That exists purely
+    so the report can attribute a lead to the guard that dropped it -- without
+    it, a lead killed by the named BAD_HOSTS list is indistinguishable from one
+    that never had a URL at all, and the coverage numbers lie about which
+    problem you actually have.
+    """
     urls, seen = [], set()
 
     def push(u: str):
         if not u:
             return
         host = (urlparse(u).netloc or "").lower()
-        if not host or BAD_HOSTS.search(host):
+        if not host:
             return
+        if filter_hosts:
+            if BAD_HOSTS.search(host) or NEVER_FIRM.search(host):
+                return
+            if blocked and host_of(u) in blocked:
+                return
         if u not in seen:
             seen.add(u)
             urls.append(u)
+
+    # Roots are collected separately from contact paths and ALWAYS appended
+    # after the slice. They used to be pushed onto the same list and then cut
+    # off by it: CONTACT_PATHS is 7 entries long and the cap was 6, so on every
+    # lead whose URL came from an email domain the homepage was silently
+    # dropped -- and the homepage is where a small brokerage usually puts its
+    # number. That one off-by-one is what produced 19 leads reported
+    # "unreachable" whose root was serving HTTP 200 the whole time.
+    roots = []
+
+    def push_root(u: str):
+        if u and u not in seen and u not in roots:
+            host = (urlparse(u).netloc or "").lower()
+            if not host:
+                return
+            if filter_hosts and (
+                BAD_HOSTS.search(host)
+                or NEVER_FIRM.search(host)
+                or (blocked and host_of(u) in blocked)
+            ):
+                return
+            roots.append(u)
 
     ch = lead.get("channels") or {}
     email = str(ch.get("email") or "")
@@ -148,7 +255,7 @@ def candidate_urls(lead: dict) -> list:
         base = f"https://{dom}"
         for p in CONTACT_PATHS:
             push(urljoin(base, p))
-        push(base)
+        push_root(base)
 
     for u in URL_IN_NOTES.findall(lead.get("notes") or ""):
         push(u.rstrip(".,);"))
@@ -157,7 +264,10 @@ def candidate_urls(lead: dict) -> list:
             root = f"{parsed.scheme}://{parsed.netloc}"
             for p in CONTACT_PATHS[:3]:
                 push(urljoin(root, p))
-    return urls[:6]
+            push_root(root)
+    # Contact/about pages first (higher precision -- pick() stops at the first
+    # hit), then the homepage as the guaranteed fallback.
+    return urls[:6] + roots
 
 
 def split_html(html: str) -> tuple:
@@ -213,11 +323,40 @@ def pick(phones: list) -> tuple:
 
 
 def fetch(url: str, session: requests.Session) -> str:
-    r = session.get(url, timeout=TIMEOUT, allow_redirects=True)
-    ctype = r.headers.get("content-type", "")
-    if r.status_code != 200 or "html" not in ctype.lower():
-        raise RuntimeError(f"HTTP {r.status_code} {ctype[:30]}")
-    return r.text[:400_000]
+    """
+    Fetch a page, tolerating the three ways a small firm's site is broken.
+
+    The strict version accepted only `status_code == 200` over the URL's own
+    scheme, and a liveness sweep showed what that cost: 6 leads answering 202
+    (a CDN interstitial), 2 whose TLS cert is misconfigured but whose site is
+    fine, and 2 that serve only over http. All were reported "unreachable"
+    while being perfectly readable.
+
+    `verify=False` is used ONLY as a retry, and only ever to READ a public
+    contact page -- this script sends nothing and authenticates to nothing, so
+    a bad cert costs no confidentiality here. A 403 is left as a failure on
+    purpose: that is a site refusing this bot by name, and the answer to that
+    is to not come back, not to put on a browser's User-Agent.
+    """
+    attempts = [(url, True)]
+    parsed = urlparse(url)
+    if parsed.scheme == "https":
+        attempts.append((url, False))                                  # bad cert
+        attempts.append((url.replace("https://", "http://", 1), True))  # http only
+
+    last = ""
+    for target, verify in attempts:
+        try:
+            r = session.get(target, timeout=TIMEOUT, allow_redirects=True, verify=verify)
+        except Exception as exc:
+            last = type(exc).__name__
+            continue
+        ctype = r.headers.get("content-type", "")
+        if not (200 <= r.status_code < 300) or "html" not in ctype.lower():
+            last = f"HTTP {r.status_code} {ctype[:30]}"
+            continue
+        return r.text[:400_000]
+    raise RuntimeError(last or "unreachable")
 
 
 def main() -> int:
@@ -233,22 +372,57 @@ def main() -> int:
     side = load_json(SIDECAR, {"engine": "bosch-v1", "leads": {}})
     side.setdefault("leads", {})
 
+    # "Already harvested" must mean "already has a number that can actually be
+    # dialed" -- i.e. one the sidecar join in lib/enrichment.ts will accept.
+    # Counting a `guessed` number here is a trap: it is non-routing, so the
+    # lead stays uncontactable, yet it is skipped on every future run. The lead
+    # would be stuck holding a number it can never call. Mirror of ACCEPTED in
+    # lib/enrichment.ts -- keep the two in sync.
+    ROUTES = {"verified", "main-line"}
     already = {
         k for k, v in side["leads"].items()
         if ((v.get("channels") or {}).get("phone") or {}).get("value")
+        and ((v.get("channels") or {}).get("phone") or {}).get("confidence") in ROUTES
     }
-    todo = [g for g in gaps if g["id"] not in already and candidate_urls(g)]
-    unreachable = [g for g in gaps if not candidate_urls(g)]
+    # Compute the aggregator set ONCE, over the unfiltered candidates, then use
+    # it for every lookup below. Order matters: shared_hosts() must see the raw
+    # candidates to count them, so it is called with no `blocked` set.
+    blocked = shared_hosts(gaps)
+    todo = [g for g in gaps if g["id"] not in already and candidate_urls(g, blocked)]
+    unreachable = [g for g in gaps if not candidate_urls(g, blocked)]
+    # Attribute each unreachable lead to the reason it is unreachable. A lead
+    # whose only URL was a directory page is NOT a fetch problem -- it needs a
+    # search step -- and counting it as "reachable" is what overstated coverage
+    # as 79 when the true figure was 37.
+    aggregator_only = [
+        g for g in unreachable if candidate_urls(g, filter_hosts=False)
+    ]
+    no_url = [g for g in unreachable if not candidate_urls(g, filter_hosts=False)]
 
     if args.report or args.dry_run:
         print(f"gap leads (no phone, worth working) : {len(gaps)}")
         print(f"  already harvested                 : {len(already & {g['id'] for g in gaps})}")
-        print(f"  reachable (firm domain or url)    : {len(todo)}")
-        print(f"  NO domain and NO url -> needs search: {len(unreachable)}")
+        print(f"  reachable (OWN firm domain or url): {len(todo)}")
+        print(f"  directory URL only -> needs search: {len(aggregator_only)}")
+        print(f"  NO url at all      -> needs search: {len(no_url)}")
+        # Show what each guard caught, and which leads it saved from a bad
+        # harvest. The frequency guard earns its place only if it catches hosts
+        # the named list does not -- print it so that stays checkable.
+        by_host = {}
+        for g in gaps:
+            for u in candidate_urls(g, filter_hosts=False):
+                h = host_of(u)
+                if h in blocked or BAD_HOSTS.search(h):
+                    by_host.setdefault(h, set()).add(g["id"])
+        if by_host:
+            print("\n  hosts refused as directories/aggregators:")
+            for h, ids in sorted(by_host.items(), key=lambda kv: -len(kv[1])):
+                why = "named" if BAD_HOSTS.search(h) else f">={SHARED_HOST_MIN} leads"
+                print(f"    {len(ids):4} leads   {h:32} ({why})")
         if args.dry_run:
             print("\nwould fetch:")
             for g in todo[: args.limit]:
-                print(f"  {g['id'][:40]:40} {candidate_urls(g)[0][:60]}")
+                print(f"  {g['id'][:40]:40} {candidate_urls(g, blocked)[0][:60]}")
         return 0
 
     session = requests.Session()
@@ -259,7 +433,7 @@ def main() -> int:
     for lead in todo[: args.limit]:
         digits = note = None
         used_url = ""
-        for url in candidate_urls(lead):
+        for url in candidate_urls(lead, blocked):
             host = urlparse(url).netloc
             if host in hosts_hit:
                 pass  # already paused for this host this run

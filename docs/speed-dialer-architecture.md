@@ -138,14 +138,50 @@ the note rather than widening the 8-column schema every reader depends on.
 | Pre-ranked queue, prefetched script, 1-key disposition | **built** |
 | Calling-window guard, DNC/corporate/enterprise exclusions | **built** |
 | Learning layer w/ priors + blend, live counter, personal best | **built** |
-| `tel:` handler registered on this box | **not done — 15 min, free** |
+| `tel:` handler registered on this box | **blocked — see below; NOT 15 min** |
 | Voicemail drop + local presence + recording | needs Tier 2 (Twilio) |
 | Bridge dialing (~80/hr) | needs Tier 1/2 telephony |
 | Parallel dialing | **deliberately excluded** |
 
-The cheapest real upgrade is not more code — it is registering a `tel:` handler so
-the dial button works. The next is Twilio Voice for voicemail drop, which buys
-more than any UI change left on the table.
+### Correction (2026-08-28): the `tel:` handler is not a 15-minute registry edit
+
+This table previously called it "15 min, free." That was wrong, and checking the
+box would have produced a **broken button**, which is worse than today's honest
+clipboard copy. What the box actually reports:
+
+- no `UserChoice` under `…\UrlAssociations\tel`, and no `HKCR\tel` class — the
+  association is literally `Undecided_tel`
+- Phone Link (`Microsoft.YourPhone` 1.26071.164.0) **does** declare `tel`, `sms`
+  and `ms-phone` in its manifest, so it is a *candidate* handler
+- but Phone Link has never been set up: `LocalState` holds one file
+  (`StartMenuCompanion.json`), there is no `YourPhone` registry key, and no
+  phone is paired over Bluetooth
+
+So the missing piece is not a registry write — it is **pairing a phone**. The
+real chain is: pair Phone Link to the handset (Link to Windows on the phone,
+calling permission granted, Android — iPhone calling support is not equivalent)
+→ Windows resolves `tel:` through the manifest → the dial button goes live. And
+it only works while the phone is reachable from the box.
+
+Forcing a `tel:` registration *before* that just routes clicks into an unpaired
+Phone Link showing a "link your phone" screen. Leave the clipboard path — it
+tells the truth — until the pairing is done.
+
+The next real upgrade remains Twilio Voice for voicemail drop, which buys more
+than any UI change left on the table.
+
+### Correction (2026-08-28): "42 JS-rendered sites need a headless render"
+
+Also wrong, and it would have sent effort at the wrong problem. Under that bucket
+sat four ordinary extractor bugs, all fixed without a browser — the largest being
+an **off-by-one that cut the homepage off every email-derived lead** (7 contact
+paths, list sliced to 6). 19 leads called "unreachable" were serving HTTP 200 at
+their root the entire time. A liveness sweep found only **3** genuinely dead
+domains, not 31. Harvest recovered 23 → 34 routable numbers; dial queue **711**.
+
+A residual JS-rendered bucket is real, but it is smaller than the label claimed,
+and it was hiding cheaper bugs underneath. Full detail in
+`areas/auctus/enrich/state.md` (slug `phone-harvest-2`).
 
 ---
 

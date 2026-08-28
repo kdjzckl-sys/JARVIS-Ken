@@ -83,12 +83,13 @@
       "channels": {
         "phone": {
           "value": "(732) 580-5536",
-          "confidence": "main-line",
+          "confidence": "guessed",
           "method": "read from firm site — NJ/NY number on the firm's contact page",
           "sources": [
             "https://www.nj.gov/dobi/division_insurance/titlesearch/registry.html"
           ],
-          "harvested_by": "bin/enrich/phones.py"
+          "harvested_by": "bin/enrich/phones.py",
+          "demoted": "source is not the firm's own site (government/press page); a number read there may be the publisher's, not the firm's. Confirm before dialing."
         }
       },
       "last_run": "2026-08-28"
@@ -154,12 +155,12 @@
       "last_run": "2026-08-28"
     },
     "nai-james-e-hanson": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {
         "phone": {
           "value": "(201) 488-5800",
-          "confidence": "guessed",
-          "method": "read from firm site, but NOT reproducible on re-fetch 2026-08-28 — the cited URL now redirects to a JS-rendered page serving no phone. Demoted so it cannot route; re-verify by hand before dialing.",
+          "confidence": "main-line",
+          "method": "read from firm site — NJ/NY number on the firm's contact page",
           "sources": [
             "https://naihanson.com/contact"
           ],
@@ -357,6 +358,187 @@
           "method": "read from firm site — tel: link on the firm's own page",
           "sources": [
             "https://towntitle.us/"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "bergen-medical-associates": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(201) 967-8221",
+          "confidence": "main-line",
+          "method": "read from firm site — NJ/NY number on the firm's contact page",
+          "sources": [
+            "https://bergenmed.com/contact"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "vri-homes": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(732) 241-2892",
+          "confidence": "main-line",
+          "method": "read from firm site — NJ/NY number on the firm's contact page",
+          "sources": [
+            "https://vrihomes.com/"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "karen-demarco-real-estate": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(201) 776-6762",
+          "confidence": "main-line",
+          "method": "read from firm site — tel: link on the firm's own page",
+          "sources": [
+            "https://karendemarco.com"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "skye-management": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(973) 733-4311",
+          "confidence": "guessed",
+          "method": "read from firm site — NJ/NY number on the firm's contact page",
+          "sources": [
+            "https://www.newarknj.gov"
+          ],
+          "harvested_by": "bin/enrich/phones.py",
+          "demoted": "source is not the firm's own site (government/press page); a number read there may be the publisher's, not the firm's. Confirm before dialing."
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "first-bergen-title-agency": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(201) 343-3121",
+          "confidence": "main-line",
+          "method": "read from firm site — tel: link on the firm's own page",
+          "sources": [
+            "https://firstbergentitle.com"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "acres-land-title-agency": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(973) 376-4643",
+          "confidence": "main-line",
+          "method": "read from firm site — NJ/NY number on the firm's contact page",
+          "sources": [
+            "https://acrestitle.com"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "all-ways-lending": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(973) 897-4529",
+          "confidence": "main-line",
+          "method": "read from firm site — tel: link on the firm's own page",
+          "sources": [
+            "https://allwayslending.com/contact"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "team-francesco-christies-international-real-estate-group-hob": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(201) 410-3020",
+          "confidence": "main-line",
+          "method": "read from firm site — tel: link on the firm's own page",
+          "sources": [
+            "https://teamfrancesco.com"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "century-21-semiao-associates-secaucus": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(201) 460-8000",
+          "confidence": "main-line",
+          "method": "read from firm site — NJ/NY number on the firm's contact page",
+          "sources": [
+            "https://www.century21semiao.com"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "bussel-realty-corp": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(732) 287-3777",
+          "confidence": "main-line",
+          "method": "read from firm site — NJ/NY number on the firm's contact page",
+          "sources": [
+            "https://bussel.com"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "team-francesco-christies-ire-group-hoboken": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(201) 410-3020",
+          "confidence": "main-line",
+          "method": "read from firm site — tel: link on the firm's own page",
+          "sources": [
+            "https://teamfrancesco.com"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-08-28"
+    },
+    "nj-lenders-corp": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(973) 200-3420",
+          "confidence": "main-line",
+          "method": "read from firm site — NJ/NY number on the firm's contact page",
+          "sources": [
+            "https://www.njlenders.com"
           ],
           "harvested_by": "bin/enrich/phones.py"
         }
