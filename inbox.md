@@ -249,3 +249,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-28T05:06:06] [P1] chairman escalation — auctus: Post 'Who Signs It' Angle 1 to LinkedIn -- paste-ready, no prereqs, has been ready 6 days (Aston 2026-08-22)  Brief: JARVIS/wiki/raw/agents/aston/2026-08-22-nj-c19-who-signs-it.md
 [2026-08-28 05:08] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-08-28-executive-brief.md (turns=24, cost=$1.2757)
 [2026-08-28 05:31] vision SKIPPED — daily budget $30 hit (today: $65.15341645)
+[2026-08-28 06:04] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-08-28.md (turns=20, cost=$1.0206)
+[2026-08-28 06:15] inbox-processor SKIPPED — daily budget $30 hit (today: $65.15341645)
