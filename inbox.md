@@ -2,6 +2,8 @@
 
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
+- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-08-28.md — overnight fleet rollup
+
 ## For your task tool
 
 - [P0] **Stanton Company REALTORS** — 48 days at proposal, ACV null, no next touch. Chairman final escalation (2026-08-18, 12th and last flag). Price it (give a number + a close date) or mark close-lost today. Phone: 917-536-8257 / office: 973-746-1313. Brief: `JARVIS/wiki/raw/agents/chairman/2026-08-07-executive-brief.md`
@@ -246,3 +248,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-28T05:06:06] [P1] chairman escalation — auctus: Log Stanton ACV (call 917-536-8257 / email info@stantonrealtors.com) -- first close ever, pipeline math is meaningless without the price; then queue case study to Aston  Brief: JARVIS/wiki/raw/agents/rolls/2026-08-27-auctus-rollup.md
 [2026-08-28T05:06:06] [P1] chairman escalation — auctus: Post 'Who Signs It' Angle 1 to LinkedIn -- paste-ready, no prereqs, has been ready 6 days (Aston 2026-08-22)  Brief: JARVIS/wiki/raw/agents/aston/2026-08-22-nj-c19-who-signs-it.md
 [2026-08-28 05:08] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-08-28-executive-brief.md (turns=24, cost=$1.2757)
+[2026-08-28 05:31] vision SKIPPED — daily budget $30 hit (today: $65.15341645)
