@@ -468,3 +468,118 @@ artifacts).
 Astra has one, and lock 2 asks for three. Palette tokens are still split
 between the two files (deliberately, it is a brand call). Nothing here is
 committed to the Alt.-Ego- repo yet.
+
+
+## 2026-08-29 — Higher-Self gets its material: the Pathway becomes an instrument
+
+Lock 2 asks for three distinct worlds. Astra had one register as of 08-28;
+this is the second. Backup: `alt-ego-app.html.pre-hs-material-2026-08-29.bak`.
+
+**registers.md was wrong on the object, and it matters.** It prescribes "the app
+already has a Field Map — commitments, courses and streaks should live *on* it."
+The Field Map is in **Astra** (`data-astra-sub="field"`), and it is an identity
+constellation — nine fixed nodes describing who you are, read by a witness.
+Moving progression onto it would have broken the register it was already
+serving. Higher-Self's progression object is the **Pathway**, which already had
+the right bones: seven phases, real requirement gates, rule-based advance.
+
+### What actually failed, measured against the skill-tree corpus
+
+| corpus rule | before |
+|---|---|
+| progression is a MAP you navigate | partial — a 7-node track existed |
+| **locked nodes stay visible** | **FAILED — see below** |
+| **focus + inspector** | **FAILED — there was no inspector** |
+| **currency always on screen** | FAILED — gates lived below the fold |
+| topology carries state, not colour | partial — complete/current classes only |
+
+**The inspector was the hole.** `setPhase(n)` refused a future phase with a
+toast ("Phases unlock by completion, not by click") and *no-opped* on a past one
+— its own comment admitted the renderer always drew the current phase and called
+preview-of-past "a future addition". So every node on the map was either a
+rejection or a no-op. The map was decoration.
+
+**And the locked nodes were not visible at all.** `.pathway-track` is
+`overflow: hidden` with seven `flex: 1` children; at 414px phases **5, 6 and 7
+were not rendered small, they were invisible**. That is the failure the rule
+exists to prevent, in the direction that costs the most — the unearned future is
+the motivation, and on a phone it did not exist.
+
+### What shipped
+
+- **`state.pathwayView` — where you ARE vs what you are LOOKING AT.** Two facts,
+  kept separate. `setPhase()` now selects any phase 1..7 for inspection and
+  **never writes `state.pathwayPhase`** (verified across every relation: the
+  earned phase held at 4 through selections of 1, 2, 5, 6 and 7). Reading a
+  locked phase is not entering it — the requirement table is what keeps that
+  line honest.
+- **A gate panel that reads the selected phase.** Locked → "what it costs" with
+  a `you / needed` and a `to go` column. Next gate → the same, plus why there is
+  no button. Cleared → what it *required*, as history.
+- **Standing row, above the map.** modules completed · day action streak ·
+  weakest axis, in tabular figures, with the next target under each. Same three
+  numbers the gates are computed from, stated as where you stand rather than
+  what you owe.
+- **A pannable map + a rail that spans the whole run.** Nodes are `flex: 1 0 96px`
+  — they fill 842px on desktop (7 × 120px, no scroll) and scroll on a phone with
+  the selection kept in view. The progress rail sits *outside* the scroller so it
+  always states the full ascent even when only part of it is on screen.
+- **Keyboard + SR.** Every node is `role="tab"`, tabbable, arrow-key navigable,
+  and labelled "Phase 4, Discipline, current phase" rather than a bare ordinal.
+
+### A correctness bug found by building it
+
+A **cleared** phase was rendering *live* gate values. `phaseUnlockStatus()`
+always measures against today's numbers, so the moment a streak lapsed, a phase
+already banked would read `0 / 7, +7 to go` under a heading saying "cleared" —
+two contradictory claims in one panel. Cleared phases now render
+`phaseHistoryTable()`: what it required, no live column. A passed gate is
+history; the live reading belongs to the gate still ahead of you.
+
+### The finding Kenneth has to settle — the world accents are cross-wired
+
+Four rule pairs in the app assign **Higher-Self = magenta** and
+**Brotherhood = cyan**:
+
+```
+.world-content[data-world="higher"]      .world-header-eyebrow   { --magenta }
+.world-content[data-world="brotherhood"] .world-header-eyebrow   { --cyan }
+   …and the same pair for .world-subnav-tab.active, .dash-card-label, .dash-card-meta
+```
+
+`principles.md` assigns **Higher-Self = cyan #6FE2FF** and
+**Brotherhood = gold #E8B84B**. So the build contradicts the spec on two of the
+three worlds — and Higher-Self has been wearing **magenta**, which sits beside
+Astra's violet and is a large part of why "the three screens are the same
+screen".
+
+**Deliberately not fixed globally.** Correcting all four pairs puts Brotherhood
+on cyan alongside Higher-Self unless Brotherhood moves to gold, and gold's
+status is a brand call Kenneth owns (it was retired from the *cast* on 08-25 —
+whether that extends to the UI palette was never stated). The instrument scope
+is corrected to cyan; the other three pairs are untouched. **This is a decision,
+not a patch**, and it is the same class of split as the `pearl`/`void` token
+divergence already on file.
+
+The gate panel was also wearing **gold** with a mint-green met-state — gold is
+Brotherhood's per the spec, and the green belongs to no world at all. Both
+re-scoped inside the instrument: the panel is a hairline readout in the world's
+own accent, and "met" is that accent at strength rather than a fourth hue.
+
+### Verified
+
+Zero foreign-accent leaks and zero clipped text nodes inside the instrument, at
+**414×896 and 1036×900**, across phase selections 1 / 2 / 4 / 5 / 7. No
+horizontal page overflow. `server/check-html-js.mjs` clean after every edit.
+Console error count unchanged from before the work (4, all pre-existing
+static-serve artifacts). Evidence: `evidence/2026-08-29-hs-pathway-*.png`.
+
+New tool: **`accent-leak-probe.js`** — `accentLeaks(sel)` and `clippedText(sel)`.
+Every leak found today was INHERITED from a world-scoped rule elsewhere in the
+sheet; none were visible in the component's own CSS. Walking computed styles is
+the only way to see what the pixel actually is. Run it on Brotherhood before
+building it.
+
+**Not done:** Brotherhood still has no material, and per registers.md its core
+form (two status axes, one outranking the other) has to be invented rather than
+sourced. Nothing is committed to the Alt.-Ego- repo.
