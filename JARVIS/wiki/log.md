@@ -4,6 +4,16 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-08-28] ingest | Making Clinical Language Models Auditable: CAST (arXiv:2608.27397)
+
+- New source page: `pages/sources/2026-08-28-making-clinical-language-models-auditable-concept-guided-fin.md`
+- New concept stub: `pages/concepts/cast-clinical-artifact-suppression.md` (SAE-based concept-guided fine-tuning for auditable clinical LLMs; four-stage pipeline: SAE extraction → ICD-10 latent labeling → artifact suppression via residual subtraction → per-concept attribution; MIMIC-IV mortality prediction; Auctus delivery surface #33; founding source)
+- Updated `pages/concepts/healthcare-front-office.md` (CAST source added to frontmatter + Sources section; last_updated → 2026-08-28 — clinical NLP auditing pattern added as Auctus delivery surface #33)
+- Updated `pages/entities/auctus-systems-and-ops.md` (source added to frontmatter; delivery surface #33 comment added — clinical NLP builds require ICD-10-aligned per-concept audit trails for regulatory defensibility)
+- Updated `pages/entities/jarvis.md` (source added to frontmatter)
+- Updated `index.md` (new source row at top of Sources section; new concept row at top of Concepts section)
+- Connection check: source → [[auctus-systems-and-ops]] (entity, 1 hop) ✓; source → [[jarvis]] (entity, 1 hop) ✓; source → [[healthcare-front-office]] (concept → [[auctus-systems-and-ops]], 2 hops = healthcare-front-office links directly to auctus-systems-and-ops) ✓; [[cast-clinical-artifact-suppression]] → [[auctus-systems-and-ops]] (entity, 1 hop) ✓; [[cast-clinical-artifact-suppression]] → [[jarvis]] (entity, 1 hop) ✓; [[healthcare-front-office]] → [[auctus-systems-and-ops]] (already confirmed) ✓. §4a satisfied. No orphans.
+
 ## [2026-08-28] skip | Identifying fake cosmetics using AI — failed web clip (zero body content; HN shell only); cosmetics fraud detection has no wiki entity link and no connection to either venture
 
 ## [2026-08-28] ingest | Beyond F1: Evaluating Coverage and Failure Recovery in AI Model Security Scanners (arXiv:2608.27424)

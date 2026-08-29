@@ -198,6 +198,26 @@ export function DialConsole() {
     if (upcoming) void fetchScript(upcoming);
   }, [upcoming, fetchScript]);
 
+  // Publish the current lead to /dial/phone. Kenneth calls from his own handset,
+  // so the desk never places the call — its job is to have the next number
+  // already waiting under his thumb when the last one ends. Fires on every
+  // cursor move, including the first, so the phone is in step the moment it is
+  // opened. Best-effort: a failed publish costs one manual tap, never the call.
+  useEffect(() => {
+    if (loading) return;
+    void cockpitFetch("/api/dial/session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id: current?.id ?? "",
+        phone: current?.phone ?? "",
+        title: current?.title ?? "",
+        cursor,
+        source: "desk",
+      }),
+    }).catch(() => {});
+  }, [current, cursor, loading]);
+
   const dial = useCallback(() => {
     if (!current || !win?.callable) return;
     callStartedAt.current = Date.now();
