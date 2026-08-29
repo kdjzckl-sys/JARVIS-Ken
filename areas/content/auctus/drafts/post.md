@@ -1,11 +1,11 @@
-$27,800 in vendor overpayments last year, all the same invoice entered and approved twice, months apart.
+$14,300 in vendor overcharges last year, all from contracted rates that quietly went up and nobody caught until the annual spend review.
 
-They thought they had a fraud problem. They had a payment-timing problem.
+They thought they had a vendor-negotiation problem. They had a rate-verification problem.
 
-Every new AP invoice is supposed to get checked against invoices already paid before it's queued. In practice, that check runs once a month, at reconciliation, after the check has already cleared. A vendor resubmits an invoice with a new PDF and a slightly different invoice number (same PO, same amount, same date range), the AP clerk keys it in as new because nothing at entry time flags the match, and it gets approved and paid before month-end ever looks at it.
+Every recurring vendor invoice is supposed to get checked against the signed contract rate. In practice, that check happens once a year, at the spend review, months after the higher rate has already been paid a dozen times. A vendor raises its price 6% at renewal, bakes it into the next invoice with no separate notice, and AP pays it because the invoice matches the PO and the historical amount looks close enough, nobody's cross-referencing the actual contract line at the moment the bill lands.
 
-We built a duplicate-payment agent that fingerprints every new invoice (vendor, PO, amount, date window) against paid and open invoices at the moment it's entered, not at month-end audit. Matches hold for review before they queue for payment; clean invoices release straight through.
+We built a rate-verification agent that checks every recurring invoice against the contracted rate at the moment it's entered, not at annual review. Mismatches hold for approval before payment; invoices at the contracted rate release straight through.
 
-Five months in: duplicate payments dropped from $27,800 to $1,900, and the $1,900 was one legitimate re-bill a reviewer correctly approved, not a miss.
+Four months in: overcharges dropped from $14,300 to $890, and the $890 was one approved rate increase a reviewer had actually signed off on, not a miss.
 
-Reply "DUPE" and I'll send the spec: the fingerprint-match logic, the hold-for-review trigger, and the release format.
+Reply "RATE" and I'll send the spec: the contract-match logic, the hold-for-approval trigger, and the release format.

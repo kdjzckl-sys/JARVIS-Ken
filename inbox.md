@@ -265,3 +265,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-28 12:39] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-28-markets-midday.md (turns=5, cost=$1.3563)
 [2026-08-28 16:26] kenny FAILED — no brief filed (cost $1.4, turns=3, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-08-28T16-16-03.log)
 [2026-08-28 19:54] kenny FAILED — no brief filed (cost $0.91, turns=10, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-08-28T19-42-14.log)
+- [2026-08-28 20:04] feed-puller dropped 5 new clipping(s) into the triage queue
