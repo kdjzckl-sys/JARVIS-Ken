@@ -57,7 +57,16 @@ export function Worklist({
   };
 
   return (
-    <div className="flex min-h-0 flex-col">
+    // `h-full` is load-bearing, not cosmetic. Without it this root is
+    // height:auto, so `flex-1` on the listbox below has no bounded parent to
+    // take its share OF — the list lays all its rows out at full height and
+    // never scrolls. At 135 items that measured 7444px inside a 1000px
+    // viewport, clipped by `overflow-hidden` on the page shell: the first ~14
+    // rows were reachable and the other 121 could not be reached at all, by
+    // scroll or by arrow key (scrollIntoView does nothing in a container that
+    // does not scroll). The sibling panes already carry `h-full`; this one was
+    // the only one that did not.
+    <div className="flex h-full min-h-0 flex-col">
       <div className="shrink-0 px-3 pt-1">
         <Head
           label="worklist"

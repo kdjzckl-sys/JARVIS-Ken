@@ -25,6 +25,13 @@ Thumbs.db
 runtime/*.log
 runtime/**/*.log
 
+# Speed-dialer desk<->phone handoff pointer. Appends on EVERY cursor move, so a
+# single calling session writes hundreds of lines — and the auto-commit Stop
+# hook would turn each dial into a commit. Pure ephemeral UI state: losing it
+# costs one tap on the phone. (Unlike runtime/answered-flags.jsonl, which is
+# tracked because it appends rarely and must survive a restore.)
+runtime/dial-session.jsonl
+
 # Agent dispatch run records — machine-generated per-run metadata
 runtime/agents/*/*
 

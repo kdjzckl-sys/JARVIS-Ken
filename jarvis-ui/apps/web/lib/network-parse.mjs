@@ -371,6 +371,44 @@ export function specificKindsFor(lane) {
 export const MIN_EVIDENCE_ITEMS = 2;
 
 /**
+ * How far a blockquote's length may sit from the count a draft states about
+ * itself and still be read as that message.
+ *
+ * Tight on purpose. These files derive the number with `len()` against the
+ * string, so a correct one is exact and the slack only absorbs a trailing
+ * newline or a smart-quote normalization. The gap this has to tell apart is
+ * hundreds of characters wide — 297 against 1197 in the worst live case — so
+ * nothing is bought by loosening it, and a loose window would start matching
+ * annotations on short drafts.
+ *
+ * A count that is simply WRONG (vina-reddy carried 294 against a true 297 for
+ * eighteen days) fails the match and the draft falls through to ambiguous —
+ * which is the correct outcome: a file that miscounts its own message has not
+ * told us which quote is the message.
+ */
+export const STATED_COUNT_TOLERANCE = 2;
+
+/**
+ * A draft heading that retires ITS OWN draft.
+ *
+ * These files keep superseded variants in place for the diff rather than
+ * deleting them, and mark them in the heading: "VARIANT A — ⛔ RETIRED
+ * 2026-08-27. DO NOT SEND. Kept for the diff only."
+ *
+ * That notice is DRAFT scope. It was previously read at CONTACT scope by
+ * `blockReason`, whose prose scan matched "do not send" in any section title —
+ * including a Draft one. The result was that keeping a dead variant for the
+ * diff hard-blocked the whole person: `vina-reddy.md` and `aubrey-amatelli.md`
+ * both had a live, evidence-backed, send-ready draft sitting under a retired
+ * sibling, and the board refused every verdict on both while ranking them #1
+ * and #2 in the worklist by lateness. Aubrey already carried a recorded `yes`.
+ *
+ * So the notice now blocks the one draft it is written on, and nothing else.
+ * The safety it was providing is not lost — it is applied where it was aimed.
+ */
+export const RETIREMENT_MARKER = /\b(?:retired|superseded|do not send|obsolete|withdrawn)\b/i;
+
+/**
  * Field separator inside an evidence bullet. Em dash is the house style in these
  * files; the ASCII forms are accepted so a writer that loses the dash on a
  * copy-paste does not silently produce an unparseable line that then reads as
@@ -971,6 +1009,13 @@ export function parseDrafts(sections, grounding = {}) {
     const subjMatch = /^\*\*Subject:\*\*\s*(.+)$/m.exec(text);
     const subject = subjMatch ? stripInlineMd(subjMatch[1]) : "";
 
+    // Parsed BEFORE the blockquote selection because the selection uses them:
+    // a draft that states its own length has told us which quote is the message.
+    const statedMatch = /\*\*(\d+)\s+characters\*\*|\b(\d+)\s+characters\b/.exec(text);
+    const statedChars = statedMatch ? Number(statedMatch[1] || statedMatch[2]) : null;
+    const limitMatch = /limit\s+(\d+)/i.exec(text);
+    const limit = limitMatch ? Number(limitMatch[1]) : null;
+
     /**
      * WHICH BLOCKQUOTE IS THE MESSAGE.
      *
@@ -988,11 +1033,33 @@ export function parseDrafts(sections, grounding = {}) {
      *   2. Several runs and a `**Subject:**` line — the message is the first run
      *      that begins AFTER the subject. That is the email shape and it is
      *      unambiguous.
-     *   3. Several runs and no subject line — AMBIGUOUS. Take the longest run so
-     *      the board still has something to show, and flag it: an ambiguous
-     *      draft is blocked from queueing by the quality gate. Guessing which of
-     *      three quotes becomes an outbound message in Kenneth's name is exactly
-     *      the guess this module is not allowed to make.
+     *   3. Several runs, no subject line, but the section STATES the message's
+     *      length ("**297 characters** (limit 300)") — the message is the one
+     *      run that matches that count. This is not a guess: the file measured
+     *      the string it intends to send and wrote the number down.
+     *   4. Several runs, no subject and no stated count, but a channel limit —
+     *      the message is the one run that could actually be sent under it.
+     *   5. Otherwise AMBIGUOUS. Take the longest run so the board still has
+     *      something to show, and flag it: an ambiguous draft is blocked from
+     *      queueing by the quality gate. Guessing which of three quotes becomes
+     *      an outbound message in Kenneth's name is exactly the guess this
+     *      module is not allowed to make.
+     *
+     * WHY RULES 3 AND 4 EXIST. The fallback used to be "take the longest", and
+     * on the CRM's dominant channel that was reliably backwards. A LinkedIn note
+     * has no `**Subject:**` to anchor on and is capped at 300 characters, while
+     * the operator annotations these files carry above the message (a retirement
+     * notice, a corrected character count, the diff against a superseded
+     * variant) run to four figures. So "longest" picked the annotation every
+     * time: 8 of the CRM's 100 drafts rendered an editorial note where the
+     * message should be, `vina-reddy.md` worst of all at 1197 parsed characters
+     * against a stated 297. All 8 were LinkedIn, all 8 stated their own count,
+     * and all 8 were blocked from the queue as "unresearched" — the board was
+     * calling its most send-ready drafts unresearched because it was reading the
+     * wrong paragraph. Note also that the message is the FIRST run in some files
+     * (`dickson-pau.md`, `justin-schack.md`) and the LAST in others
+     * (`vina-reddy.md`, `leah-traub.md`), so no positional rule can work here.
+     * Only the count can.
      */
     const runs = [];
     let cur = null;
@@ -1026,16 +1093,32 @@ export function parseDrafts(sections, grounding = {}) {
     } else if (realRuns.length > 1) {
       const subjLine = s.lines.findIndex((l) => /^\*\*Subject:\*\*/.test(l.trim()));
       chosen = subjLine >= 0 ? realRuns.find((r) => r.start > subjLine) ?? null : null;
+
+      // Rule 3 — the stated count names the message. Matched against the SAME
+      // unwrapping the body goes through, so the number compared is the number
+      // the board will display.
+      if (!chosen && statedChars !== null) {
+        const hits = realRuns.filter(
+          (r) => Math.abs(unwrapQuote(r.lines).length - statedChars) <= STATED_COUNT_TOLERANCE,
+        );
+        // Exactly one, or it has not disambiguated anything. Two runs that both
+        // match a stated count is a file that states one number for two
+        // messages, which is ambiguous in the file, not just to the parser.
+        if (hits.length === 1) chosen = hits[0];
+      }
+
+      // Rule 4 — no stated count, but only one run could be sent at all.
+      if (!chosen && limit !== null) {
+        const fits = realRuns.filter((r) => unwrapQuote(r.lines).length <= limit);
+        if (fits.length === 1) chosen = fits[0];
+      }
+
       if (!chosen) {
         bodyAmbiguous = true;
         chosen = realRuns.reduce((a, b) => (b.lines.join("").length > a.lines.join("").length ? b : a));
       }
     }
     const body = chosen ? unwrapQuote(chosen.lines) : "";
-
-    const statedMatch = /\*\*(\d+)\s+characters\*\*|\b(\d+)\s+characters\b/.exec(text);
-    const statedChars = statedMatch ? Number(statedMatch[1] || statedMatch[2]) : null;
-    const limitMatch = /limit\s+(\d+)/i.exec(text);
 
     const draft = {
       index: drafts.length,
@@ -1048,7 +1131,7 @@ export function parseDrafts(sections, grounding = {}) {
       body,
       chars: body.length,
       statedChars,
-      limit: limitMatch ? Number(limitMatch[1]) : null,
+      limit,
       sendDate: firstDate(s.title),
       /** Several candidate blockquotes and no subject line to disambiguate. */
       bodyAmbiguous,

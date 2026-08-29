@@ -4,7 +4,7 @@ type: manual
 created: 2026-08-28
 author: JARVIS (web research, primary sources where available)
 status: research-complete
-purpose: Decide how to put an AI-assisted speed dialer on top of the existing /dial console and the 711-lead Auctus queue. Answers what to build, what it costs, what the AI layers actually buy, and which of them are legally closed.
+purpose: Decide how to put an AI-assisted speed dialer on top of the existing /dial console and the 687-lead Auctus queue. Answers what to build, what it costs, what the AI layers actually buy, and which of them are legally closed.
 upstream: docs/speed-dialer-architecture.md, areas/auctus/enrich/state.md, bin/dial/learn.py
 downstream: if adopted, a Twilio Voice transport spec + an ultron audit of the third-party data-processor surface (Twilio + STT vendor see prospect PII)
 ---
@@ -47,11 +47,11 @@ Twilio's published US rates (primary source, pricing page):
 | Local phone number | $1.15 / mo |
 | Deepgram Nova-3 streaming STT | ~$0.0077 / min |
 
-**Modelled against the actual 711-lead queue, one full pass:**
+**Modelled against the actual 687-lead queue, one full pass:**
 
 - ~10% connect rate (benchmarks cluster 8–12%; the `learn.py` prior is 10–11%)
-- ~71 connects × ~3 min = 213 talk-minutes
-- ~640 non-connects × ~0.5 min ring/voicemail = 320 minutes
+- ~69 connects × ~3 min = 213 talk-minutes
+- ~618 non-connects × ~0.5 min ring/voicemail = 320 minutes
 - ~533 billable minutes total
 
 | | |
@@ -88,7 +88,7 @@ tunable via `MachineDetectionSpeechThreshold`, `MachineDetectionSpeechEndThresho
 
 At a ~45% machine-answer rate, skipping greetings recovers roughly 30–40 seconds
 per machine-answered call — **on the order of 3 hours across one pass of the
-711-lead queue.** Nothing else on this list is close.
+687-lead queue.** Nothing else on this list is close.
 
 *Documented failure mode:* AMD can read a very short (~2s) voicemail greeting as
 a human. Tune toward false-human rather than false-machine — hanging up on a real
@@ -180,7 +180,7 @@ Free, ~5 minutes.
 
 Spam labels are triggered by unregistered numbers, rapid-fire dialing, short
 call durations, and rotated caller ID — *the exact behavioural signature of a
-power dialer*. A fresh Twilio number dialing 711 NJ/NY realtors while
+power dialer*. A fresh Twilio number dialing 687 NJ/NY realtors while
 unregistered is the textbook profile for getting flagged in week one. Register
 first; a burned number is not recoverable by tuning.
 

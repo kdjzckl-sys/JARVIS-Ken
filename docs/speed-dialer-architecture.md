@@ -179,7 +179,7 @@ audio*. `tel:` hands the call to the phone's cellular radio, where no code can
 reach the media stream. So Tier 0 and Google Voice are not weak transports on the
 way to an AI dialer; they are **incapable of ever carrying one**. WebRTC in the
 browser is the single unlock for the whole roadmap. It also costs about **$15 to
-work the entire 711-lead queue once** ($0.018/talk-minute combined, $0.0075/call
+work the entire 687-lead queue once** ($0.018/talk-minute combined, $0.0075/call
 AMD), which removes cost from the decision entirely.
 
 **2. The payoff line below is wrong: it is AMD, not voicemail drop.**
@@ -205,7 +205,7 @@ taste.
 **Cheapest item on the whole list, and it was missing here:** register the number
 at **FreeCallerRegistry.com** (First Orion + Hiya + TNS — the analytics engines
 behind T-Mobile, AT&T and Verizon) *before the first dial*. Free, ~5 minutes. A
-fresh unregistered number dialing 711 NJ/NY realtors is the textbook profile for
+fresh unregistered number dialing 687 NJ/NY realtors is the textbook profile for
 a "Spam Likely" flag, and a burned number cannot be tuned back.
 
 ### Correction (2026-08-28): "42 JS-rendered sites need a headless render"
@@ -215,7 +215,7 @@ sat four ordinary extractor bugs, all fixed without a browser — the largest be
 an **off-by-one that cut the homepage off every email-derived lead** (7 contact
 paths, list sliced to 6). 19 leads called "unreachable" were serving HTTP 200 at
 their root the entire time. A liveness sweep found only **3** genuinely dead
-domains, not 31. Harvest recovered 23 → 34 routable numbers; dial queue **711**.
+domains, not 31. Harvest recovered 23 → 34 routable numbers; dial queue **687**.
 
 A residual JS-rendered bucket is real, but it is smaller than the label claimed,
 and it was hiding cheaper bugs underneath. Full detail in

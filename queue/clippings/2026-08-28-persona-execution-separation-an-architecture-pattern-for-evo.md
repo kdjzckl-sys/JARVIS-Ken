@@ -2,7 +2,7 @@
 source_id: 2026-08-28-persona-execution-separation-an-architecture-pattern-for-evo
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-28-persona-execution-separation-an-architecture-pattern-for-evo.md
 queued: 2026-08-28 20:25:12
-status: pending
+status: ingested
 ---
 
 FLAGGED – requires write permissions to wiki/ directory.
