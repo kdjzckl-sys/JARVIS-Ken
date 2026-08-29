@@ -269,3 +269,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-08-28 20:06] clipping ingested (auto): **Beyond F1: Evaluating Coverage and Failure Recovery in AI Model Security Scanners**
 - [2026-08-28 20:16] clipping ingested (auto): **Making Clinical Language Models Auditable: Concept-Guided Fine-Tuning for Robust Prediction**
 - [2026-08-28 20:25] clipping ingested (auto): **Persona-Execution Separation: An Architecture Pattern for Evolving LLM Agents under Execution Audit**
+- [2026-08-28 22:22] I'm still in charge of you, but I'm out.
