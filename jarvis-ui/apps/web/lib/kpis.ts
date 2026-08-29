@@ -50,9 +50,21 @@ const BOARDS: { key: string; rel: string; fallbackTitle: string }[] = [
   },
 ];
 
+/**
+ * `## ⚠ Needs Action` and `## Needs action` are the same section.
+ *
+ * `bin/lambo-board.py` prefixes that heading with a warning sign; Lambo the
+ * agent does not. Matching the raw line meant the Auctus board's Needs-Action
+ * list was invisible to the dashboard purely because of one emoji. Strip any
+ * leading non-alphanumeric decoration before testing.
+ */
+function headingText(line: string): string {
+  return line.trim().replace(/^##\s+/, "").replace(/^[^\p{L}\p{N}]+/u, "");
+}
+
 /** Pull the body lines of a `## Section` until the next `##` heading or EOF. */
 function sectionLines(lines: string[], heading: RegExp): string[] {
-  const start = lines.findIndex((l) => heading.test(l.trim()));
+  const start = lines.findIndex((l) => /^##\s/.test(l.trim()) && heading.test(headingText(l)));
   if (start === -1) return [];
   const out: string[] = [];
   for (let i = start + 1; i < lines.length; i++) {
@@ -84,24 +96,47 @@ function parseBoard(key: string, fallbackTitle: string, text: string): KpiBoard 
     : fallbackTitle;
 
   // Funnel table.
+  // TWO generators write these boards, in two different shapes, and the parser
+  // only ever knew one of them:
+  //
+  //   internships -> Lambo (the agent) emits a markdown TABLE
+  //   auctus      -> bin/lambo-board.py emits BULLETS (`* **sourced**: 754`)
+  //
+  // When Auctus moved to the deterministic Python projection, this loop kept
+  // requiring a leading `|`, so it matched nothing and `hasData` went false —
+  // the dashboard card read "no data yet" while board.md carried a 927-lead
+  // funnel. Silent, and indistinguishable on screen from an empty pipeline.
+  // Both shapes are read now; neither generator has to change.
   const funnel: FunnelStage[] = [];
-  for (const raw of sectionLines(lines, /^##\s+Funnel/i)) {
+  for (const raw of sectionLines(lines, /^Funnel/i)) {
     const line = raw.trim();
-    if (!line.startsWith("|")) continue;
-    if (/^\|\s*-{2,}/.test(line) || /^\|\s*Stage/i.test(line)) continue; // sep / header
-    const c = cells(line);
-    if (c.length < 2) continue;
-    const count = Number(c[1].replace(/[^0-9.-]/g, ""));
-    funnel.push({
-      stage: c[0],
-      count: Number.isFinite(count) ? count : 0,
-      conversion: c[2] ?? "—",
-    });
+
+    if (line.startsWith("|")) {
+      if (/^\|\s*-{2,}/.test(line) || /^\|\s*Stage/i.test(line)) continue; // sep / header
+      const c = cells(line);
+      if (c.length < 2) continue;
+      const count = Number(c[1].replace(/[^0-9.-]/g, ""));
+      funnel.push({
+        stage: c[0],
+        count: Number.isFinite(count) ? count : 0,
+        conversion: c[2] ?? "—",
+      });
+      continue;
+    }
+
+    // `* **sourced**: 754` / `- sourced: 754`. Anchored on the colon so the
+    // section's prose line ("Active (workable): **172** · Sourced backlog...")
+    // cannot be mistaken for a stage — it is not a list item.
+    const bullet = /^[-*]\s+\*{0,2}([^*:]+?)\*{0,2}\s*:\s*\*{0,2}([\d,]+)/.exec(line);
+    if (!bullet) continue;
+    const count = Number(bullet[2].replace(/,/g, ""));
+    if (!Number.isFinite(count)) continue;
+    funnel.push({ stage: bullet[1].trim(), count, conversion: "—" });
   }
 
   // KPIs bullet list — "- Label (formula): value".
   const kpis: Kpi[] = [];
-  for (const raw of sectionLines(lines, /^##\s+KPIs/i)) {
+  for (const raw of sectionLines(lines, /^KPIs/i)) {
     const line = raw.trim();
     if (!line.startsWith("- ")) continue;
     const body = line.slice(2);
@@ -116,7 +151,7 @@ function parseBoard(key: string, fallbackTitle: string, text: string): KpiBoard 
     }
   }
 
-  const needsAction = sectionLines(lines, /^##\s+Needs action/i)
+  const needsAction = sectionLines(lines, /^Needs action/i)
     .map((l) => l.trim().replace(/^[-*]\s*/, ""))
     .filter((l) => l.length > 0);
 

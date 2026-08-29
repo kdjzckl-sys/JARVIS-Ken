@@ -342,255 +342,368 @@ body {
   background: rgba(232, 179, 74, 0.55);
 }
 
+/* ── /network — Network CRM, application shell ─────────────────────────────
+   A ground-up replacement for the `.nw-*` board (2026-08-28).
 
-/* ── /network — the relationship board ─────────────────────────────────────
-   Scoped to `.nw` so this route can be dense and quiet without touching the
-   rest of the cockpit. It uses the Command Bridge palette but spends it much
-   more sparingly: colour on this board MEANS something (selected / late /
-   cleared) and is never applied for interest. There is no per-lane colour —
-   lane is a word, because a seven-colour rainbow of lanes made every row look
-   equally important, which is the opposite of what this board is for.
+   The old surface was a terminal: warm amber on near-black, everything in
+   monospace inside a 10-15px type band, four desks as a tab strip, and colour
+   rationed to three meanings. It was internally consistent and it read as an
+   instrument panel rather than as software. This is the same data as an
+   APPLICATION — a navigation rail, a working area, a status bar, and a real
+   component vocabulary underneath.
 
-   The three text tiers below are all >= 4.5:1 on the page ground (measured, not
-   assumed) — the old --text-faint at 0.36 alpha lands near 2.9:1 and carried
-   real information, so it is not used here. */
-.nw {
-  --nw-ink: #e9e7e1;                        /* primary          ~15:1 */
-  --nw-dim: rgba(233, 231, 225, 0.62);      /* secondary        ~6.2:1 */
-  --nw-mute: rgba(233, 231, 225, 0.52);     /* tertiary, still readable ~4.7:1 */
-  --nw-rule: rgba(233, 231, 225, 0.10);     /* hairline — decorative only */
-  --nw-rule-strong: rgba(233, 231, 225, 0.17);
-  --nw-well: rgba(0, 0, 0, 0.22);           /* recessed ground for quoted text */
-  --nw-sel: #e8b34a;                        /* selection + today. Nothing else. */
-  --nw-flag: #d4694a;                       /* overdue / blocked. Nothing else. */
-  --nw-ok: #6fae6f;                         /* cleared / decided. Nothing else. */
-  --nw-mono: ui-monospace, "Cascadia Mono", "SF Mono", "Segoe UI Mono", Menlo,
+   What actually makes it read as enterprise, in order of effect:
+     1. A LAYERED NEUTRAL. Five cool slate surfaces stacked canvas -> surface ->
+        raised -> hover -> active, so panels, headers and inputs separate by
+        elevation instead of by a drawn box.
+     2. ONE BRAND HUE, held back. Indigo marks selection, focus and the single
+        primary action. It is never decoration.
+     3. SEMANTIC COLOUR SEPARATE FROM BRAND. ok / warn / danger are their own
+        scale and never stand in for the accent, so "this is selected" and "this
+        is broken" can never be confused.
+     4. A 4px SPACING GRID and one radius (6px, 8px on panels). No radius soup.
+
+   Dark only, deliberately: this route is one surface of a dark cockpit and a
+   light mode nobody opens is a second palette to keep correct. Every colour is
+   painted explicitly rather than inherited, so the route is self-contained. */
+.nx {
+  /* Surfaces, lowest to highest. */
+  --nx-canvas: #0c0e12;
+  --nx-surface: #12151b;
+  --nx-raised: #171b22;
+  --nx-hover: #1b2029;
+  --nx-active: #222834;
+
+  /* Hairlines. `line` separates rows; `line-2` separates regions. */
+  --nx-line: #222732;
+  --nx-line-2: #2e3441;
+
+  /* Text. Three tiers, all measured >= 4.5:1 on --nx-surface. */
+  --nx-fg: #e7eaf0;
+  --nx-fg-2: #99a2b1;
+  --nx-fg-3: #6f7889;
+
+  /* Brand. Selection, focus, and the one primary action. Nothing else. */
+  --nx-accent: #5b7cfa;
+  --nx-accent-hover: #7290ff;
+  --nx-accent-weak: rgba(91, 124, 250, 0.15);
+  --nx-accent-line: rgba(91, 124, 250, 0.45);
+  --nx-on-accent: #0b0d14;
+
+  /* Semantic. A separate scale from the brand, on purpose. */
+  --nx-ok: #4ba777;
+  --nx-ok-weak: rgba(75, 167, 119, 0.14);
+  --nx-ok-line: rgba(75, 167, 119, 0.42);
+  --nx-warn: #d19a3d;
+  --nx-warn-weak: rgba(209, 154, 61, 0.14);
+  --nx-warn-line: rgba(209, 154, 61, 0.42);
+  --nx-danger: #e0614f;
+  --nx-danger-weak: rgba(224, 97, 79, 0.13);
+  --nx-danger-line: rgba(224, 97, 79, 0.42);
+
+  --nx-mono: ui-monospace, "Cascadia Mono", "SF Mono", "Segoe UI Mono", Menlo,
     Consolas, monospace;
+  --nx-r: 6px;
+  --nx-r-lg: 8px;
 
-  color: var(--nw-ink);
+  background: var(--nx-canvas);
+  color: var(--nx-fg);
   font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "cv05" 1;
 }
 
-/* The type scale, as five named steps. Anything on this board is one of these.
-   
-   WIDENED 2026-08-28. The five steps used to span 10px to 15px — a five-pixel
-   range for the whole board — so a column heading, a person's name and the
-   message about to go out in Kenneth's name all carried nearly identical
-   weight, and nothing on the screen told the eye where to land. Everything was
-   also mono, which made ordinary nouns ("why them", "evidence") read as machine
-   output rather than as a product.
-
-   The range is now 10.5px to 27px and the two ends are doing real work: the
-   message (`.nw-quote`) is the largest text on the board because it is the
-   thing being read and sent, and mono is now reserved for facts that are
-   actually machine-shaped — dates, counts, character limits, slugs, URLs. */
-.nw-label {                       /* eyebrow / column head */
-  font-size: 10.5px;
+/* ── type ─────────────────────────────────────────────────────────────────
+   Six steps spanning 11px to 24px. The range matters more than any single
+   value: the previous scale spanned five pixels end to end, so a column
+   heading and the message about to be sent carried the same weight. */
+.nx-h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: var(--nx-fg); }
+.nx-h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: var(--nx-fg); }
+.nx-h3 { font-size: 13px; font-weight: 600; color: var(--nx-fg); }
+.nx-body { font-size: 13px; line-height: 1.6; color: var(--nx-fg-2); }
+.nx-meta { font-size: 12px; line-height: 1.5; color: var(--nx-fg-3); }
+.nx-mono { font-family: var(--nx-mono); font-size: 11.5px; color: var(--nx-fg-3); }
+.nx-label {
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--nw-mute);
+  color: var(--nx-fg-3);
 }
-.nw-meta {                        /* dates, counts, sources, slugs — machine facts */
-  font-family: var(--nw-mono);
+.nx-measure { max-width: 68ch; }
+.nx-num { font-variant-numeric: tabular-nums; }
+
+/* ── shell ────────────────────────────────────────────────────────────────
+   Rail / header / work area / status bar. The rail is the only navigation and
+   it carries the load counts, so "how much is waiting on each desk" is legible
+   without opening anything. */
+.nx-rail {
+  width: 216px;
+  flex: none;
+  background: var(--nx-surface);
+  border-right: 1px solid var(--nx-line-2);
+}
+.nx-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: var(--nx-r);
+  color: var(--nx-fg-2);
+  text-align: left;
+  transition: background-color 90ms linear, color 90ms linear;
+}
+.nx-nav:hover { background: var(--nx-hover); color: var(--nx-fg); }
+.nx-nav[aria-current="page"] { background: var(--nx-accent-weak); color: var(--nx-fg); }
+.nx-nav[aria-current="page"] .nx-nav-dot { background: var(--nx-accent); }
+.nx-nav-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--nx-fg-3);
+  transition: background-color 90ms linear;
+}
+.nx-nav-count {
+  margin-left: auto;
   font-size: 11.5px;
-  color: var(--nw-dim);
+  font-variant-numeric: tabular-nums;
+  color: var(--nx-fg-3);
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--nx-raised);
 }
-.nw-body { font-size: 13.5px; line-height: 1.6; color: var(--nw-dim); }
-.nw-name { font-size: 15px; font-weight: 500; color: var(--nw-ink); letter-spacing: -0.005em; }
-.nw-title {
-  font-size: 27px;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--nw-ink);
+.nx-nav[aria-current="page"] .nx-nav-count { color: var(--nx-fg-2); }
+
+.nx-header {
+  height: 56px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px;
+  background: var(--nx-surface);
+  border-bottom: 1px solid var(--nx-line-2);
+}
+.nx-statusbar {
+  height: 34px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 20px;
+  background: var(--nx-surface);
+  border-top: 1px solid var(--nx-line-2);
+  font-size: 11.5px;
+  color: var(--nx-fg-3);
 }
 
-/* Rows: hairline-separated, no cards, no shadow, no radius soup. Weight comes
-   from type and space; a selected row is marked by a solid left edge, which is
-   the only persistent colour in the list. */
-.nw-row {
+/* ── panel ────────────────────────────────────────────────────────────── */
+.nx-panel {
+  background: var(--nx-surface);
+  border: 1px solid var(--nx-line);
+  border-radius: var(--nx-r-lg);
+}
+.nx-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--nx-line);
+}
+
+/* ── button ───────────────────────────────────────────────────────────────
+   Four variants and exactly one of them is filled. The old board gave the
+   approve control the same hairline as reject and hold, so the button that
+   moves work forward looked like the two that park it. */
+.nx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: var(--nx-r);
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 90ms linear, border-color 90ms linear, color 90ms linear;
+}
+.nx-btn[data-size="sm"] { height: 27px; padding: 0 9px; font-size: 12px; }
+.nx-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.nx-btn[data-variant="primary"] {
+  background: var(--nx-accent);
+  color: var(--nx-on-accent);
+  font-weight: 600;
+}
+.nx-btn[data-variant="primary"]:hover:not(:disabled) { background: var(--nx-accent-hover); }
+
+.nx-btn[data-variant="secondary"] {
+  background: var(--nx-raised);
+  border-color: var(--nx-line-2);
+  color: var(--nx-fg);
+}
+.nx-btn[data-variant="secondary"]:hover:not(:disabled) { background: var(--nx-hover); border-color: var(--nx-fg-3); }
+
+.nx-btn[data-variant="ghost"] { color: var(--nx-fg-2); }
+.nx-btn[data-variant="ghost"]:hover:not(:disabled) { background: var(--nx-hover); color: var(--nx-fg); }
+
+.nx-btn[data-variant="danger"] {
+  background: transparent;
+  border-color: var(--nx-danger-line);
+  color: var(--nx-danger);
+}
+.nx-btn[data-variant="danger"]:hover:not(:disabled) { background: var(--nx-danger-weak); }
+
+.nx-btn[aria-pressed="true"] {
+  background: var(--nx-accent-weak);
+  border-color: var(--nx-accent-line);
+  color: var(--nx-fg);
+}
+
+/* ── badge ────────────────────────────────────────────────────────────────
+   State reads at a glance as SHAPE plus colour, never colour alone — every
+   badge carries its word. */
+.nx-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 4px;
+  border: 1px solid var(--nx-line-2);
+  background: var(--nx-raised);
+  color: var(--nx-fg-2);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.nx-badge[data-tone="ok"] { color: var(--nx-ok); border-color: var(--nx-ok-line); background: var(--nx-ok-weak); }
+.nx-badge[data-tone="warn"] { color: var(--nx-warn); border-color: var(--nx-warn-line); background: var(--nx-warn-weak); }
+.nx-badge[data-tone="danger"] { color: var(--nx-danger); border-color: var(--nx-danger-line); background: var(--nx-danger-weak); }
+.nx-badge[data-tone="accent"] { color: var(--nx-accent); border-color: var(--nx-accent-line); background: var(--nx-accent-weak); }
+
+/* ── input ────────────────────────────────────────────────────────────── */
+.nx-input {
+  height: 32px;
+  padding: 0 11px;
+  border-radius: var(--nx-r);
+  border: 1px solid var(--nx-line-2);
+  background: var(--nx-raised);
+  color: var(--nx-fg);
+  font-size: 13px;
+}
+.nx-input::placeholder { color: var(--nx-fg-3); }
+.nx-input:focus { outline: none; border-color: var(--nx-accent); box-shadow: 0 0 0 3px var(--nx-accent-weak); }
+textarea.nx-input { height: auto; padding: 8px 11px; line-height: 1.55; resize: vertical; }
+
+/* ── queue row ────────────────────────────────────────────────────────────
+   A list item, not a card. Selection is a filled ground plus an accent edge;
+   lateness is a badge inside the row, so the two signals never fight for the
+   same pixels. */
+.nx-row {
   display: block;
   width: 100%;
   text-align: left;
-  padding: 8px 12px 8px 10px;
+  padding: 10px 14px 10px 12px;
   border-left: 2px solid transparent;
-  border-bottom: 1px solid var(--nw-rule);
-  transition: background-color 100ms linear, color 100ms linear;
+  border-bottom: 1px solid var(--nx-line);
+  transition: background-color 90ms linear;
 }
-.nw-row:hover { background: rgba(233, 231, 225, 0.035); }
-.nw-row[aria-selected="true"] {
-  background: rgba(232, 179, 74, 0.07);
-  border-left-color: var(--nw-sel);
-}
-.nw-row[data-flag="true"] { border-left-color: var(--nw-flag); }
-.nw-row[aria-selected="true"][data-flag="true"] { border-left-color: var(--nw-flag); }
-
-/* A quoted message. Recessed rather than boxed — it is the thing being read,
-   not a card competing with its neighbours. */
-.nw-quote {
-  white-space: pre-wrap;
-  /* The largest text on the board, deliberately. This is the sentence that goes
-     out under Kenneth's name; at 13px it was smaller than most dashboards set
-     their body copy and it sat at the same weight as the evidence list beneath
-     it. Read at arm's length before sending, it needs to be the thing you land
-     on when the pane paints. */
-  font-size: 16.5px;
-  line-height: 1.7;
-  color: var(--nw-ink);
-  background: var(--nw-well);
-  border-left: 2px solid var(--nw-sel);
-  padding: 18px 22px;
-  max-width: 64ch;
+.nx-row:hover { background: var(--nx-hover); }
+.nx-row[aria-selected="true"] {
+  background: var(--nx-accent-weak);
+  border-left-color: var(--nx-accent);
 }
 
-/* Verdict controls. Text-weight buttons with a hairline; the tone is carried by
-   the border, not by a filled pill. */
-.nw-btn {
-  font-family: var(--nw-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 5px 12px;
-  border: 1px solid var(--nw-rule-strong);
-  color: var(--nw-dim);
-  background: transparent;
-  transition: background-color 100ms linear, color 100ms linear,
-    border-color 100ms linear;
-}
-.nw-btn:hover:not(:disabled) { color: var(--nw-ink); border-color: var(--nw-ink); }
-.nw-btn:disabled { opacity: 0.4; }
-/* THE PRIMARY ACTION IS FILLED. `go` is worn by exactly one control — "queue
-   it" — and it used to be a hairline ghost identical to "reject" and "hold"
-   beside it, so the one button that moves work forward looked like the two that
-   park it. Weight here is not decoration; it is the board naming its own
-   default. */
-.nw-btn[data-tone="go"] {
-  background: var(--nw-sel);
-  border-color: var(--nw-sel);
-  color: #17150f;
-  font-weight: 600;
-  padding: 7px 18px;
-}
-.nw-btn[data-tone="go"]:hover:not(:disabled) { background: #f2c163; border-color: #f2c163; color: #17150f; }
-.nw-btn[data-tone="stop"]:hover:not(:disabled) { color: var(--nw-flag); border-color: var(--nw-flag); }
-
-.nw-input {
-  font-size: 12px;
-  padding: 5px 9px;
-  background: var(--nw-well);
-  border: 1px solid var(--nw-rule-strong);
-  color: var(--nw-ink);
-}
-.nw-input::placeholder { color: var(--nw-mute); }
-.nw-input:focus { outline: 2px solid var(--nw-sel); outline-offset: -1px; }
-
-/* Desk tabs — an underline, not a chip. */
-.nw-tab {
-  padding: 0 0 7px;
-  border-bottom: 2px solid transparent;
-  color: var(--nw-mute);
-  transition: color 100ms linear, border-color 100ms linear;
-}
-.nw-tab:hover { color: var(--nw-dim); }
-.nw-tab[aria-selected="true"] { color: var(--nw-ink); border-bottom-color: var(--nw-sel); }
-
-/* Dense data table for the rosters. Hairline rows, no zebra, no borders around. */
-.nw-table { width: 100%; border-collapse: collapse; }
-.nw-table th {
-  font-family: var(--nw-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--nw-mute);
-  font-weight: 400;
+/* ── table ────────────────────────────────────────────────────────────────
+   Sticky header, no zebra. Zebra striping encodes nothing and halves the
+   contrast of every other row; a hairline and a hover state do the same job
+   without spending colour. */
+.nx-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.nx-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--nx-raised);
+  padding: 9px 14px;
   text-align: left;
-  padding: 0 12px 6px 0;
-  border-bottom: 1px solid var(--nw-rule-strong);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--nx-fg-3);
+  border-bottom: 1px solid var(--nx-line-2);
+  white-space: nowrap;
 }
-.nw-table td {
-  font-size: 12px;
-  color: var(--nw-dim);
-  padding: 7px 12px 7px 0;
-  border-bottom: 1px solid var(--nw-rule);
+.nx-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--nx-line);
   vertical-align: top;
+  font-size: 13px;
+  color: var(--nx-fg-2);
 }
-.nw-table tbody tr:hover td { background: rgba(233, 231, 225, 0.03); }
+.nx-table tbody tr:hover td { background: var(--nx-hover); }
+.nx-table td.nx-td-strong { color: var(--nx-fg); font-weight: 500; }
 
-/* ── the surfaces we didn't draw ───────────────────────────────────────────
-   Text selection, the caret, the focus ring and the underline under a link all
-   ship with defaults that belong to no design system. On a board that is 90%
-   text this is not a detail: selecting a draft to copy it into Gmail is a
-   PRIMARY action here, and until now it painted in the browser's stock blue,
-   which appears nowhere else in the cockpit.
-
-   The focus ring is the one with teeth. The global `:focus-visible` at the top
-   of this file paints `--accent`, so every focusable thing on this route was
-   ringed in a colour from a different palette — and `--nw-sel` already means
-   "this is the selected row", so the two now agree instead of competing. */
-.nw ::selection {
-  /* Tinted from --nw-sel rather than a gray: on a warm dark ground a neutral
-     selection reads as damage. Ink stays ink so the selected text is still the
-     highest-contrast thing on screen while you drag across it. */
-  background: rgba(232, 179, 74, 0.28);
-  color: var(--nw-ink);
-}
-.nw { caret-color: var(--nw-sel); }
-
-.nw :focus-visible {
-  outline: 2px solid var(--nw-sel);
-  outline-offset: 2px;
-  border-radius: 1px;
-}
-/* Rows and table cells are flush to their neighbours, so a 2px ring at +2px
-   offset is clipped by the next row. Inset it instead. */
-.nw .nw-row:focus-visible,
-.nw .nw-tab:focus-visible { outline-offset: -2px; }
-
-/* A hover underline sitting on the text baseline crosses descenders and reads
-   as a strikethrough at 12–13px. Drop it clear and thin it out. */
-.nw a,
-.nw button { text-underline-offset: 3px; text-decoration-thickness: 1px; }
-
-/* ── callouts, without the stripe ──────────────────────────────────────────
-   These were a 2px coloured `border-left` on a tinted ground — the default
-   every AI-built dashboard reaches for, and a costume rather than a structure:
-   the board already carries meaning in hairlines and in the three palette
-   colours, so a fourth device added weight without adding information.
-
-   Same job, no stripe: a tinted ground states the tone, a hairline states the
-   edge, and the label inside carries the colour. Tone comes from `data-tone`,
-   which keeps the colour decision in CSS with the other two. */
-.nw-note {
-  padding: 8px 12px;
-  border: 1px solid var(--nw-rule-strong);
-  background: rgba(233, 231, 225, 0.03);
-}
-.nw-note[data-tone="flag"] {
-  border-color: rgba(212, 105, 74, 0.42);
-  background: rgba(212, 105, 74, 0.07);
-}
-.nw-note[data-tone="ok"] {
-  border-color: rgba(111, 174, 111, 0.38);
-  background: rgba(111, 174, 111, 0.06);
+/* ── the message ──────────────────────────────────────────────────────────
+   The single most important object on this route: the sentence that goes out
+   under Kenneth's name. It is set larger than anything else in the working
+   area because it is read before an irreversible action, not skimmed. */
+.nx-message {
+  white-space: pre-wrap;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--nx-fg);
+  background: var(--nx-raised);
+  border: 1px solid var(--nx-line-2);
+  border-left: 3px solid var(--nx-accent);
+  border-radius: var(--nx-r);
+  padding: 16px 20px;
+  max-width: 66ch;
 }
 
-/* Body measure. 12px at 1.55 hits ~68ch around 34rem; past that the eye loses
-   the line return. Applied to prose only — tables and rows set their own width
-   from the data. */
-.nw-measure { max-width: 68ch; }
+/* ── callout ──────────────────────────────────────────────────────────── */
+.nx-callout {
+  padding: 11px 14px;
+  border: 1px solid var(--nx-line-2);
+  border-radius: var(--nx-r);
+  background: var(--nx-raised);
+}
+.nx-callout[data-tone="danger"] { border-color: var(--nx-danger-line); background: var(--nx-danger-weak); }
+.nx-callout[data-tone="warn"] { border-color: var(--nx-warn-line); background: var(--nx-warn-weak); }
+.nx-callout[data-tone="ok"] { border-color: var(--nx-ok-line); background: var(--nx-ok-weak); }
 
-/* Chevrons and disclosure arrows are DRAWN, not typed. `‹` and `▾` are glyphs
-   from whatever face resolves first, so their weight and size drift from the
-   text beside them and they sit off the optical centre. One stroke width, one
-   size, aligned to the cap height. */
-.nw-chev {
-  width: 9px;
-  height: 9px;
+/* ── scrollbar ────────────────────────────────────────────────────────── */
+.nx-scroll { scrollbar-width: thin; scrollbar-color: var(--nx-line-2) transparent; }
+.nx-scroll::-webkit-scrollbar { width: 10px; height: 10px; }
+.nx-scroll::-webkit-scrollbar-track { background: transparent; }
+.nx-scroll::-webkit-scrollbar-thumb {
+  background: var(--nx-line-2);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+.nx-scroll::-webkit-scrollbar-thumb:hover { background: var(--nx-fg-3); background-clip: content-box; }
+
+/* ── selection, caret, focus ──────────────────────────────────────────────
+   Copying a draft into Gmail is a primary action on this route, so the
+   selection is designed rather than left to the browser's stock blue. */
+.nx ::selection { background: rgba(91, 124, 250, 0.32); color: #fff; }
+.nx { caret-color: var(--nx-accent); }
+.nx :focus-visible { outline: 2px solid var(--nx-accent); outline-offset: 2px; border-radius: 3px; }
+/* Flush-stacked elements clip a positive offset against their neighbour. */
+.nx .nx-row:focus-visible { outline-offset: -2px; }
+.nx a, .nx button { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* ── icon ─────────────────────────────────────────────────────────────── */
+.nx-icon {
+  width: 15px;
+  height: 15px;
   flex: none;
   stroke: currentColor;
-  stroke-width: 1.5;
+  stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
   fill: none;

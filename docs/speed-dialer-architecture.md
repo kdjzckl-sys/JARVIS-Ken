@@ -262,12 +262,38 @@ The corrupted row and the two dates it wrote into `deals.json` were corrected in
 place (byte-level, validated before write — no JSON round-trip); with n=1 the
 alternative was letting the entire tape say "Saturday."
 
-**The lesson generalizes past this lane:** a timestamp assembled from two clocks
-is wrong in a window too narrow to notice — here, only the last hour of the
-calling day. The same `toISOString()` pattern still sits in `lib/kpis.ts`,
-`lib/leads.ts`, `lib/goalsWrite.ts`, `lib/performance.ts` and `lib/playground.ts`.
-Those tolerate it today (7-day cutoffs, not hour-of-day arithmetic) — but any of
-them that starts learning from time-of-day inherits this bug.
+**The lesson generalized past this lane, and the sweep found something worse.**
+A timestamp assembled from two clocks is wrong in a window too narrow to notice —
+here, only the last hour of the calling day. The same `toISOString()` pattern sat
+in nine other places, and one of them was not tolerating it at all:
+
+> **`getUsage()` reported `$0.00` and `0 runs` every evening.** It filters
+> `runtime/agent-usage.log` with `line.startsWith(today)`, but that log stamps
+> **local** time (`2026-08-28T20:25:11`) while `today` was the UTC day. From
+> 20:00 ET onward the filter asked for a date no line in the file carried.
+> Measured at the moment of the fix: the panel showed nothing while the fleet
+> had spent **$151.54 across 75 runs** that day. The one gauge that decides
+> whether to throttle the fleet read zero precisely during the overnight loop
+> window it exists to watch — and zero looks like a quiet night, not a fault.
+
+All ten sites now go through `lib/day.mjs` (`etToday` / `etDaysAgo` / `shiftDay`),
+which is `.mjs` + `.d.mts` so it is directly testable under `npm test` —
+13 cases pinned to fixed instants, because a test that calls `new Date()` passes
+all afternoon and only fails after 20:00 ET, which is exactly why this survived.
+`lib/playground.ts` was a third variant: it read the day with **local** getters,
+shifted it, then serialized with `toISOString()` — two clocks on one value, so a
+card graded after 20:00 ET came due a day late. Left alone deliberately: the
+noon-anchored `addDays`/`shiftDay` helpers (correct UTC calendar arithmetic) and
+true instants like a vCard `REV`.
+
+**Found while regression-checking, same failure shape, different lane:** the
+`/dash` Auctus KPI card read "no data yet" while `board.md` carried a 927-lead
+funnel. Two generators write these boards in two shapes — Lambo the agent emits a
+markdown table, `bin/lambo-board.py` emits bullets (`* **sourced**: 754`) — and
+the parser only ever knew tables, so `hasData` went false against a populated
+file. Its `## ⚠ Needs Action` heading also failed an exact `^##\s+Needs action`
+match on the emoji alone, hiding 11 live items. Parser now reads both shapes;
+the internships board is unchanged.
 
 **Still true:** the queue is 687 (34 from the bosch sidecar), and one logged call
 means every bucket in `learn.py` remains prior-dominated. The join from log to
