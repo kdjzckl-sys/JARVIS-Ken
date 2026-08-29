@@ -399,3 +399,72 @@ phone 4 → 3 at the shipped size, and all twelve proposed lines land on 3, whic
 the ragged shipped set never did (ui-0045). **Recommendation: touch no type.**
 
 Nothing applied. All three staged.
+
+## 2026-08-28 (late) — the three calls, APPLIED
+
+The section above ends "Nothing applied. All three staged." That is no longer
+true and was stale within seven minutes of being written. All three went in.
+Backup: `alt-ego-app.html.pre-register-2026-08-28.bak`.
+
+**1. Copy register — unflinching, shipped.** Twelve `reveal_line` fields added
+to `ARCHETYPES`, each derived from that archetype's own `shadow_watch`. The
+taxonomy is untouched; no `essence` string was edited or deleted. `reveal_line`
+is a NEW field rather than a rewrite of `essence` because `essence` is a
+strength clause that gets concatenated into "…where this strength becomes a
+wall" on four other surfaces — overwriting it would have made those sentences
+say the wall twice. The split is now explicit: **identity-claim surfaces take
+`reveal_line`; composed insight sentences keep `essence`.**
+
+**2. Shadow art — variant D, shipped.** `#arch-deep-shadow` gained the
+`.arch-portrait` element it never had, fed the PRIMARY's key
+(`setArchetypeCardArt('arch-portrait-shadow', u.primaryKey)`) under
+`grayscale(.85) contrast(1.22) brightness(.52)`. The dead
+`.shadow-card .arch-portrait` CSS now has something to match. The lead line was
+also printing `shadow_watch` verbatim — the same string the "Watch for" cell
+below it already showed, so the card said one sentence twice; it now states the
+structural relation instead. Evidence:
+`evidence/2026-08-28-applied-shadow-card-414.png`.
+
+**3. Essence rhythm — closed by measurement, no type touched.** Measured live
+in the real reveal screen, not derived: on **phone the twelve go from a ragged
+2/3/4 to a flat 3**, all twelve. Desktop is unchanged in kind (three lines-at-3
+before, four after). The recommendation held — sentence length was the lever,
+font-size was never going to be. Table:
+`evidence/2026-08-28-line-rhythm-measured.json`.
+
+**Measurement trap, worth more than the result.** Force-unhiding the reveal's
+ancestors to measure the line (`display:block !important` up the chain) reports
+the SAME 302.7px width and the WRONG wrap — three of the twelve read as 4 lines
+instead of 3. The first pass of this measurement was wrong for that reason and
+disagreed with a screenshot that was right. Drive the app's own
+`showScreen('reveal')` and measure in place; never unhide to measure.
+
+### Three register gaps found on the way through, all fixed
+
+The apply pass covered the reveal and the archetype cards but missed two
+identity-claim surfaces, and left a staleness hole:
+
+- **Field Map primary node** (`renderFieldMap`) was still handing `u.essence`
+  to its detail panel while its own SHADOW sibling node already rendered
+  `u.shadowWatch`. One panel, two registers, three inches apart. Now
+  `u.revealLine || u.essence`.
+- **The mentor payload** (`buildMentorContext`) sent `essence` only. The mentor
+  persona is "future you", speaking from the app's own profile — and it was
+  being handed only the flattering half while the app's payoff screen named the
+  wall. `revealLine` added. This is not inert: `server/routes/llm.js` line 615
+  `JSON.stringify`s the whole context object into the prompt.
+- **`backfillRevealLine()`** — a profile persisted before today (sessionStorage
+  at load, or a server profile through `applyProfileToState`) has no
+  `revealLine`, so both surfaces above would have silently fallen back to
+  `essence` for the life of that session. Backfilled from `ARCHETYPES` by
+  `primaryKey`; idempotent, no-op on an unknown key, verified against a
+  simulated legacy profile.
+
+`server/check-html-js.mjs` clean after each edit. Console error count at
+414x896 unchanged from before the edits (4, all pre-existing static-serve
+artifacts).
+
+**Still open, unchanged:** Higher-Self and Brotherhood have no material —
+Astra has one, and lock 2 asks for three. Palette tokens are still split
+between the two files (deliberately, it is a brand call). Nothing here is
+committed to the Alt.-Ego- repo yet.

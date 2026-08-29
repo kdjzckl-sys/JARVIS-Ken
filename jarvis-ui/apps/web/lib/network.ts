@@ -354,7 +354,7 @@ export interface LaneView {
  *   role/firm the pipeline row's seat and firm
  *   whyThem   the row's SHU tie, which is why this person is in the lane
  *   nextTouch ""      — the fund lane's next steps are CONDITIONS, not dates
- *                       (see FundDesk), so it carries no touch date and can
+ *                       (see FundView), so it carries no touch date and can
  *                       never come "due" on elapsed time
  */
 function buildFundTargets(pipelineText: string, rows: AlumniRow[]): ContactView[] {

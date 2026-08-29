@@ -1,0 +1,18 @@
+{
+  "measured": "2026-08-29T03:15Z",
+  "method": "live app, real #reveal-essence inside showScreen('reveal'), Range.getClientRects() distinct tops. Fraunces confirmed loaded (document.fonts.check) before measuring.",
+  "warning": "Do NOT measure this element by force-unhiding ancestors. Setting display:block !important up the chain keeps the width at 302.7px but changes the wrap: three lines read as 4 instead of 3. Use showScreen('reveal').",
+  "phone_414x896": {
+    "measure_px": 302.7,
+    "font": "italic 18px/27px Fraunces",
+    "essence_shipped":  [4,3,3,3,3,3,3,3,2,4,3,3],
+    "reveal_line_new":  [3,3,3,3,3,3,3,3,3,3,3,3]
+  },
+  "desktop_1036x800": {
+    "measure_px": 560,
+    "font": "italic 24px Fraunces",
+    "essence_shipped":  [3,2,2,2,2,3,2,2,2,3,2,2],
+    "reveal_line_new":  [3,2,3,3,3,2,2,2,2,2,2,2]
+  },
+  "verdict": "Phone (the Capacitor surface, and the one the item was opened on) goes from ragged 2/3/4 to a flat 3 across all twelve. No type change applied. Desktop rag is unchanged in kind: three lines-at-3 before, four after -- not worth a font-size cut."
+}
