@@ -54,6 +54,10 @@ export const ALUMNI_SPECIFIC_EVIDENCE_KINDS: readonly EvidenceKind[];
 export function specificKindsFor(lane?: string): readonly EvidenceKind[];
 export const MIN_EVIDENCE_ITEMS: number;
 export const SLOP_OPENER_CHARS: number;
+/** How far a blockquote may sit from a draft's stated character count and still be read as that message. */
+export const STATED_COUNT_TOLERANCE: number;
+/** Matches a `## Draft` heading that retires its own variant. Draft scope, never contact scope. */
+export const RETIREMENT_MARKER: RegExp;
 
 /** One `- kind — fact — source (retrieved date)` bullet, valid or not. */
 export interface EvidenceItem {
@@ -128,7 +132,14 @@ export interface Grounding {
 }
 
 export function assessDraftQuality(
-  draft: { body?: string; evidence?: EvidenceItem[]; bodyAmbiguous?: boolean; channel?: string },
+  draft: {
+    body?: string;
+    evidence?: EvidenceItem[];
+    bodyAmbiguous?: boolean;
+    channel?: string;
+    retired?: boolean;
+    label?: string;
+  },
   grounding?: Grounding,
 ): DraftQuality;
 
@@ -163,6 +174,12 @@ export interface Draft {
   /** Channel limit the file names (e.g. 300 for a LinkedIn note), or null. */
   limit: number | null;
   sendDate: string;
+  /**
+   * The heading retires this variant ("VARIANT A — RETIRED. DO NOT SEND").
+   * Blocks THIS draft from the queue and nothing else — a superseded sibling
+   * never blocks the contact.
+   */
+  retired: boolean;
   /** The parsed `**Evidence:**` bullets, malformed ones included. */
   evidence: EvidenceItem[];
   /** The research gate. `quality.ok === false` means this draft cannot queue. */

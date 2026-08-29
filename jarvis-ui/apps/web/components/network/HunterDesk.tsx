@@ -191,7 +191,7 @@ export function HunterDesk({
         <Head
           label="no door"
           count={gaps.length}
-          rule="live, packet-eligible roles with nobody in the CRM to ask · hunter's own sweep, sorted by clock"
+          rule="live, packet-eligible roles with nobody in the CRM to ask — the most qualified networking targets the system produces · hunter's own sweep, sorted by clock"
         />
 
         {gaps.length === 0 ? (
@@ -392,12 +392,12 @@ function GapRow({ gap, onOpen }: { gap: CoverageGap; onOpen: (slug: string) => v
           mention{gap.mentions.length === 1 ? "s" : ""} them. Substring match, not hunter&rsquo;s
           verdict — open the file before acting on it.
         </p>
-      ) : (
-        <p className="nw-body nw-measure mt-1" style={{ color: "var(--nw-mute)" }}>
-          Nobody in the CRM mentions them. This is a cold employer with a live seat and a fit
-          score — the most qualified networking target the system produces.
-        </p>
-      )}
+      ) : null}
+      {/* No paragraph in the no-mentions case. "Nobody in the CRM mentions them"
+          is the DEFINITION of this section — the Head already says it — so
+          printing it per row said nothing new nine times and cost about 40% of
+          the desk's vertical space. A row now spends its height only on what is
+          true of that row: who mentions them, or what is barred and why. */}
 
       {gap.barred.length > 0 && (
         <ul className="mt-1 space-y-1">

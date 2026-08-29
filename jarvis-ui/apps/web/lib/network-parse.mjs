@@ -703,6 +703,13 @@ export function assessDraftQuality(draft, grounding = {}) {
   if (!String(draft.body || "").trim()) {
     reasons.push("no message body in this draft block");
   }
+  if (draft.retired) {
+    // Draft scope, deliberately. The heading retires this variant; the contact
+    // is still workable through its live sibling. See RETIREMENT_MARKER.
+    reasons.push(
+      `this draft is retired by its own heading (“${String(draft.label || "").trim()}”) — it is kept for the diff and must not go out`,
+    );
+  }
   if (draft.channel === "unspecified") {
     // The queue line carries `channel`, and its consumer routes on it. A draft
     // that never states how it is delivered — or names two doors and picks
@@ -1133,6 +1140,8 @@ export function parseDrafts(sections, grounding = {}) {
       statedChars,
       limit,
       sendDate: firstDate(s.title),
+      /** This variant is superseded and kept only for the diff. */
+      retired: RETIREMENT_MARKER.test(s.title),
       /** Several candidate blockquotes and no subject line to disambiguate. */
       bodyAmbiguous,
       quoteRuns: realRuns.length,
@@ -1238,7 +1247,17 @@ function blockReason(data, sections) {
     return `blocked_by: ${String(raw)}`;
   }
 
-  const proseRule = sections.find((s) => /hard rule|do not (contact|send|touch)/i.test(s.title));
+  // A `## Draft …` heading governs ITS OWN draft and cannot block the contact.
+  // A retirement notice on a superseded variant is not a statement about the
+  // person, and reading it as one blocked two contacts who each had a live,
+  // send-ready draft underneath (see RETIREMENT_MARKER). Retired drafts are
+  // still refused at the draft level by `assessDraftQuality`, so nothing that
+  // was blocked before can now be queued — the block just lands on the right
+  // object. Contact-level rules live in a non-Draft section, which is where the
+  // CRM README already puts them.
+  const proseRule = sections.find(
+    (s) => !/^Draft\b/i.test(s.title) && /hard rule|do not (contact|send|touch)/i.test(s.title),
+  );
   return proseRule ? `hard rule stated in prose: ${proseRule.title}` : "";
 }
 

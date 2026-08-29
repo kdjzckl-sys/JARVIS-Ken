@@ -546,6 +546,24 @@ async function readContacts(): Promise<{ contacts: Contact[]; haystacks: Contact
  * decisions this UI owns. Never fabricates: an absent file reads as absent and
  * an empty roster renders as empty.
  */
+/**
+ * Which of a contact's drafts still need Kenneth's verdict.
+ *
+ * A RETIRED draft is not one of them. These files keep superseded variants in
+ * place for the diff and mark them in the heading ("VARIANT A — RETIRED. DO NOT
+ * SEND"); asking for a verdict on a message that must never go out is not work,
+ * it is a row that can never be cleared. The worklist's whole promise is that it
+ * can be worked to zero, so anything that cannot be actioned stays out of it.
+ * The draft is still visible on the contact and still refused by the queue gate
+ * — it just does not queue for a decision it does not need.
+ */
+function undecidedDraftIndexes(
+  drafts: readonly { index: number; retired?: boolean }[],
+  decisions: Record<number, DecisionRecord>,
+): number[] {
+  return drafts.filter((d) => !decisions[d.index] && !d.retired).map((d) => d.index);
+}
+
 export async function readNetwork(): Promise<NetworkSnapshot> {
   const day = today();
   const errors: string[] = [];
@@ -604,8 +622,7 @@ export async function readNetwork(): Promise<NetworkSnapshot> {
       const rec = decisionsFile.decisions[decisionKey(c.slug, d.index)];
       if (rec) decisions[d.index] = rec;
     }
-    const undecided = c.drafts.filter((d) => !decisions[d.index]).map((d) => d.index);
-    return { ...c, decisions, undecidedDrafts: undecided };
+    return { ...c, decisions, undecidedDrafts: undecidedDraftIndexes(c.drafts, decisions) };
   };
 
   const views: ContactView[] = contacts.map((c) => {
@@ -616,8 +633,12 @@ export async function readNetwork(): Promise<NetworkSnapshot> {
       const rec = decisionsFile.decisions[decisionKey(c.slug, d.index)];
       if (rec) decisions[d.index] = rec;
     }
-    const undecided = c.drafts.filter((d) => !decisions[d.index]).map((d) => d.index);
-    return { ...c, due: dueState(c, day), decisions, undecidedDrafts: undecided };
+    return {
+      ...c,
+      due: dueState(c, day),
+      decisions,
+      undecidedDrafts: undecidedDraftIndexes(c.drafts, decisions),
+    };
   });
 
   const fundTargets = fundTargetsRaw.map(overlay);
