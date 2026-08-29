@@ -29,6 +29,20 @@ export function FundView({ snapshot }: { snapshot: NetworkSnapshot }) {
   const confirmed = stage("confirmed");
   const upstream = alumni.length - sent - replied - confirmed;
 
+  /**
+   * Rows whose status is not one of the five stages.
+   *
+   * pirate writes statuses the legend does not cover — there is a `reserved` row
+   * it owns and deliberately keeps out of the funnel. Rendering only the five
+   * known stages made those rows vanish from the display while still counting
+   * toward the total, so the cards summed to 63 against a pipeline of 64 and
+   * nothing on screen explained the missing one. A status this board has no card
+   * for gets its own card rather than being dropped.
+   */
+  const KNOWN = new Set(["sourced", "drafted", "sent", "replied", "confirmed"]);
+  const other = alumni.filter((r) => !KNOWN.has(r.status));
+  const otherLabels = [...new Set(other.map((r) => r.status || "no status"))];
+
   return (
     <div className="nx-scroll h-full overflow-y-auto px-6 py-5">
       {/* The events file gates the entire pipeline: with no date, every row
@@ -81,6 +95,7 @@ export function FundView({ snapshot }: { snapshot: NetworkSnapshot }) {
         <Stage n={sent} label="Sent" tone={sent === 0 ? "danger" : "ok"} />
         <Stage n={replied} label="Replied" tone={replied === 0 ? "danger" : "ok"} />
         <Stage n={confirmed} label="Confirmed" tone={confirmed === 0 ? "danger" : "ok"} />
+        {other.length > 0 && <Stage n={other.length} label={otherLabels.join(" · ")} />}
       </div>
 
       {upstream > 0 && sent === 0 && (

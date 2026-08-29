@@ -253,7 +253,10 @@ export default function PhoneDialer() {
     return () => io.disconnect();
   }, [filtered.length]);
 
-  useEffect(() => setVisible(PAGE), [query]);
+  // Reset the rendered window on stage change too, not just on search. Without
+  // this, tapping from a 754-row stage to a 1-row stage keeps the grown window
+  // and the next tap back renders 700+ rows at once.
+  useEffect(() => setVisible(PAGE), [query, stage]);
 
   const logOutcome = useCallback(
     async (lead: CallTarget, dispKey: string) => {
@@ -413,7 +416,7 @@ export default function PhoneDialer() {
           <button
             onClick={() => {
               setDone({});
-              void load();
+              void load(stage);
             }}
             className="mt-3 w-full rounded-lg border border-slate-700 py-2 text-xs text-slate-300 active:bg-slate-800"
           >
@@ -424,7 +427,11 @@ export default function PhoneDialer() {
 
       {filtered.length === 0 ? (
         <p className="p-6 text-sm text-slate-400">
-          {queue.length === 0 ? "No dialable leads right now." : `Nothing matches “${query}”.`}
+          {query
+            ? `Nothing matches “${query}”${activeStage ? ` in ${activeStage.label}` : ""}.`
+            : activeStage
+              ? `Nothing at ${activeStage.label} has a dialable number.`
+              : "No dialable leads right now."}
         </p>
       ) : (
         <ul className="divide-y divide-slate-900">

@@ -64,7 +64,9 @@ export function ContactsView({
         className="flex shrink-0 flex-wrap items-center gap-3 px-6 py-3"
         style={{ borderBottom: "1px solid var(--nx-line)" }}
       >
-        <h2 className="nx-h1">Contacts</h2>
+        {/* No "Contacts" heading here — the shell header directly above already
+            names the view, and repeating it spent the toolbar's first slot on a
+            word the eye had just read. */}
         <span className="nx-meta nx-num">
           {shown === snapshot.contacts.length ? shown : `${shown} of ${snapshot.contacts.length}`}
         </span>
