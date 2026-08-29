@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your linens shipped. The invoice didn't match.",
+  "stat": {
+    "value": "Route ≠ Bill",
+    "label": "Delivery counts and invoice lines reconciled from two separate systems",
+    "imagePrompt": "dark cinematic close-up of stacked folded commercial linens on a delivery cart in a dim loading dock, no faces, minimal, moody blue light"
+  },
+  "outro": "Comment the last route sheet that didn't match the invoice. I'll send the count-match rule, the short-ship trigger, and the agent that runs it. (//route)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a driver problem. They had a matching seam.\nThe route ran on schedule — the invoice just totaled from a separate system, days later, with no cross-check.\n→ @auctussystemsandops (//route)",
+  "hashtags": [
+    "#linenservice",
+    "#uniformrental",
+    "#opsautomation",
+    "#b2bservices",
+    "#agenticAI"
+  ]
+}

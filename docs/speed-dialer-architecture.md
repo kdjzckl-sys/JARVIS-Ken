@@ -167,8 +167,46 @@ Forcing a `tel:` registration *before* that just routes clicks into an unpaired
 Phone Link showing a "link your phone" screen. Leave the clipboard path — it
 tells the truth — until the pairing is done.
 
-The next real upgrade remains Twilio Voice for voicemail drop, which buys more
-than any UI change left on the table.
+### Correction (2026-08-28): Tier 2 is the prerequisite, not the luxury — and the payoff is AMD, not voicemail drop
+
+Two changes, both from the research brief at
+`JARVIS/wiki/raw/manual/2026-08-28-ai-speed-dialer-own-crm-research.md`.
+
+**1. Tier 2 sits at the front of the roadmap, not the back.** Every AI layer
+worth having — answering-machine detection, live transcription, objection
+coaching, post-call summarization, disposition inference — runs on the *call
+audio*. `tel:` hands the call to the phone's cellular radio, where no code can
+reach the media stream. So Tier 0 and Google Voice are not weak transports on the
+way to an AI dialer; they are **incapable of ever carrying one**. WebRTC in the
+browser is the single unlock for the whole roadmap. It also costs about **$15 to
+work the entire 711-lead queue once** ($0.018/talk-minute combined, $0.0075/call
+AMD), which removes cost from the decision entirely.
+
+**2. The payoff line below is wrong: it is AMD, not voicemail drop.**
+- **Answering-machine detection** is the highest-ROI item in the stack and is not
+  an LLM. At a ~45% machine-answer rate it saves 30–40s per machine-answered call
+  — roughly **3 hours across one pass of the queue**.
+- **Prerecorded voicemail drop is a legal exposure, not a free win.** FCC
+  declaratory ruling (21 Nov 2022): ringless voicemail to a wireless phone is a
+  "call" using an artificial or prerecorded voice and requires consent. Penalties
+  are $500/violation, $1,500 willful, **uncapped** — and this pipeline is largely
+  realtor *mobile* numbers, so the B2B carve-outs do not cover it. Build the
+  AMD-driven voicemail **skip** (no message left, no legal surface); do not ship
+  a prerecorded **drop** without counsel. A voicemail Kenneth speaks live is
+  unaffected.
+
+Also closed by the same research: **autonomous AI voice agents cannot cold-call
+this list at all.** FCC 24-17 (8 Feb 2024) holds that an AI-generated voice is an
+"artificial or prerecorded voice" under the TCPA, so those calls require prior
+express consent, which cold Auctus prospects have not given. The existing
+"Kenneth initiates every call" principle is therefore load-bearing, not just
+taste.
+
+**Cheapest item on the whole list, and it was missing here:** register the number
+at **FreeCallerRegistry.com** (First Orion + Hiya + TNS — the analytics engines
+behind T-Mobile, AT&T and Verizon) *before the first dial*. Free, ~5 minutes. A
+fresh unregistered number dialing 711 NJ/NY realtors is the textbook profile for
+a "Spam Likely" flag, and a burned number cannot be tuned back.
 
 ### Correction (2026-08-28): "42 JS-rendered sites need a headless render"
 

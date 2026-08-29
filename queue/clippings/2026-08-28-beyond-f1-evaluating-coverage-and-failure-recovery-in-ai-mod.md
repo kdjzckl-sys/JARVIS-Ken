@@ -2,7 +2,7 @@
 source_id: 2026-08-28-beyond-f1-evaluating-coverage-and-failure-recovery-in-ai-mod
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-28-beyond-f1-evaluating-coverage-and-failure-recovery-in-ai-mod.md
 queued: 2026-08-28 20:06:44
-status: pending
+status: ingested
 ---
 
 # Brief: Static Security Scanners for ML Artifacts: Coverage Trumps Accuracy
