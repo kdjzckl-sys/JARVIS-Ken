@@ -2,6 +2,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import { getVaultPath } from "./vault";
 import type { ReelRecord } from "./reels";
+import { etToday } from "./day.mjs";
 
 /**
  * Ground-truth capture — the write side of the [GT] seam.
@@ -155,7 +156,10 @@ export async function logPostedReel(
 
     const row: PerformanceRow = {
       id: reel.id,
-      posted: new Date().toISOString().slice(0, 10),
+      // ET: this is the day KENNETH posted the piece, and posting happens in
+      // the evening. On UTC every late post was dated the next day, which then
+      // misaligns the performance window against the platform's own numbers.
+      posted: etToday(),
       platform: reel.platforms[0] ?? "linkedin",
       cta_keyword: keyword,
       hook: toAsciiLabel(reel.title || reel.id),

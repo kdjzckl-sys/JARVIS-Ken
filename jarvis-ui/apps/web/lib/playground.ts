@@ -1,6 +1,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { getVaultPath } from "./vault";
+import { etToday, shiftDay } from "./day.mjs";
 
 export type Card = {
   id: string;
@@ -86,15 +87,14 @@ function goalFile(): string {
   return path.join(getVaultPath(), "goals", "ultralearning.md");
 }
 
+/** ET, not UTC: a card graded at 21:00 ET was dated tomorrow, and the streak
+ *  logic below compares these strings directly. See lib/day.mjs. */
 function todayStr(): string {
-  return new Date().toISOString().slice(0, 10);
+  return etToday();
 }
 
-function shiftDay(iso: string, days: number): string {
-  const d = new Date(iso + "T00:00:00Z");
-  d.setUTCDate(d.getUTCDate() + days);
-  return d.toISOString().slice(0, 10);
-}
+// shiftDay now comes from lib/day.mjs - same calendar arithmetic, anchored at
+// UTC noon instead of midnight so it cannot be dragged across a date boundary.
 
 export function slugify(s: string): string {
   return s
@@ -435,18 +435,22 @@ export async function gradeCard(id: string, correct: boolean): Promise<Card | nu
   const card = deck.find((c) => c.id === id);
   if (!card) return null;
 
-  const now = new Date();
+  // Compute the due date as CALENDAR arithmetic on the ET day, not by mutating
+  // an instant. The old form read the day with local getters, shifted it, then
+  // serialized with `toISOString()` - two different clocks on one value, so a
+  // card graded after 20:00 ET came due a day late. Every other date in this
+  // file is an ET day string, and `due` is compared against them directly.
+  let days: number;
   if (correct) {
     card.reps += 1;
     card.ease = Math.min(3.0, card.ease + 0.1);
-    const days = Math.max(1, Math.round(card.reps * card.ease));
-    now.setDate(now.getDate() + days);
+    days = Math.max(1, Math.round(card.reps * card.ease));
   } else {
     card.misses += 1;
     card.ease = Math.max(1.3, card.ease - 0.2);
-    now.setDate(now.getDate() + 1);
+    days = 1;
   }
-  card.due = now.toISOString().slice(0, 10);
+  card.due = shiftDay(todayStr(), days);
 
   const out = deck.map((c) => JSON.stringify(c)).join("\n") + "\n";
   await fs.writeFile(path.join(playgroundDir(), "deck.jsonl"), out, "utf8");

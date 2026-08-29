@@ -2,6 +2,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import { getVaultPath } from "./vault";
 import { getFleetCodenames } from "./fleet";
+import { etToday } from "./day.mjs";
 
 /**
  * Write side of the repo-root `goals/` layer — the create / assign / status /
@@ -44,8 +45,9 @@ const VALID_STATUS = new Set(["active", "paused", "blocked", "done"]);
 
 export class GoalWriteError extends Error {}
 
+/** ET, not UTC: a goal touched at 21:00 ET was being stamped tomorrow. */
 function today(): string {
-  return new Date().toISOString().slice(0, 10);
+  return etToday();
 }
 
 /**

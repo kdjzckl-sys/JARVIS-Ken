@@ -189,11 +189,18 @@ export function Worklist({
                 </div>
 
                 <div className="mt-0.5 flex items-baseline justify-between gap-3">
-                  <span className="nw-meta truncate" style={{ color: "var(--nw-mute)" }}>
-                    {meta.label} · {item.contact.firm || item.contact.role || "no firm on file"}
-                    {sibling
-                      ? ` · ${item.draft?.sendDate || `draft ${item.draftIndex + 1}`}`
-                      : ""}
+                  <span className="flex min-w-0 items-baseline gap-1">
+                    <span className="nw-meta truncate" style={{ color: "var(--nw-mute)" }}>
+                      {meta.label} · {item.contact.firm || item.contact.role || "no firm on file"}
+                    </span>
+                    {/* Outside the truncating span on purpose: it is the only
+                        thing separating two otherwise identical rows, so it is
+                        the last thing that may be clipped. */}
+                    {sibling && (
+                      <span className="nw-meta shrink-0" style={{ color: "var(--nw-dim)" }}>
+                        · {item.draft?.sendDate || `draft ${item.draftIndex + 1}`}
+                      </span>
+                    )}
                   </span>
                   <span
                     className="nw-label shrink-0"

@@ -5,6 +5,7 @@ import { readDealsWithActivity } from "./deals";
 import { ingestBmwLeads } from "./bmwIngest";
 import { PIPELINES, type PipelineKey, type DealsFile } from "@/config/pipelines";
 import { cached } from "./cache";
+import { etToday, etDaysAgo } from "./day.mjs";
 
 /**
  * Reader for Lambo's KPI boards. Lambo owns the computation — it regenerates
@@ -153,14 +154,27 @@ function money(n: number): string {
   return `$${n.toLocaleString()}`;
 }
 
-/** YYYY-MM-DD for "today" (UTC) — overdue compare only, exactness not critical. */
+/**
+ * YYYY-MM-DD for "today", ET.
+ *
+ * This said "(UTC) - overdue compare only, exactness not critical". The second
+ * half is fair; the first half was the bug. On UTC the board rolls to tomorrow
+ * at 20:00 ET, so a follow-up due today starts rendering as overdue during the
+ * evening work block - the exact hours the pipeline is being worked.
+ */
 function todayStr(): string {
-  return new Date().toISOString().slice(0, 10);
+  return etToday();
 }
 
-/** YYYY-MM-DD `days` ago (UTC) — for "gone quiet since contact" thresholds. */
+/**
+ * YYYY-MM-DD `days` ago, ET - for "gone quiet since contact" thresholds.
+ *
+ * Also stops subtracting milliseconds: `days * 86_400_000` is an hour off across
+ * each DST boundary, which moves the cutoff date whenever the anchor sits near
+ * midnight. `etDaysAgo` walks the calendar instead.
+ */
 function daysAgoStr(days: number): string {
-  return new Date(Date.now() - days * 86_400_000).toISOString().slice(0, 10);
+  return etDaysAgo(days);
 }
 
 /** Days of silence after a contact before a lead is flagged "stale". */

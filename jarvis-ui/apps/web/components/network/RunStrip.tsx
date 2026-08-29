@@ -73,24 +73,26 @@ export function RunStrip({ snapshot }: { snapshot: NetworkSnapshot }) {
           alarmNote="apply-queue.md's live_items disagrees with its parsed heading count"
         />
 
-        <span className="ml-auto flex items-baseline gap-4">
-          <span className="nw-meta">
-            people{" "}
-            <span style={{ color: gate.peopleOk ? "var(--nw-ok)" : "var(--nw-flag)" }}>
-              {gate.people}/{gate.minPeople}
-            </span>
-          </span>
-          <span className="nw-meta">
-            drafts today{" "}
-            <span style={{ color: gate.draftsOk ? "var(--nw-ok)" : "var(--nw-flag)" }}>
-              {gate.draftsToday}/{gate.minDrafts}
-            </span>
-          </span>
+        {/* THE DAILY GOAL, IN WORDS.
+            This read "people 209/20 · drafts today 4/2 · GATE GREEN", which is
+            three ratios and a colour with nothing saying what is being measured
+            or what happens if it fails. It is one thing — whether the lane hit
+            its floor for the day — so it says that, and when it misses it names
+            the shortfall rather than leaving Kenneth to subtract. */}
+        <span className="ml-auto flex items-baseline gap-3">
           <span
-            className="nw-label"
+            className="nw-meta"
             style={{ color: gate.pass ? "var(--nw-ok)" : "var(--nw-flag)" }}
+            title={`floor: ${gate.minPeople} people on file, ${gate.minDrafts} drafts written per day`}
           >
-            gate {gate.pass ? "green" : "short"}
+            {gate.pass
+              ? `daily goal met · ${gate.people} people, ${gate.draftsToday} draft${gate.draftsToday === 1 ? "" : "s"} today`
+              : `daily goal short · ${[
+                  gate.peopleOk ? "" : `${gate.minPeople - gate.people} more people`,
+                  gate.draftsOk ? "" : `${gate.minDrafts - gate.draftsToday} more drafts today`,
+                ]
+                  .filter(Boolean)
+                  .join(" and ")}`}
           </span>
         </span>
       </button>

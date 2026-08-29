@@ -92,6 +92,7 @@ def pick(port, needle):
 class CDP:
     def __init__(self, ws_url):
         self.ws_url, self._id, self.ws = ws_url, 0, None
+        self.events = []
 
     async def __aenter__(self):
         import websockets
@@ -108,10 +109,32 @@ class CDP:
         await self.ws.send(json.dumps({"id": mid, "method": method, "params": params}))
         while True:
             msg = json.loads(await self.ws.recv())
+            if msg.get("method"):          # an event arrived mid-flight; keep it
+                self.events.append(msg)
+                continue
             if msg.get("id") == mid:
                 if "error" in msg:
                     raise SystemExit("CDP %s failed: %s" % (method, msg["error"]))
                 return msg.get("result", {})
+
+    async def wait_event(self, name, timeout=10):
+        """Wait for a CDP event by name. Needed because the file chooser is delivered as
+        an event, not as a reply to anything we asked for."""
+        for e in self.events:
+            if e.get("method") == name:
+                self.events.remove(e)
+                return e.get("params", {})
+        end = asyncio.get_event_loop().time() + timeout
+        while asyncio.get_event_loop().time() < end:
+            try:
+                msg = json.loads(await asyncio.wait_for(self.ws.recv(), timeout=1.0))
+            except asyncio.TimeoutError:
+                continue
+            if msg.get("method") == name:
+                return msg.get("params", {})
+            if msg.get("method"):
+                self.events.append(msg)
+        return None
 
 
 JS_LIST = """
@@ -128,6 +151,11 @@ JS_LIST = """
 
 
 async def run(args):
+    # Vet the path BEFORE touching the network. The first version checked the port first,
+    # so an out-of-allowlist path died on a connection error instead of on the guard —
+    # which meant the guard was never actually exercised by its own test.
+    path = vet_path(args.file) if not args.list else None
+
     target = pick(args.port, args.url_contains)
     print("tab: %s" % (target.get("url") or "")[:110])
 
@@ -148,31 +176,63 @@ async def run(args):
                 print("      near:   %s" % it["label"].replace("\n", " / ")[:88])
             return 0
 
-        path = vet_path(args.file)
-        doc = await c.send("DOM.getDocument", depth=-1, pierce=True)
-        root = doc["root"]["nodeId"]
+        # HOW THIS WORKS, AND WHY IT ISN'T A PLAIN querySelector.
+        # Greenhouse's job-boards UI keeps NO persistent input[type=file] in the DOM — it
+        # materialises one transiently around the click. Both the browser extension's
+        # upload and a direct setFileInputFiles against a queried node fail for the same
+        # reason: most of the time there is no element to target.
+        #
+        # So intercept the file chooser instead. With interception on, clicking "Attach"
+        # fires Page.fileChooserOpened INSTEAD of opening the native OS dialog, and the
+        # event hands us the backendNodeId of the real input. This is how Playwright does
+        # it, and it is the only route that works against a chooser-style control.
+        await c.send("Page.enable")
+        await c.send("Page.setInterceptFileChooserDialog", enabled=True)
 
-        if args.index is not None:
-            r = await c.send("DOM.querySelectorAll", nodeId=root, selector="input[type=file]")
-            ids = r.get("nodeIds", [])
-            if args.index >= len(ids):
-                raise SystemExit("index %d out of range (%d file inputs)" % (args.index, len(ids)))
-            node = ids[args.index]
+        clicked = await c.send("Runtime.evaluate", returnByValue=True, expression="""
+        (() => {
+          const want = %s;
+          const els = Array.from(document.querySelectorAll('button,label,a,div[role=button]'));
+          const hit = els.filter(e => /attach|upload|resume|cv/i.test((e.innerText||'') + ' ' + (e.getAttribute('aria-label')||'')))
+                         .filter(e => e.offsetParent !== null);
+          if (!hit.length) return 'NO_CONTROL';
+          const el = hit[Math.min(want, hit.length - 1)];
+          el.click();
+          return 'CLICKED:' + (el.innerText||'').trim().slice(0,30);
+        })()
+        """ % (args.index or 0))
+        print("chooser trigger: %s" % clicked.get("result", {}).get("value"))
+        if clicked.get("result", {}).get("value") == "NO_CONTROL":
+            await c.send("Page.setInterceptFileChooserDialog", enabled=False)
+            raise SystemExit("no attach/upload control found on this page")
+
+        ev = await c.wait_event("Page.fileChooserOpened", timeout=10)
+        if not ev:
+            await c.send("Page.setInterceptFileChooserDialog", enabled=False)
+            raise SystemExit("clicked, but no file chooser opened within 10s")
+
+        bn = ev.get("backendNodeId")
+        if bn:
+            await c.send("DOM.setFileInputFiles", files=[path], backendNodeId=bn)
         else:
-            r = await c.send("DOM.querySelector", nodeId=root, selector=args.selector)
-            node = r.get("nodeId", 0)
-        if not node:
-            raise SystemExit("selector matched nothing: %s" % args.selector)
-
-        # The actual fix. Browser-level -> trusted change event -> React updates.
-        await c.send("DOM.setFileInputFiles", files=[path], nodeId=node)
+            raise SystemExit("fileChooserOpened carried no backendNodeId: %s" % ev)
+        await c.send("Page.setInterceptFileChooserDialog", enabled=False)
+        await asyncio.sleep(1.5)   # let the component re-render
 
         # Verify from the page's own view. A tool that reports success without reading the
         # DOM back is how the 08-28 silent failure went unnoticed in the first place.
-        v = await c.send("Runtime.evaluate", returnByValue=True, expression="""
-        (() => { const els = document.querySelectorAll('input[type=file]');
-          return Array.from(els).map(e => e.files && e.files.length
-            ? (e.files[0].name + ' (' + e.files[0].size + ' bytes)') : null); })()
+        # r-string: the JS below contains \n and \. which must reach the browser intact.
+        # A non-raw string collapses them and silently breaks the regex.
+        v = await c.send("Runtime.evaluate", returnByValue=True, expression=r"""
+        (() => { const out = [];
+          document.querySelectorAll('input[type=file]').forEach(e => {
+            if (e.files && e.files.length) out.push(e.files[0].name + ' (' + e.files[0].size + ' bytes)'); });
+          // The component often drops the input and renders the filename as text instead,
+          // so the rendered form is the more reliable signal that it actually took.
+          const t = document.body.innerText || '';
+          const m = t.match(/[^\n]*\.(pdf|docx?|txt|rtf)[^\n]*/i);
+          if (m) out.push('rendered: ' + m[0].trim().slice(0, 70));
+          return out; })()
         """)
         got = [x for x in (v.get("result", {}).get("value") or []) if x]
         if got:

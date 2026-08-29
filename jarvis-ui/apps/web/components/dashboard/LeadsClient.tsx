@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { Lead, LeadsSummary, D2dLead, D2dSummary } from "@/lib/leads";
 import { BAND_COLOR, PRIORITY_COLOR, type Band } from "@/config/pipelines";
+import { etToday } from "@/lib/day.mjs";
 
 type Source = "all" | "bmw" | "d2d";
 
@@ -325,6 +326,9 @@ function BmwTable({ leads }: { leads: Lead[] }) {
 }
 
 function D2dTable({ leads }: { leads: D2dLead[] }) {
+  // Hoisted out of the row loop: it is one value for the whole table, and
+  // recomputing an Intl formatter per row is pure waste.
+  const today = etToday();
   return (
     <table className="w-full border-collapse text-[12px]">
       <thead className="sticky top-0" style={{ background: "var(--bg)" }}>
@@ -339,7 +343,10 @@ function D2dTable({ leads }: { leads: D2dLead[] }) {
       </thead>
       <tbody>
         {leads.map((l, i) => {
-          const overdue = l.nextTouch && l.nextTouch < new Date().toISOString().slice(0, 10);
+          // ET, not the browser's UTC. `nextTouch` is written server-side as an
+          // ET day, so comparing it against a UTC day marked leads overdue a
+          // day early every evening from 20:00 ET - on the phone, mid-block.
+          const overdue = l.nextTouch && l.nextTouch < today;
           const dimmed = l.terminal || l.disqualified;
           return (
             <tr

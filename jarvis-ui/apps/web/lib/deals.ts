@@ -1,6 +1,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { getVaultPath } from "./vault";
+import { etToday } from "./day.mjs";
 import { segmentOf } from "./segment";
 import { readIntentScores, withIntent } from "./intentScores";
 import {
@@ -41,41 +42,17 @@ const REL: Record<PipelineKey, { deals: string; log: string }> = {
   },
 };
 
+/**
+ * "Today" for this store is the ET day, not the UTC one — a call placed at
+ * 21:00 ET Friday is already Saturday in UTC, and it was being logged that way.
+ * Full account of what that cost is in `lib/day.mjs`.
+ *
+ * Re-exported because the dial routes import `etToday` from here.
+ */
 function today(): string {
   return etToday();
 }
-
-/**
- * YYYY-MM-DD on the **America/New_York** wall clock, not UTC.
- *
- * This was `new Date().toISOString()` and that was wrong, in a way that only
- * shows up in the evening and then poisons the most valuable signal in the
- * store. A call placed at 21:00 ET on a Friday is 01:00 UTC Saturday, so the
- * row was written as `2026-08-29 … t=21:00` — a SATURDAY date carrying a
- * FRIDAY-evening ET hour, from the same function call. The dial console's
- * window stays open until 21:00 ET, so every call in the last hour of the day
- * (and the last two, Nov–Mar) landed on the wrong day.
- *
- * That is not cosmetic: `learn.py`'s day-of-week bucket answers "which days
- * convert", and this silently migrated Friday-evening dials into Saturday —
- * a bucket whose published prior is 3%, i.e. the exact hours you would then
- * conclude not to work. It also shifted `next_touch` and `updated` a day early
- * on those same calls.
- *
- * ET is the right clock for this store on the same grounds the calling window
- * uses it: every lead is NJ/NY by the standing footprint gate, so ET IS the
- * called party's day. It stops being correct the moment that footprint changes.
- */
-export function etToday(): string {
-  const p = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/New_York",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(new Date());
-  const g = (t: string) => p.find((x) => x.type === t)?.value ?? "";
-  return `${g("year")}-${g("month")}-${g("day")}`;
-}
+export { etToday };
 
 /** Position of a stage in its pipeline (sourced=0, contacted=1, …). -1 if unknown. */
 function stageIndex(key: PipelineKey, stage: string): number {

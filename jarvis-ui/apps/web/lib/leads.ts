@@ -3,6 +3,7 @@ import path from "path";
 import { getVaultPath } from "./vault";
 import { readDeals } from "./deals";
 import { PIPELINES, type Priority } from "@/config/pipelines";
+import { etToday } from "./day.mjs";
 
 /**
  * Server-side reader for the BMW real-estate lead lists, surfaced into the
@@ -370,7 +371,9 @@ export interface D2dLeadsData {
 export async function getD2dLeads(): Promise<D2dLeadsData> {
   const file = await readDeals("internships");
   const stages = PIPELINES.internships.stages;
-  const todayStr = new Date().toISOString().slice(0, 10);
+  // ET, not UTC - this drives the overdue compare below, and on UTC it flipped
+  // to tomorrow at 20:00 ET. See lib/day.mjs.
+  const todayStr = etToday();
 
   const leads: D2dLead[] = file.deals.map((d) => {
     const st = stages.find((s) => s.key === d.stage);
