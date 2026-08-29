@@ -4,6 +4,16 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-08-28] ingest | Persona-Execution Separation: An Architecture Pattern for Evolving LLM Agents under Execution Audit (arXiv:2608.27427)
+
+- New source page: `pages/sources/2026-08-28-persona-execution-separation-an-architecture-pattern-for-evo.md`
+- New concept stub: `pages/concepts/persona-execution-separation.md` (persona + execution in separate trust domains; contract bridge with DLP + approval matrix + audit; necessity proof that single-domain alternatives rebuild PES at higher coupling cost; Auctus delivery surface #34; paper #108 in JARVIS multi-agent cluster)
+- Updated `pages/concepts/containment-verification.md` (fifth source added; last_updated → 2026-08-28; PES is the structural upstream of containment verification — trust-domain separation determines what reaches the verified boundary)
+- Updated `pages/entities/jarvis.md` (source added to frontmatter)
+- Updated `pages/entities/auctus-systems-and-ops.md` (source added to frontmatter; delivery surface #34)
+- Updated `index.md` (new source row at top of Sources; new concept row in Concepts section)
+- Connection check: source → [[jarvis]] (entity, 1 hop) ✓; source → [[auctus-systems-and-ops]] (entity, 1 hop) ✓; [[persona-execution-separation]] → [[jarvis]] (entity, 1 hop) ✓; [[persona-execution-separation]] → [[auctus-systems-and-ops]] (entity, 1 hop) ✓. §4a satisfied. No orphans.
+
 ## [2026-08-28] ingest | Making Clinical Language Models Auditable: CAST (arXiv:2608.27397)
 
 - New source page: `pages/sources/2026-08-28-making-clinical-language-models-auditable-concept-guided-fin.md`

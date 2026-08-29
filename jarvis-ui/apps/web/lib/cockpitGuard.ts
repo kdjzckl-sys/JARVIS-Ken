@@ -56,9 +56,24 @@ export function requireCockpitRequest(req: Request): NextResponse | null {
     return forbidden();
   }
 
-  const allowed = process.env.JARVIS_COCKPIT_ORIGIN || "";
-  if (allowed) {
-    return origin === allowed ? null : forbidden();
+  // JARVIS_COCKPIT_ORIGIN accepts a COMMA-SEPARATED allowlist, because the
+  // cockpit legitimately has more than one origin: the desk opens it at
+  // http://localhost:3001 and the phone reaches the same server over Tailscale
+  // at http://<box>.<tailnet>.ts.net:8080. Pinned to a single value, every
+  // state-changing POST from the phone 403s — the speed dialer's phone half
+  // could dial but never log an outcome.
+  //
+  // This stays fail-closed and is NOT a relaxation: entries are compared with
+  // exact string equality, there is no wildcard, no suffix match, and no
+  // reflection of the request's own Origin. Adding an origin here is a
+  // deliberate act, and the tailnet is already the auth boundary for this
+  // surface (see docs/phone-tailscale-cockpit-setup.md — Funnel stays off).
+  const allowed = (process.env.JARVIS_COCKPIT_ORIGIN || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (allowed.length > 0) {
+    return allowed.includes(origin) ? null : forbidden();
   }
 
   // No allowlist configured — derive same-origin expectation from Host so the
