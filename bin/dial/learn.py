@@ -263,7 +263,13 @@ def main() -> int:
     print(f"\n  RECOMMEND  days {', '.join(payload['recommend']['days'])}"
           f"  |  hours {', '.join(payload['recommend']['hours'])}"
           f"  ({payload['recommend']['basis']})")
-    print(f"\n  calls carrying an hour stamp: {payload['n_with_hour']} of {total}")
+    learned = payload["n_with_hour"] - payload["n_hour_dropped"]
+    print(f"\n  calls carrying an hour stamp: {payload['n_with_hour']} of {total}"
+          f"  ({learned} landed in an hour bucket)")
+    if payload["n_hour_dropped"]:
+        print("  WARNING  no bucket for hour(s): "
+              + ", ".join(f"{h:02d}:00 (n={n})" for h, n in payload["hours_dropped"].items())
+              + " - those calls taught the hour table nothing")
     return 0
 
 

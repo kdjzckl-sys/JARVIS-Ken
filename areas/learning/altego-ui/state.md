@@ -353,3 +353,49 @@ no horizontal overflow**, `server/check-html-js.mjs` clean. Evidence:
 untouched — it is on the plate now and the plate changed its measure, so look
 at it before deciding. Higher-Self and Brotherhood have no material yet; this
 built one world's register, not three.
+
+## 2026-08-28 — the three open calls, staged
+
+Attacked the three decisions sitting on the reveal rather than adding surface.
+All three are Kenneth's by rule, so the work was to make each decidable by
+looking instead of in the abstract. Decision page:
+`evidence/2026-08-28-reveal-register.html` (renders the real plate, the real
+type, the real engraving; 12 lines side by side; the treatment strip live).
+
+**Copy register — the reframe that matters: this is not a rewrite.** The app
+already ships BOTH registers. `essence` flatters; `shadow_watch` does not, and
+it is good. So the decision is only *which of the two voices you already own
+goes on the payoff screen*, and the twelve proposed lines are each built from
+that archetype's own `shadow_watch` — the locked taxonomy is untouched. The
+corpus evidence is one-sided and was already corroborated three times (ferrari
+07-28, maybach 07-29, the GUIDb sweep 08-25); the shipped Sovereign line ends
+"people feel safer when you arrive", which is exactly the encouragement the
+223-screen Character Intro corpus never does.
+
+**Shadow cast — the question had a third answer.** Framed as own-cast vs
+type-only; the right answer is neither. The shadow takes the archetype's OWN
+portrait, treated in CSS. Tested four treatments on the real `sovereign.jpg`:
+hue-rotate goes blood-red (off-palette, reject), invert destroys the void
+(reject), and two drained variants work — **D (`grayscale(.85) contrast(1.22)
+brightness(.52)`) recommended**, A as the conservative pick. It is also the
+only option that says the true thing: the shadow is what you collapse *into*,
+not a thirteenth character. Zero generation, zero new cast collisions, and no
+twelve more irreproducible images out of a generator with no seed (ui-0044).
+
+Found while looking: `#arch-deep-shadow` has **no `.arch-portrait` element**
+while both sibling cards do, and the app carries CSS for
+`.shadow-card .arch-portrait` that can never match. The surface reads as
+unfinished rather than as a decision, which is probably why the question kept
+getting re-asked.
+
+**Essence rhythm — the stored fix is stale on two counts, and the item is
+downstream of the copy register.** `clamp(16px, 2.2vw, 21px)` was measured
+against the pre-plate column; on the plate 21px still wraps to three. And the
+"2 lines → 3" premise was desktop-only: re-measured live, on PHONE the shipped
+line is **four** lines at the 18px it ships at, and two is unreachable down to
+14px. Desktop needs 19px for two — a 21% cut off the payoff line to treat a
+symptom. The lever is sentence length: 21 words shipped vs 19 proposed takes
+phone 4 → 3 at the shipped size, and all twelve proposed lines land on 3, which
+the ragged shipped set never did (ui-0045). **Recommendation: touch no type.**
+
+Nothing applied. All three staged.
