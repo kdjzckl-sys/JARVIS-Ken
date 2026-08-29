@@ -157,6 +157,23 @@ export interface QueueOptions {
   callbacksOnly?: boolean;
   /** Include company-owned offices. Off by default — see the exclusion note. */
   includeCorporate?: boolean;
+  /**
+   * Which stages are in view.
+   *
+   * `"cold"` (default) is the WORK ORDER and the historical behaviour: sourced
+   * and contacted only. A lead at `replied` or past it is in a human
+   * conversation Lambo owns, and opening a cold call on them would be wrong —
+   * that guard is load-bearing and stays the default for every existing caller.
+   *
+   * `"all"` is BROWSING, not a bigger cold list. It reaches every stage so the
+   * phone can show "who is at Meeting" and return a call. Everything else that
+   * excludes a lead — DNC, disqualified, `enterprise:` source, corporate
+   * segment, no phone — still applies identically, so a count shown against a
+   * stage is always exactly the rows that stage will render.
+   */
+  stageScope?: "cold" | "all";
+  /** Restrict to one stage key. Implies the stage is in view. */
+  stage?: string;
   limit?: number;
 }
 
@@ -213,7 +230,10 @@ export function buildQueue(
 
     const idx = stageIndex.get(deal.stage);
     if (idx === undefined) continue;
-    if (idx >= repliedIdx) continue; // replied+ is lambo's, not a cold dial
+    // replied+ is lambo's, not a cold dial. Relaxed ONLY for an explicit
+    // browse (`stageScope: "all"`), never for the default work order.
+    if (opts.stageScope !== "all" && idx >= repliedIdx) continue;
+    if (opts.stage && deal.stage !== opts.stage) continue;
 
     const attempts = attemptsById.get(deal.id) ?? 0;
     if (opts.freshOnly && attempts > 0) continue;
@@ -291,6 +311,38 @@ export const DISPOSITIONS: Disposition[] = [
 ];
 
 export const DISPOSITION_BY_KEY = new Map(DISPOSITIONS.map((d) => [d.key, d]));
+
+/* ──────────────────────────── stage views (phone) ─────────────────────────── */
+
+export interface StageView {
+  key: string;
+  label: string;
+  /**
+   * True for sourced/contacted: a cold opener is appropriate.
+   *
+   * False from `replied` on. Those leads are reachable and worth calling BACK —
+   * that is the whole reason the phone can see them — but they are not cold
+   * list, and the UI says so rather than letting the distinction quietly rot.
+   */
+  cold: boolean;
+}
+
+/**
+ * Every Auctus stage, in funnel order, tagged with whether it is cold-dialable.
+ *
+ * Derived from `PIPELINES.auctus.stages` rather than retyped, so a stage added
+ * to the pipeline config appears on the phone without a second edit — and, more
+ * to the point, cannot silently go MISSING from it.
+ */
+export const STAGE_VIEWS: StageView[] = (() => {
+  const stages = PIPELINES.auctus.stages;
+  const repliedIdx = stages.findIndex((s) => s.key === "replied");
+  return stages.map((s, i) => ({
+    key: s.key,
+    label: s.label,
+    cold: repliedIdx === -1 ? i < 2 : i < repliedIdx,
+  }));
+})();
 
 /** YYYY-MM-DD, n days from `from`. */
 export function addDays(from: string, days: number): string {

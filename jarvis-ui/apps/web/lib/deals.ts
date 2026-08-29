@@ -773,7 +773,27 @@ export async function logCall(
   if (!deal) return null;
 
   const fromStage = deal.stage;
-  const toStage = outcome.stage && outcome.stage !== fromStage ? outcome.stage : "";
+  /**
+   * A dial disposition may ADVANCE a lead or end it, never walk it backwards.
+   *
+   * The dispositions were written for a cold list, where every lead sits at
+   * sourced or contacted and "Conversation -> contacted" is a step forward.
+   * Once the phone can browse past `contacted` and return a call, the same
+   * keypress on a lead at `meeting` would rewrite it to `contacted` — silently
+   * undoing real pipeline progress with one thumb tap, and the log would record
+   * the demotion as if it were the outcome.
+   *
+   * Terminal outcomes (won/lost, i.e. "Not interested" and "Do not call") are
+   * exempt: ending a deal is a legitimate move from ANY stage. Everything else
+   * is clamped to forward-only.
+   */
+  const stageOrder = PIPELINES[key].stages;
+  const idxOf = (k: string) => stageOrder.findIndex((s) => s.key === k);
+  const proposed = outcome.stage && outcome.stage !== fromStage ? outcome.stage : "";
+  const isTerminal = Boolean(proposed && stageOrder.find((s) => s.key === proposed)?.terminal);
+  const wouldRegress =
+    Boolean(proposed) && !isTerminal && idxOf(proposed) >= 0 && idxOf(proposed) < idxOf(fromStage);
+  const toStage = wouldRegress ? "" : proposed;
   const flatNote = (note || "").replace(/\r?\n/g, " · ").trim();
   const detail = [outcome.label, flatNote].filter(Boolean).join(" — ");
 

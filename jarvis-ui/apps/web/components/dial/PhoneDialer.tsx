@@ -39,6 +39,15 @@ interface WindowState {
   reason: string;
 }
 
+/** One row of `/api/dial/stages` — a stage chip and the count it opens onto. */
+interface StageCount {
+  key: string;
+  label: string;
+  /** False from `replied` on: reachable and worth calling back, but not cold. */
+  cold: boolean;
+  count: number;
+}
+
 interface Handoff {
   id: string;
   cursor: number;
@@ -56,6 +65,47 @@ const CONF_STYLE: Record<string, string> = {
   unverified: "bg-slate-500/15 text-slate-300 border-slate-500/30",
 };
 
+/**
+ * One stage chip. Sized for a thumb (44px is the platform minimum for a touch
+ * target and these clear it), not for a mouse.
+ */
+function StageChip({
+  label,
+  count,
+  active,
+  onTap,
+  tone,
+}: {
+  label: string;
+  count: number;
+  active: boolean;
+  onTap: () => void;
+  tone: "cold" | "warm";
+}) {
+  const empty = count === 0;
+  const base = "shrink-0 snap-start rounded-full border px-3 py-2 text-xs whitespace-nowrap";
+  const look = active
+    ? tone === "cold"
+      ? "border-emerald-400/50 bg-emerald-500/15 text-emerald-200"
+      : "border-sky-400/50 bg-sky-500/15 text-sky-200"
+    : empty
+      ? "border-slate-800 bg-slate-900/40 text-slate-600"
+      : "border-slate-700 bg-slate-900 text-slate-300";
+  return (
+    <button
+      type="button"
+      onClick={onTap}
+      // A zero-count stage is shown but not tappable: opening an empty list is
+      // a dead end, and the count is the answer on its own.
+      disabled={empty && !active}
+      aria-pressed={active}
+      className={`${base} ${look}`}
+    >
+      {label} <span className="tabular-nums opacity-70">{count}</span>
+    </button>
+  );
+}
+
 export default function PhoneDialer() {
   const [queue, setQueue] = useState<CallTarget[]>([]);
   const [win, setWin] = useState<WindowState | null>(null);
@@ -71,19 +121,32 @@ export default function PhoneDialer() {
   const [visible, setVisible] = useState(PAGE);
   const [deskId, setDeskId] = useState<string | null>(null);
   const [showSettings, setShowSettings] = useState(false);
+  // null = the cold work order (sourced + contacted), which stays the default
+  // view. A stage key narrows to that stage, reaching past `contacted` too.
+  const [stage, setStage] = useState<string | null>(null);
+  const [stageRows, setStageRows] = useState<StageCount[]>([]);
+  const revisionRef = useRef<string>("");
+  // Mirrors `stage` for the poll effect. Reading state through a ref keeps the
+  // interval out of the dependency array — otherwise every chip tap tears the
+  // timer down and rebuilds it, and the poll clock restarts from zero.
+  const stageRef = useRef<string | null>(null);
 
   const callStartedAt = useRef<Record<string, number>>({});
   const rowRefs = useRef<Record<string, HTMLLIElement | null>>({});
   const sentinel = useRef<HTMLDivElement | null>(null);
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (forStage: string | null) => {
     try {
       // The whole book, so search covers every lead rather than a first page.
-      const res = await fetch("/api/dial/queue?limit=2000", { cache: "no-store" });
+      const q = forStage
+        ? `/api/dial/queue?limit=2000&stage=${encodeURIComponent(forStage)}`
+        : "/api/dial/queue?limit=2000";
+      const res = await fetch(q, { cache: "no-store" });
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || "could not load the queue");
       setQueue(data.queue as CallTarget[]);
       setWin(data.window as WindowState);
+      setErr("");
     } catch (e) {
       setErr((e as Error).message);
     } finally {
@@ -92,20 +155,51 @@ export default function PhoneDialer() {
   }, []);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    stageRef.current = stage;
+    void load(stage);
+  }, [load, stage]);
 
-  // Re-check the calling window every minute so the block engages on its own at
-  // 21:00 rather than only on reload.
+  /**
+   * Track the desk in near real time on a few hundred bytes.
+   *
+   * `/api/dial/stages` carries the per-stage counts, the calling window, and a
+   * `revision` token derived from the mtime+size of deals.json, log.csv and the
+   * enrichment sidecar. Counts and the window refresh on every tick; the
+   * expensive full-book fetch fires ONLY when `revision` actually moves. So
+   * logging a call at the desk re-ranks this list within a few seconds, and an
+   * idle phone costs almost nothing.
+   *
+   * Polling rather than a stream on purpose: this page sleeps in a pocket,
+   * loses the tailnet in an elevator and comes back. A poll recovers from all
+   * of that by itself; a dropped EventSource needs reconnect logic to do the
+   * same job. It also replaces the old 60s window re-check, which existed so
+   * the 21:00 block engages on its own rather than only on reload.
+   */
   useEffect(() => {
-    const t = setInterval(() => {
-      fetch("/api/dial/queue?limit=1", { cache: "no-store" })
-        .then((r) => r.json())
-        .then((d) => d.ok && setWin(d.window))
-        .catch(() => {});
-    }, 60_000);
-    return () => clearInterval(t);
-  }, []);
+    let alive = true;
+    const tick = async () => {
+      try {
+        const res = await fetch("/api/dial/stages", { cache: "no-store" });
+        const data = await res.json();
+        if (!alive || !data.ok) return;
+        setStageRows(data.stages as StageCount[]);
+        setWin(data.window as WindowState);
+        const rev = String(data.revision || "");
+        // First tick just records the token — the initial load already has the
+        // current data, and refetching it here would double every page open.
+        if (revisionRef.current && rev !== revisionRef.current) void load(stageRef.current);
+        revisionRef.current = rev;
+      } catch {
+        /* a dropped poll leaves the last known counts on screen */
+      }
+    };
+    void tick();
+    const t = setInterval(tick, 5_000);
+    return () => {
+      alive = false;
+      clearInterval(t);
+    };
+  }, [load]);
 
   // Follow the desk console: highlight and reveal whatever it is on.
   useEffect(() => {
@@ -197,6 +291,11 @@ export default function PhoneDialer() {
 
   const doneCount = Object.keys(done).length;
   const remaining = queue.length - doneCount;
+  // The cold work order: what the unfiltered view actually holds. Summed from
+  // the same rows the chips count, so "Work order" and the sum of Sourced +
+  // Contacted can never drift apart on screen.
+  const coldTotal = stageRows.filter((s) => s.cold).reduce((n, s) => n + s.count, 0);
+  const activeStage = stage ? stageRows.find((s) => s.key === stage) : null;
 
   if (!loaded) return <div className="p-6 text-sm text-slate-400">Loading the pipeline…</div>;
 
@@ -228,6 +327,48 @@ export default function PhoneDialer() {
           // 16px min or iOS zooms the whole page on focus and never zooms back.
           className="w-full rounded-lg border border-slate-800 bg-slate-900 px-3 py-2 text-[16px] text-slate-100 placeholder:text-slate-600"
         />
+
+        {/*
+          Stage filter. Horizontally scrollable rather than wrapped, so the bar
+          stays one row deep however many stages the pipeline grows — vertical
+          space above the fold is what the call list needs.
+
+          A stage with zero rows is rendered and DISABLED, not hidden: "Proposal
+          0" is information ("nothing has reached proposal"), whereas a chip that
+          silently disappears reads as a broken screen. Counts come straight
+          from the same predicate the list renders, so tapping a chip always
+          opens exactly the number on it.
+        */}
+        <div
+          className="-mx-3 mt-2 flex snap-x gap-1.5 overflow-x-auto px-3 pb-1"
+          style={{ scrollbarWidth: "none" }}
+        >
+          <StageChip
+            label="Work order"
+            count={coldTotal}
+            active={stage === null}
+            onTap={() => setStage(null)}
+            tone="cold"
+          />
+          {stageRows.map((s) => (
+            <StageChip
+              key={s.key}
+              label={s.label}
+              count={s.count}
+              active={stage === s.key}
+              onTap={() => setStage(s.key)}
+              tone={s.cold ? "cold" : "warm"}
+            />
+          ))}
+        </div>
+
+        {stage && !stageRows.find((s) => s.key === stage)?.cold && (
+          <div className="mt-2 rounded border border-sky-500/30 bg-sky-500/10 px-2 py-1 text-[11px] leading-relaxed text-sky-200">
+            {stageRows.find((s) => s.key === stage)?.label} is past the cold list —
+            these are people already in conversation. Call them back; don’t open
+            cold.
+          </div>
+        )}
 
         {win && !win.callable && (
           <div className="mt-2 rounded border border-rose-500/30 bg-rose-500/15 px-2 py-1 text-[11px] text-rose-300">

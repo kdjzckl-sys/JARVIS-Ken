@@ -9,9 +9,17 @@
  *   filter=fresh        never-dialed only
  *   filter=callbacks    previously dialed only
  *   includeCorporate=1  override the company-owned-office exclusion
+ *   scope=all           BROWSE every stage, not just the cold work order
+ *   stage=<key>         one stage only (implies scope=all)
+ *
+ * `scope`/`stage` exist so the phone can answer "show me everyone at Meeting"
+ * and return a call. They do NOT widen the cold list: the default is unchanged,
+ * and every other exclusion (DNC, disqualified, enterprise, corporate, no
+ * phone) applies identically in both scopes — so a stage count is always
+ * exactly the rows that stage renders.
  */
 import { readDealsWithActivity, callAttemptsById, etToday } from "@/lib/deals";
-import { buildQueue, callingWindow, pipelineKeyOrDefault } from "@/lib/dialer";
+import { STAGE_VIEWS, buildQueue, callingWindow, pipelineKeyOrDefault } from "@/lib/dialer";
 import { readEnrichment } from "@/lib/enrichment";
 
 export const dynamic = "force-dynamic";
@@ -33,6 +41,18 @@ export async function GET(req: Request) {
   const limit = Math.min(2000, Math.max(1, Number(url.searchParams.get("limit")) || 40));
   const filter = url.searchParams.get("filter") || "";
   const includeCorporate = url.searchParams.get("includeCorporate") === "1";
+  // An unknown stage key would silently fall through to "no filter" and hand
+  // back the whole book under a label the caller thinks is narrow. Validate it
+  // against the pipeline's own stage list and 400 instead.
+  const stageParam = url.searchParams.get("stage") || "";
+  if (stageParam && !STAGE_VIEWS.some((s) => s.key === stageParam)) {
+    return Response.json(
+      { ok: false, error: `unknown stage "${stageParam}"`, stages: STAGE_VIEWS.map((s) => s.key) },
+      { status: 400 },
+    );
+  }
+  const stageScope: "cold" | "all" =
+    stageParam || url.searchParams.get("scope") === "all" ? "all" : "cold";
 
   try {
     const file = await readDealsWithActivity(key);
@@ -50,14 +70,30 @@ export async function GET(req: Request) {
       freshOnly: filter === "fresh",
       callbacksOnly: filter === "callbacks",
       includeCorporate,
+      stageScope,
+      stage: stageParam || undefined,
       limit,
     }, phones);
 
     // The unfiltered total matters on screen: if the queue is 12 long, the answer
     // to "more calls per hour" is a bigger list, not a faster console.
+    // Unfiltered totals for the CURRENT scope. Two numbers, both real and easy
+    // to conflate: `totalEligible` is the cold work order (687), `totalInScope`
+    // is however many the active stage view can reach. Reported separately so
+    // neither ever stands in for the other on screen.
     const all = buildQueue(file.deals, todayISO(), attempts, { includeCorporate }, phones);
     const totalEligible = all.length;
     const fromEnrichment = all.filter((t) => t.phoneSource === "enrichment").length;
+    const totalInScope =
+      stageScope === "cold" && !stageParam
+        ? totalEligible
+        : buildQueue(
+            file.deals,
+            todayISO(),
+            attempts,
+            { includeCorporate, stageScope, stage: stageParam || undefined },
+            phones,
+          ).length;
 
     return Response.json({
       ok: true,
@@ -66,6 +102,9 @@ export async function GET(req: Request) {
       queue,
       returned: queue.length,
       totalEligible,
+      totalInScope,
+      scope: stageScope,
+      stage: stageParam || null,
       fromEnrichment,
     });
   } catch (err) {
