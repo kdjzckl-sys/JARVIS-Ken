@@ -1,0 +1,43 @@
+{
+  "_comment": [
+    "Verified job-board API tokens. EVERY token here returned HTTP 200 with a jobs array",
+    "when probed on 2026-08-28 — none is guessed. Re-probe with `boards.py probe` before",
+    "adding one; a wrong token 404s silently and looks like 'no openings'.",
+    "",
+    "These are FIRST-PARTY sources. boards-api.greenhouse.io/v1/boards/janestreet IS Jane",
+    "Street's own board, not an aggregator. That matters: ROLE-SPEC forbids aggregators as",
+    "source_url, and these clear that bar.",
+    "",
+    "NOT reachable this way, confirmed by probe: Citadel, Citadel Securities, Two Sigma,",
+    "Bridgewater, SIG, Optiver (token resolves but returns 0 jobs). Those run their own",
+    "portals and still need a manual check — Two Sigma's 10-01 date is on the fall calendar."
+  ],
+  "greenhouse": {
+    "hrttalentcommunity": "Hudson River Trading (talent community)",
+    "janestreet": "Jane Street",
+    "point72": "Point72",
+    "jumptrading": "Jump Trading",
+    "drweng": "DRW",
+    "imc": "IMC Trading",
+    "anthropic": "Anthropic",
+    "databricks": "Databricks",
+    "scaleai": "Scale AI",
+    "stripe": "Stripe",
+    "figma": "Figma",
+    "discord": "Discord",
+    "brex": "Brex",
+    "affirm": "Affirm",
+    "robinhood": "Robinhood"
+  },
+  "ashby": {
+    "openai": "OpenAI",
+    "ramp": "Ramp",
+    "notion": "Notion",
+    "perplexity": "Perplexity",
+    "cursor": "Cursor / Anysphere",
+    "elevenlabs": "ElevenLabs",
+    "linear": "Linear",
+    "vanta": "Vanta"
+  },
+  "lever": {}
+}

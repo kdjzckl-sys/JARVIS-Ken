@@ -45,6 +45,10 @@ The plate gate is not the ship gate - USE THE FULL TOP 36%. The platability top-
 
 # Diegetic framing for Astra.  [answered 2026-08-25 by the same sweep - did not need its own pass. The reveal's missing ingredient is a MATERIAL: in the corpus a name is always a physical object (inked on vellum, painted on a wall) lit by the scene's own light. Alt. Ego's diegetic object is already in the product - THE CHART, as a surface the reveal happens on. See registers.md + ui-0039.]
 
+# Astra's material — the chart plate.  [done 2026-08-28 - the reveal now happens ON a struck plate with the chart face engraved into it; real placements marked from localStorage, nothing drawn when there is no chart. Face size swept 100-172% at two widths and set by measurement (112% base / 136% phone) - the last values showing marks with zero on the type. Marks moved r=66 -> r=87 onto the outer graduation band. Fixed a latent `justify-content:center` overflow bug that was clipping the sigil to -107px, unreachable. See state.md 2026-08-28.]
+
+Higher-Self and Brotherhood have no material yet. Astra now has one; lock 2 asks for THREE distinct worlds, and a single world with a register is not the lock. Higher-Self's object is the Field Map (already in the app, under-used per registers.md); Brotherhood's is unbuilt and is a build problem, not a research one.
+
 Reveal-sequence teardown: Mobbin Flows on result-reveal sequences (personality, health, finance onboarding). Specifically the pacing of anticipation — how long the build, how the payload lands, what is withheld. Note: a direct web sweep for this returned nothing usable; it has to come from watching real flows, not from articles.
 
 ## P2 — technique, once the registers are set

@@ -285,3 +285,71 @@ corpus turns hardest against this brand — coin icons, mascots, plastic green.
 The one restrained example in the sample (Alien Rage: RANK / ONLINE ID / SCORE
 in tabular numerals on near-black, zero ornament) is the proof the serious
 version exists and is rare.
+
+## 2026-08-28 — Astra has a material (the chart plate)
+
+First build against `registers.md` rather than another sweep. The finding it
+acts on: the reveal read as a webpage because the name was type on a dark div,
+and in the whole Character Intro corpus a name is never floating type — it is a
+physical object lit by the scene's own light. Astra's object was already
+answered: **the chart, as a surface the reveal happens ON.**
+
+Shipped into `alt-ego-app.html` (`.reveal-plate`): a struck plate carrying the
+label, name and essence. Bevel lit from the upper left, a hairline engraved
+inner rule, a 14s specular sweep sharing that light direction, and the chart
+face **engraved into** it — the incision is one `drop-shadow(0 1px 0 #000)`
+under the strokes, which is the whole difference between "cut into" and "drawn
+on". The name is struck with a dark lower shadow, a lit upper rim, and the
+existing violet bloom so it stays lit by the scene rather than merely embossed.
+CSS only, no WebGL (lock 3); `prefers-reduced-motion` stills all three
+animations.
+
+`markRevealChart()` engraves the user's **real placements** onto the face.
+Fail-quiet by design: no chart (the public prompt-only path has no birth
+intake) or a torn value → the face keeps its bare house division and draws
+nothing. Verified all three states — 20 nodes with a chart, **0 with none, 0 on
+garbage JSON**, face still visible in each. An empty ring is the honest state;
+inventing placements would put fake astronomy on the one screen whose job is to
+feel true.
+
+**The face size was measured, not chosen.** It has to bleed past every edge or
+it reads as a medallion, but the larger it gets the further the graduation band
+— and the marks with it — falls outside the plate. Swept 100/112/124/136/150/172%
+at 414px and 1036px against two counts, marks-inside-plate and marks-on-type:
+
+| width | 414px inside / on type | 1036px inside / on type |
+|---|---|---|
+| 100% | 10 / 3 | 2 / 0 |
+| 112% | 6 / 2 | **2 / 0** |
+| 124% | 3 / 1 | 1 / 0 |
+| 136% | **2 / 0** | 1 / 0 |
+| 150% | 0 / 0 | 0 / 0 |
+
+Shipped 112% base / 136% phone — the last values that still show marks with
+zero touching the name. Marks also moved from r=66 to **r=87**, onto the outer
+graduation band: at 1036px the face is ~1070px wide and a mid-radius mark
+landed directly on "Sovereign". A real instrument registers at its rim anyway.
+
+**A latent layout bug surfaced and is fixed.** `#reveal` was
+`justify-content: center` on a scrollable flex column. Once content overflows,
+that clips the START and the clipped part is unreachable — `scrollTop` is
+already 0. The plate pushed the screen to 1043px at 414x896 and the sigil sat
+at **-107px with no way to scroll to it**. Now `flex-start` + `margin-block:
+auto` on `.reveal-inner`: centred when there is room, correct when there is not.
+Sigil at +40px. This was latent before the plate; any future content addition
+would have hit it.
+
+The meta row was demoted (border-top/bottom hairlines, no backdrop-blur panel,
+lower fill) because it was reading as a second plate competing with the first —
+Astra shows one truth at a time. **Nothing was removed**, it just stopped
+pretending to be its own object.
+
+Verified in a real browser at 414x896 and 1036x800: **zero clipped text nodes,
+no horizontal overflow**, `server/check-html-js.mjs` clean. Evidence:
+`evidence/2026-08-28-reveal-plate-{414,1036}.png`. Backup:
+`alt-ego-app.html.pre-plate-2026-08-28.bak`.
+
+**Not done / still Kenneth's:** the essence line rhythm (2 vs 3 lines) is
+untouched — it is on the plate now and the plate changed its measure, so look
+at it before deciding. Higher-Self and Brotherhood have no material yet; this
+built one world's register, not three.

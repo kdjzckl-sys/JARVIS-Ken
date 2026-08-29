@@ -1,0 +1,124 @@
+# Kenneth's canonical application answer sheet.
+#
+# WHY THIS EXISTS: every job form asks the same 25 questions. Before this file those
+# answers lived scattered across bin/resume/content.py, .claude/agents/hunter.md,
+# compass.md and memory/ — so each form was a fresh archaeology exercise and the
+# Jane Street submission on 2026-08-28 had its values assembled by hand at the keyboard.
+#
+# RULES
+#  - Every value here is VERIFIED against a repo file. Nothing is inferred.
+#  - `ASK_KENNETH` means only he can answer it. NEVER guess one of these onto a live
+#    form — a wrong work-authorization answer is a false statement on an application.
+#  - `kenneth_only` fields are his to enter personally. Automation must skip them.
+#  - Update this file, not the forms. Drift here becomes drift on every application.
+#
+# Last verified: 2026-08-28
+
+identity:
+  first_name: Kenneth
+  last_name: Lionel
+  full_name: Kenneth Lionel
+  email: lionelke@shu.edu            # bin/resume/content.py CONTACT
+  phone: "917-703-1115"
+  phone_digits: "9177031115"         # some ATS fields reject punctuation
+  phone_country: United States
+  location_city: Hoboken
+  location_state: NJ
+  location_country: United States
+  linkedin: https://linkedin.com/in/kenneth-lionel73
+  pronouns: ASK_KENNETH              # optional on most forms; his call whether to state
+  website: ASK_KENNETH               # no public portfolio/repo confirmed to exist yet
+
+education:
+  school: Seton Hall University      # exact string that matched HRT's Greenhouse typeahead
+  college: Stillman School of Business
+  degree: Bachelor's Degree          # exact Greenhouse dropdown value
+  degree_full: Bachelor of Science
+  major: Mathematical Finance
+  discipline_fallback: Mathematics   # ATS taxonomies rarely carry "Mathematical Finance"
+  gpa: "3.9"
+  gpa_scale: "4.0"
+  expected_graduation_month: May
+  expected_graduation_year: "2029"
+  class_year: "2029"
+  # THE FIELD THAT KILLS BOARDS. Recompute this every fall — see ROLE-SPEC class-year table.
+  academic_year_fall_2026: rising sophomore (entering sophomore year)
+
+eligibility:
+  # NONE OF THESE ARE INFERABLE. A wrong answer here is a false statement, not a typo.
+  work_authorization: ASK_KENNETH        # authorized to work in the US without sponsorship?
+  requires_sponsorship_now: ASK_KENNETH
+  requires_sponsorship_future: ASK_KENNETH
+  date_of_birth: kenneth_only            # some banking portals require it
+  # Self-identification — EEO race/ethnicity, gender, veteran status, disability.
+  # Legally voluntary, personal, and never automation's to answer.
+  self_identification: kenneth_only
+  # HRT's Greenhouse form files Inside HRT under "DEI Student Programs". Whether to opt
+  # into a DEI-labeled list is his decision, recorded here once he makes it.
+  dei_program_lists: ASK_KENNETH
+
+preferences:
+  office_location_primary: New York
+  office_location_secondary: New Jersey
+  remote_ok: true
+  target_roles: S&T, asset management, equity research, AI/startup, VC fellowship, corp dev
+  # The Dorm Room Fund gate that has blocked the apply queue since 08-24.
+  hours_per_week_available: ASK_KENNETH
+  earliest_start_date: ASK_KENNETH
+  willing_to_relocate: ASK_KENNETH
+
+resume:
+  directory: C:\Users\lionelke\Downloads\resume-2026-08
+  # Pick by lane. Regenerate with bin/resume/make_all.py — never hand-edit a .docx.
+  variants:
+    default: Lionel, Kenneth Resume - MASTER.pdf
+    s-and-t: Lionel, Kenneth Resume - MARKETS S&T.pdf
+    corp-dev: Lionel, Kenneth Resume - IB M&A.pdf
+    pe-vc: Lionel, Kenneth Resume - IB M&A.pdf
+    ai: Lionel, Kenneth Resume - AI FOUNDER.pdf
+    founder-edge: Lionel, Kenneth Resume - AI FOUNDER.pdf
+    sales: Lionel, Kenneth Resume - MASTER.pdf
+  # Gate before any attach: bin/resume/ats_check.py must exit 0.
+  ats_verified: 2026-08-28
+
+# Reusable free-text. Every claim traces to the resume or the hunter profile table.
+# Role-specific answers ("why us", "why this role") are NOT here — hunter writes those
+# per posting. These are the ones that repeat verbatim across forms.
+blurbs:
+  one_liner: >-
+    Rising sophomore at Seton Hall in Mathematical Finance (3.9) who runs an AI consulting
+    practice with live clients and has shipped production software end to end.
+
+  short_pitch: >-
+    Rising sophomore at Seton Hall in Mathematical Finance (3.9). I run Auctus Systems & Ops,
+    an AI consulting practice with live clients, and I've architected and shipped a full-stack
+    AI platform end to end. I also sourced M&A deals as an investment banking intern at
+    Acquisition Network.
+
+  # Submitted verbatim to Jane Street Bridge 2026-08-28 with a closing line about the
+  # Strategy and Product track. Swap the last sentence per employer.
+  builder_angle: >-
+    I build production software rather than talk about it — a multi-agent sourcing and
+    verification pipeline on Next.js, Node and Postgres that has produced 860+ verified
+    targets, plus an identity-intelligence platform in beta.
+
+  markets_angle: >-
+    I want to understand how markets actually clear before the internship cycle opens for
+    my class, and I'd rather learn it from people doing it than from a textbook.
+
+submitted:
+  # Append-only. Hunter reads this so the board stops reporting 0 submissions.
+  - employer: Jane Street
+    program: Bridge (notification list)
+    date: 2026-08-28
+    channel: Google Form
+    resume_attached: false
+    note: >-
+      Region New York (Americas), Undergraduate, grad year 2029. NY track is Strategy and
+      Product; Institutional Sales and Trading is London only.
+
+in_flight:
+  - employer: Hudson River Trading
+    program: Campus Talent Community (Greenhouse)
+    status: half-filled in browser, NOT submitted
+    blocked_on: resume attach (needs a human click) + dei_program_lists decision
