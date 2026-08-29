@@ -621,7 +621,14 @@ textarea.nx-input { height: auto; padding: 8px 11px; line-height: 1.55; resize: 
    Sticky header, no zebra. Zebra striping encodes nothing and halves the
    contrast of every other row; a hairline and a hover state do the same job
    without spending colour. */
-.nx-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+/* `table-layout: fixed` is required, not stylistic. These tables carry prose
+   from the agents' files — a seat can be a full sentence — and under auto
+   layout that content sets the column width, widening the table past the
+   viewport and pushing the right-hand columns off screen entirely. Fixed
+   layout makes the declared widths authoritative and lets the cell truncate.
+   Every table using this class must state its widths (a colgroup, or th
+   widths) — under fixed layout an unsized set of columns divides evenly. */
+.nx-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
 .nx-table thead th {
   position: sticky;
   top: 0;

@@ -100,6 +100,54 @@ def probe_port(port):
             % (port, type(e).__name__))
 
 
+# Page targets that are safe to close because they hold no user state. Nothing else is
+# ever closed — see close_blank_tabs.
+BLANK_URLS = ("chrome://newtab/", "chrome://new-tab-page/", "about:blank", "")
+
+
+def cdp_targets(port):
+    import json as _json
+    try:
+        raw = urllib.request.urlopen("http://127.0.0.1:%d/json/list" % port, timeout=8).read()
+        return _json.loads(raw.decode("utf-8", "replace"))
+    except Exception:
+        return []
+
+
+def close_blank_tabs(port):
+    """Close ONLY empty new-tab pages, and report what was closed.
+
+    WHY THIS EXISTS (observed 2026-08-28). `connect_over_cdp` completed its websocket
+    handshake and then hung indefinitely — no error, no output — twice in a row, while an
+    open `chrome://newtab/` PAGE target was present alongside the omnibox-popup browser_ui
+    targets. Closing that page target made connect succeed instantly. Playwright auto-attaches
+    to every target, so one that never answers stalls the whole handshake.
+
+    STATED HONESTLY: the exact trigger is NOT fully pinned down. Re-opening chrome://newtab/
+    afterwards did not reproduce the hang, so the newtab page alone is not sufficient — some
+    additional omnibox state was involved. What is established is that the hang happened, that
+    closing the chrome:// page target cleared it, and that the real defect is an UNBOUNDED
+    wait. The bounded timeout at the call site is the actual fix; this function is the
+    cheap recovery step between retries.
+
+    A new-tab page holds nothing the operator can lose. Real pages are NEVER touched.
+
+    The URL must be in BLANK_URLS exactly."""
+    closed = []
+    for t in cdp_targets(port):
+        if t.get("type") != "page":
+            continue
+        if (t.get("url") or "") not in BLANK_URLS:
+            continue
+        try:
+            urllib.request.urlopen(
+                "http://127.0.0.1:%d/json/close/%s" % (port, t["id"]), timeout=8).read()
+            closed.append(t.get("url") or "(blank)")
+        except Exception:
+            pass
+    return closed
+
+
 def all_pages(browser):
     out = []
     for ctx in browser.contexts:
@@ -316,24 +364,37 @@ def run(args):
             "chrome-debug.ps1 already started." % sys.executable)
 
     with sync_playwright() as p:
-        # Playwright's node driver occasionally dies on handshake with "Connection closed
-        # while reading from the driver" when two runs start back to back. Observed once
-        # on 2026-08-28 and it succeeded immediately on retry, so it is a startup race,
-        # not a real failure — retry rather than showing the operator a stack trace.
+        # ALWAYS pass an explicit timeout. Without one this call hangs indefinitely with
+        # zero output when a dead target is attached (see close_blank_tabs) — the operator
+        # just watches a frozen terminal. A bounded failure with a diagnostic beats that.
+        #
+        # Two distinct failures were observed on 2026-08-28 and both are retried here:
+        #   - "Connection closed while reading from the driver" — node driver startup race
+        #     when two runs begin back to back; succeeded immediately on retry.
+        #   - a hang past the websocket connect — a chrome://newtab/ page target that never
+        #     answers auto-attach. Closing it fixes it, so we do that between attempts.
         browser = None
         for attempt in (1, 2, 3):
             try:
-                browser = p.chromium.connect_over_cdp("http://127.0.0.1:%d" % args.port)
+                browser = p.chromium.connect_over_cdp(
+                    "http://127.0.0.1:%d" % args.port, timeout=20000)
                 break
             except Exception as e:
                 if attempt == 3:
+                    stuck = ["%s | %s" % (t.get("type"), (t.get("url") or "")[:70])
+                             for t in cdp_targets(args.port)]
                     raise SystemExit(
                         "Playwright could not attach to Chrome on 127.0.0.1:%d after 3 "
-                        "tries.\nLast error: %s: %s\nThe debug port answered, so Chrome is "
-                        "up — this is the Playwright driver, not the browser."
-                        % (args.port, type(e).__name__, str(e).splitlines()[0][:160]))
-                print("driver handshake failed (attempt %d), retrying: %s"
-                      % (attempt, type(e).__name__))
+                        "tries.\nLast error: %s: %s\n\nThe debug port answers, so Chrome is "
+                        "up — this is the CDP attach, not the browser.\nOpen targets:\n  %s\n\n"
+                        "A target that never answers auto-attach stalls the handshake. Close "
+                        "extra\ntabs in the debug Chrome and re-run."
+                        % (args.port, type(e).__name__, str(e).splitlines()[0][:160],
+                           "\n  ".join(stuck) or "(none)"))
+                print("CDP attach failed (attempt %d): %s" % (attempt, type(e).__name__))
+                gone = close_blank_tabs(args.port)
+                if gone:
+                    print("  closed idle new-tab target(s): %s" % ", ".join(gone))
                 time.sleep(1.5)
         try:
             page = pick_page(browser, args.url_contains)

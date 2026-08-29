@@ -109,6 +109,15 @@ export function ContactsView({
                 </div>
 
                 <table className="nx-table">
+                  {/* Widths live here rather than on the (screen-reader-only)
+                      header cells: a `sr-only` th has no rendered box, so under
+                      fixed layout it contributes no width. */}
+                  <colgroup>
+                    <col style={{ width: "26%" }} />
+                    <col />
+                    <col style={{ width: 118 }} />
+                    <col style={{ width: 210 }} />
+                  </colgroup>
                   <thead className="sr-only">
                     <tr>
                       <th scope="col">Contact</th>
@@ -125,7 +134,7 @@ export function ContactsView({
                       const hits = referrals[c.slug] ?? [];
                       return (
                         <tr key={c.slug}>
-                          <td style={{ width: "26%" }}>
+                          <td>
                             <button
                               type="button"
                               onClick={() => onOpen(c.slug)}
@@ -143,7 +152,7 @@ export function ContactsView({
                               {c.role || c.gate.seat || "—"}
                             </span>
                           </td>
-                          <td style={{ width: 118 }}>
+                          <td>
                             <span
                               className="nx-num block"
                               style={{ color: late ? "var(--nx-danger)" : "var(--nx-fg-2)" }}
@@ -152,7 +161,7 @@ export function ContactsView({
                             </span>
                             {c.due.target && <span className="nx-mono block">{c.due.target}</span>}
                           </td>
-                          <td style={{ width: 210 }}>
+                          <td>
                             <div className="flex flex-wrap gap-1.5">
                               {c.blockedBy && (
                                 <Badge tone="danger" title={c.blockedBy}>
