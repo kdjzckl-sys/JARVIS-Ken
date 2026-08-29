@@ -3,7 +3,7 @@ title: EvalSafetyGap Framework
 type: concept
 created: 2026-08-04
 last_updated: 2026-08-25
-sources: [2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search, 2026-08-19-every-picture-tells-a-dangerous-story-memory-augmented-multi, 2026-08-24-no-pun-intended-plausible-unknown-names-for-person-centred-l, 2026-08-25-activation-steering-for-aligned-open-ended-generation-withou, 2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro, 2026-08-27-the-rat-a-unified-bayesian-model-for-rag-evaluation, 2026-08-27-when-do-supervised-uq-ensembles-improve-llm-hallucination-de]
+sources: [2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search, 2026-08-19-every-picture-tells-a-dangerous-story-memory-augmented-multi, 2026-08-24-no-pun-intended-plausible-unknown-names-for-person-centred-l, 2026-08-25-activation-steering-for-aligned-open-ended-generation-withou, 2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro, 2026-08-27-the-rat-a-unified-bayesian-model-for-rag-evaluation, 2026-08-27-when-do-supervised-uq-ensembles-improve-llm-hallucination-de, 2026-08-28-beyond-f1-evaluating-coverage-and-failure-recovery-in-ai-mod]
 tags: [ai-evaluation, alignment, benchmarking, safety, goodhart, proxy-target-divergence]
 status: stub
 last_updated: 2026-08-27
