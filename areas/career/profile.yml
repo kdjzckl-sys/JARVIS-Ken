@@ -63,7 +63,10 @@ eligibility:
   self_identification: kenneth_only
   # HRT's Greenhouse form files Inside HRT under "DEI Student Programs". Whether to opt
   # into a DEI-labeled list is his decision, recorded here once he makes it.
-  dei_program_lists: ASK_KENNETH
+  # Confirmed by Kenneth 2026-08-28. HRT files Inside HRT under "DEI Student Programs",
+  # so opting in is what actually reaches that list — Early Student Programs covers
+  # Explore HRT, which is gated to 2028 grads and is NOT his.
+  dei_program_lists: opt in
 
 preferences:
   office_location_primary: New York

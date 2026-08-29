@@ -375,7 +375,9 @@ export default function PhoneDialer() {
 
         {win && !win.callable && (
           <div className="mt-2 rounded border border-rose-500/30 bg-rose-500/15 px-2 py-1 text-[11px] text-rose-300">
-            Outside the calling window — {win.reason}
+            {/* `reason` already opens with "Outside the calling window —";
+                prefixing it again printed the phrase twice on screen. */}
+            {win.reason}
           </div>
         )}
         {win?.callable && !win.polite && (
