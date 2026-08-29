@@ -223,6 +223,57 @@ and it was hiding cheaper bugs underneath. Full detail in
 
 ---
 
+### 2026-08-28 — the lane fired, and the first call landed on the wrong day
+
+**The console placed its first real call.** `The Agency Rutherford`, 21:00 ET,
+`no-answer`, `via /dial` — the first `call` row in a log that had carried 1,020
+rows and zero of them. The `/dial/phone` handoff also published a real session
+(`source:"phone"`), so the two-screen path is verified end to end, not just
+server-side.
+
+**One dial, and it exposed two defects that would have compounded silently.**
+
+**1. Date in UTC, time in ET, from the same write.** `today()` in `lib/deals.ts`
+was `new Date().toISOString().slice(0,10)` while the `t=HH:MM` stamp beside it
+was ET. At 21:00 ET on a Friday, UTC is already Saturday, so the row read
+`2026-08-29 … t=21:00` — a Saturday date carrying a Friday-evening hour. The
+calling window stays open until 21:00 ET, so **every call in the last hour of the
+day** (the last two, Nov–Mar) was filed on the wrong day.
+
+That is not cosmetic. Day-of-week is one of the five things the learning layer
+exists to answer, and this migrated Friday-evening dials into Saturday — whose
+published prior is 3%, i.e. it would eventually recommend against the exact hours
+being worked. It also moved `next_touch` and `updated` a day early on those same
+calls. Fixed by making the store's clock ET (`etToday()`), on the same grounds
+the calling window already uses ET: every lead is NJ/NY by the footprint gate, so
+ET *is* the called party's day. Verified across the EDT/EST boundary and at ET
+midnight.
+
+**2. No bucket for hour 21, and the loss was silent.** `HOUR_PRIOR` ran 08–20,
+but the stamp is written when a call is **logged**, not placed — a call opened at
+20:55 is dispositioned at 21:0x. So the only real data point fell out of the hour
+histogram entirely, while the footer still reported "1 of 1 calls carrying an
+hour stamp." The report contradicted itself and read as fully covered. Added the
+21:00 bucket, and out-of-range hours are now counted and printed as a warning
+instead of absorbed.
+
+After both fixes the call lands on **Fri** and in **21:00**, where it happened.
+The corrupted row and the two dates it wrote into `deals.json` were corrected in
+place (byte-level, validated before write — no JSON round-trip); with n=1 the
+alternative was letting the entire tape say "Saturday."
+
+**The lesson generalizes past this lane:** a timestamp assembled from two clocks
+is wrong in a window too narrow to notice — here, only the last hour of the
+calling day. The same `toISOString()` pattern still sits in `lib/kpis.ts`,
+`lib/leads.ts`, `lib/goalsWrite.ts`, `lib/performance.ts` and `lib/playground.ts`.
+Those tolerate it today (7-day cutoffs, not hour-of-day arithmetic) — but any of
+them that starts learning from time-of-day inherits this bug.
+
+**Still true:** the queue is 687 (34 from the bosch sidecar), and one logged call
+means every bucket in `learn.py` remains prior-dominated. The join from log to
+lead is now confirmed live rather than by construction — `?filter=callbacks`
+returns `the-agency-rutherford` with `attemptsLogged: 1`.
+
 ## Sources
 
 - [PhoneBurner — power dialer / how it works](https://www.phoneburner.com/power-dialer) (bridge model, ~80 dials/hr, one line at a time)

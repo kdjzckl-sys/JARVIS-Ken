@@ -57,6 +57,13 @@ export function Worklist({
     refs.current[id]?.focus();
   };
 
+  /** Slugs that own more than one row in the CURRENT list. */
+  const dupSlugs = (() => {
+    const seen = new Map<string, number>();
+    for (const i of items) seen.set(i.contact.slug, (seen.get(i.contact.slug) ?? 0) + 1);
+    return new Set([...seen].filter(([, n]) => n > 1).map(([slug]) => slug));
+  })();
+
   const onKeyDown = (e: React.KeyboardEvent) => {
     let handled = true;
     if (e.key === "ArrowDown" || e.key === "j") move(1);
@@ -140,6 +147,17 @@ export function Worklist({
         >
           {items.map((item) => {
             const on = item.id === selectedId;
+            /**
+             * A contact with two undecided drafts produced two rows that were
+             * character-for-character identical — Emily Wood rendered three
+             * times with nothing to choose between them, so the only way to see
+             * which was which was to click each one and read the pane.
+             *
+             * The discriminator is the send date, falling back to the draft's
+             * ordinal. Deliberately not the draft's own heading: those run to a
+             * full sentence and would swamp the row.
+             */
+            const sibling = dupSlugs.has(item.contact.slug);
             const late = item.days !== null && item.days < 0;
             const meta = laneMeta(item.contact.lane);
             const blocked = item.draft !== null && !item.draft.quality.ok;
@@ -173,6 +191,9 @@ export function Worklist({
                 <div className="mt-0.5 flex items-baseline justify-between gap-3">
                   <span className="nw-meta truncate" style={{ color: "var(--nw-mute)" }}>
                     {meta.label} · {item.contact.firm || item.contact.role || "no firm on file"}
+                    {sibling
+                      ? ` · ${item.draft?.sendDate || `draft ${item.draftIndex + 1}`}`
+                      : ""}
                   </span>
                   <span
                     className="nw-label shrink-0"

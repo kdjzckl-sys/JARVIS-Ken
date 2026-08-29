@@ -12,12 +12,13 @@ import type { ReactNode } from "react";
  * hierarchy comes from position and space, which is free and does not compete.
  */
 
-/** A section head: an uppercase mono label, a count, and the governing rule. */
+/** A section head: a small uppercase label, a count, and the governing rule. */
 export function Head({
   label,
   count,
   rule,
   right,
+  plain = false,
 }: {
   label: string;
   /** The number this section is about. Rendered tabular, beside the label. */
@@ -25,11 +26,21 @@ export function Head({
   /** The rule or definition that makes the section mean something. */
   rule?: string;
   right?: ReactNode;
+  /**
+   * The label is PROSE FROM A FILE, not a section name — render it as a name
+   * rather than an uppercase eyebrow.
+   *
+   * A draft's heading is written by extro and runs to a full sentence
+   * ("Draft — first touch — THE SEND (was “Variant B”; promoted to
+   * primary 2026-08-27)"). Set in the eyebrow style it became the loudest line
+   * on the pane, in caps, above the message it was only labelling.
+   */
+  plain?: boolean;
 }) {
   return (
     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pb-2">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h2 className="nw-label">{label}</h2>
+        <h2 className={plain ? "nw-name" : "nw-label"}>{label}</h2>
         {count !== undefined && (
           <span className="nw-meta" style={{ color: "var(--nw-ink)" }}>
             {count}

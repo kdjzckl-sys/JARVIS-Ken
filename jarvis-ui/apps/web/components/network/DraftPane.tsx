@@ -140,6 +140,7 @@ export function DraftPane({
       ) : (
         <div className="mt-3">
           <Head
+            plain
             label={d.label}
             rule={`${CHANNEL_LABEL[d.channel] ?? d.channel}${d.sendDate ? ` · send ${d.sendDate}` : ""}`}
             right={
@@ -231,8 +232,12 @@ export function DraftPane({
             </>
           ) : (
             <div className="mt-3">
-              <div className="nw-label mb-2">
-                yes appends one line to draft-queue.jsonl. it never sends.
+              {/* Said in Kenneth's words, at the moment of the click, and not
+                  in caps. The old line named the file the queue lives in, which
+                  answers a question he is not asking while deciding whether to
+                  send a message to a person. */}
+              <div className="nw-body mb-2" style={{ color: "var(--nw-mute)" }}>
+                Queue it saves this message to send by hand. Nothing goes out from here.
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <input
