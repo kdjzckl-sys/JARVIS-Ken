@@ -372,22 +372,40 @@ body {
   font-feature-settings: "tnum" 1, "cv05" 1;
 }
 
-/* The type scale, as five named steps. Anything on this board is one of these. */
+/* The type scale, as five named steps. Anything on this board is one of these.
+   
+   WIDENED 2026-08-28. The five steps used to span 10px to 15px — a five-pixel
+   range for the whole board — so a column heading, a person's name and the
+   message about to go out in Kenneth's name all carried nearly identical
+   weight, and nothing on the screen told the eye where to land. Everything was
+   also mono, which made ordinary nouns ("why them", "evidence") read as machine
+   output rather than as a product.
+
+   The range is now 10.5px to 27px and the two ends are doing real work: the
+   message (`.nw-quote`) is the largest text on the board because it is the
+   thing being read and sent, and mono is now reserved for facts that are
+   actually machine-shaped — dates, counts, character limits, slugs, URLs. */
 .nw-label {                       /* eyebrow / column head */
-  font-family: var(--nw-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--nw-mute);
 }
 .nw-meta {                        /* dates, counts, sources, slugs — machine facts */
   font-family: var(--nw-mono);
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--nw-dim);
 }
-.nw-body { font-size: 12px; line-height: 1.55; color: var(--nw-dim); }
-.nw-name { font-size: 13px; color: var(--nw-ink); }
-.nw-title { font-size: 15px; color: var(--nw-ink); }
+.nw-body { font-size: 13.5px; line-height: 1.6; color: var(--nw-dim); }
+.nw-name { font-size: 15px; font-weight: 500; color: var(--nw-ink); letter-spacing: -0.005em; }
+.nw-title {
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--nw-ink);
+}
 
 /* Rows: hairline-separated, no cards, no shadow, no radius soup. Weight comes
    from type and space; a selected row is marked by a solid left edge, which is
@@ -413,12 +431,18 @@ body {
    not a card competing with its neighbours. */
 .nw-quote {
   white-space: pre-wrap;
-  font-size: 13px;
-  line-height: 1.62;
+  /* The largest text on the board, deliberately. This is the sentence that goes
+     out under Kenneth's name; at 13px it was smaller than most dashboards set
+     their body copy and it sat at the same weight as the evidence list beneath
+     it. Read at arm's length before sending, it needs to be the thing you land
+     on when the pane paints. */
+  font-size: 16.5px;
+  line-height: 1.7;
   color: var(--nw-ink);
   background: var(--nw-well);
-  border-left: 2px solid var(--nw-rule-strong);
-  padding: 12px 14px;
+  border-left: 2px solid var(--nw-sel);
+  padding: 18px 22px;
+  max-width: 64ch;
 }
 
 /* Verdict controls. Text-weight buttons with a hairline; the tone is carried by
@@ -437,7 +461,19 @@ body {
 }
 .nw-btn:hover:not(:disabled) { color: var(--nw-ink); border-color: var(--nw-ink); }
 .nw-btn:disabled { opacity: 0.4; }
-.nw-btn[data-tone="go"]:hover:not(:disabled) { color: var(--nw-ok); border-color: var(--nw-ok); }
+/* THE PRIMARY ACTION IS FILLED. `go` is worn by exactly one control — "queue
+   it" — and it used to be a hairline ghost identical to "reject" and "hold"
+   beside it, so the one button that moves work forward looked like the two that
+   park it. Weight here is not decoration; it is the board naming its own
+   default. */
+.nw-btn[data-tone="go"] {
+  background: var(--nw-sel);
+  border-color: var(--nw-sel);
+  color: #17150f;
+  font-weight: 600;
+  padding: 7px 18px;
+}
+.nw-btn[data-tone="go"]:hover:not(:disabled) { background: #f2c163; border-color: #f2c163; color: #17150f; }
 .nw-btn[data-tone="stop"]:hover:not(:disabled) { color: var(--nw-flag); border-color: var(--nw-flag); }
 
 .nw-input {

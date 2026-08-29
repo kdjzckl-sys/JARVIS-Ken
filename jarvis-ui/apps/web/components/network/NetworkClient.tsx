@@ -51,8 +51,39 @@ export function NetworkClient({
   const busy = useRef(false);
   const lastJson = useRef("");
 
+  const [query, setQuery] = useState("");
+  const [readyOnly, setReadyOnly] = useState(false);
+
   const items = useMemo(() => buildWorklist(snapshot), [snapshot]);
   const counts = useMemo(() => worklistCounts(items), [items]);
+
+  /**
+   * The queue Kenneth is actually looking at.
+   *
+   * Filtering happens HERE rather than inside `Worklist` so the arrow keys, the
+   * "next row after a verdict" fall-through and the rendered list all agree on
+   * what the queue is. Filtered inside the list, a keyboard `move(1)` would walk
+   * to a row that is not on screen.
+   *
+   * `counts` above stays on the UNFILTERED list on purpose — the desk tab is
+   * how much work exists, and a number that shrank when Kenneth typed a name
+   * would misreport the size of the job.
+   */
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return items.filter((i) => {
+      if (readyOnly) {
+        const sendable = i.draft !== null && i.draft.quality.ok && i.contact.canApprove;
+        if (!sendable) return false;
+      }
+      if (!q) return true;
+      return (
+        i.contact.name.toLowerCase().includes(q) ||
+        i.contact.firm.toLowerCase().includes(q) ||
+        i.contact.role.toLowerCase().includes(q)
+      );
+    });
+  }, [items, query, readyOnly]);
 
   /**
    * Selection is DERIVED during render, not set in an effect.
@@ -70,11 +101,11 @@ export function NetworkClient({
    *      between.
    */
   const effectiveId = useMemo(() => {
-    if (selectedId && items.some((i) => i.id === selectedId)) return selectedId;
-    return items.length ? items[0].id : null;
-  }, [selectedId, items]);
+    if (selectedId && visible.some((i) => i.id === selectedId)) return selectedId;
+    return visible.length ? visible[0].id : null;
+  }, [selectedId, visible]);
 
-  const selected = items.find((i) => i.id === effectiveId) ?? null;
+  const selected = visible.find((i) => i.id === effectiveId) ?? null;
 
   useEffect(() => {
     let cancelled = false;
@@ -207,9 +238,15 @@ export function NetworkClient({
               {snapshot.today}
             </span>
           </div>
+          {/* The doctrine sentence that used to sit here ("markdown is the
+              source of truth · this board records decisions and queues
+              drafts, it never sends") was a full line of the masthead spent
+              restating an invariant that never changes and that Kenneth
+              already knows. The half that is a live promise — nothing sends
+              from here — is stated at the point of action, above the buttons,
+              where it is a fact about the click he is about to make. */}
           <span className="nw-meta" style={{ color: "var(--nw-mute)" }}>
-            markdown is the source of truth · this board records decisions and queues drafts, it
-            never sends
+            nothing sends from this board
           </span>
         </div>
 
@@ -244,10 +281,15 @@ export function NetworkClient({
               style={{ borderRight: "1px solid var(--nw-rule-strong)" }}
             >
               <Worklist
-                items={items}
+                items={visible}
+                total={items.length}
                 selectedId={effectiveId}
                 onSelect={setSelectedId}
                 lateCount={counts.late}
+                query={query}
+                onQuery={setQuery}
+                readyOnly={readyOnly}
+                onReadyOnly={setReadyOnly}
               />
             </div>
             <div className="min-h-0">

@@ -19,14 +19,25 @@ import type { WorkItem } from "./work";
  */
 export function Worklist({
   items,
+  total,
   selectedId,
   onSelect,
   lateCount,
+  query,
+  onQuery,
+  readyOnly,
+  onReadyOnly,
 }: {
+  /** Already filtered. `total` is the unfiltered count, for the "x of y" head. */
   items: WorkItem[];
+  total: number;
   selectedId: string | null;
   onSelect: (id: string) => void;
   lateCount: number;
+  query: string;
+  onQuery: (v: string) => void;
+  readyOnly: boolean;
+  onReadyOnly: (v: boolean) => void;
 }) {
   const listRef = useRef<HTMLDivElement | null>(null);
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -70,22 +81,52 @@ export function Worklist({
       <div className="shrink-0 px-3 pt-1">
         <Head
           label="worklist"
-          count={items.length}
+          count={items.length === total ? total : `${items.length} of ${total}`}
           rule={
-            items.length === 0
+            total === 0
               ? undefined
               : lateCount > 0
                 ? `${lateCount} past its touch date`
                 : "nothing is late"
           }
         />
+
+        {/* A SEARCH BOX AND ONE TOGGLE.
+            134 rows with no way to narrow them meant the only way to reach a
+            person was to scroll for them, and the only way to find the work that
+            could actually go out today was to read every row's status. Both are
+            one control each. Deliberately two and not a filter panel: every
+            other axis on this board (lane, priority, channel) is already a
+            column on the extro desk, which is the surface for browsing. This
+            one is for working. */}
+        <div className="mb-2 flex items-center gap-2">
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => onQuery(e.target.value)}
+            placeholder="Find a name or firm"
+            aria-label="Filter the worklist by name or firm"
+            className="nw-input min-w-0 flex-1"
+          />
+          <button
+            type="button"
+            onClick={() => onReadyOnly(!readyOnly)}
+            aria-pressed={readyOnly}
+            title="Only messages that are finished and allowed to go out"
+            className="nw-btn shrink-0"
+            data-tone={readyOnly ? "go" : undefined}
+          >
+            ready
+          </button>
+        </div>
       </div>
 
       {items.length === 0 ? (
         <div className="px-3">
           <Empty>
-            Nothing is due and every parsed draft has a verdict. Work the extro desk for who is
-            drifting toward a ceiling, or the fund desk for what is blocking the pipeline.
+            {total > 0
+              ? "Nothing here matches. Clear the search, or switch “ready” off to see work that is not sendable yet."
+              : "Nothing is due and every parsed draft has a verdict. Work the extro desk for who is drifting toward a ceiling, or the fund desk for what is blocking the pipeline."}
           </Empty>
         </div>
       ) : (
@@ -139,13 +180,18 @@ export function Worklist({
                       color: gated || blocked ? "var(--nw-flag)" : "var(--nw-mute)",
                     }}
                   >
+                    {/* PLAIN WORDS. These read as the board's own jargon
+                        ("gated", "unresearched", "verdict") and each named a
+                        mechanism rather than telling Kenneth what to do about
+                        it. What he needs from a row is whether he can act on
+                        it. */}
                     {gated
-                      ? "gated"
+                      ? "locked"
                       : blocked
-                        ? "unresearched"
+                        ? "not ready"
                         : item.kind === "draft"
-                          ? "verdict"
-                          : "no draft"}
+                          ? "your call"
+                          : "no message"}
                   </span>
                 </div>
 
