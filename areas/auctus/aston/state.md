@@ -104,3 +104,4 @@ One line per run. Format: `YYYY-MM-DD | <campaign / topic> | platform | angle pi
 - 2026-08-28 05:24 | [Context from JARVIS/wiki/raw/agents/rolls/2026-08-27-auctus-rollup.md]
 ---
 agen | slug: context-from-jarviswikirawagentsrolls2026-08-27
+2026-08-28 | CONSULTANT | AI chief-of-staff for CEOs/founders — positioning + brand research | recommendation: lead acquisition with Territory 2 (The Confrontation), product/retention on Territory 1 (Calm Competence), reserve Territory 3 (Quiet Machinery) for legacy-operator/high-ticket tier | slug: 2026-08-28-ai-chief-of-staff-positioning
