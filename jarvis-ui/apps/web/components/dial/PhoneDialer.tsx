@@ -371,6 +371,36 @@ export default function PhoneDialer() {
         >
           Skip without logging
         </button>
+
+        {/* Save the pipeline into iOS Contacts. Tapping a .vcf in Safari opens
+            the "Add All Contacts" sheet. The point is the RETURN leg: once these
+            are saved, a callback rings as "Auctus · <firm>" instead of an
+            unknown number — and an unknown number gets ignored. */}
+        <details className="rounded-xl border border-slate-800 bg-slate-900/40 p-3">
+          <summary className="text-xs text-slate-400 cursor-pointer">
+            Save these numbers to my phone
+          </summary>
+          <div className="mt-3 space-y-2">
+            <a
+              href="/api/dial/vcard?scope=all"
+              className="block rounded-lg border border-sky-500/30 bg-sky-500/10 py-3 text-center text-sm text-sky-200 active:bg-sky-500/20"
+            >
+              All Auctus contacts
+            </a>
+            <a
+              href="/api/dial/vcard?scope=queue"
+              className="block rounded-lg border border-slate-700 bg-slate-800/60 py-3 text-center text-sm text-slate-200 active:bg-slate-700"
+            >
+              Only what&apos;s dialable now
+            </a>
+            <p className="text-[11px] leading-relaxed text-slate-500">
+              Saves as <span className="text-slate-400">Auctus · Firm Name</span> so
+              a callback shows who it is, and so all of them stay findable — and
+              removable — as one set. Do-not-call and disqualified leads are never
+              included.
+            </p>
+          </div>
+        </details>
       </div>
     </div>
   );

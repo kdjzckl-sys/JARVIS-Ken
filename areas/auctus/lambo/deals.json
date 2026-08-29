@@ -1,6 +1,6 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-08-28",
+  "updated": "2026-08-29",
   "deals": [
     {
       "id": "bond-new-york",
@@ -14830,7 +14830,7 @@
       "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
-      "next_touch": "",
+      "next_touch": "2026-08-31",
       "source": "bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50",
       "priority": null,
       "qual": {
@@ -14852,7 +14852,7 @@
       },
       "notes": "46 Chestnut St, Rutherford 07070. Independently owned franchise office (owner-operated). DATED firm trigger. Bergen=master-light. Net-new vs master. Â· Signal: Launched The Agency's first independently-owned-and-operated NJ office (30+ agents) - new shop building processes in a buyer-rep-mandate year = Deal Desk/Compliance wedge (2025-02-12) Â· src: ROI-NJ + PRWeb + theagencyre.com Â· BMW fit 4 / signal 5 / reach 4 Â· Rutherford, NJ\n\nSpoke to Maria gk email them: justinassociates@theagencyre.com, call back later today. ",
       "created": "2026-06-30",
-      "updated": "2026-08-19"
+      "updated": "2026-08-29"
     },
     {
       "id": "century-21-venture-real-estate",
