@@ -4,6 +4,8 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-08-28] skip | Identifying fake cosmetics using AI — failed web clip (zero body content; HN shell only); cosmetics fraud detection has no wiki entity link and no connection to either venture
+
 ## [2026-08-28] ingest | Beyond F1: Evaluating Coverage and Failure Recovery in AI Model Security Scanners (arXiv:2608.27424)
 
 - New source page: `pages/sources/2026-08-28-beyond-f1-evaluating-coverage-and-failure-recovery-in-ai-mod.md`
