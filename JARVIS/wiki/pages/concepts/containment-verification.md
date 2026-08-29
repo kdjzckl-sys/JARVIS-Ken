@@ -3,9 +3,10 @@ title: Containment Verification
 type: concept
 created: 2026-07-01
 last_updated: 2026-08-24
-sources: [2026-07-01-containment-verification-ai-safety-guarantees-independent-of, 2026-08-04-labguard-grounding-natural-language-laboratory-rules-into-ru, 2026-08-19-efficient-dynamic-shielding-for-parametric-safety-specificat, 2026-08-24-aid-guard-stateful-authorization-for-delegated-agent-effects]
+sources: [2026-07-01-containment-verification-ai-safety-guarantees-independent-of, 2026-08-04-labguard-grounding-natural-language-laboratory-rules-into-ru, 2026-08-19-efficient-dynamic-shielding-for-parametric-safety-specificat, 2026-08-24-aid-guard-stateful-authorization-for-delegated-agent-effects, 2026-08-28-persona-execution-separation-an-architecture-pattern-for-evo]
 tags: [ai-safety, formal-verification, agentic-frameworks]
 status: stub
+last_updated: 2026-08-28
 ---
 
 # Containment Verification

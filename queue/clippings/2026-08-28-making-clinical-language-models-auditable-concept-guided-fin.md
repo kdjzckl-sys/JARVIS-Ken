@@ -2,7 +2,7 @@
 source_id: 2026-08-28-making-clinical-language-models-auditable-concept-guided-fin
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-08-28-making-clinical-language-models-auditable-concept-guided-fin.md
 queued: 2026-08-28 20:16:48
-status: pending
+status: ingested
 ---
 
 # Brief: CAST—Clinical Model Auditability via Artifact Suppression

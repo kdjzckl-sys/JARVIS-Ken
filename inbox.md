@@ -267,3 +267,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-28 19:54] kenny FAILED — no brief filed (cost $0.91, turns=10, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-08-28T19-42-14.log)
 - [2026-08-28 20:04] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-08-28 20:06] clipping ingested (auto): **Beyond F1: Evaluating Coverage and Failure Recovery in AI Model Security Scanners**
+- [2026-08-28 20:16] clipping ingested (auto): **Making Clinical Language Models Auditable: Concept-Guided Fine-Tuning for Robust Prediction**
