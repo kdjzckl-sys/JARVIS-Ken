@@ -10,15 +10,17 @@
  *   filter=callbacks    previously dialed only
  *   includeCorporate=1  override the company-owned-office exclusion
  */
-import { readDealsWithActivity, callAttemptsById } from "@/lib/deals";
+import { readDealsWithActivity, callAttemptsById, etToday } from "@/lib/deals";
 import { buildQueue, callingWindow, pipelineKeyOrDefault } from "@/lib/dialer";
 import { readEnrichment } from "@/lib/enrichment";
 
 export const dynamic = "force-dynamic";
 
-function todayISO(): string {
-  return new Date().toISOString().slice(0, 10);
-}
+// ET, not UTC — this date drives the overdue/staleness half of the work-rank.
+// On UTC it flipped to tomorrow at 20:00 ET, i.e. during the calling window,
+// so a follow-up due today read as overdue mid-session. Same clock as the
+// calling window and as the log's `t=HH:MM` stamp. See `etToday` in lib/deals.
+const todayISO = etToday;
 
 export async function GET(req: Request) {
   const url = new URL(req.url);

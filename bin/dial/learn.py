@@ -77,6 +77,11 @@ MEETING = {"meeting"}
 HOUR_PRIOR = {
     8: 0.10, 9: 0.14, 10: 0.21, 11: 0.20, 12: 0.09, 13: 0.08,
     14: 0.12, 15: 0.14, 16: 0.19, 17: 0.15, 18: 0.08, 19: 0.06, 20: 0.05,
+    # 21:00 exists because the stamp is written when the call is LOGGED, not
+    # when it is placed. The console's hard window is `hour >= 8 && hour < 21`,
+    # so a call opened at 20:55 is dispositioned at 21:0x and lands here. The
+    # first real call ever logged did exactly that and fell off the table.
+    21: 0.04,
 }
 DOW_PRIOR = {  # 0 = Monday
     0: 0.10, 1: 0.16, 2: 0.15, 3: 0.16, 4: 0.08, 5: 0.03, 6: 0.03,
@@ -159,6 +164,7 @@ def main() -> int:
     by_attempt = defaultdict(lambda: {"dials": 0, "connects": 0, "meetings": 0})
     by_disp = defaultdict(int)
     seen_company = defaultdict(int)
+    dropped_hours = defaultdict(int)
 
     for c in calls:
         dow = c["date"].weekday()
@@ -167,6 +173,12 @@ def main() -> int:
         targets = [by_dow[dow]]
         if c["hour"] is not None and c["hour"] in HOUR_PRIOR:
             targets.append(by_hour[c["hour"]])
+        elif c["hour"] is not None:
+            # An hour outside HOUR_PRIOR used to vanish here in silence while the
+            # footer still counted the row as "carrying an hour stamp" — the
+            # report contradicted itself and looked fully covered. Count it, and
+            # say so, so a bucket gap is visible instead of being absorbed.
+            dropped_hours[c["hour"]] += 1
         for tgt in targets:
             tgt["dials"] += 1
             tgt["connects"] += int(connected)
@@ -210,6 +222,10 @@ def main() -> int:
             "basis": best_hours[0]["basis"] if best_hours else "prior",
         },
         "n_with_hour": sum(1 for c in calls if c["hour"] is not None),
+        # Stamped, but outside every bucket -- counted so the coverage line
+        # cannot claim a row was learned from when it was thrown away.
+        "n_hour_dropped": sum(dropped_hours.values()),
+        "hours_dropped": dict(sorted(dropped_hours.items())),
     }
 
     if args.as_json:

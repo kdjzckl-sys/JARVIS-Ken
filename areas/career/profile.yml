@@ -29,6 +29,12 @@ identity:
   pronouns: ASK_KENNETH              # optional on most forms; his call whether to state
   website: ASK_KENNETH               # no public portfolio/repo confirmed to exist yet
 
+documents:
+  # Artifacts forms ask for that are NOT the resume. A missing one here blocks Tier A
+  # auto-submit by rule, which is what happened to Point72 on 2026-08-28.
+  academic_transcript: ASK_KENNETH   # Point72 requires an upload; none exists in the repo.
+                                     # Unofficial PDF from Banner/PirateNet is normally fine.
+
 education:
   school: Seton Hall University      # exact string that matched HRT's Greenhouse typeahead
   college: Stillman School of Business
@@ -46,9 +52,11 @@ education:
 
 eligibility:
   # NONE OF THESE ARE INFERABLE. A wrong answer here is a false statement, not a typo.
-  work_authorization: ASK_KENNETH        # authorized to work in the US without sponsorship?
-  requires_sponsorship_now: ASK_KENNETH
-  requires_sponsorship_future: ASK_KENNETH
+  # Confirmed by Kenneth 2026-08-28. Answers the standard two-part question Yes / No.
+  work_authorization: US citizen or permanent resident - authorized without sponsorship
+  legally_authorized_to_work_us: true
+  requires_sponsorship_now: false
+  requires_sponsorship_future: false
   date_of_birth: kenneth_only            # some banking portals require it
   # Self-identification — EEO race/ethnicity, gender, veteran status, disability.
   # Legally voluntary, personal, and never automation's to answer.
@@ -63,7 +71,7 @@ preferences:
   remote_ok: true
   target_roles: S&T, asset management, equity research, AI/startup, VC fellowship, corp dev
   # The Dorm Room Fund gate that has blocked the apply queue since 08-24.
-  hours_per_week_available: ASK_KENNETH
+  hours_per_week_available: "10-15"      # confirmed 2026-08-28; clears the DRF stated bar
   earliest_start_date: ASK_KENNETH
   willing_to_relocate: ASK_KENNETH
 
@@ -118,7 +126,75 @@ submitted:
       Product; Institutional Sales and Trading is London only.
 
 in_flight:
+  - employer: Point72
+    program: Academy Coffee Chats - Class of 2029 (US)
+    tier: A (event registration, not a job application - stated verbatim on the posting)
+    status: NOT submitted - held by policy
+    blocked_on: academic_transcript missing
+    eligibility_verified: >-
+      "expected graduation date between December 2028 and July 2029" - Kenneth is May 2029,
+      clears it. Posting updated 2026-08-26, first-party Point72 Greenhouse board.
+    url: https://boards.greenhouse.io/point72/jobs/8730093002
+
   - employer: Hudson River Trading
     program: Campus Talent Community (Greenhouse)
     status: half-filled in browser, NOT submitted
     blocked_on: resume attach (needs a human click) + dei_program_lists decision
+
+# ---------------------------------------------------------------------------
+# SUBMIT POLICY — set by Kenneth 2026-08-28: "reversible only".
+#
+# The routing principle is REVERSIBILITY, not importance. A talent-community signup you
+# can unsubscribe from is not the same act as a one-shot application to a firm where
+# extro is trying to route a warm intro. Tier by what happens if it's wrong.
+# ---------------------------------------------------------------------------
+submit_policy:
+  mode: reversible_only
+
+  tier_a_auto_submit:
+    # Fires unattended. No approval, no queue slot. Reported in the digest after the fact.
+    description: Reversible interest signals. Unsubscribing undoes them; they create no
+      candidacy record that can be spent.
+    includes:
+      - talent communities
+      - notification / interest lists
+      - waitlists
+      - coffee chat and info-session registrations
+      - campus event RSVPs
+    must_all_be_true:
+      - no cover letter or personal-position free text is required
+      - the form does not create a scored application for a specific requisition
+      - an unsubscribe or withdraw path exists
+      - every required field resolves from this file without an ASK_KENNETH
+    examples:
+      - Jane Street Bridge (submitted 2026-08-28)
+      - Point72 Academy Coffee Chats - Class of 2029
+      - HRT Campus Talent Community
+
+  tier_b_build_and_hold:
+    # Fully built — packet, reviewer pass, ATS gate, form pre-filled — then HELD.
+    # Kenneth approves from the digest; approval is one click, not a work session.
+    description: Real applications against a specific role. One shot per firm per cycle,
+      so the submit is his.
+    includes:
+      - any application to a named requisition
+      - fellowships and programs with a written application
+      - anything requiring a cover letter or tailored short answers
+
+  tier_c_never_auto:
+    # Structurally excluded. Not a preference — these cannot be done correctly by automation.
+    - account-gated portals requiring signup with a password (Workday, Taleo, iCIMS).
+      Houlihan Lokey is the one currently on the board.
+    - anything requiring EEO self-identification, date of birth, or SSN
+    - free text asserting a personal position Kenneth has not stated
+      (Dorm Room Fund's investment pick is the live example)
+    - >-
+      firms where areas/network/contacts/ holds a live contact and extro has a warm intro
+      in progress — a cold auto-application there burns the better path.
+      Live case — Citigroup Global Markets / dirk-willer.md -> Citi Early Identification.
+    - assessments, HackerRank, one-way video
+
+  digest:
+    # He reads an outcome, not a queue.
+    format: "submitted N / held N / blocked N, with one line each and the reason"
+    holds_expire_after_days: 7   # a hold nobody clears is a miss, so it must surface again

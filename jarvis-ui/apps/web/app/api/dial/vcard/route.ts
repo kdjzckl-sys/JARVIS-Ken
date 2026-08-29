@@ -21,7 +21,7 @@
  *                 disable. The prefix is what makes 600+ work contacts findable
  *                 and bulk-removable later — do not drop it casually.
  */
-import { readDealsWithActivity, callAttemptsById } from "@/lib/deals";
+import { readDealsWithActivity, callAttemptsById, etToday } from "@/lib/deals";
 import {
   buildQueue,
   normalizePhone,
@@ -79,9 +79,9 @@ function card(fields: Array<[string, string]>): string {
   return fields.map(([k, v]) => fold(`${k}:${v}`)).join("\r\n");
 }
 
-function todayISO(): string {
-  return new Date().toISOString().slice(0, 10);
-}
+// ET, not UTC — same clock as the calling window and the log stamp; the card
+// body carries this date. See `etToday` in lib/deals.
+const todayISO = etToday;
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
