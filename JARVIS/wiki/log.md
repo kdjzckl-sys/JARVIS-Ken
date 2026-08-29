@@ -4,6 +4,16 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-08-28] ingest | Beyond F1: Evaluating Coverage and Failure Recovery in AI Model Security Scanners (arXiv:2608.27424)
+
+- New source page: `pages/sources/2026-08-28-beyond-f1-evaluating-coverage-and-failure-recovery-in-ai-mod.md`
+- New concept stub: `pages/concepts/ml-model-security-scanning.md` (coverage vs. conditional accuracy as orthogonal dimensions for ML artifact security scanners; ModelAudit dominates on unconditional detection; Auctus delivery surface #32; founding source)
+- Updated `pages/concepts/eval-safety-gap.md` (ninth source added; ml-model-security-scanning and source connections added; last_updated → 2026-08-28 — supply-chain security as concrete proxy-target divergence instance: "100% F1 at 49.6% coverage" is the sharpest single-number example of Goodhart's law in this wiki)
+- Updated `pages/entities/auctus-systems-and-ops.md` (source added to frontmatter; Auctus delivery surface #32 comment added — ModelAudit for serialized model supply-chain scanning)
+- Updated `pages/entities/jarvis.md` (source added to frontmatter)
+- Updated `index.md` (new source row at top of Sources; new concept row at top of Concepts)
+- Connection check: source → [[auctus-systems-and-ops]] (entity, 1 hop) ✓; source → [[jarvis]] (entity, 1 hop) ✓; [[ml-model-security-scanning]] → [[auctus-systems-and-ops]] (entity, 1 hop) ✓; [[ml-model-security-scanning]] → [[jarvis]] (entity, 1 hop) ✓; [[eval-safety-gap]] → [[auctus-systems-and-ops]] (entity, already confirmed) ✓. §4a satisfied. No orphans.
+
 ## [2026-08-28] ingest | SWE-Prime: Fewer Trajectories, Better Performance (arXiv:2608.27449)
 
 - New source page: `pages/sources/2026-08-28-swe-prime-fewer-trajectories-better-performance.md`

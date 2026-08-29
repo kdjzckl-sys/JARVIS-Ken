@@ -11,6 +11,7 @@ last_updated: 2026-08-28
 
 # Auctus Systems & Ops
 
+<!-- source added 2026-08-28: 2026-08-28-beyond-f1-evaluating-coverage-and-failure-recovery-in-ai-mod (Auctus delivery surface #32 — ML artifact security scanner selection; ModelAudit dominates on unconditional coverage (100%); ModelScan "100% F1" is misleading at 49.6% family coverage; for client builds that load serialized models, scanner choice is a deliverable-quality gate) -->
 <!-- source added 2026-08-28: 2026-08-28-swe-prime-fewer-trajectories-better-performance (Auctus delivery surface #31 — custom LLM fine-tuning for client builds should apply SWE-Prime-style trajectory+segment quality filtering; 10% quality-filtered subset beats full trajectory dataset by up to 24.2% on SWE-Bench; data quality > data volume for SFT) -->
 <!-- source added 2026-08-28: 2026-08-28-redevoagent-automatic-red-teaming-agent-with-experience-driv (Auctus delivery surface #30 — agentic red-teaming with evolving skills required for any multi-agent client build deployed in a tool-execution harness; static jailbreak batteries are insufficient) -->
 <!-- source added 2026-08-27: 2026-08-27-the-rat-a-unified-bayesian-model-for-rag-evaluation (Auctus delivery surface #28 — RAG pipelines in Auctus deliverables must be evaluated with retrieval-success annotations; marginal task-success metrics hide behavioral differences) -->

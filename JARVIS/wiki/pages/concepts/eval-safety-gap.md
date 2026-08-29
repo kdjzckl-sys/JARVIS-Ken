@@ -6,7 +6,7 @@ last_updated: 2026-08-25
 sources: [2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search, 2026-08-19-every-picture-tells-a-dangerous-story-memory-augmented-multi, 2026-08-24-no-pun-intended-plausible-unknown-names-for-person-centred-l, 2026-08-25-activation-steering-for-aligned-open-ended-generation-withou, 2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro, 2026-08-27-the-rat-a-unified-bayesian-model-for-rag-evaluation, 2026-08-27-when-do-supervised-uq-ensembles-improve-llm-hallucination-de, 2026-08-28-beyond-f1-evaluating-coverage-and-failure-recovery-in-ai-mod]
 tags: [ai-evaluation, alignment, benchmarking, safety, goodhart, proxy-target-divergence]
 status: stub
-last_updated: 2026-08-27
+last_updated: 2026-08-28
 ---
 
 
@@ -70,3 +70,5 @@ Dynamic and contamination-resistant benchmarks, pre-specified multi-attempt thre
 - [[2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro]] — sixth source; arXiv:2608.24551v1; FraudBench; financial tabular domain instance: evaluation protocol is the proxy, true adversarial robustness is the target; post-hoc filtering vs. constraint-integrated attack generation produces ~765× difference in feasible adversarial examples under the same perturbation budget; D39 in [[agentic-evaluation]]; paper #101 in JARVIS cluster
 - [[hallucination-detection-uq]] — output-layer detection complement to the EvalSafetyGap framework: supervised UQ ensembles detect the proxy-target failure (hallucination) directly at the LLM output layer without retrieval; 100-label threshold enables practical deployment; D41 in [[agentic-evaluation]]
 - [[2026-08-27-when-do-supervised-uq-ensembles-improve-llm-hallucination-de]] — eighth source; arXiv:2608.24492v1; supervised UQ ensemble outperforms best individual scorer in 30 of 32 settings; 100-label domain-specific threshold for practical gates; sampling-based black-box nearly as effective as full ensemble; paper #103 in JARVIS cluster
+- [[ml-model-security-scanning]] — supply-chain security instance: F1 conditional on coverage is the proxy; unconditional detection rate (coverage × conditional recall) is the true target; ModelScan "100% F1 at 49.6% coverage" is the sharpest single-number example of the proxy-target gap in this wiki; founding source arXiv:2608.27424
+- [[2026-08-28-beyond-f1-evaluating-coverage-and-failure-recovery-in-ai-mod]] — ninth source; arXiv:2608.27424v1; ModelScan vs ModelAudit vs Fickling on 170-artifact corpus; coverage and conditional accuracy are orthogonal; unconditional detection is the true target; paper #107 in JARVIS multi-agent cluster
