@@ -1,29 +1,31 @@
 "use client";
 
 /**
- * The phone half of the speed dialer.
+ * The phone half of the speed dialer — a scrollable LIST of the Auctus numbers.
  *
- * Kenneth dials from his own handset — his number, his caller ID, no telephony
- * vendor and no per-minute cost. So this screen does exactly one job: put the
- * next number under his thumb the second the last call ends, take the outcome
- * in one tap, and load the next. Number -> call -> conversation -> repeat.
+ * v1 was a one-at-a-time wizard: one lead on screen, next/skip, no way to see
+ * what was coming or to reach a specific firm. That is the wrong shape for the
+ * way Kenneth actually works the book — he wants the numbers *there*, in front
+ * of him, and to work down them. So this is a list: every dialable lead, search
+ * across all of them, tap a row to open it, tap CALL to dial from his own
+ * handset, tap an outcome, keep going.
  *
- * On iOS Safari a `tel:` href is native: tapping it opens the dialer with the
- * number filled in, and the call goes out over his own line. No pairing, no
- * account, nothing to register — which is the whole reason this beats every
- * PC-side transport for his use case.
+ * He calls from his own number — no telephony vendor, no per-minute cost. On
+ * iOS Safari a real `<a href="tel:">` opens the native dialer with the number
+ * filled in, so there is nothing to pair and nothing to register.
  *
- * TWO MODES, chosen automatically:
- *   LINKED  — the desk console is driving. This screen mirrors its cursor, so
- *             he reads the script on the big screen and taps CALL on the phone.
- *   SOLO    — no fresh handoff (he walked away from the desk). This screen
- *             drives its own cursor off the same ranked queue.
- * Mode is derived, never a toggle: a setting he has to remember is a setting
- * that will be wrong at the moment it matters.
- *
- * DESIGN CONSTRAINT: every control is thumb-sized and reachable one-handed,
- * because the other hand is holding the phone to his ear. No hotkeys here —
- * that is the desk console's idiom, and it does not survive a touchscreen.
+ * DESIGN NOTES
+ * - Logged rows collapse in place rather than disappearing. Removing a row
+ *   reflows the list under a thumb that is already moving, and the next tap
+ *   lands on the wrong firm.
+ * - Outcomes are ranked, not alphabetical: no-answer and voicemail are ~80% of
+ *   real outcomes, so they are the two big buttons and the other seven live
+ *   behind "More". A nine-button grid treats a 3%-frequency outcome as visually
+ *   equal to a 45% one.
+ * - Rows render in pages of 60 with an IntersectionObserver sentinel. 687 rows
+ *   of live DOM is a visibly janky scroll on a phone.
+ * - The desk handoff still works: when the desk console moves, that row is
+ *   highlighted and scrolled into view. Two screens, no wizard.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cockpitFetch } from "@/lib/cockpitFetch";
@@ -39,19 +41,13 @@ interface WindowState {
 
 interface Handoff {
   id: string;
-  phone: string;
-  title: string;
   cursor: number;
   source: "desk" | "phone";
-  ts: string;
 }
 
-const CONF_HINT: Record<string, string> = {
-  direct: "Direct line — expect the decision-maker.",
-  "main-line": "Main line — plan for a gatekeeper.",
-  guessed: "Unconfirmed number — verify who you reached.",
-  unverified: "Unverified number.",
-};
+/** The two that dominate a cold session, surfaced as primary actions. */
+const PRIMARY = ["no-answer", "voicemail"];
+const PAGE = 60;
 
 const CONF_STYLE: Record<string, string> = {
   direct: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
@@ -63,24 +59,27 @@ const CONF_STYLE: Record<string, string> = {
 export default function PhoneDialer() {
   const [queue, setQueue] = useState<CallTarget[]>([]);
   const [win, setWin] = useState<WindowState | null>(null);
-  const [cursor, setCursor] = useState(0);
-  const [linked, setLinked] = useState(false);
-  const [note, setNote] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState("");
   const [loaded, setLoaded] = useState(false);
-  const [stat, setStat] = useState({ dials: 0, connects: 0 });
-  const callStartedAt = useRef<number | null>(null);
-  // Set when THIS screen moves the cursor. Without it the next poll — which is
-  // reading a handoff written a moment before the advance landed — would drag
-  // the cursor straight back to the lead just dispositioned.
-  const localMoveAt = useRef(0);
+  const [err, setErr] = useState("");
 
-  const current = queue[cursor];
+  const [query, setQuery] = useState("");
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [notes, setNotes] = useState<Record<string, string>>({});
+  const [done, setDone] = useState<Record<string, string>>({}); // id -> disposition label
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [showAllOutcomes, setShowAllOutcomes] = useState(false);
+  const [visible, setVisible] = useState(PAGE);
+  const [deskId, setDeskId] = useState<string | null>(null);
+  const [showSettings, setShowSettings] = useState(false);
 
-  const loadQueue = useCallback(async () => {
+  const callStartedAt = useRef<Record<string, number>>({});
+  const rowRefs = useRef<Record<string, HTMLLIElement | null>>({});
+  const sentinel = useRef<HTMLDivElement | null>(null);
+
+  const load = useCallback(async () => {
     try {
-      const res = await fetch("/api/dial/queue?limit=60", { cache: "no-store" });
+      // The whole book, so search covers every lead rather than a first page.
+      const res = await fetch("/api/dial/queue?limit=2000", { cache: "no-store" });
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || "could not load the queue");
       setQueue(data.queue as CallTarget[]);
@@ -93,11 +92,22 @@ export default function PhoneDialer() {
   }, []);
 
   useEffect(() => {
-    void loadQueue();
-  }, [loadQueue]);
+    void load();
+  }, [load]);
 
-  // Follow the desk. 1s is fast enough that the number is waiting before he
-  // lifts the phone, and slow enough to be free on a file this small.
+  // Re-check the calling window every minute so the block engages on its own at
+  // 21:00 rather than only on reload.
+  useEffect(() => {
+    const t = setInterval(() => {
+      fetch("/api/dial/queue?limit=1", { cache: "no-store" })
+        .then((r) => r.json())
+        .then((d) => d.ok && setWin(d.window))
+        .catch(() => {});
+    }, 60_000);
+    return () => clearInterval(t);
+  }, []);
+
+  // Follow the desk console: highlight and reveal whatever it is on.
   useEffect(() => {
     let alive = true;
     const tick = async () => {
@@ -105,303 +115,328 @@ export default function PhoneDialer() {
         const res = await fetch("/api/dial/session", { cache: "no-store" });
         const data = await res.json();
         if (!alive || !data.ok) return;
-        const fresh = Boolean(data.fresh);
         const h = data.handoff as Handoff | null;
-        setLinked(fresh && h?.source === "desk");
-        // Ignore the desk while a local advance is still settling.
-        if (fresh && h && h.source === "desk" && Date.now() - localMoveAt.current > 2500) {
-          setCursor((c) => (c === h.cursor ? c : h.cursor));
-        }
+        setDeskId(data.fresh && h?.source === "desk" && h.id ? h.id : null);
       } catch {
-        // a dropped poll just means "keep showing the current lead"
+        /* a dropped poll just leaves the list as it is */
       }
     };
     void tick();
-    const t = setInterval(tick, 1000);
+    const t = setInterval(tick, 2000);
     return () => {
       alive = false;
       clearInterval(t);
     };
   }, []);
 
-  // Publish this screen's position when IT is the one driving, so the desk
-  // console follows a phone-side advance instead of diverging.
-  const publish = useCallback(
-    async (idx: number) => {
-      const lead = queue[idx];
-      try {
-        await cockpitFetch("/api/dial/session", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            id: lead?.id ?? "",
-            phone: lead?.phone ?? "",
-            title: lead?.title ?? "",
-            cursor: idx,
-            source: "phone",
-          }),
-        });
-      } catch {
-        // best-effort: a failed publish costs desk sync, not the call
+  useEffect(() => {
+    if (!deskId) return;
+    rowRefs.current[deskId]?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [deskId]);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return queue;
+    const digits = q.replace(/\D/g, "");
+    return queue.filter(
+      (t) =>
+        t.title.toLowerCase().includes(q) ||
+        t.subtitle.toLowerCase().includes(q) ||
+        (digits.length >= 3 && t.phone.includes(digits)),
+    );
+  }, [queue, query]);
+
+  // Grow the rendered window when the sentinel scrolls into view.
+  useEffect(() => {
+    const el = sentinel.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        setVisible((v) => (v >= filtered.length ? v : v + PAGE));
       }
-    },
-    [queue],
-  );
-
-  const advance = useCallback(() => {
-    localMoveAt.current = Date.now();
-    setNote("");
-    callStartedAt.current = null;
-    setCursor((c) => {
-      const next = c + 1;
-      void publish(next);
-      return next;
     });
-  }, [publish]);
+    io.observe(el);
+    return () => io.disconnect();
+  }, [filtered.length]);
 
-  const onCall = useCallback(() => {
-    callStartedAt.current = Date.now();
-  }, []);
+  useEffect(() => setVisible(PAGE), [query]);
 
   const logOutcome = useCallback(
-    async (dispKey: string) => {
-      if (!current || busy) return;
+    async (lead: CallTarget, dispKey: string) => {
       const disp = DISPOSITIONS.find((d) => d.key === dispKey);
-      if (!disp) return;
-      setBusy(true);
+      if (!disp || busyId) return;
+      setBusyId(lead.id);
       setErr("");
-      const seconds = callStartedAt.current ? (Date.now() - callStartedAt.current) / 1000 : 0;
+      const started = callStartedAt.current[lead.id];
+      const seconds = started ? (Date.now() - started) / 1000 : 0;
       try {
         const res = await cockpitFetch("/api/dial/disposition", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             pipeline: "auctus",
-            id: current.id,
+            id: lead.id,
             disposition: disp.key,
-            note,
+            note: notes[lead.id] || "",
             seconds,
           }),
         });
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || "could not log the call");
-        setStat((s) => ({
-          dials: s.dials + 1,
-          connects: s.connects + (disp.connected ? 1 : 0),
-        }));
-        advance();
+        setDone((d) => ({ ...d, [lead.id]: disp.label }));
+        setOpenId(null);
+        setShowAllOutcomes(false);
       } catch (e) {
         setErr((e as Error).message);
       } finally {
-        setBusy(false);
+        setBusyId(null);
       }
     },
-    [current, note, busy, advance],
+    [busyId, notes],
   );
 
-  const remaining = Math.max(0, queue.length - cursor);
-  const connectRate = stat.dials ? Math.round((stat.connects / stat.dials) * 100) : 0;
+  const doneCount = Object.keys(done).length;
+  const remaining = queue.length - doneCount;
 
-  const hint = useMemo(
-    () => (current ? CONF_HINT[current.phoneConfidence] || "" : ""),
-    [current],
-  );
-
-  if (!loaded) {
-    return <div className="p-6 text-slate-400 text-sm">Loading the queue…</div>;
-  }
-
-  if (!current) {
-    return (
-      <div className="p-6 space-y-3">
-        <h1 className="text-xl font-semibold text-slate-100">Queue done</h1>
-        <p className="text-slate-400 text-sm">
-          {queue.length === 0
-            ? "No dialable leads right now."
-            : `You worked all ${queue.length} leads in this queue.`}
-        </p>
-        <button
-          onClick={() => {
-            setCursor(0);
-            void loadQueue();
-          }}
-          className="w-full rounded-xl bg-slate-800 py-4 text-slate-100 font-medium active:bg-slate-700"
-        >
-          Reload queue
-        </button>
-      </div>
-    );
-  }
+  if (!loaded) return <div className="p-6 text-sm text-slate-400">Loading the pipeline…</div>;
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 pb-8">
-      {/* Status strip — window state is the one thing that can make dialing
-          illegal, so it is never more than a glance away. */}
-      <div className="sticky top-0 z-10 bg-slate-950/95 backdrop-blur border-b border-slate-800 px-4 py-2">
-        <div className="flex items-center justify-between text-[11px]">
-          <span className={linked ? "text-emerald-400" : "text-slate-500"}>
-            {linked ? "● linked to desk" : "○ solo"}
-          </span>
-          <span className="text-slate-400">
-            {remaining} left · {stat.dials} dialed · {connectRate}%
-          </span>
+    <div className="min-h-screen bg-slate-950 text-slate-100">
+      <header className="sticky top-0 z-20 border-b border-slate-800 bg-slate-950/95 px-3 py-2 backdrop-blur">
+        <div className="mb-2 flex items-center gap-2">
+          <div className="min-w-0 flex-1">
+            <div className="text-sm font-semibold">Auctus dial</div>
+            <div className="text-[11px] text-slate-500">
+              {remaining} left · {doneCount} logged
+              {deskId ? " · linked to desk" : ""}
+            </div>
+          </div>
+          <button
+            onClick={() => setShowSettings((v) => !v)}
+            aria-label="Options"
+            className="rounded-lg border border-slate-700 px-3 py-2 text-xs text-slate-300 active:bg-slate-800"
+          >
+            •••
+          </button>
         </div>
+
+        <input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search firm, contact, or number"
+          inputMode="search"
+          // 16px min or iOS zooms the whole page on focus and never zooms back.
+          className="w-full rounded-lg border border-slate-800 bg-slate-900 px-3 py-2 text-[16px] text-slate-100 placeholder:text-slate-600"
+        />
+
         {win && !win.callable && (
-          <div className="mt-1 rounded bg-rose-500/15 border border-rose-500/30 px-2 py-1 text-[11px] text-rose-300">
+          <div className="mt-2 rounded border border-rose-500/30 bg-rose-500/15 px-2 py-1 text-[11px] text-rose-300">
             Outside the calling window — {win.reason}
           </div>
         )}
-        {win && win.callable && !win.polite && (
-          <div className="mt-1 rounded bg-amber-500/15 border border-amber-500/30 px-2 py-1 text-[11px] text-amber-300">
+        {win?.callable && !win.polite && (
+          <div className="mt-2 rounded border border-amber-500/30 bg-amber-500/15 px-2 py-1 text-[11px] text-amber-300">
             {win.reason}
           </div>
         )}
-      </div>
-
-      <div className="px-4 pt-4 space-y-4">
-        <div>
-          <div className="text-[11px] uppercase tracking-wide text-slate-500">
-            #{cursor + 1} · rank {current.rank}
-          </div>
-          <h1 className="text-2xl font-semibold leading-tight">{current.title}</h1>
-          {current.subtitle && (
-            <p className="text-sm text-slate-400 mt-0.5">{current.subtitle}</p>
-          )}
-        </div>
-
-        <div className="flex flex-wrap gap-1.5 text-[11px]">
-          <span
-            className={`rounded border px-2 py-0.5 ${
-              CONF_STYLE[current.phoneConfidence] || CONF_STYLE.unverified
-            }`}
-          >
-            {current.phoneConfidence}
-          </span>
-          <span className="rounded border border-slate-700 bg-slate-800/60 px-2 py-0.5 text-slate-300">
-            {current.stage}
-          </span>
-          {current.attemptsLogged > 0 && (
-            <span className="rounded border border-slate-700 bg-slate-800/60 px-2 py-0.5 text-slate-300">
-              attempt {current.attemptsLogged + 1}
-            </span>
-          )}
-          {current.phoneSource === "enrichment" && (
-            <span className="rounded border border-sky-500/30 bg-sky-500/15 px-2 py-0.5 text-sky-300">
-              harvested
-            </span>
-          )}
-        </div>
-        {hint && <p className="text-xs text-slate-400">{hint}</p>}
-
-        {/* THE button. Full width, tall, unmissable, and a real <a href="tel:">
-            so iOS treats it as a native dial rather than a JS navigation. */}
-        <a
-          href={win?.callable ? `tel:+1${current.phone}` : undefined}
-          onClick={win?.callable ? onCall : (e) => e.preventDefault()}
-          aria-disabled={!win?.callable}
-          className={`block rounded-2xl py-6 text-center transition ${
-            win?.callable
-              ? "bg-emerald-600 active:bg-emerald-700"
-              : "bg-slate-800 text-slate-500 pointer-events-none"
-          }`}
-        >
-          <div className="text-3xl font-semibold tracking-tight tabular-nums">
-            {current.phoneDisplay}
-          </div>
-          <div className="text-xs mt-1 opacity-80">
-            {win?.callable ? "Tap to call from your phone" : "Calling window closed"}
-          </div>
-        </a>
-
-        {current.nextAction && (
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
-            <div className="text-[11px] uppercase tracking-wide text-slate-500 mb-1">
-              Next action
-            </div>
-            <p className="text-sm text-slate-200">{current.nextAction}</p>
-          </div>
-        )}
-
-        {current.notes && (
-          <details className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
-            <summary className="text-[11px] uppercase tracking-wide text-slate-500 cursor-pointer">
-              Context
-            </summary>
-            <p className="text-sm text-slate-300 mt-2 whitespace-pre-wrap">{current.notes}</p>
-          </details>
-        )}
-
-        <textarea
-          value={note}
-          onChange={(e) => setNote(e.target.value)}
-          placeholder="What happened…"
-          rows={2}
-          className="w-full rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-600"
-        />
-
         {err && (
-          <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">
+          <div className="mt-2 rounded border border-rose-500/30 bg-rose-500/10 px-2 py-1 text-[11px] text-rose-300">
             {err}
           </div>
         )}
+      </header>
 
-        {/* Outcome grid. Two columns of tall targets — the note above is typed
-            with two hands, but the outcome is tapped with one. */}
-        <div className="grid grid-cols-2 gap-2">
-          {DISPOSITIONS.map((d) => (
-            <button
-              key={d.key}
-              disabled={busy}
-              onClick={() => void logOutcome(d.key)}
-              className={`rounded-xl py-4 text-sm font-medium border transition disabled:opacity-40 ${
-                d.connected
-                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200 active:bg-emerald-500/20"
-                  : "border-slate-700 bg-slate-800/60 text-slate-200 active:bg-slate-700"
-              }`}
-            >
-              {d.label}
-            </button>
-          ))}
-        </div>
-
-        <button
-          disabled={busy}
-          onClick={advance}
-          className="w-full rounded-xl border border-slate-800 py-3 text-sm text-slate-400 active:bg-slate-900"
-        >
-          Skip without logging
-        </button>
-
-        {/* Save the pipeline into iOS Contacts. Tapping a .vcf in Safari opens
-            the "Add All Contacts" sheet. The point is the RETURN leg: once these
-            are saved, a callback rings as "Auctus · <firm>" instead of an
-            unknown number — and an unknown number gets ignored. */}
-        <details className="rounded-xl border border-slate-800 bg-slate-900/40 p-3">
-          <summary className="text-xs text-slate-400 cursor-pointer">
-            Save these numbers to my phone
-          </summary>
-          <div className="mt-3 space-y-2">
+      {showSettings && (
+        <div className="border-b border-slate-800 bg-slate-900/60 px-3 py-3">
+          <div className="mb-2 text-[11px] uppercase tracking-wide text-slate-500">
+            Save to iPhone Contacts
+          </div>
+          <div className="grid grid-cols-2 gap-2">
             <a
               href="/api/dial/vcard?scope=all"
-              className="block rounded-lg border border-sky-500/30 bg-sky-500/10 py-3 text-center text-sm text-sky-200 active:bg-sky-500/20"
+              className="rounded-lg border border-sky-500/30 bg-sky-500/10 py-3 text-center text-xs text-sky-200"
             >
-              All Auctus contacts
+              All contacts
             </a>
             <a
               href="/api/dial/vcard?scope=queue"
-              className="block rounded-lg border border-slate-700 bg-slate-800/60 py-3 text-center text-sm text-slate-200 active:bg-slate-700"
+              className="rounded-lg border border-slate-700 bg-slate-800/60 py-3 text-center text-xs text-slate-200"
             >
-              Only what&apos;s dialable now
+              Dialable only
             </a>
-            <p className="text-[11px] leading-relaxed text-slate-500">
-              Saves as <span className="text-slate-400">Auctus · Firm Name</span> so
-              a callback shows who it is, and so all of them stay findable — and
-              removable — as one set. Do-not-call and disqualified leads are never
-              included.
-            </p>
           </div>
-        </details>
-      </div>
+          <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+            Saves as “Auctus · Firm” so callbacks show a name. Do-not-call and
+            disqualified leads are never included.
+          </p>
+          <button
+            onClick={() => {
+              setDone({});
+              void load();
+            }}
+            className="mt-3 w-full rounded-lg border border-slate-700 py-2 text-xs text-slate-300 active:bg-slate-800"
+          >
+            Reload pipeline
+          </button>
+        </div>
+      )}
+
+      {filtered.length === 0 ? (
+        <p className="p-6 text-sm text-slate-400">
+          {queue.length === 0 ? "No dialable leads right now." : `Nothing matches “${query}”.`}
+        </p>
+      ) : (
+        <ul className="divide-y divide-slate-900">
+          {filtered.slice(0, visible).map((lead) => {
+            const isDone = Boolean(done[lead.id]);
+            const isOpen = openId === lead.id;
+            const isDesk = deskId === lead.id;
+            return (
+              <li
+                key={lead.id}
+                ref={(el) => {
+                  rowRefs.current[lead.id] = el;
+                }}
+                className={`${isDesk ? "bg-emerald-500/5" : ""} ${isDone ? "opacity-45" : ""}`}
+              >
+                <div className="flex items-stretch gap-2 px-3 py-2">
+                  <button
+                    onClick={() => {
+                      setOpenId(isOpen ? null : lead.id);
+                      setShowAllOutcomes(false);
+                    }}
+                    className="min-w-0 flex-1 text-left"
+                  >
+                    <div className="truncate text-sm font-medium">{lead.title}</div>
+                    <div className="mt-0.5 flex items-center gap-1.5">
+                      <span className="font-mono text-xs tabular-nums text-slate-300">
+                        {lead.phoneDisplay}
+                      </span>
+                      <span
+                        className={`rounded border px-1 py-px text-[10px] ${
+                          CONF_STYLE[lead.phoneConfidence] || CONF_STYLE.unverified
+                        }`}
+                      >
+                        {lead.phoneConfidence}
+                      </span>
+                      {lead.attemptsLogged > 0 && (
+                        <span className="text-[10px] text-slate-500">
+                          {lead.attemptsLogged + 1}
+                          {"×"}
+                        </span>
+                      )}
+                    </div>
+                    {isDone && (
+                      <div className="mt-0.5 text-[11px] text-emerald-400">
+                        ✓ {done[lead.id]}
+                      </div>
+                    )}
+                  </button>
+
+                  <a
+                    href={win?.callable ? `tel:+1${lead.phone}` : undefined}
+                    onClick={(e) => {
+                      if (!win?.callable) {
+                        e.preventDefault();
+                        return;
+                      }
+                      callStartedAt.current[lead.id] = Date.now();
+                      setOpenId(lead.id);
+                    }}
+                    aria-label={`Call ${lead.title}`}
+                    className={`flex w-16 shrink-0 items-center justify-center rounded-xl text-xs font-semibold ${
+                      win?.callable
+                        ? "bg-emerald-600 text-white active:bg-emerald-700"
+                        : "bg-slate-800 text-slate-600"
+                    }`}
+                  >
+                    CALL
+                  </a>
+                </div>
+
+                {isOpen && (
+                  <div className="space-y-2 border-t border-slate-900 bg-slate-900/40 px-3 py-3">
+                    {lead.subtitle && (
+                      <p className="text-xs text-slate-300">{lead.subtitle}</p>
+                    )}
+                    {lead.nextAction && (
+                      <p className="text-xs text-slate-400">
+                        <span className="text-slate-500">Next:</span> {lead.nextAction}
+                      </p>
+                    )}
+                    {lead.notes && (
+                      <details>
+                        <summary className="cursor-pointer text-[11px] text-slate-500">
+                          Context
+                        </summary>
+                        <p className="mt-1 whitespace-pre-wrap text-xs text-slate-300">
+                          {lead.notes}
+                        </p>
+                      </details>
+                    )}
+
+                    <textarea
+                      value={notes[lead.id] || ""}
+                      onChange={(e) =>
+                        setNotes((n) => ({ ...n, [lead.id]: e.target.value }))
+                      }
+                      placeholder="What happened…"
+                      rows={2}
+                      className="w-full rounded-lg border border-slate-800 bg-slate-900 px-2 py-2 text-[16px] text-slate-100 placeholder:text-slate-600"
+                    />
+
+                    <div className="grid grid-cols-2 gap-2">
+                      {DISPOSITIONS.filter((d) => PRIMARY.includes(d.key)).map((d) => (
+                        <button
+                          key={d.key}
+                          disabled={busyId === lead.id}
+                          onClick={() => void logOutcome(lead, d.key)}
+                          className="rounded-xl border border-slate-700 bg-slate-800/70 py-3 text-sm text-slate-100 active:bg-slate-700 disabled:opacity-40"
+                        >
+                          {d.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    {showAllOutcomes ? (
+                      <div className="grid grid-cols-2 gap-2">
+                        {DISPOSITIONS.filter((d) => !PRIMARY.includes(d.key)).map((d) => (
+                          <button
+                            key={d.key}
+                            disabled={busyId === lead.id}
+                            onClick={() => void logOutcome(lead, d.key)}
+                            className={`rounded-xl border py-3 text-sm active:opacity-80 disabled:opacity-40 ${
+                              d.connected
+                                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
+                                : "border-slate-700 bg-slate-800/60 text-slate-200"
+                            }`}
+                          >
+                            {d.label}
+                          </button>
+                        ))}
+                      </div>
+                    ) : (
+                      <button
+                        onClick={() => setShowAllOutcomes(true)}
+                        className="w-full rounded-xl border border-slate-800 py-2.5 text-xs text-slate-400 active:bg-slate-800"
+                      >
+                        More outcomes
+                      </button>
+                    )}
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
+      <div ref={sentinel} className="h-16" />
+      {visible < filtered.length && (
+        <p className="pb-8 text-center text-[11px] text-slate-600">
+          {filtered.length - visible} more…
+        </p>
+      )}
     </div>
   );
 }

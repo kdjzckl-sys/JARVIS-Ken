@@ -22,9 +22,14 @@
   --urgent: #d4694a;
 }
 
-html,
-body {
+html {
   height: 100%;
+}
+
+body {
+  /* min-height, not height: a fixed 100% caps the body box, so any page taller
+     than the viewport gets clipped instead of growing. */
+  min-height: 100%;
   background:
     radial-gradient(135% 100% at 50% -10%, #16171d 0%, #0b0c10 55%, #050506 100%);
   color: var(--text);
@@ -35,7 +40,25 @@ body {
 }
 
 body {
-  overflow: hidden; /* single-screen, no scroll */
+  /* Vertical scrolling is allowed app-wide. This used to be `overflow: hidden`
+     ("single-screen, no scroll"), which silently clipped every page taller than
+     the viewport — on a phone that made /dial/phone unusable, since the outcome
+     buttons sat below the fold with no way to reach them.
+
+     Relaxing it is safe because the pages that genuinely want a single screen
+     (the orb at /, /brief, /train, the dashboards) already clamp themselves with
+     their own `h-screen overflow-hidden` wrapper rather than relying on this.
+     `overflow-y: auto` only produces a scrollbar when content actually exceeds
+     the viewport, so those pages are unchanged.
+
+     Horizontal stays clamped: on mobile a single over-wide child otherwise lets
+     the whole page drift sideways, which reads as a broken app. */
+  overflow-x: hidden;
+  overflow-y: auto;
+  /* Momentum scrolling on iOS, and don't let a scroll at the end of the page
+     chain into a browser pull-to-refresh mid-call. */
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
 }
 
 /* ── Command Bridge UI kit ─────────────────────────────────────────────── */

@@ -23,7 +23,12 @@ function todayISO(): string {
 export async function GET(req: Request) {
   const url = new URL(req.url);
   const key = pipelineKeyOrDefault(url.searchParams.get("pipeline"));
-  const limit = Math.min(200, Math.max(1, Number(url.searchParams.get("limit")) || 40));
+  // Cap raised from 200 so /dial/phone can hold the WHOLE book: it is a
+  // searchable list, and a search that silently only covers the first 200 of
+  // 687 leads is worse than no search — it returns "no match" for a firm that
+  // is right there. buildQueue is deterministic arithmetic (no model, no key),
+  // so a full-length build costs nothing but a few ms.
+  const limit = Math.min(2000, Math.max(1, Number(url.searchParams.get("limit")) || 40));
   const filter = url.searchParams.get("filter") || "";
   const includeCorporate = url.searchParams.get("includeCorporate") === "1";
 

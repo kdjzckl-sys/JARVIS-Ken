@@ -12,9 +12,11 @@ export const metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  // The dial button and outcome grid are already thumb-sized; letting iOS
-  // zoom them only ever mis-taps them mid-call.
-  maximumScale: 1,
+  // Pinch-zoom stays ENABLED. An earlier version pinned maximumScale: 1 to stop
+  // iOS zooming on input focus, but that also blocks a person from zooming a
+  // phone number they cannot read — the accessibility cost is real and the
+  // problem it solved is better fixed at the source: every input here uses a
+  // 16px font, below which iOS auto-zooms and never zooms back out.
   themeColor: "#020617",
 };
 
