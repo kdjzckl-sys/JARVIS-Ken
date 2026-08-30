@@ -1,0 +1,260 @@
+{
+  "_comment": "What each fleet seat actually needs a model FOR, and what it is pinned to today. This is the demand side of the layer; catalog.json is the supply side. `pinned` MIRRORS %LOCALAPPDATA%/hermes/profiles/<agent>/config.yaml and is refreshed by probe.mjs --sync-pins - never hand-edit it to mean something the profile does not say. jarvis-voice/config.yaml's `agents:` block is an ALLOWLIST whose provider/model fields are documentary only (see its own comment); the profile is the truth.",
+  "version": 1,
+  "updated": "2026-08-30",
+  "families": {
+    "write": "Prose a human ships without rewriting it - founder voice, no AI tells, no preamble, no hedging. The single most-used capability in the fleet.",
+    "instruct": "Hard format compliance under constraint: exact counts, exact schema, output-only-what-was-asked. Every agent that writes a file with a shape depends on this, and it is the capability that most often silently fails.",
+    "extract": "Structured fields out of messy text, INCLUDING the restraint to leave a field null rather than invent it. A model that fabricates here poisons deals.json.",
+    "classify": "One-label routing: intent, triage, stage, urgency. Cheapest family; a 8B beats a 70B here on both accuracy and latency (measured 2026-07-31, config.yaml orchestrator block).",
+    "reason": "Multi-step numeric and logical work where a plausible wrong answer is the failure mode - KPI math, valuation, unit economics.",
+    "research": "Synthesis across sources with citations and NO fabrication. Scored primarily on refusal-to-invent, not on fluency.",
+    "ui": "Frontend code that runs: React/TS/Tailwind component work, dark-first, responsive, semantic.",
+    "reel": "Short-form video craft: hook in the first line, shot-by-shot spec, caption discipline, hard character/second budgets. Distinct from `write` because the constraint is temporal and the failure mode is padding.",
+    "audit": "Finding a real defect in code and ranking it by severity - the capability that gates a deploy. Scored on true positives, and heavily penalised for confident false positives."
+  },
+  "seats": {
+    "nissan": {
+      "primary": "write",
+      "secondary": [
+        "instruct"
+      ],
+      "engine": "hermes",
+      "pinned": {
+        "provider": "mistral",
+        "model": "mistral-medium-latest",
+        "key_env": "MISTRAL_API_KEY"
+      },
+      "note": "Kenneth's voice, shipped externally. Quality here is directly visible to clients."
+    },
+    "aston": {
+      "primary": "write",
+      "secondary": [
+        "research",
+        "instruct"
+      ],
+      "engine": "hermes",
+      "pinned": {
+        "provider": "mistral",
+        "model": "mistral-medium-latest",
+        "key_env": "MISTRAL_API_KEY"
+      },
+      "note": "Auctus marketing content + MBB-grade consultant mode. Two modes, two families."
+    },
+    "midas": {
+      "primary": "reel",
+      "secondary": [
+        "write",
+        "instruct"
+      ],
+      "engine": "hermes",
+      "pinned": {
+        "provider": "mistral",
+        "model": "mistral-medium-latest",
+        "key_env": "MISTRAL_API_KEY"
+      },
+      "note": "Multi-platform content drops. Format compliance per platform is the whole job."
+    },
+    "pagani": {
+      "primary": "reel",
+      "secondary": [
+        "instruct"
+      ],
+      "engine": "hermes",
+      "pinned": {
+        "provider": "mistral",
+        "model": "mistral-medium-latest",
+        "key_env": "MISTRAL_API_KEY"
+      },
+      "note": "Shot lists + per-shot animate specs. Structured output over a long horizon."
+    },
+    "ferrari": {
+      "primary": "research",
+      "secondary": [
+        "write"
+      ],
+      "engine": "hermes",
+      "pinned": {
+        "provider": "gemini",
+        "model": "gemini-2.5-flash-lite",
+        "key_env": null
+      },
+      "note": "Live competitor ingestion. Fabrication here corrupts positioning decisions."
+    },
+    "bugatti": {
+      "primary": "research",
+      "secondary": [
+        "extract"
+      ],
+      "engine": "hermes",
+      "pinned": {
+        "provider": "nvidia",
+        "model": "meta/llama-3.3-70b-instruct",
+        "key_env": null
+      },
+      "note": "Landscape + VC data points. Same fabrication risk as ferrari."
+    },
+    "mercedes": {
+      "primary": "research",
+      "secondary": [
+        "reason",
+        "instruct"
+      ],
+      "engine": "hermes",
+      "pinned": {
+        "provider": "nvidia",
+        "model": "meta/llama-3.3-70b-instruct",
+        "key_env": null
+      },
+      "note": "Consultant mode is quantified - reason matters as much as research."
+    },
+    "bmw": {
+      "primary": "extract",
+      "secondary": [
+        "research",
+        "instruct"
+      ],
+      "engine": "hermes",
+      "pinned": {
+        "provider": "nvidia",
+        "model": "meta/llama-3.3-70b-instruct",
+        "key_env": null
+      },
+      "note": "Name + direct phone, both required, verification-gated. Restraint outranks recall."
+    },
+    "lambo": {
+      "primary": "extract",
+      "secondary": [
+        "reason",
+        "classify"
+      ],
+      "engine": "hermes",
+      "pinned": {
+        "provider": "nvidia",
+        "model": "meta/llama-3.3-70b-instruct",
+        "key_env": null
+      },
+      "note": "Parses terse activity into log.csv and recomputes KPIs. Light model is plenty."
+    },
+    "extro": {
+      "primary": "write",
+      "secondary": [
+        "classify"
+      ],
+      "engine": "hermes",
+      "pinned": {
+        "provider": "gemini",
+        "model": "gemini-2.5-flash",
+        "key_env": null
+      },
+      "note": "1:1 relationship messages. Voice is the product."
+    },
+    "ford": {
+      "primary": "research",
+      "secondary": [
+        "write"
+      ],
+      "engine": "hermes",
+      "pinned": {
+        "provider": "gemini",
+        "model": "gemini-2.5-flash",
+        "key_env": null
+      },
+      "note": "Primary-source research into the wiki. No-fabrication is the gate."
+    },
+    "kenny": {
+      "primary": "reason",
+      "secondary": [
+        "research",
+        "extract"
+      ],
+      "engine": "hermes",
+      "pinned": {
+        "provider": "gemini",
+        "model": "gemini-2.5-flash",
+        "key_env": null
+      },
+      "note": "Finance math with explicit assumptions. A confident wrong number is the worst output in the fleet."
+    },
+    "vision": {
+      "primary": "audit",
+      "secondary": [
+        "research"
+      ],
+      "engine": "hermes",
+      "pinned": {
+        "provider": "nvidia",
+        "model": "meta/llama-3.3-70b-instruct",
+        "key_env": null
+      },
+      "note": "Security learning briefs off primary technical sources."
+    },
+    "ultron": {
+      "primary": "audit",
+      "secondary": [
+        "reason",
+        "instruct"
+      ],
+      "engine": "hermes",
+      "pinned": {
+        "provider": "nvidia",
+        "model": "meta/llama-3.3-70b-instruct",
+        "key_env": null
+      },
+      "note": "Pre-deploy gate. THE seat where a false green is a real incident - see the false-green gate finding."
+    },
+    "bolt": {
+      "primary": "instruct",
+      "secondary": [
+        "reason"
+      ],
+      "engine": "hermes",
+      "pinned": {
+        "provider": "nvidia",
+        "model": "meta/llama-3.3-70b-instruct",
+        "key_env": null
+      },
+      "note": "Programs training off Kenneth's real numbers; must never invent a stat he did not give."
+    },
+    "structuro": {
+      "primary": "instruct",
+      "secondary": [
+        "write"
+      ],
+      "engine": "hermes",
+      "pinned": {
+        "provider": "nvidia",
+        "model": "meta/llama-3.3-70b-instruct",
+        "key_env": null
+      },
+      "note": "Habit architecture grounded in routines Kenneth actually runs."
+    },
+    "orchestrator:intent": {
+      "primary": "classify",
+      "secondary": [],
+      "engine": "direct",
+      "pinned": null,
+      "note": "The intent classifier. Benchmarked 2026-07-31: an 8B beat a 70B on both accuracy and latency. Latency IS the requirement here - it sits in front of every spoken command."
+    }
+  },
+  "not_on_hermes": {
+    "_comment": "These 15 run engine:claude and are routed by routing/policy.json, not by this file. Listed so a reader does not conclude modellab covers the whole roster.",
+    "agents": [
+      "chairman",
+      "rolls",
+      "maybach",
+      "dyno",
+      "cruise",
+      "apex",
+      "paddock",
+      "spark",
+      "spotter",
+      "hunter",
+      "pirate",
+      "berkshire",
+      "stark",
+      "clipper",
+      "belfort"
+    ]
+  }
+}

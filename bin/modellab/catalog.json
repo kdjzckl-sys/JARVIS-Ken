@@ -1,0 +1,148 @@
+{
+  "_comment": "The supply side: which lanes this box can reach, what each is entitled to, and which id families are worth probing as replacements. `candidate_patterns` are matched against the provider's OWN live /models listing - modellab never invents an id, because an invented id is exactly the 404 this layer exists to prevent. Published capability claims live in `published_claims` with a source and a date; they seed the search space and are NEVER used as a score. Scores come from bin/modellab/bench.mjs, measured on this box.",
+  "version": 1,
+  "updated": "2026-08-30",
+  "providers": {
+    "nvidia": {
+      "lane": "third_party_fleet",
+      "operator": "NVIDIA (build.nvidia.com / integrate.api.nvidia.com)",
+      "jurisdiction": "US",
+      "cost": "free tier, credit-metered",
+      "list_key_env": "NVIDIA_API_KEY",
+      "max_candidates": 12,
+      "candidate_patterns": [
+        "^moonshotai/kimi-k3$",
+        "^nvidia/nemotron-3-super-120b-a12b$",
+        "^nvidia/nemotron-3\\.5-lightning-30b-a3b$",
+        "^nvidia/nemotron-nano-3-30b-a3b$",
+        "^openai/gpt-oss-120b$",
+        "^openai/gpt-oss-20b$",
+        "^minimaxai/minimax-m3$",
+        "^deepseek-ai/deepseek-v4-pro-0813$",
+        "^writer/palmyra-creative-122b$",
+        "^writer/palmyra-fin-70b-32k$",
+        "^google/gemma-4-31b-it$",
+        "^mistralai/mistral-nemotron$"
+      ],
+      "history": [
+        "2026-08-26: EOL'd every id the fleet used (meta/llama-3.3-70b-instruct and two others) -> 410 Gone on 8 seats. The KEY was fine; /models returned 200 throughout. A key check is not a liveness check.",
+        "2026-08-26: most reachable replacements at the time were reasoning models, which re-break the Hermes tool loop by returning reasoning_content with empty content. lib/call.mjs records that as kind:reasoning_only rather than as a bad answer."
+      ]
+    },
+    "mistral": {
+      "lane": "third_party_fleet",
+      "operator": "Mistral AI",
+      "jurisdiction": "EU",
+      "cost": "free tier trains on input (chambers.json policy blocks it for the revolver; the FLEET uses it anyway under decisions/2026-08-23-class-a-third-party-egress.md, guarded per payload)",
+      "list_key_env": "MISTRAL_API_KEY",
+      "max_candidates": 7,
+      "candidate_patterns": [
+        "^mistral-medium-2604$",
+        "^mistral-medium-latest$",
+        "^magistral-medium-latest$",
+        "^devstral-medium-latest$",
+        "^codestral-latest$",
+        "^ministral-14b-latest$",
+        "^mistral-small-latest$"
+      ],
+      "history": [
+        "2026-08-28: mistral-large-latest accepted connections and never answered - the 720s timeouts on aston/midas/nissan/pagani. mistral-small-latest answered in 0.49s on the same key, so the key and the account were fine. Repinned to mistral-medium-latest the same day; that repin has never been measured.",
+        "A hang is the worst failure mode in the catalog: it costs an entire dispatch window and looks like a busy agent."
+      ]
+    },
+    "cerebras": {
+      "lane": "third_party_fleet",
+      "operator": "Cerebras Systems",
+      "jurisdiction": "US",
+      "cost": "free tier; reported narrowed in Aug 2026 to credit-after-card for new accounts - this box's key predates that",
+      "list_key_env": "CEREBRAS_API_KEY",
+      "max_candidates": 4,
+      "candidate_patterns": [
+        "^gpt-oss",
+        "^qwen",
+        "^llama",
+        "^zai-glm"
+      ],
+      "history": [
+        "2026-08-30 PROBE: gpt-oss-120b returns 402 payment_required on this key. The narrowed free tier reached this account - the cerebras lane is COLD for the fleet until a card is attached. Its listing still serves 2 ids, which is why a listing is not an entitlement check.",
+        "Fastest chamber measured on this box (0.3s first token, 2026-08-04) and the current primary for FRIDAY's fast lane.",
+        "2026-08-17: the binding rate ceiling is NOT the documented rpm 30 - 429s appeared at ~15/min, likely a tokens-per-minute cap, because gpt-oss-120b spends hidden reasoning tokens on every call. min_interval 6s is a conservative guess, not a measured value.",
+        "2026-08-17 battery: the ONLY chamber that passed extract.restraint. Every other free model tested fabricated a value into a field the prompt said to leave null."
+      ]
+    },
+    "gemini": {
+      "lane": "third_party_fleet",
+      "operator": "Google (generativelanguage.googleapis.com)",
+      "jurisdiction": "US",
+      "cost": "free tier",
+      "list_key_env": "GOOGLE_API_KEY_MERCEDES",
+      "max_candidates": 8,
+      "candidate_patterns": [
+        "^gemini-3\\.7-flash$",
+        "^gemini-3\\.6-flash$",
+        "^gemini-3\\.5-flash$",
+        "^gemini-3\\.5-flash-lite$",
+        "^gemini-3\\.1-flash-lite$",
+        "^gemini-pro-latest$",
+        "^gemini-flash-latest$",
+        "^gemini-flash-lite-latest$"
+      ],
+      "history": [
+        "Four seats (extro, ferrari, ford, kenny) bind per-agent GOOGLE_API_KEY_<AGENT> names. Only _MERCEDES and _FERRARI exist in the key store as of 2026-08-30 - the other bindings resolve to nothing, which is a silent no_key failure at dispatch, not an error anyone sees.",
+        "Gemini's finishReason can be non-empty with zero text parts. That is a thinking model burning its whole output budget on hidden reasoning; lib/call.mjs records kind:empty rather than scoring it as a blank answer."
+      ]
+    },
+    "groq": {
+      "lane": "blocked",
+      "operator": "Groq Inc.",
+      "jurisdiction": "US",
+      "cost": "free tier",
+      "list_key_env": "GROQ_API_KEY",
+      "max_candidates": 0,
+      "candidate_patterns": [],
+      "blocked_on": [
+        "GROQ_API_KEY is known-compromised and UNROTATED (project_autocommit_stop_hook: scrubbed from git history, never rotated). It was removed as an intent fallback on 2026-08-23 (Ultron P1-4). It stays out of every ranking until it is rotated - a fast model on a burned key is not a route, it is an incident."
+      ]
+    },
+    "anthropic": {
+      "lane": "class_a",
+      "operator": "Anthropic",
+      "jurisdiction": "US",
+      "cost": "paid, metered - see routing/catalog.json for per-route pricing",
+      "list_key_env": null,
+      "max_candidates": 0,
+      "candidate_patterns": [],
+      "note": "NOT probed or benched by modellab. The Anthropic lane is governed by routing/policy.json and the Routing Council, is reached through the Claude CLI rather than a raw key, and carries every Class A workload. modellab measures the third-party fleet lane and reports its findings INTO the council; it never proposes an Anthropic route. Keeping the two layers separate is deliberate: a bench score from a free lane must never look like an argument for moving Class A work onto it."
+    }
+  },
+  "published_claims": {
+    "_comment": "Search-space seeds only. Every entry carries a source and the date it was read, because a leaderboard claim ages faster than a price. NOTHING here enters a score - see rank.mjs, which reads only measured results. Recorded so that when a bench result contradicts the public claim, the contradiction is visible instead of surprising.",
+    "read_on": "2026-08-30",
+    "entries": [
+      {
+        "family": "write",
+        "claim": "Claude Opus 5 leads EQ-Bench Creative Writing (Elo 2105); Claude Fable 5 holds the top human-preference Arena Elo. Among open weights, Qwen3-235B-A22B-Instruct-2507 leads Creative Writing V3 at 87.5%.",
+        "source": "eqbench.com / llm-stats.com creative-writing-v3 / benchlm.ai",
+        "caveat": "Three leaderboards, three different winners. That spread is the reason this layer benches locally instead of citing."
+      },
+      {
+        "family": "ui",
+        "claim": "Kimi K3 is the first open model to top the Arena.ai Frontend Code Arena (Design Arena Elo 1366), ahead of Fable 5; GLM-5.2 is the top open model on the Artificial Analysis Intelligence Index; DeepSeek-V4-Pro-Max leads downloadable open weights at 80.6% SWE-bench Verified.",
+        "source": "startrise.io frontend benchmark / buildfastwithai / benchlm.ai",
+        "caveat": "Arena Elo measures human preference on greenfield pages, not adherence to an existing repo's conventions - which is what stark and altego-ui actually need."
+      },
+      {
+        "family": "supply",
+        "claim": "NVIDIA NIM free tier hosts ~46 models / 12 publishers at 40 RPM, with MiniMax M2.7, Qwen3 Coder 480B, Mistral Large 3 675B and Llama 4 Maverick listed free; Nemotron 3 Super 120B is NOT free.",
+        "source": "aitoolsmentor.com / free-llm.com / decodethefuture.org",
+        "caveat": "Third-party summaries of a catalog that changed under this fleet four days earlier. probe.mjs reads the account's own /models listing instead."
+      },
+      {
+        "family": "supply",
+        "claim": "Cerebras' no-card free tier ended in Aug 2026; new accounts get $5 credit after card verification. Its listing returned exactly gpt-oss-120b and zai-glm-4.7 on 2026-05-31.",
+        "source": "pricepertoken.com / free-llm.com",
+        "caveat": "Applies to NEW accounts. This box's key is older; the probe reports what this key is actually entitled to."
+      }
+    ]
+  }
+}
