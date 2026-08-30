@@ -18,6 +18,7 @@ import {
   type PipelineKey,
   type Priority,
 } from "@/config/pipelines";
+import { pipelineStats } from "@/lib/pipelineStats.mjs";
 import type { OutboundReport } from "@/lib/outbound";
 import type { DeliverabilityReport } from "@/lib/deliverability";
 import { cockpitFetch } from "@/lib/cockpitFetch";
@@ -29,16 +30,16 @@ function todayStr(): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-/** Headline stats above each board — open deals, hot count, weighted pipeline. */
+/**
+ * Headline stats above each board — open deals, hot count, weighted pipeline.
+ *
+ * The arithmetic moved to lib/pipelineStats.mjs so the handset can quote the
+ * SAME numbers off /api/dial/stages instead of growing a second definition of
+ * "open". This wrapper stays because the board calls it twice with different
+ * inputs (filtered vs full) and the name reads better at the call sites.
+ */
 function summarize(file: DealsFile, key: PipelineKey) {
-  const open = file.deals.filter((d) => {
-    const st = PIPELINES[key].stages.find((s) => s.key === d.stage);
-    return !st?.terminal && !d.qual.disqualified;
-  });
-  const hot = open.filter((d) => d.qual.band === "hot").length;
-  const overdue = open.filter((d) => d.next_touch && d.next_touch < todayStr()).length;
-  const pipelineAcv = open.reduce((s, d) => s + (d.acv || 0), 0);
-  return { open: open.length, hot, overdue, pipelineAcv };
+  return pipelineStats(file, PIPELINES[key], todayStr());
 }
 
 /**

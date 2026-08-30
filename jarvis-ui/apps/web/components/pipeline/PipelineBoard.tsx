@@ -5,13 +5,16 @@ import { DealCard } from "./DealCard";
 import { LAMBO_COLOR, type OutboundChannelKey } from "./channels";
 import type { LeadVerdict } from "@/lib/outbound-engine.mjs";
 import {
-  priorityRank,
   autoPriorityScore,
   todayStr,
   type Deal,
   type Priority,
   type PipelineConfig,
 } from "@/config/pipelines";
+// The ranking tiers themselves, shared with the dial queue. `priorityRank` is
+// no longer imported here because the comparator owns that tier now — importing
+// it back is how the two orders would start to drift again.
+import { sortLeads } from "@/lib/leadOrder.mjs";
 
 /** Does a lead's verdict match the active channel filter? spark = the follow-up flag. */
 function matchesChannel(verdict: LeadVerdict | undefined, filter: OutboundChannelKey): boolean {
@@ -48,29 +51,26 @@ function companyKey(name: string): string {
  * Later stages (replied → meeting → proposal) stay work-rank-led, where urgency
  * to act on a live deal should drive the list over raw buyer-fit.
  */
-function sortDeals(
-  deals: Deal[],
-  stageIndex: number,
-  hasPhone: (d: Deal) => boolean,
-): Deal[] {
+/*
+ * The comparator itself now lives in lib/leadOrder.mjs, shared with the dial
+ * queue. It used to live here alone, which is how the two screens ended up
+ * ranking the same book differently: the dialer's own sort never read
+ * `priority` at all, so a lead flagged RED on this board sorted like any other
+ * on the surface that decides which number gets called. Same tiers, one
+ * definition, both screens.
+ *
+ * `attemptsOf` returns 0 for everything here: the board does not fetch the call
+ * log, so the attempts tier is a deliberate no-op and this column's order is
+ * unchanged from before the extraction. The qual-led rule also moved into the
+ * comparator, keyed on the STAGE rather than on a column index — same two
+ * stages (Sourced, Contacted), stated in a way a second caller can't get wrong.
+ */
+function sortDeals(deals: Deal[], _stageIndex: number, hasPhone: (d: Deal) => boolean): Deal[] {
   const today = todayStr();
-  const qualLed = stageIndex === 0 || stageIndex === 1; // Sourced or Contacted
-  return [...deals].sort((a, b) => {
-    if (a.qual.disqualified !== b.qual.disqualified) return a.qual.disqualified ? 1 : -1;
-    const pr = priorityRank(a.priority) - priorityRank(b.priority);
-    if (pr !== 0) return pr;
-    // No phone → bottom of the tier (can't dial it, can't work it).
-    const ph = (hasPhone(a) ? 0 : 1) - (hasPhone(b) ? 0 : 1);
-    if (ph !== 0) return ph;
-    if (qualLed) {
-      const qd = (b.qual.score || 0) - (a.qual.score || 0);
-      if (qd !== 0) return qd;
-    }
-    const rb = autoPriorityScore(b, today) - autoPriorityScore(a, today);
-    if (rb !== 0) return rb;
-    const at = a.next_touch || "9999-99-99";
-    const bt = b.next_touch || "9999-99-99";
-    return at.localeCompare(bt);
+  return sortLeads(deals, {
+    hasPhone,
+    attemptsOf: () => 0,
+    rankOf: (d) => autoPriorityScore(d, today),
   });
 }
 

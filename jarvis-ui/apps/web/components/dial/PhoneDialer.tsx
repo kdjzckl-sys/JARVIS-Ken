@@ -157,6 +157,14 @@ export default function PhoneDialer() {
   const stageRows: StageCount[] = pulse.stages;
   const win: WindowState | null = pulse.window ?? seedWin;
   const today = pulse.today;
+  // The board's own metrics, off the same poll. Named `book` and not `stats`
+  // because `stats` here is already the LEARNING layer (connect rate by hour) —
+  // two different things that both want the word.
+  //
+  // These count the whole book; the work-order chip counts what is dialable
+  // now. Both are rendered, and both are labelled, because unlabelled they read
+  // as the screen contradicting itself.
+  const book = pulse.stats;
 
   // Follow the desk console: highlight and reveal whatever it is on.
   useEffect(() => {
@@ -371,6 +379,56 @@ export default function PhoneDialer() {
         {err && (
           <div className="mt-2 rounded border border-rose-500/30 bg-rose-500/10 px-2 py-1 text-[11px] text-rose-300">
             {err}
+          </div>
+        )}
+
+        {/*
+          THE PIPELINE, not the call list. Same numbers /pipeline shows in its
+          KPI strip, computed by the same function (lib/pipelineStats.mjs) and
+          delivered on the same poll — so the handset and the board can never
+          quote different figures for the same book.
+
+          Explicitly labelled "book" against the "Work order" chip above it.
+          `open` counts every live lead including ones with no phone at all;
+          the work order counts what can be dialed right now. Printing 1,006
+          next to 641 without saying which is which is how a correct screen
+          reads as a broken one.
+        */}
+        {book && (
+          <div className="-mx-3 mt-2 flex gap-3 overflow-x-auto border-t border-slate-800/70 px-3 pt-2 text-[11px]">
+            <span className="whitespace-nowrap text-slate-500">
+              book <span className="font-semibold text-slate-300">{book.open}</span> open
+            </span>
+            <span className="whitespace-nowrap text-slate-500">
+              <span className="font-semibold text-rose-300">{book.hot}</span> hot
+            </span>
+            <span className="whitespace-nowrap text-slate-500">
+              <span className="font-semibold text-amber-300">{book.warm}</span> warm
+            </span>
+            <span
+              className="whitespace-nowrap text-slate-500"
+              title="next_touch already in the past — callbacks that are late"
+            >
+              <span
+                className={
+                  book.overdue > 0 ? "font-semibold text-rose-300" : "font-semibold text-slate-300"
+                }
+              >
+                {book.overdue}
+              </span>{" "}
+              overdue
+            </span>
+            <span className="whitespace-nowrap text-slate-500">
+              <span className="font-semibold text-sky-300">{book.dueToday}</span> due today
+            </span>
+            {book.pipelineAcv > 0 && (
+              <span className="whitespace-nowrap text-slate-500">
+                <span className="font-semibold text-emerald-300">
+                  ${Math.round(book.pipelineAcv / 1000)}k
+                </span>{" "}
+                pipeline
+              </span>
+            )}
           </div>
         )}
 

@@ -759,7 +759,9 @@ component itself (ui-0052 again):
   left it telling the old story — Mission cyan, Mentor magenta. Both corrected.
 
 **What the probe still reports, and is NOT fixed:** 65 violet hits inside
-Brotherhood, 103 inside Higher-Self. Those are not world rules. They are shared
+Brotherhood, 103 inside Higher-Self. **[CORRECTED later the same day — those are
+PROPERTY counts, not element counts, and overstate it by roughly 5-9x. The real
+figures are 26 and 45 distinct elements. See the third pass below.]** Those are not world rules. They are shared
 components — buttons, inputs, progress bars, modal furniture — that hardcode
 violet everywhere regardless of world. The accent system was never actually
 world-scoped; about thirteen component rules were, and every hand-written style
@@ -941,3 +943,89 @@ across reload (observed: the option came back disabled after a fresh load).
 
 Evidence: `evidence/2026-08-30-attest-modal.png`,
 `evidence/2026-08-30-attest-on-roll.png`, `evidence/2026-08-30-attest-414.png`.
+
+
+## 2026-08-30 (third pass) — shared chrome, world-scoped; and a number I got wrong
+
+### The correction first
+
+Earlier today this log said the probe reported **"65 violet hits inside
+Brotherhood, 103 inside Higher-Self."** That number was wrong, and wrong in the
+direction that makes the problem look worse than it is. The probe counts a hit
+**per CSS property**, and it checks up to nine properties per element — so a
+single button with a violet border contributed four to six "hits". Counting
+distinct ELEMENTS instead:
+
+| world | before | after |
+|---|---|---|
+| Astra | 19 | 19 *(all deliberate — see below)* |
+| Higher-Self | 45 | **11** |
+| Brotherhood | 26 | **11** |
+
+Filtered further to what is actually **on screen when you land in the world**,
+the before figures were Astra 0, Higher-Self 5, Brotherhood 0. The leak was real
+but it lived on sub-screens, not on the landing surfaces. Both framings are
+honest; the one I published was not, because I reported a property count as if
+it were an element count. **A probe that counts occurrences is not counting the
+thing you are about to fix — check what its unit is before quoting it.**
+
+### What was actually causing it
+
+Four rules, not a wide refactor:
+
+- **`.btn-small` — 26 of the elements, in one rule.** It is used outside the
+  worlds too (onboarding, the app shell), so the base keeps violet and only
+  `.world-content .btn-small` follows the world. The brand owns the shell; the
+  world owns its own inside.
+- **`.dash-hero`'s border** was still a literal violet under the wash corrected
+  in the first pass. Half a fix reads worse than none — the edge disagreed with
+  the fill.
+- **`.hex-stat` / `.hex-explain-item strong`** — Higher-Self surfaces still in
+  Higher-Self's *old* magenta.
+- **`.pacing-banner`** — same, and explicitly labelled a Higher-Self component
+  in its own comment.
+- **`.commitment` / `.commit-btn`** — cyan, which was right for exactly one
+  world before and would be right for exactly one world now. That is the
+  argument for the token rather than for a different literal.
+
+### Two things deliberately NOT changed, and why
+
+A blanket "make every foreign hue the world accent" pass would have destroyed
+meaning in two places. Both are now commented in the source so nobody sweeps
+them later:
+
+1. **Magenta on Astra's shadow surfaces is the SHADOW semantic**, not a stale
+   accent. `.shadow-card`, `.shadow-response-step`, `.step-num`, `.step-name`
+   use it to mark the shadow against the primary's violet. Since the
+   reassignment magenta owns no world at all, which makes it a *better* shadow
+   marker than it was. That is Astra's entire remaining 19.
+2. **`.risk-badge` is a state machine** — at-risk gold, proven violet, locked
+   cyan, verified green, withdrawn fog. Sweeping it would collapse five
+   distinguishable lifecycle states into one colour.
+
+### A collision I shipped, and caught
+
+Pointing `.commitment`'s base border at `var(--w-accent)` was wrong, and it
+shipped a real defect for about ten minutes: **in Brotherhood the accent IS
+gold, and gold already means AT RISK.** A merely *locked* commitment rendered in
+the colour reserved for a failing one — two states became one, on the
+accountability board, which is the surface where that distinction is the entire
+point. Measured, not spotted: `lc-locked` computed to `rgb(232,184,75)`.
+
+The fix says something worth keeping: **that border belongs to the state
+machine, not to the world.** It is neutral now (`--astral`), so at-risk gold,
+missed red and verified green all read distinctly in every world. When a
+property is already carrying meaning, the accent has no claim on it.
+
+This is the second time today the accent work has collided with a semantic use
+of the same hue (the Brotherhood feed's originating-world coding was the first).
+**Before pointing anything at `--w-accent`, ask what that property already
+means.**
+
+### Verified
+
+Zero JS errors across all three worlds and every sub-screen. `lc-locked` now
+computes `rgb(42,45,69)`, distinct from at-risk gold. Console errors remain 6
+and all environmental.
+
+Evidence: `evidence/2026-08-30-bh-house-gold.png`.

@@ -34,7 +34,9 @@ import {
   autoPriorityScore,
   type Deal,
   type PipelineKey,
+  type Priority,
 } from "@/config/pipelines";
+import { sortLeads } from "./leadOrder.mjs";
 
 /* ────────────────────────────── calling window ────────────────────────────── */
 
@@ -158,6 +160,15 @@ export interface CallTarget {
   rank: number;
   band: string;
   score: number;
+  /**
+   * Kenneth's manual R/Y/G override. Carried onto the row because it now DRIVES
+   * the call order (see the sort below) — a flag that decides the order and is
+   * invisible on the screen showing that order is the kind of thing you stop
+   * trusting. Both dial surfaces render it via lib/dialFacts.
+   */
+  priority: Priority;
+  /** Due date, on the row because it is the last ordering tiebreak. */
+  nextTouch: string;
   notes: string;
   nextAction: string;
   lastContacted: string;
@@ -252,6 +263,12 @@ export function buildQueue(
   const repliedIdx = stageIndex.get("replied") ?? 2;
 
   const out: CallTarget[] = [];
+  /**
+   * The source deals that survived the exclusions, in the same order as `out`.
+   * The shared comparator sorts THESE — see the sort below for why the deals
+   * and not the rows.
+   */
+  const kept: Deal[] = [];
   for (const deal of deals) {
     const enriched = enrichedPhones.get(deal.id);
     // deals.json wins when it has one — it is the human-curated store. The
@@ -279,6 +296,7 @@ export function buildQueue(
     if (opts.freshOnly && attempts > 0) continue;
     if (opts.callbacksOnly && attempts === 0) continue;
 
+    kept.push(deal);
     out.push({
       id: deal.id,
       title: deal.title,
@@ -296,6 +314,8 @@ export function buildQueue(
       rank: autoPriorityScore(deal, today),
       band: deal.qual?.band || "cold",
       score: deal.qual?.score ?? 0,
+      priority: deal.priority ?? null,
+      nextTouch: deal.next_touch || "",
       notes: deal.notes || "",
       nextAction: deal.next_action || "",
       lastContacted: deal.last_contacted || "",
@@ -305,14 +325,38 @@ export function buildQueue(
     });
   }
 
-  out.sort((a, b) => {
-    // Fewer prior attempts first: a lead dialed 3 times without contact is worth
-    // less than an equally-ranked one never tried. Then work-rank, then name for
-    // a stable order across reloads.
-    if (a.attemptsLogged !== b.attemptsLogged) return a.attemptsLogged - b.attemptsLogged;
-    if (b.rank !== a.rank) return b.rank - a.rank;
-    return (a.title || "").localeCompare(b.title || "");
-  });
+  /**
+   * ORDER. Shared with the pipeline board — see lib/leadOrder.mjs.
+   *
+   * This used to be a local three-tier sort (attempts, work-rank, name) that
+   * never read `deal.priority`, so Kenneth's manual R/Y/G — the one ranking
+   * input the machine did not produce, and the thing the auto-priority engine
+   * explicitly promises "wins the sort outright" — did nothing on the surface
+   * that decides which number gets called next. The board honoured it; the
+   * dialer silently did not, so the list he curated was not the list he worked.
+   *
+   * The DEALS are sorted, not the built rows, so both surfaces hand the
+   * comparator the identical shape (`qual`, `priority`, `stage`, `next_touch`).
+   * Sorting the rows instead would mean a second field-name mapping, which is
+   * exactly the seam the drift grew in last time.
+   *
+   * `hasPhone` is constant-true here: a lead without a dialable number never
+   * reaches this point. It stays in the context because the board needs it, and
+   * one comparator with a no-op tier beats two comparators that drift. `rankOf`
+   * reads the score already computed on the row rather than recomputing
+   * `autoPriorityScore` inside the comparator, which would run it O(n log n)
+   * times for an identical answer.
+   */
+  const rowById = new Map(out.map((t) => [t.id, t]));
+  const ordered = sortLeads(kept, {
+    hasPhone: () => true,
+    attemptsOf: (d) => attemptsById.get(d.id) ?? 0,
+    rankOf: (d) => rowById.get(d.id)?.rank ?? 0,
+  })
+    .map((d) => rowById.get(d.id))
+    .filter((t): t is CallTarget => Boolean(t));
+  out.length = 0;
+  out.push(...ordered);
 
   /**
    * COLLAPSE SHARED SWITCHBOARDS.

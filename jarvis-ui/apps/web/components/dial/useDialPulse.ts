@@ -46,15 +46,42 @@ export interface CallTally {
   date: string;
 }
 
+/**
+ * The pipeline's own headline metrics, computed server-side by the same
+ * function `/pipeline` uses (lib/pipelineStats.mjs).
+ *
+ * These describe the WHOLE BOOK — `open` counts leads with no phone, leads at
+ * every stage, leads the dial queue excludes on purpose. `dialable` below is
+ * the work order. Anything rendering both must label them apart.
+ */
+export interface PipelineStats {
+  open: number;
+  hot: number;
+  warm: number;
+  overdue: number;
+  dueToday: number;
+  flagged: number;
+  pipelineAcv: number;
+  total: number;
+}
+
 export interface DialPulse {
   stages: StageCount[];
   window: WindowState | null;
   today: CallTally | null;
+  stats: PipelineStats | null;
   dialable: number;
   total: number;
 }
 
-const EMPTY: DialPulse = { stages: [], window: null, today: null, dialable: 0, total: 0 };
+const EMPTY: DialPulse = {
+  stages: [],
+  window: null,
+  today: null,
+  stats: null,
+  dialable: 0,
+  total: 0,
+};
 
 /**
  * @param onRevisionChange fired when the underlying stores actually change, so
@@ -81,6 +108,7 @@ export function useDialPulse(onRevisionChange?: () => void) {
           stages: (data.stages ?? []) as StageCount[],
           window: (data.window ?? null) as WindowState | null,
           today: (data.today ?? null) as CallTally | null,
+          stats: (data.stats ?? null) as PipelineStats | null,
           dialable: Number(data.dialable ?? 0),
           total: Number(data.total ?? 0),
         });

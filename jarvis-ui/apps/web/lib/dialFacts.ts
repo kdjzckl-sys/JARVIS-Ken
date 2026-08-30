@@ -90,6 +90,26 @@ export function leadFacts(lead: CallTarget): Fact[] {
     },
   ];
 
+  /**
+   * Kenneth's manual R/Y/G. Shown because it now DECIDES the position of this
+   * row — the shared comparator ranks it above every computed signal. An input
+   * that reorders the list while staying invisible on the list is one you stop
+   * trusting; a red row that sorts high should say why on its face.
+   */
+  if (lead.priority) {
+    facts.push({
+      key: "priority",
+      label: "Your flag",
+      value:
+        lead.priority === "green"
+          ? "green — you pushed this up"
+          : lead.priority === "red"
+            ? "red — you pushed this down"
+            : "yellow",
+      tone: lead.priority === "red" ? "warn" : undefined,
+    });
+  }
+
   if (lead.tollFree) {
     facts.push({
       key: "tollFree",

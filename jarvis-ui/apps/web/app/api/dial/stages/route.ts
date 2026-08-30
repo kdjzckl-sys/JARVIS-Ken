@@ -23,6 +23,8 @@
  * applies. Slower and correct beats fast and lying.
  */
 import { readDealsWithActivity, callAttemptsById, etToday, todayCallTally } from "@/lib/deals";
+import { PIPELINES } from "@/config/pipelines";
+import { pipelineStats } from "@/lib/pipelineStats.mjs";
 import { STAGE_VIEWS, buildQueue, callingWindow, pipelineKeyOrDefault } from "@/lib/dialer";
 import { readEnrichment } from "@/lib/enrichment";
 import { getVaultPath } from "@/lib/vault";
@@ -86,6 +88,17 @@ export async function GET(req: Request) {
     // so the desk and the handset quote the same number for the same day.
     const today = await todayCallTally(key);
 
+    // The BOARD's headline metrics, computed by the same function /pipeline
+    // uses (lib/pipelineStats.mjs). Served here so the handset can answer
+    // "where does the pipeline stand" without a second definition of "open"
+    // and without pulling the full 1,000-deal payload over the tailnet.
+    //
+    // These count the WHOLE BOOK; `dialable` below counts what can be called
+    // right now. Both are true, they answer different questions, and every
+    // consumer has to label them apart — board.md reports 754 sourced against
+    // a dial view that opens 451 precisely because it does not.
+    const stats = pipelineStats(file, PIPELINES[key], etToday());
+
     const stages = STAGE_VIEWS.map((s) => ({
       key: s.key,
       label: s.label,
@@ -104,6 +117,7 @@ export async function GET(req: Request) {
       dialable: stages.filter((s) => s.cold).reduce((n, s) => n + s.count, 0),
       total: roster.length,
       today,
+      stats,
       revision: await revision([
         "areas/auctus/lambo/deals.json",
         "areas/auctus/lambo/log.csv",
