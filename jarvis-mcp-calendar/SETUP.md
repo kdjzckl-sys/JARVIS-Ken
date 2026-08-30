@@ -93,6 +93,68 @@ must never render as a free afternoon.
 
 Adding a fifth feed is still just a row copied from `_templates` plus one `setx`.
 
+### Change tracking (what CHANGED, not just what's on)
+
+A merged read answers *"what's on my calendar?"*. It cannot answer *"what
+changed?"* — nothing was kept to compare against. `watch.mjs` fixes that: it
+snapshots each account and diffs the next read, recording adds, cancellations,
+reschedules and edits.
+
+```bash
+node watch.mjs              # poll, diff, print, record
+node watch.mjs --dry-run    # diff and print, write nothing
+node watch.mjs --log        # the recorded history
+```
+
+From a session, the `calendar_changes` MCP tool does the same and returns the
+history ("did anything move?", "what's new since Friday?").
+
+**First run on an account is a baseline and reports nothing.** With nothing to
+compare against, "everything is new" would be a lie dressed as a hundred rows.
+
+**How live is live — read this before expecting real-time.**
+
+| Lane | Push available? | Realistic freshness |
+|---|---|---|
+| `ics` | **No.** ICS is a file you re-download — no webhook, no subscription, no delta. Google's public .ics even answers `cache-control: no-cache` with no ETag and no Last-Modified, so not even a conditional GET is possible. | the publisher's regeneration interval + your poll gap |
+| `google` | Yes — `events.watch` push, and `syncToken` incremental sync | near-real-time, but needs OAuth authorized |
+| `microsoft` | Yes — Graph subscriptions, and `delta` | near-real-time, but needs the Azure app authorized |
+
+So on the ICS lane the ceiling is upstream and polling faster than ~15 minutes
+buys nothing. Push on the API lanes additionally needs a public HTTPS endpoint
+and a renewal job, because those subscriptions expire — that is a real always-on
+surface, and it is not built here.
+
+Every row's `detected` is **when the watcher noticed**, never when the change was
+made. A poller cannot know the latter and does not pretend to.
+
+**Two properties worth not breaking:**
+
+- An account that FAILED to read is skipped entirely and reported loudly — it is
+  never diffed. Diffing a failed read against a good snapshot reports every event
+  on that calendar as cancelled, which is the change-tracking form of the bug this
+  server already refuses: an unreadable calendar is not an empty one.
+- The poll window slides (it is relative to now), so an event that merely crossed
+  the far edge is reported as `window_entered`, not as an addition. Without that,
+  a daily poll invents phantom "new event" rows forever.
+
+**State lives OUTSIDE the repo** (`%LOCALAPPDATA%\jarvis\calendar-mcp\_watch`,
+override with `CALENDAR_WATCH_DIR`), beside the OAuth tokens. Snapshots hold event
+titles and locations from personal, school and business calendars — Class A data —
+and the JARVIS repo auto-commits its whole working tree every turn, so a snapshot
+written into `runtime/` would be in git history within one turn.
+
+To poll while no session is open:
+
+```powershell
+.\install-watch-cron.ps1 -Minutes 30      # register
+Get-ScheduledTask -TaskName 'JARVIS-CalendarWatch'   # a registry entry is not a task until this shows it
+.\install-watch-cron.ps1 -Remove
+```
+
+Without the task, changes are still detected — just only at the moment something
+calls `calendar_changes`, so the ledger has gaps between sessions.
+
 ### Google
 
 Uses the **same Google Cloud project as the Gmail seam** — do

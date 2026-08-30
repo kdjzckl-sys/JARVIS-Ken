@@ -22,6 +22,7 @@ import { invertIntervals, wallClockToUTC, mergeIntervals } from "./lib/time.mjs"
 import { writeGate, authStatus } from "./lib/accounts.mjs";
 import { extractJoin, classify, isCurrent, splitCurrentNext } from "./lib/meeting.mjs";
 import { sanitizeResult } from "./lib/untrusted.mjs";
+import { diffEvents, filterToWindow, fingerprint, toRows } from "./lib/watch.mjs";
 import * as microsoft from "./lib/microsoft.mjs";
 import * as google from "./lib/google.mjs";
 
@@ -831,6 +832,87 @@ t("an unconfigured ICS slot is NOT counted as an empty calendar", () => {
     assert.ok(!/^https?:/i.test(a.url_env), `${id} stores an env var NAME, never the capability URL itself`);
     assert.equal(a.writable, false, `${id} is read-only`);
   }
+});
+
+// -- change tracking (lib/watch.mjs) -----------------------------------------
+
+const wev = (id, title, start, extra = {}) =>
+  fingerprint({ id, title, start, end: null, all_day: false, location: null, status: null, ...extra });
+
+const WWIN = { from: "2026-08-01T00:00:00.000Z", to: "2026-10-01T00:00:00.000Z" };
+
+t("a new event is ADDED", () => {
+  const d = filterToWindow(
+    diffEvents([wev("a", "Class", "2026-08-15T13:00:00.000Z")],
+               [wev("a", "Class", "2026-08-15T13:00:00.000Z"), wev("b", "Call", "2026-08-16T13:00:00.000Z")]),
+    WWIN);
+  assert.equal(d.added.length, 1);
+  assert.equal(d.added[0].title, "Call");
+  assert.equal(d.removed.length + d.changed.length, 0);
+});
+
+t("a cancelled event is REMOVED", () => {
+  const d = filterToWindow(diffEvents([wev("a", "Class", "2026-08-15T13:00:00.000Z")], []), WWIN);
+  assert.equal(d.removed.length, 1);
+  assert.equal(d.added.length, 0);
+});
+
+t("an edit reports the exact FIELDS that moved", () => {
+  const d = diffEvents(
+    [wev("a", "Standup", "2026-08-15T13:00:00.000Z", { location: "Zoom" })],
+    [wev("a", "Standup", "2026-08-15T13:00:00.000Z", { location: "Room 4" })]);
+  assert.equal(d.changed.length, 1);
+  assert.deepEqual(d.changed[0].fields, ["location"]);
+});
+
+t("an ICS reschedule is ONE change, not a delete plus a create", () => {
+  // lib/ics.mjs mints occurrence ids as UID#<start>, so moving an event changes
+  // its id. Naive diffing would report two unrelated rows.
+  const d = diffEvents(
+    [wev("uid-7#2026-09-01T13:00:00.000Z", "Client call", "2026-09-01T13:00:00.000Z")],
+    [wev("uid-7#2026-09-01T15:00:00.000Z", "Client call", "2026-09-01T15:00:00.000Z")]);
+  assert.equal(d.added.length, 0, "no phantom create");
+  assert.equal(d.removed.length, 0, "no phantom delete");
+  assert.equal(d.changed.length, 1);
+  assert.ok(d.changed[0].fields.includes("start"));
+});
+
+t("an event that merely ENTERED the rolling window is not an addition", () => {
+  // The poll window slides every run. Without this guard a daily poll invents
+  // an 'added' row for everything that crossed the far edge overnight.
+  const raw = diffEvents([], [wev("far", "Next semester", "2026-12-01T13:00:00.000Z")]);
+  const d = filterToWindow(raw, WWIN);
+  assert.equal(d.added.length, 0);
+  assert.equal(d.window_entered, 1);
+});
+
+t("with no prior window recorded, nothing is invented", () => {
+  const raw = diffEvents([], [wev("x", "Thing", "2026-12-01T13:00:00.000Z")]);
+  assert.equal(filterToWindow(raw, null).added.length, 1);
+});
+
+t("volatile provider fields never register as a change", () => {
+  const a = fingerprint({ id: "a", title: "T", start: "2026-08-15T13:00:00.000Z", end: null, url: "https://x/1", etag: "v1" });
+  const b = fingerprint({ id: "a", title: "T", start: "2026-08-15T13:00:00.000Z", end: null, url: "https://x/2", etag: "v2" });
+  assert.equal(diffEvents([a], [b]).changed.length, 0);
+});
+
+t("ledger rows record WHEN WE NOTICED, labelled as detection time", () => {
+  const rows = toRows("ics-school", { added: [wev("a", "New", "2026-08-15T13:00:00.000Z")], removed: [], changed: [] }, "2026-08-30T12:00:00.000Z");
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].detected, "2026-08-30T12:00:00.000Z");
+  assert.equal(rows[0].change, "added");
+});
+
+t("SECURITY: watch state is written OUTSIDE the repo", () => {
+  // Snapshots hold event titles/locations across personal, school and business
+  // calendars. The JARVIS repo auto-commits its whole tree every turn, so a
+  // snapshot inside it would land in git history within one turn.
+  const rawDir = process.env.CALENDAR_WATCH_DIR || "%LOCALAPPDATA%\jarvis\calendar-mcp\_watch";
+  const dir = path.resolve(rawDir.replace(/%([^%]+)%/g, (_, v) => process.env[v] ?? "%" + v + "%"));
+  const repo = path.resolve(HERE, "..");
+  assert.ok(!dir.toLowerCase().startsWith(repo.toLowerCase()),
+    "watch dir " + dir + " must not live inside the repo " + repo);
 });
 
 console.log(`\n${pass} passed, ${fails.length} failed`);
