@@ -717,3 +717,142 @@ CDN scripts blocked in this sandbox (`luxon`, `astronomy-engine`) and two API
 404s (`/api/native-courses/all`, `/api/health`) because the static server is
 `python -m http.server`, not the Node backend. Four are present on load; the
 other two appear when the Library tab first asks for its courses.
+
+
+## 2026-08-30 — the accents, ratified; and Brotherhood gets its material
+
+### The accent call, and what applying it found
+
+Kenneth ratified `principles.md`'s assignment over the build's: **Astra violet ·
+Higher-Self cyan · Brotherhood gold**. Gold is a UI accent only — it stays
+retired from the portrait CAST, which was a FLUX generation constraint on
+2026-08-25 and never a palette ban.
+
+The queue recorded **four** rule pairs. There were **twelve**, plus a thirteenth
+nobody had logged: `.mobile-tab.active` was hardcoded `var(--violet)`, so the
+phone tab bar never indicated which world you were in — on the surface where
+there is no desktop tab row to fall back on.
+
+Rather than repaint twelve rules, the hue moved to one place. `--w-accent` and
+`--w-accent-rgb` are set on `[data-world="..."]` — the **attribute**, not a
+class — so `.app-tab`, `.mobile-tab`, `.world-portal` and `.world-content` all
+read the same value and cannot drift apart again. Same move the type migration
+made on 2026-08-24 with `--display`/`--serif`. **A literal hue inside a
+world-scoped rule is now the defect, not the convention.**
+
+**One near-miss worth recording.** The token block had to sit outside `:root` to
+key off `[data-world]`, and closing `:root` early orphaned everything below the
+colour tokens — `--display`, `--sans`, the whole brand set — into a selector
+that matches nothing. Caught by reading the block back, not by the page failing:
+CSS custom properties do not throw, they just resolve to nothing, and the
+symptom would have been the entire type system silently reverting to the
+fallback stack. Re-read a token block after splitting it.
+
+Two things only the runtime probe found, both invisible in the rules for the
+component itself (ui-0052 again):
+
+- **`.dash-hero`'s wash was a fixed violet→magenta gradient in every world** —
+  the largest tinted surface on each dashboard, painting Astra's hue behind
+  Brotherhood. Now the world's own accent.
+- **The Brotherhood feed colour-codes by ORIGINATING world** (Recognition=Astra,
+  Mission=Brotherhood, Mentor=Higher-Self) in literal hues. The reassignment
+  left it telling the old story — Mission cyan, Mentor magenta. Both corrected.
+
+**What the probe still reports, and is NOT fixed:** 65 violet hits inside
+Brotherhood, 103 inside Higher-Self. Those are not world rules. They are shared
+components — buttons, inputs, progress bars, modal furniture — that hardcode
+violet everywhere regardless of world. The accent system was never actually
+world-scoped; about thirteen component rules were, and every hand-written style
+ignored them. That is a real finding and a much larger refactor than this pass;
+it is filed in the queue rather than done quietly.
+
+### Brotherhood's material: THE ROLL
+
+Astra has a plate (2026-08-28), Higher-Self an instrument (2026-08-29), and lock
+2 asks for three. Brotherhood's is a **roll** — a public ruled column of names
+that you are inside.
+
+The material is deliberately not the card treatment used everywhere else:
+square corners, no radius, no backdrop-blur on the body, hairline rules between
+every row, a ruled margin down the gutter, and **one typeface — the sans, in
+tabular figures, with no serif and no italic anywhere in it.** Astra and
+Higher-Self both lean on serif italic, so this separation survives with the
+colour switched off. That is the registers.md test, since hue separates nothing.
+
+**Brotherhood had no sub-nav at all** until now — one flat card grid, which is
+precisely why it had no register: the same material as the other two worlds with
+a different accent on top. It now has `The Roll` (the material, and the landing
+surface) and `House` (everything that was already there).
+
+### The two-axis invention
+
+registers.md said this had to be invented: all 593 leaderboard screens rank a
+single scalar and the corpus has no second axis that outranks the first. The
+invention is that **the second axis is carried by structure, not by a badge**:
+
+- carriers sit in their own band **above rank 1**;
+- that band is ordered by **how many people you hold**, never by standing;
+- the men a carrier holds are nested **inside** his row, so a carrier's row is
+  physically larger because it contains other people;
+- **standing resets at season close; carries do not** — the same claim made over
+  time instead of over space.
+
+It is only a real claim if the two axes can disagree, so the seed makes them:
+**`Nico W.` is rank 37 of 47 by standing and sits above rank 1**, and you can
+see that without reading a number. If every carrier were an Elder the structure
+would just be restating rank.
+
+The three rules that DO transfer are implemented as found: a reference-group
+toggle, your own row pinned, and a season clock.
+
+### What is real and what is seed
+
+The user's score is `computeUserStanding()` — the engine already in this file,
+earned from actual commitments, reflections and proofs. It is **not** the
+hardcoded `96` on the `HOUSE_MEMBERS` 'You' seed, which is what a naive roll
+would have shown. On the demo profile the honest number is **43, rank 47 of 47**
+— dead last. That is the losing state rendering correctly, not a bug.
+
+The other 46 members are seed data and always were. `Everyone` is a **disabled**
+scope tab, not a faked global population; `Circle` and `House` are both real
+objects in this build. The season is real date arithmetic off a fixed epoch.
+Nobody has named the user as someone they carry, so the carry line reads *"No
+one has named you. The band above the roll is closed until someone does — it
+does not open by climbing."* — the empty state the queue's P3 asks for, designed
+first rather than last.
+
+### Three real bugs, all found by building it rather than by reasoning
+
+1. **The scope tab and the data disagreed on load.** `_bhScope` defaulted to
+   `house` while the markup marked `Circle` active — so the roll showed 47 men
+   under a tab saying Circle. Two defaults for one piece of state is one too
+   many.
+2. **The carrier row's grid collapsed at 414px.** Four children (rank / name /
+   holds / score) against a three-column phone grid put the score on an implicit
+   second row, under the rank dash. Desktop was fine, so this is the same class
+   as ui-0050: a phone-only layout failure with no symptom at desktop width.
+   Fixed by placing all four cells explicitly.
+3. **The event-log pill covered the docked row.** It is `position: fixed`,
+   bottom-left, `z-index: 200`, and it landed on the one row in this app that
+   must never be covered. First fix was a literal offset, which was **wrong by
+   construction**: the dock is two lines when you lead the roll and three when
+   you are behind — so a number tuned on the winning state covers exactly the
+   case that matters. The dock now measures itself into `--bh-dock-h` and the
+   pill clears it.
+
+### Verified
+
+Regression walk across all three worlds and every sub-screen — 8 Astra, 10
+Higher-Self, 2 Brotherhood — **zero JS errors**. Console errors remain 6 and all
+environmental (two CDN scripts blocked in the sandbox, plus the API 404s from
+serving through `python -m http.server` instead of the Node backend), unchanged
+from 2026-08-29. Zero clipped text in the roll at 414px; the dock clears the
+mobile tab bar by 9.7px measured, not assumed.
+
+**Not verified:** WebKit, and paint cost on device. This is the fourth item now
+waiting on the same on-device session.
+
+Evidence: `evidence/2026-08-30-bh-roll-desktop.png`,
+`evidence/2026-08-30-bh-carry-band.png`, `evidence/2026-08-30-bh-roll-414.png`,
+`evidence/2026-08-30-higher-self-cyan.png`. Backup:
+`alt-ego-app.html.pre-brotherhood-2026-08-30.bak`.

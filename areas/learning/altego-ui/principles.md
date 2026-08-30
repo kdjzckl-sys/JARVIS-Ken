@@ -83,6 +83,34 @@ The accents already exist in `index.html`. The *rules* don't exist anywhere yet.
 > weakest line here: hue separates nothing on its own, and shipping three worlds
 > that differ only by accent is the current state of lock 2's failure.
 
+> **Revision 2026-08-30 — the accent row is RATIFIED and APPLIED.** Kenneth
+> called it: violet / cyan / gold, this table's assignment, against the build's
+> Higher-Self=magenta / Brotherhood=cyan. Higher-Self had been wearing a purple
+> 20 degrees off Astra's violet for the life of the app, which is a large part
+> of why the three screens read as one screen. **Gold is a UI accent only** — it
+> stays retired from the portrait CAST (2026-08-25); that was a generation
+> constraint on FLUX, never a palette ban.
+>
+> It was **twelve** rule pairs, not the four the queue recorded, plus a
+> thirteenth leak nobody had logged: `.mobile-tab.active` was hardcoded violet,
+> so the phone tab bar never showed which world you were in at all. All of them
+> now read `var(--w-accent)` / `rgba(var(--w-accent-rgb), a)`, set once on
+> `[data-world="..."]` so `.app-tab`, `.mobile-tab`, `.world-portal` and
+> `.world-content` cannot disagree again. A literal hue inside a world-scoped
+> rule is now the defect, not the convention.
+>
+> Two consequences that only surfaced by applying it: `.dash-hero`'s wash was a
+> fixed violet→magenta gradient in **every** world — the largest tinted surface
+> on each dashboard, painting Astra's hue behind Brotherhood — and the
+> Brotherhood feed colour-codes by ORIGINATING world (Recognition=Astra,
+> Mission=Brotherhood, Mentor=Higher-Self) in literal hues, so it was still
+> telling the old story. Both corrected.
+>
+> **The row's own caveat still stands and is now load-bearing.** Hue separates
+> nothing. The reason this was worth doing is not that gold is better than cyan;
+> it is that Higher-Self and Astra were the *same* hue family, which was masking
+> whether the materials were doing any work. They are: see the Roll (2026-08-30).
+
 ---
 
 ## Standing constraints (carried in from compass / area state — not new)

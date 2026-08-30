@@ -38,6 +38,8 @@ import { parseWhen, invertIntervals, labelInTz } from "./lib/time.mjs";
 import { busyIntervals, workingWindows } from "./lib/slots.mjs";
 import { extractJoin, classify, splitCurrentNext } from "./lib/meeting.mjs";
 import { sanitizeResult, newNonce, untrustedNote } from "./lib/untrusted.mjs";
+import { readLedger, watchDir } from "./lib/watch.mjs";
+import { runPass } from "./watch.mjs";
 import {
   renderSchedule,
   MAX_LISTED_DAYS,
@@ -248,6 +250,67 @@ server.tool(
       }
     }
     return asText({ count: out.length, calendars: out, ...(errors.length ? { errors } : {}) });
+  },
+);
+
+// ── Change tracking ──────────────────────────────────────────────────────────
+
+server.tool(
+  "calendar_changes",
+  "What CHANGED across the calendars — events added, cancelled, moved or edited since the last check. Use this for 'what's new/different on my calendar?', 'did anything move?', or before a planning pass. A merged read shows what IS scheduled; only this shows what changed. Runs a fresh poll by default.",
+  {
+    accounts: accountsArg,
+    poll: z
+      .boolean()
+      .default(true)
+      .describe("Poll every account now and diff against the last snapshot. Set false to just read the recorded history without any network calls."),
+    since: z
+      .string()
+      .optional()
+      .describe("ISO 8601 timestamp — only report changes DETECTED at or after this. Omit for everything recent."),
+    limit: z.number().int().min(1).max(500).default(100).describe("Max history rows to return."),
+    days: z.number().int().min(1).max(365).default(45).describe("How far AHEAD to watch."),
+    back: z.number().int().min(0).max(90).default(7).describe("How far BACK to watch."),
+  },
+  async ({ accounts, poll, since, limit, days, back }) => {
+    let pass = null;
+    if (poll) {
+      try {
+        pass = await runPass({ accounts, days, back });
+      } catch (e) {
+        return asText({ error: `Change poll failed: ${e?.message ?? "unknown"}`, watch_dir: watchDir() });
+      }
+    }
+
+    const history = readLedger({ since, limit });
+
+    return asText({
+      // `detected` is when WE noticed, never when the change was made. An .ics
+      // feed carries no change timestamp and no push, so the only honest claim
+      // is observation time. See lib/watch.mjs for the freshness ceiling.
+      _timing_note:
+        "`detected` is when this watcher OBSERVED the change, not when it was made. ICS feeds have no push and no change stamp, so the lag is the publisher's refresh interval plus the poll gap.",
+      watch_dir: watchDir(),
+      ...(pass
+        ? {
+            polled: true,
+            window: pass.window,
+            new_changes: pass.changes.length,
+            baselined: pass.baselined,
+            ...(pass.skipped.length ? { not_diffed: pass.skipped } : {}),
+            ...(pass.errors.length
+              ? {
+                  errors: pass.errors,
+                  warning:
+                    "These accounts FAILED to read and were skipped, not diffed — so this report may be missing changes on them. An unreadable calendar is not an unchanged one.",
+                }
+              : {}),
+            ...(pass.not_configured.length ? { not_configured: pass.not_configured } : {}),
+          }
+        : { polled: false }),
+      history_rows: history.length,
+      history,
+    });
   },
 );
 
