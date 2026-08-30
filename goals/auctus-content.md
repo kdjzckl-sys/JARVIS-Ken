@@ -391,6 +391,21 @@ Note for the next run: only this run's 5 reels are confirmed compliant with all 
 
 ## 2026-08-28
 
+## 2026-08-30
+
+Gate at start of run: `content-drop[auctus]: 0 reels (<= 1d) / min 5 [SHORT]` — FAIL, window rolled, nothing queued 08-29 or 08-30.
+
+Gate result (verified 2026-08-30): `content-drop[auctus]: 5 reels (<= 1d) / min 5 [OK]`
+
+Rendered queue entries (all status: rendered, first-attempt success on all 5, no retries):
+- `auctus-your-inspection-closed-the-report-didn-883c28` — Home inspection company, report-upload-to-invoice-trigger seam (//reportgap)
+- `auctus-your-tech-closed-the-ticket-billing-cf51c2` — Locksmith/commercial security systems installer, ticket-close-to-invoice-release seam (//ticketclose)
+- `auctus-your-delivery-confirmed-the-claim-didn-719bdf` — DME (durable medical equipment) supplier, delivery-confirmation-to-claim-submission seam (//dmegap)
+- `auctus-the-event-wrapped-the-invoice-didn-a56c58` — Catering/event company, event-close-out-to-invoice seam (//eventclose)
+- `auctus-the-job-passed-clearance-billing-didn-4b30f2` — Environmental/asbestos abatement contractor, clearance-certificate-to-invoice-release seam (//clearance)
+
+Industries mix: home inspection, locksmith/security installation, DME/medical equipment supply, catering/events, environmental abatement — all fresh verticals, no repeats across the full 08-04 through 08-28 history. Format: all 5 stat (agent-session safe, per les-00002). All 5 hooks used the second-person mechanism-claim pattern (HARD CONSTRAINT #1 fallback) — zero fabricated dollar/hour figures, none had a citable `stat.source`. Each carries a unique CTA keyword present in both outro and caption (HARD CONSTRAINT #2 / les-00009), an itemized deliverable list in the outro (les-00008), and les-00010's event-time-vs-batch-time reframe in the caption's second line. Every stat card carries an `imagePrompt` (HARD CONSTRAINT #3; reel A's Pollinations call failed and fell back to gradient, which is an accepted outcome per prior runs, not a constraint violation). Hook lengths checked by hand: all ≤7 words (budget is ≤9); stat value+label combined ≤11 words (budget is ≤13) (HARD CONSTRAINT #4). Toolchain prerequisites applied before every render: `REMOTION_CHROME_EXECUTABLE_PATH` set, port 3002 cleared before each of the 5 (per les-00001). Deleted the tmp-spec files after successful enqueue.
+
 Gate at start of run: `content-drop[auctus]: 0 reels (<= 1d) / min 5 [SHORT]` — FAIL, window rolled, nothing queued 08-28 yet.
 
 Gate result (verified 2026-08-28): `content-drop[auctus]: 5 reels (<= 1d) / min 5 [OK]`

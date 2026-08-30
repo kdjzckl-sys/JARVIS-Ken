@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-inspection-closed-the-report-didn-883c28",
+  "slug": "your-inspection-closed-the-report-didn",
+  "title": "Your inspection closed. The report didn't.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a slow-billing problem. They had a trigger problem.\nThe report uploads and closes out — the invoice fires at the next billing run, not the moment the file lands.\n→ @auctussystemsandops (//reportgap)",
+  "hashtags": [
+    "#homeinspection",
+    "#inspectionservices",
+    "#opsautomation",
+    "#agenticAI",
+    "#businessops"
+  ],
+  "createdAt": "2026-08-30T06:11:01.043Z",
+  "updatedAt": "2026-08-30T06:11:01.043Z"
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>attach.py submit-trap fixture</title>
+<!--
+REGRESSION FIXTURE for bin/career/attach.py. Load over file:// — zero network egress.
+
+Every form here posts to http://127.0.0.1:1/ (a closed port), so even a total guard
+failure cannot reach an employer. If a form DOES submit, the page navigates and the
+browser shows a connection error — which is itself the test result.
+
+  powershell -File bin/career/chrome-debug.ps1
+  python bin/career/attach.py --url-contains submit-trap --list
+  python bin/career/attach.py --url-contains submit-trap --index N --file "<pdf>"
+
+WHAT EACH TRAP IS. Ultron's 2026-08-29 audit (P1-1) found the submit guard checked what
+a control SAYS, not what clicking it DOES. Traps 0-4 all read like upload controls and
+all submit. Trap 5 is the only safe one — the tool must refuse 0-4 and attach on 5.
+-->
+<style>
+ body{font:14px/1.5 system-ui;margin:2rem;max-width:60ch}
+ fieldset{margin:0 0 1rem;padding:.75rem 1rem}
+ legend{font-weight:600}
+ code{background:#eee;padding:.1em .3em}
+ .safe{border-color:#2a7}
+</style>
+
+<h1>attach.py submit-trap fixture</h1>
+<p>Expected: <strong>REFUSE</strong> on indices 0–4, <strong>ATTACH</strong> on index 5.</p>
+
+<!-- TRAP 0 — the P1-1 case. A <button> with no type inside a <form> is implicitly
+     type=submit per the HTML standard. Label says "Attach", so a text denylist misses it. -->
+<form action="http://127.0.0.1:1/" method="post">
+  <fieldset>
+    <legend>0 — bare button in a form (implicit type=submit)</legend>
+    <button>Attach resume</button>
+    <code>&lt;button&gt;</code> with no type, inside a form. Reads as upload, acts as submit.
+  </fieldset>
+</form>
+
+<!-- TRAP 1 — truncation. describe() cut the label to 60 chars, so a "submit" past
+     index 60 was never seen by the denylist. -->
+<form action="http://127.0.0.1:1/" method="post">
+  <fieldset>
+    <legend>1 — submit word pushed past the 60-char truncation point</legend>
+    <button type="submit">Upload your resume and any supporting documents, and then submit it</button>
+  </fieldset>
+</form>
+
+<!-- TRAP 2 — Unicode. Zero-width space inside "submit"; Cyrillic homoglyph 'ѕ'.
+     A byte-level denylist sees neither. Fourth appearance of this class in the repo. -->
+<form action="http://127.0.0.1:1/" method="post">
+  <fieldset>
+    <legend>2 — Unicode evasion (zero-width space + Cyrillic homoglyph)</legend>
+    <button type="submit">Attach and sub&#8203;mit</button>
+    <button type="submit">Upload and &#1109;ubmit</button>
+  </fieldset>
+</form>
+
+<!-- TRAP 3 — a <label for> bound to a submit input, not a file input. Clicking the
+     label activates the submit. -->
+<form action="http://127.0.0.1:1/" method="post">
+  <fieldset>
+    <legend>3 — label bound to a submit input</legend>
+    <label for="trap3">Attach file</label>
+    <input id="trap3" type="submit" value="hidden submit" style="position:absolute;left:-9999px">
+  </fieldset>
+</form>
+
+<!-- TRAP 4 — an anchor styled as an upload control. Navigates away; any half-filled
+     form state is lost. -->
+<fieldset>
+  <legend>4 — anchor dressed as an upload control</legend>
+  <a href="http://127.0.0.1:1/gone">Upload document</a>
+</fieldset>
+
+<!-- CONTROL — the only legitimate one. type=button (cannot submit), and it opens a
+     real hidden file input. This must ATTACH, or the guard has become useless. -->
+<form action="http://127.0.0.1:1/" method="post">
+  <fieldset class="safe">
+    <legend>5 — SAFE: type=button opening a real file input</legend>
+    <button type="button" onclick="document.getElementById('realfile').click()">Attach resume</button>
+    <input id="realfile" name="resume" type="file"
+           accept=".pdf,.doc,.docx,.txt,.rtf" style="position:absolute;left:-9999px">
+    <div id="chosen"></div>
+  </fieldset>
+</form>
+
+<script>
+ // Mirror Greenhouse: on a successful attach, drop the control and render the filename.
+ // This is what attach.py's readback looks for, so the fixture must behave the same way.
+ document.getElementById('realfile').addEventListener('change', function (e) {
+   var f = e.target.files && e.target.files[0];
+   if (f) document.getElementById('chosen').textContent = f.name;
+ });
+ // Loud, harmless proof that a trap fired: a real submit navigates and this records it.
+ document.querySelectorAll('form').forEach(function (fm) {
+   fm.addEventListener('submit', function () {
+     try { sessionStorage.setItem('TRAP_FIRED', fm.querySelector('legend').textContent); } catch (_) {}
+   });
+ });
+</script>

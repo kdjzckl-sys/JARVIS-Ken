@@ -24,11 +24,14 @@ Python: C:\\Users\\lionelke\\AppData\\Local\\Python\\bin\\python.exe
 import argparse
 import concurrent.futures as cf
 import datetime as dt
+import ipaddress
 import json
 import os
 import re
+import socket
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -37,6 +40,57 @@ ROLES_DIR = os.path.join(REPO, "areas", "career", "roles")
 OUT_DIR = os.path.join(REPO, "areas", "career", "leads")
 CONFIG = os.path.join(HERE, "boards.json")
 UA = {"User-Agent": "Mozilla/5.0 (compatible; jarvis-career/1.0)"}
+
+# Board tokens are path components. A token with / ? # or .. reshapes the request.
+TOKEN_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
+
+# Control, bidi and zero-width characters from third-party JSON. Stripped before anything
+# is printed or written: the terminal read IS the human review step for what reaches the
+# board, and ANSI/bidi can rewrite what that reviewer sees. Fourth place in this repo to
+# need this (network-parse.mjs, revolver/guard.mjs, attach.py, here) — 2026-08-29 audit.
+CTRL_RE = re.compile(
+    "[\x00-\x08\x0b-\x1f\x7f-\x9f"
+    "\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff\u00ad]")
+
+
+class SsrfRefused(Exception):
+    pass
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Surface redirects as HTTPError so each hop can be re-validated before it is taken."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def clean(s, limit=200):
+    """Neutralize untrusted text for a terminal and for the JSON we persist."""
+    return CTRL_RE.sub("", (s or ""))[:limit]
+
+
+def vet_public_url(url):
+    """https only, and the resolved address must be publicly routable.
+
+    Checking the hostname string is not enough — `evil.example` can resolve to 127.0.0.1.
+    Every address the name resolves to is checked, so a multi-A-record split fails closed.
+    """
+    u = urllib.parse.urlsplit(url or "")
+    if u.scheme != "https":
+        raise SsrfRefused("scheme %r is not https" % (u.scheme or "(none)"))
+    host = u.hostname
+    if not host:
+        raise SsrfRefused("no host")
+    try:
+        infos = socket.getaddrinfo(host, u.port or 443, proto=socket.IPPROTO_TCP)
+    except Exception as e:
+        raise SsrfRefused("cannot resolve %s (%s)" % (host, type(e).__name__))
+    for info in infos:
+        ip = ipaddress.ip_address(info[4][0])
+        if (ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved
+                or ip.is_multicast or ip.is_unspecified):
+            raise SsrfRefused("%s resolves to non-public %s" % (host, ip))
+    return True
 
 ENDPOINTS = {
     "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{}/jobs",
@@ -74,8 +128,8 @@ def normalize(kind, token, employer, payload):
         for j in payload.get("jobs", []):
             rows.append({
                 "employer": employer, "board": kind, "token": token,
-                "title": j.get("title", ""),
-                "location": (j.get("location") or {}).get("name", ""),
+                "title": clean(j.get("title", ""), 160),
+                "location": clean((j.get("location") or {}).get("name", ""), 80),
                 "url": j.get("absolute_url", ""),
                 "updated": j.get("updated_at", ""),
             })
@@ -83,8 +137,8 @@ def normalize(kind, token, employer, payload):
         for j in payload.get("jobs", []):
             rows.append({
                 "employer": employer, "board": kind, "token": token,
-                "title": j.get("title", ""),
-                "location": j.get("location", ""),
+                "title": clean(j.get("title", ""), 160),
+                "location": clean(j.get("location", ""), 80),
                 "url": j.get("jobUrl") or j.get("applyUrl") or "",
                 "updated": j.get("publishedAt", ""),
             })
@@ -93,8 +147,8 @@ def normalize(kind, token, employer, payload):
             cat = j.get("categories") or {}
             rows.append({
                 "employer": employer, "board": kind, "token": token,
-                "title": j.get("text", ""),
-                "location": cat.get("location", ""),
+                "title": clean(j.get("text", ""), 160),
+                "location": clean(cat.get("location", ""), 80),
                 "url": j.get("hostedUrl", ""),
                 "updated": "",
             })
@@ -123,6 +177,11 @@ def cmd_scan(args):
     cfg = json.load(open(CONFIG, encoding="utf-8"))
     tasks = [(k, tok, name) for k, d in cfg.items() if k in ENDPOINTS
              for tok, name in d.items()]
+    bad = [t for t in tasks if not TOKEN_RE.match(t[1])]
+    if bad:
+        raise SystemExit("REFUSED: boards.json holds unsafe token(s): %s\n"
+                         "A token is a URL path component; / ? # or .. reshapes the request."
+                         % ", ".join(repr(t[1]) for t in bad))
 
     rows, failures = [], []
 
@@ -215,12 +274,32 @@ def cmd_verify(args):
     def check(t):
         fn, status, url = t
         try:
-            req = urllib.request.Request(url, headers=UA)
-            with urllib.request.urlopen(req, timeout=20) as r:
-                final = r.geturl()
-                return (fn, status, url, r.status, final, final.rstrip("/") != url.rstrip("/"))
-        except urllib.error.HTTPError as e:
-            return (fn, status, url, e.code, "", False)
+            # SSRF gate. These URLs come out of roles/*.md, which hunter wrote from
+            # web-sourced postings — untrusted by provenance. Before this check, any
+            # apply_url could point at 127.0.0.1:3001/api/network (the unauthenticated
+            # full-CRM endpoint on the 2026-07-29 ledger entry), 169.254.169.254, or the
+            # loop dashboard on :8350, and urlopen would fetch it and print the outcome.
+            # Redirects are followed manually so an ordinary external URL cannot 302 in.
+            hops, cur = [], url
+            for _ in range(5):
+                vet_public_url(cur)
+                req = urllib.request.Request(cur, headers=UA, method="GET")
+                op = urllib.request.build_opener(NoRedirect)
+                try:
+                    with op.open(req, timeout=20) as r:
+                        final = cur
+                        moved = final.rstrip("/") != url.rstrip("/")
+                        return (fn, status, url, r.status, final, moved)
+                except urllib.error.HTTPError as e:
+                    if e.code in (301, 302, 303, 307, 308):
+                        loc = e.headers.get("Location") or ""
+                        cur = urllib.parse.urljoin(cur, loc)
+                        hops.append(cur)
+                        continue
+                    return (fn, status, url, e.code, "", False)
+            return (fn, status, url, "TOO_MANY_REDIRECTS", hops[-1] if hops else "", True)
+        except SsrfRefused as e:
+            return (fn, status, url, "REFUSED_SSRF", str(e), False)
         except Exception as e:
             return (fn, status, url, type(e).__name__, "", False)
 
@@ -246,6 +325,9 @@ def cmd_verify(args):
 def cmd_probe(args):
     """Test candidate tokens before they go in boards.json."""
     for tok in args.tokens:
+        if not TOKEN_RE.match(tok):
+            print("  %-11s %-22s REFUSED (not a safe path component)" % ("-", tok[:22]))
+            continue
         for kind, tmpl in ENDPOINTS.items():
             try:
                 d = fetch_json(tmpl.format(tok), timeout=12)

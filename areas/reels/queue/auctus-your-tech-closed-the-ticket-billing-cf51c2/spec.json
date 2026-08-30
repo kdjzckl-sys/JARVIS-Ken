@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your tech closed the ticket. Billing didn't.",
+  "stat": {
+    "value": "Closed ≠ Billed",
+    "label": "Ticket close and invoice release synced from two systems",
+    "imagePrompt": "dark cinematic close-up of a locksmith's tool bag and key-cutting machine under a single work light, no faces, minimal, moody"
+  },
+  "outro": "Comment the last ticket that closed days before the invoice went out. I'll send the release trigger, the sync check, and the agent that runs it. (//ticketclose)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a cash-flow problem. They had a release problem.\nNot caught at month-end AR review — caught the moment the tech marks the ticket closed.\n→ @auctussystemsandops (//ticketclose)",
+  "hashtags": [
+    "#locksmith",
+    "#securitysystems",
+    "#fieldservice",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

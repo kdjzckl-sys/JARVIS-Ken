@@ -165,6 +165,14 @@ As of 2026-08-04, **all 13 production loops are Class A.** The open lane unlocks
 
 `bin/revolver/` is a pool of free-tier inference endpoints for Class B work — no gateway, no base-URL override, keys stay on the box. Constitution: `routing/REVOLVER.md`. Front door: `/revolver`. Two fail-closed gates: the class gate (Class A can only reach a chamber whose ceiling is A — today only an uninstalled local model), and an egress guard that scans the literal outbound bytes for PII and credentials and refuses to open a socket on a hit. Staged until Ultron audits it. **It routes none of the 13 loops** — the only free route that ever could is a local model. Say that before discussing savings, not after.
 
+### modellab (which model runs which fleet seat)
+
+`bin/modellab/` is the evidence layer under the **third-party fleet lane** — the 16 Hermes profiles, live on NVIDIA/Mistral/Gemini per `decisions/2026-08-23-class-a-third-party-egress.md`. Constitution: `bin/modellab/README.md`. Front door: `/models`. Four steps, in order: `probe` (is the id alive) → `bench` (is it any good, 9 deterministic tasks + 1 anonymized Opus judge call) → `rank` (per-family leaderboard → proposal) → `apply` (refuses to write without `ratified_by_kenneth`).
+
+**It never touches the Anthropic lane.** Class A is the council's, not modellab's — a bench score from a free lane is never an argument for moving Class A work. Two hard gates outrank every other score: a model that **fabricated** on `research.nofab` is barred from `research` and `extract`; a model that **hung** is barred from every seat.
+
+**A model pin is a perishable fact.** On 2026-08-26 NVIDIA EOL'd the id eight seats used — including `ultron` and `bmw` — and it was found four days later because an agent seemed quiet. `bin/modellab/pin-check.ps1` runs weekly and notes a dead pin into `inbox.md`. A listing is not an entitlement, and a key check is not a liveness check.
+
 ### Routing law (from `docs/token-optimization.md`)
 
 mechanical/classify → Haiku, `effort: low` · production/build/content → Sonnet 5 · judge/verify/security → Opus 5, `effort: high` · Fable 5 and `effort: max` only with a named eval. Output costs ~5× input — try a terser instruction and lower effort *before* downgrading a model. Pin full model ids, never bare aliases: an alias that shifts under a Class A workload is a silent re-route.

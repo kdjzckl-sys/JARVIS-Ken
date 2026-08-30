@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your inspection closed. The report didn't.",
+  "stat": {
+    "value": "Inspected ≠ Invoiced",
+    "label": "Report upload and invoice trigger synced from two systems",
+    "imagePrompt": "dark cinematic still of a home inspector's clipboard and flashlight resting on attic floor joists, single beam of light, no faces, minimal, moody"
+  },
+  "outro": "Comment the last inspection that closed before the invoice went out. I'll send the trigger rule, the sync check, and the agent that runs it. (//reportgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a slow-billing problem. They had a trigger problem.\nThe report uploads and closes out — the invoice fires at the next billing run, not the moment the file lands.\n→ @auctussystemsandops (//reportgap)",
+  "hashtags": [
+    "#homeinspection",
+    "#inspectionservices",
+    "#opsautomation",
+    "#agenticAI",
+    "#businessops"
+  ]
+}

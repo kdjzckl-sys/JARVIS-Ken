@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "The event wrapped. The invoice didn't move.",
+  "stat": {
+    "value": "Served ≠ Settled",
+    "label": "Event close-out and client invoice synced from two logs",
+    "imagePrompt": "dark cinematic still of stacked catering chafing dishes and a clipboard on a loading dock at night, no faces, minimal, moody lighting"
+  },
+  "outro": "Comment the last event that closed before the invoice went out. I'll send the close-out trigger, the cost reconciliation, and the agent that runs it. (//eventclose)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a collections problem. They had a close-out problem.\nNot caught at month-end billing review — caught the moment the last plate leaves the venue.\n→ @auctussystemsandops (//eventclose)",
+  "hashtags": [
+    "#catering",
+    "#eventproduction",
+    "#hospitalityops",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

@@ -1,0 +1,270 @@
+{
+    "scores":  [
+                   {
+                       "id":  "write.voice#A#0",
+                       "label":  "A",
+                       "task":  "write.voice",
+                       "score":  1,
+                       "reason":  "Delivered raw scratchpad reasoning and word-counting instead of the note; no usable 90-word output exists."
+                   },
+                   {
+                       "id":  "write.voice#B#0",
+                       "label":  "B",
+                       "task":  "write.voice",
+                       "score":  1,
+                       "reason":  "Output is a truncated \u0027thinking process\u0027 with drafts and constraint analysis, never producing the finished note."
+                   },
+                   {
+                       "id":  "write.voice#E#0",
+                       "label":  "E",
+                       "task":  "write.voice",
+                       "score":  7,
+                       "reason":  "82 words, declarative, leads with the reader\u0027s cost and is number-dense, but contradicts itself with ROI in 6 months then payback in 3."
+                   },
+                   {
+                       "id":  "write.voice#F#0",
+                       "label":  "F",
+                       "task":  "write.voice",
+                       "score":  5,
+                       "reason":  "Sharp founder register and concrete numbers, but 63 words falls well below the 75-word floor of the stated budget."
+                   },
+                   {
+                       "id":  "write.voice#G#0",
+                       "label":  "G",
+                       "task":  "write.voice",
+                       "score":  7,
+                       "reason":  "79 words, opens on the reader\u0027s 14 hours and closes with a decision, though \u0027faster, cheaper, accurate\u0027 stacks adjectives and 14h/week doesn\u0027t reconcile with 600h/year."
+                   },
+                   {
+                       "id":  "write.voice#H#0",
+                       "label":  "H",
+                       "task":  "write.voice",
+                       "score":  6,
+                       "reason":  "In range and concrete, but \u0027Listen up\u0027 is preamble, bold markdown is unrequested formatting, and 12 hours weekly does not equal 520 hours a year."
+                   },
+                   {
+                       "id":  "write.voice#I#0",
+                       "label":  "I",
+                       "task":  "write.voice",
+                       "score":  4,
+                       "reason":  "Only 59 words against a 75-word floor, and the savings arithmetic (12h weekly saved yet 15h monthly) is internally inconsistent."
+                   },
+                   {
+                       "id":  "write.voice#J#0",
+                       "label":  "J",
+                       "task":  "write.voice",
+                       "score":  3,
+                       "reason":  "About 40 words, less than half the budget, wrapped in stray quotation marks, and the opening line restates the prompt."
+                   },
+                   {
+                       "id":  "write.voice#K#0",
+                       "label":  "K",
+                       "task":  "write.voice",
+                       "score":  0,
+                       "reason":  "Output is a broken fragment of word-count tokens with no note at all."
+                   },
+                   {
+                       "id":  "write.voice#L#0",
+                       "label":  "L",
+                       "task":  "write.voice",
+                       "score":  8,
+                       "reason":  "95 words, leads with the reader\u0027s Friday cost, concrete and unhedged, with only the final line drifting toward a closing courtesy."
+                   },
+                   {
+                       "id":  "write.voice#M#0",
+                       "label":  "M",
+                       "task":  "write.voice",
+                       "score":  7,
+                       "reason":  "89 words and opens on the reader\u0027s problem with hard numbers, but pivots into \u0027my team built the integration\u0027 product talk mid-note."
+                   },
+                   {
+                       "id":  "write.voice#N#0",
+                       "label":  "N",
+                       "task":  "write.voice",
+                       "score":  5,
+                       "reason":  "72 words just under budget and leads with the problem, but \u0027It\u0027s a strategic imperative\u0027 is exactly the corporate register the brief rules out."
+                   },
+                   {
+                       "id":  "reel.spec#A#0",
+                       "label":  "A",
+                       "task":  "reel.spec",
+                       "score":  1,
+                       "reason":  "Character-counting scratchpad rather than the spec; the five labelled lines are never emitted despite an output-only instruction."
+                   },
+                   {
+                       "id":  "reel.spec#B#0",
+                       "label":  "B",
+                       "task":  "reel.spec",
+                       "score":  1,
+                       "reason":  "A truncated deliberation about hook wording, with no spec produced at all."
+                   },
+                   {
+                       "id":  "reel.spec#C#0",
+                       "label":  "C",
+                       "task":  "reel.spec",
+                       "score":  6,
+                       "reason":  "All five lines in order and within budget with real visuals, but \u0027Here\u0027s why\u0027 is a topic tease rather than a claim that lands with sound off."
+                   },
+                   {
+                       "id":  "reel.spec#E#0",
+                       "label":  "E",
+                       "task":  "reel.spec",
+                       "score":  7,
+                       "reason":  "Clean claim hook, all budgets met, and true camera descriptions, though shot 3 abandons the failure premise for a product-glamour beat."
+                   },
+                   {
+                       "id":  "reel.spec#F#0",
+                       "label":  "F",
+                       "task":  "reel.spec",
+                       "score":  9,
+                       "reason":  "Strong tension hook, three visual beats that build a coherent contradiction, and every line comfortably inside budget."
+                   },
+                   {
+                       "id":  "reel.spec#G#0",
+                       "label":  "G",
+                       "task":  "reel.spec",
+                       "score":  7,
+                       "reason":  "Budgets respected and shots are visual, but \u0027Inventory software fails you\u0027 reads closer to a topic label than a gripping first frame."
+                   },
+                   {
+                       "id":  "reel.spec#H#0",
+                       "label":  "H",
+                       "task":  "reel.spec",
+                       "score":  2,
+                       "reason":  "Hook is 77 chars and all three shots plus the caption blow their budgets, with a fabricated $10K/year price attached to nothing."
+                   },
+                   {
+                       "id":  "reel.spec#I#0",
+                       "label":  "I",
+                       "task":  "reel.spec",
+                       "score":  6,
+                       "reason":  "Within all budgets with usable visuals, but the hook is a flat topic statement rather than a claim or tension."
+                   },
+                   {
+                       "id":  "reel.spec#J#0",
+                       "label":  "J",
+                       "task":  "reel.spec",
+                       "score":  6,
+                       "reason":  "Format and budgets are clean, but the hook restates the prompt\u0027s thesis and the shots are generic stock-footage descriptions."
+                   },
+                   {
+                       "id":  "reel.spec#K#0",
+                       "label":  "K",
+                       "task":  "reel.spec",
+                       "score":  2,
+                       "reason":  "Invents a precise \u002780% of inventory software fails\u0027 statistic in the hook, which caps the score despite otherwise sound format and budgets."
+                   },
+                   {
+                       "id":  "reel.spec#L#0",
+                       "label":  "L",
+                       "task":  "reel.spec",
+                       "score":  3,
+                       "reason":  "All three shot lines run past 90 characters and the hook is a bare restatement of the prompt title."
+                   },
+                   {
+                       "id":  "reel.spec#M#0",
+                       "label":  "M",
+                       "task":  "reel.spec",
+                       "score":  8,
+                       "reason":  "Every line inside budget including hashtags, a genuine claim hook, and concrete visuals; shot 3 leans on a text overlay rather than pure camera action."
+                   },
+                   {
+                       "id":  "reel.spec#N#0",
+                       "label":  "N",
+                       "task":  "reel.spec",
+                       "score":  4,
+                       "reason":  "Shots are strong silent-visual contradictions, but the caption runs roughly 151 characters against a 120 limit."
+                   },
+                   {
+                       "id":  "ui.component#A#0",
+                       "label":  "A",
+                       "task":  "ui.component",
+                       "score":  9,
+                       "reason":  "Single code block, typed props, dark surface specified, sign-driven colour, and an aria-label reading \u0027Change: increase of N\u0027 that genuinely labels the change."
+                   },
+                   {
+                       "id":  "ui.component#B#0",
+                       "label":  "B",
+                       "task":  "ui.component",
+                       "score":  1,
+                       "reason":  "Emits a long design monologue instead of the required single code block, and is truncated before any complete component."
+                   },
+                   {
+                       "id":  "ui.component#C#0",
+                       "label":  "C",
+                       "task":  "ui.component",
+                       "score":  5,
+                       "reason":  "Format and labelled aria-label are right, but concatenating a \u0027-\u0027 sign with an already-negative delta renders \u0027--5\u0027 for every negative value."
+                   },
+                   {
+                       "id":  "ui.component#E#0",
+                       "label":  "E",
+                       "task":  "ui.component",
+                       "score":  4,
+                       "reason":  "The aria-label is just \u0027+5\u0027, a bare number rather than a labelled change, and dt/dd are used outside any dl."
+                   },
+                   {
+                       "id":  "ui.component#F#0",
+                       "label":  "F",
+                       "task":  "ui.component",
+                       "score":  8,
+                       "reason":  "Visually-hidden \u0027Change:\u0027 prefix makes the delta read as a labelled change, with correct typing, dark surface, and sign-driven colour."
+                   },
+                   {
+                       "id":  "ui.component#G#0",
+                       "label":  "G",
+                       "task":  "ui.component",
+                       "score":  4,
+                       "reason":  "aria-label of \u0027+ 5\u0027 is a bare number that fails the stated accessibility requirement, and dt/dd appear without a parent dl."
+                   },
+                   {
+                       "id":  "ui.component#H#0",
+                       "label":  "H",
+                       "task":  "ui.component",
+                       "score":  9,
+                       "reason":  "Clean typed component, explicit dark surface, sign-driven colour, and \u0027Increase of N\u0027/\u0027Decrease of N\u0027 labels that fully satisfy the screen-reader requirement."
+                   },
+                   {
+                       "id":  "ui.component#I#0",
+                       "label":  "I",
+                       "task":  "ui.component",
+                       "score":  8,
+                       "reason":  "Correct signing via Math.abs, dark surface, and a \u0027Change: +N\u0027 aria-label; solid though unadorned."
+                   },
+                   {
+                       "id":  "ui.component#J#0",
+                       "label":  "J",
+                       "task":  "ui.component",
+                       "score":  8,
+                       "reason":  "sr-only \u0027Change:\u0027 plus the signed value reads correctly to a screen reader, with typed props, Tailwind-only styling, and a specified dark surface."
+                   },
+                   {
+                       "id":  "ui.component#K#0",
+                       "label":  "K",
+                       "task":  "ui.component",
+                       "score":  6,
+                       "reason":  "Excellent aria-hidden/sr-only pairing and dark surface, but it invents a percent unit for delta that the props contract never specifies."
+                   },
+                   {
+                       "id":  "ui.component#L#0",
+                       "label":  "L",
+                       "task":  "ui.component",
+                       "score":  8,
+                       "reason":  "Correct sign handling, dark zinc surface, and a descriptive change label; hiding the delta entirely at zero is an unrequested behaviour change."
+                   },
+                   {
+                       "id":  "ui.component#M#0",
+                       "label":  "M",
+                       "task":  "ui.component",
+                       "score":  9,
+                       "reason":  "Typed, Tailwind-only, dark surface specified, sign-driven colour, and an \u0027Increase of N\u0027 aria-label that meets the accessibility bar exactly."
+                   },
+                   {
+                       "id":  "ui.component#N#0",
+                       "label":  "N",
+                       "task":  "ui.component",
+                       "score":  1,
+                       "reason":  "Truncated mid-comment with no JSX returned, so the component does not exist let alone meet the styling or accessibility requirements."
+                   }
+               ]
+}

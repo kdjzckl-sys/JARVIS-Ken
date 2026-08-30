@@ -3,10 +3,10 @@ title: Agentic Evaluation
 type: concept
 created: 2026-06-16
 last_updated: 2026-08-27
-sources: [2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-01-replicatorbench-benchmarking-llm-agents-for-replicability-in, 2026-07-01-dont-gamble-gamble-analytical-framework-adrs, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de, 2026-07-03-omnigaia-towards-native-omni-modal-ai-agents, 2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf, 2026-07-03-prescience-a-dataset-and-benchmark-for-scientific-forecastin, 2026-07-08-data-analysis-in-the-wild-benchmarking-large-language-models, 2026-07-08-an-experimental-design-approach-to-evaluating-agentic-ais-au, 2026-07-08-platonic-representations-for-poverty-mapping-unified-vision, 2026-07-08-when-assisting-one-disempowers-another, 2026-07-15-nesy-route-a-neuro-symbolic-benchmark-for-constrained-route, 2026-07-16-discovering-ordinary-differential-equations-with-llm-based-q, 2026-07-31-firstresearch-auditable-question-formation-for-llm-scientifi, 2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-04-the-self-correction-illusion-role-relabeling-gates-explicit, 2026-08-04-m3mad-bench-multi-dimensional-evaluation-of-multi-agent-deba, 2026-08-06-the-yokai-learning-environment-tracking-beliefs-over-space-a, 2026-08-06-risk-is-not-the-target-a-monotonic-framework-for-evaluating, 2026-08-07-benchmarking-the-benchmarks-evaluating-benchmarks-for-conver, 2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search, 2026-08-11-lego-puzzles-how-good-are-mllms-at-multi-step-spatial-reason, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-when-does-critique-improve-ai-assisted-theoretical-physics-s, 2026-08-14-vero-can-ai-agents-build-formally-verified-software-reposito, 2026-08-15-humantracker-towards-comprehensive-and-human-aligned-motion, 2026-08-18-matched-outcomes-divergent-gaze-how-foveated-mllms-search-co, 2026-08-19-does-unification-come-at-a-cost-uni-safebench-a-safety-bench, 2026-08-19-llm-enhancement-with-domain-expert-mental-model-to-reduce-ll, 2026-08-19-every-picture-tells-a-dangerous-story-memory-augmented-multi, 2026-08-19-ha-vln-2-0-an-open-benchmark-and-leaderboard-for-human-aware, 2026-08-21-chronoagentic-a-code-based-multi-agent-world-simulator-for-p, 2026-08-24-no-pun-intended-plausible-unknown-names-for-person-centred-l, 2026-08-25-activation-steering-for-aligned-open-ended-generation-withou, 2026-08-25-atp-bench-towards-agentic-tool-planning-for-mllm-interleaved, 2026-08-26-strokeguard-a-multi-agent-guided-system-for-prehospital-stro, 2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro, 2026-08-27-the-rat-a-unified-bayesian-model-for-rag-evaluation, 2026-08-27-when-do-supervised-uq-ensembles-improve-llm-hallucination-de, 2026-08-28-do-language-models-follow-occams-razor-an-evaluation-of-pars, 2026-08-28-redevoagent-automatic-red-teaming-agent-with-experience-driv]
+sources: [2026-06-16-jade-expert-grounded-dynamic-evaluation-for-open-ended-profe, 2026-07-01-measuring-reasoning-quality-in-llms-a-multi-dimensional-beha, 2026-07-01-replicatorbench-benchmarking-llm-agents-for-replicability-in, 2026-07-01-dont-gamble-gamble-analytical-framework-adrs, 2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-07-02-gamedevbench-evaluating-agentic-capabilities-through-game-de, 2026-07-03-omnigaia-towards-native-omni-modal-ai-agents, 2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf, 2026-07-03-prescience-a-dataset-and-benchmark-for-scientific-forecastin, 2026-07-08-data-analysis-in-the-wild-benchmarking-large-language-models, 2026-07-08-an-experimental-design-approach-to-evaluating-agentic-ais-au, 2026-07-08-platonic-representations-for-poverty-mapping-unified-vision, 2026-07-08-when-assisting-one-disempowers-another, 2026-07-15-nesy-route-a-neuro-symbolic-benchmark-for-constrained-route, 2026-07-16-discovering-ordinary-differential-equations-with-llm-based-q, 2026-07-31-firstresearch-auditable-question-formation-for-llm-scientifi, 2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-04-the-self-correction-illusion-role-relabeling-gates-explicit, 2026-08-04-m3mad-bench-multi-dimensional-evaluation-of-multi-agent-deba, 2026-08-06-the-yokai-learning-environment-tracking-beliefs-over-space-a, 2026-08-06-risk-is-not-the-target-a-monotonic-framework-for-evaluating, 2026-08-07-benchmarking-the-benchmarks-evaluating-benchmarks-for-conver, 2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search, 2026-08-11-lego-puzzles-how-good-are-mllms-at-multi-step-spatial-reason, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-when-does-critique-improve-ai-assisted-theoretical-physics-s, 2026-08-14-vero-can-ai-agents-build-formally-verified-software-reposito, 2026-08-15-humantracker-towards-comprehensive-and-human-aligned-motion, 2026-08-18-matched-outcomes-divergent-gaze-how-foveated-mllms-search-co, 2026-08-19-does-unification-come-at-a-cost-uni-safebench-a-safety-bench, 2026-08-19-llm-enhancement-with-domain-expert-mental-model-to-reduce-ll, 2026-08-19-every-picture-tells-a-dangerous-story-memory-augmented-multi, 2026-08-19-ha-vln-2-0-an-open-benchmark-and-leaderboard-for-human-aware, 2026-08-21-chronoagentic-a-code-based-multi-agent-world-simulator-for-p, 2026-08-24-no-pun-intended-plausible-unknown-names-for-person-centred-l, 2026-08-25-activation-steering-for-aligned-open-ended-generation-withou, 2026-08-25-atp-bench-towards-agentic-tool-planning-for-mllm-interleaved, 2026-08-26-strokeguard-a-multi-agent-guided-system-for-prehospital-stro, 2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro, 2026-08-27-the-rat-a-unified-bayesian-model-for-rag-evaluation, 2026-08-27-when-do-supervised-uq-ensembles-improve-llm-hallucination-de, 2026-08-28-do-language-models-follow-occams-razor-an-evaluation-of-pars, 2026-08-28-redevoagent-automatic-red-teaming-agent-with-experience-driv, 2026-08-29-dianoia-diagnostic-decomposition-and-joint-optimization-for, 2026-08-29-from-accuracy-to-auditability-a-survey-of-determinism-in-fin, 2026-08-29-nomad-autonomous-exploration-and-discovery, 2026-08-29-provenanceguard-source-aware-factuality-verification-for-mcp, 2026-08-29-rcmn-understanding-misleadingness-in-influential-public-disc, 2026-08-29-rethinking-the-evaluation-of-harness-evolution-for-agents]
 tags: [ai-evaluation, benchmarking, multi-agent, quality-control]
 status: stub
-last_updated: 2026-08-28
+last_updated: 2026-08-29
 ---
 
 # Agentic Evaluation
@@ -814,3 +814,206 @@ This extends the evaluation hierarchy to a **forty-third dimension — experienc
 - [[auctus-systems-and-ops]] — Auctus delivery checklist surface #30: agentic red-teaming with evolving skills is required for any Auctus multi-agent build deployed in a tool-execution harness
 - [[jarvis]] — JARVIS multi-agent fleet (dispatcher + subagents) is a tool-execution harness; D43 is the relevant threat model for JARVIS security testing
 - [[2026-08-28-redevoagent-automatic-red-teaming-agent-with-experience-driv]] — founding source for D43; arXiv:2608.27439v1; tool-effectiveness profiling + DTA + validation ratchet; outperforms fixed and agentic baselines; transfers across attacker models and execution harnesses; paper #105 in JARVIS cluster
+
+## D44: Channel-Aware Multi-Agent Bottleneck Diagnosis (arXiv:2602.08586)
+
+Where D1–D43 evaluate agentic AI across capability, safety, reasoning quality, evaluation methodology, RAG structure, UX, protocol design, hallucination detection, parsimony, and adversarial testing — D44 introduces a complementary axis: **given that multi-agent outperforms single-agent, which internal channel produces the gain, and which channel is the bottleneck for a specific task?**
+
+Prior work in the cluster documents *that* multi-agent systems outperform baselines (M3MAD-Bench, D19), *how* to design critique loops (D26), and *when* MAD paradigms fail (D19). None provides a measurable decomposition of *why* the gain exists per task.
+
+**The DIANOIA decomposition** — coverage / fidelity / synthesis:
+
+- **Coverage**: breadth of relevant solution space explored; bottlenecked when the single-agent misses key parts of the answer space; addressed via role-diverse proposers
+- **Fidelity**: correctness of intermediate reasoning steps; bottlenecked when the system generates plausible but incorrect steps; addressed via execution-grounded verification
+- **Synthesis**: quality of combining diverse proposals into a coherent answer; bottlenecked when correct partial answers cannot be merged; addressed via iterative synthesis
+
+Each channel is **empirically measurable**, not a design aspiration. The protocol runs the diagnostic, identifies which channel limits performance on the task, then directs token investment toward that channel.
+
+**Empirical results**: GSM8K, AIME-2025, MBPP, BFCL-SP under matched token budgets vs. strong multi-agent baselines. Dominates the Pareto frontier on MBPP at ~5× token savings. Reaches +4.6pp at matched cost. The protocol correctly picks the bottleneck channel on every benchmark tested.
+
+**What makes this distinct from D19 (M3MAD-Bench)**: M3MAD-Bench asked "does MAD paradigm help, and at what efficiency cost?" D44 asks "which of the three internal channels is limiting performance on this specific task?" D19 is a paradigm-selection axis; D44 is a within-paradigm diagnosis axis. D44 operates after you've decided to use multi-agent and need to know where to invest.
+
+**What makes this distinct from D26 (Actor-Critic Pairing Asymmetry)**: D26 showed that Actor-Critic pairing regime modulates whether critique adds value. D44 generalizes beyond the critique axis to a three-channel decomposition — pairing asymmetry is one mechanism that can affect fidelity; DIANOIA surfaces *which of coverage, fidelity, or synthesis* is limiting regardless of paradigm choice.
+
+**Practical implication for JARVIS and Auctus**: the diagnostic protocol is directly applicable to any multi-agent dispatch design. Before optimizing the JARVIS fleet or designing a multi-agent Auctus deliverable, run the DIANOIA protocol to identify the bottleneck channel; then invest tokens there. The authors release a Claude Code skill for this. Abstract only — treat results as preliminary pending full paper access. Paper #109 in the JARVIS multi-agent cluster.
+
+This extends the evaluation hierarchy to a **forty-fourth dimension — channel-aware multi-agent bottleneck diagnosis** (has the build been diagnosed to identify whether coverage, fidelity, or synthesis is the bottleneck before token budget is allocated?). Unlike the prior forty-three dimensions (which evaluate reasoning quality, retrieval, bias, capability domains, calibration, coordination paradigm, benchmark quality, alignment, evaluation-architecture integrity, and adversarial coverage), this axis provides a decomposition-based diagnostic vocabulary for *multi-agent system design decisions* — identifying where within a multi-agent pipeline to invest resources. See [[multi-agent-channel-decomposition]] for the concept hub.
+
+**## Connections**
+
+- [[multi-agent-channel-decomposition]] — concept hub for D44; coverage/fidelity/synthesis decomposition + bottleneck-identification protocol; founding source arXiv:2602.08586 (paper #109 in JARVIS cluster)
+- [[auctus-systems-and-ops]] — Auctus delivery checklist surface #35; channel-aware token-budget allocation for multi-agent client builds; the DIANOIA protocol is the pre-build diagnostic
+- [[jarvis]] — JARVIS dispatch design: coverage (role-diverse proposers) / fidelity (execution-grounded verification) / synthesis (iterative aggregation); diagnosing which channel limits throughput is the D44 application
+- [[2026-08-29-dianoia-diagnostic-decomposition-and-joint-optimization-for]] — founding source for D44; arXiv:2602.08586v4; GSM8K + AIME-2025 + MBPP + BFCL-SP; ~5× token savings on MBPP Pareto frontier; +4.6pp at matched cost; protocol correctly identifies bottleneck on every benchmark; Claude Code skill released
+
+## D45: Mechanical Nondeterminism in Regulated Financial AI (arXiv:2605.23955)
+
+Where D1–D44 cover agentic capability, safety, reasoning quality, evaluation methodology, RAG structure, UX, and multi-agent design — D45 introduces the **audit-readiness axis for regulated financial deployment**: hardware/architecture-level nondeterminism as an evaluation failure mode that is orthogonal to prediction accuracy.
+
+Three modality-specific failure modes, each requiring its own metric:
+
+- **Tabular models (credit scoring)**: post-hoc explanation rank instability (RBO) — SHAP/LIME attribution order diverges across runs despite identical predictions
+- **Graph networks (fraud detection)**: temporal decision instability (TDI) — stochastic neighborhood sampling + temporal edge asynchrony produce flip rates at deployment
+- **LLM-based agentic workflows (AML/entity extraction)**: cosine drift (D_cos) + spectral divergence (PSD) — tensor-parallel routing and batch-composition-dependent attention produce trajectory drift
+
+**What makes D45 distinct from D39 (FraudBench)**: D39 established that adversarial *evaluation protocol* is a measurement variable in financial ML robustness (post-hoc filtering vs. constraint-integrated attack generation → ~765× difference in feasible examples). D45 establishes a prior, non-adversarial failure mode: mechanical nondeterminism produces divergent outputs under no adversarial pressure, purely from hardware architecture. D39 is about measuring robustness correctly; D45 is about whether the model is deterministic enough to be audited at all.
+
+**Practical implication**: any LLM-based agentic workflow deployed in a regulated financial context (credit memo automation, AML screening, fraud triage) must pass a determinism audit before it can satisfy MRM governance (SR 11-7) or ECOA adverse-action explanation requirements. The RBO / D_cos / TDI / PSD metric suite is the proposed audit gate. Abstract only — treat as preliminary pending full paper access. Paper #110 in the JARVIS multi-agent cluster.
+
+- [[financial-ai-auditability]] — concept hub for D45; modality-specific determinism metrics (RBO / D_cos / TDI / PSD) → audit readiness in regulated financial AI; founding source arXiv:2605.23955 (paper #110)
+- [[finance-career]] — regulated financial AI (credit risk, fraud detection, AML) in S&T-adjacent technology context; auditability as MRM governance axis
+- [[auctus-systems-and-ops]] — Auctus delivery checklist surface #36; LLM-agentic workflows in GLBA-covered sectors require nondeterminism audit before production handoff
+- [[2026-08-29-from-accuracy-to-auditability-a-survey-of-determinism-in-fin]] — founding source for D45; arXiv:2605.23955v4; tabular / GNN / LLM-agentic; first-party experiments; layered metric framework; paper #110 in JARVIS cluster
+
+## D46: Exploration-First Architecture for Autonomous Insight Discovery (arXiv:2603.29353)
+
+Where D1–D45 evaluate agentic AI across capability, safety, reasoning quality, evaluation methodology, RAG structure, UX, multi-agent design, and audit-readiness — D46 introduces a structurally distinct axis: **does the evaluation ask whether the system can discover which insights, questions, and research directions are worth pursuing — not just answer the ones a human posed?**
+
+All prior evaluation dimensions operate after a query or task is given. D46 addresses the upstream problem: for a corpus with unknown insight structure, an autonomous system must determine what to investigate before it can investigate anything.
+
+**The Nomad architecture (arXiv:2603.29353):**
+
+1. **Exploration Map construction** — an explicit structured map of the domain's coverage regions, topics, and candidate hypotheses; built from the corpus before any query is received
+2. **Systematic traversal** — breadth-first/depth-first balance across the Exploration Map; avoids the human-framing constraint of query-driven systems
+3. **Explorer agent** — investigates selected hypotheses using document search, web search, and database tools
+4. **Independent verifier** — checks candidate insights before they enter the reporting pipeline; separates discovery from quality control
+5. **Reporting pipeline** — produces cited reports per investigation + higher-level meta-reports across discoveries
+
+**The load-bearing structural claim**: "Query-driven question answering and prompt-driven deep-research systems remain limited by human framing and often fail to cover the broader insight space." The Exploration Map is not a prompt improvement — it is an architectural primitive that escapes the framing constraint structurally.
+
+**Evaluation framework for autonomous discovery systems** (three axes):
+- **Trustworthiness** — are the reported insights grounded and verifiable?
+- **Report quality** — are reports well-structured, cited, and actionable?
+- **Insight diversity** — across multiple runs on the same corpus, does the system discover distinct insights (not just high-confidence ones)?
+
+Evaluated on UN/WHO reports and arXiv LLM-agent papers. Results: "strong numeric grounding, higher overall quality and actionability than baselines, and more diverse insights over several runs." Abstract only — treat as preliminary.
+
+**What makes D46 distinct from all prior dimensions:**
+
+- D1–D45 all operate within the *task-execution* frame: given a posed task, evaluate how well the agent performs it (quality, safety, reasoning, retrieval, etc.)
+- D46 evaluates within the *task-discovery* frame: given a corpus with no posed task, evaluate whether the system finds the tasks that are worth executing
+- This is structurally upstream of every prior dimension — an agent that passes D1–D45 quality gates may still miss the most important insights in a corpus because it never constructed an Exploration Map
+
+**Relationship to FirstResearch (D16)**: FirstResearch (arXiv:2607.05682) makes a *user-proposed* research question auditable before execution. Nomad generates research questions autonomously from the Exploration Map before any user poses one. D16 and D46 are adjacent on the question-formation axis: D16 = audit a given question; D46 = generate which questions are worth forming.
+
+**Relationship to PreScience (D9)**: PreScience found that AI-generated research is less diverse and less novel than human-authored research. D46's diversity axis is the design response — insight diversity across runs is a first-class evaluation criterion, not a side effect.
+
+**Applied to JARVIS and Auctus**: current JARVIS research dispatch (Mercedes, Bugatti, Ford) runs query-driven. The Exploration Map architecture is the upgrade pattern for any engagement where the full insight space of a client corpus is unknown. For Auctus deliverables, exploration-first + independent verifier + cited report pipeline is the design for high-coverage research output. Paper #111 in the JARVIS multi-agent cluster.
+
+This extends the evaluation hierarchy to a **forty-sixth dimension — exploration-first autonomous discovery evaluation** (does the system construct an Exploration Map, traverse it systematically, verify insights independently, and produce diverse, trustworthy, cited reports — without requiring a human to pose the initial question?). Unlike all prior dimensions, D46 is upstream of task execution: it evaluates whether the system can determine what is worth doing before doing it. Abstract only — treat findings as preliminary pending full paper access. See [[exploration-map-architecture]] for the concept hub.
+
+**## Connections**
+
+- [[exploration-map-architecture]] — concept hub for D46; explicit domain map + systematic traversal + independent verifier + cited report pipeline; founding source arXiv:2603.29353 (Nomad, paper #111)
+- [[auctus-systems-and-ops]] — Auctus delivery checklist surface #37; exploration-first architecture for client corpus deliverables where insight space is unknown
+- [[jarvis]] — JARVIS research-dispatch upgrade pattern: Exploration Map → systematic traversal → independent verifier → cited report → meta-report
+- [[system-intelligence]] — Exploration Map is a structured instance of system-level organization over discovery nodes
+- [[2026-08-29-nomad-autonomous-exploration-and-discovery]] — founding source for D46; arXiv:2603.29353v3; evaluated on UN/WHO + arXiv LLM-agent corpora; paper #111 in JARVIS cluster
+
+## D47: Provenance-Aware Factuality Verification in MCP Agents (arXiv:2606.18037)
+
+Where D1–D46 evaluate agents across capability, safety, reasoning quality, evaluation methodology, retrieval, design patterns, and discovery — D47 introduces a structurally distinct factuality axis: **does the evaluation distinguish between "a claim is supported somewhere" and "a claim is attributed to the correct source"?**
+
+All prior evaluation dimensions that touch factuality (JADE D1, hallucination-detection-uq D41, RAT D40) operate on pooled evidence: the question is whether an answer is grounded in the retrieved context as a whole. D47 identifies this as a proxy. The true target for MCP-grounded agents is provenance-accurate factuality — each claim attributed to the source that actually supports it.
+
+**The failure mode: cross-source conflation**
+
+When an MCP agent queries heterogeneous sources (search, APIs, databases, clinical records), it synthesizes an answer implicitly attributing each claim to a source. Two sources may contain overlapping but distinct claims. Pooled-evidence factuality treats the full evidence set as an undifferentiated pool — a claim that appears in Source A can "pass" even when the answer attributes it to Source B. This is [[cross-source-conflation]].
+
+**ProvenanceGuard's architecture**:
+1. Capture MCP traces with stable tool IDs, source IDs, and raw outputs
+2. Decompose the answer into atomic claims
+3. Route each claim to source-specific evidence (not pooled)
+4. Check support with NLI + token-alignment proxy
+5. Compare stated attribution with the routed source
+6. Return per-claim verdicts + answer-level allow/block
+7. Blocked answers: repair via retrieval-augmented revision, then re-verify
+
+**Empirical results** (281 medical-domain MCP-agent traces; 40-trace held-out split):
+- Block F1: 0.802 (outperforms source-blind baselines)
+- Source accuracy: 0.858 over 260 source-eligible claims
+- Harder multi-source benchmark: block F1 0.846, but source-plus-relation accuracy 0.229 — exact source ownership is difficult with semantically close sources
+- 50 controlled clinical conflation probes: all injected attribution swaps detected, zero retained wrong attribution
+
+**load-bearing**: "Source attribution is an independent axis for factuality verification in MCP-based agents." Additive to all prior factuality dimensions — a claim can pass D41 (hallucination-detection-uq) and D40 (RAT) while failing D47.
+
+**What makes D47 distinct from all prior dimensions**:
+
+D41 (hallucination-detection-uq) asks: "Is this claim supported by any evidence?" D47 asks: "Is this claim attributed to the source that supports it?" These are orthogonal checks:
+- Hallucination: claim not supported anywhere → D41 catches it
+- Cross-source conflation: claim supported somewhere, attributed wrongly → only D47 catches it
+
+Both failures require both checks. Neither subsumes the other.
+
+**Relationship to D17 (EvalSafetyGap)**: cross-source conflation is a concrete proxy-target divergence instance. Pooled-evidence factuality (the proxy) passes conflated answers that provenance-accurate factuality (the true target) blocks. The divergence is structural — pooled metrics cannot detect attribution errors by construction, regardless of how sensitive the underlying NLI model is.
+
+**Applied to JARVIS**: JARVIS runs MCP tool calls at every session boundary (Gmail, Google Calendar, Google Drive, Calendly, Neon, Playwright, Supabase, Vercel, and others). When a JARVIS answer synthesizes across multiple MCP sources, cross-source conflation risk is live. The ProvenanceGuard architecture — stable tool IDs + source routing + per-claim attribution check — is the design input for a provenance-aware output layer on JARVIS dispatch.
+
+**Applied to Auctus**: any Auctus client build deploying MCP-grounded agents against multi-source evidence (regulatory databases, client CRM, external APIs) requires provenance-aware verification as a delivery checklist surface. Auctus delivery checklist surface #38. Abstract only — treat as preliminary pending full paper. Paper #112 in the JARVIS multi-agent cluster.
+
+This extends the evaluation hierarchy to a **forty-seventh dimension — provenance-aware factuality verification** (does the evaluation check whether each claim is attributed to the source that actually supports it, not just supported somewhere in pooled evidence?). Unlike all prior factuality dimensions (which test pooled support), D47 evaluates attribution accuracy as an orthogonal, independent axis. See [[cross-source-conflation]] for the failure-mode concept hub.
+
+**## Connections**
+
+- [[cross-source-conflation]] — concept hub for D47; the source-attribution failure mode ProvenanceGuard addresses; founding source arXiv:2606.18037 (paper #112)
+- [[auctus-systems-and-ops]] — Auctus delivery checklist surface #38; MCP-grounded client builds require provenance-aware verification alongside pooled factuality gating
+- [[jarvis]] — JARVIS multi-source MCP synthesis carries cross-source conflation risk at every session boundary; provenance-aware output layer is the design response
+- [[eval-safety-gap]] — D47 is an eleventh instance of proxy-target divergence: pooled-evidence correctness is the proxy, provenance-accurate attribution is the target
+- [[hallucination-detection-uq]] — complementary check: D41 catches unsupported claims; D47 catches mis-attributed claims; both required for full factuality assurance
+- [[2026-08-29-provenanceguard-source-aware-factuality-verification-for-mcp]] — founding source for D47; arXiv:2606.18037v3; medical-domain MCP traces; 50-probe clinical conflation test; paper #112 in JARVIS cluster
+
+## D48 — Reader-Centric Misleadingness Evaluation (2026-08-29)
+
+Where D1–D47 address *how well agents reason, evaluate, coordinate, and perform*, arXiv:2608.27358v1 (RCMN) introduces a structurally distinct evaluation axis: **does the evaluation measure misleadingness across all of its mechanisms, or only fabrication?**
+
+Misleadingness in influential public discourse arises not only through false statements but through framing, omission, contextualisation, and emotional arousal — all of which shape reader interpretation independently of factual accuracy. Standard NLP safety benchmarks focus on fabrication/hallucination detection as the dominant proxy. RCMN demonstrates empirically that this proxy is too narrow.
+
+**The RCMN framework operationalises misleadingness across five dimensions:**
+1. **Misleading mechanism** — the structural technique producing the misleadingness (fabrication, unsupported inference, exaggeration, omission, framing)
+2. **Likely reader interpretation** — what readers will actually take away
+3. **Evidence-warranted interpretation** — what readers should take away given available evidence
+4. **Emotional arousal** — heightened emotional response as a misleadingness amplifier
+5. **Communicative intent** — informative vs. distortive intent
+
+**Empirical findings (five generative foundation models):**
+- Reader-level interpretations (dimensions 2–3) can often be recovered from lightweight claim-and-context representations.
+- Mechanism identification (dimension 1) remains considerably harder and requires richer contextual and evidential grounding.
+- Unsupported inference, exaggeration, and omission are prevalent mechanisms alongside fabrication; heightened emotional arousal and distortive communicative intent are frequent co-occurrents.
+
+**What makes D48 distinct from prior fabrication/hallucination dimensions:**
+- D41 (hallucination-detection-uq) detects claims unsupported by any evidence. D48 identifies the broader class of misleading content that *is* factually grounded but misleads through framing, omission, emotional amplification, or unsupported inference. An agent can pass D41 hallucination gates and still produce content that systematically misleads readers via the four non-fabrication mechanisms RCMN documents.
+- D47 (ProvenanceGuard) addresses mis-attribution — a fabrication-adjacent failure. D48 addresses misleadingness that requires no mis-attribution at all: selective omission of true but exculpatory evidence, emotionally charged framing of accurate facts, and unsupported inferences drawn from correct premises.
+- Relationship to D17 (EvalSafetyGap): fabrication detection is the proxy; comprehensive reader-centric misleadingness is the true target. RCMN provides the mechanism taxonomy that makes the proxy-target gap actionable — identifying which of the four non-fabrication mechanisms is responsible.
+
+**Applied to Auctus**: any Auctus AI-generated content pipeline (marketing copy, client-facing reports, automated comms) should be audited against the five RCMN dimensions — not just factuality-checked. Auctus delivery checklist surface #39. Abstract only — treat as preliminary. Paper #113 in the JARVIS multi-agent cluster.
+
+This extends the evaluation hierarchy to a **forty-eighth dimension — reader-centric misleadingness evaluation** (does the evaluation measure all five misleadingness mechanisms, or only fabrication?). Unlike the prior 47 dimensions (which evaluate reasoning quality, factuality, attribution accuracy, retrieval, bias, capability domains, calibration, coordination paradigm, and evaluation-architecture integrity), D48 evaluates the communicative impact layer — whether content is framed and contextualised in ways that produce accurate reader interpretations, independent of whether the individual facts are true. See [[reader-centric-misleadingness]] for the concept hub and [[2026-08-29-rcmn-understanding-misleadingness-in-influential-public-disc]] for the source.
+
+## D49 — Evaluation-Protocol Validity for Harness Evolution (arXiv:2607.12227)
+
+Where D1–D48 evaluate agentic AI across capability, safety, reasoning quality, evaluation methodology, retrieval, design patterns, discovery, and communicative impact — D49 introduces a structurally distinct validity axis: **does the harness-evolution evaluation distinguish between gains from improved harness design and gains from additional search iterations alone?**
+
+All prior evaluation dimensions that address methodology (GAMBLe D11, modality-conditioned evaluation D23, ReplicatorBench D3) assume that the search procedure and the final benchmark are meaningfully separated. D49 shows this assumption fails for harness evolution: the search uses task feedback from the benchmark, and the final evaluation uses the same benchmark.
+
+**Two structural problems** identified:
+
+1. **Missing matched-budget baseline**: Harness evolution is an iterative search procedure using task feedback — identical in structure to test-time scaling. Without a test-time scaling baseline under matched feedback and inference budgets, reported harness-evolution gains are confounded with gains from additional search iterations.
+
+2. **Shared-benchmark overfitting**: When the same benchmark drives both the evolution search and the final evaluation, the procedure can discover harness configurations that exploit benchmark-specific properties rather than genuinely generalizable improvements. This is the [[eval-safety-gap]] proxy-target divergence pattern: in-distribution score after search (proxy) ≠ held-out benchmark performance (true target).
+
+**Results** (Terminal-Bench 2.1, GPT-5.4, Claude Opus 4.6): automatic harness evolution does not consistently outperform simple test-time scaling and exhibits limited generalization to held-out tasks. Abstract only — treat results as preliminary.
+
+**What makes D49 distinct from all prior dimensions:**
+- D11 (GAMBLe) evaluates the *component pairing* as the optimization-landscape determinant — a configuration question. D49 evaluates whether the *evaluation protocol itself* confounds search gains with design gains — a measurement question upstream of any configuration choice.
+- D23 (modality-conditioned evaluation) shows that web search modality changes benchmark results. D49 shows that shared-benchmark search confounds harness design gains. Both are protocol validity critiques, but at different layers: D23 is about the evaluation context, D49 is about the search-evaluation coupling.
+- RedEvoAgent (D43) uses harness attack from an adversarial perspective. D49 evaluates the evaluation validity of harness *improvement*, not harness attack.
+
+**Applied to JARVIS and Auctus**: any Auctus deliverable or JARVIS pipeline that uses harness evolution should benchmark harness configurations against matched-budget test-time scaling baselines on a held-out task set before attributing performance gains to harness design. Auctus delivery checklist surface #40. Paper #114 in the JARVIS multi-agent cluster.
+
+This extends the evaluation hierarchy to a **forty-ninth dimension — evaluation-protocol validity for harness evolution** (does the evaluation distinguish harness design gains from search-budget gains, and does it test on held-out tasks?). Unlike all prior evaluation-protocol dimensions, D49 specifically addresses the search-evaluation coupling that arises when the same benchmark drives both harness evolution and final evaluation.
+
+### Sources and links
+
+- [[auctus-systems-and-ops]] — required entity hub; Auctus delivery checklist surface #40
+- [[eval-safety-gap]] — D49 is a thirteenth instance of proxy-target divergence: in-distribution benchmark score after shared-benchmark search (proxy) vs. held-out benchmark performance (true target); shared-benchmark overfitting is a new mechanism variant
+- [[2026-08-29-rethinking-the-evaluation-of-harness-evolution-for-agents]] — founding source for D49; arXiv:2607.12227v2; Terminal-Bench 2.1; GPT-5.4 + Claude Opus 4.6; paper #114 in JARVIS cluster

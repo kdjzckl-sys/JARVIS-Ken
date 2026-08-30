@@ -112,6 +112,20 @@ export function formatPhone(raw: string): string {
 }
 
 /**
+ * Toll-free prefixes. A toll-free line is a real number that connects, so it is
+ * not "invalid" — but it lands in an IVR or a national call centre, never on the
+ * named decision-maker this pipeline exists to reach. Surfaced on the row so the
+ * caller knows what he is walking into BEFORE he spends the dial, rather than
+ * discovering it in a phone tree.
+ */
+export const TOLL_FREE_NPA = new Set(["800", "833", "844", "855", "866", "877", "888"]);
+
+export function isTollFree(phone: string): boolean {
+  const n = normalizePhone(phone);
+  return n.length === 10 && TOLL_FREE_NPA.has(n.slice(0, 3));
+}
+
+/**
  * How much to trust the number, read out of bmw's own prose marks. bmw records
  * `main-line` / `guessed` in notes; a direct dial is the unmarked default. This
  * is surfaced on screen because dialing a main line is a different call —
@@ -148,6 +162,16 @@ export interface CallTarget {
   nextAction: string;
   lastContacted: string;
   attemptsLogged: number;
+  /** Toll-free: it connects, but to an IVR rather than the named DM. */
+  tollFree: boolean;
+  /**
+   * Other firms in the book sitting on this SAME number — a shared switchboard.
+   * 42 numbers were carrying 100 leads, so the work order counted one
+   * receptionist as up to seven separate calls. They collapse to one row and the
+   * rest ride along here, because when that receptionist picks up, any of these
+   * names is a valid thing to ask for.
+   */
+  sharesNumberWith: string[];
 }
 
 export interface QueueOptions {
@@ -174,6 +198,11 @@ export interface QueueOptions {
   stageScope?: "cold" | "all";
   /** Restrict to one stage key. Implies the stage is in view. */
   stage?: string;
+  /**
+   * Collapse leads that share a phone number into one row (default true).
+   * A shared switchboard is one call, not seven.
+   */
+  dedupeByPhone?: boolean;
   limit?: number;
 }
 
@@ -182,6 +211,14 @@ export interface QueueOptions {
  *
  * Exclusions are hard, in this order, and each one is a real failure mode:
  *   - no dialable number      -> nothing to call
+ *   - number marked BAD       -> `channels.phone_verified === false`. logCall
+ *                                sets this on the "Bad number" disposition and
+ *                                its comment promised "the queue stops burning
+ *                                slots on it" — but nothing here ever read the
+ *                                flag, so a disconnected number came back in the
+ *                                queue the next day, every day. That is the
+ *                                "these phones don't work" complaint: marking a
+ *                                number bad was a no-op against the call order.
  *   - disqualified            -> already dead, calling it is a wasted slot
  *   - do-not-contact signal   -> the one exclusion that is not about efficiency
  *   - terminal stage          -> won/lost are out of the work order
@@ -223,6 +260,9 @@ export function buildQueue(
     const phone = ownPhone || normalizePhone(enriched?.value || "");
     if (!phone) continue;
     const usedEnriched = !ownPhone;
+    // A number confirmed dead on a live call. Not a deletion — the value stays
+    // so bosch can re-enrich it — but it must never cost another dial slot.
+    if ((deal.channels || {}).phone_verified === false) continue;
     if (deal.qual?.disqualified) continue;
     if (DO_NOT_CONTACT.test(`${deal.notes || ""} ${deal.next_action || ""}`)) continue;
     if (String(deal.source || "").startsWith("enterprise:")) continue;
@@ -260,6 +300,8 @@ export function buildQueue(
       nextAction: deal.next_action || "",
       lastContacted: deal.last_contacted || "",
       attemptsLogged: attempts,
+      tollFree: isTollFree(phone),
+      sharesNumberWith: [],
     });
   }
 
@@ -272,7 +314,33 @@ export function buildQueue(
     return (a.title || "").localeCompare(b.title || "");
   });
 
-  return opts.limit ? out.slice(0, opts.limit) : out;
+  /**
+   * COLLAPSE SHARED SWITCHBOARDS.
+   *
+   * Done after the sort so the row that survives is the highest-priority lead on
+   * that line, and before the limit so a page of 60 is 60 distinct CALLS rather
+   * than 60 rows that might be 45 numbers. The others are not dropped — they
+   * ride on `sharesNumberWith`, because the receptionist who answers can be
+   * asked for any of them, and hiding that turns one dial into a dead end.
+   *
+   * `dedupeByPhone: false` opts out for callers that need the raw per-lead rows.
+   */
+  const collapsed: CallTarget[] = [];
+  if (opts.dedupeByPhone === false) {
+    collapsed.push(...out);
+  } else {
+    const byPhone = new Map<string, CallTarget>();
+    for (const t of out) {
+      const head = byPhone.get(t.phone);
+      if (head) head.sharesNumberWith.push(t.title);
+      else {
+        byPhone.set(t.phone, t);
+        collapsed.push(t);
+      }
+    }
+  }
+
+  return opts.limit ? collapsed.slice(0, opts.limit) : collapsed;
 }
 
 /* ───────────────────────────── dispositions ──────────────────────────────── */

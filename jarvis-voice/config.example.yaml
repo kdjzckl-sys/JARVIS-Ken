@@ -244,10 +244,34 @@ agents:
 # ─────────────────────────────────────────────────────────────────────────
 orchestrator:
   intent_mode: hybrid
-  intent_provider: groq
-  intent_model: llama-3.3-70b-versatile
-  intent_api_key_env: GROQ_API_KEY
+  # UPDATED 2026-08-30. This template previously named groq /
+  # llama-3.3-70b-versatile as the PRIMARY. Both had gone bad: GROQ_API_KEY is
+  # known-compromised and unrotated (removed from the live chain 2026-08-23,
+  # Ultron P1-4), and the llama-3.3-70b family has been EOL'd by NVIDIA. Since
+  # config.yaml is gitignored and a repo restore rebuilds it from THIS file, the
+  # template was one restore away from reinstating a burned key as the front
+  # door to every spoken command. Keep this block in step with the live one.
+  #
+  # Every id below was called from this box on 2026-08-30 (bin/modellab probe).
+  # Re-verify before trusting it - a model pin is a perishable fact.
+  intent_provider: mistral
+  intent_model: mistral-small-latest
+  intent_api_key_env: MISTRAL_API_KEY
   confirm_destructive: true
+  # Three DIFFERENT operators on purpose: a fallback sharing the primary's
+  # provider shares its rate limiter and dies at the same moment. Without a
+  # working chain, one exhausted free tier turns every utterance into an inbox
+  # note - and a classifier that is down answers everything rather than erroring.
+  intent_fallbacks:
+    - provider: google           # Gemini's OpenAI-compatible endpoint
+      model: gemini-3.5-flash-lite
+      api_key_env: GOOGLE_API_KEY_FERRARI
+    - provider: nvidia
+      model: openai/gpt-oss-20b
+      api_key_env: NVIDIA_API_KEY
+    # Do NOT add a groq entry until GROQ_API_KEY is rotated.
+    # Do NOT add cerebras until its billing is resolved - gpt-oss-120b returned
+    # 402 payment_required on 2026-08-30 after the no-card free tier ended.
 
 # ─────────────────────────────────────────────────────────────────────────
 # SMS — mobile text channel via Twilio. Uses native Messages, no app install.

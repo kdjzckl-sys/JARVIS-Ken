@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "The job passed clearance. Billing didn't know.",
+  "stat": {
+    "value": "Cleared ≠ Invoiced",
+    "label": "Clearance certificate and invoice release synced from two systems",
+    "imagePrompt": "dark cinematic still of hazmat suits hanging in a decon chamber beside a clipboard, single moody light source, no faces, minimal"
+  },
+  "outro": "Comment the last clearance that beat the invoice out the door. I'll send the certificate trigger, the sync check, and the agent that runs it. (//clearance)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a slow-pay problem. They had a certificate-lag problem.\nNot caught at month-end AR aging — caught the moment the clearance certificate is signed.\n→ @auctussystemsandops (//clearance)",
+  "hashtags": [
+    "#environmentalservices",
+    "#abatement",
+    "#remediation",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

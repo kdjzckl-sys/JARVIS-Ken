@@ -1019,3 +1019,10 @@ date,company,event,from_stage,to_stage,acv,source,notes
 2026-08-28,Tompkins Excavating Corp.,stage-change,sourced,contacted,,bmw:2026-08-27-ny-westchester-cohort-queue-cleared,via /pipeline board
 2026-08-28,"Murphy Brothers Contracting, Inc.",stage-change,sourced,contacted,,bmw:2026-08-27-ny-westchester-ai-intensive-cohort,via /pipeline board
 2026-08-28,The Agency Rutherford,call,contacted,,,bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50,[no-answer] t=21:00 No answer · via /dial
+
+2026-08-29,Stanton Company REALTORS,stage-change,proposal,won,3000,lambo:correction,"Board write-rename bug flipped to_stage on 2026-08-28; Kenneth confirmed won 2026-08-24; ACV $3000; restored by lambo"
+2026-08-29,Brown Harris Stevens NJ - Hoboken,note,,,,,"OVERDUE PROPOSAL: Richard Woodhold 551-655-4130. Proposal was due 2026-08-28 (9d after 08-20 warm conversation). Pain: lead gen. Uses ChatGPT. Proposal-ready. Call today."
+2026-08-29,KW Park Views (Secaucus),drafted,,cruise,,cruise,areas/auctus/cruise/2026-08-29-kw-park-views-keith-duffy-revised/brief.md
+2026-08-29,Stanton Company REALTORS,stage-change,won,proposal,3000,bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50,via /pipeline board
+2026-08-30,Stanton Company REALTORS,stage-change,proposal,won,3000,bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50,lambo:correction - write-rename bug kept stage=proposal; closed 2026-08-24 ACV 000
+2026-08-30,EFK Group,note,,,,lambo,intent updated 0->35; meeting with Randy (Head of AI) confirmed 2026-08-28 + proposal sent; score 83 hot

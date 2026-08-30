@@ -11,7 +11,7 @@ sourced: 2026-07-28
 first_touch: ""
 planned_first_touch: 2026-08-17
 last_touch: ""
-next_touch: 2026-08-24
+next_touch: 2026-09-05
 priority: high
 pirate_overlap: false
 source_urls:
@@ -58,6 +58,7 @@ more in 2027 than he is today.
 
 ## Touchpoints
 
+- 2026-08-29 — ✅ **Seat re-verified first-party, UNCHANGED, fifth check in a row.** `pgim.com/us/en/individual/about-us/biographies/investments/michael-gormally`, retrieved 2026-08-29: title renders **"Credit Executive Director and Portfolio Manager and Trader"** and the bio still opens **"Michael Gormally is an Executive Director and portfolio manager and trader for PGIM Credit's U.S. High Yield Bond Team."** Both verbatim, both unchanged since the 08-06/08-17/08-22/08-24 checks. Draft unaltered, still 283 ch, `Prerequisites to send: NONE`. **Still unsent — the block is Kenneth clicking send, not verification.** `next_touch` rolled 08-24 → 09-05; no other field changed. No contact.
 - 2026-08-24 — ✅ **SEAT RE-VERIFIED FIRST-PARTY ON THE DAY OF SEND. HELD.** `pgim.com/us/en/individual/about-us/biographies/investments/michael-gormally`, retrieved 2026-08-24: title renders **"Credit Executive Director and Portfolio Manager and Trader"** and the bio opens **"Michael Gormally is an Executive Director and portfolio manager and trader for PGIM Credit's U.S. High Yield Bond Team."** Both verbatim, both unchanged. **This is the CRM's highest-consequence page-state assertion** — the note tells the man what his own page says — and it is now clean on the morning it goes out. ⚠ **Character count corrected: 283, not 292.** Re-counted from this file's bytes; the 292 figure was never derived. Under the limit either way. `Prerequisites to send: NONE`. **Sendable today, unchanged.** No contact.
 
 - 2026-08-22 — **Page-state assertion re-verified first-party and CONFIRMED SAFE.** His PGIM bio still renders "Credit Executive Director and Portfolio Manager and Trader" and the body still reads *"an Executive Director and portfolio manager and trader for PGIM Credit's U.S. High Yield Bond Team."* This was the highest-consequence page-state claim in the CRM — the draft asserts the page's contents to the person the page is about — and it holds. First re-check since 2026-08-10. Draft unaltered; send date rolled 08-17 → 2026-08-24. Still unsent. No contact.

@@ -1,0 +1,15 @@
+{
+  "nvidia:nvidia/nemotron-3-super-120b-a12b": "A",
+  "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b": "B",
+  "nvidia:openai/gpt-oss-20b": "C",
+  "mistral:mistral-medium-latest": "D",
+  "mistral:mistral-medium-2604": "E",
+  "mistral:magistral-medium-latest": "F",
+  "mistral:ministral-14b-latest": "G",
+  "mistral:mistral-small-latest": "H",
+  "mistral:codestral-latest": "I",
+  "gemini:gemini-3.5-flash": "J",
+  "gemini:gemini-3.5-flash-lite": "K",
+  "gemini:gemini-3.1-flash-lite": "L",
+  "gemini:gemini-2.5-flash": "M"
+}

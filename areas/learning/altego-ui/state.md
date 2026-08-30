@@ -583,3 +583,137 @@ building it.
 **Not done:** Brotherhood still has no material, and per registers.md its core
 form (two status axes, one outranking the other) has to be invented rather than
 sourced. Nothing is committed to the Alt.-Ego- repo.
+
+
+## 2026-08-29 — world-to-world travel, and two wrong premises in the queue item
+
+Lock 2's sentence is "crossing between them should feel like travel."
+`switchWorld()` was a className toggle — an instant cut, which is the one motion
+that states the three worlds are the same place with different paint. Now that
+Astra and Higher-Self actually differ, a crossing has something to express.
+Backup: `alt-ego-app.html.pre-vt-2026-08-29.bak`.
+
+**The queue item was aimed at the wrong risk, on two counts, and both were
+settled by looking rather than by reading a table.**
+
+1. It asked to verify **cross-document** support. `alt-ego-app.html` is ONE file
+   and the worlds are DOM sections — there is no document navigation in this app.
+   The applicable API is same-document `document.startViewTransition()`.
+   Cross-document support is not a blocker because it is not a dependency.
+2. It asked for **the Firefox flag state**. Firefox is not a shipping target:
+   lock 4 is the web app and it ships through Capacitor — Android is Chrome
+   WebView, iOS is WKWebView. **WebKit** is the engine that gates this, not
+   Gecko.
+
+Probed firsthand on Chromium 152: `startViewTransition` ✓,
+`view-transition-name` ✓, `view-transition-class` ✓, `@view-transition` parses ✓,
+`animation-timeline: view()` ✓ (which also unblocks the scroll-driven queue item).
+
+### What shipped
+
+The **destination** keys the animation, because that is the register you are
+entering. Timings below were not read off the stylesheet — they were sampled
+from `document.getAnimations()` during each live crossing:
+
+| arriving at | old | new | register |
+|---|---|---|---|
+| Astra | 420ms | 620ms | drift — a witness is being shown something |
+| Higher-Self | 140ms | 220ms | instrument — it answers |
+| Brotherhood | 180ms | 300ms | punctuated — a standing lands |
+| Home | 200ms | 320ms | neutral hub |
+
+Progressive enhancement: an engine without `startViewTransition` gets exactly
+today's instant swap, and `prefers-reduced-motion` opts out down the **same code
+path** — two behaviours to reason about, not three. Both verified (reduced motion
+entered `startViewTransition` **0 times** and still switched worlds correctly).
+
+The scroll reset inside the transition changed from `behavior: 'smooth'` to
+instant. A smooth scroll running underneath a view transition is captured
+mid-flight by the snapshot and arrives as a slide the design never asked for.
+
+### A bug I wrote, caught by measuring instead of trusting the comment
+
+The cleanup was `t.finished.finally(() => delete root.dataset.vtTo)`, with a
+comment claiming it guarded against interruption. It did the opposite. Tap a
+second world before the first settles and the OLD transition's cleanup lands
+*after* the new one has written its key — wiping it mid-flight, so the second
+crossing plays with no destination and falls back to the house animation. Caught
+because the instrumented run showed `keySeen: []` for Astra while Astra was
+visibly transitioning. Now clears only if the key is still its own. A three-world
+rapid tap reports `astra → higher → brotherhood` with no key at rest.
+
+### What is NOT verified
+
+- **WebKit / WKWebView — unanswered.** Only Chromium was available here. That is
+  the engine gating iOS through Capacitor, so it is the real support question and
+  it is open. Run the probe in Safari and in a Capacitor iOS build; do not take
+  it from a compatibility table.
+- **Paint cost on a mid-tier Android through Capacitor.** A view transition
+  snapshots the whole page, and this is one 890KB document with full-bleed art.
+  Desktop timings say nothing about frame drops on device. This is the same
+  measurement the P2 grain item is already waiting on — they should be done in
+  one session on real hardware.
+
+
+## 2026-08-29 — the depth stack, built as an instrument; and a scroll item with nothing in it
+
+### Scroll-driven animations: the premise was empty
+
+The queue item reads "replace any JS scroll listener with `view-timeline`".
+There is no JS scroll listener to replace. The only `IntersectionObserver` in
+the app is the Library's read-tracker (has this been read — legitimate, not
+animation), and there is no `addEventListener('scroll')` anywhere. **The Astra
+reveal has no scroll-linked motion at all.**
+
+So the item resolves as verified-empty, not done. `animation-timeline: view()`
+**is** supported (probed firsthand, Chromium 152), so the capability is there
+whenever it is wanted. **Deliberately did not add scroll motion to the reveal.**
+That is the most-decided surface in the app — the plate, the register and the
+line rhythm were all settled on 08-28 — and adding motion to it is a design
+decision, not a cleanup. It should be staged for Kenneth, not applied overnight.
+
+### The depth stack: `depth-stack.html`
+
+principles.md's central tension is that lock 1 wants cinematic depth and lock 3
+forbids WebGL, so depth has to be bought from layering, light and time. This is
+the reusable recipe for the layering half, built where it can be measured:
+four switchable layers over a real portrait — art (parallax) → gradient field →
+vignette → grain — with the copy composited on top so the measurement includes
+text, not an empty box.
+
+**Deliberately not wired into the app.** The queue item says measure before it
+goes near a real screen, and it is right: if the layering stutters there is no
+shader to hide behind.
+
+Three things worth keeping from building it:
+
+- **The parallax is compositor-run, confirmed.** `animation-timeline: view()`
+  attaches a real `ViewTimeline` (read off `getAnimations()`, not assumed). A JS
+  scroll listener doing the same transform is a main-thread write per frame,
+  which matters far more inside a WebView than on desktop.
+- **The grain filter is applied to a fixed overlay, never to the moving art.**
+  Filtering a transformed layer makes the browser re-run the filter as it moves.
+  Three grain tiers are switchable — feTurbulence, a generated 64×64 tiled PNG,
+  and off — so the on-device run can attribute cost to a layer instead of
+  reporting one number for the whole recipe.
+- **The harness failed itself first, and that was the bug.** The first version
+  counted every long task since page load — generating the grain, decoding six
+  JPEGs, laying out the column — so it returned "do NOT ship this tier" on a run
+  holding **59fps**. A verdict that is the same verdict for every input is not a
+  measurement. The sample window now opens on the first scroll and long tasks
+  are filtered by timestamp.
+
+**Desktop Chromium cannot tell the tiers apart** — all four configurations
+(svg / png / no grain / no parallax) return 60fps mean, 60fps p95, 0 long tasks.
+That is not a pass, it is the instrument saying this hardware is the wrong
+hardware. The whole point of the file is the on-device run.
+
+### Regression pass
+
+Walked all four worlds and every sub-screen — 10 Higher-Self, 8 Astra, 22
+surfaces total. Every one activates; **zero new JS errors**. The page's console
+errors are 6 and all environmental, itemised so nobody chases them again: two
+CDN scripts blocked in this sandbox (`luxon`, `astronomy-engine`) and two API
+404s (`/api/native-courses/all`, `/api/health`) because the static server is
+`python -m http.server`, not the Node backend. Four are present on load; the
+other two appear when the Library tab first asks for its courses.

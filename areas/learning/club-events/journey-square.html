@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Journey — Instagram Square</title>
+
+<meta name="hz:slide-selector" content=".social">
+<meta name="hz:canvas-width" content="1080">
+<meta name="hz:canvas-height" content="1080">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Sans+3:wght@300;400;600&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #22262e;
+  padding: 40px;
+}
+
+.social {
+  position: relative;
+  width: 1080px;
+  height: 1080px;
+  background: #0E1526;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  top: -160px;
+  left: -120px;
+  width: 1000px;
+  height: 780px;
+  background: radial-gradient(ellipse at 35% 45%, rgba(194,160,90,0.14) 0%, rgba(194,160,90,0) 62%);
+}
+
+.frame {
+  position: absolute;
+  top: 36px;
+  left: 36px;
+  width: 1008px;
+  height: 1008px;
+  border: 1px solid rgba(194,160,90,0.32);
+}
+
+.eyebrow {
+  position: absolute;
+  top: 88px;
+  left: 84px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #C2A05A;
+}
+
+.rule-top {
+  position: absolute;
+  top: 126px;
+  left: 84px;
+  width: 912px;
+  height: 1px;
+  background: rgba(237,234,225,0.22);
+}
+
+.display {
+  position: absolute;
+  top: 164px;
+  left: 84px;
+  width: 912px;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: 176px;
+  line-height: 0.94;
+  color: #EDEAE1;
+  letter-spacing: 0.005em;
+}
+
+.display .word2 {
+  display: block;
+  font-style: italic;
+  color: #C2A05A;
+}
+
+.deck {
+  position: absolute;
+  top: 534px;
+  left: 84px;
+  width: 620px;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1.26;
+  color: #9AA3B8;
+}
+
+.rule-mid {
+  position: absolute;
+  top: 660px;
+  left: 84px;
+  width: 200px;
+  height: 1px;
+  background: rgba(194,160,90,0.55);
+}
+
+.arc {
+  position: absolute;
+  top: 692px;
+  left: 84px;
+  width: 912px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #C2A05A;
+}
+
+.rule-details {
+  position: absolute;
+  top: 742px;
+  left: 84px;
+  width: 912px;
+  height: 1px;
+  background: rgba(237,234,225,0.22);
+}
+
+.col-left {
+  position: absolute;
+  top: 774px;
+  left: 84px;
+  width: 480px;
+}
+
+.col-right {
+  position: absolute;
+  top: 774px;
+  left: 604px;
+  width: 392px;
+}
+
+.label {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #C2A05A;
+  margin-bottom: 16px;
+}
+
+.line-lg {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: 38px;
+  line-height: 1.2;
+  color: #EDEAE1;
+  margin-bottom: 10px;
+}
+
+.line-sm {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 300;
+  font-size: 20px;
+  line-height: 1.5;
+  color: #9AA3B8;
+}
+
+.time-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(237,234,225,0.14);
+}
+
+.time-row .k {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 300;
+  font-size: 19px;
+  color: #9AA3B8;
+}
+
+.time-row .v {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 21px;
+  color: #EDEAE1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rule-foot {
+  position: absolute;
+  top: 946px;
+  left: 84px;
+  width: 912px;
+  height: 1px;
+  background: rgba(237,234,225,0.22);
+}
+
+.scarcity {
+  position: absolute;
+  top: 976px;
+  left: 84px;
+  width: 560px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 300;
+  font-size: 19px;
+  line-height: 1.5;
+  color: #9AA3B8;
+}
+
+.scarcity strong {
+  font-weight: 600;
+  color: #EDEAE1;
+}
+
+.cta {
+  position: absolute;
+  top: 978px;
+  left: 696px;
+  width: 300px;
+  text-align: right;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #C2A05A;
+}
+</style>
+</head>
+<body>
+
+<div class="social" data-canvas-width="1080" data-canvas-height="1080">
+
+  <div class="glow"></div>
+  <div class="frame"></div>
+
+  <div class="eyebrow">SHU &times; Unity &middot; Trendsetters</div>
+  <div class="rule-top"></div>
+
+  <h1 class="display">The<span class="word2">Journey</span></h1>
+
+  <p class="deck">Behind the careers, choices and moments that shape who we become.</p>
+
+  <div class="rule-mid"></div>
+
+  <p class="arc">Access &rarr; Conversation &rarr; Connection &rarr; Opportunity</p>
+
+  <div class="rule-details"></div>
+
+  <div class="col-left">
+    <div class="label">The Date</div>
+    <div class="line-lg">Monday, September 14</div>
+    <div class="line-sm">Ludlow House &middot; 139 Ludlow Street, LES</div>
+  </div>
+
+  <div class="col-right">
+    <div class="label">The Day</div>
+    <div class="time-row"><span class="k">Doors &amp; breakfast</span><span class="v">10:30 AM</span></div>
+    <div class="time-row"><span class="k">Program</span><span class="v">11 AM &ndash; 1 PM</span></div>
+  </div>
+
+  <div class="rule-foot"></div>
+
+  <p class="scarcity">A small number of student seats.<br>Applications close <strong>Sunday, September 7</strong>.</p>
+
+  <div class="cta">Apply &mdash; link in bio</div>
+
+</div>
+
+</body>
+</html>

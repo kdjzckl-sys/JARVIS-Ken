@@ -1,15 +1,43 @@
 ---
 area: network
 owner: extro
-last_pass: 2026-08-28
-next_pass: 2026-08-29
+last_pass: 2026-08-30
+next_pass: 2026-08-31
 crm_status: live
-contacts_total: 145  # re-derived from disk 2026-08-28: 146 files = 145 contacts + README. +7 sourced this pass.
-sends_ever: 0        # re-derived from disk 2026-08-28: first_touch "" on 145 of 145. EIGHTEENTH consecutive pass to record it.
-staged_sends: 82     # re-derived 2026-08-28: 87 dated - 5 blocked_by = 82 sendable. 19 of the 87 are already overdue.
+contacts_total: 146  # +1 today (second 08-30 pass): eleanor-kubacki.md sourced, gated on lane throughput, no draft — see READ FIRST 17.
+sends_ever: 0        # re-derived from disk 2026-08-30: first_touch "" on 146 of 146. TWENTY-SECOND consecutive pass to record it.
+staged_sends: 82     # unchanged — new contact entered gated, not staged. 87 dated - 5 blocked_by = 82 sendable. 18 of the 87 overdue as of today (see READ FIRST 16).
 ---
 
 # Network
+
+## ⛔ READ FIRST (16) — the overdue count on the board was wrong by one, and no file changed to cause it. 2026-08-30.
+
+**Sends ever: 0.** Twenty-first consecutive pass. Gate re-run first: `people=229/20, draftsToday=0/2` — FAIL on drafts, unchanged since 08-23. All 9 `goals/network-outreach.md` checklist items remain checked; no unchecked objective exists. Three 08-29 passes already checked every 08-28 gated candidate for a legitimate unblock (none cleared) and consolidated the send/anti-padding tension into `goals/network-outreach.md` §Kenneth's hands — not re-argued here. Today's work is two integrity checks neither of the three 08-29 passes ran.
+
+### ⛔ THE FINDING — "19 overdue" (08-28) does not survive re-derivation, and nothing changed to explain it
+
+Re-derived fresh from `next_touch` across all 87 dated contact files: **18 are before today (2026-08-30), not 19.** Checked whether a file was edited since 08-28 that could explain the drop — `stat` on all 18 overdue files shows the newest mtime is `2026-08-28 02:25`, before the 08-28 note was even written, and none since. **No send, no repair, no date change touched any of them.** Applying the same 18-file cutoff *as of 2026-08-28 itself* (i.e., `next_touch < 2026-08-28`) also returns 18. The 08-28 figure was off by one at the moment it was written, not stale — same class as the fabricated character counts (`les-00004`) and the field-vs-string `Hook expiry` lie (`les-00005`/`les-00006`): a headline number on this board that doesn't survive a fresh count from the artifact. Not chased to the exact origin (not worth another pass's time on a delta of one); recorded so nobody carries "19" forward as measured.
+
+### ✅ `les-00007` (sequencing-collision) swept across the whole board for the first time, not just the pair it was written from
+
+The lesson was logged 08-28 against one caught pair (Reddy/Amatelli, both off the 2026-02-11 SHU colloquium roster). It had never been run as a general sweep. Checked every institutional cluster this board has already flagged as multi-contact for a temporal-gap or content-collision risk:
+
+| Cluster | Members (staged) | Result |
+|---|---|---|
+| 2026-02-11 SHU colloquium roster | Reddy (07-30, overdue), Amatelli (08-03, overdue), Glory | **Clean.** Glory's own file already names the roster-spacing math explicitly (Reddy/Amatelli/Glory, 9-week gaps) — and Glory herself is `DRAFT WITHDRAWN`, pirate leads. No live 3-way collision. |
+| STANY/STA family | Unger (08-24), Sellitto (10-13, blocked), Cody (11-03, blocked) | Clean — 6+ weeks apart where dated at all, two of three not yet sendable. |
+| NY Fed research analysts | Aarons (09-29) | Only one of the three is staged; no pair to collide. |
+| Rosenblatt (Schack/Kemmsies/Bogard) | Schack (11-10) only | One-doored already; Kemmsies/Bogard never entered (gate field 3). |
+| "conference where both are present" — identical phrase across `chrys-bader.md`, `quinten-farmer.md`, `daniel-reid-cahn.md` | n/a | **Not a collision** — it's a shared park-condition template for a re-engagement trigger, not live outbound content; none of the three has anything staged to send. |
+
+**No new collision found.** The one real case this lesson exists for was already fully handled before the lesson was even written down. Recorded as a clean sweep, not a no-op: the check now exists as something that can be re-run every time a new dated contact enters a cluster, per the lesson's own corollary about school-tie enrichment creating collisions after the fact.
+
+### No new draft text, no new source, gate honestly FAIL
+
+Neither check unblocked a HELD file, changed a sendable count, or produced sendable text — per the 08-24/08-25/08-27/08-29 counting convention this does not add to `draftsToday`. **Blocked on Kenneth, as already consolidated in `goals/network-outreach.md` §Kenneth's hands: a send from the ~82-deep verified queue, or explicit authorization to pad past the unsent-throughput ceiling.** Nothing sent, queued, scheduled, or automated on any channel; no LinkedIn action of any kind. `compass.md`, `memory.md`, `decisions/` untouched.
+
+Brief: `JARVIS/wiki/raw/agents/extro/2026-08-30-daily-networking-pass.md`
 
 ## ⛔ READ FIRST (15) — the queue is now the only problem. 8 messages are sendable TODAY, 2 of them unblocked this pass by deleting a lookup the file had already done. 2026-08-28.
 

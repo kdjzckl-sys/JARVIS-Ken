@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alt. Ego — depth stack harness</title>
+
+<!--
+  Alt. Ego UI — the grain + depth stack, as a measurable component.
+
+  WHY THIS IS A SEPARATE FILE. principles.md's central tension: lock 1 wants
+  cinematic depth, lock 3 forbids WebGL. Depth then has to be bought from
+  layering, light and time. This is the reusable recipe for the layering half --
+  feTurbulence grain over a gradient field over a vignette mask over a parallax
+  transform -- built where it can be MEASURED before it touches a real screen,
+  which is what the queue item asks for in those words.
+
+  It is deliberately NOT wired into alt-ego-app.html. A stack that drops frames
+  on a mid-tier Android is worse than no stack: the whole aesthetic is bought on
+  the premise that the art and the layering carry the depth, so if the layering
+  stutters there is no shader to hide behind.
+
+  HOW TO RUN THE MEASUREMENT (the session three queue items are waiting on):
+    1. Serve this file next to a copy of the app's assets/archetypes/ folder.
+    2. Open on a mid-tier Android through the Capacitor build, and on an iPhone.
+    3. Scroll the column top to bottom at a normal reading pace, twice.
+    4. Read the verdict panel. Ship the highest tier that holds 55fps+ with
+       zero long tasks on the WORST device, not the best.
+    5. Tap "capability probe" and record what WebKit says about view
+       transitions -- that answer is still missing from the lane.
+
+  Everything here is CSS + one SVG filter. No library, no canvas, no WebGL.
+-->
+
+<style>
+  :root {
+    --void: #050510;
+    --obsidian: #0E0F2A;
+    --pearl: #EDEAF7;
+    --fog: #8E8FAB;
+    --cyan: #6FE2FF;
+    --violet: #9D7FFF;
+    --amber: #E8B84B;
+    --red: #FF6B6B;
+    --sans: 'Inter Tight', system-ui, -apple-system, sans-serif;
+    --serif: 'Fraunces', Georgia, serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--void); color: var(--pearl); font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===================================================================
+     THE STACK
+     Four layers, back to front. Each one is independently switchable so
+     the harness can attribute cost rather than reporting one number for
+     the whole recipe -- which is the difference between "the stack is
+     too expensive" and "the grain is too expensive".
+     =================================================================== */
+  .plate {
+    position: relative;
+    height: 78vh;
+    margin: 0 auto 4vh;
+    max-width: 560px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--obsidian);
+    isolation: isolate;          /* keep blend modes off the page behind */
+    contain: paint;              /* the single cheapest win in the file */
+  }
+
+  /* L0 — the art, scaled up so it has somewhere to travel. */
+  .plate-art {
+    position: absolute; inset: -6%;
+    background-position: center 22%;
+    background-size: cover;
+    will-change: transform;
+  }
+
+  /* L1 — gradient field. A long, low-frequency wash that gives the void a
+     direction. Cheap: one paint, no filter. */
+  .plate-field {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(120% 80% at 50% 8%,  rgba(157,127,255,0.20), transparent 62%),
+      radial-gradient(90% 60% at 18% 92%,  rgba(111,226,255,0.10), transparent 60%);
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+
+  /* L2 — vignette mask. Pulls the eye to the middle third and hides the
+     edge of the art at the same time, which is what lets L0 travel. */
+  .plate-vignette {
+    position: absolute; inset: 0;
+    background: radial-gradient(78% 62% at 50% 42%, transparent 40%, rgba(5,5,16,0.86) 100%);
+    pointer-events: none;
+  }
+
+  /* L3 — grain. The expensive one, and the reason this file exists.
+     Three implementations, measured against each other:
+       svg    — feTurbulence, resolution independent, the reference
+       png    — a tiled 64x64 data-URI, one decode then pure compositing
+       none   — control
+     The SVG filter is applied to a fixed overlay, NOT to the art, so the
+     browser never has to re-run the filter on a transformed layer. */
+  .plate-grain {
+    position: absolute; inset: 0;
+    pointer-events: none; opacity: 0.16;
+    mix-blend-mode: overlay;
+  }
+  .plate-grain[data-grain="svg"]  { filter: url(#ae-grain); background: #808080; }
+  .plate-grain[data-grain="png"]  { background-image: var(--grain-png); background-repeat: repeat; }
+  .plate-grain[data-grain="none"] { display: none; }
+
+  /* L4 — the content that sits ON the stack, so the measurement includes
+     text compositing rather than an empty box. */
+  .plate-copy {
+    position: absolute; left: 0; right: 0; bottom: 8%;
+    padding: 0 8%; text-align: center;
+  }
+  .plate-eyebrow {
+    font-size: 10px; letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--violet); font-weight: 600;
+  }
+  .plate-name {
+    font-family: var(--serif); font-size: 40px; line-height: 1.1; margin-top: 10px;
+    text-shadow: 0 1px 0 rgba(0,0,0,0.85), 0 0 30px rgba(157,127,255,0.35);
+  }
+  .plate-line {
+    font-family: var(--serif); font-style: italic; font-size: 17px;
+    line-height: 1.5; margin-top: 12px; color: rgba(237,234,247,0.92);
+  }
+
+  /* ===================================================================
+     PARALLAX — scroll-driven, compositor-run.
+     animation-timeline: view() keeps this off the main thread, which
+     matters far more inside a WebView than on desktop. A JS scroll
+     listener doing the same transform is a main-thread write per frame
+     and is the thing this is meant to avoid.
+     =================================================================== */
+  @supports (animation-timeline: view()) {
+    body[data-parallax="on"] .plate-art {
+      animation: plate-travel linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    body[data-parallax="on"] .plate-field {
+      animation: field-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+  @keyframes plate-travel {
+    from { transform: translate3d(0, -3.2%, 0) scale(1.06); }
+    to   { transform: translate3d(0,  3.2%, 0) scale(1.06); }
+  }
+  @keyframes field-drift {
+    from { opacity: 0.55; }
+    to   { opacity: 1; }
+  }
+  /* The whole point of the budget: it has to be switch-off-able. */
+  @media (prefers-reduced-motion: reduce) {
+    .plate-art, .plate-field { animation: none !important; transform: none !important; }
+  }
+
+  /* ===================================================================
+     HARNESS
+     =================================================================== */
+  .hud {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    background: rgba(5,5,16,0.94);
+    border-top: 1px solid rgba(142,143,171,0.28);
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    font-size: 12px; font-variant-numeric: tabular-nums;
+    backdrop-filter: blur(8px);
+  }
+  .hud-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .hud-row + .hud-row { margin-top: 8px; }
+  .hud b { color: var(--fog); font-weight: 600; letter-spacing: 0.12em;
+           text-transform: uppercase; font-size: 9px; }
+  button {
+    font: inherit; font-size: 11px; color: var(--pearl);
+    background: rgba(20,22,46,0.9); border: 1px solid rgba(142,143,171,0.34);
+    border-radius: 2px; padding: 5px 9px; cursor: pointer;
+  }
+  button[aria-pressed="true"] { border-color: var(--cyan); color: var(--cyan); }
+  .verdict { font-size: 13px; margin-top: 4px; }
+  .verdict .ok   { color: var(--cyan); }
+  .verdict .warn { color: var(--amber); }
+  .verdict .bad  { color: var(--red); }
+  .note { color: var(--fog); font-size: 11px; line-height: 1.5; }
+  header, footer { max-width: 560px; margin: 0 auto; padding: 22px 16px; }
+  header h1 { font-family: var(--serif); font-size: 26px; font-weight: 400; }
+  header p, footer p { color: var(--fog); font-size: 13px; line-height: 1.6; margin-top: 8px; }
+  main { padding-bottom: 180px; }
+</style>
+</head>
+<body data-parallax="on" data-grain="svg">
+
+<!-- The grain source. feTurbulence with a fixed seed so two runs on two
+     devices are comparing the same noise, not two random fields. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="ae-grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="7" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+</svg>
+
+<header>
+  <h1>Depth stack</h1>
+  <p>Four layers over one portrait, no WebGL. Scroll the column at a normal
+     reading pace, twice, then read the verdict. Toggle a layer off to attribute
+     cost — the number that matters is which layer moved it.</p>
+</header>
+
+<main id="stack"></main>
+
+<footer>
+  <p class="note">Ship the highest tier that holds 55fps with zero long tasks on
+  the <em>worst</em> device you support, not the best. A stack that stutters is
+  worse than no stack: lock 3 forbids the shader you would otherwise hide behind.</p>
+</footer>
+
+<div class="hud">
+  <div class="hud-row">
+    <b>grain</b>
+    <button data-set="grain" data-val="svg"  aria-pressed="true">feTurbulence</button>
+    <button data-set="grain" data-val="png"  aria-pressed="false">tiled png</button>
+    <button data-set="grain" data-val="none" aria-pressed="false">off</button>
+    <b>parallax</b>
+    <button data-set="parallax" data-val="on"  aria-pressed="true">on</button>
+    <button data-set="parallax" data-val="off" aria-pressed="false">off</button>
+  </div>
+  <div class="hud-row">
+    <button id="reset">reset sample</button>
+    <button id="probe">capability probe</button>
+    <span id="live" class="note"></span>
+  </div>
+  <div class="verdict" id="verdict">Scroll to sample…</div>
+</div>
+
+<script>
+/* ---------------------------------------------------------------------------
+   Build the column. Six plates so a scroll pass crosses several stacks, which
+   is what a real reveal-to-reveal journey does.
+   ------------------------------------------------------------------------- */
+const CAST = [
+  ['sovereign', 'The Sovereign', 'You build order where there was none. You call needing people weakness, and it costs you more than disorder.'],
+  ['sage',      'The Sage',      'You see beneath the surface. You also use that clarity to stay out of reach of anything that could move you.'],
+  ['warrior',   'The Warrior',   'You move forward when others freeze. You still cannot tell carrying weight apart from punishing yourself with it.'],
+  ['creator',   'The Creator',   'You see what isn’t there yet. You will keep it unfinished forever rather than find out it wasn’t good.'],
+  ['magician',  'The Magician',  'You read how systems move, and bend them. The people inside them have started to look like variables.'],
+  ['lover',     'The Lover',     'You feel the world at a resolution most people never reach. You mistake that intensity for closeness.']
+];
+
+// A 64x64 tiled grain, generated once at load rather than shipped as a blob so
+// this file stays self-contained and diffable.
+function makeGrainPNG() {
+  const n = 64, c = document.createElement('canvas');
+  c.width = c.height = n;
+  const ctx = c.getContext('2d');
+  const img = ctx.createImageData(n, n);
+  let seed = 7;
+  const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+  for (let i = 0; i < img.data.length; i += 4) {
+    const v = 110 + rnd() * 90;
+    img.data[i] = img.data[i+1] = img.data[i+2] = v;
+    img.data[i+3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  return 'url("' + c.toDataURL('image/png') + '")';
+}
+document.documentElement.style.setProperty('--grain-png', makeGrainPNG());
+
+const main = document.getElementById('stack');
+CAST.forEach(([key, name, line]) => {
+  const el = document.createElement('section');
+  el.className = 'plate';
+  el.innerHTML =
+    '<div class="plate-art" style="background-image:url(assets/archetypes/' + key + '.jpg)"></div>' +
+    '<div class="plate-field"></div>' +
+    '<div class="plate-vignette"></div>' +
+    '<div class="plate-grain" data-grain="svg"></div>' +
+    '<div class="plate-copy">' +
+      '<div class="plate-eyebrow">Your primary archetype</div>' +
+      '<div class="plate-name">' + name + '</div>' +
+      '<div class="plate-line">' + line + '</div>' +
+    '</div>';
+  main.appendChild(el);
+});
+
+/* ---------------------------------------------------------------------------
+   Frame sampling. rAF deltas give the frame budget honestly; PerformanceObserver
+   on longtask gives the main-thread stalls that a pure fps average hides -- an
+   average of 58 with three 180ms stalls FEELS broken and reads as fine.
+   ------------------------------------------------------------------------- */
+let frames = [], longTaskTimes = [], last = 0, sampleStart = 0;
+
+// The sample window opens on the FIRST scroll, not on load. Generating the
+// tiled grain, decoding six JPEGs and laying out the column all produce long
+// tasks that have nothing to do with the stack's scrolling cost -- counting
+// them made the harness fail a run that held 59fps, which is an instrument
+// that reports "do not ship" for every possible input. A verdict that is
+// always the same verdict is not a measurement.
+function openSample() {
+  if (sampleStart) return;
+  sampleStart = performance.now();
+  frames = [];
+  longTaskTimes = [];
+}
+addEventListener('scroll', openSample, { once: true, passive: true });
+
+function tick(t) {
+  if (last) frames.push(t - last);
+  last = t;
+  if (frames.length > 600) frames.shift();
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(t => { last = t; requestAnimationFrame(tick); });
+
+try {
+  new PerformanceObserver(list => {
+    // Keep the timestamp, not just a count, so the verdict can discard anything
+    // that landed before the sample window opened.
+    list.getEntries().forEach(e => longTaskTimes.push(e.startTime));
+  }).observe({ entryTypes: ['longtask'] });
+} catch (e) { /* Safari has no longtask observer; the verdict says so below */ }
+
+const hasLongTask = (() => {
+  try { return PerformanceObserver.supportedEntryTypes.indexOf('longtask') > -1; }
+  catch (e) { return false; }
+})();
+
+function percentile(a, p) {
+  if (!a.length) return 0;
+  const s = [...a].sort((x, y) => x - y);
+  return s[Math.min(s.length - 1, Math.floor(s.length * p))];
+}
+
+function render() {
+  const live = document.getElementById('live');
+  const verdict = document.getElementById('verdict');
+  if (!sampleStart) { live.textContent = 'idle'; verdict.textContent = 'Scroll to open the sample window\u2026'; return; }
+  const longTasks = longTaskTimes.filter(t => t >= sampleStart).length;
+  if (frames.length < 30) { live.textContent = frames.length + ' frames'; return; }
+  const mean = frames.reduce((a, b) => a + b, 0) / frames.length;
+  const p95 = percentile(frames, 0.95);
+  const fps = 1000 / mean;
+  const worst = 1000 / p95;
+  live.textContent = frames.length + ' frames · mean ' + mean.toFixed(1) + 'ms · p95 ' + p95.toFixed(1) + 'ms';
+
+  // A frame budget is judged at the 95th percentile, not the mean. The mean is
+  // what the device does when nothing is happening.
+  let cls = 'ok', word = 'ships';
+  if (worst < 45 || longTasks > 0) { cls = 'bad'; word = 'do NOT ship this tier'; }
+  else if (worst < 55) { cls = 'warn'; word = 'marginal — drop a layer'; }
+
+  verdict.innerHTML =
+    '<span class="' + cls + '">' + word + '</span> · ' +
+    fps.toFixed(0) + 'fps mean, ' + worst.toFixed(0) + 'fps at p95 · ' +
+    (hasLongTask ? longTasks + ' long tasks' : 'long tasks unavailable on this engine') +
+    ' · grain=' + document.body.dataset.grain + ' parallax=' + document.body.dataset.parallax;
+}
+setInterval(render, 500);
+
+/* --------------------------------------------------------------------- HUD */
+document.querySelectorAll('button[data-set]').forEach(b => {
+  b.addEventListener('click', () => {
+    const key = b.dataset.set, val = b.dataset.val;
+    document.body.dataset[key] = val;
+    if (key === 'grain') {
+      document.querySelectorAll('.plate-grain').forEach(g => g.dataset.grain = val);
+    }
+    document.querySelectorAll('button[data-set="' + key + '"]')
+      .forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+    frames = []; longTaskTimes = []; sampleStart = performance.now();  // a toggle invalidates the sample
+  });
+});
+document.getElementById('reset').addEventListener('click', () => {
+  frames = []; longTaskTimes = []; sampleStart = performance.now();
+});
+
+document.getElementById('probe').addEventListener('click', () => {
+  let crossDoc = false;
+  try {
+    const st = document.createElement('style');
+    st.textContent = '@view-transition { navigation: auto; }';
+    document.head.appendChild(st);
+    crossDoc = !!(st.sheet && st.sheet.cssRules.length);
+    st.remove();
+  } catch (e) {}
+  const r = {
+    ua: navigator.userAgent,
+    dpr: window.devicePixelRatio,
+    startViewTransition: typeof document.startViewTransition === 'function',
+    viewTransitionName: CSS.supports('view-transition-name', 'none'),
+    crossDocumentAtRule: crossDoc,
+    scrollDriven: CSS.supports('animation-timeline', 'view()'),
+    backdropFilter: CSS.supports('backdrop-filter', 'blur(4px)'),
+    contain: CSS.supports('contain', 'paint'),
+    reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+    deviceMemoryGB: navigator.deviceMemory || 'n/a',
+    cores: navigator.hardwareConcurrency || 'n/a'
+  };
+  document.getElementById('verdict').innerHTML =
+    '<pre style="white-space:pre-wrap;font-size:11px;line-height:1.5">' +
+    JSON.stringify(r, null, 1).replace(/[<>]/g, '') + '</pre>';
+});
+</script>
+</body>
+</html>

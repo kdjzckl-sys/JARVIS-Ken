@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your delivery confirmed. The claim didn't move.",
+  "stat": {
+    "value": "Delivered ≠ Reimbursed",
+    "label": "Delivery confirmation and claim submission synced from two systems",
+    "imagePrompt": "dark cinematic still of a wheelchair and oxygen concentrator boxes in the back of a delivery van at dusk, no faces, minimal, moody lighting"
+  },
+  "outro": "Comment the last delivery that beat the claim out the door. I'll send the submission trigger, the sync check, and the agent that runs it. (//dmegap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a reimbursement problem. They had a submission-timing problem.\nNot caught at month-end claims reconciliation — caught the moment the delivery confirmation signs.\n→ @auctussystemsandops (//dmegap)",
+  "hashtags": [
+    "#DMEsupplier",
+    "#medicalbilling",
+    "#healthcareops",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

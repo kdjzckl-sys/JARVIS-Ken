@@ -2,6 +2,7 @@
 
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
+- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-08-29.md — overnight fleet rollup
 - [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-08-28.md — overnight fleet rollup
 
 ## For your task tool
@@ -270,3 +271,69 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-08-28 20:16] clipping ingested (auto): **Making Clinical Language Models Auditable: Concept-Guided Fine-Tuning for Robust Prediction**
 - [2026-08-28 20:25] clipping ingested (auto): **Persona-Execution Separation: An Architecture Pattern for Evolving LLM Agents under Execution Audit**
 - [2026-08-28 22:22] I'm still in charge of you, but I'm out.
+[2026-08-29T00:19:12] [P1] ultron escalation — jarvis (bin/career CDP attach lane): SUBMIT_RE guards the LABEL not the ELEMENT - a bare <button>Attach</button> inside the form is type=submit by HTML default, so 'this tool never submits' is defeated by ordinary vendor markup. Second P1: hardlink bypasses ALLOWED_DIRS (realpath cannot see through it) and allowed dir #2 is the agent-fleet scratch dir.  Brief: JARVIS/wiki/raw/agents/ultron/2026-08-29-career-cdp-attach-surface.md
+
+- [2026-08-29 01:05] mercedes (Keel GTM pass) surfaced two structural items, both Kenneth-decisions, neither a queue entry:
+  (1) **`keel.md`'s two kill conditions disagree above two seats.** At $2,000/mo the "cost-to-serve <15% of revenue" rule allows $300/mo total — $60/user at five seats, well under the stated $150/user ceiling. The 15% rule binds first. JARVIS's measured ~$1,970/mo per user is 6.6x the entire allowable cost-to-serve. Pick which rule governs before Phase 2.
+  (2) **Pipeline data defect, pre-dial.** 42 duplicate phone numbers across the 997 rows in `areas/auctus/lambo/deals.json`; Coastal Title Agency and Atlantic Coast Abstract share (732) 431-1099 while `log.csv` holds a `phone-verified` entry for Coastal at a different number (908-216-7885). Also: 200 rows sit at stage `contacted` but the event log holds ONE call event and only 68 of 997 rows carry a dial outcome — the stage moves were kanban drags, not conversations. Treat `contacted` as aspirational.
+[2026-08-29 00:56] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-08-28-ai-ea-landscape.md (turns=24, cost=$9.6312)
+[2026-08-29 03:20] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-08-29-njny-vc-startups.md (turns=7, cost=$27.5945)
+[2026-08-29T05:09:02] [P0] chairman escalation — jarvis: Hermes Day 32: Midas + Pagani still Unknown agent -- Alt. Ego resume is blocked on Stark fix; BMW now confirmed working (3 runs in 48h)  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-28-executive-brief.md
+[2026-08-29T05:09:16] [P1] chairman escalation — auctus: BHS Woodhold: call Richard (551-655-4130) and send proposal TODAY -- 10d since warm convo, only meeting-stage lead in pipeline  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-28-executive-brief.md
+[2026-08-29T05:09:16] [P1] chairman escalation — auctus: BMW 08-29 same-day touches: LAVIT Adam Chojnacki 732-475-8288 (closed .8M 26d ago), Wandering Bear Matthew Bachmann 929-251-3752 (closed  25d ago), Ascendia Jim Huang 732-640-0058 (cGMP plant, no AI team) -- window is open now  Brief: JARVIS/wiki/raw/agents/bmw/2026-08-29-njny-vc-startups.md
+[2026-08-29T05:09:17] [P1] chairman escalation — auctus: Log Stanton ACV immediately -- call 917-536-8257 / email info@stantonrealtors.com -- first close ever; pipeline math is meaningless without the price  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-27-executive-brief.md
+[2026-08-29T05:09:32] [P1] chairman escalation — auctus: Post 'Who Signs It' Angle 1 to LinkedIn -- paste-ready since 08-22, 7d unposted, no prereqs  Brief: JARVIS/wiki/raw/agents/aston/2026-08-22-nj-c19-who-signs-it.md
+[2026-08-29T05:09:32] [P1] chairman escalation — auctus: Deals.json data defect (pre-dial): 42 duplicate phone numbers across 997 rows + 200 'contacted' rows are aspirational (only 68 have dial outcomes in the event log) -- this is the pool Kenneth is calling from  Brief: JARVIS/wiki/raw/agents/mercedes/2026-08-28-ai-ea-landscape.md
+[2026-08-29T05:09:32] [P1] chairman escalation — auctus: Keel Phase-0 kill condition rules conflict -- the 15% cost-to-serve rule binds at /mo total (/user at 5 seats), 6.6x under the JARVIS ~,970/mo cost; the /user ceiling is a different number. Pick which rule governs before Phase 2 (dials start 2026-09-01)  Brief: JARVIS/wiki/raw/agents/mercedes/2026-08-28-ai-ea-landscape.md
+[2026-08-29 05:11] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-08-29-executive-brief.md (turns=23, cost=$1.4963)
+[2026-08-29 05:36] vision SKIPPED — daily budget $30 hit (today: $58.7181115)
+[2026-08-29 06:11] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-08-29.md (turns=17, cost=$1.1565)
+[2026-08-29 06:22] aston ran — JARVIS/wiki/raw/agents/aston/2026-08-29-keel-title-positioning-and-outreach.md (turns=14, cost=$6.3483)
+[2026-08-29 06:26] inbox-processor SKIPPED — daily budget $30 hit (today: $69.4306921)
+[2026-08-29 07:20] bugatti SKIPPED — daily budget $30 hit (today: $71.5014016)
+[2026-08-29 07:34] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-08-29T07-30-45.log) (turns=12, cost=$1.0258)
+- [2026-08-29 08:03] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-08-29 08:04] clipping ingested (auto): **DIANOIA: Diagnostic Decomposition and Joint Optimization for Multi-Agent Reasoning**
+[2026-08-29 08:10] hunter SKIPPED — daily budget $30 hit (today: $73.3490143)
+- [2026-08-29 08:10] clipping ingested (auto): **From Accuracy to Auditability: A Survey of Determinism in Financial AI Systems**
+[2026-08-29 08:20] berkshire SKIPPED — daily budget $30 hit (today: $75.381351)
+- [2026-08-29 08:19] clipping ingested (auto): **Nomad: Autonomous Exploration and Discovery**
+[2026-08-29 08:57] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-29-markets-premarket.md (turns=4, cost=$1.6811)
+[2026-08-29 10:00] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-29-markets-open.md (turns=8, cost=$1.5874)
+[2026-08-29 10:00] extro SKIPPED — daily budget $30 hit (today: $78.456206)
+[2026-08-29 11:01] pirate SKIPPED — daily budget $30 hit (today: $78.456206)
+[2026-08-29 12:39] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-29-markets-midday.md (turns=3, cost=$1.2502)
+[2026-08-29 15:10] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-29-markets-preclose.md (turns=3, cost=$1.3475)
+[2026-08-29 16:27] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-29-markets-close.md (turns=3, cost=$1.4713)
+[2026-08-29 17:32] kenny SKIPPED — daily budget $7 hit (today: $7.33744655)
+- [2026-08-29 17:47] He lives one more time.
+[2026-08-29 18:28] kenny SKIPPED — daily budget $7 hit (today: $7.33744655)
+- [2026-08-29 20:10] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-08-29 20:13] clipping ingested (auto): **ProvenanceGuard: Source-Aware Factuality Verification for MCP-Based LLM Agents**
+- [2026-08-29 20:21] clipping ingested (auto): **RCMN: Understanding Misleadingness in Influential Public Discourse**
+- [2026-08-29 20:28] clipping ingested (auto): **Rethinking the Evaluation of Harness Evolution for Agents**
+[2026-08-30 00:29] aston ran — JARVIS/wiki/raw/agents/aston/2026-08-28-ai-chief-of-staff-positioning.md (turns=13, cost=$5.7695)
+[2026-08-30 00:34] bmw FAILED — no brief filed (cost $10.49, turns=8, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bmw\2026-08-30T00-22-54.log)
+[2026-08-30 12:40] ford SKIPPED — daily budget $30 hit (today: $44.35209945)
+[2026-08-30 12:41] bmw SKIPPED — daily budget $8 hit (today: $10.49454075)
+[2026-08-30 12:44] structuro ran — JARVIS/wiki/raw/agents/structuro/2026-08-30-weekly-review.md (turns=19, cost=$0.8728)
+[2026-08-30T12:58:13] [P0] chairman escalation — jarvis: Hermes Day 33: Midas + Pagani still Unknown agent -- Alt. Ego halted but these profiles block re-activation; fix the registry before Kenneth resumes  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-28-executive-brief.md
+[2026-08-30T12:58:31] [P1] chairman escalation — auctus: BHS Woodhold: call 551-655-4130 + send proposal TODAY -- 11d since warm convo (lead gen pain named), only meeting-stage lead in pipeline, EFK Group also at proposal (1d, Randy Head of AI -- follow up)  Brief: JARVIS/wiki/raw/agents/rolls/2026-08-27-auctus-rollup.md
+[2026-08-30T12:58:31] [P1] chairman escalation — auctus: Stanton ACV still null -- log the price (917-536-8257 or info@stantonrealtors.com); first close ever; pipeline math meaningless without it; then queue case study to Aston  Brief: JARVIS/wiki/raw/agents/rolls/2026-08-27-auctus-rollup.md
+[2026-08-30T12:58:31] [P1] chairman escalation — auctus: Keel Phase-0 kill-condition rules conflict: 15% cost-to-serve rule gives different ceiling at /mo total vs /user at 5 seats vs 6.6x JARVIS preamble; pick which rule governs BEFORE Sept 1 dials start  Brief: JARVIS/wiki/raw/agents/mercedes/2026-08-28-ai-ea-landscape.md
+[2026-08-30T12:58:31] [P1] chairman escalation — auctus: Post 'Who Signs It' Angle 1 to LinkedIn -- paste-ready since 2026-08-22 (8 days), no prereqs, strongest NJ c.19 hook in the corpus  Brief: JARVIS/wiki/raw/agents/aston/2026-08-22-nj-c19-who-signs-it.md
+[2026-08-30 13:00] vision SKIPPED — daily budget $30 hit (today: $46.41985545)
+[2026-08-30 13:04] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-08-30-executive-brief.md (turns=34, cost=$2.1512)
+[2026-08-30 13:10] chairman SKIPPED — daily budget $2 hit (today: $2.151222)
+[2026-08-30 13:15] inbox-processor SKIPPED — daily budget $30 hit (today: $47.54793885)
+[2026-08-30 13:24] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-08-30T13-20-37.log) (turns=17, cost=$1.2084)
+- [2026-08-30 13:25] feed-puller dropped 2 new clipping(s) into the triage queue
+[2026-08-30 13:30] hunter SKIPPED — daily budget $30 hit (today: $47.71030995)
+[2026-08-30 13:35] extro SKIPPED — daily budget $30 hit (today: $47.71030995)
+[2026-08-30 13:40] pirate SKIPPED — daily budget $30 hit (today: $47.71030995)
+- [2026-08-30] **MODEL PIN DEAD.** DEAD SEATS: bugatti, mercedes, bmw, lambo, vision, ultron, bolt, structuro - these Hermes seats have no working model. Run /models probe then /models bench. Detail: runtime/modellab/pin-check.log
+- [2026-08-30 14:13] Okay, understood.
+[2026-08-30 18:22] rolls SKIPPED — daily budget $30 hit (today: $48.34955595)
+[2026-08-30 18:34] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-30-markets-postclose.md (turns=7, cost=$1.9532)
+[2026-08-30 18:36] extro FAILED — no brief filed (cost $7.59, turns=6, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\extro\2026-08-30T18-24-21.log)
+[2026-08-30 18:50] maybach SKIPPED — daily budget $30 hit (today: $57.5098547)

@@ -1,0 +1,445 @@
+# jarvis-voice — config. Copy to config.yaml and edit.
+#
+# Voice-only. Wake word ("Hey Jarvis") triggers every flow: briefing,
+# resume, decide, coach, capture. No hotkeys, no GUI clicks.
+
+# Absolute path to the JARVIS vault.
+vault_path: "C:/Users/lionelke/Downloads/JARVIS"
+
+# ─────────────────────────────────────────────────────────────────────────
+# Wake word
+# ─────────────────────────────────────────────────────────────────────────
+wake_word:
+  model: "hey_jarvis"       # see openwakeword pretrained models for alternatives
+  threshold: 0.50           # 0–1. Raise to 0.60+ if false-firing, lower if missed.
+  cooldown_s: 6.0
+
+# ─────────────────────────────────────────────────────────────────────────
+# Audio
+# ─────────────────────────────────────────────────────────────────────────
+audio:
+  sample_rate: 16000
+  device: null              # default mic if null; integer from `python -m sounddevice`
+  chunk_ms: 50
+  max_seconds: 120
+
+# ─────────────────────────────────────────────────────────────────────────
+# Text-to-speech.
+#
+# Two backends:
+#   - "piper"      — neural, offline, British voices. Auto-downloads the
+#                    voice model (~60 MB) on first use. Free, no key.
+#   - "elevenlabs" — cloud neural. Best voice, bills per character. Streams
+#                    raw PCM into the same audio path, so barge-in + AEC +
+#                    the orb visualizer keep working unchanged.
+#
+# To switch to ElevenLabs:
+#   1. set backend: "elevenlabs"
+#   2. add ELEVENLABS_API_KEY to .env
+#   3. set elevenlabs_voice_id below (from the ElevenLabs voice library)
+# ─────────────────────────────────────────────────────────────────────────
+tts:
+  backend: "piper"
+  piper_voice: "northern"   # "alan" | "northern" | "southern-female"
+  piper_length_scale: 1.00
+  volume: 0.95
+
+  # ElevenLabs (cloud) ------------------------------------------------------
+  elevenlabs_voice_id: ""               # REQUIRED for the elevenlabs backend
+  elevenlabs_model_id: "eleven_flash_v2_5"   # lowest-latency model
+  elevenlabs_api_key_env: "ELEVENLABS_API_KEY"
+  elevenlabs_base_url: "https://api.elevenlabs.io"
+  elevenlabs_sample_rate: 24000         # 16000 | 22050 | 24000 | 44100
+
+# ─────────────────────────────────────────────────────────────────────────
+# Briefing content
+# ─────────────────────────────────────────────────────────────────────────
+briefing:
+  greeting: "Good morning, sir."
+  include_compass_bet: true
+  include_top3: true
+  include_inbox_count: true
+  include_compass_refresh_due: true
+
+# ─────────────────────────────────────────────────────────────────────────
+# Converse mode — decide / coach dialogues
+# ─────────────────────────────────────────────────────────────────────────
+converse:
+  enabled: true
+  silence_ms: 1200            # trailing silence (ms) that ends a turn
+  min_speech_ms: 250          # min voiced audio before silence can end the turn
+  max_turns: 12
+  turn_capture_seconds: 30.0  # hard cap per turn (VAD usually ends sooner)
+
+  barge_in_enabled: true
+  barge_in_threshold: 0.08
+  barge_in_sustain_ms: 350
+
+  # P1-4 (Ultron 2026-08-17), applied 2026-08-23. GROQ_API_KEY is known-
+  # compromised and unrotated. This path carried Kenneth's actual /decide and
+  # /coach dialogue to Groq on that key. Moved to cerebras: of the reachable
+  # free providers it is the only one whose docs say it does not train on
+  # input (nvidia and mistral both do -- see bin/revolver/chambers.json).
+  # This path is still UNGUARDED third-party egress; see
+  # decisions/2026-08-23-class-a-third-party-egress.md.
+  composer_provider: "cerebras"
+  composer_model: "gpt-oss-120b"
+  composer_api_key_env: "CEREBRAS_API_KEY"
+
+# ─────────────────────────────────────────────────────────────────────────
+# On every wake
+# ─────────────────────────────────────────────────────────────────────────
+on_wake:
+  speak: true
+  open_url: null                         # use on_launch instead — per-wake open spawns a new tab each time
+  browser: "chrome"
+  focus_window_title: "JARVIS"           # raise the orb window to the front on wake (no new tab). null to disable.
+  capture_seconds: 15.0                  # hard cap on post-wake capture (VAD ends sooner)
+  end_silence_ms: 800                    # silence (ms) that ends post-wake capture
+  min_speech_ms: 200                     # min voiced audio before silence can end it
+
+# ─────────────────────────────────────────────────────────────────────────
+# Once, when JARVIS launches (one tab — not per wake)
+# ─────────────────────────────────────────────────────────────────────────
+on_launch:
+  open_url: "http://localhost:3001"      # the jarvis-ui orb; set null to disable
+  browser: "chrome"
+
+# ─────────────────────────────────────────────────────────────────────────
+# Local Whisper — used for all post-wake STT (capture, converse, intents)
+# ─────────────────────────────────────────────────────────────────────────
+whisper:
+  backend: "faster-whisper"
+  model: "base.en"
+  device: "cpu"
+  compute_type: "int8"
+  language: "en"
+  vad_filter: true
+
+# ─────────────────────────────────────────────────────────────────────────
+# Per-agent LLMs (subagent dispatch — Mercedes/Aston/Bugatti/Ferrari)
+# Set the API keys in jarvis-voice/.env.
+# ─────────────────────────────────────────────────────────────────────────
+agents:
+  mercedes:
+    provider: google
+    model: gemini-2.0-flash-exp
+    api_key_env: GOOGLE_API_KEY_MERCEDES
+    refresh_cron: "0 7 * * MON,THU"
+    multimodal: false
+  aston:
+    provider: mistral
+    model: mistral-large-latest
+    api_key_env: MISTRAL_API_KEY
+    refresh_cron: "0 8 * * TUE,FRI"
+    multimodal: false
+  bugatti:
+    provider: cerebras
+    model: gpt-oss-120b
+    api_key_env: CEREBRAS_API_KEY
+    refresh_cron: "0 7 * * WED,SAT"
+    multimodal: false
+  ferrari:
+    provider: google
+    model: gemini-2.0-flash-lite
+    api_key_env: GOOGLE_API_KEY_FERRARI
+    refresh_cron: "0 9 * * MON,THU"
+    multimodal: true
+  lambo:
+    # Sales pipeline + KPI tracker. Reactive (logs what Kenneth reports) — no
+    # refresh_cron, never on autoresearch. A light model is plenty; it parses
+    # terse activity, appends to log.csv, and recomputes the board.
+    provider: google
+    model: gemini-2.0-flash-exp
+    api_key_env: GOOGLE_API_KEY_LAMBO   # can point at any existing Google key
+    # multimodal:true is the intent (Gemini Flash can OCR field photos), BUT the
+    # Hermes dispatch path currently IGNORES images (subagent_client.py: "Image
+    # input not yet supported via Hermes dispatch") — so photo ingest works via
+    # `/dispatch lambo ingest` in Claude Code, not via voice/text, until the
+    # `--image` staging TODO is built. Text logging works on every surface.
+    multimodal: true
+
+  # ── Registered 2026-08-17 ──────────────────────────────────────────────
+  # These 11 all have fully-configured Hermes profiles under
+  # %LOCALAPPDATA%\hermes\profiles\<codename>\ but were never listed here,
+  # so SubagentClient.dispatch() raised `KeyError: Unknown agent: <name>`
+  # before Hermes was ever reached. That is the whole story behind the
+  # "Unknown agent: bmw / midas / pagani" bus errors (P0, ~19 days).
+  #
+  # This block is an ALLOWLIST, not a key store. Per subagent_client.py:
+  # "only `codename` and `multimodal` are still meaningful (Hermes owns
+  # model/provider/keys now)". provider/model below MIRROR each Hermes
+  # profile purely as documentation — editing them changes nothing; edit
+  # the profile's config.yaml instead.
+  #
+  # multimodal stays false everywhere: the Hermes dispatch path ignores
+  # images regardless (see the lambo note above). Flip only when the
+  # `--image` staging TODO in subagent_client.py is actually built.
+  #
+  # Agents WITHOUT a Hermes profile (chairman, rolls, maybach, dyno,
+  # cruise, apex, paddock, spark, spotter, hunter, pirate, berkshire,
+  # stark, clipper, belfort) run on `engine: claude`, a different path —
+  # they need no entry here, and adding one would only move the failure
+  # downstream.
+  bmw:
+    provider: nvidia
+    model: meta/llama-3.3-70b-instruct
+    api_key_env: NVIDIA_API_KEY
+    multimodal: false
+  midas:
+    provider: custom
+    model: mistral-large-latest
+    api_key_env: MISTRAL_API_KEY
+    multimodal: false
+  pagani:
+    provider: custom
+    model: mistral-large-latest
+    api_key_env: MISTRAL_API_KEY
+    multimodal: false
+  bolt:
+    provider: nvidia
+    model: meta/llama-3.3-70b-instruct
+    api_key_env: NVIDIA_API_KEY
+    multimodal: false
+  extro:
+    provider: gemini
+    model: gemini-2.5-flash
+    api_key_env: GOOGLE_API_KEY_EXTRO
+    multimodal: false
+  ford:
+    provider: gemini
+    model: gemini-2.5-flash
+    api_key_env: GOOGLE_API_KEY_FORD
+    multimodal: false
+  kenny:
+    provider: gemini
+    model: gemini-2.5-flash
+    api_key_env: GOOGLE_API_KEY_KENNY
+    multimodal: false
+  nissan:
+    provider: custom
+    model: mistral-large-latest
+    api_key_env: MISTRAL_API_KEY
+    multimodal: false
+  structuro:
+    provider: nvidia
+    model: meta/llama-3.3-70b-instruct
+    api_key_env: NVIDIA_API_KEY
+    multimodal: false
+  ultron:
+    provider: nvidia
+    model: meta/llama-3.3-70b-instruct
+    api_key_env: NVIDIA_API_KEY
+    multimodal: false
+  vision:
+    provider: nvidia
+    model: meta/llama-3.3-70b-instruct
+    api_key_env: NVIDIA_API_KEY
+    multimodal: false
+
+
+# ─────────────────────────────────────────────────────────────────────────
+# Orchestrator — intent classifier for post-wake utterances
+# ─────────────────────────────────────────────────────────────────────────
+orchestrator:
+  intent_mode: hybrid
+  # Benchmarked 2026-07-31 on the real classifier prompt, 6 representative
+  # utterances. Accuracy / avg latency:
+  #   nvidia llama-3.1-8b-instruct  6/6   589ms   <- primary (tightest variance)
+  #   mistral-small-latest          6/6   728ms   <- fallback 1
+  #   cerebras gpt-oss-120b         6/6  9987ms   (one 58s outlier)
+  #   groq llama-3.1-8b-instant     6/6 11335ms   (throttled at TPD cap)
+  #   groq llama-3.3-70b            429 rate-limited  <- the old primary
+  # Intent classification does not need a 70B model; the 8B is both more
+  # accurate here and ~20x faster.
+  intent_provider: nvidia
+  intent_model: meta/llama-3.1-8b-instruct
+  intent_api_key_env: NVIDIA_API_KEY
+  confirm_destructive: true
+  # Tried in order when the primary is rate-limited or unreachable. Without
+  # this, one exhausted free tier turns every utterance into an inbox note.
+  intent_fallbacks:
+    - provider: mistral
+      model: mistral-small-latest
+      api_key_env: MISTRAL_API_KEY
+    - provider: cerebras
+      model: gpt-oss-120b
+      api_key_env: CEREBRAS_API_KEY
+    # groq fallback REMOVED 2026-08-23 (Ultron P1-4) - known-compromised,
+    # unrotated key. Every spoken command hit this whenever the three above
+    # were rate-limited. Do not re-add before the key is rotated.
+
+# ─────────────────────────────────────────────────────────────────────────
+# SMS — mobile text channel via Twilio. Uses native Messages, no app install.
+# Inbound is a webhook (not a poll), so
+# it needs a public tunnel pointing at host:port below.
+#
+# Setup:
+#   1. Twilio account → buy a number → copy Account SID + Auth Token
+#   2. Put TWILIO_ACCOUNT_SID=... and TWILIO_AUTH_TOKEN=... in jarvis-voice/.env
+#   3. Stand up a tunnel to host:port, e.g.
+#        cloudflared tunnel --url http://127.0.0.1:8770
+#   4. In the Twilio console, set the number's "A message comes in" webhook to
+#        <your-tunnel-url>/sms   (HTTP POST)
+#   5. Set public_url below to that EXACT url (used for signature validation)
+#   6. Add your phone numbers (E.164, e.g. +12015551234) to allowed_numbers
+#   7. Set enabled: true
+#
+# Security: every inbound text is verified by Twilio signature (fail-closed —
+# no public_url or bad signature = rejected) AND must come from an allowed
+# number. Bind host stays loopback; the tunnel is the only way in.
+# ─────────────────────────────────────────────────────────────────────────
+sms:
+  enabled: false
+  account_sid_env: TWILIO_ACCOUNT_SID
+  auth_token_env: TWILIO_AUTH_TOKEN
+  from_number: ""                # your Twilio number, E.164 e.g. "+12015550123"
+  allowed_numbers: []            # your phone(s), E.164 e.g. ["+12015551234"]
+  public_url: ""                 # exact webhook URL Twilio posts to, e.g. "https://abc.trycloudflare.com/sms"
+  host: "127.0.0.1"              # local bind — the tunnel forwards here
+  port: 8770
+
+# ─────────────────────────────────────────────────────────────────────────
+# Email — mobile text channel, zero-cost. IMAP poll in, SMTP out. Uses native
+# Mail, no app install, no inbound exposure (the daemon reaches out, nothing
+# reaches in).
+#
+# Setup (Gmail example):
+#   1. Use a DEDICATED mailbox (e.g. jarvis.you@gmail.com), not your main inbox
+#   2. Enable 2FA on it, then create an App Password
+#        (Google Account → Security → App passwords)
+#   3. Put JARVIS_EMAIL_PASSWORD=<that app password> in jarvis-voice/.env
+#   4. Set address below + add your sending address(es) to allowed_senders
+#   5. Set enabled: true
+#
+# To use it: email that mailbox from an allowed address. Subject is ignored;
+# the body is the message. JARVIS replies in-thread. require_verified_sender
+# drops mail that fails DMARC/SPF (anti-spoof) — leave on for major providers.
+# ─────────────────────────────────────────────────────────────────────────
+email:
+  enabled: false
+  address: ""                    # the mailbox JARVIS owns, e.g. "jarvis.you@gmail.com"
+  password_env: JARVIS_EMAIL_PASSWORD
+  allowed_senders: []            # addresses you'll email FROM, e.g. ["you@icloud.com"]
+  imap_host: imap.gmail.com
+  imap_port: 993
+  smtp_host: smtp.gmail.com
+  smtp_port: 587
+  require_verified_sender: true  # require DMARC/SPF pass; loosen only if a legit sender fails
+  poll_interval_s: 20
+  mailbox: INBOX
+
+# ─────────────────────────────────────────────────────────────────────────
+# HTTP — loopback doorway into the orchestrator. Powers the jarvis-ui cockpit's
+# command box (type to JARVIS), and via Tailscale + the cockpit, the same from a
+# phone browser. The cockpit's /api/handle route reaches this server-side on the
+# box; Tailscale exposes the cockpit (:3001), NEVER this port.
+#
+# Setup:
+#   1. Put a random secret as JARVIS_HTTP_TOKEN=<secret> in jarvis-voice/.env
+#      (the cockpit reads the same secret from its own env and adds it server-side)
+#   2. Set enabled: true
+#
+# Security: this can drive shell + vault writes (full orchestrator). It binds
+# 127.0.0.1 ONLY and refuses any other host — the loopback bind plus the token
+# are the two gates. Have Ultron audit before trusting it from the phone.
+# ─────────────────────────────────────────────────────────────────────────
+http:
+  enabled: true
+  token_env: JARVIS_HTTP_TOKEN
+  host: "127.0.0.1"              # keep loopback — the channel refuses other binds
+  port: 8765
+  # Fail-closed: with no token set the channel refuses to start (it drives
+  # shell+vault). Only flip this true for throwaway localhost-only dev.
+  allow_insecure_no_token: false
+
+# ─────────────────────────────────────────────────────────────────────────
+# Acoustic echo cancellation via libspeexdsp (loaded via ctypes).
+#
+# Setup (Windows):
+#   1. Get libspeexdsp-1.dll. Easiest:
+#        vcpkg install speexdsp:x64-windows
+#        copy %VCPKG_ROOT%\installed\x64-windows\bin\libspeexdsp-1.dll
+#             jarvis-voice\vendor\
+#      Or build from https://gitlab.xiph.org/xiph/speexdsp.
+#   2. Set enabled: true below.
+#
+# Setup (Linux/macOS): libspeexdsp ships on most systems already; just
+# enable the block. dll_path is auto-resolved via ctypes.util.find_library.
+#
+# Off → falls back to the existing RMS-threshold barge-in.
+# ─────────────────────────────────────────────────────────────────────────
+aec:
+  enabled: false
+  frame_ms: 20            # 10 or 20; 20 matches existing 20ms barge-in frames
+  filter_ms: 200          # tail length — 100–300 typical for desktop rooms
+  ref_buffer_ms: 800      # how much reference audio to keep buffered
+  dll_path: ""            # explicit override; empty = search standard locations
+
+# ─────────────────────────────────────────────────────────────────────────
+# Shell — voice-gated command pipe, allowlist + hard deny-list
+# ─────────────────────────────────────────────────────────────────────────
+shell:
+  enabled: true
+  confirm_before_run: true
+  timeout_s: 30
+  allowlist:
+    - "start chrome*"
+    - "start msedge*"
+    - "start explorer*"
+    - "code *"
+    - "code"
+    - "git status"
+    - "git log*"
+    - "git diff*"
+    - "git pull*"
+    - "git fetch*"
+    - "dir*"
+    - "ipconfig*"
+    - "tasklist*"
+
+# ---------------------------------------------------------------------------
+# hermes-mail - email TRIAGE agent (reads UNTRUSTED inbound Gmail).
+#
+# IMPORTANT: this agent does NOT dispatch through Hermes like the 15 agents in
+# the `agents:` roster above. It rides the claude.ai Gmail connector, which only
+# `claude -p` can reach - so it is dispatched by jarvis_voice.mail_triage_dispatch
+# (build_triage_command -> `claude -p --agent hermes-mail --allowedTools <7 verbs>`),
+# NOT by `hermes --profile`. Do NOT add it to `agents:` - that would route it
+# through the wrong (Hermes) path and bypass the tool-allowlist gate.
+#
+# Security gate (P1->P0): drafts-only. The allowlist is EXACTLY 7 Gmail verbs
+# (read/label/create_draft); the connector has no send verb. Adding send/Bash/
+# Write/any other tool escalates injection P1->P0 and needs a fresh threat model
+# + a decisions/ entry (see .claude/agents/hermes-mail.md hard gate). The real
+# enforcement lives in mail_triage_dispatch.GMAIL_ALLOWLIST + _assert_gate();
+# the list below is documentary and must stay in sync.
+#
+# NOT auto-wired: no cron, no channel calls this. Live path is a MANUAL verify
+# (Kenneth reads the one-thread result) before any cadence is added.
+# ---------------------------------------------------------------------------
+mail_triage:
+  # VERIFIED LIVE 2026-06-10 as a READ-ONLY triage classifier. The claude.ai
+  # Gmail connector grants only READ scopes, so label/draft writes fail at the
+  # OAuth layer regardless of the allowlist. Operational posture is read-only
+  # (the 3 read verbs). Labels/drafts need a write-scoped Gmail MCP (Path 2) -
+  # a separate, later decision.
+  enabled: false                 # no cron auto-runs it; manual via mail_triage_dispatch
+  agent: hermes-mail
+  dispatch: "claude -p"          # NOT hermes - needs the claude.ai Gmail connector
+  read_only: true                # ships read-only; set false only after Path 2 write scopes
+  model: "claude-haiku-4-5-20251001"   # cheap classify; bump to a sonnet id if nuance slips
+  permission_mode: dontAsk       # verified: hard-denies anything off the allowlist, never prompts
+  drafts_only: true              # also enforced by the toolset: the Gmail MCP has no send verb
+  triage_log_dir: "JARVIS/wiki/raw/agents/hermes-mail/triage"
+  # Operational read-only set = the first 3 (read) verbs. The full 7 below is the
+  # designed gate for when a write-scoped Gmail MCP (Path 2) is added. Real
+  # enforcement: mail_triage_dispatch.GMAIL_ALLOWLIST + _assert_gate().
+  allowed_tools:
+    - mcp__claude_ai_Gmail__search_threads   # read  (used in read-only)
+    - mcp__claude_ai_Gmail__get_thread       # read  (used in read-only)
+    - mcp__claude_ai_Gmail__list_labels      # read  (used in read-only)
+    - mcp__claude_ai_Gmail__label_thread     # write (Path 2 only)
+    - mcp__claude_ai_Gmail__label_message    # write (Path 2 only)
+    - mcp__claude_ai_Gmail__create_label     # write (Path 2 only)
+    - mcp__claude_ai_Gmail__create_draft     # write (Path 2 only)

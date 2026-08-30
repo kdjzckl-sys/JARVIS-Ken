@@ -101,3 +101,30 @@ and it is the highest-value thing on this file.
 - 2026-08-09 — Sourced from the masthead of *New York by the Numbers* No. 114 (June
   2026), retrieved first-party. All five gate fields pass. **Entered gated on
   `retrieved-channel`; no draft written.** No contact made.
+- 2026-08-29 — Attempted the "cheap unblock" this file itself named: a WebSearch on
+  her own name. **Did not resolve with certainty.** The only LinkedIn hit was
+  titled "Aliyah Sahqani - US Economist Intern - S&P Global," which conflicts
+  with the verified current seat (Economic Research Analyst, NYC Comptroller)
+  rather than confirming it — either a stale/unupdated profile or a same-named
+  different person; either way it fails the destination test the same way the
+  `justin-quan.md` and Pham exclusions did, and was not used. **Separately
+  confirmed she remains this house's one live door**: `jason-bram.md`, sourced
+  one day after this file and entered in direct contradiction of the
+  "deliberately not entered at all" call above, was found and re-gated
+  `blocked_by: aliyah-sahqani.md` today rather than left as a second door for
+  the same house. No contact made.
+- 2026-08-29 (second check, same pass) — Re-ran the search with the seat name
+  included (`"Aliyah Sahqani" "Economic Research Analyst" linkedin.com/in`) to
+  try to resolve the "stale vs. different person" ambiguity above. **Leans
+  toward different person, still not certain.** The same S&P Global profile
+  surfaced, and a fresher summary shows her career since as **Policy Economist,
+  Council of Economic Advisers, The White House** — a federal-government
+  trajectory with no NYC Comptroller stop in it, which is a real, plausible
+  career path unrelated to the target seat, not the shape a merely-outdated
+  profile usually takes. LinkedIn's own directory (`linkedin.com/pub/dir/
+  Aliyah/Sahqani`) reports **2 profiles under this name**, so a second, unseen
+  profile may be the actual match — but it did not resolve in search and was
+  not fetched. **Still fails the destination test; `blocked_by: retrieved-channel`
+  unchanged.** Recorded so the next pass doesn't re-spend a search cycle
+  re-discovering the same S&P Global/White House profile — the open thread is
+  specifically the second, unseen directory entry, not this one. No contact made.

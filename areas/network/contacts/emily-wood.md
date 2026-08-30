@@ -11,7 +11,7 @@ sourced: 2026-07-28
 first_touch: ""
 planned_first_touch: 2026-07-29
 last_touch: ""
-next_touch: 2026-08-20
+next_touch: 2026-09-01
 priority: high
 pirate_overlap: false
 source_urls:
@@ -291,3 +291,82 @@ show's stated framing only, which is what this note does.
 > I keep seeing the second and I'd rather know if I'm wrong before I build a thesis on it.
 >
 > Kenneth
+
+
+## Draft 4 — REWRITE, 2026-08-30 (FACT DECAY on Kenneth's side; supersedes Draft 3)
+
+**Channel:** LinkedIn connection note. **260 characters** — derived with `len()` against the
+literal string below on 2026-08-30, before this number was typed. (Draft 3 is 284.)
+
+⛔ **WHY THIS REPLACES DRAFT 3, AND IT IS NOT THE HOOK.** Draft 3's hook — her own podcast
+— is durable and survives untouched. **The defect is in the self-description: Draft 3 opens
+*"I'm a Seton Hall freshman."*** It is staged to send **2026-09-01**. **Seton Hall's fall
+term begins Monday 2026-08-31** — re-verified first-party today at
+`shu.edu/academics/academic-calendar.html`, which prints **"August 31 Monday Classes
+Begin"**. **On its own send date the first clause of this note is false.**
+
+> **This is the first decay event in the CRM that runs on Kenneth's side of the
+> relationship, and it is the class `hannah-figueroa.md` predicted in writing on
+> 2026-08-10:** *"the only expiry in the ledger that runs on Kenneth's side — worth
+> recording as a class, because nothing in this CRM watches his facts, only theirs."*
+> **Twenty days later it fired, on a different file, in a different lane, and nothing was
+> watching.** The prediction was logged and no check was ever built from it.
+>
+> ⇒ **STANDING RULE: Kenneth's own status is a decaying claim and must be swept like any
+> other.** Class year, standing, job title, "founder of", "intern at" — every one of them
+> has an expiry, and the term boundary moves several at once. **The sweep applied today:
+> `christopher-stout.md`, `chris-droussiotis.md` and `joseph-saluzzi.md` all reference
+> Kenneth's standing and were checked; Droussiotis says "starting my second year" and
+> Saluzzi's subject line says "sophomore" — both become exactly true on 08-31 rather than
+> false, so both are correct and were left alone. This file was the only failure.**
+
+**Everything else in Draft 3 is preserved deliberately, and the whole file was read before
+replacing anything.** The podcast hook (confirmed on three independent surfaces 2026-08-26),
+the refusal to congratulate her on the COO appointment (this file ripped a congratulations
+hook out on 2026-08-02 for decaying — it does not come back), the refusal to mention the
+GlobeSt award, the zero-ask design, and the instruction not to reference a specific episode,
+guest or episode count. **One clause changed. Nothing else.**
+
+**Second, smaller repair:** *"Building the same muscle at much smaller scale"* was a vague
+claim doing no work, and it is cut for the characters. The note now closes on the zero-ask
+line, which is the point of the touch.
+
+**Hook expiry: NONE.** Derived from the literal string — no month, no week, no dated event,
+no counting number, and no self-description that the calendar can falsify.
+
+**Prerequisites to send: NONE.**
+
+⚠ **HER COO SEAT IS STILL NOT CONFIRMED FIRST-PARTY — 33 days, sixth consecutive pass.**
+Attempted again today: a search surfaced `triviumcre.com`, which was retrieved 2026-08-30
+and **does not name Emily Wood anywhere and carries no team or leadership page at all**.
+⚠ **Whether that domain is even Trivium Real Estate Advisors' own site is unconfirmed** — it
+is recorded as a retrieval, not as a negative finding about her. `roi-nj.com` and
+`globest.com` both remain 403. **This does not block the send, because the note asserts no
+title** — it says "reading up on Trivium" and nothing more. **That is the entire reason the
+draft is safe, and it should stay that way until a first-party page exists.**
+
+**Suggested send: 2026-09-01.** ⚠ **The 90-day new-COO window closes late September** —
+roughly four weeks left of the one real clock on this file, and it has now been open and
+unsent since 2026-07-29.
+
+**Evidence:**
+
+- work — Hosts the podcast "Closing the Deal, Opening Up | Uncovering the Foundations of Commercial Real Estate's Visionaries", whose stated episode structure is "The Art of the Deal / The Art of Doing / The Art of Living" — https://podcasts.apple.com/na/podcast/closing-the-deal-opening-up-uncovering-the/id1793776036 (retrieved 2026-08-26)
+- move — Named COO of Trivium Real Estate Advisors with a remit over "operations, technology, recruiting, marketing and strategic growth initiatives" — https://www.bisnow.com/biswire/trivium-real-estate-advisors-2026-06-25-135195 (retrieved 2026-08-10)
+
+> Emily — cold note, no mutual. Seton Hall sophomore, and I run an AI ops shop in NJ. Found Closing the Deal, Opening Up while reading up on Trivium — the Art of Doing framing is the part proptech pitches always skip. Not asking for anything; following the show.
+
+**Follow-up DM — unchanged, send 14 days after acceptance if quiet.** Verbatim as written in
+Draft 3's follow-up block; it contains no absolute date and no self-description.
+
+## Touchpoint — 2026-08-30
+
+- ⛔ **REWRITE REQUIRED — and the decayed fact is Kenneth's, not hers.** Draft 3 opens
+  *"I'm a Seton Hall freshman"* and is staged for **2026-09-01**; **fall classes begin
+  2026-08-31**, re-verified first-party today. **The note would have been false in its first
+  clause on its own send date.** Draft 4 written above, **260 characters, derived with
+  `len()`**. **The podcast hook was not the problem and was not touched.**
+- ⚠ **COO seat unconfirmed first-party at 33 days, sixth pass.** `triviumcre.com` retrieved
+  2026-08-30: no Emily Wood, no team page, and its identity as her firm's domain is itself
+  unconfirmed. Recorded, not asserted. **Send is unaffected — the draft claims no title.**
+- No contact made.

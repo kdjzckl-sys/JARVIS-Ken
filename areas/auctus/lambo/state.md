@@ -470,3 +470,70 @@ No new log entries dated 2026-08-26 in the contacted pool. No new objections, re
 No objections, explicit "not now," or budget cycles named in today's contacts. All signals are positive engagement or no-answer voicemails.
 
 Carried-forward unactioned signal: **Brown Harris Stevens NJ - Hoboken** (meeting) — "Wants lead gen because that's something they struggle with." Richard Woodhold, 551-655-4130. No proposal drafted yet.
+- 2026-08-29 05:15 | [Context from JARVIS/wiki/raw/agents/chairman/2026-08-28-executive-brief.md]
+--- | slug: context-from-jarviswikirawagentschairman2026-08
+
+---
+## 2026-08-29 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 3 explicit next_touch dates set (all 2026-08-28, all 1d overdue). 7 implicit callbacks from notes dated 2026-08-28 (all "call back later today" — now 1d past). Top 10 by stage weight × days overdue:
+
+1. **Brown Harris Stevens NJ - Hoboken** — stage: meeting (2× weight). 3d stale (moved 2026-08-26). Proposal overdue 1d — pain named 2026-08-20 ("wants lead gen"), conversation completed, proposal-ready. Richard Woodhold, 551-655-4130. Highest urgency: only active meeting, proposal not yet delivered.
+2. **Ed Ryan Real Estate Group** — stage: contacted, intent 45 (HOT — highest in pipeline). Pinned 2026-08-20 at 11am. Now 9d overdue; no log entry confirming call happened. Paige Ryan (LIBOR 2027 Secretary/Treasurer-elect), 631-745-7018. No email on file.
+3. **Lette Management Group** — stage: contacted, fit 44, intent 10. Pinned "call later today 8/19/2026." Now 10d overdue. Email: leads@lettegrp.com / phone: 518-952-0991.
+4. **CSG Partners, LLC** — stage: contacted, fit 48. Note 2026-08-28: "Dialed, busy, call back later today." 1d overdue; they picked up = warm. Paul Fallon (COO), (646) 867-2783 / pfallon@csgpartners.com.
+5. **Blue Wolf Capital Partners LLC** — stage: contacted, next_touch 2026-08-28, 1d overdue. Note 2026-08-28: "Dialed twice, no one picked up, left voicemail." (212) 488-1340.
+6. **Stone-Goff Partners** — stage: contacted, next_touch 2026-08-28, 1d overdue. Note 2026-08-28: "Dialed, was busy, left voicemail." 215-805-7634 / dave@stonegoff.com.
+7. **Atlantic Westchester, Inc.** — stage: contacted, next_touch 2026-08-28, 1d overdue. Note 2026-08-28: "Dialed, gk, Bud isn't there with them anymore, left info used student opener." DM change flag — ask for Thomas J. McCarthy (VP Business Operations). (914) 666-2268.
+8. **MidCap Advisors, LLC** — stage: contacted, fit 48. Note 2026-08-28: "Dialed, busy, call later." 1d overdue. Douglas Hendrickson, 212-722-6547 / douglas.hendrickson@midcapadvisors.com.
+9. **Clarion Capital Partners, LLC** — stage: contacted, fit 48. Note 2026-08-28: "Call back later today, no voicemail or anything." 1d overdue. (212) 821-0111.
+10. **Thalle Industries, Inc.** — stage: contacted, fit 48. Note 2026-08-28: "Dialed twice, call back later today." 1d overdue. (845) 896-5156.
+
+**Stale deals** — thresholds applied: Proposal >3d = stale; Meeting >7d = stale; Contacted >7d = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Proposal (1):** EFK Group — moved to proposal 2026-08-28 = 1d stale. Under the 3d threshold; NOT yet stale. Meeting with Randy (Head of AI) happened 2026-08-27 (Wednesday); proposal stage triggered same day.
+- **Meeting (1):** Brown Harris Stevens NJ - Hoboken — 3d stale (moved 2026-08-26). Under 7d threshold but proposal is already overdue by 1d based on the 9d gap since the 2026-08-20 conversation. Action: deliver proposal today.
+- **Contacted (~180 of 200):** The 2026-06-30 contact wave (~157 deals) = 60d stale. The 2026-08-19 batch (~12 deals) = 10d stale. 2026-08-27 batch (~17 new contacts) = 2d, NOT stale. 2026-08-28 batch (~12 new contacts) = 1d, NOT stale. No next_touch set on any deal outside the three explicit ones on the board. Structural gap unchanged — follow-up discipline is the lever.
+
+**Signal changes (since 2026-08-27 sweep — 2026-08-28 phone session):**
+
+1. **Atlantic Westchester, Inc.** (note 2026-08-28) — fragment: "Dialed, gk, Bud isn't there with them anymore, left info used student opener." Bud Hammer (President, listed decision-maker) reportedly no longer present per GK. Possible departure or out-of-office misreport — confirm on re-dial. Redirect to Thomas J. McCarthy, VP of Business Operations.
+2. **EFK Group** (note 2026-08-28 + stage-change) — fragment: "Meeting Wednesday 1pm with Randy (Head of AI)." Moved sourced→contacted→meeting→proposal in one day. Meeting already happened (Wednesday = 2026-08-27); now at proposal stage. Live proposal in pipeline — follow up on proposal status today.
+3. **Brown Harris Stevens NJ - Hoboken** (lambo note 2026-08-29) — fragment: "OVERDUE PROPOSAL: Richard Woodhold 551-655-4130. Proposal was due 2026-08-28 (9d after 08-20 warm conversation). Pain: lead gen. Uses ChatGPT. Proposal-ready. Call today." No proposal delivered as of this sweep.
+4. **CSG Partners, LLC** (note 2026-08-28) — fragment: "Dialed, busy, call back later today." Live pickup confirms number works and DM was reachable. Call today before they go cold.
+5. **O'Neill Logistics** (note 2026-08-28) — fragment: "No direct number." Newly contacted; phone-only path blocked. Email: sreilly@oneilllogistics.com. No call possible — email only.
+6. **Tompkins Excavating Corp.** (note 2026-08-28) — fragment: "jessica@tompkinsexacavating.com, send email AI implementation." Email action flagged by Kenneth — send today.
+7. **Stanton Company REALTORS** (note 2026-08-29) — fragment: "Board write-rename bug flipped to_stage on 2026-08-28; Kenneth confirmed won 2026-08-24; ACV $3000; restored by lambo." Data integrity correction, not a prospect signal. Won status confirmed.
+
+No objections, budget cycles named, or explicit "not now" in the 2026-08-28 batch. All signals are voicemails, busy pickups, or new email paths.
+- 2026-08-30 13:02 | [Context from areas/auctus/lambo/state.md]
+- 2026-06-12 10:24 | full mailboxes a | slug: context-from-areasauctuslambostatemd-2026-06-12
+
+---
+## 2026-08-30 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 3 explicit next_touch dates (all 2026-08-28, 2d overdue); 7 implicit callbacks from note content. Thresholds: Proposal 2× weight, Meeting 2× weight, Contacted 1×. Top 10 by stage × days overdue:
+
+1. **Ed Ryan Real Estate Group** — contacted, intent 45 (HOT — highest in pipeline). Pinned 2026-08-20 at 11am, 10d overdue. No log confirming call completed. Paige Ryan (LIBOR 2027 Secretary/Treasurer-elect, broker officer-elect), 631-647-4100 (board) / 631-745-7018 (notes). No email on file.
+2. **All Island Property Options** — contacted, intent 32 (HOT). Pinned 2026-08-19. DM email surfaced 8/19: jason@rentaloptionsmgmt.com. 11d since last touch. Phone 631-565-7899.
+3. **Lette Management Group** — contacted, fit 44, intent 10. Pinned "call later today 8/19/2026," 11d overdue. Email: leads@lettegrp.com / phone: 518-952-0991.
+4. **Brown Harris Stevens NJ - Hoboken** — meeting (2× weight). 4d stale (moved 2026-08-26). No next_touch set. Proposal overdue: pain named 2026-08-20, warm conversation completed (Richard Woodhold, 551-655-4130). No proposal delivered as of this sweep. Effective score: 2 × 10d since convo = 20 (highest combined urgency in pipeline).
+5. **Blue Wolf Capital Partners LLC** — contacted, fit 48, next_touch 2026-08-28, 2d overdue. Note 8/28: "Dialed twice, no one picked up, left voicemail." (212) 488-1340.
+6. **Stone-Goff Partners** — contacted, fit 48, next_touch 2026-08-28, 2d overdue. Note 8/28: "Dialed, was busy, left voicemail." 215-805-7634 / dave@stonegoff.com.
+7. **Atlantic Westchester, Inc.** — contacted, fit 48, next_touch 2026-08-28, 2d overdue. Note 8/28: "Dialed, gk, Bud isn't there with them anymore, left info." DM change: redirect to Thomas J. McCarthy, VP Business Operations. (914) 666-2268.
+8. **CSG Partners, LLC** — contacted, fit 48. Note 8/28: "Dialed, busy, call back later today." Live pickup 8/28 = number works. Paul Fallon COO, (646) 867-2783 / pfallon@csgpartners.com.
+9. **MidCap Advisors, LLC** — contacted, fit 48. Note 8/28: "Dialed, busy, call later." Douglas Hendrickson, 212-722-6547 / douglas.hendrickson@midcapadvisors.com.
+10. **Clarion Capital Partners, LLC** — contacted, fit 48. Note 8/28: "Call back later today, no voicemail or anything." (212) 821-0111.
+
+**Stale deals** — thresholds applied: Contacted >7d; Proposal >3d; Meeting >7d. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Proposal (1):** EFK Group — 2d stale (moved 2026-08-28). NOT yet stale (<3d). Score 83 HOT. next_touch 2026-08-31 (tomorrow). Proposal sent per 2026-08-30 log. Follow up on proposal status tomorrow.
+- **Meeting (1):** Brown Harris Stevens NJ - Hoboken — 4d stale (moved 2026-08-26). NOT yet stale (<7d threshold), but 10d since warm conversation on 2026-08-20. No proposal delivered.
+- **Contacted (~169 of 200):** The 2026-06-30 contact wave (~157 deals) = 61d stale. The 2026-08-19 batch (~12 deals) = 11d stale. 2026-08-27 batch (~17) = 3d NOT stale. 2026-08-28 batch (~12) = 2d NOT stale. No next_touch set on any contacted deal except the three board-flagged ones (Blue Wolf, Stone-Goff, Atlantic Westchester).
+
+**Signal changes (since 2026-08-29 sweep):**
+
+1. **EFK Group** (log 2026-08-30) — fragment: "intent updated 0→35; meeting with Randy (Head of AI) confirmed 2026-08-28 + proposal sent; score 83 hot." FIRST proposal delivery in the new Auctus pipeline. next_touch set to 2026-08-31. Follow up tomorrow on proposal status. Eleanor Kubacki, founder/President/CEO; hello@efkgroup.com / 609-393-5838.
+2. **Stanton Company REALTORS** (log 2026-08-30) — fragment: "lambo:correction - write-rename bug kept stage=proposal; closed 2026-08-24 ACV $3000." Data integrity correction only. Won confirmed; no prospect action required.
+
+No new objections, budget cycles named, decision-maker changes, or explicit "not now" in the contacted or proposal pools since the 2026-08-29 sweep. Inbox empty (README only).

@@ -11,7 +11,7 @@ sourced: 2026-07-28
 first_touch: ""
 planned_first_touch: 2026-08-03
 last_touch: ""
-next_touch: 2026-08-03
+next_touch: 2026-09-14
 priority: high
 pirate_overlap: true
 source_urls:
@@ -180,3 +180,76 @@ advice" at a much higher rate than to anything else.
   the difference between a good follow-up and a generic one.
 - Do NOT pitch Auctus to her on touch one or two. She is a relationship first.
   If a payments-ops conversation emerges naturally, that's a Q4 thread.
+
+
+## Draft — REWRITE, 2026-08-30 (HOOK DECAY; supersedes "THE SEND")
+
+**Channel:** LinkedIn connection request with note. **269 characters** — derived with
+`len()` against the literal string below on 2026-08-30, before this number was typed.
+(The superseded version is **274**, matching what the file already recorded.)
+
+**Why this replaces the promoted send.** The prior note's second sentence is *"Your Feb 11
+keynote was From Seton Hall to Silicon Valley."* **That keynote was 2026-02-11 — six and a
+half months ago.** This file already argued, correctly, that *"the keynote reference never
+decayed — a past event stays past."* **That reasoning is true about the fact and false
+about the sentence.** A past event does not become untrue; **an opening line built on one
+becomes a statement about how long the sender waited.** The identical error, on the
+identical date, is live on `vina-reddy.md` — both were sourced off the same 2026-02-11
+colloquium roster on 2026-07-28, and both inherited its clock.
+
+⇒ **Recorded as a correction to this file's own 08-27 note**, not as a new discovery: the
+promotion of Variant B fixed the *ask window* and declared the *hook* durable in the same
+breath. **Durability was asserted from the fact's type ("a past event"), never measured
+against the calendar.** Same class as `les-00005` — a property claimed rather than derived.
+
+⇒ **Whole file read before replacing anything (`les-00007` corollary).** Preserved, not
+re-derived: the closed pirate collision (2026-08-04, extro leads), `Prerequisites: NONE`,
+and the standing note that the *Leaders in Payments* podcast is **not** a prerequisite.
+
+**The replacement hook is the JPM-then-PayRio ordering itself**, which was always the real
+reason this contact exists — the keynote was only the permission slip. **The shared school
+now carries the warmth instead**, stated as the printed fact it is: she is listed on the
+colloquium agenda as *"Aubrey Amatelli '07"*, Kenneth is '29. **This claims no prior
+contact, no mutual and no relationship** — the same distinction argued on `justin-schack.md`.
+
+**Two deliberate subtractions.** *"I'm at the front of that line"* went with the keynote it
+referred to. And the note no longer says *"Stillman both"*: her degree is a B.S. in Business
+Administration and Marketing from Seton Hall, and **no retrieved page prints "Stillman"
+against her name.** Kenneth's own Stillman affiliation is stated instead, which is his fact
+to state.
+
+**Hook expiry: NONE.** Derived by reading the literal string: no month, no named week, no
+dated event, no counting number. A career sequence that already happened cannot expire.
+
+**Prerequisites to send: NONE.** Named individual, seat confirmed on PayRio's own team page
+(first-party, 2026-08-24), collision closed. Nothing to look up.
+
+**Suggested send: 2026-09-14.** **11 days behind `vina-reddy.md` (2026-09-03)** per
+`les-00007`. Both rewrites also drop the colloquium entirely, so the two notes no longer
+share an opening line, a source event, or a signature — the collision is closed on content
+as well as on timing.
+
+**Evidence:**
+
+- move — More than a decade at J.P. Morgan, ending as Executive Director Commercial Banker for technology and disruptive commerce in Silicon Valley, before founding PayRio — https://payrio.co/meet-the-team/ (retrieved 2026-08-24)
+- role — "Founder & CEO", PayRio, Inc. — https://payrio.co/meet-the-team/ (retrieved 2026-08-24)
+- tie — Seton Hall class of 2007, listed on the colloquium agenda as "Aubrey Amatelli '07" — https://www.shu.edu/business/capital-markets-colloquium.html (retrieved 2026-08-10)
+
+> Aubrey — Seton Hall '07 and '29; I'm Math Finance at Stillman. You did a decade at JPM and then left to build PayRio. That order is my question: I'm building a company while still on campus and can't tell whether that's early or backwards. 20 min in the next two weeks?
+
+**Trade check:** unchanged and still fair — a 20-minute, time-boxed ask to an alum who has
+publicly given student time, with a concrete reason attached rather than flattery. Kenneth's
+give is the thing an alum almost never meets: a current SHU undergraduate already running a
+company, asking the one question she is uniquely placed to answer.
+
+**Follow-up trigger:** unchanged — see the section above.
+
+## Touchpoint — 2026-08-30
+
+- ⛔ **HOOK DECAY. Reclassified `REWRITE REQUIRED` in the hook-decay audit.** The promoted
+  send opens on the **2026-02-11** keynote — **six and a half months stale**. **Replacement
+  written above**, built on the JPM→PayRio ordering and the printed class years.
+  **269 characters, derived with `len()`.** ⚠ **This file's own 08-27 note declared that hook
+  durable** — correct about the fact, wrong about the sentence. Recorded as a correction, not
+  a discovery. Seat not re-retrieved (last first-party check 2026-08-24, held). 27 days
+  overdue. No contact made.

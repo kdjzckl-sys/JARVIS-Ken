@@ -22,7 +22,7 @@
  * the DNC/disqualified/enterprise/corporate/no-phone exclusions the list
  * applies. Slower and correct beats fast and lying.
  */
-import { readDealsWithActivity, callAttemptsById, etToday } from "@/lib/deals";
+import { readDealsWithActivity, callAttemptsById, etToday, todayCallTally } from "@/lib/deals";
 import { STAGE_VIEWS, buildQueue, callingWindow, pipelineKeyOrDefault } from "@/lib/dialer";
 import { readEnrichment } from "@/lib/enrichment";
 import { getVaultPath } from "@/lib/vault";
@@ -82,6 +82,10 @@ export async function GET(req: Request) {
     const counts = new Map<string, number>();
     for (const t of roster) counts.set(t.stage, (counts.get(t.stage) ?? 0) + 1);
 
+    // Today's tally, from the log rather than from either page's own counter,
+    // so the desk and the handset quote the same number for the same day.
+    const today = await todayCallTally(key);
+
     const stages = STAGE_VIEWS.map((s) => ({
       key: s.key,
       label: s.label,
@@ -99,6 +103,7 @@ export async function GET(req: Request) {
       // without either being mistaken for the other.
       dialable: stages.filter((s) => s.cold).reduce((n, s) => n + s.count, 0),
       total: roster.length,
+      today,
       revision: await revision([
         "areas/auctus/lambo/deals.json",
         "areas/auctus/lambo/log.csv",

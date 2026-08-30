@@ -97,6 +97,18 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
 - **Sending** every drafted message. The loop fills the queue; the send verb is his.
 - Adding real event dates to `areas/network/alumni/events.md` — until a dated event exists,
   pirate works general first touches and does NOT invent an event name or date.
+- **The gate's `draftsToday >= 2` and the anti-padding discipline are in direct tension, and
+  only Kenneth can resolve it.** `sends_ever: 0` on all 145 contacts, twentieth consecutive
+  pass (2026-08-29) — every lane (`auctus`, `s-and-t`, `alt-ego`, `college`) already carries
+  staged-but-unsent drafts, so today's genuinely gate-clean, lane-throughput-cleared
+  candidates (`grant-lucking.md`, `sean-dadashi.md`, `anne-laure-le-cunff.md`,
+  `dave-radparvar.md`, `rory-cummings.md`) were each deliberately left undrafted — writing a
+  6th unsent `auctus` message or a 3rd unsent `alt-ego` message would recreate the exact
+  "82 unsent staged" failure this file has repaired repeatedly. **The gate will read FAIL on
+  drafts every day until one of two things happens: Kenneth starts sending from the ~82
+  already-drafted, already-verified messages sitting in the queue, or he explicitly tells
+  extro to keep padding lanes past their unsent-throughput ceiling anyway.** Not a sourcing
+  problem, not a verification gap — a send-side bottleneck the loop cannot self-resolve.
 - **Naming `entry: known` contacts.** Five+ weeks running, `0/120` contacts are `entry:
   known` — every file is a cold `entry: sourced` stranger. By design (`areas/network/contacts/README.md`)
   extro cannot fill this tier itself: no web enrichment, no inference, "the source is

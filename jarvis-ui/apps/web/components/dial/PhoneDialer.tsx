@@ -30,23 +30,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cockpitFetch } from "@/lib/cockpitFetch";
 import { DISPOSITIONS, type CallTarget } from "@/lib/dialer";
-
-interface WindowState {
-  hour: number;
-  minute: number;
-  callable: boolean;
-  polite: boolean;
-  reason: string;
-}
-
-/** One row of `/api/dial/stages` — a stage chip and the count it opens onto. */
-interface StageCount {
-  key: string;
-  label: string;
-  /** False from `replied` on: reachable and worth calling back, but not cold. */
-  cold: boolean;
-  count: number;
-}
+import { CONF_STYLE, confHint, shortFacts, longFacts } from "@/lib/dialFacts";
+import { useScripts } from "./useScript";
+import { HourCoach, useDialStats } from "./HourCoach";
+import { useDialPulse, type StageCount, type WindowState } from "./useDialPulse";
+import { viewCounts } from "@/lib/dialCounts.mjs";
 
 interface Handoff {
   id: string;
@@ -57,13 +45,6 @@ interface Handoff {
 /** The two that dominate a cold session, surfaced as primary actions. */
 const PRIMARY = ["no-answer", "voicemail"];
 const PAGE = 60;
-
-const CONF_STYLE: Record<string, string> = {
-  direct: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
-  "main-line": "bg-amber-500/15 text-amber-300 border-amber-500/30",
-  guessed: "bg-rose-500/15 text-rose-300 border-rose-500/30",
-  unverified: "bg-slate-500/15 text-slate-300 border-slate-500/30",
-};
 
 /**
  * One stage chip. Sized for a thumb (44px is the platform minimum for a touch
@@ -108,7 +89,8 @@ function StageChip({
 
 export default function PhoneDialer() {
   const [queue, setQueue] = useState<CallTarget[]>([]);
-  const [win, setWin] = useState<WindowState | null>(null);
+  const [seedWin, setSeedWin] = useState<WindowState | null>(null);
+  const [seedCold, setSeedCold] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const [err, setErr] = useState("");
 
@@ -124,12 +106,14 @@ export default function PhoneDialer() {
   // null = the cold work order (sourced + contacted), which stays the default
   // view. A stage key narrows to that stage, reaching past `contacted` too.
   const [stage, setStage] = useState<string | null>(null);
-  const [stageRows, setStageRows] = useState<StageCount[]>([]);
-  const revisionRef = useRef<string>("");
-  // Mirrors `stage` for the poll effect. Reading state through a ref keeps the
+  // Mirrors `stage` for the poll callback. Reading state through a ref keeps the
   // interval out of the dependency array — otherwise every chip tap tears the
   // timer down and rebuilds it, and the poll clock restarts from zero.
   const stageRef = useRef<string | null>(null);
+
+  // The call script, same generator and same cache the desk uses.
+  const { scripts, fetchScript } = useScripts();
+  const stats = useDialStats();
 
   const callStartedAt = useRef<Record<string, number>>({});
   const rowRefs = useRef<Record<string, HTMLLIElement | null>>({});
@@ -145,7 +129,10 @@ export default function PhoneDialer() {
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || "could not load the queue");
       setQueue(data.queue as CallTarget[]);
-      setWin(data.window as WindowState);
+      setSeedWin(data.window as WindowState);
+      // The queue fetch already knows the cold total. Held so the "Work order"
+      // chip has a real number before the first stage poll returns.
+      setSeedCold(Number(data.totalEligible ?? 0));
       setErr("");
     } catch (e) {
       setErr((e as Error).message);
@@ -160,46 +147,16 @@ export default function PhoneDialer() {
   }, [load, stage]);
 
   /**
-   * Track the desk in near real time on a few hundred bytes.
-   *
-   * `/api/dial/stages` carries the per-stage counts, the calling window, and a
-   * `revision` token derived from the mtime+size of deals.json, log.csv and the
-   * enrichment sidecar. Counts and the window refresh on every tick; the
-   * expensive full-book fetch fires ONLY when `revision` actually moves. So
-   * logging a call at the desk re-ranks this list within a few seconds, and an
-   * idle phone costs almost nothing.
-   *
-   * Polling rather than a stream on purpose: this page sleeps in a pocket,
-   * loses the tailnet in an elevator and comes back. A poll recovers from all
-   * of that by itself; a dropped EventSource needs reconnect logic to do the
-   * same job. It also replaces the old 60s window re-check, which existed so
-   * the 21:00 block engages on its own rather than only on reload.
+   * The shared heartbeat — see components/dial/useDialPulse.ts. Identical
+   * endpoint, interval and payload as the desk console, so the two screens
+   * cannot disagree about the calling window, the stage counts, or today's
+   * tally. Re-fetches this page's expensive full book only when the underlying
+   * stores actually change.
    */
-  useEffect(() => {
-    let alive = true;
-    const tick = async () => {
-      try {
-        const res = await fetch("/api/dial/stages", { cache: "no-store" });
-        const data = await res.json();
-        if (!alive || !data.ok) return;
-        setStageRows(data.stages as StageCount[]);
-        setWin(data.window as WindowState);
-        const rev = String(data.revision || "");
-        // First tick just records the token — the initial load already has the
-        // current data, and refetching it here would double every page open.
-        if (revisionRef.current && rev !== revisionRef.current) void load(stageRef.current);
-        revisionRef.current = rev;
-      } catch {
-        /* a dropped poll leaves the last known counts on screen */
-      }
-    };
-    void tick();
-    const t = setInterval(tick, 5_000);
-    return () => {
-      alive = false;
-      clearInterval(t);
-    };
-  }, [load]);
+  const pulse = useDialPulse(() => void load(stageRef.current));
+  const stageRows: StageCount[] = pulse.stages;
+  const win: WindowState | null = pulse.window ?? seedWin;
+  const today = pulse.today;
 
   // Follow the desk console: highlight and reveal whatever it is on.
   useEffect(() => {
@@ -292,12 +249,17 @@ export default function PhoneDialer() {
     [busyId, notes],
   );
 
-  const doneCount = Object.keys(done).length;
-  const remaining = queue.length - doneCount;
-  // The cold work order: what the unfiltered view actually holds. Summed from
-  // the same rows the chips count, so "Work order" and the sum of Sourced +
-  // Contacted can never drift apart on screen.
-  const coldTotal = stageRows.filter((s) => s.cold).reduce((n, s) => n + s.count, 0);
+  // Every number below describes THE VIEW ON SCREEN — see lib/dialCounts.mjs for
+  // the four ways the old inline arithmetic drifted from it.
+  const counts = viewCounts({
+    queue,
+    filtered,
+    done,
+    query,
+    stageRows,
+    totalEligible: seedCold,
+  });
+  const { remaining, loggedInView, coldTotal } = counts;
   const activeStage = stage ? stageRows.find((s) => s.key === stage) : null;
 
   if (!loaded) return <div className="p-6 text-sm text-slate-400">Loading the pipeline…</div>;
@@ -308,8 +270,29 @@ export default function PhoneDialer() {
         <div className="mb-2 flex items-center gap-2">
           <div className="min-w-0 flex-1">
             <div className="text-sm font-semibold">Auctus dial</div>
+            {/*
+              Counted from the log, not from this tab. The old line read
+              "{doneCount} logged", which meant "logged by THIS phone since it
+              was opened" — so the handset and the desk quoted different numbers
+              for the same day, and a reload reset the phone to zero. `today`
+              comes from the shared pulse and is the same figure the desk shows.
+            */}
             <div className="text-[11px] text-slate-500">
-              {remaining} left · {doneCount} logged
+              <span className="font-semibold text-emerald-400">{today?.dials ?? 0}</span> today ·{" "}
+              {today?.connects ?? 0} connects · {today?.meetings ?? 0} meetings
+            </div>
+            <div className="text-[11px] text-slate-500">
+              {counts.searching ? (
+                <>
+                  {counts.shown} of {counts.viewTotal} shown
+                </>
+              ) : (
+                <>
+                  {remaining} left
+                  {loggedInView > 0 ? ` · ${loggedInView} logged here` : ""}
+                </>
+              )}
+              {activeStage ? ` · ${activeStage.label}` : ""}
               {deskId ? " · linked to desk" : ""}
             </div>
           </div>
@@ -390,6 +373,12 @@ export default function PhoneDialer() {
             {err}
           </div>
         )}
+
+        {/* The learning layer, previously desk-only — on the screen actually
+            holding the handset. Same component, same caveats. */}
+        <div className="mt-1">
+          <HourCoach hour={win?.hour} stats={stats} compact />
+        </div>
       </header>
 
       {showSettings && (
@@ -509,21 +498,95 @@ export default function PhoneDialer() {
                     {lead.subtitle && (
                       <p className="text-xs text-slate-300">{lead.subtitle}</p>
                     )}
-                    {lead.nextAction && (
-                      <p className="text-xs text-slate-400">
-                        <span className="text-slate-500">Next:</span> {lead.nextAction}
-                      </p>
-                    )}
-                    {lead.notes && (
-                      <details>
+
+                    {/* What the confidence chip on the row actually MEANS. The
+                        chip alone is not self-explanatory on the 40th dial, and
+                        it changes how the call opens. */}
+                    <p className="text-[11px] text-slate-500">
+                      {confHint(lead.phoneConfidence)}
+                    </p>
+
+                    {/*
+                      The full fact set, from lib/dialFacts — the same list the
+                      desk console renders. Stage, work rank, band, attempts,
+                      last-contacted and the number's provenance were all on the
+                      wire already and all dropped by this screen, so the phone
+                      answered "who am I calling" with less than the desk did.
+                    */}
+                    <dl className="grid grid-cols-2 gap-x-3 gap-y-1.5">
+                      {shortFacts(lead).map((f) => (
+                        <div key={f.key}>
+                          <dt className="text-[10px] uppercase tracking-wide text-slate-500">
+                            {f.label}
+                          </dt>
+                          <dd
+                            className={`text-xs ${
+                              f.tone === "warn"
+                                ? "text-amber-300"
+                                : f.tone === "good"
+                                  ? "text-emerald-300"
+                                  : "text-slate-200"
+                            }`}
+                          >
+                            {f.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+
+                    {longFacts(lead).map((f) => (
+                      <details key={f.key}>
                         <summary className="cursor-pointer text-[11px] text-slate-500">
-                          Context
+                          {f.label}
                         </summary>
                         <p className="mt-1 whitespace-pre-wrap text-xs text-slate-300">
-                          {lead.notes}
+                          {f.value}
                         </p>
                       </details>
-                    )}
+                    ))}
+
+                    {/*
+                      The call script. This screen had none — the desk opened
+                      with a written line while the handset improvised against
+                      the same lead. Generated on demand rather than prefetched
+                      for the whole list: the desk knows what the NEXT call is
+                      and can prefetch it, a list of 687 has no such next.
+                    */}
+                    <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[10px] uppercase tracking-wide text-slate-500">
+                          Call script
+                        </span>
+                        <button
+                          onClick={() => void fetchScript(lead)}
+                          className="rounded border border-slate-700 px-2 py-1 text-[11px] text-slate-300 active:bg-slate-800"
+                        >
+                          {scripts[lead.id]?.status === "ready" ? "Regenerate" : "Generate"}
+                        </button>
+                      </div>
+                      {(() => {
+                        const sc = scripts[lead.id];
+                        if (!sc || sc.status === "idle")
+                          return (
+                            <p className="mt-1 text-[11px] text-slate-600">
+                              Tap Generate for the opener.
+                            </p>
+                          );
+                        if (sc.status === "loading")
+                          return (
+                            <p className="mt-1 text-[11px] text-slate-500">
+                              Writing the script…
+                            </p>
+                          );
+                        if (sc.status === "error")
+                          return <p className="mt-1 text-[11px] text-rose-400">{sc.message}</p>;
+                        return (
+                          <pre className="mt-1 max-h-56 overflow-y-auto whitespace-pre-wrap font-sans text-xs leading-relaxed text-slate-200">
+                            {sc.text}
+                          </pre>
+                        );
+                      })()}
+                    </div>
 
                     <textarea
                       value={notes[lead.id] || ""}

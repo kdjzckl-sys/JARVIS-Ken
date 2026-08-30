@@ -1,0 +1,44 @@
+{
+  "measured": "2026-08-29T04:10Z",
+  "engine": "Chromium 152 (Playwright). THIS IS THE ONLY ENGINE TESTED.",
+
+  "capability_probe_firsthand": {
+    "document.startViewTransition": true,
+    "view-transition-name supported": true,
+    "view-transition-class supported": true,
+    "@view-transition at-rule parses": true,
+    "animation-timeline: view() (scroll-driven)": true
+  },
+
+  "two_corrections_to_the_queue_item": {
+    "cross_document": "The queue asked to verify CROSS-document view transitions. alt-ego-app.html is ONE file and the worlds are DOM sections -- there is no document navigation in this app to transition between. The applicable API is same-document document.startViewTransition(), which is what shipped. Cross-document support is not a blocker because it is not a dependency.",
+    "firefox": "The queue asked for the Firefox flag state. Firefox is not a shipping target: lock 4 is the web app, and it ships through Capacitor -- Android is Chrome WebView, iOS is WKWebView. The engine that actually gates this feature is WebKit, not Gecko. Asking about Firefox was aiming at the wrong risk."
+  },
+
+  "per_destination_timings_read_off_the_running_animations": {
+    "note": "Not read from the stylesheet -- sampled from document.getAnimations() during each live transition, filtered to ::view-transition-old/new(root).",
+    "astra":       { "old": 420, "new": 620, "register": "drift -- a witness is being shown something" },
+    "higher":      { "old": 140, "new": 220, "register": "instrument -- it answers" },
+    "brotherhood": { "old": 180, "new": 300, "register": "punctuated -- a standing lands" },
+    "home":        { "old": 200, "new": 320, "register": "neutral hub" }
+  },
+
+  "fallback_paths_verified": {
+    "prefers-reduced-motion": "startViewTransition entered 0 times; world still switches correctly; no stale key left on <html>.",
+    "no startViewTransition": "switches without throwing; no stale key.",
+    "design note": "The reduced-motion opt-out uses the SAME code path as an unsupported engine, so there are two behaviours to reason about instead of three."
+  },
+
+  "bug_found_and_fixed_during_verification": {
+    "symptom": "Tapping a second world before the first transition settled produced a crossing with no destination character -- it fell back to the house animation.",
+    "cause": "t.finished.finally(() => delete root.dataset.vtTo) deletes unconditionally. The OLD transition's cleanup lands AFTER the NEW one has written its key, wiping it mid-flight.",
+    "fix": "Only clear if the key is still this transition's own: if (root.dataset.vtTo === world) delete ...",
+    "evidence": "A three-world rapid tap now reports the key sequence astra -> higher -> brotherhood with the correct final world and no key at rest. Before the fix, the second crossing sampled an empty key."
+  },
+
+  "NOT_verified_still_open": [
+    "WebKit / WKWebView. Could not be tested here -- only Chromium was available. This is the engine that gates iOS through Capacitor, so it is the real support question and it is UNANSWERED. Do not assume from a compatibility table; run this probe in Safari and in a Capacitor iOS build.",
+    "Paint cost on a mid-tier Android through Capacitor. A view transition snapshots the whole page, and this app is one 890KB document with full-bleed archetype art. Timings above are desktop Chromium; they say nothing about frame drops on device.",
+    "Interaction with the app's existing scroll behaviour on a real device. The smooth scroll was changed to an instant one inside the transition callback because a smooth scroll running underneath a snapshot is captured mid-flight."
+  ]
+}

@@ -4,6 +4,59 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-08-29] ingest | Rethinking the Evaluation of Harness Evolution for Agents (arXiv:2607.12227)
+
+- New source page: `pages/sources/2026-08-29-rethinking-the-evaluation-of-harness-evolution-for-agents.md`
+- D49 appended to `pages/concepts/agentic-evaluation.md`: evaluation-protocol validity for harness evolution; matched-budget baseline requirement + shared-benchmark overfitting critique; Terminal-Bench 2.1, GPT-5.4 + Claude Opus 4.6; paper #114 in JARVIS cluster; Auctus delivery surface #40
+- `pages/concepts/eval-safety-gap.md` updated: thirteenth proxy-target divergence instance (shared-benchmark search as new mechanism variant)
+- `pages/entities/auctus-systems-and-ops.md` updated: sources list + delivery surface #40 comment
+
+## [2026-08-29] ingest | RCMN: Understanding Misleadingness in Influential Public Discourse (arXiv:2608.27358)
+
+- New source page: `pages/sources/2026-08-29-rcmn-understanding-misleadingness-in-influential-public-disc.md`
+- New concept stub: `pages/concepts/reader-centric-misleadingness.md` (RCMN five-dimension framework; misleadingness ≠ fabrication; D48 in agentic-evaluation; twelfth eval-safety-gap instance; Auctus delivery surface #39; paper #113 in JARVIS multi-agent cluster)
+- Updated: `pages/concepts/eval-safety-gap.md` — added as twelfth source; added [[reader-centric-misleadingness]] connection entry
+- Updated: `pages/concepts/agentic-evaluation.md` — added D48 section (reader-centric misleadingness evaluation)
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added, delivery surface #39 comment
+- Updated: `index.md` — new source row (Sources) + new concept row (Concepts)
+
+## [2026-08-29] ingest | ProvenanceGuard: Source-Aware Factuality Verification for MCP-Based LLM Agents (arXiv:2606.18037)
+
+- New source page: `pages/sources/2026-08-29-provenanceguard-source-aware-factuality-verification-for-mcp.md`
+- New concept stub: `pages/concepts/cross-source-conflation.md` (failure mode: claim attributed to wrong MCP source; passes pooled-evidence factuality, fails provenance-accurate factuality; D47 in agentic-evaluation; eleventh eval-safety-gap instance; Auctus delivery surface #38; paper #112 in JARVIS multi-agent cluster)
+- Updated: `pages/concepts/agentic-evaluation.md` — D47 section added (provenance-aware factuality evaluation as independent dimension; block F1 0.802; source accuracy 0.858; 50-probe clinical test; relation to eval-safety-gap, hallucination-detection-uq); source added to frontmatter
+- Updated: `pages/concepts/eval-safety-gap.md` — cross-source-conflation added as eleventh proxy-target divergence instance; source added to frontmatter; last_updated bumped
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; comment added (delivery surface #38)
+- Updated: `pages/entities/jarvis.md` — source added to frontmatter
+- Updated: `index.md` — source entry added (Sources section); concept entry added (Concepts section)
+
+## [2026-08-29] ingest | Nomad: Autonomous Exploration and Discovery (arXiv:2603.29353)
+
+- New source page: `pages/sources/2026-08-29-nomad-autonomous-exploration-and-discovery.md`
+- New concept stub: `pages/concepts/exploration-map-architecture.md` (exploration-first architecture — explicit Exploration Map + systematic traversal + independent verifier + cited report pipeline; D46 in agentic-evaluation; Auctus delivery surface #37; paper #111 in JARVIS multi-agent cluster)
+- Updated: `pages/concepts/agentic-evaluation.md` — D46 section added (autonomous discovery evaluation — trustworthiness / report quality / diversity; structural critique of human-framing constraint in query-driven systems); source added to frontmatter
+- Updated: `pages/entities/jarvis.md` — source added to frontmatter
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter and comment added (delivery surface #37)
+- Updated: `index.md` — source entry added (Sources section) and concept entry added (Concepts section)
+
+## [2026-08-29] ingest | From Accuracy to Auditability: A Survey of Determinism in Financial AI Systems (arXiv:2605.23955)
+
+- New source page: `pages/sources/2026-08-29-from-accuracy-to-auditability-a-survey-of-determinism-in-fin.md`
+- New concept stub: `pages/concepts/financial-ai-auditability.md` (mechanical nondeterminism in regulated financial AI; three modality-specific failure modes — tabular explanation rank instability / GNN prediction flip rates / LLM agentic trajectory drift; layered metric framework RBO/D_cos/TDI/PSD; D45 in agentic-evaluation; Auctus delivery surface #36; paper #110 in JARVIS multi-agent cluster)
+- Updated: `pages/concepts/supervised-financial-nlp.md` — algorithmic determinism added as fourth evaluation axis (orthogonal to metric identifiability, protocol sensitivity, sample efficiency); source added to frontmatter
+- Updated: `pages/concepts/eval-safety-gap.md` — financial AI nondeterminism added as tenth source and new domain instance (explanation rank instability = proxy-target divergence without adversarial pressure); source added to frontmatter
+- Updated: `pages/concepts/agentic-evaluation.md` — D45 section added; source added to frontmatter
+- Updated: `pages/entities/finance-career.md` — financial AI auditability section added; source added to frontmatter; last_updated → 2026-08-29
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter
+
+## [2026-08-29] ingest | DIANOIA: Diagnostic Decomposition and Joint Optimization for Multi-Agent Reasoning (arXiv:2602.08586)
+
+- New source page: `pages/sources/2026-08-29-dianoia-diagnostic-decomposition-and-joint-optimization-for.md`
+- New concept stub: `pages/concepts/multi-agent-channel-decomposition.md` (coverage/fidelity/synthesis decomposition; diagnostic protocol identifies bottleneck channel per task; token-budget allocation guide; ~5× savings on MBPP Pareto frontier; +4.6pp at matched cost; Claude Code skill released; D44 in agentic-evaluation; Auctus delivery surface #35; paper #109 in JARVIS multi-agent cluster)
+- Updated: `pages/concepts/agentic-evaluation.md` — D44 section added; source added to frontmatter
+- Updated: `pages/entities/jarvis.md` — source added to frontmatter
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; delivery surface #35 comment added
+
 ## [2026-08-28] ingest | Persona-Execution Separation: An Architecture Pattern for Evolving LLM Agents under Execution Audit (arXiv:2608.27427)
 
 - New source page: `pages/sources/2026-08-28-persona-execution-separation-an-architecture-pattern-for-evo.md`

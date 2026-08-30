@@ -14,9 +14,10 @@ last_touch: ""
 next_touch: ""
 priority: medium
 pirate_overlap: false
-blocked_by: retrieved-channel
+blocked_by: aliyah-sahqani.md
 source_urls:
   - https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-115-july-2026/
+  - https://www.linkedin.com/in/jason-bram-52a53810
 ---
 
 # Jason Bram
@@ -49,27 +50,61 @@ research on a real economy*, the director of that research is the correct door.
 give is a specific, informed question about a named finding in a dated issue —
 the same shape that worked for `yelena-shulyatyeva.md`.
 
-## ⛔ Gated — no draft. `blocked_by: retrieved-channel`.
+## ⛔ Gated — no draft sent, no send date. TWO findings from 2026-08-29.
 
-The Comptroller's office publishes **no individual staff email addresses** and
-no personal profile links on any retrieved surface. `aliyah-sahqani.md` and
-`stephen-corson.md` — sourced 2026-08-09 from the previous issue of this same
-newsletter — are gated for identically this reason and remain unresolved.
+**Finding 1 — the channel is now resolved.** A public WebSearch results page
+surfaced a LinkedIn listing titled **"Jason Bram - NYC Office of the
+Comptroller"** (`linkedin.com/in/jason-bram-52a53810`), pairing his name with
+his actual current employer in the snippet itself. The same search also
+surfaced a decoy — "Jason Bram - MassMutual," a different person — so the
+destination test was applied and passed on the employer match, not on the
+name alone (the `justin-quan.md` failure mode this CRM already burned itself
+on). A direct fetch of the profile URL 999'd, consistent with LinkedIn
+blocking WebFetch generally; the search-results snippet is the retrieval
+evidence, the same class of evidence `jonathan-berg.md` was unblocked on. The
+Comptroller's office itself still publishes no individual staff email or
+profile link — that part of the original finding holds. **This does NOT
+unblock `aliyah-sahqani.md` or `stephen-corson.md`** — a fresh search for
+each of their own names (see below) did not resolve either with certainty.
 
-**This is now a pattern, not a one-off.** Four contacts from this office are
-gated on the same missing channel. **The next pass should either find the
-office's published press/contact path once and unblock all four, or stop
-sourcing from this masthead.** Sourcing a fifth would be inventory.
+**Finding 2 — this file broke its own house's one-door rule, and it is now
+fixed rather than shipped.** `aliyah-sahqani.md` (sourced one day earlier,
+2026-08-09) explicitly reasons that the Office of the NYC Comptroller gets
+**exactly one live contact**, names Sahqani as that door on junior-seat/
+reply-rate grounds (the same logic `will-gildea.md` and `will-aarons.md`
+argue at length), and lists "Jason Bram (Director of Economic Research)"
+among names **"deliberately not entered at all."** This file was sourced
+the very next day and entered him anyway, with its own "Bram is the right
+rung" reasoning contradicting hers — and `jonathan-siegel.md` /
+`krista-olson.md` were staged `blocked_by: jason-bram.md`, building a second,
+parallel one-door chain for the same house. **Re-pointed `blocked_by` from
+`retrieved-channel` to `aliyah-sahqani.md`** — the earlier, more thoroughly
+reasoned file wins, consistent with how `dan-veru.md` was de-staged
+2026-08-22 for the identical defect class (two live doors, one house).
+Fully reversible; the drafted text below is kept on file, not deleted, for
+whenever Sahqani's own channel resolves or she is exhausted as a door.
 
-He fails no verification gate field.
+He fails no verification gate field. The gate here is sequencing, not him.
+
+## Draft — LinkedIn connection note (held, not staged)
+
+> Hi Jason - Math Finance student at Seton Hall, digging into NYC economic data. Your July issue of New York by the Numbers (No. 115) showing Manhattan rents +6% YoY and ~35% above pre-pandemic caught my eye - how much of that is inventory vs. return-to-office demand?
+
+- Channel: `linkedin.com/in/jason-bram-52a53810` — resolved, not yet usable (see Finding 2).
+- Length: **266 characters**, machine-counted with `len()` before being typed here, under the 300-char LinkedIn note limit.
+- Hook: *New York by the Numbers* No. 115 (dated 2026-07-15) — a specific, dated issue and its stated figures, not "your latest report." Durable once anchored to the issue number; will not go stale.
+- Hook expiry: NONE — anchored to a dated past issue, not a live event.
+- Prerequisites to send: `blocked_by: aliyah-sahqani.md` — one door per house. Otherwise NONE.
+- Send date: none set. Re-evaluate once Sahqani's channel resolves or she is confirmed exhausted as this house's door.
 
 ## Cadence
 
-None set until the channel resolves.
+None set until `blocked_by: aliyah-sahqani.md` clears.
 
 ## Touchpoints
 
 - 2026-08-10 — Sourced by extro from the *New York by the Numbers* No. 115 masthead (2026-07-15). Gated, no draft. No contact.
+- 2026-08-29 — Channel resolved via a public LinkedIn search-results snippet distinguishing him from a same-named MassMutual profile; draft text written, 266 ch. Also found: this file contradicted `aliyah-sahqani.md`'s one-door-per-house call — re-gated `blocked_by: aliyah-sahqani.md` rather than staged. No contact.
 
 ## Notes
 

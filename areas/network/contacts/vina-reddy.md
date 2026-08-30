@@ -11,7 +11,7 @@ sourced: 2026-07-28
 first_touch: ""
 planned_first_touch: 2026-07-30
 last_touch: ""
-next_touch: 2026-07-30
+next_touch: 2026-09-03
 priority: high
 pirate_overlap: true
 source_urls:
@@ -235,3 +235,78 @@ with an update on something she suggested, not a new ask.
   Story, Your Path?" — she shared it with Ashley Stamboulian (also BlackRock).
 - Her role is on the **COO team**, i.e. business management. If Kenneth wants a
   BlackRock investing seat, she is the door, not the room.
+
+
+## Draft — REWRITE, 2026-08-30 (HOOK DECAY; supersedes "THE SEND")
+
+**Channel:** LinkedIn connection request with note. **284 characters** — derived with
+`len()` against the literal string below on 2026-08-30, before this number was typed.
+(The superseded version is **297**, re-derived the same way; unchanged, still recorded.)
+
+**Why this replaces the promoted send.** The prior note opens *"Saw you on the Feb 11
+colloquium agenda for the Women in Wealth panel."* **That event was 2026-02-11. Today is
+2026-08-30 — six and a half months.** The draft was written when the reference was five
+months old and already borderline; it is now the oldest live opening line on the board.
+**It is not wrong, it is late**, and "I saw you at a thing half a year ago" tells the
+recipient exactly what happened: the note sat in a queue. This is the same failure that
+retired Variant A, one layer up — Variant A died on its *ask* window and the fix left the
+*hook* untouched.
+
+⇒ **The whole file has been read before replacing anything (`les-00007` corollary).**
+The pirate collision (closed 2026-08-04 in extro's favour), the channel (LinkedIn
+connection request, no address to retrieve) and the "she is not in a markets seat" honesty
+line are all preserved, not re-derived.
+
+**The replacement hook is a standing role, not an event.** She **sits on the Seton Hall
+University Alumni Board** — re-verified first-party 2026-08-24 at
+`advancement.shu.edu/about/alumni-board.html` ("Vina (Tailor) Reddy '17"). A board seat is
+a continuing commitment to SHU students, which is a *better* reason to write than a single
+panel, and **it cannot go stale the way a dated appearance does.** Fifth application of
+swap-the-dated-event-for-the-durable-fact.
+
+**"3.9" was also cut.** A GPA in a 300-character first note to an alumni-board member buys
+nothing and costs 6 characters that the ask needs. "Second year" replaces it and is exactly
+true from 2026-08-31 (SHU classes begin Monday 2026-08-31 — re-verified first-party
+2026-08-30 at `shu.edu/academics/academic-calendar.html`).
+
+**Hook expiry: NONE.** Derived by reading the literal string: no month, no named week, no
+dated event, no counting number. *"In the next two weeks"* is exact at the moment of
+sending and can never name a week that has already passed.
+
+**Prerequisites to send: NONE.** LinkedIn connection request to a named individual at a
+named firm. Nothing to look up, nothing to decide, collision already closed.
+
+**Suggested send: 2026-09-03.** Spaced **11 days** ahead of `aubrey-amatelli.md`
+(2026-09-14) — both were sourced off the same 2026-02-11 SHU colloquium roster and
+`les-00007` requires a temporal gap between correlated sends. **Note that the rewrite also
+removes the collision at the content level**: neither replacement note references the
+colloquium at all, so the shared-roster signature is gone as well as spaced.
+
+**Evidence:**
+
+- tie — Seton Hall class of 2017, listed on the University's Alumni Board roster as "Vina (Tailor) Reddy '17" — https://advancement.shu.edu/about/alumni-board.html (retrieved 2026-08-24)
+- role — Associate at BlackRock on the COO team in US Wealth Advisory, serving Sales Practices and Operations — https://advancement.shu.edu/about/alumni-board.html (retrieved 2026-08-24)
+
+> Vina — Stillman '29, Math Finance, second year. You're on the SHU Alumni Board and you're the closest Seton-Hall-to-BlackRock path I can find. I'm aimed at markets, not wealth, so I'll say that up front. 15 min in the next two weeks to ask three questions about how you got that seat?
+
+**Trade check:** unchanged from the version it replaces, and it still holds — a 15-minute,
+three-question, time-boxed ask to an alumni-board member who has publicly opted into
+student time is a fair trade on touch one. The honest "I'm aimed at markets, not wealth"
+line is kept because it is the thing that makes the note credible.
+
+**Follow-up trigger:** unchanged — see the section above. Both branches are relative to the
+send moment and neither contains an absolute date.
+
+## Touchpoint — 2026-08-30
+
+- ⛔ **HOOK DECAY. Reclassified `REWRITE REQUIRED` in the hook-decay audit.** The promoted
+  send's opening line references the **2026-02-11** colloquium — **six and a half months
+  stale as of today** and the oldest live opening line in the CRM. **Replacement written
+  above**, built on her standing SHU Alumni Board seat instead of the dated panel.
+  **284 characters, derived with `len()`.** Seat not re-retrieved this pass (last
+  first-party check 2026-08-24, held; the monthly seat cadence set on 08-26 is not due).
+  **31 days overdue, the oldest unsent draft in the CRM.** No contact made.
+- ✅ **The term boundary re-verified first-party today**, because three rewrites depend on
+  it: `shu.edu/academics/academic-calendar.html`, retrieved 2026-08-30, prints
+  **"August 31 Monday Classes Begin"** and **"September 8 Tuesday Add/Drop and Late
+  Registration End."** "Second year" is true from tomorrow.

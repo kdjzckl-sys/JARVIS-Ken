@@ -9,3 +9,4 @@
 - 2026-08-16 22:29 | Permit sweep: 3 LinkedIn first-touch drafts (Petra Best, Driftwood, LeConte) | slug: 2026-08-16-permit-sweep-linkedin-first-touch-3-leads
 - 2026-08-16 22:33 | Draft human-paced connection requests + first-touch DMs for the dyno-cleared, so | slug: draft-human-paced-connection-requests-first-touc
 - 2026-08-22 10:55 | Draft human-paced connection requests + first-touch DMs for the dyno-cleared, so | slug: draft-human-paced-connection-requests-first-touc
+- 2026-08-29 05:46 | Draft human-paced connection requests + first-touch DMs for the dyno-cleared, so | slug: draft-human-paced-connection-requests-first-touc

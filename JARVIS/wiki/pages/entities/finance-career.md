@@ -3,10 +3,10 @@ title: Finance Career
 type: entity
 created: 2026-05-20
 last_updated: 2026-07-15
-sources: [2026-07-01-prospect-theory-behavior-from-bellman-optimality-in-mdps-wit, 2026-07-08-fomc-minutes-june-2026, 2026-07-14-berkshire-winmark-fire-safety-rollup, 2026-07-15-measurement-risk-in-supervised-financial-nlp-rubric-and-metr, 2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro]
+sources: [2026-07-01-prospect-theory-behavior-from-bellman-optimality-in-mdps-wit, 2026-07-08-fomc-minutes-june-2026, 2026-07-14-berkshire-winmark-fire-safety-rollup, 2026-07-15-measurement-risk-in-supervised-financial-nlp-rubric-and-metr, 2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro, 2026-08-29-from-accuracy-to-auditability-a-survey-of-determinism-in-fin]
 tags: [career, finance, sales-and-trading, asset-management, life-area]
 status: stub
-last_updated: 2026-08-27
+last_updated: 2026-08-29
 ---
 
 # Finance Career
@@ -45,6 +45,8 @@ As LLMs become credible readers of earnings calls, investor-relations Q&A, forwa
 
 **S&T relevance**: any capital-markets tool that selects a model via supervised financial benchmark should run a metric-identifiability audit before treating the result as deployment evidence. See [[supervised-financial-nlp]] for the full concept entry.
 
+A 2026 survey (arXiv:2605.23955) adds **algorithmic determinism** as a fourth evaluation axis: mechanical nondeterminism from hardware and architecture (GPU non-associativity, tensor-parallel routing, stochastic CUDA kernels) produces divergent outputs and post-hoc explanations across identical-input runs in all three dominant financial AI modalities — tabular credit scoring (explanation rank instability), GNN fraud detection (prediction flip rates), and LLM-based agentic workflows (trajectory drift). In regulated environments (credit risk, AML), divergent explanations are an audit failure regardless of aggregate accuracy. The paper proposes a layered metric framework (RBO / D_cos / TDI / PSD) for audit readiness. See [[financial-ai-auditability]] for the concept entry.
+
 ## Sources fed in so far
 
 - [[2026-07-01-prospect-theory-behavior-from-bellman-optimality-in-mdps-wit]] — arXiv preprint; structural derivation of prospect-theory signatures from Bellman optimality + catastrophic absorbing states; behavioral finance core concept; abstract only.
@@ -52,6 +54,7 @@ As LLMs become credible readers of earnings calls, investor-relations Q&A, forwa
 - [[2026-07-14-berkshire-winmark-fire-safety-rollup]] — first [[berkshire]] investment-scout brief. Establishes this entity as the hub for Kenneth's investing / portfolio web (distinct from the operating-business webs under [[auctus-systems-and-ops]] / [[alt-ego]]). Surfaced [[winmark]] (Lane-3 watch) and the [[margin-of-safety]] discipline that governs the whole lane.
 - [[2026-07-15-measurement-risk-in-supervised-financial-nlp-rubric-and-metr]] — arXiv:2604.27374; benchmark measurement risk in supervised financial NLP; metric-identifiability audit; rubric sensitivity on JF-ICR; abstract only.
 - [[2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro]] — arXiv:2608.24551v1; FraudBench; evaluation protocol as a second measurement variable orthogonal to metric identifiability; ~765× feasible-flip gap between post-hoc filtering and constraint-integrated attack generation on Lending Club data (same budget, same model); model-family ranking reversals under black-box evaluation; abstract only.
+- [[2026-08-29-from-accuracy-to-auditability-a-survey-of-determinism-in-fin]] — arXiv:2605.23955v4; financial AI auditability survey; mechanical nondeterminism (hardware/architecture-level) as a fourth evaluation variable in regulated financial AI; three modalities covered (tabular/GNN/LLM-agentic); layered metric framework (RBO, D_cos, TDI, PSD) for audit readiness; paper #110 in JARVIS cluster; abstract only.
 
 ## Investing / portfolio (Berkshire scout feed)
 

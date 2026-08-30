@@ -1,4 +1,11 @@
-# Cruise Draft — KW Park Views (Secaucus)
+# ~~Cruise Draft — KW Park Views (Secaucus)~~ — RETIRED 2026-08-29
+
+> **SUPERSEDED** by `areas/auctus/cruise/2026-08-29-kw-park-views-keith-duffy-revised/brief.md`
+> Touch 1 ("Ahead of our call Monday") referenced 08-24 as a future callback. That date passed 2026-08-29. Do not release this file. Use the revised sequence above.
+
+---
+
+# Cruise Draft — KW Park Views (Secaucus) [ARCHIVED]
 **Stage:** approval-ready  
 **Dyno routing date:** 2026-08-22  
 

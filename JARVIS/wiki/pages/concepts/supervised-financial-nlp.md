@@ -3,10 +3,10 @@ title: Supervised Financial NLP
 type: concept
 created: 2026-07-15
 last_updated: 2026-07-15
-sources: [2026-07-15-measurement-risk-in-supervised-financial-nlp-rubric-and-metr, 2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro, 2026-08-27-when-do-supervised-uq-ensembles-improve-llm-hallucination-de]
-tags: [financial-nlp, benchmarks, evaluation, llm, adversarial-robustness]
+sources: [2026-07-15-measurement-risk-in-supervised-financial-nlp-rubric-and-metr, 2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro, 2026-08-27-when-do-supervised-uq-ensembles-improve-llm-hallucination-de, 2026-08-29-from-accuracy-to-auditability-a-survey-of-determinism-in-fin]
+tags: [financial-nlp, benchmarks, evaluation, llm, adversarial-robustness, determinism, reproducibility]
 status: stub
-last_updated: 2026-08-27
+last_updated: 2026-08-29
 ---
 
 # Supervised Financial NLP
@@ -53,12 +53,27 @@ Third axis on supervised NLP evaluation discipline. Where arXiv:2604.27374 estab
 
 See [[2026-08-27-when-do-supervised-uq-ensembles-improve-llm-hallucination-de]] for the source page.
 
+## Algorithmic determinism (arXiv:2605.23955)
+
+Fourth axis on supervised financial evaluation discipline. Where arXiv:2604.27374 established **metric identifiability**, arXiv:2608.24551 established **evaluation protocol**, and arXiv:2608.24492 established **sample efficiency**, arXiv:2605.23955 establishes **algorithmic determinism** — hardware/architecture-level reproducibility — as a fourth orthogonal variable.
+
+Mechanical nondeterminism (GPU floating-point non-associativity, stochastic CUDA kernels, tensor-parallel routing, batch-dependent attention) produces divergent model outputs and explanations across identical-input runs. In regulated financial environments, this is an audit failure independent of aggregate accuracy:
+
+- **Tabular (credit scoring)**: post-hoc explanation rank instability (RBO) — same prediction, different SHAP/LIME feature attribution across runs
+- **Graph networks (fraud detection)**: temporal decision instability (TDI) — stochastic neighborhood sampling + temporal asynchrony
+- **LLM-agentic workflows (AML, entity extraction)**: cosine drift (D_cos) + spectral divergence (PSD) — batch-dependent divergence and trajectory drift
+
+The full evaluation discipline now spans four independent measurement variables. A financial ML deployment audit should report against all four, not just prediction accuracy. Abstract only — treat as preliminary until full paper reviewed.
+
+See [[financial-ai-auditability]] for the full concept entry and [[2026-08-29-from-accuracy-to-auditability-a-survey-of-determinism-in-fin]] for the source page.
+
 ## Connections
 
 - [[finance-career]] — financial NLP and ML benchmark quality directly relevant to AI-in-finance tooling for S&T and capital markets
-- [[agentic-evaluation]] — metric-identifiability audit and evaluation protocol specification are general benchmark governance techniques applicable beyond financial NLP; D39 in the cluster; D41 adds sample-efficiency threshold for supervised evaluation
-- [[eval-safety-gap]] — evaluation protocol sensitivity is a concrete instance of proxy-target divergence: the protocol defines the proxy; true adversarial robustness is the target
+- [[agentic-evaluation]] — metric-identifiability audit and evaluation protocol specification are general benchmark governance techniques applicable beyond financial NLP; D39 in the cluster; D41 adds sample-efficiency threshold for supervised evaluation; D45 adds algorithmic determinism
+- [[eval-safety-gap]] — evaluation protocol sensitivity is a concrete instance of proxy-target divergence: the protocol defines the proxy; true adversarial robustness is the target; explanation rank instability is a second instance in the financial domain
 - [[hallucination-detection-uq]] — sibling supervised evaluation methodology; UQ ensemble sample efficiency (100 labels) generalizes to domain-specific supervised NLP tasks; founding source arXiv:2608.24492 (D41)
+- [[financial-ai-auditability]] — concept hub for the determinism/reproducibility axis in regulated financial AI
 
 ## TODO: source needed
 

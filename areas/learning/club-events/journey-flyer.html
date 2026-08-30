@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Journey — Flyer</title>
+
+<meta name="hz:slide-selector" content=".flyer">
+<meta name="hz:canvas-width" content="794">
+<meta name="hz:canvas-height" content="1123">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Sans+3:wght@300;400;600&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #22262e;
+  padding: 10mm;
+}
+
+.flyer {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  background: #0E1526;
+  overflow: hidden;
+}
+
+/* faint gold wash behind the display type — the only effect on the page */
+.glow {
+  position: absolute;
+  top: -40mm;
+  left: -30mm;
+  width: 220mm;
+  height: 180mm;
+  background: radial-gradient(ellipse at 35% 45%, rgba(194,160,90,0.13) 0%, rgba(194,160,90,0) 62%);
+}
+
+/* hairline brass frame, inset */
+.frame {
+  position: absolute;
+  top: 9mm;
+  left: 9mm;
+  width: 192mm;
+  height: 279mm;
+  border: 0.28mm solid rgba(194,160,90,0.32);
+}
+
+.eyebrow {
+  position: absolute;
+  top: 22mm;
+  left: 20mm;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 3.1mm;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: #C2A05A;
+}
+
+.rule-top {
+  position: absolute;
+  top: 30mm;
+  left: 20mm;
+  width: 170mm;
+  height: 0.25mm;
+  background: rgba(237,234,225,0.22);
+}
+
+.display {
+  position: absolute;
+  top: 42mm;
+  left: 20mm;
+  width: 170mm;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: 34mm;
+  line-height: 0.94;
+  color: #EDEAE1;
+  letter-spacing: 0.005em;
+}
+
+.display .word2 {
+  display: block;
+  font-style: italic;
+  color: #C2A05A;
+}
+
+.deck {
+  position: absolute;
+  top: 116mm;
+  left: 20mm;
+  width: 128mm;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 7.2mm;
+  line-height: 1.28;
+  color: #9AA3B8;
+}
+
+.rule-mid {
+  position: absolute;
+  top: 144mm;
+  left: 20mm;
+  width: 60mm;
+  height: 0.25mm;
+  background: rgba(194,160,90,0.55);
+}
+
+.pitch {
+  position: absolute;
+  top: 152mm;
+  left: 20mm;
+  width: 118mm;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 300;
+  font-size: 5mm;
+  line-height: 1.45;
+  color: #EDEAE1;
+}
+
+.arc {
+  position: absolute;
+  top: 187mm;
+  left: 20mm;
+  width: 170mm;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 2.9mm;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #C2A05A;
+}
+
+/* ---- details ---- */
+.rule-details {
+  position: absolute;
+  top: 204mm;
+  left: 20mm;
+  width: 170mm;
+  height: 0.25mm;
+  background: rgba(237,234,225,0.22);
+}
+
+.col-left {
+  position: absolute;
+  top: 212mm;
+  left: 20mm;
+  width: 88mm;
+}
+
+.col-right {
+  position: absolute;
+  top: 212mm;
+  left: 118mm;
+  width: 72mm;
+}
+
+.label {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 2.7mm;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #C2A05A;
+  margin-bottom: 3mm;
+}
+
+.line-lg {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: 6.6mm;
+  line-height: 1.24;
+  color: #EDEAE1;
+  margin-bottom: 2mm;
+}
+
+.line-sm {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 300;
+  font-size: 3.9mm;
+  line-height: 1.5;
+  color: #9AA3B8;
+}
+
+.time-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 2.4mm;
+  margin-bottom: 2.4mm;
+  border-bottom: 0.2mm solid rgba(237,234,225,0.14);
+}
+
+.time-row .k {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 300;
+  font-size: 3.6mm;
+  color: #9AA3B8;
+}
+
+.time-row .v {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 3.9mm;
+  color: #EDEAE1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---- footer ---- */
+.rule-foot {
+  position: absolute;
+  top: 260mm;
+  left: 20mm;
+  width: 170mm;
+  height: 0.25mm;
+  background: rgba(237,234,225,0.22);
+}
+
+.scarcity {
+  position: absolute;
+  top: 268mm;
+  left: 20mm;
+  width: 108mm;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 300;
+  font-size: 3.6mm;
+  line-height: 1.5;
+  color: #9AA3B8;
+}
+
+.scarcity strong {
+  font-weight: 600;
+  color: #EDEAE1;
+}
+
+.cta {
+  position: absolute;
+  top: 269mm;
+  left: 138mm;
+  width: 52mm;
+  text-align: right;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 3.6mm;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #C2A05A;
+}
+</style>
+</head>
+<body>
+
+<div class="flyer" data-canvas-width="794" data-canvas-height="1123">
+
+  <div class="glow"></div>
+  <div class="frame"></div>
+
+  <div class="eyebrow">SHU &times; Unity &middot; Trendsetters</div>
+  <div class="rule-top"></div>
+
+  <h1 class="display">The<span class="word2">Journey</span></h1>
+
+  <p class="deck">Behind the careers, choices and moments that shape who we become.</p>
+
+  <div class="rule-mid"></div>
+
+  <p class="pitch">A seat across from someone who already built the career you&rsquo;re trying to build.</p>
+
+  <p class="arc">Access &rarr; Conversation &rarr; Connection &rarr; Opportunity</p>
+
+  <div class="rule-details"></div>
+
+  <div class="col-left">
+    <div class="label">The Date</div>
+    <div class="line-lg">Monday, September 14</div>
+    <div class="line-sm">Ludlow House<br>139 Ludlow Street, Lower East Side</div>
+  </div>
+
+  <div class="col-right">
+    <div class="label">The Day</div>
+    <div class="time-row"><span class="k">Doors &amp; breakfast</span><span class="v">10:30 AM</span></div>
+    <div class="time-row"><span class="k">Program</span><span class="v">11 AM &ndash; 1 PM</span></div>
+  </div>
+
+  <div class="rule-foot"></div>
+
+  <p class="scarcity">A small number of student seats.<br>Applications close <strong>Sunday, September 7</strong>.</p>
+
+  <div class="cta">Apply &mdash; link in bio</div>
+
+</div>
+
+</body>
+</html>

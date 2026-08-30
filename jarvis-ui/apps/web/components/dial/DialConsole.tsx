@@ -16,56 +16,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cockpitFetch } from "@/lib/cockpitFetch";
 import { DISPOSITIONS, sessionRates, type CallTarget } from "@/lib/dialer";
+import { CONF_STYLE, confHint, shortFacts, longFacts } from "@/lib/dialFacts";
+import { useScripts } from "./useScript";
+import { HourCoach, useDialStats } from "./HourCoach";
+import { useDialPulse, type WindowState } from "./useDialPulse";
 
-interface WindowState {
-  hour: number;
-  minute: number;
-  callable: boolean;
-  polite: boolean;
-  reason: string;
-}
-
-interface StatBucket {
-  key: string;
-  raw_key: number;
-  dials: number;
-  connects: number;
-  rate: number;
-  basis: "prior" | "blended" | "observed";
-}
-interface DialStats {
-  n_calls: number;
-  maturity: string;
-  by_hour: StatBucket[];
-  by_day: StatBucket[];
-  by_attempt: StatBucket[];
-  recommend: { hours: string[]; days: string[]; basis: string };
-}
-
-type ScriptState =
-  | { status: "idle" }
-  | { status: "loading" }
-  | { status: "ready"; text: string }
-  | { status: "error"; message: string };
-
-const CONF_STYLE: Record<string, string> = {
-  direct: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
-  "main-line": "bg-amber-500/15 text-amber-300 border-amber-500/30",
-  guessed: "bg-rose-500/15 text-rose-300 border-rose-500/30",
-  unverified: "bg-slate-500/15 text-slate-300 border-slate-500/30",
-};
-
-const CONF_HINT: Record<string, string> = {
-  direct: "Verified direct line — expect the DM.",
-  "main-line": "Firm main line — plan for a gatekeeper.",
-  guessed: "Number is a guess. Verify who answers before pitching.",
-  unverified: "Unverified number — confirm you have the right person.",
-};
 
 export function DialConsole() {
   const [queue, setQueue] = useState<CallTarget[]>([]);
   const [cursor, setCursor] = useState(0);
-  const [win, setWin] = useState<WindowState | null>(null);
+  const [seedWin, setSeedWin] = useState<WindowState | null>(null);
   const [totalEligible, setTotalEligible] = useState(0);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState("");
@@ -73,19 +33,24 @@ export function DialConsole() {
   const [busy, setBusy] = useState(false);
   const [showKeys, setShowKeys] = useState(false);
   const [filter, setFilter] = useState<"" | "fresh" | "callbacks">("");
-  const [stats, setStats] = useState<DialStats | null>(null);
+  const stats = useDialStats();
   const [best, setBest] = useState<{ dials: number; meetings: number }>({ dials: 0, meetings: 0 });
 
-  // Session counters — the only honest measure of whether this is working.
+  // Two different questions, both worth answering, previously conflated:
+  //   `stat`  — this SITTING, in this tab. Drives dials/hour, which only means
+  //             something against elapsed time at the desk.
+  //   `today` — the whole DAY, counted from the log, identical on every device.
+  // The old header showed only the first and labelled it "live dials", so the
+  // phone and the desk disagreed about the same day's work.
   const [stat, setStat] = useState({ dials: 0, connects: 0, meetings: 0 });
   const startedAt = useRef<number>(Date.now());
   const callStartedAt = useRef<number | null>(null);
 
   // Script cache keyed by lead id. The PREFETCH is the single biggest speed win
   // in this component: generation takes 2-8s, so the next lead's script is
-  // fetched while Kenneth is still talking to the current one.
-  const [scripts, setScripts] = useState<Record<string, ScriptState>>({});
-  const inFlight = useRef<Set<string>>(new Set());
+  // fetched while Kenneth is still talking to the current one. Shared with the
+  // phone via useScripts so both surfaces open on the same written line.
+  const { scripts, fetchScript } = useScripts();
 
   const current = queue[cursor];
   const upcoming = queue[cursor + 1];
@@ -101,7 +66,7 @@ export function DialConsole() {
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || "queue failed");
       setQueue(data.queue);
-      setWin(data.window);
+      setSeedWin(data.window);
       setTotalEligible(data.totalEligible);
       setCursor(0);
     } catch (e) {
@@ -115,14 +80,14 @@ export function DialConsole() {
     void loadQueue();
   }, [loadQueue]);
 
-  // Learning layer. Fetched once per session — the priors and the tape do not
-  // move mid-hour, and re-polling it would be noise.
-  useEffect(() => {
-    fetch("/api/dial/stats", { cache: "no-store" })
-      .then((r) => r.json())
-      .then((d) => d.ok && setStats(d.stats))
-      .catch(() => {});
-  }, []);
+  // The shared heartbeat: calling window, per-stage counts, and today's tally on
+  // the same 5s clock the phone runs. Also re-ranks the desk queue when the
+  // phone logs a call, which the old window-only poll never did.
+  const pulse = useDialPulse(loadQueue);
+  // The pulse is authoritative for the window once it has ticked — the queue
+  // response seeds it so the first paint is never empty.
+  const win: WindowState | null = pulse.window ?? seedWin;
+  const today = pulse.today;
 
   // Personal records. PUTPAD ranks you against other callers; solo, the only
   // honest leaderboard is you against your own best day. Stored per-browser.
@@ -149,48 +114,6 @@ export function DialConsole() {
       }
     }
   }, [stat, best]);
-
-  // Re-check the calling window every minute so the block engages on its own at
-  // 21:00 rather than only on reload.
-  useEffect(() => {
-    const t = setInterval(() => {
-      fetch("/api/dial/queue?limit=1", { cache: "no-store" })
-        .then((r) => r.json())
-        .then((d) => d.ok && setWin(d.window))
-        .catch(() => {});
-    }, 60_000);
-    return () => clearInterval(t);
-  }, []);
-
-  const fetchScript = useCallback(async (lead: CallTarget | undefined) => {
-    if (!lead) return;
-    if (inFlight.current.has(lead.id)) return;
-    setScripts((s) => (s[lead.id]?.status === "ready" ? s : { ...s, [lead.id]: { status: "loading" } }));
-    inFlight.current.add(lead.id);
-    try {
-      const res = await cockpitFetch("/api/lambo/script", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pipeline: "auctus", id: lead.id, channel: "call" }),
-      });
-      const text = await res.text();
-      let out = text;
-      try {
-        const j = JSON.parse(text);
-        if (j && j.ok === false) throw new Error(j.error || "script unavailable");
-        if (typeof j === "string") out = j;
-      } catch (parseErr) {
-        if (!res.ok) throw parseErr instanceof Error && /script|NVIDIA/i.test(parseErr.message)
-          ? parseErr
-          : new Error(`script route returned ${res.status}`);
-      }
-      setScripts((s) => ({ ...s, [lead.id]: { status: "ready", text: out } }));
-    } catch (e) {
-      setScripts((s) => ({ ...s, [lead.id]: { status: "error", message: (e as Error).message } }));
-    } finally {
-      inFlight.current.delete(lead.id);
-    }
-  }, []);
 
   // Prefetch the NEXT lead's script as soon as the cursor lands. This is the
   // whole trick: the 2-8s generation happens during the current call.
@@ -316,17 +239,9 @@ export function DialConsole() {
     [stat],
   );
 
-  // What the learning layer says about the hour Kenneth is actually in. This is
-  // the PUTPAD-style coaching surface: not "dial more", but "this specific hour
-  // converts at X, and here is whether that is your data or a published prior".
-  const hourCoach = useMemo(() => {
-    if (!stats || !win) return null;
-    const b = stats.by_hour.find((h) => h.raw_key === win.hour);
-    if (!b) return null;
-    const ranked = [...stats.by_hour].sort((x, y) => y.rate - x.rate);
-    const rank = ranked.findIndex((h) => h.raw_key === win.hour) + 1;
-    return { bucket: b, rank, of: ranked.length, top: ranked[0] };
-  }, [stats, win]);
+  // Connect rate over the DAY, not the tab. Same numerator and denominator the
+  // phone reads, so the two screens can never quote different percentages.
+  const dayConnect = today && today.dials > 0 ? today.connects / today.dials : 0;
 
   const script = current ? scripts[current.id] : undefined;
 
@@ -343,17 +258,15 @@ export function DialConsole() {
           {cursor + 1} of {queue.length} loaded · {totalEligible} eligible
         </span>
         <span className="ml-auto flex items-center gap-4 tabular-nums">
-          <span className="flex items-baseline gap-1">
-            <span className="text-2xl font-bold text-emerald-400">{stat.dials}</span>
-            <span className="text-[10px] uppercase tracking-wide text-slate-500">live dials</span>
+          <span className="flex items-baseline gap-1" title="Every call logged today, from any device.">
+            <span className="text-2xl font-bold text-emerald-400">{today?.dials ?? 0}</span>
+            <span className="text-[10px] uppercase tracking-wide text-slate-500">dials today</span>
           </span>
+          <Stat label="this sitting" value={String(stat.dials)} />
           <Stat label="best day" value={String(best.dials)} />
           <Stat label="dials/hr" value={rates.dialsPerHour.toFixed(1)} />
-          <Stat
-            label="connect"
-            value={`${Math.round(rates.connectRate * 100)}%`}
-          />
-          <Stat label="meetings" value={String(stat.meetings)} />
+          <Stat label="connect" value={`${Math.round(dayConnect * 100)}%`} />
+          <Stat label="meetings" value={String(today?.meetings ?? 0)} />
         </span>
       </div>
 
@@ -363,44 +276,7 @@ export function DialConsole() {
       {win && win.callable && win.reason && <Banner tone="warn">{win.reason}</Banner>}
       {err && <Banner tone="block">{err}</Banner>}
 
-      {hourCoach && (
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-slate-800 px-6 py-2 text-xs">
-          <span className="text-slate-500">This hour</span>
-          <span
-            className={`font-semibold ${
-              hourCoach.rank <= 3 ? "text-emerald-400" : hourCoach.rank >= 9 ? "text-rose-400" : "text-amber-400"
-            }`}
-          >
-            {(hourCoach.bucket.rate * 100).toFixed(0)}% connect
-          </span>
-          <span className="text-slate-500">
-            rank {hourCoach.rank}/{hourCoach.of} · best is {hourCoach.top.key} at{" "}
-            {(hourCoach.top.rate * 100).toFixed(0)}%
-          </span>
-          <span
-            className={`rounded border px-1.5 py-0.5 ${
-              hourCoach.bucket.basis === "observed"
-                ? "border-emerald-500/40 text-emerald-300"
-                : hourCoach.bucket.basis === "blended"
-                  ? "border-amber-500/40 text-amber-300"
-                  : "border-slate-600 text-slate-400"
-            }`}
-            title={
-              hourCoach.bucket.basis === "prior"
-                ? "No calls logged in this hour yet — this is a published B2B benchmark, not your data."
-                : `${hourCoach.bucket.dials} of your own calls in this hour.`
-            }
-          >
-            {hourCoach.bucket.basis}
-            {hourCoach.bucket.dials > 0 ? ` · n=${hourCoach.bucket.dials}` : ""}
-          </span>
-          {stats && stats.n_calls === 0 && (
-            <span className="text-slate-500">
-              — nothing learned yet; every number here is a benchmark until you log calls.
-            </span>
-          )}
-        </div>
-      )}
+      <HourCoach hour={win?.hour} stats={stats} />
 
       <div className="flex flex-wrap gap-2 px-6 py-3">
         {(["", "fresh", "callbacks"] as const).map((f) => (
@@ -471,24 +347,25 @@ export function DialConsole() {
               >
                 {current.phoneConfidence}
               </span>
-              <span className="text-slate-500">{CONF_HINT[current.phoneConfidence]}</span>
+              <span className="text-slate-500">{confHint(current.phoneConfidence)}</span>
             </div>
 
+            {/* Facts come from lib/dialFacts so this grid and the phone's can
+                never fall out of step. Layout is per-surface; the LIST is not. */}
             <dl className="mt-5 grid grid-cols-2 gap-3 text-sm">
-              <Field label="Stage" value={current.stage} />
-              <Field label="Prior call attempts" value={String(current.attemptsLogged)} />
-              <Field label="Band" value={current.band} />
-              <Field label="Last contacted" value={current.lastContacted || "never"} />
+              {shortFacts(current).map((f) => (
+                <Field key={f.key} label={f.label} value={f.value} tone={f.tone} />
+              ))}
             </dl>
 
-            {current.notes && (
-              <div className="mt-5">
-                <p className="text-xs uppercase tracking-wide text-slate-500">BMW notes</p>
+            {longFacts(current).map((f) => (
+              <div key={f.key} className="mt-5">
+                <p className="text-xs uppercase tracking-wide text-slate-500">{f.label}</p>
                 <p className="mt-1 max-h-40 overflow-y-auto whitespace-pre-wrap text-sm leading-relaxed text-slate-300">
-                  {current.notes}
+                  {f.value}
                 </p>
               </div>
-            )}
+            ))}
           </section>
 
           {/* ── script + outcome ─────────────────────────────────── */}
@@ -590,11 +467,21 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
-function Field({ label, value }: { label: string; value: string }) {
+function Field({
+  label,
+  value,
+  tone,
+}: {
+  label: string;
+  value: string;
+  tone?: "warn" | "good";
+}) {
   return (
     <div>
       <dt className="text-[10px] uppercase tracking-wide text-slate-500">{label}</dt>
-      <dd className="text-slate-200">{value}</dd>
+      <dd className={tone === "warn" ? "text-amber-300" : tone === "good" ? "text-emerald-300" : "text-slate-200"}>
+        {value}
+      </dd>
     </div>
   );
 }

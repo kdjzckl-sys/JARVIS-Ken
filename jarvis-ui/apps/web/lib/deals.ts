@@ -2,6 +2,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import { getVaultPath } from "./vault";
 import { etToday } from "./day.mjs";
+import { tallyCalls, emptyTally } from "./callTally.mjs";
 import { segmentOf } from "./segment";
 import { readIntentScores, withIntent } from "./intentScores";
 import {
@@ -740,6 +741,38 @@ export async function callAttemptsById(
   const out = new Map<string, number>();
   for (const d of deals) out.set(d.id, byCompany.get(companyKey(d.title)) ?? 0);
   return out;
+}
+
+/**
+ * Today's logged calls, tallied from the append-only log.
+ *
+ * WHY SERVER-SIDE AND NOT A COUNTER IN THE PAGE
+ * --------------------------------------------
+ * Both dial surfaces used to count the session in React state — the desk in
+ * `stat`, the phone in `done` — which meant the number on screen was really
+ * "calls logged by THIS TAB since it was opened". Log twelve at the desk, pick
+ * up the phone, and the phone said zero. Reload the desk and it also said zero.
+ * Neither was lying about what it measured; both were measuring the wrong thing.
+ *
+ * The log is the only thing that actually knows how the day went, and it is the
+ * same file for every device. Counting from it makes "23 dials today" mean the
+ * same on the handset, at the desk, and after a reload.
+ *
+ * `date` is already written in ET by `logCall`, matching `etToday()` and the
+ * `t=HH:MM` stamp — the whole dial lane runs on one clock, deliberately.
+ */
+export type { CallTally } from "./callTally.mjs";
+
+export async function todayCallTally(key: PipelineKey) {
+  const date = etToday();
+  if (!PIPELINES[key].logsToCsv) return emptyTally(date);
+  let text: string;
+  try {
+    text = await fs.readFile(path.join(getVaultPath(), REL[key].log), "utf8");
+  } catch {
+    return emptyTally(date);
+  }
+  return tallyCalls(text, date);
 }
 
 export interface CallOutcome {
