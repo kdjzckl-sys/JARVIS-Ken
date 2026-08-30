@@ -21,14 +21,19 @@ position): it never leaves Anthropic and never routes to the revolver.
 
 ## Mode: `collect` (default when no argument)
 
-Run the three collectors in order, then rescore:
+Run the four collectors in order, then rescore:
 
 ```bash
-python bin/intent/collect_notes.py --apply
-python bin/intent/collect_news.py  --all --apply
-python bin/intent/collect_jobs.py  --all --apply
+python bin/intent/collect_replies.py --apply
+python bin/intent/collect_notes.py   --apply
+python bin/intent/collect_news.py    --all --apply
+python bin/intent/collect_jobs.py    --all --apply
 python bin/intent/score.py
 ```
+
+`collect_replies.py` runs FIRST and costs nothing — it is offline, deterministic,
+idempotent, and reads only `areas/auctus/lambo/log.csv`. It is the only tier-1
+collector: everything below it is inference.
 
 The news sweep is ~15 min at 1 req/s with a 7-day cache; scope it with
 `--stage contacted` when Kenneth wants a fast pass over what he's actually dialing.

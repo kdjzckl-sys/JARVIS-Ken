@@ -114,9 +114,29 @@ like `touchpoints` and `segment`. It is never persisted. **A human-set intent al
 
 | Collector | Source | Cost | Coverage measured on this pipeline |
 |---|---|---|---|
+| `collect_replies.py` | `areas/auctus/lambo/log.csv` stage-changes to `replied` | $0, offline, no model | **The only tier-1 collector.** 2 signals on 2 leads (Stanton 2026-06-12, Coldwell Banker Hoboken 2026-06-20) — every reply the business has ever received. |
 | `collect_notes.py` | BMW's existing `notes` prose | $0, offline, no model | **834 signals on 608 leads.** The whole first activation. |
 | `collect_news.py` | Google News RSS per company | $0, no key | 38 signals on 11 of 169 contacted leads (~7%) |
 | `collect_jobs.py` | each company's own `/careers` page | $0, robots-respecting | **Low yield for this ICP** — 1 of 12 hosts served a page, 0 ops reqs |
+
+**On `collect_replies.py`, and why it is first:** `inbound_reply` is weighted 20 —
+the highest in the taxonomy, and the only signal `signals.json` describes as *"not an
+inference"* — and it had **never fired** until 2026-08-30. `docs/learning-layers-audit.md`
+called wiring it the highest-value single change in the stack. It reads the append-only
+activity ledger, never `deals.json.stage`: that column is mutable current-state, and both
+known replies have since been moved out of `replied`, so the deal store would report zero.
+
+It deliberately does **not** collect stage advancement to `meeting`/`proposal`/`won` —
+that is the label `reweight.py` scores against, and feeding it back as a feature is label
+leakage that would manufacture a spectacular, meaningless lift. It also does not collect
+`/dial` connects: a connect is *reach*, a reply is *intent*. Whether `connected` and
+`callback` deserve their own tier-1 type is deferred past **2026-09-12** — a mid-flight
+taxonomy change invalidates the `regulatory` arm split that produces the layer's first
+measured number.
+
+Two rows will never clear the 40/arm gate. The point is the seam, not the statistics:
+before this, the scorer reserved 45% of its declared weight for evidence with no
+ingestion path at all. That is now 31%, and every future reply flows automatically.
 
 **On `collect_jobs.py`, honestly:** every "build your own intent data" guide points at
 Greenhouse/Lever/Ashby public boards. Those are the wrong tool here — boutique NJ/NY
