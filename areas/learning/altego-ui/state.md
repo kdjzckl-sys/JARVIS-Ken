@@ -856,3 +856,88 @@ Evidence: `evidence/2026-08-30-bh-roll-desktop.png`,
 `evidence/2026-08-30-bh-carry-band.png`, `evidence/2026-08-30-bh-roll-414.png`,
 `evidence/2026-08-30-higher-self-cyan.png`. Backup:
 `alt-ego-app.html.pre-brotherhood-2026-08-30.bak`.
+
+
+## 2026-08-30 (later) — the attestation: the carrying axis gets its writer
+
+The Roll rendered the carrying axis but nothing in the app wrote it. This is the
+writer, and the design decision that makes the axis worth having:
+
+**You cannot claim a carry. You can only attest that a man carried you.**
+
+There is no code path by which performing, persisting or paying puts your own
+name in the band above the roll. Your attestation credits *another* man and
+never you. That is what makes the top band unbuyable, and it is a structural
+guarantee rather than a policy — the only writer takes a target that is not you,
+and `You` is filtered out of the control that picks it.
+
+The loop closes visibly: attest for James and **`You` appears nested inside
+James's row**, marked *you attested*, carrying your real score. The thing you
+wrote is on the Roll, under the man you named.
+
+### The friction is the feature
+
+- **A 40-character floor on "what he actually did", shown live while you type**
+  rather than fired on submit. A floor you only discover by hitting it reads as
+  an error; a floor you can see reads as a standard. The guard is enforced in
+  `submitCarryAttest`, not just by disabling the button — calling the function
+  directly with a short note writes nothing (tested).
+- **One man, once a season.** Already-attested names are disabled in the select
+  *and* re-checked on write.
+- **Attesting earns you nothing.** It logs to the rep ledger with `delta: null`
+  on purpose: the ledger records that you did it, it does not pay you for it. A
+  carry that is cheap to award is a badge, and a badge is the exact form this
+  axis exists to avoid.
+- The modal states before you submit that it is public and permanent for the
+  season. That promise is backed: `pushProfile()` ships the whole `state` object,
+  so the attestation reaches the server profile in an authed build.
+  (`saveState` is **sessionStorage**, not localStorage — worth knowing before
+  hunting a persistence bug that is not there. I looked in the wrong store first.)
+
+### Two zeros that must not read the same
+
+`given` is what you wrote about other men; `received` is what other men wrote
+about you, and **only the second one puts you in the band**. The dock now
+distinguishes them: *"No one has named you… You have named 1."*
+`state.brotherhood.carried` stays empty by construction on a single-player
+build — same honest posture as the `Service` axis in `computeUserStanding()`,
+which is marked `measured: false, needs the social graph`. An empty band is the
+truthful render, not a gap to fill.
+
+### Three things caught while building
+
+1. **Memoising the merged carry map would have hidden every new attestation
+   until reload.** `bhCarryMap` cached its whole result; now only the *seed* half
+   is cached and the attestations merge fresh on each call. The obvious shape was
+   the wrong shape.
+2. **The band was built by iterating `BH_CARRY_SEED`.** A man you attest for who
+   carries nobody else is a carrier of one, and iterating the seed silently
+   dropped him — he would have taken the standing credit with no row. It now
+   iterates the merged map's own keys.
+3. **The new modal shipped in Astra's hue.** It lives outside `.world-content`,
+   so it inherited the `:root` default: violet border, violet primary button,
+   cyan eyebrow — a Brotherhood surface adding to the exact leak filed in the
+   queue an hour earlier. Fixed by the system doing its job: `data-world="brotherhood"`
+   on the backdrop, and the scope reads `var(--w-accent)` with no literal hue.
+   **Confirms the queue item's premise** — a new surface picks up the wrong
+   accent *by default*, so this keeps happening until the shared chrome is
+   world-scoped.
+
+### One measurement that lied
+
+The phone regression reported the event pill overlapping the dock again. It did
+not: read in the same synchronous tick as the re-render, the pill is still at its
+old position. Behind a double `requestAnimationFrame` there is a 13px gap. Worth
+recording because the self-measuring offset is doing real work here — the dock
+grew from 129px to 148px when the second carry line was added, and absorbed it
+with no change; the literal number it replaced would have been wrong again.
+
+### Verified
+
+Regression across all three worlds and every sub-screen at 414px — **zero JS
+errors**, zero clipped text in the roll, modal within the viewport, dock clears
+the tab bar. Console errors remain 6 and all environmental. Attestation persists
+across reload (observed: the option came back disabled after a fresh load).
+
+Evidence: `evidence/2026-08-30-attest-modal.png`,
+`evidence/2026-08-30-attest-on-roll.png`, `evidence/2026-08-30-attest-414.png`.
