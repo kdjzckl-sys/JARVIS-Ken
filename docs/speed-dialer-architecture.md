@@ -138,10 +138,17 @@ the note rather than widening the 8-column schema every reader depends on.
 | Pre-ranked queue, prefetched script, 1-key disposition | **built** |
 | Calling-window guard, DNC/corporate/enterprise exclusions | **built** |
 | Learning layer w/ priors + blend, live counter, personal best | **built** |
-| `tel:` handler registered on this box | **blocked — see below; NOT 15 min** |
-| Voicemail drop + local presence + recording | needs Tier 2 (Twilio) |
-| Bridge dialing (~80/hr) | needs Tier 1/2 telephony |
+| Two-screen handoff (desk holds context, handset holds the number) | **built** — the answer to the `tel:` blocker below |
+| vCard export so the RETURN call arrives named | **built** |
+| Stage chips + forward-only dispositions | **built** |
+| Shared-switchboard collapse, toll-free flag, bad-number exclusion | **built 2026-08-30** |
+| `tel:` handler registered on THIS BOX | **moot** — superseded 2026-08-28 by dialing from the handset |
+| Voicemail drop + local presence + recording | **unreachable by decision** — needs Tier 2, and Tier 2 is off the table |
+| Bridge dialing (~80/hr) | **unreachable by decision** — same |
 | Parallel dialing | **deliberately excluded** |
+
+Every row below the built ones is closed, not pending. See the 2026-08-28
+decision section — treating them as a roadmap is how this doc misleads.
 
 ### Correction (2026-08-28): the `tel:` handler is not a 15-minute registry edit
 
@@ -299,6 +306,96 @@ the internships board is unchanged.
 means every bucket in `learn.py` remains prior-dominated. The join from log to
 lead is now confirmed live rather than by construction — `?filter=callbacks`
 returns `the-agency-rutherford` with `attemptsLogged: 1`.
+
+### DECISION (2026-08-28): Kenneth dials from his own handset. Tier 2 is off the table.
+
+His call, his number, his caller ID, no per-minute cost, no telephony vendor, no
+new third-party data processor to route Class A prospect PII through. This is
+ratified, not provisional.
+
+What it closes, permanently and by design:
+
+- **Every AI layer in section 2 and most of section 3's ambitions.** AMD, live
+  transcription, objection coaching and post-call summarization all run on the
+  call's media stream. A `tel:` handoff gives the call to the phone's cellular
+  radio, where no code of ours can reach the audio. There is no media stream, so
+  there is nothing for those layers to attach to. They are not deferred — they
+  are structurally unreachable on this transport.
+- **Voicemail drop and local presence.** Tier 2 only. Voicemail drop was already
+  an exposure rather than a win (FCC, 21 Nov 2022: ringless voicemail to a
+  wireless phone is a call using a prerecorded voice and needs consent —
+  $500/violation, uncapped, on a list that is largely realtor mobiles).
+
+**Do not re-pitch Twilio.** Sections 1 and 2 stay in this doc as the record of
+WHY the decision went this way, not as a plan waiting on budget.
+
+**What replaced it: the two-screen handoff.** The desk (`/dial`) holds the queue,
+the script, the notes and the outcome; the handset (`/dial/phone`, reached over
+Tailscale) holds the number and places the call natively. `lib/dialSession.ts` is
+the pointer between them — an append-only JSONL read from the tail, never a
+rewritten JSON object, because this directory is polled and Windows throws
+sharing violations when a read races a rename-based atomic write. Modes are
+DERIVED, never toggled: LINKED when a desk handoff is under 90s old, SOLO
+otherwise, so walking away from the desk degrades instead of freezing.
+
+### 2026-08-30 — three corrections to the work order itself
+
+All three are about what counts as one call. The console was fast; the list it
+was fast at was wrong in three ways.
+
+**A shared switchboard is one call, not seven.** 42 numbers in the book were
+carrying about 100 leads — several agents at one brokerage, one receptionist.
+The queue counted each as a separate dial, so a planned page of 60 calls was
+really 45 numbers and 15 repeat rings at people who had already said no today.
+`buildQueue` now collapses by normalized phone AFTER the sort (so the surviving
+row is the highest-priority lead on that line) and BEFORE the limit (so a page of
+N is N distinct calls). The others are not dropped — they ride on
+`sharesNumberWith`, because the receptionist who picks up can be asked for any of
+them, and hiding that turns one answered call into a dead end.
+
+**Marking a number bad was a no-op.** `logCall` set
+`channels.phone_verified === false` on the "Bad number" disposition and its own
+comment promised "the queue stops burning slots on it." Nothing in `buildQueue`
+ever read the flag, so a disconnected number returned to the queue the next day,
+and the next. Now excluded. The value is kept, not deleted, so bosch can
+re-enrich it.
+
+**Toll-free is flagged, not excluded.** An 800/833/844/855/866/877/888 line
+connects — to an IVR or a national call centre, never to the named
+decision-maker this pipeline exists to reach. Surfaced on the row so the caller
+knows what he is walking into before he spends the dial.
+
+Net effect on the work order: **687 -> 641**. That is a correction, not a loss —
+641 is the number of distinct calls that were ever there.
+
+**Two counters that were measuring the wrong thing.** The desk and the handset
+each counted the day in React state, so "today's dials" really meant "calls
+logged by THIS TAB since it was opened." Log twelve at the desk, pick up the
+phone, and the phone said zero; reload the desk and it said zero too. Neither
+was lying about what it measured; both measured the wrong thing. `todayCallTally`
+now tallies from the append-only log — the one file every device shares — so the
+number means the same thing on the handset, at the desk, and after a reload.
+
+**And the facts themselves had drifted apart.** The two surfaces had
+independently hand-written field lists, so the desk showed rank/stage/band/
+last-contacted and the phone showed none of those but did show next-action.
+Both read the identical API payload; each rendered a different subset. Fixed at
+the source, not by copying JSX: `lib/dialFacts.ts` holds ONE `leadFacts()` list
+and both surfaces map over it. Layout stays per-surface; facts do not.
+
+Coverage: 27 tests across `callTally.test.mjs`, `dialCounts.test.mjs`,
+`dialQueue.test.mjs`, all green, including a live assertion that every `call` row
+in the real log carries a parseable disposition.
+
+### The standing state, and the actual constraint
+
+As of 2026-08-30: **641 dialable, 1 call ever logged.** The learning layer in
+section 3 reads 100% published prior — every bucket `n=0` except the two the
+single call touched. It cannot begin to learn until the queue gets worked.
+
+The console is no longer the constraint, and further work on it is no longer the
+highest-value thing available. Four build sessions across three days have
+produced one dial. The correct next action is a dialing block, not a feature.
 
 ## Sources
 
