@@ -223,8 +223,36 @@ $Services = @(
     @{ Task = "JarvisTTS";              Pattern = 'run_server\.py'
        Probe = 'http://127.0.0.1:8001/health';    ProbeTimeoutSec = 10 },
     @{ Task = "JARVIS-ClippingWatcher"; Pattern = 'clipping-watcher\.ps1' },
-    @{ Task = "JarvisCockpit";          Pattern = 'next\\dist\\bin\\next'
-       Probe = 'http://127.0.0.1:3001/api/status'; ProbeTimeoutSec = 20
+    # `... next start`, not a bare `... next`. Since 2026-08-31 the cockpit
+    # launcher rebuilds into an idle build slot WHILE the live server keeps
+    # serving, so a `next build` is now routinely alive next to `next start` -
+    # and both matched the old bare pattern. Two ways that misfires, both bad:
+    # $alive[0] could be the BUILDER, whose type-check worker sails past the
+    # 2048 MB ceiling and triggers a "recycle" of a perfectly healthy cockpit;
+    # and a probe-failure restart passes $alive to Stop-Process, killing an
+    # in-flight build. Anchoring on the subcommand keeps supervision pointed at
+    # the server and leaves the builder alone.
+    #
+    # `jarvis-ui\` is the other half, and it was wrong before the slots landed:
+    # the bare pattern also matched the WOW cockpit (Downloads\wow-sales\ui, port
+    # 3038), which is a different product under a different scheduled task. So a
+    # JARVIS cockpit that died while wow-sales was healthy read as "process
+    # present" (skipping the absent-process relaunch), and the probe-failure
+    # branch then handed wow-sales' server to Stop-Process. Supervision must
+    # name the exact process it supervises.
+    @{ Task = "JarvisCockpit";          Pattern = 'jarvis-ui\\node_modules\\next\\dist\\bin\\next"?\s+start'
+    # 45s, not 20s. /api/status is an expensive route (it fans out over status
+    # files and the usage ledger) and it is now routinely probed WHILE a rebuild
+    # saturates the box: measured 0.44s for `/` against 19.9s for /api/status
+    # during the 2026-08-31 build, i.e. right on the old 20s edge, and the
+    # watchdog duly logged "probe failed (1/2)" against a server that was
+    # perfectly healthy. BuildPattern below is the real guard; this is headroom.
+       Probe = 'http://127.0.0.1:3001/api/status'; ProbeTimeoutSec = 45
+    # While the cockpit's own builder is running, a slow probe means "busy", not
+    # "broken", so it must not accumulate strikes toward a kill. Without this the
+    # 5-minute tick can reach the 2-strike limit mid-build and restart a healthy
+    # cockpit - which also kills the build it was waiting on.
+       BuildPattern = 'jarvis-ui\\node_modules\\next\\dist\\bin\\next"?\s+build'
        MaxRssMB = 2048; MaxUpHours = 24 },
     @{ Task = "JARVIS-MCP";             Pattern = 'jarvis-mcp\\dist\\index\.js' },
     # Added 2026-08-03. Both had a working entrypoint but NO launcher and NO
@@ -307,6 +335,20 @@ foreach ($svc in $Services) {
                 $State["strikes.$taskName"] = 0
                 Clear-Dedup "probe.$taskName"
             } else {
+                # A service that is rebuilding itself is busy, not broken. The
+                # cockpit builds into an idle slot while still serving (see
+                # cockpit-launch.ps1), which saturates the box and slows the
+                # probe; counting that toward a kill would restart a healthy
+                # server AND kill the build it is waiting on. Hold the strike
+                # count where it is and re-check next tick.
+                if ($svc.ContainsKey('BuildPattern')) {
+                    $building = @(Get-CimInstance Win32_Process -Filter "Name='node.exe'" |
+                        Where-Object { $_.CommandLine -match $svc.BuildPattern })
+                    if ($building.Count -gt 0) {
+                        Write-Dedup "probe.$taskName" "WARN $taskName - probe slow while a build is in flight (PID $($building[0].ProcessId)), not counting a strike"
+                        continue
+                    }
+                }
                 $strikes = [int](Get-StateValue "strikes.$taskName" 0) + 1
                 $State["strikes.$taskName"] = $strikes
                 if ($strikes -ge $ProbeStrikeLimit) {

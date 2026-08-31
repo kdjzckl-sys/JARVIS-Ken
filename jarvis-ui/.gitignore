@@ -3,6 +3,12 @@ node_modules
 # `next dev` builds into its own tree so it can't clobber the prod build
 # that `next start` serves from `.next` (see apps/web/next.config.ts).
 .next-dev
+# The second prod build slot. cockpit-launch.ps1 builds into whichever slot is
+# idle so the live cockpit keeps serving while a rebuild runs, then swaps and
+# deletes the old one - so this exists only during a rebuild.
+.next-b
+# Which slot is live. Machine state, not source.
+install/cockpit-slot.txt
 .turbo
 .env.local
 .env.*.local

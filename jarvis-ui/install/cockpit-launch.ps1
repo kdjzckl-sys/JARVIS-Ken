@@ -46,10 +46,62 @@ $log      = Join-Path $PSScriptRoot 'cockpit.log'
 $srvOut   = Join-Path $PSScriptRoot 'cockpit-server.out.log'
 $srvErr   = Join-Path $PSScriptRoot 'cockpit-server.err.log'
 $lockPath = Join-Path $PSScriptRoot 'cockpit-launch.lock'
-$buildId  = Join-Path $web '.next\BUILD_ID'
-# Lives inside .next on purpose: if the build tree goes, the fingerprint goes
-# with it and the next launch rebuilds instead of trusting a stale record.
-$fpPath   = Join-Path $web '.next\SOURCE_FINGERPRINT'
+$slotPath = Join-Path $PSScriptRoot 'cockpit-slot.txt'
+
+# --- build slots -------------------------------------------------------------
+# TWO PROD BUILD TREES, ONE LIVE AT A TIME. THE COCKPIT NEVER GOES DOWN TO BUILD.
+#
+# The bug this exists for: this script used to free the port FIRST and build
+# SECOND, because `next build` writing the same tree a live `next start` is
+# reading corrupts chunks. Correct about the race, wrong about the cost - it
+# meant every source change took the cockpit offline for the WHOLE build. On
+# 2026-08-31 that was 10:28 to past 10:45: Kenneth asked for his dashboard and
+# got a dead port, because two files under lib/ had changed the night before.
+# A build is not a reason to be down.
+#
+# Slots break the race without paying for it. The live slot keeps serving while
+# the new build goes into the idle one; only when that build has produced a
+# BUILD_ID do we stop the server and restart it against the new slot. Downtime
+# drops from the length of a build (4-17 min) to the length of a start (~10s).
+#
+# The pointer is a file, not a convention: whichever slot `cockpit-slot.txt`
+# names is the one BUILD_ID, the fingerprint and `next start` all resolve
+# against. `next start` gets the slot through JARVIS_DIST_DIR, which
+# next.config.ts honours for the prod phase - so the tree that was built and
+# the tree that is served can never disagree.
+#
+# The old slot is deleted after the new server is confirmed healthy, so steady
+# state is still ONE 1.3 GB tree; only a rebuild transiently holds two.
+$validSlots = @('.next', '.next-b')
+
+function Get-LiveSlot {
+  if (Test-Path $slotPath) {
+    try {
+      $s = (Get-Content $slotPath -Raw -ErrorAction Stop).Trim()
+      if ($validSlots -contains $s) { return $s }
+    } catch { }
+  }
+  # No pointer: the pre-slot layout, where the only prod tree was `.next`.
+  return '.next'
+}
+
+function Get-IdleSlot($live) {
+  if ($live -eq '.next') { return '.next-b' }
+  return '.next'
+}
+
+# BUILD_ID and the fingerprint are per-slot, so every read of them below follows
+# the pointer instead of assuming `.next`.
+function Set-SlotPaths($s) {
+  $script:slot    = $s
+  $script:slotDir = Join-Path $web $s
+  $script:buildId = Join-Path $web "$s\BUILD_ID"
+  # Lives inside the slot on purpose: if the build tree goes, the fingerprint
+  # goes with it and the next launch rebuilds instead of trusting a stale record.
+  $script:fpPath  = Join-Path $web "$s\SOURCE_FINGERPRINT"
+}
+
+Set-SlotPaths (Get-LiveSlot)
 
 # The health probe hits /api/status, not /dash. /dash renders the whole dashboard
 # and measured 23s against an already-warm server, so the old 30s window around it
@@ -224,92 +276,195 @@ function Get-BuildReason($fingerprint) {
   return $null
 }
 
-function Invoke-Launch {
-  # Resolve node.exe: PATH first, then the standard Windows install location.
-  $node = (Get-Command node.exe -ErrorAction SilentlyContinue).Source
-  if (-not $node) { $node = 'C:\Program Files\nodejs\node.exe' }
-  # next is hoisted to the jarvis-ui workspace root node_modules.
-  $next = Join-Path $root 'node_modules\next\dist\bin\next'
-
-  Log "launch start (node=$node)"
-
-  if (-not (Test-Path $node)) { Log "FATAL node.exe not found at $node"; return 1 }
-  if (-not (Test-Path $next)) { Log "FATAL next bin not found at $next"; return 1 }
-
-  if (-not $Force -and (Test-Serving)) { Log "already serving on $port, nothing to do"; return 0 }
-  if ($Force) { Log "-Force: bypassing the healthy-server check to re-evaluate the fingerprint" }
-
-  # Free a stale listener (a half-dead server holding the port).
+# Stop whatever currently holds the port (a live server we are replacing, or a
+# half-dead one). Returns nothing; the port is free when it returns.
+function Clear-Port {
   $bound = Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue
   if ($bound) {
     Log "port $port bound by PID $($bound.OwningProcess), stopping it"
     Stop-Process -Id $bound.OwningProcess -Force -ErrorAction SilentlyContinue
     Start-Sleep 2
   }
+}
 
-  # Rebuild only when the source that feeds the build changed. The port was freed
-  # above first, so we never build while a server holds .next (that race is what
-  # corrupts chunks). Build output goes to the log, not Out-Null, so a failed
-  # build is visible. The lock above is what keeps a second build out.
-  $fpSw = [Diagnostics.Stopwatch]::StartNew()
-  $fingerprint = Get-SourceFingerprint
-  $reason = Get-BuildReason $fingerprint
-  Log "source fingerprint $($fingerprint.Substring(0,12)) in $([int]$fpSw.ElapsedMilliseconds) ms"
-
-  if ($reason) {
-    Log "rebuilding: $reason"
-    # next resolves its project (app/ or pages/) from the CWD, so the build MUST
-    # run inside apps\web - not the scheduled task's jarvis-ui root working dir,
-    # which has neither and fails "Couldn't find any pages or app directory".
-    $bSw = [Diagnostics.Stopwatch]::StartNew()
-    Push-Location $web
-    try { & $node $next build 2>&1 | Out-File -FilePath $log -Append -Encoding ascii }
-    finally { Pop-Location }
-    if (-not (Test-Path $buildId)) {
-      Log "FATAL next build did not produce BUILD_ID, aborting"
-      return 1
-    }
-    # Written only after BUILD_ID exists - a failed build must not leave a
-    # fingerprint claiming the tree is current. `next build` clears .next, so
-    # this has to happen after it, not before.
-    try { Set-Content -LiteralPath $fpPath -Value $fingerprint -Encoding ascii -ErrorAction Stop }
-    catch { Log "WARN could not record fingerprint: $($_.Exception.Message)" }
-    Log "build complete in $([int]$bSw.Elapsed.TotalSeconds)s"
-  } else {
-    if ($script:recordFingerprint) {
-      try { Set-Content -LiteralPath $fpPath -Value $fingerprint -Encoding ascii -ErrorAction Stop }
-      catch { Log "WARN could not record fingerprint: $($_.Exception.Message)" }
-      Log "adopted existing build (no fingerprint on record, nothing newer than it)"
-    }
-    Log "build is current, skipping next build"
-  }
-
+# Spawn `next start` against one slot and wait for it to actually answer.
+# JARVIS_DIST_DIR is what makes the served tree follow the pointer; NODE_ENV and
+# PORT are set for the child the same way they always were.
+# Returns the PID on success, 0 on failure (and leaves no half-dead listener).
+function Start-Slot($s) {
   $env:NODE_ENV = 'production'
   $env:PORT = "$port"
+  $env:JARVIS_DIST_DIR = $s
 
-  $proc = Start-Process -FilePath $node `
-    -ArgumentList @("`"$next`"", 'start', '-p', "$port", '-H', '127.0.0.1') `
+  $proc = Start-Process -FilePath $script:node `
+    -ArgumentList @("`"$script:next`"", 'start', '-p', "$port", '-H', '127.0.0.1') `
     -WorkingDirectory $web -WindowStyle Hidden -PassThru `
     -RedirectStandardOutput $srvOut -RedirectStandardError $srvErr
-  Log "spawned server PID $($proc.Id)"
+  Log "spawned server PID $($proc.Id) on slot $s"
 
   $sw = [Diagnostics.Stopwatch]::StartNew()
   while ($sw.Elapsed.TotalSeconds -lt $serveWaitSec) {
     Start-Sleep 3
     if (Test-Serving) {
-      Log "cockpit up on $port (PID $($proc.Id)) after ~$([int]$sw.Elapsed.TotalSeconds)s"
-      return 0
+      Log "cockpit up on $port from $s (PID $($proc.Id)) after ~$([int]$sw.Elapsed.TotalSeconds)s"
+      return $proc.Id
     }
     if ($proc.HasExited) {
       Log "FATAL server PID $($proc.Id) exited early (code $($proc.ExitCode)), see $srvErr"
-      return 1
+      return 0
     }
   }
   # Nothing healthy after the full window: stop what we spawned rather than leave a
   # half-dead server holding the port for a retry to trip over.
   Log "FATAL cockpit did not serve on $port within $serveWaitSec s (PID $($proc.Id)), stopping it, see $srvErr"
   Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
-  return 1
+  return 0
+}
+
+# Build into $target. The live server, if any, keeps serving its own slot
+# throughout - that is the whole point of the slot split. Returns $true only if
+# the build produced a BUILD_ID.
+# next resolves its project (app/ or pages/) from the CWD, so the build MUST run
+# inside apps\web - not the scheduled task's jarvis-ui root working dir, which
+# has neither and fails "Couldn't find any pages or app directory".
+# Build output goes to the log, not Out-Null, so a failed build is visible. The
+# cross-instance lock is what keeps a second build out.
+function Invoke-Build($target) {
+  $bSw = [Diagnostics.Stopwatch]::StartNew()
+  $prevDist = $env:JARVIS_DIST_DIR
+  $env:JARVIS_DIST_DIR = $target
+  $env:NODE_ENV = 'production'
+  Push-Location $web
+  try { & $script:node $script:next build 2>&1 | Out-File -FilePath $log -Append -Encoding ascii }
+  finally {
+    Pop-Location
+    $env:JARVIS_DIST_DIR = $prevDist
+  }
+  $ok = Test-Path (Join-Path $web "$target\BUILD_ID")
+  if ($ok) { Log "build complete in $([int]$bSw.Elapsed.TotalSeconds)s -> $target" }
+  else { Log "FATAL next build did not produce BUILD_ID in $target" }
+  return $ok
+}
+
+function Invoke-Launch {
+  # Resolve node.exe: PATH first, then the standard Windows install location.
+  $script:node = (Get-Command node.exe -ErrorAction SilentlyContinue).Source
+  if (-not $script:node) { $script:node = 'C:\Program Files\nodejs\node.exe' }
+  # next is hoisted to the jarvis-ui workspace root node_modules.
+  $script:next = Join-Path $root 'node_modules\next\dist\bin\next'
+
+  Log "launch start (node=$script:node, live slot=$script:slot)"
+
+  if (-not (Test-Path $script:node)) { Log "FATAL node.exe not found at $script:node"; return 1 }
+  if (-not (Test-Path $script:next)) { Log "FATAL next bin not found at $script:next"; return 1 }
+
+  $serving = Test-Serving
+  if ($serving -and -not $Force) {
+    # A healthy server short-circuits the boot path, but it must NOT short-circuit
+    # a source change any more: the whole point of slots is that we can rebuild
+    # underneath a live cockpit. So we fall through and evaluate the fingerprint.
+    Log "already serving on $port, checking whether the build is still current"
+  }
+  if ($Force) { Log "-Force: re-evaluating the fingerprint against the live server" }
+
+  $fpSw = [Diagnostics.Stopwatch]::StartNew()
+  $fingerprint = Get-SourceFingerprint
+  $reason = Get-BuildReason $fingerprint
+  Log "source fingerprint $($fingerprint.Substring(0,12)) in $([int]$fpSw.ElapsedMilliseconds) ms"
+
+  # --- nothing to build --------------------------------------------------------
+  if (-not $reason) {
+    if ($script:recordFingerprint) {
+      try { Set-Content -LiteralPath $script:fpPath -Value $fingerprint -Encoding ascii -ErrorAction Stop }
+      catch { Log "WARN could not record fingerprint: $($_.Exception.Message)" }
+      Log "adopted existing build (no fingerprint on record, nothing newer than it)"
+    }
+    Log "build is current, skipping next build"
+    if ($serving) { Log "already serving on $port from $script:slot, nothing to do"; return 0 }
+    Clear-Port
+    if ((Start-Slot $script:slot) -ne 0) { return 0 }
+    return 1
+  }
+
+  # --- a rebuild is needed -----------------------------------------------------
+  Log "rebuilding: $reason"
+
+  # SERVE FIRST. If a complete build exists in the live slot but nothing is
+  # listening, bring the cockpit up on that (slightly stale) build BEFORE
+  # spending minutes on the new one. A stale dashboard beats a dead port, and
+  # the swap below replaces it as soon as the build lands.
+  if (-not $serving -and (Test-Path $script:buildId)) {
+    Clear-Port
+    if ((Start-Slot $script:slot) -ne 0) {
+      $serving = $true
+      Log "serving the existing build while the rebuild runs"
+    }
+  }
+
+  # Where the new build goes. While a server is live we must not write the tree
+  # it is reading, so the build goes to the idle slot. With nothing serving there
+  # is no reader to corrupt, so we rebuild the live slot in place and leave the
+  # pointer where it is - that keeps the no-build cold-boot case from silently
+  # doubling disk.
+  $target = $script:slot
+  if ($serving) { $target = Get-IdleSlot $script:slot }
+  Log "building into $target (cockpit stays up: $serving)"
+
+  # Drop the LIVE slot's generated route types before building the other one.
+  # tsconfig.json globs in every slot's `types/**`, so with two trees on disk the
+  # prod typecheck would also compile the previous build's route types - and a
+  # route deleted since then fails the build with the misleading "File
+  # '.../types/app/api/<route>/route.ts' not found", naming a route that is
+  # perfectly fine. `types/` is a tsc-only artifact; `next start` never reads it,
+  # so the live server keeps serving untouched.
+  if ($target -ne $script:slot) {
+    $liveTypes = Join-Path $web "$($script:slot)\types"
+    if (Test-Path $liveTypes) {
+      try { Remove-Item -LiteralPath $liveTypes -Recurse -Force -ErrorAction Stop }
+      catch { Log "WARN could not clear $($script:slot)\types : $($_.Exception.Message)" }
+    }
+  }
+
+  if (-not (Invoke-Build $target)) {
+    # A failed build must never take a working cockpit down with it.
+    if ($serving) { Log "build failed; leaving the cockpit up on $script:slot"; return 1 }
+    return 1
+  }
+
+  # Written only after BUILD_ID exists - a failed build must not leave a
+  # fingerprint claiming the tree is current.
+  try { Set-Content -LiteralPath (Join-Path $web "$target\SOURCE_FINGERPRINT") -Value $fingerprint -Encoding ascii -ErrorAction Stop }
+  catch { Log "WARN could not record fingerprint: $($_.Exception.Message)" }
+
+  # --- swap --------------------------------------------------------------------
+  $old = $script:slot
+  Clear-Port
+  $pid2 = Start-Slot $target
+  if ($pid2 -eq 0) {
+    # The new build will not serve. Fall back to the slot that was working.
+    if ($target -ne $old) {
+      Log "new slot $target failed to serve, falling back to $old"
+      Clear-Port
+      if ((Start-Slot $old) -ne 0) { return 1 }
+    }
+    return 1
+  }
+
+  # Only now is the new slot the live one. Written after the health probe passed,
+  # so a pointer on disk always names a tree that has actually served.
+  try { Set-Content -LiteralPath $slotPath -Value $target -Encoding ascii -ErrorAction Stop }
+  catch { Log "WARN could not record live slot: $($_.Exception.Message)" }
+  Set-SlotPaths $target
+
+  # Reclaim the old tree (1.3 GB) so steady state stays at one build.
+  if ($target -ne $old) {
+    $oldDir = Join-Path $web $old
+    try {
+      Remove-Item -LiteralPath $oldDir -Recurse -Force -ErrorAction Stop
+      Log "removed superseded slot $old"
+    } catch { Log "WARN could not remove superseded slot $old : $($_.Exception.Message)" }
+  }
+  return 0
 }
 
 # -CheckOnly reports the decision and touches nothing - no lock, no build, no
@@ -318,6 +473,7 @@ if ($CheckOnly) {
   $sw = [Diagnostics.Stopwatch]::StartNew()
   $fingerprint = Get-SourceFingerprint
   $reason = Get-BuildReason $fingerprint
+  Write-Host "live slot   : $script:slot"
   Write-Host "fingerprint : $fingerprint  ($([int]$sw.ElapsedMilliseconds) ms)"
   Write-Host "recorded    : $(if (Test-Path $fpPath) { (Get-Content $fpPath -Raw).Trim() } else { '<none>' })"
   Write-Host "BUILD_ID    : $(if (Test-Path $buildId) { (Get-Content $buildId -Raw).Trim() } else { '<missing>' })"

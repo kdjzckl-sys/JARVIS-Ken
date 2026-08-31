@@ -23,9 +23,21 @@ import path from "node:path";
  * this to a NODE_ENV check: `next build` runs with NODE_ENV=production and
  * `next dev` sets development, but so do other phases, and the phase constant
  * is the value Next itself keys on.
+ *
+ * JARVIS_DIST_DIR overrides the PROD tree only, and exists for one caller:
+ * install/cockpit-launch.ps1, which keeps two prod build slots so it can build
+ * a new one while the live cockpit keeps serving the old one (see the slot
+ * comment there). Because both `next build` and `next start` read it from the
+ * same place, the tree that was built and the tree that is served cannot
+ * disagree. Dev is checked FIRST and deliberately ignores it — a stray
+ * JARVIS_DIST_DIR in the environment must never redirect `next dev` onto a
+ * prod slot and clobber a build the cockpit is serving.
  */
 export default function nextConfig(phase: string): NextConfig {
-  const distDir = phase === PHASE_DEVELOPMENT_SERVER ? ".next-dev" : ".next";
+  const distDir =
+    phase === PHASE_DEVELOPMENT_SERVER
+      ? ".next-dev"
+      : process.env.JARVIS_DIST_DIR || ".next";
 
   return {
     distDir,

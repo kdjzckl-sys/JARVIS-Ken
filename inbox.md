@@ -346,3 +346,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-31 09:59] spotter FAILED — API unknown: API Error: Can't reach the API server ΓÇö check your internet or DNS (ENOTFOUND)
 [2026-08-31 09:59] mercedes FAILED — API unknown: API Error: Can't reach the API server ΓÇö check your internet or DNS (ENOTFOUND)
 [2026-08-31 10:05] bmw FAILED — API unknown: API Error: Can't reach the API server ΓÇö check your internet or DNS (ENOTFOUND)
+[2026-08-31 10:41] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-08-31.md (turns=10, cost=$0.7389)
