@@ -87,8 +87,12 @@ const serverHttp = http.createServer(async (req, res) => {
     const days = Math.round((tok.expires_in ?? 0) / 86400);
     console.log("\n✅ Access token (valid ~" + days + " days):\n");
     console.log(tok.access_token + "\n");
-    console.log("Set it for headless use, then close+reopen your terminal:\n");
-    console.log(`   setx LINKEDIN_ACCESS_TOKEN "${tok.access_token}"\n`);
+    console.log("Store it as a Windows user env var. Run this and PASTE the token at the");
+    console.log("prompt — do not put it on the command line: PSReadLine writes your command");
+    console.log("history to disk in plaintext, and `setx` also truncates past 1024 chars.\n");
+    console.log('   [Environment]::SetEnvironmentVariable("LINKEDIN_ACCESS_TOKEN", (Read-Host "token"), "User")\n');
+    console.log("Then close + reopen the terminal, and restart Claude Code / Cursor so the");
+    console.log("MCP servers respawn with it.\n");
     console.log("Re-run this helper when it expires (~" + days + " days).\n");
     serverHttp.close();
     process.exit(0);
@@ -99,4 +103,15 @@ const serverHttp = http.createServer(async (req, res) => {
   }
 });
 
-serverHttp.listen(PORT);
+serverHttp.on("error", (e) => {
+  if (e?.code === "EADDRINUSE") {
+    console.error(`\nPort ${PORT} is already in use — close whatever is holding it and re-run.`);
+  } else {
+    console.error("\nLocal callback server failed:", e?.message ?? e);
+  }
+  process.exit(1);
+});
+
+// Bind loopback only: the redirect is http://localhost:8910/callback, so there is no
+// reason to accept the OAuth code from anywhere else on the network.
+serverHttp.listen(PORT, "127.0.0.1");

@@ -88,6 +88,7 @@ export function PipelineBoard({
   onScript,
   interactive = true,
   phoneByCompany,
+  enrichedPhones,
   perLead,
   channelFilter,
   onReply,
@@ -100,6 +101,8 @@ export function PipelineBoard({
   onScript?: (deal: Deal) => void;
   interactive?: boolean;
   phoneByCompany?: Record<string, { phone: string; confidence: string }>;
+  /** bosch's sidecar, keyed by lead id — the same join the dial queue makes. */
+  enrichedPhones?: Record<string, { phone: string; confidence: string }>;
   /** dyno per-lead verdicts (Auctus) — drives the cards' dots + routed chips. */
   perLead?: Record<string, LeadVerdict>;
   /** Active channel-band filter: dims cards not routed to this channel. */
@@ -123,7 +126,14 @@ export function PipelineBoard({
     if (d.channels?.phone) {
       return { phone: d.channels.phone, confidence: fromJoin?.confidence ?? "" };
     }
-    return fromJoin ?? null;
+    if (fromJoin) return fromJoin;
+    // Last: bosch's sidecar, keyed by id. deals.json is never written by
+    // enrichment, so this read is the only path from a harvested number to
+    // this card — and to `hasPhone`, which decides where the card sorts. The
+    // dial queue has always made this join; the board did not, which is why a
+    // handful of leads sat at the bottom of a column here and near the top of
+    // the call list. Same data, same order, both screens.
+    return enrichedPhones?.[d.id] ?? null;
   }
 
   // "Has a phone" for the sort — exactly what the card resolves, so a "no phone"

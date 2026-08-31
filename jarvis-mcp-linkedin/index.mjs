@@ -29,9 +29,22 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import { readFile, stat } from "node:fs/promises";
 
-const TOKEN = process.env.LINKEDIN_ACCESS_TOKEN ?? "";
-const ALLOW_POST = process.env.LINKEDIN_ALLOW_POST === "1";
+// A missing var can reach us as the literal "${LINKEDIN_ACCESS_TOKEN}": .mcp.json
+// interpolates, and an unresolved placeholder is passed through unexpanded. That is
+// non-empty, so it sails past the guards below and LinkedIn answers with an opaque
+// 401 instead of us saying "not configured". Treat a placeholder as unset.
+const isUnset = (v) => !v || (v.startsWith("${") && v.endsWith("}"));
+
+const rawToken = process.env.LINKEDIN_ACCESS_TOKEN ?? "";
+const rawAllowPost = process.env.LINKEDIN_ALLOW_POST ?? "";
+
+const TOKEN = isUnset(rawToken) ? "" : rawToken;
+// Belt and braces on the send gate: a placeholder never equals "1", so this already
+// failed safe — now it does so by construction rather than by coincidence.
+const ALLOW_POST = !isUnset(rawAllowPost) && rawAllowPost === "1";
 const API = "https://api.linkedin.com";
+// The upload PUT carries the bearer, so the host it goes to is a trust boundary.
+const LINKEDIN_HOST_SUFFIX = ".linkedin.com";
 
 if (!TOKEN) {
   console.error(
@@ -42,11 +55,11 @@ if (!TOKEN) {
 
 // ── REST helper ───────────────────────────────────────────────────────────────
 
-async function li(method, path, { body, headers, raw } = {}) {
+async function li(method, path, { body, headers, raw, timeoutMs = 30000 } = {}) {
   if (!TOKEN) return { ok: false, error: "LINKEDIN_ACCESS_TOKEN is not configured on the server." };
   const url = path.startsWith("http") ? path : API + path;
   const ctrl = new AbortController();
-  const timeout = setTimeout(() => ctrl.abort(), 30000);
+  const timeout = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
     const res = await fetch(url, {
       method,
@@ -68,7 +81,9 @@ async function li(method, path, { body, headers, raw } = {}) {
     }
     return { ok: true, data: json, headers: res.headers };
   } catch (e) {
-    if (e?.name === "AbortError") return { ok: false, error: "LinkedIn request timed out." };
+    if (e?.name === "AbortError") {
+      return { ok: false, error: `LinkedIn request timed out after ${Math.round(timeoutMs / 1000)}s.` };
+    }
     return { ok: false, error: `LinkedIn request failed: ${e?.message ?? "unknown"}` };
   } finally {
     clearTimeout(timeout);
@@ -188,9 +203,29 @@ server.tool(
     if (!uploadUrl || !asset) return asText({ error: "registerUpload returned no uploadUrl/asset." });
 
     // 2. upload the bytes (PUT binary to the returned URL)
+    // LinkedIn requires the bearer on this PUT, and the destination comes from the
+    // API response — so pin it. Never send the posting credential to a host we were
+    // merely told to use.
+    let uploadHost;
+    try {
+      uploadHost = new URL(uploadUrl).hostname;
+    } catch {
+      return asText({ error: "registerUpload returned an unparseable uploadUrl." });
+    }
+    if (uploadHost !== "linkedin.com" && !uploadHost.endsWith(LINKEDIN_HOST_SUFFIX)) {
+      return asText({ error: `refusing to upload: uploadUrl host is ${uploadHost}, not a linkedin.com host.` });
+    }
+
     const bytes = await readFile(video_path);
-    const up = await li("PUT", uploadUrl, { raw: true, body: bytes, headers: { "Content-Type": "application/octet-stream" } });
-    if (!up.ok) return asText({ error: `media upload failed: ${up.error}` });
+    // Video bytes need a real budget. The 30s default aborts mid-upload on any
+    // realistic reel and orphans the asset registered in step 1.
+    const up = await li("PUT", uploadUrl, {
+      raw: true,
+      body: bytes,
+      headers: { "Content-Type": "application/octet-stream" },
+      timeoutMs: 10 * 60 * 1000,
+    });
+    if (!up.ok) return asText({ error: `media upload failed: ${up.error}`, asset });
 
     // 3. create the VIDEO share
     const body = ugcBody({

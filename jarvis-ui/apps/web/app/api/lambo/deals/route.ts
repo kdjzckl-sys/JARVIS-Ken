@@ -8,6 +8,7 @@ import {
 } from "@/lib/deals";
 import { ingestBmwLeads } from "@/lib/bmwIngest";
 import { isPipelineKey } from "@/config/pipelines";
+import { readEnrichment } from "@/lib/enrichment";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +26,14 @@ export const dynamic = "force-dynamic";
  * of deals.json, so running them concurrently would let two writers clobber each
  * other (last-write-wins would drop a restore) — precisely in the post-rebuild
  * moment when all three need to apply at once. Serial keeps every restore.
+ *
+ * `enrichedPhones` rides ALONGSIDE the deals, never merged into them — bosch's
+ * sidecar must not become a write to deals.json (see lib/enrichment.ts). The
+ * board needs it because it decides card order partly on "does this lead have a
+ * number," and without the join a lead whose only phone bosch harvested looked
+ * phone-less and sank to the bottom of its tier — while the dial queue, which
+ * DOES read the sidecar, ranked the same lead correctly. That single missing
+ * join was the last thing making the board and the handset disagree.
  */
 export async function GET(req: Request) {
   await ingestBmwLeads().catch(() => {}); // never let intake break the read
@@ -38,7 +47,33 @@ export async function GET(req: Request) {
     if (!isPipelineKey(pipeline)) {
       return NextResponse.json({ ok: false, error: `unknown pipeline "${pipeline}"` }, { status: 400 });
     }
-    return NextResponse.json({ ok: true, pipelines: { [pipeline]: await readDealsWithActivity(pipeline) } });
+    return NextResponse.json({
+      ok: true,
+      pipelines: { [pipeline]: await readDealsWithActivity(pipeline) },
+      enrichedPhones: await enrichedPhoneMap(),
+    });
   }
-  return NextResponse.json({ ok: true, pipelines: await readAllDeals() });
+  return NextResponse.json({
+    ok: true,
+    pipelines: await readAllDeals(),
+    enrichedPhones: await enrichedPhoneMap(),
+  });
+}
+
+/**
+ * lead id -> the number bosch harvested, for leads deals.json has none for.
+ * Same acceptance rule as the dial queue (lib/enrichment.ts decides what is
+ * good enough to route); this route only reshapes it for the wire.
+ */
+async function enrichedPhoneMap(): Promise<Record<string, { phone: string; confidence: string }>> {
+  try {
+    const enriched = await readEnrichment();
+    const out: Record<string, { phone: string; confidence: string }> = {};
+    for (const [id, e] of enriched) {
+      if (e.phone) out[id] = { phone: e.phone.value, confidence: e.phone.confidence };
+    }
+    return out;
+  } catch {
+    return {}; // the board still works without it; it just ranks as it used to
+  }
 }

@@ -37,10 +37,13 @@ $env:LINKEDIN_CLIENT_SECRET="<client secret>"
 node get-token.mjs
 ```
 Open the printed URL, sign in as yourself, approve. The helper captures the
-redirect, exchanges the code, and prints your token + a `setx` command:
+redirect, exchanges the code, and prints your token. Store it by PASTING it at a
+prompt — never on the command line, where PSReadLine persists it to your history
+file in plaintext:
 
 ```powershell
-setx LINKEDIN_ACCESS_TOKEN "<token>"   # then close + reopen the terminal
+[Environment]::SetEnvironmentVariable("LINKEDIN_ACCESS_TOKEN", (Read-Host "token"), "User")
+# then close + reopen the terminal, and restart Claude Code / Cursor
 ```
 
 LinkedIn member tokens last ~60 days. Re-run `get-token.mjs` to refresh.

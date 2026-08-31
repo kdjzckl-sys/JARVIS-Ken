@@ -68,6 +68,16 @@ export function PipelineClient({ initial }: { initial: Store }) {
   const [phoneByCompany, setPhoneByCompany] = useState<
     Record<string, { phone: string; confidence: string }>
   >({});
+  /**
+   * bosch's harvested numbers, keyed by lead id — the same join the dial queue
+   * makes. Without it a lead whose only phone came from enrichment looked
+   * phone-less here and sank to the bottom of its priority tier, while the
+   * handset ranked it correctly. Keyed by ID, unlike `phoneByCompany` which is
+   * a fuzzy company-name join from the BMW CSVs.
+   */
+  const [enrichedPhones, setEnrichedPhones] = useState<
+    Record<string, { phone: string; confidence: string }>
+  >({});
   // Outbound engine state (Auctus only): dyno's routing snapshot + per-lead
   // verdicts + cruise deliverability, merged into the header strip + the cards.
   const [outbound, setOutbound] = useState<OutboundReport | null>(null);
@@ -161,7 +171,11 @@ export function PipelineClient({ initial }: { initial: Store }) {
       try {
         const res = await fetch("/api/lambo/deals", { cache: "no-store" });
         if (!res.ok) return;
-        const data = (await res.json()) as { pipelines?: Store };
+        const data = (await res.json()) as {
+          pipelines?: Store;
+          enrichedPhones?: Record<string, { phone: string; confidence: string }>;
+        };
+        if (!cancelled && data.enrichedPhones) setEnrichedPhones(data.enrichedPhones);
         if (!cancelled && data.pipelines && !busy.current && !editing) {
           // Skip the merge when the board hasn't changed — preserves deal object
           // identity so memoized cards don't re-render on an idle poll.
@@ -510,6 +524,7 @@ export function PipelineClient({ initial }: { initial: Store }) {
             onScript={setScripting}
             interactive
             phoneByCompany={isAuctus ? phoneByCompany : undefined}
+            enrichedPhones={isAuctus ? enrichedPhones : undefined}
             perLead={isAuctus ? outbound?.perLead : undefined}
             channelFilter={isAuctus ? channelFilter : null}
             onReply={isAuctus ? handleReply : undefined}
