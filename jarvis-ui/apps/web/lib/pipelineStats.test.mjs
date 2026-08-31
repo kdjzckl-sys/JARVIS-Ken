@@ -7,7 +7,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { pipelineStats, stageTotals } from "./pipelineStats.mjs";
+import { pipelineStats, stageTotals, fmtMoney } from "./pipelineStats.mjs";
 
 const CONFIG = {
   stages: [
@@ -168,4 +168,39 @@ test("LIVE: open equals the sum of the non-terminal column totals, minus disqual
     cols - dq,
     "open must be the columns minus the disqualified cards they still render",
   );
+});
+
+test("fmtMoney: one presentation for a sum, shared by the board and the handset", () => {
+  // The bug this pins: $1,285,000 of open pipeline read as `$1.3M` on the phone
+  // and `$1285k` in three places on the board. Four formatters, one number —
+  // and past four digits of thousands the unit stops carrying its weight.
+  assert.equal(fmtMoney(1_285_000), "$1.3M");
+  assert.equal(fmtMoney(1_000_000), "$1.0M");
+  assert.equal(fmtMoney(999_499), "$999k", "just under a million stays in k");
+  assert.equal(fmtMoney(25_000), "$25k");
+  assert.equal(fmtMoney(850), "$850", "below a thousand is shown whole");
+});
+
+test("fmtMoney: an empty book is $0, never NaN or $undefined", () => {
+  assert.equal(fmtMoney(0), "$0");
+  assert.equal(fmtMoney(null), "$0");
+  assert.equal(fmtMoney(undefined), "$0");
+  assert.equal(fmtMoney(NaN), "$0");
+});
+
+test("LIVE: the board and the handset print the SAME string for the pipeline", () => {
+  // Both surfaces feed pipelineAcv through this one function, so the check is
+  // that the live number survives it identically — the divergence was never in
+  // the arithmetic, it was in the two ways of saying the answer.
+  let raw;
+  try {
+    raw = JSON.parse(
+      readFileSync(new URL("../../../../areas/auctus/lambo/deals.json", import.meta.url), "utf8"),
+    );
+  } catch {
+    return;
+  }
+  const acv = pipelineStats(raw, CONFIG, TODAY).pipelineAcv;
+  assert.ok(acv > 0, "the live book has open pipeline value");
+  assert.match(fmtMoney(acv), /^\$[\d.]+[kM]$/, "renders as a compact k/M figure");
 });

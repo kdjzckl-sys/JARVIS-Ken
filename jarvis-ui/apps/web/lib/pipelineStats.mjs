@@ -92,3 +92,30 @@ export function pipelineStats(file, config, today) {
     total: deals.length,
   };
 }
+
+/**
+ * AGGREGATE money, formatted ONE way.
+ *
+ * The same $1,285,000 of open pipeline was reading as `$1.3M` on the handset
+ * and `$1285k` in three separate places on the board — four formatters, one
+ * number. That is the identical failure this lane keeps producing (two clocks
+ * in one timestamp, two "today" counters, two comparators): not a wrong value,
+ * just a second definition of how to say it, so the two screens look like they
+ * are quoting different figures when they are quoting the same one.
+ *
+ * `$1285k` is also simply worse to read — past four digits of thousands the
+ * unit stops carrying its weight, which is why the phone had already switched
+ * to M and the board had not.
+ *
+ * Deliberately NOT used for a single deal's ACV: a card shows the exact figure
+ * (`$25,000`) because a specific number is the point there. This is for sums.
+ *
+ * @param {number} n
+ * @returns {string}
+ */
+export function fmtMoney(n) {
+  if (!n || Number.isNaN(n)) return "$0";
+  if (n >= 1_000_000) return `$${(n / 1_000_000).toFixed(1)}M`;
+  if (n >= 1000) return `$${Math.round(n / 1000)}k`;
+  return `$${Math.round(n)}`;
+}

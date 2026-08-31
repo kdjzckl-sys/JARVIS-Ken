@@ -18,7 +18,7 @@ import {
   type PipelineKey,
   type Priority,
 } from "@/config/pipelines";
-import { pipelineStats } from "@/lib/pipelineStats.mjs";
+import { fmtMoney, pipelineStats } from "@/lib/pipelineStats.mjs";
 import type { OutboundReport } from "@/lib/outbound";
 import type { DeliverabilityReport } from "@/lib/deliverability";
 import { cockpitFetch } from "@/lib/cockpitFetch";
@@ -487,7 +487,7 @@ export function PipelineClient({ initial }: { initial: Store }) {
           ) : null}
           {stats.pipelineAcv > 0 ? (
             <span className="tabular-nums text-[var(--text-dim)]">
-              ${(stats.pipelineAcv / 1000).toFixed(0)}k pipeline
+              {fmtMoney(stats.pipelineAcv)} pipeline
             </span>
           ) : null}
           <button

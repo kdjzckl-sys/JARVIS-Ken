@@ -35,6 +35,7 @@ import { useScripts } from "./useScript";
 import { HourCoach, useDialStats } from "./HourCoach";
 import { useDialPulse, type StageCount, type WindowState } from "./useDialPulse";
 import { viewCounts } from "@/lib/dialCounts.mjs";
+import { fmtMoney } from "@/lib/pipelineStats.mjs";
 
 interface Handoff {
   id: string;
@@ -444,11 +445,11 @@ export default function PhoneDialer() {
             {book.pipelineAcv > 0 && (
               <span className="whitespace-nowrap text-slate-500">
                 {/* $1330k is four glyphs of noise on a 390px screen — and this
-                    row is the one that has to fit without scrolling. */}
+                    row is the one that has to fit without scrolling. The board
+                    now uses this same formatter, so the two screens can no
+                    longer say $1.3M and $1285k about the identical sum. */}
                 <span className="font-semibold text-emerald-300">
-                  {book.pipelineAcv >= 1_000_000
-                    ? `$${(book.pipelineAcv / 1_000_000).toFixed(1)}M`
-                    : `$${Math.round(book.pipelineAcv / 1000)}k`}
+                  {fmtMoney(book.pipelineAcv)}
                 </span>{" "}
                 pipeline
               </span>

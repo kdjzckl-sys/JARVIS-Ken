@@ -46,3 +46,14 @@ export declare function pipelineStats(
   config: { stages: ReadonlyArray<{ key: string; terminal?: unknown }> },
   today: string,
 ): PipelineStats;
+
+/**
+ * Compact money for a SUM — `$1.3M` / `$25k` / `$850` / `$0`.
+ *
+ * Accepts null/undefined/NaN because every caller reads it off an aggregate
+ * that can legitimately be absent on an empty book, and `$undefined` on a
+ * header is a worse failure than a `$0` that is honestly zero.
+ *
+ * Not for a single deal's ACV — a card shows the exact figure.
+ */
+export declare function fmtMoney(n: number | null | undefined): string;
