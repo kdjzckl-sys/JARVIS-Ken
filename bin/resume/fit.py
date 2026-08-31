@@ -72,11 +72,16 @@ def ink_extent(pdf):
     import pypdfium2 as p
     from PIL import ImageChops
     doc = p.PdfDocument(pdf)
-    page = doc[0]
-    img = page.render(scale=1.0).to_pil().convert("L")
-    box = ImageChops.invert(img).getbbox()
-    dpi = img.height / (page.get_height() / 72.0)
-    return ((box[3] if box else 0) / dpi, page.get_height() / 72.0)
+    try:
+        page = doc[0]
+        img = page.render(scale=1.0).to_pil().convert("L")
+        box = ImageChops.invert(img).getbbox()
+        dpi = img.height / (page.get_height() / 72.0)
+        return ((box[3] if box else 0) / dpi, page.get_height() / 72.0)
+    finally:
+        # Must close, or the handle stays open and Word's next export of the same
+        # path dies with "This file is in use by another application or user."
+        doc.close()
 
 
 def fit_one(name, build, word):
