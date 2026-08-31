@@ -488,10 +488,25 @@ export default function PhoneDialer() {
         </p>
       ) : (
         <ul className="divide-y divide-slate-900">
-          {filtered.slice(0, visible).map((lead) => {
+          {filtered.slice(0, visible).map((lead, i, shown) => {
             const isDone = Boolean(done[lead.id]);
             const isOpen = openId === lead.id;
             const isDesk = deskId === lead.id;
+            /*
+              Stage heading at each block boundary.
+
+              The queue is grouped by stage (see buildQueue) so this list IS the
+              board read column by column. Without the heading it reads as one
+              continuous ranking, which is the thing the board never claims:
+              Sourced #1 does not outrank Contacted #1, they are separate
+              columns. The heading is what makes "same order as the pipeline"
+              legible instead of just true.
+
+              Suppressed while searching — search cuts across stages, so a
+              heading there would label a block that is not a block.
+            */
+            const newBlock = !counts.searching && (i === 0 || shown[i - 1].stage !== lead.stage);
+            const label = stageRows.find((r) => r.key === lead.stage)?.label ?? lead.stage;
             return (
               <li
                 key={lead.id}
@@ -500,6 +515,14 @@ export default function PhoneDialer() {
                 }}
                 className={`${isDesk ? "bg-emerald-500/5" : ""} ${isDone ? "opacity-45" : ""}`}
               >
+                {newBlock && (
+                  <div className="sticky top-0 z-10 border-y border-slate-800 bg-slate-900/95 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400 backdrop-blur">
+                    {label}
+                    <span className="ml-1.5 font-normal normal-case tracking-normal text-slate-600">
+                      · same order as the {label} column
+                    </span>
+                  </div>
+                )}
                 <div className="flex items-stretch gap-2 px-3 py-2">
                   <button
                     onClick={() => {
