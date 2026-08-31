@@ -30,3 +30,4 @@
 - 2026-08-24 10:59 | [audit mode] Mini-audit (Wire 2): the attack class 'lost-update / check-then-act | slug: audit-mode-mini-audit-wire-2-the-attack-class-lo
 - 2026-08-25 16:32 | [audit mode] Mini-audit (Wire 2): the attack class 'regression tests that cannot | slug: audit-mode-mini-audit-wire-2-the-attack-class-re
 - 2026-08-27 11:16 | [audit mode] Mini-audit (Wire 2): the attack class 'schema-code-drift-startup-as | slug: audit-mode-mini-audit-wire-2-the-attack-class-sc
+- 2026-08-31 11:11 | [audit mode] Mini-audit (Wire 2): the attack class 'layered rate limits sized ag | slug: audit-mode-mini-audit-wire-2-the-attack-class-la
