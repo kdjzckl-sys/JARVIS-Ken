@@ -94,27 +94,33 @@ $providerKeys = @{
     gemini   = @('GOOGLE_API_KEY', 'GEMINI_API_KEY')
 }
 
-# KEY REACHABILITY GATE. Hermes resolves a profile's key from that profile's own
-# .env (falling back to the hermes root .env) - and the keys are NOT uniform
-# across profiles. Measured 2026-08-30: only 4 profiles hold a Mistral key and 5
-# hold a Google key, while 14 hold an NVIDIA one. So a ranking that moves bmw to
-# Gemini or ultron to Mistral points a seat at a provider it cannot authenticate
-# against, and the repin turns a dead model into a dead key - same silence, new
-# cause. Refuse the seat instead, and name the file that needs the line.
+# KEY REACHABILITY GATE. The keys are NOT uniform across profiles. Measured
+# 2026-08-30: only 4 profiles held a Mistral key and 5 a Google key, while 14
+# held an NVIDIA one. So a ranking that moves bmw to Gemini or ultron to Mistral
+# points a seat at a provider it cannot authenticate against, and the repin turns
+# a dead model into a dead key - same silence, new cause. Refuse the seat
+# instead, and name the file that needs the line.
+#
+# THE PROFILE .ENV IS THE ONLY SOURCE. The first version of this gate also
+# accepted the hermes ROOT .env as a fallback, on the documented belief that
+# Hermes layers root under profile. It does not, for a profiled run:
+# `hermes --profile <name>` sets HERMES_HOME to the PROFILE directory, and
+# hermes_cli/env_loader.load_hermes_dotenv() then reads <HERMES_HOME>/.env - i.e.
+# the profile's own file - as the user env. %LOCALAPPDATA%\hermes\.env is never
+# opened. Proven 2026-08-30 by binding GOOGLE_API_KEY in the root and running the
+# fleet: ultron still raised "Provider 'gemini' is set in config.yaml but no API
+# key was found", and kenny exited with ZERO OUTPUT and status 0 - the silent
+# shape that reads as a working agent producing nothing. The root fallback made
+# this gate pass 11 seats it should have refused.
 function Test-KeyReachable {
     param([string]$Agent, [string]$Provider)
     $names = $providerKeys[$Provider]
     if (-not $names) { return $false }
-    $files = @(
-        (Join-Path $profileRoot "$Agent\.env"),
-        (Join-Path $env:LOCALAPPDATA 'hermes\.env')
-    )
-    foreach ($f in $files) {
-        if (-not (Test-Path $f)) { continue }
-        foreach ($line in (Get-Content $f -ErrorAction SilentlyContinue)) {
-            foreach ($n in $names) {
-                if ($line -match "^\s*(?:export\s+)?$n\s*=\s*\S") { return $true }
-            }
+    $f = Join-Path $profileRoot "$Agent\.env"
+    if (-not (Test-Path $f)) { return $false }
+    foreach ($line in (Get-Content $f -ErrorAction SilentlyContinue)) {
+        foreach ($n in $names) {
+            if ($line -match "^\s*(?:export\s+)?$n\s*=\s*\S") { return $true }
         }
     }
     return $false
@@ -153,7 +159,7 @@ foreach ($agent in $prop.seats.PSObject.Properties.Name) {
         $need = ($providerKeys[$provider] -join ' or ')
         $failed += [pscustomobject]@{
             agent = $agent
-            why   = "cannot reach a $provider key - add $need to $profileRoot\$agent\.env (or the hermes root .env), then re-run"
+            why   = "cannot reach a $provider key - add $need to $profileRoot\$agent\.env - the PROFILE file, not the hermes root .env, which a profiled run never reads"
         }
         continue
     }

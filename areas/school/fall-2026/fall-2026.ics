@@ -93,10 +93,10 @@ DTEND;TZID=America/New_York:20260901T134500
 RRULE:FREQ=WEEKLY;BYDAY=TU,TH;UNTIL=20261210T235959Z
 EXDATE;TZID=America/New_York:20261013T123000,20261126T123000
 SUMMARY:ECON1403 — Principles of Economics II (Macroeconomics)
-LOCATION:Fahy Hall 2
-DESCRIPTION:Billy (Edner) Bataille <edner.bataille@shu.edu>\nOffice hours: 
- TU/TH 11:00-12:15 (also by appointment)\n28 meetings. Break days already e
- xcluded.
+LOCATION:FH-2 (Fahy Hall 2)
+DESCRIPTION:Edner (Billy) Bataille <edner.bataille@shu.edu>\nOffice hours: 
+ Tue/Thu 11:00-12:15 (also by appointment)\n28 meetings. Break days already
+  excluded.
 TRANSP:OPAQUE
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -114,7 +114,7 @@ DESCRIPTION:Due time assumed 23:59 — the syllabus prints no clock time.\n
  Late policy: Work submitted >7 days past due takes an automatic 25-point d
  eduction\; a minimum 15 points is deducted from any late work.\nAI policy:
   PROHIBITED in any form - any AI use on any graded work is a code-of-condu
- ct violation.
+ ct violation. Penalty is an F in the course.
 TRANSP:OPAQUE
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -132,7 +132,7 @@ DESCRIPTION:Due time assumed 23:59 — the syllabus prints no clock time.\n
  Late policy: Work submitted >7 days past due takes an automatic 25-point d
  eduction\; a minimum 15 points is deducted from any late work.\nAI policy:
   PROHIBITED in any form - any AI use on any graded work is a code-of-condu
- ct violation.
+ ct violation. Penalty is an F in the course.
 TRANSP:OPAQUE
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -146,11 +146,11 @@ DTSTAMP:20260830T000000Z
 DTSTART;TZID=America/New_York:20260924T123000
 DTEND;TZID=America/New_York:20260924T134500
 SUMMARY:ECON1403: Quiz #1 - Ch. 2 & 3 (75 pts)
-LOCATION:Fahy Hall 2
+LOCATION:FH-2 (Fahy Hall 2)
 DESCRIPTION:Taken in class.\nLate policy: Work submitted >7 days past due t
  akes an automatic 25-point deduction\; a minimum 15 points is deducted fro
  m any late work.\nAI policy: PROHIBITED in any form - any AI use on any gr
- aded work is a code-of-conduct violation.
+ aded work is a code-of-conduct violation. Penalty is an F in the course.
 TRANSP:OPAQUE
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -168,7 +168,7 @@ DESCRIPTION:Due time assumed 23:59 — the syllabus prints no clock time.\n
  Late policy: Work submitted >7 days past due takes an automatic 25-point d
  eduction\; a minimum 15 points is deducted from any late work.\nAI policy:
   PROHIBITED in any form - any AI use on any graded work is a code-of-condu
- ct violation.
+ ct violation. Penalty is an F in the course.
 TRANSP:OPAQUE
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -182,11 +182,11 @@ DTSTAMP:20260830T000000Z
 DTSTART;TZID=America/New_York:20261027T123000
 DTEND;TZID=America/New_York:20261027T134500
 SUMMARY:ECON1403: Quiz #2 - Ch. 2\, 3 & 4 (75 pts)
-LOCATION:Fahy Hall 2
+LOCATION:FH-2 (Fahy Hall 2)
 DESCRIPTION:Taken in class.\nLate policy: Work submitted >7 days past due t
  akes an automatic 25-point deduction\; a minimum 15 points is deducted fro
  m any late work.\nAI policy: PROHIBITED in any form - any AI use on any gr
- aded work is a code-of-conduct violation.
+ aded work is a code-of-conduct violation. Penalty is an F in the course.
 TRANSP:OPAQUE
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -204,7 +204,7 @@ DESCRIPTION:Due time assumed 23:59 — the syllabus prints no clock time.\n
  Late policy: Work submitted >7 days past due takes an automatic 25-point d
  eduction\; a minimum 15 points is deducted from any late work.\nAI policy:
   PROHIBITED in any form - any AI use on any graded work is a code-of-condu
- ct violation.
+ ct violation. Penalty is an F in the course.
 TRANSP:OPAQUE
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -223,7 +223,7 @@ DESCRIPTION:Due time assumed 23:59 — the syllabus prints no clock time.\n
  Late policy: Work submitted >7 days past due takes an automatic 25-point d
  eduction\; a minimum 15 points is deducted from any late work.\nAI policy:
   PROHIBITED in any form - any AI use on any graded work is a code-of-condu
- ct violation.
+ ct violation. Penalty is an F in the course.
 TRANSP:OPAQUE
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -242,7 +242,7 @@ DESCRIPTION:Due time assumed 23:59 — the syllabus prints no clock time.\n
  Late policy: Work submitted >7 days past due takes an automatic 25-point d
  eduction\; a minimum 15 points is deducted from any late work.\nAI policy:
   PROHIBITED in any form - any AI use on any graded work is a code-of-condu
- ct violation.
+ ct violation. Penalty is an F in the course.
 TRANSP:OPAQUE
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -256,11 +256,11 @@ DTSTAMP:20260830T000000Z
 DTSTART;TZID=America/New_York:20261117T123000
 DTEND;TZID=America/New_York:20261117T134500
 SUMMARY:ECON1403: Midterm Exam - Ch. 3\, 4 & 5 (150 pts)
-LOCATION:Fahy Hall 2
+LOCATION:FH-2 (Fahy Hall 2)
 DESCRIPTION:Taken in class.\nLate policy: Work submitted >7 days past due t
  akes an automatic 25-point deduction\; a minimum 15 points is deducted fro
  m any late work.\nAI policy: PROHIBITED in any form - any AI use on any gr
- aded work is a code-of-conduct violation.
+ aded work is a code-of-conduct violation. Penalty is an F in the course.
 TRANSP:OPAQUE
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -278,7 +278,7 @@ DESCRIPTION:Due time assumed 23:59 — the syllabus prints no clock time.\n
  Late policy: Work submitted >7 days past due takes an automatic 25-point d
  eduction\; a minimum 15 points is deducted from any late work.\nAI policy:
   PROHIBITED in any form - any AI use on any graded work is a code-of-condu
- ct violation.
+ ct violation. Penalty is an F in the course.
 TRANSP:OPAQUE
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -296,7 +296,7 @@ DESCRIPTION:Due time assumed 23:59 — the syllabus prints no clock time.\n
  Late policy: Work submitted >7 days past due takes an automatic 25-point d
  eduction\; a minimum 15 points is deducted from any late work.\nAI policy:
   PROHIBITED in any form - any AI use on any graded work is a code-of-condu
- ct violation.
+ ct violation. Penalty is an F in the course.
 TRANSP:OPAQUE
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -314,7 +314,7 @@ DESCRIPTION:Due time assumed 23:59 — the syllabus prints no clock time.\n
  Late policy: Work submitted >7 days past due takes an automatic 25-point d
  eduction\; a minimum 15 points is deducted from any late work.\nAI policy:
   PROHIBITED in any form - any AI use on any graded work is a code-of-condu
- ct violation.
+ ct violation. Penalty is an F in the course.
 TRANSP:OPAQUE
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -332,7 +332,7 @@ DESCRIPTION:Due time assumed 23:59 — the syllabus prints no clock time.\n
  Late policy: Work submitted >7 days past due takes an automatic 25-point d
  eduction\; a minimum 15 points is deducted from any late work.\nAI policy:
   PROHIBITED in any form - any AI use on any graded work is a code-of-condu
- ct violation.
+ ct violation. Penalty is an F in the course.
 TRANSP:OPAQUE
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -345,23 +345,20 @@ UID:econ-final-a@fall2026.jarvis.local
 DTSTAMP:20260830T000000Z
 DTSTART;TZID=America/New_York:20261216T122000
 DTEND;TZID=America/New_York:20261216T142000
-SUMMARY:[TENTATIVE] ECON1403: FINAL (candidate A) - Ch. 10\, 12\, 13\, 14 &
-  AI (150 pts)
-DESCRIPTION:Wednesday Dec 16. SHU exam grid\, THURSDAY row for classes begi
- nning between 12:00 and 12:50 -> Dec 16\, Period 3. (Exam dates do not mat
- ch class weekdays - Dec 16 is a Wednesday.) The grid publishes no daytime 
- rule for twice-weekly TR courses\, so both this and candidate B are live. 
- Confirm with the instructor or the registrar\, then delete the loser and r
- e-run.\nLate policy: Work submitted >7 days past due takes an automatic 25
- -point deduction\; a minimum 15 points is deducted from any late work.\nAI
-  policy: PROHIBITED in any form - any AI use on any graded work is a code-
- of-conduct violation.
+SUMMARY:[TENTATIVE] ECON1403: FINAL (slot A) - Ch. 10\, 12\, 13\, 14 & AI (
+ 150 pts)
+DESCRIPTION:Wed Dec 16\, Period 3. Grid: THURSDAY row\, band 12:00-12:50. C
+ ompeting slot B below - SHU publishes no daytime TR tie-breaker.\nLate pol
+ icy: Work submitted >7 days past due takes an automatic 25-point deduction
+ \; a minimum 15 points is deducted from any late work.\nAI policy: PROHIBI
+ TED in any form - any AI use on any graded work is a code-of-conduct viola
+ tion. Penalty is an F in the course.
 TRANSP:OPAQUE
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT7200M
-DESCRIPTION:[TENTATIVE] ECON1403: FINAL (candidate A) - Ch. 10\, 12\, 13\, 
- 14 & AI (150 pts)
+DESCRIPTION:[TENTATIVE] ECON1403: FINAL (slot A) - Ch. 10\, 12\, 13\, 14 & 
+ AI (150 pts)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -369,42 +366,32 @@ UID:econ-final-b@fall2026.jarvis.local
 DTSTAMP:20260830T000000Z
 DTSTART;TZID=America/New_York:20261218T080000
 DTEND;TZID=America/New_York:20261218T100000
-SUMMARY:[TENTATIVE] ECON1403: FINAL (candidate B) - Ch. 10\, 12\, 13\, 14 &
-  AI (150 pts)
-DESCRIPTION:Friday Dec 18. Same grid\, TUESDAY row for classes beginning be
- tween 12:00 and 12:50 -> Dec 18\, Period 1. (Dec 18 is a Friday.)\nLate po
- licy: Work submitted >7 days past due takes an automatic 25-point deductio
- n\; a minimum 15 points is deducted from any late work.\nAI policy: PROHIB
- ITED in any form - any AI use on any graded work is a code-of-conduct viol
- ation.
+SUMMARY:[TENTATIVE] ECON1403: FINAL (slot B) - Ch. 10\, 12\, 13\, 14 & AI (
+ 150 pts)
+DESCRIPTION:Fri Dec 18\, Period 1. Grid: TUESDAY row\, band 12:00-12:50. Co
+ mpeting slot A above.\nLate policy: Work submitted >7 days past due takes 
+ an automatic 25-point deduction\; a minimum 15 points is deducted from any
+  late work.\nAI policy: PROHIBITED in any form - any AI use on any graded 
+ work is a code-of-conduct violation. Penalty is an F in the course.
 TRANSP:OPAQUE
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT7200M
-DESCRIPTION:[TENTATIVE] ECON1403: FINAL (candidate B) - Ch. 10\, 12\, 13\, 
- 14 & AI (150 pts)
+DESCRIPTION:[TENTATIVE] ECON1403: FINAL (slot B) - Ch. 10\, 12\, 13\, 14 & 
+ AI (150 pts)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:BITM2701-class@fall2026.jarvis.local
+UID:BITM2701-AM-class@fall2026.jarvis.local
 DTSTAMP:20260830T000000Z
-DTSTART;TZID=America/New_York:20260901T170000
-DTEND;TZID=America/New_York:20260901T193000
-RRULE:FREQ=WEEKLY;BYDAY=TU;UNTIL=20261208T235959Z
-EXDATE;TZID=America/New_York:20261013T170000
+DTSTART;TZID=America/New_York:20260901T140000
+DTEND;TZID=America/New_York:20260901T151500
+RRULE:FREQ=WEEKLY;BYDAY=TU,TH;UNTIL=20261210T235959Z
+EXDATE;TZID=America/New_York:20261013T140000,20261126T140000
 SUMMARY:BITM2701 — Management Information Systems
-DESCRIPTION:Sung Shim\, Ph.D. <sung.shim@shu.edu>\nOffice hours: TU/TH 12:5
- 0-13:50 (also by appointment)\n14 meetings. Break days already excluded.\n
- ROOM UNKNOWN — not printed in the syllabus.\n\nSession plan:\n  wk  1  2
- 026-09-01  Introduction to the course\; Introduction to information system
- s\n  wk  2  2026-09-08  Excel\n  wk  3  2026-09-15  Excel\n  wk  4  2026-0
- 9-22  Excel\n  wk  5  2026-09-29  Excel\n  wk  6  2026-10-06  Exam 1 (Exce
- l)\; Introduction to database management\n  wk  7  2026-10-20  Access\n  w
- k  8  2026-10-27  Access\n  wk  9  2026-11-03  Access\n  wk 10  2026-11-10
-   Exam 2 (Access)\; Tableau\n  wk 11  2026-11-17  Tableau\n  wk 12  2026-1
- 1-24  Computer hardware and software\; Data communications and Internet\n 
-  wk 13  2026-12-01  Applications of information systems\n  wk 14  2026-12-
- 08  Information security and ethical issues
+LOCATION:JH-141 (Jubilee Hall 141)
+DESCRIPTION:Sung Shim\, Ph.D. <sung.shim@shu.edu>\nOffice hours: Tue/Thu 12
+ :50-13:50 (also by appointment)\n28 meetings. Break days already excluded.
 TRANSP:OPAQUE
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -413,56 +400,195 @@ DESCRIPTION:BITM2701 — Management Information Systems
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:bitm-final@fall2026.jarvis.local
+UID:bitm-final-a@fall2026.jarvis.local
 DTSTAMP:20260830T000000Z
-DTSTART;TZID=America/New_York:20261222T170000
-DTEND;TZID=America/New_York:20261222T190000
-SUMMARY:BITM2701: Exam 3 (IS Concepts) - FINAL (20 pts)
-DESCRIPTION:SHU rule for once-a-week courses: final exam is given during th
- e regular class period within Dec 16-22. The only Tuesday in that window i
- s Dec 22\; evening exams begin at the course start time and run no longer 
- than two hours. This is week 15 of the syllabus grid.\nLate policy: -20% p
- er day\; nothing accepted after 3 days late or once the solution is posted
-  to Canvas (recorded zero).
+DTSTART;TZID=America/New_York:20261222T080000
+DTEND;TZID=America/New_York:20261222T100000
+SUMMARY:[TENTATIVE] BITM2701: Exam 3 (IS Concepts) - FINAL (slot A) (20 pts
+ )
+DESCRIPTION:Tue Dec 22\, Period 1. Grid: THURSDAY row\, band 2:00-2:50. The
+  DATE is certain - both the Tuesday and Thursday rows land on Dec 22 - onl
+ y the period is open. Competing slot B below.\nLate policy: -20% per day\;
+  nothing accepted after 3 days late or once the solution is posted to Canv
+ as (recorded zero).
 TRANSP:OPAQUE
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT7200M
-DESCRIPTION:BITM2701: Exam 3 (IS Concepts) - FINAL (20 pts)
+DESCRIPTION:[TENTATIVE] BITM2701: Exam 3 (IS Concepts) - FINAL (slot A) (20
+  pts)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:BITM2701-wk6@fall2026.jarvis.local
+UID:bitm-final-b@fall2026.jarvis.local
 DTSTAMP:20260830T000000Z
-DTSTART;TZID=America/New_York:20261006T170000
-DTEND;TZID=America/New_York:20261006T193000
-SUMMARY:[TENTATIVE] BITM2701 week 6: Exam 1 (Excel)\; Introduction to datab
- ase management
-DESCRIPTION:Session 6 of 15\, resolved to the 6th real meeting date. The sy
- llabus prints no dates and calls the pace "temporary" — confirm on Canva
- s before relying on this.
+DTSTART;TZID=America/New_York:20261222T143000
+DTEND;TZID=America/New_York:20261222T163000
+SUMMARY:[TENTATIVE] BITM2701: Exam 3 (IS Concepts) - FINAL (slot B) (20 pts
+ )
+DESCRIPTION:Tue Dec 22\, Period 4. Grid: TUESDAY row\, band 2:00-2:50. Same
+  date as slot A\; only the period differs.\nLate policy: -20% per day\; no
+ thing accepted after 3 days late or once the solution is posted to Canvas 
+ (recorded zero).
 TRANSP:OPAQUE
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT7200M
+DESCRIPTION:[TENTATIVE] BITM2701: Exam 3 (IS Concepts) - FINAL (slot B) (20
+  pts)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:BITM2701-AM-wk6@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;VALUE=DATE:20261005
+DTEND;VALUE=DATE:20261012
+SUMMARY:[TENTATIVE] BITM2701 week 6: Exam 1 (Excel)\; Introduction to datab
+ ase management
+DESCRIPTION:No meeting date could be resolved for this week — placed on t
+ he calendar-week span instead.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10080M
 DESCRIPTION:[TENTATIVE] BITM2701 week 6: Exam 1 (Excel)\; Introduction to d
  atabase management
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:BITM2701-wk10@fall2026.jarvis.local
+UID:BITM2701-AM-wk10@fall2026.jarvis.local
 DTSTAMP:20260830T000000Z
-DTSTART;TZID=America/New_York:20261110T170000
-DTEND;TZID=America/New_York:20261110T193000
+DTSTART;VALUE=DATE:20261102
+DTEND;VALUE=DATE:20261109
 SUMMARY:[TENTATIVE] BITM2701 week 10: Exam 2 (Access)\; Tableau
-DESCRIPTION:Session 10 of 15\, resolved to the 10th real meeting date. The 
- syllabus prints no dates and calls the pace "temporary" — confirm on Can
- vas before relying on this.
+DESCRIPTION:No meeting date could be resolved for this week — placed on t
+ he calendar-week span instead.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10080M
+DESCRIPTION:[TENTATIVE] BITM2701 week 10: Exam 2 (Access)\; Tableau
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:MATH2511-AA-class@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;TZID=America/New_York:20260831T110000
+DTEND;TZID=America/New_York:20260831T121500
+RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR;UNTIL=20261214T235959Z
+EXDATE;TZID=America/New_York:20261012T110000,20261127T110000
+SUMMARY:MATH2511 — Calculus III
+LOCATION:CH-64
+DESCRIPTION:Kristi Luttrell\n44 meetings. Break days already excluded.\nNO 
+ SYLLABUS ON FILE — graded dates unknown for this course.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:MATH2511 — Calculus III
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:math-final-a@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;TZID=America/New_York:20261222T101000
+DTEND;TZID=America/New_York:20261222T121000
+SUMMARY:[TENTATIVE] MATH2511: FINAL (slot A - primary)
+DESCRIPTION:Tue Dec 22\, Period 2. Grid: MONDAY row\, band 11:00-11:50. Tak
+ en as primary because Monday is the first meeting day - a convention\, not
+  a printed rule. An MWF course appears in all three weekday grids: the Wed
+ nesday row gives Mon Dec 21\, Period 1 (8:00-10:00am) and the Friday row g
+ ives Thu Dec 17\, Period 4 (2:30-4:30pm). Confirm with the instructor.
 TRANSP:OPAQUE
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT7200M
-DESCRIPTION:[TENTATIVE] BITM2701 week 10: Exam 2 (Access)\; Tableau
+DESCRIPTION:[TENTATIVE] MATH2511: FINAL (slot A - primary)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:PHIL1125-NC-class@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;TZID=America/New_York:20260901T170000
+DTEND;TZID=America/New_York:20260901T193000
+RRULE:FREQ=WEEKLY;BYDAY=TU;UNTIL=20261208T235959Z
+EXDATE;TZID=America/New_York:20261013T170000
+SUMMARY:PHIL1125 — Business Ethics
+LOCATION:FH-108 (Fahy Hall 108)
+DESCRIPTION:Daniel Wagnon\n14 meetings. Break days already excluded.\nNO SY
+ LLABUS ON FILE — graded dates unknown for this course.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:PHIL1125 — Business Ethics
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:phil-final@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;TZID=America/New_York:20261222T170000
+DTEND;TZID=America/New_York:20261222T190000
+SUMMARY:PHIL1125: FINAL
+DESCRIPTION:Tue Dec 22\, 5:00-7:00pm. UNAMBIGUOUS: SHU rule for once-a-week
+  courses is that the final is given in the regular class period inside Dec
+  16-22\, and evening exams begin at the course start time and run no longe
+ r than two hours. Dec 22 is the only Tuesday in the window. This is the on
+ e final on the schedule that is not a guess.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT7200M
+DESCRIPTION:PHIL1125: FINAL
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:PHYS1001-BB-class@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;TZID=America/New_York:20260831T140000
+DTEND;TZID=America/New_York:20260831T151500
+RRULE:FREQ=WEEKLY;BYDAY=MO,WE;UNTIL=20261214T235959Z
+EXDATE;TZID=America/New_York:20261012T140000
+SUMMARY:PHYS1001 — Introduction to Physical Science
+LOCATION:CH-65
+DESCRIPTION:Weining Wang\n30 meetings. Break days already excluded.\nNO SYL
+ LABUS ON FILE — graded dates unknown for this course.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:PHYS1001 — Introduction to Physical Science
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:phys-final-a@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;TZID=America/New_York:20261217T080000
+DTEND;TZID=America/New_York:20261217T100000
+SUMMARY:[TENTATIVE] PHYS1001: FINAL (slot A)
+DESCRIPTION:Thu Dec 17\, Period 1. Grid: MONDAY row\, band 2:00-2:50. Compe
+ ting slot B below - SHU publishes no daytime MW tie-breaker (the Wednesday
+ -evening rule covers 4:30pm-or-later starts only).
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT7200M
+DESCRIPTION:[TENTATIVE] PHYS1001: FINAL (slot A)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:phys-final-b@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;TZID=America/New_York:20261218T143000
+DTEND;TZID=America/New_York:20261218T163000
+SUMMARY:[TENTATIVE] PHYS1001: FINAL (slot B)
+DESCRIPTION:Fri Dec 18\, Period 4. Grid: WEDNESDAY row\, band 2:00-2:50. Co
+ mpeting slot A above.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT7200M
+DESCRIPTION:[TENTATIVE] PHYS1001: FINAL (slot B)
 END:VALARM
 END:VEVENT
 END:VCALENDAR

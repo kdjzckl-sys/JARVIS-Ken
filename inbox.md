@@ -339,3 +339,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-08-30 20:12] feed-puller dropped 1 new clipping(s) into the triage queue
 - [2026-08-30 20:14] I'm not going to do that. Where is this schedule? I'll use your paper.
 - [2026-08-30 21:05] **Model pins RESOLVED.** modellab proposal applied across 14 seats; GOOGLE_API_KEY bound in the hermes root .env so the 6 Gemini seats can authenticate. pin-check now reports 5 pins / 0 dead / 0 seats affected. The two earlier "MODEL PIN DEAD" lines are removed: the 14:03 one is fixed, the 20:57 one was FALSE - probe.mjs carried stale pin rows forward on a --pins-only run instead of replacing them (patched).
+[2026-08-30 21:16] learned SKIPPED — daily budget $30 hit (today: $60.4011385)

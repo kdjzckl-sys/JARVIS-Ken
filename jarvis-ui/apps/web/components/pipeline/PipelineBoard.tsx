@@ -101,6 +101,7 @@ export function PipelineBoard({
   phoneByCompany,
   enrichedPhones,
   callAttempts,
+  dialableByStage,
   perLead,
   channelFilter,
   onReply,
@@ -117,6 +118,14 @@ export function PipelineBoard({
   enrichedPhones?: Record<string, { phone: string; confidence: string }>;
   /** lead id -> logged call attempts, from the same log the dial lane reads. */
   callAttempts?: Record<string, number>;
+  /**
+   * stage key -> how many of that column can be DIALED right now, from
+   * /api/dial/stages. The column count and this differ by 334 across the two
+   * cold stages, 302 of which is leads with no phone number at all. Both are
+   * shown in the header, and the handset shows the identical pair, so neither
+   * screen can look like it is under-reporting the other.
+   */
+  dialableByStage?: Record<string, number>;
   /** dyno per-lead verdicts (Auctus) — drives the cards' dots + routed chips. */
   perLead?: Record<string, LeadVerdict>;
   /** Active channel-band filter: dims cards not routed to this channel. */
@@ -175,6 +184,7 @@ export function PipelineBoard({
       {config.stages.map((stage, stageIdx) => {
         const col = dealsIn(stage.key);
         const acvSum = col.reduce((s, d) => s + (d.acv || 0), 0);
+        const dialable = dialableByStage?.[stage.key];
         const isOver = overStage === stage.key;
         // Outbound zone = the first two stages (Sourced, Contacted) when dyno
         // data is present; Replied is where lambo takes over.
@@ -239,6 +249,17 @@ export function PipelineBoard({
               </span>
               <span className="text-[10px] tabular-nums text-[var(--text-faint)]">
                 {col.length}
+                {/* Dialable-now, beside the column count and never instead of
+                    it. Same pair the handset's stage chip shows. */}
+                {dialable !== undefined && dialable !== col.length ? (
+                  <span
+                    className="text-emerald-400/70"
+                    title={`${dialable} of these ${col.length} can be dialed now — the rest have no number, are enterprise targets, or share a switchboard with a higher-ranked lead`}
+                  >
+                    {" · "}
+                    {dialable} dialable
+                  </span>
+                ) : null}
                 {acvSum > 0 ? ` · $${(acvSum / 1000).toFixed(acvSum >= 10000 ? 0 : 1)}k` : ""}
               </span>
             </div>

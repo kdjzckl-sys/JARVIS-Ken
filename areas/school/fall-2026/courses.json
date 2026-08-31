@@ -1,7 +1,8 @@
 {
-  "_comment": "Source of truth for the Fall 2026 course calendar. Every date carries a `confidence`: confirmed = printed in a syllabus or on the registrar calendar; tentative = derived, needs a human check. build-calendar.mjs reads ONLY this file. Edit here, never edit the .ics.",
-  "version": 1,
+  "_comment": "Source of truth for the Fall 2026 course calendar. Every date carries a `confidence`: confirmed = printed in a syllabus, on the registrar calendar, or read off the PirateNet schedule; tentative = derived, needs a human check. build-calendar.mjs reads ONLY this file. Edit here, never edit the .ics.",
+  "version": 3,
   "generated_from": [
+    "PirateNet / Banner detailed schedule, read 2026-08-30 - AUTHORITATIVE for meeting times, rooms and sections",
     "Downloads/Syllabus Macro Econ 1403 AF Fall 2026.docx",
     "Downloads/BITM2701_Course Syllabus.pdf",
     "https://www.shu.edu/academics/academic-calendar.html (fetched 2026-08-30)",
@@ -9,7 +10,7 @@
   ],
   "timezone": "America/New_York",
   "default_due_time": "23:59",
-  "_due_time_note": "Both syllabi say due Sunday <date> with no clock time. 23:59 local is an ASSUMPTION, not a quoted deadline.",
+  "_due_time_note": "The syllabi say due Sunday <date> with no clock time. 23:59 local is an ASSUMPTION, not a quoted deadline.",
 
   "registrar": {
     "confidence": "confirmed",
@@ -22,20 +23,18 @@
     "final_exam_period": { "start": "2026-12-16", "end": "2026-12-22" }
   },
 
+  "_exam_grid_note": "SHU maps a course to a final slot by its START-TIME BAND and its meeting weekday. A twice-weekly daytime course (MW, TR) appears in BOTH weekday grids with different answers, and SHU publishes no daytime tie-breaker - the only twice-weekly rule on the page covers 4:30pm-or-later starts. So every MW/TR course below carries two candidate slots. An MWF course appears in three; the Monday row is taken as primary because Monday is the first meeting day, but that is a convention, not a printed rule. Once-a-week courses are unambiguous: the exam is given in the regular class period inside Dec 16-22.",
+
   "courses": [
     {
       "code": "ECON1403",
       "section": "AF",
       "title": "Principles of Economics II (Macroeconomics)",
+      "portal_title": "Princ of Economics II",
       "school": "Stillman School of Business",
-      "instructor": { "name": "Billy (Edner) Bataille", "email": "edner.bataille@shu.edu" },
-      "meeting": {
-        "confidence": "confirmed",
-        "days": ["TU", "TH"],
-        "start": "12:30",
-        "end": "13:45",
-        "location": "Fahy Hall 2"
-      },
+      "instructor": { "name": "Edner (Billy) Bataille", "email": "edner.bataille@shu.edu" },
+      "syllabus": "Downloads/Syllabus Macro Econ 1403 AF Fall 2026.docx",
+      "meeting": { "confidence": "confirmed", "days": ["TU", "TH"], "start": "12:30", "end": "13:45", "location": "FH-2 (Fahy Hall 2)", "source": "PirateNet + syllabus agree" },
       "office_hours": { "days": ["TU", "TH"], "start": "11:00", "end": "12:15", "note": "also by appointment" },
       "grading": {
         "total_points": 1000,
@@ -49,7 +48,7 @@
         ]
       },
       "policies": {
-        "ai_use": "PROHIBITED in any form - any AI use on any graded work is a code-of-conduct violation.",
+        "ai_use": "PROHIBITED in any form - any AI use on any graded work is a code-of-conduct violation. Penalty is an F in the course.",
         "late": "Work submitted >7 days past due takes an automatic 25-point deduction; a minimum 15 points is deducted from any late work.",
         "makeups": "No make-up exams/quizzes and no extra credit."
       },
@@ -67,10 +66,10 @@
         { "id": "econ-hw-ch13", "title": "MyEconLab Ch. 13", "type": "homework", "due": "2026-12-06", "points": 25, "confidence": "confirmed" },
         { "id": "econ-proj2",   "title": "Project - The Business Cycle", "type": "project", "due": "2026-12-08", "points": 150, "confidence": "confirmed" },
         { "id": "econ-hw-ch14", "title": "MyEconLab Ch. 14", "type": "homework", "due": "2026-12-13", "points": 25, "confidence": "confirmed" },
-        { "id": "econ-final-a", "title": "FINAL (candidate A) - Ch. 10, 12, 13, 14 & AI", "type": "exam", "due": "2026-12-16", "start": "12:20", "end": "14:20", "points": 150, "confidence": "tentative",
-          "note": "Wednesday Dec 16. SHU exam grid, THURSDAY row for classes beginning between 12:00 and 12:50 -> Dec 16, Period 3. (Exam dates do not match class weekdays - Dec 16 is a Wednesday.) The grid publishes no daytime rule for twice-weekly TR courses, so both this and candidate B are live. Confirm with the instructor or the registrar, then delete the loser and re-run." },
-        { "id": "econ-final-b", "title": "FINAL (candidate B) - Ch. 10, 12, 13, 14 & AI", "type": "exam", "due": "2026-12-18", "start": "08:00", "end": "10:00", "points": 150, "confidence": "tentative",
-          "note": "Friday Dec 18. Same grid, TUESDAY row for classes beginning between 12:00 and 12:50 -> Dec 18, Period 1. (Dec 18 is a Friday.)" }
+        { "id": "econ-final-a", "title": "FINAL (slot A) - Ch. 10, 12, 13, 14 & AI", "type": "exam", "due": "2026-12-16", "start": "12:20", "end": "14:20", "points": 150, "confidence": "tentative",
+          "note": "Wed Dec 16, Period 3. Grid: THURSDAY row, band 12:00-12:50. Competing slot B below - SHU publishes no daytime TR tie-breaker." },
+        { "id": "econ-final-b", "title": "FINAL (slot B) - Ch. 10, 12, 13, 14 & AI", "type": "exam", "due": "2026-12-18", "start": "08:00", "end": "10:00", "points": 150, "confidence": "tentative",
+          "note": "Fri Dec 18, Period 1. Grid: TUESDAY row, band 12:00-12:50. Competing slot A above." }
       ],
       "topics": [
         { "n": 1,  "topic": "The Economics Problem", "reading": "Ch. 2", "week_hint": 1 },
@@ -80,35 +79,30 @@
         { "n": 5,  "topic": "AI & The Future of the Labor Market (cont.)", "reading": "PPTs on AI", "week_hint": 5 },
         { "n": 6,  "topic": "Measuring GDP & Economic Growth", "reading": "Ch. 4", "week_hint": null },
         { "n": 7,  "topic": "Measuring GDP & Economic Growth (cont.)", "reading": "Ch. 4", "week_hint": null },
-        { "n": 8,  "topic": "Women in the Global Economy", "reading": "PPT on Women in the Economy", "week_hint": 9 },
-        { "n": 9,  "topic": "Women in the Global Economy (cont.)", "reading": "PPT on Women in the Economy", "week_hint": 9 },
-        { "n": 10, "topic": "The Principal Agent & Other Business Problems", "reading": "PPT on Various Problems", "week_hint": 10 },
+        { "n": 8,  "topic": "Women in the Global Economy", "reading": "PPT", "week_hint": 9 },
+        { "n": 9,  "topic": "Women in the Global Economy (cont.)", "reading": "PPT", "week_hint": 9 },
+        { "n": 10, "topic": "The Principal Agent & Other Business Problems", "reading": "PPT", "week_hint": 10 },
         { "n": 11, "topic": "Monitoring Jobs & Inflation", "reading": "Ch. 5", "week_hint": 11 },
-        { "n": 12, "topic": "Globalization: A Contested Concept", "reading": "PPT on Globalization", "week_hint": 12 },
+        { "n": 12, "topic": "Globalization: A Contested Concept", "reading": "PPT", "week_hint": 12 },
         { "n": 13, "topic": "Aggregate Supply & Aggregate Demand, The Business Cycle, Inflation & Deflation", "reading": "Ch. 10", "week_hint": 12 },
         { "n": 14, "topic": "Money, The Price Level & Inflation", "reading": "Ch. 13", "week_hint": 14 },
         { "n": 15, "topic": "Fiscal & Monetary Policy", "reading": "Ch. 12 & 14", "week_hint": 15 }
       ],
-      "_topics_note": "The syllabus table is NOT one row per week. Rows 8+9 both land in week 9 and rows 12+13 both land in week 12 (proven by their own printed dates), so the back half runs roughly one row per CLASS SESSION. Only week_hint values derived from a printed date are filled in; the rest stay null rather than guessed. Topics are not emitted to the .ics."
+      "_topics_note": "The syllabus table is NOT one row per week - rows 8+9 both land in week 9 and rows 12+13 both land in week 12, proven by their own printed dates. Only week hints backed by a printed date are filled in. Topics are not emitted to the .ics."
     },
+
     {
       "code": "BITM2701",
-      "section": null,
+      "section": "AM",
       "title": "Management Information Systems",
+      "portal_title": "Intro to IT Management",
       "school": "Stillman School of Business",
       "instructor": { "name": "Sung Shim, Ph.D.", "email": "sung.shim@shu.edu", "office": "Jubilee Hall 681", "phone": "973-761-9236" },
-      "meeting": {
-        "confidence": "confirmed",
-        "days": ["TU"],
-        "start": "17:00",
-        "end": "19:30",
-        "location": null,
-        "source": "Kenneth, from registration (PirateNet) on 2026-08-30. The syllabus PDF itself contains exactly two clock times - 12:50 pm and 1:50 pm - and both are office hours; it prints no meeting time and no room. Room still unknown."
-      },
-      "schedule_mode": "sessions",
-      "_schedule_mode_note": "week_plan week N maps to the Nth ACTUAL meeting date, not to calendar week N. Once-a-week Tuesday course: 14 in-semester sessions (Fall Break cancels Tue 2026-10-13) plus the final exam slot = the 15 weeks the syllabus lists.",
+      "syllabus": "Downloads/BITM2701_Course Syllabus.pdf",
+      "meeting": { "confidence": "confirmed", "days": ["TU", "TH"], "start": "14:00", "end": "15:15", "location": "JH-141 (Jubilee Hall 141)", "source": "PirateNet. The syllabus PDF prints NO meeting time and NO room - it contains exactly two clock times, 12:50pm and 1:50pm, and both are office hours." },
       "office_hours": { "days": ["TU", "TH"], "start": "12:50", "end": "13:50", "note": "also by appointment" },
-      "_office_hours_note": "CONFLICT: these overlap ECON1403 (TR 12:30-1:45) on BOTH days. Kenneth cannot attend a single posted office hour for this course - by appointment is the only route.",
+      "_office_hours_note": "CONFLICT: overlaps ECON1403 (TR 12:30-1:45) on BOTH days, every week. Kenneth can never attend a posted office hour. Appointment only.",
+      "schedule_mode": "calendar_weeks",
       "grading": {
         "total_points": 100,
         "components": [
@@ -127,8 +121,10 @@
         "grade_gate": "A C or better is the prerequisite for BQUA2811. Finance and Technology majors must earn at least a B."
       },
       "assessments": [
-        { "id": "bitm-final", "title": "Exam 3 (IS Concepts) - FINAL", "type": "exam", "due": "2026-12-22", "start": "17:00", "end": "19:00", "points": 20, "confidence": "confirmed",
-          "note": "SHU rule for once-a-week courses: final exam is given during the regular class period within Dec 16-22. The only Tuesday in that window is Dec 22; evening exams begin at the course start time and run no longer than two hours. This is week 15 of the syllabus grid." }
+        { "id": "bitm-final-a", "title": "Exam 3 (IS Concepts) - FINAL (slot A)", "type": "exam", "due": "2026-12-22", "start": "08:00", "end": "10:00", "points": 20, "confidence": "tentative",
+          "note": "Tue Dec 22, Period 1. Grid: THURSDAY row, band 2:00-2:50. The DATE is certain - both the Tuesday and Thursday rows land on Dec 22 - only the period is open. Competing slot B below." },
+        { "id": "bitm-final-b", "title": "Exam 3 (IS Concepts) - FINAL (slot B)", "type": "exam", "due": "2026-12-22", "start": "14:30", "end": "16:30", "points": 20, "confidence": "tentative",
+          "note": "Tue Dec 22, Period 4. Grid: TUESDAY row, band 2:00-2:50. Same date as slot A; only the period differs." }
       ],
       "week_plan": [
         { "week": 1,  "topic": "Introduction to the course; Introduction to information systems" },
@@ -145,9 +141,59 @@
         { "week": 12, "topic": "Computer hardware and software; Data communications and Internet" },
         { "week": 13, "topic": "Applications of information systems" },
         { "week": 14, "topic": "Information security and ethical issues" },
-        { "week": 15, "topic": "Exam 3 (IS Concepts)", "milestone": true, "assessment_id": "bitm-final" }
+        { "week": 15, "topic": "Exam 3 (IS Concepts) - see the registrar final slot above", "milestone": false }
       ],
-      "_week_plan_note": "The syllabus numbers weeks 1-15 with no dates and calls the pace temporary. With schedule_mode=sessions, week N resolves to the Nth real Tuesday meeting: weeks 1-6 run Sep 1 - Oct 6, Fall Break cancels Tue Oct 13, weeks 7-14 run Oct 20 - Dec 8, and week 15 is the Dec 22 final exam slot. That accounts for all 15 weeks exactly. Still TENTATIVE for weeks 6 and 10 - the instructor calls the pace temporary and may slip an exam - but the arithmetic now closes, which it did not when the weeks were anchored to calendar dates."
+      "_week_plan_note": "Twice-weekly TR course: 28 sessions across exactly 15 calendar weeks (Aug 31 -> Dec 13, last day of classes Dec 14). So syllabus week N = calendar week N, roughly two sessions per week. Exams 1 and 2 are emitted as TENTATIVE all-day week spans - the syllabus prints no dates and calls the pace temporary. Week 15's Exam 3 is the registrar final on Dec 22, not an in-class exam, so it is not double-emitted here."
+    },
+
+    {
+      "code": "MATH2511",
+      "section": "AA",
+      "title": "Calculus III",
+      "portal_title": "Calculus III - Math - Phys Sci",
+      "school": null,
+      "instructor": { "name": "Kristi Luttrell", "email": null },
+      "syllabus": null,
+      "_syllabus_note": "NOT PROVIDED. No graded dates, no grading weights, no policies on file. Drop the syllabus in and this course fills out like the other two.",
+      "meeting": { "confidence": "confirmed", "days": ["MO", "WE", "FR"], "start": "11:00", "end": "12:15", "location": "CH-64", "source": "PirateNet" },
+      "assessments": [
+        { "id": "math-final-a", "title": "FINAL (slot A - primary)", "type": "exam", "due": "2026-12-22", "start": "10:10", "end": "12:10", "confidence": "tentative",
+          "note": "Tue Dec 22, Period 2. Grid: MONDAY row, band 11:00-11:50. Taken as primary because Monday is the first meeting day - a convention, not a printed rule. An MWF course appears in all three weekday grids: the Wednesday row gives Mon Dec 21, Period 1 (8:00-10:00am) and the Friday row gives Thu Dec 17, Period 4 (2:30-4:30pm). Confirm with the instructor." }
+      ]
+    },
+
+    {
+      "code": "PHIL1125",
+      "section": "NC",
+      "title": "Business Ethics",
+      "portal_title": "Business Ethics",
+      "school": null,
+      "instructor": { "name": "Daniel Wagnon", "email": null },
+      "syllabus": null,
+      "_syllabus_note": "NOT PROVIDED. No graded dates, no grading weights, no policies on file.",
+      "meeting": { "confidence": "confirmed", "days": ["TU"], "start": "17:00", "end": "19:30", "location": "FH-108 (Fahy Hall 108)", "source": "PirateNet" },
+      "assessments": [
+        { "id": "phil-final", "title": "FINAL", "type": "exam", "due": "2026-12-22", "start": "17:00", "end": "19:00", "confidence": "confirmed",
+          "note": "Tue Dec 22, 5:00-7:00pm. UNAMBIGUOUS: SHU rule for once-a-week courses is that the final is given in the regular class period inside Dec 16-22, and evening exams begin at the course start time and run no longer than two hours. Dec 22 is the only Tuesday in the window. This is the one final on the schedule that is not a guess." }
+      ]
+    },
+
+    {
+      "code": "PHYS1001",
+      "section": "BB",
+      "title": "Introduction to Physical Science",
+      "portal_title": "Intro to Physical Science",
+      "school": null,
+      "instructor": { "name": "Weining Wang", "email": null },
+      "syllabus": null,
+      "_syllabus_note": "NOT PROVIDED. No graded dates, no grading weights, no policies on file. Also unknown: whether this section carries a separate lab component - the portal row shows no lab.",
+      "meeting": { "confidence": "confirmed", "days": ["MO", "WE"], "start": "14:00", "end": "15:15", "location": "CH-65", "source": "PirateNet" },
+      "assessments": [
+        { "id": "phys-final-a", "title": "FINAL (slot A)", "type": "exam", "due": "2026-12-17", "start": "08:00", "end": "10:00", "confidence": "tentative",
+          "note": "Thu Dec 17, Period 1. Grid: MONDAY row, band 2:00-2:50. Competing slot B below - SHU publishes no daytime MW tie-breaker (the Wednesday-evening rule covers 4:30pm-or-later starts only)." },
+        { "id": "phys-final-b", "title": "FINAL (slot B)", "type": "exam", "due": "2026-12-18", "start": "14:30", "end": "16:30", "confidence": "tentative",
+          "note": "Fri Dec 18, Period 4. Grid: WEDNESDAY row, band 2:00-2:50. Competing slot A above." }
+      ]
     }
   ]
 }

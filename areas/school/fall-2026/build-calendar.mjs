@@ -214,10 +214,14 @@ for (const c of cfg.courses) {
         rrule: `RRULE:FREQ=WEEKLY;BYDAY=${c.meeting.days.join(',')};UNTIL=${dates[dates.length - 1].replace(/-/g, '')}T235959Z`,
         exdates: skipped.map((x) => stampFmt(x, c.meeting.start)),
         description:
-          `${c.instructor.name} <${c.instructor.email}>\n` +
-          `Office hours: ${c.office_hours.days.join('/')} ${c.office_hours.start}-${c.office_hours.end}` +
-          (c.office_hours.note ? ` (${c.office_hours.note})` : '') +
-          `\n${dates.length} meetings. Break days already excluded.` +
+          `${c.instructor.name}${c.instructor.email ? ` <${c.instructor.email}>` : ''}\n` +
+          (c.office_hours
+            ? `Office hours: ${c.office_hours.days.map((x) => DAY_NAMES[x]).join('/')} ${c.office_hours.start}-${c.office_hours.end}` +
+              (c.office_hours.note ? ` (${c.office_hours.note})` : '') +
+              '\n'
+            : '') +
+          `${dates.length} meetings. Break days already excluded.` +
+          (c.syllabus === null ? '\nNO SYLLABUS ON FILE — graded dates unknown for this course.' : '') +
           (c.meeting.location ? '' : '\nROOM UNKNOWN — not printed in the syllabus.') +
           (planLines.length ? `\n\nSession plan:\n${planLines.join('\n')}` : ''),
         alarmMins: 15,
@@ -234,7 +238,7 @@ for (const c of cfg.courses) {
   }
 
   /* assessments */
-  for (const a of c.assessments) {
+  for (const a of c.assessments || []) {
     const tentative = a.confidence !== 'confirmed';
     const inClass = a.in_class && c.meeting;
     let start;
@@ -260,8 +264,8 @@ for (const c of cfg.courses) {
         [
           a.note,
           inClass ? 'Taken in class.' : a.start ? null : `Due time assumed ${cfg.default_due_time} — the syllabus prints no clock time.`,
-          c.policies.late ? `Late policy: ${c.policies.late}` : null,
-          c.policies.ai_use ? `AI policy: ${c.policies.ai_use}` : null,
+          c.policies?.late ? `Late policy: ${c.policies.late}` : null,
+          c.policies?.ai_use ? `AI policy: ${c.policies.ai_use}` : null,
         ]
           .filter(Boolean)
           .join('\n') || undefined,
@@ -386,6 +390,29 @@ out.push('');
 out.push('SAME-DAY LOAD');
 if (!report.sameDay.length) out.push('  none');
 for (const l of report.sameDay) out.push('  ' + l);
+out.push('');
+out.push(`FINALS WEEK (${R.final_exam_period.start} → ${R.final_exam_period.end})`);
+{
+  const fin = report.due.filter((a) => a.due >= R.final_exam_period.start && a.due <= R.final_exam_period.end);
+  const days = [...new Set(fin.map((a) => a.due))].sort();
+  for (const day of days) {
+    const items = fin.filter((a) => a.due === day).sort((x, y) => x.startT.localeCompare(y.startT));
+    const certain = items.filter((i) => !i.tentative);
+    out.push(`  ${day} ${dowName(day)}${items.length > 1 ? `  — ${items.length} candidate slot(s)` : ''}`);
+    for (const i of items) out.push(`      ${i.startT}-${i.endT}  ${i.tentative ? '[T] ' : '[CONFIRMED] '}${i.course}  ${i.title}`);
+    if (certain.length > 1) out.push(`      !! ${certain.length} CONFIRMED exams stacked on this day`);
+  }
+  // which courses could all land on the same day
+  const byCourse = new Map();
+  for (const a of fin) {
+    if (!byCourse.has(a.course)) byCourse.set(a.course, new Set());
+    byCourse.get(a.course).add(a.due);
+  }
+  const pinned = [...byCourse].filter(([, ds]) => ds.size === 1).map(([c, ds]) => `${c}→${[...ds][0]}`);
+  out.push(`  Pinned to a single date: ${pinned.length ? pinned.join(', ') : 'none'}`);
+  const worst = days.map((day) => [day, [...byCourse].filter(([, ds]) => ds.has(day)).length]).sort((a, b) => b[1] - a[1])[0];
+  if (worst) out.push(`  Worst-case pile-up: ${worst[0]} ${dowName(worst[0])} could carry finals from ${worst[1]} of ${byCourse.size} courses.`);
+}
 out.push('');
 out.push('OPEN GAPS — what the calendar still cannot tell you');
 for (const l of report.gaps) out.push('  - ' + l);

@@ -85,6 +85,15 @@ export function PipelineClient({ initial }: { initial: Store }) {
    * coincidence.
    */
   const [callAttempts, setCallAttempts] = useState<Record<string, number>>({});
+  /**
+   * stage key -> dialable-now count, from the dial lane's own endpoint rather
+   * than recomputed here. Recomputing it would put a second copy of the
+   * eligibility rules (no phone / DNC / enterprise / corporate / dead number /
+   * shared switchboard) in the codebase, and the board would drift from the
+   * console the first time one of them changed. A few hundred bytes on a 30s
+   * poll is cheaper than that.
+   */
+  const [dialableByStage, setDialableByStage] = useState<Record<string, number>>({});
   // Outbound engine state (Auctus only): dyno's routing snapshot + per-lead
   // verdicts + cruise deliverability, merged into the header strip + the cards.
   const [outbound, setOutbound] = useState<OutboundReport | null>(null);
@@ -128,6 +137,19 @@ export function PipelineClient({ initial }: { initial: Store }) {
         if (!cancelled) setPhoneByCompany(map);
       } catch {
         // keep last good snapshot
+      }
+      // Dialable-now per stage, from the dial lane itself. Separate try/catch:
+      // the phone join above must not be lost because this one 404s, and the
+      // board is fully usable without it (the header just shows one number).
+      try {
+        const r = await fetch("/api/dial/stages", { cache: "no-store" });
+        if (!r.ok) return;
+        const d = (await r.json()) as { stages?: { key: string; count: number }[] };
+        if (!cancelled && d.stages) {
+          setDialableByStage(Object.fromEntries(d.stages.map((x) => [x.key, x.count])));
+        }
+      } catch {
+        // same — last good snapshot stands
       }
     };
     load();
@@ -535,6 +557,7 @@ export function PipelineClient({ initial }: { initial: Store }) {
             phoneByCompany={isAuctus ? phoneByCompany : undefined}
             enrichedPhones={isAuctus ? enrichedPhones : undefined}
             callAttempts={isAuctus ? callAttempts : undefined}
+            dialableByStage={isAuctus ? dialableByStage : undefined}
             perLead={isAuctus ? outbound?.perLead : undefined}
             channelFilter={isAuctus ? channelFilter : null}
             onReply={isAuctus ? handleReply : undefined}

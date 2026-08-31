@@ -15,10 +15,14 @@
  */
 import http from "node:http";
 import crypto from "node:crypto";
+import { writeFileSync } from "node:fs";
 
 const CLIENT_ID = process.env.LINKEDIN_CLIENT_ID ?? "";
 const CLIENT_SECRET = process.env.LINKEDIN_CLIENT_SECRET ?? "";
 const PORT = 8910;
+// Optional: absolute path to write the token to INSTEAD of printing it. Use this
+// whenever the mint is driven by something that records stdout.
+const TOKEN_OUT = process.env.LINKEDIN_TOKEN_OUT ?? "";
 const REDIRECT = `http://localhost:${PORT}/callback`;
 const SCOPE = "openid profile w_member_social";
 
@@ -85,6 +89,16 @@ const serverHttp = http.createServer(async (req, res) => {
       "<h2>Got it — token captured.</h2><p>Return to the terminal. You can close this tab.</p>",
     );
     const days = Math.round((tok.expires_in ?? 0) / 86400);
+    if (TOKEN_OUT) {
+      // Sink mode: write the token to a file instead of printing it. A token echoed
+      // to a console is a token in whatever records that console. The caller reads
+      // the file, stores it, and deletes it.
+      writeFileSync(TOKEN_OUT, tok.access_token, { mode: 0o600 });
+      console.log("[OK] token captured (valid ~" + days + " days, " +
+        tok.access_token.length + " chars) and written to the sink file. Not printed.");
+      serverHttp.close();
+      process.exit(0);
+    }
     console.log("\n✅ Access token (valid ~" + days + " days):\n");
     console.log(tok.access_token + "\n");
     console.log("Store it as a Windows user env var. Run this and PASTE the token at the");
