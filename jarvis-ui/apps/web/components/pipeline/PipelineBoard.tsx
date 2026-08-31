@@ -52,24 +52,35 @@ function companyKey(name: string): string {
  * to act on a live deal should drive the list over raw buyer-fit.
  */
 /*
- * The comparator itself now lives in lib/leadOrder.mjs, shared with the dial
- * queue. It used to live here alone, which is how the two screens ended up
- * ranking the same book differently: the dialer's own sort never read
- * `priority` at all, so a lead flagged RED on this board sorted like any other
- * on the surface that decides which number gets called. Same tiers, one
- * definition, both screens.
+ * The comparator itself lives in lib/leadOrder.mjs, shared with the dial queue.
+ * It used to live here alone, which is how the two screens ended up ranking the
+ * same book differently: the dialer's own sort never read `priority` at all, so
+ * a lead flagged RED on this board sorted like any other on the surface that
+ * decides which number gets called.
  *
- * `attemptsOf` returns 0 for everything here: the board does not fetch the call
- * log, so the attempts tier is a deliberate no-op and this column's order is
- * unchanged from before the extraction. The qual-led rule also moved into the
- * comparator, keyed on the STAGE rather than on a column index — same two
- * stages (Sourced, Contacted), stated in a way a second caller can't get wrong.
+ * ALL THREE INPUTS ARE NOW THE SAME ON BOTH SURFACES, which is what makes the
+ * orders identical by construction rather than by coincidence:
+ *   - hasPhone     both join bosch's enrichment sidecar (see `phoneFor`)
+ *   - attemptsOf   both read `call` rows from the same append-only log
+ *   - rankOf       the same autoPriorityScore on the same ET day
+ * Each was a real divergence when it was missing here. The last one to fall was
+ * attempts: the one lead in the book with a logged call sat at position 545 on
+ * this board and 641 on the handset, and nothing on either screen said why.
+ *
+ * The qual-led rule also moved into the comparator, keyed on the STAGE rather
+ * than on a column index — same two stages (Sourced, Contacted), stated in a
+ * way a second caller can't get wrong.
  */
-function sortDeals(deals: Deal[], _stageIndex: number, hasPhone: (d: Deal) => boolean): Deal[] {
+function sortDeals(
+  deals: Deal[],
+  _stageIndex: number,
+  hasPhone: (d: Deal) => boolean,
+  attemptsOf: (d: Deal) => number,
+): Deal[] {
   const today = todayStr();
   return sortLeads(deals, {
     hasPhone,
-    attemptsOf: () => 0,
+    attemptsOf,
     rankOf: (d) => autoPriorityScore(d, today),
   });
 }
@@ -89,6 +100,7 @@ export function PipelineBoard({
   interactive = true,
   phoneByCompany,
   enrichedPhones,
+  callAttempts,
   perLead,
   channelFilter,
   onReply,
@@ -103,6 +115,8 @@ export function PipelineBoard({
   phoneByCompany?: Record<string, { phone: string; confidence: string }>;
   /** bosch's sidecar, keyed by lead id — the same join the dial queue makes. */
   enrichedPhones?: Record<string, { phone: string; confidence: string }>;
+  /** lead id -> logged call attempts, from the same log the dial lane reads. */
+  callAttempts?: Record<string, number>;
   /** dyno per-lead verdicts (Auctus) — drives the cards' dots + routed chips. */
   perLead?: Record<string, LeadVerdict>;
   /** Active channel-band filter: dims cards not routed to this channel. */
@@ -142,12 +156,17 @@ export function PipelineBoard({
     return phoneFor(d) !== null;
   }
 
+  function attemptsOf(d: Deal): number {
+    return callAttempts?.[d.id] ?? 0;
+  }
+
   function dealsIn(stageKey: string): Deal[] {
     const idx = config.stages.findIndex((s) => s.key === stageKey);
     return sortDeals(
       deals.filter((d) => d.stage === stageKey),
       idx,
       hasPhone,
+      attemptsOf,
     );
   }
 

@@ -1,0 +1,141 @@
+{
+  "_comment": "Source of truth for the Fall 2026 course calendar. Every date carries a `confidence`: confirmed = printed in a syllabus or on the registrar calendar; tentative = derived, needs a human check. build-calendar.mjs reads ONLY this file. Edit here, never edit the .ics.",
+  "version": 1,
+  "generated_from": [
+    "Downloads/Syllabus Macro Econ 1403 AF Fall 2026.docx",
+    "Downloads/BITM2701_Course Syllabus.pdf",
+    "https://www.shu.edu/academics/academic-calendar.html (fetched 2026-08-30)",
+    "https://www.shu.edu/academics/fall-exam-schedule.html (fetched 2026-08-30)"
+  ],
+  "timezone": "America/New_York",
+  "default_due_time": "23:59",
+  "_due_time_note": "Both syllabi say due Sunday <date> with no clock time. 23:59 local is an ASSUMPTION, not a quoted deadline.",
+
+  "registrar": {
+    "confidence": "confirmed",
+    "classes_begin": "2026-08-31",
+    "add_drop_deadline": "2026-09-08",
+    "fall_break": { "start": "2026-10-12", "end": "2026-10-13" },
+    "thanksgiving_recess": { "start": "2026-11-26", "end": "2026-11-27" },
+    "last_day_of_classes": "2026-12-14",
+    "reading_day": "2026-12-15",
+    "final_exam_period": { "start": "2026-12-16", "end": "2026-12-22" }
+  },
+
+  "courses": [
+    {
+      "code": "ECON1403",
+      "section": "AF",
+      "title": "Principles of Economics II (Macroeconomics)",
+      "school": "Stillman School of Business",
+      "instructor": { "name": "Billy (Edner) Bataille", "email": "edner.bataille@shu.edu" },
+      "meeting": {
+        "confidence": "confirmed",
+        "days": ["TU", "TH"],
+        "start": "12:30",
+        "end": "13:45",
+        "location": "Fahy Hall 2"
+      },
+      "office_hours": { "days": ["TU", "TH"], "start": "11:00", "end": "12:15", "note": "also by appointment" },
+      "grading": {
+        "total_points": 1000,
+        "components": [
+          { "name": "6 MyEconLab homework", "each": 25, "total": 150 },
+          { "name": "2 Quizzes", "each": 75, "total": 150 },
+          { "name": "2 TeachEcoKnowmics blog comments", "each": 50, "total": 100 },
+          { "name": "Midterm exam", "total": 150 },
+          { "name": "Final exam", "total": 150 },
+          { "name": "2 Projects", "each": 150, "total": 300 }
+        ]
+      },
+      "policies": {
+        "ai_use": "PROHIBITED in any form - any AI use on any graded work is a code-of-conduct violation.",
+        "late": "Work submitted >7 days past due takes an automatic 25-point deduction; a minimum 15 points is deducted from any late work.",
+        "makeups": "No make-up exams/quizzes and no extra credit."
+      },
+      "assessments": [
+        { "id": "econ-hw-ch2",  "title": "MyEconLab Ch. 2", "type": "homework", "due": "2026-09-06", "points": 25, "confidence": "confirmed" },
+        { "id": "econ-hw-ch3",  "title": "MyEconLab Ch. 3", "type": "homework", "due": "2026-09-20", "points": 25, "confidence": "confirmed" },
+        { "id": "econ-quiz1",   "title": "Quiz #1 - Ch. 2 & 3", "type": "quiz", "due": "2026-09-24", "in_class": true, "points": 75, "confidence": "confirmed" },
+        { "id": "econ-blog1",   "title": "TeachEcoKnowmics Blog #1", "type": "writing", "due": "2026-10-04", "points": 50, "confidence": "confirmed" },
+        { "id": "econ-quiz2",   "title": "Quiz #2 - Ch. 2, 3 & 4", "type": "quiz", "due": "2026-10-27", "in_class": true, "points": 75, "confidence": "confirmed" },
+        { "id": "econ-blog2",   "title": "TeachEcoKnowmics Blog #2", "type": "writing", "due": "2026-11-01", "points": 50, "confidence": "confirmed" },
+        { "id": "econ-proj1",   "title": "Project - Issues Facing Women in the Global Business World", "type": "project", "due": "2026-11-08", "points": 150, "confidence": "confirmed" },
+        { "id": "econ-hw-ch5",  "title": "MyEconLab Ch. 5", "type": "homework", "due": "2026-11-15", "points": 25, "confidence": "confirmed" },
+        { "id": "econ-midterm", "title": "Midterm Exam - Ch. 3, 4 & 5", "type": "exam", "due": "2026-11-17", "in_class": true, "points": 150, "confidence": "confirmed" },
+        { "id": "econ-hw-ch10", "title": "MyEconLab Ch. 10", "type": "homework", "due": "2026-11-22", "points": 25, "confidence": "confirmed" },
+        { "id": "econ-hw-ch13", "title": "MyEconLab Ch. 13", "type": "homework", "due": "2026-12-06", "points": 25, "confidence": "confirmed" },
+        { "id": "econ-proj2",   "title": "Project - The Business Cycle", "type": "project", "due": "2026-12-08", "points": 150, "confidence": "confirmed" },
+        { "id": "econ-hw-ch14", "title": "MyEconLab Ch. 14", "type": "homework", "due": "2026-12-13", "points": 25, "confidence": "confirmed" },
+        { "id": "econ-final-a", "title": "FINAL (candidate A) - Ch. 10, 12, 13, 14 & AI", "type": "exam", "due": "2026-12-16", "start": "12:20", "end": "14:20", "points": 150, "confidence": "tentative",
+          "note": "SHU exam grid, THURSDAY row for classes beginning between 12:00 and 12:50 -> Dec 16, Period 3. The grid publishes no daytime rule for twice-weekly TR courses, so both this and candidate B are live. Confirm with the instructor or the registrar, then delete the loser and re-run." },
+        { "id": "econ-final-b", "title": "FINAL (candidate B) - Ch. 10, 12, 13, 14 & AI", "type": "exam", "due": "2026-12-18", "start": "08:00", "end": "10:00", "points": 150, "confidence": "tentative",
+          "note": "Same grid, TUESDAY row for classes beginning between 12:00 and 12:50 -> Dec 18, Period 1." }
+      ],
+      "topics": [
+        { "n": 1,  "topic": "The Economics Problem", "reading": "Ch. 2", "week_hint": 1 },
+        { "n": 2,  "topic": "Demand & Supply", "reading": "Ch. 3", "week_hint": null },
+        { "n": 3,  "topic": "Demand & Supply (cont.)", "reading": "Ch. 3", "week_hint": 3 },
+        { "n": 4,  "topic": "AI & The Future of the Labor Market", "reading": "PPTs on AI", "week_hint": 4 },
+        { "n": 5,  "topic": "AI & The Future of the Labor Market (cont.)", "reading": "PPTs on AI", "week_hint": 5 },
+        { "n": 6,  "topic": "Measuring GDP & Economic Growth", "reading": "Ch. 4", "week_hint": null },
+        { "n": 7,  "topic": "Measuring GDP & Economic Growth (cont.)", "reading": "Ch. 4", "week_hint": null },
+        { "n": 8,  "topic": "Women in the Global Economy", "reading": "PPT on Women in the Economy", "week_hint": 9 },
+        { "n": 9,  "topic": "Women in the Global Economy (cont.)", "reading": "PPT on Women in the Economy", "week_hint": 9 },
+        { "n": 10, "topic": "The Principal Agent & Other Business Problems", "reading": "PPT on Various Problems", "week_hint": 10 },
+        { "n": 11, "topic": "Monitoring Jobs & Inflation", "reading": "Ch. 5", "week_hint": 11 },
+        { "n": 12, "topic": "Globalization: A Contested Concept", "reading": "PPT on Globalization", "week_hint": 12 },
+        { "n": 13, "topic": "Aggregate Supply & Aggregate Demand, The Business Cycle, Inflation & Deflation", "reading": "Ch. 10", "week_hint": 12 },
+        { "n": 14, "topic": "Money, The Price Level & Inflation", "reading": "Ch. 13", "week_hint": 14 },
+        { "n": 15, "topic": "Fiscal & Monetary Policy", "reading": "Ch. 12 & 14", "week_hint": 15 }
+      ],
+      "_topics_note": "The syllabus table is NOT one row per week. Rows 8+9 both land in week 9 and rows 12+13 both land in week 12 (proven by their own printed dates), so the back half runs roughly one row per CLASS SESSION. Only week_hint values derived from a printed date are filled in; the rest stay null rather than guessed. Topics are not emitted to the .ics."
+    },
+    {
+      "code": "BITM2701",
+      "section": null,
+      "title": "Management Information Systems",
+      "school": "Stillman School of Business",
+      "instructor": { "name": "Sung Shim, Ph.D.", "email": "sung.shim@shu.edu", "office": "Jubilee Hall 681", "phone": "973-761-9236" },
+      "meeting": null,
+      "_meeting_note": "BLOCKER: the syllabus states no class time and no room. Fill this in with the same shape as ECON1403.meeting and re-run build-calendar.mjs - recurring class blocks then appear automatically. Weak signal only: the instructor holds office hours Tue/Thu 12:50-1:50, so the section probably does NOT meet TR at that hour.",
+      "office_hours": { "days": ["TU", "TH"], "start": "12:50", "end": "13:50", "note": "also by appointment" },
+      "grading": {
+        "total_points": 100,
+        "components": [
+          { "name": "Participation in class discussion", "total": 10 },
+          { "name": "Homework - Excel", "total": 15 },
+          { "name": "Homework - Access", "total": 10 },
+          { "name": "Homework - Tableau", "total": 5 },
+          { "name": "Exam 1 (Excel)", "total": 20 },
+          { "name": "Exam 2 (Access)", "total": 20 },
+          { "name": "Exam 3 (IS Concepts)", "total": 20 }
+        ]
+      },
+      "policies": {
+        "attendance": "Every class required. Up to 4 absences without penalty; each absence beyond that costs 0.5 pt off the total earned.",
+        "late": "-20% per day; nothing accepted after 3 days late or once the solution is posted to Canvas (recorded zero).",
+        "grade_gate": "A C or better is the prerequisite for BQUA2811. Finance and Technology majors must earn at least a B."
+      },
+      "assessments": [],
+      "week_plan": [
+        { "week": 1,  "topic": "Introduction to the course; Introduction to information systems" },
+        { "week": 2,  "topic": "Excel" },
+        { "week": 3,  "topic": "Excel" },
+        { "week": 4,  "topic": "Excel" },
+        { "week": 5,  "topic": "Excel" },
+        { "week": 6,  "topic": "Exam 1 (Excel); Introduction to database management", "milestone": true },
+        { "week": 7,  "topic": "Access" },
+        { "week": 8,  "topic": "Access" },
+        { "week": 9,  "topic": "Access" },
+        { "week": 10, "topic": "Exam 2 (Access); Tableau", "milestone": true },
+        { "week": 11, "topic": "Tableau" },
+        { "week": 12, "topic": "Computer hardware and software; Data communications and Internet" },
+        { "week": 13, "topic": "Applications of information systems" },
+        { "week": 14, "topic": "Information security and ethical issues" },
+        { "week": 15, "topic": "Exam 3 (IS Concepts)", "milestone": true }
+      ],
+      "_week_plan_note": "The syllabus numbers weeks 1-15 with no dates and calls the pace temporary. Weeks are anchored to the registrar first day of classes (2026-08-31), so week N = Aug 31 + 7*(N-1). Fall Break falls in week 7 and eats one or two sessions, so the real pace almost certainly slips behind this grid - every BITM week marker is emitted TENTATIVE."
+    }
+  ]
+}

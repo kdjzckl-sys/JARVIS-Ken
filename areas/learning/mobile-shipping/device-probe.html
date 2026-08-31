@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alt. Ego — device probe</title>
+<!--
+  ON-DEVICE PROBE. Three lane items are blocked on hardware this box does not
+  have, and without an instrument that session becomes exploratory fumbling on
+  a borrowed phone. This answers all of them in one run and emits copyable JSON.
+
+  WHY viewport-fit=cover IS ON THE META TAG: without it, env(safe-area-inset-*)
+  is ZERO on every device, correctly. Probing insets on a page that has not
+  opted into the full screen measures the meta tag, not the WebView. If you fork
+  this page, keep that attribute or the safe-area result is meaningless.
+
+  HOW TO RUN
+    Android : serve this folder and open it in Chrome on the phone, AND run it
+              inside the Capacitor build — the two can disagree, and the
+              Capacitor number is the one that counts.
+    iOS     : Safari, then a Capacitor/TestFlight build. Same reason.
+    Both    : do the KEYBOARD section with the on-screen keyboard, not a
+              hardware one. A paired Bluetooth keyboard reports nothing.
+
+  WHAT THIS CANNOT TELL YOU: whether the app itself is fast. It measures the
+  ENGINE and the recipe. Run the real app afterwards for the app's own numbers.
+-->
+<style>
+  :root { --bg:#0A0914; --fg:#EDEAF7; --dim:#8E8FAB; --ok:#5FD08A; --bad:#FF7A6E; --warn:#E8B84B; --line:#2A2D45; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.5 system-ui,-apple-system,sans-serif;
+         padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  .wrap { padding: 16px; max-width: 720px; margin: 0 auto; }
+  h1 { font-size:18px; margin:0 0 4px; } h2 { font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--warn); margin:26px 0 8px; }
+  .sub { color:var(--dim); font-size:12px; margin-bottom:8px; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  td { padding:7px 4px; border-bottom:1px solid var(--line); vertical-align:top; font-size:13px; }
+  td:first-child { color:var(--dim); width:52%; }
+  .ok{color:var(--ok)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+  button { font:600 12px/1 system-ui; letter-spacing:.12em; text-transform:uppercase; color:var(--bg);
+           background:var(--warn); border:0; border-radius:6px; padding:0 16px; min-height:48px; cursor:pointer; }
+  button.ghost { background:transparent; color:var(--warn); border:1px solid var(--warn); }
+  input { width:100%; min-height:48px; background:#14162E; border:1px solid var(--line); color:var(--fg);
+          border-radius:6px; padding:0 12px; font-size:16px; } /* 16px: anything smaller triggers iOS zoom-on-focus */
+  pre { background:#14162E; border:1px solid var(--line); border-radius:6px; padding:12px; font-size:11px;
+        white-space:pre-wrap; word-break:break-all; max-height:40vh; overflow:auto; }
+  .bar { position:sticky; bottom:0; background:var(--bg); padding:12px 0 calc(12px + env(safe-area-inset-bottom));
+         display:flex; gap:10px; border-top:1px solid var(--line); }
+  #stage { height:150vh; background:linear-gradient(180deg,#151228,#0A0914); position:relative; overflow:hidden; margin-top:8px; }
+  #art { position:absolute; inset:-10% 0; background:
+      radial-gradient(60% 40% at 50% 30%, rgba(157,127,255,.45), transparent 70%),
+      radial-gradient(40% 30% at 30% 70%, rgba(111,226,255,.35), transparent 70%); will-change:transform; }
+  #grain { position:fixed; inset:0; pointer-events:none; opacity:.5; display:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Alt. Ego — device probe</h1>
+  <div class="sub">Answers the three items blocked on hardware. Run in the browser AND in the Capacitor build; they can disagree, and the Capacitor number is the one that counts.</div>
+
+  <h2>1 · Engine</h2>
+  <table id="t-engine"></table>
+
+  <h2>2 · Safe-area insets</h2>
+  <div class="sub">Chromium WebView &lt; 140 reports <b>0px</b> for these — defined and wrong, so an <code>env(x, 0px)</code> fallback never fires. If this device HAS a home indicator or notch and the bottom/top read 0, that is the bug.</div>
+  <table id="t-insets"></table>
+
+  <h2>3 · Keyboard</h2>
+  <div class="sub">Tap the field with the ON-SCREEN keyboard (a Bluetooth keyboard reports nothing), then read the row. The WebView is known to mis-report the bottom inset while the keyboard is up, with a Chromium 144 fix pending.</div>
+  <input id="kb" placeholder="Tap here, then look below">
+  <table id="t-kb"></table>
+
+  <h2>4 · Capabilities</h2>
+  <table id="t-caps"></table>
+
+  <h2>5 · Frame rate</h2>
+  <div class="sub">Scroll the panel below for ~5s per tier. Desktop returns 60fps for every tier, which is the instrument saying wrong hardware — on a real device the tiers should separate.</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+    <button class="ghost" onclick="setTier('plain')">Plain</button>
+    <button class="ghost" onclick="setTier('parallax')">+ Parallax</button>
+    <button class="ghost" onclick="setTier('grain')">+ Grain</button>
+  </div>
+  <table id="t-fps"></table>
+  <div id="stage"><div id="art"></div></div>
+  <canvas id="grain"></canvas>
+
+  <h2>Result</h2>
+  <pre id="out">Run the sections above, then Collect.</pre>
+  <div class="bar">
+    <button onclick="collect()">Collect</button>
+    <button class="ghost" onclick="copyOut()">Copy JSON</button>
+  </div>
+</div>
+
+<script>
+const R = { startedAt: new Date().toISOString() };
+const row = (t, k, v, cls) => { const tr=document.createElement('tr');
+  tr.innerHTML = '<td>'+k+'</td><td class="'+(cls||'')+'">'+v+'</td>'; document.getElementById(t).appendChild(tr); };
+
+/* 1 — engine ------------------------------------------------------------- */
+(function () {
+  const ua = navigator.userAgent;
+  const chrome = (ua.match(/Chrome\/(\d+)/) || [])[1];
+  const wv = /; wv\)/.test(ua);                       // Android WebView marker
+  const ios = /iPhone|iPad|iPod/.test(ua);
+  const safari = (ua.match(/Version\/(\d+)/) || [])[1];
+  R.engine = { ua, chromeMajor: chrome ? +chrome : null, androidWebView: wv, ios,
+               safariMajor: safari ? +safari : null,
+               capacitor: !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()),
+               dpr: devicePixelRatio, screen: screen.width + 'x' + screen.height,
+               viewport: innerWidth + 'x' + innerHeight };
+  row('t-engine','Context', R.engine.capacitor ? 'Capacitor native ✔' : 'plain browser', R.engine.capacitor?'ok':'warn');
+  row('t-engine','Chromium', chrome || '—', chrome && +chrome < 140 ? 'bad' : (chrome?'ok':''));
+  if (chrome && +chrome < 140) row('t-engine','⚠︎','Chromium &lt; 140 — safe-area insets will read 0px','bad');
+  if (chrome && +chrome < 144) row('t-engine','⚠︎','Chromium &lt; 144 — keyboard bottom inset mis-reported','warn');
+  row('t-engine','Android WebView', wv ? 'yes' : 'no');
+  row('t-engine','Safari/WebKit', safari || '—');
+  row('t-engine','Viewport', R.engine.viewport + '  @' + devicePixelRatio + 'x');
+})();
+
+/* 2 — insets ------------------------------------------------------------- */
+function readInsets() {
+  const p = document.createElement('div');
+  p.style.cssText = 'position:fixed;top:0;left:0;width:0;height:0;'
+    + 'padding-top:env(safe-area-inset-top);padding-right:env(safe-area-inset-right);'
+    + 'padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);';
+  document.body.appendChild(p);
+  const cs = getComputedStyle(p);
+  const v = { top: parseFloat(cs.paddingTop), right: parseFloat(cs.paddingRight),
+              bottom: parseFloat(cs.paddingBottom), left: parseFloat(cs.paddingLeft) };
+  p.remove(); return v;
+}
+(function () {
+  const i = readInsets();
+  R.safeArea = i;
+  R.safeArea.allZero = !i.top && !i.right && !i.bottom && !i.left;
+  ['top','right','bottom','left'].forEach(k => row('t-insets', k, i[k] + 'px', i[k] ? 'ok' : 'warn'));
+  row('t-insets','All zero?', R.safeArea.allZero ? 'YES — suspect on a notched/gesture device' : 'no',
+      R.safeArea.allZero ? 'bad' : 'ok');
+  row('t-insets','supports env()', CSS.supports('padding-top','env(safe-area-inset-top)') ? 'yes' : 'NO', '');
+})();
+
+/* 3 — keyboard ----------------------------------------------------------- */
+(function () {
+  const vv = window.visualViewport;
+  R.keyboard = { visualViewportAPI: !!vv, before: null, focused: null, insetWhileOpen: null };
+  row('t-kb','visualViewport API', vv ? 'present' : 'ABSENT', vv ? 'ok' : 'bad');
+  const tr = document.createElement('tr'); tr.innerHTML = '<td>State</td><td id="kbstate">not focused yet</td>';
+  document.getElementById('t-kb').appendChild(tr);
+  const el = document.getElementById('kb');
+  const snap = () => ({ innerHeight, vvHeight: vv ? Math.round(vv.height) : null,
+                        vvOffsetTop: vv ? Math.round(vv.offsetTop) : null, inset: readInsets().bottom });
+  R.keyboard.before = snap();
+  el.addEventListener('focus', () => setTimeout(() => {
+    R.keyboard.focused = snap();
+    const shrank = vv ? (R.keyboard.before.vvHeight - R.keyboard.focused.vvHeight) : null;
+    R.keyboard.visualViewportShrankBy = shrank;
+    R.keyboard.insetWhileOpen = R.keyboard.focused.inset;
+    document.getElementById('kbstate').innerHTML =
+      'visualViewport shrank by <b>' + (shrank == null ? '—' : shrank + 'px') + '</b>'
+      + ' · bottom inset now <b>' + R.keyboard.focused.inset + 'px</b>'
+      + (shrank ? '' : ' — <span class="bad">keyboard did NOT resize the viewport</span>');
+  }, 700));
+})();
+
+/* 4 — capabilities -------------------------------------------------------- */
+(function () {
+  const c = {};
+  c.startViewTransition = typeof document.startViewTransition === 'function';
+  c.viewTransitionName = CSS.supports('view-transition-name','x');
+  c.viewTransitionClass = CSS.supports('view-transition-class','x');
+  c.animationTimelineView = CSS.supports('animation-timeline','view()');
+  c.hasSelector = (()=>{ try { document.querySelector('body:has(div)'); return true; } catch(e){ return false; } })();
+  c.backdropFilter = CSS.supports('backdrop-filter','blur(4px)') || CSS.supports('-webkit-backdrop-filter','blur(4px)');
+  c.envSafeArea = CSS.supports('padding-top','env(safe-area-inset-top)');
+  c.hoverNone = matchMedia('(hover: none)').matches;
+  c.prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  R.capabilities = c;
+  Object.keys(c).forEach(k => row('t-caps', k, c[k] ? 'yes' : 'no', c[k] ? 'ok' : 'warn'));
+})();
+
+/* 5 — frame rate ---------------------------------------------------------- */
+let tier = 'plain', frames = 0, last = 0, fps = [], sampling = false, longTasks = 0, sampleStart = 0;
+R.fps = {};
+try { new PerformanceObserver(l => { if (sampling) for (const e of l.getEntries())
+      if (e.startTime >= sampleStart) longTasks++; }).observe({ entryTypes:['longtask'] }); } catch(e){}
+
+function makeGrain() {
+  const c = document.getElementById('grain'); const n = 64;
+  c.width = n; c.height = n; c.style.width = '100%'; c.style.height = '100%';
+  const x = c.getContext('2d'); const d = x.createImageData(n, n);
+  for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (Math.random() * 40 - 20);
+    d.data[i]=d.data[i+1]=d.data[i+2]=v; d.data[i+3]=26; }
+  x.putImageData(d, 0, 0);
+}
+makeGrain();
+
+function setTier(t) {
+  tier = t;
+  document.getElementById('grain').style.display = (t === 'grain') ? 'block' : 'none';
+  // Sampling opens on the FIRST SCROLL, never on load. Counting long tasks from
+  // page load makes every tier fail identically, which is a verdict, not a
+  // measurement — the harness this replaces failed exactly that way.
+  frames = 0; fps = []; longTasks = 0; sampling = false;
+  document.getElementById('stage').scrollIntoView({ block: 'start' });
+  document.getElementById('t-fps').innerHTML = '';
+  row('t-fps','Tier', t + ' — now scroll the panel for ~5s');
+}
+addEventListener('scroll', () => {
+  if (!sampling) { sampling = true; sampleStart = performance.now(); last = performance.now(); tick(); }
+  if (tier !== 'plain') {
+    const y = window.scrollY;
+    document.getElementById('art').style.transform = 'translate3d(0,' + (y * 0.25) + 'px,0)';
+  }
+}, { passive: true });
+
+function tick() {
+  const now = performance.now(); const dt = now - last; last = now;
+  if (dt > 0) fps.push(1000 / dt);
+  if (fps.length < 400) requestAnimationFrame(tick);
+  else finishTier();
+}
+function finishTier() {
+  sampling = false;
+  const s = fps.slice().sort((a,b)=>a-b);
+  const mean = fps.reduce((a,b)=>a+b,0) / fps.length;
+  const p95 = s[Math.floor(s.length * 0.05)];      // 5th percentile = worst frames
+  R.fps[tier] = { meanFps: +mean.toFixed(1), worst5pctFps: +p95.toFixed(1), longTasks, samples: fps.length };
+  document.getElementById('t-fps').innerHTML = '';
+  row('t-fps','Tier', tier);
+  row('t-fps','Mean fps', mean.toFixed(1), mean > 55 ? 'ok' : mean > 45 ? 'warn' : 'bad');
+  row('t-fps','Worst 5% fps', p95.toFixed(1), p95 > 50 ? 'ok' : p95 > 35 ? 'warn' : 'bad');
+  row('t-fps','Long tasks', longTasks, longTasks === 0 ? 'ok' : 'warn');
+  row('t-fps','Done', 'pick the next tier');
+}
+
+/* collect ----------------------------------------------------------------- */
+function collect() {
+  R.safeAreaFinal = readInsets();
+  R.collectedAt = new Date().toISOString();
+  R.notes = [
+    'Playwright WebKit on Windows already PASSED every capability with zero differences from Chromium (2026-08-30). This run is the real-engine confirmation.',
+    'If safeArea.allZero is true on a notched or gesture-nav device, that is the Chromium<140 bug, not a design choice.',
+    'fps tiers are only meaningful against EACH OTHER on this device. Compare tiers, not absolute numbers across devices.'
+  ];
+  document.getElementById('out').textContent = JSON.stringify(R, null, 2);
+}
+function copyOut() {
+  const t = document.getElementById('out').textContent;
+  navigator.clipboard ? navigator.clipboard.writeText(t).then(()=>alert('Copied'), ()=>alert('Copy failed — select the text'))
+                      : alert('No clipboard API — select the text');
+}
+</script>
+</body>
+</html>

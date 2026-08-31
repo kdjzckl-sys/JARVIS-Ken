@@ -1,0 +1,440 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//JARVIS//Fall 2026 Course Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:SHU Fall 2026
+X-WR-TIMEZONE:America/New_York
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:reg-classes-begin@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;VALUE=DATE:20260831
+DTEND;VALUE=DATE:20260901
+SUMMARY:Classes begin — Fall 2026
+DESCRIPTION:Source: SHU registrar academic calendar (confirmed).
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:reg-add-drop@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;VALUE=DATE:20260908
+DTEND;VALUE=DATE:20260909
+SUMMARY:Add/Drop deadline
+DESCRIPTION:Source: SHU registrar academic calendar (confirmed).
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:reg-fall-break@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;VALUE=DATE:20261012
+DTEND;VALUE=DATE:20261014
+SUMMARY:Fall Break — no classes
+DESCRIPTION:Source: SHU registrar academic calendar (confirmed).
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:reg-thanksgiving@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;VALUE=DATE:20261126
+DTEND;VALUE=DATE:20261128
+SUMMARY:Thanksgiving recess — University closed
+DESCRIPTION:Source: SHU registrar academic calendar (confirmed).
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:reg-last-day@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Last day of classes
+DESCRIPTION:Source: SHU registrar academic calendar (confirmed).
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:reg-reading-day@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Reading day
+DESCRIPTION:Source: SHU registrar academic calendar (confirmed).
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:reg-finals@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261223
+SUMMARY:Final exam period
+DESCRIPTION:Source: SHU registrar academic calendar (confirmed).
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ECON1403-AF-class@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;TZID=America/New_York:20260901T123000
+DTEND;TZID=America/New_York:20260901T134500
+RRULE:FREQ=WEEKLY;BYDAY=TU,TH;UNTIL=20261210T235959Z
+EXDATE;TZID=America/New_York:20261013T123000,20261126T123000
+SUMMARY:ECON1403 — Principles of Economics II (Macroeconomics)
+LOCATION:Fahy Hall 2
+DESCRIPTION:Billy (Edner) Bataille <edner.bataille@shu.edu>\nOffice hours: 
+ TU/TH 11:00-12:15 (also by appointment)\n28 meetings. Break days already e
+ xcluded.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:ECON1403 — Principles of Economics II (Macroeconomics)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:econ-hw-ch2@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;TZID=America/New_York:20260906T232900
+DTEND;TZID=America/New_York:20260906T235900
+SUMMARY:ECON1403: MyEconLab Ch. 2 (25 pts)
+DESCRIPTION:Due time assumed 23:59 — the syllabus prints no clock time.\n
+ Late policy: Work submitted >7 days past due takes an automatic 25-point d
+ eduction\; a minimum 15 points is deducted from any late work.\nAI policy:
+  PROHIBITED in any form - any AI use on any graded work is a code-of-condu
+ ct violation.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT2880M
+DESCRIPTION:ECON1403: MyEconLab Ch. 2 (25 pts)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:econ-hw-ch3@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;TZID=America/New_York:20260920T232900
+DTEND;TZID=America/New_York:20260920T235900
+SUMMARY:ECON1403: MyEconLab Ch. 3 (25 pts)
+DESCRIPTION:Due time assumed 23:59 — the syllabus prints no clock time.\n
+ Late policy: Work submitted >7 days past due takes an automatic 25-point d
+ eduction\; a minimum 15 points is deducted from any late work.\nAI policy:
+  PROHIBITED in any form - any AI use on any graded work is a code-of-condu
+ ct violation.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT2880M
+DESCRIPTION:ECON1403: MyEconLab Ch. 3 (25 pts)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:econ-quiz1@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;TZID=America/New_York:20260924T123000
+DTEND;TZID=America/New_York:20260924T134500
+SUMMARY:ECON1403: Quiz #1 - Ch. 2 & 3 (75 pts)
+LOCATION:Fahy Hall 2
+DESCRIPTION:Taken in class.\nLate policy: Work submitted >7 days past due t
+ akes an automatic 25-point deduction\; a minimum 15 points is deducted fro
+ m any late work.\nAI policy: PROHIBITED in any form - any AI use on any gr
+ aded work is a code-of-conduct violation.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT2880M
+DESCRIPTION:ECON1403: Quiz #1 - Ch. 2 & 3 (75 pts)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:econ-blog1@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;TZID=America/New_York:20261004T232900
+DTEND;TZID=America/New_York:20261004T235900
+SUMMARY:ECON1403: TeachEcoKnowmics Blog #1 (50 pts)
+DESCRIPTION:Due time assumed 23:59 — the syllabus prints no clock time.\n
+ Late policy: Work submitted >7 days past due takes an automatic 25-point d
+ eduction\; a minimum 15 points is deducted from any late work.\nAI policy:
+  PROHIBITED in any form - any AI use on any graded work is a code-of-condu
+ ct violation.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT2880M
+DESCRIPTION:ECON1403: TeachEcoKnowmics Blog #1 (50 pts)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:econ-quiz2@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;TZID=America/New_York:20261027T123000
+DTEND;TZID=America/New_York:20261027T134500
+SUMMARY:ECON1403: Quiz #2 - Ch. 2\, 3 & 4 (75 pts)
+LOCATION:Fahy Hall 2
+DESCRIPTION:Taken in class.\nLate policy: Work submitted >7 days past due t
+ akes an automatic 25-point deduction\; a minimum 15 points is deducted fro
+ m any late work.\nAI policy: PROHIBITED in any form - any AI use on any gr
+ aded work is a code-of-conduct violation.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT2880M
+DESCRIPTION:ECON1403: Quiz #2 - Ch. 2\, 3 & 4 (75 pts)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:econ-blog2@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;TZID=America/New_York:20261101T232900
+DTEND;TZID=America/New_York:20261101T235900
+SUMMARY:ECON1403: TeachEcoKnowmics Blog #2 (50 pts)
+DESCRIPTION:Due time assumed 23:59 — the syllabus prints no clock time.\n
+ Late policy: Work submitted >7 days past due takes an automatic 25-point d
+ eduction\; a minimum 15 points is deducted from any late work.\nAI policy:
+  PROHIBITED in any form - any AI use on any graded work is a code-of-condu
+ ct violation.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT2880M
+DESCRIPTION:ECON1403: TeachEcoKnowmics Blog #2 (50 pts)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:econ-proj1@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;TZID=America/New_York:20261108T232900
+DTEND;TZID=America/New_York:20261108T235900
+SUMMARY:ECON1403: Project - Issues Facing Women in the Global Business Worl
+ d (150 pts)
+DESCRIPTION:Due time assumed 23:59 — the syllabus prints no clock time.\n
+ Late policy: Work submitted >7 days past due takes an automatic 25-point d
+ eduction\; a minimum 15 points is deducted from any late work.\nAI policy:
+  PROHIBITED in any form - any AI use on any graded work is a code-of-condu
+ ct violation.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT7200M
+DESCRIPTION:ECON1403: Project - Issues Facing Women in the Global Business 
+ World (150 pts)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:econ-hw-ch5@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;TZID=America/New_York:20261115T232900
+DTEND;TZID=America/New_York:20261115T235900
+SUMMARY:ECON1403: MyEconLab Ch. 5 (25 pts)
+DESCRIPTION:Due time assumed 23:59 — the syllabus prints no clock time.\n
+ Late policy: Work submitted >7 days past due takes an automatic 25-point d
+ eduction\; a minimum 15 points is deducted from any late work.\nAI policy:
+  PROHIBITED in any form - any AI use on any graded work is a code-of-condu
+ ct violation.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT2880M
+DESCRIPTION:ECON1403: MyEconLab Ch. 5 (25 pts)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:econ-midterm@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;TZID=America/New_York:20261117T123000
+DTEND;TZID=America/New_York:20261117T134500
+SUMMARY:ECON1403: Midterm Exam - Ch. 3\, 4 & 5 (150 pts)
+LOCATION:Fahy Hall 2
+DESCRIPTION:Taken in class.\nLate policy: Work submitted >7 days past due t
+ akes an automatic 25-point deduction\; a minimum 15 points is deducted fro
+ m any late work.\nAI policy: PROHIBITED in any form - any AI use on any gr
+ aded work is a code-of-conduct violation.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT7200M
+DESCRIPTION:ECON1403: Midterm Exam - Ch. 3\, 4 & 5 (150 pts)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:econ-hw-ch10@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;TZID=America/New_York:20261122T232900
+DTEND;TZID=America/New_York:20261122T235900
+SUMMARY:ECON1403: MyEconLab Ch. 10 (25 pts)
+DESCRIPTION:Due time assumed 23:59 — the syllabus prints no clock time.\n
+ Late policy: Work submitted >7 days past due takes an automatic 25-point d
+ eduction\; a minimum 15 points is deducted from any late work.\nAI policy:
+  PROHIBITED in any form - any AI use on any graded work is a code-of-condu
+ ct violation.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT2880M
+DESCRIPTION:ECON1403: MyEconLab Ch. 10 (25 pts)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:econ-hw-ch13@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;TZID=America/New_York:20261206T232900
+DTEND;TZID=America/New_York:20261206T235900
+SUMMARY:ECON1403: MyEconLab Ch. 13 (25 pts)
+DESCRIPTION:Due time assumed 23:59 — the syllabus prints no clock time.\n
+ Late policy: Work submitted >7 days past due takes an automatic 25-point d
+ eduction\; a minimum 15 points is deducted from any late work.\nAI policy:
+  PROHIBITED in any form - any AI use on any graded work is a code-of-condu
+ ct violation.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT2880M
+DESCRIPTION:ECON1403: MyEconLab Ch. 13 (25 pts)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:econ-proj2@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;TZID=America/New_York:20261208T232900
+DTEND;TZID=America/New_York:20261208T235900
+SUMMARY:ECON1403: Project - The Business Cycle (150 pts)
+DESCRIPTION:Due time assumed 23:59 — the syllabus prints no clock time.\n
+ Late policy: Work submitted >7 days past due takes an automatic 25-point d
+ eduction\; a minimum 15 points is deducted from any late work.\nAI policy:
+  PROHIBITED in any form - any AI use on any graded work is a code-of-condu
+ ct violation.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT7200M
+DESCRIPTION:ECON1403: Project - The Business Cycle (150 pts)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:econ-hw-ch14@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;TZID=America/New_York:20261213T232900
+DTEND;TZID=America/New_York:20261213T235900
+SUMMARY:ECON1403: MyEconLab Ch. 14 (25 pts)
+DESCRIPTION:Due time assumed 23:59 — the syllabus prints no clock time.\n
+ Late policy: Work submitted >7 days past due takes an automatic 25-point d
+ eduction\; a minimum 15 points is deducted from any late work.\nAI policy:
+  PROHIBITED in any form - any AI use on any graded work is a code-of-condu
+ ct violation.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT2880M
+DESCRIPTION:ECON1403: MyEconLab Ch. 14 (25 pts)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:econ-final-a@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;TZID=America/New_York:20261216T122000
+DTEND;TZID=America/New_York:20261216T142000
+SUMMARY:[TENTATIVE] ECON1403: FINAL (candidate A) - Ch. 10\, 12\, 13\, 14 &
+  AI (150 pts)
+DESCRIPTION:SHU exam grid\, THURSDAY row for classes beginning between 12:0
+ 0 and 12:50 -> Dec 16\, Period 3. The grid publishes no daytime rule for t
+ wice-weekly TR courses\, so both this and candidate B are live. Confirm wi
+ th the instructor or the registrar\, then delete the loser and re-run.\nDu
+ e time assumed 23:59 — the syllabus prints no clock time.\nLate policy: 
+ Work submitted >7 days past due takes an automatic 25-point deduction\; a 
+ minimum 15 points is deducted from any late work.\nAI policy: PROHIBITED i
+ n any form - any AI use on any graded work is a code-of-conduct violation.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT7200M
+DESCRIPTION:[TENTATIVE] ECON1403: FINAL (candidate A) - Ch. 10\, 12\, 13\, 
+ 14 & AI (150 pts)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:econ-final-b@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;TZID=America/New_York:20261218T080000
+DTEND;TZID=America/New_York:20261218T100000
+SUMMARY:[TENTATIVE] ECON1403: FINAL (candidate B) - Ch. 10\, 12\, 13\, 14 &
+  AI (150 pts)
+DESCRIPTION:Same grid\, TUESDAY row for classes beginning between 12:00 and
+  12:50 -> Dec 18\, Period 1.\nDue time assumed 23:59 — the syllabus prin
+ ts no clock time.\nLate policy: Work submitted >7 days past due takes an a
+ utomatic 25-point deduction\; a minimum 15 points is deducted from any lat
+ e work.\nAI policy: PROHIBITED in any form - any AI use on any graded work
+  is a code-of-conduct violation.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT7200M
+DESCRIPTION:[TENTATIVE] ECON1403: FINAL (candidate B) - Ch. 10\, 12\, 13\, 
+ 14 & AI (150 pts)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:BITM2701-wk6@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;VALUE=DATE:20261005
+DTEND;VALUE=DATE:20261012
+SUMMARY:[TENTATIVE] BITM2701 week 6: Exam 1 (Excel)\; Introduction to datab
+ ase management
+DESCRIPTION:Week 6 of the syllabus grid\, anchored to the registrar first d
+ ay of classes (2026-08-31). The syllabus prints no dates and calls the pac
+ e temporary\; Fall Break sits in week 7\, so the real date is likely LATER
+  than this. Confirm on Canvas.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10080M
+DESCRIPTION:[TENTATIVE] BITM2701 week 6: Exam 1 (Excel)\; Introduction to d
+ atabase management
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:BITM2701-wk10@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;VALUE=DATE:20261102
+DTEND;VALUE=DATE:20261109
+SUMMARY:[TENTATIVE] BITM2701 week 10: Exam 2 (Access)\; Tableau
+DESCRIPTION:Week 10 of the syllabus grid\, anchored to the registrar first 
+ day of classes (2026-08-31). The syllabus prints no dates and calls the pa
+ ce temporary\; Fall Break sits in week 7\, so the real date is likely LATE
+ R than this. Confirm on Canvas.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10080M
+DESCRIPTION:[TENTATIVE] BITM2701 week 10: Exam 2 (Access)\; Tableau
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:BITM2701-wk15@fall2026.jarvis.local
+DTSTAMP:20260830T000000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261214
+SUMMARY:[TENTATIVE] BITM2701 week 15: Exam 3 (IS Concepts)
+DESCRIPTION:Week 15 of the syllabus grid\, anchored to the registrar first 
+ day of classes (2026-08-31). The syllabus prints no dates and calls the pa
+ ce temporary\; Fall Break sits in week 7\, so the real date is likely LATE
+ R than this. Confirm on Canvas.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10080M
+DESCRIPTION:[TENTATIVE] BITM2701 week 15: Exam 3 (IS Concepts)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

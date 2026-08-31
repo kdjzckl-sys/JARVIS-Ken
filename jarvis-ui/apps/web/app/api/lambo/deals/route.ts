@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import {
+  callAttemptsById,
   readDealsWithActivity,
   readAllDeals,
   reconcileStagesFromLog,
@@ -47,16 +48,20 @@ export async function GET(req: Request) {
     if (!isPipelineKey(pipeline)) {
       return NextResponse.json({ ok: false, error: `unknown pipeline "${pipeline}"` }, { status: 400 });
     }
+    const file = await readDealsWithActivity(pipeline);
     return NextResponse.json({
       ok: true,
-      pipelines: { [pipeline]: await readDealsWithActivity(pipeline) },
+      pipelines: { [pipeline]: file },
       enrichedPhones: await enrichedPhoneMap(),
+      callAttempts: await attemptsMap(pipeline, file.deals),
     });
   }
+  const all = await readAllDeals();
   return NextResponse.json({
     ok: true,
-    pipelines: await readAllDeals(),
+    pipelines: all,
     enrichedPhones: await enrichedPhoneMap(),
+    callAttempts: await attemptsMap("auctus", all.auctus?.deals ?? []),
   });
 }
 
@@ -75,5 +80,26 @@ async function enrichedPhoneMap(): Promise<Record<string, { phone: string; confi
     return out;
   } catch {
     return {}; // the board still works without it; it just ranks as it used to
+  }
+}
+
+/**
+ * lead id -> how many `call` rows the append-only log holds for it.
+ *
+ * The board never read this, and the dial queue always did — which left one
+ * genuine difference between the two orders: a lead already dialed sinks within
+ * its tier on the handset and did not here. It is also just true on the board:
+ * a lead called yesterday with no answer should not sit at the top of the
+ * column again today.
+ */
+async function attemptsMap(
+  pipeline: "auctus" | "internships",
+  deals: { id: string }[],
+): Promise<Record<string, number>> {
+  try {
+    const m = await callAttemptsById(pipeline, deals as never);
+    return Object.fromEntries(m);
+  } catch {
+    return {}; // falls back to the old all-zero behaviour, never breaks the read
   }
 }

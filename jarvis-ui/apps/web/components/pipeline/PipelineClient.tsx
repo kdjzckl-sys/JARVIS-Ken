@@ -78,6 +78,13 @@ export function PipelineClient({ initial }: { initial: Store }) {
   const [enrichedPhones, setEnrichedPhones] = useState<
     Record<string, { phone: string; confidence: string }>
   >({});
+  /**
+   * lead id -> logged call attempts. The last input the dial queue had and this
+   * board did not; with it, both surfaces run the shared comparator on
+   * identical data and produce identical order by construction rather than by
+   * coincidence.
+   */
+  const [callAttempts, setCallAttempts] = useState<Record<string, number>>({});
   // Outbound engine state (Auctus only): dyno's routing snapshot + per-lead
   // verdicts + cruise deliverability, merged into the header strip + the cards.
   const [outbound, setOutbound] = useState<OutboundReport | null>(null);
@@ -174,8 +181,10 @@ export function PipelineClient({ initial }: { initial: Store }) {
         const data = (await res.json()) as {
           pipelines?: Store;
           enrichedPhones?: Record<string, { phone: string; confidence: string }>;
+          callAttempts?: Record<string, number>;
         };
         if (!cancelled && data.enrichedPhones) setEnrichedPhones(data.enrichedPhones);
+        if (!cancelled && data.callAttempts) setCallAttempts(data.callAttempts);
         if (!cancelled && data.pipelines && !busy.current && !editing) {
           // Skip the merge when the board hasn't changed — preserves deal object
           // identity so memoized cards don't re-render on an idle poll.
@@ -525,6 +534,7 @@ export function PipelineClient({ initial }: { initial: Store }) {
             interactive
             phoneByCompany={isAuctus ? phoneByCompany : undefined}
             enrichedPhones={isAuctus ? enrichedPhones : undefined}
+            callAttempts={isAuctus ? callAttempts : undefined}
             perLead={isAuctus ? outbound?.perLead : undefined}
             channelFilter={isAuctus ? channelFilter : null}
             onReply={isAuctus ? handleReply : undefined}
