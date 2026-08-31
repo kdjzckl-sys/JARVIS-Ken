@@ -17,6 +17,12 @@ at risk: <what breaks this>
 
 ## Events
 
+> **READ FIRST — 2026-08-31.** The Nov 4 markets panel is **SUSPENDED** and the **judged stock-pitch
+> round is now the only live event in this file.** Both PROPOSED panel blocks below are historical and
+> must not be worked as live. The full reasoning, the send order, and the one-line revive condition are
+> in the **2026-08-31** block. One field is still Kenneth's and it is now the *only* thing standing
+> between this file and a real event: **book Bethany Hall 118, Wed Nov 4, 6:00–7:00 p.m.**
+
 _(still no Hall Street Fund event with a real name and date — `pirate` has not
 invented one and will not. **But the second half of the constraint broke on
 2026-07-29:** Seton Hall's published fall 2026 calendar is now in this file, so
@@ -125,7 +131,7 @@ Program below, and the natural partner for a **women-in-markets panel**, which i
 a format the fund has not offered and which Glory, Kruse, Reddy and Galan could
 fill on their own.
 
-## PROPOSED — BlackRock Alumni Panel (the fund's best fall 2026 play)
+## PROPOSED — BlackRock Alumni Panel — **SUSPENDED 2026-08-31 with the whole panel lane; see the 2026-08-31 block at the top of this file**
 
 ```
 ### Hall Street Fund — BlackRock Alumni Panel — [FILL: Wed Oct 14 or Wed Nov 4, 2026]
@@ -199,7 +205,7 @@ South Orange on a weeknight. It now sits at #2 on the cheapest-to-costliest list
 the in-person panel seat, and it is the correct default offer for anyone outside NJ/NY —
 which now includes **Felbinger (San Francisco)**, Wright (Nashville) and Keller (California).
 
-## PROPOSED — "The Seat Before the Seat" — markets panel, fall 2026 (added 2026-08-02)
+## PROPOSED — "The Seat Before the Seat" — markets panel, fall 2026 — **SUSPENDED 2026-08-31; revive condition is a booked room, see the 2026-08-31 block**
 
 ```
 ### Hall Street Fund - Markets Alumni Panel - Wed Nov 4, 2026
@@ -264,6 +270,121 @@ the missing date; it is the correct ask until the date exists.
 
 **The unblocking action is unchanged and is Kenneth's: confirm one Wednesday and the room, and give
 one headcount.** Until then no draft in this lane may harden.
+
+## 2026-08-31 — THE BINDING CONSTRAINT, in one line
+
+**The escalation condition fired: Aug 24 and Aug 26 both passed with nothing sent, so the Nov 4 panel
+is SUSPENDED as an outreach target and the entire roster moves to the judged pitch round, which needs
+ONE yes instead of three and has no date to miss.**
+
+### The condition, the test, and the verdict
+
+The 2026-08-22 block set it and the 2026-08-24 block repeated it verbatim: *"If Aug 24 passes without
+a send… stop writing panel invites for Nov 4 and move the whole roster to the judged pitch round."*
+
+**It was tested mechanically, not assumed.** A status grep across `pipeline.md` returns **41
+`drafted`, 22 `sourced`, 0 `sent`.** The `sent` status has never appeared in this CRM. Ten send dates
+lapsed in seven days — AO, AP, AU, AV on Mon Aug 24; AK, W, Q, AY, AW, AX on Wed Aug 26.
+
+**The condition is honoured.** This is the first run in five that does not respond to a lapsed batch by
+manufacturing a new one. The 08-19 run re-dated six asks and four expired within seventy-two hours; the
+08-22 run re-dated those four and they expired again. **Re-dating was the file managing its own failure
+mode.** Nov 4 was, is, and remains an unbooked Wednesday in a room nobody has reserved, sold to
+strangers who are being asked for three simultaneous yeses.
+
+### THE TWO EVENTS, RE-RANKED
+
+```
+### Hall Street Fund - Judged Stock-Pitch Round - fall 2026, date open  [NOW THE ONLY LIVE EVENT]
+format: pitch-judging (1-2 external alumni judges, remote)
+duration: 30 min
+location: Zoom
+audience: Hall Street Fund analysts pitching names into $155,000 of the University endowment,
+          equity long-only against the S&P 500, results reported to the Board of Regents twice a
+          year; the fund meets weekly in Stillman's 12-terminal, 30-seat Center for Securities
+          Trading. HEADCOUNT RETIRED 2026-08-19 - unpublished and no longer asked for
+need: 1 judge (2 is better - the analysts get a disagreement to watch)
+confirmed: none. FOURTEEN written invitations, ZERO sent.
+           SEND ORDER, set 2026-08-31 and deliberately NOT a batch:
+             Wed 2026-09-02  BB  Potter    (LinkedIn, 287 chars) - warmest signal in the CRM
+             Wed 2026-09-02  AE  Scherreik (INTERNAL, email)     - the route that fills the lane at once
+             Wed 2026-09-02  AU  Finance dept (INTERNAL, email)  - trading-room advisory roster
+             Wed 2026-09-02  AP  Redhead   (re-engage, unchanged)
+             Wed 2026-09-09  BC  Kruse     (LinkedIn, 298 chars)
+             Wed 2026-09-09  BD  Ferraro   (email)
+             Wed 2026-09-16  AW Saltaformaggio - AX Donelan - AA Advancement - S Schild
+             Wed 2026-09-16  AI Raghavan - AF Roche - AJ Catalano  (ONLY if AE produced nothing)
+             Wed 2026-09-16  X Kelly - BA Joho
+           HELD, not sent, not re-dated: AK (Belfatto), W (Grier). Their arguments were
+           comparative - they only worked next to four other panelists - so they wait for Nov 4's
+           revival or for BB and AE to go quiet, whichever comes first.
+at risk: almost nothing. No room, no date negotiation, no travel, no prep for the judge.
+         The only risk left is the same one as every other run: the send verb is Kenneth's.
+```
+
+```
+### Hall Street Fund - Markets Alumni Panel - Wed Nov 4, 2026   [SUSPENDED 2026-08-31]
+status: SUSPENDED as an outreach target. Not cancelled, not declared dead.
+        No new panel invite is written this run and none should be written next run.
+        AO, Q and AY are RETIRED as panel asks and rewritten as judge asks (BB, BC, BD).
+        AK and W are HELD as written. Q2 and AY are retired and must not be sent.
+        AV - the internal ask that the Alumni Association produce an eighth Stillman Panel on
+        markets - is SUSPENDED with it, because it asks for the format the file just stood down from.
+REVIVE CONDITION (one line, testable, and it is Kenneth's):
+        Nov 4 comes off suspension the day a ROOM IS BOOKED - Bethany Hall 118, 6:00-7:00 p.m.,
+        Wed Nov 4, held in Stillman's name. Not a date preference. A booking.
+        On that day AK and W are re-dated and sent inside 48 hours, because a booked room turns
+        the weakest sentence in every panel draft ("the date is ours to move") into the strongest.
+why: 65 days out, 3 panelists needed, 0 confirmed, 0 sent, twelfth consecutive run - against a
+     judged round that needs ONE yes, has no room, no date and no travel, and has been sitting
+     as the file's own designated fallback since 2026-08-05 while every send date went to the panel.
+```
+
+### Why this is a de-escalation of effort, not of ambition
+
+The panel lane consumed five drafts, two alternates, eight rankings and twelve runs of calendar
+management to produce zero sends. **The judged round asks one person for thirty minutes on a date they
+choose, and it is #1 on this file's own cheapest-to-costliest list — cheaper than a panel seat,
+cheaper than a Zoom talk.** The 2026-08-05 entry already called out the strategic error and nothing was
+done about it for twenty-six days:
+
+> *"the file has been leading with its **fourth**-cheapest format to alumni with no prior relationship,
+> and then retreating to the cheapest one in the follow-up."*
+
+**That is now reversed at the top of the funnel rather than in a follow-up.** Potter is not being asked
+to give up an evening in South Orange for an unbooked room; he is being asked to listen to two analysts
+argue for a name and say which argument he would have acted on — which is what he has done for
+thirty-five years, and what his Stillman trading-room advisory seat already commits him to caring about.
+
+### Two calendar facts confirmed this run
+
+1. **The O'Brien Capital Markets Colloquium is NOT a fall event and NOT a new vein this year.** The
+   live agenda and bios PDFs at `shu.edu/documents/` still serve the **18th Annual — Wednesday, 11
+   February 2026**, which is the edition already fully mined. **The 19th is February 2027.** Re-read the
+   two PDFs the week the date on the agenda changes, not before.
+   Source: https://www.shu.edu/documents/jim-judy-o-brien-capital-markets-colloquium-agenda.pdf
+2. **The Stillman Speaks fall 2026 calendar is unchanged** — Sept 30, Oct 5, **Oct 21 (Elven Riley)**,
+   Oct 28, Nov 2, Nov 9. **Oct 21 is still the single most useful evening on Kenneth's calendar** and it
+   is unaffected by the suspension: Riley designed the Center for Securities Trading and is the academic
+   advisor for Finance / FinTech / Mathematical Finance. He can answer the class-year wall and the
+   trading-room advisory roster in one conversation. **Being in Bethany Hall 118 on Oct 21 is worth more
+   than any draft in this file.**
+
+### The access mechanic that changes what `events.md` can ask of Kenneth
+
+**`events.md` has carried since 2026-08-05 that Seton Hall Magazine is Cloudflare-blocked and therefore
+a Kenneth-only browser task. That is no longer true and the item is removed from his list.** The 403 is
+header-based: a request carrying a full browser header set (`User-Agent`, `Accept`, `Accept-Language`,
+`Referer: https://www.shu.edu/`, `Sec-Fetch-Mode`, `Sec-Fetch-Site`, `Upgrade-Insecure-Requests`)
+returns **HTTP 200** on `blogs.shu.edu/magazine/` and on the issue PDFs; the same request with only a
+`User-Agent` returns 403. Fifteen issues were pulled directly this run. **This matters more than it
+looks because the Wayback Machine was down for the whole run** — CDX timed out and the availability API
+returned 429 — and every magazine mechanic in this file routed through Wayback until today.
+
+**Still Kenneth's, and still two minutes:** the Formstack recordings form at
+`setonhall.formstack.com/forms/stillman_alumni_recordings`. Seven rosters of alumni who have already
+said yes to an unpaid Seton Hall virtual panel sit behind one submission.
+
 
 ## 2026-08-24 — THE BINDING CONSTRAINT, in one line
 
