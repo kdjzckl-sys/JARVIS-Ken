@@ -337,3 +337,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-30 18:34] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-30-markets-postclose.md (turns=7, cost=$1.9532)
 [2026-08-30 18:36] extro FAILED — no brief filed (cost $7.59, turns=6, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\extro\2026-08-30T18-24-21.log)
 [2026-08-30 18:50] maybach SKIPPED — daily budget $30 hit (today: $57.5098547)
+- [2026-08-30 20:12] feed-puller dropped 1 new clipping(s) into the triage queue
