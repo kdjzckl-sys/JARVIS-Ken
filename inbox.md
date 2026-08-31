@@ -150,3 +150,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-08-31 11:21] feed-puller dropped 2 new clipping(s) into the triage queue
 [2026-08-31 11:51] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-08-31-two-programmes-that-never-existed.md (turns=16, cost=$62.1691)
 [2026-08-31 11:51] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-08-31-tomo-cross-platform.md (turns=5, cost=$13.7514)
+[2026-08-31 11:55] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-08-31-escalation-fired-panel-suspended.md (turns=7, cost=$12.1208)
+[2026-08-31 11:55] extro SKIPPED — daily budget $30 hit (today: $102.0004893)
