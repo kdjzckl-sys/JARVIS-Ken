@@ -214,10 +214,19 @@ addEventListener('scroll', () => {
   }
 }, { passive: true });
 
+const FPS_SAMPLES = 300;   // ~5s at 60fps, which is what the instructions promise
 function tick() {
   const now = performance.now(); const dt = now - last; last = now;
   if (dt > 0) fps.push(1000 / dt);
-  if (fps.length < 400) requestAnimationFrame(tick);
+  // A probe with no progress looks HUNG, and this one gets run once, on a
+  // borrowed phone, by someone who will not wait through an ambiguous pause.
+  if (fps.length % 15 === 0) {
+    const t = document.getElementById('t-fps');
+    t.innerHTML = '';
+    row('t-fps', 'Tier', tier);
+    row('t-fps', 'Sampling', Math.round(fps.length / FPS_SAMPLES * 100) + '% — keep scrolling', 'warn');
+  }
+  if (fps.length < FPS_SAMPLES) requestAnimationFrame(tick);
   else finishTier();
 }
 function finishTier() {
