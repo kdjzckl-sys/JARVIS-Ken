@@ -1,0 +1,146 @@
+---
+name: Reid Noch
+network: s-and-t
+entry: sourced
+role: Vice President, Sales & Trading — TD Securities
+firm: TD Securities
+how_kenneth_knows: ""
+how_met: cold
+status: cold
+sourced: 2026-08-31
+first_touch: ""
+planned_first_touch: 2026-09-14
+last_touch: ""
+next_touch: 2026-09-14
+priority: high
+pirate_overlap: false
+source_urls:
+  - https://www.tdsecurities.com/ca/en/bid-out-episode-84
+---
+
+# Reid Noch
+
+## Gate fields
+
+| Field | Value |
+|---|---|
+| Full name | Reid Noch |
+| Current firm | TD Securities |
+| Current seat | **"Vice President, Sales & Trading, TD Securities"** — verbatim from TD Securities' own Bid Out episode page, retrieved 2026-08-31 |
+| Why-them | He is a **sales & trading VP who talks publicly about market structure** — literally the seat Kenneth is aiming at, at a level junior enough to still answer a student. He appears as a guest on TD Securities' own podcast **Bid Out, Episode 84 — "The Latest Developments in U.S. Equity Market Structure,"** recorded 2026-07-16 and published 2026-08-17, covering the SEC's formal proposal to eliminate **Rule 611 (the Order Protection Rule)**, 24-hour trading, and perpetual futures / prediction markets. |
+| Source URL | `tdsecurities.com/ca/en/bid-out-episode-84` (retrieved 2026-08-31) |
+
+⚠ **TITLE CORRECTION AT SOURCING — read this before writing anything.** The sourcing
+sweep that surfaced him reported his title as *"Vice President of U.S. Equity Market
+Structure,"* attributing it to a Traders Magazine interview and a TD Securities
+LinkedIn post caption. **TD Securities' own page says "Vice President, Sales & Trading."**
+The first-party string wins and is the only one recorded above. **Do not put "Head of
+Market Structure" or "VP of Equity Market Structure" in a message to him** — on that
+page the market-structure title belongs to the *host*, **Peter Haynes, "Managing
+Director and Head of Index and Market Structure Research, TD Securities."** Conflating
+a guest with a host is the kind of error that ends a thread in one line.
+
+## Why this person matters
+
+Almost every `s-and-t` contact in this CRM is a researcher, a market-structure
+commentator, or a buy-side PM. Noch is the rarer and more directly useful thing:
+**someone actually sitting in sales & trading, at VP level, who is articulate enough
+about market structure that his own firm puts him on its podcast.** That combination
+is the target seat and a person who can describe it.
+
+The trade over time: Kenneth has nothing to offer a TD VP today, and the file does not
+pretend otherwise. What he has is a specific, non-obvious question about the Rule 611
+repeal proposal that a sales-trader has a first-hand answer to and a student cannot
+get from a textbook. Later — 2027, when the Summer-2028 cycle opens — the value of
+having been a known, non-annoying name at TD is the entire point.
+
+## Contact information
+
+**No email address was retrieved and none may be constructed.** TD Securities publishes
+no staff email addresses on the Bid Out pages. **Do not build an `@tdsecurities.com`
+pattern.**
+
+**Channel: LinkedIn connection request with note.** "Reid Noch" + TD Securities is a
+distinctive enough name/firm pair to resolve from LinkedIn search on the two fields
+alone — this is not the `justin-quan.md` disambiguation problem.
+
+## One door per house — TD Securities
+
+**TD Securities is new to this CRM and Noch is the door.** Checked 2026-08-31: no
+existing contact file names TD Securities. **Peter Haynes** (Managing Director and Head
+of Index and Market Structure Research) was surfaced on the same page and is
+deliberately **not** entered — he is more senior, further from the target seat, and
+opening two doors at one firm is how a house gets closed. If Noch does not resolve,
+Haynes is the fallback, not a parallel track.
+
+## Cadence
+
+`s-and-t` — 4 to 8 week minimum gap. One follow-up maximum, then park.
+
+## Draft — first touch (LinkedIn connection note, send 2026-09-14)
+
+**Channel:** LinkedIn connection request with note. **287 characters** (limit 300) —
+re-derived with `len()` against this file's own bytes on 2026-08-31. **The first figure
+written into this file was 288 and it was ESTIMATED, not measured — corrected the same
+day, before the file was ever acted on.** 13 characters of margin; re-count after any edit.
+
+**Hook expiry: NONE.** The hook is a named, dated episode of his own firm's podcast
+(Bid Out 84, published 2026-08-17) and a named regulatory proposal. **An episode that
+was published stays published** — the citation ages into history rather than becoming
+false. The Rule 611 repeal proposal is a live SEC matter; if it is withdrawn or adopted
+before the send, the question gets *better*, not wrong.
+
+**Prerequisites to send: NONE.** Named individual at a named firm; a LinkedIn connection
+request needs no address. No pirate overlap. No house collision. Nothing to look up.
+
+**⚠ The one thing the note must not do.** It does **not** claim Kenneth listened to the
+episode — he has not. It cites the episode as the reason he knows Noch works on this,
+which is exactly what the page supports and no more. **Do not upgrade this to "loved
+your episode on Rule 611."** If Kenneth actually listens to it before sending, he may
+reference something specific from it, and that is a strictly better message — but it is
+his time to spend, and the draft below is honest without it.
+
+**Evidence:**
+
+- work — Guest on TD Securities' "Bid Out" Episode 84, "The Latest Developments in U.S. Equity Market Structure," recorded 2026-07-16, published 2026-08-17 — https://www.tdsecurities.com/ca/en/bid-out-episode-84 (retrieved 2026-08-31)
+- work — That episode covers the SEC's formal proposal to eliminate Rule 611 (the Order Protection Rule), emerging tools to counter speed advantages, 24-hour trading implementation, and perpetual futures / prediction markets — https://www.tdsecurities.com/ca/en/bid-out-episode-84 (retrieved 2026-08-31)
+- role — Listed on that page as "Reid Noch - Vice President, Sales & Trading, TD Securities" — https://www.tdsecurities.com/ca/en/bid-out-episode-84 (retrieved 2026-08-31)
+
+> Reid — cold note. Stillman '29, Math Finance, aiming at sales and trading. TD's Bid Out 84 puts you on the Rule 611 repeal proposal. The bit I can't resolve from reading: if the Order Protection Rule goes away, does a sales-trader's job get harder, or just different? One line is plenty.
+
+**Why 2026-09-14:** four weeks after the episode published (2026-08-17) — recent enough
+that it is a live reference, late enough that it does not read as monitoring his firm's
+feed. It is also the Monday of a week holding no other `s-and-t` send (Kolchin sits on
+09-15 but is a different firm and a different question).
+
+**Trade check:** no meeting, no resume, no referral, no "how do I break in." One
+question inside his stated subject that costs him a sentence, and an explicit signal
+that a one-line answer is a complete answer. The question is also genuinely open — the
+sell-side has not settled it — so it is a question, not a quiz.
+
+## Follow-up trigger
+
+**If he accepts but has not replied by 2026-10-12** (4 weeks), send one DM (≤100 words),
+and only if the connection was accepted:
+
+> Reid — one follow-up and then I'll leave it. Smaller version: post-611, is the edge you'd be selling clients better routing, or better information about who's on the other side? Either word is a complete answer.
+
+**If no accept at all by 2026-10-26** — do not re-request and do not message. Park him.
+**A rejected connection request re-sent is the fastest way to get marked as spam.**
+Re-open only on a real trigger: a new Bid Out episode with him on it, a TD market-
+structure publication under his name, or a room Kenneth is genuinely in.
+
+**If he replies:** 24-hour rule — answer inside one day, reference one specific thing he
+said, and do **not** convert the reply into a meeting ask on the spot.
+
+## Touchpoints
+
+- 2026-08-31 — Sourced by extro. **Title corrected at sourcing:** a relayed sweep reported "Vice President of U.S. Equity Market Structure" from trade press and a LinkedIn caption; TD Securities' own Bid Out page, fetched directly the same day, says **"Vice President, Sales & Trading."** First-party string recorded, secondary string rejected — and the market-structure title on that page belongs to the *host*, Peter Haynes, not to Noch. Draft written, staged 2026-09-14. No contact made.
+
+## Notes
+
+- **He is a sales & trading VP, not a market-structure researcher.** That is the whole
+  reason he is valuable — do not re-file him as a research contact, and do not write to
+  him as though publishing were his job.
+- **Peter Haynes is the deliberate non-entry at this firm.** See the one-door section.
+- No email retrieved; **none may be guessed.**
