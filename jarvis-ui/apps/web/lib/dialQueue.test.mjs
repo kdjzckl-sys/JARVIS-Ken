@@ -54,3 +54,39 @@ test("toll-free is flagged, and only toll-free", () => {
   assert.deepEqual(R.tollFreeNo, [false, false, false]);
   assert.equal(R.tollFreeFlagged, true, "the flag must reach the row");
 });
+
+test("THE CHIP INVARIANT: a stage chip's count equals the rows it opens", () => {
+  const r = R.stageIsAViewFilter;
+  assert.equal(r.chipSourced, r.rowsSourced, "sourced chip must equal sourced rows");
+  assert.equal(r.chipContacted, r.rowsContacted, "contacted chip must equal contacted rows");
+  assert.equal(
+    r.chipSourced + r.chipContacted,
+    r.total,
+    "the chips must sum to the combined work order, with nothing double-counted",
+  );
+});
+
+test("a cross-stage shared number collapses ONCE, for the whole book", () => {
+  const r = R.stageIsAViewFilter;
+  // Two leads on one line (one Sourced, one Contacted) plus one lead on its
+  // own = 2 calls, not 3. The regression this guards: the single-stage view
+  // used to keep its own copy because it had no cross-stage lead to lose to.
+  assert.equal(r.total, 2);
+  assert.equal(r.viewIdsAreSubset, true, "a stage view can never show a lead the work order lacks");
+});
+
+test("the list is grouped by stage — the board read column by column", () => {
+  // Input alternates sourced/contacted/sourced/contacted. Grouped, that must
+  // come back as exactly two contiguous blocks in the pipeline's column order.
+  assert.deepEqual(R.grouping.blocks, ["sourced", "contacted"]);
+  assert.deepEqual(R.grouping.stages, ["sourced", "sourced", "contacted", "contacted"]);
+  assert.equal(R.grouping.blocks.length, 2, "one contiguous block per stage, never more");
+});
+
+test("groupByStage:false still returns the single interleaved ranking", () => {
+  // The escape hatch has to actually differ, or the option is decoration.
+  assert.ok(
+    R.grouping.interleavedBlocks > 2,
+    "ungrouped input alternates stages, so it must produce more than two blocks",
+  );
+});

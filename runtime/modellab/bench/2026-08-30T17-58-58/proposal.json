@@ -1,27 +1,32 @@
 {
-  "staged_at": "2026-08-30T18:44:59.283Z",
+  "staged_at": "2026-08-31T00:32:39.176Z",
   "bench": "runtime/modellab/bench/2026-08-30T17-58-58",
   "judged": true,
   "seats": {
     "nissan": {
       "family": "write",
       "current": "mistral:mistral-medium-latest",
-      "proposed": "gemini:gemini-3.1-flash-lite",
-      "change": true,
-      "score": 0.843,
+      "proposed": "mistral:mistral-medium-latest",
+      "change": false,
+      "score": 0.841,
       "incumbent_score": 0.841,
       "runner_up": {
         "ref": "gemini:gemini-3.1-flash-lite",
         "score": 0.843
       },
       "imputed_families": null,
-      "reason": "0.843 vs incumbent 0.841 on write"
+      "held": {
+        "min_gain": 0.02,
+        "challenger": "mistral:magistral-medium-latest",
+        "gain": 0.003
+      },
+      "reason": "held: live incumbent, challenger mistral:magistral-medium-latest gains only 0.003 (< --min-gain 0.02)"
     },
     "aston": {
       "family": "write",
       "current": "mistral:mistral-medium-latest",
-      "proposed": "gemini:gemini-3.1-flash-lite",
-      "change": true,
+      "proposed": "mistral:mistral-medium-latest",
+      "change": false,
       "score": 0.876,
       "incumbent_score": 0.876,
       "runner_up": {
@@ -29,21 +34,27 @@
         "score": 0.876
       },
       "imputed_families": null,
-      "reason": "0.876 vs incumbent 0.876 on write"
+      "held": {
+        "min_gain": 0.02,
+        "challenger": "mistral:magistral-medium-latest",
+        "gain": 0.003
+      },
+      "reason": "held: live incumbent, challenger mistral:magistral-medium-latest gains only 0.003 (< --min-gain 0.02)"
     },
     "midas": {
       "family": "reel",
       "current": "mistral:mistral-medium-latest",
-      "proposed": "mistral:mistral-medium-2604",
+      "proposed": "gemini:gemini-3.1-flash-lite",
       "change": true,
-      "score": 0.879,
+      "score": 0.871,
       "incumbent_score": 0.829,
       "runner_up": {
         "ref": "gemini:gemini-3.1-flash-lite",
         "score": 0.871
       },
       "imputed_families": null,
-      "reason": "0.879 vs incumbent 0.829 on reel"
+      "held": null,
+      "reason": "0.871 vs incumbent 0.829 on reel"
     },
     "pagani": {
       "family": "reel",
@@ -57,6 +68,7 @@
         "score": 0.895
       },
       "imputed_families": null,
+      "held": null,
       "reason": "0.946 vs incumbent 0.842 on reel"
     },
     "ferrari": {
@@ -71,6 +83,7 @@
         "score": 0.937
       },
       "imputed_families": null,
+      "held": null,
       "reason": "incumbent was not benchable (dead, barred, or unmeasured on research)"
     },
     "bugatti": {
@@ -85,6 +98,7 @@
         "score": 0.999
       },
       "imputed_families": null,
+      "held": null,
       "reason": "incumbent was not benchable (dead, barred, or unmeasured on research)"
     },
     "mercedes": {
@@ -99,6 +113,7 @@
         "score": 0.988
       },
       "imputed_families": null,
+      "held": null,
       "reason": "incumbent was not benchable (dead, barred, or unmeasured on research)"
     },
     "bmw": {
@@ -113,6 +128,7 @@
         "score": 0.999
       },
       "imputed_families": null,
+      "held": null,
       "reason": "incumbent was not benchable (dead, barred, or unmeasured on extract)"
     },
     "lambo": {
@@ -127,6 +143,7 @@
         "score": 0.988
       },
       "imputed_families": null,
+      "held": null,
       "reason": "incumbent was not benchable (dead, barred, or unmeasured on extract)"
     },
     "extro": {
@@ -141,21 +158,23 @@
         "score": 0.845
       },
       "imputed_families": null,
+      "held": null,
       "reason": "0.846 vs incumbent 0.729 on write"
     },
     "ford": {
       "family": "research",
       "current": "gemini:gemini-2.5-flash",
-      "proposed": "mistral:mistral-medium-latest",
+      "proposed": "gemini:gemini-3.5-flash-lite",
       "change": true,
-      "score": 0.938,
+      "score": 0.931,
       "incumbent_score": 0.881,
       "runner_up": {
         "ref": "mistral:magistral-medium-latest",
         "score": 0.937
       },
       "imputed_families": null,
-      "reason": "0.938 vs incumbent 0.881 on research"
+      "held": null,
+      "reason": "0.931 vs incumbent 0.881 on research"
     },
     "kenny": {
       "family": "reason",
@@ -169,6 +188,7 @@
         "score": 0.988
       },
       "imputed_families": null,
+      "held": null,
       "reason": "0.998 vs incumbent 0.773 on reason"
     },
     "vision": {
@@ -183,6 +203,7 @@
         "score": 1
       },
       "imputed_families": null,
+      "held": null,
       "reason": "incumbent was not benchable (dead, barred, or unmeasured on audit)"
     },
     "ultron": {
@@ -197,6 +218,7 @@
         "score": 0.993
       },
       "imputed_families": null,
+      "held": null,
       "reason": "incumbent was not benchable (dead, barred, or unmeasured on audit)"
     },
     "bolt": {
@@ -211,6 +233,7 @@
         "score": 0.989
       },
       "imputed_families": null,
+      "held": null,
       "reason": "incumbent was not benchable (dead, barred, or unmeasured on instruct)"
     },
     "structuro": {
@@ -225,6 +248,7 @@
         "score": 0.932
       },
       "imputed_families": null,
+      "held": null,
       "reason": "incumbent was not benchable (dead, barred, or unmeasured on instruct)"
     }
   },
@@ -244,22 +268,10 @@
         "cost": 0
       },
       {
-        "agent": "nissan",
-        "from": "mistral:magistral-medium-latest",
-        "to": "gemini:gemini-3.1-flash-lite",
-        "cost": 0.001
-      },
-      {
         "agent": "bugatti",
         "from": "mistral:mistral-medium-2604",
         "to": "gemini:gemini-3.5-flash-lite",
         "cost": 0.001
-      },
-      {
-        "agent": "aston",
-        "from": "mistral:magistral-medium-latest",
-        "to": "gemini:gemini-3.1-flash-lite",
-        "cost": 0.003
       },
       {
         "agent": "structuro",
@@ -278,6 +290,18 @@
         "from": "mistral:mistral-medium-latest",
         "to": "gemini:gemini-3.5-flash-lite",
         "cost": 0.007
+      },
+      {
+        "agent": "ford",
+        "from": "mistral:mistral-medium-latest",
+        "to": "gemini:gemini-3.5-flash-lite",
+        "cost": 0.007
+      },
+      {
+        "agent": "midas",
+        "from": "mistral:mistral-medium-2604",
+        "to": "gemini:gemini-3.1-flash-lite",
+        "cost": 0.008
       }
     ]
   },

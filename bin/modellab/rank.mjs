@@ -29,6 +29,7 @@
  *
  *   node bin/modellab/rank.mjs --bench-dir runtime/modellab/bench/<stamp>
  *   node bin/modellab/rank.mjs --bench-dir <dir> --stage       # write proposal.json
+ *   node bin/modellab/rank.mjs --bench-dir <dir> --min-gain 0   # allow noise-level repins
  */
 
 import fs from 'node:fs';
@@ -269,7 +270,7 @@ function bestFor(seat) {
  * Greedy and explicit: while a provider is over cap, move the seat that loses
  * the LEAST by switching. Every switch is recorded with what it cost.
  */
-function diversify(assign, cands, maxShare) {
+function diversify(assign, cands, maxShare, held = new Set()) {
   const seats = Object.keys(assign);
   const cap = Math.max(1, Math.ceil(seats.length * maxShare));
   const moves = [];
@@ -284,6 +285,7 @@ function diversify(assign, cands, maxShare) {
 
     let best = null;
     for (const a of seats) {
+      if (held.has(a)) continue;   // a working seat held by --min-gain is not cap fodder
       if (!assign[a] || providerOf(assign[a].ref) !== prov) continue;
       const alt = (cands[a] || []).find((c) => providerOf(c.ref) !== prov);
       if (!alt) continue;
@@ -307,12 +309,52 @@ for (const [agent, seat] of Object.entries(fleet.seats)) {
   assign[agent] = cands[agent][0] || null;
 }
 
+/**
+ * HYSTERESIS. A seat that is alive and scoring within noise of the leader is
+ * KEPT, not churned.
+ *
+ * Without this, `change` was a bare identity test - top.ref !== pinnedRef - so
+ * on 2026-08-30 aston was proposed off a live Mistral pin onto Gemini for a
+ * gain of 0.000, and nissan for 0.002. Both are `write` seats: Kenneth's voice,
+ * the most client-visible output in the fleet. A repin is not free. It costs a
+ * profile edit, a provider whose key that profile may not even hold, and the
+ * loss of whatever production evidence the incumbent had accumulated under the
+ * assignments join. Paying that for a delta smaller than the bench's own
+ * run-to-run spread is churn wearing the costume of an upgrade.
+ *
+ * The gate applies ONLY to a seat whose incumbent is in the candidate list -
+ * i.e. it is alive, it was benched, and it cleared the fabrication and hang
+ * gates. A dead, barred or unmeasured incumbent is never held: those seats must
+ * move, whatever the arithmetic says, because there is nothing to hold onto.
+ */
+const MIN_GAIN = args['min-gain'] === undefined ? 0.02 : Number(args['min-gain']);
+const held = new Set();
+for (const [agent, seat] of Object.entries(fleet.seats)) {
+  if (seat.engine !== 'hermes') continue;
+  const pin = seat.pinned;
+  const pinnedRef = pin ? `${pin.provider}:${pin.model}` : null;
+  const incumbent = (cands[agent] || []).find((c) => c.ref === pinnedRef);
+  if (!incumbent || !assign[agent]) continue;            // nothing live to hold
+  if (assign[agent].ref === incumbent.ref) continue;     // already keeping it
+  if (assign[agent].score - incumbent.score >= MIN_GAIN) continue;
+  held.add(agent);
+  assign[agent] = incumbent;
+}
+if (held.size) {
+  console.log(`── HELD  live incumbent within ${MIN_GAIN} of the leader (--min-gain) ` + '─'.repeat(16));
+  for (const a of held) {
+    const list = cands[a];
+    console.log(`   ${a.padEnd(11)} keeps ${assign[a].ref.padEnd(34)} challenger ${list[0].ref} +${(list[0].score - assign[a].score).toFixed(3)}`);
+  }
+  console.log('');
+}
+
 // --max-share 0.5 means no provider may hold more than half the seats.
 // Off by default: concentration is a judgement about outage risk, not a fact
 // the bench measured, so it is opt-in and its cost is printed.
 let spread = null;
 if (args['max-share']) {
-  spread = diversify(assign, cands, Number(args['max-share']));
+  spread = diversify(assign, cands, Number(args['max-share']), held);
   if (spread.moves.length) {
     console.log(`── PROVIDER CAP  max ${spread.cap} seats each (--max-share ${args['max-share']}) ` + '─'.repeat(18));
     for (const m of spread.moves) console.log(`   ${m.agent.padEnd(11)} ${m.from.padEnd(34)} -> ${m.to.padEnd(34)} costs ${m.cost.toFixed(3)}`);
@@ -340,14 +382,17 @@ for (const [agent, seat] of Object.entries(fleet.seats)) {
     incumbent_score: incumbent ? incumbent.score : null,
     runner_up: list[1] ? { ref: list[1].ref, score: list[1].score } : null,
     imputed_families: top && top.imputed.length ? top.imputed : null,
+    held: held.has(agent) ? { min_gain: MIN_GAIN, challenger: list[0].ref, gain: Number((list[0].score - top.score).toFixed(3)) } : null,
     reason: top
-      ? (incumbent
-        ? `${top.score} vs incumbent ${incumbent.score} on ${seat.primary}`
-        : `incumbent was not benchable (dead, barred, or unmeasured on ${seat.primary})`)
+      ? (held.has(agent)
+        ? `held: live incumbent, challenger ${list[0].ref} gains only ${(list[0].score - top.score).toFixed(3)} (< --min-gain ${MIN_GAIN})`
+        : incumbent
+          ? `${top.score} vs incumbent ${incumbent.score} on ${seat.primary}`
+          : `incumbent was not benchable (dead, barred, or unmeasured on ${seat.primary})`)
       : `NO CANDIDATE cleared the gates for ${seat.primary} - this seat has no safe model`,
   };
 
-  const mark = !top ? 'NO CANDIDATE' : change ? 'CHANGE' : 'keep';
+  const mark = !top ? 'NO CANDIDATE' : held.has(agent) ? 'HELD' : change ? 'CHANGE' : 'keep';
   console.log(`${agent.padEnd(11)} ${seat.primary.padEnd(9)} ${String(pinnedRef).padEnd(34)} -> ${String(top ? top.ref : '—').padEnd(34)} ${mark}`);
 }
 

@@ -163,6 +163,18 @@ than adding a second one.
   splits 8/8 with Mistral and costs **0.022 of total quality across 8 seats**.
   Diversity is worth buying when it is nearly free; check the printed cost rather
   than assuming.
+- **`change` is not the same question as `better`.** The first ranker marked a
+  seat changed whenever the leader's id differed from the pin — a bare identity
+  test. On 2026-08-30 that proposed `aston` off a live, working Mistral pin onto
+  Gemini for a gain of **0.000**, and `nissan` for **0.002**, on `write`: the
+  most client-visible family in the fleet. A repin costs a profile edit, a
+  provider whose key that profile may not hold, and every hour of production
+  evidence the incumbent had banked under the assignments join. `--min-gain`
+  (default **0.02**) holds a live incumbent that scores within noise of the
+  leader, and the hold is excluded from the provider cap so diversity is not
+  bought by churning a seat that works. It never holds a dead, barred or
+  unmeasured incumbent — there is nothing to hold onto.
+
 - **Key reachability is a separate gate from model choice.** Hermes resolves a
   key from the profile's own `.env`, falling back to the hermes root `.env`.
   `MISTRAL_API_KEY` sits in the root, so every profile can reach Mistral; Google
