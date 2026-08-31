@@ -147,19 +147,27 @@
     },
 
     {
-      "code": "MATH2511",
-      "section": "AA",
-      "title": "Calculus III",
-      "portal_title": "Calculus III - Math - Phys Sci",
+      "code": "MATH1511",
+      "section": null,
+      "title": "Calculus I",
+      "portal_title": null,
       "school": null,
-      "instructor": { "name": "Kristi Luttrell", "email": null },
+      "registration_status": "pending",
+      "instructor": { "name": "TBD", "email": null },
       "syllabus": null,
-      "_syllabus_note": "NOT PROVIDED. No graded dates, no grading weights, no policies on file. Drop the syllabus in and this course fills out like the other two.",
-      "meeting": { "confidence": "confirmed", "days": ["MO", "WE", "FR"], "start": "11:00", "end": "12:15", "location": "CH-64", "source": "PirateNet" },
-      "assessments": [
-        { "id": "math-final-a", "title": "FINAL (slot A - primary)", "type": "exam", "due": "2026-12-22", "start": "10:10", "end": "12:10", "confidence": "tentative",
-          "note": "Tue Dec 22, Period 2. Grid: MONDAY row, band 11:00-11:50. Taken as primary because Monday is the first meeting day - a convention, not a printed rule. An MWF course appears in all three weekday grids: the Wednesday row gives Mon Dec 21, Period 1 (8:00-10:00am) and the Friday row gives Thu Dec 17, Period 4 (2:30-4:30pm). Confirm with the instructor." }
-      ]
+      "_syllabus_note": "NOT PROVIDED. No graded dates, no grading weights, no policies on file.",
+      "meeting": null,
+      "_meeting_note": "UNKNOWN - and deliberately left empty. Kenneth is swapping MATH2511 (Calculus III) for MATH1511 (Calculus I), and as of 2026-08-30 the registrar has not processed it: the portal still shows the 2511 row and Canvas has no 1511 section. NOTHING from the 2511 row carries over - a different course means a different section, so its MWF 11:00-12:15 / CH-64 / Luttrell details are void here. Fill days/start/end/location once the swap lands and re-run.",
+      "_superseded": {
+        "code": "MATH2511",
+        "section": "AA",
+        "title": "Calculus III",
+        "instructor": "Kristi Luttrell",
+        "meeting": "MWF 11:00-12:15, CH-64",
+        "note": "Kept for audit only. This is what PirateNet showed on 2026-08-30; it is NOT emitted to the calendar. If the swap fails, this is the fallback row - restore it and its final-slot candidates were: Tue Dec 22 10:10-12:10 (Monday row, primary), Mon Dec 21 08:00-10:00 (Wednesday row), Thu Dec 17 14:30-16:30 (Friday row)."
+      },
+      "assessments": [],
+      "_final_note": "No final exam slot can be derived. SHU assigns by start-time band x meeting weekday, and MATH1511's start time and meeting days are both unknown. Any slot printed for this course before the swap lands would be fiction."
     },
 
     {

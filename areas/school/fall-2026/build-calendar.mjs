@@ -180,7 +180,7 @@ for (const [uid, summary, s, e] of [
 
 /* ---------- per-course ---------- */
 
-const report = { classBlocks: [], sessions: [], due: [], gaps: [], conflicts: [], sameDay: [] };
+const report = { classBlocks: [], sessions: [], due: [], gaps: [], conflicts: [], sameDay: [], pending: [] };
 
 for (const c of cfg.courses) {
   const tag = c.section ? `${c.code}-${c.section}` : c.code;
@@ -233,6 +233,12 @@ for (const c of cfg.courses) {
       );
       if (!c.meeting.location) report.gaps.push(`${tag}: room unknown — the syllabus prints none. Get it from PirateNet.`);
     }
+  } else if (c.registration_status === 'pending') {
+    report.pending.push(
+      `${tag} — ${c.title}: registration NOT yet processed. No meeting pattern, no room, no instructor, ` +
+        `no final slot. Nothing emitted to the calendar.` +
+        (c._superseded ? ` Replaces ${c._superseded.code}-${c._superseded.section} (${c._superseded.meeting}), which is also NOT emitted.` : '')
+    );
   } else {
     report.gaps.push(`${tag}: NO meeting pattern — no class blocks emitted. Fill courses.json -> ${c.code}.meeting and re-run.`);
   }
@@ -367,6 +373,17 @@ const out = [];
 out.push('Fall 2026 — SHU course calendar');
 out.push(`Semester: ${R.classes_begin} → ${R.last_day_of_classes}   Finals: ${R.final_exam_period.start} → ${R.final_exam_period.end}`);
 out.push('');
+if (report.pending.length) {
+  out.push('!! REGISTRATION PENDING — THIS CALENDAR IS INCOMPLETE');
+  for (const l of report.pending) out.push('  ' + l);
+  const daysLeft = Math.round((d(R.add_drop_deadline) - d(iso(new Date()))) / 86400000);
+  out.push(
+    `  Add/Drop closes ${R.add_drop_deadline} (${dowName(R.add_drop_deadline)})` +
+      (Number.isFinite(daysLeft) ? ` — ${daysLeft} day(s) from today.` : '.') +
+      ' An unprocessed swap past that date is the schedule you keep.'
+  );
+  out.push('');
+}
 out.push('CLASS BLOCKS');
 for (const l of report.classBlocks) out.push('  ' + l);
 out.push('');

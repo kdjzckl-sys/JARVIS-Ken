@@ -21,27 +21,44 @@ which outranks the syllabi — the BITM syllabus prints no meeting time or room 
 |---|---|---|---|---|
 | ECON1403-AF Principles of Economics II | TR 12:30–1:45 | FH-2 | Bataille | ✅ |
 | BITM2701-AM Intro to IT Management | TR 2:00–3:15 | JH-141 | Shim | ✅ |
-| MATH2511-AA Calculus III | MWF 11:00–12:15 | CH-64 | Luttrell | ❌ |
+| **MATH1511 Calculus I** | **unknown** | **unknown** | **unknown** | ❌ |
 | PHIL1125-NC Business Ethics | T 5:00–7:30 pm | FH-108 | Wagnon | ❌ |
 | PHYS1001-BB Intro to Physical Science | MW 2:00–3:15 | CH-65 | Wang | ❌ |
 
-144 class meetings total. **Three syllabi are missing**, so three of five courses have zero graded
-dates on the calendar. That is the single biggest hole here — the calendar looks emptier than the
+100 class meetings across the four known courses. **Three syllabi are missing** and **one course
+isn't registered yet**, so the calendar is materially incomplete — it reads far emptier than the
 semester actually is.
 
-## Weekly shape
+## ⚠ MATH1511 is not on this calendar
+
+Kenneth is swapping **MATH2511 Calculus III → MATH1511 Calculus I**, and as of 2026-08-30 the
+registrar hasn't processed it: PirateNet still shows the 2511 row and Canvas has no 1511 section.
+
+Nothing from the old row carries over. A different course means a different section, so
+`MWF 11:00–12:15 / CH-64 / Luttrell` is **void** — it is preserved in `courses.json` under
+`_superseded` for audit only and is deliberately not emitted to the .ics. Its old final-slot
+candidates are void with it.
+
+That means **Monday, Wednesday and Friday are currently unknown territory.** As it stands, Friday
+has no class at all and Mon/Wed have only Physics at 2:00 — but that will change the moment 1511
+lands, and it could collide with Physics or push into a fifth evening.
+
+**Add/Drop closes Tue 2026-09-08.** Classes start Aug 31. If the swap hasn't processed by the 8th,
+the schedule on file is the schedule you keep — registered for Calculus III, attending Calculus I,
+graded correctly in neither. That deadline outranks everything else in this folder.
+
+## Weekly shape (four known courses)
 
 ```
-Mon   11:00–12:15 MATH2511      14:00–15:15 PHYS1001
-Tue   12:30–13:45 ECON1403      14:00–15:15 BITM2701      17:00–19:30 PHIL1125
-Wed   11:00–12:15 MATH2511      14:00–15:15 PHYS1001
-Thu   12:30–13:45 ECON1403      14:00–15:15 BITM2701
-Fri   11:00–12:15 MATH2511
+Mon   14:00–15:15 PHYS1001                                    + MATH1511 ??
+Tue   12:30–13:45 ECON1403   14:00–15:15 BITM2701   17:00–19:30 PHIL1125  + MATH1511 ??
+Wed   14:00–15:15 PHYS1001                                    + MATH1511 ??
+Thu   12:30–13:45 ECON1403   14:00–15:15 BITM2701             + MATH1511 ??
+Fri   (nothing known)                                         + MATH1511 ??
 ```
 
-No time collisions anywhere. Tuesday is the long day: three classes, 12:30 straight through 7:30 pm
-with a 15-minute hop from Fahy to Jubilee at 1:45 and a 1h45 gap before Business Ethics.
-Friday is a single 11:00 class.
+No time collisions among the four known courses. Tuesday is the long day: 12:30 straight through
+7:30 pm, with a 15-minute hop from Fahy to Jubilee at 1:45 and a 1h45 gap before Business Ethics.
 
 ## Registrar frame (confirmed)
 
@@ -75,28 +92,31 @@ appears in all three. So most of these finals have more than one live slot.
 |---|---|---|
 | **PHIL1125** | **Tue Dec 22, 5:00–7:00 pm** | **Confirmed** — once-a-week rule, unambiguous |
 | BITM2701 | Tue Dec 22, 8:00–10:00 am **or** 2:30–4:30 pm | Date certain, period open |
-| MATH2511 | Tue Dec 22 10:10–12:10 (Mon row, primary) / Mon Dec 21 8:00–10:00 (Wed row) / Thu Dec 17 2:30–4:30 (Fri row) | Three live |
 | ECON1403 | Wed Dec 16 12:20–2:20 **or** Fri Dec 18 8:00–10:00 | Two live |
 | PHYS1001 | Thu Dec 17 8:00–10:00 **or** Fri Dec 18 2:30–4:30 | Two live |
+| MATH1511 | — | **Underivable.** The slot depends on start time × meeting weekday, and both are unknown until the swap lands. |
 
-**Tue Dec 22 could carry three of your five finals** — BITM, MATH and PHIL. In the worst arrangement
-that's 8:00–10:00, 10:10–12:10, and 5:00–7:00 pm on one day. PHIL is nailed down; the other two are
-what decide whether Dec 22 is survivable. Settle those two first — they matter more than the ECON
-question, and they're the difference between leaving campus on the 17th and the 22nd.
+**Tue Dec 22 already carries two of the four known finals** — BITM and PHIL — and MATH1511 can still
+land there once it exists. PHIL 5:00–7:00 pm is nailed down; BITM's date is certain and only its
+period is open. Fri Dec 18 can carry two as well (ECON + PHYS).
 
-Nothing overlaps in any combination, but Fri Dec 18 can also carry two (ECON + PHYS).
+Your earliest possible departure is **Dec 22** regardless of how the ambiguity resolves, because
+PHIL is confirmed on that date. That single fact settles travel planning — the rest of the
+uncertainty only changes how crowded the preceding week is, not when you can leave.
 
 ## Open gaps
 
-1. **Three syllabi missing** — MATH2511, PHIL1125, PHYS1001. No graded dates, weights, or policies.
+1. **MATH1511 registration is not processed** — no meeting pattern, room, instructor, syllabus or
+   final slot. Add/Drop closes Tue Sep 8. This is the top item on the list.
+2. **Three syllabi missing** — MATH1511, PHIL1125, PHYS1001. No graded dates, weights, or policies.
    Drop them in `Downloads/` and they slot into `courses.json` the same way the other two did.
-2. **Five of six final slots are unconfirmed.** Ask each instructor in week 1; it's a one-line email
-   and it's the highest-leverage thing on this list.
-3. **BITM Exams 1 and 2** are week-6 and week-10 all-day spans (weeks of Oct 5 and Nov 2), placed by
+3. **Four of five known final slots are unconfirmed.** Ask each instructor in week 1; it's a one-line
+   email and it's cheap leverage.
+4. **BITM Exams 1 and 2** are week-6 and week-10 all-day spans (weeks of Oct 5 and Nov 2), placed by
    calendar week. The syllabus prints no dates and calls its own pace "temporary." Confirm on Canvas.
-4. **No due *time* is printed anywhere.** "Due Sunday Nov 8" gets 23:59 local as an assumption.
-5. **PHYS1001 lab** — the portal row shows no separate lab component. Verify that's right.
-6. **ECON's topic table is not one row per week** (rows 8+9 land in week 9, rows 12+13 in week 12,
+5. **No due *time* is printed anywhere.** "Due Sunday Nov 8" gets 23:59 local as an assumption.
+6. **PHYS1001 lab** — the portal row shows no separate lab component. Verify that's right.
+7. **ECON's topic table is not one row per week** (rows 8+9 land in week 9, rows 12+13 in week 12,
    proven by their printed dates). Only date-backed week hints are filled in; topics aren't emitted.
 
 ## Two things worth knowing before the semester starts
