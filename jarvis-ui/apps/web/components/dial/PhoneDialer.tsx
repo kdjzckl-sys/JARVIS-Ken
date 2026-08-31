@@ -423,8 +423,12 @@ export default function PhoneDialer() {
             </span>
             {book.pipelineAcv > 0 && (
               <span className="whitespace-nowrap text-slate-500">
+                {/* $1330k is four glyphs of noise on a 390px screen — and this
+                    row is the one that has to fit without scrolling. */}
                 <span className="font-semibold text-emerald-300">
-                  ${Math.round(book.pipelineAcv / 1000)}k
+                  {book.pipelineAcv >= 1_000_000
+                    ? `$${(book.pipelineAcv / 1_000_000).toFixed(1)}M`
+                    : `$${Math.round(book.pipelineAcv / 1000)}k`}
                 </span>{" "}
                 pipeline
               </span>
