@@ -20,7 +20,13 @@ agent item.
 
 # Fix the stale Supabase runbook step.  [done 2026-08-30 - step 6 rewritten to describe what actually has to be true (scheme registered in the iOS project; the magic link must emit the custom scheme for native builds, because a packaged app's origin is capacitor://localhost and cannot be clicked from an email). Checklist now carries `verified: 2026-08-30`.]
 
-NOTHING FROM TODAY IS ON `main` OR PUSHED. Every Alt. Ego commit this session sits on the local branch `deploy/altego-backend-render`, 12 ahead of main, no upstream configured. Codemagic triggers only on a push to main, so none of it reaches a build, a deploy, or anyone else. Mirror of the Auctus portal trap (there: deploys ship the working dir, so an unmerged branch is a PROD risk) with the same root - the branch and the pipeline disagree about where work lives. Kenneth's call: merging and pushing is outward-facing, and a push to main also spends a build minute by design.
+# Merge to main.  [done 2026-08-30 - fast-forwarded d222447 -> 116d594 via `git branch -f`, so the dirty working tree was never touched. `HEAD..main` was empty, so no conflict was possible.]
+
+# The pipeline was never runnable.  [done 2026-08-30 - codemagic.yaml was tracked and EVERY file its scripts need was not: package.json, package-lock.json, capacitor.config.ts, scripts/, ios/, android/. A build from main would have failed on `npm ci`, the first line. Nothing was gitignored - it was never added. Committed 119 files (no signing material; staged diff secret-scanned). www/ is now IGNORED because build output that can go stale must not outrank its source. ALSO: alt-ego-app.html referenced assets/archetypes/ in 3 places and none of the 12 portraits were tracked - a week of clones had broken images on the first screen. Verified by cloning main to a temp dir and running `node scripts/build-www.mjs`: www/index.html written, 12/12 art files in the bundle. LESSON: reading a config tells you what a pipeline INTENDS; only checking the tree tells you whether it can RUN.]
+
+STILL NOT PUSHED - `origin/main` is unchanged. Kenneth's call: a push to main triggers Codemagic and spends a build minute by design. Before pushing, answer the five ACCOUNT facts above, or the minute buys a signing failure instead of an IPA.
+
+The `server/` Neon migration is still uncommitted and deliberately so - auth routes, migrations and the env example are a security surface that belongs behind Ultron's gate as its own change. It is 14 modified/untracked paths including a DELETED server/routes/_supabase.js.
 
 ## P1 — the on-device session (the one thing this box cannot do)
 

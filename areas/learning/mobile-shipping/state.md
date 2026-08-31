@@ -172,3 +172,65 @@ cannot repeat.**
 
 Also added a sampling progress readout: this gets run once, on a borrowed
 phone, by someone who will not sit through an ambiguous pause.
+
+## 2026-08-30 (fourth) — merged to main, and the pipeline was never runnable
+
+Kenneth said merge. `main` fast-forwarded from `d222447` to the branch tip — a
+strict fast-forward (`HEAD..main` was empty, so no conflict was possible), done
+with `git branch -f` rather than a checkout so the dirty working tree was never
+touched.
+
+### Then the real finding
+
+`codemagic.yaml` is tracked. **Every file its script steps need was not.**
+
+| what CI runs | needs | was it on main |
+|---|---|---|
+| `npm ci` | `package.json`, `package-lock.json` | **no** |
+| `npm run build` | `scripts/build-www.mjs` | **no** |
+| `npx cap sync ios` | `capacitor.config.ts`, `ios/` | **no** |
+| `xcode-project build-ipa` | `ios/App/App.xcodeproj` | **no** |
+
+A build triggered from `main` would have failed **on the first line**. The iOS
+pipeline has never been runnable from the repository — and this lane recorded it
+two entries ago as functional-but-unverified. It was neither. **Reading a config
+file tells you what a pipeline intends; only checking the tree tells you whether
+it can run.**
+
+Nothing was deliberately ignored, either — `.gitignore` had no entry for any of
+it. It was simply never added.
+
+### And a worse one, found while fixing that
+
+`alt-ego-app.html` references `assets/archetypes/` in **three** places — the
+reveal's ambient layer, the Astra cards, the nav avatar. **None of the twelve
+portraits were tracked.** The art was wired in on 2026-08-23; for a week anyone
+cloning `main` got broken images on the app's first screen. The lane that
+generated, gated, regenerated and shipped that cast never checked whether it was
+in the repo.
+
+### Fixed
+
+Added `package.json`, `package-lock.json`, `capacitor.config.ts`, `scripts/`,
+`android/` (71 files), `ios/` (25) and `assets/` (15) — 119 files. Scanned the
+staged diff for secret-shaped strings first; the only hits were the `js-tokens`
+npm package and a comment. No keystores, no `.p8`, no provisioning profiles;
+`android/gradle.properties` is the Capacitor default.
+
+**Ignored `www/`** — `npm run build` and `cap sync` regenerate it, and
+committing build output means a stale copy can ship instead of the real one.
+Also ignored the local `*.bak` snapshots, which duplicate history git holds.
+
+**Deliberately excluded: the `server/` Neon migration** (auth routes, migrations,
+env example). That is a security surface and belongs behind Ultron's gate as its
+own change, not swept in with a build fix.
+
+### Verified by doing it, not by reasoning
+
+Cloned `main` into a temp directory as a bare checkout and ran the exact build
+step CI runs. `node scripts/build-www.mjs` → `www/index.html` written, **12/12
+archetype JPEGs carried into the bundle**. `build-www.mjs` imports only
+`node:fs`, so it runs before `npm ci` has fetched anything.
+
+Still not pushed. `origin/main` is unchanged, and a push spends a build minute
+by design.
