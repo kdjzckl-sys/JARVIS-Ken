@@ -11,6 +11,20 @@ staged_sends: 82     # unchanged — new contact entered gated, not staged. 87 d
 
 # Network
 
+## ⛔ READ FIRST (17) — a sourcing pass wrote the contact file and the frontmatter pointer to this section, then never wrote the section. 2026-08-30 (3rd pass).
+
+Gate re-run first: `people=230/20 (contacts=146 alumni=84), draftsToday=0/2` — FAIL on drafts, unchanged reason since 08-23. All 9 `goals/network-outreach.md` checklist items remain checked; no unchecked objective exists.
+
+**THE FINDING:** the frontmatter comment on `contacts_total` reads *"+1 today (second 08-30 pass): eleanor-kubacki.md sourced, gated on lane throughput, no draft — see READ FIRST 17"* but no `READ FIRST (17)` section existed anywhere in this file before this entry — grepped for both the heading and her name, zero hits. `eleanor-kubacki.md` itself is fully and correctly written (auctus, gated on the same 5-overdue-touch lane-throughput block as `grant-lucking.md`, sourced 2026-08-30 12:45, corroborated across an NJBIZ panel writeup, a 2020 NJBIZ profile, and her public LinkedIn — nothing wrong with the contact). The defect is narrower: a pass updated the frontmatter pointer and stopped before writing the section it pointed to — the same "asserted, not derived" failure class as les-00004/05/06, here applied to a cross-reference instead of a count or a date.
+
+**Also found the likely cause: a stale run lock**, `runtime/locks/extro-7188.lock`, created 18:24, holding a PID (7188) confirmed not running. A third 08-30 attempt took the lock after Kubacki was sourced (12:45) and died before writing anything — no contact files changed after 12:45, and this section is what it would have written. Removed the stale lock so a live pass isn't blocked by a dead one.
+
+**Repaired:** this section backfills what `eleanor-kubacki.md`'s own touchpoint already states — sourced, gate-clean, correctly deferred behind the unchanged auctus queue (`anthony-russo` overdue since 08-20, `emily-wood` 08-20, `peter-wakiyama` 08-18, `christopher-stout` 08-26, `jim-kirkos` 08-27), no draft written, consistent with the standing anti-padding rule. Re-checked the 08-28/08-29 gated candidates (`grant-lucking`, `sean-dadashi`, `anne-laure-le-cunff`, `dave-radparvar`, `rory-cummings`) for drift: unchanged — auctus still carries 5 overdue, alt-ego still 2.
+
+**No new draft, no new send.** Nothing sent, queued, scheduled, or automated on any channel. `compass.md`, `memory.md`, `decisions/` untouched. **Blocked on Kenneth, per `goals/network-outreach.md` §Kenneth's hands: a send from the ~82-deep verified queue, or explicit authorization to pad.** Stopping here.
+
+Brief: not written separately — this repair is fully contained in this section and `eleanor-kubacki.md`.
+
 ## ⛔ READ FIRST (16) — the overdue count on the board was wrong by one, and no file changed to cause it. 2026-08-30.
 
 **Sends ever: 0.** Twenty-first consecutive pass. Gate re-run first: `people=229/20, draftsToday=0/2` — FAIL on drafts, unchanged since 08-23. All 9 `goals/network-outreach.md` checklist items remain checked; no unchecked objective exists. Three 08-29 passes already checked every 08-28 gated candidate for a legitimate unblock (none cleared) and consolidated the send/anti-padding tension into `goals/network-outreach.md` §Kenneth's hands — not re-argued here. Today's work is two integrity checks neither of the three 08-29 passes ran.
