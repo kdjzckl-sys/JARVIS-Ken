@@ -214,6 +214,12 @@ export interface QueueOptions {
    * A shared switchboard is one call, not seven.
    */
   dedupeByPhone?: boolean;
+  /**
+   * Order the list stage-block by stage-block, matching the board's columns
+   * (default true). `false` returns the single interleaved ranking — only
+   * useful for a caller that genuinely wants one cross-stage sequence.
+   */
+  groupByStage?: boolean;
   limit?: number;
 }
 
@@ -290,7 +296,10 @@ export function buildQueue(
     // replied+ is lambo's, not a cold dial. Relaxed ONLY for an explicit
     // browse (`stageScope: "all"`), never for the default work order.
     if (opts.stageScope !== "all" && idx >= repliedIdx) continue;
-    if (opts.stage && deal.stage !== opts.stage) continue;
+    // NOTE: `opts.stage` is deliberately NOT applied here. It is a VIEW filter
+    // and runs after the switchboard collapse — see the note on the filter
+    // below. Filtering here made the dedupe a property of the view instead of
+    // a property of the book.
 
     const attempts = attemptsById.get(deal.id) ?? 0;
     if (opts.freshOnly && attempts > 0) continue;
@@ -384,7 +393,51 @@ export function buildQueue(
     }
   }
 
-  return opts.limit ? collapsed.slice(0, opts.limit) : collapsed;
+  /**
+   * STAGE, AS A VIEW FILTER — applied only now, after the collapse.
+   *
+   * It used to run inside the build loop, which quietly made the dedupe mean
+   * something different depending on what you were looking at. A number shared
+   * between a Sourced lead and a Contacted lead collapsed to ONE row in the
+   * combined work order, but the Sourced-only view had no Contacted lead to
+   * lose to, so it kept its own copy. Result: the chip read 452 and opened 457
+   * rows, and 6 leads existed in a stage view that were nowhere in the work
+   * order the chip claimed to be a subset of.
+   *
+   * Whether a line is one call is a fact about the book, not about the screen.
+   * So the collapse happens once, over the whole scoped set, and the stage
+   * filter selects from the survivors. The absorbed names are never hidden —
+   * they ride on the surviving row's `sharesNumberWith`.
+   */
+  const viewed = opts.stage ? collapsed.filter((t) => t.stage === opts.stage) : collapsed;
+
+  /**
+   * GROUP BY STAGE — the flat list becomes the BOARD, read column by column.
+   *
+   * /pipeline is a kanban: Sourced is one column, Contacted is another, and the
+   * board never claims that Sourced #1 outranks Contacted #1 — they are not in
+   * one sequence. The dial list IS one sequence, so interleaving the two stages
+   * produced an order that matched neither column, even with an identical
+   * comparator underneath. Reading the phone did not look like reading the
+   * board, because it wasn't.
+   *
+   * Grouping by stage index (ascending = the board's own left-to-right column
+   * order) makes the list a concatenation of the columns. Within a group the
+   * shared comparator still decides, so each block is byte-identical to its
+   * column. Both surfaces render a stage heading at each boundary, so it never
+   * reads as one continuous ranking.
+   *
+   * The sort is stable, so this preserves the comparator's order within each
+   * stage rather than re-deciding it.
+   */
+  const grouped =
+    opts.groupByStage === false
+      ? viewed
+      : [...viewed].sort(
+          (a, b) => (stageIndex.get(a.stage) ?? 99) - (stageIndex.get(b.stage) ?? 99),
+        );
+
+  return opts.limit ? grouped.slice(0, opts.limit) : grouped;
 }
 
 /* ───────────────────────────── dispositions ──────────────────────────────── */
