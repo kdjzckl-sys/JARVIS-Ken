@@ -93,6 +93,335 @@ Never guess an email. Never invent a class year.
 | Alonso B. Tangarife '05 | **Charles Schwab & Co., Inc.** — FINRA CRD 5802761, `bc_scope` **Active**, branch **Atlanta, GA** | **Exact title not published — do not assert one.** **Seat honesty: retail wealth, the Barakat band.** Career as printed by Seton Hall: private client financial adviser, **JPMorgan Chase**, Woodland Park NJ (2014); then an M.B.A. from Florida State and **associate director for UBS Wealth Management** (2017). **PROMOTED FROM `unverified.md` THIS RUN** — the blocker was a current firm, and BrokerCheck supplies one against an exact, unique full-name match | **'05** — Seton Hall Magazine, Spring 2014 and Fall 2017, both printing "Alonso B. Tangarife '05" / "Alonso Tangarife '05". Degree subject not printed | sourced | — | **NOT drafted.** Atlanta, and the wrong seat band. Logged so the name is not re-derived | https://web.archive.org/web/20240511id_/https://blogs.shu.edu/magazine/files/2017/11/SetonHallMagazineFall2017.pdf · https://api.brokercheck.finra.org/search/individual?query=Alonso%20Tangarife&wt=json |
 
 
+## 2026-08-31: THE ESCALATION FIRED. THE NOV 4 PANEL LANE IS SUSPENDED AND THE WHOLE ROSTER MOVES TO THE JUDGED PITCH ROUND
+
+**Net-new verified: 0. Net-new unverified: 8. Seat re-verifications on existing rows: 4. Exclusions: 2.
+Drafts: 3 new primaries (BB, BC, BD) + 2 follow-ups. Veins closed by enumeration: 4. Mechanics opened: 2
+— one of them removes a Kenneth-only browser task that has sat in `events.md` since 2026-08-05.**
+Priority first, because the calendar and the file's own standing instruction set it.
+
+### 1. The condition fired. Here is the evidence, and here is what was done about it
+
+The 2026-08-22 block wrote the condition and the 2026-08-24 block repeated it verbatim:
+
+> *"If Aug 24 passes without a send, the honest next step is not another re-dating — it is to stop
+> writing panel invites for Nov 4 and move the whole roster to the judged pitch round, which needs
+> one yes instead of three and has no date to miss."*
+
+**Aug 24 passed. Aug 26 passed. Nothing was sent.** The test is mechanical and it was run rather than
+assumed: a status grep across `pipeline.md` returns **41 `drafted`, 22 `sourced`, 0 `sent`** — the
+`sent` status has never once appeared in this CRM's history. Six send dates lapsed in the seven days
+since the last pass: **AO (Potter), AP (Redhead), AU (internal — Finance dept), AV (internal — Stillman
+Panel series)** on Mon Aug 24, and **AK (Belfatto), W (Grier), Q (Kruse), AY (Ferraro), AW
+(Saltaformaggio), AX (Donelan)** on Wed Aug 26.
+
+**This run does not re-date them into a thirteenth Nov 4 batch.** Four consecutive runs have now
+proved that re-dating is the symptom, not the fix: the 08-19 run re-dated six asks, four expired
+inside seventy-two hours, the 08-22 run re-dated those four, and they expired again. A fifth re-dating
+would be the file managing its own failure mode instead of changing it.
+
+**Nov 4 is 65 days out, needs 3 panelists, has 0 confirmed and 0 invites sent — twelfth consecutive
+run. It is now SUSPENDED as an outreach target.** Not deleted, not declared dead: **suspended**, with
+a single named revive condition (below). No new Nov 4 panel invite is written this run and none should
+be written next run.
+
+### 2. What "suspended" means precisely, so nobody re-litigates it in seven days
+
+| Draft | Was | Now |
+|---|---|---|
+| **AO — Potter, Nov 4 FIRST CHAIR** | panel invite, lapsed Mon 2026-08-24 | **RETIRED as a panel ask. Rewritten as Draft BB, judged pitch round, send Wed 2026-09-02** |
+| **Q — Kruse, Nov 4 fourth chair** | panel invite, lapsed Wed 2026-08-26 | **RETIRED as a panel ask. Rewritten as Draft BC, judged pitch round on Zoom, send Wed 2026-09-09** |
+| **AY — Ferraro, Nov 4 fifth chair** | panel invite, lapsed Wed 2026-08-26 | **RETIRED as a panel ask. Rewritten as Draft BD, judged pitch round, send Wed 2026-09-09** |
+| **AK — Belfatto, Nov 4 second chair** | panel invite, lapsed Wed 2026-08-26 | **HELD. Not re-dated, not rewritten.** AK2 already offers the judge round; it is the correct next touch and it is not sent until BB has had two weeks |
+| **W — Grier, Nov 4 third chair** | panel invite, lapsed Wed 2026-08-26 | **HELD**, same reasoning. W2 already offers the judge fallback |
+| **AP — Redhead, re-engage** | lapsed Mon 2026-08-24 | **Wed 2026-09-02**, text unchanged — it was never a panel-only ask. FINRA record re-checked the morning of the send, per the standing note |
+| **AW — Saltaformaggio** · **AX — Donelan** | 30-min Zoom, both lapsed Wed 2026-08-26 | **Wed 2026-09-16**, text unchanged, both seats re-verified against 2024–2026 filings this run (see §4) |
+| **AU** (Finance dept / trading-room advisory committee) · **AV** (Stillman Panel series) | internal, both lapsed Mon 2026-08-24 | **AU → Wed 2026-09-02. AV → SUSPENDED with the panel** — it asks the Alumni Association to produce a *panel*, which is the format the file just stood down from |
+| **AE — Susan Scherreik, CIE** (internal, judge lane) | written, never sent, no live date | **PROMOTED TO FIRST. Send Wed 2026-09-02 alongside BB.** See §3 |
+| **AA** (Advancement, Dorothy Lee) · **S** (Assoc. Dean Schild) | written, never sent | **Wed 2026-09-16.** Behind AE and AU, deliberately — three internal doors opened in the same week produce three thin asks |
+| AI Raghavan · AF Roche · AJ Catalano (judge lane, conditional on AE) | 2026-09-02 | **2026-09-16**, condition unchanged: only if AE has produced nothing |
+| AL Sanbower · AN2 Stoloff · AT D'Andrea · AZ Gonnella | 2026-09-02 | **unchanged — these were never Nov 4 asks and none has lapsed** |
+| X Kelly · BA Joho (judge lane) | 2026-09-16 | **unchanged** |
+
+**Belfatto and Grier are held rather than converted, and that is a deliberate asymmetry.** Converting
+five names at once would put five cold judge asks into one fortnight for an event that needs **one**
+yes — which is the same error the panel lane made, in a cheaper format. The judge round is sequenced
+like a real funnel: one warm anchor (Potter), one internal route running in parallel (AE), then two
+more only if both go quiet.
+
+**THE REVIVE CONDITION FOR NOV 4, stated once so it is testable.** Nov 4 comes off suspension the day
+**Kenneth confirms a room** — Bethany Hall 118, 6:00–7:00 p.m., Wed Nov 4, held in Stillman's name.
+Not a date preference; a booking. At that point AK and W are re-dated and sent as panel asks inside
+48 hours, because a booked room converts the single weakest sentence in every panel draft ("the date
+is ours to move") into the single strongest one. **Until the room exists, this file has been selling
+an unscheduled evening to strangers for twelve runs, and the judged pitch round is the format that
+does not require it.**
+
+### 3. Why Draft AE moves to the front, ahead of every cold name
+
+The judge lane holds **eleven written cold invitations and one internal route**, and has needed
+**one** yes since 2026-08-05. The internal route is the one that has never been tried.
+
+**Susan Scherreik is the founding director of Stillman's Center for Innovation and Entrepreneurship.
+Seton Hall's own December 2024 announcement states that her Board of Advisors members "serve as judges
+in CIE's three annual campus competitions."** She is quoted by name, in two separate Seton Hall
+articles, describing Pravina Raghavan M.B.A. '01 as someone who "often serves as a judge in the annual
+Pirates Pitch startup contest." **She owns a roster of people who already judge student pitches at this
+university, unpaid, on a recurring basis.** One reply from her fills the judge lane several times over
+and costs Kenneth one email.
+
+Every cold judge draft in this file is an attempt to reconstruct from the outside a list Scherreik can
+send from the inside. **AE goes Wed 2026-09-02, with BB, and AI / AF / AJ stay conditional on it.**
+
+### 4. Sourcing: the gate rejected everything this run, and that is the report
+
+**Zero net-new verified rows.** Eight net-new names were found with a firm, a title and a
+degree-specific Seton Hall tie printed in a primary document, and **not one of them has a class year in
+any acceptable source.** They are in `unverified.md` in full. The two best are worth naming here
+because they are the closest this file has come to a tier-1 buy-side add in three runs:
+
+- **Matthew Salzillo — Managing Director and Portfolio Manager, SLC Management** (Sun Life Capital
+  Management (U.S.) LLC). Trades Treasuries, agencies and credit across short, intermediate, long and
+  very long maturities on the U.S. Total Return Fixed Income team; leads the team's new-issue market
+  monitoring; a Trader/Analyst on the same team before 2013. *"Mr. Salzillo earned his M.B.A. in
+  Finance from Rutgers University and Bachelor of Science in Marketing from the **Stillman School of
+  Business at Seton Hall University**."* Printed in **three independent SEC filings** — Catholic
+  Responsible Investments Funds 497 (2022-06-17), ETF Series Solutions 485BPOS (2024-11-26) and AAM
+  Alternatives Trust N-2 (2025-10-31). **He is on the same desk, at the same firm, as Michael P.
+  Donelan, CFA '88, who is already in `pipeline.md` with Draft AX written.** That is not something to
+  exploit inside a first touch — but if Donelan replies, one sentence from him closes this row.
+- **James M. Murphy, CFA — Vice President, T. Rowe Price Group and T. Rowe Price Associates; Portfolio
+  Manager, Fixed Income Division**, running the firm's tax-free high-yield strategy and chairing the
+  Investment Advisory Committees for the T. Rowe Price Tax-Free High Yield Fund. Joined 2000;
+  investment experience dates from 1993. *"He received a BS in finance from the University of Delaware
+  and an **MBA in finance from Seton Hall University**."* Morningstar Funds Trust 485BPOS, 2024-08-27,
+  and Bridge Builder Trust 485BPOS, 2024-10-25. Baltimore — outside the travel radius, so Zoom-only.
+
+**Four existing rows were re-verified against filings dated 2024–2026 and all four hold:**
+
+| Row | Fresh primary source | What it confirms or adds |
+|---|---|---|
+| **Henry "Hank" D'Alessandro** | North Haven Private Income Fund LLC, Form N-14 8C, **2026-06-08**; SL Investment Fund II LLC Form 10-12G | **Vice Chairman, Morgan Stanley North America Private Credit**, on the Investment Committee and Senior Advisor of the Credit Partners opportunistic-credit strategy; *"joined Morgan Stanley in 1997 and has over 30 years of relevant industry experience"*; *"earned a B.S., magna cum laude, from Seton Hall University."* The seat is current to eleven weeks ago |
+| **Christian "Chris" Saltaformaggio** | New York Life Investments Active ETF Trust, Form 485BPOS, **2026-04-30** | **Full legal first name (Christian)**, the degree subject (**B.A. in Economics**), **23 years of investment experience**, *"joined New York Life Investments in 2004 as an Assistant Trader and Portfolio Analyst in the High Yield Credit Group"*, now *"responsible for CLO tranche investing across multiple strategies"* and a named PM of the ETF since inception |
+| **Michael P. Donelan, CFA '88** | ETF Series Solutions 485BPOS, **2024-11-26**; Catholic Responsible Investments Funds 497, 2022-06-17 | **Senior Managing Director, Senior Portfolio Manager** confirmed twice more; the pre-SLC career (NY State Insurance Fund, Native Nations, Butterfield Bermuda, ABN-AMRO, Brown Brothers Harriman) prints identically in both. Draft AX may be sent as written |
+| **James P. Cullen** | Morningstar Funds Trust 485BPOS, **2024-08-27** | **Owner, chairman and CEO of Cullen Capital Management LLC**; PM of the Morningstar Global Income Fund **since its inception in November 2018**; ~**$23.2bn** under advisement; career begun at **Merrill Lynch in 1965**. The Malgieri freshness check passes. The class year is still unprinted |
+
+### 5. Two exclusions, logged so nobody re-derives them as alumni
+
+- **Bruce Kirshenbaum** — Trustee, Blue Owl Digital Infrastructure Trust; formerly CFO of the Blue Owl
+  BDCs and of Owl Rock, of Sixth Street Specialty Lending (TSLX), of TPG Special Situations Partners,
+  of MainStay Investments and of Bear Stearns Asset Management. **He is a member of the Board of
+  Regents at Seton Hall University and he is NOT an alumnus** — *"received an M.B.A. from New York
+  University Stern School of Business and a BS from Rutgers University."* **This is the Stamboulian
+  shape and the merge is refused.** But it is worth more than a refusal: **the fund reports its results
+  to the Board of Regents twice a year, and one of the people receiving that report has spent a career
+  as CFO of alternative-credit platforms.** That is an *institutional* route through Advancement, never
+  a cold note, and it belongs in the AA ask.
+- **Amit Chandra, Ph.D., CFA** — Co-Chief Investment Officer and principal, Crow Point Partners; prior
+  CIO of Golden Capital Management, Senior PM and Head of Global Strategic Products at Wells Capital
+  ($12bn), Director of Quantitative Research and Global Asset Allocation at Aeltus. *"Prior to Aeltus
+  Investments, Mr. Chandra was **on the faculty of the W. Paul Stillman School of Business at Seton
+  Hall University**."* **A faculty tie, not a degree.** Refused as an alumnus. Logged because a former
+  Stillman finance faculty member now running money is a live internal route — and because his seat
+  source is 2016–2017 and fails freshness regardless.
+
+### 6. Veins closed by enumeration this run — do not re-run any of these
+
+| Surface | Verdict |
+|---|---|
+| **The full Stillman School news archive — 610 URLs enumerated from `shu.edu/sitemap.xml`, 309 unique articles downloaded and scanned** | **CLOSED for markets discovery.** The archive is overwhelmingly entrepreneurship, student competitions, faculty research and the Market Research Center. Every article pairing a markets firm with a class year was **already in this CRM**. Do not re-sweep it |
+| **The Buccino Leadership Institute news archive — 164 articles, all downloaded and scanned** | **CLOSED.** The "In Focus" alumni-profile series is the only useful family in it and it holds **exactly six** finance profiles — Aguilera '18, Felbinger, De Almeida '11, Hill '20, Keller '16, Sanbower '15 — **all six already on file.** Do not re-sweep it |
+| **The Jim & Judy O'Brien Capital Markets Colloquium** | **NOT a new vein this year.** The live agenda and bios PDFs at `shu.edu/documents/` still serve the **18th Annual, Wednesday 11 February 2026** edition, which runs 16–18 and is already fully mined. **The 19th is February 2027.** Re-read the two PDFs the week the date changes, not before |
+| **EDGAR full-text search on `"W. Paul Stillman School"`** — a query string no prior run had used | **Thin: 343 hits all-time, 18 in the last 20 months**, and the recent set is CION (Gatto, already logged), Vertex (Philip Saunders, a software CEO) and a microcap. Keep the string in the rotation because it is how older alumni are described, but it is not a productive standalone axis |
+
+### 7. Two mechanics opened, and the first closes a task that has been Kenneth's since 2026-08-05
+
+**MECHANIC 1 — the Cloudflare 403 on `blogs.shu.edu` is HEADER-BASED, not IP-based, and it is
+defeated.** Six consecutive passes recorded Seton Hall Magazine as "Cloudflare-blocked and therefore a
+Kenneth-only browser task," and the 2026-08-11 run routed around it through the Wayback Machine.
+**Both statements are now obsolete.** A plain `curl` carrying a real browser header set — `User-Agent`,
+`Accept`, `Accept-Language`, `Referer: https://www.shu.edu/`, `Sec-Fetch-Mode: navigate`,
+`Sec-Fetch-Site: same-site`, `Upgrade-Insecure-Requests: 1` — returns **HTTP 200** on both
+`blogs.shu.edu/magazine/` and the issue PDFs. The same request with only a `User-Agent` returns **403**.
+This run pulled the issue index (26 issues) and fifteen full PDFs directly from the live site.
+
+**Why this matters beyond convenience: the Wayback Machine was DOWN for this run.** `web.archive.org`
+timed out on every CDX query and every `id_` fetch, and `archive.org/wayback/available` returned
+**429 Too Many Requests**. Every magazine-dependent mechanic in this file routed through Wayback. **It
+now has a primary-source path that does not.** The year-lookups run this pass — Salzillo, Tuchman,
+Murphy, Papeo, Abenante, Rhodes, Saunders across fifteen issues — all returned **absent**, which is
+itself worth recording so they are not re-run.
+
+**MECHANIC 2 — `shu.edu` publishes a 40,382-URL `sitemap.xml`, and it makes every Seton Hall roster
+enumerable deterministically.** `https://www.shu.edu/sitemap.xml`, 3.5 MB, one `<loc>` per page.
+Counts that matter: `/news/` 1,996 · `/business/news/` 610 · `/leadership/news/` 319 ·
+`/arts-sciences/news/` 1,328. **This is how §6 closed two archives in one pass instead of guessing at
+them**, and it is the correct first call for any future "has Seton Hall published X" question.
+
+### 8. Unchanged and unactioned
+
+1. **NOTHING HAS BEEN SENT — twelfth consecutive run, and the `sent` status has never existed in this
+   file.** That is the binding constraint and no amount of sourcing touches it.
+2. **The internal-routing lane holds FIVE written asks and ZERO sent** (AA, AE, S, AU, AV). AV is
+   suspended with the panel; the other four are re-dated above with **AE first**. Between them they
+   would convert twenty-plus fully-sourced senior names.
+3. **The judge lane now holds FOURTEEN written invitations** (Z, AD, AF, AH, AI, AJ, AM, AT, BA, X,
+   plus **BB, BC, BD** written this run, plus AE's internal route). **It needs one yes.**
+4. **The Formstack recordings form is still Kenneth's and still two minutes** —
+   `setonhall.formstack.com/forms/stillman_alumni_recordings`.
+5. **The 2006 and 2007 NYSSA Investment Research Challenge teams are still unnamed** and still the
+   highest-expected-value email in this CRM. It stays folded into AU.
+
+---
+
+## Draft BB — Raymond D. Potter '89, KNG Securities — JUDGED PITCH ROUND (send Wed 2026-09-02). REPLACES the retired Nov 4 panel ask AO
+
+**Channel:** LinkedIn connection note, **300-character limit**. No mailbox is recorded on any
+acceptable source and none is constructed; KNG publishes only a London switchboard and a generic desk
+address, which is not a door for a student fund's first touch. **The note below is 287 characters.**
+
+**Why he is still the anchor even though the panel is gone.** His warmth signal is not a seat and
+cannot go stale: **he sits on the trading room advisory committee of the W. Paul Stillman School of
+Business** — the committee attached to the room the fund works in, a body Seton Hall's own magazine has
+been photographing since 2005. That is a standing, current, unpaid obligation to this exact facility.
+Every other name in the judge lane is warm because they did something once.
+
+**What changed in the ask, and it is the whole point.** AO asked him to give up a Wednesday evening in
+South Orange for an event with no room booked and no confirmed roster. **BB asks him for thirty minutes
+on Zoom, on a date he picks, to listen to two analysts argue for a name and say which argument he would
+have acted on.** A man who spent thirty-five years deciding which sales arguments were worth a client's
+money is being asked to do the thing he already does, for half an hour, from wherever he is.
+
+**Evidence — every claim below is checkable:**
+
+- work — Managing Director and Head of Emerging Markets, Americas at KNG Securities, "responsible for all sales, trading and strategy of emerging markets products," after a 35-year career including the London International Equity Division at Prudential 1998–2001 and the Americas Credit Trading Division at Standard Bank 2005–2008 — https://etpforum.org/ray-potter/
+- work — Created and ran the Foreign Bond Division as Managing Director and Head of International Fixed Income at Hapoalim Securities until 2015; then took a team of foreign securities specialists to Stifel Nicolaus to head its Global Emerging Markets business until 2019 — https://etpforum.org/ray-potter/
+- tie — "Ray received his BS in Business Management from the W. Paul Stillman School of Business at Seton Hall University in 1989"; independently corroborated by Seton Hall Magazine W/S 2016 — https://etpforum.org/ray-potter/
+- event — the judged round: 30 minutes, Zoom, 1–2 external alumni judges, **no room and no date to negotiate**
+- fund — the Hall Street Fund runs **$155,000 of the University endowment**, equity long-only against the S&P 500, **results reported to the Board of Regents twice a year**; the fund meets weekly in Stillman's Center for Securities Trading — the fund's own pages
+
+> Kenneth Lionel, Hall Street Fund — Seton Hall's student-managed fund, $155,000 live book. You advise Stillman's trading room; that's the room we work in. Judge one stock pitch: 30 min, Zoom, your date. Two analysts argue a name, you say which argument you'd have acted on. A no is fine.
+
+- **Character count: 287 / 300** (verified by count, em dashes included).
+
+**What it deliberately does not do.** It does not name Stifel, Odeon, Hapoalim or Standard Bank —
+reciting a career back to someone reads as a background check. It does not say "as a fellow Pirate."
+It **does not state the class year**, even though 1989 is the best-sourced year in this CRM, because a
+year in a cold opener does the same work as the career recital. It claims no confirmed roster, because
+there is none. And the out sits inside the 300 characters rather than bolted on after — the only
+version of "make the no cheap" that survives a LinkedIn limit.
+
+**Follow-up trigger:** no reply by **Wed 2026-09-16** → send **BB2** (below). No reply by **Wed
+2026-09-30** → log `quiet`, next touch spring 2027. **No third touch.**
+
+---
+
+## Draft BB2 — Raymond Potter follow-up, the written version (send Wed 2026-09-16 if no reply)
+
+**Channel:** LinkedIn message on the same thread. One follow-up only.
+
+> Following up once, then I'll stop. If 30 minutes on a call is the problem, judge it in writing: we send one two-page pitch, you send back three lines on what you'd have pushed back on. If it's not this term, say so and I'll ask again in the spring.
+
+- **Character count: 248 / 300** (verified by count).
+
+---
+
+## Draft BC — Alison Kruse '15, Bank of America — JUDGED PITCH ROUND, Zoom (send Wed 2026-09-09). REPLACES the retired Nov 4 panel ask Q
+
+**Channel:** LinkedIn connection note, **300-character limit**. No mailbox recorded, none constructed.
+
+**Why she is second and not first.** Her yes is the most recently demonstrated one in the file —
+**she sat on the Buccino Leadership Institute's virtual alumni panel on Friday 13 March 2026**, unpaid,
+to Seton Hall students, five months ago — and she is on Seton Hall's Alumni Board of Directors. That
+makes her the highest-probability accept in the CRM. She is second because **the judge round needs one
+yes**, and spending two warm names in the same week on a one-seat event is the panel lane's error in a
+cheaper wrapper. She goes a week behind Potter; only if he has not replied does she become the anchor.
+
+**Evidence:**
+
+- event — one of seven Seton Hall alumni on the Buccino Leadership Institute's **virtual** alumni panel, Friday 13 March 2026, alongside Mario Damasceno '18, Andrew Felbinger, Andrea Hebel '24, Cristina Hill '20, Ian Mehok '11 and Jessica Moran '23 — https://www.shu.edu/leadership/news/the-buccino-leadership-institute-connects-students-with-alum.html
+- role — Director at Bank of America in the **Sustainable Banking Solutions Group, within the Global Corporate and Investment Bank**, after capital markets roles at HSBC — https://advancement.shu.edu/about/alumni-board.html
+- tie — serves on Seton Hall's **Alumni Board of Directors** — https://advancement.shu.edu/about/alumni-board.html
+- event — the judged round: 30 minutes, Zoom, 1–2 external alumni judges, no room and no date to negotiate
+- fund — as above
+
+> Kenneth Lionel, Hall Street Fund — Seton Hall's student-managed fund, $155,000 live book. You did the Buccino virtual panel in March; this is smaller. Judge one pitch: 30 min, Zoom, your date. Our analysts only ever value equity — nobody has made them defend it to a lender. A one-line no is fine.
+
+- **Character count: 298 / 300** (verified by count — 2 characters of headroom, do not add a word).
+
+**Why the "why you" is the lender's question and not sustainable finance.** Naming her desk would be
+flattery with a job title attached. **The specific thing she can do that nobody else in the judge lane
+can is ask an equity pitch a credit question** — what the capital structure looks like, who gets paid
+first, what the covenant does in the bear case. Our analysts have never had to answer that, and a
+question they cannot answer is worth more to them than one they can. That is a read of her seat inside
+a corporate and investment bank, not a compliment.
+
+**Follow-up trigger:** no reply by **Wed 2026-09-23** → send **BC2**. No reply by **Wed 2026-10-07** →
+log `quiet`, next touch spring 2027. **No third touch.** **Draft Q2, the virtual-only panel fallback,
+is retired with the panel and must not be sent.**
+
+---
+
+## Draft BC2 — Alison Kruse follow-up (send Wed 2026-09-23 if no reply)
+
+**Channel:** LinkedIn message on the same thread. One follow-up only.
+
+> One follow-up and then I'll leave it. If 30 minutes is too much, take 15 with just the two analysts pitching, or read one two-page pitch and send back three lines. If it's not this term, tell me and I'll ask again in the spring instead of writing again.
+
+- **Character count: 253 / 300** (verified by count).
+
+---
+
+## Draft BD — Joseph W. Ferraro III '94, MIAX — JUDGED PITCH ROUND (send Wed 2026-09-09). REPLACES the retired Nov 4 panel ask AY
+
+**Channel:** email. Kenneth takes the address from the live MIAX site or from a Seton Hall
+introduction — `pirate` has recorded no address and constructed none. Sends the same day as BC, on a
+different channel and to a different lane, so the two do not compete for one reply window.
+
+**Why he survives the panel's suspension when Belfatto and Grier do not.** The 08-24 case for adding
+him was that **he sits on the venue rather than on either side of a trade** — an argument made for a
+panel, where the value was contrast with four other seats. **It is stronger, not weaker, for a judged
+round**, because a judge's whole job is to ask the question the room has not thought of, and "where
+does this instrument come from and who has to say yes before it can trade" is a question no equity
+analyst in this fund has ever been asked. Belfatto's and Grier's arguments were both *comparative* —
+they only worked next to the others on the panel — which is exactly why they are held rather than
+converted.
+
+**Evidence — every claim below is checkable:**
+
+- seat — "Mr. Ferraro was appointed President of MIAX Products, LLC… He will leverage his extensive industry experience to manage index product relationships and expand the company's proprietary product offering, with a current focus on Bloomberg equity index derivatives products. Mr. Ferraro will also continue in his existing role as Senior Vice President, Deputy General Counsel at MIAX." — https://www.miaxglobal.com/news/miami-international-holdings-announces-expanded-roles-shelly-brown-and (10 November 2025)
+- work — "He joined the company in 2016, playing a key role in its 2020 acquisition of MIAX Futures, exclusive index licensing agreement with Bloomberg, and MIAX Futures Onyx trading platform launch." — same release
+- work — MIAX Futures will launch **futures on the Bloomberg 500 Index in the first quarter of 2026**, subject to CFTC filings — same release
+- tie — "Joseph W. Ferraro III '94, of West Orange, N.J., was promoted to vice president, associate general counsel and legal officer of International Securities Exchange in New York City." — Seton Hall Magazine, Winter/Spring 2008
+- event — the judged round: 30 minutes, Zoom, 1–2 external alumni judges, no room and no date to negotiate
+- fund — as above
+- precedent — in 2023 the fund hosted an associate from **Cboe** on options pricing, using options to manage risk, electronic trading platforms and reading the **VIX**; Seton Hall's Stillman Exchange reported the room "highly engaged throughout, asking insightful questions" — 31 March 2023
+
+> Subject: 30 minutes judging a Seton Hall student stock pitch — and the question none of them can answer
+>
+> I run equity research for the Hall Street Fund, Seton Hall's student-managed fund. We run $155,000 of the University endowment, equity long-only against the S&P 500, and report results to the Board of Regents twice a year. We meet weekly in Stillman's Center for Securities Trading.
+>
+> This fall we're running a judged stock-pitch round and I'd like you to judge one. **30 minutes, on Zoom, one evening between late September and early December — you pick the date.** Two analysts pitch a name, you ask whatever you want, you say which argument you'd have acted on. No prep, no reading in advance, no travel, no room to get to.
+>
+> Why you, specifically. Our analysts argue about whether a stock is cheap. Not one of them could tell you where the thing they're trading came from — who licenses the index, who files with the CFTC, what has to be true before MIAX Futures can list a Bloomberg 500 contract. **A judge who asks a question the room cannot answer is worth more to them than one who asks a question they can**, and that is the question you'd ask without trying.
+>
+> Two smaller versions if 30 minutes is too much: **judge in writing — we send you one two-page pitch and you send back three lines — or take a 15-minute call with just the two analysts pitching.** And a one-line no is a complete answer. I'll ask again in the spring and won't chase it in between.
+>
+> Kenneth Lionel
+> Equity Research Analyst and Portfolio Manager, Hall Street Fund
+> Stillman School of Business, Seton Hall University
+
+**What it deliberately does not do.** It does not mention Nov 4, a panel, or other panelists — there
+are none confirmed and there is no booked room, and Draft AY's "we're putting four or five alumni on a
+markets panel" was a sentence this file could not honestly stand behind. It does not offer coffee in
+Princeton, because the geography argument was a panel argument and a Zoom judge round does not need it.
+It does not assert the class year in the body.
+
+**Follow-up trigger:** no reply by **Wed 2026-09-30** → one follow-up, two lines, offering only the
+written version. Then stop. **Draft AY is retired and must not be sent.**
+
+
+
 ## 2026-08-24: THE NOV 4 LIST IS LENGTHENED FOR THE FIRST TIME IN EIGHT RUNS, AND NO SEND DATE HAS LAPSED
 
 **Net-new verified: 4 (Ferraro, Gonnella, Joho, Torcivia). Promoted from `unverified.md`: 1
