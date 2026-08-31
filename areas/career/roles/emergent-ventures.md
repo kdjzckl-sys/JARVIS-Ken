@@ -8,10 +8,10 @@ class_years: "All applicants must be 13 years of age or older."
 eligible: yes
 location: Global / remote
 opens: rolling
-closes: rolling
+closes: ""
 date_confidence: stated
 score: 81
-score_note: Maximally open eligibility, rolling, non-dilutive, and Alt. Ego is exactly the zero-to-one shape it funds — and it is the ONLY item on the board that needs neither the un-hydrated CV nor a public portfolio link, so it is the one thing he can finish today with no unblocking. Capped hard on career vector: a grant advances Alt. Ego, not the S&T compass.
+score_note: Held at 81. Rolling and genuinely open - the only stated eligibility is being 13 or older, and "we probably don't care much about your formal education, credentials, or awards" inverts every other bar on this board. Application constraints newly captured this pass and they change the packet: 1500-word cap, NO PDF uploads accepted, and a mandated four-part proposal structure with a deliberate trick question.
 apply_url: https://mercatus.tfaforms.net/5099527
 source_urls:
   - https://www.mercatus.org/emergent-ventures
@@ -22,6 +22,7 @@ packet: drafted
 sourced: 2026-08-09
 applied: ""
 revisit: ""
+cv_variant: AI FOUNDER
 ---
 
 # Mercatus Center — Emergent Ventures
@@ -76,124 +77,159 @@ generated; extro is 23 drafts deep unsent.
 
 ## Packet
 
-**Time to submit: ~25 minutes.** Longer than the others because it is written from scratch
-rather than pasted — but it needs **no CV, no transcript and no portfolio link**, which is why
-it is the only thing here he can finish without unblocking anything first.
+**Employer:** Mercatus Center at George Mason University · **Programme:** Emergent Ventures ·
+**Rolling, no deadline** · **Time to submit: ~25 minutes** — longer than the board previously
+said, and the reason is below.
 
-**Apply directly at the form:** **https://mercatus.tfaforms.net/5099527**
-*(reached via "Apply Now" on `mercatus.org/emergent-ventures`)*
+**Apply at:** https://mercatus.tfaforms.net/5099527
+*(re-verified live 2026-08-31 — form renders as "Emergent Ventures Grant Application")*
 
-> ✅ **THE HONESTY FLAG ON THIS PACKET IS CLOSED — 2026-08-12.** For three passes this packet
-> carried a warning that the form fields could not be read first-party and that the blocks
-> below were written to the program's stated criteria rather than to real questions. **The
-> form was retrieved today and the actual field list is now known.** The packet below has been
-> rewritten to map onto the real fields, in the real order. **This was the single largest
-> quality defect on the queue and it is fixed.**
-
-**The actual form, field by field — this is what you will see:**
-
-| Field | What it wants |
-|---|---|
-| Name · Email · Phone · Twitter | Admin. Twitter is optional but EV's ecosystem runs on it |
-| Country · State/Province · City | Admin — New Jersey, USA |
-| **Affected Region** | Dropdown |
-| **Project Topic** | Dropdown |
-| **"How do you describe your idea in a tweet?"** | **The most important field on the form.** One line |
-| **"Tell us about your proposal"** | **Max 1500 words.** The main event |
-| **Estimated Budget** | A number. ⚠ Needs you |
-| **Breakdown of Expenses** | Line items. ⚠ Needs you |
-| Supporting documentation | Up to 4 file uploads (images/docs) — **optional** |
-| **Multimedia URL** | One link. **Use this for Alt. Ego if a live link exists** |
-| Certifications | "I certify that I am 13 years of age or older" + grant-use + data consent |
-
-**Two things that changes about how you write this.** First, the tweet field is a real
-question with a real character discipline, and it is almost certainly the first thing read —
-so it gets its own block below rather than being buried. Second, **1500 words is a ceiling,
-not a target.** EV's stated preference is for people over line items; do not pad to the cap.
-The blocks below run well under it deliberately.
-
-**Note also: there is no CV upload field, no transcript field and no resume field anywhere on
-this form.** That is not an inference — the field list has now been read. It is the concrete
-reason this item survived the queue cut this pass.
-
-### 1. "How do you describe your idea in a tweet?" — paste
-
-> Alt. Ego works out who you actually are, then builds your life around it — assessment,
-> daily execution, and real accountability to other people in one loop, so what you prove
-> changes what the system asks of you next.
-
-### 2. "Tell us about your proposal" — the core pitch, paste as the opening
-
-> Alt. Ego is an identity-intelligence platform: a system that works out who someone actually
-> is, then builds their life around it. Three worlds — Astra (know yourself), Higher-Self
-> (build yourself), Brotherhood (prove yourself). I've architected and written it end to end
-> in Next.js, TypeScript, Node and Supabase with Python and LLM services behind it, and I'm
-> carrying it to beta in 2026.
+> ### ⚠ THREE CONSTRAINTS THIS BOARD DID NOT KNOW UNTIL TODAY. EACH ONE BREAKS THE OLD PACKET.
 >
-> The zero-to-one claim is specific. Self-development software today either measures you
-> (assessments that hand you a label and stop) or instructs you (habit apps that assume you
-> already know who you're trying to become). Nothing closes the loop between the two. Alt. Ego
-> is built so that the assessment layer, the building layer and the accountability layer feed
-> each other — what you prove changes what the system thinks you are, and what it thinks you
-> are changes what it asks of you next.
-
-### 3. Why me — paste (same field, next paragraph)
-
-> I'm nineteen, entering my sophomore year at Seton Hall studying Mathematical Finance, and
-> I've already shipped two things rather than proposed them.
+> **1. Attach the `.docx`, NOT the `.pdf`.** The upload accepts
+> `bmp gif jpg jpeg png qtf tif doc docx key keynote numbers odp ods odt pages xls xlsx` and
+> states **"Please note the acceptable file types (no PDF's)"**. Every other item in this queue
+> takes the PDF. **This one takes
+> `Lionel, Kenneth Resume - AI FOUNDER.docx`** from
+> `C:\Users\lionelke\Downloads\resume-2026-08\`. A packet that said "attach your resume"
+> would have handed the form a file it rejects.
 >
-> Alt. Ego I wrote myself — the full stack, including the LLM and retrieval layer. Auctus
-> Systems & Ops is an AI consulting practice I founded and run, implementing AI infrastructure
-> into small and mid-market operations, with live clients. Auctus is not what I'm asking you
-> to fund; it's the evidence that I finish things and that I can sell something hard to
-> someone skeptical. Before either, I carried a sales quota door to door, and I currently
-> source M&A deals at Acquisition Network.
+> **2. The proposal is capped at 1,500 words** and has a mandated multi-part structure. Every
+> prior version of this packet was written with no idea a limit existed.
 >
-> What that adds up to: I can build the product, I can sell it, and I've done both under real
-> constraints rather than in a class project.
+> **3. Part two is a deliberate trick question**, verbatim: *"what is one mainstream or
+> 'consensus' view that you absolutely agree with? (This is our version of a 'trick' question,
+> reversing the now-fashionable contrarianism.)"* **Answering this with a contrarian take fails
+> it by answering it.** Draft below.
 
-### 5. "Estimated Budget" + "Breakdown of Expenses" ⚠ **THESE TWO NEED YOU**
+**ATS: N/A for the hard gate** — this form takes a `.docx`, so the PDF text-layer check does not
+govern. The AI FOUNDER variant passed all hard checks on 2026-08-31 and the `.docx` is
+generated from the same `content.py` source, so the content is identical.
 
-> These are now confirmed to be **two separate required fields**, not one soft prompt — a
-> number, and then line items behind it. That is a higher bar than this packet previously
-> assumed, and no packet should invent a budget you would have to defend to Tyler Cowen.
+**⚠ READ THE FORM'S OWN FOUR PROMPTS BEFORE PASTING.** Retrieval this pass confirmed the
+proposal has **four parts and a 1,500-word cap**, and captured **part two verbatim** — it did
+**not** capture parts one, three and four. **Hunter is not inventing them.** The material below
+covers the ground EV's public guidance describes; **map it onto the actual prompts when the
+form is open** rather than pasting blind.
+
+### What he should ask for
+
+**Alt. Ego, not Auctus.** Auctus is a consultancy with a paying client and a retainer model —
+it is a business, and EV does not fund businesses that already have a revenue mechanism. **Alt.
+Ego is the emergent venture**: a consumer identity-intelligence platform, pre-beta, with no
+revenue and no outside capital, built by one person. That is the shape EV funds. And EV states
+*"we probably don't care much about your formal education, credentials, or awards"* —
+**so the 3.9 and the Seton Hall line lead nothing here.** What he built leads.
+
+### "How do you describe your idea in a tweet?" — paste
+
+> Most self-knowledge products tell you who you are and stop. Alt. Ego is building the version
+> that then rebuilds your week around the answer — assessment, structured development, and a
+> group that notices when you stop showing up.
+
+### The proposal — draft, well under 1,500 words
+
+> **What I'm building.** Alt. Ego is a consumer identity-intelligence platform organized into
+> three product worlds: self-assessment, structured development, and community. The
+> self-assessment layer produces a read on who someone actually is. The development layer turns
+> that read into a concrete practice. The community layer supplies the thing every self-help
+> product is missing, which is other people who will notice if you disappear. I'm building it on
+> Next.js and Postgres with an LLM-driven personalization layer, I lead the technical architecture, and I'm
+> targeting a 2026 beta.
 >
-> **The shape to fill in:** name the two or three things actually gating the 2026 Alt. Ego
-> beta and what each costs. The likely candidates from your own stack are model-inference and
-> infrastructure cost at beta scale, design help for the three worlds, and buying back your own
-> hours from Auctus client work. **Be specific and be small.** EV funds people rather than line
-> items, but a vague number reads as someone who hasn't thought about it, and an inflated one
-> reads worse.
+> **Why I think this is underbuilt rather than crowded.** The personality-assessment category is
+> large and, as far as I can tell from using it, almost entirely inert — people take the test, screenshot the result, and change
+> nothing. The failure isn't accuracy, it's that the output has no downstream. Nothing consumes
+> it. The interesting engineering problem is making an assessment that a system can act on
+> without the confident-and-wrong failure mode, because a product that tells someone something
+> false about themselves is worse than one that says less. That constraint has driven the whole
+> architecture: every output has to trace back to something specific rather than to a model's
+> impression.
 >
-> **This is ~10 minutes of your own arithmetic and it is the only thing standing between this
-> application and being sent.**
+> **What I've already shipped, because I'd rather be judged on that than on a plan.** I also run
+> Auctus Systems & Ops, an AI implementation consultancy for NJ/NY small and mid-market
+> businesses. I architected and shipped its outbound system end to end on Next.js, Node and
+> Postgres — a multi-agent sourcing, verification and routing pipeline that has produced 860+
+> verified targets and moved 169 into active outreach, and closed its first paying client out of
+> a pipeline I built in-house. The part I'd point at is the deterministic evidence gate I had to
+> put in front of the agents: nothing gets contacted unless a specific, checkable piece of
+> evidence exists for it. I built that because the agents were confidently wrong at a rate I
+> couldn't catch by reading their output. That is the same problem Alt. Ego has, pointed at a
+> person instead of a company, and it's why I think I'm the right person to build this one.
+>
+> **The consensus view I absolutely agree with.** That most people already know what they
+> should be doing, and the binding constraint is not information. This is the boring,
+> universally-agreed answer, and I think the contrarian versions of it are wrong. Every few
+> years someone argues the real problem is that people lack the right framework, or the right
+> data about themselves, or the right personalized plan — and every few years that product
+> ships and people still don't do the thing. The consensus is right: it's environment,
+> accountability and identity, not information. What I take from agreeing with it is a design
+> constraint rather than a thesis, and it's an uncomfortable one for a company built on
+> assessment: **the assessment is not the product.** It's the input to something that has to
+> change what a week actually looks like, and if it doesn't, adding accuracy to it is wasted
+> work. It also means the part I'd be tempted to optimize is the part that doesn't move anything.
+>
+> **What the money would do.** [KENNETH — this is yours. See below.]
+>
+> **Who I am, briefly, since you say you don't care much about credentials.** I'm eighteen,
+> entering my sophomore year at Seton Hall studying Mathematical Finance, and I'm running two
+> companies while doing it. I'd rather you weigh the systems than the school.
 
-### 4. What would make me wrong — paste (same field, close on this)
+### The two budget fields — ⚠ **THESE ARE YOURS AND THEY HAVE BLOCKED THIS TWICE**
 
-> The honest risk isn't the technology, it's retention. Self-development products get
-> installed on a burst of motivation and abandoned in three weeks, and a system that tells you
-> who you are is only worth something if you're still there in month six. So the number I hold
-> myself to isn't signups, it's whether Brotherhood — the accountability layer — produces
-> enough real obligation to another person that leaving costs something. If it doesn't, I've
-> built a better assessment tool, which is not the thing worth building.
+The form asks what the grant would fund and how much. **Hunter cannot fill these and will not
+guess a number.** This is the only thing standing between you and a submitted application, and
+it is not a writing problem — it is a decision about what Alt. Ego actually needs money for.
+**Three honest candidates, pick one and cost it:**
+- **Runway to beta** — what does it cost to get the 2026 beta in front of real users? Infra,
+  model spend, one contractor?
+- **The thing you're currently doing yourself that money would remove** — if there's a task
+  eating your week that a freelancer could take, that's the cleanest possible ask.
+- **Distribution for the beta** — getting the first real cohort in, which is the step where
+  consumer products die.
+EV grants are typically modest and unrestricted. **A specific small number with a reason beats
+a large round one.**
 
 ### What's missing — you must supply
 
-1. **The Estimated Budget and the Breakdown of Expenses.** Two required fields. ~10 minutes of
-   your own arithmetic. **This is now the ONLY thing blocking this application.**
-2. **A live Alt. Ego link** for the "Multimedia URL" field, if one exists. Optional on the
-   form, and the single strongest thing that could go in the application.
-3. **Two dropdowns to pick on sight** — "Affected Region" and "Project Topic." Not
-   pre-answerable; the option lists render only in the live form.
-
-*(No longer missing, as of 2026-08-12: **the exact application questions.** They have been
-read first-party and the packet is written against them.)*
-
-*(Notably NOT required by this form: a CV, a transcript, or a portfolio. There is no upload
-field for any of them. That is the entire reason this item held its queue slot while two
-higher-scoring packets were cut.)*
+1. **The two budget fields.** See above. **This is the whole blocker.** Everything else in this
+   packet is finished text.
+2. **The form's actual four prompts.** Confirmed to exist; only part two was captured verbatim.
+   **Read them at open and re-map the sections above** — do not paste blind.
+3. **A Twitter handle** if you have one (the form asks, marked "if applicable").
+4. **A multimedia URL or live Alt. Ego link**, if one exists. Optional field, and a working
+   surface is worth more here than anywhere else on this board because EV explicitly discounts
+   credentials and weighs the thing itself.
+5. **Attach the `.docx`.** Not the PDF. It will be rejected.
 
 ## Log
+- 2026-08-31 - **Re-verified live first-party. Form open and rendering.** Eligibility
+  re-quoted verbatim and unchanged: *"To be eligible for an EV grant, all applicants must be 13
+  years of age or older."* **No date stated anywhere** - genuinely rolling, and
+  *"Responses are typically sent within a week."*
+  **THREE APPLICATION CONSTRAINTS CAPTURED FOR THE FIRST TIME, AND EACH ONE CHANGES THE
+  PACKET:**
+  1. **The proposal has a mandated four-part structure and a hard cap: *"no longer than 1500
+     words."*** Every prior version of this packet was written without knowing there was a
+     length limit.
+  2. **"Please note the acceptable file types (no PDF's)"** - accepted: bmp gif jpg jpeg png
+     qtf tif **doc docx** key keynote numbers odp ods odt pages xls xlsx.
+     **This is the single most actionable line in this file.** The resume system generates
+     **both `.docx` and `.pdf`** for all four variants. **Attach
+     `Lionel, Kenneth Resume - AI FOUNDER.docx`. A PDF will be rejected by the form.** A packet
+     that said "attach your resume" would have sent the wrong file.
+  3. **Part two of the proposal is a deliberate trick question, quoted verbatim:** *"what is
+     one mainstream or 'consensus' view that you absolutely agree with? (This is our version of
+     a 'trick' question, reversing the now-fashionable contrarianism.)"* **An applicant who
+     answers this with a contrarian take has failed the question by answering it.**
+  Full field list: Affected Region (dropdown incl. USA) - Project Topic (optional, *"does not
+  affect review priority"*) - name / email / phone + country code / **Twitter (if applicable)**
+  / country / state / city - *"How do you describe your idea in a tweet?"* - *"Tell us about
+  your proposal"* - supporting-doc upload - multimedia URL - two consent checkboxes - reCAPTCHA.
+  Also captured: *"we probably don't care much about your formal education, credentials, or
+  awards."*
+  **Held at 81. Packet rebuilt this pass against all three constraints.**
+
 - 2026-08-11 — **Re-verified first-party at `mercatus.org/emergent-ventures`. Unchanged, and PROMOTED INTO THE APPLY QUEUE at #5 as pre-committed on 08-09 when Pear closed.** Eligibility re-quoted verbatim and in full: *"To be eligible for an EV grant, all applicants must be 13 years of age or older."* That is still the entire bar — the most open eligibility statement on the board by a distance, and none of the class-of-2029 math applies in any form. **"Apply Now" confirmed live at time of retrieval.** One honesty correction to this file's own record: the page **does not explicitly state that the process is rolling** — it publishes no deadline and carries a live application, which is why `closes: rolling` stands, but "rolling" was this board's characterisation rather than Mercatus's word. Recorded so it is not later quoted back as first-party language. **Grant amounts remain NOT stated first-party** and the circulating $10k–$100k third-party figures stay excluded — the gate applies to money exactly as it applies to dates. Score held at **81**. Packet complete and unchanged. **The promotion argument is unchanged and is the strongest one on this board right now:** it is the **only** item requiring neither the un-hydrated CV nor a public portfolio link, so it is the only thing here that can be finished today without unblocking anything first. Given the diagnosed bottleneck is time and unblocking rather than opportunity supply, a zero-dependency item is worth more than its score suggests. Referral re-checked across all **85** CRM files (up from 74): still zero matches for Mercatus, Emergent Ventures or Tyler Cowen.
 - 2026-08-09 — **Sourced and verified first-party at `mercatus.org/emergent-ventures`.**
   Eligibility quoted verbatim and in full: *"All applicants must be 13 years of age or older."*

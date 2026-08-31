@@ -1,18 +1,18 @@
 ---
 employer: American Express
-role: Campus Undergraduate Summer Internship Program - 2027 Sophomore Finance
+role: Campus Undergraduate Summer Internship Program - 2027 Finance, Finance - New York, NY
 lane: fit-other
-status: unverified
+status: watch
 term: Summer 2027
-class_years: "UNVERIFIED — title says 'Sophomore'; no first-party eligibility text retrieved"
-eligible: unclear
+class_years: "Students must have a graduation date between December 2027 and June 2028."
+eligible: no
 location: New York, NY — on-site
-opens: ""
-closes: ""
-date_confidence: estimated
-score: 66
-score_note: PROVISIONAL. A sophomore-designated Summer 2027 track should target class of 2029 exactly, which would make it live right now — but Amex's Oracle HCM portal renders blank to every fetcher, so eligibility, dates and even the posting's existence are unconfirmed. Cannot be promoted on this evidence.
-apply_url: ""
+opens: 2026-08-03
+closes: 2026-09-30
+date_confidence: stated
+score: 30
+score_note: VERIFIED AND ELIGIBILITY-KILLED. 66 -> 30. The requisition is real and now first-party confirmed, but the board had the TITLE WRONG - the word "Sophomore" is not in it - and stated eligibility is graduation Dec 2027-Jun 2028, i.e. class of 2028. Kenneth is 2029. Hard close 2026-09-30. Held as a calendar entry for the Summer 2028 edition, which posts ~Aug 2027 and IS his.
+apply_url: https://careers.americanexpress.com/en/sites/CX_1/job/26011907/
 source_urls: []
 lead_urls:
   - https://interninsider.me/internships/american-express/campus-undergraduate-summer-internship-program-2027-sophomore-finance-a0f28af9-2bbb-4425-82eb-5336dd6c107a
@@ -21,7 +21,7 @@ crm_link: ""
 packet: none
 sourced: 2026-08-08
 applied: ""
-revisit: 2026-08-15
+revisit: 2027-08-01
 ---
 
 # American Express — Campus Undergraduate Summer Internship Program - 2027 Sophomore Finance
@@ -67,6 +67,34 @@ is the five-field gate working, not a failure.
 None, and none is permitted. `status: unverified` bars a packet regardless of score.
 
 ## Log
+- 2026-08-31 - **VERIFIED AFTER FOUR FAILED PASSES - AND THE VERIFICATION KILLED THE FIT.**
+  The Oracle HCM portal renders fine in a real browser; every prior blank was a **fetcher
+  artifact.**
+  > **How the artifact lied, because this will recur:** the branded `hcmRestApi` endpoint
+  > returned an identical **302 -> 404 for both this job ID and for a generic keyword search**,
+  > with an Akamai bot-challenge script in the body. **That 404 was bot mitigation, not
+  > absence.** A pass reading it as "job gone" would have recorded a false negative with total
+  > confidence. An identical response to a specific query and to a nonsense query is the tell.
+  **Two corrections, and the second one ends it.**
+  1. **The title was wrong on this board.** Verbatim: *"Campus Undergraduate Summer Internship
+     Program - 2027 Finance, Finance - New York, NY"*. **The word "Sophomore" is not in the
+     title.** This board carried "2027 Sophomore Finance" for 23 days and **scored it 66
+     because of that word** - the `score_note` read "A sophomore-designated Summer 2027 track
+     should target class of 2029 exactly." The designation came from the aggregator, not Amex.
+  2. **Eligibility, verbatim:** *"Students must have a graduation date between December 2027
+     and June 2028."* That is **class of 2028.** Kenneth graduates **May 2029. Ineligible.**
+  Also captured: *"Currently enrolled in a full-time bachelor's degree program"*; no visa
+  sponsorship; **Posting Date 08/03/2026, Apply Before 09/30/2026 11:55 PM** - a hard close,
+  not rolling; salary *"$24.05 - $63 hourly + sign-on bonus"*. The portal's "Degree Level:
+  High School Graduate" field is an Oracle default that contradicts the stated qualifications -
+  do not propagate it.
+  **Score 66 -> 30. `unverified` -> `watch`, `revisit: 2027-08-01`** - the Summer 2028 edition
+  will want graduation Dec 2028-Jun 2029, and **that one is his.**
+  > **The lesson this board keeps paying for: the aggregator did not merely surface this role,
+  > it supplied a word that was not in the title, and the board scored the word.** ROLE-SPEC
+  > says aggregators are leads, never sources. This is what it costs when a lead's *paraphrase*
+  > leaks into the record - not a wrong URL, a wrong premise.
+
 
 - 2026-08-08 — Surfaced during the corp-dev lane sweep as a flagged lead, not a find. Attempted
   first-party verification at `careers.americanexpress.com` — **portal renders blank (Oracle

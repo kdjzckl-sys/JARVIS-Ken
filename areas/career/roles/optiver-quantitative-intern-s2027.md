@@ -8,10 +8,10 @@ class_years: "Expected graduation between December 2027 and June 2029, with soph
 eligible: yes
 location: Chicago (identical posting in Austin)
 opens: ""
-closes: rolling
+closes: ""
 date_confidence: stated
-score: 79
-score_note: The only live, paid, class-year-eligible S&T-lane seat on the board — Optiver files it under "Institutional Sales and Trading" and states the sophomore carve-out verbatim. Capped by edge fit (they screen probability and mental math, not founder track record) and by Chicago/Austin geography.
+score: 80
+score_note: Eligibility re-confirmed VERBATIM and it is the cleanest class-year fit in the s-and-t lane: "Expected graduation between December 2027 and June 2029, with sophomore standing or higher." May 2029 sits inside the window; sophomore standing is exactly what he will have. Capped only by Chicago/Austin location - there is no NY seat on this requisition.
 apply_url: https://www.optiver.com/join-us/jobs/institutional-sales-and-trading/chicago/quantitative-intern-summer-2027/apply
 source_urls:
   - https://www.optiver.com/join-us/jobs/institutional-sales-and-trading/chicago/quantitative-intern-summer-2027/
@@ -22,6 +22,7 @@ packet: drafted
 sourced: 2026-08-05
 applied: ""
 revisit: ""
+cv_variant: MARKETS S&T
 ---
 
 # Optiver — Quantitative Intern (Summer 2027)
@@ -86,94 +87,150 @@ non-existent connection would be negative value.
 
 ## Packet
 
-**Time to submit: ~10 min for the form.** Then the OA — see the cool-off warning above.
+**Employer:** Optiver · **Role:** Quantitative Intern (Summer 2027) · **No deadline stated** ·
+**Time to submit: ~10 minutes** (form + resume; expect an online assessment invitation after,
+which is the real time cost and is not in this estimate).
 
-**Apply at:** https://www.optiver.com/join-us/jobs/institutional-sales-and-trading/chicago/quantitative-intern-summer-2027/apply
+**Apply at:**
+https://www.optiver.com/join-us/jobs/institutional-sales-and-trading/chicago/quantitative-intern-summer-2027/apply
+*(Austin runs an identical requisition:*
+`https://www.optiver.com/join-us/jobs/institutional-sales-and-trading/austin/quantitative-intern-summer-2027/`*)*
 
-Austin is the identical posting with identical eligibility if he prefers it:
-https://www.optiver.com/join-us/jobs/institutional-sales-and-trading/austin/quantitative-intern-summer-2027/
+**CV to attach: `Lionel, Kenneth Resume - MARKETS S&T.pdf`** from
+`C:\Users\lionelke\Downloads\resume-2026-08\`.
+**ATS: PASS (2026-08-31)** — hard checks green; text layer, name, email, phone and LinkedIn all
+parse.
 
-### Tailored resume bullets — use as-is
+> ### ⭐ WHY THIS IS IN THE QUEUE AT ALL, STATED PLAINLY
+> **It is the only role on this board where a bulge-bracket-grade markets employer states a
+> graduation window that includes him, in writing, for a summer that is his.** Verbatim:
+> > *"Expected graduation between December 2027 and June 2029, with sophomore standing or
+> > higher."*
+> **May 2029 is inside that window. Sophomore standing is exactly what he has.** Every other
+> `s-and-t` item on this board is either an insight programme with no application open, a 2028
+> seat, or an invitation-only event. This one has a live form.
 
-- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), class of
-  2029 — 3.9 GPA. Coursework centred on probability, stochastic processes and quantitative
-  methods.
-- **Founder, Alt. Ego** — identity-intelligence platform built end to end in TypeScript,
-  Next.js, Node and Supabase, with Python services behind it. Architected and shipped the
-  system myself; beta targeted 2026.
-- **Founder, Auctus Systems & Ops** — AI consulting practice implementing AI infrastructure
-  into small and mid-market operations. Built the sourcing, qualification and delivery stack
-  myself and run it against a live NJ/NY pipeline.
-- **Investment Banking Intern, Acquisition Network** — M&A deal sourcing across sectors.
-  Screen and qualify targets against investment criteria under time pressure with incomplete
-  information.
-- **Direct field sales, WOW** — carried a quota door to door. Decisions made fast, in person,
-  with immediate feedback on whether the read was right.
+> ### ⚠ AND THE HONEST ODDS, BECAUSE THE SCORE SHOULD NOT READ AS A PREDICTION
+> **Optiver quant intern seats overwhelmingly go to competitive-mathematics and CS backgrounds
+> — olympiad, Putnam, ICPC, heavy probability coursework.** Kenneth's record has none of that.
+> His Math Finance track, 3.9 GPA and shipped systems are real, and they are **not** the profile
+> this pipeline is tuned for. **The expected outcome is a no**, and the reason to spend ten
+> minutes anyway is that it costs ten minutes, the eligibility is verified rather than argued,
+> and the assessment itself is worth sitting for once. **Do not read 80 as "likely."**
+> Read it as "eligible, aligned, and cheap."
 
-### Cover letter / statement of interest — ~200 words, ready to paste
+> ### ⚠ ONE MORE HONEST CAP: THERE IS NO NEW YORK SEAT
+> The requisition is **Chicago**, with an identical one in **Austin**. Neither is NJ/NY. A
+> summer relocation is a real cost and it is his call, not the packet's.
 
-> I want a seat where being wrong is measured in minutes rather than quarters.
+### Resume bullets — use as-is
+
+- **Equity Research Analyst & Portfolio Manager, Hall Street Fund** (student-managed investment
+  fund) — produce healthcare-sector equity research and pitch ideas to the investment committee;
+  **authored the thesis behind a 200-share allocation to Merck & Co.**
+- **Point72 Case Study (Oct 2025)** — built a **three-statement model, DCF and comparable
+  company analysis** on Li Auto Inc. in a four-person team; delivered a Buy-rated pitch grounded
+  in valuation, sensitivity and risk/reward analysis.
+- **Investment Banking Intern — Deal Sourcing, Acquisition Network** — **screened 150+ lower
+  middle-market targets** via CIMs, P&Ls and full financial statements; **advanced 70+ to
+  pre-LOI.**
+- **Founder, Auctus Systems & Ops** — architected and shipped a multi-agent sourcing,
+  verification and routing pipeline on Next.js, Node and Postgres; **860+ verified targets, 169
+  into active outreach.** Built a **deterministic evidence gate** and an **intent layer that
+  ranks on observed signals rather than static attributes.**
+- **Staff Writer, Stillman Exchange** — publish equity and macro research on market-moving
+  events, translating corporate and economic developments into thesis-driven analysis on a
+  weekly deadline.
+- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **GPA
+  3.9/4.0**, expected **May 2029** — sophomore standing.
+
+### Cover note — paste, if the form offers a free-text field
+
+> I'm a Mathematical Finance sophomore at Seton Hall, graduating May 2029, which puts me inside
+> your stated graduation window with sophomore standing.
 >
-> I'm a Math Finance student at Seton Hall, and most of what I actually do is build. I wrote
-> and shipped Alt. Ego — a consumer platform on Next.js, Node and Supabase with Python
-> services underneath — front to back, myself. I run an AI consulting practice with live
-> clients. And at Acquisition Network I source M&A targets, which is the habit of making a
-> call on a business from incomplete information and then finding out whether the call
-> survived contact.
+> What I'd point at rather than coursework: I build systems that have to make decisions under
+> uncertainty and be checkable afterwards. The outbound engine behind my AI consulting practice
+> is a multi-agent pipeline on Next.js, Node and Postgres, and the piece I'm actually proud of
+> is the deterministic evidence gate in front of it — the agents produced plausible output that
+> was wrong at a rate I couldn't detect by inspection, so I stopped tuning the model and built a
+> constraint that made errors visible. Separately I ranked that pipeline on observed signals
+> instead of static attributes, which is the same instinct that makes a signal worth trading:
+> measure what actually happened, not what should have.
 >
-> That last part is why market making interests me specifically. Deal sourcing gave me the
-> instinct for probabilistic judgment; it gave me almost none of the rigour, because the
-> feedback loop is months long and noisy. Optiver's is seconds long and clean. I'd rather
-> learn to price risk somewhere the scoreboard is honest.
+> On markets specifically: I cover healthcare on our student-managed fund and wrote the thesis
+> behind our Merck position, I write weekly market analysis for the Stillman Exchange, and I
+> worked a three-statement model, DCF and comps set on Li Auto in a four-person team for a
+> Point72 case study.
 >
-> I'm applying as a sophomore because the posting says I can, and because I'd rather spend
-> the next two years being corrected by people who do this professionally than arrive in
-> 2028 with a polished story and no reps.
+> Two things you'd otherwise have to ask. I'm in New Jersey and the seat is Chicago — I'd
+> relocate for the summer, and I'd rather say so than have you wonder. And on "open to full-time
+> opportunities upon graduation": I graduate May 2029, and markets is the direction I'm pointed,
+> not a lane I'm sampling.
+>
+> On languages: TypeScript and Python are what I build in. I have no competitive-programming
+> record and I'm not going to imply one.
 
-### Short-answer bank
+### Short answers — paste
 
-**Why Optiver / why market making?**
-> Because the feedback is immediate and it isn't negotiable. Everything else I do — building
-> product, sourcing deals, selling — has a feedback loop measured in weeks or months, and it
-> is easy to be confidently wrong for a long time inside a loop that slow. Market making is
-> continuous probabilistic decision-making where the market tells you within the day whether
-> your reasoning held. That's the discipline I don't have yet and can't get from a classroom
-> or from my own companies.
+**Why trading / why quantitative?**
+> Because every other thing I do has a feedback loop measured in months, and I've started to
+> distrust my own judgment because of it. A consulting engagement takes a quarter to tell me
+> whether the design was right. The Merck thesis I wrote will not be settled for years. I don't
+> actually know how good my calls are, and at some point that stops being youth and starts
+> being a habit. Trading is the one seat where the answer arrives before you've finished
+> explaining yourself.
+>
+> I'll be straight about the adjacency, since I'd rather you discount it than catch it:
+> building a ranking system for sales leads is not pricing risk. What transfers is narrower —
+> the discipline of scoring something on what you observed rather than what you assumed, and
+> being willing to find out you were wrong on the record. The rest I'd be learning from zero.
 
-**Why quantitative work, given a finance major and a software background?**
-> They're the same interest at different layers. Math Finance is where I learned to model
-> uncertainty formally; building Alt. Ego is where I learned that a model is worthless until
-> it survives a real system and real users. I'm not choosing between quant and engineering —
-> the roles I want need both, and I'd rather be somewhere that assumes that.
+**Why Optiver?**
+> Market making is the version of this I find most interesting, because the edge isn't a
+> prediction, it's infrastructure and discipline — being fast, being consistently priced, and
+> managing risk you didn't choose to take. I'd rather learn in a seat where the P&L comes from
+> process quality than one where it comes from being right about a direction. And you state a
+> graduation window that includes sophomores, which is rare enough in this industry that it
+> tells me something about how you hire.
 
-**Tell us about something you built.**
-> Alt. Ego, an identity-intelligence platform. I designed the architecture and wrote it —
-> Next.js and TypeScript on the front, Node and Supabase behind it, Python for the analytical
-> services — and I'm carrying it to a 2026 beta. The hardest part wasn't any single component;
-> it was the sequencing decisions, choosing what not to build so that something shippable
-> existed at all. I've also built and run the full outbound and delivery stack for Auctus, my
-> AI consulting practice, which is live with clients now.
-
-**What's a time you were wrong?**
-> Early in Auctus I qualified prospects on how interesting their problem was rather than on
-> whether they had budget and a decision-maker. I built a pipeline that was fun to talk about
-> and didn't convert. Rebuilding the qualification criteria around the two boring variables
-> fixed it. The lesson transferred straight to deal sourcing: the attractive hypothesis and
-> the correct one are different things, and only one of them survives being tested.
-
-**Are you open to full-time opportunities upon graduation?**
-> Yes. (The posting states this is required — answer it directly, no hedging.)
+**What's your weakest area?**
+> Formal probability and stochastic processes. I'm a Mathematical Finance sophomore — I've done
+> the calculus and statistics sequence, not measure-theoretic probability, and I'm not going to
+> pretend the coursework is behind me. I'd expect your assessment to find that, and I'd rather
+> it find it than have me oversell it.
 
 ### What's missing — you must supply
 
-1. **The CV.** `Kenneth Lionel CV FINAL.pdf` is an un-hydrated iCloud stub and has never been
-   readable by this system. Everything above was built from the compass and memory. Download
-   it locally and check it against these bullets before submitting.
-2. **The OA prep decision.** See the 8-month cool-off. This is the one item on the board where
-   applying early is actively worse than applying ready.
-3. **Chicago vs Austin** — pick one. Identical postings, identical eligibility.
+1. **The relocation decision.** Chicago or Austin, summer 2027. **No NY seat exists on this
+   requisition.**
+2. **Whatever the online assessment is.** Budget real time for it separately — the ten-minute
+   estimate covers the form only. If you sit it, `belfort` owns the prep, not hunter.
+3. **Nothing else.** No cover letter is required and no essay bank exists here. This genuinely
+   is a form and a resume.
 
 ## Log
+- 2026-08-31 - **Re-verified live first-party. Posting OPEN (`isRegistrationClosed: false`).
+  Eligibility re-quoted verbatim, character for character, because a class-of-2029 candidate
+  depends on it entirely:**
+  > *"Expected graduation between December 2027 and June 2029, with sophomore standing or
+  > higher."*
+  **May 2029 is inside that window and sophomore standing is exactly what he has this year.
+  This is the cleanest class-year fit in the entire `s-and-t` lane** - every other markets item
+  on this board is either an insight programme with no application yet or a 2028 seat. Also
+  captured: *"Currently pursuing a Bachelor's or Master's degree in a STEM field"*,
+  *"Available to intern during Summer 2027"*, and work authorization -
+  *"Optiver is supportive of US immigration sponsorship for this role."* Apply URL re-checked
+  per `les-00001`: HTTP 200, live, unchanged.
+  **CORRECTION - `closes: rolling` was this board's inference, not Optiver's text.** The
+  posting **states no date at all**: no open date, no deadline, and it **never uses the word
+  "rolling"**; the page JSON carries `"signupDeadline": ""`. `closes:` cleared to blank.
+  > **This is a small correction with a real edge.** "Rolling" carries an implicit promise -
+  > *there is no cliff, apply whenever*. "No date stated" carries the opposite - *a cliff may
+  > exist and you cannot see it*. The board asserted the reassuring one from silence. Three of
+  > six open roles re-checked this pass had the same defect.
+  **Score 79 -> 80.** Location (Chicago/Austin, no NY seat) is the only real cap left.
+
 - 2026-08-11 — **Re-verified first-party at the Chicago posting URL. Still live with an active "Apply" button, unchanged on every field.** Eligibility re-quoted verbatim: **"Expected graduation between December 2027 and June 2029, with sophomore standing or higher"** — he graduates June 2029 and enters sophomore standing this fall, so he clears it at both ends, and this remains **the only live, paid, class-year-eligible seat in the `s-and-t` lane on this board.** Also re-quoted: *"Currently pursuing a Bachelor's or Master's degree in a STEM field"* and *"Available to intern during Summer 2027."* Salary re-confirmed **$70,000–$88,000** on the Chicago posting. **No stated deadline — rolling.** The **8-month reapplication cool-off** for anyone who has previously interviewed for an Optiver quantitative role re-confirmed on the posting, and it is the whole reason this is not queued. Score held at **79**, packet complete. **Still deliberately deferred pending `belfort`'s probability and mental-math drill** — and the logic is worth restating because "rolling" makes it tempting to just send it: Optiver screens on timed probability and mental math, not on founder track record, so an unprepared attempt does not fail cheaply — **it spends his only shot until roughly April 2027.** This is the one role on the board where applying early is *worse* than applying ready. **Action, unchanged: book the `belfort` drill, then queue it.**
 - 2026-08-05 — Sourced and verified first-party (eligibility band and sophomore carve-out
   quoted verbatim from optiver.com). Scored 79. Full packet drafted. Queued. Flagged the

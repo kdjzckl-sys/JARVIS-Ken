@@ -1,0 +1,19 @@
+Quadrillion Labs - Software Engineering Intern (Summer 2027)
+New York City - OnSite - Engineering
+
+Quadrillion Labs is a 12-person team in New York building Qualia, an agentic research platform. Our users are ML researchers, quants, and data scientists. We are backed by $18.3M from Conviction, Audacious, Bloomberg Beta, ex/ante, and Wes McKinney (creator of pandas). Our team comes from HRT, Google Research, Citadel, and Jane Street.
+
+We're hiring a strong intern with significant engineering chops in either Python or React. We prefer sophomores and juniors but are open to frosh. You must be a current undergraduate at a US or Canadian university.
+
+Two groups are hiring: Agent Engineering and Product.
+
+Required qualifications:
+- Strong full-stack or backend engineering experience, especially with Python
+- Comfort working in unfamiliar codebases
+- Ability to move quickly in a zero-to-one environment
+
+We work in-person 5 days a week out of our office in Midtown Manhattan.
+
+Compensation: $4K - $6K per week.
+
+You will build agentic systems, data pipelines, retrieval and evaluation infrastructure, and product surfaces used by researchers. You will ship quickly, own features end to end, and work directly with founders.

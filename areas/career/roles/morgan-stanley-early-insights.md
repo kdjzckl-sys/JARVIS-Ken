@@ -18,7 +18,7 @@ source_urls:
   - https://morganstanley.tal.net/vx/mobile-0/brand-2/spa-1/candidate/so/pm/1/pl/2/opp/18605-2025-Early-Insights-Program/en-GB
 lead_urls:
   - https://nuplace.northeastern.edu/pipeline-programs/morgan-stanley-revenue-early-insights-program/
-crm_link: ""
+crm_link: areas/network/contacts/cheryl-glory.md
 packet: none
 sourced: 2026-08-01
 applied: ""
@@ -95,6 +95,29 @@ future pass does not "discover" her as a referral and burn a genuine alumni rela
 an application logistics question.
 
 ## Log
+- 2026-08-31 - **SAME-EMPLOYER REFERRAL PATH FOUND. Third one surfaced by this pass's fresh
+  CRM sweep.**
+  > ### `areas/network/contacts/cheryl-glory.md` - registered representative, **Morgan Stanley
+  > & Co. LLC** (FINRA CRD 2274444, Active; branch 1585 Broadway, New York, NY 10036)
+  **The employer match is exact and regulator-verified**, and there is a second, better hook:
+  she is a **Seton Hall '91 who physically came back to campus on 2026-02-11** to speak at the
+  18th Annual Jim and Judy O'Brien Capital Markets Colloquium. **An alumna who returns to campus
+  for a student event has already answered the only question that matters** - whether she will
+  give time to a Stillman undergraduate. Her registration at 1585 Broadway is Morgan Stanley's
+  institutional securities building, not a wealth branch.
+  **The blockers, stated plainly and they are real:** `status: cold`, **`blocked_by:
+  pirate-speaker-ask`**, `pirate_overlap: true`, `planned_first_touch: 2026-09-30`.
+  **She is already claimed by `pirate` for a Hall Street Fund speaker ask.** Hunter does not get
+  to jump that queue, and a personal recruiting touch landing before or on top of an
+  institutional speaker ask would damage both. **Recorded, not handed over.**
+  **Also carried forward from her CRM file, because it is the kind of error that ends a
+  relationship in one word:** the FINRA record carries **no job title**. **Do not write "as an
+  MD at Morgan Stanley."** The safe form is "Cheryl Glory '91 - Morgan Stanley."
+  This board's programme entry remains **unretrieved** - Morgan Stanley's page has returned
+  `ECONNRESET` on every agent-side route across three passes and is escalated to a
+  Kenneth-browser check. **The referral path is now better documented than the programme it
+  points at**, which is worth saying out loud.
+
 - 2026-08-01 — Surfaced. First-party fetch failed (ECONNRESET); held at `unverified` with empty
   `source_urls` per the gate. P0 verification for next pass.
 - 2026-08-05 — **P0 CLOSED. Promoted `unverified` → `watch`.** Verified first-party via

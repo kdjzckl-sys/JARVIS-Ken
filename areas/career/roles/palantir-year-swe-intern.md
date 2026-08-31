@@ -2,16 +2,16 @@
 employer: Palantir Technologies
 role: Year at Palantir - Software Engineer, Internship
 lane: ai
-status: open
-term: One year — "Come join us for a year"
+status: watch
+term: One year, full-time, taken as time away from school
 class_years: "\"Note this opportunity is open to freshmen and sophomores, as well as juniors and seniors in college.\""
 eligible: yes
 location: New York, NY — onsite
 opens: ""
-closes: "stated: none"
+closes: ""
 date_confidence: estimated
-score: 71
-score_note: Eligibility names his class explicitly and the "hands-on experience applying AI" bar is his resume verbatim, at elite pay in NYC. Capped hard — and deliberately kept out of the queue — because it is a YEAR-LONG in-person commitment that means stepping away from Seton Hall, which collides directly with the Summer 2028 flagship SA cycle that is the actual compass prize.
+score: 52
+score_note: DEMOTED 71 -> 52. Class-year eligibility re-confirmed verbatim and it is genuinely open to sophomores - that is not the issue. The issue is the commitment: Palantir's own page defines this as "a full-year internship for students who want to take TIME AWAY FROM SCHOOL." That is a leave of absence from a 3.9 Math Finance track, not an application. Logistics and timing both floor out. Held as a decision Kenneth can revisit, not a packet.
 apply_url: https://jobs.lever.co/palantir/655f9937-a4ce-4e7d-80e2-a6659af07329/apply
 source_urls:
   - https://api.lever.co/v0/postings/palantir/655f9937-a4ce-4e7d-80e2-a6659af07329?mode=json
@@ -20,7 +20,7 @@ crm_link: ""
 packet: none
 sourced: 2026-08-11
 applied: ""
-revisit: ""
+revisit: 2027-03-01
 ---
 
 # Palantir Technologies — Year at Palantir - Software Engineer, Internship
@@ -98,6 +98,30 @@ one.
 saturated.
 
 ## Log
+- 2026-08-31 - **DEMOTED `open` -> `watch`, 71 -> 52, and the reason is NOT eligibility.**
+  Re-verified first-party via the Lever posting API (HTTP 200, live). **The 403 this board saw
+  on an earlier pass was a WebFetch artifact** - the same URL returns 200 under a normal
+  browser User-Agent. Eligibility re-quoted verbatim and **unchanged**: *"Note this opportunity
+  is open to freshmen and sophomores, as well as juniors and seniors in college."* New facts
+  captured: New York NY, onsite, **salary *"$5,900 - $10,500/month"***, two tracks (Forward
+  Deployed Software Engineer / Software Engineer). **No date stated** - no open, no close, no
+  "rolling"; the only date is a raw `createdAt` timestamp, which is metadata, not page text.
+  **What demotes it is the term, and this board had not recorded it properly.** Palantir's own
+  students page defines the programme: *"**Year at Palantir** is a full-year internship for
+  students who want to **take time away from school** and go deeper."* The posting itself opens
+  *"Come join us for a year."*
+  **That is a leave of absence from a 3.9 GPA Mathematical Finance track, mid-degree, while
+  running two companies.** It is not an application decision, it is a life decision, and
+  scoring it as an open role misrepresents what saying yes costs. **Logistics (10) and timing
+  (10) both floor out; eligibility and edge fit are untouched.**
+  Recorded here rather than killed **because the eligibility is real and rare** - almost
+  nothing else on this board says "freshmen and sophomores" out loud. If Kenneth ever wants a
+  gap year, this is the best-paid version of one he has found. `revisit: 2027-03-01`.
+  > **Separately, and worth stating because it looks contradictory:** Palantir's *standard*
+  > internship is class-of-2028-only and *"must be your final internship before graduation"* -
+  > barring 2029 twice over. **Year at Palantir genuinely is the exception**, not a stale page.
+  > Both statements are first-party and both are true.
+
 - 2026-08-11 — **Sourced and verified first-party via Palantir's own Lever posting API.**
   Eligibility quoted verbatim: *"Note this opportunity is open to freshmen and sophomores, as
   well as juniors and seniors in college."* Degree list and AI-experience bar quoted verbatim

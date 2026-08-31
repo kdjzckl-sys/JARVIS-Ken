@@ -122,6 +122,26 @@ would be re-verified and rewritten in November against a requisition that does n
 whether Markets is one of the offered lines of business, and (c) the close date. Then packet it.
 
 ## Log
+- 2026-08-31 - **Referral path RE-CHECKED against the live CRM (now 147 files, up from 121)
+  and it HOLDS: `areas/network/contacts/dirk-willer.md`, MD and Global Head of Macro Strategy,
+  Citigroup Global Markets Inc.** Same-employer, regulator-verified (FINRA CRD 5030637, Active,
+  no disclosures). `crm_link` wired into the frontmatter this pass - the 08-24 pass found the
+  match but never recorded it in the field the board is parsed on, so it existed only in prose.
+  **THE BLOCKER HAS NOT CLEARED, and the prompt asked specifically.** Re-read today:
+  **`blocked_by: kenneth-confirmation`** is still set, `planned_first_touch` is still **empty**,
+  `first_touch` empty, `status: cold`, `priority: medium`. **Twenty-nine days with no movement.**
+  Extro cannot act until Kenneth clears that flag.
+  > **And this is now the weaker of two paths, which is the honest read.** A same-programme
+  > contact was found this pass at Two Sigma (`abe-ejilemele.md`) who **went through the
+  > programme himself, is `priority: high`, and is blocked by nothing** - his first touch is
+  > already staged for 2026-10-20. Willer is a markets MD who **does not run Early ID and
+  > cannot wave anyone into it**, is `priority: medium`, and is blocked on a decision that has
+  > not been made in a month. **On 08-24 this was called "the single best ask on the board." It
+  > is not any more.** Two Sigma is. Said plainly rather than left for a future pass to notice.
+  Programme timing unchanged: the November cohort opens in **~62 days** (recomputed from
+  2026-08-31, not carried), and the second cohort - *"March (applications open in February)"* -
+  remains on the calendar at ~2027-02-01.
+
 
 - 2026-08-17 — **Sourced and verified first-party** at `jobs.citi.com/early-career-programs-pre-internships`.
   Scored 79. Entered as `watch` because applications do not open until November — the score is

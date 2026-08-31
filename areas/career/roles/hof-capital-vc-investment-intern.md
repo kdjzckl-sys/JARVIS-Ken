@@ -11,7 +11,7 @@ opens: rolling
 closes: rolling
 date_confidence: stated
 score: 80
-score_note: The gating requirement is builder experience — "experience building software applications/infrastructure and/or AI/ML models" — which is the one thing he has and almost no sophomore VC applicant does, at a $10B+ AUM firm with a genuinely elite portfolio. Capped by a soft "top-tier university" screen he clears on substance rather than brand, by having no class gate at all (so he competes head-on with juniors and seniors), and by a fall term landing on a full sophomore courseload.
+score_note: Held at 80. Re-verified live; rolling confirmed as STATED ("welcomes applications throughout the year"), not inferred. The full application field list was captured this pass, which converts the packet from a guess about what will be asked into an answer to what is actually asked. Comp $1,000-6,000/month. Still capped by the "top-tier university" brand screen and a fall term on a full sophomore courseload.
 apply_url: https://www.workstream.us/j/b3ae1199/hof-capital/new-york-27646/venture-capital-investment-intern-fall-2026-66411a4b/apply?locale=en
 source_urls:
   - https://www.workstream.us/j/b3ae1199/hof-capital/new-york-27646/venture-capital-investment-intern-fall-2026-66411a4b
@@ -21,6 +21,7 @@ packet: drafted
 sourced: 2026-08-11
 applied: ""
 revisit: ""
+cv_variant: AI FOUNDER
 ---
 
 # HOF Capital — Venture Capital Investment Intern Fall 2026
@@ -93,120 +94,169 @@ saturated.** Apply cold.
 
 ## Packet
 
-**Time to submit: ~15 minutes.**
+**Employer:** HOF Capital · **Role:** Venture Capital Investment Intern Fall 2026 ·
+**Rolling — "welcomes applications throughout the year"** · **Time to submit: ~25 minutes**,
+and the number went UP this pass because the real form was read for the first time.
 
-**Apply at:** https://www.workstream.us/j/b3ae1199/hof-capital/new-york-27646/venture-capital-investment-intern-fall-2026-66411a4b
+**Apply at:**
+https://www.workstream.us/j/b3ae1199/hof-capital/new-york-27646/venture-capital-investment-intern-fall-2026-66411a4b/apply?locale=en
+
+**CV to attach: `Lionel, Kenneth Resume - AI FOUNDER.pdf`.**
+**ATS: PASS (2026-08-31)** — hard checks green on all four variants.
+
+**Reviewed 2026-08-31.** The previous version of this packet made three claims the resume does
+not support and they are gone: *"Direct field sales, WOW — carried a quota door to door"*
+(his resume says **Business Development Intern — Outbound**), *"Python services running the LLM
+and retrieval layer"* and *"Built the agent and retrieval layers myself"* (**no retrieval layer
+appears anywhere in his record**), and *"ship production AI systems for paying **clients**"*
+(**one** paying client, singular).
+
+> ### THE FORM'S ACTUAL FIELDS — captured first-party this pass, so you can pre-load them
+> name / email / phone · **location preference (NY HQ or Remote)** · **hours and days per week
+> availability** · resume upload · **LinkedIn / X.com / GitHub / personal site** ·
+> **an open-ended question on nascent market opportunities** · **an open-ended question on
+> accomplishments** · **standardized test scores (SAT, ACT, GRE, GMAT)** · academic history
+> (prior degrees, current enrollment, GPA, expected graduation) · accuracy attestation.
+>
+> **Two of those need you and neither is writing:** your **SAT/ACT score** and your **honest
+> hours-per-week number** for a fall term. Have them before you open the form.
+>
+> ⚠ **Ignore the education dropdown reading "High school degree."** That is a Workstream
+> template default, not HOF's bar. The real requirement is *"Currently enrolled at a top-tier
+> university."*
 
 ### The strategy, in one line
 
-Do not compete on school. **Compete on the requirement nobody else in the pile clears:**
-he has actually built and shipped AI systems, and he already evaluates companies for a living.
+**Do not compete on school.** The requirement almost nobody else in this pile clears is
+*"Experience building software applications/infrastructure and/or AI/ML models"* — in a venture
+**investment** role. Most applicants here are finance students who have never shipped anything.
+**Lead with the systems.**
 
 ### Resume bullets — use as-is
 
-- **Founder, Alt. Ego** — identity-intelligence platform architected and written end to end in
-  **Next.js, TypeScript, Node and Supabase, with Python and LLM services** behind it. Built the
-  agent and retrieval layers myself; carrying it to a 2026 beta.
-- **Founder, Auctus Systems & Ops** — AI consulting practice implementing AI infrastructure
-  into small and mid-market operations. Ship production AI systems for paying clients and built
-  the entire sourcing, qualification and delivery stack myself.
-- **Investment Banking Intern, Acquisition Network** — M&A deal sourcing across sectors. Screen
-  and qualify targets against investment criteria and build the case for the ones worth a
-  conversation.
-- **Direct field sales, WOW** — carried a quota door to door. Learned to read a buyer in the
-  first thirty seconds and to hear "no" without flinching.
-- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), class of
-  2029 — 3.9 GPA.
+- **Founder, Auctus Systems & Ops** — AI implementation consultancy for NJ/NY small and
+  mid-market businesses. **Architected and shipped the outbound system on Next.js, Node and
+  Postgres** — a multi-agent sourcing, verification and routing pipeline that has produced
+  **860+ verified targets and moved 169 into active outreach**; closed the first paying client
+  out of a pipeline built entirely in-house.
+- **Built a deterministic evidence gate** that scores and filters every lead before contact,
+  plus an **intent layer ranking the pipeline on observed buying signals** rather than static
+  firmographics.
+- **Founder, Alt. Ego** — consumer identity-intelligence platform; lead the technical
+  architecture on a **Next.js and Postgres stack with an LLM-driven personalization layer**,
+  targeting a 2026 beta.
+- **Investment Banking Intern — Deal Sourcing, Acquisition Network** — **screened 150+ lower
+  middle-market targets** via CIMs, P&Ls and full financial statements; **advanced 70+ to
+  pre-LOI.**
+- **Equity Research Analyst & Portfolio Manager, Hall Street Fund** — healthcare equity research
+  pitched to the investment committee; authored the thesis behind a 200-share allocation to
+  Merck & Co.
+- **BS Mathematical Finance, Seton Hall University**, GPA **3.9/4.0**, expected May 2029.
 
-### Cover letter — paste
+### Cover note — paste
 
-> Your requirements list asks for someone who has built software and AI/ML systems and who
-> wants to evaluate startups. I do both, and I do the second one professionally already.
+> Your minimum qualifications ask for someone who has built software or AI/ML systems and wants
+> to evaluate startups. That combination is unusual, and it's the reason I'm writing.
 >
-> On building: I wrote Alt. Ego myself — TypeScript and Next.js on the client, Node and
-> Supabase behind it, Python services running the LLM and retrieval layer — and I'm carrying
-> it to beta. I also run Auctus Systems & Ops, an AI consulting practice where I ship
-> production AI systems for paying clients. That means when a founder walks through their
-> architecture, I can tell the difference between something that works and something that
-> demos.
+> On building: I architected and shipped the outbound system behind Auctus, my AI consulting
+> practice — a multi-agent sourcing, verification and routing pipeline on Next.js, Node and
+> Postgres. It's produced 860+ verified targets and moved 169 into active outreach. The part worth mentioning in a diligence context is what I had to
+> build in front of it: a deterministic evidence gate, because the agents produced plausible
+> output that was wrong at a rate I couldn't catch by reading it. That experience is most of
+> what I'd bring to a technical diligence conversation — I know which demos are load-bearing.
 >
-> On investing: at Acquisition Network I source M&A targets across sectors. The job is
-> screening businesses against investment criteria and deciding, fast and with incomplete
-> information, which ones deserve someone's time. That is the same muscle a VC investment
-> intern uses, just pointed at a different asset class.
+> On investing: at Acquisition Network I screened over 150 lower middle-market targets through
+> CIMs, P&Ls and full financials and moved 70-plus to pre-LOI. At the Hall Street Fund I cover
+> healthcare and pitch to the investment committee; I wrote the thesis behind our Merck
+> position. Different asset class, same muscle.
 >
-> I'm entering my sophomore year at Seton Hall studying Mathematical Finance. I know that isn't
-> the school on most of the resumes in front of you. What I'd put against it is two companies
-> I actually run, a production codebase I wrote alone, and a deal-sourcing seat I hold right
-> now — and the fact that I've been on the operator's side of the table, which is where your
-> portfolio companies live.
+> I'm entering my sophomore year at Seton Hall. I know that isn't the school on most of the
+> resumes in front of you. What I'd put against it is two companies I run, a production
+> system I architected and shipped end to end, and eight months of selling AI infrastructure
+> to operators who had to decide whether it was worth paying for. That is a seat almost none
+> are — which is a seat almost none of your other applicants have sat in.
 
 ### Short answers — paste
 
-**Why venture capital?**
-> Because I keep doing the work whether or not anyone is paying me for it. Building Alt. Ego
-> taught me what it actually costs to get a product to beta — the sequencing calls, the things
-> you decide not to build. Sourcing at Acquisition Network taught me to evaluate a business
-> from the outside in about a week. Venture is the one seat where those two live in the same
-> job. What I want is the part I can't teach myself: watching people underwrite with real money
-> and a real bar, and finding out where my instincts are wrong.
+**"What nascent market opportunity are you most excited about?"** *(their actual field)*
+> The services layer under enterprise AI, and specifically the fact that it isn't going away.
+> Every implementation I've done for a paying client took weeks of work that will never be
+> productized, because the mess lives in the customer's data and process rather than in the
+> model. The market is currently underwriting that as an early-stage artifact that disappears
+> at scale. I don't think it does for the operations layer — which means there's a real
+> category in tooling that makes the implementation itself cheaper: data cleanup, evaluation
+> infrastructure, the connective tissue between a model that works and a business that uses it.
+> That's a picks-and-shovels position on the part of AI adoption everyone finds boring, and
+> boring is where the durable margin usually is. I'd underwrite it by looking for companies
+> whose gross margin is improving as they add customers rather than degrading, because that's
+> the tell for whether the tooling is actually generalizing.
+
+**"Tell us about an accomplishment you're proud of."** *(their actual field)*
+> Getting Auctus from an idea to a paying client without outside help or a co-founder. The
+> part I'd point at isn't the close, it's what it took to get a list worth calling. I had to
+> stop trying to prompt my
+> way out of a problem. The agents in my sourcing pipeline were producing output that read
+> perfectly and was wrong often enough to be dangerous, and I spent too long trying to fix it
+> with better instructions. What worked was structural: a deterministic gate where nothing gets
+> contacted unless a specific, checkable piece of evidence exists for it. The pipeline went from
+> unusable to 860 verified targets. I count that as an accomplishment because the lesson
+> generalizes — when a probabilistic system is confidently wrong, the fix is usually a
+> constraint, not a better model.
 
 **Why HOF Capital?**
-> The portfolio is the answer, and specifically what it says about how you underwrite. SpaceX,
-> OpenAI, Anthropic, Neuralink, xAI — those aren't consensus picks at entry, they're bets on
-> technical teams doing something most people thought was too early or too hard. I want to
-> learn from a firm whose track record is in exactly that judgment, because that's the judgment
-> I'm going to need for my own company and don't have yet. The requirement that you want
-> someone who can build is also why I applied here rather than to a generalist fund — it tells
-> me technical diligence is done in-house rather than outsourced to an advisor.
+> Because your minimum qualifications tell me something specific about how you work: you want
+> an investment intern who can build. Most funds treat technical diligence as something you
+> outsource to an advisor after you've already decided you like the founder. Requiring it of a
+> first-year intern says it happens in-house and it happens early. That's the apprenticeship I
+> want, because it's the one thing I can't get from running my own company — I can evaluate
+> whether a system works, but I've never watched anyone decide whether it's worth funding.
 
-**Tell us about something you built.**
-> Alt. Ego. I designed and wrote it end to end — TypeScript and Next.js client, Node and
-> Supabase backend, Python and LLM services for the analytical layer — heading to a 2026 beta.
-> The hardest problem wasn't a component, it was making LLM output verifiable: a system that
-> confidently tells a user something about themselves and is wrong is worse than one that says
-> less. That pushed the whole architecture toward grounding every output in something traceable
-> back to a source. It's also the thing I'd now diligence hardest in someone else's AI company.
-
-**What would you look for in a startup?**
-> Whether the thing that's working is the thing that's defensible. I sell AI infrastructure
-> commercially, so I've watched a lot of impressive demos that were renting their entire moat
-> from a model provider — that commoditizes on someone else's roadmap. What I'd underwrite
-> instead is whether the company accumulates something that gets more valuable the longer a
-> customer stays, so leaving costs them something real. Practically: retention past month six,
-> and usage depth rather than seat count. The unpopular corollary is that a lot of current AI
-> revenue is trial revenue that hasn't been re-decided yet.
-
-**How would you source deals?**
-> The same way I source M&A targets, plus a channel most student applicants don't have.
-> Auctus puts me in conversations with small and mid-market operators across NJ/NY every week —
-> people running real businesses, some building software for the first time. Acquisition
-> Network puts me in front of sellers and sponsors. And nobody is scouting New Jersey; student
-> venture coverage runs through the same handful of campuses, and the founders I meet through
-> Seton Hall and the Newark/Meadowlands operator base are invisible to that network. I'm not
-> offering better access to a campus you already see — I'm offering a region you don't.
-
-**Can you commit during the semester?**
-> Yes, and I'd rather be precise about it than overpromise. The posting says New York or
-> remote, and remote flexibility is what makes this work against a full course load. I'm in
-> South Orange, about 35 minutes from Bond Street, so I can be in the office regularly and I'd
-> want to be. Tell me the hours you actually need and I'll tell you straight whether I can hold
-> them — I run two companies, and the one thing I won't do is take a seat I can't cover.
+**Hours per week / location** ⚠ **YOURS — answer honestly.**
+> The posting is New York / Remote and the term is "3 to 12 months." **Pick a number you can
+> actually hold against a full sophomore courseload, Auctus client work, Alt. Ego's beta and the
+> Hall Street Fund, then subtract.** Overcommitting here is the failure mode — a 3-to-12-month
+> internship you drop out of in October is worse than one you never started.
 
 ### What's missing — you must supply
 
-1. **The CV.** Still an un-hydrated iCloud stub. Reconcile the bullets above against the real
-   document before sending.
-2. **A portfolio or public repo link.** ⚠ **Highest-leverage item on this specific
-   application**, because the requirement being tested is literally "experience building
-   software applications/infrastructure and/or AI/ML models." A link proves it; a sentence
-   claims it.
-3. **The hours you can actually commit.** The short answer above deliberately does not name a
-   number. Decide it before you send.
-4. **Work authorization** — the posting states *"HOF Capital does not sponsor visas for
-   international student interns."* Not an issue for him, but confirm the form's phrasing.
+1. **Your SAT/ACT score.** A required field. Not something hunter has.
+2. **Your hours-and-days-per-week number.** See above. This is a real decision.
+3. **GitHub / personal site.** The form asks for all four links and **the GitHub field is the
+   one that matters for a posting gated on "experience building software."** If you have nothing
+   public, that is now the third role file recording the same gap — **it is costing you in the
+   `ai` lane specifically.**
+4. **Expected graduation and current enrollment** — trivial, but pre-fill it: May 2029,
+   Seton Hall University, GPA 3.9.
 
 ## Log
+- 2026-08-31 - **Re-verified live first-party. Posting renders in full; apply URL loads a
+  complete form.** All six minimum qualifications re-quoted verbatim and unchanged, including
+  the load-bearing one - *"Experience building software applications/infrastructure and/or
+  AI/ML models"* - and the work-authorization line, *"HOF Capital does not sponsor visas for
+  international student interns"* (he is a US citizen; clear). Dates re-quoted:
+  *"HOF Capital welcomes applications throughout the year, and the firm's internships typically
+  range from 3 to 12 months."* **This is one of only two open roles where "rolling" is actually
+  the page's own language rather than the board's inference.**
+  **THE ACTUAL APPLICATION FIELD LIST WAS CAPTURED THIS PASS.** That is the difference between
+  a packet that guesses at the questions and one that answers them:
+  name / email / phone - **location preference (NY HQ or Remote)** - **hours and days per week
+  availability** - resume upload - **LinkedIn / X.com / GitHub / personal site** - **open-ended
+  questions on nascent market opportunities and on accomplishments** - **standardized test
+  scores (SAT, ACT, GRE, GMAT)** - academic history (prior degrees, current enrollment, GPA,
+  expected graduation) - mandatory accuracy attestation. Nothing was submitted; no field was
+  filled.
+  **Compensation newly captured: "$1,000.00 - 6,000.00 per month."** A wide band whose floor is
+  a stipend. Do not assume the top.
+  > **One trap recorded so it does not propagate:** the Workstream form displays an education
+  > field reading **"High school degree."** That is a template default, **not HOF's
+  > requirement** - the real bar is *"Currently enrolled at a top-tier university."* This is the
+  > second Oracle/Workstream template-default trap found this pass (Amex had the identical one).
+  > **A platform's default dropdown value is not the employer's stated eligibility**, and both
+  > times it pointed in the flattering direction.
+  Also captured: *"a global multi-stage venture capital (VC) firm"*, first fund 2016,
+  *"$10B+ of assets under management"*, portfolio *"(e.g., SpaceX, Anthropic, OpenAI, Neuralink,
+  xAI, etc.)"*. **Held at 80. Packet rebuilt this pass.**
+
 - 2026-08-11 — **Sourced and verified first-party on HOF Capital's own Workstream ATS posting.**
   Title quoted verbatim; the full requirements list quoted verbatim above; **no class year, no
   graduation window and no year-of-study requirement anywhere in the posting**, recorded as

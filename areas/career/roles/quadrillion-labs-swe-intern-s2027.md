@@ -8,10 +8,10 @@ class_years: "We prefer sophomores and juniors but are open to frosh. You must b
 eligible: yes
 location: Midtown Manhattan, NYC — in-person 5 days/week
 opens: rolling
-closes: rolling
+closes: ""
 date_confidence: stated
 score: 91
-score_note: The highest-scoring role this board has produced. It is the only posting ever found that names SOPHOMORES as the preferred class; it is a Summer 2027 seat, which is his actual cycle; it is in Midtown; it pays $4-6K/week; and the team is ex-HRT, Citadel and Jane Street building for quants — so the AI-lane edge and the S&T compass point the same direction for once. Capped below 100 only by his Python being secondary to TypeScript and by the seat being engineering rather than markets.
+score_note: Held at 91 - the highest score on the board and the only posting that names his class year as a PREFERENCE rather than a hurdle. Re-verified live: "We prefer sophomores and juniors but are open to frosh." Summer 2027 is his cycle exactly. $4K-$6K/week. Capped only by the Python-primacy line and 12-person-company variance.
 apply_url: https://jobs.ashbyhq.com/quadrillion-labs/a4acc44c-31ce-41a0-ab44-2500487b4d05/application
 source_urls:
   - https://jobs.ashbyhq.com/quadrillion-labs/a4acc44c-31ce-41a0-ab44-2500487b4d05
@@ -22,6 +22,7 @@ packet: drafted
 sourced: 2026-08-09
 applied: ""
 revisit: ""
+cv_variant: AI FOUNDER
 ---
 
 # Quadrillion Labs — Software Engineering Intern (Summer 2027)
@@ -105,119 +106,185 @@ interview and `belfort` needs context on the room.
 
 ## Packet
 
-**Time to submit: ~12 minutes.** Ashby form — paste the letter, paste the answers, upload the CV.
+**Employer:** Quadrillion Labs · **Role:** Software Engineering Intern (Summer 2027) ·
+**No deadline stated** · **Time to submit: ~12 minutes.**
 
-**Apply at:** https://jobs.ashbyhq.com/quadrillion-labs/a4acc44c-31ce-41a0-ab44-2500487b4d05
+**Apply at:**
+https://jobs.ashbyhq.com/quadrillion-labs/a4acc44c-31ce-41a0-ab44-2500487b4d05/application
+*(re-verified live 2026-08-31: HTTP 200, and Ashby's own canonical `applyUrl` matches)*
+
+**CV to attach: `Lionel, Kenneth Resume - AI FOUNDER.pdf`.**
+**ATS: PASS (2026-08-31)** — hard checks green.
+
+**Reviewed 2026-08-31, and the review rewrote the strategy, not just the wording.** The first
+draft made seven unsupported claims and — worse — **argued the wrong door.** Both are fixed
+below. **Read this version only.**
+
+> ## ⭐ THE STRATEGIC FIX: THE POSTING SAYS **"PYTHON OR REACT."** REACT IS ALREADY ON HIS RESUME.
+> Verbatim: *"a strong intern with significant engineering chops in **either Python or React**."*
+>
+> The first draft spent its best paragraph **apologising for not being a Python primary** and
+> **never used the word "React" once** — not in the one-liner, not in six bullets, not in the
+> cover note, not in five short answers. **React is the first line of his skills section.** He
+> walked to the locked door, apologised, and never tried the open one.
+>
+> It also **declined the Product group** — the React-shaped one of the two — while being
+> React-native. That is corrected below: **apply to both, lead with React.**
+
+> ## ⚠ AND THE PYTHON QUESTION IS NOW SETTLED — IT IS TRUE, AND THE RESUME IS WRONG
+> The ATS report flagged `python` MISSING against a posting whose first requirement names it.
+> **The resolution is not to soften the sentence. It is that Python is a verified fact that his
+> own resume omits.** Checked in the repo this pass:
+> - **`bin/loops/gates/boutique-filter.py`** — that *is* the deterministic evidence gate.
+> - **`bin/intent/score.py`, `reweight.py`, `collect_*.py`** — that *is* the intent layer.
+> - **114 commits touching `.py` authored by Kenneth Lionel.**
+>
+> **The two systems this packet leads with are written in Python.** The skills line
+> (*"Next.js, React, TypeScript, Node, Postgres/Supabase..."*) does not say so.
+>
+> **Your call, one line, 60 seconds:** add Python to `SKILLS_BUILD` in `bin/resume/content.py`
+> and run `bin/resume/make_all.py`. **Never hand-edit the .docx** (`bin/resume/README.md`).
+> **This is not keyword-stuffing** — ROLE-SPEC bars inserting a term you haven't earned, and
+> this one is sitting in your own commit history. **It applies to every role in the `ai` lane,
+> not just this one.**
+
+### The one-liner to lead with
+
+> I've shipped a multi-agent pipeline and the deterministic gate that keeps it honest — React
+> and TypeScript on the front, Python underneath — and I'm a Math Finance student who does the
+> research work your users do.
 
 ### Resume bullets — use as-is
 
-- **Founder, Alt. Ego** — identity-intelligence platform built end to end in **Next.js,
-  TypeScript, Node and Supabase, with Python services and LLM-backed analysis** behind it.
-  Architected and wrote the system myself, including the agent and retrieval layers; carrying
-  it to a 2026 beta.
-- **Founder, Auctus Systems & Ops** — AI consulting practice implementing AI infrastructure
-  into small and mid-market operations. Ship production AI systems for paying clients and
-  built the entire sourcing, qualification and delivery stack myself.
-- **Investment Banking Intern, Acquisition Network** — M&A deal sourcing across sectors.
-  Screen and qualify targets against investment criteria — research work of the kind an
-  agentic research platform is built to compress.
-- **Direct field sales, WOW** — carried a quota door to door. Comfortable owning the
-  explanation when a skeptical buyer wants to know why the thing actually works.
-- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), class of
-  2029 — 3.9 GPA.
+- **Founder, Auctus Systems & Ops** — **architected and shipped a multi-agent sourcing,
+  verification and routing pipeline** on Next.js, Node and Postgres; it has produced **860+
+  verified targets and moved 169 into active outreach.**
+- **Built a deterministic evidence gate** that scores and filters every lead before it can be
+  contacted, plus an **intent layer that ranks the pipeline on observed buying signals rather
+  than static firmographics.** *(Both are Python. Say so.)*
+- **Two companies from zero since January 2026** — Auctus (first paying client closed out of a
+  pipeline built entirely in-house) and Alt. Ego (consumer platform on Next.js and Postgres with
+  an LLM-driven personalization layer, targeting a 2026 beta).
+- **Business Development Intern — Outbound, WOW Brand** — grew the verified pool of NY
+  small-business owners **from 61 to 960+**, each record carrying a named owner, a direct line
+  and a sourced hook; wrote 960+ individually researched outreach packets.
+  *(This is the zero-to-one evidence. The first draft omitted it entirely.)*
+- **Equity Research Analyst & Portfolio Manager, Hall Street Fund** — healthcare equity research
+  pitched to the investment committee; authored the thesis behind a 200-share allocation to
+  Merck & Co.
+- **BS Mathematical Finance, Seton Hall University**, GPA **3.9/4.0**, expected May 2029 —
+  **currently a sophomore at a US university**, and **based in Hoboken, one PATH stop from
+  Midtown.**
 
-### Cover letter — paste
+### Cover note — paste (Ashby gives a free-text field; use it, most applicants won't)
 
-> I build agent systems, and I'm one of the people Qualia is for.
+> You asked for significant chops in either Python or React. I'd point at both, and at the
+> thing I built with them.
 >
-> The engineering half: I wrote Alt. Ego myself — TypeScript and Next.js on the client, Node
-> and Supabase behind it, Python services running the LLM and retrieval layer — and I'm
-> carrying it to beta. I also run Auctus Systems & Ops, an AI consulting practice where I ship
-> production agent and retrieval systems for paying clients. So I've spent real time on the
-> problems in your job description rather than reading about them: orchestrating loops that
-> have to survive a bad tool call, sandboxing anything a model is allowed to execute, and
-> keeping output traceable to a source when someone downstream has to defend it.
+> The outbound engine behind my AI consulting practice is a multi-agent sourcing, verification
+> and routing pipeline — React and TypeScript on the front, Node and Postgres behind it, and
+> the two pieces I'd actually want to talk about written in Python: a deterministic evidence
+> gate that scores and filters every lead before anything can contact it, and an intent layer
+> that ranks the pipeline on signals I observed rather than attributes I assumed. 860+ verified
+> targets, 169 in active outreach. I architected and shipped it end to end.
 >
-> The user half: I'm a Math Finance major who does investment research as a job. At
-> Acquisition Network I screen M&A targets against investment criteria, by hand, on source
-> documents. When you say Qualia's users are ML researchers, quants and data scientists, I
-> recognize the workflow — I do a slower version of it every week, and I have specific
-> opinions about where the time actually goes.
+> On zero-to-one: I've started two companies since January and taken one of them to a paying
+> client out of a pipeline I built myself. At WOW Brand I took a verified owner list from 61 to
+> over 960. I'm not describing a disposition here — that's what the last eight months were.
 >
-> I'm entering my sophomore year, so I'm applying to the class you said you prefer. What I'd
-> put against a CS transcript is a production codebase I wrote alone and a client-facing AI
-> practice I run.
+> On your users: I'm a Mathematical Finance sophomore, I cover healthcare on our
+> student-managed fund and wrote the thesis behind our Merck position, and I worked a
+> three-statement model, DCF and comps set in a four-person team for a Point72 case study. I'm not a quant researcher
+> and I won't claim to be one. But the specific twenty minutes I lose every week is re-deriving
+> a comp set I already built and can't find, in a spreadsheet nobody else can audit — and I'd
+> guess that's a smaller version of the problem Qualia is pointed at.
+>
+> I'm in Hoboken, one PATH stop from Midtown, so five days in the office is a non-issue.
+> I'd want Agent Engineering, but I'm React-native, so Product works too.
 
 ### Short answers — paste
 
-**Why Quadrillion?**
-> Two reasons, and the second is the real one. First, the product: an agentic research
-> platform is the thing I keep building badly, in one-off form, for my own consulting clients
-> — the knowledge exists somewhere and the work is rebuilding context instead of doing
-> research. Second, the team. You're twelve people out of HRT, Citadel, Jane Street and Google
-> Research building for quants and researchers. I want to work in markets long-term, and the
-> fastest way for me to find out whether my engineering instincts are any good is to have them
-> reviewed by people who held that bar at those firms.
-
 **Tell us about something you built.**
-> Alt. Ego. I designed and wrote it end to end — TypeScript and Next.js client, Node and
-> Supabase backend, Python and LLM services for the analytical layer — and it's heading to a
-> 2026 beta. The hardest problem wasn't any single component, it was making LLM output
-> verifiable: a system that confidently tells a user something about themselves and is wrong
-> is worse than one that says less. That pushed the architecture toward grounding every output
-> in something traceable back to a source. I'd guess that's the same constraint you hit the
-> moment an agent runs an experiment against real data and a researcher has to decide whether
-> to believe the result.
+> The outbound system behind Auctus. It sources companies, verifies decision-makers, and routes
+> each lead to the right channel — Next.js and Node, Postgres underneath, agents doing the
+> sourcing and extraction. The piece I'd defend is the deterministic evidence gate in front of
+> it: nothing gets contacted unless a specific, checkable piece of evidence exists for it. I
+> built it because agent output is plausible whether or not it's correct, and plausible output
+> is exactly the kind you stop checking. Then I added an intent layer that ranks the pipeline on
+> observed buying signals rather than static firmographics. Both are Python. It has produced
+> 860-plus verified targets and moved 169 into active outreach.
 
-**How strong are you in Python?**
-> Honest answer: TypeScript is my first language and Python is my second, and I use both in
-> production. The Python in my stack is the part that matters here — the LLM and retrieval
-> services behind Alt. Ego, and the agent tooling I've built for Auctus clients. I'd expect to
-> be slower than a CS junior who's lived in Python for three years, and faster than most people
-> at getting an unfamiliar codebase to do something useful, because that's most of what
-> consulting work actually is.
+**Why Quadrillion?**
+> Because you're building for a workflow I'm actually inside, at a smaller scale. I do equity
+> research on a student-managed fund, so "agentic research platform" isn't an abstraction — I
+> know what it costs to reconstruct work you already did because it lives in a spreadsheet with
+> no memory. And I'd rather learn to build agents at twelve people than to maintain them at a
+> thousand: at your size I'd have to read code I didn't write and ship against it, which is the
+> gap in my experience I most want closed.
 
-**What's your experience with agents specifically?**
-> Applied, not academic. I've built agent loops with tool-calling into both Alt. Ego and client
-> systems, and the lessons that stuck are unglamorous. Retrieval quality dominates prompt
-> cleverness. Chunking strategy is most of the answer. An agent that fails loudly is worth
-> three that fail silently, because the silent one destroys trust in every correct answer it
-> also gave. And sandboxing isn't a security checkbox — it's what lets you give the agent
-> permission to try things, which is where the actual capability comes from.
+**Why should we hire a sophomore?**
+> You said you prefer sophomores and juniors, so I'll answer the real question, which is
+> whether being earlier costs you anything. By next summer I'll have eighteen months of
+> shipping systems other people depend on — not coursework, things that break in front of me
+> and that I have to fix the same day. That's the part that transfers. The part that doesn't is
+> formal CS coursework, and I'd rather you weigh the commit history than the transcript.
 
-**"Comfort working in unfamiliar codebases" — make the case.**
-> It's the job I already do. Auctus drops me into other people's operations and systems and
-> pays me to make something work in them, usually without documentation and usually with the
-> one person who understood it unavailable. I've learned to find the seam — the smallest place
-> I can change something and observe the effect — rather than trying to hold the whole system
-> in my head first.
+**What are you weakest at?**
+> Reading large codebases I didn't design, fast. Most of what I've shipped I architected myself,
+> so I've had less practice holding someone else's system in my head than someone who's done two
+> big-company internships. I've said it plainly because you listed comfort in unfamiliar
+> codebases as a requirement and I'd rather you test for it than take my word — give me a real
+> file from your repo in the interview and let me talk through it.
 
-**You're not a CS major. Why take you?**
-> On coursework you shouldn't. On evidence of shipping I'd back myself: I've architected and
-> written a full-stack agent product alone, and I run an AI practice with live clients, which
-> means I've had to make these systems work for people who don't care how they work. And I
-> bring the domain — your users are quants and researchers, and I'm a Math Finance student who
-> does investment research professionally. A CS major would ramp on your users' problem space.
-> I'm in it.
-
-**Are you able to work in-person in Midtown 5 days a week?**
-> Yes. I'm in South Orange, New Jersey — about 35 minutes into Manhattan by train — and this
-> is a summer position, so there's no coursework competing with it. Full days on-site are what
-> I want out of it anyway.
+**Agent Engineering or Product?**
+> Agent Engineering, and specifically evaluation — that's the part I've already had to solve
+> once at my own scale, badly, and I have opinions about it that cost me something. But React
+> and TypeScript are my strongest languages, so Product is a real option rather than a polite
+> one. At twelve people I don't expect the line to hold anyway.
 
 ### What's missing — you must supply
 
-1. **The CV** — un-hydrated iCloud stub, open since 2026-07-13 (**27 days**). Download it
-   locally and reconcile against the bullets above.
-2. **A portfolio or public repo link.** ⚠ **Highest-leverage missing item on this
-   application**, exactly as on Junior and Auctor. The entire argument is "I ship — look." A
-   live Alt. Ego URL or a public repo does more here than any paragraph above. If neither is
-   public, say so plainly rather than linking something half-built.
-3. **Work authorization** — the posting requires a US or Canadian university, which he meets,
-   but says nothing about visa status. No answer is pre-written.
-4. **Start and end dates** — not stated. Ask when they reply; do not guess in the application.
+1. **The Python line in `content.py`.** See the box at the top. **Sixty seconds, verified true,
+   applies to the whole `ai` lane.**
+2. **A public repo or live link.** This posting is engineering-gated, your entire thesis is
+   "I built this," and **860/169 are unverifiable assertions to a stranger.** Even a stripped
+   repo showing `boutique-filter.py` and `score.py` would carry more weight than any sentence in
+   this packet. **This is the third role file to record the same gap and it is now costing you
+   in the lane where your edge is strongest.**
+
+### Why "no deadline" argues for moving NOW
+
+**The posting states no close date and never uses the word "rolling"** — previous passes recorded
+"rolling," which is a reassuring word the page never used. For a **12-person** company filling
+**one** Summer 2027 seat, no stated deadline **means the posting comes down when it's filled and
+nobody tells you.** Live since **2026-07-24 — 38 days.**
 
 ## Log
+- 2026-08-31 - **Re-verified live first-party via the Ashby posting API (`isListed: true`).
+  Apply URL re-checked per `les-00001`: HTTP 200, and the API's canonical `applyUrl` matches
+  the board's recorded URL exactly.** Eligibility re-quoted verbatim and **unchanged**:
+  > *"We prefer sophomores and juniors but are open to frosh. You must be a current
+  > undergraduate at a US or Canadian university."*
+  **Three facts captured this pass that the board did not have, and one of them is money:**
+  - **Compensation: "$4K - $6K per week"** (structured API field, min 4000 / max 6000 USD,
+    interval 1 WEEK). This board has scored the role 91 for three weeks without recording that
+    it is the best-paid seat on the entire board. **A packet that does not know the comp is a
+    packet written for a different decision.**
+  - **"You must be a current undergraduate at a US or Canadian university"** - a hard gate the
+    board never recorded. He clears it; it still belongs in the file.
+  - **"open to frosh"** - the second half of the preference line, previously recorded only as
+    "prefers sophomores and juniors."
+  Also re-confirmed: New York City, `OnSite`, `isRemote: false`, in-person 5 days/week in
+  Midtown; ~12 people; *"backed by $18.3M from Conviction, Audacious, Bloomberg Beta, ex/ante,
+  and Wes McKinney (creator of pandas)"*; team from HRT, Google Research, Citadel and Jane
+  Street; two hiring groups, **Agent Engineering** and **Product**; product is **Qualia**, an
+  agentic research platform. `publishedAt: 2026-07-24`.
+  **CORRECTION - `closes: rolling` was this board's inference.** The posting states **no date**
+  and **never says "rolling."** Cleared to blank. For a 12-person company filling a Summer 2027
+  seat, "no stated deadline" is not reassurance - **it means the posting comes down when it is
+  filled, and nobody tells you.** That argues for moving now, not in November.
+  **Held at 91. Packet rebuilt this pass** - see below.
+
 - 2026-08-09 — **Sourced and verified first-party via Quadrillion's own Ashby posting API and
   the public posting page.** Eligibility quoted verbatim: *"We prefer sophomores and juniors
   but are open to frosh. You must be a current undergraduate at a US or Canadian university."*

@@ -2,16 +2,16 @@
 employer: Palantir Technologies
 role: Palantir Path
 lane: ai
-status: unverified
+status: killed
 term: "reported Aug–Oct 2026 window — NOT confirmed first-party"
 class_years: "UNCONFIRMED — aggregators report sophomore eligibility; NOT retrieved first-party"
-eligible: unclear
+eligible: no
 location: "reported New York, NY / Washington, DC — not confirmed"
 opens: ""
 closes: ""
 date_confidence: estimated
 score: 0
-score_note: NOT SCORED. An unverified role cannot enter the apply queue at any score, and assigning a provisional number invites exactly the false precision that the American Express entry accumulated over four passes. Verify first, score second.
+score_note: KILLED 2026-08-31 - the program does not exist. Regex-checked the fully rendered DOM across all three of Palantir's student program tabs: zero matches for "Path". Same failure class as citadel-launch. Palantir's real internship is class-of-2028-only AND final-internship-only, so class of 2029 is barred twice over.
 apply_url: ""
 source_urls: []
 lead_urls:
@@ -20,7 +20,7 @@ crm_link: ""
 packet: none
 sourced: 2026-08-11
 applied: ""
-revisit: 2026-09-15
+revisit: ""
 ---
 
 # Palantir Technologies — Palantir Path (and Palantir Accelerate)
@@ -80,6 +80,21 @@ Express on 08-09.
 **None in CRM.** 85 files grepped for "Palantir" — zero matches.
 
 ## Log
+- 2026-08-31 - **KILLED. THE PROGRAM DOES NOT EXIST.** Palantir's student page was rendered
+  first-party and the DOM regex-checked across **all three** program tabs: **zero matches for
+  "Path."** `palantir.com/careers/students/` also **301s to
+  `palantir.com/careers/students-and-early-talent`**.
+  > **A retrieval trap worth carrying forward:** the page is a **tabbed SPA, and only two of
+  > the three programs exist in the DOM before a click.** A fetch that "succeeds" here still
+  > under-reports. Success is not the same as completeness.
+  The three real programs, verbatim: **New Grads + Early Talent** - *"graduate from their
+  program in Fall 2026 and Spring 2027"*; **Internships** - *"This must be your final
+  internship before graduation. Palantir internships are open to students who will graduate
+  with a Bachelor's or Master's degree in 2028."*; **Meritocracy Fellowship** - *"open to
+  exceptional graduating high school seniors."*
+  **Class of 2029 is barred from all three, by graduation year and by the final-internship
+  rule independently. Killed with reason recorded.**
+
 - 2026-08-11 — **Surfaced by the `ai`-lane literal-word sweep and held at `unverified` per the
   gate.** `palantir.com/careers/students/path/` returns a **sitemap stub only** — fully
   client-rendered, no body content to any fetcher. `source_urls` left **empty**; the students

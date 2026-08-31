@@ -8,10 +8,10 @@ class_years: "stated: none"
 eligible: yes
 location: New York City — on-site 5 days/week
 opens: ""
-closes: rolling
+closes: ""
 date_confidence: stated
-score: 74
-score_note: Class-agnostic and his exact stack (Python/TypeScript/LLMs), and Auctor's product is what Auctus sells commercially — but capped hard by on-site NYC 5 days/week against a full sophomore courseload, and the term/season is not stated anywhere in the posting.
+score: 72
+score_note: DEMOTED 74 -> 72. Re-verified live and unchanged; no class-year bar. Two strong facts newly captured ($80/hour, housing provided). What still caps it is unchanged and is the reason it stays out of the queue: on-site NYC 5 days/week, season never stated for a fourth consecutive pass, so it collides head-on with a full sophomore courseload.
 apply_url: https://jobs.ashbyhq.com/auctor/9d67c881-3ca7-4616-a059-e94c03e19607/application
 source_urls:
   - https://api.ashbyhq.com/posting-api/job-board/auctor?includeCompensation=true
@@ -97,7 +97,7 @@ No ask generated; extro is 23 drafts deep unsent.
 > work — and I'm carrying it to beta. Python and TypeScript are my daily stack, not a course.
 >
 > I'm a Math Finance sophomore rather than a CS major. What I'd trade for the coursework is a
-> production codebase I wrote alone and a client-facing AI practice I run. "Hack first, polish
+> production system I architected and shipped end to end and a client-facing AI practice I run. "Hack first, polish
 > second" is how both of those got built.
 >
 > One question I'd ask up front: the posting lists 10–12 weeks but no season. I'd want to know
@@ -158,6 +158,21 @@ No ask generated; extro is 23 drafts deep unsent.
 4. **Work authorization** — not stated on the posting, so no answer is pre-written.
 
 ## Log
+- 2026-08-31 - **Re-verified live first-party (Ashby API, `isListed: true`, posting id matches
+  the apply URL exactly). Apply URL 200, no redirect.** Nothing contradicted. Eligibility
+  re-confirmed: **no class year, no degree requirement, no graduation window anywhere in the
+  posting.** The only gates are technical - *"Solid programming foundations"*, *"Proficiency in
+  Python and TypeScript (or a strong desire to learn)"*, *"Curiosity about LLMs, vector
+  databases, and scalable infra"*, and *"Ability to work on-site in NYC at least 5 days/week."*
+  **Two facts newly captured, both material and both previously missing: "$80.00 per hour" and
+  "Housing provided."** At $80/hour this is the highest hourly rate on the board.
+  **CORRECTION - `closes: rolling` was inferred from the absence of a close date, not stated.**
+  Cleared to blank.
+  **Score 74 -> 72, and it stays out of the queue for the same reason as the last three
+  passes:** the **season is still not stated** - a fourth consecutive pass - and the role is
+  **on-site NYC 5 days/week**. Undated plus 5-day on-site during a full sophomore courseload is
+  not a thing he can act on. $80/hour does not fix a schedule collision.
+
 
 - 2026-08-08 — Sourced and verified first-party via Auctor's own Ashby posting API. Eligibility
   `stated: none` — no class year, degree or YOE floor anywhere. $80/hr, NYC on-site 5 days/week,

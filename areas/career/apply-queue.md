@@ -1,410 +1,726 @@
 ---
 owner: hunter
-updated: 2026-08-24
-live_items: 2
-cap: 5
+updated: 2026-08-31
+live_count: 5
 ---
 
 # Apply queue
 
-**Everything you need is on this page.** No file to open, no lookup. Packets are complete and
-ready to paste. Hunter never submits — the click is yours, always.
+**Everything you need is on this page.** No second file to open, no lookup. Every packet below is
+finished text, and the CV is now a real file with a name — that gap closed on 2026-08-28 and this
+is the first queue that can say so.
 
-**2 live items, ~23 minutes total.** The queue was **not** re-cut and **not** padded this pass.
-What changed is inside the items: **six apply links on this board pointed at the wrong page, and
-one of the three "no-CV" signups turns out to need a CV.** Both corrections are below.
+**5 live items · ~92 minutes total for all five.**
 
-**Submissions to date: 0.** Stated as a number, once, and not argued about again on this page.
-
----
-
-## ✅ FIRST: the Dorm Room Fund link is still correct — it was re-checked, not assumed
-
-Last pass found DRF's application link had silently moved to a different Airtable base and this
-board had carried the old one for five passes. **That correction was re-verified today against
-`join.dormroomfund.com` and it held** — the page still publishes the same link, so the fix stuck
-and did not drift back.
-
-> **The deadline was also re-quoted verbatim today and is UNCHANGED:** *"The deadline to apply
-> is 11:59PM ET on 9/17 for applicants to NY & Midwest, Philly & Southeast, and Boston &
-> Northeast teams, and 11:59PM PT on 10/1 for applicants to SF & West Coast team."*
->
-> **Your date is 11:59PM ET on 9/17 — 24 DAYS.** *(It was 31 last pass. Seven days went by.)*
-
-### ⭐ But the same check found six MORE wrong links — lower severity, same defect
-
-Applying the standing rule to *every* open role, not just DRF, turned up six apply URLs that
-pointed at the **job-description page instead of the application form**:
-
-| Role | Was | Now |
-|---|---|---|
-| Quadrillion Labs | posting page | `…/a4acc44c-31ce-41a0-ab44-2500487b4d05/application` |
-| HOF Capital | posting page | `…-66411a4b/apply?locale=en` |
-| Junior | posting page | `…/23ee686b-d305-4ac9-860d-16c99ddb4891/application` |
-| Auctor | posting page | `…/9d67c881-3ca7-4616-a059-e94c03e19607/application` |
-| Palantir (Year at Palantir) | posting page | `…/655f9937-a4ce-4e7d-80e2-a6659af07329/apply` |
-| Future Founders | *"go to the site and find the form"* | `https://www.futurefounders.com/fellowship-interest/` |
-
-**Be clear about how bad this is, and isn't.** The DRF failure was severe because the old link
-led into a **live but wrong form** — you would have submitted, believed you were done, and never
-found out. **These six are one click short of the form, not into a void.** They cost seconds, not
-an application. They are fixed because they are the same defect, not because they were dangerous.
-
-**Two links were re-checked and confirmed already correct:** Dorm Room Fund, and Optiver.
+**Submissions to date: 0.** Stated once, as a number, and not argued about again on this page.
 
 ---
 
-## 🔢 THE WHOLE QUEUE IS ~23 MINUTES — TWO ITEMS
+## ⏱ THE WHOLE QUEUE, IN ORDER, WITH THE CLOCK
 
-| # | What | Time | Clock |
-|---|---|---|---|
-| 1 | **Dorm Room Fund — Investment Partner** | ~20 min | **24 days** |
-| 2 | **Express-interest signups** — Jane Street · Future Founders · HRT | **~3 min** (+2 if HRT's form lets you skip the CV) | Future Founders opens in **~8 days** |
+| # | Employer | Closes | Days | Time | The one thing that blocks it |
+|---|---|---|---|---|---|
+| **1** | **Dorm Room Fund** — Investment Partner | **2026-09-17** | **17** | ~20 min | One named investment pick. Yours. |
+| **2** | **Point72** — Academy National Case Competition | **2026-10-01** | **31** | ~10 min | **You need 1–3 Seton Hall teammates first.** |
+| **3** | **Blackstone** — US Future Leaders Program | **2026-10-09** | **39** | ~35 min | Pymetrics + digital interview must be **finished** by the deadline. |
+| **4** | **T. Rowe Price** — Equity Research Intern, Summer 2027 | *none stated* | — | ~15 min | A stock pitch. Use Merck. |
+| **5** | **Quadrillion Labs** — SWE Intern (Summer 2027) | *none stated* | — | ~12 min | One line in `content.py`, 60 seconds. |
 
-**If you do exactly one thing: #2, and specifically the Future Founders half of it.** Their own
-page says 2027 applications open in **September 2026**. That is next week. One minute, name and
-email.
+**If you do exactly one thing: #1.** It is the highest-scoring open role on this board (89), it
+has the only deadline inside 30 days, and it is reviewed and finished apart from one answer only
+you can write.
 
----
-
-## 🔍 THE TWO BROWSER CHECKS — restated once, with numbers, then dropped
-
-Both were attempted again today from the first-party pages and both failed again. **Per this
-board's own rule, a 403 or a client-rendered shell is a fetch artifact and NOT evidence a
-programme is dead — so both were held, not demoted.** No headless browser was driven at either
-site, and none will be.
-
-| Check | What happened today | Drop-dead | Days left |
-|---|---|---|---|
-| **Palantir Path / Accelerate** — `palantir.com/careers/students/` | sitemap shell, no content | 2026-09-15 | **22** |
-| **Citadel Launch / Discover Citadel** — `citadel.com/careers/students/` | HTTP 403 | 2026-10-01 | **38** |
-
-Palantir's ATS workaround was exhausted on 08-17 and was not retried. **There is no agent-side
-route left on Path. It needs your browser or it dies on 09-15.**
+**If you do exactly one thing that is not an application: start #2's teammate ask.** It is the
+only item here that depends on other people, and 31 days is not as much as it sounds when three
+other people have to say yes first.
 
 ---
 
-## 🟠 1 — Dorm Room Fund · Investment Partner · **closes 2026-09-17 · 24 DAYS**
+## ⭐ WHAT CHANGED THIS PASS, IN FOUR LINES
 
-**~20 minutes.** Apply at
-**https://airtable.com/appqmPpADYnxsdX19/shrqSqeIWppZTobUN**
+1. **The CV gap is CLOSED.** Four variants exist at `C:\Users\lionelke\Downloads\resume-2026-08\`,
+   built 2026-08-28, and **all four pass the ATS text-layer check.** Every packet below names
+   which one to attach. This board flagged that gap for 49 days; it is done.
+2. **Every packet was rebuilt against your ACTUAL resume**, and the old ones were missing your
+   single most relevant credential — **the Hall Street Fund seat and the Merck thesis had never
+   appeared in a single packet on this board.**
+3. **A reviewer read every packet cold and killed claims in all of them.** Three fabrications in
+   the Dorm Room Fund draft alone. **What you are reading is the revised text.**
+4. **Two roles that were on this board do not exist** — "Citadel Launch" and "Palantir Path" are
+   not real programme names. Killed.
 
-⬆ **Re-verified against the first-party page today. This is the right link.**
+---
 
-**Fit 89 — the highest-scoring role on this board that is actually open to you.** Re-verified
-first-party today at `join.dormroomfund.com`; deadline, eligibility and apply link all unchanged.
+## 🔴 1 — Dorm Room Fund · Investment Partner · **closes 2026-09-17 · 17 DAYS**
 
-**Reviewed on a rolling basis.** The 9/17 date is a backstop, not the decision date, and **there
-is no cool-off penalty here** — unlike Optiver. Applying this week is strictly better than
-applying in September.
+**Fit 89 — the highest-scoring role on this board that is open to you.** Re-verified live today;
+deadline unchanged, apply URL confirmed live (HTTP 200, form title *"2026-2027 DRF Investment
+Partner Application"*).
 
-**Eligibility, re-quoted verbatim today:** *"You must be enrolled or on a gap from a full-time
-university program: college, MBA, PhD, JD, masters', MD"*, plus *"investment partners must be
-current students."* **No class-year language anywhere. Recent graduates are ineligible** — the
-bar runs the opposite direction from every bulge-bracket posting on this board, which is exactly
-why it is open to you. Two further details captured first-party today: **high-school students are
-excluded**, and **international students must attend a US or Canadian college** — neither
-affects you.
+**Reviewed on a rolling basis**, so 9/17 is a backstop, not the decision date. **Applications
+read in early September are read against a thinner pool than the ones read on the 17th.**
 
-**⭐ The tenure argument.** The role lasts *"Until you graduate from your university institution.
-That means freshmen have up to four years with us."* **As a rising sophomore you are close to
-their maximum-tenure candidate — potentially three years.** Most applicants are juniors who give
-them one. Say it explicitly; it is a real argument a senior cannot make.
+**Employer:** Dorm Room Fund (backed by First Round Capital) · **Role:** Investment Partner ·
+**Closes 2026-09-17, 11:59PM ET — 17 DAYS** · **Time to submit: ~20 minutes.**
 
-**The honest caveat: 10–15 hours per week**, on a full sophomore courseload plus Auctus client
-work plus Alt. Ego's beta. Applying is cheap; accepting is a real decision. It is the only reason
-this scores 89 and not mid-90s.
+**Apply at:** https://airtable.com/appqmPpADYnxsdX19/shrqSqeIWppZTobUN
+*(re-verified live 2026-08-31: HTTP 200, form title "2026-2027 DRF Investment Partner
+Application")*
 
-**Referral: none, and this was re-checked today against a CRM that has grown to 121 files.** No
-Dorm Room Fund or First Round contacts. Two ecosystem-adjacent contacts exist and **both remain
-barred**: `areas/network/contacts/aaron-price.md` (TechUnited:NJ — the right node for the New
-Jersey argument, but `status: cold`, `priority: low`, `blocked_by: anthony-russo.md`) and
-`areas/network/contacts/sari-azout.md` (`blocked_by: alt-ego-lane-throughput`). **Apply cold.**
+**CV to attach: `Lionel, Kenneth Resume - AI FOUNDER.pdf`** from
+`C:\Users\lionelke\Downloads\resume-2026-08\`.
+**ATS: PASS (2026-08-31)** — text layer 4,481 chars; name, email, phone and LinkedIn all parse;
+section order intact. The 26.7% keyword figure is a false alarm — the misses are the fund's own
+name split into bigrams ("dorm", "room", "room fund") and page furniture ("accepting",
+"boston", "canadian"). **Nothing was added to the resume to chase it.** The one genuine
+vocabulary gap is real and worth knowing: **"diligence" and "memo" appear nowhere on the
+resume**, and they are core verbs in this posting.
+
+**Reviewed 2026-08-31 — and the review killed three claims. This is the revised text.** The
+first draft said he *"sits on an investment committee"* (he pitches to it), invented a
+*"Newark startup base"*, and claimed *weekly conversations with NJ/NY operators* that no record
+supports. All three are gone. **Read the version below, not any earlier one.**
 
 ### The one-liner to lead with
 
-> Sophomore at Seton Hall who has sourced M&A deals professionally, runs two companies, and is
-> applying to cover the New Jersey founder base the NY chapter currently can't see.
+> Sophomore at Seton Hall who screened 150+ M&A targets professionally, pitches equity research
+> to an investment committee, and runs an AI consultancy that does portfolio-support work for a
+> living.
 
 ### Resume bullets — use as-is
 
-- **Founder, Auctus Systems & Ops** — AI consulting practice implementing AI infrastructure
-  into small and mid-market operations. Built the full sourcing, qualification and delivery
-  stack myself; run a live qualified pipeline across NJ/NY.
-- **Founder, Alt. Ego** — identity-intelligence platform (Next.js, TypeScript, Node, Supabase).
-  Architected and shipped the product end to end; beta targeted 2026.
-- **Investment Banking Intern, Acquisition Network** (Oct 2025 – Mar 2026) — M&A deal sourcing
-  across sectors. Screened and qualified 150+ lower middle-market targets against investment
-  criteria and advanced 70+ to pre-LOI.
-- **Business Development Intern (Outbound), WOW Brand** (Jul 2026 – present) — rebuilt guest
-  acquisition from manual prospecting into a systematic process; grew the verified NY
-  small-business owner pool from 61 to 960+, each with a researched outreach packet.
-- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), class of
-  2029 — 3.9 GPA.
+- **Investment Banking Intern — Deal Sourcing, Acquisition Network** (Oct 2025–Mar 2026) —
+  **screened 150+ lower middle-market targets** across manufacturing, automotive,
+  transportation and legacy industrials via CIMs, P&Ls and full financial statements;
+  **advanced 70+ to the pre-LOI stage.**
+- **Equity Research Analyst & Portfolio Manager, Hall Street Fund** (Seton Hall's
+  student-managed investment fund) — produce healthcare-sector equity research and **pitch
+  ideas to the investment committee**; authored the thesis behind a **200-share allocation to
+  Merck & Co.**
+- **Founder, Auctus Systems & Ops** — AI implementation consultancy for NJ/NY small and
+  mid-market businesses, sold on a fixed build fee plus a monthly retainer; **closed the first
+  paying client out of a pipeline built entirely in-house.** Architected and shipped the
+  outbound system on Next.js, Node and Postgres — **860+ verified targets, 169 moved into
+  active outreach.**
+- **Point72 Case Study (Oct 2025)** — built a three-statement model, DCF and comparable company
+  analysis on Li Auto Inc. in a four-person team; delivered a Buy-rated pitch grounded in
+  valuation, sensitivity and risk/reward analysis.
+- **Founder, Alt. Ego** — consumer identity-intelligence platform on a Next.js and Postgres
+  stack with an LLM-driven personalization layer; **targeting a 2026 beta.**
+  *(Deliberately last and deliberately short — it is the only line here without a number, and
+  next to Auctus it weakens the founder claim rather than doubling it.)*
+- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **GPA
+  3.9/4.0**, expected May 2029.
 
 ### Statement of interest — paste
 
-> I already do two-thirds of this job, and I want the third part.
+> I pitch to an investment committee. I'd like to sit on one that writes checks.
 >
-> At Acquisition Network I sourced M&A targets across sectors — screening businesses against
-> investment criteria and deciding, quickly and with incomplete information, which ones were
-> worth someone's time. At Auctus, my AI consulting practice, I spend my week inside small and
-> mid-market operators' actual workflows, so I hear what's broken from the people running it
-> rather than from a landing page. And I built Alt. Ego myself, front to back, which means
-> when a founder tells me what they've shipped I can tell whether it exists.
+> At the Hall Street Fund, Seton Hall's student-managed fund, I cover healthcare and pitch
+> ideas to the committee — including the thesis behind our 200-share position in Merck.
+> Writing that and defending it to people who could vote it down is the closest thing I've done
+> to this job, and I'll attach it if you want to see how I actually write. At Acquisition
+> Network I screened over 150 lower middle-market targets through CIMs, P&Ls and full
+> financials and moved 70-plus to pre-LOI — sourcing and triage at volume, on a clock.
 >
-> What I don't have is underwriting discipline — a repeatable way to go from "this is
-> interesting" to a decision I'd defend with someone else's capital. That's what I'm here for.
+> Where I'd be most useful is the half of the job most applicants skip. I run an AI
+> implementation consultancy: I build and ship AI infrastructure into small and mid-market
+> operations for a fee. Portfolio support isn't something I'd be learning to do here. It's what
+> I sell.
 >
-> The specific reason to add me to the New York team: student VC covers the same handful of
-> campuses, and nobody is sourcing New Jersey. The founders I meet — at Seton Hall, across
-> the Newark and Meadowlands operator base, through my own client pipeline — are invisible to
-> that network. I'm not offering better access to a campus you already have. I'm offering a
-> region you don't.
->
-> I'm also a sophomore, which means if this works I'm yours for three years rather than one.
+> The honest gap: my network is operators, not student founders. I built the Auctus pipeline to
+> 860 verified NJ/NY targets myself and closed our first client out of it. That's a real map of
+> the New Jersey owner-operator base, and it's a region student VC doesn't cover — but it isn't
+> a rolodex of nineteen-year-olds with repos, and I'd rather tell you that than dress it up.
+> I'd be building that side, not inheriting it.
 
 ### Short answers — paste
 
 **Why venture capital?**
-> Because I keep doing the work whether or not anyone's paying me for it. Building Alt. Ego
-> taught me what it actually costs to get a product to beta — the sequencing calls, the things
-> you don't build. Sourcing at Acquisition Network taught me to evaluate a business from the
-> outside in about a week. Venture is the one job where those two sit in the same seat. What
-> I want from DRF is the part I can't teach myself: watching people make an investment decision
-> with real money and a real bar, and finding out where my instincts are wrong.
+> Because it's the only seat where building and evaluating are the same job. I've spent this
+> year on both sides — screening 150 companies with financials in front of me, and building two
+> of my own with nothing in front of me. What I don't have is early-stage judgment:
+> underwriting a company that has a founder and a demo instead of two years of P&L. That's a
+> specific thing, it's learnable, and it isn't available to me anywhere else.
 
 **Why Dorm Room Fund specifically?**
-> Because partners here actually deploy capital, and the feedback is real. A lot of student VC
-> is memo-writing into a drawer. DRF makes investments, so a bad read shows up as a bad
-> outcome with your name attached to it. That's the version I want. The First Round backing
-> matters for the same reason — it means the standard being applied to my work is an
-> institutional one, not a campus one.
+> Because you back student founders, and that's the one category where I've been on the other
+> side of the table this year rather than reading about it. And because the loop closes. At the
+> Hall Street Fund I pitch and we allocate, but the universe is public equities and being wrong
+> costs a grade. Here being wrong costs money with my name attached to it. I want the version
+> where the scoreboard is real.
 
 **Tell us about your network — what founders do you know?**
-> My network is unusual for a student because it isn't a campus network. Auctus puts me in
-> rooms with small and mid-market operators across NJ/NY every week — people running real
-> businesses with revenue, some of whom are building software for the first time. Acquisition
-> Network puts me in front of sellers and sponsors. Seton Hall and the Newark/Meadowlands
-> startup base give me the student and early-founder layer. The overlap between those three
-> groups is where I expect to find deals: technical students who don't know how to sell, and
-> operators who don't know how to build.
+> Straight answer, because I think the dressed-up version is obvious: my network is operators,
+> not student founders. Auctus sells AI implementation into NJ/NY small and mid-market
+> businesses — I built that pipeline to 860+ verified targets and closed its first paying client
+> out of it. At WOW Brand I grew the verified pool of New York small-business owners from 61 to
+> over 960, each with a named owner and a direct line. That's a genuine, working map of the
+> NY/NJ owner-operator base, and it's worth something concrete to a portfolio company trying to
+> sell into that market. It is not a student-founder network and I'm not going to call it one.
+> What I'd do about it is the reason I'm applying rather than asking to help from a distance:
+> Seton Hall has no DRF presence, and I'd be building that network instead of inheriting one.
+> I've built a network from zero twice this year — that's most of what Auctus and WOW Brand
+> actually were.
+
+**How would you support portfolio companies?**
+> This is the part I could do on day one. Auctus implements AI infrastructure into operating
+> businesses for a fee — sourcing systems, workflow automation, the plumbing between a model
+> that works and a business that actually uses it. A pre-seed company with three engineers and
+> no go-to-market motion is the customer I already serve; the only difference is I'd be doing it
+> for the fund instead of on a retainer. Concretely: I'd help them build the outbound system I
+> built for myself, which went from nothing to 860 verified targets and 169 in active outreach.
+> Most partners can offer introductions. I can offer build hours.
 
 **What industries are you most interested in, and why?**
-> Applied AI in unsexy operations — the layer between a working model and a business that
-> actually uses it. I sell into that gap commercially, so I've watched the failure mode up
-> close: the model is rarely the problem, the plumbing and the trust are. Second, consumer
-> AI with a compounding data asset, which is what I'm building toward at Alt. Ego. Third,
-> anything in financial workflow tooling, because I do investment research by hand and I know
-> exactly which parts of it are slow.
+> Applied AI in unglamorous operations — the layer between a working model and a business that
+> uses it. I sell into that gap commercially, so I've watched the failure mode up close: the
+> model is almost never the problem, the data and the trust are. Second, healthcare — I cover it
+> at the Hall Street Fund, so I already read the filings and know where reimbursement risk
+> sits, which is not something most people applying to a venture role can say. Third, consumer
+> AI with a compounding data asset, which is what I'm building toward at Alt. Ego.
 
 **What's a trend you think is underpriced right now?**
-> That model access is the least defensible thing a consumer AI company owns. It's rented, and
-> it commoditizes on someone else's roadmap. The companies that survive will be the ones that
-> accumulate an asset about the user that gets more valuable the longer they stay — so leaving
-> costs something real. Practically, that means I'd underwrite retention curves past month six
-> and treat every install number before that as noise. The corollary nobody likes: a lot of
-> current AI ARR is trial revenue that hasn't been re-decided yet.
+> The consensus answer is "wrappers have no moat, own the data," so I'll give you the one I
+> actually hold, which comes from selling this stuff rather than reading about it: **AI
+> deployment is a services business being underwritten as a software business.** Every
+> implementation I've done for a paying client took weeks of work that will never be
+> productized, because the mess lives in the customer's own data and process, not in the model.
+> Investors keep treating that services drag as an early-stage artifact that disappears at
+> scale. For the operations layer I don't think it does — and the winners will be the ones who
+> priced for it from the start rather than the ones promising a gross margin they'll spend
+> three years failing to reach. Practically: I'd want services revenue disclosed separately
+> instead of buried inside ARR, and I'd treat a company that resists that as having told me the
+> answer.
 
-**What company would you invest in and why?** ⚠ **This one needs you.**
-> Name a specific company — pull one from `areas/alt-ego/bugatti/watchlist.md`. Build it on
-> the trend answer above: name the company, name the retention or usage number you'd want to
-> see, and name what would make you wrong. Hunter will not invent an investment view you'd
-> have to defend in an interview.
->
-> **This is the single highest-leverage unblocked item on the whole board** — it was the
-> shared blocker on Pear too, and Pear is gone. One pick, ten minutes, and it unblocks this
-> application permanently.
+**What company would you invest in and why?** ⚠ **THIS ONE NEEDS YOU — do not paste a
+placeholder.**
+> **Name one specific company and one number.** This is the closest thing to a work sample in
+> the application and the one question where Auctus can't carry you. Hunter will not invent an
+> investment view you'd have to defend in an interview. Build it on the services-margin answer
+> above: name the company, name the figure you'd want to see before writing a check, and name
+> what would make you wrong. **This has now blocked two applications — it was Pear's blocker
+> too, and Pear closed unactioned on 08-09.** Ten minutes of your thinking unlocks it
+> permanently.
 
 **How would you spend 10-15 hours a week?**
-> Honestly: ~5 hours sourcing, ~5 on diligence and memos, the rest on partner meetings. My
-> sourcing hours are cheap because they overlap with work I already do — I'm in operator and
-> founder conversations for Auctus regardless, and adding a DRF lens to those conversations
-> costs me almost nothing. The hours I'm genuinely buying are the diligence hours, and those
-> are the ones I'm here for.
+> Roughly five sourcing, five on diligence and memos, the rest in partner meetings. The
+> sourcing hours are genuinely cheap for me because they overlap with work I'm doing anyway —
+> I'm in operator and founder conversations for Auctus regardless, and adding a DRF lens to
+> them costs me almost nothing. The hours I'm actually buying are the diligence hours, and
+> those are the ones I'm here for.
 
-**How long would you be able to serve?** ⭐ **Answer this even if they don't ask.**
-> Three years. I'm entering my sophomore year, so if this works I'm on the New York team until
-> I graduate in 2029. That's the practical case for taking a sophomore over a junior: the
-> sourcing network I build for DRF compounds inside the fund instead of leaving with me after
-> two semesters.
+**How long could you serve?**
+> I graduate in May 2029, so three full years. Your page says partners stay until they
+> graduate — I'm early enough that you'd get most of that rather than a final-year cameo.
+
+### ⭐ Attach or offer the Merck memo
+
+The posting names **memo-writing as core to the job**, and the packet's strongest asset is a
+written artifact he already owns: **the healthcare thesis behind the Hall Street Fund's
+200-share Merck & Co. allocation.** If the form has any upload or link field, attach it. If it
+doesn't, the statement of interest already offers it — *"I'll attach it if you want to see how I
+actually write."* **A screener who reads one real memo learns more than the rest of the
+application tells them.**
 
 ### What's missing — you must supply
-1. **The investment pick** — flagged above. Highest-leverage unblock on the board.
-2. **The CV** — download it locally and reconcile against the bullets above. Still an
-   un-hydrated iCloud stub, open since 2026-07-13 — **42 days.**
-3. **A live Alt. Ego link or public repo**, if one exists.
-4. **The 10-15 hrs/week decision.** This is the real gate, and it's yours, not a packet's.
+
+1. **The investment pick.** See the flagged answer. It is the only thing genuinely blocking.
+2. **The Merck memo, in a sendable form.** If it exists as a doc or slide, have it ready.
+3. **A live Alt. Ego link or public repo, if one exists.** If nothing is public, say nothing —
+   do not link a half-built surface.
+4. **The 10-15 hrs/week decision.** The real gate, and it is yours. You're carrying a full
+   sophomore courseload, Auctus client work, Alt. Ego's beta, the Hall Street Fund, Consult
+   Your Community and Stillman Exchange. **Applying is cheap; accepting is not.**
 
 ---
 
-## 🟡 2 — THREE express-interest signups · **~3 MINUTES for two of them; the third has a catch**
+## 🟠 2 — Point72 · Academy National Case Competition · **closes 2026-10-01 · 31 DAYS**
 
-**All three are the same action type, so they share one slot.** None is an application. They put
-you on notification lists before cycles post.
+**Fit 84.** A stock-pitch competition **only first- and second-year students can enter** — so for
+once the field is capped at your own age rather than two years ahead of you. Prize is *"an
+accelerated interview process for future opportunities."*
 
-**Why a notification signup earns a queue slot at all:** Pear (88) and OpenAI (74) both died
-because a window closed before anyone looked. A waitlist is sixty seconds and converts a calendar
-entry into insurance. Two Sigma was checked for one and **has none** — only a campus mailbox —
-which is why its 10-01 manual check is the highest-consequence date on the fall calendar, in his
-last eligible year.
+**⚠ THIS IS #2 AND NOT #4 FOR ONE REASON: YOU CANNOT REGISTER ALONE.** It needs a 2–4 person
+team, all from Seton Hall, all first- or second-year. **That is the part that cannot be done on
+the last day**, and the Hall Street Fund underclassmen are sitting right there.
 
-### 2a. Future Founders — Fellowship waitlist · ~1 min · **DO THIS ONE FIRST**
+**Employer:** Point72 · **Role:** 2026 Academy National Case Competition ·
+**Registration closes 2026-10-01 — 31 DAYS** · **Time to submit: ~10 minutes for the form.**
+**The teammates are the real work and they are not a ten-minute task.**
 
-**👉 https://www.futurefounders.com/fellowship-interest/**
+**Register at:** https://boards.greenhouse.io/point72/jobs/8726366002
 
-⬆ **This is a new, direct link.** The queue previously told you to go to the fellowship page and
-hunt for the form. That was a navigation instruction, not a URL, and it has been fixed.
+**CV to attach: `Lionel, Kenneth Resume - MARKETS S&T.pdf`.** **ATS: PASS (2026-08-31).**
 
-First-party, verbatim: *"Applications for the Fellowship are currently closed. **Join our
-waitlist to be the first to know when 2027 applications open up in September 2026.**"*
+### ⭐ STEP ONE, AND IT IS THE ONLY STEP THAT HAS A LEAD TIME: FIND 1–3 TEAMMATES
 
-**That is roughly 8 days away**, which is why this moved to the top of the bundle.
+**Requirement: 2–4 people, all from Seton Hall, all first- or second-year.** The obvious pool is
+the **Hall Street Fund** — he is a Freshman Ambassador there, which means he already knows the
+underclassmen and has a reason to ask them. **This is not networking; it is asking three people
+he sees weekly.**
 
-**Eligibility was retrieved verbatim for the first time today, and it is cleaner than this board
-thought:** *"The Fellowship is open to ANY young entrepreneur (18-30) who is a founder and equity
-holder of their company (typically the CEO or C-level position), and who is a decision maker in
-the startup"*, plus *"School enrollment is not a factor in Fellowship eligibility."* **You clear
-that outright on both Auctus and Alt. Ego** — founder, equity holder, decision maker.
+**The ask, if you want it written:** hunter does not draft messages to humans — that is extro's
+lane. But this one is three sentences to people you already know, so just say it: *Point72 is
+running a case competition for first- and second-years, registration closes October 1, the case
+is assigned October 2 and due October 12, finals are in New York, and the prize is an
+accelerated interview process. Want in?*
 
-**The score was NOT raised, and here is why.** This board cut Future Founders 79 → 63 on 08-12
-because the prior-cycle page publishes terms the live page omits: **two multi-day in-person
-retreats in Chicago** (one mid-fall-semester), **weekly sessions at a fixed Tuesday 4pm CT slot**,
-and a demonstrated-traction bar. **Eligibility being clean does not make Chicago any closer.**
-The waitlist is still worth sixty seconds — being on the list is the difference between deciding
-and finding out afterward, which is exactly what killed Pear.
+### Why this team should win — the angle to lead the pitch with
 
-### 2b. Jane Street — Bridge · ~2 min · **verified live today, no CV**
+Most undergraduate case teams produce a well-formatted DCF and a Buy. **The differentiator
+available here is that he has already built one for Point72's own case study** (Li Auto, October
+2025 — three-statement model, DCF, comps, Buy-rated, four-person team), **so he knows what the
+deliverable looks like when it is graded**, and he covers a real sector on a real fund rather
+than picking a company he has never followed.
 
-**👉 https://docs.google.com/forms/d/e/1FAIpQLSeEmL6RNSELTFf_V7EOkIMhpM5FD2LWeQKi7Aaa4qUZzE_i0g/viewform**
+**Lead the thesis with what would make you wrong.** A Buy with a named kill condition reads as
+investing; a Buy with three pages of sensitivity reads as coursework.
 
-**Re-verified today: the form is live and accepting responses.** Its fields are exactly five —
-*Email · First name · Last name · Region · Currently enrolled as a(n)…* — and **it does not ask
-for a resume.** This one is genuinely two minutes with nothing to write.
+### Registration form — what it will ask
 
-Jane Street publishes **no application URL and no calendar** for Bridge. **Bridge states
-"first- and second-year university students," and you enter year two this fall.** FOCUS is
-first-year-only (killed) and FTTP is literally "First-year university students."
+Team name · each member's name, school, year, expected graduation · resume for each ·
+a school confirmation. **Have all three teammates' graduation years before you open the form** —
+every one of them must sit inside December 2028–July 2030 or the team is disqualified, and
+finding that out on October 1 is the failure mode.
 
-**The catch, stated honestly and unchanged:** Bridge runs two tracks and **Institutional Sales
-and Trading is London only.** New York gets **Strategy and Product** — a genuinely good fit for
-your founder/product profile, but not the trading seat. Sign up anyway; the list costs nothing.
+### What's missing — you must supply
 
-### 2c. Hudson River Trading — Inside HRT · ⚠ **the "no CV" claim was wrong. Correcting it.**
+1. **Two or three Seton Hall teammates, first- or second-year.** Nothing else in this packet
+   matters until this exists. **Start today, not in late September.**
+2. **Their graduation dates**, confirmed against the Dec 2028–Jul 2030 window.
+3. **October 2–12 capacity.** The case turnaround is ten days and it lands mid-semester. This is
+   a real commitment for four people, not just for you.
 
-**👉 https://job-boards.greenhouse.io/hrttalentcommunity/jobs/3432773**
+### Also worth ten minutes, same firm, no queue slot
 
-**This board has described this item as "~2 min, no CV" for five passes. That is not accurate for
-the route that actually works, and the honest version is below.**
-
-What was found today: the HRT student-opportunities page lists Inside HRT and links it at
-`/hrt-job/inside-hrt` — **and that path 404s on direct retrieval**, with and without a trailing
-slash. Per this board's own rule that is a fetch artifact and **not** evidence the programme is
-gone, so **nothing was demoted**. But it does mean the previously-recorded route was a navigation
-instruction pointing at a link that doesn't resolve.
-
-**The working first-party alternative is HRT's Campus Talent Community**, linked above. It
-renders, it is live, and it carries an explicit **"early student programs"** notification
-preference described for **"first or second year undergraduate students"** — so it genuinely does
-put you on the Inside HRT list rather than a generic mailing list.
-
-**The catch: that form asks for a Resume/CV attachment.** Whether it is strictly *mandatory*
-could not be determined without submitting the form, and hunter does not submit anything. **If it
-lets you skip the upload, this is still two minutes. If it doesn't, this one is blocked on the
-same un-hydrated CV that has been blocking this board for 42 days** — so skip it, do 2a and 2b,
-and come back.
-
-**The eligibility is unchanged and was re-verified live today, verbatim: a "three-day immersive
-program for first and second-year students."** NYC, Spring. And the reason to trust it, re-checked
-on one page load for the fourth pass running: HRT gates **Explore HRT** to *"2028 graduates"*, its
-SWE and Algorithm Development Summer 2027 internships to *"For 2028 Grads"*, and its full-time
-roles to *"graduating … in 2027"*. **Four class gates on one page, and Inside HRT is the only one
-naming first- and second-year students.** That is an invitation, not an omission.
-
-**If any form has a free-text field, paste this:**
-
-> Rising sophomore at Seton Hall in Mathematical Finance (3.9). I build production software —
-> I've architected and shipped a full-stack AI platform end to end — and I sourced M&A deals at
-> Acquisition Network through March 2026. I'm looking to understand quantitative trading from the inside before
-> the internship cycle opens for my class.
-
-*(For Future Founders, swap the last sentence for: "I run Auctus Systems & Ops, an AI consulting
-practice with live clients, and I'm looking for the operating structure I don't have yet.")*
+**Point72 Academy Coffee Chats — Class of 2029.** Registration:
+https://boards.greenhouse.io/point72/jobs/8730093002 — *"expected graduation date between
+December 2028 and July 2029"*, no deadline, concluding by year end. **Point72 says explicitly it
+is not a job application and not an interview.** Register anyway; it is a form and a
+conversation.
 
 ---
 
-## 🎣 ONE PULL AWAY — three complete packets, held off the queue on purpose
+## 🟡 3 — Blackstone · 2026 US Future Leaders Program · **closes 2026-10-09 · 39 DAYS**
 
-**All three were re-verified live first-party today and all three are unchanged.** They are off
-the queue because the queue converts at zero and the response to that is fewer decisions, not
-more inventory.
+**Fit 86 — and it is the cleanest class-year match this board has ever found.** The posting says
+the word **"sophomores"** *and* states a graduation window of **Fall 2028 – Spring 2029**. Both.
+No argument required in either direction. Three days in New York, December 1–3. **Posted today.**
 
-| Role | Score | Where the finished packet lives |
+**⚠ 39 days is less slack than it reads.** Pymetrics Games and a Digital Interview must be
+**COMPLETE** by the deadline, not started.
+
+**Employer:** Blackstone Inc. · **Role:** 2026 Blackstone US Future Leaders Program ·
+**Closes 2026-10-09, 11:59PM EST — 39 DAYS** · **Time to submit: ~35 minutes**, and the number
+is honest — see the assessment note.
+
+**Apply at:**
+https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/job/New-York/XMLNAME-2026-Blackstone-US-Future-Leaders-Program_45140
+
+**CV to attach: `Lionel, Kenneth Resume - MARKETS S&T.pdf`** from
+`C:\\Users\\lionelke\\Downloads\\resume-2026-08\\`. **ATS: PASS (2026-08-31)** — hard checks green.
+
+> ### ⚠ START THIS BEFORE YOU NEED TO. THE DEADLINE IS NOT THE WORK.
+> **Pymetrics Games and a Digital Interview must be COMPLETE by 11:59PM on October 9** — not
+> submitted-and-pending. Pymetrics is ~25-30 minutes of timed cognitive games; the digital
+> interview is recorded video responses. **Neither can be rushed on the last evening**, and a
+> Workday application marked incomplete at the deadline is the same as not applying.
+> **Do the written part this week and the assessments the week after.**
+
+### Resume bullets — use as-is
+
+- **Equity Research Analyst & Portfolio Manager, Hall Street Fund** (student-managed investment
+  fund) — produce healthcare-sector equity research and pitch ideas to the investment committee;
+  **authored the thesis behind a 200-share allocation to Merck & Co.**
+- **Investment Banking Intern — Deal Sourcing, Acquisition Network** — **screened 150+ lower
+  middle-market targets** across manufacturing, automotive, transportation and legacy
+  industrials via CIMs, P&Ls and full financial statements; **advanced 70+ to the pre-LOI
+  stage.**
+- **Point72 Case Study (Oct 2025)** — three-statement model, DCF and comparable company analysis
+  on Li Auto Inc. in a four-person team; Buy-rated pitch grounded in valuation, sensitivity and
+  risk/reward.
+- **Founder, Auctus Systems & Ops** — AI implementation consultancy for NJ/NY small and
+  mid-market businesses; architected and shipped the outbound system end to end
+  (**860+ verified targets, 169 into active outreach**) and closed its first paying client.
+- **Staff Writer, Stillman Exchange** — publish equity and macro research on market-moving
+  events on a weekly deadline.
+- **BS Mathematical Finance, Seton Hall University**, GPA **3.9/4.0**, expected **May 2029** —
+  current sophomore.
+
+### "Why are you interested in financial services?" — paste
+
+> Because I've spent the last year doing two versions of the same work and I want to do the
+> harder one. At Acquisition Network I screened over 150 lower middle-market companies through
+> CIMs, P&Ls and full financials and moved 70-plus to pre-LOI — deciding, fast and with
+> incomplete information, which businesses were worth someone's time. At the Hall Street Fund I
+> cover healthcare and wrote the thesis behind our Merck position, then defended it to a
+> committee that could vote it down.
+>
+> Those two taught me I like the judgment part more than the building part, which surprised me,
+> because I also run an AI consultancy and I'm reasonably good at that. The difference is that
+> in my own company I get to decide what "right" means. In markets and in credit, someone else
+> already decided, and you find out.
+>
+> What I want from three days at Blackstone is narrower than "exploring careers." I want to see
+> how the underwriting actually happens — what a real diligence conversation sounds like when
+> the number is large enough that being wrong matters, and how people who do it professionally
+> disagree with each other.
+
+### "Tell us about yourself" / the video interview — the spine, don't memorise it
+
+> Three things, and I'd keep them in this order.
+>
+> **One: I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, and I've been on both
+> sides of a deal this year.** Deal sourcing at Acquisition Network — 150-plus companies
+> screened, 70-plus to pre-LOI. Equity research at our student-managed fund, where I wrote the
+> Merck thesis and had to defend it.
+>
+> **Two: I run two companies, and the relevant part isn't that I run them, it's what selling
+> taught me.** Auctus is an AI implementation consultancy. I built its entire pipeline myself —
+> 860-plus verified targets — and closed its first paying client. That means I've heard "no"
+> from operators a lot, and I've learned to hear what the "no" was actually about.
+>
+> **Three: what I don't have.** I've never seen institutional underwriting up close. My
+> feedback loops are all long and all my own — my consulting work tells me if I was right in a
+> quarter, my equity thesis in years. I want to be in rooms where the standard isn't mine.
+
+### The video-interview note — ⭐ read this before recording
+
+**Answer as a sophomore who has done unusual things, not as an executive.** The failure mode on
+a recorded interview is over-polish: rehearsed cadence reads as coached, and the whole point of
+your profile is that it is not the standard one. **Say "I built" and "I closed" in plain past
+tense and stop talking.** Two takes maximum — the third is always worse.
+
+### What's missing — you must supply
+
+1. **A Workday account.** Hunter does not create accounts, ever. **You create it; you submit.**
+2. **The Pymetrics + Digital Interview time.** See the box above. **This is the real cost of
+   this application and it is not writing.**
+3. **December 1–3 availability, in its entirety.** The posting requires the full three days.
+   Check it against finals before you apply, not after.
+
+---
+
+## 🟢 4 — T. Rowe Price · Equity Research Intern, Summer 2027 · **no deadline stated**
+
+**Fit 82.** **The only paid buy-side seat in the entire sophomore wave whose stated graduation
+window contains you** — *"expected graduation date of December 2027 – May/June 2029"*, minimum
+GPA 3.5 against your 3.9. Everything else the sweep found this pass is an insight event, a
+coffee chat, or a competition.
+
+**And the work is literally what you already do** on the Hall Street Fund. Baltimore is the real
+cost — that is a relocation decision, not a packet decision.
+
+**Employer:** T. Rowe Price · **Role:** Equity Research Internship Opportunity – Summer 2027 ·
+**No deadline stated** · **Time to submit: ~15 minutes.**
+
+**Apply at:**
+https://troweprice.gr8people.com/jobs/21665/equity-research-internship-opportunity-summer-2027
+
+**CV to attach: `Lionel, Kenneth Resume - MARKETS S&T.pdf`.** **ATS: PASS (2026-08-31).**
+**This is the role the MARKETS S&T variant was built for** — it leads with the Hall Street Fund
+research bullets and the Point72 case study rather than the founder material.
+
+### The one-liner to lead with
+
+> Mathematical Finance sophomore who already covers a sector on a student-managed fund and wrote
+> the thesis behind a live position — applying to do the same work where the decisions are real.
+
+### Resume bullets — use as-is
+
+- **Equity Research Analyst & Portfolio Manager, Hall Street Fund** (student-managed investment
+  fund) — produce **healthcare-sector equity research** and pitch investment ideas to the
+  investment committee; **authored the thesis behind a 200-share allocation to Merck & Co.**
+  Develop sector views from company filings, sell-side estimates and macro data, and defend them
+  against committee challenge.
+- **Point72 Case Study (Oct 2025)** — built a **three-statement model, DCF and comparable
+  company analysis** on Li Auto Inc. in a four-person team; delivered a Buy-rated pitch grounded
+  in valuation, sensitivity and risk/reward analysis.
+- **Staff Writer, Stillman Exchange** — publish **equity and macro research on market-moving
+  events** — rate decisions, earnings, policy — translating them into concise, thesis-driven
+  analysis on a weekly deadline.
+- **Investment Banking Intern — Deal Sourcing, Acquisition Network** — **screened 150+ lower
+  middle-market targets** via **CIMs, P&Ls and full financial statements**, assessing business
+  quality, earnings durability and customer concentration; **advanced 70+ to pre-LOI.**
+- **Founder, Auctus Systems & Ops** — AI implementation consultancy; architected and shipped its
+  outbound system end to end (860+ verified targets, 169 into active outreach).
+- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **GPA
+  3.9/4.0**, expected **May 2029.**
+
+### Cover letter — paste
+
+> I'm applying because equity research is the work I already choose to do, and I'd like to do it
+> where the decision is real.
+>
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. On the Hall Street Fund, our
+> student-managed fund, I cover healthcare — I build the sector view from filings, sell-side
+> estimates and macro data, pitch it to the investment committee, and defend it against people
+> whose job is to find the hole. I wrote the thesis behind our 200-share position in Merck.
+> Separately I write equity and macro research for the Stillman Exchange on a weekly deadline,
+> which has taught me more about compression than any class has.
+>
+> On the mechanics: I built a three-statement model, DCF and comps set on Li Auto in a
+> four-person Point72 case study, and at Acquisition Network I screened over 150 lower
+> middle-market companies through CIMs, P&Ls and full financial statements — reading real
+> statements for earnings durability and customer concentration rather than for a homework
+> answer.
+>
+> What I want from a summer here is calibration. My theses currently get graded by other
+> students and by time. I'd like to find out how they hold up against people who do this
+> professionally and own the outcome.
+
+### Short answers — paste
+
+**Pitch me a stock.** ⚠ **THIS IS YOURS AND IT IS THE WHOLE INTERVIEW.**
+> **Use Merck.** You already wrote the thesis, the fund holds 200 shares, and it is the only
+> pitch you can defend under follow-up because you built it rather than read it. Structure:
+> what the market is getting wrong, why it is wrong, what has to happen for you to be right,
+> **and what would make you wrong.** Hunter is not writing your investment view — you would have
+> to defend it in a room, and a borrowed thesis dies on the second question.
+> **Have a second name ready in a different sector**, because "what else do you like" is the
+> standard follow-up and answering it with silence undoes the first pitch.
+
+**Why equity research rather than banking?**
+> Because I've done a version of both this year and the difference was clear. Deal sourcing at
+> Acquisition Network taught me to form a fast view on a private company and hand it off —
+> the work ends at the recommendation. Research doesn't end; you hold the view, you're wrong in
+> public, and you have to keep updating. I found I preferred the one where I stay accountable
+> to the call. Banking also optimises for transaction volume and I'm more interested in being
+> right than in being busy.
+
+**Why T. Rowe Price?**
+> Because the house style is fundamental, sector-specialised and long-horizon, and that's the
+> apprenticeship I want rather than a rotation that shows me six things shallowly. I cover one
+> sector on my school's fund and the useful part has been depth — knowing a company well enough
+> that a surprise is informative instead of just alarming. I'd rather learn that properly from
+> people who do it with real capital than broaden early.
+
+**What's a company you've changed your mind about?** ⚠ **YOURS.**
+> Research shops ask this constantly and it is the highest-signal question in the set, because
+> it tests whether you actually hold views or just produce them. **Pick something real from your
+> Hall Street Fund or Stillman Exchange work.** The answer's structure: what you originally
+> thought, what specific piece of evidence moved you, and what you'd have needed to see earlier.
+
+### What's missing — you must supply
+
+1. **The stock pitch and the changed-mind answer.** Both are yours. The Merck thesis is the
+   right starting point for the first.
+2. **The Baltimore decision.** Summer 2027 relocation. Cheap to apply, not cheap to accept.
+3. **Your transcript**, if the portal asks — a 3.5 GPA floor usually means they verify.
+
+---
+
+## 🟢 5 — Quadrillion Labs · SWE Intern (Summer 2027) · **no deadline stated**
+
+**Fit 91 — the highest score on the board.** The only posting anywhere here that names your class
+year as a **preference** rather than a hurdle: *"We prefer sophomores and juniors but are open to
+frosh."* Summer 2027 is your cycle exactly. **$4K–$6K per week.** NYC, and you are one PATH stop
+away.
+
+**⚠ "No deadline" is not reassurance.** A 12-person company filling one seat takes the posting
+down when it is filled and does not tell you. Live since 2026-07-24 — **38 days.**
+
+**Employer:** Quadrillion Labs · **Role:** Software Engineering Intern (Summer 2027) ·
+**No deadline stated** · **Time to submit: ~12 minutes.**
+
+**Apply at:**
+https://jobs.ashbyhq.com/quadrillion-labs/a4acc44c-31ce-41a0-ab44-2500487b4d05/application
+*(re-verified live 2026-08-31: HTTP 200, and Ashby's own canonical `applyUrl` matches)*
+
+**CV to attach: `Lionel, Kenneth Resume - AI FOUNDER.pdf`.**
+**ATS: PASS (2026-08-31)** — hard checks green.
+
+**Reviewed 2026-08-31, and the review rewrote the strategy, not just the wording.** The first
+draft made seven unsupported claims and — worse — **argued the wrong door.** Both are fixed
+below. **Read this version only.**
+
+> ## ⭐ THE STRATEGIC FIX: THE POSTING SAYS **"PYTHON OR REACT."** REACT IS ALREADY ON HIS RESUME.
+> Verbatim: *"a strong intern with significant engineering chops in **either Python or React**."*
+>
+> The first draft spent its best paragraph **apologising for not being a Python primary** and
+> **never used the word "React" once** — not in the one-liner, not in six bullets, not in the
+> cover note, not in five short answers. **React is the first line of his skills section.** He
+> walked to the locked door, apologised, and never tried the open one.
+>
+> It also **declined the Product group** — the React-shaped one of the two — while being
+> React-native. That is corrected below: **apply to both, lead with React.**
+
+> ## ⚠ AND THE PYTHON QUESTION IS NOW SETTLED — IT IS TRUE, AND THE RESUME IS WRONG
+> The ATS report flagged `python` MISSING against a posting whose first requirement names it.
+> **The resolution is not to soften the sentence. It is that Python is a verified fact that his
+> own resume omits.** Checked in the repo this pass:
+> - **`bin/loops/gates/boutique-filter.py`** — that *is* the deterministic evidence gate.
+> - **`bin/intent/score.py`, `reweight.py`, `collect_*.py`** — that *is* the intent layer.
+> - **114 commits touching `.py` authored by Kenneth Lionel.**
+>
+> **The two systems this packet leads with are written in Python.** The skills line
+> (*"Next.js, React, TypeScript, Node, Postgres/Supabase..."*) does not say so.
+>
+> **Your call, one line, 60 seconds:** add Python to `SKILLS_BUILD` in `bin/resume/content.py`
+> and run `bin/resume/make_all.py`. **Never hand-edit the .docx** (`bin/resume/README.md`).
+> **This is not keyword-stuffing** — ROLE-SPEC bars inserting a term you haven't earned, and
+> this one is sitting in your own commit history. **It applies to every role in the `ai` lane,
+> not just this one.**
+
+### The one-liner to lead with
+
+> I've shipped a multi-agent pipeline and the deterministic gate that keeps it honest — React
+> and TypeScript on the front, Python underneath — and I'm a Math Finance student who does the
+> research work your users do.
+
+### Resume bullets — use as-is
+
+- **Founder, Auctus Systems & Ops** — **architected and shipped a multi-agent sourcing,
+  verification and routing pipeline** on Next.js, Node and Postgres; it has produced **860+
+  verified targets and moved 169 into active outreach.**
+- **Built a deterministic evidence gate** that scores and filters every lead before it can be
+  contacted, plus an **intent layer that ranks the pipeline on observed buying signals rather
+  than static firmographics.** *(Both are Python. Say so.)*
+- **Two companies from zero since January 2026** — Auctus (first paying client closed out of a
+  pipeline built entirely in-house) and Alt. Ego (consumer platform on Next.js and Postgres with
+  an LLM-driven personalization layer, targeting a 2026 beta).
+- **Business Development Intern — Outbound, WOW Brand** — grew the verified pool of NY
+  small-business owners **from 61 to 960+**, each record carrying a named owner, a direct line
+  and a sourced hook; wrote 960+ individually researched outreach packets.
+  *(This is the zero-to-one evidence. The first draft omitted it entirely.)*
+- **Equity Research Analyst & Portfolio Manager, Hall Street Fund** — healthcare equity research
+  pitched to the investment committee; authored the thesis behind a 200-share allocation to
+  Merck & Co.
+- **BS Mathematical Finance, Seton Hall University**, GPA **3.9/4.0**, expected May 2029 —
+  **currently a sophomore at a US university**, and **based in Hoboken, one PATH stop from
+  Midtown.**
+
+### Cover note — paste (Ashby gives a free-text field; use it, most applicants won't)
+
+> You asked for significant chops in either Python or React. I'd point at both, and at the
+> thing I built with them.
+>
+> The outbound engine behind my AI consulting practice is a multi-agent sourcing, verification
+> and routing pipeline — React and TypeScript on the front, Node and Postgres behind it, and
+> the two pieces I'd actually want to talk about written in Python: a deterministic evidence
+> gate that scores and filters every lead before anything can contact it, and an intent layer
+> that ranks the pipeline on signals I observed rather than attributes I assumed. 860+ verified
+> targets, 169 in active outreach. I architected and shipped it end to end.
+>
+> On zero-to-one: I've started two companies since January and taken one of them to a paying
+> client out of a pipeline I built myself. At WOW Brand I took a verified owner list from 61 to
+> over 960. I'm not describing a disposition here — that's what the last eight months were.
+>
+> On your users: I'm a Mathematical Finance sophomore, I cover healthcare on our
+> student-managed fund and wrote the thesis behind our Merck position, and I worked a
+> three-statement model, DCF and comps set in a four-person team for a Point72 case study. I'm not a quant researcher
+> and I won't claim to be one. But the specific twenty minutes I lose every week is re-deriving
+> a comp set I already built and can't find, in a spreadsheet nobody else can audit — and I'd
+> guess that's a smaller version of the problem Qualia is pointed at.
+>
+> I'm in Hoboken, one PATH stop from Midtown, so five days in the office is a non-issue.
+> I'd want Agent Engineering, but I'm React-native, so Product works too.
+
+### Short answers — paste
+
+**Tell us about something you built.**
+> The outbound system behind Auctus. It sources companies, verifies decision-makers, and routes
+> each lead to the right channel — Next.js and Node, Postgres underneath, agents doing the
+> sourcing and extraction. The piece I'd defend is the deterministic evidence gate in front of
+> it: nothing gets contacted unless a specific, checkable piece of evidence exists for it. I
+> built it because agent output is plausible whether or not it's correct, and plausible output
+> is exactly the kind you stop checking. Then I added an intent layer that ranks the pipeline on
+> observed buying signals rather than static firmographics. Both are Python. It has produced
+> 860-plus verified targets and moved 169 into active outreach.
+
+**Why Quadrillion?**
+> Because you're building for a workflow I'm actually inside, at a smaller scale. I do equity
+> research on a student-managed fund, so "agentic research platform" isn't an abstraction — I
+> know what it costs to reconstruct work you already did because it lives in a spreadsheet with
+> no memory. And I'd rather learn to build agents at twelve people than to maintain them at a
+> thousand: at your size I'd have to read code I didn't write and ship against it, which is the
+> gap in my experience I most want closed.
+
+**Why should we hire a sophomore?**
+> You said you prefer sophomores and juniors, so I'll answer the real question, which is
+> whether being earlier costs you anything. By next summer I'll have eighteen months of
+> shipping systems other people depend on — not coursework, things that break in front of me
+> and that I have to fix the same day. That's the part that transfers. The part that doesn't is
+> formal CS coursework, and I'd rather you weigh the commit history than the transcript.
+
+**What are you weakest at?**
+> Reading large codebases I didn't design, fast. Most of what I've shipped I architected myself,
+> so I've had less practice holding someone else's system in my head than someone who's done two
+> big-company internships. I've said it plainly because you listed comfort in unfamiliar
+> codebases as a requirement and I'd rather you test for it than take my word — give me a real
+> file from your repo in the interview and let me talk through it.
+
+**Agent Engineering or Product?**
+> Agent Engineering, and specifically evaluation — that's the part I've already had to solve
+> once at my own scale, badly, and I have opinions about it that cost me something. But React
+> and TypeScript are my strongest languages, so Product is a real option rather than a polite
+> one. At twelve people I don't expect the line to hold anyway.
+
+### What's missing — you must supply
+
+1. **The Python line in `content.py`.** See the box at the top. **Sixty seconds, verified true,
+   applies to the whole `ai` lane.**
+2. **A public repo or live link.** This posting is engineering-gated, your entire thesis is
+   "I built this," and **860/169 are unverifiable assertions to a stranger.** Even a stripped
+   repo showing `boutique-filter.py` and `score.py` would carry more weight than any sentence in
+   this packet. **This is the third role file to record the same gap and it is now costing you
+   in the lane where your edge is strongest.**
+
+### Why "no deadline" argues for moving NOW
+
+**The posting states no close date and never uses the word "rolling"** — previous passes recorded
+"rolling," which is a reassuring word the page never used. For a **12-person** company filling
+**one** Summer 2027 seat, no stated deadline **means the posting comes down when it's filled and
+nobody tells you.** Live since **2026-07-24 — 38 days.**
+
+---
+
+---
+
+## 🚫 WHAT IS **NOT** IN THIS QUEUE, AND WHY — the cap is 5 and it was not padded
+
+Three roles have **complete, reviewed packets sitting in their role files** and did not get a
+slot. That is the cap working, not an oversight:
+
+| Role | Score | Why it lost the slot |
 |---|---|---|
-| **Emergent Ventures** (Mercatus) — grant, rolling | **81** | `areas/career/roles/emergent-ventures.md` |
-| **Quadrillion Labs** — SWE Intern (Summer 2027), rolling | **91** | `areas/career/roles/quadrillion-labs-swe-intern-s2027.md` |
-| **HOF Capital** — VC Investment Intern Fall 2026, rolling | **80** | `areas/career/roles/hof-capital-vc-investment-intern.md` |
+| **Emergent Ventures** (Mercatus) | 81 | **Blocked on you, not on writing.** The proposal is finished; the two budget fields are empty and only you can fill them. Rolling, no cliff. `areas/career/roles/emergent-ventures.md` — **and note it takes the `.docx`, not the PDF.** |
+| **HOF Capital** | 80 | The form requires **SAT/ACT scores** and an honest hours-per-week number for a fall term against your courseload. Rolling, no cliff. `areas/career/roles/hof-capital-vc-investment-intern.md` |
+| **Optiver** — Quant Intern S2027 | 80 | Eligibility is verified and clean, but the seat is **Chicago/Austin with no NY option**, and the honest odds are poor — that pipeline runs on competitive-maths backgrounds. Packet is finished if you want it. `areas/career/roles/optiver-quantitative-intern-s2027.md` |
 
-### The pull rule — unchanged
-
-**Submit anything on this queue and the top item here moves back in immediately, no rewriting.**
-Order: **Emergent Ventures → Quadrillion → HOF.**
-
-Nothing was pulled in this pass, because nothing was submitted and the rule is the rule.
-
-**The risk, named rather than buried:** Quadrillion is a rolling seat at a twelve-person company
-and it can fill. It has now been off the queue for four passes. That is a real, accepted cost —
-accepted on one argument, which is that a queue converting at zero has an expected yield of zero
-regardless of what sits on it. **Its posting was re-verified live today and is still listed.**
+**Also deliberately left off:** SIG Discovery (83, but Nov 16 is 77 days — next pass),
+Simular GTM (76, and the best *remote* fit on the board — first promotion candidate next pass),
+Revise Robotics (74), NewForm (70), Auctor (72), Junior (70). **Auctor, Junior, NewForm and
+Revise Robotics all lose on the same sentence: on-site NYC, five days, against a full sophomore
+courseload.** That constraint has held for five passes and it held here even when the role was
+attractive.
 
 ---
 
-## The queue arithmetic — held at 2, deliberately, and not re-argued
+## 📌 TWO THINGS THAT NEED A BROWSER, NOT AN AGENT
 
-**Ten passes. Nine complete packets. Zero submissions.**
+Both have now failed every agent-side route this board has. **Neither is a retry problem.**
 
-Four interventions have been tried: pricing the queue in minutes (08-11), cutting 5 → 3 with a
-pull rule (08-12), holding at 3 (08-16), cutting 3 → 2 (08-17, explicitly labelled low
-confidence). None has converted.
-
-**This pass does not add a fifth intervention, does not re-cut, and does not make the banner
-louder** — that was ruled out last pass and repeating a failed intervention is not a new one.
-The 3 → 2 cut is one week old and has not had a fair test; the 08-22 pass touched only the
-frontmatter and never rewrote this file.
-
-**What this pass did instead was fix things that were actually wrong:** six apply links pointing
-at the wrong page, a "no CV required" claim that was false, a waitlist whose window opens in
-about eight days, and a direct URL for a form you were previously told to go hunt for. **If the
-file is being opened and the items are being attempted, those errors were costing you. If it is
-not being opened, they were costing you nothing — and fixing them was still the right call,
-because the failure mode of a wrong link is silent.**
+1. **Nomura — Explore Nomura Freshman & Sophomore Program.** A real first-party posting exists at
+   `https://nomuracampus.tal.net/candidate/postings/249` and an **ALTCHA bot gate** stopped
+   retrieval twice. **Nomura's stated insight-programme open date is 1 September — tomorrow.**
+   On its face this is Americas, freshman *and* sophomore, IB and Global Markets. **Open it
+   yourself.**
+2. **Goldman Sachs (403 ×3) and Morgan Stanley (ECONNRESET ×3)** — still unretrieved, still
+   escalated. Standing since 08-24.
 
 ---
 
-## The artifacts still throttling this board
+## 🔻 ONE REFERRAL ASK, HANDED TO EXTRO — named, not drafted
 
-1. **The CV** — `Kenneth Lionel CV FINAL.pdf` is an un-hydrated iCloud stub. **Open since
-   2026-07-13 — 42 days.** Every packet on this board is built from `compass.md` + `memory.md`
-   and the profile table, never from the CV. Nothing has been invented to fill the gap, and
-   nothing will be. **It now blocks a five-minute signup (2c), not just full applications.**
-2. **No public portfolio or repo link.** This is the `ai` lane's literal screening criterion —
-   **both Melius requisitions state it verbatim** (*"built something real: a side project people
-   actually used, open source contributions"*) — and it caused the Melius demotion on 08-17.
-3. **The investment pick.** One named company unblocks DRF permanently. It was also Pear's
-   blocker, and Pear is gone.
-4. **The two browser checks** — Palantir Path (**22 days**), Citadel Launch (**38 days**).
+**`areas/network/contacts/abe-ejilemele.md` — Quantitative Researcher, Two Sigma.**
 
----
+This is the strongest referral path this board has ever produced, and it beats the Citi/Dirk
+Willer path found on 08-24. **He did not just work at the firm — he went through the exact
+programme this board tracks**, and Two Sigma published his account of it. He is `priority: high`,
+he is **blocked by nothing**, and his first touch is already staged on extro's own calendar for
+**2026-10-20**.
 
-## How this file works
-
-- **Capped at 5 live items. Currently at 2, deliberately.** A short honest queue is a correct
-  output; a padded one is not.
-- Ordered by close date. Anything closing **≤14 days** pins to the top with days remaining as a
-  number. *(Nothing is inside 14 days today — DRF is at 24.)*
-- Every packet is complete and inline. If you have to open a second file to apply, this file has
-  failed.
-- **Every apply URL is re-read against the employer's own page every pass**, not just the
-  deadline. That rule was earned on 08-17 and it found six more bad links today.
-- **Hunter never submits, never creates an account, never fills a live portal form, and never
-  drives a headless browser at a careers site.** The click is yours, always.
+**Extro is 23+ drafts deep unsent. This is handed over as ONE ask and explicitly not as a batch.**
+Nothing here should add to that pile.

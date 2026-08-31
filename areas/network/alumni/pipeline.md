@@ -15,6 +15,16 @@ Never guess an email. Never invent a class year.
 
 ## Pipeline
 
+> **STATUS OVERRIDE, 2026-08-31 - THE ESCALATION CONDITION FIRED AND THE NOV 4 PANEL LANE IS
+> SUSPENDED.** The 2026-08-22 block, reaffirmed on 2026-08-24, set one condition: *if Aug 24 passes
+> with nothing sent, stop writing panel invites for Nov 4 and move the whole roster to the judged
+> pitch round.* **Aug 24 passed. Aug 26 passed. This file contains 41 `drafted` rows, 22 `sourced`
+> rows and ZERO `sent` rows** - the status grep is the evidence, not an inference. **The condition is
+> honoured, not softened.** Every `Next touch` cell below that reads "Nov 4 panel" is superseded by
+> the **2026-08-31** block: Potter, Kruse and Ferraro are converted to **judged-pitch-round** asks
+> (Drafts **BB**, **BC**, **BD**); Belfatto and Grier are **held, not re-dated, and not re-written**.
+> Nov 4 is revivable on one Kenneth action - book Bethany Hall 118 - and not before.
+
 | Name | Firm | Seat | SHU tie | Status | Last touch | Next touch | Source |
 |---|---|---|---|---|---|---|---|
 | Jim O'Brien | Napier Park Global Capital (a First Eagle company) | Senior Managing Partner; prior 19 yrs Morgan Stanley Fixed Income — MD, co-head Global Corporate Credit, head of Global Cash Corporate Trading, head of Global Credit Research | B.S. Finance, '82 | sourced | — | route via Stillman, not cold | https://www.shu.edu/business/alumni-jim-obrien.html |

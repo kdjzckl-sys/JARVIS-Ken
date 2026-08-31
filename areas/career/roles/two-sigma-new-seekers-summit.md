@@ -99,6 +99,32 @@ deep unsent, and generating a 24th would be adding to the exact pile that is the
 bottleneck.**
 
 ## Log
+- 2026-08-31 - **A REFERRAL PATH EXISTS HERE, AND IT IS THE STRONGEST ONE ON THIS BOARD.
+  Found by re-grepping the live CRM directory rather than citing a prior pass's zero.**
+  > ### `areas/network/contacts/abe-ejilemele.md` - Quantitative Researcher, **Two Sigma**
+  **This is not merely a same-employer match. It is a same-employer AND same-PROGRAMME match,
+  and it is the only one this board has ever produced.** Ejilemele was sourced into the CRM on
+  2026-08-08 **from Two Sigma's own article page**, and the article is titled:
+  > *"How New Seekers Summit Kick-Started One Quantitative Researcher's Career at Two Sigma"*
+  **He attended this exact programme as an undergraduate, then interned, then joined full-time.**
+  The `dirk-willer.md` / Citi Early ID match found on 08-24 was a markets MD at the right firm
+  who does not run the programme. **This is a person who went through the programme itself** and
+  whose account of doing so is published by the firm.
+  **Contact state, stated honestly before the value:** `status: cold`, `how_met: cold`,
+  `priority: high`, **`planned_first_touch: 2026-10-20`** and `next_touch: 2026-10-20`.
+  Critically - **he is NOT `blocked_by` anything.** Unlike Willer, who has sat behind
+  `blocked_by: kenneth-confirmation` since 08-02 with no first touch planned, **this contact is
+  already staged with a date.** Extro can work it without a new decision from Kenneth.
+  **Handed to extro as the single best ask on the board - named, NOT drafted.** Extro is 23+
+  drafts deep unsent; adding a draft to that pile is the failure this lane is trying not to
+  repeat. **The handoff is the name and the timing, and the timing is already on extro's own
+  calendar.**
+  > **The method note, because this is the second consecutive pass where a stale grep hid a real
+  > path:** the CRM is now **147 files**, up from 121 on 08-24 and 101 on 08-17 - roughly +26 in
+  > seven days. **This match was already in the CRM on 08-24 and the 08-24 pass did not find
+  > it**, because that pass grepped for the finding it was looking for (Citi) rather than
+  > re-running the full board-employer sweep. A zero is a snapshot, and so is a one.
+
 - 2026-08-11 — **Sourced and verified first-party.** Found by cross-referencing
   `areas/network/contacts/` during the standing pre-packet referral check — the Two Sigma
   article cited in `abe-ejilemele.md` named the program, and `twosigma.com/new-seekers-summit/`

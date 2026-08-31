@@ -8,10 +8,10 @@ class_years: "CORRECTED 2026-08-12 — NOT none. Posting states: \"Currently pur
 eligible: yes
 location: New York City (on-site — posting states isRemote false)
 opens: ""
-closes: rolling
+closes: ""
 date_confidence: stated
-score: 75
-score_note: Best edge match on the entire board — Junior builds LLM tooling for investment research sold into PE and Big 4, and he is simultaneously their user (M&A sourcing) and their engineer (production Next.js/TypeScript). Capped by a soft degree-field mismatch (they ask for CS "or a related field") and by an on-site NYC commitment during a full sophomore semester.
+score: 70
+score_note: DEMOTED 75 -> 70. Live and unchanged, work authorization explicitly covers US citizens. But the stated bar is "Currently pursuing a degree in Computer Science, Software Engineering, or a related field" - Math Finance is "related" only by argument, and the term is Fall 2026 on-site NYC against a full sophomore courseload. Kept open, kept out of the queue.
 apply_url: https://jobs.ashbyhq.com/junior/23ee686b-d305-4ac9-860d-16c99ddb4891/application
 source_urls:
   - https://api.ashbyhq.com/posting-api/job-board/junior?includeCompensation=true
@@ -164,6 +164,24 @@ both sides of what they sell.
    reply; don't try to resolve it before applying.
 
 ## Log
+- 2026-08-31 - **Re-verified live first-party (Ashby API, `isListed: true`,
+  `publishedAt: 2026-06-30`). Apply URL 200.** Compensation newly captured: **"$40/hr."**
+  Work authorization is unusually explicit and he clears it - *"US citizens and permanent
+  residents"*, plus F-1 CPT/OPT, TN and J-1 routes. **No class year or graduation-year
+  requirement.**
+  **CORRECTION - `closes: rolling` was inferred, not stated.** Cleared to blank.
+  **Two honest caps, and they are why this is 70 and not 75.**
+  1. The stated bar is *"Currently pursuing a degree in **Computer Science, Software
+     Engineering, or a related field**."* **Mathematical Finance is "a related field" only by
+     argument.** He can make that argument - he ships production TypeScript/Next.js, which is
+     literally the stack they name - but it is a stretch-fit, not a clean one, and the board
+     should say so rather than scoring the absence of a class-year bar as if it were a fit.
+  2. **Fall 2026, on-site New York City, against a full sophomore courseload.**
+  > **One quirk worth flagging because it affects what to ask, not whether to apply:** a
+  > **Fall 2026** posting whose body says *"present your work to the team at the end of the
+  > **summer**."* That is copy-paste from the summer requisition, which means **the actual term
+  > dates are unstated.** Not disqualifying - but do not assume a semester-shaped commitment.
+
 - 2026-08-05 — Sourced and verified first-party via Junior's own Ashby posting API
   (human-facing Ashby page is client-side rendered and does not fetch). Scored 75. Full packet
   drafted. Queued. Flagged the missing portfolio link as the binding gap for this role

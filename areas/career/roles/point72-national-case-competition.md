@@ -1,0 +1,149 @@
+---
+employer: Point72 Asset Management, L.P.
+role: 2026 Point72 Academy National Case Competition - US
+lane: s-and-t
+status: open
+term: Oct-Nov 2026; finals in New York 2026-11-12 to 2026-11-13
+class_years: "\"All team members must be in their first or second year of university (no third-year or higher students are eligible).\" / \"Students graduating outside the December 2028-July 2030 eligibility window are not eligible.\""
+eligible: yes
+location: Remote rounds; finals in New York City
+opens: ""
+closes: 2026-10-01
+date_confidence: stated
+score: 84
+score_note: Eligibility is doubly explicit and he clears both bars. The prize is "an accelerated interview process for future opportunities" at a firm on his compass. It is ALSO the only item on the board that requires other people - a 2-4 person team all from Seton Hall - which makes the real lead time teammate recruitment, not the form.
+apply_url: https://boards.greenhouse.io/point72/jobs/8726366002
+source_urls:
+  - https://boards.greenhouse.io/point72/jobs/8726366002
+  - https://boards.greenhouse.io/point72/jobs/8730093002
+lead_urls: []
+crm_link: ""
+packet: drafted
+cv_variant: "MARKETS S&T"
+ats: "pass (2026-08-31)"
+reviewed: ""
+sourced: 2026-08-31
+applied: ""
+revisit: ""
+---
+
+# Point72 — 2026 Academy National Case Competition (US)
+
+## Why this fits (or doesn't)
+
+**A stock-pitch competition, judged by Point72, that only first- and second-year students can
+enter — and he already does exactly this work at the Hall Street Fund.**
+
+> *"All team members must be in their first or second year of university (no third-year or
+> higher students are eligible)."*
+> *"Students graduating outside the December 2028–July 2030 eligibility window are not
+> eligible."*
+
+He clears both. And the competitive field is **structurally capped at people his own age**,
+which is the opposite of every other markets item on this board, where he is the youngest person
+in the pool by two years.
+
+**The prize is the point:** *"an accelerated interview process for future opportunities."* At a
+firm that sits directly on his compass, that is worth more than most insight days.
+
+**And the work is work he has already done.** He covers healthcare on a student-managed fund,
+wrote the thesis behind a 200-share Merck allocation, and built a three-statement model, DCF and
+comps set on Li Auto for a Point72 case study in October 2025 — **a Point72 case study.** He has
+literally rehearsed this.
+
+**⚠ THE REAL CONSTRAINT IS NOT THE DEADLINE. IT IS THAT HE NEEDS A TEAM.** *"2–4 person team,
+all from the same school."* **Registration closes 2026-10-01 — 31 days — and he cannot register
+alone.** Recruiting two or three Seton Hall first- and second-years who will actually do the
+work over October is the lead-time item, and it is the reason this sits at #2 in the queue rather
+than #4.
+
+## Eligibility check
+
+**Eligible twice over, stated verbatim, no inference.** He is entering his second year. He
+graduates May 2029, inside *"December 2028–July 2030."*
+
+**Dates, all stated:** registration deadline **2026-10-01**; case assigned **2026-10-02**;
+presentation due **2026-10-12**; finalists notified **2026-10-26**; finals in NYC **2026-11-12
+to 2026-11-13**. **31 days to register**, and note the case turnaround is **ten days** once
+assigned.
+
+**A sibling programme, boarded here rather than separately** to avoid a dateless clutter item:
+**"Point72 Academy Coffee Chats — Class of 2029 (US)"** — *"Students must be attending an
+accredited U.S. university and have an expected graduation date between December 2028 and July
+2029."* No deadline; *"We expect all coffee chats to conclude by the end of the year."*
+**Point72 states plainly: *"this is an event registration form, not a job application… Coffee
+chats are not interviews."*** Worth ten minutes, but it is a conversation, not an application,
+so it does not take a queue slot.
+
+## Referral path
+
+**None in CRM** for Point72 (147 files re-grepped this pass). **But note the adjacency and then
+discard it properly:** `areas/network/contacts/abe-ejilemele.md` is a Quantitative Researcher at
+**Two Sigma** — a different firm. Under this board's standing employer-identity rule, that is
+not a path here. Apply cold.
+
+## Packet
+
+**Employer:** Point72 · **Role:** 2026 Academy National Case Competition ·
+**Registration closes 2026-10-01 — 31 DAYS** · **Time to submit: ~10 minutes for the form.**
+**The teammates are the real work and they are not a ten-minute task.**
+
+**Register at:** https://boards.greenhouse.io/point72/jobs/8726366002
+
+**CV to attach: `Lionel, Kenneth Resume - MARKETS S&T.pdf`.** **ATS: PASS (2026-08-31).**
+
+### ⭐ STEP ONE, AND IT IS THE ONLY STEP THAT HAS A LEAD TIME: FIND 1–3 TEAMMATES
+
+**Requirement: 2–4 people, all from Seton Hall, all first- or second-year.** The obvious pool is
+the **Hall Street Fund** — he is a Freshman Ambassador there, which means he already knows the
+underclassmen and has a reason to ask them. **This is not networking; it is asking three people
+he sees weekly.**
+
+**The ask, if you want it written:** hunter does not draft messages to humans — that is extro's
+lane. But this one is three sentences to people you already know, so just say it: *Point72 is
+running a case competition for first- and second-years, registration closes October 1, the case
+is assigned October 2 and due October 12, finals are in New York, and the prize is an
+accelerated interview process. Want in?*
+
+### Why this team should win — the angle to lead the pitch with
+
+Most undergraduate case teams produce a well-formatted DCF and a Buy. **The differentiator
+available here is that he has already built one for Point72's own case study** (Li Auto, October
+2025 — three-statement model, DCF, comps, Buy-rated, four-person team), **so he knows what the
+deliverable looks like when it is graded**, and he covers a real sector on a real fund rather
+than picking a company he has never followed.
+
+**Lead the thesis with what would make you wrong.** A Buy with a named kill condition reads as
+investing; a Buy with three pages of sensitivity reads as coursework.
+
+### Registration form — what it will ask
+
+Team name · each member's name, school, year, expected graduation · resume for each ·
+a school confirmation. **Have all three teammates' graduation years before you open the form** —
+every one of them must sit inside December 2028–July 2030 or the team is disqualified, and
+finding that out on October 1 is the failure mode.
+
+### What's missing — you must supply
+
+1. **Two or three Seton Hall teammates, first- or second-year.** Nothing else in this packet
+   matters until this exists. **Start today, not in late September.**
+2. **Their graduation dates**, confirmed against the Dec 2028–Jul 2030 window.
+3. **October 2–12 capacity.** The case turnaround is ten days and it lands mid-semester. This is
+   a real commitment for four people, not just for you.
+
+### Also worth ten minutes, same firm, no queue slot
+
+**Point72 Academy Coffee Chats — Class of 2029.** Registration:
+https://boards.greenhouse.io/point72/jobs/8730093002 — *"expected graduation date between
+December 2028 and July 2029"*, no deadline, concluding by year end. **Point72 says explicitly it
+is not a job application and not an interview.** Register anyway; it is a form and a
+conversation.
+
+## Log
+- 2026-08-31 — **Sourced first-party from Point72's own Greenhouse board.** Scored **84**.
+  Eligibility quoted verbatim from two independent bars, both cleared. **Registration closes
+  2026-10-01 — 31 days.** Packet drafted. **Queued #2, ahead of two roles with later deadlines,
+  specifically because it is the only board item that depends on other people** — a 2–4 person
+  same-school team must exist before the form can be submitted, and that is the part that
+  cannot be done on the last day. Sibling Coffee Chats registration recorded inside this file
+  rather than boarded separately, because Point72 itself states it is not an application.

@@ -2,7 +2,7 @@
 employer: Hudson River Trading
 role: Inside HRT
 lane: s-and-t
-status: open
+status: watch
 term: Spring (2027 cycle not yet posted; express-interest form live now)
 class_years: "\"first and second-year students\" pursuing degrees in \"computer science, mathematics, or another STEM-related field\""
 eligible: yes
@@ -10,18 +10,18 @@ location: New York City
 opens: rolling (express interest)
 closes: ""
 date_confidence: stated
-score: 79
-score_note: HRT's own page names his exact class band — "first and second-year students" — and the express-interest form is live TODAY, which is the entire action. Capped by edge fit (an HFT shop screens quantitative and CS aptitude, not founder track record) and by the fact that this is an interest registration, not an application, so it buys an option rather than a seat.
+score: 48
+score_note: DEMOTED 79 -> 48. The "apply" URL is not an Inside HRT application - it is HRT's generic Campus Talent Community mailing-list signup, where Inside HRT is one checkbox filed under "DEI Student Programs". No Inside HRT application exists to submit. The class-matching sibling on the same page, Explore HRT, is stated "for 2028 graduates" and excludes 2029. Nothing here is actionable; it is a notification opt-in.
 apply_url: https://job-boards.greenhouse.io/hrttalentcommunity/jobs/3432773
 source_urls:
   - https://www.hudsonrivertrading.com/student-opportunities/
   - https://job-boards.greenhouse.io/hrttalentcommunity/jobs/3432773
 lead_urls: []
 crm_link: ""
-packet: drafted
+packet: none
 sourced: 2026-08-11
 applied: ""
-revisit: 2026-12-01
+revisit: 2026-11-15
 ---
 
 # Hudson River Trading — Inside HRT
@@ -123,6 +123,35 @@ you are not on the list you find out after it closed.
 2. *(Optional)* If the form has a free-text field, the one-liner above is ready.
 
 ## Log
+- 2026-08-31 - **DEMOTED `open` -> `watch`, 79 -> 48. This item has occupied a queue slot for
+  five passes as a "~2 minute signup" and the signup is not what the board thought it was.**
+  Re-verified first-party at `hudsonrivertrading.com/student-opportunities/`. Inside HRT is
+  still listed and still described verbatim as *"a three-day immersive program for first- and
+  second-year students pursuing a degree in computer science, mathematics, or other
+  STEM-related fields"* - so the **eligibility** language is unchanged and still reads as his.
+  **What changed is the finding about the link, and it is the material one.**
+  `job-boards.greenhouse.io/hrttalentcommunity/jobs/3432773` renders as
+  *"Job Application for **Campus Talent Community** at HRT Talent Community"*. **It is not an
+  Inside HRT application.** Inside HRT appears inside it only as a **checkbox**, and that
+  checkbox sits under **"DEI Student Programs (e.g. Inside HRT, Women in Trading and
+  Technology Internship)"** - *not* under the sibling option **"Early Student Programs (First
+  and second year undergraduate students, e.g. Explore HRT)"**.
+  **So the board has been carrying a mailing-list opt-in as an application**, and the program
+  it points at is gated on a dimension this board never recorded and cannot assess.
+  **And the structurally matching programme is worse news:** Explore HRT, the one filed under
+  *Early Student Programs* for first- and second-years, states it is *"a multi-day program for
+  **2028 graduates**"* - **which excludes class of 2029.**
+  **No deadline is stated for Inside HRT** - the page lists only *"NYC | Spring"* and
+  *"Follow us on social media to be notified when applications open!"*. `closes:` cleared; the
+  board's blank was right and stays blank.
+  **Freed the queue slot.** This is the correct kind of demotion: not "we found something
+  better," but "the thing we were asking him to spend two minutes on does not do what we said
+  it did."
+  > **Two passes ago this item's line was corrected from "~2 min, no CV" to "the form asks for
+  > a resume." That was the right correction to a wrong premise.** The deeper error - that the
+  > form is not the application at all - survived it, because the pass checked *what the form
+  > asks for* and not *what the form is*.
+
 - 2026-08-11 — **Sourced and verified first-party at `hudsonrivertrading.com/student-opportunities/`.**
   Eligibility quoted verbatim: **"first and second-year students"** pursuing *"computer science,
   mathematics, or another STEM-related field."* **Express-interest form confirmed live now**;

@@ -21,6 +21,7 @@ packet: drafted
 sourced: 2026-08-07
 applied: ""
 revisit: ""
+cv_variant: AI FOUNDER
 ---
 
 # Dorm Room Fund — Investment Partner
@@ -84,121 +85,201 @@ this program is built to receive cold applications.**
 
 ## Packet
 
-**Time to submit: ~20 min.** Everything below is finished text. The Airtable form's exact
-question set should be confirmed on open; the answers below cover DRF's published applicant
-guidance (network connections, founders you know, industries of interest, industry trends,
-short-form questions).
+**Employer:** Dorm Room Fund (backed by First Round Capital) · **Role:** Investment Partner ·
+**Closes 2026-09-17, 11:59PM ET — 17 DAYS** · **Time to submit: ~20 minutes.**
+
+**Apply at:** https://airtable.com/appqmPpADYnxsdX19/shrqSqeIWppZTobUN
+*(re-verified live 2026-08-31: HTTP 200, form title "2026-2027 DRF Investment Partner
+Application")*
+
+**CV to attach: `Lionel, Kenneth Resume - AI FOUNDER.pdf`** from
+`C:\Users\lionelke\Downloads\resume-2026-08\`.
+**ATS: PASS (2026-08-31)** — text layer 4,481 chars; name, email, phone and LinkedIn all parse;
+section order intact. The 26.7% keyword figure is a false alarm — the misses are the fund's own
+name split into bigrams ("dorm", "room", "room fund") and page furniture ("accepting",
+"boston", "canadian"). **Nothing was added to the resume to chase it.** The one genuine
+vocabulary gap is real and worth knowing: **"diligence" and "memo" appear nowhere on the
+resume**, and they are core verbs in this posting.
+
+**Reviewed 2026-08-31 — and the review killed three claims. This is the revised text.** The
+first draft said he *"sits on an investment committee"* (he pitches to it), invented a
+*"Newark startup base"*, and claimed *weekly conversations with NJ/NY operators* that no record
+supports. All three are gone. **Read the version below, not any earlier one.**
 
 ### The one-liner to lead with
 
-> Sophomore at Seton Hall who sources M&A deals professionally, runs two companies, and is
-> applying to cover the New Jersey founder base the NY chapter currently can't see.
+> Sophomore at Seton Hall who screened 150+ M&A targets professionally, pitches equity research
+> to an investment committee, and runs an AI consultancy that does portfolio-support work for a
+> living.
 
 ### Resume bullets — use as-is
 
-- **Founder, Auctus Systems & Ops** — AI consulting practice implementing AI infrastructure
-  into small and mid-market operations. Built the full sourcing, qualification and delivery
-  stack myself; run a live qualified pipeline across NJ/NY.
-- **Founder, Alt. Ego** — identity-intelligence platform (Next.js, TypeScript, Node, Supabase).
-  Architected and shipped the product end to end; beta targeted 2026.
-- **Investment Banking Intern, Acquisition Network** — M&A deal sourcing across sectors.
-  Screen and qualify targets against investment criteria and build the case for the ones worth
-  a conversation.
-- **Direct field sales, WOW** — carried a quota door to door. Learned to read a buyer in the
-  first thirty seconds and to hear "no" without flinching.
-- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), class of
-  2029 — 3.9 GPA.
+- **Investment Banking Intern — Deal Sourcing, Acquisition Network** (Oct 2025–Mar 2026) —
+  **screened 150+ lower middle-market targets** across manufacturing, automotive,
+  transportation and legacy industrials via CIMs, P&Ls and full financial statements;
+  **advanced 70+ to the pre-LOI stage.**
+- **Equity Research Analyst & Portfolio Manager, Hall Street Fund** (Seton Hall's
+  student-managed investment fund) — produce healthcare-sector equity research and **pitch
+  ideas to the investment committee**; authored the thesis behind a **200-share allocation to
+  Merck & Co.**
+- **Founder, Auctus Systems & Ops** — AI implementation consultancy for NJ/NY small and
+  mid-market businesses, sold on a fixed build fee plus a monthly retainer; **closed the first
+  paying client out of a pipeline built entirely in-house.** Architected and shipped the
+  outbound system on Next.js, Node and Postgres — **860+ verified targets, 169 moved into
+  active outreach.**
+- **Point72 Case Study (Oct 2025)** — built a three-statement model, DCF and comparable company
+  analysis on Li Auto Inc. in a four-person team; delivered a Buy-rated pitch grounded in
+  valuation, sensitivity and risk/reward analysis.
+- **Founder, Alt. Ego** — consumer identity-intelligence platform on a Next.js and Postgres
+  stack with an LLM-driven personalization layer; **targeting a 2026 beta.**
+  *(Deliberately last and deliberately short — it is the only line here without a number, and
+  next to Auctus it weakens the founder claim rather than doubling it.)*
+- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **GPA
+  3.9/4.0**, expected May 2029.
 
-### Statement of interest — ~200 words, ready to paste
+### Statement of interest — paste
 
-> I already do two-thirds of this job, and I want the third part.
+> I pitch to an investment committee. I'd like to sit on one that writes checks.
 >
-> At Acquisition Network I source M&A targets across sectors — screening businesses against
-> investment criteria and deciding, quickly and with incomplete information, which ones are
-> worth someone's time. At Auctus, my AI consulting practice, I spend my week inside small and
-> mid-market operators' actual workflows, so I hear what's broken from the people running it
-> rather than from a landing page. And I built Alt. Ego myself, front to back, which means
-> when a founder tells me what they've shipped I can tell whether it exists.
+> At the Hall Street Fund, Seton Hall's student-managed fund, I cover healthcare and pitch
+> ideas to the committee — including the thesis behind our 200-share position in Merck.
+> Writing that and defending it to people who could vote it down is the closest thing I've done
+> to this job, and I'll attach it if you want to see how I actually write. At Acquisition
+> Network I screened over 150 lower middle-market targets through CIMs, P&Ls and full
+> financials and moved 70-plus to pre-LOI — sourcing and triage at volume, on a clock.
 >
-> What I don't have is underwriting discipline — a repeatable way to go from "this is
-> interesting" to a decision I'd defend with someone else's capital. That's what I'm here for.
+> Where I'd be most useful is the half of the job most applicants skip. I run an AI
+> implementation consultancy: I build and ship AI infrastructure into small and mid-market
+> operations for a fee. Portfolio support isn't something I'd be learning to do here. It's what
+> I sell.
 >
-> The specific reason to add me to the New York team: student VC covers the same handful of
-> campuses, and **nobody is sourcing New Jersey**. The founders I meet — at Seton Hall, across
-> the Newark and Meadowlands operator base, through my own client pipeline — are invisible to
-> that network. I'm not offering better access to a campus you already have. I'm offering a
-> region you don't.
+> The honest gap: my network is operators, not student founders. I built the Auctus pipeline to
+> 860 verified NJ/NY targets myself and closed our first client out of it. That's a real map of
+> the New Jersey owner-operator base, and it's a region student VC doesn't cover — but it isn't
+> a rolodex of nineteen-year-olds with repos, and I'd rather tell you that than dress it up.
+> I'd be building that side, not inheriting it.
 
-### Short-answer bank — pre-answered
+### Short answers — paste
 
 **Why venture capital?**
-> Because I keep doing the work whether or not anyone's paying me for it. Building Alt. Ego
-> taught me what it actually costs to get a product to beta — the sequencing calls, the things
-> you don't build. Sourcing at Acquisition Network taught me to evaluate a business from the
-> outside in about a week. Venture is the one job where those two sit in the same seat. What
-> I want from DRF is the part I can't teach myself: watching people make an investment decision
-> with real money and a real bar, and finding out where my instincts are wrong.
+> Because it's the only seat where building and evaluating are the same job. I've spent this
+> year on both sides — screening 150 companies with financials in front of me, and building two
+> of my own with nothing in front of me. What I don't have is early-stage judgment:
+> underwriting a company that has a founder and a demo instead of two years of P&L. That's a
+> specific thing, it's learnable, and it isn't available to me anywhere else.
 
 **Why Dorm Room Fund specifically?**
-> Because partners here actually deploy capital, and the feedback is real. A lot of student VC
-> is memo-writing into a drawer. DRF makes investments, so a bad read shows up as a bad
-> outcome with your name attached to it. That's the version I want. The First Round backing
-> matters for the same reason — it means the standard being applied to my work is an
-> institutional one, not a campus one.
+> Because you back student founders, and that's the one category where I've been on the other
+> side of the table this year rather than reading about it. And because the loop closes. At the
+> Hall Street Fund I pitch and we allocate, but the universe is public equities and being wrong
+> costs a grade. Here being wrong costs money with my name attached to it. I want the version
+> where the scoreboard is real.
 
 **Tell us about your network — what founders do you know?**
-> My network is unusual for a student because it isn't a campus network. Auctus puts me in
-> rooms with small and mid-market operators across NJ/NY every week — people running real
-> businesses with revenue, some of whom are building software for the first time. Acquisition
-> Network puts me in front of sellers and sponsors. Seton Hall and the Newark/Meadowlands
-> startup base give me the student and early-founder layer. The overlap between those three
-> groups is where I expect to find deals: technical students who don't know how to sell, and
-> operators who don't know how to build.
+> Straight answer, because I think the dressed-up version is obvious: my network is operators,
+> not student founders. Auctus sells AI implementation into NJ/NY small and mid-market
+> businesses — I built that pipeline to 860+ verified targets and closed its first paying client
+> out of it. At WOW Brand I grew the verified pool of New York small-business owners from 61 to
+> over 960, each with a named owner and a direct line. That's a genuine, working map of the
+> NY/NJ owner-operator base, and it's worth something concrete to a portfolio company trying to
+> sell into that market. It is not a student-founder network and I'm not going to call it one.
+> What I'd do about it is the reason I'm applying rather than asking to help from a distance:
+> Seton Hall has no DRF presence, and I'd be building that network instead of inheriting one.
+> I've built a network from zero twice this year — that's most of what Auctus and WOW Brand
+> actually were.
+
+**How would you support portfolio companies?**
+> This is the part I could do on day one. Auctus implements AI infrastructure into operating
+> businesses for a fee — sourcing systems, workflow automation, the plumbing between a model
+> that works and a business that actually uses it. A pre-seed company with three engineers and
+> no go-to-market motion is the customer I already serve; the only difference is I'd be doing it
+> for the fund instead of on a retainer. Concretely: I'd help them build the outbound system I
+> built for myself, which went from nothing to 860 verified targets and 169 in active outreach.
+> Most partners can offer introductions. I can offer build hours.
 
 **What industries are you most interested in, and why?**
-> Applied AI in unsexy operations — the layer between a working model and a business that
-> actually uses it. I sell into that gap commercially, so I've watched the failure mode up
-> close: the model is rarely the problem, the plumbing and the trust are. Second, consumer
-> AI with a compounding data asset, which is what I'm building toward at Alt. Ego. Third,
-> anything in financial workflow tooling, because I do investment research by hand and I know
-> exactly which parts of it are slow.
+> Applied AI in unglamorous operations — the layer between a working model and a business that
+> uses it. I sell into that gap commercially, so I've watched the failure mode up close: the
+> model is almost never the problem, the data and the trust are. Second, healthcare — I cover it
+> at the Hall Street Fund, so I already read the filings and know where reimbursement risk
+> sits, which is not something most people applying to a venture role can say. Third, consumer
+> AI with a compounding data asset, which is what I'm building toward at Alt. Ego.
 
 **What's a trend you think is underpriced right now?**
-> That model access is the least defensible thing a consumer AI company owns. It's rented, and
-> it commoditizes on someone else's roadmap. The companies that survive will be the ones that
-> accumulate an asset about the user that gets more valuable the longer they stay — so leaving
-> costs something real. Practically, that means I'd underwrite retention curves past month six
-> and treat every install number before that as noise. The corollary nobody likes: a lot of
-> current AI ARR is trial revenue that hasn't been re-decided yet.
+> The consensus answer is "wrappers have no moat, own the data," so I'll give you the one I
+> actually hold, which comes from selling this stuff rather than reading about it: **AI
+> deployment is a services business being underwritten as a software business.** Every
+> implementation I've done for a paying client took weeks of work that will never be
+> productized, because the mess lives in the customer's own data and process, not in the model.
+> Investors keep treating that services drag as an early-stage artifact that disappears at
+> scale. For the operations layer I don't think it does — and the winners will be the ones who
+> priced for it from the start rather than the ones promising a gross margin they'll spend
+> three years failing to reach. Practically: I'd want services revenue disclosed separately
+> instead of buried inside ARR, and I'd treat a company that resists that as having told me the
+> answer.
 
-**What company would you invest in and why?** ⚠ **This one needs Kenneth.**
-> **Name a specific company.** Pull one from `areas/alt-ego/bugatti/watchlist.md` — bugatti
-> maintains the consumer-AI competitive watchlist and it is the right source. A named pick
-> with a number beats a category argument every time, and hunter will not invent an investment
-> view Kenneth would have to defend in an interview. Build it on the "underpriced trend"
-> frame above: name the company, name the retention or usage number you'd want to see, and
-> name what would make you wrong.
+**What company would you invest in and why?** ⚠ **THIS ONE NEEDS YOU — do not paste a
+placeholder.**
+> **Name one specific company and one number.** This is the closest thing to a work sample in
+> the application and the one question where Auctus can't carry you. Hunter will not invent an
+> investment view you'd have to defend in an interview. Build it on the services-margin answer
+> above: name the company, name the figure you'd want to see before writing a check, and name
+> what would make you wrong. **This has now blocked two applications — it was Pear's blocker
+> too, and Pear closed unactioned on 08-09.** Ten minutes of your thinking unlocks it
+> permanently.
 
 **How would you spend 10-15 hours a week?**
-> Honestly: ~5 hours sourcing, ~5 on diligence and memos, the rest on partner meetings. My
-> sourcing hours are cheap because they overlap with work I already do — I'm in operator and
-> founder conversations for Auctus regardless, and adding a DRF lens to those conversations
-> costs me almost nothing. The hours I'm genuinely buying are the diligence hours, and those
-> are the ones I'm here for.
+> Roughly five sourcing, five on diligence and memos, the rest in partner meetings. The
+> sourcing hours are genuinely cheap for me because they overlap with work I'm doing anyway —
+> I'm in operator and founder conversations for Auctus regardless, and adding a DRF lens to
+> them costs me almost nothing. The hours I'm actually buying are the diligence hours, and
+> those are the ones I'm here for.
 
-### What's missing — Kenneth must supply
+**How long could you serve?**
+> I graduate in May 2029, so three full years. Your page says partners stay until they
+> graduate — I'm early enough that you'd get most of that rather than a final-year cameo.
 
-1. **The CV.** `Kenneth Lionel CV FINAL.pdf` is an un-hydrated iCloud stub and has never been
-   readable by this system. Everything above was built from `compass.md` + `memory.md`.
-   **Download it locally and reconcile.**
-2. **The investment pick** — see the flagged short answer.
-3. **A live Alt. Ego link or public repo**, if one exists. The "I build" claim is stronger with
-   a URL than without. If nothing is public, say so plainly rather than linking a half-built
-   surface.
-4. **The 10-15 hrs/week decision.** This is the real gate on this application, and it is his,
-   not a packet's. Applying is cheap; accepting is not.
+### ⭐ Attach or offer the Merck memo
+
+The posting names **memo-writing as core to the job**, and the packet's strongest asset is a
+written artifact he already owns: **the healthcare thesis behind the Hall Street Fund's
+200-share Merck & Co. allocation.** If the form has any upload or link field, attach it. If it
+doesn't, the statement of interest already offers it — *"I'll attach it if you want to see how I
+actually write."* **A screener who reads one real memo learns more than the rest of the
+application tells them.**
+
+### What's missing — you must supply
+
+1. **The investment pick.** See the flagged answer. It is the only thing genuinely blocking.
+2. **The Merck memo, in a sendable form.** If it exists as a doc or slide, have it ready.
+3. **A live Alt. Ego link or public repo, if one exists.** If nothing is public, say nothing —
+   do not link a half-built surface.
+4. **The 10-15 hrs/week decision.** The real gate, and it is yours. You're carrying a full
+   sophomore courseload, Auctus client work, Alt. Ego's beta, the Hall Street Fund, Consult
+   Your Community and Stillman Exchange. **Applying is cheap; accepting is not.**
 
 ## Log
+- 2026-08-31 - **Re-verified LIVE first-party at `join.dormroomfund.com`. DEADLINE UNCHANGED
+  and re-quoted verbatim: *"September 17th 11:59PM ET"*. 17 DAYS REMAINING**, recomputed from
+  today rather than carried from the 08-24 pass's "24 days." Page still reads *"We're accepting
+  applications for our investment teams"* with an active Apply Now.
+  **Apply URL re-checked per `les-00001` and CONFIRMED LIVE.** WebFetch returned Airtable's
+  *"your browser version is not supported"* shell - **a client-render artifact, not a closure.**
+  The raw HTML returns **HTTP 200 with `<title>2026-2027 DRF Investment Partner
+  Application</title>`** and zero closure markers. The 08-17 URL correction has now held
+  through three consecutive passes.
+  Eligibility re-quoted verbatim: *"you must be enrolled or on a gap from a full-time
+  university program: college, MBA, PhD, JD, masters', MD"*, *"investment partners must be
+  current students"*, *"No, sorry - no high schoolers right now"*. **No class-year floor** -
+  still the bar on this board that points the opposite direction from every bank on it.
+  *"applications will be reviewed on a rolling basis"* re-confirmed - **stated, not inferred.**
+  **One detail the board was missing:** the September 17 date is **not universal**. The
+  **SF & West Coast team closes October 1st 11:59PM PT.** His chapter is **NY & Midwest**, so
+  **9/17 is his date** - but the board should carry both, because a future pass reading a
+  10/01 reference on the page could otherwise "correct" the deadline in the wrong direction.
+  **Score held at 89. PACKET REBUILT THIS PASS** - the prior version was written from the
+  profile table and **omitted the Hall Street Fund seat entirely** (see below).
+
 - 2026-08-07 — **Sourced and verified first-party** at `join.dormroomfund.com` (DRF's own
   recruiting domain). Deadline *"September 11, 11:59PM ET"* for the **NY & Midwest** team quoted
   verbatim; eligibility quoted verbatim with **no class-year gate**; rolling review confirmed;

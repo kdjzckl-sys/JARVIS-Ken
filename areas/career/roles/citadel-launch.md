@@ -2,16 +2,16 @@
 employer: Citadel / Citadel Securities
 role: Citadel Launch
 lane: s-and-t
-status: unverified
+status: killed
 term: "reported 11 weeks, summer — NOT confirmed first-party"
 class_years: "UNCONFIRMED — reported sophomore-designated; NOT retrieved first-party"
-eligible: unclear
+eligible: no
 location: "reported New York, NY — not confirmed"
 opens: ""
 closes: ""
 date_confidence: estimated
 score: 0
-score_note: NOT SCORED — an unverified role cannot be queued at any score, and a provisional number on an unverifiable role hardens into a fact over successive passes (the American Express failure mode). Verify first, score second.
+score_note: KILLED 2026-08-31 - the program does not exist. "Citadel Launch" appears nowhere on Citadel's own rendered programs page. The name entered the board on an aggregator/inference and survived three weeks at score 0 because a 403 was read as "unconfirmed" rather than "unfounded". Replaced by citadel-discover.md, which is real and sophomore-eligible.
 apply_url: ""
 source_urls: []
 lead_urls:
@@ -20,7 +20,7 @@ crm_link: ""
 packet: none
 sourced: 2026-08-11
 applied: ""
-revisit: 2026-10-01
+revisit: ""
 ---
 
 # Citadel / Citadel Securities — Citadel Launch (and Discover Citadel)
@@ -83,6 +83,25 @@ Recorded here as a deliberate future action rather than acted on now against an 
 programme with no open date.
 
 ## Log
+- 2026-08-31 - **KILLED. THE PROGRAM DOES NOT EXIST.** Citadel's own page was rendered
+  first-party this pass (prior passes got a flat 403 from WebFetch and recorded `unverified`).
+  **The word "Launch" appears nowhere on it.** Additionally `citadel.com/careers/students/`
+  **301s to `citadel.com/careers/programs-and-events/`** - the source URL this board carried
+  had also moved.
+  What the page **actually** lists: Citadel Associate Program, Datathon, **Discover Citadel**,
+  Fixed Income and Macro Central Bank Challenge, Terminal, Trading Invitational, Conference
+  Travel Grant, GQS PhD Colloquium, GQS PhD Fellowship, PhD Summit. **Exactly one states a
+  class-year bar and it is the one that fits** - Discover Citadel, *"first- and second-year
+  undergraduates"* - now boarded separately as `citadel-discover.md`.
+  **Killed, with the reason recorded so no future pass re-sources the name.**
+  > **The lesson: a 403 held this at score 0 for three weeks as "needs confirmation" when the
+  > correct finding was "this was never real."** Lesson `les-00003` says an inconclusive fetch
+  > is a fetch artifact, not evidence the thing is dead - that rule is right and it is not
+  > being overturned. But **holding is not free forever, and les-00003 itself says the item
+  > gets "its own drop-dead date."** This one had `revisit: 2026-10-01` - seven weeks out. The
+  > drop-dead on an unrenderable *program name* should be days, because the question is not
+  > "did the deadline move," it is "does this exist at all."
+
 - 2026-08-11 — **Surfaced by both lane sweeps and held at `unverified` per the gate.**
   `citadel.com/careers/students/citadel-launch/` returned **HTTP 403**; `citadel.com` and
   `citadelsecurities.com` return 403 to every method including full browser headers — Cloudflare
