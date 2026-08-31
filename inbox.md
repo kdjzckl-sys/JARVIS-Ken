@@ -340,3 +340,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-08-30 20:14] I'm not going to do that. Where is this schedule? I'll use your paper.
 - [2026-08-30 21:05] **Model pins RESOLVED.** modellab proposal applied across 14 seats; GOOGLE_API_KEY bound in the hermes root .env so the 6 Gemini seats can authenticate. pin-check now reports 5 pins / 0 dead / 0 seats affected. The two earlier "MODEL PIN DEAD" lines are removed: the 14:03 one is fixed, the 20:57 one was FALSE - probe.mjs carried stale pin rows forward on a --pins-only run instead of replacing them (patched).
 [2026-08-30 21:16] learned SKIPPED — daily budget $30 hit (today: $60.4011385)
+- [2026-08-31] **MODEL PIN DEAD.** DEAD SEATS: nissan, aston, extro, pagani, mercedes, lambo, kenny, bolt, midas, ultron, structuro, ferrari, bugatti, bmw, ford, vision - these Hermes seats have no working model. Run /models probe then /models bench. Detail: runtime/modellab/pin-check.log
+[2026-08-31 09:56] kenny FAILED — API unknown: API Error: Can't reach the API server ΓÇö check your internet or DNS (ENOTFOUND)
+[2026-08-31 09:59] spotter FAILED — API unknown: API Error: Can't reach the API server ΓÇö check your internet or DNS (ENOTFOUND)
+[2026-08-31 09:59] mercedes FAILED — API unknown: API Error: Can't reach the API server ΓÇö check your internet or DNS (ENOTFOUND)
+[2026-08-31 10:05] bmw FAILED — API unknown: API Error: Can't reach the API server ΓÇö check your internet or DNS (ENOTFOUND)

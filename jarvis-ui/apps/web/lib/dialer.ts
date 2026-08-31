@@ -509,13 +509,6 @@ export const STAGE_VIEWS: StageView[] = (() => {
   }));
 })();
 
-/** YYYY-MM-DD, n days from `from`. */
-export function addDays(from: string, days: number): string {
-  const d = new Date(`${from}T12:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + days);
-  return d.toISOString().slice(0, 10);
-}
-
 /* ─────────────────────────── session statistics ──────────────────────────── */
 
 export interface SessionStat {

@@ -1,7 +1,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { getVaultPath } from "./vault";
-import { etToday } from "./day.mjs";
+import { etToday, shiftDay } from "./day.mjs";
 import { tallyCalls, emptyTally } from "./callTally.mjs";
 import { segmentOf } from "./segment";
 import { readIntentScores, withIntent } from "./intentScores";
@@ -863,7 +863,7 @@ export async function logCall(
     deal.stage = toStage;
   }
   deal.next_touch =
-    outcome.followUpDays === null ? "" : addDaysISO(today(), outcome.followUpDays);
+    outcome.followUpDays === null ? "" : shiftDay(today(), outcome.followUpDays);
   if (outcome.disqualify) {
     deal.qual.disqualified = true;
     deal.qual.reason = deal.qual.reason || "Do-not-call requested on a live call";
@@ -889,13 +889,6 @@ function etHourMinute(): string {
   }).formatToParts(new Date());
   const g = (t: string) => p.find((x) => x.type === t)?.value ?? "00";
   return `${g("hour")}:${g("minute")}`;
-}
-
-/** YYYY-MM-DD, n days out. Local-noon anchored so DST can't shift the date. */
-function addDaysISO(from: string, days: number): string {
-  const d = new Date(`${from}T12:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + days);
-  return d.toISOString().slice(0, 10);
 }
 
 /**

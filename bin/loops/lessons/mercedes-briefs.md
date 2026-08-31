@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-08-28-ai-ea-landscape.md|104400|20260829045423 -->
+<!-- reflect-artifact: 2026-08-28-ai-ea-landscape.md|104903|20260830225112 -->
 ## Lessons (newest first)
 - [les-00003] helpful=0 harmful=0 seen=2026-08-29 [2026-08-29] VERIFY blocks that name a specific unresolved technical gate the whole recommendation depends on (e.g. "whether Qualia/SoftPro expose read-only order data at a 5-seat tier, and at what price") - not just source-quality caveats - surface the single largest execution risk as an explicit open item rather than folding it into confident prose; this makes the deliverable's biggest untested assumption visible as a checkable fact instead of an implicit premise buried in the recommendation.
 - [les-00002] helpful=0 harmful=0 seen=2026-08-25 [2026-08-25] The DOS SOP-filing rule (RPL 442-h(4)) is a case where the agency's own current guidance explicitly waives enforcement of the headline duty ("The Department will not require broker submission of procedures") while a narrower related duty (posting/notarization/archiving) survives - the artifact treats the waived and surviving pieces as separate facts rather than collapsing "no submission required" into "no obligation."
