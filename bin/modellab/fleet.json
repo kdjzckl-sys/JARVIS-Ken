@@ -1,7 +1,7 @@
 {
   "_comment": "What each fleet seat actually needs a model FOR, and what it is pinned to today. This is the demand side of the layer; catalog.json is the supply side. `pinned` MIRRORS %LOCALAPPDATA%/hermes/profiles/<agent>/config.yaml and is refreshed by probe.mjs --sync-pins - never hand-edit it to mean something the profile does not say. jarvis-voice/config.yaml's `agents:` block is an ALLOWLIST whose provider/model fields are documentary only (see its own comment); the profile is the truth.",
   "version": 1,
-  "updated": "2026-08-30",
+  "updated": "2026-08-31",
   "families": {
     "write": "Prose a human ships without rewriting it - founder voice, no AI tells, no preamble, no hedging. The single most-used capability in the fleet.",
     "instruct": "Hard format compliance under constraint: exact counts, exact schema, output-only-what-was-asked. Every agent that writes a file with a shape depends on this, and it is the capability that most often silently fails.",
@@ -49,9 +49,9 @@
       ],
       "engine": "hermes",
       "pinned": {
-        "provider": "mistral",
-        "model": "mistral-medium-latest",
-        "key_env": "MISTRAL_API_KEY"
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "key_env": null
       },
       "note": "Multi-platform content drops. Format compliance per platform is the whole job."
     },
@@ -63,7 +63,7 @@
       "engine": "hermes",
       "pinned": {
         "provider": "mistral",
-        "model": "mistral-medium-latest",
+        "model": "mistral-medium-2604",
         "key_env": "MISTRAL_API_KEY"
       },
       "note": "Shot lists + per-shot animate specs. Structured output over a long horizon."
@@ -76,7 +76,7 @@
       "engine": "hermes",
       "pinned": {
         "provider": "gemini",
-        "model": "gemini-2.5-flash-lite",
+        "model": "gemini-3.5-flash-lite",
         "key_env": null
       },
       "note": "Live competitor ingestion. Fabrication here corrupts positioning decisions."
@@ -88,8 +88,8 @@
       ],
       "engine": "hermes",
       "pinned": {
-        "provider": "nvidia",
-        "model": "meta/llama-3.3-70b-instruct",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
         "key_env": null
       },
       "note": "Landscape + VC data points. Same fabrication risk as ferrari."
@@ -102,9 +102,9 @@
       ],
       "engine": "hermes",
       "pinned": {
-        "provider": "nvidia",
-        "model": "meta/llama-3.3-70b-instruct",
-        "key_env": null
+        "provider": "mistral",
+        "model": "magistral-medium-latest",
+        "key_env": "MISTRAL_API_KEY"
       },
       "note": "Consultant mode is quantified - reason matters as much as research."
     },
@@ -116,8 +116,8 @@
       ],
       "engine": "hermes",
       "pinned": {
-        "provider": "nvidia",
-        "model": "meta/llama-3.3-70b-instruct",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
         "key_env": null
       },
       "note": "Name + direct phone, both required, verification-gated. Restraint outranks recall."
@@ -130,9 +130,9 @@
       ],
       "engine": "hermes",
       "pinned": {
-        "provider": "nvidia",
-        "model": "meta/llama-3.3-70b-instruct",
-        "key_env": null
+        "provider": "mistral",
+        "model": "magistral-medium-latest",
+        "key_env": "MISTRAL_API_KEY"
       },
       "note": "Parses terse activity into log.csv and recomputes KPIs. Light model is plenty."
     },
@@ -143,9 +143,9 @@
       ],
       "engine": "hermes",
       "pinned": {
-        "provider": "gemini",
-        "model": "gemini-2.5-flash",
-        "key_env": null
+        "provider": "mistral",
+        "model": "mistral-medium-latest",
+        "key_env": "MISTRAL_API_KEY"
       },
       "note": "1:1 relationship messages. Voice is the product."
     },
@@ -157,7 +157,7 @@
       "engine": "hermes",
       "pinned": {
         "provider": "gemini",
-        "model": "gemini-2.5-flash",
+        "model": "gemini-3.5-flash-lite",
         "key_env": null
       },
       "note": "Primary-source research into the wiki. No-fabrication is the gate."
@@ -170,9 +170,9 @@
       ],
       "engine": "hermes",
       "pinned": {
-        "provider": "gemini",
-        "model": "gemini-2.5-flash",
-        "key_env": null
+        "provider": "mistral",
+        "model": "magistral-medium-latest",
+        "key_env": "MISTRAL_API_KEY"
       },
       "note": "Finance math with explicit assumptions. A confident wrong number is the worst output in the fleet."
     },
@@ -183,8 +183,8 @@
       ],
       "engine": "hermes",
       "pinned": {
-        "provider": "nvidia",
-        "model": "meta/llama-3.3-70b-instruct",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
         "key_env": null
       },
       "note": "Security learning briefs off primary technical sources."
@@ -197,8 +197,8 @@
       ],
       "engine": "hermes",
       "pinned": {
-        "provider": "nvidia",
-        "model": "meta/llama-3.3-70b-instruct",
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
         "key_env": null
       },
       "note": "Pre-deploy gate. THE seat where a false green is a real incident - see the false-green gate finding."
@@ -210,9 +210,9 @@
       ],
       "engine": "hermes",
       "pinned": {
-        "provider": "nvidia",
-        "model": "meta/llama-3.3-70b-instruct",
-        "key_env": null
+        "provider": "mistral",
+        "model": "magistral-medium-latest",
+        "key_env": "MISTRAL_API_KEY"
       },
       "note": "Programs training off Kenneth's real numbers; must never invent a stat he did not give."
     },
@@ -223,8 +223,8 @@
       ],
       "engine": "hermes",
       "pinned": {
-        "provider": "nvidia",
-        "model": "meta/llama-3.3-70b-instruct",
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
         "key_env": null
       },
       "note": "Habit architecture grounded in routines Kenneth actually runs."

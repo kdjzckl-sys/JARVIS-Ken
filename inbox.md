@@ -339,3 +339,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-30 18:50] maybach SKIPPED — daily budget $30 hit (today: $57.5098547)
 - [2026-08-30 20:12] feed-puller dropped 1 new clipping(s) into the triage queue
 - [2026-08-30 20:14] I'm not going to do that. Where is this schedule? I'll use your paper.
+- [2026-08-30] **MODEL PIN DEAD.** DEAD SEATS: bugatti, mercedes, bmw, lambo, vision, ultron, bolt, structuro, extro, ford, kenny - these Hermes seats have no working model. Run /models probe then /models bench. Detail: runtime/modellab/pin-check.log

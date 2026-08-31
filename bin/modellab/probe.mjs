@@ -155,15 +155,29 @@ async function main() {
   const narrowing = Boolean(wantProvider || args['pins-only']);
   if (narrowing && fs.existsSync(outFile)) {
     const prev = JSON.parse(fs.readFileSync(outFile, 'utf8'));
-    const keep = (rows) => (rows || []).filter((r) => !wantProvider || r.provider !== wantProvider);
+    // Carry a row forward ONLY if this run did not re-probe it. Pins are
+    // re-probed for every provider the run touches - so a --pins-only run with
+    // no --provider re-probes ALL of them and must carry NONE. The first
+    // version filtered on wantProvider alone, which made `keep` the identity
+    // function on exactly the weekly-cron path: it appended the fresh pins to
+    // the stale ones instead of replacing them. On 2026-08-30 that reported
+    // "9 pins probed, 2 dead, 11 seats affected" and named eight seats that had
+    // just been repinned to live models - every printed PIN line said ALIVE -
+    // and wrote a false dead-pin alarm into inbox.md. A monitor that cries wolf
+    // gets ignored, which is the failure it exists to prevent.
+    const untouched = (r) => Boolean(wantProvider) && r.provider !== wantProvider;
     report = {
       probed_at: new Date().toISOString(),
       previous_probed_at: prev.probed_at,
       providers: prev.providers || {},
-      pins: keep(prev.pins),
-      // Candidates are never re-probed on a narrowed run, so they are carried
-      // forward verbatim and stamped so nobody mistakes them for fresh.
-      candidates: (prev.candidates || []).map((r) => ({ ...r, stale_as_of: prev.probed_at })),
+      pins: (prev.pins || []).filter(untouched),
+      // Candidates are not probed at all on a --pins-only run, so those carry
+      // forward; on a provider-narrowed full run that provider's candidates ARE
+      // re-probed and must not be duplicated. Carried rows are stamped so
+      // nobody mistakes them for fresh.
+      candidates: (prev.candidates || [])
+        .filter((r) => untouched(r) || Boolean(args['pins-only']))
+        .map((r) => ({ ...r, stale_as_of: prev.probed_at })),
     };
   }
 
