@@ -11,7 +11,7 @@ from docx.oxml import OxmlElement
 
 FONT = "Garamond"
 BODY_PT = 10.5          # tuned per-variant by caller
-RIGHT_TAB = Inches(7.5)  # 8.5" page - 0.5" - 0.5"
+# right tab is derived per-instance from the live margin (see Resume.right_tab)
 
 
 def _set_font(run, size, bold=False, italic=False, smallcaps=False):
@@ -82,19 +82,29 @@ def make_numbering(doc):
 
 
 class Resume:
-    def __init__(self, body_pt=10.5, name_pt=22, head_pt=11.5):
+    def __init__(self, body_pt=10.5, name_pt=22, head_pt=11.5,
+                 vmargin=0.42, hmargin=0.55):
         self.doc = Document()
         self.body_pt, self.name_pt, self.head_pt = body_pt, name_pt, head_pt
+        self.hmargin = hmargin
+        # Vertical rhythm scales with the type size, so a refit keeps the same
+        # visual proportion instead of re-cramming at a smaller point size.
+        self.gap_section = round(body_pt * 0.72, 2)
+        self.gap_entry = round(body_pt * 0.38, 2)
         s = self.doc.sections[0]
         s.page_width, s.page_height = Inches(8.5), Inches(11)
-        s.top_margin = s.bottom_margin = Inches(0.2)
-        s.left_margin = s.right_margin = Inches(0.5)
+        s.top_margin = s.bottom_margin = Inches(vmargin)
+        s.left_margin = s.right_margin = Inches(hmargin)
         st = self.doc.styles["Normal"]
         st.font.name = FONT; st.font.size = Pt(body_pt)
         st.element.rPr.rFonts.set(qn("w:eastAsia"), FONT)
         _tight(self.doc.styles["Normal"].paragraph_format and self.doc.add_paragraph(), 0, 0)
         self.doc.paragraphs[-1]._p.getparent().remove(self.doc.paragraphs[-1]._p)
         self.num_id = make_numbering(self.doc)
+
+    @property
+    def right_tab(self):
+        return Inches(8.5 - 2 * self.hmargin)
 
     # -- blocks ------------------------------------------------------------
     def header(self, name, contact):
@@ -106,13 +116,13 @@ class Resume:
         _set_font(p2.add_run(contact), self.body_pt)
 
     def section(self, title):
-        p = self.doc.add_paragraph(); _tight(p, 5, 2)
+        p = self.doc.add_paragraph(); _tight(p, self.gap_section, 2.5)
         _set_font(p.add_run(title), self.head_pt, bold=True, smallcaps=True)
         _bottom_rule(p)
 
     def entry(self, left, right, subtitle=None):
-        p = self.doc.add_paragraph(); _tight(p, 2, 0)
-        p.paragraph_format.tab_stops.add_tab_stop(RIGHT_TAB, WD_TAB_ALIGNMENT.RIGHT)
+        p = self.doc.add_paragraph(); _tight(p, self.gap_entry, 0)
+        p.paragraph_format.tab_stops.add_tab_stop(self.right_tab, WD_TAB_ALIGNMENT.RIGHT)
         _set_font(p.add_run(left), self.body_pt, bold=True)
         if right:
             _set_font(p.add_run("\t" + right), self.body_pt, bold=True)

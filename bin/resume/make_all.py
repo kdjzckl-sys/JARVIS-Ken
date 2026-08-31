@@ -7,6 +7,17 @@ import content as C
 OUT = r"C:\Users\lionelke\Downloads\resume-2026-08"
 os.makedirs(OUT, exist_ok=True)
 
+# Type size is no longer a per-variant constant. fit.py searches for the largest
+# size each variant can carry on one page (bin/resume/fit.py); FIT_DEFAULT is only
+# the fallback for a direct `python make_all.py` run without the fitter.
+FIT_DEFAULT = 9.5
+
+
+def _r(pt):
+    """Name and header sizes ride the body size at the ratios the original used
+    (2.00x and 1.105x), so a refit rescales the whole hierarchy, not just body."""
+    return Resume(body_pt=pt, name_pt=round(pt * 2.00, 2), head_pt=round(pt * 1.105, 2))
+
 
 def education(r):
     r.section("Education")
@@ -26,10 +37,9 @@ def skills(r, technical, include_interests=True):
 
 
 # ---------------------------------------------------------------- MASTER
-def master():
-    # 9.5pt: the Finance Office entry + a two-bullet Alt. Ego pushed this to 2 pages at 10pt,
-    # spilling only the last four lines. Structure is Kenneth's call, so the size gives way.
-    r = Resume(body_pt=9.5, name_pt=19, head_pt=10.5)
+def master(pt=FIT_DEFAULT):
+    # MASTER is the densest variant — it sets the floor on type size for the set.
+    r = _r(pt)
     r.header(C.NAME, C.CONTACT)
     education(r)
     r.section("Internships & Part-Time Experience")
@@ -50,8 +60,8 @@ def master():
 
 
 # ------------------------------------------------------------ MARKETS / S&T
-def markets():
-    r = Resume(body_pt=9.5, name_pt=19, head_pt=10.5)
+def markets(pt=FIT_DEFAULT):
+    r = _r(pt)
     r.header(C.NAME, C.CONTACT)
     education(r)
     r.section("Markets & Investment Experience")
@@ -76,8 +86,8 @@ def markets():
 
 
 # --------------------------------------------------------------- IB / M&A
-def banking():
-    r = Resume(body_pt=9.5, name_pt=19, head_pt=10.5)
+def banking(pt=FIT_DEFAULT):
+    r = _r(pt)
     r.header(C.NAME, C.CONTACT)
     education(r)
     r.section("Internships & Part-Time Experience")
@@ -98,8 +108,8 @@ def banking():
 
 
 # ------------------------------------------------------- AI / FOUNDER-EDGE
-def founder():
-    r = Resume(body_pt=9.5, name_pt=19, head_pt=10.5)
+def founder(pt=FIT_DEFAULT):
+    r = _r(pt)
     r.header(C.NAME, C.CONTACT)
     education(r)
     r.section("Founded Companies")
@@ -118,6 +128,8 @@ def founder():
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - AI FOUNDER.docx"))
 
 
+VARIANTS = dict(master=master, markets=markets, banking=banking, founder=founder)
+
 if __name__ == "__main__":
-    for f in (master, markets, banking, founder):
+    for f in VARIANTS.values():
         print("wrote", f())

@@ -16,16 +16,16 @@ AUCTUS = dict(left="Auctus Systems & Ops  |  Hoboken, NJ", right="Jan 2026 – P
 AUCTUS_B = {
  "full": [
   "Founded an AI implementation consultancy for NJ/NY small and mid-market businesses, sold on a fixed build fee plus a monthly retainer; closed the first paying client out of a pipeline built entirely in-house.",
-  "Built the outbound engine end to end — sourcing, decision-maker verification, and multi-channel outreach — producing 860+ verified NJ/NY targets and advancing 169 into active outreach.",
+  "Built the outbound engine end to end — sourcing, decision-maker verification, and multi-channel outreach — producing 940+ verified NJ/NY targets and advancing 200+ into active outreach.",
   "Design LLM-assisted workflows that structure unstructured operating data and shorten decision cycles, layering onto the systems clients already run rather than replacing them.",
  ],
  "short": [
-  "Founded an AI implementation consultancy for NJ/NY small and mid-market businesses; closed the first paying client from a self-built pipeline of 860+ verified targets.",
+  "Founded an AI implementation consultancy for NJ/NY small and mid-market businesses; closed the first paying client from a self-built pipeline of 940+ verified targets.",
   "Design LLM-assisted workflows that structure unstructured operating data and shorten client decision cycles.",
  ],
  "tech": [
   "Founded an AI implementation consultancy for NJ/NY small and mid-market businesses, sold on a fixed build fee plus a monthly retainer; closed the first paying client out of a pipeline built entirely in-house.",
-  "Architected and shipped the outbound system on Next.js, Node, and Postgres — a multi-agent sourcing, verification, and routing pipeline that has produced 860+ verified targets and moved 169 into active outreach.",
+  "Architected and shipped the outbound system on Next.js, Node, and Postgres — a multi-agent sourcing, verification, and routing pipeline that has produced 940+ verified targets and moved 200+ into active outreach.",
   "Built a deterministic evidence gate that scores and filters every lead before it can be contacted, plus an intent layer that ranks the pipeline on observed buying signals rather than static firmographics.",
   "Design LLM-assisted workflows that structure unstructured operating data and shorten decision cycles, layering onto the systems clients already run.",
  ],
@@ -53,11 +53,11 @@ WOW = dict(left="WOW Brand  |  New York, NY", right="Jul 2026 – Present",
            sub="Business Development Intern — Outbound")
 WOW_B = {
  "full": [
-  "Rebuilt guest acquisition from manual prospecting into a systematic sourcing process, growing the verified pool of NY small-business owners from 61 to 960+ — every record carrying a named owner, a direct phone line, and a sourced hook.",
-  "Wrote 960+ individually researched outreach packets (invite email plus call script, each built on a specific detail about that owner's business), replacing a generic-template motion the team ran by hand.",
+  "Rebuilt guest acquisition from manual prospecting into a systematic sourcing process, growing the verified pool of NY small-business owners from 61 to 1,070+ — every record carrying a named owner, a direct phone line, and a sourced hook.",
+  "Built the packaging process behind 1,070+ individually researched outreach packets — invite email plus call script, each grounded in a specific detail about that owner's business — replacing the generic-template motion the team ran by hand.",
  ],
  "short": [
-  "Rebuilt guest acquisition from manual prospecting into a systematic process, growing the verified NY owner pool from 61 to 960+ with an individually researched outreach packet for each.",
+  "Rebuilt guest acquisition from manual prospecting into a systematic process, growing the verified NY owner pool from 61 to 1,070+, each with an individually researched outreach packet.",
  ],
 }
 
@@ -88,7 +88,7 @@ ALTEGO = dict(left="Alt. Ego  |  Hoboken, NJ", right="Jan 2026 – Present", sub
 ALTEGO_B = {
  "full": [
   "Building a consumer identity-intelligence platform organized into three product worlds — self-assessment, structured development, and community — targeting a 2026 beta.",
-  "Own product strategy, AI workflow design, and go-to-market; lead the technical architecture on a Next.js and Postgres stack with an LLM-driven personalization layer.",
+  "Own product strategy, AI workflow design, and go-to-market; architected the Node and Postgres stack and shipped a V1 web app whose LLM mentor runs a tool-calling layer that schedules focus blocks and regenerates a user's weekly plan.",
  ],
  "short": [
   "Building a consumer identity-intelligence platform (self-assessment, structured development, community) toward a 2026 beta; own product strategy, AI workflow design, and go-to-market.",
