@@ -154,3 +154,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-31 11:55] extro SKIPPED — daily budget $30 hit (today: $102.0004893)
 [2026-08-31 15:36] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-31-markets-preclose.md (turns=6, cost=$1.9177)
 [2026-08-31 15:42] extro FAILED — no brief filed (cost $12.43, turns=19, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\extro\2026-08-31T13-59-59.log)
+[2026-08-31 16:25] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-31-markets-close.md (turns=4, cost=$1.3775)
