@@ -149,3 +149,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-31 11:14] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-08-31T10-45-41.log) (turns=8, cost=$1.3484)
 - [2026-08-31 11:21] feed-puller dropped 2 new clipping(s) into the triage queue
 [2026-08-31 11:51] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-08-31-two-programmes-that-never-existed.md (turns=16, cost=$62.1691)
+[2026-08-31 11:51] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-08-31-tomo-cross-platform.md (turns=5, cost=$13.7514)
