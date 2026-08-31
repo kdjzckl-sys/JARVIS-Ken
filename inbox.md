@@ -331,7 +331,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-30 13:30] hunter SKIPPED — daily budget $30 hit (today: $47.71030995)
 [2026-08-30 13:35] extro SKIPPED — daily budget $30 hit (today: $47.71030995)
 [2026-08-30 13:40] pirate SKIPPED — daily budget $30 hit (today: $47.71030995)
-- [2026-08-30] **MODEL PIN DEAD.** DEAD SEATS: bugatti, mercedes, bmw, lambo, vision, ultron, bolt, structuro - these Hermes seats have no working model. Run /models probe then /models bench. Detail: runtime/modellab/pin-check.log
 - [2026-08-30 14:13] Okay, understood.
 [2026-08-30 18:22] rolls SKIPPED — daily budget $30 hit (today: $48.34955595)
 [2026-08-30 18:34] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-30-markets-postclose.md (turns=7, cost=$1.9532)
@@ -339,4 +338,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-30 18:50] maybach SKIPPED — daily budget $30 hit (today: $57.5098547)
 - [2026-08-30 20:12] feed-puller dropped 1 new clipping(s) into the triage queue
 - [2026-08-30 20:14] I'm not going to do that. Where is this schedule? I'll use your paper.
-- [2026-08-30] **MODEL PIN DEAD.** DEAD SEATS: bugatti, mercedes, bmw, lambo, vision, ultron, bolt, structuro, extro, ford, kenny - these Hermes seats have no working model. Run /models probe then /models bench. Detail: runtime/modellab/pin-check.log
+- [2026-08-30 21:05] **Model pins RESOLVED.** modellab proposal applied across 14 seats; GOOGLE_API_KEY bound in the hermes root .env so the 6 Gemini seats can authenticate. pin-check now reports 5 pins / 0 dead / 0 seats affected. The two earlier "MODEL PIN DEAD" lines are removed: the 14:03 one is fixed, the 20:57 one was FALSE - probe.mjs carried stale pin rows forward on a --pins-only run instead of replacing them (patched).

@@ -34,7 +34,10 @@ export interface StageCount {
   label: string;
   /** False from `replied` on: reachable and worth calling back, but not cold. */
   cold: boolean;
+  /** How many can be DIALED — and exactly what tapping this chip opens. */
   count: number;
+  /** The board's column count for the same stage — the pipeline number. */
+  total: number;
 }
 
 /** Today's calls, counted from the append-only log — identical on every device. */
@@ -70,7 +73,10 @@ export interface DialPulse {
   window: WindowState | null;
   today: CallTally | null;
   stats: PipelineStats | null;
+  /** Cold work order, dialable now. */
   dialable: number;
+  /** Cold work order as the BOARD counts it — the pipeline-side number. */
+  coldTotal: number;
   total: number;
 }
 
@@ -80,6 +86,7 @@ const EMPTY: DialPulse = {
   today: null,
   stats: null,
   dialable: 0,
+  coldTotal: 0,
   total: 0,
 };
 
@@ -110,6 +117,7 @@ export function useDialPulse(onRevisionChange?: () => void) {
           today: (data.today ?? null) as CallTally | null,
           stats: (data.stats ?? null) as PipelineStats | null,
           dialable: Number(data.dialable ?? 0),
+          coldTotal: Number(data.coldTotal ?? 0),
           total: Number(data.total ?? 0),
         });
         const rev = String(data.revision || "");

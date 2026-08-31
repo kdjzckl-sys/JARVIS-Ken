@@ -25,6 +25,35 @@
  */
 
 /**
+ * Per-stage TOTALS — the board's column counts, computed once so the handset
+ * can quote the same figure the column header shows.
+ *
+ * The rule matches the board exactly: every deal in the stage, corporate-owned
+ * offices excluded (the board hides them by default — Auctus does not sell to a
+ * branch that does not choose its own software), disqualified leads INCLUDED
+ * because the board still renders those cards, just sunk to the bottom.
+ *
+ * This is the pipeline number. It is NOT the dialable number — 302 Sourced
+ * leads have no phone at all and are bosch's queue, not a call list. Both get
+ * shown, side by side, on both surfaces; neither is allowed to stand alone and
+ * be mistaken for the other.
+ *
+ * @param {Array<object>} deals
+ * @param {{stages: Array<{key: string}>}} config
+ * @param {{includeCorporate?: boolean}} [opts]
+ * @returns {Record<string, number>} stage key -> total
+ */
+export function stageTotals(deals, config, opts = {}) {
+  const out = {};
+  for (const s of config.stages) out[s.key] = 0;
+  for (const d of deals || []) {
+    if (!opts.includeCorporate && d.segment === "corporate") continue;
+    if (d.stage in out) out[d.stage] += 1;
+  }
+  return out;
+}
+
+/**
  * @param {{deals: Array<object>}} file
  * @param {{stages: Array<{key: string, terminal?: boolean}>}} config
  * @param {string} today  YYYY-MM-DD in ET — see lib/day.mjs. Passed in, never
@@ -35,7 +64,13 @@ export function pipelineStats(file, config, today) {
   const terminal = new Set(config.stages.filter((s) => s.terminal).map((s) => s.key));
   const deals = file?.deals || [];
 
-  const open = deals.filter((d) => !terminal.has(d.stage) && !d.qual?.disqualified);
+  // Corporate is excluded here too, so `open` reconciles with the column counts
+  // the board actually renders. Without it the handset said 995 open against a
+  // board showing 978 cards, and the 31 hidden corporate offices were the whole
+  // difference — a number nobody could account for from either screen.
+  const open = deals.filter(
+    (d) => !terminal.has(d.stage) && !d.qual?.disqualified && d.segment !== "corporate",
+  );
   const hot = open.filter((d) => d.qual?.band === "hot").length;
   const warm = open.filter((d) => d.qual?.band === "warm").length;
   // A past next_touch is the strongest "do this now" signal the pipeline has,

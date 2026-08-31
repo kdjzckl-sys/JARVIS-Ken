@@ -24,7 +24,7 @@
  */
 import { readDealsWithActivity, callAttemptsById, etToday, todayCallTally } from "@/lib/deals";
 import { PIPELINES } from "@/config/pipelines";
-import { pipelineStats } from "@/lib/pipelineStats.mjs";
+import { pipelineStats, stageTotals } from "@/lib/pipelineStats.mjs";
 import { STAGE_VIEWS, buildQueue, callingWindow, pipelineKeyOrDefault } from "@/lib/dialer";
 import { readEnrichment } from "@/lib/enrichment";
 import { getVaultPath } from "@/lib/vault";
@@ -107,11 +107,28 @@ export async function GET(req: Request) {
     // a dial view that opens 451 precisely because it does not.
     const stats = pipelineStats(file, PIPELINES[key], etToday());
 
+    /**
+     * TWO numbers per stage, never one.
+     *
+     *   total = the board's column count — the pipeline
+     *   count = how many of those can actually be dialed right now
+     *
+     * They differ by 334 today and 302 of that is leads with no phone number
+     * at all (bosch's queue). Serving only one of them is what made the two
+     * screens look like they disagreed: the board said Sourced 775, the phone
+     * chip said 452, and both were right about different questions.
+     *
+     * `count` stays the number the chip OPENS — the chip-equals-rows invariant
+     * is what makes tapping trustworthy, so `total` is shown beside it, never
+     * in place of it.
+     */
+    const totals = stageTotals(file.deals, PIPELINES[key], { includeCorporate });
     const stages = STAGE_VIEWS.map((s) => ({
       key: s.key,
       label: s.label,
       cold: s.cold,
       count: counts.get(s.key) ?? 0,
+      total: totals[s.key] ?? 0,
     }));
 
     return Response.json({
@@ -123,6 +140,9 @@ export async function GET(req: Request) {
       // surface quotes. Kept distinct from `total` so the phone can show both
       // without either being mistaken for the other.
       dialable: stages.filter((s) => s.cold).reduce((n, s) => n + s.count, 0),
+      /** The board's own count for the same two cold columns — the work order's
+       *  pipeline-side number, shown next to `dialable` rather than instead. */
+      coldTotal: stages.filter((s) => s.cold).reduce((n, s) => n + s.total, 0),
       total: roster.length,
       today,
       stats,

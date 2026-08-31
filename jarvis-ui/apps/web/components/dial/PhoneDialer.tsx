@@ -53,12 +53,16 @@ const PAGE = 60;
 function StageChip({
   label,
   count,
+  total,
   active,
   onTap,
   tone,
 }: {
   label: string;
+  /** Dialable now — and exactly what tapping opens. */
   count: number;
+  /** The board's column count. Shown beside `count`, never instead of it. */
+  total?: number;
   active: boolean;
   onTap: () => void;
   tone: "cold" | "warm";
@@ -82,7 +86,21 @@ function StageChip({
       aria-pressed={active}
       className={`${base} ${look}`}
     >
-      {label} <span className="tabular-nums opacity-70">{count}</span>
+      {label}{" "}
+      {/*
+        TWO numbers, in the order they answer questions: the pipeline count is
+        what the board shows for this column, the ✆ count is how many of those
+        can be dialed right now — and the ✆ count is what tapping opens.
+
+        They differ by 334 across the work order, and 302 of that is leads with
+        no phone number at all. Showing only the dialable one made the phone
+        look like it was under-reporting the pipeline; showing only the board
+        one would make the chip lie about what it opens.
+      */}
+      <span className="tabular-nums opacity-70">{total ?? count}</span>
+      {total !== undefined && total !== count && (
+        <span className="tabular-nums text-emerald-300/80"> · {count} ✆</span>
+      )}
     </button>
   );
 }
@@ -340,6 +358,7 @@ export default function PhoneDialer() {
           <StageChip
             label="Work order"
             count={coldTotal}
+            total={pulse.coldTotal || undefined}
             active={stage === null}
             onTap={() => setStage(null)}
             tone="cold"
@@ -349,6 +368,7 @@ export default function PhoneDialer() {
               key={s.key}
               label={s.label}
               count={s.count}
+              total={s.total}
               active={stage === s.key}
               onTap={() => setStage(s.key)}
               tone={s.cold ? "cold" : "warm"}

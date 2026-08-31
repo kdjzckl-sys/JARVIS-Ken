@@ -25,11 +25,19 @@ export interface PipelineStats {
  */
 export interface StatLead {
   stage?: string;
+  /** Derived on read (lib/segment.ts) — `corporate` is hidden by both surfaces. */
+  segment?: string;
   next_touch?: string;
   priority?: string | null;
   acv?: number | null;
   qual?: { disqualified?: boolean; band?: string } | null;
 }
+
+export declare function stageTotals(
+  deals: StatLead[],
+  config: { stages: ReadonlyArray<{ key: string }> },
+  opts?: { includeCorporate?: boolean },
+): Record<string, number>;
 
 export declare function pipelineStats(
   file: { deals: StatLead[] },
