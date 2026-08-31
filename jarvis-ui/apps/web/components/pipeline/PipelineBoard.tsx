@@ -15,6 +15,7 @@ import {
 // no longer imported here because the comparator owns that tier now — importing
 // it back is how the two orders would start to drift again.
 import { sortLeads } from "@/lib/leadOrder.mjs";
+import { fmtMoney } from "@/lib/pipelineStats.mjs";
 
 /** Does a lead's verdict match the active channel filter? spark = the follow-up flag. */
 function matchesChannel(verdict: LeadVerdict | undefined, filter: OutboundChannelKey): boolean {
@@ -260,7 +261,7 @@ export function PipelineBoard({
                     {dialable} dialable
                   </span>
                 ) : null}
-                {acvSum > 0 ? ` · $${(acvSum / 1000).toFixed(acvSum >= 10000 ? 0 : 1)}k` : ""}
+                {acvSum > 0 ? ` · ${fmtMoney(acvSum)}` : ""}
               </span>
             </div>
             <div

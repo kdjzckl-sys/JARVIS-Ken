@@ -21,44 +21,45 @@ which outranks the syllabi — the BITM syllabus prints no meeting time or room 
 |---|---|---|---|---|
 | ECON1403-AF Principles of Economics II | TR 12:30–1:45 | FH-2 | Bataille | ✅ |
 | BITM2701-AM Intro to IT Management | TR 2:00–3:15 | JH-141 | Shim | ✅ |
-| **MATH1511 Calculus I** | **unknown** | **unknown** | **unknown** | ❌ |
+| **MATH1511?** Calculus (level unconfirmed) | MWF 11:00–12:15 | CH-62 | Kahl | ❌ |
 | PHIL1125-NC Business Ethics | T 5:00–7:30 pm | FH-108 | Wagnon | ❌ |
 | PHYS1001-BB Intro to Physical Science | MW 2:00–3:15 | CH-65 | Wang | ❌ |
 
-100 class meetings across the four known courses. **Three syllabi are missing** and **one course
-isn't registered yet**, so the calendar is materially incomplete — it reads far emptier than the
-semester actually is.
+144 class meetings. **Three syllabi are missing** and **the Calculus enrollment is not on file with
+the registrar**, so the calendar is still materially incomplete on the graded side.
 
-## ⚠ MATH1511 is not on this calendar
+## ⚠ Two open problems on the Calculus seat
 
-Kenneth is swapping **MATH2511 Calculus III → MATH1511 Calculus I**, and as of 2026-08-30 the
-registrar hasn't processed it: PirateNet still shows the 2511 row and Canvas has no 1511 section.
+**1. The enrollment isn't processed.** Kenneth is swapping out MATH2511 Calculus III. The meeting
+blocks below are on the calendar from his own section listing — but showing up is not the same as
+being registered. **Add/Drop closes Tue 2026-09-08**, eight days after classes start. Past that date,
+the schedule on file is the schedule he keeps.
 
-Nothing from the old row carries over. A different course means a different section, so
-`MWF 11:00–12:15 / CH-64 / Luttrell` is **void** — it is preserved in `courses.json` under
-`_superseded` for audit only and is deliberately not emitted to the .ics. Its old final-slot
-candidates are void with it.
+**2. The course code is contradictory and nobody has resolved it.** He first said "MATH 1511 instead
+of 2511," then called this section "the Calc 2 times." At Seton Hall 1511 is Calculus I; Calculus II
+is a different number. Both cannot be true, and *the number is what he has to register under.*
+Registering for the wrong course is not fixable after Sep 8. The calendar deliberately reads
+`MATH1511 — Calculus (code/level UNCONFIRMED)` so the question stays visible three times a week
+until it's settled.
 
-That means **Monday, Wednesday and Friday are currently unknown territory.** As it stands, Friday
-has no class at all and Mon/Wed have only Physics at 2:00 — but that will change the moment 1511
-lands, and it could collide with Physics or push into a fifth evening.
+The meeting data itself is not in doubt: Kahl, MWF 11:00–12:15, Corrigan Hall 62. Note this is a
+genuinely different section from the old 2511 row — different instructor (Kahl vs Luttrell), different
+room (CH-62 vs CH-64) — that merely happens to sit in the same MWF 11:00 slot. The old row is kept in
+`courses.json` under `_superseded` for audit and is not emitted.
 
-**Add/Drop closes Tue 2026-09-08.** Classes start Aug 31. If the swap hasn't processed by the 8th,
-the schedule on file is the schedule you keep — registered for Calculus III, attending Calculus I,
-graded correctly in neither. That deadline outranks everything else in this folder.
-
-## Weekly shape (four known courses)
+## Weekly shape
 
 ```
-Mon   14:00–15:15 PHYS1001                                    + MATH1511 ??
-Tue   12:30–13:45 ECON1403   14:00–15:15 BITM2701   17:00–19:30 PHIL1125  + MATH1511 ??
-Wed   14:00–15:15 PHYS1001                                    + MATH1511 ??
-Thu   12:30–13:45 ECON1403   14:00–15:15 BITM2701             + MATH1511 ??
-Fri   (nothing known)                                         + MATH1511 ??
+Mon   11:00–12:15 MATH(CH-62)   14:00–15:15 PHYS1001 (CH-65)
+Tue   12:30–13:45 ECON1403(FH-2)   14:00–15:15 BITM2701(JH-141)   17:00–19:30 PHIL1125(FH-108)
+Wed   11:00–12:15 MATH(CH-62)   14:00–15:15 PHYS1001 (CH-65)
+Thu   12:30–13:45 ECON1403(FH-2)   14:00–15:15 BITM2701(JH-141)
+Fri   11:00–12:15 MATH(CH-62)
 ```
 
-No time collisions among the four known courses. Tuesday is the long day: 12:30 straight through
-7:30 pm, with a 15-minute hop from Fahy to Jubilee at 1:45 and a 1h45 gap before Business Ethics.
+**No time collisions anywhere.** Mon/Wed have a 1h45 gap between Calculus and Physics. Tuesday is the
+long day: 12:30 straight through 7:30 pm, with a 15-minute Fahy→Jubilee hop at 1:45 and a 1h45 gap
+before Business Ethics. Friday is a single 11:00 class.
 
 ## Registrar frame (confirmed)
 
@@ -94,24 +95,25 @@ appears in all three. So most of these finals have more than one live slot.
 | BITM2701 | Tue Dec 22, 8:00–10:00 am **or** 2:30–4:30 pm | Date certain, period open |
 | ECON1403 | Wed Dec 16 12:20–2:20 **or** Fri Dec 18 8:00–10:00 | Two live |
 | PHYS1001 | Thu Dec 17 8:00–10:00 **or** Fri Dec 18 2:30–4:30 | Two live |
-| MATH1511 | — | **Underivable.** The slot depends on start time × meeting weekday, and both are unknown until the swap lands. |
+| MATH (Kahl) | Tue Dec 22 10:10–12:10 (Mon row, primary) **or** Mon Dec 21 8:00–10:00 (Wed row) **or** Thu Dec 17 2:30–4:30 (Fri row) | Three live — MWF sits in all three grids |
 
-**Tue Dec 22 already carries two of the four known finals** — BITM and PHIL — and MATH1511 can still
-land there once it exists. PHIL 5:00–7:00 pm is nailed down; BITM's date is certain and only its
-period is open. Fri Dec 18 can carry two as well (ECON + PHYS).
+**Tue Dec 22 can carry three of your five finals** — BITM, MATH and PHIL. Worst arrangement:
+8:00–10:00, 10:10–12:10, then 5:00–7:00 pm. Nothing overlaps in any combination, but that is a
+14-hour day with three exams in it. Fri Dec 18 can carry two (ECON + PHYS), and Thu Dec 17 two
+(PHYS + MATH).
 
-Your earliest possible departure is **Dec 22** regardless of how the ambiguity resolves, because
-PHIL is confirmed on that date. That single fact settles travel planning — the rest of the
-uncertainty only changes how crowded the preceding week is, not when you can leave.
+Your earliest possible departure is **Dec 22** regardless of how anything else resolves, because
+PHIL is confirmed on that date. That settles travel planning now — the remaining uncertainty only
+changes how crowded the week before it is, not when you can leave.
 
 ## Open gaps
 
-1. **MATH1511 registration is not processed** — no meeting pattern, room, instructor, syllabus or
-   final slot. Add/Drop closes Tue Sep 8. This is the top item on the list.
-2. **Three syllabi missing** — MATH1511, PHIL1125, PHYS1001. No graded dates, weights, or policies.
+1. **The Calculus course code is unconfirmed (1511 vs "Calc 2") and the enrollment is not on file.**
+   Add/Drop closes Tue Sep 8. Both halves have to be right before that date. Top of the list.
+2. **Three syllabi missing** — Calculus, PHIL1125, PHYS1001. No graded dates, weights, or policies.
    Drop them in `Downloads/` and they slot into `courses.json` the same way the other two did.
-3. **Four of five known final slots are unconfirmed.** Ask each instructor in week 1; it's a one-line
-   email and it's cheap leverage.
+3. **Five of six final slots are unconfirmed.** Ask each instructor in week 1; it's a one-line email
+   and it's cheap leverage. Kahl's answer matters most — it decides whether Dec 22 holds three exams.
 4. **BITM Exams 1 and 2** are week-6 and week-10 all-day spans (weeks of Oct 5 and Nov 2), placed by
    calendar week. The syllabus prints no dates and calls its own pace "temporary." Confirm on Canvas.
 5. **No due *time* is printed anywhere.** "Due Sunday Nov 8" gets 23:59 local as an assumption.

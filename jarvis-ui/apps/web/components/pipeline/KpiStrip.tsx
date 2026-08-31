@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { LAMBO_COLOR, BLOCKED_COLOR } from "./channels";
+import { fmtMoney } from "@/lib/pipelineStats.mjs";
 
 export interface KpiData {
   openDeals: number;
@@ -13,7 +14,9 @@ export interface KpiData {
 }
 
 const fmtInt = (n: number) => Math.round(n).toLocaleString();
-const fmtAcv = (n: number) => (!n ? "$0" : n >= 1000 ? `$${Math.round(n / 1000)}k` : `$${Math.round(n)}`);
+// Money formatting is shared with the handset and the board columns — see
+// fmtMoney in lib/pipelineStats.mjs for why it is not defined locally.
+const fmtAcv = fmtMoney;
 
 /** Animate a number from its previous value to the new one; instant under
  *  prefers-reduced-motion. Cubic ease-out over ~450ms. */
