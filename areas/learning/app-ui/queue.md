@@ -8,14 +8,9 @@
 
 ## P0 — a mis-tap here is destructive, not annoying
 
-The accountability board's action row. `Withdraw` (66×**17**) sits beside
-`Submit proof` (84×**17**), and the commitment checkbox is **15×15**. These
-actions mean opposite things and the targets are a third of the 48px floor
-against a 10–14mm finger pad. Fix this one first not because it is the smallest
-but because it is the only place in the app where the wrong tap **destroys
-state the user earned**. Raise the hit area without changing the ink — padding,
-not font size — and keep the compact board's visual density, which was a
-deliberate choice.
+# The accountability board's action row.  [done 2026-08-30 - `Complete` and `Miss` were adjacent 17px buttons and `Miss` was the NARROWEST control at 38px. A false `Miss` lands in computeUserStanding()'s reliability axis, weight 0.30, the heaviest - it corrupts a score he earned, it does not merely annoy. All three actions 48px with 12px separating affirmative from destructive (spacing as a SAFETY control). First attempt passed every target and was still wrong: it squeezed the commitment TEXT to 3 lines, content losing to controls. Wrapping the actions onto their own full-width line on phone restored one line of text and a 97px row vs 96px before - the density argument for tiny buttons was never real, the row was already 96px tall. ALSO FOUND: the file already had a 44px touch-target pass citing "iOS HIG + Android Material minimum: 44x44px" - wrong about Material (48dp), and sitting LATER in the sheet so it won on source order and made a new 48px rule look broken. One block decides the floor now.]
+
+# The remaining 34.  [done 2026-08-30 - 36 flagged -> 0 real defects across 21 screens, zero JS errors. Includes the Roll's own scope tabs, shipped the same day by the session that wrote the rule. The hobby check-in button had NO class and inline styles, so no stylesheet rule could reach it - it has one now. Small affordances (checkbox, close button) keep their visual size and get a transparent 48px `::before` hit area instead.]
 
 ## P1 — the WebView traps, which desktop cannot show you
 
@@ -35,11 +30,14 @@ does the field stay visible, does the submit button stay reachable, does the
 page scroll or resize. This is an on-device item; an emulator is acceptable here
 because it is a layout question, not a performance one.
 
-The remaining 34 undersized targets, ranked by consequence rather than by size.
-Full list from `touch-target-audit.js` → `auditAllScreens()`; re-run it rather
-than trusting the numbers in `state.md`, which are a snapshot. **Includes the
-Roll's own scope tabs (78×28), shipped 2026-08-30 by the same session that wrote
-the 48px rule** — fix those with the batch, not specially.
+Re-run the audit after ANY control-sizing change, with `auditAllScreens()` from
+`touch-target-audit.js` v2.1 — not the numbers in `state.md`, which are a
+snapshot. Two tool behaviours to know before reading its output: a control can
+legitimately PASS with a small box and an expanded hit area (`ok (hit area
+expanded)`), and `UNKNOWN` means the probe could not place the element on
+screen — it is never a pass. The clipped-text companion check reports any
+hit-expanded control as clipped, because an absolutely-positioned `::before`
+inflates `scrollWidth`; that is a known false positive.
 
 ## P2 — conventions this app has not decided
 

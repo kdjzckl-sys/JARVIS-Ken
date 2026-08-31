@@ -80,3 +80,80 @@ Sources: [capacitor-community/safe-area](https://github.com/capacitor-community/
 [Android Developers — window insets in WebView](https://developer.android.com/develop/ui/views/layout/webapps/understand-window-insets) ·
 [Material Design 3 — accessibility structure](https://m3.material.io/foundations/designing/structure) ·
 [LogRocket — accessible touch target sizes](https://blog.logrocket.com/ux-design/all-accessible-touch-target-sizes/)
+
+
+## 2026-08-30 (later) — 36 under the floor to 0, and the tool was wrong twice
+
+Fixed the whole audit, ranked by consequence. Also had to fix the **audit tool**,
+which was wrong in both directions — the more useful half of the session.
+
+### The board, because a mis-tap there is destructive
+
+`Complete` and `Miss` were adjacent **17px-tall** buttons, and `Miss` was the
+**narrowest control on the surface at 38px wide**. Those write opposite
+outcomes, and a false `Miss` lands in `computeUserStanding()`'s **reliability**
+axis — weight **0.30**, the heaviest — plus recovery. A slip there does not
+annoy the user, **it corrupts a score he earned.** That is the finding; the
+pixel count is just how it was found.
+
+All three actions are 48px now, with **12px separating the affirmative from the
+destructive** — spacing as a safety control, not a rhythm choice.
+
+**The first attempt was wrong and the measurement said so.** Giving the buttons
+real height squeezed the commitment **text** into a 3-line column: the content
+losing to the controls, which is the wrong trade even though every target
+passed. Wrapping the action group onto its own full-width line on phone gives
+the text back one line and the row back its original height. **97px now vs 96px
+before — the density argument for tiny buttons was never real.** The row was
+already 96px tall; there was room the whole time.
+
+### There were already TWO floors, and the older one was winning
+
+The file contained a prior touch-target pass — `/* 5. Touch targets — iOS HIG +
+Android Material minimum: 44×44px */` — setting **44**. Two problems:
+
+1. **The premise is wrong.** 44pt is the iOS figure alone; Material 3 is 48dp.
+2. **It sits later in the sheet**, so at equal specificity it won on source
+   order and quietly held everything at 44 — which is why a newly added 48px
+   rule appeared not to work at all.
+
+Corrected in place and consolidated: **one block decides the floor.** Same
+principle as the accent tokens earlier today, learned the same way. *A second
+opinion about a floor is worse than either opinion.*
+
+### The tool was wrong in both directions
+
+**Too strict.** v1 measured `getBoundingClientRect()` alone, so a control with a
+small visible box and a large hit area — the correct shape for a small
+affordance, via a transparent `::before` — was reported as a defect forever.
+That is how a tool trains people to ignore it. v2 probes the **effective** hit
+area with `elementFromPoint`, walking outward from the centre, and reports box
+and hit separately.
+
+**Too loose.** v2 then flagged the Field Map's close button as `COVERED` —
+unreachable. It is not: the panel is **shut**. `.field-detail` hides with
+`opacity: 0; pointer-events: none` rather than `display: none`, so it stays in
+layout and `offsetParent` is truthy. **Three different visibility tests exist
+and they are not interchangeable** — `offsetParent` is *layout*, opacity and
+visibility are *paint*, `pointer-events` is *interaction*. A touch-target audit
+cares about the third. v2.1 skips anything inside a non-interactive ancestor.
+
+**And `elementFromPoint` works in viewport coordinates**, so an off-screen
+element returns `null` — which reads exactly like "covered by something." That
+cost the most time today: it made a working checkbox fix look completely broken,
+including at its own centre. Every probe now scrolls the element into view and
+reports `UNKNOWN` rather than a pass when it cannot place it.
+
+### Result
+
+**36 flagged → 0 real defects**, 21 screens, zero JS errors. One `UNKNOWN`
+remains (`.commitment-checkbox`, whose auto-scroll fails inside its container);
+verified by hand — ±20px in all four directions resolves to the checkbox, ±30
+hands off correctly to its neighbours.
+
+**Known false positive, do not chase it:** the clipped-text check reports
+`field-detail-close` and `commitment-checkbox`. An absolutely-positioned
+`::before` larger than its parent inflates `scrollWidth`, so a hit-expanded
+control always trips a `scrollWidth > clientWidth` test.
+
+Evidence: `evidence/2026-08-30-board-touch-targets.png`.

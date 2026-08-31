@@ -46,10 +46,28 @@ actually is.
 
 Audit with `areas/learning/app-ui/touch-target-audit.js`:
 
-- `auditAllScreens()` — drives every world/sub-screen. **Use this one.** Apps
-  that keep hidden sub-screens in the DOM under-report ~5x on a single screen.
+- `await auditAllScreens()` — drives every world/sub-screen. **Use this one.**
+  Apps that keep hidden sub-screens in the DOM under-report ~5x on a single
+  screen.
 - `coveredTargets()` — a target can be a perfect 48px and still be unreachable
   because something `position: fixed` sits on top of it.
+
+**Reading its output.** A control can legitimately pass with a *small box and a
+large hit area* — a transparent `::before` is the right way to give a small
+affordance a real target, and the audit reports that as `ok (hit area
+expanded)`. `UNKNOWN` means the probe could not place the element on screen; it
+is **never** a pass. And the clipped-text check flags every hit-expanded control,
+because an absolutely-positioned `::before` inflates `scrollWidth` — a known
+false positive, do not chase it.
+
+**Before adding a floor, search for an existing one.** This app already had a
+44px pass whose comment misquoted Material as 44dp, sitting later in the sheet
+so it beat a newer 48px rule on source order and made it look broken. *A second
+opinion about a floor is worse than either opinion.*
+
+**Raising a target can break the layout around it.** Giving the accountability
+board real hit areas first squeezed the commitment text into a 3-line column —
+every target passed and the screen got worse. Check what lost the space.
 
 **Rank fixes by consequence, not by size.** Two 17px buttons meaning opposite
 things ("Withdraw" beside "Submit proof") is a real defect. A small decorative
@@ -81,6 +99,13 @@ at a render instead of measuring a rect. Use `getBoundingClientRect`, and:
   reports the right width and the wrong wrap. Drive the app's own navigation.
 - **Read in a later frame.** A measurement taken in the same synchronous tick as
   the DOM write can report stale geometry. Use a double `requestAnimationFrame`.
+- **Three visibility tests exist and are not interchangeable:** `offsetParent`
+  is *layout*, opacity/visibility is *paint*, `pointer-events` is *interaction*.
+  A panel hidden with `opacity: 0; pointer-events: none` is still in layout, so
+  an audit keyed on `offsetParent` alone will report its controls as broken.
+- **`elementFromPoint` is viewport-relative**, so an off-screen element returns
+  `null` — indistinguishable from "covered by something". Scroll first, and
+  report *unknown* rather than a verdict when you could not place it.
 - **Check a tool's UNIT before quoting its number.** A probe that counts CSS
   properties is not counting elements — the same audit overstated a defect ~9x
   that way.
