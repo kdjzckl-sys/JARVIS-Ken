@@ -4,11 +4,15 @@ Four one-page resume variants, generated from one content file. **Edit `content.
 regenerate — never hand-edit a `.docx`**, or the four variants fork silently.
 
 ```bash
-C:/Users/lionelke/AppData/Local/Python/bin/python.exe bin/resume/make_all.py
+C:/Users/lionelke/AppData/Local/Python/bin/python.exe bin/resume/fit.py
 ```
 
-Output → `C:\Users\lionelke\Downloads\resume-2026-08\` (four `.docx`; PDFs are a separate
-Word-COM export step, below).
+`fit.py` is the entry point: it sizes each variant, builds the `.docx`, exports the PDF via
+Word COM, and reports the bottom slack. `make_all.py` alone still works but builds every
+variant at the `FIT_DEFAULT` fallback size, which is not what any of them should ship at.
+
+Output → `C:\Users\lionelke\Downloads\resume-2026-08\` (four `.docx` plus the matching PDFs,
+both written by `fit.py`).
 
 | Variant | Leads with | Use for |
 |---|---|---|
@@ -20,31 +24,48 @@ Word-COM export step, below).
 ## Rules
 
 - **No fabrication** (`areas/career/ROLE-SPEC.md`). Every number traces to a repo file:
-  - `areas/auctus/lambo/deals.json` → 860 sourced / 169 contacted / 1 won
-  - `areas/internships/wow-brand/` → 964 leads, 963 outreach packets
+  - `areas/auctus/lambo/deals.json` → 942 bmw-lane verified / 203 past `sourced` / 1 won
+    (1,009 rows total, but 67 carry the `enterprise:` source prefix and are a
+    separate pipeline — do not roll them into the outbound number)
+  - `areas/internships/wow-brand/leads.csv` → 1,073 leads, 1,073 outreach packets
+  - **These drift.** Re-count them before every regeneration; as of 2026-08-31 the
+    shipped resumes said 860/169/960+, which were the 2026-08-27 figures.
   - Acquisition Network 150+/70+ carried verbatim from Kenneth's own prior resume
 - **Do not** source WOW bullets from `areas/internships/lambo/log.csv` — that D2D funnel log is
   empty, so any doors/conversations/closes number would be invented.
 - Python here is `C:\Users\lionelke\AppData\Local\Python\bin\python.exe`. The bare `python` on
   PATH is the Hermes venv and has no pip. Needs `python-docx` (and `pypdfium2` to preview).
 
-## Verify before shipping
+## Type size is fitted, not chosen
 
-Page count and PDF export, via Word COM:
+Every variant used to be hardcoded to 9.5pt, because MASTER — the densest one — needed 9.5pt
+to hold a page. The other three inherited that squeeze and then left 1.2"–1.7" of dead white
+at the bottom: small type *and* a half-empty page. `fit.py` scans down from 11pt and takes the
+largest size that still holds one page, per variant.
 
-```powershell
-$w = New-Object -ComObject Word.Application; $w.Visible = $false
-foreach ($f in Get-ChildItem "C:\Users\lionelke\Downloads\resume-2026-08\*.docx") {
-  $d = $w.Documents.Open($f.FullName, $false, $true)
-  Write-Output ("{0} | pages={1}" -f $f.Name, $d.ComputeStatistics(2))
-  $d.SaveAs([ref]($f.FullName -replace '\.docx$','.pdf'), [ref]17); $d.Close(0)
-}
-$w.Quit()
-```
+| Variant | Size | Bottom slack |
+|---|---|---|
+| MASTER | 9.25pt | 0.35" |
+| MARKETS S&T | 9.75pt | 0.53" |
+| IB M&A | 9.25pt | 0.92" |
+| AI FOUNDER | 9.75pt | 0.44" |
 
-**Then actually look at it** — rasterize with `pypdfium2` and read the image. Two render defects
-got past text-level checks: a Symbol-font bullet that displayed as a hollow box, and Projects
-bullets that visually nested under the preceding Leadership entry as if they were its work.
+Two things the fitter taught us, both worth not re-deriving:
+
+- **Margins between 0.30" and 0.40" are free.** MASTER caps at 9.25pt across that whole range —
+  its limit is an indivisible page-break block, not continuous vertical space. So the page takes
+  the generous end (0.35" top/bottom, up from 0.2", which ran text to the physical page edge).
+- **Slack over ~0.9" at the fitted size is a content signal, not a size one.** IB M&A is the
+  one that reads thin; it wants another bullet, not a bigger font. `fit.py` prints a NOTE when a
+  variant leaves over an inch at the 11pt ceiling.
+
+Page count comes from Word COM; the fill number comes from *rasterizing the PDF and measuring
+where the ink stops*, because a text-level check cannot tell you a page looks half empty.
+
+**Then actually look at it** — rasterize with `pypdfium2` and read the image. Three render
+defects have now gotten past text-level checks: a Symbol-font bullet that displayed as a hollow
+box, Projects bullets that visually nested under the preceding Leadership entry, and a page
+that passed every check while sitting 1.7" short of the bottom margin.
 
 ## ATS text-layer check — `ats_check.py`
 

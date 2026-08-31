@@ -83,7 +83,7 @@ def make_numbering(doc):
 
 class Resume:
     def __init__(self, body_pt=10.5, name_pt=22, head_pt=11.5,
-                 vmargin=0.42, hmargin=0.55):
+                 vmargin=0.35, hmargin=0.50):
         self.doc = Document()
         self.body_pt, self.name_pt, self.head_pt = body_pt, name_pt, head_pt
         self.hmargin = hmargin
@@ -93,6 +93,9 @@ class Resume:
         self.gap_entry = round(body_pt * 0.38, 2)
         s = self.doc.sections[0]
         s.page_width, s.page_height = Inches(8.5), Inches(11)
+        # 0.2" top/bottom ran the text to the physical page edge. 0.35" is the
+        # widest that costs nothing: MASTER caps at 9.25pt anywhere in 0.30-0.40,
+        # because its limit is a page-break block, not continuous vertical space.
         s.top_margin = s.bottom_margin = Inches(vmargin)
         s.left_margin = s.right_margin = Inches(hmargin)
         st = self.doc.styles["Normal"]
