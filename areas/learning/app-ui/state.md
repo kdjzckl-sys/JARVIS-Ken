@@ -157,3 +157,32 @@ hands off correctly to its neighbours.
 control always trips a `scrollWidth > clientWidth` test.
 
 Evidence: `evidence/2026-08-30-board-touch-targets.png`.
+
+## 2026-08-30 (third) — hover on touch: one half empty, one half real
+
+**Hover-only REVEALS: verified empty.** Scanned every rule pair where a base
+selector sets `opacity <= 0.35` and its `:hover` raises it. Exactly one match —
+`.world-portal::before`, the decorative radial glow behind a world portal. The
+portal itself is fully visible; only the glow is hover-gated. Nothing is
+*unreachable* on a phone because it hides behind hover. The queue item assumed
+a problem that is not there, which is worth recording as a result rather than
+quietly dropping.
+
+**Sticky hover: real, and completely unguarded.** There are **73 `:hover` rules
+in the file and not one hover-capability query** — `grep -c "hover: hover"`
+returned **0**. On a touch device `:hover` applies on tap and *stays* applied
+until you tap something else, so a card you tapped sits visibly displaced
+afterwards. That reads as a rendering bug, not as a hover state.
+
+Colour and border hovers sticking are barely perceptible; the ones that **move
+things** are the visible defect. Eleven rules change `transform` or `box-shadow`
+on a real element (pseudo-element glows excluded — they cannot look stuck, they
+just look lit). Those are neutralised under `@media (hover: none)`.
+
+**`hover: none` rather than `pointer: coarse`, deliberately.** A device can have
+a coarse pointer *and* real hover — a TV remote, some stylus setups — and a
+laptop with a touchscreen has both, where keeping hover is correct. The query
+that means "cannot hover" is the one that means "phone".
+
+Verified: the guard resolves at runtime as `(hover: none)` over 13 selectors,
+21 screens walked, zero JS errors.

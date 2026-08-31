@@ -233,7 +233,14 @@ function finishTier() {
   sampling = false;
   const s = fps.slice().sort((a,b)=>a-b);
   const mean = fps.reduce((a,b)=>a+b,0) / fps.length;
-  const p95 = s[Math.floor(s.length * 0.05)];      // 5th percentile = worst frames
+  // MEAN OF THE WORST 5%, not the value AT the 5% boundary. The boundary index
+  // lands just past the bad frames and reports a number better than the mean --
+  // caught by feeding this function 15 samples at 34fps and 285 at 59.5, where
+  // it cheerfully returned 59.5 as "worst". An instrument that flatters the
+  // result is worse than no instrument, and a synthetic input is how you find
+  // out before a device run you cannot repeat.
+  const tailN = Math.max(1, Math.round(s.length * 0.05));
+  const p95 = s.slice(0, tailN).reduce((a,b)=>a+b,0) / tailN;
   R.fps[tier] = { meanFps: +mean.toFixed(1), worst5pctFps: +p95.toFixed(1), longTasks, samples: fps.length };
   document.getElementById('t-fps').innerHTML = '';
   row('t-fps','Tier', tier);

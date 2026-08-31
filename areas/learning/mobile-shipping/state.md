@@ -103,3 +103,72 @@ Connect record, the four Codemagic secrets, Play Console — cannot be read from
 this box and gate everything else. A green repo is not a shippable app, and
 guessing at account state would be exactly the fabrication CLAUDE.md §3 rule 10
 forbids.
+
+
+## 2026-08-30 (later) — the config P0s, and an instrument for the session I cannot run
+
+### Fixed, both P0s
+
+**Pinned the Xcode toolchain.** `xcode: latest` → `26.4` in both workflows.
+Apple has required an Xcode 26 / iOS 26 SDK build for every submission since
+2026-04-28, so that line sits under a **submission gate** — and a floating alias
+there lets a Codemagic-side bump change the build with no commit on this side,
+failing remotely on a 500-minute monthly budget. A pinned toolchain one version
+stale fails *loudly at submission*, which is strictly better. Codemagic resolves
+patch precision, so `26.4` tracks 26.4.x; their default was 26.4.x on this date.
+
+**Fixed the runbook step and dated the checklist.** Step 6 said to add
+`altego://auth/callback` to **Supabase → Redirect URLs**. Alt. Ego left Supabase
+on 2026-08-17. Rewritten to say what actually has to be true — the scheme is
+registered in the iOS project, and whatever issues the magic link emits the
+custom scheme for a native build, because a packaged app's origin is
+`capacitor://localhost` and cannot be clicked from an email. The checklist now
+carries `verified: 2026-08-30`.
+
+### The finding I did not expect
+
+**Every commit made today is on a local branch with no upstream.**
+`deploy/altego-backend-render`, **12 commits ahead of `main`, zero pushed.**
+Codemagic triggers only on a push to `main`, so none of today's work is visible
+to any build, any deploy, or anyone else.
+
+This is the mirror of the trap already recorded for the Auctus portal — there,
+*deploys ship the working directory, so an unmerged branch is a prod risk*. Here
+it is the opposite failure with the same root: **the branch and the pipeline
+disagree about where work lives.** Left alone deliberately; merging and pushing
+is outward-facing and Kenneth's call, and pushing to `main` also spends a build
+minute by design.
+
+The trigger itself is correctly scoped (`main` only) and I have annotated it
+with what it costs, since widening it to feature branches would spend the
+month's budget on work-in-progress.
+
+### The instrument: `device-probe.html`
+
+Three items are blocked on hardware. Without an instrument, that session is
+exploratory fumbling on a borrowed phone. This answers all three in one run and
+emits copyable JSON: engine + Chromium/WebKit version, the four safe-area
+insets, a keyboard test driven off `visualViewport`, the capability set, and a
+three-tier frame-rate harness (plain / parallax / grain).
+
+Two things designed in from what this lane has already paid for:
+
+- **`viewport-fit=cover` is on the meta tag**, and the comment says why: without
+  it `env(safe-area-inset-*)` is zero on *every* device, correctly — so probing
+  insets on a page that has not opted into the full screen measures the meta
+  tag, not the WebView.
+- **Sampling opens on the first scroll, never on page load.** The depth-stack
+  harness returned "do NOT ship" on a 59fps run by counting load-time long
+  tasks; a verdict that never changes is not a measurement.
+
+**And the probe had a real bug, caught by testing it before trusting it.**
+`worst5pctFps` took the value *at* the 5% boundary index — which lands just past
+the bad frames. Fed 15 samples at 34fps and 285 at 59.5, it reported **59.5 as
+the "worst" against a mean of 58.2**: an instrument that flatters the result.
+Now it takes the **mean of the worst 5%**. Verified against three synthetic
+cases — mixed (58.2 mean / 34 worst), uniformly smooth (60/60), uniformly bad
+(28/28). **A synthetic input is how you find this before a device run you
+cannot repeat.**
+
+Also added a sampling progress readout: this gets run once, on a borrowed
+phone, by someone who will not sit through an ambiguous pause.

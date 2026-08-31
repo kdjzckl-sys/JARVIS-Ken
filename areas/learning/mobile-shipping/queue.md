@@ -16,22 +16,22 @@ everything else, and a green repo means nothing without them. **Answer these
 before spending a single build minute.** This is a Kenneth-hands item, not an
 agent item.
 
-Pin the Xcode version in `codemagic.yaml`. It is `xcode: latest` — a floating
-pin under a submission gate, which is the exact thing CLAUDE.md §8 forbids
-elsewhere. A Codemagic-side bump changes the build with no commit here, and it
-fails remotely on a 500-minute/month budget. A pinned toolchain one version
-stale fails loudly at submission instead. Confirm the pinned version satisfies
-the Xcode 26 / iOS 26 SDK floor in force since 2026-04-28.
+# Pin the Xcode version.  [done 2026-08-30 - `latest` -> `26.4` in BOTH workflows. Codemagic resolves patch precision so this tracks 26.4.x; their default was 26.4.x on this date. Re-check docs.codemagic.io/specs/versions-macos/ when bumping.]
 
-Fix `codemagic.yaml` step 6 — it tells you to add `altego://auth/callback` to
-**Supabase**, which Alt. Ego left on 2026-08-17. The deep link is handled by the
-app's own `appUrlOpen` listener against the self-hosted seam. Rewrite the step
-to describe what actually has to be true, and add a `verified:` line to the
-checklist header. See `principles.md` §5.
+# Fix the stale Supabase runbook step.  [done 2026-08-30 - step 6 rewritten to describe what actually has to be true (scheme registered in the iOS project; the magic link must emit the custom scheme for native builds, because a packaged app's origin is capacitor://localhost and cannot be clicked from an email). Checklist now carries `verified: 2026-08-30`.]
+
+NOTHING FROM TODAY IS ON `main` OR PUSHED. Every Alt. Ego commit this session sits on the local branch `deploy/altego-backend-render`, 12 ahead of main, no upstream configured. Codemagic triggers only on a push to main, so none of it reaches a build, a deploy, or anyone else. Mirror of the Auctus portal trap (there: deploys ship the working dir, so an unmerged branch is a PROD risk) with the same root - the branch and the pipeline disagree about where work lives. Kenneth's call: merging and pushing is outward-facing, and a push to main also spends a build minute by design.
 
 ## P1 — the on-device session (the one thing this box cannot do)
 
 ON-DEVICE MEASUREMENT SESSION — one sitting, one mid-tier Android, one iPhone.
+**The instrument exists now: `device-probe.html` in this folder.** Serve it and
+open on the phone, then run it AGAIN inside the Capacitor build — the two can
+disagree and the Capacitor number is the one that counts. It emits copyable JSON
+covering engine, all four insets, the keyboard (use the ON-SCREEN keyboard; a
+Bluetooth one reports nothing), capabilities, and three frame-rate tiers.
+Do not "improve" it without re-testing on synthetic inputs — its percentile was
+wrong on the first write and reported a number better than the mean.
 **Reduced from four items to three on 2026-08-30**: the WebKit *support*
 question was answered off-device with Playwright WebKit and is closed. What
 remains is genuinely hardware-bound and cannot be faked by a better browser or

@@ -54,10 +54,7 @@ but only when authed. So an unauthed user loses everything to a backgrounded
 app. Decide whether that is acceptable; if not, the fix is a store change, not a
 UI change. *(Discovered 2026-08-30 while checking that an attestation persists.)*
 
-Hover-only affordances. Any `:hover` reveal does not exist on a phone, and any
-`:hover` style that sticks after a tap is worse than none. Sweep for both —
-`.world-portal:hover`, `.dash-card:hover .dash-card-meta` and the `.btn-small`
-hovers are the known ones.
+# Hover-only affordances.  [done 2026-08-30 - TWO HALVES, one empty and one real. REVEALS: verified empty - exactly one rule hides something behind hover (`.world-portal::before`, a decorative glow) and nothing becomes unreachable. STICKY: real and totally unguarded - 73 :hover rules, `grep -c "hover: hover"` = 0, so on touch every one applies on tap and stays until you tap elsewhere. The visible class is the 11 that change transform/box-shadow on a real element; neutralised under `@media (hover: none)`, which is the right query rather than `pointer: coarse` (a touchscreen laptop has a coarse pointer AND real hover, and should keep it).]
 
 ## P3 — the layer above craft
 
