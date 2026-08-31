@@ -166,6 +166,7 @@ date in any reply-triggered text — standing rule 2.)*
 
 ## Touchpoints
 
+- 2026-08-31 — **RE-DATED. Send moves 2026-08-25 → 2026-09-08.** Fourteen days overdue. **Nothing else changed, and nothing else needed to.** Every claim in the body is biographical (nine years running equity sales and trading at Instinet, the market-structure research seat, Chatham NJ), the file already carried `Hook expiry: NONE`, and every follow-up window is written relative to the send moment rather than as an absolute date — so the follow-ups re-dated themselves. Cheapest reschedule on the board, by construction. No contact made.
 - 2026-08-18 — Sourced by extro from Themis Trading's own management page. Title, bio and plaintext email all retrieved first-party in a single fetch. Two additional partners recorded and deliberately not entered under the one-door rule. Sal Arnuk attribution refused as unsupported by the first-party page. No contact yet.
 
 - 2026-08-23 — **SEAT RE-VERIFIED first-party, HELD.** `themistrading.com/management`, retrieved 2026-08-23: **"Partner & Co-Founder"** — verbatim, unchanged since sourcing on 2026-08-18. Plaintext email **`jsaluzzi@ThemisTrading.com`** still published; firm line 973-665-9600 and the Chatham address (10 Town Square) still printed. The other two partners (**Scott Wilson, "Partner"**; **Paul S. Zajac, "Partner & Co-Founder"**) also unchanged — **Themis remains one-doored by this file; do not source a second.** Draft unaltered, `Prerequisites: NONE` still true. Re-verified because the send is 2026-08-25. No contact.

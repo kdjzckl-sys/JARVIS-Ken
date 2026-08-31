@@ -9,9 +9,9 @@ how_met: school
 status: cold
 sourced: 2026-07-28
 first_touch: ""
-planned_first_touch: 2026-07-29
+planned_first_touch: 2026-09-01
 last_touch: ""
-next_touch: 2026-08-22
+next_touch: 2026-09-01
 priority: high
 pirate_overlap: false
 source_urls:
@@ -67,7 +67,28 @@ becomes a semester-long weekly/biweekly contact, not a 4-week cold cadence.
 - 2026-08-19 — **Seat RE-VERIFIED first-party.** `shu.edu/finance/faculty.html` retrieved 2026-08-19 prints **"Christakis Droussiotis - Instructor of Finance"** — unchanged since sourcing on 07-28, and the first independent re-check in 22 days. The draft's role claim is clean. Send date restated 08-11 → **2026-08-19, today.** **This is now 21 days overdue against a hard 2026-09-08 cap — 20 of the 41 usable days remain.** No contact made.
 - 2026-08-11 — Follow-up trigger rewritten: the "if no reply by 2026-08-12" chase would have fired the day after a first email that had not yet been sent. Both branches now relative to the send moment, hard-capped at the 2026-09-08 add/drop deadline. Draft body unchanged — it was already sendable with `Prerequisites: NONE`. Send date restated 07-29 → **2026-08-11, today**. No contact made.
 
-## Draft — first touch (email, OVERDUE since 2026-07-29 — SEND 2026-08-19, TODAY)
+## Draft — first touch (email, SEND 2026-09-01 — REWRITTEN 2026-08-31)
+
+> **⚠ REWRITTEN 2026-08-31, and this one needed more than a new date.** The previous
+> body asked *"which of your Seton Hall courses should I register for this fall."*
+> **Fall registration is over — classes began today, 2026-08-31.** Sent as written, the
+> first real sentence would describe a student who has not yet registered, which Kenneth
+> no longer is. That is precisely the decay this file spent a month warning about,
+> arriving.
+>
+> **What is still true, and is now the whole hook: add/drop and late registration run
+> 2026-08-31 through 2026-09-08**, verified first-party from Seton Hall's academic
+> calendar on 2026-08-24 (*"September 8 Tuesday Add/Drop and Late Registration End"*).
+> The question survives — it changes from *register* to *add*, and it gains a real
+> reason to be asked this week rather than vaguely. The rewritten body says so outright.
+>
+> **Send 2026-09-01, the Tuesday.** Not today: a professor on the first morning of term
+> has the worst inbox of the academic year. 09-01 still leaves seven usable days against
+> the 09-08 cap.
+>
+> **After 2026-09-08 do not send this version at all.** Add the course or don't, then
+> introduce himself in person in week two — which every prior version of this file
+> already called the higher-probability path.
 
 > **REWRITTEN 2026-07-31.** The original draft is preserved below with the three
 > reasons it was replaced. This is the version to send.
@@ -101,22 +122,23 @@ Department switchboard, first-party: **(973) 761-9222**. His office: Jubilee Hal
 
 LinkedIn is the fallback, not the default; he is faculty.
 
-**⚠ Hook expiry: 2026-09-08 — and this draft is now 21 days past its original send date.** It asks *"which of your courses should I register for this fall"* and *"are you holding office hours this fall."* **Seton Hall add/drop closes 2026-09-08** (verified first-party 08-05); classes begin 08-31. After 09-08 the registration question is unanswerable and the email becomes small talk from a stranger. **Overdue since 2026-07-29. Re-checked 2026-08-19: 20 of the 41 usable days remain, and the seat was re-verified first-party the same morning specifically so this could go out today.** Send before 2026-08-31 so the answer can still change his schedule. **This is the most time-critical item in the CRM:** it carries both an elapsed overdue count *and* a hard external deadline.
+**⚠ Hook expiry: 2026-09-08 — SEVEN USABLE DAYS LEFT AS OF THE 09-01 SEND.** Nearest real expiry on the board, and no longer a comfortable one. Seton Hall add/drop and late registration run **2026-08-31 through 2026-09-08**, verified first-party (`shu.edu/academics/academic-calendar.html`, retrieved 2026-08-24). The body was rewritten 2026-08-31 to ask about *adding* a course inside that window rather than *registering* for the fall — the original phrasing died when classes began this morning. **After 09-08 this draft is not re-dated a third time; it is replaced by an in-person introduction.** The elapsed-overdue count has stopped being the interesting number here. The external deadline is.
 
 **Prerequisites to send: NONE.** *(Added 2026-08-05 under the definition-of-done
 audit. The channel was already resolved on 08-02; this file simply never carried
 the explicit line. No change to the draft text was needed.)*
 
-**⚠ THIS DRAFT NOW HAS A HARD EXPIRY — 2026-09-08.** Retrieved 2026-08-05 from
-Seton Hall's own academic calendar: fall classes begin **Monday 2026-08-31**, and
-the deadline to complete **add/drop and late registration is Tuesday 2026-09-08.**
+**⚠ HARD EXPIRY — 2026-09-08, AND THE APPROACH HALF OF IT IS ALREADY SPENT.**
+Retrieved first-party from Seton Hall's academic calendar: fall classes begin
+**Monday 2026-08-31** — today — and **add/drop and late registration end Tuesday
+2026-09-08.**
 
-The email asks *"which of your courses should I register for this fall."* After
-09-08 Kenneth cannot act on the answer, and the question stops being a real
-question. **Send before 08-31 if possible — it has been overdue since 07-29 and
-the send-before-Tang ordering (instructor first, chair second) is unchanged.**
-After 09-08, do not send this version at all; rewrite it as a request for office
-hours instead.
+The email no longer asks which course to *register* for; it asks which course is worth
+*adding* while the window is open, and names the deadline as the reason for asking now.
+That change is what keeps it a real question instead of small talk from a stranger.
+**Send 2026-09-01.** The send-before-Tang ordering (instructor first, chair second) is
+unchanged. **After 09-08, do not send this version at all** — walk into office hours
+in week two instead.
 
 **Evidence:**
 
@@ -126,21 +148,22 @@ hours instead.
 - tie — Senior Managing Partner at Kinisis Ventures Limited since April 2018, after seats at Bank of America, Merrill Lynch, CIBC Oppenheimer and Mizuho — https://sps.columbia.edu/person/chris-droussiotis (retrieved 2026-08-10)
 - role — Listed as Instructor of Finance on Seton Hall's own Department of Finance faculty page — https://www.shu.edu/finance/faculty.html (retrieved 2026-08-10)
 
-**Subject:** Math Finance '29 — one question about your fall course
+**Subject:** Math Finance '29 — one question before add/drop closes
 
 > Professor Droussiotis —
 >
-> Kenneth Lionel, B.S. Mathematical Finance, class of '29, 3.9. Starting my
-> second year, aiming at sales and trading.
+> Kenneth Lionel, B.S. Mathematical Finance, class of '29, 3.9. Second year,
+> aiming at sales and trading.
 >
 > You ran a $10B leveraged loan book as Head of Strategic Credit Products at
 > SMBC, and you teach Debt & Fixed Income Markets and Commercial Credit &
 > Banking at Columbia SPS. Leveraged credit is the biggest hole in what I know,
 > and you are the closest that seat gets to this campus.
 >
-> One question: which of your Seton Hall courses should I register for this
-> fall, and is it the one where the loan-book mechanics actually get taught
-> rather than surveyed?
+> One question, and add/drop closing on the 8th is why I'm asking this week
+> rather than in October: of the courses you're teaching here this term, is
+> there one where the loan-book mechanics actually get taught rather than
+> surveyed? If so I'll add it before the window shuts.
 >
 > That's the whole email. I'm not asking for a referral — I'll bring the credit
 > questions to office hours once I'm in the room.
@@ -219,20 +242,20 @@ date* **— and it was applied to draft bodies and never to the `## Follow-up tr
 sections.** See READ FIRST (6) in `areas/network/state.md`. Both triggers are now
 relative to the moment of sending, which is the only anchor Kenneth actually controls.
 
-**If no reply 14 days after the first email goes out**, send once:
+**If no reply by 2026-09-04** — three days, not the usual fourteen, because the
+2026-09-08 cap makes a two-week chase window meaningless here — send once:
 
-> Professor — following up on the below. Short version: I'm registering for
-> fall and I don't want to pick the wrong course. If the answer is just a
-> course number, that's all I need. I'll take the credit questions to office
-> hours once the semester starts.
+> Professor — following up once, and only because add/drop shuts Tuesday. If
+> the answer is just a course number, that's all I need. If none of them are the
+> right fit this term that's a complete answer too, and I'll come to office hours
+> instead.
 
 **Prerequisites to send: NONE.** Same one-click `mailto` as the first touch — reply
 directly to the original thread.
 **Hook expiry: 2026-09-08**, the hard cap below. The chase inherits the parent's
 expiry, because it repeats the parent's question.
 
-**If still no reply 28 days after the first email**, or **on 2026-09-08, whichever
-comes first** — stop emailing. Register for whichever of his courses fits, show up in
+**On 2026-09-08, regardless of anything else** — stop emailing. Register for whichever of his courses fits, show up in
 week one, and introduce himself in person. That was always the higher-probability
 path; email was just the head start.
 
@@ -241,6 +264,13 @@ chase that lands after it asks a question Kenneth can no longer act on, which is
 than silence.
 
 - 2026-08-23 — **SEAT RE-VERIFIED first-party, HELD.** `shu.edu/finance/faculty.html`, retrieved 2026-08-23: **"Instructor of Finance"** — unchanged, third consecutive clean re-check (07-28, 08-19, 08-22, 08-23). ⚠ **The page prints his name as "Christakis Droussiotis," not "Chris."** Not material to the draft, which addresses him informally, but recorded because it is a first-party naming fact. **His send date has now passed (2026-08-22) and the hard 2026-09-08 add/drop cap is 16 days out** — this draft has the nearest real expiry on the board. No contact.
+
+## Touchpoint — 2026-08-31
+
+- ⚠ **REWRITTEN AND RE-DATED. Send moves 2026-08-22 → 2026-09-01. This is the one overdue file today where re-dating alone would have shipped a false sentence.** The body asked which course to *register* for this fall; **fall registration closed and classes began today**, so on any send date from here that sentence describes a student Kenneth no longer is. Rewritten to ask which course is worth **adding** during add/drop — a window genuinely open **2026-08-31 to 2026-09-08** per the first-party academic calendar — and to name that deadline as the reason for asking this week. Subject line changed to match.
+- **Follow-up compressed from 14 days to 2026-09-04, and the 28-day stop deleted.** A fourteen-day chase window inside a seven-day deadline is not a cadence, it is arithmetic nobody checked.
+- **Send is 09-01, not today.** A professor on the first morning of the semester is the worst inbox of the year; one day of delay buys materially better odds and still leaves seven usable days.
+- **After 2026-09-08 this draft does not get re-dated a third time.** It is abandoned in favour of walking into office hours. No contact made.
 
 ## Touchpoint — 2026-08-24
 

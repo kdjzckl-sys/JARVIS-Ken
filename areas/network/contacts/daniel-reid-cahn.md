@@ -141,6 +141,8 @@ change that touches the challenge-versus-retain line, or a conference where both
 are present. **Do not send a third unprompted message, and never convert this
 thread into a fundraising approach** — he is filed as a peer.
 
+- 2026-08-31 — **RE-DATED. Send moves 2026-08-25 → 2026-09-09; follow-up 10-06 → 10-21; park-date 11-17 → 12-02.** Fourteen days overdue. **Body unchanged** — the hook is a verbatim quote from a post he signed on 2025-07-22, and a thing someone said stays said, which is why this file could be moved with a one-line calendar edit. Seat held verbatim on the 08-23 re-verification. Six-week follow-up spacing preserved (peer lane, slower is correct). No contact made.
+
 - 2026-08-23 — **SEAT RE-VERIFIED first-party, HELD.** `talktoash.com/people/daniel-reid-cahn`, retrieved 2026-08-23: **"Co-Founder & CEO, Slingshot AI"** — verbatim, unchanged since sourcing on 2026-08-02. Draft unaltered, `Prerequisites: NONE` still true. Re-verified because the send is 2026-08-25 and a seed-stage founder title is exactly the class of fact that moves without notice. No contact.
 
 ## Notes

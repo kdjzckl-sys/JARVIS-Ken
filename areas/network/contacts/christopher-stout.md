@@ -132,4 +132,5 @@ states the same first-party address.)*
 
 ## Touchpoints
 
+- 2026-08-31 — **RE-DATED. Send moves 2026-08-26 → 2026-09-04; follow-up 09-09 → 09-18; stop-date 09-23 → 10-02.** Five days overdue. **Body unchanged — and this file is the argument for how the hook was built.** It cites his verbatim quote from the panel in the NJBIZ article dated 2026-07-30, a fixed historical fact. Had the draft said "recently spoke," a nine-day slip would have quietly made it false; naming the dated event instead means the sentence survives any reschedule. The file's own verification notes had already forbidden "recently" for exactly this reason. No contact made.
 - 2026-08-10 — Sourced from rrbb.com/our-team and NJBIZ AI panel article (July 29, 2026). Email confirmed plain text on first-party firm page. Two drafts written. No contact made.

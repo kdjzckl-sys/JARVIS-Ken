@@ -82,6 +82,7 @@ roughly concurrent with the application window. **Every `s-and-t` contact
 sourced from 2026-08-04 forward is staged inside August or September.**
 
 ## Touchpoints
+- 2026-08-31 — **RE-DATED. Send moves 2026-08-18 → 2026-09-03.** Thirteen days overdue. **Note body unchanged and no change was needed** — the hook is his own CooperNeff-to-Palisade career arc, which is biographical and cannot decay, and the seat was re-verified verbatim first-party on 08-26. **Character count re-derived with `len()` against file bytes today: 280, matching the stored figure, 20 under the 300 limit.** Follow-ups moved 09-15 → 10-01 and 09-29 → 10-15. New send is before Labor Day (2026-09-07) and is the only `s-and-t` touch that week. No contact made.
 - 2026-08-26 — **`HELD` in the event-decay sweep — and it closes this file's own declared exposure.** `palisadecapital.com/people/michael-chizmar` retrieved 2026-08-26: **"Vice President, Convertible Strategies"** — verbatim, unchanged. This file warned that *"the note asserts he is running the book at Palisade now — a title claim with no date on it."* **That claim is now dated: true as of 2026-08-26.** First re-verification since sourcing 2026-08-04. No contact made.
 
 - 2026-08-04 — Sourced by extro from Palisade Capital Management's own team bio page. No contact yet.
