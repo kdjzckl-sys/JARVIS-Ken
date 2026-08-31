@@ -1836,5 +1836,8 @@
         "barred": null
       }
     ]
-  }
+  },
+  "ratified_by_kenneth": true,
+  "ratified_at": "2026-08-30",
+  "ratified_note": "Ratified by Kenneth 2026-08-30 after the key-reachability gate was closed: GOOGLE_API_KEY bound in the hermes root .env (shared key, sha256[:8]=7658a208), liveness-verified against gemini-3.5-flash-lite (720ms) and gemini-3.1-flash-lite (600ms). All 14 changes now pass the gate; 0 blocked. Known tradeoff: 8 seats share one Gemini free-tier quota."
 }

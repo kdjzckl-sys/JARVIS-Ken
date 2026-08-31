@@ -68,9 +68,9 @@
         { "id": "econ-proj2",   "title": "Project - The Business Cycle", "type": "project", "due": "2026-12-08", "points": 150, "confidence": "confirmed" },
         { "id": "econ-hw-ch14", "title": "MyEconLab Ch. 14", "type": "homework", "due": "2026-12-13", "points": 25, "confidence": "confirmed" },
         { "id": "econ-final-a", "title": "FINAL (candidate A) - Ch. 10, 12, 13, 14 & AI", "type": "exam", "due": "2026-12-16", "start": "12:20", "end": "14:20", "points": 150, "confidence": "tentative",
-          "note": "SHU exam grid, THURSDAY row for classes beginning between 12:00 and 12:50 -> Dec 16, Period 3. The grid publishes no daytime rule for twice-weekly TR courses, so both this and candidate B are live. Confirm with the instructor or the registrar, then delete the loser and re-run." },
+          "note": "Wednesday Dec 16. SHU exam grid, THURSDAY row for classes beginning between 12:00 and 12:50 -> Dec 16, Period 3. (Exam dates do not match class weekdays - Dec 16 is a Wednesday.) The grid publishes no daytime rule for twice-weekly TR courses, so both this and candidate B are live. Confirm with the instructor or the registrar, then delete the loser and re-run." },
         { "id": "econ-final-b", "title": "FINAL (candidate B) - Ch. 10, 12, 13, 14 & AI", "type": "exam", "due": "2026-12-18", "start": "08:00", "end": "10:00", "points": 150, "confidence": "tentative",
-          "note": "Same grid, TUESDAY row for classes beginning between 12:00 and 12:50 -> Dec 18, Period 1." }
+          "note": "Friday Dec 18. Same grid, TUESDAY row for classes beginning between 12:00 and 12:50 -> Dec 18, Period 1. (Dec 18 is a Friday.)" }
       ],
       "topics": [
         { "n": 1,  "topic": "The Economics Problem", "reading": "Ch. 2", "week_hint": 1 },
@@ -97,9 +97,18 @@
       "title": "Management Information Systems",
       "school": "Stillman School of Business",
       "instructor": { "name": "Sung Shim, Ph.D.", "email": "sung.shim@shu.edu", "office": "Jubilee Hall 681", "phone": "973-761-9236" },
-      "meeting": null,
-      "_meeting_note": "BLOCKER: the syllabus states no class time and no room. Fill this in with the same shape as ECON1403.meeting and re-run build-calendar.mjs - recurring class blocks then appear automatically. Weak signal only: the instructor holds office hours Tue/Thu 12:50-1:50, so the section probably does NOT meet TR at that hour.",
+      "meeting": {
+        "confidence": "confirmed",
+        "days": ["TU"],
+        "start": "17:00",
+        "end": "19:30",
+        "location": null,
+        "source": "Kenneth, from registration (PirateNet) on 2026-08-30. The syllabus PDF itself contains exactly two clock times - 12:50 pm and 1:50 pm - and both are office hours; it prints no meeting time and no room. Room still unknown."
+      },
+      "schedule_mode": "sessions",
+      "_schedule_mode_note": "week_plan week N maps to the Nth ACTUAL meeting date, not to calendar week N. Once-a-week Tuesday course: 14 in-semester sessions (Fall Break cancels Tue 2026-10-13) plus the final exam slot = the 15 weeks the syllabus lists.",
       "office_hours": { "days": ["TU", "TH"], "start": "12:50", "end": "13:50", "note": "also by appointment" },
+      "_office_hours_note": "CONFLICT: these overlap ECON1403 (TR 12:30-1:45) on BOTH days. Kenneth cannot attend a single posted office hour for this course - by appointment is the only route.",
       "grading": {
         "total_points": 100,
         "components": [
@@ -117,7 +126,10 @@
         "late": "-20% per day; nothing accepted after 3 days late or once the solution is posted to Canvas (recorded zero).",
         "grade_gate": "A C or better is the prerequisite for BQUA2811. Finance and Technology majors must earn at least a B."
       },
-      "assessments": [],
+      "assessments": [
+        { "id": "bitm-final", "title": "Exam 3 (IS Concepts) - FINAL", "type": "exam", "due": "2026-12-22", "start": "17:00", "end": "19:00", "points": 20, "confidence": "confirmed",
+          "note": "SHU rule for once-a-week courses: final exam is given during the regular class period within Dec 16-22. The only Tuesday in that window is Dec 22; evening exams begin at the course start time and run no longer than two hours. This is week 15 of the syllabus grid." }
+      ],
       "week_plan": [
         { "week": 1,  "topic": "Introduction to the course; Introduction to information systems" },
         { "week": 2,  "topic": "Excel" },
@@ -133,9 +145,9 @@
         { "week": 12, "topic": "Computer hardware and software; Data communications and Internet" },
         { "week": 13, "topic": "Applications of information systems" },
         { "week": 14, "topic": "Information security and ethical issues" },
-        { "week": 15, "topic": "Exam 3 (IS Concepts)", "milestone": true }
+        { "week": 15, "topic": "Exam 3 (IS Concepts)", "milestone": true, "assessment_id": "bitm-final" }
       ],
-      "_week_plan_note": "The syllabus numbers weeks 1-15 with no dates and calls the pace temporary. Weeks are anchored to the registrar first day of classes (2026-08-31), so week N = Aug 31 + 7*(N-1). Fall Break falls in week 7 and eats one or two sessions, so the real pace almost certainly slips behind this grid - every BITM week marker is emitted TENTATIVE."
+      "_week_plan_note": "The syllabus numbers weeks 1-15 with no dates and calls the pace temporary. With schedule_mode=sessions, week N resolves to the Nth real Tuesday meeting: weeks 1-6 run Sep 1 - Oct 6, Fall Break cancels Tue Oct 13, weeks 7-14 run Oct 20 - Dec 8, and week 15 is the Dec 22 final exam slot. That accounts for all 15 weeks exactly. Still TENTATIVE for weeks 6 and 10 - the instructor calls the pace temporary and may slip an exam - but the arithmetic now closes, which it did not when the weeks were anchored to calendar dates."
     }
   ]
 }
