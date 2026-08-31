@@ -149,15 +149,15 @@
     {
       "code": "MATH1511",
       "section": null,
-      "title": "Calculus I",
+      "title": "Calculus (code/level UNCONFIRMED)",
       "portal_title": null,
       "school": null,
       "registration_status": "pending",
-      "instructor": { "name": "TBD", "email": null },
+      "instructor": { "name": "Nathan Kahl (Primary)", "email": null },
       "syllabus": null,
       "_syllabus_note": "NOT PROVIDED. No graded dates, no grading weights, no policies on file.",
-      "meeting": null,
-      "_meeting_note": "UNKNOWN - and deliberately left empty. Kenneth is swapping MATH2511 (Calculus III) for MATH1511 (Calculus I), and as of 2026-08-30 the registrar has not processed it: the portal still shows the 2511 row and Canvas has no 1511 section. NOTHING from the 2511 row carries over - a different course means a different section, so its MWF 11:00-12:15 / CH-64 / Luttrell details are void here. Fill days/start/end/location once the swap lands and re-run.",
+      "_course_identity_note": "UNRESOLVED CONTRADICTION - do not treat the course code as settled. Kenneth first said he is taking 'MATH 1511 instead of 2511', then described this section as 'the Calc 2 times'. At Seton Hall 1511 is Calculus I and Calculus II is a different number. Those cannot both be right. The MEETING DATA below is his, verbatim, and is not in doubt; only the course code and level are. This matters because it is the number he must register under before Add/Drop closes 2026-09-08 - registering for the wrong course is not fixable after that date.",
+      "meeting": { "confidence": "confirmed", "days": ["MO", "WE", "FR"], "start": "11:00", "end": "12:15", "location": "CH-62 (Corrigan Hall 62, South Orange Campus)", "source": "Kenneth, from the section listing (Kahl, Nathan - Primary; 08/31/2026 - 12/22/2026; Type: Class). NOTE: a DIFFERENT section from the superseded MATH2511 row - different instructor (Kahl vs Luttrell), different room (CH-62 vs CH-64) - it only happens to occupy the same MWF 11:00-12:15 slot." },
       "_superseded": {
         "code": "MATH2511",
         "section": "AA",
@@ -166,8 +166,15 @@
         "meeting": "MWF 11:00-12:15, CH-64",
         "note": "Kept for audit only. This is what PirateNet showed on 2026-08-30; it is NOT emitted to the calendar. If the swap fails, this is the fallback row - restore it and its final-slot candidates were: Tue Dec 22 10:10-12:10 (Monday row, primary), Mon Dec 21 08:00-10:00 (Wednesday row), Thu Dec 17 14:30-16:30 (Friday row)."
       },
-      "assessments": [],
-      "_final_note": "No final exam slot can be derived. SHU assigns by start-time band x meeting weekday, and MATH1511's start time and meeting days are both unknown. Any slot printed for this course before the swap lands would be fiction."
+      "assessments": [
+        { "id": "math-final-a", "title": "FINAL (slot A - primary)", "type": "exam", "due": "2026-12-22", "start": "10:10", "end": "12:10", "confidence": "tentative",
+          "note": "Tue Dec 22, Period 2. Grid: MONDAY row, band 11:00-11:50. Primary because Monday is the first meeting day - a convention, not a printed rule. An MWF course sits in all three weekday grids; B and C are the others." },
+        { "id": "math-final-b", "title": "FINAL (slot B)", "type": "exam", "due": "2026-12-21", "start": "08:00", "end": "10:00", "confidence": "tentative",
+          "note": "Mon Dec 21, Period 1. Grid: WEDNESDAY row, band 11:00-11:50." },
+        { "id": "math-final-c", "title": "FINAL (slot C)", "type": "exam", "due": "2026-12-17", "start": "14:30", "end": "16:30", "confidence": "tentative",
+          "note": "Thu Dec 17, Period 4. Grid: FRIDAY row, band 11:00-11:50." }
+      ],
+      "_final_note": "Three live slots: SHU assigns by start-time band x meeting weekday and an MWF course sits in all three weekday grids. No tie-breaker is published. Ask Kahl in week 1 - his answer decides whether Dec 22 carries three exams."
     },
 
     {
