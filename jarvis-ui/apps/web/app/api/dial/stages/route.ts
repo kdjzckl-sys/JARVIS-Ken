@@ -73,6 +73,14 @@ export async function GET(req: Request) {
 
     // One build across every stage, then grouped — rather than one build per
     // stage, which would re-read and re-rank the whole store seven times.
+    //
+    // THE INVARIANT: a chip's count must equal the rows tapping it opens. That
+    // holds only because `stage` is a VIEW filter inside buildQueue, applied
+    // after the switchboard collapse — so `?stage=sourced` is literally this
+    // same roster filtered, not an independently rebuilt list. When the filter
+    // ran during the build instead, the collapse saw a different population per
+    // view and the chip read 452 against 457 rendered rows. Do not "optimize"
+    // this into a per-stage build.
     const roster = buildQueue(
       file.deals,
       etToday(),
