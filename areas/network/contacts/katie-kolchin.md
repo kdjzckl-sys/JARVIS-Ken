@@ -9,9 +9,9 @@ how_met: cold
 status: cold
 sourced: 2026-07-31
 first_touch: ""
-planned_first_touch: 2026-08-19
+planned_first_touch: 2026-09-15
 last_touch: ""
-next_touch: 2026-08-19
+next_touch: 2026-09-15
 priority: high
 pirate_overlap: false
 source_urls:
@@ -70,7 +70,14 @@ freshness window on this hook.
 - 2026-07-31 — Sourced by extro. Seat verified from SIFMA's own press release (2025-06-26); the 2Q26 statistics verified by retrieving SIFMA's own Research Quarterly page (published 2026-07-16). No contact yet.
 - 2026-08-06 — **Seat re-verified against `sifma.org/people/katie-kolchin` and the 2025-06-26 press release. UNCHANGED, and this file was already correct.** Current title confirmed: **"Managing Director, Head of Equity & Options Market Structure."** Her SIFMA bio lists "Head of Research" under *prior* experience, which is exactly what this file recorded on 07-31 and exactly what its Notes already forbade using. **Recorded as a genuine negative result: the re-verification sweep was aimed here expecting a Kevin-Grier-class stale title and found the file clean.** The draft never used the title anyway — it references the two committees she staffs, which her *current* seat makes more accurate, not less.
 
-## Draft — first touch (LinkedIn connection note, send 2026-08-19)
+## Draft — first touch (LinkedIn connection note, send 2026-09-15)
+
+> **RE-DATED 2026-08-31** from 2026-08-19. **Body unchanged, but this one had a real
+> expiry and the slip ate most of the margin.** The note cites SIFMA's **2Q26** Research
+> Quarterly; SIFMA publishes quarterly, so 3Q26 supersedes it around **mid-October**.
+> The original send had ~8 weeks of runway; 09-15 has about four. **If this slips again
+> past ~2026-10-10, do not send it — rewrite the hook off the 3Q26 edition instead.**
+> That is the hard stop, written here so a future pass does not have to re-derive it.
 
 **Channel:** LinkedIn connection request with note. **272 characters** (limit 300).
 No SIFMA staff email address was retrieved and **none may be guessed.**
@@ -97,10 +104,10 @@ still live and this draft does not decay before its send date.**
 
 > Katie — cold note. Stillman '29, Math Finance. SIFMA's 2Q26 quarterly has options ADV up 27.3% Y/Y against equities up 9.9%. You staff both the equity and listed options committees: does that gap change what the equity side asks for, or are those still separate arguments?
 
-**Why 2026-08-19:** the week of 08-17 held only the Gormally send, so this fills the
-open slot without stacking. It also lands about five weeks after the 2Q26 quarterly
-published, which is recent enough that the numbers are live and late enough that she
-is past the publication crunch.
+**Why 2026-09-15:** it is the only `s-and-t` send that week (Chizmar 09-03, Saluzzi
+09-08 are both clear of it), and it lands two months after the 2Q26 quarterly published
+— late, but still the current edition, and comfortably before the ~mid-October 3Q26
+supersession. **This is the last comfortable window for this draft as written.**
 
 **Trade check:** one question, answerable in two lines, grounded entirely in her
 employer's own published data. No meeting, no introduction, no ask for her time beyond
@@ -108,12 +115,12 @@ reading four sentences.
 
 ## Follow-up trigger
 
-**If no reply / no accept by 2026-09-23** (5 weeks), send once — and only if the
+**If no reply / no accept by 2026-10-20** (5 weeks), send once — and only if the
 connection was accepted:
 
 > Katie — following up once. Narrower question: is the options ADV growth changing who shows up to the equity committee, or are the two memberships still basically disjoint? One line is plenty.
 
-**If still nothing by 2026-11-02** — park her. Next touch no earlier than 2027-01-12,
+**If still nothing by 2026-11-30** — park her. Next touch no earlier than 2027-01-12,
 and only on a real new trigger (the 4Q26 quarterly, a SIFMA market-structure
 publication under her name, or the annual SIFMA Market Structure Conference). Do not
 send a third unprompted message.

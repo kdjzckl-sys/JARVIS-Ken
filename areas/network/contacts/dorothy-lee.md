@@ -9,9 +9,9 @@ how_met: cold
 status: cold
 sourced: 2026-07-31
 first_touch: ""
-planned_first_touch: 2026-08-04
+planned_first_touch: 2026-09-02
 last_touch: ""
-next_touch: 2026-08-04
+next_touch: 2026-09-02
 priority: high
 pirate_overlap: false
 source_urls:
@@ -79,7 +79,16 @@ Two things to pull, neither of which may be guessed:
    application "is currently open." Use whatever link the program page actually
    carries.
 
-## Draft — first touch (email, send 2026-08-04, AFTER the application is in)
+## Draft — first touch (email, send 2026-09-02, AFTER the application is in)
+
+> **RE-DATED 2026-08-31.** The original send date was 2026-08-04 — four weeks ago, never
+> executed. The body is corrected too, because the *reason the message works* changed
+> underneath it: on 08-04 Kenneth would have been claiming eligibility he did not yet
+> hold. **Classes begin 2026-08-31 — he is a sophomore as of this week**, and the
+> programme page's word "exclusively" includes him for the first time. Two lines
+> changed: the eligibility claim is now present-tense and true, and "be polite about it
+> in March" is gone (it assumed a matching cycle only visible from inside the programme).
+> Nothing else moved — this hook was never dated, only the sender's standing was.
 
 **Channel — UNBLOCKED 2026-08-02, and so is the gate itself.**
 
@@ -106,7 +115,7 @@ printed in readable text: **(973) 378-9874**.
 Not LinkedIn — she is university staff and this is a program inquiry, not
 networking.
 
-**⚠ Hook expiry: UNBOUNDED-UNKNOWN — the single highest-risk expiry in the CRM.** This file already records the reason: the mentorship application is *"currently open"* and **no deadline date is published, which means it can close without notice.** Every other item in this ledger has a date that can be computed and watched; this one does not, so no amount of monitoring produces a warning before it is too late. The draft also says *"be polite about it in March,"* which assumes a matching cycle that only exists if he is in the programme. **The application is the clock, not the calendar** — and the downside to delay is unbounded.
+**⚠ Hook expiry: UNBOUNDED-UNKNOWN — the single highest-risk expiry in the CRM.** This file already records the reason: the mentorship application is *"currently open"* and **no deadline date is published, which means it can close without notice.** Every other item in this ledger has a date that can be computed and watched; this one does not, so no amount of monitoring produces a warning before it is too late. *(Resolved 2026-08-31: the draft's *"be polite about it in March"* line — which assumed a matching cycle only visible from inside the programme — has been removed.)* **The application is the clock, not the calendar** — and the downside to delay is unbounded.
 
 **Prerequisites to send: the application, and nothing else.** Previously this
 file said the address was "printed on the programme page, masked in retrieval,"
@@ -123,15 +132,15 @@ which left Kenneth to solve it. It is now a click.
 > Dorothy —
 >
 > I submitted the Stillman Executive Mentorship application. Kenneth Lionel,
-> B.S. Mathematical Finance, class of '29 — sophomore, so this is the first year
-> I'm eligible.
+> B.S. Mathematical Finance, class of '29 — I'm a sophomore as of this week, so this
+> is the first year I'm eligible.
 >
 > Sending this so the matching isn't a guess. What I'm aiming at is narrow: a
 > markets seat — sales and trading, or trading at an asset manager. The mentor
 > who helps me most is an alum on or next to a trading desk or a portfolio
 > management team. Buy-side or sell-side both work. General corporate finance is
 > the one that would be wasted on me, and I'd rather say that now than be polite
-> about it in March.
+> about it halfway through the year.
 >
 > If nobody in this year's mentor pool sits there, that's genuinely useful to
 > know — I'd rather hear it early and build that relationship a different way
@@ -152,16 +161,16 @@ favour. This is the fairest trade in the CRM.
 
 ## Follow-up trigger
 
-**If no reply by 2026-08-25** (three weeks — university staff are slow in August
-and the fall cycle hasn't started), send one short note:
+**If no reply by 2026-09-23** (three weeks — the fall cycle has just started and
+programme staff are buried in the first weeks of term), send one short note:
 
 > Dorothy — following up once. If the matching timeline isn't set yet, no reply
 > needed; I'll assume it lands with the kickoff announcement. The one thing I'd
 > still like on the record is the markets preference, so I'm restating it here
 > and then leaving it alone.
 
-**If still nothing by 2026-09-15** — stop emailing and **call the number on the
-page, (973) 378-9874**, once. A program administrator in September is reachable
+**If still nothing by 2026-10-14** — stop emailing and **call the number on the
+page, (973) 378-9874**, once. A program administrator mid-term is reachable
 by phone in a way she is not by email. If that also produces nothing, the
 application itself is still in the pile and does the work regardless; the email
 was only ever an attempt to steer the match, not a prerequisite.

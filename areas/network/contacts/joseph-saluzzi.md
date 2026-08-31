@@ -9,9 +9,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-18
 first_touch: ""
-planned_first_touch: 2026-08-25
+planned_first_touch: 2026-09-08
 last_touch: ""
-next_touch: 2026-08-25
+next_touch: 2026-09-08
 priority: high
 pirate_overlap: false
 blocked_by: ""
@@ -100,7 +100,15 @@ This is the Brindisi rule applied to a co-founder.
 
 `s-and-t` — 4 to 8 weeks, **one** follow-up maximum, then park.
 
-## Draft — first touch (email, send 2026-08-25)
+## Draft — first touch (email, send 2026-09-08)
+
+> **RE-DATED 2026-08-31** from 2026-08-25, fourteen days unexecuted. **Body unchanged.**
+> Every fact in it is biographical — nine years running equity sales and trading at
+> Instinet, the move into market-structure research, Themis's Chatham NJ address — and
+> the file already recorded `Hook expiry: NONE`. The follow-up windows below are written
+> relative to the send moment, not as absolute dates, so they re-date themselves. **This
+> is the cheapest kind of file to reschedule, and that is a property of how it was
+> written, not luck.**
 
 **Channel:** Email to `jsaluzzi@ThemisTrading.com` — published first-party, retrieved
 2026-08-18. **~95 words.**

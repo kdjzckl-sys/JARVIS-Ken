@@ -9,9 +9,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-10
 first_touch: ""
-planned_first_touch: 2026-08-26
+planned_first_touch: 2026-09-04
 last_touch: ""
-next_touch: 2026-08-26
+next_touch: 2026-09-04
 priority: medium
 pirate_overlap: false
 source_urls:
@@ -52,7 +52,13 @@ The opener does not pitch both outcomes — it names the shared problem and asks
 - **Do not say he "recently" spoke on the NJBIZ panel.** Reference the specific date (July 29, 2026) — that is a fixed historical fact on any future send date. "Recently" is a number that counts up.
 - **Do not assert any Seton Hall connection.** There is none.
 
-## Draft — first touch (email, planned send 2026-08-26)
+## Draft — first touch (email, planned send 2026-09-04)
+
+> **RE-DATED 2026-08-31** from 2026-08-26. **Body unchanged — and this is the file that
+> proves why the hook shape matters.** The hook is his verbatim quote from a panel
+> covered in a dated NJBIZ article (2026-07-30). A quote tied to a fixed date is still
+> exactly as true on 09-04 as it was on 08-26; had the draft said "recently" instead,
+> the nine-day slip would have made it false. Only the calendar moved.
 
 **Channel:** Email to `cstout@rrbb.com`, published plain text on rrbb.com.
 
@@ -91,7 +97,7 @@ verbatim.)*
 
 **Honesty check.** Three claims: cold email (true), Auctus maps and automates redundant workflows for mid-market NJ/NY businesses (true per Kenneth's founding pitch), "similar to your clients" (true — mid-market NJ). Nothing fabricated.
 
-## Draft 2 — follow-up (send 2026-09-09 if no reply by then)
+## Draft 2 — follow-up (send 2026-09-18 if no reply by then)
 
 **Channel:** Email to `cstout@rrbb.com`, same thread as Draft 1. *(Added
 2026-08-10 — this draft carried no `**Channel:**` line at all, so it could not be
@@ -100,7 +106,7 @@ states the same first-party address.)*
 
 **Character count: ~55 words. No hard limit on email.**
 
-**Prerequisites to send: NONE**, but send ONLY if Draft 1 has no reply or bounce by 2026-09-09.
+**Prerequisites to send: NONE**, but send ONLY if Draft 1 has no reply or bounce by 2026-09-18.
 
 **Evidence:**
 
@@ -110,7 +116,7 @@ states the same first-party address.)*
 
 > Chris — following up once, then stopping. Narrower version of the redundancy point you made on the NJBIZ panel: across RRBB's clients, is the wasted time mostly in front-end intake — client data handoffs, engagement letters — or further back in delivery? Either answer shapes whether we'd actually be useful. A no is fine.
 
-**If still nothing by 2026-09-23** — log `quiet`, next touch only on a specific RRBB article or event that opens a new angle. Do not send a third message.
+**If still nothing by 2026-10-02** — log `quiet`, next touch only on a specific RRBB article or event that opens a new angle. Do not send a third message.
 
 ## Cadence
 
@@ -121,7 +127,7 @@ states the same first-party address.)*
 ## Notes
 
 - **One door per house.** RRBB gets exactly one active contact. **Deliberately not entered from the same NJBIZ panel (08-06 sourcing vein):** the other four panelists are Wakiyama (already in CRM as peter-wakiyama.md), Judy Sailer (Primepoint L&D — not a mid-market decision-maker), Paul Douglas (Eisner Advisory Group — potential future door after Stout resolves), Eleanor Kubacki (EFK Group, Trenton — potential future door). **None of the others are entered while this thread is live.**
-- **2026-08-26 send rationale.** The NJBIZ event was July 29. Sending within 28 days of a public event keeps the hook fresh without the "I saw this immediately" read that implies monitoring. The week of 08-24 holds no confirmed extro auctus sends, leaving room under the 2-per-week cap.
+- **2026-09-04 send rationale (re-dated 2026-08-31 from 08-26).** The NJBIZ article is dated 2026-07-30. Five weeks out is still inside the window where the panel is a live reference rather than an archaeology exercise — and because the draft names the panel rather than saying "recently," the sentence is date-proof either way. The week of 08-31 holds Lee (09-02, faculty) and Chizmar (09-03, s-and-t); Stout is the only `auctus` send in it.
 - **RRBB Advisors LLC is the business consulting arm** — distinct from the audit firm. If the conversation develops, RRBB Advisors is the entity whose clients are most directly Auctus-relevant (private companies needing workflow help, not public-company audit).
 
 ## Touchpoints

@@ -9,9 +9,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-02
 first_touch: ""
-planned_first_touch: 2026-08-25
+planned_first_touch: 2026-09-09
 last_touch: ""
-next_touch: 2026-08-25
+next_touch: 2026-09-09
 priority: high
 pirate_overlap: false
 source_urls:
@@ -74,7 +74,11 @@ a competitor doing surveillance rather than a peer — same rule recorded in
 The only claim the draft makes about him is a **direct quotation from his own
 signed post**, retrieved and confirmed verbatim on 2026-08-02.
 
-## Draft — first touch (X DM or LinkedIn connection note, send 2026-08-25)
+## Draft — first touch (X DM or LinkedIn connection note, send 2026-09-09)
+
+> **RE-DATED 2026-08-31** from 2026-08-25. **Body unchanged** — the hook is a verbatim
+> quote from a post he signed, and a thing someone said stays said. Seat re-verified
+> first-party 2026-08-23 and held. Only the calendar and the two follow-up dates moved.
 
 **Channel — RESOLVED, no lookup required.** His own bio page publishes all of
 these first-party:
@@ -126,12 +130,12 @@ conversation on retention and product architecture.
 
 ## Follow-up trigger
 
-**If no reply by 2026-10-06** (six weeks — peer lane, slower is correct), send
+**If no reply by 2026-10-21** (six weeks — peer lane, slower is correct), send
 once:
 
 > Daniel — one addition, then I'll leave it. Sharper version of the same question: the drop-off I see isn't people rejecting the read, it's people accepting it and then not opening the app again. If that's a pacing problem rather than a tone problem, that's the whole answer and I'll stop there.
 
-**If still nothing by 2026-11-17** — park him. Next touch only on a real trigger:
+**If still nothing by 2026-12-02** — park him. Next touch only on a real trigger:
 Alt. Ego's beta live with a finding of Kenneth's own to open with, an Ash product
 change that touches the challenge-versus-retain line, or a conference where both
 are present. **Do not send a third unprompted message, and never convert this

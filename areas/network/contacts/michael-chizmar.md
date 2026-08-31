@@ -9,9 +9,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-04
 first_touch: ""
-planned_first_touch: 2026-08-18
+planned_first_touch: 2026-09-03
 last_touch: ""
-next_touch: 2026-08-18
+next_touch: 2026-09-03
 priority: high
 pirate_overlap: false
 source_urls:
@@ -87,7 +87,12 @@ sourced from 2026-08-04 forward is staged inside August or September.**
 - 2026-08-04 — Sourced by extro from Palisade Capital Management's own team bio page. No contact yet.
 - 2026-08-06 — **Seat re-verified, UNCHANGED.** `palisadecapital.com/people/michael-chizmar` retrieved; title verbatim **"Vice President, Convertible Strategies"** — matches the recorded seat exactly. Bio confirms he is responsible for all convertible securities trading, joined Palisade 2006, prior BNP Paribas/CooperNeff — **which independently corroborates the draft's CooperNeff-to-Palisade career arc.** ⚠ **Retrieval note for future passes: `www.palisadecapital.com` fails TLS** (cert altnames cover only the apex, `adv.` and `crs.`). **Use the apex domain with no `www` or the fetch dies before HTTP.**
 
-## Draft — first touch (LinkedIn connection note, send 2026-08-18)
+## Draft — first touch (LinkedIn connection note, send 2026-09-03)
+
+> **RE-DATED 2026-08-31** from 2026-08-18, thirteen days unexecuted. **The note body is
+> unchanged and needed no change** — its hook is his own career arc (CooperNeff convert
+> arb → running the book at Palisade), which is biographical and cannot decay. The seat
+> was re-verified first-party on 2026-08-26 and held verbatim. Only the calendar moved.
 
 **Channel:** LinkedIn connection request with note. **280 characters** (limit 300)
 — counted programmatically on 2026-08-04, not estimated.
@@ -112,10 +117,9 @@ were not.)*
 
 > Michael — Stillman '29, Math Finance, South Orange. You went from junior trader in CooperNeff's convert arb group to running all the convert trading at Palisade. Converts are the one desk where the math I'm taking is the job. What did you have to learn that the math didn't cover?
 
-**Why 2026-08-18:** the week of 08-17 holds only the Gormally send (08-17), so
-this keeps the two-sends-per-week cap and puts a day between two `s-and-t`
-touches. It is also before Labour Day, when a small NJ shop is still quiet enough
-to read inbound.
+**Why 2026-09-03:** it is the Thursday of the first full week back, before Labor Day
+(2026-09-07) empties a small NJ shop again, and it is the only `s-and-t` send in that
+week — Saluzzi sits on 09-08 and Kolchin on 09-15, so no two land together.
 
 **Trade check:** no meeting ask, no resume, no referral request, no "break in"
 framing. One question he is unusually well-placed to answer and that costs him a
@@ -128,12 +132,12 @@ to "I've been by the office."
 
 ## Follow-up trigger
 
-**If he accepts but has not replied by 2026-09-15** (4 weeks), send one DM
+**If he accepts but has not replied by 2026-10-01** (4 weeks), send one DM
 (≤100 words), and only if the connection was accepted:
 
 > Michael — one follow-up and then I'll leave it. Making it answerable in a line: if a student wanted to be useful on a convert desk rather than just employable, is the thing to get good at the credit side or the vol side? I'll take the two-word version.
 
-**If no accept at all by 2026-09-29** — do not re-request and do not message.
+**If no accept at all by 2026-10-15** — do not re-request and do not message.
 Park him. **A rejected connection request re-sent is the fastest way to get
 marked as spam.** Re-open only on a real trigger: Palisade publishing something
 on converts, or an in-person event where he is present.
