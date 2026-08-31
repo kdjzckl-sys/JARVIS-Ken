@@ -16,7 +16,7 @@
 # - Postgres data-modifying CTEs: what `with pruned as (delete ...)` actually sees and affects inside one statement, snapshot visibility between branches, and why `on conflict do update ... where` is atomic where read-then-write is not  [ultron auctus-portal 2026-08-22 P1]  [done 2026-08-24]
 # - Writing a regression test that is capable of failing: how to prove a new test discriminates by running it against the unfixed code first, and the recurring false-green shapes (a suite green because a secret is unset, a probe reading a record the exploit never touched, a marker absent from the response body it is meant to detect)  [ultron auctus-portal 2026-08-22 P2]  [done 2026-08-25]
 # - Making an app fail loudly when its database schema is behind its deployed code — startup assertions, migration version tables, why "the migration ran somewhere" is not a deploy gate, and the trap of a health monitor that shares a dependency with the failure it is built to report  [ultron auctus-portal 2026-08-23 P0]  [done 2026-08-27]
-- Sizing layered rate limits against a hard external quota — when individually-correct per-kind buckets sum above the provider ceiling they were meant to protect, and why exemption from an internal budget is not exemption from the vendor's  [ultron auctus-portal 2026-08-23 P2]
+# - Sizing layered rate limits against a hard external quota — when individually-correct per-kind buckets sum above the provider ceiling they were meant to protect, and why exemption from an internal budget is not exemption from the vendor's  [ultron auctus-portal 2026-08-23 P2]  [done 2026-08-31]
 
 > Ultron's audit-mode briefs feed knowledge-gap topics here (Wire 1). The daily
 > run picks the top uncommented line, so these are studied before the syllabus

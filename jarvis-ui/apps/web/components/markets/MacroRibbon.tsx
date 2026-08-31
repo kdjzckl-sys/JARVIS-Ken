@@ -13,6 +13,22 @@ import type { MacroItem } from "@/config/markets";
 export function MacroRibbon({ initial }: { initial: MacroItem[] }) {
   const [macro, setMacro] = useState<MacroItem[]>(initial);
 
+  // EMPTY AND BLANK ARE DIFFERENT FAILURES, AND ONLY ONE USED TO RECOVER.
+  // `getMacro()` has two ways to come back without numbers: it throws and
+  // app/markets/page.tsx catches it to `[]` (length 0), or it returns
+  // `blank()` — one cell per configured series, every `value` null — which is
+  // what a server render with no FRED key in env produces. The mount-time
+  // refetch was gated on `initial.length === 0`, so it fired for the first and
+  // never for the second: a blank payload is nine items long. The board then
+  // sat on "set FRED_API_KEY to light up the macro board" for a full 10-minute
+  // interval tick even when the key was present and /api/markets/macro was
+  // answering with live prints — which is exactly what "why is there no macro
+  // data" looks like from the outside.
+  //
+  // Gate on whether the payload carries a usable VALUE, not on how many cells
+  // it has. Both failures now refetch immediately.
+  const initialHasData = initial.some((m) => m.value !== null);
+
   useEffect(() => {
     let cancelled = false;
     const pull = async () => {
@@ -24,13 +40,13 @@ export function MacroRibbon({ initial }: { initial: MacroItem[] }) {
         /* keep last good */
       }
     };
-    if (initial.length === 0) pull();
+    if (!initialHasData) pull();
     const id = window.setInterval(pull, 10 * 60_000);
     return () => {
       cancelled = true;
       window.clearInterval(id);
     };
-  }, [initial.length]);
+  }, [initialHasData]);
 
   const hasData = macro.some((m) => m.value !== null);
 

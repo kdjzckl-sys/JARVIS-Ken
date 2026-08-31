@@ -347,3 +347,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-08-31 09:59] mercedes FAILED — API unknown: API Error: Can't reach the API server ΓÇö check your internet or DNS (ENOTFOUND)
 [2026-08-31 10:05] bmw FAILED — API unknown: API Error: Can't reach the API server ΓÇö check your internet or DNS (ENOTFOUND)
 [2026-08-31 10:41] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-08-31.md (turns=10, cost=$0.7389)
+[2026-08-31 11:04] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-08-31T10-52-48.log) (turns=13, cost=$0.821)
+[2026-08-31 10:47] Vision→Ultron (Wire 2): layered-limits-against-a-hard-external-quota applies to auctus (auctus-portal) + alt-ego — consider a focused mini-audit for this class. Vision found the 2026-08-23 P2-1 fix did NOT close it: deliverMagicLink spends the same RESEND_API_KEY under a limit no notify budget counts (~40 emails/hr per known address vs a documented 100/day tier). Brief: JARVIS/wiki/raw/agents/vision/2026-08-31-layered-limits-against-a-hard-external-quota.md
