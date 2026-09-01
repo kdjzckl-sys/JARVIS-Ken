@@ -180,3 +180,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-01T11:19:18] [P1] chairman escalation — jarvis: Board decision staged: decisions/2026-09-01-voice-lane-egress-and-guard-reach.md — voice composer + recall + intent classifier egress question; verdict differs from the options listed; awaiting ratification before nothing moves  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-30-executive-brief.md
 [2026-09-01 11:22] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-09-01-executive-brief.md (turns=31, cost=$1.5386)
 [2026-09-01 12:02] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-01.md (turns=10, cost=$0.5434)
+[2026-09-01 11:31] Vision→Ultron (Wire 2): authority-relative-urls-oauth-state applies to alt-ego, auctus, jarvis — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-09-01-authority-relative-urls-oauth-state.md
