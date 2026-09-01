@@ -148,9 +148,21 @@ ALTEGO_B = {
  ],
 }
 
+# Co-Vice President as of 2026-09-01 (Kenneth). It leads the title line: on every one of these
+# pages it is the most senior thing he holds, and an elected officer seat in a student-managed
+# fund is the single strongest line a sophomore can put in front of a markets reader.
+# "Freshman Ambassador" came OFF -- he is a sophomore, and a freshman title sitting beside a
+# VP title actively downgrades the read rather than adding to it. The analyst and PM seats stay
+# because they are what he actually does day to day and they carry the Merck evidence.
+# The org date range is unchanged on purpose: the promotion's effective date is not known, and
+# inventing one to show progression would be a fabricated fact under areas/career/ROLE-SPEC.md.
+# GAP, OPEN: every bullet under this entry is individual-contributor work (produce research,
+# pitch, develop sector views). The title now claims an officer seat with no officer evidence
+# beneath it -- the exact gap an interviewer walks into. Needs one bullet on what the Co-VP
+# seat actually runs (people, process, meeting, allocation authority) once Kenneth says.
 HSF = dict(left="Hall Street Fund (Student-Managed Investment Fund)  |  South Orange, NJ",
            right="Aug 2025 – Present",
-           sub="Equity Research Analyst, Portfolio Manager, Freshman Ambassador")
+           sub="Co-Vice President; Equity Research Analyst, Portfolio Manager")
 HSF_B = {
  "full": [
   "Produce healthcare-sector equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.",

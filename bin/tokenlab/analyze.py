@@ -87,6 +87,122 @@ def table(title, headers, rows):
         print(fmt.format(*row))
 
 
+def levers(rows, models, mult, total):
+    """The four measurements that decide where a dollar is actually recoverable.
+
+    Order matters: the cheapest lever to reason about is not the biggest one, and
+    the biggest-LOOKING one (the 1h cache premium) turns out to be already optimal.
+    Each block prints the number that makes its own case, not a recommendation.
+    """
+    from datetime import datetime
+    by = defaultdict(list)
+    for r in rows:
+        if r["ts"] and r["model"] in models:
+            by[r["session"]].append(r)
+    for v in by.values():
+        v.sort(key=lambda r: r["ts"])
+    priced = [r for v in by.values() for r in v]
+
+    def c(r, ov=None):
+        return cost_of(r, models, mult, override=ov)[0]
+
+    # 1. Is the 1-hour TTL actually the right call? Simulate a 5m TTL: an entry
+    #    expires when the gap since the previous call in that session exceeds 300s,
+    #    and the tokens that WERE read must then be re-written at 1.25x. A read
+    #    refreshes the timer for free, so gap-since-last-call is the right test.
+    real = alt = 0.0
+    miss_calls = miss_tok = 0
+    for v in by.values():
+        prev = None
+        for r in v:
+            m = models[r["model"]]
+            pi, po = m["in"] / 1e6, m["out"] / 1e6
+            rd = m.get("cache_read_mult", mult["cache_read"])
+            w = r["c5m"] + r["c1h"]
+            real += c(r)
+            gap = 1e9 if prev is None else (
+                datetime.fromisoformat(r["ts"]) - datetime.fromisoformat(prev)).total_seconds()
+            base = r["in"] * pi + w * pi * mult["cache_write_5m"] + r["out"] * po
+            if gap <= 300:
+                alt += base + r["read"] * pi * rd
+            else:
+                alt += base + r["read"] * pi * mult["cache_write_5m"]
+                miss_calls += 1
+                miss_tok += r["read"]
+            prev = r["ts"]
+    print("\nLEVER 1 - IS THE 1-HOUR TTL RIGHT? (simulated 5m TTL, expiry on >300s gap)")
+    print("  measured, 1h TTL   %s" % money(real))
+    print("  simulated, 5m TTL  %s" % money(alt))
+    print("  verdict            %s %s on 5m  - %d calls (%.1f%%) would have gone cold, "
+          "re-writing %s tokens at 12.5x a read"
+          % ("SAVES" if alt < real else "COSTS", money(abs(real - alt)),
+             miss_calls, 100 * miss_calls / max(len(priced), 1), num(miss_tok)))
+
+    # 2. The context tax. Cost per call rises with turn index because every turn
+    #    re-reads the whole conversation. Priced against the cheapest band.
+    bands = [(10, "turns 1-10"), (25, "turns 11-25"), (50, "turns 26-50"),
+             (100, "turns 51-100"), (200, "turns 101-200"), (10 ** 9, "turns 200+")]
+    buck = defaultdict(lambda: [0, 0, 0.0])
+    for v in by.values():
+        for i, r in enumerate(v, 1):
+            k = next(j for j, (hi, _) in enumerate(bands) if i <= hi)
+            b = buck[k]
+            b[0] += 1
+            b[1] += r["read"]
+            b[2] += c(r)
+    table("LEVER 2 - THE CONTEXT TAX (cost per call by turn index in its session)",
+          ["BAND", "CALLS", "READ/CALL", "$/CALL"],
+          [[bands[k][1], num(buck[k][0]), num(buck[k][1] / buck[k][0]),
+            "$%.4f" % (buck[k][2] / buck[k][0])] for k in sorted(buck)])
+    cheap = min((v[2] / v[0], k) for k, v in buck.items())
+    tax = sum(v[2] - v[0] * cheap[0] for k, v in buck.items() if k > cheap[1])
+    print("  context tax        %s (%.1f%% of the bill) - what calls after the cheapest band"
+          % (money(tax), 100 * tax / max(total, 1e-9)))
+    print("                     (%s/call) cost above that rate, for the same unit of work."
+          % ("$%.4f" % cheap[0]))
+    sl = sorted(((len(v), sum(c(r) for r in v)) for v in by.values()), key=lambda t: -t[1])
+    tot_s = sum(x for _, x in sl) or 1
+    for thr in (50, 100, 200):
+        sub = [(n, x) for n, x in sl if n > thr]
+        print("  sessions >%3d calls: %4d of %4d (%.1f%%) carry %s (%.1f%% of spend)"
+              % (thr, len(sub), len(sl), 100 * len(sub) / max(len(sl), 1),
+                 money(sum(x for _, x in sub)), 100 * sum(x for _, x in sub) / tot_s))
+
+    # 3. The standing preamble - system prompt + CLAUDE.md + memory + tool defs.
+    #    Measured, not estimated: it is the first cache write of each session.
+    #    Priced per 1k tokens so a file's size converts straight into dollars.
+    firsts = [v[0] for v in by.values() if v]
+    fw = sorted(r["c5m"] + r["c1h"] for r in firsts if (r["c5m"] + r["c1h"]) > 0)
+    if fw:
+        q = lambda p: fw[int(len(fw) * p / 100)]
+        print("\nLEVER 3 - THE STANDING PREAMBLE (measured from each session's first cache write)")
+        print("  size               p25 %s | median %s | p75 %s | p95 %s tokens"
+              % (num(q(25)), num(q(50)), num(q(75)), num(q(95))))
+        # Per 1k tokens of preamble: written once per session at the 1h rate, then
+        # read on every later call in that session.
+        w_rate = sum(models[r["model"]]["in"] / 1e6 * mult["cache_write_1h"] for r in firsts)
+        r_rate = sum(models[r["model"]]["in"] / 1e6
+                     * models[r["model"]].get("cache_read_mult", mult["cache_read"])
+                     for v in by.values() for r in v[1:])
+        per_1k = (w_rate + r_rate) * 1000
+        print("  price of size      %s per 1,000 tokens of standing prompt over this window"
+              % money(per_1k))
+        print("                     (%s/day) - every KB of CLAUDE.md and memory rides in "
+              "EVERY call" % money(per_1k / max(len({r['day'] for r in rows}), 1)))
+        cold = sum(c(r) for r in firsts)
+        print("  cold-start floor   %s (%.1f%% of the bill) is the FIRST call of each session"
+              % (money(cold), 100 * cold / max(total, 1e-9)))
+
+    # 4. What tuning effort can possibly win. Effort moves thinking tokens; thinking
+    #    tokens are billed at the output rate. That product is the whole prize.
+    tk = sum(models[r["model"]]["out"] / 1e6 * r["think"] for r in priced)
+    print("\nLEVER 4 - WHAT EFFORT CAN WIN")
+    print("  thinking tokens cost %s (%.1f%% of the bill). Effort moves thinking; it does"
+          % (money(tk), 100 * tk / max(total, 1e-9)))
+    print("  not move the re-sent context that is most of the bill. Dropping every call to")
+    print("  the lowest effort cannot recover more than that figure, and would cost quality.")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--calls", default=CALLS)
@@ -116,6 +232,7 @@ def main():
     by_model, by_effort, by_proj, by_day, by_sess = (
         defaultdict(lambda: defaultdict(float)) for _ in range(5))
     by_me = defaultdict(lambda: defaultdict(float))   # (model, effort)
+    by_entry = defaultdict(lambda: defaultdict(float))
     side = defaultdict(lambda: defaultdict(float))
 
     for r in rows:
@@ -132,6 +249,7 @@ def main():
                             (by_proj, r["project"]), (by_day, r["day"]),
                             (by_sess, r["session"]),
                             (by_me, (r["model"], r["effort"])),
+                            (by_entry, r["entrypoint"]),
                             (side, "subagent" if r["sidechain"] else "main")):
             b = bucket[key]
             b["cost"] += c
@@ -194,6 +312,8 @@ def main():
                 "%.0f%%" % (100 * v["read"] / max(v["prompt"], 1))]
                for k, v in items])
 
+    agg_table("BY ENTRYPOINT (cli = Kenneth at the keyboard; sdk-cli = headless fleet)",
+              by_entry, keyfmt=lambda k: k or "(none)")
     agg_table("BY MODEL", by_model)
     agg_table("BY EFFORT LEVEL", by_effort, keyfmt=lambda k: k or "(none)", sort_cost=False)
     agg_table("BY MODEL x EFFORT", by_me, keyfmt=lambda k: "%s / %s" % (k[0], k[1] or "(none)"))
@@ -219,6 +339,8 @@ def main():
             prem += r["c1h"] * (m["in"] / 1e6) * (mult["cache_write_1h"] - mult["cache_write_5m"])
     print("1h premium paid           %s  (%.1f%% of total) - what the 1h TTL cost over 5m"
           % (money(prem), 100 * prem / max(total, 1e-9)))
+
+    levers(rows, models, mult, total)
 
     # --- daily burn ----------------------------------------------------------
     dl = sorted(by_day.items())

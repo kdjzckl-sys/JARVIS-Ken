@@ -137,3 +137,9 @@ runtime/services/*.lock
 # routing config backups (written by routing/apply.ps1)
 routing/backups/
 bin/reels/__pycache__/
+
+# tokenlab: calls.jsonl is a ~14MB derived extract of ~/.claude/projects transcripts.
+# Regenerate in seconds for $0 with bin/tokenlab/extract.py. Never commit it - the
+# auto-commit Stop hook would re-commit 14MB on every turn. meta.json stays tracked
+# as provenance for whatever numbers a doc quotes.
+runtime/tokenlab/calls.jsonl
