@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your propane truck delivered. Billing didn't.",
+  "stat": {
+    "value": "Delivered ≠ Billed",
+    "label": "Route tickets and invoices reconciled from separate logs",
+    "imagePrompt": "dark cinematic propane delivery truck at dusk, pressure gauge and clipboard on the tailgate, industrial tank yard in the background, moody low light, no faces, minimal"
+  },
+  "outro": "Comment the last delivery that beat the invoice. I'll send the match rule, the billing trigger, and the agent that runs it. (//tankrun)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a billing-delay problem. They had a matching seam.\nThe truck delivers at the tank. The invoice reconciles later, in a separate batch — not at the moment the meter reads.\n→ @auctussystemsandops (//tankrun)",
+  "hashtags": [
+    "#propanedelivery",
+    "#fueldistribution",
+    "#opsautomation",
+    "#agenticAI",
+    "#smallbusinessops"
+  ]
+}

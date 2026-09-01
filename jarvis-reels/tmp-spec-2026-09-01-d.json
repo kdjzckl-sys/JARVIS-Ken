@@ -1,0 +1,15 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your truck pumped the tank. Invoice sat open.",
+  "stat": {
+    "value": "Pumped ≠ Invoiced",
+    "label": "Service routes and invoices reconciled from route sheets",
+    "imagePrompt": "dark cinematic septic service truck at a rural job site at dusk, hose coiled beside a manifest clipboard, moody industrial lighting, no faces, minimal"
+  },
+  "outro": "Comment the last route stop that beat the invoice. I'll send the match rule, the billing trigger, and the agent that runs it. (//routesheet)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a slow-billing problem. They had a routing seam.\nThe tank gets pumped on the route. The invoice reconciles back at the office, at week's end — not at the truck.\n→ @auctussystemsandops (//routesheet)",
+  "hashtags": ["#septicservice", "#fieldservice", "#opsautomation", "#agenticAI", "#wasteops"]
+}

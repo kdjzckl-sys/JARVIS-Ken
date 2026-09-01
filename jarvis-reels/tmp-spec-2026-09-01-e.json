@@ -1,0 +1,15 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your crew finished the job. Billing didn't close.",
+  "stat": {
+    "value": "Finished ≠ Closed",
+    "label": "Crew job-completion and invoice close matched from field notes",
+    "imagePrompt": "dark cinematic tree service crew site at dusk, wood chipper and hard hats on a truck bed, moody low light, no faces, minimal"
+  },
+  "outro": "Comment the last job that closed without an invoice. I'll send the match rule, the closeout trigger, and the agent that runs it. (//jobclose)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a slow-invoicing problem. They had a closeout seam.\nThe crew finishes at the site. The invoice closes back at the office, in a weekly batch — not when the last branch drops.\n→ @auctussystemsandops (//jobclose)",
+  "hashtags": ["#treeservice", "#fieldservice", "#opsautomation", "#agenticAI", "#greenindustry"]
+}

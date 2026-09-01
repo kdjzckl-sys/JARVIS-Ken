@@ -1,0 +1,15 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your guest charged dinner. Dues didn't catch it.",
+  "stat": {
+    "value": "Charged ≠ Reconciled",
+    "label": "Guest charges and dues statements matched across ledgers",
+    "imagePrompt": "dark cinematic country club dining room at night, empty table with a folded check presenter and pen under a single warm light, no faces, minimal"
+  },
+  "outro": "Comment the last guest charge that missed the statement. I'll send the match rule, the posting trigger, and the agent that runs it. (//duesgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a member-service problem. They had a posting seam.\nThe charge happens at the table. The dues statement closes at month-end — not when the charge posts.\n→ @auctussystemsandops (//duesgap)",
+  "hashtags": ["#privateclubs", "#clubmanagement", "#opsautomation", "#agenticAI", "#hospitalityops"]
+}
