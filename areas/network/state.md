@@ -7,8 +7,8 @@ crm_status: live
 contacts_total: 149  # re-derived from disk 2026-09-01 (149 .md files with frontmatter); the 146 recorded on 08-30 was stale.
 sends_ever: 0        # re-derived 2026-09-01: first_touch "" on 149 of 149. TWENTY-THIRD consecutive pass to record it.
 dated_touches: 90    # contacts carrying a parseable next_touch.
-overdue: 9           # next_touch < 2026-09-01, re-derived from disk. 8 sendable + 1 (figueroa) now correctly blocked — see READ FIRST (19).
-sendable_now: 8      # all 8 reproduced VERBATIM in today's brief with subject, address and verified char count. Zero prerequisites on all 8.
+overdue: 8           # corrected 2026-09-01 (READ FIRST 20): fai-nur.md's next_touch was stale (08-13, should be 09-03 per her own live draft) and no longer counts here. 7 sendable + 1 (figueroa) blocked.
+sendable_now: 7      # 7 reproduced VERBATIM with subject, address and verified char count, zero prerequisites. fai-nur.md moved to 2026-09-03 — see READ FIRST (20).
 ---
 
 # Network
