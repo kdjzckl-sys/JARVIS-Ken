@@ -66,6 +66,28 @@ WOW_B = {
  ],
 }
 
+UNITY = dict(left="Unity Brands Management / Trendsetters Foundation",
+             right="Sep 2026 – Present", sub="Executive Assistant")
+# Written from EXACTLY what Kenneth stated (2026-09-01), verbatim: "All I'm doing is just
+# optimize what tasks to worry about, what we can push off for later etc so we can expand to
+# chartered clubs for university the first being Seton Hall university." Same discipline as
+# SHU_FIN: his account is the only source. NOT claimed, because he has not said so: headcount
+# supported, number of clubs, budget, calendar/travel ownership, any outcome of the expansion
+# (it has not happened yet), or a city — he has not given a location, so the entry
+# carries no city/state rather than an invented one.
+# Both organizations are UNVERIFIED in the wiki ([[unity-brands-management]],
+# [[trendsetters-foundation]]) — no open source identifies them. Do not enrich these
+# bullets from a same-named org's website; that is fabrication with extra steps.
+UNITY_B = {
+ "full": [
+  "Triage the executive task list into what the team acts on now and what defers, concentrating leadership attention on the work gating the organization's expansion into university chartered clubs.",
+  "Support the launch of that chartered-club program, beginning with the founding chapter at Seton Hall University.",
+ ],
+ "short": [
+  "Triage the executive task list into immediate versus deferred work, concentrating leadership attention on the expansion into university chartered clubs — founding chapter at Seton Hall University.",
+ ],
+}
+
 SHU_FIN = dict(left="Seton Hall University, Accounts Payable  |  South Orange, NJ",
                right="Oct 2025 – Apr 2026",
                sub="Student Intern Worker, Finance Office")

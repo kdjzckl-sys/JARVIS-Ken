@@ -1693,3 +1693,10 @@ Three content-empty auto-feed stubs from the Jul-8 overnight batch, all title + 
 - Updated `pages/concepts/agentic-evaluation.md`: added D38 (domain-specific UX evaluation of multi-agent guided clinical tasks); source added to frontmatter; 38 sources total
 - Updated `pages/entities/jarvis.md` and `pages/entities/auctus-systems-and-ops.md`: source added to frontmatter. Paper #99 in JARVIS multi-agent cluster. Auctus delivery checklist surface #25.
 - Updated `pages/concepts/healthcare-front-office.md`: source added to frontmatter and Sources section (4 sources now)
+
+## 2026-09-01 — Kenneth role research (Primerica, Unity Brands, Trendsetters)
+
+- New raw source: `raw/manual/2026-09-01-primerica-unity-brands-trendsetters-role-research.md` — collected for two roles Kenneth reported on 2026-09-01, ahead of adding them to the resume.
+- New entity page: `pages/entities/primerica.md` (draft) — grounded in Primerica's first-party "Working at Primerica" FAQ. Records the independent-contractor status, the $99 + $25/mo cost to join, and the recruit-override comp structure, plus the licensing sequence (state life -> SIE -> Series 6 -> Series 63) that decides which titles are defensible.
+- New entity stubs: `pages/entities/unity-brands-management.md`, `pages/entities/trendsetters-foundation.md` — both UNVERIFIED. Open-web search could not identify Kenneth's employers; several unrelated same-named organizations exist and the only Trendsetters Foundation with a public record sits in Arkansas. Left as honest stubs rather than filled with a plausible wrong org's mission. Blocker is one URL from Kenneth.
+- Open question filed on `primerica.md`: the FNA analysis work is creditable, but the brand signal on the FINANCE resume variant may cost more than it earns. Kenneth's call, `/decide`-sized not `/board`-sized.

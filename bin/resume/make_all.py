@@ -44,6 +44,7 @@ def master(pt=FIT_DEFAULT):
     r.header(C.NAME, C.CONTACT)
     education(r)
     r.section("Internships & Part-Time Experience")
+    role(r, C.UNITY, C.UNITY_B["full"])
     role(r, C.WOW, C.WOW_B["full"])
     role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
     role(r, C.ACQ, C.ACQ_B["full"])

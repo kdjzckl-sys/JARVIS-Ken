@@ -154,3 +154,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-08-29 17:47 -- "He lives one more time." (ambient voice; no context)
 [?] 2026-08-30 14:13 -- "Okay, understood." (ambient voice response; no context)
 [?] 2026-08-30 20:14 -- "I'm not going to do that. Where is this schedule? I'll use your paper." (voice fragment; possible reference to a schedule but not routable)
+[2026-09-01 12:59] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-09-01T12-29-55.log) (turns=8, cost=$1.8217)
