@@ -965,33 +965,28 @@ Rules:
         )
 
     def _compose_grounded_answer(self, query: str, snippets: list[VaultSnippet]) -> str:
-        """Turn ripgrep hits into one spoken, grounded sentence via the LLM.
+        """Turn ripgrep hits into one spoken, grounded line — deterministically.
 
-        Reuses the intent classifier's provider/key. Degrades to reading the
-        top snippet verbatim when no key is set or the call fails — better to
-        surface the raw note than to fabricate or go silent.
+        No LLM, no network, no key. Ratified 2026-09-01, see
+        `decisions/2026-09-01-voice-lane-egress-and-guard-reach.md`.
+
+        What used to be here shipped the top vault hits — `path:line | raw text`
+        — to `intent_provider` (mistral, which trains on free-tier input) on
+        every recall. `_recall` searches from `vault_path`, which points at the
+        repo ROOT, so compass.md, memory.md, decisions/ and areas/ were all in
+        scope. It was unguarded, and it could not be guarded: `egress_guard`'s
+        `identity.term` rule is non-allowlistable by construction
+        (`bin/revolver/lib/guard.mjs:95`) and contains Kenneth's own vocabulary,
+        so scanning blocks 8/8 real payloads. A guard here would have been a
+        silent permanent deletion wearing a security label.
+
+        Deterministic is not a downgrade on this path. The model was only ever
+        rewording text we can read out directly; this version cannot fabricate,
+        cannot leak, and adds no latency to a voice loop. `query` is retained in
+        the signature for the call site and is deliberately unused — ranking
+        already happened upstream in the retriever.
         """
-        key = os.environ.get(self.cfg.intent_api_key_env)
-        if not key:
-            log.info("No %s; recall reads the top snippet directly.", self.cfg.intent_api_key_env)
-            return _snippet_fallback(snippets)
-        context = "\n".join(f"- {s.path}:{s.line} | {s.text}" for s in snippets)
-        try:
-            client = OpenAI(api_key=key, base_url=self.cfg.intent_base_url)
-            resp = client.chat.completions.create(
-                model=self.cfg.intent_model,
-                messages=[
-                    {"role": "system", "content": self._RECALL_SYSTEM},
-                    {"role": "user", "content": f"Question: {query}\n\nSnippets from the vault:\n{context}"},
-                ],
-                temperature=0.2,
-                max_tokens=160,
-            )
-            answer = (resp.choices[0].message.content or "").strip()
-        except Exception:
-            log.exception("Recall answer composition failed; falling back to top snippet.")
-            return _snippet_fallback(snippets)
-        return answer or _snippet_fallback(snippets)
+        return _compose_from_snippets(snippets)
 
     def _app_query(self, task: str) -> OrchestratorResult:
         """Read Kenneth's live accounts (Gmail/Calendar/Drive/M365/Spotify).
