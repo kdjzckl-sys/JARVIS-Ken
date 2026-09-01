@@ -449,6 +449,73 @@ function Clear-StuckRebase {
 }
 
 # ---------------------------------------------------------------------------
+# Orphaned-autostash recovery.
+#
+# Clear-StuckRebase above handles the loud failure: a rebase that halts and leaves
+# .git/rebase-merge behind. This handles the QUIET one, which turned out to be far
+# more common and went unnoticed for five weeks.
+#
+# `git pull --rebase --autostash` stashes the working tree BEFORE it rebases. When
+# the rebase then fails to start at all - "error: cannot rebase: You have unstaged
+# changes", a fetch that touched the current branch head, an LF/CRLF path - there is
+# no rebase state for `rebase --abort` to unwind, so abort is a silent no-op and git
+# never re-applies what it stashed. The entry stays in refs/stash labelled
+# "autostash", the next tick logs "RESOLVED git-sync - healthy again", and the work
+# is simply gone from the working tree. Nothing reports it.
+#
+# Found 2026-09-01: TWELVE orphaned autostashes going back to 2026-07-29, holding
+# real work nobody knew was missing - including a fail-closed 404 guard in
+# bin/enrich/reach.ps1 that had been absent from the live enrichment lane for two
+# weeks (see docs and the watchdog memory).
+#
+# THE SAFETY RULE. Pop only when the pop CANNOT conflict: the tree is clean and HEAD
+# has not moved, so the stash was taken against exactly this commit and nothing has
+# been written over it. In every other case leave the entry alone and log it loudly.
+# An unattended daemon must never leave conflict markers in a working tree nobody is
+# watching - a stash entry that is merely still there costs nothing, a half-merged
+# file costs a debugging session.
+# ---------------------------------------------------------------------------
+function Get-StashTop {
+    $sha = (& git -C $RepoRoot rev-parse --quiet --verify refs/stash 2>$null)
+    if ($LASTEXITCODE -ne 0) { return '' }
+    return ("$sha").Trim()
+}
+
+function Restore-OrphanedAutostash {
+    param([string]$StashBefore, [string]$HeadBefore)
+
+    $top = Get-StashTop
+    if (-not $top -or $top -eq $StashBefore) { return }   # no new entry appeared
+
+    $short   = $top.Substring(0, 8)
+    $subject = "" + (& git -C $RepoRoot log -1 --format=%s $top 2>$null)
+    # Only ever touch an autostash. A stash a human made by hand is theirs.
+    if ($subject -notmatch 'autostash') {
+        Write-WatchdogLog "GIT new stash $short is not an autostash - leaving it alone"
+        return
+    }
+
+    $dirty = (& git -C $RepoRoot status --porcelain --untracked-files=no 2>$null)
+    if ($dirty) {
+        Write-WatchdogLog "ERROR autostash $short is orphaned in refs/stash - tree is dirty, not popping. Recover by hand: git stash list"
+        return
+    }
+    $head = ("" + (& git -C $RepoRoot rev-parse HEAD 2>$null)).Trim()
+    if ($HeadBefore -and $head -ne $HeadBefore) {
+        Write-WatchdogLog "ERROR autostash $short is orphaned in refs/stash - HEAD moved, not popping. Recover by hand: git stash list"
+        return
+    }
+
+    # refs/stash IS stash@{0}, which we just verified is the entry in question.
+    & git -C $RepoRoot stash pop 2>&1 | Out-Null
+    if ($LASTEXITCODE -eq 0) {
+        Write-WatchdogLog "GIT re-applied orphaned autostash $short - working tree restored"
+    } else {
+        Write-WatchdogLog "ERROR autostash $short would not re-apply - it is SAFE in refs/stash, recover by hand"
+    }
+}
+
+# ---------------------------------------------------------------------------
 # Off-box backup git sync.
 #
 # Pull anything new on origin down (rebase --autostash so local auto-commits
@@ -472,8 +539,9 @@ try {
     if (Test-Path (Join-Path $RepoRoot ".git\index.lock")) {
         Write-Dedup 'git-sync' "SKIP git-sync - index.lock present (another git op in flight)"
     } else {
-        $before  = (& git -C $RepoRoot rev-parse HEAD 2>$null)
-        $pullOut = (& git -C $RepoRoot pull --rebase --autostash origin main 2>&1)
+        $before      = (& git -C $RepoRoot rev-parse HEAD 2>$null)
+        $stashBefore = Get-StashTop     # so a NEW autostash is distinguishable from an old one
+        $pullOut     = (& git -C $RepoRoot pull --rebase --autostash origin main 2>&1)
         if ($LASTEXITCODE -ne 0) {
             # Collapse git's multi-line complaint to one line so the log stays readable.
             $msg = ($pullOut -join ' ') -replace '\s+', ' '
@@ -489,6 +557,11 @@ try {
                     $State['err.count.git-sync'] = 0
                 }
             }
+            # The pull stashed the tree and the failed rebase never gave it back.
+            # Runs last so a stuck-rebase clear and its retry happen first; in the
+            # common case (no stuck rebase, pull simply refused) HEAD has not moved
+            # and the tree is clean, which is exactly when a pop is guaranteed safe.
+            Restore-OrphanedAutostash -StashBefore $stashBefore -HeadBefore ("" + $before).Trim()
         } else {
             Clear-Dedup 'git-sync'
             $after = (& git -C $RepoRoot rev-parse HEAD 2>$null)
@@ -512,6 +585,17 @@ try {
                 # happens to land, and then reports a stale repeat count.
                 Clear-Dedup 'git-push'
             }
+        }
+
+        # Standing visibility. Restore-OrphanedAutostash refuses to pop whenever a
+        # pop could conflict, so entries can still accumulate - and the whole reason
+        # twelve of them sat unnoticed for five weeks is that NOTHING ever mentioned
+        # them. Deduped, so a persistent backlog costs two lines, not one per tick.
+        $stashN = @(& git -C $RepoRoot stash list 2>$null).Count
+        if ($stashN -gt 0) {
+            Write-Dedup 'git-stash' "WARN $stashN stash entry(ies) in refs/stash - possible swallowed work; check 'git stash list'"
+        } else {
+            Clear-Dedup 'git-stash'
         }
     }
 } catch {
