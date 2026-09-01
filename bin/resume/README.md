@@ -17,8 +17,8 @@ both written by `fit.py`).
 | Variant | Leads with | Use for |
 |---|---|---|
 | **MASTER** | Everything, chronological | General applications, the file you keep current |
-| **FINANCE** | One "Finance & Investment Experience" block: Acquisition Network (deepest), Hall Street Fund, Stillman, Point72 | S&T, asset management, equity research, banking, PE/VC ops, corp dev |
-| **SALES** | WOW Brand outbound, Auctus sold as a business, Acquisition Network as origination | SDR / BD / AE-track roles, general sales |
+| **FINANCE** | One "Finance & Investment Experience" block: Acquisition Network (deepest), Hall Street Fund, Stillman, Point72; Primerica below it, in Internships | S&T, asset management, equity research, banking, PE/VC ops, corp dev |
+| **SALES** | Primerica activity, WOW Brand outbound, Auctus sold as a business, Acquisition Network as origination | SDR / BD / AE-track roles, general sales |
 | **AI FOUNDER** | Auctus + Alt. Ego under "Founded Companies" | VC fellowships, startups, anything with a builder gate |
 
 MARKETS S&T and IB M&A were merged into FINANCE on 2026-09-01 (Kenneth's call): the
@@ -36,11 +36,22 @@ every content change had to land twice. The superseded files moved to
   - **These drift.** Re-count them before every regeneration; as of 2026-08-31 the
     shipped resumes said 860/169/960+, which were the 2026-08-27 figures.
   - Acquisition Network 150+/70+ carried verbatim from Kenneth's own prior resume
-- **The SALES variant may claim pipeline built and a client closed, never activity.**
-  `areas/internships/lambo/log.csv` (the D2D funnel) is empty and the speed-dial console has
-  one logged call in its life, so dials, doors, meetings booked, and conversion rates are not
-  facts that exist. The Sales skills line names process, not volume. It also names no CRM
-  vendor — the pipeline system is self-built, so "Salesforce" or "HubSpot" would both be untrue.
+- **The no-activity rule is about the SOURCE, not the word.** For WOW and Auctus, SALES may
+  claim pipeline built and a client closed but never activity: `areas/internships/lambo/log.csv`
+  (the D2D funnel) is empty and the speed-dial console has one logged call in its life, so dials,
+  doors, meetings booked, and conversion rates are not facts that exist **for those seats**.
+  Primerica's 10–15 appointments and 100+ outbound contacts per week are a different class of
+  fact — stated by Kenneth 2026-09-01, the same provenance as the Acquisition Network 150+/70+
+  figures — so they ship, and they are the only real activity evidence on the page. The Sales
+  skills line still names process, not volume, and no CRM vendor — the pipeline system is
+  self-built, so "Salesforce" or "HubSpot" would both be untrue.
+- **Primerica's title is load-bearing, not modest.** He is *pre-licensed* — studying for the
+  state life insurance license, not holding it. "Financial Advisor"/"Financial Analyst" is not
+  Primerica's term for a pre-licensed rep, and using it is a misrepresentation with a regulator
+  attached rather than a resume stretch. Do not upgrade it until the license is issued.
+  Recruits (2–3) are omitted **on purpose**: override income on recruits' production is the exact
+  feature that makes a recruiter read the firm as MLM-adjacent, and the appointment and outbound
+  numbers are the strong, non-loaded half of the same work.
 - **Do not** source WOW bullets from `areas/internships/lambo/log.csv` — that D2D funnel log is
   empty, so any doors/conversations/closes number would be invented.
 - Python here is `C:\Users\lionelke\AppData\Local\Python\bin\python.exe`. The bare `python` on
@@ -55,10 +66,18 @@ largest size that still holds one page, per variant.
 
 | Variant | Size | Bottom slack |
 |---|---|---|
-| MASTER | 9.25pt | 0.35" |
+| MASTER | 8.75pt | 0.40" |
 | FINANCE | 9.00pt | 0.42" |
-| SALES | 9.75pt | 0.46" |
+| SALES | 9.25pt | 0.36" |
 | AI FOUNDER | 9.75pt | 0.44" |
+
+Adding Primerica (2026-09-01) cost MASTER two steps (9.25 → 8.75, the floor) and SALES two
+(9.75 → 9.25), and made FINANCE overflow the page outright at the floor. **MASTER now has no
+headroom** — it holds one page and fills it, but the next entry added there forces a real cut.
+The two measured for that day: dropping Stillman Exchange from Leadership buys 9.00pt, dropping
+the Projects block buys 9.25pt. Both were rejected because MASTER's job is being the complete
+page. FINANCE got back to 9.00pt by dropping WOW Brand — one entry, no heading, two size steps.
+
 
 Four things the fitter taught us, all worth not re-deriving:
 
