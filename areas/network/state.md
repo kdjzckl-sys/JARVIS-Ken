@@ -13,6 +13,18 @@ sendable_now: 7      # 7 reproduced VERBATIM with subject, address and verified 
 
 # Network
 
+## ⛔ READ FIRST (21) — a contact had two contradictory "live" drafts, and the newer one lied about the older one not existing. 2026-09-01 (3rd pass).
+
+Gate re-run first: `people=233/20 (contacts=149 alumni=84), draftsToday=0/2` — FAIL on drafts, unchanged reason (send-side bottleneck, see §Kenneth's hands in `goals/network-outreach.md`). All 9 checklist items remain checked; no unchecked objective exists.
+
+**THE FINDING — `peter-wakiyama.md`.** Started this pass on the fork READ FIRST (20) left open — write the missing 2026-09-01 brief file for the 7 sendable messages, or strike the claim that it exists. While assembling that brief verbatim from the 7 contact files, this one turned out to carry **three `## Draft` headings**, not one: the original dead "Variant A" (hook expired 08-19), a "REWRITE" written 2026-08-26 that correctly superseded it and was re-verified and repaired twice since (08-27, 08-28), and a **second, independent rewrite headed "Variant B... LIVE, this is the one to send"** written earlier in today's own first pass — which opens by asserting *"Variant A above is DEAD and Variant B did not exist until now,"* a claim contradicted by the REWRITE section 80 lines below it in the same file. Same defect class as `les-00001`–`les-00008`'s "asserted, not derived" pattern, applied here to a cross-reference instead of a count or a date — and the third time *this exact file* has produced the "a rewrite must read the whole file first" defect its own 08-26 and 08-28 touchpoints already named and warned against.
+
+**Fixed:** struck the duplicate mid-file "Variant B" in place (kept, not deleted, for audit — this file's no-retroactive-edit convention), logged the finding in its own Touchpoints, and named the 08-26 REWRITE as the sole live draft. **Nothing about the actual send changed** — the REWRITE was already correct, already re-verified 08-28, and is unchanged by this pass. Per the standing counting convention (08-24/08-25/08-27/08-29/08-30), a repair that doesn't unblock a HELD file, change a sendable count, or produce new sendable text does not add to `draftsToday`. `sendable_now` stays 7; `peter-wakiyama.md` was and remains one of them.
+
+**The 2026-09-01 brief file itself still does not exist.** Ran out of scope for this pass after finding and fixing the contradiction above — writing it now, on top of a file whose target draft just changed out from under it, would risk transcribing the wrong section again. Left for the next pass, same fork as before: write it for real (7 messages, now unambiguous) or strike the claim in READ FIRST (19).
+
+**Blocked on Kenneth, unchanged:** a send from the verified queue, or explicit authorization to pad past lane-throughput ceilings. Nothing sent, queued, scheduled, or automated on any channel; no LinkedIn action of any kind. `compass.md`, `memory.md`, `decisions/` untouched.
+
 ## ⛔ READ FIRST (20) — a stale `next_touch` counted a contact as sendable while her own draft said wait, and the brief READ FIRST (19) cites does not exist on disk. 2026-09-01 (2nd pass).
 
 Gate re-run first: `people=233/20 (contacts=149 alumni=84), draftsToday=0/2` — FAIL on drafts, unchanged reason (send-side bottleneck, see §Kenneth's hands in `goals/network-outreach.md`). All 9 checklist items remain checked; no unchecked objective exists.
