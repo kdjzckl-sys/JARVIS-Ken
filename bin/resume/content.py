@@ -172,12 +172,15 @@ HSF = dict(left="Hall Street Fund (Student-Managed Investment Fund)  |  South Or
 HSF_B = {
  # The old "support portfolio management and drive improvements to the fund's research and pitch
  # process" bullet came out of every list: overseeing the pitch process is now stated outright in
- # the officer bullet, so keeping it read as the same claim twice, once weakly. Bullet COUNTS are
- # unchanged per variant, which is why the officer line cost zero size steps -- MASTER is on the
- # 8.75pt floor and would not have absorbed a net-new bullet.
+ # the officer bullet, so keeping it read as the same claim twice, once weakly.
+ # Holding the bullet COUNT flat did NOT hold the size -- the officer line wraps to three lines
+ # where the line it replaced wrapped to two, and the fitter measures wrapped LINES, not bullets.
+ # It cost MASTER and FINANCE a step each. There are two officer lines below for that reason:
+ # MASTER runs the short one because it is the page with no headroom.
  "full": [
-  "Oversee the fund's pitch process and set the agenda for general meetings; interview incoming analysts alongside the Presidents; and run its external programming — speaker events, office visits, and networking nights.",
+  "Oversee the fund's pitch process and general-meeting programming, interview incoming analysts alongside the Presidents, and run its speaker events, office visits, and networking nights.",
   "Produce healthcare-sector equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.",
+  "Develop sector views from company filings, sell-side estimates, and macro data, and defend them against committee challenge.",
  ],
  "markets": [
   "Oversee the fund's pitch process and set the agenda for general meetings; interview incoming analysts alongside the Presidents; and run its external programming — speaker events, office visits, and networking nights.",

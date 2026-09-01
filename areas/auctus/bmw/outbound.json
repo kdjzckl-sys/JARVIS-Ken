@@ -1,5 +1,5 @@
 {
-  "updated": "2026-09-01T19:18:57.353Z",
+  "updated": "2026-09-01T19:19:55.270Z",
   "window": {
     "stages": [
       "sourced",
@@ -7,18 +7,17 @@
     ],
     "leads_in_window": 1006
   },
-  "verified": 293,
-  "blocked": 713,
+  "verified": 287,
+  "blocked": 719,
   "handed_to_lambo": 3,
   "routed": {
     "cruise": {
-      "count": 239,
+      "count": 233,
       "leads": [
         "bond-new-york",
         "core-real-estate",
         "nest-seekers-international",
         "the-modlin-group",
-        "kleier-residential",
         "leslie-j-garfield-co",
         "real-new-york",
         "mns-real-estate",
@@ -26,7 +25,6 @@
         "bohemia-realty-group",
         "level-group",
         "sloane-square-nyc",
-        "mirador-real-estate",
         "manhattan-boutique-real-estate",
         "exr",
         "coleman-real-estate",
@@ -70,7 +68,6 @@
         "varnnin-services-inc",
         "elite-county-abstract-llc",
         "harrison-realty",
-        "hauss-dwell-real-estate",
         "hudson-digs-realty-llc",
         "exit-realty-urban-living",
         "lifestyle-international-realty-llc",
@@ -160,7 +157,6 @@
         "angel-title-abstract-inc",
         "federation-title-agency",
         "harper-management",
-        "mig-real-estate",
         "damario-management-inc",
         "southern-united-title-agency-llc",
         "golden-mortgage-corporation",
@@ -234,14 +230,12 @@
         "fortune-title-agency-inc",
         "kza-realty-group",
         "r2m-realty-ready-to-move",
-        "mig-real-estate-marin-investment-group",
         "davis-realtors-davis-realty-group-inc",
         "wardell-realty-inc",
         "petra-best-realty-llc",
         "driftwood-real-estate-group",
         "leconte-realty-corporation",
         "stone-goff-partners",
-        "atlantic-westchester-inc",
         "oneill-logistics",
         "midcap-advisors-llc",
         "csg-partners-llc",
@@ -467,18 +461,18 @@
       "lead_id": "kleier-residential",
       "checks": {
         "icp": "pass",
-        "email": "pass",
+        "email": "fail",
         "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
       "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
+      "verified": false,
+      "channels": [],
       "followup": false,
-      "blocked_reason": null
+      "blocked_reason": "no-cold-channel",
+      "routed_contact": {},
+      "contact_provenance": "enrichment confidence is guessed/pattern-matched -- not routable; deals.json value is a role box or a firstname@ template"
     },
     {
       "lead_id": "leslie-j-garfield-co",
@@ -611,18 +605,18 @@
       "lead_id": "mirador-real-estate",
       "checks": {
         "icp": "pass",
-        "email": "pass",
+        "email": "fail",
         "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
       "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
+      "verified": false,
+      "channels": [],
       "followup": false,
-      "blocked_reason": null
+      "blocked_reason": "no-cold-channel",
+      "routed_contact": {},
+      "contact_provenance": "enrichment confidence is guessed/pattern-matched -- not routable; deals.json value is a role box or a firstname@ template"
     },
     {
       "lead_id": "manhattan-boutique-real-estate",
@@ -1419,18 +1413,18 @@
       "lead_id": "hauss-dwell-real-estate",
       "checks": {
         "icp": "pass",
-        "email": "pass",
+        "email": "fail",
         "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
       "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
+      "verified": false,
+      "channels": [],
       "followup": false,
-      "blocked_reason": null
+      "blocked_reason": "no-cold-channel",
+      "routed_contact": {},
+      "contact_provenance": "enrichment confidence is guessed/pattern-matched -- not routable; deals.json value is a role box or a firstname@ template"
     },
     {
       "lead_id": "hudson-digs-realty-llc",
@@ -7469,18 +7463,18 @@
       "lead_id": "mig-real-estate",
       "checks": {
         "icp": "pass",
-        "email": "pass",
+        "email": "fail",
         "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
       "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
+      "verified": false,
+      "channels": [],
       "followup": false,
-      "blocked_reason": null
+      "blocked_reason": "no-cold-channel",
+      "routed_contact": {},
+      "contact_provenance": "enrichment confidence is guessed/pattern-matched -- not routable; deals.json value is a role box or a firstname@ template"
     },
     {
       "lead_id": "damario-management-inc",
@@ -13507,18 +13501,18 @@
       "lead_id": "mig-real-estate-marin-investment-group",
       "checks": {
         "icp": "pass",
-        "email": "pass",
+        "email": "fail",
         "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
       "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
+      "verified": false,
+      "channels": [],
       "followup": false,
-      "blocked_reason": null
+      "blocked_reason": "no-cold-channel",
+      "routed_contact": {},
+      "contact_provenance": "enrichment confidence is guessed/pattern-matched -- not routable; deals.json value is a role box or a firstname@ template"
     },
     {
       "lead_id": "davis-realtors-davis-realty-group-inc",
@@ -13919,18 +13913,18 @@
       "lead_id": "atlantic-westchester-inc",
       "checks": {
         "icp": "pass",
-        "email": "pass",
+        "email": "fail",
         "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
       "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
+      "verified": false,
+      "channels": [],
       "followup": false,
-      "blocked_reason": null
+      "blocked_reason": "no-cold-channel",
+      "routed_contact": {},
+      "contact_provenance": "enrichment confidence is guessed/pattern-matched -- not routable; deals.json value is a role box or a firstname@ template"
     },
     {
       "lead_id": "oneill-logistics",
@@ -16177,12 +16171,14 @@
   "_engine": {
     "mode": "sidecar-joined (cohort) + heuristic-local (rest of window)",
     "blocked_reasons": {
+      "no-cold-channel": 6,
       "icp": 411,
       "unreachable": 302
     },
     "note": "Nothing was sent. dyno routes only; cruise/apex draft behind Kenneth's approval gate.",
     "flags": [
       "CRUISE ADDRESS CORRECTION: 4 of the 8 cruise leads already carry July cruise drafts addressed to a DIFFERENT address than the verified one (leslie-j-garfield jed@ vs verified jhg@; coleman matthew@ vs verified matt@; rosa + nicholas addressed to info@ role boxes). Supersede those drafts, do not send.",
+      "The 6 pattern-matched/guessed leads from the same bosch pass were found still routing to cruise on deals.json role boxes (info@) and firstname@ templates -- a pre-existing false clearance, not a bosch finding. All 6 dropped to blocked/no-cold-channel: atlantic-westchester-inc, hauss-dwell-real-estate, kleier-residential, mig-real-estate, mig-real-estate-marin-investment-group, mirador-real-estate. They stay in the enrichment backlog until a verified DM contact exists.",
       "deals.json channels.email is bmw-INFERRED and unsafe as a routing value: across the window it holds 69 'firstname@' templates, 15 literal confidence words ('pattern-matched'/'verified'/'guessed') and 75 role boxes. The sidecar value is authoritative for these 9.",
       "OVER-CLEARANCE (outside this cohort, flagged not fixed): the single paddock lead wiss-company-llp cleared on referral 'via Seton Hall alumni network' -- a network, not a named mutual. Should not hold paddock.",
       "Social-link audit: all 153 personal linkedin values in the window are personal /in/ profiles -- clean. One instagram value (option-1-realty-group-llc) is a COMPANY handle, not a DM identity.",

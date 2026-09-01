@@ -65,6 +65,7 @@ def master(pt=FIT_DEFAULT):
     r.section("Leadership")
     role(r, C.HSF, C.HSF_B["full"])
     role(r, C.CYC, C.CYC_B["full"])
+    role(r, C.STILLMAN, C.STILLMAN_B["full"])
     r.section("Projects")
     r.bullets_lead([C.PROJ["p72"], C.PROJ["crowe"]])
     skills(r, C.SKILLS_TECHNICAL)
