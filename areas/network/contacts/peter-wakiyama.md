@@ -148,6 +148,44 @@ governance-to-implementation gap exists (true — this is documented in the auct
 lane's prior sourcing). **Nothing is fabricated about a prior relationship or a
 claimed mutual.**
 
+## Draft — first touch, VARIANT B (email, send any date from 2026-09-01 — LIVE, this is the one to send)
+
+> **⚠ Written 2026-09-01. Variant A above is DEAD and Variant B did not exist until now.**
+>
+> Variant A is headed *"send 2026-08-18 or 2026-08-19 only"* and states *"Hook expiry: 2026-08-19. After that date use Variant B."* **There was no Variant B** — the file has exactly one `## Draft` heading and it is Variant A. So from 2026-08-20 onward this contact has been sitting in the queue as overdue-and-unblocked with **no sendable draft at all**, while `blocked_by:` stayed empty and every queue derivation counted him as ready.
+>
+> Same defect class as READ FIRST (17)'s dangling `READ FIRST (16)` pointer and as `hannah-figueroa.md`'s missing `blocked_by` (repaired the same day): **a file pointed at something it never wrote, and the pointer was trusted instead of checked.** The fix is to write the thing, not to re-file the finding.
+
+**Channel:** Email to `peter.wakiyama@flastergreenberg.com` — published, first-party, unchanged from Variant A. **~120 words.**
+
+**Hook expiry: NONE — durable by construction.** This is the whole point of the rewrite. Variant A opened on *"On the NJBIZ panel July 29..."*, which reads as news for about three weeks and as odd thereafter. Variant B **keeps the same sourced quote but reframes it as the reason for writing rather than as a recent event** — the panel is a fixed dated fact and stays true forever; only the implied recency decayed. Nothing here counts, expires, or names a window.
+
+**Prerequisites to send: NONE.** Address published and reproduced above. No lookup, no reading, no pirate overlap, no `bmw` collision.
+
+**Evidence:** unchanged from Variant A — the NJBIZ 2026 AI Panel (2026-07-29) and what he actually argued there (adoption pace tracks organizational risk tolerance; legal, finance and banking named as the deliberate movers). No new claim is introduced, so no new source is required.
+
+**Subject:** AI implementation referrals — Flaster Greenberg AI practice
+
+> Peter —
+>
+> Cold email, no mutual. I'm Kenneth Lionel, founder of Auctus Systems & Ops, an AI implementation shop working with small and mid-market operators in New Jersey.
+>
+> I went back through the NJBIZ AI panel you sat on this summer. Your argument was that adoption pace tracks an organization's risk tolerance, and you named legal, finance and banking as the deliberate ones. That stuck with me because of where it leaves the client afterward: the gap I keep running into sits just past governance — someone gets comfortable on risk, decides to build, and has no path to a technical partner.
+>
+> One question, and it's about your process rather than a favor: when a client of yours clears the governance stage and is ready to implement, do they usually arrive with a partner in mind, or do they need a recommendation?
+>
+> Kenneth Lionel | Auctus Systems & Ops
+
+**What changed from A, precisely.** Two edits, both to kill the decay:
+1. *"On the NJBIZ panel July 29 you put..."* → *"I went back through the NJBIZ AI panel you sat on this summer."* **"This summer" is a season, not a countdown** — it holds through the fall and reads as deliberate research rather than stale news. Per the `will-gildea.md` rule: where a time reference cannot be hedged to a floor, cut it or widen it.
+2. Added *"and it's about your process rather than a favor"* — Variant A's ask was already clean but unlabelled; naming it costs seven words and removes the reflex a partner has when a stranger asks about referrals.
+
+**Trade check — unchanged and still passes.** The ask is one question Wakiyama can answer from live experience while building the practice. Kenneth's give is the implicit offer to be the partner in that gap, stated once and not pressed. No meeting, no deck, no referral demanded.
+
+**Honesty check.** Three claims, all true: Kenneth founded Auctus; Wakiyama sat on the NJBIZ 2026 AI panel; the governance-to-implementation gap is documented in this lane's own sourcing. **No fabricated mutual, no claimed prior relationship, and no assertion about Flaster Greenberg's practice that a retrieved page doesn't support.**
+
+**Do not** re-send Variant A, and do not merge the two. If Variant A was somehow already sent (it was not — `first_touch` is empty), this becomes a follow-up and the text below applies instead.
+
 ## Follow-up trigger
 
 **If no reply by 2026-09-23** (6 weeks — institutional pace), one follow-up:
