@@ -6,7 +6,7 @@
      spotify show search: "The Breakdown Blockworks David Canellis".
      Kenny OVERWRITES this file each run. Do not hand-edit. -->
 
-**Source:** The Breakdown (Blockworks · David Canellis) · **Pulled:** 2026-08-31 · **Latest episode:** 2026-07-06
+**Source:** The Breakdown (Blockworks · David Canellis) · **Pulled:** 2026-09-01 · **Latest episode:** 2026-07-06
 
 ## The through-line
 
@@ -61,19 +61,18 @@ event-risk pricing source alongside options-implied moves.
 
 ## Gaps / honesty
 
-- **This is the fourth consecutive pull returning the same 5 episodes.** Searches
-  on 2026-08-27, 2026-08-28, and now 2026-08-31 (two differently-phrased queries)
-  all return the same URIs, de-duplicated. The Spotify episode index has not
-  advanced past **2026-07-06** in 56 days. Either the index is lagging for this
-  show specifically, or the connector is caching an old result set. Kenny re-pulls
-  each run and this header date will move when fresher audio lands.
+- **This is the fifth consecutive pull returning the same 5 episodes.** Searches
+  on 2026-08-27, 2026-08-28, 2026-08-31, and now 2026-09-01 (two differently-phrased
+  queries each time) all return the same URIs, de-duplicated. The Spotify episode
+  index has not advanced past **2026-07-06** in 57 days. Either the index is lagging
+  for this show specifically, or the connector is caching an old result set. Kenny
+  re-pulls each run and this header date will move when fresher audio lands.
 - Content in the analysis sections above is unchanged from the 2026-07-28 original
   write because the underlying episode set is unchanged. It is kept rather than
   blanked per the standing rule: no fabricated episodes in place of a real pull.
-- These reads are built from **episode titles and show notes**, not full
-  transcripts. The Spotify MCP returns metadata only (no description field in the
-  response); any specifics attributed to the show above come from what the episode
-  titles and prior-run show notes stated. Nothing is inferred beyond what the show
-  stated.
+- These reads are built from **episode titles**, not full transcripts or show notes.
+  The Spotify MCP returns metadata only (no description field in the response);
+  any specifics attributed to the show above come from what the episode titles and
+  prior-run show notes stated. Nothing is inferred beyond what the show stated.
 - The Breakdown is crypto-first. It is a **market-structure** input to the
   terminal, not a broad-macro one. Don't let it drive an equity view alone.

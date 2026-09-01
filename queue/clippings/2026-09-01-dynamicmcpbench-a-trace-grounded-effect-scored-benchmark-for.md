@@ -2,7 +2,7 @@
 source_id: 2026-09-01-dynamicmcpbench-a-trace-grounded-effect-scored-benchmark-for
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-09-01-dynamicmcpbench-a-trace-grounded-effect-scored-benchmark-for.md
 queued: 2026-09-01 19:03:27
-status: pending
+status: ingested
 ---
 
 # Brief: DynamicMCPBench — Benchmark Framework for Agent Performance Over Live MCP Servers

@@ -164,3 +164,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-09-01 18:59] feed-puller dropped 5 new clipping(s) into the triage queue
 [2026-09-01 19:00] aston SKIPPED — daily budget $30 hit (today: $33.93219855)
 [2026-09-01 19:05] extro SKIPPED — daily budget $30 hit (today: $34.18187475)
+- [2026-09-01 19:03] clipping ingested (auto): **DynamicMCPBench: A Trace-Grounded, Effect-Scored Benchmark for LLM Agents over Live MCP Servers**
