@@ -72,6 +72,12 @@ def finance(pt=FIT_DEFAULT):
     Street Fund, Stillman, Point72) side by side, grouped by relevance rather
     than by employment type. Point72 is an entry here, so Projects carries only
     Crowe -- listing it in both places was the obvious way to duplicate it."""
+    # Fitted 2026-09-01: a Projects section here (Crowe alone) cost a whole size
+    # step -- 8.75pt with it, 9.25pt without -- because the heading plus entry is an
+    # indivisible block, and Point72 already appears above as a real entry. Cutting
+    # single bullets moved nothing. The space it freed went back into the AP and
+    # Auctus blocks, which land at 9.00pt with the page properly filled; both of
+    # those bullets are free at this size, so do not trim them to buy room.
     r = _r(pt)
     r.header(C.NAME, C.CONTACT)
     education(r)
