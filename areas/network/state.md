@@ -13,6 +13,16 @@ sendable_now: 7      # 7 reproduced VERBATIM with subject, address and verified 
 
 # Network
 
+## ⛔ READ FIRST (20) — a stale `next_touch` counted a contact as sendable while her own draft said wait, and the brief READ FIRST (19) cites does not exist on disk. 2026-09-01 (2nd pass).
+
+Gate re-run first: `people=233/20 (contacts=149 alumni=84), draftsToday=0/2` — FAIL on drafts, unchanged reason (send-side bottleneck, see §Kenneth's hands in `goals/network-outreach.md`). All 9 checklist items remain checked; no unchecked objective exists.
+
+**THE FINDING — `fai-nur.md`.** Frontmatter `next_touch` read **2026-08-13**, but the file's own live draft (Draft 4, rewritten 2026-08-26) says plainly: *"Suggested send: 2026-09-03"*, reasoned from *"A founder six days off a raise is at her least available all year."* The frontmatter field was never updated to match — so from 08-26 to today she was counted as overdue-and-sendable in every derivation (including yesterday's "9 overdue / 8 sendable") while her own most recent, most specific instruction said not yet. Same defect class as `les-00005`/`les-00006` and as READ FIRST (19)'s wakiyama/figueroa findings: a machine-read field disagreeing with the prose next to it, and only the field gets counted. **Fixed:** `next_touch` → `2026-09-03`, with the correction logged in her own Touchpoints. `overdue` 9→8, `sendable_now` 8→7 in this file's frontmatter. No new research; draft body and evidence untouched.
+
+**SECOND FINDING, not fixed this pass — flagging so it isn't lost.** READ FIRST (19) below cites `JARVIS/wiki/raw/agents/extro/2026-09-01-daily-networking-pass.md` as containing "8 verbatim copy-paste messages." **That file does not exist** — checked the directory listing directly, newest file present is `2026-08-30-daily-networking-pass.md`. This is the same dangling-cross-reference class as READ FIRST (17) (a pointer written before the thing it points to), recurring a third time. The 8 (now 7, per the finding above) draft blocks READ FIRST (19) describes ARE real and verified in their own contact files (`anthony-russo.md`, `jim-kirkos.md`, `kimberly-unger.md`, `leah-traub.md`, `peter-wakiyama.md`, `will-gildea.md`, `xiaoqing-eleanor-xu.md`) — this is not a fabrication finding, only a missing-artifact one. Not built this pass to keep this increment to one verified change; next pass should either write that brief file for real or strike the claim from READ FIRST (19).
+
+**Blocked on Kenneth, unchanged:** a send from the verified queue, or explicit authorization to pad past lane-throughput ceilings. Nothing sent, queued, scheduled, or automated on any channel; no LinkedIn action of any kind. `compass.md`, `memory.md`, `decisions/` untouched.
+
 ## ⛔ READ FIRST (19) — the brief is now the send queue, and three files were lying about being sendable. 2026-09-01.
 
 **Sends ever: 0. Twenty-third consecutive pass.** The blocker diagnosis of the last twenty-two passes was right and the response to it was wrong: each one reported *about* the queue and reproduced **no message text**, so acting on any of them meant opening contact files and reassembling the queue by hand. **That was the friction, not the drafts.**
