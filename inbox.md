@@ -165,3 +165,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-01 19:00] aston SKIPPED — daily budget $30 hit (today: $33.93219855)
 [2026-09-01 19:05] extro SKIPPED — daily budget $30 hit (today: $34.18187475)
 - [2026-09-01 19:03] clipping ingested (auto): **DynamicMCPBench: A Trace-Grounded, Effect-Scored Benchmark for LLM Agents over Live MCP Servers**
+[2026-09-01 19:13] kenny FAILED — no brief filed (cost $0.73, turns=10, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-01T19-10-47.log)

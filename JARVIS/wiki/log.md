@@ -4,6 +4,8 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-09-01] skip | Show HN: Weedout – Safari extension that hides YouTube AI-labeled videos — content-free auto-clip; clipper captured only HN title + "Comments", no article body, no claims, no signal
+
 ## [2026-08-29] ingest | Rethinking the Evaluation of Harness Evolution for Agents (arXiv:2607.12227)
 
 - New source page: `pages/sources/2026-08-29-rethinking-the-evaluation-of-harness-evolution-for-agents.md`
