@@ -5,13 +5,29 @@ last_pass: 2026-09-01
 next_pass: 2026-09-02
 crm_status: live
 contacts_total: 149  # re-derived from disk 2026-09-01 (149 .md files with frontmatter); the 146 recorded on 08-30 was stale.
-sends_ever: 0        # re-derived 2026-09-01: first_touch "" on 149 of 149. TWENTY-THIRD consecutive pass to record it.
+sends_ever: 0        # re-derived 2026-09-01: first_touch "" on 149 of 149. TWENTY-FOURTH consecutive pass to record it.
 dated_touches: 90    # contacts carrying a parseable next_touch.
 overdue: 8           # corrected 2026-09-01 (READ FIRST 20): fai-nur.md's next_touch was stale (08-13, should be 09-03 per her own live draft) and no longer counts here. 7 sendable + 1 (figueroa) blocked.
-sendable_now: 7      # 7 reproduced VERBATIM with subject, address and verified char count, zero prerequisites. fai-nur.md moved to 2026-09-03 — see READ FIRST (20).
+sendable_now: 7      # 7 reproduced VERBATIM with subject, address and verified char count, zero prerequisites, now compiled into one brief — JARVIS/wiki/raw/agents/extro/2026-09-01-daily-networking-pass.md (see READ FIRST 23).
 ---
 
 # Network
+
+## ⛔ READ FIRST (23) — the "missing" brief existed all along, misfiled under yesterday's date, stale, and structurally corrupted. 2026-09-01 (5th pass).
+
+Gate re-run first: `people=233/20 (contacts=149 alumni=84), draftsToday=0/2` — FAIL on drafts, unchanged reason (send-side bottleneck, see §Kenneth's hands in `goals/network-outreach.md`). All 9 checklist items remain checked; no unchecked objective exists.
+
+**THE FINDING.** READ FIRST (19)/(20)/(21)/(22), across four passes today, each independently concluded that `JARVIS/wiki/raw/agents/extro/2026-09-01-daily-networking-pass.md` "does not exist" — checked each time by looking for that exact filename. **The check was right about the filename and wrong about the content.** `2026-08-30-daily-networking-pass.md` — the file every directory listing showed as newest — carries `date: 2026-09-01` in its own frontmatter and its body *is* today's pass (the Wakiyama Variant-B finding, the Fai Nur fix, the Gildea follow-up character-count fix): it was written today, on top of yesterday's filename, and never renamed. Four consecutive checks confirmed "no file named `2026-09-01-...`" and none checked "does the newest file's content match its own date field" — the same "asserted, not derived" pattern this board keeps re-finding (`les-00001`–`les-00008`), here applied to a file-existence claim instead of a count, a date, or a cross-reference.
+
+**That file has two further defects, independent of the misfiled name:**
+1. **Stale on arrival.** Its item 2 lists Fai Nur as sendable-today. The same day's READ FIRST (20) corrected her `next_touch` to 2026-09-03 (her own draft says "Suggested send: 2026-09-03") — so by the time the file existed, one of its own eight entries was already wrong.
+2. **Structurally broken.** Six duplicate, malformed YAML frontmatter blocks are embedded mid-body (before each numbered section) instead of one block at the top, and the body text is mojibake (`â€”` in place of every em-dash) — evidence it was produced by a broken templating/encoding pass, not written cleanly.
+
+**Fixed, without touching the broken file.** `JARVIS/wiki/CLAUDE.md` §1 states `raw/` is immutable — read from, never modified. So the misfiled file stays exactly as it is (audit trail), and the real, current 2026-09-01 brief was written fresh at the correct path: `JARVIS/wiki/raw/agents/extro/2026-09-01-daily-networking-pass.md`. It reproduces the 7 currently-sendable messages (Fai Nur excluded, correctly, per the 09-03 correction) verbatim from their contact files — subject, channel, address, character count, follow-up trigger — plus a suggested send order that surfaces Xiaoqing Eleanor Xu's hard 2026-09-08 deadline first.
+
+**This does not increment `draftsToday`.** No new claim, no new research, no new message text — every line in the new brief is copied from an already-verified contact file. Per the standing counting convention (08-24/08-25/08-27/08-29/08-30/09-01), a repair or compilation that doesn't produce new sendable text does not count as a draft.
+
+**Blocked on Kenneth, unchanged:** a send from the 7-message queue now sitting in one file (`JARVIS/wiki/raw/agents/extro/2026-09-01-daily-networking-pass.md`), or explicit authorization to pad past lane-throughput ceilings. Nothing sent, queued, scheduled, or automated on any channel; no LinkedIn action of any kind. `compass.md`, `memory.md`, `decisions/` untouched. Files written this pass: the new brief only — `state.md` (this entry).
 
 ## ⛔ READ FIRST (22) — independent full re-derivation of the overdue/sendable board confirms it's accurate; no new defect found; alt-ego lane-throughput gate confirmed still shut. 2026-09-01 (4th pass).
 

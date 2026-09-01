@@ -92,8 +92,6 @@ def finance(pt=FIT_DEFAULT):
     role(r, C.ALTEGO, C.ALTEGO_B["short"])
     r.section("Leadership")
     role(r, C.CYC, C.CYC_B["full"])
-    r.section("Projects")
-    r.bullets_lead([C.PROJ["crowe"]])
     skills(r, C.SKILLS_TECHNICAL)
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - FINANCE.docx"))
 
