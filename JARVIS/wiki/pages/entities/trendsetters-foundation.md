@@ -4,40 +4,51 @@ type: entity
 created: 2026-09-01
 last_updated: 2026-09-01
 sources: [2026-09-01-primerica-unity-brands-trendsetters-role-research]
-tags: [career, kenneth-roles, resume, nonprofit, unverified]
-status: stub
+tags: [career, kenneth-roles, resume, nonprofit, arkansas]
+status: draft
 ---
 
 # Trendsetters Foundation
 
-**Status: identity unverified.** Named by Kenneth alongside [[unity-brands-management]] as the
-other half of his **Executive Assistant** role, started **September 2026**
-(2026-09-01-primerica-unity-brands-trendsetters-role-research).
+**Identity confirmed 2026-09-01** from the URL Kenneth supplied. A civic and social
+organization headquartered in **Fayetteville, Arkansas 72701**, founded **2018**, 2–10
+employees. Sibling to [[unity-brands-management]].
 
-## What is actually known
+Kenneth is **Executive Assistant** across both, started **September 2026**.
 
-Only what Kenneth stated — see [[unity-brands-management]] for his verbatim description. The
-work is task triage in service of a **university chartered-club expansion**, first chapter at
-**[[seton-hall-university]]**.
+## Mission and programs
 
-## Candidate matches, all unconfirmed
+- Tagline: "Educating, inspiring, and promoting change."
+- Mission: "to educate and unite communities around the country to inspire them to seek out the
+  true meaning of diversity, equality, and inclusion."
+- Program model: **keynote speaking events** with "social, political, and economic leaders to
+  tackle difficult problems in the world we live in today."
+- Website: `trend-setters.net` — **DNS did not resolve on 2026-09-01** (`ENOTFOUND`). The site
+  listed on their own LinkedIn is down or expired. Minor, but a real datapoint about
+  operational capacity for a national campus rollout.
 
-- A **Trendsetters Foundation** is registered with Candid under **EIN 82-3740737**. The public
-  profile served only the name and the EIN — no location, mission, programs, or financials.
-- Search results associate a Trendsetters Foundation with an annual **Unity Conference** at
-  The Jones Center in **Springdale, Arkansas**, with a mission around "bringing diversity,
-  equity, and inclusion to the forefront of society." The name overlap with "Unity" is
-  suggestive, but **Arkansas does not match Kenneth's NJ/NY footprint** — treat as a probable
-  different organization until he says otherwise.
-- A LinkedIn company page exists but requires authentication to read.
+## The Arkansas question, resolved
 
-**No open source connects a Trendsetters Foundation to a Unity Brands Management**, which is
-the single fact that would confirm the pairing Kenneth described.
+The first pass on 2026-09-01 flagged the Arkansas Trendsetters Foundation as a "probable
+different organization" because the geography did not match Kenneth's NJ/NY footprint. **That
+was wrong.** This is the right organization; Kenneth works it remotely. The lesson is that a
+geography mismatch is weak disconfirming evidence against a remote role, and it was weighted
+too heavily.
 
-## Note on the EIN
+The earlier find of a Unity Conference at The Jones Center in **Springdale, AR** — dismissed at
+the time — was also correct, and is the same program run by [[unity-brands-management]] out of
+the same metro. Two independent signals both pointed right and both got argued away.
 
-If this does turn out to be his organization, EIN 82-3740737 makes the Form 990 public and the
-foundation's size, program spend, and officers become knowable in one lookup — worth doing
-before he invests much of a semester in it, not after.
+## EIN 82-3740737 — do the lookup
 
-Related: [[unity-brands-management]], [[resume-variant-system]], [[kenneth-lionel]].
+The Candid registration makes the **Form 990 public**: revenue, program spend, officer
+compensation, and whether the foundation has the balance sheet to support a national university
+chapter program. One lookup answers how real the thing Kenneth is helping to build is.
+
+That matters because the chartered-club expansion appears nowhere on either organization's
+public surface, and both entities are 2–10 people. Kenneth is a **freshman being asked to help
+launch a national campus program** — worth knowing the shape of what is behind it before it
+takes a semester, not after.
+
+Related: [[unity-brands-management]], [[resume-variant-system]], [[kenneth-lionel]],
+[[seton-hall-university]].

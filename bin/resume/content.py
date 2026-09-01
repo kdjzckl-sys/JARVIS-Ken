@@ -66,7 +66,7 @@ WOW_B = {
  ],
 }
 
-UNITY = dict(left="Unity Brands Management / Trendsetters Foundation",
+UNITY = dict(left="Unity Management Co. / Trendsetters Foundation  |  Fayetteville, AR (Remote)",
              right="Sep 2026 – Present", sub="Executive Assistant")
 # Written from EXACTLY what Kenneth stated (2026-09-01), verbatim: "All I'm doing is just
 # optimize what tasks to worry about, what we can push off for later etc so we can expand to
@@ -108,6 +108,32 @@ SHU_FIN_B = {
  ],
  "short": [
   "Processed 70–100 vendor invoices per day through Accounts Payable, inbound and outbound, in Unimarket and Banner Finance; ran the document control — filing, printing, collating — behind each payment.",
+ ],
+}
+
+PRIM = dict(left="Primerica  |  Hoboken, NJ", right="Aug 2026 – Present",
+            sub="Financial Services Representative — Life Insurance Pre-Licensing")
+# TITLE IS DELIBERATE. Kenneth is STUDYING for the state life insurance license (stated
+# 2026-09-01); he is not licensed. "Financial Advisor" / "Financial Analyst" is not
+# Primerica's term for a pre-licensed representative, and using it is a misrepresentation
+# with a regulator attached, not a resume exaggeration. Do not "upgrade" this title until
+# he says the license is issued -- then it becomes Representative, and only after Series 6
+# does anything advisory apply.
+# Numbers are HIS, stated 2026-09-01: 10-15 appointments/week in his warm market presenting
+# financial education, 100+ outbound messages/week. NOT claimed: client count (his "one to
+# clients" was ambiguous and a 1-2 client figure is weak on paper anyway), recruits (2-3 --
+# deliberately omitted, see below), commissions, or assets touched.
+# RECRUITS ARE OMITTED ON PURPOSE. Primerica pays override income on recruits' production,
+# which is the exact feature that makes recruiters read the firm as MLM-adjacent. Putting
+# "recruited 2-3" on a finance resume volunteers that read. The appointment and outbound
+# numbers are the strong, non-loaded half of the same work. See [[primerica]].
+PRIM_B = {
+ "full": [
+  "Present personal finance and financial-literacy education to households across a self-sourced warm market, running 10–15 appointments per week.",
+  "Generate that appointment flow personally at 100+ outbound contacts per week, while completing state life insurance pre-licensing.",
+ ],
+ "short": [
+  "Present personal finance and financial-literacy education across a self-sourced warm market — 10–15 appointments per week off 100+ outbound contacts per week; completing state life insurance pre-licensing.",
  ],
 }
 
