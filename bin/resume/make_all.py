@@ -64,8 +64,14 @@ def master(pt=FIT_DEFAULT):
     role(r, C.ALTEGO, C.ALTEGO_B["short"])
     r.section("Leadership")
     role(r, C.HSF, C.HSF_B["full"])
+    # Stillman Exchange came OFF MASTER 2026-09-01, and it was a forced choice, not a preference:
+    # with the Co-VP officer bullet added, MASTER holds Stillman OR that bullet, never both, at
+    # any size down to the floor (measured three ways -- long officer line, short officer line,
+    # and two-bullet HSF -- all overflow with Stillman present). The officer seat is the more
+    # senior fact, and Stillman still ships on FINANCE, where markets writing is what reads.
+    # Dropping it alone left 0.72" of white at the floor -- the pushed-block signature -- so the
+    # space went straight back into HSF's third bullet rather than being left as dead page.
     role(r, C.CYC, C.CYC_B["full"])
-    role(r, C.STILLMAN, C.STILLMAN_B["full"])
     r.section("Projects")
     r.bullets_lead([C.PROJ["p72"], C.PROJ["crowe"]])
     skills(r, C.SKILLS_TECHNICAL)
