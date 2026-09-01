@@ -1,3 +1,5 @@
+> **PARTIAL SUPERSEDE 2026-09-01 — applies to §1 (Joseph A. Del Forno Inc) ONLY.** That entry addressed `info@delfornorealestate.com`, a role box, and opened with a bare `Hi,` and no name. The verified address is `pauldelforno@gmail.com` (bosch sidecar, off the firm's own team page). §1 is replaced by `areas/auctus/cruise/2026-09-01-cohort-2026-09-01-first-touch/joseph-a-del-forno-inc.md` — **do not send §1 from this file.** Every other lead in this batch is unaffected and still stands. Never sent.
+
 # Contacted-Stage Straggler Batch — First Touch (Email)
 **Date:** 2026-07-14
 **Source routing record:** `JARVIS/wiki/raw/agents/dyno/routing-2026-07-14-0952.md`
