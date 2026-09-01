@@ -1700,3 +1700,13 @@ Three content-empty auto-feed stubs from the Jul-8 overnight batch, all title + 
 - New entity page: `pages/entities/primerica.md` (draft) — grounded in Primerica's first-party "Working at Primerica" FAQ. Records the independent-contractor status, the $99 + $25/mo cost to join, and the recruit-override comp structure, plus the licensing sequence (state life -> SIE -> Series 6 -> Series 63) that decides which titles are defensible.
 - New entity stubs: `pages/entities/unity-brands-management.md`, `pages/entities/trendsetters-foundation.md` — both UNVERIFIED. Open-web search could not identify Kenneth's employers; several unrelated same-named organizations exist and the only Trendsetters Foundation with a public record sits in Arkansas. Left as honest stubs rather than filled with a plausible wrong org's mission. Blocker is one URL from Kenneth.
 - Open question filed on `primerica.md`: the FNA analysis work is creditable, but the brand signal on the FINANCE resume variant may cost more than it earns. Kenneth's call, `/decide`-sized not `/board`-sized.
+
+## [2026-09-01] ingest | DynamicMCPBench: A Trace-Grounded, Effect-Scored Benchmark for LLM Agents over Live MCP Servers (arXiv:2607.20531)
+
+- New source page: `pages/sources/2026-09-01-dynamicmcpbench-a-trace-grounded-effect-scored-benchmark-for.md`
+- New concept stub: `pages/concepts/mcp-agent-evaluation.md` (effect-checkpoint scoring for live MCP server tasks; tool-chain-length collapse 39%→13%; founding source DynamicMCPBench arXiv:2607.20531; D50 in agentic-evaluation; fourteenth eval-safety-gap instance; Auctus delivery surface #41; paper #115 in JARVIS multi-agent cluster)
+- Updated: `pages/concepts/agentic-evaluation.md` — D50 section added (effect-scored MCP agent evaluation; three proxy failure modes: final-answer brittleness, fixed-tool-list brittleness, stateful effect conflation; tool-chain-length collapse; pass³ scoring; human validation κ=0.76); source added to frontmatter; last_updated bumped to 2026-09-01
+- Updated: `pages/concepts/eval-safety-gap.md` — fourteenth proxy-target divergence instance added (fixed-tool-list/final-answer scoring as proxy, effect reproduction as target); source added to frontmatter; last_updated bumped to 2026-09-01
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; delivery surface #41 comment added
+- Updated: `pages/entities/jarvis.md` — source added to frontmatter; last_updated bumped
+- Updated: `index.md` — new source row (Sources, top) + new concept row (Concepts, under mcp-agent-evaluation)
