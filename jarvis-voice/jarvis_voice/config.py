@@ -301,12 +301,18 @@ def load_config(path: Path | str) -> Config:
             barge_in_enabled=bool(cv.get("barge_in_enabled", True)),
             barge_in_threshold=float(cv.get("barge_in_threshold", 0.08)),
             barge_in_sustain_ms=int(cv.get("barge_in_sustain_ms", 350)),
-            composer_provider=_require_provider(cv, "composer_provider", "converse.composer"),
-            composer_model=str(cv.get("composer_model", "")),
-            composer_api_key_env=_require_provider(cv, "composer_api_key_env", "converse.composer"),
+            composer_provider=_require_provider(
+                cv, "composer_provider", "converse.composer",
+                required=bool(cv.get("enabled", True)),
+            ),
+            composer_model=str(cv.get("composer_model", "") or ""),
+            composer_api_key_env=_require_provider(
+                cv, "composer_api_key_env", "converse.composer",
+                required=bool(cv.get("enabled", True)),
+            ),
             composer_base_url=str(
                 cv.get("composer_base_url")
-                or _PROVIDER_DEFAULTS.get(str(cv.get("composer_provider", "")), "")
+                or _PROVIDER_DEFAULTS.get(str(cv.get("composer_provider") or ""), "")
             ),
         ),
         agents=_parse_agents(raw.get("agents", {})),
@@ -331,9 +337,19 @@ class ProviderNotConfigured(ValueError):
     """
 
 
-def _require_provider(src: dict, key: str, where: str) -> str:
+def _require_provider(src: dict, key: str, where: str, *, required: bool = True) -> str:
+    """Read an inference provider field, refusing to invent a default.
+
+    `required=False` is for a DISABLED surface. The error below has always told
+    the reader to "set it explicitly, or disable {where}" — but the caller ran
+    unconditionally, so actually disabling the surface and nulling the provider
+    raised at config load and took down the whole daemon, not just the surface.
+    Honouring `enabled: false` is what that sentence always promised.
+    """
     val = str((src or {}).get(key, "") or "").strip()
     if not val:
+        if not required:
+            return ""
         raise ProviderNotConfigured(
             f"{where}.{key} is not set in config.yaml. It has no default: an "
             f"unset inference provider used to fall back to groq, which is the "

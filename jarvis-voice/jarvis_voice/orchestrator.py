@@ -1227,18 +1227,65 @@ def _looks_like_domain(thing: str) -> bool:
     return bool(_DOMAIN_RE.match(_normalize_domain(thing)))
 
 
-def _snippet_fallback(snippets: list[VaultSnippet]) -> str:
-    """Spoken-ish fallback when the recall composer LLM is unavailable.
+_MD_LINK = re.compile(r"\[([^\]]+)\]\([^)]+\)")
+_WIKILINK = re.compile(r"\[\[([^\]|]+)(?:\|[^\]]+)?\]\]")
+_MD_NOISE = re.compile(r"[*_`>#]+")
 
-    Reads the single highest-ranked snippet, stripped of markdown bullets.
-    Surfacing the raw note beats fabricating an answer or going silent.
+
+def _clean_snippet_text(text: str) -> str:
+    """Strip markdown furniture so a vault line reads cleanly aloud."""
+    t = _MD_LINK.sub(r"\1", text.strip())
+    t = _WIKILINK.sub(r"\1", t)
+    t = t.lstrip("-*#> \t")
+    t = _MD_NOISE.sub("", t)
+    return " ".join(t.split())
+
+
+def _source_name(path: str) -> str:
+    """Speakable name for a vault file: basename, no extension, dashes to spaces."""
+    base = os.path.basename(path)
+    stem = base[:-3] if base.endswith(".md") else base
+    return stem.replace("-", " ").replace("_", " ").strip() or base
+
+
+def _compose_from_snippets(
+    snippets: list[VaultSnippet], *, limit: int = 3, budget: int = 420
+) -> str:
+    """Build a spoken recall answer from vault hits. Deterministic, zero egress.
+
+    Reads the top snippets in the retriever's rank order and names the file the
+    first one came from, so the answer is auditable by ear. Deduplicates,
+    because ripgrep will happily return the same sentence from a note and from
+    an index that quotes it.
     """
     if not snippets:
         return "Nothing in the vault on that, sir."
-    text = snippets[0].text.strip().lstrip("-*#> ").strip()
-    if not text:
+
+    seen: set[str] = set()
+    parts: list[str] = []
+    for s in snippets:
+        cleaned = _clean_snippet_text(s.text)
+        if len(cleaned) < 3 or cleaned.lower() in seen:
+            continue
+        seen.add(cleaned.lower())
+        parts.append(cleaned)
+        if len(parts) >= limit:
+            break
+
+    if not parts:
         return "Found a match but couldn't read it cleanly. Check the vault, sir."
-    return text[:240]
+
+    out = f"From {_source_name(snippets[0].path)}: {parts[0]}"
+    for extra in parts[1:]:
+        if len(out) + len(extra) + 2 > budget:
+            break
+        out = f"{out} {extra.rstrip('.')}."
+    return out[:budget]
+
+
+def _snippet_fallback(snippets: list[VaultSnippet]) -> str:
+    """Single-snippet form of `_compose_from_snippets`, kept for other callers."""
+    return _compose_from_snippets(snippets, limit=1)
 
 
 def _user_turns(history: list[dict]) -> int:

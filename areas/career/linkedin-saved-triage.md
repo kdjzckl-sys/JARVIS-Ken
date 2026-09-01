@@ -10,16 +10,12 @@ status: HELD — Kenneth is rebuilding the master resume + 3 variants first. No 
 47 saved · 2 dead · **45 live**. Triaged against the real stage: Seton Hall, class of 2029,
 sophomore year starting now → **Summer 2027 is the live cycle.**
 
-## The number that matters
+## The number that matters — RESOLVED 2026-09-01
 
-LinkedIn tracker reads **Applied · 214 / Interview · 0.**
-
-`apply-queue.md` reads **"Submissions to date: 0."**
-
-These cannot both be describing the same thing. Either the queue counter only counts
-hunter-sourced packets (and 214 went out through some other path), or one of the two is wrong.
-Resolve this before trusting either number — a 214→0 conversion rate and a 0→0 are completely
-different diagnoses, and they imply opposite fixes.
+The 214 are Kenneth's own manual LinkedIn Easy Apply submissions from a single burst ~4 months
+ago. Hunter genuinely has 0 submissions; the two counters were measuring different things and
+neither was wrong. **Cause of 214 -> 0 is eligibility + targeting, not the resume.**
+Full workup: `applied-214-forensics.md`.
 
 ## Tier 1 — right cycle, right geography (10)
 
