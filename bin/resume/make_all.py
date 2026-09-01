@@ -95,7 +95,7 @@ def banking(pt=FIT_DEFAULT):
     role(r, C.SHU_FIN, C.SHU_FIN_B["full"])
     role(r, C.WOW, C.WOW_B["short"])
     r.section("Professional Experience")
-    role(r, C.AUCTUS, C.AUCTUS_B["short"])
+    role(r, C.AUCTUS, C.AUCTUS_B["full"])
     role(r, C.ALTEGO, C.ALTEGO_B["short"])
     r.section("Leadership")
     role(r, C.HSF, C.HSF_B["markets"])
