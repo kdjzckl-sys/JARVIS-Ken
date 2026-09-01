@@ -1,0 +1,29 @@
+{
+  "_comment": "Anthropic first-party API rates, USD per 1M tokens. Source: claude-api skill model table (cached 2026-06-24). A price is a PERISHABLE FACT - same discipline as a model pin (see bin/modellab/README.md). Re-check before quoting a dollar figure in a decision.",
+  "source": "claude-api skill / docs.anthropic.com pricing",
+  "as_of": "2026-06-24",
+  "multipliers": {
+    "_comment": "Cache write premium and read discount, applied to the model's INPUT rate.",
+    "cache_write_5m": 1.25,
+    "cache_write_1h": 2.0,
+    "cache_read": 0.1
+  },
+  "models": {
+    "claude-fable-5-1":          { "in": 10.0, "out": 50.0, "cache_read_mult": 0.025, "tier": "fable" },
+    "claude-fable-5":            { "in": 10.0, "out": 50.0, "tier": "fable" },
+    "claude-opus-5":             { "in":  5.0, "out": 25.0, "tier": "opus" },
+    "claude-opus-4-8":           { "in":  5.0, "out": 25.0, "tier": "opus" },
+    "claude-opus-4-7":           { "in":  5.0, "out": 25.0, "tier": "opus" },
+    "claude-opus-4-6":           { "in":  5.0, "out": 25.0, "tier": "opus" },
+    "claude-sonnet-5":           { "in":  2.0, "out": 10.0, "tier": "sonnet" },
+    "claude-sonnet-4-6":         { "in":  3.0, "out": 15.0, "tier": "sonnet" },
+    "claude-haiku-4-5":          { "in":  1.0, "out":  5.0, "tier": "haiku" },
+    "claude-haiku-4-5-20251001": { "in":  1.0, "out":  5.0, "tier": "haiku" }
+  },
+  "unpriced": {
+    "_comment": "Seen in transcripts, deliberately NOT priced. They are counted in token totals and reported separately so a $0 never silently reads as free Anthropic work.",
+    "<synthetic>": "harness-generated message, no API call billed",
+    "openrouter/free": "third-party free lane (revolver / modellab), not Anthropic-billed",
+    "z-ai/glm-5.2": "third-party free lane, not Anthropic-billed"
+  }
+}

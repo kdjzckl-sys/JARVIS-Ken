@@ -45,6 +45,7 @@ def master(pt=FIT_DEFAULT):
     education(r)
     r.section("Internships & Part-Time Experience")
     role(r, C.UNITY, C.UNITY_B["full"])
+    role(r, C.PRIM, C.PRIM_B["short"])
     role(r, C.WOW, C.WOW_B["short"])
     role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
     role(r, C.ACQ, C.ACQ_B["short"])
@@ -55,8 +56,6 @@ def master(pt=FIT_DEFAULT):
     role(r, C.HSF, C.HSF_B["full"])
     role(r, C.CYC, C.CYC_B["full"])
     role(r, C.STILLMAN, C.STILLMAN_B["full"])
-    r.section("Projects")
-    r.bullets_lead([C.PROJ["p72"], C.PROJ["crowe"]])
     skills(r, C.SKILLS_TECHNICAL)
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - MASTER.docx"))
 
@@ -92,9 +91,14 @@ def finance(pt=FIT_DEFAULT):
     r.bullets([
         "Built a three-statement model, DCF, and comparable company analysis; delivered a Buy-rated pitch grounded in valuation, sensitivity, and an explicit risk/reward case.",
     ])
+    # Primerica leads this section on relevance, not date: it is the only client-facing
+    # financial-services seat here. It sits BELOW the Finance & Investment block on purpose
+    # -- folding an insurance-sales seat in beside Acquisition Network, Hall Street Fund and
+    # Point72 dilutes the institutional read those three exist to create. The pre-licensing
+    # title is load-bearing; see the note on PRIM in content.py before touching it.
     r.section("Internships & Part-Time Experience")
+    role(r, C.PRIM, C.PRIM_B["short"])
     role(r, C.SHU_FIN, C.SHU_FIN_B["full"])
-    role(r, C.WOW, C.WOW_B["short"])
     r.section("Professional Experience")
     role(r, C.AUCTUS, C.AUCTUS_B["full"])
     role(r, C.ALTEGO, C.ALTEGO_B["short"])
@@ -110,11 +114,15 @@ def sales(pt=FIT_DEFAULT):
     to SaaS, institutional, or field sales, so one page carries SDR/BD/AE-type
     applications across verticals.
 
-    What it can claim is pipeline built and a client closed. What it cannot claim
-    is activity: `areas/internships/lambo/log.csv` (the D2D funnel) is empty and
-    the speed-dial console has one logged call ever, so dials, doors, meetings
-    booked, and conversion rates do not exist as facts. Any such number here would
-    be fabrication under areas/career/ROLE-SPEC.md. The Sales skills line names
+    The no-activity rule here is about SOURCE, not about the word. For WOW and
+    Auctus it can claim pipeline built and a client closed but never activity:
+    `areas/internships/lambo/log.csv` (the D2D funnel) is empty and the speed-dial
+    console has one logged call ever, so dials, doors, meetings booked, and
+    conversion rates do not exist as facts for those seats, and any such number
+    would be fabrication under areas/career/ROLE-SPEC.md. Primerica's 10-15
+    appointments and 100+ contacts per week are a different class of fact -- stated
+    by Kenneth 2026-09-01, the same provenance as the Acquisition Network 150+/70+
+    figures -- so they ship, and they are the only real activity evidence on the page. The Sales skills line names
     process, never volume, and never a CRM vendor -- the pipeline system is
     self-built, so "Salesforce"/"HubSpot" would both be untrue.
 
@@ -125,6 +133,7 @@ def sales(pt=FIT_DEFAULT):
     r.header(C.NAME, C.CONTACT)
     education(r)
     r.section("Sales & Business Development")
+    role(r, C.PRIM, C.PRIM_B["full"])
     role(r, C.WOW, C.WOW_B["full"])
     role(r, C.AUCTUS, C.AUCTUS_B["sales"])
     role(r, C.ACQ, C.ACQ_B["full"])
