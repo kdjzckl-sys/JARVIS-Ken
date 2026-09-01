@@ -1,3 +1,5 @@
+> **SUPERSEDED 2026-09-01 — DO NOT SEND.** Addressed `info@rosaagency.com`, a role box on a DIFFERENT firm's site (the Newark Rosa Agency roster, which does not list Neno). The verified address is `RosaAgencyHomes@gmail.com`, off the Kearny office's own owner page. Replaced by `areas/auctus/cruise/2026-09-01-cohort-2026-09-01-first-touch/rosa-agency-inc-neno-rosa.md`. Never sent.
+
 # Rosa Agency Inc (Neno-Rosa) — First Touch (Email)
 **Date:** 2026-07-08
 **Stage:** Contacted

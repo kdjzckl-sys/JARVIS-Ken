@@ -1,3 +1,5 @@
+> **SUPERSEDED 2026-09-01 — DO NOT SEND.** Addressed `jed@lesliegarfield.com`, a guessed first-name expansion. The verified address is `jhg@lesliegarfield.com` (bosch sidecar, read off the firm's own bio page). Replaced by `areas/auctus/cruise/2026-09-01-cohort-2026-09-01-first-touch/leslie-j-garfield-co.md`. Never sent.
+
 # Leslie J. Garfield & Co — First Touch (Email)
 **Date:** 2026-07-02
 **Stage:** Contacted

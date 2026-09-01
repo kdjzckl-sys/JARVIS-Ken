@@ -15,7 +15,7 @@
 | 2 | Mile Square Property Management | Steve | Principal | steve@milesquarepm.com | B | ✅ |
 | 3 | Corner Property Management | Tony Nardone | Founder/CEO | tnardone@cp-management.com | B | ⚠ HOA angle — see flag |
 | 4 | Value Companies Inc | Jack Linefsky | VP Property Management | jlinefsky@valuecompanies.com | A | ⚠ derived email |
-| 5 | Rosa Agency Inc | Augie Neno | Owner/Broker | info@rosaagency.com | B | ⚠ info@ gatekeeper |
+| 5 | Rosa Agency Inc | Augie Neno | Owner/Broker | **RosaAgencyHomes@gmail.com** | B | ✅ **CORRECTED 2026-09-01 — hold released** |
 | 6 | Coccia Realty Inc (BHGRE) | Jan Kwapniewski | President/Owner/Broker | jan@cocciarealty.com | B | ⚠ sales-shop angle — see flag |
 | 7 | Elysian Realty | Robert Brennan | Broker/Owner | elysianrealty@gmail.com | B | ✅ |
 
@@ -117,10 +117,16 @@ Worth a 15-minute look at what it'd catch for Value Companies? Happy to send a 2
 
 ## Lead 5 — Rosa Agency Inc
 
-**To:** info@rosaagency.com
+**To:** ~~info@rosaagency.com~~ → **RosaAgencyHomes@gmail.com**
 **DM:** Augie Neno, Owner/Broker
 **Variant:** B (assertive — owner title)
-**Address flag:** info@ is the generic catch-all. Owner-ops shops of this size typically monitor it directly — this is usable, but BMW pulling Augie's direct before send is higher-conversion.
+**✅ ADDRESS CORRECTED 2026-09-01 — the hold below is RELEASED.** The enrichment this row was waiting on has landed: `RosaAgencyHomes@gmail.com`, `confidence: verified` in `areas/auctus/enrich/channels.json`, read off the firm's own "Meet the Owner" page (`rosaagencyhomes.com/meet-the-owner.php`).
+
+> **And the original flag understated the problem.** `info@rosaagency.com` was not a gatekeeper standing in front of Augie — it is a **different firm's inbox**. bosch found the Neno-Rosa **Kearny** office runs on `rosaagencyhomes.com`, separate from the Newark **Rosa Agency** roster site at `rosaagency.com`, which lists ~50 unrelated agents and **does not include Neno at all**. Mail to the old address would never have reached him, monitored or not.
+
+**Current copy for this lead is the 2026-09-01 first touch** — `areas/auctus/cruise/2026-09-01-cohort-2026-09-01-first-touch/rosa-agency-inc-neno-rosa.md` — which runs the ops-load-from-hiring hook rather than the after-hours leasing angle below. The leasing copy in this row was always flagged as "a degree removed" for a brokerage; prefer the 09-01 draft. Both remain DRAFT, pending approval, nothing sends.
+
+**Original address flag (superseded, kept for the record):** info@ is the generic catch-all. Owner-ops shops of this size typically monitor it directly — this is usable, but BMW pulling Augie's direct before send is higher-conversion.
 **Angle note:** Rosa Agency is a brokerage, not a pure PM shop — but 45 years across residential, commercial, and multifamily means active rental listings and leasing activity. The FrontDesk leasing-capture angle is a degree removed from the original deal-desk/intake copy, but defensible for a multifamily-active shop. The after-hours leasing hook lands where they have rental inventory.
 
 ---
@@ -192,7 +198,7 @@ We install a line that picks up every after-hours leasing call, answers the avai
 3. **#6 Coccia (Jan)** — direct personal email, read the angle-flag note first.
 4. **#3 Corner (Tony)** — direct personal email, confirm whether HOA dispatch copy or leasing copy is the better opener for this call.
 5. **#1 Viza (Thomas)** — hold for BMW to enrich Thomas's direct email if possible.
-6. **#5 Rosa (Augie)** — hold for BMW to enrich Augie's direct email if possible.
+6. ~~**#5 Rosa (Augie)** — hold for BMW to enrich Augie's direct email if possible.~~ **RESOLVED 2026-09-01** — direct address enriched and verified (`RosaAgencyHomes@gmail.com`). No longer held on address. Use the 2026-09-01 first touch, not the leasing copy in this file.
 7. **#4 Value Companies (Jack)** — hold for email address verification before send. Derived address — bounce risk on a named VP is real.
 
 ## Deliverability reminder

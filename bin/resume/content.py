@@ -67,7 +67,8 @@ WOW_B = {
 }
 
 UNITY = dict(left="Unity Management Co. / Trendsetters Foundation  |  Fayetteville, AR (Remote)",
-             right="Sep 2026 – Present", sub="Executive Assistant")
+             right="Sep 2026 – Present",
+             sub="Executive Assistant; Founding Father, Unity at Seton Hall")
 # Written from EXACTLY what Kenneth stated (2026-09-01), verbatim: "All I'm doing is just
 # optimize what tasks to worry about, what we can push off for later etc so we can expand to
 # chartered clubs for university the first being Seton Hall university." Same discipline as
@@ -75,16 +76,22 @@ UNITY = dict(left="Unity Management Co. / Trendsetters Foundation  |  Fayettevil
 # supported, number of clubs, budget, calendar/travel ownership, any outcome of the expansion
 # (it has not happened yet), or a city — he has not given a location, so the entry
 # carries no city/state rather than an invented one.
+# THE CLUB IS NOT CHARTERED YET. Kenneth 2026-09-01: "a club I'm trying to get chartered on
+# campus." "Founding Father" is his real title and is accurate for a chapter in formation, but
+# the bullet must stay in-progress ("carrying it through the university's chartering process")
+# and must never read as an existing recognized organization. Do not upgrade it to "chartered",
+# "founded", or "established" until Seton Hall actually grants the charter -- that is a
+# checkable claim about a specific university, which makes it the worst kind to get wrong.
 # Both organizations are UNVERIFIED in the wiki ([[unity-brands-management]],
 # [[trendsetters-foundation]]) — no open source identifies them. Do not enrich these
 # bullets from a same-named org's website; that is fabrication with extra steps.
 UNITY_B = {
  "full": [
   "Triage the executive task list into what the team acts on now and what defers, concentrating leadership attention on the work gating the organization's expansion into university chartered clubs.",
-  "Support the launch of that chartered-club program, beginning with the founding chapter at Seton Hall University.",
+  "Founding Father of the Seton Hall chapter, the program's first, and carrying it through the university's chartering process.",
  ],
  "short": [
-  "Triage the executive task list into immediate versus deferred work, concentrating leadership attention on the expansion into university chartered clubs — founding chapter at Seton Hall University.",
+  "Triage the executive task list into immediate versus deferred work, concentrating leadership attention on the expansion into university chartered clubs; Founding Father of the Seton Hall chapter, the program's first.",
  ],
 }
 
@@ -151,9 +158,10 @@ ALTEGO_B = {
 # Co-Vice President as of 2026-09-01 (Kenneth). It leads the title line: on every one of these
 # pages it is the most senior thing he holds, and an elected officer seat in a student-managed
 # fund is the single strongest line a sophomore can put in front of a markets reader.
-# "Freshman Ambassador" came OFF -- he is a sophomore, and a freshman title sitting beside a
-# VP title actively downgrades the read rather than adding to it. The analyst and PM seats stay
-# because they are what he actually does day to day and they carry the Merck evidence.
+# The title line is the officer seat ALONE (Kenneth, 2026-09-01). "Freshman Ambassador" went
+# first -- he is a sophomore, and a freshman title beside a VP title downgrades the read -- then
+# the analyst and PM seats followed: a three-role title line dilutes the one that matters, and
+# the research and PM work is still fully described in the bullets, where the Merck evidence is.
 # The org date range is unchanged on purpose: the promotion's effective date is not known, and
 # inventing one to show progression would be a fabricated fact under areas/career/ROLE-SPEC.md.
 # Officer scope stated by Kenneth 2026-09-01, verbatim: helps the Presidents with interviews for
@@ -168,7 +176,7 @@ ALTEGO_B = {
 # events run, allocation/veto authority over positions.
 HSF = dict(left="Hall Street Fund (Student-Managed Investment Fund)  |  South Orange, NJ",
            right="Aug 2025 – Present",
-           sub="Co-Vice President; Equity Research Analyst, Portfolio Manager")
+           sub="Co-Vice President")
 HSF_B = {
  # The old "support portfolio management and drive improvements to the fund's research and pitch
  # process" bullet came out of every list: overseeing the pitch process is now stated outright in

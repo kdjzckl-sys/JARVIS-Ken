@@ -1,3 +1,5 @@
+> **SUPERSEDED AND WITHDRAWN 2026-09-01 — DO NOT SEND.** Addressed `info@nicholasrealestate.com`, a role box; the verified address is `Nick@NicholasRealEstate.Com`. Not re-issued: the hook below (NJ buyer-rep mandate, effective Aug 2024) is a standing condition, not a why-now, and bmw marked this lead name-only/no-signal. Lead is HELD FOR SIGNAL — see `areas/auctus/cruise/2026-09-01-cohort-2026-09-01-first-touch/nicholas-real-estate-agency.md`. Never sent.
+
 # Nicholas Real Estate Agency — First Touch (Email)
 **Date:** 2026-07-12
 **Stage:** Contacted

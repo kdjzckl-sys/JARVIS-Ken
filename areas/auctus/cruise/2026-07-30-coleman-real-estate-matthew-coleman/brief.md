@@ -1,3 +1,5 @@
+> **SUPERSEDED 2026-09-01 — DO NOT SEND.** Addressed `matthew@colemanrealestate.com`, a guessed expansion. The MX lookup recorded below confirmed the domain, not the local part. Verified address is `matt@colemanrealestate.com`. Replaced by `areas/auctus/cruise/2026-09-01-cohort-2026-09-01-first-touch/coleman-real-estate.md`. Never sent.
+
 # Coleman Real Estate — First Touch (Email)
 **Date:** 2026-07-30
 **Stage:** Contacted
