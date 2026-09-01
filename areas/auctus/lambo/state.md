@@ -569,3 +569,34 @@ Carried-forward unactioned signals from prior sweeps:
 2. **Tompkins Excavating Corp.** (note 2026-08-28) — fragment: "jessica@tompkinsexacavating.com, send email AI implementation." No log confirming email sent.
 3. **Aliano Real Estate** (note 2026-08-27) — fragment: "naliano1@yahoo.com to newsletter." No log confirming newsletter sent.
 - 2026-09-01 11:22 | [Context from JARVIS/wiki/raw/agents/aston/2026-08-28-ai-chief-of-staff-position | slug: context-from-jarviswikirawagentsaston2026-08-28
+
+---
+## 2026-09-01 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 5 explicit next_touch dates set (3 at 2026-08-28 = 4d overdue; 2 at 2026-08-31 = 1d overdue; EFK at 2026-08-31 = 1d overdue at proposal stage). Top 10 by stage weight × days overdue:
+
+1. **EFK Group** — proposal (2× weight), next_touch 2026-08-31 = **1d overdue**. First and only active proposal. Eleanor Kubacki (founder/CEO), 609-393-5838 / hello@efkgroup.com. Randy (Head of AI) is internal champion. Proposal sent 2026-08-30; follow up on status.
+2. **Brown Harris Stevens NJ - Hoboken** — meeting (2× weight), 6d stale (moved 2026-08-26). Under 7d formal threshold but 12d since warm conversation on 2026-08-20. Pain: "Wants lead gen because that's something they struggle with." No proposal delivered. Richard Woodhold, 551-655-4130. Effective score 2×12 = 24 combined days urgency.
+3. **Ed Ryan Real Estate Group** — contacted, intent 45 (HOT — highest in contacted pool). Pinned call 2026-08-20 at 11am = **12d overdue**. No log confirming call completed. Paige Ryan (LIBOR 2027 Secretary/Treasurer-elect), 631-647-4100 (board) / 631-745-7018 (notes). No email on file.
+4. **Blue Wolf Capital Partners LLC** — contacted, fit 48, next_touch 2026-08-28 = **4d overdue**. Note 8/28: "Dialed twice, no one picked up, left voicemail." (212) 488-1340.
+5. **Stone-Goff Partners** — contacted, fit 48, next_touch 2026-08-28 = **4d overdue**. Note 8/28: "Dialed, was busy, left voicemail." 215-805-7634 / dave@stonegoff.com.
+6. **Atlantic Westchester, Inc.** — contacted, fit 48, next_touch 2026-08-28 = **4d overdue**. Note 8/28: "Dialed, gk, Bud isn't there with them anymore, left info." DM change: redirect to Thomas J. McCarthy, VP Business Operations. (914) 666-2268.
+7. **The Agency Rutherford** — contacted, intent 39, next_touch 2026-08-30 = **2d overdue**. Note 8/19: "Spoke to Maria gk email them: justinassociates@theagencyre.com, call back later today." Phone: (201) 939-7500.
+8. **O'Neill Logistics** — contacted, fit 48, next_touch 2026-08-31 = **1d overdue**. Note 8/28: "No direct number." Email: sreilly@oneilllogistics.com.
+9. **MidCap Advisors, LLC** — contacted, fit 48, next_touch 2026-08-31 = **1d overdue**. Note 8/28: "Dialed, busy, call later." Douglas Hendrickson, 212-722-6547 / douglas.hendrickson@midcapadvisors.com.
+10. **All Island Property Options** — contacted, intent 32 (HOT). 13d since last touch (2026-08-19). Note 8/19: "jason@rentaloptionsmgmt.com is his email. email him, expect call back from him." DM email surfaced; Jason is the decision-maker. Phone: 631-565-7899.
+
+**Stale deals** — thresholds applied: Proposal >3d = stale; Meeting >7d = stale; Contacted >7d = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Proposal (1):** EFK Group — 4d stale (moved 2026-08-28). Crossed threshold today. Score HOT 83; next_touch was 2026-08-31. Proposal sent 2026-08-30 — follow up on status.
+- **Meeting (1):** Brown Harris Stevens NJ - Hoboken — 6d stale (moved 2026-08-26). Under 7d formal threshold. Proposal-ready and structurally overdue by conversation date.
+- **Contacted (~174 of 211):** The 2026-06-30 contact wave (~157 deals) = 63d stale. The 2026-08-19 batch (~12 deals) = 13d stale. 2026-08-27 batch (~17) = 5d NOT stale. 2026-08-28 batch (~12) = 4d NOT stale. No next_touch set on any contacted deal beyond the 5 board-flagged ones. Structural gap unchanged — follow-up discipline is the lever.
+
+**Signal changes (0 new prospect-side signals since 2026-08-31 sweep):**
+
+No prospect interactions logged in the contacted/proposal/meeting pool between 2026-08-31 and 2026-09-01. 12 deals updated today are new BMW sourcing drops to the sourced backlog (new batch targeting PE/advisory/financial-services firms in Westchester/NJ) — not prospect-side signals. Inbox empty (README only).
+
+Carried-forward unactioned signals from prior sweeps:
+1. **Brown Harris Stevens NJ - Hoboken** (note 2026-08-20) — fragment: "Good convo. Uses chatgpt, digital staging for sale rentals and property analysis etc. Wants lead gen because that's something they struggle with." 12d elapsed with no proposal delivered.
+2. **Tompkins Excavating Corp.** (note 2026-08-28) — fragment: "jessica@tompkinsexacavating.com, send email AI implementation." No log confirming email sent.
+3. **Aliano Real Estate** (note 2026-08-27) — fragment: "naliano1@yahoo.com to newsletter." No log confirming newsletter sent.
