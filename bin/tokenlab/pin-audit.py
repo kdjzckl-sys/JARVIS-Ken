@@ -5,8 +5,11 @@ WHY THIS EXISTS. On 2026-08-30 the Routing Council ratified Sonnet 5 and
 `routing/apply.ps1` wrote it into `bin/loops/configs/*.loop.json`. Two days later
 tokenlab measured 6,565 live calls still on claude-sonnet-4-6 - a generation behind,
 on a model that is also MORE expensive than its replacement. The apply pass had not
-missed them. It could not SEE them: they were chosen in PowerShell parameter defaults
-and a watcher script, and apply.ps1 only writes loop configs.
+missed them. It could not SEE them: eight of them were agent seats in
+bin/agents/registry.ps1, the rest a watcher script, a voice client, and four PowerShell
+parameter defaults - and apply.ps1 only writes loop configs.
+
+A grep by eye missed nine of those. That is the second reason this is a script.
 
 That is the reusable failure, not the $179. A model pin is a perishable fact
 (bin/modellab/README.md); a model pin the apply pass cannot see is worse, because it
@@ -57,7 +60,22 @@ PATTERNS = [
     re.compile(r'--model\s+[\'"]?([A-Za-z0-9._\-/]+)[\'"]?'),
     # model: claude-opus-5   (agent frontmatter)
     re.compile(r'^\s*model:\s*[\'"]?([A-Za-z0-9._\-/]+)[\'"]?\s*$', re.M),
+    # THE ONE THAT CATCHES clipping-watcher.ps1. Its pin hides in a conditional:
+    #     $IngestModel = if ($env:X) { $env:X } else { "claude-sonnet-4-6" }
+    # No pattern anchored to the "=" can see that, and a pin that hides from the audit
+    # is the whole failure this script exists for. Matching any quoted claude-* literal
+    # closes the class - grade() returns clean for a current priced id, so a correct
+    # pin costs nothing by being matched here.
+    re.compile(r'[\'"](claude-[A-Za-z0-9._\-]+)[\'"]'),
 ]
+# The net above is deliberately loose, so it must not run on prose. A doc that
+# DISCUSSES claude-opus-4-8, or an inbox note quoting a finding, is not a pin - and
+# reporting it teaches you to ignore the tool. Markdown is still audited by the
+# frontmatter pattern, which is where .claude/agents/*.md actually chooses a model.
+PROSE_EXT = (".md",)
+# prices.json IS the id catalogue; grading it against itself flags every row it exists
+# to define. Same reason pin-audit.py excludes itself.
+SELF = ("bin/tokenlab/prices.json", "bin/tokenlab/pin-audit.py")
 # NOT a model id. policy.json's "route" is a KEY into routing/catalog.json - a
 # deliberate indirection, and grading it against prices.json would flag all 17
 # workloads as unknown models. It gets its own check: does the key exist in the
@@ -145,8 +163,8 @@ def main():
 
     for path in walk(a.root):
         rel = os.path.relpath(path, a.root).replace("\\", "/")
-        if rel == "bin/tokenlab/pin-audit.py":
-            continue                            # this file names every alias by design
+        if rel in SELF:
+            continue                            # names every alias/id by design
         files_scanned += 1
         try:
             text = open(path, encoding="utf-8", errors="replace").read()
@@ -154,7 +172,10 @@ def main():
             continue
         if "model" not in text.lower():
             continue
+        is_prose = rel.endswith(PROSE_EXT)
         for pat in PATTERNS:
+            if is_prose and pat is PATTERNS[-1]:
+                continue                        # loose net off in prose; see PROSE_EXT
             for m in pat.finditer(text):
                 sev, why = grade(m.group(1), p, rel)
                 if sev is None:
@@ -177,7 +198,9 @@ def main():
                                  "no such key in routing/catalog.json"))
 
     order = {"BARE ALIAS": 0, "DANGLING ROUTE": 1, "SUPERSEDED": 2, "UNKNOWN": 3}
-    findings.sort(key=lambda f: (order[f[0]], f[1], f[2]))
+    # Two patterns can match the same literal (the "model": capture and the loose
+    # claude-* net). One line, one finding.
+    findings = sorted(set(findings), key=lambda f: (order[f[0]], f[1], f[2]))
 
     if not a.quiet:
         print("pin-audit: %d files scanned, %d model choices already pinned to a "

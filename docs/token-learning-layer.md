@@ -156,7 +156,7 @@ get "recovered" by someone reading the premium line without the simulation.
 
 Per CLAUDE.md §8 and §9 — **the council stages, Kenneth ratifies.** None of this is applied.
 
-### 1. Four dispatch sites are a model generation behind — free win, no quality trade
+### 1. Twenty live pins are a generation behind or unpinned — free win, no quality trade
 
 `claude-sonnet-4-6` is still live: **6,565 calls, $538.93, 13.1% of the bill, running
 today** (74 calls on 2026-09-01), entirely on the `sdk-cli` lane. Sonnet 4.6 costs
