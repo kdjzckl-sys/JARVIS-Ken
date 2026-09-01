@@ -2,8 +2,6 @@
 
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
-- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-01.md — overnight fleet rollup
-
 ## For your task tool
 
 - [P0] **Stanton Company REALTORS** — 48 days at proposal, ACV null, no next touch. Chairman final escalation (2026-08-18, 12th and last flag). Price it (give a number + a close date) or mark close-lost today. Phone: 917-536-8257 / office: 973-746-1313. Brief: `JARVIS/wiki/raw/agents/chairman/2026-08-07-executive-brief.md`
@@ -108,6 +106,12 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P2] **Schema-code-drift / startup-assertions audit (Vision->Ultron, 2026-08-27)** — applies to auctus, alt-ego, jarvis; focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-08-27-schema-code-drift-startup-assertions.md`
 - **Manual ingest needed: Agent Is Not the Model** — Auto-ingest no verdict (empty clip); run `/ingest 2026-08-24-agent-is-not-the-model` manually.
 - **Manual ingest needed: Serve Markdown to AI Agents with Accept Headers** — Null clip; run `/ingest 2026-08-26-serve-markdown-to-ai-agents-with-accept-headers` manually.
+- [P0] **Hermes Day 35: Midas + Pagani + Aston dark** — Sept 1 chairman escalation. All three agents still Unknown agent. Alt. Ego content chain fully blocked; Aston proof-page has timed out 3×. Fix Hermes profile registration. Brief: `JARVIS/wiki/raw/agents/chairman/2026-09-01-executive-brief.md`
+- [P1] **Keel Phase-0 Day 1: post Aston 08-28 LinkedIn + 12 NJ title dials** — Post AI Chief-of-Staff Angle 1 (paste-ready at brief §1) then dial: Action Title Research (assertive) first, 10 conservative leads, one hold. Sept 1–11 window. Brief: `JARVIS/wiki/raw/agents/aston/2026-08-28-ai-chief-of-staff-positioning.md`
+- [P1] **BHS Woodhold + EFK Group: call + proposal today** — Richard Woodhold 551-655-4130: 12d since warm Aug 20 convo, first real proposal candidate. EFK Group: follow up on proposal sent 08-28 (Randy, Head of AI). Brief: `JARVIS/wiki/raw/agents/rolls/2026-08-27-auctus-rollup.md`
+- [P1] **GROQ_API_KEY: rotate NOW** — gsk_3Z9…z3A8 in hermes root .env still live and unrotated. Any pre-scrub git clone holds a working credential. Rotate at console.groq.com, update hermes root .env (~5 min). Blocks modellab bench re-run. Brief: `JARVIS/wiki/raw/agents/chairman/2026-08-30-executive-brief.md`
+- [P1] **bin/revolver/chambers.json: 3 dead chambers** — cerebras:gpt-oss-120b = 402, nvidia:meta/llama-3.1-8b-instruct = 410 Gone (since 2026-08-26), groq:llama-3.3-70b-versatile = 404 decommissioned. Update chambers.json before unstaging any Revolver lane. Brief: `JARVIS/wiki/raw/agents/chairman/2026-09-01-executive-brief.md`
+- [P2] **Authority-relative URLs / OAuth state audit (Vision->Ultron, Wire 2, 2026-09-01)** — applies to alt-ego, auctus, jarvis; focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-09-01-authority-relative-urls-oauth-state.md`
 
 ---
 
@@ -126,6 +130,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [DECIDE] **Auctus: Aston CCO TownDesk post strategy** — Mercedes 08-10 verification is partial (22 of 267 towns, 8.2%). Aston Angle 2 (free rule sheet CTA) cannot go live as 'we built the list' -- that's false at 8.2%. Two options: (A) post Aston 08-11 Angle 1 ('22 of 267, honest build') -- writing-ready now, arguably stronger hook; or (B) commit 15-25h to complete the sweep before Angle 2. Brief: `JARVIS/wiki/raw/agents/aston/2026-08-11-nj-cco-town-by-town.md`
 
 [DECIDE] **Alt. Ego: faceless+short-form vs face on camera (Maybach 08-16)** — Ferrari 08-21 answered 3-1 for faceless survivable: Wordle/Strava/Duolingo all built traction faceless; BeReal required face and is decaying. Active ingredient = COMPARABILITY + ZERO FRICTION, not facelessness. Kill condition attached in brief. Chairman: one-line answer from Kenneth closes a 24+ day open question and unblocks Midas the moment Hermes is fixed. Answer at `runtime/agent-replies/20260816-183853-maybach-0.md`. Briefs: `JARVIS/wiki/raw/agents/maybach/2026-08-16-altego-rollup.md` + `JARVIS/wiki/raw/agents/ferrari/2026-08-21-artifact-as-distribution-surface-decode.md`
+
+[DECIDE] **Ratify board verdict: voice-lane egress** — Board convened and staged 2026-09-01. Decision file: `decisions/2026-09-01-voice-lane-egress-and-guard-reach.md` (kill check 2026-10-01). Verdict: composer is the one path leaking NOTHING (402 = closed valve); recall + intent classifier are LIVE on Mistral unguarded. Proposed egress-guard rejected — blocks 8/8 real payloads because `identity.term` is non-allowlistable. Nothing moves until Kenneth ratifies.
 
 ---
 
@@ -148,38 +154,3 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-08-29 17:47 -- "He lives one more time." (ambient voice; no context)
 [?] 2026-08-30 14:13 -- "Okay, understood." (ambient voice response; no context)
 [?] 2026-08-30 20:14 -- "I'm not going to do that. Where is this schedule? I'll use your paper." (voice fragment; possible reference to a schedule but not routable)
-[2026-08-31 11:14] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-08-31T10-45-41.log) (turns=8, cost=$1.3484)
-- [2026-08-31 11:21] feed-puller dropped 2 new clipping(s) into the triage queue
-[2026-08-31 11:51] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-08-31-two-programmes-that-never-existed.md (turns=16, cost=$62.1691)
-[2026-08-31 11:51] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-08-31-tomo-cross-platform.md (turns=5, cost=$13.7514)
-[2026-08-31 11:55] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-08-31-escalation-fired-panel-suspended.md (turns=7, cost=$12.1208)
-[2026-08-31 11:55] extro SKIPPED — daily budget $30 hit (today: $102.0004893)
-[2026-08-31 15:36] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-31-markets-preclose.md (turns=6, cost=$1.9177)
-[2026-08-31 15:42] extro FAILED — no brief filed (cost $12.43, turns=19, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\extro\2026-08-31T13-59-59.log)
-[2026-08-31 16:25] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-31-markets-close.md (turns=4, cost=$1.3775)
-[2026-08-31 17:40] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-08-31-markets-postclose.md (turns=5, cost=$1.4274)
-[2026-08-31 18:37] kenny FAILED — no brief filed (cost $0.69, turns=9, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-08-31T18-20-20.log)
-[2026-09-01] FREE-LANE HEALTH CHECK — 3 findings, measured on this box, none applied (route changes are Kenneth's per CLAUDE.md §8)
-
-[!] P0 — /decide and /coach voice composer is DOWN. `converse.composer_provider: cerebras` (set 2026-08-23 by Ultron P1-4) returns HTTP 402 payment_required on EVERY model the key lists (gemma-4-31b, gpt-oss-120b) — the account is 402, not the model. briefs.py:226 returns {"kind":"error"} and the session ends on turn one. Fails loudly + closed, which is correct, but the lane is dead. NOTE the real question is not which free provider replaces it: composer sends the FULL /decide + /coach turn history (decisions, deal terms, money) to a third party, which is Class A by §8's own words. P1-4 treated this as key hygiene and moved it free-provider→free-provider. Mistral is the obvious swap (200 / ~500ms, key already in hermes root) but it TRAINS ON FREE-TIER INPUT and revolver policy `block_if_trains_on_input: true` explicitly blocks it. Options: (a) leave failing closed, (b) mistral + accept training exposure, (c) route composer to Claude — it is Class A and arguably never belonged on a free lane, (d) local model. Board-shaped, not a config edit.
-
-[!] P1 — GROQ_API_KEY is STILL LIVE and still unrotated (gsk_3Z9…z3A8, hermes root .env, HTTP 200 on /models). Scrubbed from git history, never rotated — any pre-scrub clone holds a working credential. Ultron P1-4's CODE half shipped 2026-08-23 (config.py `_require_provider()` fails closed, composer moved off groq, fastbrain chain cleaned); the KEY half never happened. The 2026-08-31 modellab bench exercised it across 5 groq models. Rotate at console.groq.com, then update hermes root .env. Holding the modellab bench re-run until this is done — re-running spends a judge pass on a key that should be dead.
-
-[!] P1 — bin/revolver/chambers.json firing order points at DEAD chambers, and nobody would know because the pool never fires. Verified today: cerebras:gpt-oss-120b = 402 (tier-1 on rev-classify/rev-extract/rev-draft/rev-code), nvidia:meta/llama-3.1-8b-instruct = 410 Gone since 2026-08-26, groq:llama-3.3-70b-versatile = 404 decommissioned. chambers.json last touched 2026-08-23; every EOL landed after. Staged, not applied.
-
-[i] Void run — runtime/modellab/bench/2026-08-31T01-41-36 is NOT evidence: 134/234 rows are transport "fetch failed" across all four providers simultaneously (network drop on this box, not model failure) and judge-input.json is {"submissions":[]}. Discard its leaderboard. Network re-verified healthy 2026-09-01. The valid bench remains 2026-08-30T17-58-58.
-[2026-09-01 10:53] kenny FAILED — no brief filed (cost $1.51, turns=3, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-01T10-01-00.log)
-[2026-09-01 10:56] extro ran — JARVIS/wiki/raw/agents/extro/2026-09-01-daily-networking-pass.md (turns=26, cost=$3.1357)
-[2026-09-01 10:56] autoresearch improved extro: 12/20 -> 19/20 (1 iters, $3.14)
-[2026-09-01] BOARD CONVENED + STAGED — the composer question above is now decisions/2026-09-01-voice-lane-egress-and-guard-reach.md (ledger: TRACKED, kill check 2026-10-01). Verdict differs from the options listed: the composer is the one path leaking NOTHING (402 = closed valve), while recall + the intent classifier are LIVE on mistral unguarded. The proposed egress-guard fix was measured and REJECTED — it blocks 8/8 real payloads because `identity.term` is non-allowlistable and contains `kenneth`/`jarvis`/`auctus`. Nothing applied; awaiting ratification.
-[2026-09-01T11:17:57] [P0] chairman escalation — jarvis: Hermes Day 35: Midas + Pagani still Unknown agent — Alt. Ego resume blocked; Aston proof-page has timed out 3x (separate Hermes health issue)  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-30-executive-brief.md
-[2026-09-01T11:18:30] [P1] chairman escalation — auctus: Keel Phase-0 Day 1 (Sept 1): post Aston 08-28 LinkedIn at 07:30 ET (paste-ready at brief §1) then begin 12 NJ title dials — Action Title Research (assertive) first, then 10 conservative, one hold. Sept 1-11 window.  Brief: JARVIS/wiki/raw/agents/aston/2026-08-28-ai-chief-of-staff-positioning.md
-[2026-09-01T11:19:06] [P1] chairman escalation — auctus: BHS Woodhold 551-655-4130: call + send proposal TODAY (12d since warm convo, only meeting-stage lead); EFK Group: follow up on proposal sent 08-28 (Randy Head of AI)  Brief: JARVIS/wiki/raw/agents/rolls/2026-08-27-auctus-rollup.md
-[2026-09-01T11:19:06] [P1] chairman escalation — auctus: Stanton ACV still null — log the price (call 917-536-8257 or email info@stantonrealtors.com); first close ever; pipeline math and Keel Phase-3 cost-to-serve calc are both meaningless without it  Brief: JARVIS/wiki/raw/agents/rolls/2026-08-27-auctus-rollup.md
-[2026-09-01T11:19:18] [P1] chairman escalation — jarvis: GROQ_API_KEY (gsk_3Z9...z3A8) still live and unrotated — any pre-scrub git clone holds a working credential; rotate at console.groq.com, update hermes root .env (~5 min)  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-30-executive-brief.md
-[2026-09-01T11:19:18] [P1] chairman escalation — jarvis: Board decision staged: decisions/2026-09-01-voice-lane-egress-and-guard-reach.md — voice composer + recall + intent classifier egress question; verdict differs from the options listed; awaiting ratification before nothing moves  Brief: JARVIS/wiki/raw/agents/chairman/2026-08-30-executive-brief.md
-[2026-09-01 11:22] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-09-01-executive-brief.md (turns=31, cost=$1.5386)
-[2026-09-01 12:02] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-01.md (turns=10, cost=$0.5434)
-[2026-09-01 11:31] Vision→Ultron (Wire 2): authority-relative-urls-oauth-state applies to alt-ego, auctus, jarvis — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-09-01-authority-relative-urls-oauth-state.md
-[2026-09-01 12:33] vision ran — JARVIS/wiki/raw/agents/vision/2026-09-01-authority-relative-urls-oauth-state.md (turns=14, cost=$5.8575)
-[2026-09-01 12:43] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-01-markets-midday.md (turns=5, cost=$1.6061)
