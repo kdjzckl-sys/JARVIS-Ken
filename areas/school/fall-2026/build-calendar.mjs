@@ -187,6 +187,18 @@ for (const c of cfg.courses) {
   const dates = meetingDates(c.meeting);
   const skipped = cancelledDates(c.meeting);
 
+  // an enrollment the registrar has not processed — loud, regardless of how much else is known
+  if (c.registration_status === 'pending') {
+    report.pending.push(
+      `${tag} — ${c.title}: ENROLLMENT NOT ON FILE with the registrar.` +
+        (c.meeting
+          ? ' Meeting blocks ARE on the calendar (from the section listing), but showing up is not the same as being registered.'
+          : ' No meeting pattern — nothing emitted to the calendar.') +
+        (c._course_identity_note ? ' COURSE CODE UNCONFIRMED — see _course_identity_note in courses.json.' : '') +
+        (c._superseded ? ` Replaces ${c._superseded.code}-${c._superseded.section}, which is NOT emitted.` : '')
+    );
+  }
+
   // resolve week_plan week N -> the Nth real meeting date (schedule_mode: "sessions")
   const sessionMap = new Map();
   if (Array.isArray(c.week_plan) && c.schedule_mode === 'sessions') {
@@ -233,12 +245,6 @@ for (const c of cfg.courses) {
       );
       if (!c.meeting.location) report.gaps.push(`${tag}: room unknown — the syllabus prints none. Get it from PirateNet.`);
     }
-  } else if (c.registration_status === 'pending') {
-    report.pending.push(
-      `${tag} — ${c.title}: registration NOT yet processed. No meeting pattern, no room, no instructor, ` +
-        `no final slot. Nothing emitted to the calendar.` +
-        (c._superseded ? ` Replaces ${c._superseded.code}-${c._superseded.section} (${c._superseded.meeting}), which is also NOT emitted.` : '')
-    );
   } else {
     report.gaps.push(`${tag}: NO meeting pattern — no class blocks emitted. Fill courses.json -> ${c.code}.meeting and re-run.`);
   }

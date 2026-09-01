@@ -10,7 +10,7 @@ Status as of **2026-08-16**:
 | 1 — signal | **COMPLETE except one item only Kenneth can close.** 1,772 rows / 8 stores. |
 | 2 — curate | **SHIPPED.** Ledgers are governed artifacts: ids, counters, delta merge, evidence-based retirement, `[GT]` precedence enforced in code. |
 | 3a — coverage | **SHIPPED (partial, honestly reported).** hunter wired; `coverage.ps1` + `COVERAGE.md` make every gap either wired or explained. |
-| 3b — Agent-Reach | **STAGED, NOT INSTALLED.** `docs/PHASE3B-AGENT-REACH-AUDIT-REQUEST.md`. |
+| 3b — Agent-Reach | **AUDITED + INSTALLED 2026-08-17**, SHA-pinned, zero-config lanes only. Landed as a people/entity **enrichment** lane (`bin/enrich/reach.ps1`), NOT as content-reach observation — IG/LinkedIn need a logged-in session and stay refused. **The original 3b thesis (eyes on real post performance) is UNMET.** Verdict: `docs/PHASE3B-AGENT-REACH-AUDIT-REQUEST.md`. Usage: `docs/enrichment-lane.md`. |
 | 4 — optimize | **SAFETY SCAFFOLDING LIVE, generator STAGED.** `optimize.ps1` refuses unratified commits and fail-closes on unmarked agents. GEPA gated: `docs/PHASE4-GEPA-AUDIT-REQUEST.md`. |
 
 **The one open item, unchanged and uncloseable by code:** the four content stores stay

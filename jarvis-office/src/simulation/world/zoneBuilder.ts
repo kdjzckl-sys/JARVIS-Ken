@@ -127,6 +127,26 @@ function padQuaternion(yaw: number): THREE.Quaternion {
     .multiply(new THREE.Quaternion().setFromAxisAngle(X_AXIS, -Math.PI / 2));
 }
 
+/**
+ * Which way up a zone's floor sign should read.
+ *
+ * The sign has to lie along the zone's desk rows, which leaves exactly two
+ * choices — `yaw` or `yaw + π` — and they are 180° apart, so one of them is
+ * upside down. "Away from the commons" is the wrong rule and shipped that way:
+ * it reads correctly for the north and west wings and upside down for the south
+ * and east ones, because away-from-the-commons points back at the camera there.
+ *
+ * The rule that actually works is about the VIEWER: the camera orbits from
+ * +x/+z, so the text's up-vector should lean toward -x/-z. Under
+ * `padQuaternion(φ)` that up-vector is `(-sin φ, 0, -cos φ)`, so pick whichever
+ * of the two candidates minimises `x + z` of it.
+ */
+function signYaw(zoneYaw: number): number {
+  const leansTowardCamera = (phi: number) => -Math.sin(phi) - Math.cos(phi);
+  const flipped = zoneYaw + Math.PI;
+  return leansTowardCamera(zoneYaw) <= leansTowardCamera(flipped) ? zoneYaw : flipped;
+}
+
 function flatPlane(
   width: number,
   depth: number,

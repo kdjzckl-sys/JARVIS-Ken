@@ -68,6 +68,13 @@ function Get-Signal {
         if ($t -match '^\*\s*\[[^\]]*\]\([^)]*\)\s*$') { continue }
         if ($t -match '^\[[^\]]*\]\([^)]*\)\s*$') { continue }
         if ($t -match '^!\[[^\]]*\]\([^)]*\)\s*$') { continue }
+        if ($t -match '^\[!\[') { continue }
+        # bare-text nav bullets: short, no sentence punctuation, not a fact
+        if ($t -match '^\*\s+' ) {
+            $bare = ($t -replace '^\*\s+', '') -replace '\*\*', ''
+            if (($bare -split '\s+').Count -le 4 -and $bare -notmatch '[.:,@]|\d') { continue }
+        }
+        if ($t -match '^\*\*[A-Za-z ]{1,30}\*\*$') { continue }
         if ($t -match '^(Menu|Close|Back|Skip to Content|Toggle|Search|Share this|Cookie|Accept All|Subscribe)\b') { continue }
         if ($t -match '^(\*|-|=|_){3,}$') { continue }
         if (-not $seen.Add($t)) { continue }
@@ -81,7 +88,24 @@ function Read-Public {
     param([string]$Target)
     try {
         $resp = Invoke-WebRequest -Uri "https://r.jina.ai/$Target" -TimeoutSec 45 -UseBasicParsing
-        return $resp.Content
+        # PS 5.1 guesses the charset and mangles UTF-8; decode the raw bytes ourselves.
+        $content = $null
+        if ($resp.RawContentStream) {
+            $ms = New-Object System.IO.MemoryStream
+            $resp.RawContentStream.Position = 0
+            $resp.RawContentStream.CopyTo($ms)
+            $content = [System.Text.Encoding]::UTF8.GetString($ms.ToArray())
+            $ms.Dispose()
+        }
+        if (-not $content) { $content = $resp.Content }
+        # Jina returns HTTP 200 even when the upstream page is a 404/403 error page.
+        # Fail closed: an error page must never become a dossier.
+        $titleLine = ($content -split "`r?`n" | Where-Object { $_ -match '^Title:' } | Select-Object -First 1)
+        if ($titleLine -and $titleLine -match '(?i)\b(error\s*[45]\d\d|404|403|not found|page unavailable|access denied|forbidden|just a moment)\b') {
+            Write-Warning "reach: REFUSED $Target -- upstream error page ($($titleLine.Trim()))"
+            return $null
+        }
+        return $content
     } catch {
         Write-Warning "reach: read failed for $Target -- $($_.Exception.Message)"
         return $null
@@ -95,14 +119,18 @@ function Read-Github {
         return $null
     }
     $env:GH_TELEMETRY = 'false'
+    $prevEnc = [Console]::OutputEncoding
+    [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
     try {
-        $profile = & gh api "users/$Login" --jq '{login,name,company,blog,location,bio,email,public_repos,followers,created_at,html_url}' 2>$null
+        $ghProfile = & gh api "users/$Login" --jq '{login,name,company,blog,location,bio,email,public_repos,followers,created_at,html_url}' 2>$null
         if ($LASTEXITCODE -ne 0) { throw "gh api users/$Login returned $LASTEXITCODE" }
         $repos = & gh api "users/$Login/repos?sort=pushed&per_page=8" --jq '[.[]|{name,description,language,stargazers_count,pushed_at}]' 2>$null
-        return @{ profile = $profile; repos = $repos }
+        return @{ profile = $ghProfile; repos = $repos }
     } catch {
         Write-Warning "reach: github lane failed for $Login -- $($_.Exception.Message)"
         return $null
+    } finally {
+        [Console]::OutputEncoding = $prevEnc
     }
 }
 
@@ -124,7 +152,7 @@ foreach ($u in @($Url)) {
     if (-not $raw) { continue }
     $rawName = '{0}__{1}__{2}.md' -f $stamp, $slug, (New-Slug ([uri]$u).Host)
     $rawPath = Join-Path $RawDir $rawName
-    Set-Content -Path $rawPath -Value $raw -Encoding utf8
+    [System.IO.File]::WriteAllText($rawPath, $raw, (New-Object System.Text.UTF8Encoding $false))
     $signal = Get-Signal -Markdown $raw
     $ratio = if ($raw.Length -gt 0) { [math]::Round(100 - ($signal.Length / $raw.Length * 100)) } else { 0 }
     Write-Host ('reach: {0} -> {1} chars ({2}% stripped)' -f $raw.Length, $signal.Length, $ratio)
@@ -180,5 +208,5 @@ $sourcesJoined
 $body
 "@
 
-Set-Content -Path $dossierPath -Value $header -Encoding utf8
+[System.IO.File]::WriteAllText($dossierPath, $header, (New-Object System.Text.UTF8Encoding $false))
 Write-Host "reach: dossier -> $dossierPath"
