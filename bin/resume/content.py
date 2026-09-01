@@ -23,6 +23,11 @@ AUCTUS_B = {
   "Founded an AI implementation consultancy for NJ/NY small and mid-market businesses; closed the first paying client from a self-built pipeline of 940+ verified targets.",
   "Design LLM-assisted workflows that structure unstructured operating data and shorten client decision cycles.",
  ],
+ "sales": [
+  "Founded an AI implementation consultancy for NJ/NY small and mid-market businesses, sold on a fixed build fee plus a monthly retainer; carried the first engagement from self-sourced lead to signed client.",
+  "Built the outbound engine end to end — sourcing, decision-maker verification, and multi-channel outreach — producing 940+ verified NJ/NY targets and advancing 200+ into active outreach.",
+  "Own positioning, pricing, and the outreach copy behind the pipeline: cold email sequences and call scripts built off researched detail about the business, not a template.",
+ ],
  "tech": [
   "Founded an AI implementation consultancy for NJ/NY small and mid-market businesses, sold on a fixed build fee plus a monthly retainer; closed the first paying client out of a pipeline built entirely in-house.",
   "Architected and shipped the outbound system on Next.js, Node, and Postgres — a multi-agent sourcing, verification, and routing pipeline that has produced 940+ verified targets and moved 200+ into active outreach.",
@@ -133,6 +138,8 @@ PROJ = {
 
 SKILLS_TECHNICAL = ("Technical: ", "Financial statement analysis; valuation (DCF, comps, precedent transactions); three-statement modeling; equity research; M&A accretion/dilution; accounts payable (Banner Finance, Unimarket); Excel; AI prompt engineering and LLM workflow design.")
 SKILLS_BUILD = ("Technical: ", "Next.js, React, TypeScript, Node, Postgres/Supabase; multi-agent LLM system design; prompt engineering; API integration; Excel; financial statement analysis and valuation (DCF, comps).")
+SKILLS_SALES = ("Sales: ", "Outbound prospecting and list building; decision-maker research and verification; cold email sequencing and call scripts; discovery and qualification; pipeline management and CRM hygiene; positioning, pricing, and proposal writing.")
+SKILLS_SALES_TECH = ("Technical: ", "Excel; CRM and pipeline systems; AI prompt engineering and LLM workflow design; financial statement analysis; Next.js, Node, and Postgres.")
 CERTS = ("Certifications & Training: ", "Strategy Consulting (BCG); Markets & Securities Services (Citi); Envestnet on Campus; Forage virtual programs — Bank of America Global Markets S&T, Citi Markets Quantitative Analysis, J.P. Morgan Risk Management, CBRE Commercial Real Estate.")
 LANGS = ("Languages: ", "English (fluent), Tamil (fluent), Spanish (elementary).")
 # "2x high school champion" was dropped here — it already appears under Honors & Awards.

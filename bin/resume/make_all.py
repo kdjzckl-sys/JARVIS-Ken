@@ -30,9 +30,10 @@ def role(r, meta, bullets):
     r.bullets(bullets)
 
 
-def skills(r, technical, include_interests=True):
+def skills(r, technical, include_interests=True, extra=()):
     r.section("Skills, Certifications & Interests")
-    for lead, rest in [technical, C.CERTS, C.LANGS] + ([C.INTERESTS] if include_interests else []):
+    rows = [technical] + list(extra) + [C.CERTS, C.LANGS]
+    for lead, rest in rows + ([C.INTERESTS] if include_interests else []):
         r.line(rest, lead=lead)
 
 
@@ -102,6 +103,43 @@ def finance(pt=FIT_DEFAULT):
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - FINANCE.docx"))
 
 
+# ----------------------------------------------------------------- SALES
+def sales(pt=FIT_DEFAULT):
+    """General sales resume (2026-09-01, Kenneth's call) -- deliberately NOT tuned
+    to SaaS, institutional, or field sales, so one page carries SDR/BD/AE-type
+    applications across verticals.
+
+    What it can claim is pipeline built and a client closed. What it cannot claim
+    is activity: `areas/internships/lambo/log.csv` (the D2D funnel) is empty and
+    the speed-dial console has one logged call ever, so dials, doors, meetings
+    booked, and conversion rates do not exist as facts. Any such number here would
+    be fabrication under areas/career/ROLE-SPEC.md. The Sales skills line names
+    process, never volume, and never a CRM vendor -- the pipeline system is
+    self-built, so "Salesforce"/"HubSpot" would both be untrue.
+
+    Acquisition Network sits in this section on purpose: deal sourcing IS
+    top-of-funnel origination, and it is the only seat here with a named employer
+    doing outbound at volume."""
+    r = _r(pt)
+    r.header(C.NAME, C.CONTACT)
+    education(r)
+    r.section("Sales & Business Development")
+    role(r, C.WOW, C.WOW_B["full"])
+    role(r, C.AUCTUS, C.AUCTUS_B["sales"])
+    role(r, C.ACQ, C.ACQ_B["full"])
+    r.section("Internships & Part-Time Experience")
+    role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
+    r.section("Professional Experience")
+    role(r, C.ALTEGO, C.ALTEGO_B["short"])
+    r.section("Leadership")
+    role(r, C.CYC, C.CYC_B["full"])
+    role(r, C.HSF, C.HSF_B["short"])
+    r.section("Projects")
+    r.bullets_lead([C.PROJ["crowe"]])
+    skills(r, C.SKILLS_SALES, extra=[C.SKILLS_SALES_TECH])
+    return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - SALES.docx"))
+
+
 # ------------------------------------------------------- AI / FOUNDER-EDGE
 def founder(pt=FIT_DEFAULT):
     r = _r(pt)
@@ -123,7 +161,7 @@ def founder(pt=FIT_DEFAULT):
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - AI FOUNDER.docx"))
 
 
-VARIANTS = dict(master=master, finance=finance, founder=founder)
+VARIANTS = dict(master=master, finance=finance, sales=sales, founder=founder)
 
 if __name__ == "__main__":
     for f in VARIANTS.values():
