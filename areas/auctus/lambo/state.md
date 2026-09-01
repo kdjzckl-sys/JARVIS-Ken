@@ -568,3 +568,4 @@ Carried-forward unactioned signals from prior sweeps:
 1. **Brown Harris Stevens NJ - Hoboken** (note 2026-08-20) — fragment: "Good convo. Uses chatgpt, digital staging for sale rentals and property analysis etc. Wants lead gen because that's something they struggle with." 11d elapsed with no proposal delivered.
 2. **Tompkins Excavating Corp.** (note 2026-08-28) — fragment: "jessica@tompkinsexacavating.com, send email AI implementation." No log confirming email sent.
 3. **Aliano Real Estate** (note 2026-08-27) — fragment: "naliano1@yahoo.com to newsletter." No log confirming newsletter sent.
+- 2026-09-01 11:22 | [Context from JARVIS/wiki/raw/agents/aston/2026-08-28-ai-chief-of-staff-position | slug: context-from-jarviswikirawagentsaston2026-08-28
