@@ -60,7 +60,8 @@ Two more, in `analyze.py`:
 |---|---|
 | `extract.py` | Walks `~/.claude/projects/**/*.jsonl`, dedupes on `requestId`, converts to ET, writes one row per API call to `runtime/tokenlab/calls.jsonl` + `meta.json`. |
 | `analyze.py` | Prices those rows and prints the cuts: component, entrypoint, model, effort, model×effort, project, session, cache economics, the four levers, daily burn. |
-| `prices.json` | USD/1M rates + cache multipliers. **A price is a perishable fact** — same discipline as a model pin. Re-check `as_of` before quoting a dollar figure into a decision. |
+| `pin-audit.py` | Scans every file that can name a model and grades the choice: `BARE ALIAS` / `DANGLING ROUTE` / `SUPERSEDED` / `UNKNOWN`. Exit 1 on any finding, so it can gate `/predeploy` or run on cron. Reports; never edits. |
+| `prices.json` | USD/1M rates + cache multipliers, plus the bare-alias list and the supersession table `pin-audit` grades against. **A price is a perishable fact** — same discipline as a model pin. Re-check `as_of` before quoting a dollar figure into a decision. |
 
 ```
 python bin/tokenlab/extract.py                          # refresh the corpus
@@ -68,7 +69,23 @@ python bin/tokenlab/analyze.py                          # full report
 python bin/tokenlab/analyze.py --since 2026-08-15       # a window
 python bin/tokenlab/analyze.py --project wow-sales      # one repo
 python bin/tokenlab/analyze.py --reprice claude-sonnet-5   # ceiling only
+python bin/tokenlab/pin-audit.py                        # grade every model pin
 ```
+
+### Why `pin-audit.py` is separate from `routing/apply.ps1`
+
+On 2026-08-30 the Routing Council ratified Sonnet 5 and `apply.ps1` wrote it into
+`bin/loops/configs/*.loop.json`. Two days later tokenlab measured 6,565 live calls still
+on `claude-sonnet-4-6`. The apply pass had not missed them — it *could not see* them:
+they were chosen in `bin/agents/registry.ps1`, a watcher script, a voice client, and
+four PowerShell parameter defaults, none of which `apply.ps1` writes.
+
+**A model pin the apply pass cannot see is worse than a stale one — it never even goes
+stale, it just sits.** `pin-audit` widens the aperture to every file that can name a
+model. Two things it learned the hard way, both preserved in its comments: an audit
+anchored on `=` cannot see a pin hiding in an `if/else` default, and an audit without
+jurisdiction rules reports 353 findings (mostly Alt. Ego's FLUX image manifests) and
+teaches you to ignore it.
 
 ---
 
