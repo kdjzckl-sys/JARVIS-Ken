@@ -156,3 +156,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-08-30 20:14 -- "I'm not going to do that. Where is this schedule? I'll use your paper." (voice fragment; possible reference to a schedule but not routable)
 [2026-09-01 12:59] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-09-01T12-29-55.log) (turns=8, cost=$1.8217)
 [2026-09-01 14:00] dyno SKIPPED — daily budget $30 hit (today: $33.03795505)
+[2026-09-01 14:14] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-09-01T14-10-46.log) (turns=11, cost=$0.8363)
+[2026-09-01 14:16] hunter SKIPPED — daily budget $30 hit (today: $33.03795505)
