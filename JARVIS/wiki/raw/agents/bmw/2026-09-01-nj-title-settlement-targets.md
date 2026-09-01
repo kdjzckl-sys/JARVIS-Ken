@@ -166,7 +166,7 @@ Accessed 2026-08-31 to 2026-09-01. Tiers: **primary** (state regulator directory
 3. **ZoomInfo / RocketReach / theorg / Kona Equity / LeadIQ / Crunchbase / Bloomberg** — headcount bands, revenue estimates, and the Heritage Qualia attribution. **All aggregator-tier; every figure sourced only here is marked `unverified` or `(inference)` in the CSV.**
 
 ### LinkedIn (scraped, profile-level)
-Twelve personal `/in/` profiles cited, each of which appeared in a result set: Stephen Flatow, Cliff Bernstein, Mike Harris, Ken Tuosto, Roseann Chanley, Luke Tyler, Debra Massimo, Dawn Lagowski (+ David Penque, co-DM), Emily Robinson, Kerrin O'Brien, Tara Guld, Samah Ghabour, and Lisa Dombrowski (co-DM on the Vintage row). LinkedIn returns HTTP 999 to every fetch, so none were opened directly and headlines are unverified.
+Eleven personal `/in/` profiles ship on the 25 rows, each of which appeared in a result set: Cliff Bernstein, Mike Harris, Ken Tuosto, Roseann Chanley, Luke Tyler, Debra Massimo, Dawn Lagowski, Emily Robinson, Kerrin O'Brien, Tara Guld, Samah Ghabour. Three more are cited in `notes` as co-DM or enrichment contacts rather than as the row's primary: David Penque (Criterion co-DM), Lisa Dombrowski (Vintage co-DM), Stephen Flatow (Vested, the already-held row). LinkedIn returns HTTP 999 to every fetch, so none were opened directly and headlines are unverified.
 
 ### Notes on data hygiene
 - **WebSearch was exhausted (200/200) partway through the run.** The later sweeps were rebuilt on direct `curl`/WebFetch against ALTA, NJLTA, BBB, Bizapedia and company sites. NJLTA's 403 is a WebFetch artifact — it responds fine to curl, the same finding as the eCode360 sweep.

@@ -66,10 +66,27 @@ largest size that still holds one page, per variant.
 
 | Variant | Size | Bottom slack |
 |---|---|---|
-| MASTER | 8.75pt | 0.40" |
-| FINANCE | 9.00pt | 0.42" |
+| MASTER | 8.75pt | 0.58" |
+| FINANCE | 9.75pt | 0.56" |
 | SALES | 9.25pt | 0.36" |
 | AI FOUNDER | 9.75pt | 0.44" |
+
+**Bullet count is not the unit — wrapped lines are.** Adding the Hall Street Fund officer bullet
+(2026-09-01) kept every variant's bullet *count* flat, and still cost MASTER and FINANCE a step
+each, because the officer line wraps to three lines where the line it replaced wrapped to two.
+There are two officer lines in `content.py` for exactly this reason; MASTER runs the shorter one.
+
+Two entries came off in that pass, both forced rather than chosen:
+
+- **Stillman Exchange, off MASTER.** With the officer bullet in, MASTER holds Stillman *or* that
+  bullet and never both — measured three ways (long officer line, short officer line, two-bullet
+  HSF), all overflow. Dropping it alone left 0.72" of white at the floor, so the space went back
+  into HSF's third bullet. Stillman still ships on FINANCE, where markets writing is what reads.
+- **The whole Leadership section (Consult Your Community), off FINANCE.** With the officer bullet
+  in, FINANCE sat at 8.75pt *and* 0.75" of white — the pushed-block signature. Cutting that one
+  block took it to **9.75pt**, four steps, the largest single move the fitter has ever produced
+  here. FINANCE's leadership signal is now carried by the Co-VP title inside the finance block,
+  which is a stronger placement than a separate section anyway.
 
 Adding Primerica (2026-09-01) cost MASTER two steps (9.25 → 8.75, the floor) and SALES two
 (9.75 → 9.25), and made FINANCE overflow the page outright at the floor. **MASTER now has no
