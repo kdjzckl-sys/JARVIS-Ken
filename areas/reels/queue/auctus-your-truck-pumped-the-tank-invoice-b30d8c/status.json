@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-truck-pumped-the-tank-invoice-b30d8c",
+  "slug": "your-truck-pumped-the-tank-invoice",
+  "title": "Your truck pumped the tank. Invoice sat open.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a slow-billing problem. They had a routing seam.\nThe tank gets pumped on the route. The invoice reconciles back at the office, at week's end — not at the truck.\n→ @auctussystemsandops (//routesheet)",
+  "hashtags": [
+    "#septicservice",
+    "#fieldservice",
+    "#opsautomation",
+    "#agenticAI",
+    "#wasteops"
+  ],
+  "createdAt": "2026-09-01T14:56:46.961Z",
+  "updatedAt": "2026-09-01T14:56:46.961Z"
+}
