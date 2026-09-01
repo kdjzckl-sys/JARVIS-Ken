@@ -18,12 +18,19 @@ import logging
 import os
 import re
 import threading
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Optional
 from urllib.parse import quote_plus, urlsplit
 
-from openai import APIConnectionError, APITimeoutError, OpenAI, RateLimitError
+from openai import (
+    APIConnectionError,
+    APIStatusError,
+    APITimeoutError,
+    OpenAI,
+    RateLimitError,
+)
 
 from . import voice_commands as vc
 from . import goals_write
@@ -47,6 +54,27 @@ from .app_bridge import query as app_query_run
 from .vault import VaultWriteError, append, list_area_slugs
 
 log = logging.getLogger("jarvis_voice.orchestrator")
+
+# Classifier errors worth failing over on. APIStatusError is the catch-all for
+# every HTTP status the SDK raises (503, 402, 401, 410) — it MUST be here now
+# that max_retries=0: the SDK used to absorb a 503 in its own retry loop, so
+# without it a single bad status would escape the chain, skip the remaining
+# providers, and land the utterance in inbox.md as if nothing were wrong.
+# RateLimitError and the 5xx classes are subclasses; named explicitly because
+# _DEGRADED_REASON speaks each one out loud.
+_CLASSIFIER_TRANSIENT = (
+    RateLimitError,
+    APITimeoutError,
+    APIConnectionError,
+    APIStatusError,
+)
+
+
+def _err_label(e: Exception) -> str:
+    """Type name, plus the HTTP status when there is one ('APIStatusError 503')."""
+    code = getattr(e, "status_code", None)
+    return f"{type(e).__name__} {code}" if code else type(e).__name__
+
 
 _AGENT_CODENAMES = (
     "mercedes", "aston", "bmw", "lambo", "bugatti", "ferrari", "bolt",
@@ -375,7 +403,7 @@ class Orchestrator:
                     )
                     if slow is not None:
                         return self._finalize(slow)
-                except (RateLimitError, APITimeoutError, APIConnectionError) as e:
+                except _CLASSIFIER_TRANSIENT as e:
                     # The classifier is DOWN, not silent. Filing the utterance as
                     # a note and acking "Got it." makes an outage indistinguishable
                     # from a successful capture — Kenneth can talk for an hour and
@@ -747,49 +775,97 @@ class Orchestrator:
 
 Return ONLY a JSON object, no prose, with these fields:
   "action":  one of "self_answer" | "vault_write" | "shell" | "dispatch" | "recall" | "app_query"
-  "agent":   when action=dispatch, one of "mercedes" | "aston" | "bmw" | "lambo" | "bugatti" | "ferrari" | "bolt" | "midas" | "pagani" | "extro" | "ford" | "kenny" | "nissan" | "ultron" | "vision" | "structuro"; else null
-  "task":    when action=dispatch, the cleaned task for the agent (drop the codename); when action=app_query, the cleaned question to ask of his accounts (strip "hey jarvis", "can you", etc.); else null
+  "agent":   when action=dispatch, one of the codenames listed below; else null
+  "task":    when action=dispatch, the cleaned task (drop the codename); when action=app_query, the cleaned question (strip "hey jarvis", "can you"); else null
   "command": when action=shell, the exact Windows command to run; else null
   "answer":  when action=self_answer, a short spoken reply (<=2 sentences); else null
-  "query":   when action=recall, a cleaned keyword search query for the vault (strip "hey jarvis", "what did I", "remind me", etc. — keep the nouns that matter); else null
+  "query":   when action=recall, a cleaned keyword vault query (strip "hey jarvis", "what did I", "remind me" - keep the nouns that matter); else null
 
-Agent routing — pick dispatch even when the user did NOT name a codename:
-- mercedes = Auctus RESEARCH. Real Estate, Investment Banking, M&A, Construction, Energy. Industry analysis, market sizing, competitor scans, SEC filings, regulatory landscape, AI infra gap analysis. Trigger words: "research", "market", "industry", "gap", "opportunity", "competitor", "vendor", "RFP", "deal flow".
-- aston    = Auctus MARKETING. LinkedIn posts, X/Twitter, cold email, B2B sales copy, persuasion psychology, founder content for ops-buyer audience. Trigger words: "draft", "post", "tweet", "email", "pitch", "subject line", "hook", "caption", "LinkedIn", "outreach".
-- bugatti  = Alt. Ego RESEARCH. Consumer AI apps, persona/character platforms, VC funds, funding rounds, cap tables, App Store charts, retention benchmarks. Trigger words: "round", "valuation", "VC", "startup", "App Store", "DAU", "MAU", "Character.ai", "Replika", "consumer AI".
-- ferrari  = Alt. Ego MARKETING. Instagram/Reels, multimodal (can see images), founder content for consumer AI audience, hook taxonomy, growth loops, GTM theory. Trigger words: "reel", "instagram", "IG", "TikTok", "caption", "hook", "thumbnail", "video", "go-to-market", "GTM", "PLG".
-- bmw      = Auctus LEAD GENERATION. Cold-call lead lists, ICP-driven prospecting, Google Maps / Places, Excel sheets of prospects. Trigger words: "leads", "lead list", "prospects", "cold call", "Excel", "spreadsheet", "find companies", "find businesses".
-- lambo    = SALES PIPELINE + KPI SCOREBOARD (Auctus B2B + D2D field sales). Reports the funnel, conversion rates, pipeline value, what's converting/leaking, overdue & stalled deals — read-only board/review. Downstream of BMW. Trigger words: "pipeline", "funnel", "conversion rate", "close rate", "KPI", "board", "review my pipeline", "what's converting", "how's the pipeline", "deals", "scoreboard". NOT lead-finding (that's bmw).
-- bolt     = ATHLETIC PERFORMANCE COACH. Training programs, lifting splits, sprint/speed work, nutrition and macros, sleep and recovery, return to lacrosse/basketball. Trigger words: "workout", "training", "lift", "split", "sprint", "macros", "calories", "protein", "recovery", "deload", "mobility", "program", "cut", "bulk".
-- midas    = Alt. Ego MARKETING EXECUTION (ships Ferrari's concept). Posting-ready content across IG/TikTok/YT Shorts/X/Reddit, content calendar, launch sequences, per-platform cuts. Trigger words: "post this", "content calendar", "platform cut", "launch sequence", "schedule the post", "ship the content".
-- pagani   = Alt. Ego VIDEO EDITING / PRODUCTION. Aspect-ratio retargets (9:16/1:1/16:9), captions, audio cues, on-screen text, per-platform exports, edit-decision-list. Trigger words: "edit the video", "retarget", "captions", "export", "shot list", "9:16", "reel edit", "cut the clip".
-- extro    = LINKEDIN 1:1 NETWORKING. Connection requests, follow-ups, DMs in Kenneth's voice, relationship CRM, who's gone quiet. NOT content (aston), NOT lead lists (bmw). Trigger words: "connection request", "follow up with", "DM", "reach out to", "who should I message", "relationship", "reconnect".
-- ford     = PERSONAL RESEARCH. Philosophy, psychology, finance, science, frameworks, people, books and papers. Primary-source research briefs. Trigger words: "explain", "research" (non-business topics), "what is", "dossier on", "literature on", "book on", "concept of".
-- kenny    = QUANT FINANCE. DCF, WACC, comps, CAPM, options/Greeks, credit, FX, fixed income, cap rates, LBO, M&A accretion-dilution. Trigger words: "DCF", "valuation", "WACC", "comps", "LBO", "accretion", "cap rate", "price this", "model this", "Greeks", "yield", "duration".
-- nissan   = WRITER. Rough notes → clean email/doc/pitch in Kenneth's voice, no AI tells, two strategic variants when high-stakes. Trigger words: "write this", "draft an email", "clean this up", "rewrite", "polish", "turn this into", "make this sound".
-- ultron   = SECURITY + CODING (audit/build). OWASP, Supabase RLS, Next.js auth, secrets, CVEs, pre-deploy review, paired secure coding. Trigger words: "audit", "security review", "is this safe", "RLS", "vulnerability", "secure", "review the code", "before I deploy".
-- vision   = SECURITY + CODING LEARNING. Teaches secure-coding patterns, CVEs, framework internals, system design, crypto, CS fundamentals, AI/LLM security. Trigger words: "teach me", "how does X work" (security/eng), "learn about", "explain the CVE", "framework internals", "system design".
-- structuro = HABIT ARCHITECTURE. Atomic Habits system — identity, habit stacks on real routines, 2-minute versions, compound math, environment design. Trigger words: "build a habit", "habit stack", "routine", "break a habit", "atomic habits", "identity", "system for".
+Agents - return dispatch even when NO codename was said. Match on the triggers:
+- mercedes  Auctus research: research, market, industry, gap, opportunity, competitor, vendor, RFP, deal flow, market sizing, SEC filings, regulatory
+- aston     Auctus marketing/copy: draft, post, tweet, email, pitch, subject line, hook, caption, LinkedIn, outreach, cold email, B2B sales copy
+- bmw       Auctus lead-gen: leads, lead list, prospects, cold call, Excel, spreadsheet, find companies, find businesses, ICP
+- lambo     Sales pipeline + KPI scoreboard, read-only: pipeline, funnel, conversion rate, close rate, KPI, board, what's converting, deals, scoreboard, stalled. NOT lead-finding (that's bmw).
+- bugatti   Alt. Ego research: round, valuation, VC, startup, App Store, DAU, MAU, Character.ai, Replika, consumer AI, retention, cap table
+- ferrari   Alt. Ego marketing, can see images: reel, instagram, IG, TikTok, caption, hook, thumbnail, video, go-to-market, GTM, PLG, growth loop
+- midas     Alt. Ego content execution: post this, content calendar, platform cut, launch sequence, schedule the post, ship the content
+- pagani    Alt. Ego video edit: edit the video, retarget, captions, export, shot list, 9:16, reel edit, cut the clip
+- bolt      Athletic coach: workout, training, lift, split, sprint, macros, calories, protein, recovery, deload, mobility, program, cut, bulk
+- extro     1:1 networking: connection request, follow up with, DM, reach out to, who should I message, relationship, reconnect. NOT content (aston), NOT lead lists (bmw).
+- ford      Personal research: explain, what is, dossier on, literature on, book on, concept of, philosophy, psychology, framework
+- kenny     Quant finance: DCF, WACC, comps, CAPM, LBO, accretion, cap rate, price this, model this, Greeks, yield, duration, FX
+- nissan    Writer: write this, draft an email, clean this up, rewrite, polish, turn this into, make this sound
+- ultron    Security audit/build: audit, security review, is this safe, RLS, vulnerability, secure, review the code, before I deploy
+- vision    Security/eng learning: teach me, learn about, explain the CVE, framework internals, system design, how does X work
+- structuro Habits: build a habit, habit stack, routine, break a habit, atomic habits, identity, system for
 
 Other actions:
-- recall      = the answer is something Kenneth ALREADY stored in his second brain: past decisions, notes, area state, prior agent briefs, people, concepts. Triggers: "what did I decide about…", "what do I know about…", "what's the state of…", "did I write anything on…", "remind me what X said…". Prefer recall over self_answer whenever the answer would plausibly live in his vault.
-- app_query   = the answer lives in Kenneth's LIVE connected accounts — Gmail, Google Calendar, Google Drive, Microsoft 365 / Outlook, Spotify. Read-only lookups about his real email, schedule, files, or what's playing. Triggers: "what's on my calendar", "am I free Thursday", "did <person> email me back", "any unread from <x>", "find my <doc> in Drive", "when's my next meeting", "what's currently playing". This reads his actual accounts, NOT his vault (that's recall) and NOT general knowledge (that's self_answer).
-- shell       = launching apps, opening URLs/files, simple Windows commands.
-- vault_write = the user wants to capture a thought, log a status, park work.
-- self_answer = a short factual question answerable from general knowledge in one line — NOT something stored in his vault (recall) and NOT in his accounts (app_query).
+- recall      already stored in his second brain - past decisions, notes, area state, prior agent briefs, people, concepts: "what did I decide about...", "what do I know about...", "what's the state of...", "did I write anything on...", "remind me what X said". Prefer recall over self_answer whenever the answer would plausibly live in his vault.
+- app_query   his LIVE connected accounts (Gmail, Google Calendar, Drive, M365/Outlook, Spotify), read-only: "what's on my calendar", "am I free Thursday", "did X email me back", "any unread", "find my doc in Drive", "next meeting", "what's playing". His accounts - NOT his vault (recall), NOT general knowledge (self_answer).
+- shell       launching apps, opening URLs/files, simple Windows commands.
+- vault_write capture a thought, log a status, park work.
+- self_answer a short factual question answerable from general knowledge in one line.
 
-Distinguish carefully: "what did I decide about pricing" = recall (his notes). "what's on my calendar tomorrow" = app_query (his live Google Calendar). "what's the capital of France" = self_answer.
+Distinguish carefully: "what did I decide about pricing" = recall. "what's on my calendar tomorrow" = app_query. "what's the capital of France" = self_answer.
 
 If the task obviously belongs to an agent above, return dispatch even when the user said "find me ..." or "draft a ...". Do NOT default to vault_write when an agent is the natural owner.
 
 Return JSON only."""
 
+    # ── Classifier call budget ──────────────────────────────────────────
+    # Measured 2026-09-01 across the 19 voice turns still in runtime/jarvis.log*:
+    # median 1.42s, p90 13.40s, max 78.12s, 8/19 over 5s. The tail was never
+    # model speed. Two causes, both fixed here:
+    #
+    #   1. This call set timeout=20.0 and never set max_retries, so it inherited
+    #      the OpenAI SDK default of 2 retries — a 20s timeout is really a ~60s
+    #      retry ladder PER PROVIDER, and there are three. The 63.06s (mistral,
+    #      08-19) and 78.12s (nvidia, 08-20) turns are exactly that shape.
+    #   2. Free-tier queueing: the same model, same prompt, same box answered in
+    #      0.93s and in 13.40s 66 minutes apart. Unfixable from here — but it is
+    #      a per-request tail, so racing a second provider erases it.
+    #
+    # So: a deadline near the median instead of 14x it, no retry ladder, and a
+    # staggered hedge. Worst case is now ~2 * HEDGE + TIMEOUT ~= 6s before the
+    # degraded path, against ~180s before.
+    _CLASSIFIER_TIMEOUT_S = 3.5     # ~2.5x the measured median; slower has already lost
+    _CLASSIFIER_HEDGE_S = 1.2       # stagger between providers in the race
+    _CLASSIFIER_MAX_TOKENS = 200    # was 400. A full self_answer JSON is ~60.
+
+    def _classify_once(
+        self, model: str, base_url: str, key: str, utterance: str,
+    ) -> str:
+        """One classifier request. No retries — the chain is the retry."""
+        resp = OpenAI(
+            api_key=key,
+            base_url=base_url,
+            timeout=self._CLASSIFIER_TIMEOUT_S,
+            # Do NOT drop this. The SDK default is 2, which multiplies the
+            # timeout above by 3 and hides the stall inside one call.
+            max_retries=0,
+        ).chat.completions.create(
+            model=model,
+            messages=[
+                {"role": "system", "content": self._CLASSIFIER_PROMPT},
+                {"role": "user", "content": utterance},
+            ],
+            temperature=0.1,
+            max_tokens=self._CLASSIFIER_MAX_TOKENS,
+            response_format={"type": "json_object"},
+        )
+        return resp.choices[0].message.content or "{}"
+
     def _classify_with_failover(self, utterance: str) -> Optional[str]:
-        """Run the classifier against the primary, then each fallback in order.
+        """Race the classifier chain, hedged, and take the first valid answer.
+
+        Providers start `_CLASSIFIER_HEDGE_S` apart and run concurrently. A
+        provider whose turn has not come when the winner lands never opens a
+        socket, so the hedge costs a second request ONLY when the primary is
+        actually slow — which on a free tier is the whole problem.
 
         Returns the raw JSON string, or None when no provider has a key set.
-        Re-raises the LAST transient error only if EVERY provider fails — so the
-        caller's degraded-capture path still fires when the whole chain is down.
+        Re-raises the LAST error only if EVERY provider fails — so the caller's
+        degraded-capture path still fires when the whole chain is down.
         """
         chain = [
             (
@@ -799,42 +875,77 @@ Return JSON only."""
             ),
             *self.cfg.intent_fallbacks,
         ]
-        last_err: Optional[Exception] = None
-        tried = 0
+
+        live: list[tuple[str, str, str]] = []
         for model, base_url, key_env in chain:
             key = os.environ.get(key_env)
             if not key:
                 log.debug("No %s; skipping %s in classifier chain.", key_env, model)
                 continue
-            tried += 1
-            try:
-                resp = OpenAI(
-                    api_key=key, base_url=base_url, timeout=20.0,
-                ).chat.completions.create(
-                    model=model,
-                    messages=[
-                        {"role": "system", "content": self._CLASSIFIER_PROMPT},
-                        {"role": "user", "content": utterance},
-                    ],
-                    temperature=0.1,
-                    max_tokens=400,
-                    response_format={"type": "json_object"},
-                )
-            except (RateLimitError, APITimeoutError, APIConnectionError) as e:
-                log.warning(
-                    "Classifier %s unavailable (%s); trying next provider.",
-                    model, type(e).__name__,
-                )
-                last_err = e
-                continue
-            if last_err is not None:
-                log.info("Classifier recovered on fallback %s.", model)
-            return resp.choices[0].message.content or "{}"
+            live.append((model, base_url, key))
 
-        if tried == 0:
+        if not live:
             log.warning("No key set for any classifier provider; skipping stage 2.")
             return None
-        raise last_err if last_err else RuntimeError("classifier chain exhausted")
+
+        settled = threading.Event()
+        errors: dict[str, Exception] = {}
+        t0 = _dt.datetime.now()
+
+        def _attempt(idx: int, model: str, base_url: str, key: str) -> Optional[str]:
+            # Staggered start. Returns without spending a call if someone
+            # already won during the wait.
+            if settled.wait(idx * self._CLASSIFIER_HEDGE_S):
+                return None
+            try:
+                return self._classify_once(model, base_url, key, utterance)
+            except _CLASSIFIER_TRANSIENT as e:
+                errors[model] = e
+                log.warning("Classifier %s unavailable (%s).", model, _err_label(e))
+                return None
+
+        pool = ThreadPoolExecutor(
+            max_workers=len(live), thread_name_prefix="classify",
+        )
+        futures = {
+            pool.submit(_attempt, i, m, b, k): m
+            for i, (m, b, k) in enumerate(live)
+        }
+        winner: Optional[str] = None
+        winning_model: Optional[str] = None
+        try:
+            for fut in as_completed(futures):
+                model = futures[fut]
+                try:
+                    raw = fut.result()
+                except Exception as e:  # noqa: BLE001 - a losing provider's bug
+                    # must not kill a winning one. Recorded, and re-raised below
+                    # only if nothing else answered.
+                    errors[model] = e
+                    log.warning("Classifier %s raised %s.", model, _err_label(e))
+                    continue
+                if raw is not None:
+                    winner, winning_model = raw, model
+                    break
+        finally:
+            # Releases every provider still parked in its stagger, then returns
+            # immediately — an in-flight loser is capped by its own timeout and
+            # must never hold up the turn.
+            settled.set()
+            pool.shutdown(wait=False)
+
+        if winner is not None:
+            elapsed = (_dt.datetime.now() - t0).total_seconds()
+            if winning_model != live[0][0] or errors or elapsed > 2.0:
+                log.info(
+                    "Classifier answered on %s in %.2fs (%d live, %d failed).",
+                    winning_model, elapsed, len(live), len(errors),
+                )
+            return winner
+
+        if errors:
+            raise list(errors.values())[-1]
+        raise RuntimeError("classifier chain exhausted")
 
     def _llm_path(
         self,
@@ -890,6 +1001,13 @@ Return JSON only."""
         "RateLimitError": "the intent model is rate-limited",
         "APITimeoutError": "the intent model timed out",
         "APIConnectionError": "I can't reach the intent model",
+        # Status errors reach here now that max_retries=0 stopped the SDK from
+        # quietly absorbing them. Observed on this box: mistral 503 (08-31),
+        # nvidia 410 on an EOL'd pin (08-27..08-30), cerebras 402.
+        "InternalServerError": "the intent model is erroring",
+        "AuthenticationError": "the intent model rejected my key",
+        "NotFoundError": "the intent model is gone",
+        "APIStatusError": "the intent model refused the request",
     }
 
     def _degraded_capture(self, utterance: str, err: Exception) -> OrchestratorResult:

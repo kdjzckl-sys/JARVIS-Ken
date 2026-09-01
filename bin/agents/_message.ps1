@@ -38,7 +38,13 @@ $script:_ClaudeOnlyAgents = @(
     # under LOCALAPPDATA on this box; the path in the comment above is stale).
     "chairman", "pirate",
     "belfort", "berkshire", "clipper", "hermes-mail", "hunter",
-    "inbox-processor", "stark"
+    "inbox-processor", "stark",
+    # Added 2026-09-01. bosch (Auctus contact enrichment, between bmw and dyno)
+    # shipped with an agent def and a /enrich command but no Hermes profile and
+    # no entry on either claude-only list, so every dispatch was dead on arrival.
+    # MUST stay in sync with _CLAUDE_ONLY_AGENTS in subagent_client.py --
+    # test_claude_only_lists_agree_across_languages fails this file otherwise.
+    "bosch"
 )
 
 function _Get-MsgId {

@@ -47,6 +47,12 @@ _BUSINESS_FOR = {
     "aston": "auctus",
     "bmw": "auctus",
     "lambo": "auctus",
+    # bosch - the enrichment seat between bmw and dyno. Added 2026-09-01; it had
+    # an agent def and a /enrich front door but was in NO registry here, so a bus
+    # or voice dispatch died on `KeyError: Unknown agent` and, had it got past
+    # that, on this map at brief-write time. Same shape as the bmw/midas/pagani
+    # P0 (2026-08-17), one agent later.
+    "bosch": "auctus",
     "bugatti": "alt-ego",
     "ferrari": "alt-ego",
     "midas": "alt-ego",
@@ -89,7 +95,10 @@ _CLAUDE_ONLY_AGENTS = frozenset(
      # %LOCALAPPDATA%\hermes\profiles\ — that diff is exactly this set plus
      # the ten above.
      "belfort", "berkshire", "clipper", "hermes-mail", "hunter",
-     "inbox-processor", "stark"}
+     "inbox-processor", "stark",
+     # Added 2026-09-01, caught by test_agent_roster_consistency. bosch is
+     # profile-less like the outbound family it feeds.
+     "bosch"}
 )
 
 # Per-agent tool grants for the claude engine. Default is read-only — pure
@@ -154,6 +163,13 @@ _CLAUDE_TOOLS_FOR = {
     **{a: _CLAUDE_RESEARCH_TOOLS for a in _CLAUDE_RESEARCH_AGENTS},
     **{a: _CLAUDE_BUILD_TOOLS for a in _OUTBOUND_AGENTS},
     **{a: _CLAUDE_BUILD_WEB_TOOLS for a in _NETWORKING_AGENTS},
+    # bosch: same shape as the networking family - SOURCE a decision-maker's
+    # email/handle/referral path off public surfaces (web), then WRITE the
+    # sidecar at areas/auctus/enrich/channels.json. Read-only here would let it
+    # run, find nothing it could look up, and record nothing it did find -
+    # extro's six "CRM still empty" passes, exactly. Mirrors the tool line in
+    # .claude/agents/bosch.md. It still cannot send: there is no send tool.
+    "bosch": _CLAUDE_BUILD_WEB_TOOLS,
 }
 
 # Per-agent claude-engine timeout override. A write-enabled build pass (ultron/
@@ -184,6 +200,10 @@ _CLAUDE_TIMEOUT_FOR = {
     # Sourcing 5-10 verified people means many searches + a verification gate per
     # name, then a CRM write per contact. Same weight class as the outbound family.
     **{a: 1800 for a in _NETWORKING_AGENTS},
+    # bosch works a deterministic queue: per lead, several first-party lookups
+    # plus a verified/pattern-matched/guessed judgement. Same weight class as
+    # the networking family it hands to.
+    "bosch": 1800,
 }
 
 
