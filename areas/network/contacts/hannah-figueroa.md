@@ -12,6 +12,7 @@ first_touch: ""
 planned_first_touch: 2026-08-26
 last_touch: ""
 next_touch: 2026-08-26
+blocked_by: insufficient-public-record  # set 2026-09-01 — the Draft section has said "BLOCKED, cannot be queued" since 2026-08-10, but this field was absent, so every machine derivation of the sendable queue counted her as sendable. Unblock condition is in the Draft section: one first-party page with a dated artifact of her work, or a confirmable shared tie.
 priority: high
 pirate_overlap: false
 source_urls:
@@ -82,6 +83,8 @@ attention currency — it takes her time on her schedule rather than his. Email
 only.
 
 ## Touchpoints
+- 2026-09-01 — **Frontmatter repaired to match the draft's own verdict; no research, no contact.** The Draft section has carried `⚠ BLOCKED — insufficient public record` since 2026-08-10, but `blocked_by:` was never set, so this contact has been counted as an unblocked, overdue, sendable item in every queue derivation since — including the "82 staged" and "18 overdue" figures this board has reported. **The block was real and correctly reasoned; only the machine-readable field was missing.** Set `blocked_by: insufficient-public-record`. This is the same defect class as `les-00005`/`les-00006` (a field asserted in prose but never parseable) and as READ FIRST (17)'s dangling cross-reference: **the body and the frontmatter disagreed, and only the frontmatter is what gets counted.** No new research attempted this pass — the 08-10 pass already exhausted the two retrievable pages.
+
 
 - 2026-08-04 — Sourced by extro from MidCap Advisors' own team roster. No contact yet.
 - 2026-08-10 — **Research pass under the draft-quality contract. Result: INSUFFICIENT PUBLIC RECORD — draft left blocked.** Two pages retrieved (`midcapadvisors.com/team`, `midcapadvisors.com/services/sell-side-advisory-team/`); both carry only her title, location and contact details. No specific-kind evidence exists to write. See the block note in the Draft section. The seat itself remains confirmed — this is a research gap, not an identity doubt.

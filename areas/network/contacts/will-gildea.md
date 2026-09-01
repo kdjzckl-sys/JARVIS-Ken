@@ -145,7 +145,11 @@ Gildea" would read as sarcasm.
 **If no reply / no accept by 2026-09-16** (5 weeks), send once — and only if the
 connection was accepted:
 
-> Will — following up once, then I'll stop. Narrower, so it's answerable in a line: was there anything you did before junior year that actually showed up in interviews, or did none of it matter until the internship? Either answer is useful — I'd rather know it's the internship and stop optimising the rest.
+> **⚠ Fixed 2026-09-01 — this follow-up note was 305 characters, over LinkedIn's 300 limit, and would have been silently truncated or rejected.** It had never been counted: the first-touch note above carries a machine-derived count (247, re-verified 2026-09-01 from file bytes — accurate), the follow-up carried none. Rewrote *"Either answer is useful — I'd rather know it's the internship and stop optimising the rest"* → *"If it's just the internship, I'd rather know and stop optimising the rest"*. **Now 288 characters, 12 of margin.** Same meaning, same easy out.
+>
+> **Standing rule extended (`les-00004`): the character-count discipline applies to every note in a file, not just the first touch.** A follow-up is a LinkedIn message too, and this board has been counting only the drafts it advertises.
+
+> Will — following up once, then I'll stop. Narrower, so it's answerable in a line: was there anything you did before junior year that actually showed up in interviews, or did none of it matter until the internship? If it's just the internship, I'd rather know and stop optimising the rest.
 
 **If still nothing by 2026-10-21** — park him. Next touch no earlier than
 2027-01-12 and only with a real trigger: a CJS initiation Kenneth has genuinely
