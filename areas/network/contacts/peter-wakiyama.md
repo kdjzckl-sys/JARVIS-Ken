@@ -148,13 +148,39 @@ governance-to-implementation gap exists (true — this is documented in the auct
 lane's prior sourcing). **Nothing is fabricated about a prior relationship or a
 claimed mutual.**
 
-## Draft — first touch, VARIANT B (email, send any date from 2026-09-01 — LIVE, this is the one to send)
+## ⛔ SUPERSEDED — do not send. Corrected 2026-09-01 (2nd finding, same pass as the fai-nur fix).
+
+**This "Variant B," written earlier today, duplicates a rewrite that already existed six days
+before it, and its own opening claim — "Variant A above is DEAD and Variant B did not exist
+until now" — is false.** `## Draft - REWRITE, 2026-08-26` (below, at the bottom of this file)
+already replaced Variant A on 2026-08-26, was re-checked and repaired twice since (08-27 fixed a
+false `Hook expiry: NONE`; 08-28 fixed a false `Prerequisites to send` lookup and re-verified the
+address first-party), and its own touchpoints explicitly restate the standing rule this section
+just violated a third time: **"a rewrite must read the whole file first. A superseding draft
+that re-discovers a solved problem does not supersede — it regresses."** Whoever wrote this
+block this morning stopped reading at Variant A and never reached line 231.
+
+**The two drafts are not identical** — different subject lines, different opening sentences,
+same theme (the NJBIZ panel reframed as a durable "this summer" reference, same governance-gap
+argument, same no-referral-ask). Both are individually well-built. Only one may exist as "the"
+draft, so this one is struck rather than reconciled line-by-line — reconciling wording is not
+the defect; having two contradictory "this is the one to send" headings on the same contact is.
+
+**THE LIVE DRAFT IS THE 08-26 REWRITE, BELOW ("The gap right after the governance memo"), most
+recently re-verified 2026-08-28: `Prerequisites to send: NONE`, `Hook expiry: NONE`, address
+`peter.wakiyama@flastergreenberg.com` re-confirmed first-party.** This block is left in place
+(not deleted) so the finding is auditable, per this file's own no-retroactive-edit convention —
+but it is not a send candidate.
+
+<details><summary>Original text of this section (struck, kept for audit only)</summary>
 
 > **⚠ Written 2026-09-01. Variant A above is DEAD and Variant B did not exist until now.**
 >
 > Variant A is headed *"send 2026-08-18 or 2026-08-19 only"* and states *"Hook expiry: 2026-08-19. After that date use Variant B."* **There was no Variant B** — the file has exactly one `## Draft` heading and it is Variant A. So from 2026-08-20 onward this contact has been sitting in the queue as overdue-and-unblocked with **no sendable draft at all**, while `blocked_by:` stayed empty and every queue derivation counted him as ready.
 >
 > Same defect class as READ FIRST (17)'s dangling `READ FIRST (16)` pointer and as `hannah-figueroa.md`'s missing `blocked_by` (repaired the same day): **a file pointed at something it never wrote, and the pointer was trusted instead of checked.** The fix is to write the thing, not to re-file the finding.
+
+</details>
 
 **Channel:** Email to `peter.wakiyama@flastergreenberg.com` — published, first-party, unchanged from Variant A. **~120 words.**
 

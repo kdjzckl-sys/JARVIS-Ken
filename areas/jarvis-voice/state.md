@@ -7,4 +7,14 @@ Multi-channel rework shipped 2026-05-22 (commits `5b02c13`, `0ff1a17`, `ec41b87`
 
 ## Open threads
 
+- **[2026-09-01, BOARD, staged — not applied]** Voice lanes carry unguarded Class A to third parties.
+  `egress_guard` has exactly one call site (`subagent_client.py:506`); `briefs.py` and `orchestrator.py`
+  never call it. Composer is hard-down (cerebras 402 account-wide). Recall (`_compose_grounded_answer`)
+  and the classifier (`_classify_with_failover`) are LIVE on mistral, unguarded.
+  **The guard cannot be reused here** — it blocks 8/8 real recall payloads (`identity.term` is
+  non-allowlistable and contains `kenneth`/`jarvis`/`auctus`).
+  Decision: `decisions/2026-09-01-voice-lane-egress-and-guard-reach.md`
+  **Kill condition:** Kenneth reports reaching for /decide, /coach or recall and finding it unusable, OR retained voice logs show zero successful recall answers in the 30 days after the deterministic composer ships.
+  **Kill check:** 2026-10-01
+
 ## Recent context
