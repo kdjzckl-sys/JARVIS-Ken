@@ -124,3 +124,23 @@ Verbatim and attributed, per `board/BOARD.md` §7.
 Convened 2026-09-01 by Kenneth ("fold the composer question in"). Five seats dispatched in parallel and isolated; Fresh Eyes dispatched cold on the synthesized verdict with no transcript. Every seat ran on Claude per `BOARD.md` §3 — structural diversity only, which is weaker than cross-vendor diversity, and this verdict was close enough on (a) vs (c) that it is worth saying so.
 
 The board was convened on the composer and found the composer was the one path leaking nothing.
+
+## Ratification
+
+**Ratified by Kenneth 2026-09-01** ("ratify it"). Applied the same session:
+
+| # | Change | File |
+|---|---|---|
+| 1 | `converse.enabled: false` + tombstone; composer provider/model/key nulled with the groq→cerebras history kept inline | `jarvis-voice/config.yaml` |
+| 2 | Recall composer is deterministic — provider call deleted, `_compose_from_snippets` added (markdown stripped, cross-note dupes collapsed, source named, 420-char budget) | `jarvis_voice/orchestrator.py` |
+| 3 | `vault_path` → inner vault, matching `obsidian_client.py`'s docstring | `jarvis-voice/config.yaml` |
+| 4 | `GROQ_API_KEY` line deleted + tombstoned. **Rotation at console.groq.com is still outstanding and is Kenneth's** — deleting the line does not invalidate the credential | `jarvis-voice/.env` |
+| 5 | Wake threshold 0.50 → 0.60 | `jarvis-voice/config.yaml` |
+
+**Found while applying, and fixed:** `_require_provider()` ran **unconditionally**, so disabling converse and nulling its provider would have raised `ProviderNotConfigured` at config load and taken down the entire voice daemon — not just converse. Its own error text has always said *"set it explicitly, or disable converse.composer"*; that second branch was never implemented. Now gated on `enabled` (`config.py`). This is the same defect class the decision above catalogues: a control whose behaviour was never checked at the path that would exercise it.
+
+**Verified, not asserted:** `py_compile` clean on both modules; `load_config()` returns `converse.enabled=False` with empty provider and no raise; the composer returns correct output across empty / markdown-noise / duplicate / junk-only inputs and respects its budget; zero provider-call tokens remain inside `_compose_grounded_answer`; recall returns identical hits under the new `vault_path`.
+
+**Consequence accepted:** `compass.md`, `memory.md`, `decisions/` and `areas/` are now outside recall's search scope. That is the documented intent of the inner-vault split (CLAUDE.md §4a) and is one line to reverse.
+
+**Not covered by this decision, still open:** `jarvis-friday/friday/fastbrain.py` carries live meeting transcripts on a `cerebras → mistral-large-latest → nvidia` chain, and the same cerebras 402 silently promotes mistral to primary. FRIDAY has never been run (`jarvis-friday/sessions/` is empty), so it is an armed trap rather than an active leak — but it was outside the call above and needs its own pass before FRIDAY's first real session.
