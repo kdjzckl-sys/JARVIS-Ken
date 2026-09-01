@@ -1,15 +1,48 @@
 ---
 area: network
 owner: extro
-last_pass: 2026-08-30
-next_pass: 2026-08-31
+last_pass: 2026-09-01
+next_pass: 2026-09-02
 crm_status: live
-contacts_total: 146  # +1 today (second 08-30 pass): eleanor-kubacki.md sourced, gated on lane throughput, no draft — see READ FIRST 17.
-sends_ever: 0        # re-derived from disk 2026-08-30: first_touch "" on 146 of 146. TWENTY-SECOND consecutive pass to record it.
-staged_sends: 82     # unchanged — new contact entered gated, not staged. 87 dated - 5 blocked_by = 82 sendable. 18 of the 87 overdue as of today (see READ FIRST 16).
+contacts_total: 149  # re-derived from disk 2026-09-01 (149 .md files with frontmatter); the 146 recorded on 08-30 was stale.
+sends_ever: 0        # re-derived 2026-09-01: first_touch "" on 149 of 149. TWENTY-THIRD consecutive pass to record it.
+dated_touches: 90    # contacts carrying a parseable next_touch.
+overdue: 9           # next_touch < 2026-09-01, re-derived from disk. 8 sendable + 1 (figueroa) now correctly blocked — see READ FIRST (19).
+sendable_now: 8      # all 8 reproduced VERBATIM in today's brief with subject, address and verified char count. Zero prerequisites on all 8.
 ---
 
 # Network
+
+## ⛔ READ FIRST (19) — the brief is now the send queue, and three files were lying about being sendable. 2026-09-01.
+
+**Sends ever: 0. Twenty-third consecutive pass.** The blocker diagnosis of the last twenty-two passes was right and the response to it was wrong: each one reported *about* the queue and reproduced **no message text**, so acting on any of them meant opening contact files and reassembling the queue by hand. **That was the friction, not the drafts.**
+
+**Today's brief carries 8 verbatim copy-paste messages** — recipient, subject line, machine-verified character count, follow-up trigger, and a dated send calendar that preserves this CRM's own spacing rules (Russo/Kirkos 7 days apart per `anthony-russo.md`; Traub/Gildea 2 days). Zero contact files need opening. `JARVIS/wiki/raw/agents/extro/2026-09-01-daily-networking-pass.md`.
+
+**⏰ One item is on a hard fuse: `xiaoqing-eleanor-xu.md` dies 2026-09-08.** SHU add/drop and late registration close that day; after it the elective question is unanswerable and the draft must be rewritten as an office-hours request. It is the only hard expiry on the board.
+
+### ⛔ THE FINDING — a contact has been counted as sendable for 12 days with no sendable draft in his file
+
+`peter-wakiyama.md`'s only draft is headed **"VARIANT A (email, send 2026-08-18 or 2026-08-19 only)"** and states **"Hook expiry: 2026-08-19. After that date use Variant B."** **There was no Variant B** — the file contained exactly one `## Draft` heading. From 08-20 onward he sat overdue, `blocked_by:` empty, counted as ready in every queue derivation, **with nothing that could be sent.** Same class as READ FIRST (17)'s dangling cross-reference: a file pointed at something it never wrote, and the pointer was trusted instead of checked.
+
+**Fixed by writing Variant B**, not by filing the finding. The decaying line *"On the NJBIZ panel July 29 you put..."* was widened to *"I went back through the NJBIZ AI panel you sat on this summer"* — a season is not a countdown, per the `will-gildea.md` elapsed-time rule. No new claim introduced, so no new source required.
+
+### ⛔ Second finding — `hannah-figueroa.md` was blocked in prose and unblocked in frontmatter
+
+Her Draft section has read **"BLOCKED — insufficient public record"** since 2026-08-10, correctly reasoned (her whole footprint is a roster line: `role` + `firm` + weak `tie`, and the evidence contract needs two items with at least one specific-kind). **But `blocked_by:` was never set, so she has been inside every "82 staged" and "18 overdue" figure this board has published.** Set `blocked_by: insufficient-public-record` with the unblock condition preserved. No new research — the 08-10 pass already exhausted the two retrievable pages.
+
+### ⛔ Third finding — a follow-up note was 305 characters, over the LinkedIn limit, never counted
+
+`will-gildea.md`'s **first-touch** note carries a machine-derived 247 and it is accurate (re-verified from file bytes today, as are Traub's 261 and Nur's 299 — **all three first-touch counts on this board are honest**). Its **follow-up** carried no count and measured **305 against the 300 limit** — silent truncation mid-sentence. Rewritten to **288, 12 of margin**, same meaning.
+
+**Standing rule extended (`les-00004`): the character-count discipline applies to every note in a file, not just the first touch.** This board has only ever counted the drafts it advertises.
+
+### Sourced 0 — deliberately, with an exit condition this time
+
+149 contacts, 90 dated, 0 sends. Person 150 moves nothing while 8 zero-prerequisite messages sit unsent. **This is narrower than the standing "lanes are saturated" line and it terminates: sourcing resumes once `first_touch` is non-empty on 5 of the 8**, at which point the constraint flips back to top-of-funnel and the next pass sources 5–10.
+
+**Still blocked on Kenneth — but the ask is now eight specific messages on a dated calendar, not "send something from the queue."** Nothing sent, queued, scheduled, or automated on any channel; no LinkedIn action of any kind. `compass.md`, `memory.md`, `decisions/` untouched.
+
 
 ## ⛔ READ FIRST (18) — fourth 08-30 pass: re-confirmed, no new increment, nothing written to avoid re-padding an already-saturated queue. 2026-08-30.
 
