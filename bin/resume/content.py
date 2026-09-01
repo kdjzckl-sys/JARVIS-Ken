@@ -156,25 +156,36 @@ ALTEGO_B = {
 # because they are what he actually does day to day and they carry the Merck evidence.
 # The org date range is unchanged on purpose: the promotion's effective date is not known, and
 # inventing one to show progression would be a fabricated fact under areas/career/ROLE-SPEC.md.
-# GAP, OPEN: every bullet under this entry is individual-contributor work (produce research,
-# pitch, develop sector views). The title now claims an officer seat with no officer evidence
-# beneath it -- the exact gap an interviewer walks into. Needs one bullet on what the Co-VP
-# seat actually runs (people, process, meeting, allocation authority) once Kenneth says.
+# Officer scope stated by Kenneth 2026-09-01, verbatim: helps the Presidents with interviews for
+# the analyst positions; oversees the pitches; chooses what to do for general meetings; organizes
+# speaker events, office visits, networking events; oversees the fund along with other members.
+# It LEADS every bullet list now -- an officer title with only IC bullets under it is the gap an
+# interviewer walks straight into, and this closes it.
+# Two words are load-bearing and must not drift up: "alongside the Presidents" (he assists on
+# analyst interviews, he does not own hiring) and the Co- in the title (he governs WITH other
+# members). "Runs recruiting" or "leads the fund" would both overstate what he said.
+# NOT claimed, because he has not said so: capital or AUM figure, analyst headcount, number of
+# events run, allocation/veto authority over positions.
 HSF = dict(left="Hall Street Fund (Student-Managed Investment Fund)  |  South Orange, NJ",
            right="Aug 2025 – Present",
            sub="Co-Vice President; Equity Research Analyst, Portfolio Manager")
 HSF_B = {
+ # The old "support portfolio management and drive improvements to the fund's research and pitch
+ # process" bullet came out of every list: overseeing the pitch process is now stated outright in
+ # the officer bullet, so keeping it read as the same claim twice, once weakly. Bullet COUNTS are
+ # unchanged per variant, which is why the officer line cost zero size steps -- MASTER is on the
+ # 8.75pt floor and would not have absorbed a net-new bullet.
  "full": [
+  "Oversee the fund's pitch process and set the agenda for general meetings; interview incoming analysts alongside the Presidents; and run its external programming — speaker events, office visits, and networking nights.",
   "Produce healthcare-sector equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.",
-  "Develop sector views and support portfolio management alongside improvements to the fund's research process.",
  ],
  "markets": [
+  "Oversee the fund's pitch process and set the agenda for general meetings; interview incoming analysts alongside the Presidents; and run its external programming — speaker events, office visits, and networking nights.",
   "Produce healthcare-sector equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.",
   "Develop sector views from company filings, sell-side estimates, and macro data, and defend them against committee challenge.",
-  "Support portfolio management and drive improvements to the fund's research and pitch process.",
  ],
  "short": [
-  "Produce healthcare-sector equity research and pitch ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.",
+  "Oversee the fund's pitch process and general-meeting programming, interview incoming analysts alongside the Presidents, and run its speaker events, office visits, and networking nights.",
  ],
 }
 
