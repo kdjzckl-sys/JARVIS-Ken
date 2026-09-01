@@ -39,7 +39,17 @@ def skills(r, technical, include_interests=True, extra=()):
 
 # ---------------------------------------------------------------- MASTER
 def master(pt=FIT_DEFAULT):
-    # MASTER is the densest variant — it sets the floor on type size for the set.
+    # MASTER is the densest variant — it sets the floor on type size for the set,
+    # and as of 2026-09-01 it IS the floor: adding Primerica took it 9.25pt -> 8.75pt.
+    # It holds one page there and fills it (0.40" slack), so this is dense, not
+    # over-stuffed — but there is no headroom left. The next entry added here forces
+    # a cut, and these are the two measured for that day (both keep the page legible):
+    #   drop STILLMAN from Leadership -> 9.00pt (it survives on FINANCE, where the
+    #     markets block is the reason it matters; on MASTER it is the third Leadership
+    #     entry behind Hall Street Fund and CYC)
+    #   drop the Projects block (Point72 + Crowe) -> 9.25pt
+    # Both were rejected on 2026-09-01: MASTER's whole job is being the complete,
+    # chronological page, so completeness outranks a size step here specifically.
     r = _r(pt)
     r.header(C.NAME, C.CONTACT)
     education(r)
@@ -56,6 +66,8 @@ def master(pt=FIT_DEFAULT):
     role(r, C.HSF, C.HSF_B["full"])
     role(r, C.CYC, C.CYC_B["full"])
     role(r, C.STILLMAN, C.STILLMAN_B["full"])
+    r.section("Projects")
+    r.bullets_lead([C.PROJ["p72"], C.PROJ["crowe"]])
     skills(r, C.SKILLS_TECHNICAL)
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - MASTER.docx"))
 
@@ -73,6 +85,12 @@ def finance(pt=FIT_DEFAULT):
     Street Fund, Stillman, Point72) side by side, grouped by relevance rather
     than by employment type. Point72 is an entry here, so Projects carries only
     Crowe -- listing it in both places was the obvious way to duplicate it."""
+    # Fitted 2026-09-01 (second pass): adding Primerica made this OVERFLOW one page
+    # even at the 8.75pt floor. Dropping WOW Brand — one entry, no heading — put it
+    # straight back to 9.00pt, two full steps for a single entry, which is the block
+    # quantization again. WOW is also the right thing to lose here on content: podcast
+    # guest acquisition is the weakest signal on a page read by S&T/AM/IB, and it still
+    # leads the SALES variant, where outbound IS the point.
     # Fitted 2026-09-01: a Projects section here (Crowe alone) cost a whole size
     # step -- 8.75pt with it, 9.25pt without -- because the heading plus entry is an
     # indivisible block, and Point72 already appears above as a real entry. Cutting

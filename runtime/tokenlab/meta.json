@@ -1,0 +1,11 @@
+{
+  "extracted_at": "2026-09-01T14:30:28.363552-04:00",
+  "transcript_files": 1874,
+  "api_calls": 28645,
+  "duplicate_rows_collapsed": 38680,
+  "rows_before_since_filter": 0,
+  "unusable_rows": 0,
+  "first_day": "2026-07-24",
+  "last_day": "2026-09-01",
+  "out": "C:\\Users\\lionelke\\Downloads\\JARVIS\\runtime\\tokenlab\\calls.jsonl"
+}

@@ -1,6 +1,6 @@
 {
   "engine": "bosch-v1",
-  "updated": "2026-08-28",
+  "updated": "2026-09-01",
   "_note": "SIDECAR. bosch writes findings here; deals.json is lambo's and is never written by enrichment. Join at read time. Only confidence=='verified' is eligible to route to cruise/apex/paddock. Written UTF-8 WITHOUT BOM -- a BOM here has emptied a store in this pipeline before.",
   "leads": {
     "donovan-realty-development-inc": {
@@ -544,6 +544,400 @@
         }
       },
       "last_run": "2026-08-28"
+    },
+    "ed-ryan-real-estate-group": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {
+        "social": {
+          "value": "https://www.linkedin.com/in/paige-ryan-527110189/",
+          "confidence": "verified",
+          "method": "public LinkedIn profile indexed by search engine; page title 'Paige Ryan - Digital Marketing Manager - Ed Ryan Real Estate Group | LinkedIn' corroborates name+title+employer match. Direct WebFetch of the profile was blocked by LinkedIn bot-detection (HTTP 999) -- no login/credentialed access was attempted or used; corroboration is from the public search index only, per CLAUDE.md section 6 no-credentialed-scraping rule.",
+          "sources": [
+            "https://www.linkedin.com/in/paige-ryan-527110189/"
+          ]
+        }
+      },
+      "not_found": [
+        "email",
+        "referral"
+      ],
+      "notes": "Firm confirmed to have no reachable website (independently re-checked, corroborates bmw's prior finding) and no email surfaces anywhere -- NY DOS eAccessNY and LIBOR listings carry no contact emails. New detail not previously in deals.json: Paige Ryan's actual title is 'Digital Marketing Manager', not broker of record -- her seniority (LIBOR board) is real but she is not confirmed as the signing decision-maker. Flag for bmw: broker-of-record still unconfirmed; Ed Ryan himself may be the correct DM."
+    },
+    "atlantic-westchester-inc": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {
+        "email": {
+          "value": "bud@atlanticwestchester.com",
+          "confidence": "guessed",
+          "method": "ZoomInfo lists Bud Hammer's email as redacted 'b***@atlanticwestchester.com'; a search-engine summary completed it to 'bud@atlanticwestchester.com' but this completion is unconfirmed and may be a summarizer inference rather than a caught value. Firm's own site (about/, contact/) lists no individual staff emails at all, only role info@.",
+          "sources": [
+            "https://www.zoominfo.com/p/Bud-Hammer/141210330"
+          ]
+        }
+      },
+      "not_found": [
+        "social",
+        "referral"
+      ],
+      "notes": "Firm's own about/contact pages list no staff by name. Tom McCarthy's 2021 VP hire is announced on the firm's own news page and ACHR News (403 to fetch) but neither publishes an email."
+    },
+    "bright-energy-services": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {},
+      "not_found": [
+        "email",
+        "social",
+        "referral"
+      ],
+      "notes": "No individual staff directory on the firm site (only role info@BrightEnergyServices.com); Peter Arbeeny and Bonnie Hagen appear only in redacted third-party listings (ZoomInfo/RocketReach) with no readable address. LinkedIn direct fetch not attempted (bot-blocked, would require login for anything beyond a public search snippet, and none was found)."
+    },
+    "costanza-realtors-inc": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {},
+      "not_found": [
+        "email",
+        "social",
+        "referral"
+      ],
+      "notes": "Firm's own site lists 9 agents (Maria Alba, Julian Nakar, Ivan Negado, Dylan Gordon, Peter Halecky, Katherine Carranza, Michael Giacalone, Andrew Diaz, Sarah Pimentel) but no Ben/Susan/Michael/Kathleen Costanza and no individual emails -- only a general Costanzarealestate@gmail.com (note: differs from the info@costanzarealtors.com role address already on file in deals.json)."
+    },
+    "damario-management-inc": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {},
+      "not_found": [
+        "email",
+        "social",
+        "referral"
+      ],
+      "notes": "No page found (firm site or third-party) that names Gina D'Amario-Aubin with an individual email; only the existing role office@damarioproperties.net surfaces anywhere."
+    },
+    "hauss-dwell-real-estate": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {
+        "email": {
+          "value": "Julio.gallardo@haussdwell.com",
+          "confidence": "guessed",
+          "method": "Caught on Julio Gallardo's Yelp business-agent listing (third-party directory, not the firm's own site or a licensing/association roster). The firm's own site (haussdwell.com, all paths and www/non-www) has a broken/misconfigured SSL certificate site-wide (cert maps to Squarespace's generic cert, not haussdwell.com) and could not be independently fetched to confirm.",
+          "sources": [
+            "https://www.yelp.com/biz/julio-gallardo-hauss-and-dwell-hoboken"
+          ]
+        }
+      },
+      "not_found": [
+        "social",
+        "referral"
+      ],
+      "notes": "Could not reach haussdwell.com at all (SSL cert mismatch on every path tried) so the firm's own team page could not corroborate the Yelp-caught address."
+    },
+    "joseph-a-del-forno-inc": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {
+        "email": {
+          "value": "pauldelforno@gmail.com",
+          "confidence": "verified",
+          "method": "caught on the firm's own staff directory page, listed directly under 'Paul Del Forno' as an agent",
+          "sources": [
+            "https://www.delfornorealestate.com/our-team/"
+          ]
+        }
+      },
+      "not_found": [
+        "social",
+        "referral"
+      ],
+      "notes": "Same page also lists Vito Del Forno (Broker of Record, Vito@DelFornoRealEstate.com) and 8 other family/staff emails, all firstname@delfornorealestate.com or personal gmail -- no single consistent domain pattern, so no pattern-matched inference drawn for anyone else."
+    },
+    "mig-real-estate": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {
+        "email": {
+          "value": "anthony@mig.properties",
+          "confidence": "guessed",
+          "method": "ZoomInfo shows Anthony Marin's email redacted as 'a***@mig.properties'; not caught on the firm's own site (mig.properties/about returned 404, homepage and contact page list only the role info@MIG.Properties address).",
+          "sources": [
+            "https://www.zoominfo.com/p/Anthony-Marin/2426595957"
+          ]
+        }
+      },
+      "not_found": [
+        "social",
+        "referral"
+      ],
+      "notes": "Same firm/DM/phone as lead id mig-real-estate-marin-investment-group in this queue -- appears to be a duplicate company record under two different lead ids. Flagging per instructions rather than merging (queue was not re-scoped)."
+    },
+    "prestige-title-agency-inc": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {
+        "email": {
+          "value": "ray@prestigetitle.net",
+          "confidence": "verified",
+          "method": "caught on the firm's own leadership directory page, listed directly under 'Raymond Loffredo, Esq. | President'",
+          "sources": [
+            "https://prestigetitle.net/about/team/"
+          ]
+        }
+      },
+      "not_found": [
+        "social",
+        "referral"
+      ],
+      "notes": "Same page lists 20+ staff with individually addressed emails (anthony@, vspina@, ian@, diane.menard@) but the local-part format is inconsistent across them (firstname@, initial+lastname@, firstname.lastname@), so no firm-wide pattern was inferred."
+    },
+    "rosa-agency-inc-neno-rosa": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {
+        "email": {
+          "value": "RosaAgencyHomes@gmail.com",
+          "confidence": "verified",
+          "method": "caught on the firm's own 'Meet the Owner' bio page, listed directly under Augusto (Augie) Neno, Jr., Owner/Broker",
+          "sources": [
+            "https://www.rosaagencyhomes.com/meet-the-owner.php"
+          ]
+        }
+      },
+      "not_found": [
+        "social",
+        "referral"
+      ],
+      "notes": "Note: this Neno-Rosa Kearny office runs on a separate site (rosaagencyhomes.com) from the Newark Rosa Agency roster site (rosaagency.com) which lists ~50 unrelated agents and does not include Neno."
+    },
+    "all-island-property-options": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {
+        "email": {
+          "value": "jason@rentaloptionsmgmt.com",
+          "confidence": "verified",
+          "method": "caught on the firm's own site, listed directly under Jason Romaniello, Owner",
+          "sources": [
+            "https://allislandmanagement.com/"
+          ]
+        }
+      },
+      "not_found": [
+        "social",
+        "referral"
+      ],
+      "notes": "This confirms, on a citable firm page, the same address a gatekeeper had already given by phone per bmw's 2026-08-19 call note in deals.json -- independently corroborated here rather than taken on the call note alone."
+    },
+    "all-jersey-title-llc": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {},
+      "not_found": [
+        "email",
+        "social",
+        "referral"
+      ],
+      "notes": "Both known domains for this firm are currently unreachable: alljerseytitle.com does not resolve (DNS NXDOMAIN) and alljerseytitlellc.com returns a server error (HTTP 525/500). Could not confirm Scott Lever's email on any firm surface; third-party listings (ZoomInfo) show only that an email field exists, no readable value. Re-check site liveness on next pass before retrying enrichment."
+    },
+    "bond-new-york": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {},
+      "not_found": [
+        "email",
+        "social",
+        "referral"
+      ],
+      "notes": "bondnewyork.com blocks direct fetch on individual agent-bio pages (HTTP 403) for Bruno Ricciotti and Brian Stern. Third-party listings (RocketReach, Apollo, Datanyze) show only redacted email forms (b**@bondnewyork.com, n******@bondnewyork.com) -- no readable value caught anywhere."
+    },
+    "coleman-real-estate": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {
+        "email": {
+          "value": "matt@colemanrealestate.com",
+          "confidence": "verified",
+          "method": "caught on the firm's own agent bio page, listed directly under Matthew Coleman, 'Licensed Broker - President'",
+          "sources": [
+            "http://colemanrealestate.com/Agent/29761/Matthew-Coleman"
+          ]
+        }
+      },
+      "not_found": [
+        "social",
+        "referral"
+      ]
+    },
+    "group-twenty-six-llc": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {},
+      "not_found": [
+        "email",
+        "social",
+        "referral"
+      ],
+      "notes": "Firm's own contact page (grouptwentysix.com/contact/) lists only the role info@grouptwentysix.com, no individual staff directory found for Richard Capac on any reachable firm page. Third-party sources (ZoomInfo, LeadIQ) claim a firstname@grouptwentysix.com pattern but show no readable caught value -- not corroborated by 2+ actual caught addresses, so no pattern-matched entry recorded."
+    },
+    "kleier-residential": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {
+        "email": {
+          "value": "michele@kleiers.com",
+          "confidence": "guessed",
+          "method": "Value appears only in third-party aggregator summaries (StreetEasy/MyStateMLS/CityRealty referenced in a search-engine synthesis); the firm's own site returned server errors on every bio/contact path tried (kleiers.com/agent/MXK = HTTP 500, kleiers.com/contact = HTTP 404, kleiers.com/about = HTTP 404) so it could not be independently confirmed on a firm surface.",
+          "sources": [
+            "https://www.kleiers.com/agent/MXK",
+            "https://www.kleiers.com/person/michele-kleier"
+          ]
+        }
+      },
+      "not_found": [
+        "social",
+        "referral"
+      ],
+      "notes": "kleiers.com is intermittently erroring across multiple paths -- worth a retry on a later pass rather than treating as permanently unreachable."
+    },
+    "leslie-j-garfield-co": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {
+        "email": {
+          "value": "jhg@lesliegarfield.com",
+          "confidence": "verified",
+          "method": "caught on the firm's own agent bio page, listed directly under Jed Garfield, Managing Partner",
+          "sources": [
+            "https://lesliegarfield.com/agents/jed-garfield"
+          ]
+        }
+      },
+      "not_found": [
+        "social",
+        "referral"
+      ]
+    },
+    "mig-real-estate-marin-investment-group": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {
+        "email": {
+          "value": "anthony@mig.properties",
+          "confidence": "guessed",
+          "method": "ZoomInfo shows Anthony Marin's email redacted as 'a***@mig.properties'; not caught on the firm's own site (mig.properties/about returned 404, homepage and contact page list only the role info@MIG.Properties address).",
+          "sources": [
+            "https://www.zoominfo.com/p/Anthony-Marin/2426595957"
+          ]
+        }
+      },
+      "not_found": [
+        "social",
+        "referral"
+      ],
+      "notes": "DUPLICATE COMPANY: same firm, same DM (Anthony Marin), same phone (973-771-5170) as lead id mig-real-estate in this same queue. Flagging for dyno/bmw to dedupe rather than re-scoping the queue myself -- both ids carry identical findings here."
+    },
+    "michael-cervelli-real-estate-llc-north-bergen-brokerage-offi": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {},
+      "not_found": [
+        "email",
+        "social",
+        "referral"
+      ],
+      "notes": "realestatenj.com timed out (ETIMEOUT/DNS) on every one of 3 separate fetch attempts across different paths (root, /our-team/, /agents) despite search results confirming the site exists and has dedicated pages for Michael Cervelli (realestatenj.com/member/michael-cervelli/, realestatenj.com/our-team/). Connectivity issue on this pass, not a defunct site -- worth a direct retry."
+    },
+    "mirador-real-estate": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {
+        "email": {
+          "value": "karla@miradorny.com",
+          "confidence": "pattern-matched",
+          "method": "Firm's own agent bio page (miradorrealestate.com/agents/karla-saladino) confirms an email field exists directly under Karla Saladino's name/title, but the value is Cloudflare email-obfuscated and rendered unreadable by the fetch tool -- so it could not be personally caught and cited as plaintext. Corroborated instead by 2+ independent third-party sources (RocketReach, ContactOut) converging on karla@miradorny.com, and by bmw's own prior deal note calling this address 'multi-source confirmed.' Not elevated to verified because bosch could not itself read the plaintext on the cited page.",
+          "sources": [
+            "https://miradorrealestate.com/agents/karla-saladino"
+          ]
+        }
+      },
+      "not_found": [
+        "social",
+        "referral"
+      ],
+      "notes": "This is the same address already sitting in deals.json's notes field (bmw wrote it there, unstructured) -- recording it here structured, at pattern-matched rather than verified, since bosch could not independently read the obfuscated plaintext."
+    },
+    "national-integrity-title-agency": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {},
+      "not_found": [
+        "email",
+        "social",
+        "referral"
+      ],
+      "notes": "Firm's own team pages (nationalintegritytitle.com/our-team/, /our_team/george-duffield/, /our_team/fran-turchi/) list names and titles only, no emails anywhere. Third-party sources show inconsistent domain guesses for the same two people (myintegritytitle.com vs integritynj.com vs nationalintegritytitle.com) with no readable value on any -- too unreliable to record even as guessed."
+    },
+    "nicholas-real-estate-agency": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {
+        "email": {
+          "value": "Nick@NicholasRealEstate.Com",
+          "confidence": "verified",
+          "method": "caught on the firm's own team directory page, listed directly under 'Nicholas Tselepis, Broker / Owner'",
+          "sources": [
+            "https://nicholasrealestate.com/team"
+          ]
+        }
+      },
+      "not_found": [
+        "social",
+        "referral"
+      ],
+      "notes": "Same page gives a clean firstname@nicholasrealestate.com pattern corroborated across 5 other staff (Alexa@, Fred@, Sophia@, David@) -- recorded for context, not routed."
+    },
+    "passaic-valley-title-service-inc": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {
+        "email": {
+          "value": "DaveP@pvts.com",
+          "confidence": "verified",
+          "method": "caught on the firm's own staff directory page, listed directly under 'Dave Pietkiewicz, President'",
+          "sources": [
+            "https://www.nj-title-insurance.com/nj-title-service-staff.shtml"
+          ]
+        }
+      },
+      "not_found": [
+        "social",
+        "referral"
+      ],
+      "notes": "Same page also directly lists TomC@pvts.com (Tom Campanile, VP), NancyW@pvts.com (Nancy Withers, Chief Title Officer/VP) and MaryK@pvts.com (Mary Kuepfer, Closing Dept Head) -- all firstname+initial@pvts.com, a clean corroborated pattern, kept here as context since Dave Pietkiewicz (President) is the DM deals.json already names."
+    },
+    "platinum-forbes-global-properties": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {},
+      "not_found": [
+        "email",
+        "social",
+        "referral"
+      ],
+      "notes": "Firm's own team page (platinumfgp.com/team) and Dezireh Eyn's own bio page (platinumfgp.com/agent/dezireh-eyn) both confirm an email field exists under her name but render only Cloudflare-obfuscated placeholder text, unreadable by the fetch tool. No third-party corroboration found either."
+    },
+    "riverfront-realty-corp": {
+      "attempts": 1,
+      "last_run": "2026-09-01",
+      "channels": {},
+      "not_found": [
+        "email",
+        "social",
+        "referral"
+      ],
+      "notes": "FLAG for bmw/dyno: firm's own current site (rfrnj.com, both root and /contact-form/) does NOT list Carolyn Criscitiello as staff at all. Current listed staff are Audrey Tanz (Agent/Owner) and Brian Tanz (Broker of Record) only. deals.json's DM (Criscitiello, sourced from a ZoomInfo record) may be stale/turned over -- worth a bmw re-verify before further outreach. Still in-footprint (Guttenberg, NJ), not a removal flag."
     }
   }
 }
