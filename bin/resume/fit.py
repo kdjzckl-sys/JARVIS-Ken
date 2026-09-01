@@ -22,6 +22,11 @@ import make_all as M
 # padded. 8.75 is the floor; below it Garamond's small x-height stops being
 # legible in print, and the answer is to cut content, not to shrink further.
 PT_MAX, PT_MIN, PT_STEP = 11.0, 8.75, 0.25
+# Bottom slack above this reads as a half-empty page. The four shipping variants land
+# at 0.35"-0.53"; 0.75" is the gap between that band and a page that looks thin.
+SLACK_MAX = 0.75
+NOTE_FMT = ("NOTE: %s leaves %.2f inches of white at its fitted %.2fpt -- it is short "
+            "on content, not on type size.")
 WD_STAT_PAGES = 2
 WD_FORMAT_PDF = 17
 
@@ -123,12 +128,15 @@ def main():
     for name, pt, slack, f in rows:
         print("%-8s %-7s %-14s %s" % (name, "%.2fpt" % pt,
               "-" if slack is None else "%.2f\"" % slack, f))
-    # Slack over an inch at the ceiling size is a content signal, not a size one:
-    # the variant is thin and wants another bullet, not a bigger font.
+    # Slack is a content signal, not a size one — and it is a signal at ANY fitted
+    # size, not just at the ceiling. IB M&A sat at 0.92" for a week without warning
+    # because the old check also required pt >= PT_MAX, which no variant ever hits:
+    # a variant capped below the ceiling by an indivisible page-break block leaves
+    # exactly this kind of unusable white, and the fix is another bullet either way.
     for name, pt, slack, _ in rows:
-        if slack is not None and slack > 1.0 and pt >= PT_MAX:
-            print("\nNOTE: %s still leaves %.2f\" at %.2fpt — it is short on content, "
-                  "not on type size." % (name, slack, pt))
+        if slack is not None and slack > SLACK_MAX:
+            print("")
+            print(NOTE_FMT % (name, slack, pt))
     return 1 if failed else 0
 
 

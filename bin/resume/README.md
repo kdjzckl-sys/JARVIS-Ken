@@ -47,7 +47,7 @@ largest size that still holds one page, per variant.
 |---|---|---|
 | MASTER | 9.25pt | 0.35" |
 | MARKETS S&T | 9.75pt | 0.53" |
-| IB M&A | 9.25pt | 0.92" |
+| IB M&A | 9.25pt | 0.50" |
 | AI FOUNDER | 9.75pt | 0.44" |
 
 Two things the fitter taught us, both worth not re-deriving:
@@ -55,9 +55,14 @@ Two things the fitter taught us, both worth not re-deriving:
 - **Margins between 0.30" and 0.40" are free.** MASTER caps at 9.25pt across that whole range —
   its limit is an indivisible page-break block, not continuous vertical space. So the page takes
   the generous end (0.35" top/bottom, up from 0.2", which ran text to the physical page edge).
-- **Slack over ~0.9" at the fitted size is a content signal, not a size one.** IB M&A is the
-  one that reads thin; it wants another bullet, not a bigger font. `fit.py` prints a NOTE when a
-  variant leaves over an inch at the 11pt ceiling.
+- **Slack is a content signal, not a size one, at any fitted size.** IB M&A shipped at 0.92"
+  of dead white: capped at 9.25pt by an indivisible page-break block, so the leftover inch was
+  unusable rather than available. The fix was another bullet, not a bigger font — it now carries
+  the full three-bullet Auctus block (the outbound-engine bullet with the 940+/200+ figures,
+  which is the quantified line a banking reader actually credits) and sits at 0.50".
+  `fit.py` prints a NOTE above `SLACK_MAX` (0.75"). That check used to *also* require the
+  variant be at the 11pt ceiling — which no variant ever reaches — so it never fired on IB M&A
+  at all. Slack below the ceiling is exactly the case worth flagging.
 
 Page count comes from Word COM; the fill number comes from *rasterizing the PDF and measuring
 where the ink stops*, because a text-level check cannot tell you a page looks half empty.
