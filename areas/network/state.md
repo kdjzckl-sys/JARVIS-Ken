@@ -13,6 +13,26 @@ sendable_now: 7      # 7 reproduced VERBATIM with subject, address and verified 
 
 # Network
 
+## ⛔ READ FIRST (24) — the new brief was independently verified against its own source files; no defect found. 2026-09-01 (6th pass).
+
+Gate re-run first: `people=233/20 (contacts=149 alumni=84), draftsToday=0/2` — FAIL on drafts, unchanged reason (send-side bottleneck, see §Kenneth's hands in `goals/network-outreach.md`). All 9 `goals/network-outreach.md` checklist items remain checked; no unchecked objective exists.
+
+**The verification READ FIRST (23) itself never ran.** It compiled `JARVIS/wiki/raw/agents/extro/2026-09-01-daily-networking-pass.md` verbatim from 7 contact files but did not check its own output against the source — the exact gap this board's `les-00xx` pattern exists to close, applied here before a defect could hide in it, not after. Cross-read all 7 entries against their contact files line-by-line this pass:
+
+| Contact | Checked | Result |
+|---|---|---|
+| Xiaoqing Eleanor Xu | subject, body, hard expiry 2026-09-08, evidence | Verbatim match |
+| Peter Wakiyama | subject, body (the 08-26 REWRITE, post-08-26/27/28 fixes), hook expiry NONE | Verbatim match |
+| Will Gildea | first-touch + follow-up note text, char counts | Verbatim match; **247 and 288 re-derived with `len()` against the literal strings, not trusted from the file** (per `les-00004`) — both correct |
+| Anthony Russo | subject, body, hook expiry NONE, evidence | Verbatim match |
+| Kimberly Unger | subject, body, hook expiry 2026-12-01, channel (contact form, not guessed email) | Verbatim match |
+| Leah Traub | note text, char count | Verbatim match; 261 re-derived independently, correct |
+| Jim Kirkos | subject, body, estimated (not asserted) hook expiry ~2026-09-30 | Verbatim match |
+
+**No transcription error, no stale field, no silently-dropped caveat.** The brief's own claim ("every message below is copied verbatim... adds no new draft text") holds under an independent check, not just the compiling pass's own assertion of it. This does not increment `draftsToday` — no new claim, no new research, no new sendable text, per the standing counting convention (08-24/08-25/08-27/08-29/08-30/09-01).
+
+**Blocked on Kenneth, unchanged:** a send from the 7-message queue in that brief, or explicit authorization to pad past lane-throughput ceilings. Nothing sent, queued, scheduled, or automated on any channel; no LinkedIn action of any kind. `compass.md`, `memory.md`, `decisions/` untouched. Files written this pass: `state.md` (this entry) only. Stopping here — the brief is now confirmed accurate, which was the one open thread READ FIRST (23) left behind; a 7th pass today would be re-auditing an already-verified artifact.
+
 ## ⛔ READ FIRST (23) — the "missing" brief existed all along, misfiled under yesterday's date, stale, and structurally corrupted. 2026-09-01 (5th pass).
 
 Gate re-run first: `people=233/20 (contacts=149 alumni=84), draftsToday=0/2` — FAIL on drafts, unchanged reason (send-side bottleneck, see §Kenneth's hands in `goals/network-outreach.md`). All 9 checklist items remain checked; no unchecked objective exists.
