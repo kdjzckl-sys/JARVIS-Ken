@@ -17,9 +17,14 @@ both written by `fit.py`).
 | Variant | Leads with | Use for |
 |---|---|---|
 | **MASTER** | Everything, chronological | General applications, the file you keep current |
-| **MARKETS S&T** | Hall Street Fund, Stillman Exchange, Point72 case | S&T, asset management, equity research |
-| **IB M&A** | Acquisition Network (3 bullets, deepest) | Banking, PE/VC ops, corp dev |
+| **FINANCE** | One "Finance & Investment Experience" block: Acquisition Network (deepest), Hall Street Fund, Stillman, Point72 | S&T, asset management, equity research, banking, PE/VC ops, corp dev |
+| **SALES** | WOW Brand outbound, Auctus sold as a business, Acquisition Network as origination | SDR / BD / AE-track roles, general sales |
 | **AI FOUNDER** | Auctus + Alt. Ego under "Founded Companies" | VC fellowships, startups, anything with a builder gate |
+
+MARKETS S&T and IB M&A were merged into FINANCE on 2026-09-01 (Kenneth's call): the
+buy-side/sell-side split sits below the level a sophomore gets read at, and two forks meant
+every content change had to land twice. The superseded files moved to
+`resume-2026-08/archive/` rather than being deleted.
 
 ## Rules
 
@@ -31,6 +36,11 @@ both written by `fit.py`).
   - **These drift.** Re-count them before every regeneration; as of 2026-08-31 the
     shipped resumes said 860/169/960+, which were the 2026-08-27 figures.
   - Acquisition Network 150+/70+ carried verbatim from Kenneth's own prior resume
+- **The SALES variant may claim pipeline built and a client closed, never activity.**
+  `areas/internships/lambo/log.csv` (the D2D funnel) is empty and the speed-dial console has
+  one logged call in its life, so dials, doors, meetings booked, and conversion rates are not
+  facts that exist. The Sales skills line names process, not volume. It also names no CRM
+  vendor — the pipeline system is self-built, so "Salesforce" or "HubSpot" would both be untrue.
 - **Do not** source WOW bullets from `areas/internships/lambo/log.csv` — that D2D funnel log is
   empty, so any doors/conversations/closes number would be invented.
 - Python here is `C:\Users\lionelke\AppData\Local\Python\bin\python.exe`. The bare `python` on
@@ -46,23 +56,30 @@ largest size that still holds one page, per variant.
 | Variant | Size | Bottom slack |
 |---|---|---|
 | MASTER | 9.25pt | 0.35" |
-| MARKETS S&T | 9.75pt | 0.53" |
-| IB M&A | 9.25pt | 0.50" |
+| FINANCE | 9.00pt | 0.42" |
+| SALES | 9.75pt | 0.46" |
 | AI FOUNDER | 9.75pt | 0.44" |
 
-Two things the fitter taught us, both worth not re-deriving:
+Four things the fitter taught us, all worth not re-deriving:
 
 - **Margins between 0.30" and 0.40" are free.** MASTER caps at 9.25pt across that whole range —
   its limit is an indivisible page-break block, not continuous vertical space. So the page takes
   the generous end (0.35" top/bottom, up from 0.2", which ran text to the physical page edge).
-- **Slack is a content signal, not a size one, at any fitted size.** IB M&A shipped at 0.92"
-  of dead white: capped at 9.25pt by an indivisible page-break block, so the leftover inch was
-  unusable rather than available. The fix was another bullet, not a bigger font — it now carries
-  the full three-bullet Auctus block (the outbound-engine bullet with the 940+/200+ figures,
-  which is the quantified line a banking reader actually credits) and sits at 0.50".
-  `fit.py` prints a NOTE above `SLACK_MAX` (0.75"). That check used to *also* require the
-  variant be at the 11pt ceiling — which no variant ever reaches — so it never fired on IB M&A
-  at all. Slack below the ceiling is exactly the case worth flagging.
+- **Slack is a content signal, not a size one, at any fitted size.** IB M&A (now folded into
+  FINANCE) once shipped at 0.92" of dead white: capped at 9.25pt by an indivisible page-break
+  block, so the leftover inch was unusable rather than available. `fit.py` prints a NOTE above
+  `SLACK_MAX` (0.75"). That check used to *also* require the variant be at the 11pt ceiling —
+  which no variant ever reaches — so it never fired at all. Slack below the ceiling is exactly
+  the case worth flagging.
+- **Cut blocks, not bullets.** Fitting FINANCE proved this twice. It first landed at 8.75pt (the
+  floor) *and* 0.72" of white — the over-stuffed signature, where an indivisible block is being
+  pushed to page 2. Removing a bullet changed the fitted size by exactly nothing. Removing the
+  Projects section — one heading plus one entry — moved it 8.75pt to 9.25pt in one step. Space
+  here is quantized by block, so trimming a line to buy room is usually wasted effort.
+- **Then put the freed space back.** That cut opened 0.76" of new white, which went back into the
+  AP and Auctus blocks; FINANCE ships at 9.00pt with the page properly filled. A trade of 0.25pt
+  for two more bullets of evidence is worth taking — the size difference is invisible and the
+  white space is not.
 
 Page count comes from Word COM; the fill number comes from *rasterizing the PDF and measuring
 where the ink stops*, because a text-level check cannot tell you a page looks half empty.
