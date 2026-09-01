@@ -180,7 +180,7 @@ so it is downstream of actually shipping one.
 - Caption max 2200 chars (enforced in the tool schema).
 - Reel video specs are not stated in the publishing guide; the widely documented
   values are MP4/MOV, H.264, AAC, up to 60fps, 9:16. The rendered reels
-  (1080x1920 H.264 + AAC, ~1.3 MB) sit comfortably inside that. Rather than
+  (1080x1920 H.264 + AAC, 1.4–3.6 MB) sit comfortably inside that. Rather than
   hard-code limits that cannot be verified, the connector lets Meta's container
   status be the authority and surfaces the rejection reason verbatim.
 

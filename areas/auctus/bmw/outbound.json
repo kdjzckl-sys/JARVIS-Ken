@@ -1,5 +1,5 @@
 {
-  "updated": "2026-08-29T14:32:12.863Z",
+  "updated": "2026-09-01T19:18:57.353Z",
   "window": {
     "stages": [
       "sourced",
@@ -7,12 +7,12 @@
     ],
     "leads_in_window": 1006
   },
-  "verified": 291,
-  "blocked": 715,
-  "handed_to_lambo": 0,
+  "verified": 293,
+  "blocked": 713,
+  "handed_to_lambo": 3,
   "routed": {
     "cruise": {
-      "count": 238,
+      "count": 239,
       "leads": [
         "bond-new-york",
         "core-real-estate",
@@ -63,11 +63,200 @@
         "block-financial-resources-llc",
         "hqm-loans-high-quality-mortgage",
         "rvn-management-llc",
-        "russo-real-estate"
+        "russo-real-estate",
+        "special-properties-brook-hollow-group-inc",
+        "allstate-title-agency-llc",
+        "gem-abstracting-llc",
+        "varnnin-services-inc",
+        "elite-county-abstract-llc",
+        "harrison-realty",
+        "hauss-dwell-real-estate",
+        "hudson-digs-realty-llc",
+        "exit-realty-urban-living",
+        "lifestyle-international-realty-llc",
+        "group-twenty-six-llc",
+        "keller-williams-park-views-secaucus-mc",
+        "costanza-realtors-inc",
+        "rosa-agency-inc-neno-rosa",
+        "jcity-realty-llc",
+        "joseph-a-del-forno-inc",
+        "galaxy-realty-hudson-one-realty",
+        "bsg-management-company",
+        "boyne-realty",
+        "triumph-group-real-estate",
+        "donovan-realty-development-inc",
+        "re-max-1st-advantage-dekanski-home-selling-team",
+        "michael-cervelli-real-estate-llc-north-bergen-brokerage-offi",
+        "smart-realty-inc",
+        "coccia-realty-inc-better-homes-gardens",
+        "san-philip-real-estate-agency-inc",
+        "r-fiore-real-estate-llc",
+        "elysian-realty",
+        "renaissance-real-estate-of-hoboken-inc",
+        "douglas-elliman-of-nj-llc",
+        "karen-demarco-real-estate",
+        "riverfront-realty-corp",
+        "great-realty",
+        "scarpato-real-estate",
+        "twill-realty-llc",
+        "hallmark-real-estate-services-inc",
+        "swensen-heights-realty-inc",
+        "nexthome-prime",
+        "ruiz-realty-llc",
+        "devine-real-estate-llc",
+        "exit-golden-realty-group",
+        "the-chen-agency-port-imperial-real-estate-studio",
+        "lighthouse-realty-of-nj",
+        "skye-management",
+        "corner-property-management",
+        "rem-residential",
+        "building-equity-management",
+        "md-squared-property-group",
+        "lone-eagle-management",
+        "fortune-title-agency",
+        "first-bergen-title-agency",
+        "acres-land-title-agency",
+        "tlc-loans",
+        "all-ways-lending",
+        "compass-nj-jc-office",
+        "compass-nj-hoboken-office",
+        "compass-nj-jc-team-branded-entities",
+        "coldwell-banker-realty-hoboken",
+        "keller-williams-city-life-realty-hoboken",
+        "prominent-properties-sothebys-weehawken",
+        "engel-volkers-hoboken-jersey-city",
+        "team-francesco-christies-international-real-estate-group-hob",
+        "century-21-semiao-associates-secaucus",
+        "century-21-semiao-associates-kearny",
+        "re-max-on-the-hudson-hoboken",
+        "realmart-realty-llc",
+        "cushman-wakefield-east-rutherford-multifamily-advisory-group",
+        "cushman-wakefield-east-rutherford-investment-sales-group",
+        "cushman-wakefield-east-rutherford-industrial",
+        "cbre-saddle-brook-newport-leasing-team",
+        "jll-morristown-northeast-industrial",
+        "kislak-company",
+        "marcus-millichap-new-jersey",
+        "gebroe-hammer-associates",
+        "newmark-nj-rutherford",
+        "lee-associates-new-jersey",
+        "pierson-commercial",
+        "levin-management-corporation",
+        "welco-realty-inc",
+        "bussel-realty-corp",
+        "nai-james-e-hanson",
+        "national-integrity-title-agency",
+        "counsellors-title-agency",
+        "morris-home-title-agency",
+        "emerald-title-agency",
+        "title-evolution-llc",
+        "quality-title-abstract-agency",
+        "smart-choice-title-agency-llc",
+        "national-title-agency-of-new-jersey",
+        "american-home-title-agency-inc",
+        "hunter-title-agency-inc",
+        "true-value-title-llc",
+        "rw-schrader-title-agency-llc",
+        "angel-title-abstract-inc",
+        "federation-title-agency",
+        "harper-management",
+        "mig-real-estate",
+        "damario-management-inc",
+        "southern-united-title-agency-llc",
+        "golden-mortgage-corporation",
+        "platinum-abstract-company-llc",
+        "ams-mortgage-services-inc",
+        "independence-search-abstract-co-inc",
+        "afrm-title-abstract-llc",
+        "power-realty-group",
+        "tarvin-realtors",
+        "salmon-real-estate",
+        "spiralny",
+        "christina-gibbons-group",
+        "bertelsen-realty-management-co",
+        "nicholas-real-estate-agency",
+        "vera-nechama-realty-v-and-n-group",
+        "lattimer-realty",
+        "davis-realtors-davis-realty-group",
+        "prestige-title-agency-inc",
+        "sutton-property-management",
+        "prime-mortgage-company",
+        "passaic-valley-title-service-inc",
+        "title-agency-of-new-jersey-inc",
+        "hometown-title-agency-llc",
+        "quintessential-mortgage-group-llc",
+        "investment-title",
+        "tlc-loans-trinity-lending-company",
+        "henry-j-austin-health-center",
+        "zufall-health-center",
+        "newark-community-health-centers-inc",
+        "vanguard-medical-group",
+        "metropolitan-family-health-network",
+        "bergen-medical-associates",
+        "saint-james-health-inc",
+        "alliance-community-healthcare",
+        "chemed-health-center",
+        "completecare-health-network",
+        "monmouth-family-health-center",
+        "shore-view-property-management",
+        "r2m-realty-inc-ready-to-move",
+        "zona-properties",
+        "all-island-property-options",
+        "lette-management-group",
+        "rondinelli-real-estate",
+        "richmond-property-management",
+        "hudson-heritage-realty-inc",
+        "homequest-realty-group-llc",
+        "mission-realty",
+        "q-home-sales",
+        "briante-realty-group-llc",
+        "defino-realtors",
+        "fischer-real-estate-brokers-richard-c-fischer-inc",
+        "the-gallery-residential-brokerage",
+        "exclusive-properties-realty",
+        "robert-a-mccaffrey-realty-inc",
+        "goodbuy-homes-nj-realty-gbhnj",
+        "lois-schneider-realtor",
+        "david-realty-group",
+        "michelle-david-realty-group",
+        "aliano-real-estate",
+        "leesa-byrnes-realty",
+        "kerrigan-country-realty",
+        "hamptons-realty-associates",
+        "simon-harrison-real-estate",
+        "r-new-york",
+        "sutton-equity-sutton-property-management",
+        "coccia-realty-better-homes-gardens-kearny-second-location",
+        "halstead-property-hoboken",
+        "team-francesco-christies-ire-group-hoboken",
+        "netter-real-estate-inc",
+        "premium-group-realty-p-realty-ny",
+        "fortune-title-agency-inc",
+        "kza-realty-group",
+        "r2m-realty-ready-to-move",
+        "mig-real-estate-marin-investment-group",
+        "davis-realtors-davis-realty-group-inc",
+        "wardell-realty-inc",
+        "petra-best-realty-llc",
+        "driftwood-real-estate-group",
+        "leconte-realty-corporation",
+        "stone-goff-partners",
+        "atlantic-westchester-inc",
+        "oneill-logistics",
+        "midcap-advisors-llc",
+        "csg-partners-llc",
+        "bright-energy-services",
+        "rrbb-rosenberg-rich-baker-berman",
+        "botwinick-company-llc",
+        "young-america-capital-llc",
+        "foya-hospitality-group",
+        "cfo-consulting-partners-llc",
+        "municipal-credit-union-mcu",
+        "empire-valuation-consultants-llc"
       ]
     },
     "apex": {
-      "count": 120,
+      "count": 121,
       "leads": [
         "core-real-estate",
         "the-modlin-group",
@@ -118,7 +307,78 @@
         "presidential-title-agency-inc",
         "bmg-abstracting-llc",
         "unify-real-estate-team",
-        "power-realty-group"
+        "power-realty-group",
+        "tarvin-realtors",
+        "realty-executives-elite-homes",
+        "brick-mortar-llc",
+        "salmon-real-estate",
+        "spiralny",
+        "bertelsen-realty-management-co",
+        "daunno-realty-services-llc",
+        "hometown-title-agency-llc",
+        "tlc-loans-trinity-lending-company",
+        "zufall-health-center",
+        "newark-community-health-centers-inc",
+        "vanguard-medical-group",
+        "bergen-medical-associates",
+        "hudson-property-services",
+        "invictus-management",
+        "veno-properties",
+        "stevens-property-management",
+        "true-management",
+        "landlord-management",
+        "gateway-arms-realty",
+        "hudson-heritage-realty-inc",
+        "joyce-realty-corp",
+        "mission-realty",
+        "q-home-sales",
+        "the-gallery-residential-brokerage",
+        "ed-ryan-real-estate-group",
+        "leesa-byrnes-realty",
+        "kerrigan-country-realty",
+        "jolie-powell-realty",
+        "sutton-equity-sutton-property-management",
+        "blue-island-homes",
+        "giner-realty-giner-real-estate-inc",
+        "prestige-property-group-montclair",
+        "salt-cedar-properties",
+        "premier-homes",
+        "migrate-realty-llc",
+        "hudson-valley-home-connection-llc",
+        "netter-real-estate-inc",
+        "fahey-realtors",
+        "fortune-realty-group",
+        "whitley-realty",
+        "proper-estates-inc",
+        "pflieger-realty-group-llc",
+        "petra-best-realty-llc",
+        "driftwood-real-estate-group",
+        "leconte-realty-corporation",
+        "option-1-realty-group-llc",
+        "blue-wolf-capital-partners-llc",
+        "stone-goff-partners",
+        "midcap-advisors-llc",
+        "csg-partners-llc",
+        "clarion-capital-partners-llc",
+        "garnett-station-partners",
+        "a-neumann-associates-llc",
+        "cma-carl-marks-advisors",
+        "graycliff-partners-lp",
+        "atl-partners",
+        "intandem-capital-partners",
+        "hudson-hill-capital",
+        "vss-capital-partners",
+        "princeton-equity-group",
+        "ascendia-pharmaceutical-solutions-ascendia-pharmaceuticals-i",
+        "lavit-holdings-inc-lavit-beverage-systems",
+        "wandering-bear-coffee-wandering-bear-inc",
+        "cleanfiber-inc",
+        "pax-health",
+        "yuvo-health-yuvo-inc",
+        "prine-health-prine-health-holdings-llc",
+        "farm-to-people-pbc",
+        "ernesta-home-inc",
+        "piermont-brands-inc"
       ]
     },
     "paddock": {
@@ -235,7 +495,11 @@
         "cruise"
       ],
       "followup": false,
-      "blocked_reason": null
+      "blocked_reason": null,
+      "routed_contact": {
+        "cruise": "jhg@lesliegarfield.com"
+      },
+      "contact_provenance": "bosch sidecar, confidence=verified"
     },
     {
       "lead_id": "real-new-york",
@@ -411,7 +675,11 @@
         "cruise"
       ],
       "followup": false,
-      "blocked_reason": null
+      "blocked_reason": null,
+      "routed_contact": {
+        "cruise": "matt@colemanrealestate.com"
+      },
+      "contact_provenance": "bosch sidecar, confidence=verified"
     },
     {
       "lead_id": "olshan-realty",
@@ -1297,7 +1565,11 @@
         "cruise"
       ],
       "followup": false,
-      "blocked_reason": null
+      "blocked_reason": null,
+      "routed_contact": {
+        "cruise": "RosaAgencyHomes@gmail.com"
+      },
+      "contact_provenance": "bosch sidecar, confidence=verified"
     },
     {
       "lead_id": "jcity-realty-llc",
@@ -1332,7 +1604,11 @@
         "cruise"
       ],
       "followup": false,
-      "blocked_reason": null
+      "blocked_reason": null,
+      "routed_contact": {
+        "cruise": "pauldelforno@gmail.com"
+      },
+      "contact_provenance": "bosch sidecar, confidence=verified"
     },
     {
       "lead_id": "integrated-real-estate-and-management-llc",
@@ -7927,7 +8203,11 @@
         "cruise"
       ],
       "followup": false,
-      "blocked_reason": null
+      "blocked_reason": null,
+      "routed_contact": {
+        "cruise": "Nick@NicholasRealEstate.Com"
+      },
+      "contact_provenance": "bosch sidecar, confidence=verified"
     },
     {
       "lead_id": "vera-nechama-realty-v-and-n-group",
@@ -8432,7 +8712,11 @@
         "cruise"
       ],
       "followup": false,
-      "blocked_reason": null
+      "blocked_reason": null,
+      "routed_contact": {
+        "cruise": "ray@prestigetitle.net"
+      },
+      "contact_provenance": "bosch sidecar, confidence=verified"
     },
     {
       "lead_id": "sutton-property-management",
@@ -8483,7 +8767,11 @@
         "cruise"
       ],
       "followup": false,
-      "blocked_reason": null
+      "blocked_reason": null,
+      "routed_contact": {
+        "cruise": "DaveP@pvts.com"
+      },
+      "contact_provenance": "bosch sidecar, confidence=verified"
     },
     {
       "lead_id": "title-agency-of-new-jersey-inc",
@@ -9525,16 +9813,22 @@
       "lead_id": "all-island-property-options",
       "checks": {
         "icp": "pass",
-        "email": "fail",
+        "email": "pass",
         "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
       "referral": false,
-      "verified": false,
-      "channels": [],
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": null,
+      "routed_contact": {
+        "cruise": "jason@rentaloptionsmgmt.com"
+      },
+      "contact_provenance": "bosch sidecar, confidence=verified"
     },
     {
       "lead_id": "lette-management-group",
@@ -10164,14 +10458,20 @@
         "icp": "pass",
         "email": "fail",
         "phone": "pass",
-        "social": "fail",
+        "social": "pass",
         "compliance": "pass"
       },
       "referral": false,
-      "verified": false,
-      "channels": [],
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": null,
+      "routed_contact": {
+        "apex": "https://www.linkedin.com/in/paige-ryan-527110189/"
+      },
+      "contact_provenance": "bosch sidecar, confidence=verified"
     },
     {
       "lead_id": "aliano-real-estate",
@@ -15875,11 +16175,268 @@
     }
   ],
   "_engine": {
-    "mode": "heuristic-local",
+    "mode": "sidecar-joined (cohort) + heuristic-local (rest of window)",
     "blocked_reasons": {
       "icp": 411,
-      "unreachable": 304
+      "unreachable": 302
     },
-    "note": "Heuristic gate from deal channels/qual/notes — no live deliverability/identity/consent verification (needs enrichment). Nothing was sent."
+    "note": "Nothing was sent. dyno routes only; cruise/apex draft behind Kenneth's approval gate.",
+    "flags": [
+      "CRUISE ADDRESS CORRECTION: 4 of the 8 cruise leads already carry July cruise drafts addressed to a DIFFERENT address than the verified one (leslie-j-garfield jed@ vs verified jhg@; coleman matthew@ vs verified matt@; rosa + nicholas addressed to info@ role boxes). Supersede those drafts, do not send.",
+      "deals.json channels.email is bmw-INFERRED and unsafe as a routing value: across the window it holds 69 'firstname@' templates, 15 literal confidence words ('pattern-matched'/'verified'/'guessed') and 75 role boxes. The sidecar value is authoritative for these 9.",
+      "OVER-CLEARANCE (outside this cohort, flagged not fixed): the single paddock lead wiss-company-llp cleared on referral 'via Seton Hall alumni network' -- a network, not a named mutual. Should not hold paddock.",
+      "Social-link audit: all 153 personal linkedin values in the window are personal /in/ profiles -- clean. One instagram value (option-1-realty-group-llc) is a COMPANY handle, not a DM identity.",
+      "handed_to_lambo corrected 0 -> 3 (1 meeting, 1 proposal, 1 lost); the prior snapshot hardcoded 0.",
+      "bin/enrich/gaps.py derives has_email from address SHAPE and never reads confidence -- its reachability counts are not a clearance signal.",
+      "DATA FRESHNESS (bmw): riverfront-realty-corp -- firm site now lists Audrey Tanz (Agent/Owner) and Brian Tanz (Broker of Record); deals.json DM Carolyn Criscitiello (ZoomInfo) appears stale. Still in footprint."
+    ]
+  },
+  "cohort_2026_09_01": {
+    "note": "bosch enrichment cohort -- 9 previously phone-only leads, each given exactly ONE cold channel. Only confidence=='verified' cleared. The 6 pattern-matched/guessed leads from the same pass (atlantic-westchester-inc, hauss-dwell-real-estate, kleier-residential, mig-real-estate, mig-real-estate-marin-investment-group, mirador-real-estate) were NOT routed.",
+    "leads": [
+      {
+        "lead_id": "joseph-a-del-forno-inc",
+        "company": "Joseph A. Del Forno Inc",
+        "dm": "Paul Del Forno · Broker / Principal",
+        "stage": "contacted",
+        "checks": {
+          "icp": "pass",
+          "geo_njny": "pass",
+          "email": "pass",
+          "phone": "pass",
+          "social": "fail",
+          "compliance": "pass"
+        },
+        "verified": true,
+        "channels": [
+          "cruise"
+        ],
+        "spark_followup": false,
+        "blocked_reason": null,
+        "routed_contact": {
+          "cruise": "pauldelforno@gmail.com"
+        },
+        "contact_source": "https://www.delfornorealestate.com/our-team/",
+        "provenance": "bosch sidecar, confidence=verified",
+        "superseded_deals_json_value": "info@delfornorealestate.com",
+        "caveat": null
+      },
+      {
+        "lead_id": "prestige-title-agency-inc",
+        "company": "Prestige Title Agency Inc",
+        "dm": "Raymond Loffredo · President, Esq.",
+        "stage": "contacted",
+        "checks": {
+          "icp": "pass",
+          "geo_njny": "pass",
+          "email": "pass",
+          "phone": "pass",
+          "social": "fail",
+          "compliance": "pass"
+        },
+        "verified": true,
+        "channels": [
+          "cruise"
+        ],
+        "spark_followup": false,
+        "blocked_reason": null,
+        "routed_contact": {
+          "cruise": "ray@prestigetitle.net"
+        },
+        "contact_source": "https://prestigetitle.net/about/team/",
+        "provenance": "bosch sidecar, confidence=verified",
+        "superseded_deals_json_value": "contact@prestigetitle.net",
+        "caveat": null
+      },
+      {
+        "lead_id": "rosa-agency-inc-neno-rosa",
+        "company": "Rosa Agency Inc (Neno-Rosa)",
+        "dm": "Augusto (Augie) Neno · Owner / Broker",
+        "stage": "contacted",
+        "checks": {
+          "icp": "pass",
+          "geo_njny": "pass",
+          "email": "pass",
+          "phone": "pass",
+          "social": "fail",
+          "compliance": "pass"
+        },
+        "verified": true,
+        "channels": [
+          "cruise"
+        ],
+        "spark_followup": false,
+        "blocked_reason": null,
+        "routed_contact": {
+          "cruise": "RosaAgencyHomes@gmail.com"
+        },
+        "contact_source": "https://www.rosaagencyhomes.com/meet-the-owner.php",
+        "provenance": "bosch sidecar, confidence=verified",
+        "superseded_deals_json_value": "info@rosaagency.com",
+        "caveat": null
+      },
+      {
+        "lead_id": "all-island-property-options",
+        "company": "All Island Property Options",
+        "dm": "Jason Romaniello · Owner",
+        "stage": "contacted",
+        "checks": {
+          "icp": "pass",
+          "geo_njny": "pass",
+          "email": "pass",
+          "phone": "pass",
+          "social": "fail",
+          "compliance": "pass"
+        },
+        "verified": true,
+        "channels": [
+          "cruise"
+        ],
+        "spark_followup": false,
+        "blocked_reason": null,
+        "routed_contact": {
+          "cruise": "jason@rentaloptionsmgmt.com"
+        },
+        "contact_source": "https://allislandmanagement.com/",
+        "provenance": "bosch sidecar, confidence=verified",
+        "superseded_deals_json_value": null,
+        "caveat": null
+      },
+      {
+        "lead_id": "coleman-real-estate",
+        "company": "Coleman Real Estate",
+        "dm": "Matthew Coleman · Owner / Broker / President",
+        "stage": "contacted",
+        "checks": {
+          "icp": "pass",
+          "geo_njny": "pass",
+          "email": "pass",
+          "phone": "pass",
+          "social": "fail",
+          "compliance": "pass"
+        },
+        "verified": true,
+        "channels": [
+          "cruise"
+        ],
+        "spark_followup": false,
+        "blocked_reason": null,
+        "routed_contact": {
+          "cruise": "matt@colemanrealestate.com"
+        },
+        "contact_source": "http://colemanrealestate.com/Agent/29761/Matthew-Coleman",
+        "provenance": "bosch sidecar, confidence=verified",
+        "superseded_deals_json_value": "firstname@colemanrealestate.com",
+        "caveat": null
+      },
+      {
+        "lead_id": "leslie-j-garfield-co",
+        "company": "Leslie J. Garfield & Co",
+        "dm": "Jed Garfield · Owner / Managing Partner / President",
+        "stage": "contacted",
+        "checks": {
+          "icp": "pass",
+          "geo_njny": "pass",
+          "email": "pass",
+          "phone": "pass",
+          "social": "fail",
+          "compliance": "pass"
+        },
+        "verified": true,
+        "channels": [
+          "cruise"
+        ],
+        "spark_followup": false,
+        "blocked_reason": null,
+        "routed_contact": {
+          "cruise": "jhg@lesliegarfield.com"
+        },
+        "contact_source": "https://lesliegarfield.com/agents/jed-garfield",
+        "provenance": "bosch sidecar, confidence=verified",
+        "superseded_deals_json_value": "firstname@lesliegarfield.com",
+        "caveat": null
+      },
+      {
+        "lead_id": "nicholas-real-estate-agency",
+        "company": "Nicholas Real Estate Agency",
+        "dm": "Nicholas Tselepis · Broker/Owner",
+        "stage": "contacted",
+        "checks": {
+          "icp": "pass",
+          "geo_njny": "pass",
+          "email": "pass",
+          "phone": "pass",
+          "social": "fail",
+          "compliance": "pass"
+        },
+        "verified": true,
+        "channels": [
+          "cruise"
+        ],
+        "spark_followup": false,
+        "blocked_reason": null,
+        "routed_contact": {
+          "cruise": "Nick@NicholasRealEstate.Com"
+        },
+        "contact_source": "https://nicholasrealestate.com/team",
+        "provenance": "bosch sidecar, confidence=verified",
+        "superseded_deals_json_value": "info@nicholasrealestate.com",
+        "caveat": null
+      },
+      {
+        "lead_id": "passaic-valley-title-service-inc",
+        "company": "Passaic Valley Title Service Inc",
+        "dm": "Dave Pietkiewicz · President",
+        "stage": "contacted",
+        "checks": {
+          "icp": "pass",
+          "geo_njny": "pass",
+          "email": "pass",
+          "phone": "pass",
+          "social": "fail",
+          "compliance": "pass"
+        },
+        "verified": true,
+        "channels": [
+          "cruise"
+        ],
+        "spark_followup": false,
+        "blocked_reason": null,
+        "routed_contact": {
+          "cruise": "DaveP@pvts.com"
+        },
+        "contact_source": "https://www.nj-title-insurance.com/nj-title-service-staff.shtml",
+        "provenance": "bosch sidecar, confidence=verified",
+        "superseded_deals_json_value": "info@pvts.com",
+        "caveat": null
+      },
+      {
+        "lead_id": "ed-ryan-real-estate-group",
+        "company": "Ed Ryan Real Estate Group",
+        "dm": "Paige Ryan · LIBOR 2027 Secretary/Treasurer-elect; firm role not published (broker of record UNCONFIRMED)",
+        "stage": "contacted",
+        "checks": {
+          "icp": "pass",
+          "geo_njny": "pass",
+          "email": "fail",
+          "phone": "pass",
+          "social": "pass",
+          "compliance": "pass"
+        },
+        "verified": true,
+        "channels": [
+          "apex"
+        ],
+        "spark_followup": false,
+        "blocked_reason": null,
+        "routed_contact": {
+          "apex": "https://www.linkedin.com/in/paige-ryan-527110189/"
+        },
+        "contact_source": "https://www.linkedin.com/in/paige-ryan-527110189/",
+        "provenance": "bosch sidecar, confidence=verified",
+        "superseded_deals_json_value": null,
+        "caveat": "Paige Ryan identity confirmed (name + title + employer) and she is the firm's established live contact, but bosch resolved her title as Digital Marketing Manager -- NOT the signing decision-maker. Broker of record unconfirmed (likely Ed Ryan). Routed as an ENTRY POINT / router-to-principal only: apex must not address her as the principal or pitch as-if-signer."
+      }
+    ]
   }
 }
