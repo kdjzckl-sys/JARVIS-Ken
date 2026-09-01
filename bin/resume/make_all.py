@@ -59,12 +59,24 @@ def master(pt=FIT_DEFAULT):
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - MASTER.docx"))
 
 
-# ------------------------------------------------------------ MARKETS / S&T
-def markets(pt=FIT_DEFAULT):
+# ------------------------------------------------- FINANCE (MARKETS + IB/M&A)
+def finance(pt=FIT_DEFAULT):
+    """MARKETS S&T and IB M&A merged (2026-09-01, Kenneth's call). One finance
+    resume, not two: the buy-side/sell-side split he was cutting for lives below
+    the level a sophomore gets read at, and keeping two forks meant every content
+    change had to land twice.
+
+    The merge is not a concatenation. Both parents led with their own strongest
+    section; this leads with ONE 'Finance & Investment Experience' block that
+    puts the deal seat (Acquisition Network, deepest) and the markets seat (Hall
+    Street Fund, Stillman, Point72) side by side, grouped by relevance rather
+    than by employment type. Point72 is an entry here, so Projects carries only
+    Crowe -- listing it in both places was the obvious way to duplicate it."""
     r = _r(pt)
     r.header(C.NAME, C.CONTACT)
     education(r)
-    r.section("Markets & Investment Experience")
+    r.section("Finance & Investment Experience")
+    role(r, C.ACQ, C.ACQ_B["deep"])
     role(r, C.HSF, C.HSF_B["markets"])
     role(r, C.STILLMAN, C.STILLMAN_B["markets"])
     r.entry("Point72 Equity Research Case Study  |  Seton Hall University", "Oct 2025",
@@ -73,38 +85,17 @@ def markets(pt=FIT_DEFAULT):
         "Built a three-statement model, DCF, and comparable company analysis; delivered a Buy-rated pitch grounded in valuation, sensitivity, and an explicit risk/reward case.",
     ])
     r.section("Internships & Part-Time Experience")
-    role(r, C.WOW, C.WOW_B["short"])
     role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
-    role(r, C.ACQ, C.ACQ_B["full"])
+    role(r, C.WOW, C.WOW_B["short"])
     r.section("Professional Experience")
     role(r, C.AUCTUS, C.AUCTUS_B["short"])
     role(r, C.ALTEGO, C.ALTEGO_B["short"])
     r.section("Leadership")
     role(r, C.CYC, C.CYC_B["full"])
-    skills(r, C.SKILLS_TECHNICAL)
-    return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - MARKETS S&T.docx"))
-
-
-# --------------------------------------------------------------- IB / M&A
-def banking(pt=FIT_DEFAULT):
-    r = _r(pt)
-    r.header(C.NAME, C.CONTACT)
-    education(r)
-    r.section("Internships & Part-Time Experience")
-    role(r, C.ACQ, C.ACQ_B["deep"])
-    role(r, C.SHU_FIN, C.SHU_FIN_B["full"])
-    role(r, C.WOW, C.WOW_B["short"])
-    r.section("Professional Experience")
-    role(r, C.AUCTUS, C.AUCTUS_B["full"])
-    role(r, C.ALTEGO, C.ALTEGO_B["short"])
-    r.section("Leadership")
-    role(r, C.HSF, C.HSF_B["markets"])
-    role(r, C.CYC, C.CYC_B["full"])
-    role(r, C.STILLMAN, C.STILLMAN_B["full"])
     r.section("Projects")
-    r.bullets_lead([C.PROJ["p72"], C.PROJ["crowe"]])
+    r.bullets_lead([C.PROJ["crowe"]])
     skills(r, C.SKILLS_TECHNICAL)
-    return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - IB M&A.docx"))
+    return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - FINANCE.docx"))
 
 
 # ------------------------------------------------------- AI / FOUNDER-EDGE
@@ -128,7 +119,7 @@ def founder(pt=FIT_DEFAULT):
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - AI FOUNDER.docx"))
 
 
-VARIANTS = dict(master=master, markets=markets, banking=banking, founder=founder)
+VARIANTS = dict(master=master, finance=finance, founder=founder)
 
 if __name__ == "__main__":
     for f in VARIANTS.values():
