@@ -1057,3 +1057,4 @@ date,company,event,from_stage,to_stage,acv,source,notes
 2026-09-01,Nicholas Real Estate Agency,routed,,cruise,,dyno,areas/auctus/bmw/outbound.json#cohort_2026_09_01 | contact=Nick@NicholasRealEstate.Com | provenance=bosch sidecar confidence=verified | SUPERSEDES deals.json info@nicholasrealestate.com
 2026-09-01,Passaic Valley Title Service Inc,routed,,cruise,,dyno,areas/auctus/bmw/outbound.json#cohort_2026_09_01 | contact=DaveP@pvts.com | provenance=bosch sidecar confidence=verified | SUPERSEDES deals.json info@pvts.com
 2026-09-01,Ed Ryan Real Estate Group,routed,,apex,,dyno,areas/auctus/bmw/outbound.json#cohort_2026_09_01 | contact=https://www.linkedin.com/in/paige-ryan-527110189/ | provenance=bosch sidecar confidence=verified | CAVEAT: not the signing DM -- entry point only
+2026-09-01,Ed Ryan Real Estate Group,drafted,,apex,,apex,areas/auctus/apex/drafts/ed-ryan-real-estate-group.md
