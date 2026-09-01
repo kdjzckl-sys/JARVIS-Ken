@@ -32,9 +32,9 @@ Four options were scoped:
 **Why Vercel Blob wins:** the credential is scoped to blob storage only — it
 cannot touch a database, unlike the Supabase option. Vercel is already in the
 stack with a working token and a self-hosted MCP. The free tier is not close to
-binding: a 12-second reel renders at ~1.3 MB, so 1 GB is ~750 resident reels, and
-the connector **deletes the blob after every publish**, so steady state is zero
-objects. Bandwidth is one Meta fetch per post.
+binding: rendered reels in `jarvis-reels/out/` run 1.4–3.6 MB, so 1 GB holds
+several hundred, and the connector **deletes the blob after every publish** — so
+steady state is zero objects. Bandwidth is one Meta fetch per post.
 
 Two consequences worth stating plainly:
 
