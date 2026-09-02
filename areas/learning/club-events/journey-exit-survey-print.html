@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Journey — Exit Survey</title>
+<style>
+@page { size: letter; margin: 0.62in 0.7in 0.55in 0.7in; }
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI",-apple-system,Helvetica,Arial,sans-serif;
+  font-size:10.2pt;
+  line-height:1.45;
+  color:#15181c;
+  background:#fff;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+
+/* ---------- masthead ---------- */
+.mast{border-bottom:1.5pt solid #1F4E5F;padding-bottom:9pt;margin-bottom:13pt}
+.kicker{
+  font-size:7.4pt;letter-spacing:.14em;text-transform:uppercase;
+  color:#5c6570;margin:0 0 5pt;font-weight:600;
+}
+h1{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:23pt;line-height:1.05;margin:0 0 5pt;
+  color:#12262d;font-weight:600;letter-spacing:-.01em;
+}
+.sub{font-size:9.6pt;color:#3d444c;margin:0 0 8pt;font-family:Georgia,serif;font-style:italic}
+.facts{
+  display:flex;flex-wrap:wrap;gap:2pt 16pt;
+  font-family:Consolas,"Courier New",monospace;font-size:7.9pt;color:#5c6570;
+}
+.facts b{color:#15181c;font-weight:600}
+
+/* ---------- admin strip ---------- */
+.admin{
+  border:0.8pt solid #1F4E5F;border-left:2.5pt solid #1F4E5F;
+  background:#F0F5F6;border-radius:2pt;
+  padding:7pt 10pt;margin-bottom:14pt;
+}
+.admin h2{
+  font-size:7.4pt;letter-spacing:.11em;text-transform:uppercase;
+  color:#1F4E5F;margin:0 0 4pt;font-weight:700;
+}
+.admin p{margin:0;font-size:9pt;color:#2c333a;line-height:1.42}
+.admin b{color:#12262d}
+
+/* ---------- questions ---------- */
+.q{
+  margin-bottom:9.5pt;
+  padding-bottom:8pt;
+  border-bottom:0.5pt solid #dcd9d3;
+  break-inside:avoid;page-break-inside:avoid;
+}
+.q:last-of-type{border-bottom:none}
+.qhead{display:flex;gap:7pt;align-items:baseline}
+.qn{
+  font-family:Consolas,"Courier New",monospace;
+  font-size:8.2pt;font-weight:700;color:#1F4E5F;
+  flex:none;width:20pt;
+}
+.qt{font-size:10.4pt;font-weight:600;color:#15181c;margin:0;line-height:1.35}
+.qhelp{margin:2.5pt 0 0 27pt;font-size:8.8pt;color:#5c6570;font-style:italic}
+
+.opts{list-style:none;margin:4.5pt 0 0 27pt;padding:0;display:flex;flex-wrap:wrap;gap:2.5pt 13pt}
+.opts.stack{flex-direction:column;gap:2.5pt}
+.opts li{display:flex;align-items:flex-start;gap:4.5pt;font-size:9.4pt;color:#2c333a}
+.bx{
+  flex:none;display:inline-block;width:8.5pt;height:8.5pt;margin-top:1.7pt;
+  border:0.9pt solid #7a8189;border-radius:50%;
+}
+.bx.sq{border-radius:1.5pt}
+.write{
+  margin:5pt 0 0 27pt;
+  border-bottom:0.7pt solid #b9b5ad;
+  height:15pt;
+}
+.write.two{height:15pt;margin-top:9pt}
+.wlabel{
+  margin:4.5pt 0 0 27pt;font-family:Consolas,monospace;
+  font-size:7.8pt;color:#7a8189;letter-spacing:.03em;
+}
+.note{
+  margin:4pt 0 0 27pt;font-size:8.3pt;color:#7a8189;line-height:1.4;
+  border-left:1.5pt solid #dcd9d3;padding-left:7pt;
+}
+.note b{color:#4a5158;font-weight:600}
+
+/* ---------- page 2 ---------- */
+.pbreak{break-before:page;page-break-before:always}
+h2.sec{
+  font-family:Georgia,serif;font-size:14pt;color:#12262d;
+  margin:0 0 3pt;font-weight:600;letter-spacing:-.01em;
+}
+.secsub{font-size:9pt;color:#5c6570;margin:0 0 11pt}
+.rule{border:none;border-top:1.5pt solid #1F4E5F;margin:0 0 11pt}
+
+.grid2{display:flex;gap:14pt;flex-wrap:wrap}
+.card{
+  flex:1 1 44%;border:0.7pt solid #dcd9d3;border-radius:2.5pt;
+  padding:8pt 10pt;break-inside:avoid;
+}
+.card h3{
+  font-family:Consolas,monospace;font-size:7.6pt;letter-spacing:.09em;
+  text-transform:uppercase;color:#1F4E5F;margin:0 0 4pt;font-weight:700;
+}
+.card p{margin:0 0 4pt;font-size:9pt;color:#2c333a;line-height:1.42}
+.card p:last-child{margin:0}
+.card .big{font-family:Consolas,monospace;font-size:11pt;color:#12262d;font-weight:700}
+
+blockquote{
+  margin:9pt 0;padding:7pt 10pt;background:#F4F2ED;
+  border-left:2pt solid #1F4E5F;border-radius:0 2pt 2pt 0;
+  font-family:Georgia,serif;font-size:9.6pt;color:#15181c;line-height:1.45;
+}
+blockquote p{margin:0}
+
+.foot{
+  margin-top:14pt;padding-top:7pt;border-top:0.5pt solid #dcd9d3;
+  font-family:Consolas,monospace;font-size:7.4pt;color:#8b9199;line-height:1.6;
+}
+</style>
+</head>
+<body>
+
+<div class="mast">
+  <p class="kicker">SHU &times; Unity &nbsp;&middot;&nbsp; Exit survey &nbsp;&middot;&nbsp; administer in the room</p>
+  <h1>The Journey</h1>
+  <p class="sub">Behind the careers, choices and moments that shape who we become.</p>
+  <div class="facts">
+    <span>Monday <b>14 September 2026</b></span>
+    <span>Ludlow House, <b>139 Ludlow St</b></span>
+    <span><b>~60</b> in the room <span style="color:#a8621b">(confirm 50 or 60)</span></span>
+    <span><b>20</b> Seton Hall seats</span>
+    <span><b>10</b> questions &middot; <b>90 sec</b></span>
+  </div>
+</div>
+
+<div class="admin">
+  <h2>How to run it</h2>
+  <p><b>QR codes on the tables. The moderator asks from the front at 12:45</b>, during closing remarks, before the group photo. Surrender 90 seconds of program time &mdash; face-to-face administration is worth about <b>+23 percentage points</b> over emailing it later (33% vs 56% across eight institutional comparisons).<br>
+  <b>Target 12 of your 20 Seton Hall students.</b> Not a percentage &mdash; at n&nbsp;=&nbsp;20, 15% is three responses, and three is an anecdote. Survey every student in the room; the other schools' answers are free. Then send <b>three email reminders</b>, each one rewritten, addressed by first name only.</p>
+</div>
+
+<div class="q">
+  <div class="qhead"><span class="qn">Q1</span><p class="qt">Overall, how worth your time was The Journey?</p></div>
+  <ul class="opts">
+    <li><span class="bx"></span>Not worth it</li>
+    <li><span class="bx"></span>Okay</li>
+    <li><span class="bx"></span>Good</li>
+    <li><span class="bx"></span>Very good</li>
+    <li><span class="bx"></span>Outstanding</li>
+  </ul>
+  <p class="note"><b>Must come first, before anything primes it.</b> Labels are deliberately lopsided &mdash; one negative, one neutral, three positive &mdash; because every answer lands at the top anyway and you need discrimination up there. Do not convert this to agree/disagree; that format carries about 10 points of acquiescence.</p>
+</div>
+
+<div class="q">
+  <div class="qhead"><span class="qn">Q2</span><p class="qt">Which ONE part was most worth your time?</p></div>
+  <ul class="opts stack">
+    <li><span class="bx"></span>The paired conversation with your guest</li>
+    <li><span class="bx"></span>The group reflection and open questions</li>
+    <li><span class="bx"></span>Breakfast and the informal networking</li>
+    <li><span class="bx"></span>Being in the room at all &mdash; the access itself</li>
+  </ul>
+  <p class="note"><b>A ranking cannot ceiling out.</b> Everyone has to give something up, so gratitude can't inflate it.</p>
+</div>
+
+<div class="q">
+  <div class="qhead"><span class="qn">Q3</span><p class="qt">During the paired conversation, how much of it was actually yours?</p></div>
+  <ul class="opts stack">
+    <li><span class="bx"></span>I never really got to speak</li>
+    <li><span class="bx"></span>I asked one question</li>
+    <li><span class="bx"></span>I got a few minutes</li>
+    <li><span class="bx"></span>A real back-and-forth</li>
+    <li><span class="bx"></span>It felt like a one-on-one</li>
+  </ul>
+  <p class="note"><b>Airtime, not match quality.</b> If students share a guest, the failure is the one who sat there 45 minutes and never spoke. If it's truly one-on-one, the failure is a senior person who monologued. Same defect, and both are invisible to a satisfaction score.</p>
+</div>
+
+<div class="q">
+  <div class="qhead"><span class="qn">Q4</span><p class="qt">Name one person from today you're going to contact. What day will you contact them?</p></div>
+  <div class="write"></div>
+  <p class="wlabel">NAME</p>
+  <div class="write two"></div>
+  <p class="wlabel">DAY</p>
+  <p class="note"><b>The core item &mdash; it measures the outcome and causes it.</b> Stating an intention moves behavior a little; naming a person <i>and</i> a day moves it a lot, and merely being asked raises the follow-up rate on its own. This is the question the 30-day audit checks.</p>
+</div>
+
+<div class="q">
+  <div class="qhead"><span class="qn">Q5</span><p class="qt">How many people did you exchange contact info with today?</p></div>
+  <p class="qhelp">Check your phone &mdash; it's usually more than you remember.</p>
+  <ul class="opts">
+    <li><span class="bx"></span>0</li><li><span class="bx"></span>1</li><li><span class="bx"></span>2</li>
+    <li><span class="bx"></span>3</li><li><span class="bx"></span>4</li><li><span class="bx"></span>5+</li>
+  </ul>
+  <p class="note"><b>The recall aid is part of the question.</b> People systematically under-report contacts, which is why this has to be asked in the room with the phone in hand.</p>
+</div>
+
+<div class="q">
+  <div class="qhead"><span class="qn">Q6</span><p class="qt">The last session asked you to name a tangible next step. What's yours?</p></div>
+  <ul class="opts stack">
+    <li><span class="bx"></span>A mentor relationship</li>
+    <li><span class="bx"></span>An industry introduction</li>
+    <li><span class="bx"></span>An internship or job lead</li>
+    <li><span class="bx"></span>A skill I'm going to build</li>
+    <li><span class="bx"></span>A connection I'm going to keep up</li>
+    <li><span class="bx"></span>I didn't land on one</li>
+  </ul>
+  <p class="note">Options lifted verbatim from the run of show. <b>The last one is the diagnostic</b> &mdash; if a quarter of the room picks it, "From Conversation to Opportunity" isn't working.</p>
+</div>
+
+<div class="q pbreak">
+  <div class="qhead"><span class="qn">Q7</span><p class="qt">We're building the next one. Name one thing we should do differently &mdash; even something small. This goes straight to the planning team.</p></div>
+  <div class="write"></div>
+  <div class="write" style="margin-top:9pt"></div>
+  <div class="write" style="margin-top:9pt"></div>
+  <p class="note"><b>Keep the stem exactly as written.</b> Not "any other comments," and not at the bottom of the form. A selected, grateful room withholds criticism unless you license it &mdash; "even something small" is the license, and the stem is what produces usable text.</p>
+</div>
+
+<div class="q">
+  <div class="qhead"><span class="qn">Q8</span><p class="qt">Which of these will you actually do? <span style="font-weight:400;color:#5c6570">(check all that apply)</span></p></div>
+  <ul class="opts stack">
+    <li><span class="bx sq"></span>Apply for the next Journey</li>
+    <li><span class="bx sq"></span>Bring a friend to the next one</li>
+    <li><span class="bx sq"></span>Help run the next one</li>
+    <li><span class="bx sq"></span>Not sure yet</li>
+  </ul>
+  <p class="note"><b>This is where NPS would go, and it's left out deliberately.</b> "Would you recommend" is a hypothetical about someone else; "will you apply" is first-person and checkable against your next application list. "Help run the next one" doubles as eboard recruiting.</p>
+</div>
+
+<div class="q">
+  <div class="qhead"><span class="qn">Q9</span><p class="qt">How confident are you starting a conversation with a professional in your field?</p></div>
+  <ul class="opts">
+    <li><span class="bx"></span>Not at all</li>
+    <li><span class="bx"></span>A little</li>
+    <li><span class="bx"></span>Somewhat</li>
+    <li><span class="bx"></span>Confident</li>
+    <li><span class="bx"></span>Very confident</li>
+  </ul>
+  <p class="note"><b>Word-for-word identical to the application form.</b> The only item here that shows change rather than level.</p>
+</div>
+
+<div class="q">
+  <div class="qhead"><span class="qn">Q10</span><p class="qt">Your email &nbsp;&middot;&nbsp; Your school &nbsp;&middot;&nbsp; Class year</p></div>
+  <div class="write"></div>
+  <p class="wlabel">EMAIL &mdash; SO WE CAN FOLLOW UP ON THE PERSON YOU NAMED ABOVE</p>
+  <div class="write two"></div>
+  <p class="wlabel">SCHOOL &nbsp;&middot;&nbsp; CLASS YEAR</p>
+  <p class="note"><b>Identity goes last, never first.</b> School is required because the room holds students from several schools and only 20 are Seton Hall's &mdash; without it you can't separate the cohort you're accountable for.</p>
+</div>
+
+<!-- ============ PAGE 3 ============ -->
+<div class="pbreak">
+  <h2 class="sec">The 30-day audit</h2>
+  <p class="secsub">One question. Send Wednesday 14 October 2026 to everyone who answered Q4.</p>
+  <hr class="rule">
+
+  <blockquote>
+    <p>On September 14 you said you'd contact <b>[name]</b> by <b>[date]</b>. Did you?<br>
+    &nbsp;&nbsp;&#9675; Yes &nbsp;&nbsp;&nbsp; &#9675; Not yet &nbsp;&nbsp;&nbsp; &#9675; No</p>
+  </blockquote>
+
+  <p style="font-size:9.6pt;color:#2c333a;line-height:1.5;margin:0 0 13pt">
+  <b>This is the only honest measure of whether The Journey worked.</b> Everything on the previous pages is a proxy for it. It's also the number that justifies the event to a venue or a sponsor next year, because <i>Access &rarr; Conversation &rarr; Connection &rarr; Opportunity</i> is either a real arc or a tagline, and this is the question that settles it.</p>
+
+  <h2 class="sec" style="margin-top:16pt">Before the day</h2>
+  <p class="secsub">The attendance is won here, not in the survey.</p>
+  <hr class="rule">
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Overbook</h3>
+      <p class="big">accept 26 for 20 seats</p>
+      <p>Free events no-show at roughly 28% median against 17% for paid. Overbooking at 1.3&times; is the cheapest intervention available and costs nothing.</p>
+    </div>
+    <div class="card">
+      <h3>Confirm by restatement</h3>
+      <p class="big">&minus;18% no-shows</p>
+      <p>Don't tell them the details &mdash; make them write them. <i>"Reply with the time you'll arrive at 139 Ludlow on Monday, and you're confirmed."</i></p>
+    </div>
+    <div class="card">
+      <h3>Two texts, three days apart</h3>
+      <p class="big">67.8% &rarr; 78.6%</p>
+      <p>Thursday 11th and Sunday 13th. Frame both as <i>"Your seat at The Journey is reserved for you."</i> Do not make them clever, casual or interactive &mdash; that measurably hurts.</p>
+    </div>
+    <div class="card">
+      <h3>Send from a person</h3>
+      <p class="big">not the club account</p>
+      <p>Text nudges work at small scale with a known sender who can reply, and fail when they go generic. Send from an eboard member's phone, inside the group chat.</p>
+    </div>
+  </div>
+
+  <blockquote style="margin-top:13pt">
+    <p><b>The scarcity line, now that the number is real:</b><br>
+    "There are only 20 Seton Hall seats. If you don't show, that seat goes empty."</p>
+  </blockquote>
+  <p style="font-size:9pt;color:#5c6570;margin:0">Don't soften that to "seats are limited." The specific version measured 8.4% no-show against 9.9% for the vague one across two trials of about 20,000 people &mdash; the specificity is the active ingredient.</p>
+
+  <div class="foot">
+    Built 2026-09-02 from the club-events learning lane &middot; patterns ce-0018&ndash;ce-0044<br>
+    Full spec and evidence: areas/learning/club-events/journey-instruments.md<br>
+    Room total shown as ~60 and unconfirmed &mdash; every number on this sheet depends on the 20 Seton Hall seats, not the room.
+  </div>
+</div>
+
+</body>
+</html>
