@@ -16,7 +16,7 @@ draft, run `log-post.ps1 register`; a few days later `log-post.ps1 outcome -Id <
 reminds you which posts still need an outcome logged. No [GT] lessons yet - the log
 is empty until you post + log the first ones.
 
-<!-- reflect-artifact: post.md|1519|20260901130820 -->
+<!-- reflect-artifact: post.md|1410|20260902113141 -->
 ## Lessons (newest first)
 - [les-00011] helpful=0 harmful=0 seen=2026-08-27 [2026-08-27] Pair the quantified before/after (e.g. "$27,800 to $1,900") with an explicit accounting of the residual number, not just a clean drop to zero - naming what the remainder is (one legitimate case a human correctly approved) makes the metric read as audited rather than cherry-picked. Evidence: "$1,900 was one legitimate re-bill a reviewer correctly approved, not a miss" - an artifact claiming 100% elimination would look scripted; explaining the leftover 7% builds more credibility than a bigger round number would.
 - [les-00010] helpful=0 harmful=0 seen=2026-08-26 [2026-08-26] Reframe the buyer's problem by shifting agency from human judgment to timing - recast a "someone should catch this" failure as a "the check ran too late" failure (event-time vs. batch/reconciliation-time), which indicts the process instead of the people. Evidence: "not at month-end reconciliation" contrasts "at the moment the order is placed" against the batch-timing failure named in the setup (AR aging report), letting the copy stay blunt about the mechanism without blaming the sales reps who override holds.

@@ -182,3 +182,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-02 10:09] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-02-markets-open.md (turns=6, cost=$1.0837)
 [2026-09-02 13:09] extro SKIPPED — daily budget $30 hit (today: $38.67910415)
 [2026-09-02 13:26] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-02-markets-midday.md (turns=3, cost=$1.3347)
+[2026-09-02 13:30] autoresearch improved kenny: 16/20 -> 17/20 (2 iters, $1.33)
+[2026-09-02 13:30] aston ran — JARVIS/wiki/raw/agents/aston/2026-09-01-failed-ai-shelfware-nj-re-ib.md (turns=14, cost=$6.5153)
