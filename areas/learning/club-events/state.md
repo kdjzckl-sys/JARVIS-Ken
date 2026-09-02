@@ -159,3 +159,15 @@ Applications close 2026-09-07. Also unresolved: the guest roster, without which
 the new pairing questions collect effort and discard it, which is the one thing
 `ce-0023` says never to do.
 
+## 2026-09-02 — Eventbrite build spec. Eventbrite is the acceptance + check-in surface, not the application.
+
+Trigger: Kenneth asked how to build the Eventbrite for The Journey. Spec in
+`eventbrite-build.md`. Load-bearing call: Eventbrite has no approve/deny step (a
+completed order is a seat, and rejection would mean cancelling orders), so the
+application stays on Tally per `journey-instruments.md`; Eventbrite holds one hidden,
+free, max-1-per-order ticket revealed by an access code sent only to the accepted.
+Claiming the seat and typing an arrival time is the self-written commitment step
+(`ce-0027`). Capacity 24 not 26 — the 28% no-show median is pre-commitment-stack and
+the extra bodies are the host's risk to accept. Date fix: SMS #1 is Thu 09-10, not
+"Thu 09-11" (a Friday). Check-in count ÷ 24 on the day is the attendance norm the
+second Journey needs.
