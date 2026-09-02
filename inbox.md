@@ -179,3 +179,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-09-02 08:16] clipping ingested (auto): **H3-World: Turning Language Understanding into World Control**
 - [2026-09-02 08:25] clipping ingested (auto): **Retrieved but not ranked: surface-form bias in structural retrieval, from mathematics to agent trajectories**
 [2026-09-02 09:23] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-02-markets-premarket.md (turns=15, cost=$1.4113)
+[2026-09-02 10:09] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-02-markets-open.md (turns=6, cost=$1.0837)
+[2026-09-02 13:09] extro SKIPPED — daily budget $30 hit (today: $38.67910415)
