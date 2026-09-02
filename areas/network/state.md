@@ -13,6 +13,10 @@ sendable_now: 7      # 7 reproduced VERBATIM with subject, address and verified 
 
 # Network
 
+## ⛔ READ FIRST (25) — 7th pass, manual invocation: no new state, no new increment, not re-auditing. 2026-09-01.
+
+Gate re-run: `people=233/20 (contacts=149 alumni=84), draftsToday=0/2` — FAIL on drafts, unchanged. Checked for anything that could change the verdict since READ FIRST (24) minutes ago: `inbox.md` carries no new instruction from Kenneth authorizing a send or lane-throughput padding; the scheduled 19:05 extro pass was SKIPPED on daily budget ($34.18 vs $30 cap), unrelated to this manual pass. All 9 checklist items remain checked; no unchecked objective exists; nothing in the 7-message sendable queue or the lane-throughput ceiling changed. Per READ FIRST (24)'s own conclusion, a full re-audit here would be diminishing-returns churn — not repeated. **Blocked on Kenneth, unchanged:** a send from the 7-message queue in `JARVIS/wiki/raw/agents/extro/2026-09-01-daily-networking-pass.md`, or explicit authorization to pad past lane-throughput ceilings. Nothing sent, queued, scheduled, or automated; no LinkedIn action. `compass.md`, `memory.md`, `decisions/` untouched. Stopping here.
+
 ## ⛔ READ FIRST (24) — the new brief was independently verified against its own source files; no defect found. 2026-09-01 (6th pass).
 
 Gate re-run first: `people=233/20 (contacts=149 alumni=84), draftsToday=0/2` — FAIL on drafts, unchanged reason (send-side bottleneck, see §Kenneth's hands in `goals/network-outreach.md`). All 9 `goals/network-outreach.md` checklist items remain checked; no unchecked objective exists.
