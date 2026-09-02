@@ -1,5 +1,5 @@
 {
-  "updated": "2026-09-02T18:24:12.199Z",
+  "updated": "2026-09-02T20:00:02.464Z",
   "window": {
     "stages": [
       "sourced",
@@ -7,12 +7,12 @@
     ],
     "leads_in_window": 1036
   },
-  "verified": 307,
-  "blocked": 729,
+  "verified": 309,
+  "blocked": 727,
   "handed_to_lambo": 0,
   "routed": {
     "cruise": {
-      "count": 242,
+      "count": 243,
       "leads": [
         "bond-new-york",
         "core-real-estate",
@@ -67,7 +67,7 @@
       ]
     },
     "apex": {
-      "count": 134,
+      "count": 136,
       "leads": [
         "core-real-estate",
         "the-modlin-group",
@@ -16330,38 +16330,43 @@
     {
       "lead_id": "lumsden-mccormick-lumsden-mccormick-llp",
       "checks": {
-        "icp": "fail",
-        "email": "fail",
+        "icp": "pass",
+        "email": "pass",
         "phone": "pass",
         "social": "pass",
         "compliance": "pass"
       },
       "referral": false,
-      "verified": false,
-      "channels": [],
+      "verified": true,
+      "channels": [
+        "cruise",
+        "apex"
+      ],
       "followup": false,
-      "blocked_reason": "icp"
+      "blocked_reason": null
     },
     {
       "lead_id": "dannible-mckee-llp",
       "checks": {
-        "icp": "fail",
+        "icp": "pass",
         "email": "fail",
         "phone": "pass",
         "social": "pass",
         "compliance": "pass"
       },
       "referral": false,
-      "verified": false,
-      "channels": [],
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
       "followup": false,
-      "blocked_reason": "icp"
+      "blocked_reason": null
     }
   ],
   "_engine": {
     "mode": "heuristic-local",
     "blocked_reasons": {
-      "icp": 413,
+      "icp": 411,
       "unreachable": 316
     },
     "note": "Heuristic gate from deal channels/qual/notes — no live deliverability/identity/consent verification (needs enrichment). Nothing was sent."
