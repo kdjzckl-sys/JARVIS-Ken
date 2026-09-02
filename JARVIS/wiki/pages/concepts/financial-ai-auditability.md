@@ -2,8 +2,8 @@
 title: Financial AI Auditability
 type: concept
 created: 2026-08-29
-last_updated: 2026-08-29
-sources: [2026-08-29-from-accuracy-to-auditability-a-survey-of-determinism-in-fin]
+last_updated: 2026-09-01
+sources: [2026-08-29-from-accuracy-to-auditability-a-survey-of-determinism-in-fin, 2026-09-01-can-agentic-trading-systems-pay-for-their-own-intelligence]
 tags: [financial-ai, auditability, determinism, reproducibility, credit-risk, fraud-detection, aml, regulated-ai]
 status: stub
 ---
@@ -65,9 +65,26 @@ It is also a domain-specific instance of [[eval-safety-gap]] proxy-target diverg
 
 ## Connections
 
-- [[auctus-systems-and-ops]] — Auctus delivery checklist surface #36; regulated-sector AI deployments require audit readiness
-- [[finance-career]] — financial AI regulation (credit scoring, AML, fraud detection) is S&T-adjacent technology context
-- [[supervised-financial-nlp]] — fourth evaluation axis; orthogonal to prior three axes
-- [[eval-safety-gap]] — explanation rank instability as proxy-target divergence in financial AI
-- [[agentic-evaluation]] — D45; LLM-agentic workflow nondeterminism (batch-dependent divergence, trajectory drift) as an audit-readiness evaluation dimension
-- [[2026-08-29-from-accuracy-to-auditability-a-survey-of-determinism-in-fin]] — founding source
+## Viability-axis audit: intelligence-to-profit conversion (arXiv:2607.10286)
+
+A second, orthogonal audit dimension introduced by arXiv:2607.10286v2 (paper #116 in JARVIS cluster). Where the founding source (arXiv:2605.23955) asks "do the model's outputs reproduce reliably?", this source asks "do the model's decisions justify their cost?".
+
+[[tradelens]] operationalises the viability axis: reconstruct trading trajectories from records + runtime traces + deployment configs → attribute profit/cost to specific decisions → diagnose whether decision-attributed returns exceed inference costs. Failure modes are heterogeneous: asset selection (which instruments to trade) and timing (when to trade) are separate axes; different models fail on different axes.
+
+Together the two sources frame a two-axis financial AI audit requirement:
+- **Axis 1: Determinism/reproducibility** — do identical inputs produce identical outputs across runs, shards, and configurations? (RBO, D_cos, TDI, PSD metrics)
+- **Axis 2: Economic viability** — do LLM-mediated decisions convert their inference costs into positive decision-attributed returns? (intelligence-to-profit conversion via trace-grounded attribution)
+
+Both axes are required for a complete financial AI audit. An agent that passes Axis 1 (consistent, reproducible outputs) but fails Axis 2 (costs exceed decision-attributed returns) is audit-compliant but economically unviable.
+
+## Connections
+
+- [[auctus-systems-and-ops]] — Auctus delivery checklist surface #36 (determinism) and #42 (viability); regulated-sector AI deployments require audit readiness on both axes
+- [[finance-career]] — financial AI audit discipline; S&T-adjacent technology context; two-axis framework applies to any LLM trading-system deployment
+- [[supervised-financial-nlp]] — fourth evaluation axis (determinism); orthogonal to prior three axes; viability is a fifth, distinct axis
+- [[eval-safety-gap]] — explanation rank instability as proxy-target divergence in financial AI (Axis 1); capability-centric benchmark scores as proxy for viability (Axis 2)
+- [[agentic-evaluation]] — D45 (LLM-agentic workflow nondeterminism, Axis 1); D51 (intelligence-to-profit conversion, Axis 2)
+- [[intelligence-to-profit-conversion]] — concept hub for Axis 2; economic viability criterion
+- [[tradelens]] — diagnostic toolkit for Axis 2; trace-grounded cost/profit attribution
+- [[2026-08-29-from-accuracy-to-auditability-a-survey-of-determinism-in-fin]] — founding source (Axis 1)
+- [[2026-09-01-can-agentic-trading-systems-pay-for-their-own-intelligence]] — second source (Axis 2); arXiv:2607.10286v2; TradeLens; paper #116 in JARVIS cluster
