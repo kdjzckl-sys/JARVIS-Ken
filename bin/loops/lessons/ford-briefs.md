@@ -1,5 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-08-29-point72-people-worth-knowing.md|32028|20260829042213 -->
+<!-- reflect-artifact: 2026-09-02-application-form-design-rsvp-attendance.md|48839|20260902120609 -->
 ## Lessons (newest first)
+- [les-00002] helpful=0 harmful=0 seen=2026-09-02 [2026-09-02] Loop-briefs targeting an in-person event should identify the single missing integer that blocks the highest-leverage copy line (e.g. "N seats remain") as an explicit open item rather than letting the brief ship with placeholder/general framing - evidenced by ce-0026, where NHS no-show reminders using a specific stated cost hit 8.4% DNA vs 9.9% for the same message phrased generally (two RCTs, n20k), and the artifact flags that Kenneth's own seat-count integer is still missing from ce-0008.
 - [les-00001] helpful=0 harmful=0 seen=2026-08-29 [2026-08-29] When a leader-bio dossier includes a subject whose title/role source postdates its "How I Got Here" story by 2+ years, flag the title as stale and instruct a re-check rather than treating the story date as current - evidenced by Cecelia Lee's entry, where the firm bio is dated 20 March 2024 and explicitly marked `partial` with "confirm before leaning on it," while Anane and Drossos (verified via 2026-dated sources) are marked `verified`.
