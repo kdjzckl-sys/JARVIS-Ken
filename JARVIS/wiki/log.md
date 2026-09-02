@@ -4,6 +4,16 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-09-01] ingest | MESSIER: A High-Resolution Corpus for Cross-Benchmark Agent Evaluation (arXiv:2607.25891)
+
+- New source page: `pages/sources/2026-09-01-messier-a-high-resolution-corpus-for-cross-benchmark-agent-e.md`
+- New entity stub: `pages/entities/messier-corpus.md` — 957,611 records / 30 benchmarks / 745 agents / 11,891 tasks / 74,263 verifiers; enterprise workflows hardest tier; counterfactual rescoring alters rankings; ρ = 0.84 vs Epoch ECI; D53 in agentic-evaluation; 17th eval-safety-gap instance; Auctus delivery surface #44; paper #118
+- Updated: `pages/concepts/agentic-evaluation.md` — D53 section appended (enterprise-difficulty calibration; counterfactual rescoring proxy-target divergence; cross-benchmark resource axis); source added to frontmatter
+- Updated: `pages/concepts/eval-safety-gap.md` — seventeenth source added; strict all-pass scoring (proxy) vs. partial-pass capability under counterfactual rescoring (target); new connection entries for [[messier-corpus]]
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; delivery surface #44 comment prepended
+- Updated: `index.md` — new source row (Sources); new entity row for [[messier-corpus]] (Entities)
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity); messier-corpus → [[auctus-systems-and-ops]] ✓; reverse link in auctus-systems-and-ops ✓; no orphans
+
 ## [2026-09-01] ingest | Instruction-Tuned Language Models Cannot Sample from Distributions They Can Describe (arXiv:2607.25292)
 
 - New source page: `pages/sources/2026-09-01-instruction-tuned-language-models-cannot-sample-from-distrib.md`
