@@ -4,6 +4,17 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-09-02] ingest | H3-World: Turning Language Understanding into World Control (arXiv:2609.01560)
+
+- New source page: `pages/sources/2026-09-02-h3-world-turning-language-understanding-into-world-control.md`
+- New entity page: `pages/entities/minimax.md` — Chinese AI company; creator of MiniMax-H3 (33B video generator); founding entity for [[language-video-world-control]] paradigm
+- New concept page: `pages/concepts/language-video-world-control.md` — language-controlled interactive world models from large video generators; temporal attention routing as key mechanism; 0.199% trainable params (LoRA) / 8K samples / 10K steps; generalizes to unseen scenarios; contrasts with [[code-based-world-models]] on correctness/oracle/adaptation axes; Auctus delivery surface #47; paper #121 in JARVIS cluster
+- Updated: `pages/concepts/code-based-world-models.md` — second source added; contrasting-paradigm section + comparison table with [[language-video-world-control]] appended to Connections; last_updated 2026-09-02
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; delivery surface #47 comment prepended; last_updated 2026-09-02
+- Updated: `pages/entities/jarvis.md` — source added to frontmatter; last_updated 2026-09-02
+- Updated: `index.md` — new source row (Sources); new concept row [[language-video-world-control]] (Concepts); new entity row [[minimax]] (Entities); [[code-based-world-models]] updated to 2 sources
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity) + [[jarvis]] ✓ (entity) + [[minimax]] ✓ (entity); [[language-video-world-control]] → [[auctus-systems-and-ops]] ✓ + [[jarvis]] ✓ + [[minimax]] ✓; [[minimax]] → [[auctus-systems-and-ops]] ✓; reverse links on [[auctus-systems-and-ops]] ✓ and [[jarvis]] ✓; [[minimax]] is itself an entity so satisfies its own entity check; no orphans
+
 ## [2026-09-02] ingest | From Confusion to Clarity: Confusion-Aware Retrieval and Knowledge Injection for Text Classification (arXiv:2609.01564)
 
 - New source page: `pages/sources/2026-09-02-from-confusion-to-clarity-confusion-aware-retrieval-and-know.md`
