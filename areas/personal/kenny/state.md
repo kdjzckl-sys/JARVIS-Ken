@@ -224,3 +224,4 @@ One line per autonomous run. Newest at bottom.
 
 - 2026-09-02 10:02 | open read: oil reversal off $97 Brent driving constructive open vs hawkish pre-market setup; Dell AI backlog +$25B confirms capex; NFP Friday is detonator | slug: markets-open
 - 2026-09-02 13:17 | midday read: constructive open was a head-fake — oil re-bid (WTI $91.85) sent 10Y to 4.80% YTD high, all-four-indices-red (SPX -0.66%), AVGO earnings AC tonight is the 6hr binary | slug: markets-midday
+- 2026-09-02 16:21 | close read: 10Y 4.80% (highest since Nov 2023) is the day — SPX flat (+0.06%/~7,636) after intraday -0.66% trough, gold -2.86% on real-yield compression, AMD +8.77% product-cycle anomaly, AVGO Q3 AC tonight + NFP Fri are the co-variable flip | slug: markets-close
