@@ -1,11 +1,11 @@
-$38,400 in customer deduction chargebacks written off last year without matching a single one to the promotion agreement it claimed.
+$19,200 in sales tax assessed on exempt customers last year, because the exemption certificate had expired eleven months before the invoice went out.
 
-They thought they had a customer-trust problem. They had a deduction-verification problem.
+They thought they had a compliance problem. They had a certificate-expiration problem.
 
-Every short-pay lands with a reason code, co-op allowance, promotion overlap, damaged goods, and is supposed to get checked against the signed trade agreement and the promotion window before it's written off. In practice that check happens at month-end write-off review, on a batch of deductions, weeks after the customer already took the discount. A retailer short-pays an invoice citing a co-op promotion that ended six weeks earlier, AR writes it off because chasing a $600 deduction against a filing cabinet of trade agreements isn't worth the hour, and nobody is cross-referencing the agreement at the moment the short-pay posts.
+A customer submits a resale or exemption certificate once, it gets filed, and the account is flagged "exempt" for good. The certificate itself has an expiration date, some states require renewal every one to three years, but nothing re-checks that date against the invoice being cut. The state audit does, three years later, and every invoice billed exempt against a lapsed certificate becomes unremitted tax plus penalty, all at once, on a filing nobody's looked at since it was scanned in.
 
-We built a deduction-verification agent that checks every claimed deduction against the signed trade agreement and promotion window at the moment the short-pay posts, not at month-end write-off. Deductions outside the agreement terms hold for dispute before write-off; deductions matching an active agreement release straight through.
+We built a certificate-verification agent that checks the exemption certificate's expiration date against the invoice date at the moment the invoice is cut, not at audit. Invoices against an expired certificate hold for a tax-code correction before they go out; invoices against a valid certificate release straight through.
 
-Five months in: unverified chargebacks dropped from $38,400 to $2,900, and the $2,900 was one co-op claim a sales rep had pre-approved in writing outside the standard window, not a miss.
+Four months in: audit-exposed invoices dropped from $19,200 to $1,100, and the $1,100 was one customer whose renewal certificate was sitting in the state's filing queue with a stamped receipt to prove it, not a miss.
 
-Reply "DEDUCT" and I'll send the spec: the deduction-to-agreement match logic, the hold-for-dispute trigger, and the release format.
+Reply "CERT" and I'll send the spec: the certificate-to-invoice match logic, the hold-for-correction trigger, and the release format.
