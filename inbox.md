@@ -199,3 +199,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-02 14:06] inbox-processor SKIPPED — daily budget $30 hit (today: $63.71251725)
 [2026-09-02 14:08] extro ran — JARVIS/wiki/raw/agents/extro/2026-09-02-daily-networking-pass.md (turns=30, cost=$16.896)
 [2026-09-02 14:09] autoresearch improved extro: 16/20 -> 19/20 (1 iters, $16.9)
+[2026-09-02 14:10] bugatti SKIPPED — daily budget $30 hit (today: $84.2672409)
