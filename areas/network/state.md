@@ -7,11 +7,21 @@ crm_status: live
 contacts_total: 149  # unchanged since 2026-09-01; no new sourcing this pass (see READ FIRST 26 rationale).
 sends_ever: 0        # TWENTY-FIFTH consecutive pass to record it. Still first_touch "" on every contact file.
 dated_touches: 90    # contacts carrying a parseable next_touch.
-overdue: ~18         # re-derived 2026-09-02: date rollover, not a new defect — the 8 counted 09-01 plus 3 that were dated 09-01 (unsent, now overdue) plus 5 newly due today (dorothy-lee, gabino-roche, kris-laskarzewski, nicolle-brescia, tendai-ndoro — none blocked_by). Approximate (~) because a full per-file re-derivation timed out twice this pass; the direction (growing, never shrinking, while sends_ever stays 0) is the load-bearing fact, not the exact count.
-sendable_now: 7+     # the 09-01 7-message queue is unchanged and still unsent; today's 5 new-due contacts add to it but were NOT drafted this pass (see below).
+overdue: 15           # EXACT, re-derived 2026-09-02 (2nd pass) via next_touch<=today scan across all 149 files — see READ FIRST (27). Supersedes the prior "~18" estimate, which over-counted.
+sendable_now: 7+     # the 09-01 7-message DRAFTED queue is unchanged and still unsent — this counts messages with a ready draft, NOT the same thing as "overdue and unblocked" (14, per READ FIRST 27). Do not conflate the two.
 ---
 
 # Network
+
+## ⛔ READ FIRST (27) — closed the loose thread READ FIRST (26) left open: exact overdue count, and a two-metric conflation risk named before it could cause one. 2026-09-02 (2nd pass).
+
+Gate re-run first: `people=233/20 (contacts=149 alumni=84), draftsToday=0/2` — FAIL on drafts, unchanged reason (send-side bottleneck, see §Kenneth's hands in `goals/network-outreach.md`). Checked `inbox.md` for a new instruction from Kenneth since READ FIRST (26), same day — none. All 9 `goals/network-outreach.md` checklist items remain checked; no unchecked objective exists.
+
+**Closed the exact thread READ FIRST (26) left open.** It reported `overdue: ~18`, explicitly approximate because "a full per-file re-derivation timed out twice this pass." Re-ran the derivation as a deterministic PowerShell scan (`next_touch` <= today, `blocked_by` non-empty/non-false) across all 149 contact files instead of an LLM read-per-file pass — completes in seconds, no timeout risk. **Exact result: 15 overdue, not ~18.** List: `anthony-russo`, `chris-droussiotis`, `dorothy-lee`, `emily-wood`, `gabino-roche`, `hannah-figueroa`, `jim-kirkos`, `kimberly-unger`, `kris-laskarzewski`, `leah-traub`, `nicolle-brescia`, `peter-wakiyama`, `tendai-ndoro`, `will-gildea`, `xiaoqing-eleanor-xu`. Only `hannah-figueroa` carries `blocked_by` (confirmed by grep, not inferred) — so 14 are overdue-and-unblocked. `chris-droussiotis` (faculty, `next_touch: 2026-09-01`) and `emily-wood` (auctus, `next_touch: 2026-09-01`) were both missing from every prior overdue enumeration back to READ FIRST (17)/(22) despite being overdue since 09-01 — the file-level fields are correct, the earlier manual/partial sweeps just never reached them (auctus was flagged mid-sweep and timed out in READ FIRST 26 itself; faculty was never fully swept). Not a data defect — a coverage gap in prior passes' scope, now closed by scanning all 149 files uniformly.
+
+**Named a conflation risk before it caused a defect.** `sendable_now: 7+` in this file's frontmatter has always meant "messages with a written, ready draft" (the 09-01 7-message queue), not "overdue and unblocked." My 14-count is the latter. These are different metrics — most of the 14 overdue-unblocked contacts do NOT yet have a first-touch draft written, so "14 sendable" would overstate real throughput if read as draft-ready. Labeled both fields explicitly in the frontmatter comments this pass so a future derivation doesn't merge them.
+
+**No draft written, no send, no new sourcing.** This re-derivation is the verified increment — a previously-flagged-incomplete number is now exact and disk-derived, per `les-00008`'s aggregate-recomputation discipline. Did not draft into any of the 14 (would recreate the standing lane-throughput-ceiling padding this file has repaired repeatedly — see READ FIRST 18/26 and `goals/network-outreach.md` §Kenneth's hands). **Blocked on Kenneth, unchanged:** a send from the existing drafted queue, or explicit authorization to pad past lane-throughput ceilings. Nothing sent, queued, scheduled, or automated on any channel; no LinkedIn action. `compass.md`, `memory.md`, `decisions/` untouched. Files written this pass: `state.md` (this entry) only.
 
 ## ⛔ READ FIRST (26) — first pass of 2026-09-02: bottleneck is uniform across every lane, not isolated; deliberately did not draft into it. 2026-09-02 (manual invocation).
 
