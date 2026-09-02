@@ -14,7 +14,7 @@ supersedes: 2026-09-01-daily-networking-pass.md
 
 Sourcing resumed this pass under Kenneth's 2026-07-28 directive (every pass produces net-new people and drafted touches); the "paused until 5 of 8 sent" condition in READ FIRST (19) was extro's own and is outranked. Only Kenneth's hand changes the first number above.
 
----
+* * *
 
 ## 1. Gone quiet — with context
 
@@ -46,7 +46,7 @@ Single `grep` over `next_touch:` across all files: **15 pre-existing contacts go
 
 That is 15 pre-existing + 2 new = 17 files with a `next_touch` inside the window. 09-08 is the crowded day (five), and it is also the Seton Hall add/drop cap. Nothing new was staged on 09-03, 09-05 or 09-08.
 
----
+* * *
 
 ## 2. Net-new people — 5 sourced, all `s-and-t`, all NY-metro, all in the 2–5-year band
 
@@ -62,7 +62,7 @@ Every seat below is quoted verbatim from a page retrieved today. Two are `blocke
 
 **Surfaces tried and what blocked them** (so nobody re-runs them tomorrow): STANY Emerging Leaders Committee 2026 — eight junior names at Citadel Securities, DASH, Cboe, IEX, XTX, Virtu, StoneX, but the page prints firm names only, no titles → fails the seat field. Maxim Group research bios (Christine Jian, "Equity Research Associate" in a snippet) — every maximgrp.com page renders as a bare header, nothing retrievable. Tocqueville (Matthew Perakes, intern 2022–23 → analyst 2024) — both bio paths render empty. Benchmark Company (Adam Friedman, ER associate) — 403 on release and bio. Cramer Rosenthal McGlynn — clean roster (Barton 2026, Shinn 2025, Newkirk 2021) but the contact page puts the firm in Stamford, CT → outside the NJ/NY gate. Clinton Investment Management — Stamford, same. Drexel Hamilton — only junior is DCM, not a desk; skipped as a weak fit. Sidoti — the two-analyst release is dated April 2023 and both are MBA lateral hires, not the band. NY Fed research analysts — house already open via `will-aarons.md`/`beck-pierce.md`. No Auctus / Alt. Ego / college candidate cleared a sharp-fit bar this pass; none was padded in. Dedupe against 149 contacts and `areas/network/alumni/` — no collisions; Fordham's Gabelli Center (`paul-johnson.md`) is a different house from GAMCO.
 
----
+* * *
 
 ## 3. New drafts — 3, verbatim, all written into the contact files
 
@@ -105,7 +105,7 @@ Every seat below is quoted verbatim from a page retrieved today. Two are `blocke
 
 **Lane spacing check:** s-and-t already has cold touches queued 09-03 (×2), 09-05, 09-08 (×4). The three new ones sit on 09-04, 09-09, 09-10 — no shared day, and no shared circuit with any queued message (`les-00007`): Belle Haven, Gabelli and Hamlin appear nowhere else in the CRM.
 
----
+* * *
 
 ## 4. Send order for today, and the week
 
@@ -125,12 +125,12 @@ Every seat below is quoted verbatim from a page retrieved today. Two are `blocke
 
 Sendable now with a ready draft and no prerequisite: **13** (six above + the seven from 09-01). Fai Nur becomes sendable 09-03.
 
----
+* * *
 
 ## 5. Files written this pass
 
 New: `areas/network/contacts/andres-falcon-gimenez.md`, `kevin-beneventine.md`, `ryuta-makino.md`, `michael-burgio.md`, `matthew-burns.md`. Edited (changelog line in each): `chris-droussiotis.md` (relative chase trigger), `gabino-roche.md` (286-character count), `tendai-ndoro.md` (consolidated send block), `dorothy-lee.md` (09-02 re-check), `emily-wood.md` (09-02 seat note). Plus this brief and `areas/network/state.md`.
 
----
+* * *
 
 Kenneth sends every message above by hand. Nothing was sent, queued, scheduled or automated on any channel; no LinkedIn action of any kind was taken; no email address was guessed or pattern-built — the one address used (Makino) is printed on his own firm page. `compass.md`, `memory.md`, `decisions/` untouched.

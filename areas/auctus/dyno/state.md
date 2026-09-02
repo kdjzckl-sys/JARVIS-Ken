@@ -7,3 +7,4 @@ agen | slug: context-from-jarviswikirawagentsrolls2026-07-05
 - 2026-08-16 22:29 | Outreach-draft timing miss: 22-24 new permit-sweep leads landed in deals.json on | slug: outreach-draft-timing-miss-22-24-new-permit-swee
 - 2026-08-22 10:41 | Route the 08-19/08-20 new contacts through outbound. These 10+ leads were contac | slug: route-the-08-1908-20-new-contacts-through-outbou
 - 2026-08-29 05:20 | Route 37 new BMW-verified leads from two batches through verification and fan ou | slug: route-37-new-bmw-verified-leads-from-two-batches
+- 2026-09-02 14:05 | Route the 25 BMW-verified NJ title and settlement leads that landed in deals.jso | slug: route-the-25-bmw-verified-nj-title-and-settlemen
