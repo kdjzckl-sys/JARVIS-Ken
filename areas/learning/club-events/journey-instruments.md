@@ -14,7 +14,11 @@ There are two instruments, not one, and they are joined by email address:
 
 ## Why this isn't a satisfaction survey
 
-The room caps at ~60. Dillman's formula says a ±3%/95% estimate would need **55 of 60 responses** (`ce-0031`). You will not get that, so the mean is decorative.
+**Seat counts confirmed 2026-09-02: 50 student seats, 20 of them Seton Hall.**
+
+Dillman's formula puts a ±3%/95% estimate on a 60-person population at **55 responses**, and on SHU's 20 at **19 of 20** (`ce-0031`). You will not get either, so the mean is decorative.
+
+**The threshold you can actually hit is 12 of 20** — Dillman's liberal condition for a population of 20. That is enough to say something directional about Seton Hall students, which is the cohort Kenneth is accountable for. Everything below is built to clear that number, and it is why in-room administration stops being a nice-to-have: email-only would land SHU around four or five responses, below the level at which the instrument says anything at all.
 
 Worse, the mean is pre-broken. Across 25,000+ course surveys, **72% of students pick a 4 or 5** on a 1–5 scale (`ce-0044`). This room stacks three more inflators on top of that base rate: **selection** (they applied and were chosen, so they are pre-committed to valuing it), **gratitude** (free breakfast at Ludlow House, given not sold), and **in-group loyalty** (their own club threw it). Non-response bias runs the same way — the students who skip the survey are disproportionately the ones who got nothing.
 
@@ -125,7 +129,7 @@ FERPA governs records held by the *institution* and doesn't bind a student org's
 
 ## What happens after the form (this is where the attendance is won)
 
-**Overbook.** Free events no-show at ~28% median vs ~17% paid, across 860+ events with linked registration and check-in data (`ce-0030`). **If the allocation is N seats, accept ≈ 1.3 × N.** This is the cheapest single intervention available and it costs nothing.
+**Overbook.** Free events no-show at ~28% median vs ~17% paid, across 860+ events with linked registration and check-in data (`ce-0030`). **SHU's allocation is 20, so accept 26.** Cheapest single intervention available, costs nothing.
 
 > ⚠ Single-vendor number. No peer-reviewed free-vs-paid event benchmark exists — I looked. Treat 28% as a working estimate, not a fact.
 
@@ -200,12 +204,15 @@ The four options are the four actual segments of the run of show. This is the hi
 
 ---
 
-**Q3 — Pairing quality. The one controllable variable.**
+**Q3 — Airtime. Rewritten 09-02 once the numbers arrived.**
 
-> How well matched were you to the person you were paired with?
-> ○ Not really my world ○ Somewhat ○ Well matched ○ Very well matched ○ Couldn't have been better
+> During the paired conversation, how much of it was actually yours?
+> ○ I never really got to speak ○ I asked one question ○ I got a few minutes
+> ○ A real back-and-forth ○ It felt like a one-on-one
 
-45 minutes of a 2-hour program is the pairing. Cross this against the field-of-interest answers from the application and you learn whether your matching logic works — which is the single most reusable thing this event can teach you.
+50 students against roughly 10 guests is about **5:1**, not the 1:1 that "paired" and "intimate conversations" imply. At that ratio the failure mode is not a bad match — it is a student who sat at a table for 45 minutes and never spoke. That is invisible to a satisfaction score, fatal to the event's promise, and fixable next time with smaller tables or a structured go-around.
+
+Match quality does not need its own slot: cross Q6 against the field-of-interest answers from the application and you get it for free. **If the guest count turns out closer to 25, put match quality back here instead.**
 
 ---
 
@@ -282,9 +289,10 @@ Identical wording to the application. This is the only item in either instrument
 **Q10 — Identity, last.**
 
 > Your email `[so we can follow up on the person you named above]`
+> Your school `[select]`
 > Class year `[select]`
 
-Demographics and background go at the end (`ce-0038`). Email is the join key to the application record and the addressee for the 30-day audit — and saying *why* you want it is what makes people give it.
+Demographics go at the end (`ce-0038`). **School is here because the room is 50 students from several schools and only 20 are Seton Hall's** — without it you cannot separate the cohort that has a reachable response threshold. Email is the join key to the application record and the addressee for the 30-day audit; saying *why* you want it is what makes people give it.
 
 ---
 
@@ -316,14 +324,12 @@ One question, sent Wednesday 2026-10-14, to everyone who answered Q4:
 
 # What's blocking
 
-**1. The seat integer is still unknown, and it now blocks two separate high-evidence levers.**
+**1. RESOLVED 2026-09-02 — the seat integer is 50 students, 20 Seton Hall.** `ce-0008` closed. Both levers it gated are now live:
 
-`ce-0008` flagged this on 08-30 as a copy problem. It's worse than that now:
+- `ce-0026` — write the specific version: *"There are only 20 Seton Hall seats. If you don't show, that seat goes empty."* Do not soften it to the general form, which measured 9.9% against 8.4%.
+- `ce-0030` — accept **26** for 20 seats.
 
-- `ce-0026` — the specific-cost message ("there are only **N** student seats; if you don't show, that seat goes empty") cut no-shows **11.1% → 8.4%** across two RCTs (~20k participants). The *general* version of the same message only reached 9.9%. **The specificity is the active ingredient**, and it needs a real number.
-- `ce-0030` — the overbooking calculation is `1.3 × N`. Without N there's no accept count.
-
-Applications close in **5 days**. This is the highest-priority unknown in the whole build.
+**1b. NEW, and now the live question: the guest ratio.** 50 students against roughly 10 guests is ~5:1. Confirm the guest count before the 14th. If it is materially higher than 10, Q3 should revert to measuring match quality rather than airtime.
 
 **2. The guest roster.** The pairing questions (9–10) are only worth asking if someone maps the answers onto actual confirmed guests. Confirmed so far: John Gaiters opening. If the roster isn't set before applications close, the pairing data gets collected and then discarded — which is the worst outcome, because it costs applicants effort for nothing (`ce-0023`).
 

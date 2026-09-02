@@ -2,7 +2,7 @@
 source_id: 2026-09-02-h3-world-turning-language-understanding-into-world-control
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-09-02-h3-world-turning-language-understanding-into-world-control.md
 queued: 2026-09-02 08:16:16
-status: pending
+status: ingested
 ---
 
 # Brief: H3-World — Language-Based Interactive Video Control

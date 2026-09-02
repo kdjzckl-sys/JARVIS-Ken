@@ -4,6 +4,18 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-09-02] ingest | Retrieved but not ranked: surface-form bias in structural retrieval (arXiv:2609.01556)
+
+- New source page: `pages/sources/2026-09-02-retrieved-but-not-ranked-surface-form-bias-in-structural-ret.md`
+- New concept page: `pages/concepts/surface-form-bias.md` — embedding retrieval ranking failure; correct item in candidate set but outranked by lexically similar structurally wrong item; Hit@1=0.0% at heaviest math disguise tier; below hypergeometric chance in adversarial trajectory retrieval; LLM reranker fix: 5–63% (math) / 43–76% (trajectories); downstream oracle≈bad-retrieval null result (McNemar p=0.678); Auctus delivery surface #48; paper #122
+- Updated: `pages/concepts/retrieval-trap.md` — second mechanism section added (surface-form bias, arXiv:2609.01556); source added to frontmatter; last_updated 2026-09-02
+- Updated: `pages/concepts/conversational-memory.md` — 15th axis section added (surface-form ranking failure); source added to frontmatter; last_updated 2026-09-02
+- Updated: `pages/concepts/eval-safety-gap.md` — 18th source added to frontmatter; last_updated 2026-09-02
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; delivery surface #48 comment prepended; last_updated 2026-09-02
+- Updated: `pages/entities/jarvis.md` — source added to frontmatter; last_updated 2026-09-02
+- Updated: `index.md` — new source row (Sources); new concept row [[surface-form-bias]] (Concepts); [[retrieval-trap]] updated to 2 sources
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity) + [[jarvis]] ✓ (entity); [[surface-form-bias]] → [[auctus-systems-and-ops]] ✓ + [[jarvis]] ✓; reverse links on [[auctus-systems-and-ops]] ✓ and [[jarvis]] ✓; no orphans
+
 ## [2026-09-02] ingest | H3-World: Turning Language Understanding into World Control (arXiv:2609.01560)
 
 - New source page: `pages/sources/2026-09-02-h3-world-turning-language-understanding-into-world-control.md`

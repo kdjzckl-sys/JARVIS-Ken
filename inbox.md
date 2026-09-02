@@ -176,3 +176,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-09-02 08:07] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-09-02 08:09] clipping ingested (auto): **From Confusion to Clarity: Confusion-Aware Retrieval and Knowledge Injection for Text Classification**
 [2026-09-02 08:14] hunter SKIPPED — daily budget $30 hit (today: $31.1443613)
+- [2026-09-02 08:16] clipping ingested (auto): **H3-World: Turning Language Understanding into World Control**

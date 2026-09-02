@@ -3,10 +3,10 @@ title: Conversational Memory
 type: concept
 created: 2026-06-15
 last_updated: 2026-08-06
-sources: [2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-30-optimization-dynamics-imprint-semantic-specificity-in-contra, 2026-07-14-ragu-a-multi-step-graphrag-engine-with-a-compact-domain-adap, 2026-07-30-ai-assisted-knowledge-access-for-legacy-enterprise-asset-man, 2026-07-30-multimodal-hybrid-retrieval-augmented-generation-for-scienti, 2026-07-30-retrieval-augmented-generation-in-llms-for-mental-health-qua, 2026-07-30-three-sides-of-retrieval-factorial-evidence-for-document-sid, 2026-07-30-when-thinking-before-retrieval-hurts-tracebound-diagnostics, 2026-08-06-contextual-agentic-memory-is-a-memo-not-true-memory, 2026-08-06-memfly-on-the-fly-memory-optimization-via-information-bottle, 2026-08-06-cognifold-always-on-proactive-memory-via-cognitive-folding, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-when-context-misleads-intent-guided-decoding-for-robust-retr, 2026-08-21-the-first-drop-of-ink-nonlinear-impact-of-distracting-inform]
+sources: [2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-30-optimization-dynamics-imprint-semantic-specificity-in-contra, 2026-07-14-ragu-a-multi-step-graphrag-engine-with-a-compact-domain-adap, 2026-07-30-ai-assisted-knowledge-access-for-legacy-enterprise-asset-man, 2026-07-30-multimodal-hybrid-retrieval-augmented-generation-for-scienti, 2026-07-30-retrieval-augmented-generation-in-llms-for-mental-health-qua, 2026-07-30-three-sides-of-retrieval-factorial-evidence-for-document-sid, 2026-07-30-when-thinking-before-retrieval-hurts-tracebound-diagnostics, 2026-08-06-contextual-agentic-memory-is-a-memo-not-true-memory, 2026-08-06-memfly-on-the-fly-memory-optimization-via-information-bottle, 2026-08-06-cognifold-always-on-proactive-memory-via-cognitive-folding, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-when-context-misleads-intent-guided-decoding-for-robust-retr, 2026-08-21-the-first-drop-of-ink-nonlinear-impact-of-distracting-inform, 2026-09-02-retrieved-but-not-ranked-surface-form-bias-in-structural-ret]
 tags: [llm, retrieval, memory, jarvis]
 status: stub
-last_updated: 2026-08-18
+last_updated: 2026-09-02
 ---
 
 # Conversational Memory
@@ -211,6 +211,24 @@ The operative design rule: upstream retrieval precision dominates post-retrieval
 **Application to JARVIS:** JARVIS hybrid recall retrieves wiki source pages as generation context. An outdated or incorrect source page is a hard distractor; the First Drop of Ink effect means even one such page causes an outsized attention hit. The existing ingest guardrails (load-bearing claim audit, contradiction check before updating entity pages, the §4 review workflow) are the production precision mechanisms. If a source page ever passes the guardrails but is later found incorrect, it must be deleted promptly — not just deprioritized — because the attention-capture harm is nonlinear from the first stale page.
 
 **Application to Auctus:** any Auctus RAG client deliverable that proposes post-retrieval filtering as the primary quality gate should be redesigned to prioritize upstream retrieval precision (source curation + high-precision indexing + precision-weighted re-ranking) over filtering. Filtering is only effective via context-length reduction; the attention capture problem cannot be solved after the hard distractor has entered the context window.
+
+## Surface-form ranking failure (2026-09-02-retrieved-but-not-ranked-surface-form-bias-in-structural-ret)
+
+A fifteenth dimension, orthogonal to all fourteen prior axes: **retrieval ranking fails when correct items differ in surface form from the query, even when they are retrieved into the candidate set**. arXiv:2609.01556 evaluates embedding retrieval across two unrelated domains (competition mathematics + embodied-agent trajectories) using a single protocol that deliberately decouples surface form from structural meaning.
+
+**load-bearing** (2026-09-02-retrieved-but-not-ranked-surface-form-bias-in-structural-ret): At the heaviest disguise tier in competition mathematics, strict Hit@1 = 0.0% (95% CI [0.0, 0.0]) for both production embedders, while the correct item sits in the top 10 nearly always. In 95.2–99.8% of misses, the winning item is more lexically similar to the query than the correct answer. In agent trajectory retrieval, all three embedders fall below hypergeometric chance when gold must differ in both object and receptacle from the query. The correct item is retrieved — it simply cannot be ranked first.
+
+LLM reranker recovers 5–63% of the gap in mathematics and 43–76% in trajectories across all 21 judge-domain cells. The lexical reranker's sign (hurts in math where surface variation is adversarial; helps in trajectories where it is incidental) is a domain-level diagnostic before choosing a reranking strategy.
+
+Downstream null result: oracle retrieval was indistinguishable from adversarially bad retrieval (McNemar p = 0.678) in a paired experiment where the solver's accuracy is truncation-dominated (97–100% on finished answers). The null result is solver-architecture-specific — do not generalize to open-ended generation tasks. See [[surface-form-bias]].
+
+**Relationship to all fourteen prior axes:** orthogonal. The prior axes govern: (1) what representation to store (verbatim vs extracted); (2) multi-agent episodic context integrity; (3) embedding norm calibration; (4) multi-hop entity-graph extraction; (5) data-prep semantic enrichment; (6) multimodal ingestion; (7) safety-critical design intent for classification; (8) document-side structural indexing; (9) adaptive KG controller policy; (10) the CLS lookup generalization ceiling; (11) write-side compression; (12) proactive emergent structure; (13) dual-track RL retrieval; (14) generation-step trust arbitration; (14b) hard-distractor nonlinearity. Surface-form bias operates at the *ranking step within the candidate set* — none of the prior fourteen axes address the ranking artifact that arises when correct items use different wording than the query.
+
+**Relationship to retrieval-trap (twelfth axis):** see [[retrieval-trap]]. Surface-form bias is the second mechanism; feasibility-constraint mismatch is the first. They are orthogonal and can co-occur.
+
+**Application to JARVIS:** JARVIS hybrid recall surfaces candidate wiki source pages by embedding similarity. When a query uses different phrasing than a stored source page — e.g., querying "embedding retrieval anchors on tokens" while the source uses "surface-form bias in structural retrieval" — the correct page may be retrieved into the candidate set but ranked below a lexically similar but less relevant page. LLM reranking over the top-K results is the structural fix. Not yet implemented; documented as a candidate upgrade to the ripgrep + fastembed + RRF pipeline. See [[surface-form-bias]].
+
+**Application to Auctus:** any Auctus RAG deliverable with structurally complex domain content (contract clauses, medical protocols, regulatory sections) where different phrasings map to the same legal or clinical structure is in scope. LLM reranker before generation is the validated fix.
 
 ## TODO sources
 
