@@ -4,6 +4,17 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-09-01] ingest | Can Agentic Trading Systems Pay for Their Own Intelligence? (arXiv:2607.10286)
+
+- New source page: `pages/sources/2026-09-01-can-agentic-trading-systems-pay-for-their-own-intelligence.md`
+- New concept stub: `pages/concepts/intelligence-to-profit-conversion.md` — operative viability criterion for LLM trading agents; two orthogonal failure axes (asset selection vs. timing); D51 in agentic-evaluation; fifteenth eval-safety-gap instance; Auctus delivery surface #42; paper #116
+- New entity stub: `pages/entities/tradelens.md` — trace-grounded diagnostic toolkit for intelligence-to-profit conversion; TradeLens; arXiv:2607.10286
+- Updated: `pages/concepts/agentic-evaluation.md` — D51 section added (intelligence-to-profit conversion viability axis; TradeLens; asset selection vs. timing failure taxonomy; scale/frequency/architecture as amplifiers only); source added to frontmatter; last_updated bumped to 2026-09-01
+- Updated: `pages/concepts/eval-safety-gap.md` — fifteenth source added (capability benchmark scores = proxy; intelligence-to-profit conversion = target); new connection entries for [[intelligence-to-profit-conversion]] and founding source
+- Updated: `pages/concepts/financial-ai-auditability.md` — second source added; viability-axis audit section added (Axis 1: determinism/reproducibility; Axis 2: economic viability — two-axis audit framework); last_updated bumped to 2026-09-01
+- Updated: `pages/entities/finance-career.md` — source added to frontmatter; new entry in "Sources fed in so far"; last_updated bumped to 2026-09-01
+- Updated: `index.md` — new source row (Sources); new entity row for [[tradelens]] (Entities); new concept row for [[intelligence-to-profit-conversion]] (Concepts)
+
 ## [2026-09-01] skip | Show HN: Weedout – Safari extension that hides YouTube AI-labeled videos — content-free auto-clip; clipper captured only HN title + "Comments", no article body, no claims, no signal
 
 ## [2026-08-29] ingest | Rethinking the Evaluation of Harness Evolution for Agents (arXiv:2607.12227)
