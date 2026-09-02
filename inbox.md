@@ -184,3 +184,9 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-02 13:26] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-02-markets-midday.md (turns=3, cost=$1.3347)
 [2026-09-02 13:30] autoresearch improved kenny: 16/20 -> 17/20 (2 iters, $1.33)
 [2026-09-02 13:30] aston ran — JARVIS/wiki/raw/agents/aston/2026-09-01-failed-ai-shelfware-nj-re-ib.md (turns=14, cost=$6.5153)
+[2026-09-02T13:36:36] [P0] chairman escalation — jarvis: Hermes Day 36: Midas + Pagani + Rolls all Unknown agent — Alt. Ego content chain fully blocked  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-02-executive-brief.md
+[2026-09-02T13:36:36] [P0] chairman escalation — jarvis: Model pin P0: pin-check 2026-08-31 shows all 16 Hermes seats dead — contradicts 08-30 RESOLVED; run /models probe then /models bench  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-02-executive-brief.md
+[2026-09-02T13:36:36] [P1] chairman escalation — auctus: EFK Group meeting TODAY 1pm — only deal past contacted stage, first discovery meeting in 10+ weeks; be prepped on Keel pitch  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-02-executive-brief.md
+[2026-09-02T13:36:36] [P1] chairman escalation — auctus: BMW 09-01 same-day signals decaying: North Star (732-589-7250 x101), Mega Title (732-242-9835), Title Protection Group (732-576-3120), CB Title (973-921-0990 x240)  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-02-executive-brief.md
+[2026-09-02T13:36:36] [P1] chairman escalation — auctus: Aston failed-AI/shelfware Angle 1 ready to post — no prereqs, paste at brief §Angle1, post before 1pm EFK meeting  Brief: JARVIS/wiki/raw/agents/aston/2026-09-01-failed-ai-shelfware-nj-re-ib.md
+[2026-09-02T13:36:36] [P1] chairman escalation — auctus: BHS Woodhold 13d stale — Richard Woodhold 551-655-4130, first named-pain candidate in 10+ weeks, call today or lead goes cold  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-02-executive-brief.md
