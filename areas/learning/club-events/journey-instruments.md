@@ -14,11 +14,14 @@ There are two instruments, not one, and they are joined by email address:
 
 ## Why this isn't a satisfaction survey
 
-**Seat counts confirmed 2026-09-02: 50 student seats, 20 of them Seton Hall.**
+**Seat counts confirmed 2026-09-02: the room caps at 50 total, 20 of them Seton Hall.**
+(The program PDF still says "Approximately 60 Guests" — stale, fix it.)
 
-Dillman's formula puts a ±3%/95% estimate on a 60-person population at **55 responses**, and on SHU's 20 at **19 of 20** (`ce-0031`). You will not get either, so the mean is decorative.
+Dillman's formula puts a ±3%/95% estimate on a population of 20 at **19 of 20 responses** (`ce-0031`). You will not get that, so the mean is decorative.
 
-**The threshold you can actually hit is 12 of 20** — Dillman's liberal condition for a population of 20. That is enough to say something directional about Seton Hall students, which is the cohort Kenneth is accountable for. Everything below is built to clear that number, and it is why in-room administration stops being a nice-to-have: email-only would land SHU around four or five responses, below the level at which the instrument says anything at all.
+**The threshold you can actually hit is 12 of 20** — Dillman's liberal condition for a population of 20, and enough to say something directional about Seton Hall students, the cohort Kenneth is accountable for. Everything below is built to clear it. Note how thin the margin is at this size: 15% of 20 is three responses, and three responses is an anecdote.
+
+**Plan against the 20, not the room.** The other 30 chairs hold other-school students, the guests themselves, and staff — a mix Kenneth doesn't control and mostly won't survey. Survey every student present (the other schools' answers are free and widen the base), but the number to chase is 12 of 20.
 
 Worse, the mean is pre-broken. Across 25,000+ course surveys, **72% of students pick a 4 or 5** on a 1–5 scale (`ce-0044`). This room stacks three more inflators on top of that base rate: **selection** (they applied and were chosen, so they are pre-committed to valuing it), **gratitude** (free breakfast at Ludlow House, given not sold), and **in-group loyalty** (their own club threw it). Non-response bias runs the same way — the students who skip the survey are disproportionately the ones who got nothing.
 
@@ -204,15 +207,15 @@ The four options are the four actual segments of the run of show. This is the hi
 
 ---
 
-**Q3 — Airtime. Rewritten 09-02 once the numbers arrived.**
+**Q3 — Airtime, not match quality. It holds at any ratio.**
 
 > During the paired conversation, how much of it was actually yours?
 > ○ I never really got to speak ○ I asked one question ○ I got a few minutes
 > ○ A real back-and-forth ○ It felt like a one-on-one
 
-50 students against roughly 10 guests is about **5:1**, not the 1:1 that "paired" and "intimate conversations" imply. At that ratio the failure mode is not a bad match — it is a student who sat at a table for 45 minutes and never spoke. That is invisible to a satisfaction score, fatal to the event's promise, and fixable next time with smaller tables or a structured go-around.
+If several students share a guest, the failure is the one who sat there 45 minutes and never spoke. If it is genuinely one-on-one, the failure is a senior person who monologued. Same defect either way, invisible to a satisfaction score either way, and fixable either way with smaller tables or a structured go-around. This is why the item survives not knowing the student/guest split.
 
-Match quality does not need its own slot: cross Q6 against the field-of-interest answers from the application and you get it for free. **If the guest count turns out closer to 25, put match quality back here instead.**
+Match quality does not need its own slot: cross Q6 against the field-of-interest answers from the application and you recover it for free.
 
 ---
 
@@ -329,7 +332,7 @@ One question, sent Wednesday 2026-10-14, to everyone who answered Q4:
 - `ce-0026` — write the specific version: *"There are only 20 Seton Hall seats. If you don't show, that seat goes empty."* Do not soften it to the general form, which measured 9.9% against 8.4%.
 - `ce-0030` — accept **26** for 20 seats.
 
-**1b. NEW, and now the live question: the guest ratio.** 50 students against roughly 10 guests is ~5:1. Confirm the guest count before the 14th. If it is materially higher than 10, Q3 should revert to measuring match quality rather than airtime.
+**1b. NEW, and now the live question: how the 50 splits between students and guests.** Nobody has stated it. That one number sets the pairing ratio, and the pairing is 45 minutes of a two-hour program. It does not change Q3 — airtime is the failure mode at any ratio — but it sets the seating plan and decides whether "intimate conversations" is a description or a hope.
 
 **2. The guest roster.** The pairing questions (9–10) are only worth asking if someone maps the answers onto actual confirmed guests. Confirmed so far: John Gaiters opening. If the roster isn't set before applications close, the pairing data gets collected and then discarded — which is the worst outcome, because it costs applicants effort for nothing (`ce-0023`).
 
