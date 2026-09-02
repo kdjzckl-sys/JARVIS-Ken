@@ -135,7 +135,7 @@ parse.
   middle-market targets** via CIMs, P&Ls and full financial statements; **advanced 70+ to
   pre-LOI.**
 - **Founder, Auctus Systems & Ops** — architected and shipped a multi-agent sourcing,
-  verification and routing pipeline on Next.js, Node and Postgres; **860+ verified targets, 169
+  verification and routing pipeline on Next.js, Node and Postgres; **970+ verified targets, 169
   into active outreach.** Built a **deterministic evidence gate** and an **intent layer that
   ranks on observed signals rather than static attributes.**
 - **Staff Writer, Stillman Exchange** — publish equity and macro research on market-moving

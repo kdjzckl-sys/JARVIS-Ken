@@ -114,7 +114,7 @@ form is open** rather than pasting blind.
 
 ### What he should ask for
 
-**Alt. Ego, not Auctus.** Auctus is a consultancy with a paying client and a retainer model —
+**Alt. Ego, not Auctus.** Auctus is a consultancy with a retainer model and a live pipeline —
 it is a business, and EV does not fund businesses that already have a revenue mechanism. **Alt.
 Ego is the emergent venture**: a consumer identity-intelligence platform, pre-beta, with no
 revenue and no outside capital, built by one person. That is the shape EV funds. And EV states
@@ -149,9 +149,8 @@ revenue and no outside capital, built by one person. That is the shape EV funds.
 > **What I've already shipped, because I'd rather be judged on that than on a plan.** I also run
 > Auctus Systems & Ops, an AI implementation consultancy for NJ/NY small and mid-market
 > businesses. I architected and shipped its outbound system end to end on Next.js, Node and
-> Postgres — a multi-agent sourcing, verification and routing pipeline that has produced 860+
-> verified targets and moved 169 into active outreach, and closed its first paying client out of
-> a pipeline I built in-house. The part I'd point at is the deterministic evidence gate I had to
+> Postgres — a multi-agent sourcing, verification and routing pipeline that has produced 970+
+> verified targets and moved 210+ into active outreach, all out of a pipeline I built in-house. The part I'd point at is the deterministic evidence gate I had to
 > put in front of the agents: nothing gets contacted unless a specific, checkable piece of
 > evidence exists for it. I built that because the agents were confidently wrong at a rate I
 > couldn't catch by reading their output. That is the same problem Alt. Ego has, pointed at a

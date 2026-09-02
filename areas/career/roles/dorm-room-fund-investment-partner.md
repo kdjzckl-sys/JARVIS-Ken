@@ -123,10 +123,10 @@ supports. All three are gone. **Read the version below, not any earlier one.**
   ideas to the investment committee**; authored the thesis behind a **200-share allocation to
   Merck & Co.**
 - **Founder, Auctus Systems & Ops** — AI implementation consultancy for NJ/NY small and
-  mid-market businesses, sold on a fixed build fee plus a monthly retainer; **closed the first
-  paying client out of a pipeline built entirely in-house.** Architected and shipped the
-  outbound system on Next.js, Node and Postgres — **860+ verified targets, 169 moved into
-  active outreach.**
+  mid-market businesses, sold on a fixed build fee plus a monthly retainer; **shipped eight working systems** — an M&A deal-origination platform, a real-estate
+  distress-scoring engine, a client portal with Stripe billing — on Node and Postgres backends.
+  Architected and shipped the outbound system on Next.js, Node and Postgres — **970+ verified
+  targets, 210+ moved into active outreach.**
 - **Point72 Case Study (Oct 2025)** — built a three-statement model, DCF and comparable company
   analysis on Li Auto Inc. in a four-person team; delivered a Buy-rated pitch grounded in
   valuation, sensitivity and risk/reward analysis.
@@ -178,9 +178,9 @@ supports. All three are gone. **Read the version below, not any earlier one.**
 **Tell us about your network — what founders do you know?**
 > Straight answer, because I think the dressed-up version is obvious: my network is operators,
 > not student founders. Auctus sells AI implementation into NJ/NY small and mid-market
-> businesses — I built that pipeline to 860+ verified targets and closed its first paying client
-> out of it. At WOW Brand I grew the verified pool of New York small-business owners from 61 to
-> over 960, each with a named owner and a direct line. That's a genuine, working map of the
+> businesses — I built that pipeline to 970+ verified targets and have carried self-sourced leads
+> through discovery calls and proposals — no close yet, and I say so. At WOW Brand I grew the verified pool of New York small-business owners from 61 to
+> over 1,100, each with a named owner and a direct line. That's a genuine, working map of the
 > NY/NJ owner-operator base, and it's worth something concrete to a portfolio company trying to
 > sell into that market. It is not a student-founder network and I'm not going to call it one.
 > What I'd do about it is the reason I'm applying rather than asking to help from a distance:
@@ -208,8 +208,7 @@ supports. All three are gone. **Read the version below, not any earlier one.**
 **What's a trend you think is underpriced right now?**
 > The consensus answer is "wrappers have no moat, own the data," so I'll give you the one I
 > actually hold, which comes from selling this stuff rather than reading about it: **AI
-> deployment is a services business being underwritten as a software business.** Every
-> implementation I've done for a paying client took weeks of work that will never be
+> deployment is a services business being underwritten as a software business.** Every implementation I've scoped for an operator took weeks of work that will never be
 > productized, because the mess lives in the customer's own data and process, not in the model.
 > Investors keep treating that services drag as an early-stage artifact that disappears at
 > scale. For the operations layer I don't think it does — and the winners will be the ones who

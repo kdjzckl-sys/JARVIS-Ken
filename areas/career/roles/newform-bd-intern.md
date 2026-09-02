@@ -36,7 +36,7 @@ No class-year gate, no degree gate, no work-authorization language: the requirem
 skills-only. New York City.
 
 **The tooling line is the tell:** the posting names **Apollo and HubSpot**, which is the outbound
-stack he already operates — 860+ verified targets at Auctus, 61 → 960+ verified owners at WOW
+stack he already operates — 970+ verified targets at Auctus, 61 → 1,100+ verified owners at WOW
 Brand. And the work is described as *"embedded in real deals with billion-dollar companies"*,
 with clients named including Kalshi and ElevenLabs.
 

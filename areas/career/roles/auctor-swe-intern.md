@@ -67,7 +67,7 @@ No ask generated; extro is 23 drafts deep unsent.
 ### Resume bullets — use as-is
 
 - **Founder, Auctus Systems & Ops** — AI consulting practice implementing AI infrastructure into
-  small and mid-market operations. Ship production AI systems for paying clients; built the
+  small and mid-market operations. Ship production AI systems for real operators; built the
   entire sourcing, qualification and delivery stack myself.
 - **Founder, Alt. Ego** — identity-intelligence platform built end to end in **Next.js,
   TypeScript, Node and Supabase**, with Python services and LLM-backed analysis behind it.
@@ -126,7 +126,7 @@ No ask generated; extro is 23 drafts deep unsent.
 > Both are primary. Alt. Ego is TypeScript and Next.js throughout with Python services behind it,
 > and the Auctus tooling is built on the same base. I work in Node on the server and
 > Supabase/Postgres for data and auth. I've shipped and maintained these in production for real
-> users and paying clients, not just in coursework.
+> real users, not just in coursework.
 
 **What's your experience with LLMs and vector databases?**
 > Applied rather than academic. I've built retrieval-backed LLM features into Alt. Ego and into

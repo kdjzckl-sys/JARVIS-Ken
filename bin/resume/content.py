@@ -4,10 +4,9 @@ Kenneth's prior resume. Nothing invented.
 # Pipeline floors re-counted 2026-09-02: deals.json 972 bmw-lane verified / 214 past `sourced`
 # (67 `enterprise:` rows excluded); wow-brand/leads.csv 1,109. The page shows floors
 # (970+ / 210+ / 1,100+). Re-count before every regeneration; these drift weekly.
-# STANTON: deals.json flipped stanton-company-realtors won -> lost on 2026-09-01 ("via /pipeline
-# board", not the rename bug -- lost was never a prior stage). The "closed the first paying client"
-# line on every AUCTUS_B list rests on Kenneth's 08-24 won confirmation; the portal shows no card
-# ever charged. Kenneth's call whether the line stands, softens to "signed", or comes off."""
+# STANTON: won -> lost on 2026-09-01. Kenneth, 2026-09-02: "Stanton is lost, I didn't sign my first
+# client yet." No client has ever been signed or charged. The closed-client line is OFF every
+# AUCTUS_B list; see the note above AUCTUS_B for what replaced it and why."""
 
 NAME = "Kenneth Lionel"
 CONTACT = "Hoboken, NJ  |  917-703-1115  |  lionelke@shu.edu  |  linkedin.com/in/kenneth-lionel73"
@@ -20,26 +19,44 @@ EDU = dict(
 )
 
 AUCTUS = dict(left="Auctus Systems & Ops  |  Hoboken, NJ", right="Jan 2026 – Present", sub="Founder")
+# 2026-09-02, Kenneth: "Stanton is lost, I didn't sign my first client yet." The closed-client
+# line came OFF every list. What replaced it is the software portfolio, which is the stronger
+# founder evidence anyway and is countable in the repos rather than in a stage field:
+#   Alt. Ego (52 commits) · PropSignal (74+25) · Wall Street OS (56) · Auctus client portal (17,
+#   live, Stripe live) · Rev Engine / saas-lead-gen-enterprise (35) · WOW cockpit + wow-sales (12)
+#   · JARVIS (1,331 commits: cockpit, voice orchestrator, agent fleet) · Auctus site (live)
+# = EIGHT shipped systems. Kenneth said "7-10"; eight is the count with a deployed surface or
+# real commit history (keel at 2 commits and the un-committed OpalEnergy-Solar folder are NOT
+# counted). "Embedding retrieval" is real in exactly one place -- jarvis_voice/hybrid_retriever.py
+# (keyword + embeddings fused by RRF) -- so it is claimed once, on the tech list, and never as a
+# "vector database." Industries named are the ones with software or research behind them (M&A:
+# Wall Street OS + Acquisition Network; real estate: PropSignal + the Auctus pipeline; capital
+# markets: the /markets terminal + Hall Street Fund; consumer: Alt. Ego). "Electric" was in
+# Kenneth's list but the only trace is an un-committed solar repo, so it stays off the page.
+# "10+ industries" = 10 Mercedes gap-analysis briefs + 42 BMW vertical briefs in the wiki.
+# Discovery calls are real (Stanton, BHS, EFK reached proposal/meeting) but few, so they are
+# named, never counted. No client is claimed anywhere -- "for operators across ..." describes
+# who the work is built for, not who has paid.
 AUCTUS_B = {
  "full": [
-  "Founded an AI implementation consultancy for NJ/NY small and mid-market businesses, sold on a fixed build fee plus a monthly retainer; closed the first paying client out of a pipeline built entirely in-house.",
+  "Founded an AI implementation consultancy building custom software, automations, and agent systems for operators across M&A, real estate, capital markets, and consumer products, sold on a build fee plus a monthly retainer.",
   "Built the outbound engine end to end — sourcing, decision-maker verification, and multi-channel outreach — producing 970+ verified NJ/NY targets and advancing 210+ into active outreach.",
-  "Design LLM-assisted workflows that structure unstructured operating data and shorten decision cycles, layering onto the systems clients already run rather than replacing them.",
+  "Shipped eight working systems — an M&A deal-origination platform, a real-estate distress-scoring engine, a client portal with Stripe billing — on Node and Postgres backends, scoped from gap research across 10+ industries and discovery calls with owner-operators.",
  ],
  "short": [
-  "Founded an AI implementation consultancy for NJ/NY small and mid-market businesses; closed the first paying client from a self-built pipeline of 970+ verified targets.",
-  "Design LLM-assisted workflows that structure unstructured operating data and shorten client decision cycles.",
+  "Founded an AI implementation consultancy building custom software, automations, and agent systems for operators across M&A, real estate, capital markets, and consumer products; built a 970+ target outbound pipeline in-house.",
+  "Shipped eight working systems — deal origination, distress scoring, a client portal with Stripe billing — on Node and Postgres backends, scoped from gap research across 10+ industries.",
  ],
  "sales": [
-  "Founded an AI implementation consultancy for NJ/NY small and mid-market businesses, sold on a fixed build fee plus a monthly retainer; carried the first engagement from self-sourced lead to signed client.",
+  "Founded an AI implementation consultancy building custom software, automations, and agent systems for operators across M&A, real estate, capital markets, and consumer products, sold on a fixed build fee plus a monthly retainer.",
   "Built the outbound engine end to end — sourcing, decision-maker verification, and multi-channel outreach — producing 970+ verified NJ/NY targets and advancing 210+ into active outreach.",
-  "Own positioning, pricing, and the outreach copy behind the pipeline: cold email sequences and call scripts built off researched detail about the business, not a template.",
+  "Own every stage of the sale — positioning, pricing, cold email sequences and call scripts built off researched detail about the business, discovery calls, and proposals — and have carried self-sourced leads through to proposal.",
  ],
  "tech": [
-  "Founded an AI implementation consultancy for NJ/NY small and mid-market businesses, sold on a fixed build fee plus a monthly retainer; closed the first paying client out of a pipeline built entirely in-house.",
+  "Founded an AI implementation consultancy building custom software, automations, and agent systems for operators across M&A, real estate, capital markets, and consumer products, sold on a build fee plus a monthly retainer.",
   "Architected and shipped the outbound system on Next.js, Node, and Postgres — a multi-agent sourcing, verification, and routing pipeline that has produced 970+ verified targets and moved 210+ into active outreach.",
   "Built a deterministic evidence gate that scores and filters every lead before it can be contacted, plus an intent layer that ranks the pipeline on observed buying signals rather than static firmographics.",
-  "Design LLM-assisted workflows that structure unstructured operating data and shorten decision cycles, layering onto the systems clients already run.",
+  "Shipped eight working systems to date — an M&A deal-origination platform, a real-estate distress-scoring engine, a client portal with Stripe billing, and an agent-orchestration layer with hybrid keyword and embedding retrieval — on Node, Python, and Postgres backends.",
  ],
 }
 

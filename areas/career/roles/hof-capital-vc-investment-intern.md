@@ -107,9 +107,8 @@ https://www.workstream.us/j/b3ae1199/hof-capital/new-york-27646/venture-capital-
 **Reviewed 2026-08-31.** The previous version of this packet made three claims the resume does
 not support and they are gone: *"Direct field sales, WOW — carried a quota door to door"*
 (his resume says **Business Development Intern — Outbound**), *"Python services running the LLM
-and retrieval layer"* and *"Built the agent and retrieval layers myself"* (**no retrieval layer
-appears anywhere in his record**), and *"ship production AI systems for paying **clients**"*
-(**one** paying client, singular).
+and retrieval layer"* and *"Built the agent and retrieval layers myself"* (no retrieval layer was on his record then; since 2026-09-02 the AI FOUNDER resume carries hybrid keyword + embedding retrieval, evidenced in `jarvis-voice/jarvis_voice/hybrid_retriever.py`), and *"ship production AI systems for paying **clients**"*
+(**no** paying client — the first deal reached proposal and was lost; the resume now says so).
 
 > ### THE FORM'S ACTUAL FIELDS — captured first-party this pass, so you can pre-load them
 > name / email / phone · **location preference (NY HQ or Remote)** · **hours and days per week
@@ -137,8 +136,8 @@ appears anywhere in his record**), and *"ship production AI systems for paying *
 - **Founder, Auctus Systems & Ops** — AI implementation consultancy for NJ/NY small and
   mid-market businesses. **Architected and shipped the outbound system on Next.js, Node and
   Postgres** — a multi-agent sourcing, verification and routing pipeline that has produced
-  **860+ verified targets and moved 169 into active outreach**; closed the first paying client
-  out of a pipeline built entirely in-house.
+  **970+ verified targets and moved 210+ into active outreach**; shipped eight working systems on Node and Postgres behind a pipeline built entirely
+  in-house.
 - **Built a deterministic evidence gate** that scores and filters every lead before contact,
   plus an **intent layer ranking the pipeline on observed buying signals** rather than static
   firmographics.
@@ -160,7 +159,7 @@ appears anywhere in his record**), and *"ship production AI systems for paying *
 >
 > On building: I architected and shipped the outbound system behind Auctus, my AI consulting
 > practice — a multi-agent sourcing, verification and routing pipeline on Next.js, Node and
-> Postgres. It's produced 860+ verified targets and moved 169 into active outreach. The part worth mentioning in a diligence context is what I had to
+> Postgres. It's produced 970+ verified targets and moved 210+ into active outreach. The part worth mentioning in a diligence context is what I had to
 > build in front of it: a deterministic evidence gate, because the agents produced plausible
 > output that was wrong at a rate I couldn't catch by reading it. That experience is most of
 > what I'd bring to a technical diligence conversation — I know which demos are load-bearing.
@@ -180,7 +179,7 @@ appears anywhere in his record**), and *"ship production AI systems for paying *
 
 **"What nascent market opportunity are you most excited about?"** *(their actual field)*
 > The services layer under enterprise AI, and specifically the fact that it isn't going away.
-> Every implementation I've done for a paying client took weeks of work that will never be
+> Every implementation I've scoped for an operator took weeks of work that will never be
 > productized, because the mess lives in the customer's data and process rather than in the
 > model. The market is currently underwriting that as an early-stage artifact that disappears
 > at scale. I don't think it does for the operations layer — which means there's a real
@@ -192,8 +191,8 @@ appears anywhere in his record**), and *"ship production AI systems for paying *
 > the tell for whether the tooling is actually generalizing.
 
 **"Tell us about an accomplishment you're proud of."** *(their actual field)*
-> Getting Auctus from an idea to a paying client without outside help or a co-founder. The
-> part I'd point at isn't the close, it's what it took to get a list worth calling. I had to
+> Getting Auctus from an idea to eight shipped systems and a live pipeline without outside help
+> or a co-founder. The part I'd point at is what it took to get a list worth calling. I had to
 > stop trying to prompt my
 > way out of a problem. The agents in my sourcing pipeline were producing output that read
 > perfectly and was wrong often enough to be dangerous, and I spent too long trying to fix it

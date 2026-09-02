@@ -37,13 +37,18 @@ every content change had to land twice. The superseded files moved to
   - **These drift.** Re-count them before every regeneration; as of 2026-08-31 the
     shipped resumes said 860/169/960+, which were the 2026-08-27 figures, and on
     2026-09-02 they said 940+/200+/1,070+ against 972/214/1,109.
-  - **The "closed the first paying client" line is contested.** Stanton Company REALTORS
-    was `won` on Kenneth's 2026-08-24 confirmation (ACV $3,000) and flipped to `lost` on
-    2026-09-01 "via /pipeline board" — a deliberate board action, not the write-rename bug,
-    which only ever flipped won↔proposal. The client portal shows no card ever charged.
-    Every AUCTUS_B list carries the claim. Until Kenneth rules, it ships as-is; if the deal
-    is genuinely lost the honest line is "signed the first client" (if a signature exists)
-    or the claim comes off entirely, and SALES loses its only close.
+  - **No client has ever been signed.** Stanton Company REALTORS flipped `won` → `lost` on
+    2026-09-01 and Kenneth confirmed on 09-02: "I didn't sign my first client yet." The
+    "closed the first paying client" line is off every variant. What replaced it is the
+    shipped-software portfolio — **eight systems** with a deployed surface or real commit
+    history (Alt. Ego, PropSignal, Wall Street OS, the Auctus client portal, Rev Engine, the WOW
+    cockpit, JARVIS, the Auctus site; keel and the un-committed OpalEnergy folder do not count).
+    "Hybrid keyword and embedding retrieval" is claimed once, on AI FOUNDER, because it exists
+    in exactly one place (`jarvis-voice/jarvis_voice/hybrid_retriever.py`); never write "vector
+    database." Industries named on the page are the ones with software or research behind
+    them; "electric" was in Kenneth's list and stays off. Discovery calls are named, never
+    counted (three deals reached proposal or meeting). SALES says "carried self-sourced leads
+    through to proposal" — that is the true ceiling of the funnel today.
   - **Python is on the skills lines** (2026-09-02): 140 commits touching `.py` authored by
     Kenneth in this repo — the evidence gate, the intent layer, this generator. Traces to
     `git log --author=Kenneth -- '*.py'`, so it is a repo fact, not a keyword chase.

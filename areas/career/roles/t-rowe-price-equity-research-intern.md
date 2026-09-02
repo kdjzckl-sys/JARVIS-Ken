@@ -104,7 +104,7 @@ research bullets and the Point72 case study rather than the founder material.
   middle-market targets** via **CIMs, P&Ls and full financial statements**, assessing business
   quality, earnings durability and customer concentration; **advanced 70+ to pre-LOI.**
 - **Founder, Auctus Systems & Ops** — AI implementation consultancy; architected and shipped its
-  outbound system end to end (860+ verified targets, 169 into active outreach).
+  outbound system end to end (970+ verified targets, 210+ into active outreach).
 - **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **GPA
   3.9/4.0**, expected **May 2029.**
 

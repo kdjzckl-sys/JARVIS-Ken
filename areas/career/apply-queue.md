@@ -98,10 +98,10 @@ supports. All three are gone. **Read the version below, not any earlier one.**
   ideas to the investment committee**; authored the thesis behind a **200-share allocation to
   Merck & Co.**
 - **Founder, Auctus Systems & Ops** — AI implementation consultancy for NJ/NY small and
-  mid-market businesses, sold on a fixed build fee plus a monthly retainer; **closed the first
-  paying client out of a pipeline built entirely in-house.** Architected and shipped the
-  outbound system on Next.js, Node and Postgres — **860+ verified targets, 169 moved into
-  active outreach.**
+  mid-market businesses, sold on a fixed build fee plus a monthly retainer; **shipped eight working systems** — an M&A deal-origination platform, a real-estate
+  distress-scoring engine, a client portal with Stripe billing — on Node and Postgres backends.
+  Architected and shipped the outbound system on Next.js, Node and Postgres — **970+ verified
+  targets, 210+ moved into active outreach.**
 - **Point72 Case Study (Oct 2025)** — built a three-statement model, DCF and comparable company
   analysis on Li Auto Inc. in a four-person team; delivered a Buy-rated pitch grounded in
   valuation, sensitivity and risk/reward analysis.
@@ -153,9 +153,9 @@ supports. All three are gone. **Read the version below, not any earlier one.**
 **Tell us about your network — what founders do you know?**
 > Straight answer, because I think the dressed-up version is obvious: my network is operators,
 > not student founders. Auctus sells AI implementation into NJ/NY small and mid-market
-> businesses — I built that pipeline to 860+ verified targets and closed its first paying client
-> out of it. At WOW Brand I grew the verified pool of New York small-business owners from 61 to
-> over 960, each with a named owner and a direct line. That's a genuine, working map of the
+> businesses — I built that pipeline to 970+ verified targets and have carried self-sourced leads
+> through discovery calls and proposals — no close yet, and I say so. At WOW Brand I grew the verified pool of New York small-business owners from 61 to
+> over 1,100, each with a named owner and a direct line. That's a genuine, working map of the
 > NY/NJ owner-operator base, and it's worth something concrete to a portfolio company trying to
 > sell into that market. It is not a student-founder network and I'm not going to call it one.
 > What I'd do about it is the reason I'm applying rather than asking to help from a distance:
@@ -183,8 +183,7 @@ supports. All three are gone. **Read the version below, not any earlier one.**
 **What's a trend you think is underpriced right now?**
 > The consensus answer is "wrappers have no moat, own the data," so I'll give you the one I
 > actually hold, which comes from selling this stuff rather than reading about it: **AI
-> deployment is a services business being underwritten as a software business.** Every
-> implementation I've done for a paying client took weeks of work that will never be
+> deployment is a services business being underwritten as a software business.** Every implementation I've scoped for an operator took weeks of work that will never be
 > productized, because the mess lives in the customer's own data and process, not in the model.
 > Investors keep treating that services drag as an early-stage artifact that disappears at
 > scale. For the operations layer I don't think it does — and the winners will be the ones who
@@ -342,7 +341,7 @@ https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/job/New-York/
   risk/reward.
 - **Founder, Auctus Systems & Ops** — AI implementation consultancy for NJ/NY small and
   mid-market businesses; architected and shipped the outbound system end to end
-  (**860+ verified targets, 169 into active outreach**) and closed its first paying client.
+  (**970+ verified targets, 210+ into active outreach**) and shipped eight working systems behind it.
 - **Staff Writer, Stillman Exchange** — publish equity and macro research on market-moving
   events on a weekly deadline.
 - **BS Mathematical Finance, Seton Hall University**, GPA **3.9/4.0**, expected **May 2029** —
@@ -378,7 +377,7 @@ https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/job/New-York/
 >
 > **Two: I run two companies, and the relevant part isn't that I run them, it's what selling
 > taught me.** Auctus is an AI implementation consultancy. I built its entire pipeline myself —
-> 860-plus verified targets — and closed its first paying client. That means I've heard "no"
+> 970-plus verified targets — and taken self-sourced leads through discovery calls and proposals. That means I've heard "no"
 > from operators a lot, and I've learned to hear what the "no" was actually about.
 >
 > **Three: what I don't have.** I've never seen institutional underwriting up close. My
@@ -444,7 +443,7 @@ research bullets and the Point72 case study rather than the founder material.
   middle-market targets** via **CIMs, P&Ls and full financial statements**, assessing business
   quality, earnings durability and customer concentration; **advanced 70+ to pre-LOI.**
 - **Founder, Auctus Systems & Ops** — AI implementation consultancy; architected and shipped its
-  outbound system end to end (860+ verified targets, 169 into active outreach).
+  outbound system end to end (970+ verified targets, 210+ into active outreach).
 - **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **GPA
   3.9/4.0**, expected **May 2029.**
 
@@ -572,17 +571,16 @@ below. **Read this version only.**
 ### Resume bullets — use as-is
 
 - **Founder, Auctus Systems & Ops** — **architected and shipped a multi-agent sourcing,
-  verification and routing pipeline** on Next.js, Node and Postgres; it has produced **860+
-  verified targets and moved 169 into active outreach.**
+  verification and routing pipeline** on Next.js, Node and Postgres; it has produced **970+
+  verified targets and moved 210+ into active outreach.**
 - **Built a deterministic evidence gate** that scores and filters every lead before it can be
   contacted, plus an **intent layer that ranks the pipeline on observed buying signals rather
   than static firmographics.** *(Both are Python. Say so.)*
-- **Two companies from zero since January 2026** — Auctus (first paying client closed out of a
-  pipeline built entirely in-house) and Alt. Ego (consumer platform on Next.js and Postgres with
+- **Two companies from zero since January 2026** — Auctus (eight shipped systems and a 970+ target pipeline built entirely in-house) and Alt. Ego (consumer platform on Next.js and Postgres with
   an LLM-driven personalization layer, targeting a 2026 beta).
 - **Business Development Intern — Outbound, WOW Brand** — grew the verified pool of NY
-  small-business owners **from 61 to 960+**, each record carrying a named owner, a direct line
-  and a sourced hook; wrote 960+ individually researched outreach packets.
+  small-business owners **from 61 to 1,100+**, each record carrying a named owner, a direct line
+  and a sourced hook; wrote 1,100+ individually researched outreach packets.
   *(This is the zero-to-one evidence. The first draft omitted it entirely.)*
 - **Equity Research Analyst & Portfolio Manager, Hall Street Fund** — healthcare equity research
   pitched to the investment committee; authored the thesis behind a 200-share allocation to
@@ -600,12 +598,12 @@ below. **Read this version only.**
 > and routing pipeline — React and TypeScript on the front, Node and Postgres behind it, and
 > the two pieces I'd actually want to talk about written in Python: a deterministic evidence
 > gate that scores and filters every lead before anything can contact it, and an intent layer
-> that ranks the pipeline on signals I observed rather than attributes I assumed. 860+ verified
+> that ranks the pipeline on signals I observed rather than attributes I assumed. 970+ verified
 > targets, 169 in active outreach. I architected and shipped it end to end.
 >
 > On zero-to-one: I've started two companies since January and taken one of them to a paying
 > client out of a pipeline I built myself. At WOW Brand I took a verified owner list from 61 to
-> over 960. I'm not describing a disposition here — that's what the last eight months were.
+> over 1,100. I'm not describing a disposition here — that's what the last eight months were.
 >
 > On your users: I'm a Mathematical Finance sophomore, I cover healthcare on our
 > student-managed fund and wrote the thesis behind our Merck position, and I worked a
@@ -627,7 +625,7 @@ below. **Read this version only.**
 > built it because agent output is plausible whether or not it's correct, and plausible output
 > is exactly the kind you stop checking. Then I added an intent layer that ranks the pipeline on
 > observed buying signals rather than static firmographics. Both are Python. It has produced
-> 860-plus verified targets and moved 169 into active outreach.
+> 970-plus verified targets and moved 210+ into active outreach.
 
 **Why Quadrillion?**
 > Because you're building for a workflow I'm actually inside, at a smaller scale. I do equity

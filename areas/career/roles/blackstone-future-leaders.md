@@ -110,7 +110,7 @@ https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/job/New-York/
   risk/reward.
 - **Founder, Auctus Systems & Ops** — AI implementation consultancy for NJ/NY small and
   mid-market businesses; architected and shipped the outbound system end to end
-  (**860+ verified targets, 169 into active outreach**) and closed its first paying client.
+  (**970+ verified targets, 210+ into active outreach**) and shipped eight working systems behind it.
 - **Staff Writer, Stillman Exchange** — publish equity and macro research on market-moving
   events on a weekly deadline.
 - **BS Mathematical Finance, Seton Hall University**, GPA **3.9/4.0**, expected **May 2029** —
@@ -146,7 +146,7 @@ https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/job/New-York/
 >
 > **Two: I run two companies, and the relevant part isn't that I run them, it's what selling
 > taught me.** Auctus is an AI implementation consultancy. I built its entire pipeline myself —
-> 860-plus verified targets — and closed its first paying client. That means I've heard "no"
+> 970-plus verified targets — and taken self-sourced leads through discovery calls and proposals. That means I've heard "no"
 > from operators a lot, and I've learned to hear what the "no" was actually about.
 >
 > **Three: what I don't have.** I've never seen institutional underwriting up close. My

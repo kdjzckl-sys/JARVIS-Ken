@@ -86,7 +86,7 @@ both sides of what they sell.
   TypeScript, Node and Supabase**. Architected and wrote the system myself, including the
   LLM-backed services; carrying it to a 2026 beta.
 - **Founder, Auctus Systems & Ops** — AI consulting practice implementing AI infrastructure
-  into small and mid-market operations. Ship production AI systems for paying clients and
+  into small and mid-market operations. Ship production AI systems for real operators and
   built the entire sourcing and delivery stack myself.
 - **Investment Banking Intern, Acquisition Network** — M&A deal sourcing across sectors.
   Screen and qualify targets against investment criteria — the exact research workflow
@@ -102,7 +102,7 @@ both sides of what they sell.
 > The engineering half: I built Alt. Ego myself — Next.js and TypeScript on the front, Node
 > and Supabase behind it, with LLM-backed services doing the actual work — and I'm carrying
 > it to beta. I also run Auctus, an AI consulting practice where I ship production AI systems
-> for paying clients. So I know what LLM-powered products break on in the real world, which
+> for real operators. So I know what LLM-powered products break on in the real world, which
 > is rarely the model and usually the plumbing around it: retrieval that returns the wrong
 > chunk, prompts that work until a document is formatted differently, output nobody can
 > verify.

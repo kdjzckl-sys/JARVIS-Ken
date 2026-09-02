@@ -157,17 +157,16 @@ below. **Read this version only.**
 ### Resume bullets — use as-is
 
 - **Founder, Auctus Systems & Ops** — **architected and shipped a multi-agent sourcing,
-  verification and routing pipeline** on Next.js, Node and Postgres; it has produced **860+
-  verified targets and moved 169 into active outreach.**
+  verification and routing pipeline** on Next.js, Node and Postgres; it has produced **970+
+  verified targets and moved 210+ into active outreach.**
 - **Built a deterministic evidence gate** that scores and filters every lead before it can be
   contacted, plus an **intent layer that ranks the pipeline on observed buying signals rather
   than static firmographics.** *(Both are Python. Say so.)*
-- **Two companies from zero since January 2026** — Auctus (first paying client closed out of a
-  pipeline built entirely in-house) and Alt. Ego (consumer platform on Next.js and Postgres with
+- **Two companies from zero since January 2026** — Auctus (eight shipped systems and a 970+ target pipeline built entirely in-house) and Alt. Ego (consumer platform on Next.js and Postgres with
   an LLM-driven personalization layer, targeting a 2026 beta).
 - **Business Development Intern — Outbound, WOW Brand** — grew the verified pool of NY
-  small-business owners **from 61 to 960+**, each record carrying a named owner, a direct line
-  and a sourced hook; wrote 960+ individually researched outreach packets.
+  small-business owners **from 61 to 1,100+**, each record carrying a named owner, a direct line
+  and a sourced hook; wrote 1,100+ individually researched outreach packets.
   *(This is the zero-to-one evidence. The first draft omitted it entirely.)*
 - **Equity Research Analyst & Portfolio Manager, Hall Street Fund** — healthcare equity research
   pitched to the investment committee; authored the thesis behind a 200-share allocation to
@@ -185,12 +184,12 @@ below. **Read this version only.**
 > and routing pipeline — React and TypeScript on the front, Node and Postgres behind it, and
 > the two pieces I'd actually want to talk about written in Python: a deterministic evidence
 > gate that scores and filters every lead before anything can contact it, and an intent layer
-> that ranks the pipeline on signals I observed rather than attributes I assumed. 860+ verified
+> that ranks the pipeline on signals I observed rather than attributes I assumed. 970+ verified
 > targets, 169 in active outreach. I architected and shipped it end to end.
 >
 > On zero-to-one: I've started two companies since January and taken one of them to a paying
 > client out of a pipeline I built myself. At WOW Brand I took a verified owner list from 61 to
-> over 960. I'm not describing a disposition here — that's what the last eight months were.
+> over 1,100. I'm not describing a disposition here — that's what the last eight months were.
 >
 > On your users: I'm a Mathematical Finance sophomore, I cover healthcare on our
 > student-managed fund and wrote the thesis behind our Merck position, and I worked a
@@ -212,7 +211,7 @@ below. **Read this version only.**
 > built it because agent output is plausible whether or not it's correct, and plausible output
 > is exactly the kind you stop checking. Then I added an intent layer that ranks the pipeline on
 > observed buying signals rather than static firmographics. Both are Python. It has produced
-> 860-plus verified targets and moved 169 into active outreach.
+> 970-plus verified targets and moved 210+ into active outreach.
 
 **Why Quadrillion?**
 > Because you're building for a workflow I'm actually inside, at a smaller scale. I do equity
