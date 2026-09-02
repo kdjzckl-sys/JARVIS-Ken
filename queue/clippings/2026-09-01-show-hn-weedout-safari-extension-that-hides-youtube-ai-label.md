@@ -2,7 +2,7 @@
 source_id: 2026-09-01-show-hn-weedout-safari-extension-that-hides-youtube-ai-label
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-09-01-show-hn-weedout-safari-extension-that-hides-youtube-ai-label.md
 queued: 2026-09-01 19:11:46
-status: pending
+status: ingest-error
 ---
 
 # Brief: Weedout — YouTube AI-label filter (Safari)
