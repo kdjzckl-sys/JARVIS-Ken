@@ -790,3 +790,4 @@
 {"id": "2026-09-02T14:10:24-watcher-result", "ts": "2026-09-02T14:10:24", "from": "_watcher", "type": "agent.dispatch_result", "for_id": "2026-09-02T14:05:42-chain:dyno-cruise", "to": "cruise", "status": "dispatched", "detail": ""}
 {"id": "2026-09-02T14:12:30-watcher-result", "ts": "2026-09-02T14:12:30", "from": "_watcher", "type": "agent.dispatch_result", "for_id": "2026-09-02T14:05:42-chain:dyno-apex", "to": "apex", "status": "dispatched", "detail": ""}
 {"id": "2026-09-02T14:13:05-watcher-result", "ts": "2026-09-02T14:13:05", "from": "_watcher", "type": "agent.dispatch_result", "for_id": "2026-09-02T14:05:42-chain:dyno-paddock", "to": "paddock", "status": "dispatched", "detail": ""}
+{"id": "2026-09-02T14:14:27-watcher-result", "ts": "2026-09-02T14:14:27", "from": "_watcher", "type": "agent.dispatch_result", "for_id": "2026-09-02T14:05:42-chain:dyno-spark", "to": "spark", "status": "dispatched", "detail": ""}

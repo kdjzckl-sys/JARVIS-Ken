@@ -31945,22 +31945,23 @@
       "source": "bmw:2026-09-02-njny-accounting",
       "priority": null,
       "qual": {
-        "fit": 14,
+        "fit": 40,
         "intent": 0,
-        "score": 14,
-        "band": "cold",
+        "score": 40,
+        "band": "warm",
         "checklist": {
           "budget": false,
           "authority": true,
-          "need": false,
+          "need": true,
           "timeline": false
         },
         "disqualified": false,
         "reason": ""
       },
       "channels": {
-        "phone": "Partner & Chief Operating Officer (owns administration, HR, marketing, technology)",
-        "twitter": "https://www.linkedin.com/in/wilkinsonstephanie/"
+        "email": "swilkinson@LumsdenCPA.com",
+        "phone": "716.856.3300",
+        "linkedin": "https://www.linkedin.com/in/wilkinsonstephanie/"
       },
       "notes": "5 · signal Managing Partner is Sara Dayton (secondary DM). Buffalo's largest locally owned independent CPA firm (founded 1952, 75th anniversary 2027); subsidiaries Brisbane Consulting + Lifetime Wealth Management. BDO Alliance USA member = alliance not ownership; no PE. Direct email published on her bio page; phone is the Cyclorama Building main line (369 Franklin St). · BMW fit 0 / signal 4 / reach 3 · Buffalo, NY",
       "created": "2026-09-02",
@@ -31977,22 +31978,22 @@
       "source": "bmw:2026-09-02-njny-accounting",
       "priority": null,
       "qual": {
-        "fit": 16,
+        "fit": 42,
         "intent": 0,
-        "score": 16,
-        "band": "cold",
+        "score": 42,
+        "band": "warm",
         "checklist": {
           "budget": false,
           "authority": true,
-          "need": false,
-          "timeline": false
+          "need": true,
+          "timeline": true
         },
         "disqualified": false,
         "reason": ""
       },
       "channels": {
-        "phone": "Managing Partner (effective 2026-07-01)",
-        "twitter": "https://www.linkedin.com/in/victor-w-vaccaro-jr-cpa-abv-cff-cda-27b4344/"
+        "phone": "315.472.9127 x220",
+        "linkedin": "https://www.linkedin.com/in/victor-w-vaccaro-jr-cpa-abv-cff-cda-27b4344/"
       },
       "notes": "5 · signal HQ DM Financial Plaza, 221 South Warren St, Syracuse NY 13202; offices Auburn, Binghamton, Schenectady NY + Tampa FL. Direct extension x220 published on his firm bio (dmcpas.com 403s WebFetch, serves to curl). FAR overhead audits / A&E / construction / government-contractor niche = ops-heavy compliance workpaper volume. No PE; no COO or firm administrator published. · BMW fit 0 / signal 4 / reach 4 · Syracuse, NY",
       "created": "2026-09-02",
