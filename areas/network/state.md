@@ -4,14 +4,28 @@ owner: extro
 last_pass: 2026-09-02
 next_pass: 2026-09-03
 crm_status: live
-contacts_total: 149  # unchanged since 2026-09-01; no new sourcing this pass (see READ FIRST 26 rationale).
-sends_ever: 0        # TWENTY-FIFTH consecutive pass to record it. Still first_touch "" on every contact file.
-dated_touches: 90    # contacts carrying a parseable next_touch.
-overdue: 15           # EXACT, re-derived 2026-09-02 (2nd pass) via next_touch<=today scan across all 149 files — see READ FIRST (27). Supersedes the prior "~18" estimate, which over-counted.
-sendable_now: 7+     # the 09-01 7-message DRAFTED queue is unchanged and still unsent — this counts messages with a ready draft, NOT the same thing as "overdue and unblocked" (14, per READ FIRST 27). Do not conflate the two.
+contacts_total: 154  # 149 + 5 sourced 2026-09-02 (sourcing RESUMED under the 07-28 directive — see READ FIRST 29). 3 doors + 2 blocked_by (one door per house).
+sends_ever: 0        # TWENTY-SIXTH consecutive pass. Full-set grep of first_touch: still zero non-empty. Only Kenneth's hand changes this.
+dated_touches: 93    # 90 + 3 new staged (09-04, 09-09, 09-10). Blocked files carry next_touch "" by rule.
+overdue: 15           # next_touch <= 2026-09-02, unchanged from READ FIRST (27); 14 unblocked. New files are all dated 09-04 or later, so none add to it.
+sendable_now: 13     # messages with a ready draft, no prerequisite, next_touch <= today: the 09-01 seven + six of the seven gone-quiet (droussiotis, emily-wood, gabino-roche, kris-laskarzewski, nicolle-brescia, tendai-ndoro). dorothy-lee excluded — gated on the Formstack application. NOT the same metric as `overdue`.
 ---
 
 # Network
+
+## ⛔ READ FIRST (29) — sourcing RESUMED under Kenneth's 2026-07-28 directive; 5 sourced, 3 drafted, 7 gone-quiet surfaced with context, 7-day lookahead = 15. 2026-09-02 (4th pass).
+
+**The rule change, stated so it is auditable.** READ FIRST (19) set an exit condition — "sourcing stays paused until 5 of the existing 8-deep queue get a real `first_touch`" — and READ FIRST (26)/(27)/(28) honoured it. **That condition was set by extro, not by Kenneth.** Kenneth's standing directive of 2026-07-28 says every pass produces net-new people AND drafted touches, and a pass that only reports on the queue is a failed pass. The directive outranks the self-imposed pause. **Sourcing resumed this pass.** The honest caveat carries forward unchanged: `sends_ever` is still 0 — re-swept mechanically again today (`grep -h '^first_touch:'` across all files, zero non-empty) — and only Kenneth's hand changes it. Growing the queue does not fix the send side; it obeys the directive while saying so.
+
+**Sourced 5, all `s-and-t`, all in the 2–5-year band `will-gildea.md` named as the category gap, all NY-metro, all five gate fields from pages retrieved today:** `andres-falcon-gimenez` (Associate Analyst, Credit Research, Belle Haven, Rye Brook — door), `kevin-beneventine` (Assistant Portfolio Manager, Belle Haven — `blocked_by` Falcon Gimenez), `ryuta-makino` (Research Analyst, Gabelli/GAMCO, Rye — door; email published on his own page), `michael-burgio` (Research Analyst, Gabelli — `blocked_by` Makino; join year and degree seen only in snippets were excluded), `matthew-burns` (Fixed Income Analyst, Hamlin Capital Management, 640 Fifth Ave — door). Surfaces that failed and why (STANY Emerging Leaders prints no titles; Maxim and Tocqueville bio pages render empty; Benchmark 403; CRM and Clinton are Stamford CT) are listed in the brief so they are not re-run tomorrow.
+
+**Drafted 3 — new text, not replays:** Falcon Gimenez (LinkedIn, 255 ch by `len()`, send 09-04), Makino (email, ~120 words, send 09-09), Burns (LinkedIn, 277 ch, send 09-10). Dates chosen to avoid every day that already carries a cold s-and-t touch (09-03 ×2, 09-05, 09-08 ×4). Hook expiry NONE on all three, derived from the strings. Follow-ups relative to the send moment.
+
+**Gone-quiet, from the artifacts not memory — the seven READ FIRST (27) found overdue-and-unblocked with drafts and absent from the 09-01 queue:** `chris-droussiotis` (same 09-08 add/drop fuse as Xu, never queued — **fixed** an absolute "no reply by 09-04" chase to a relative one capped 09-07), `dorothy-lee` (HELD 08-26 on an open-with-no-deadline application; re-retrieved today, still open, day 33 — gated on the Formstack form, not a file fix), `emily-wood` (COO seat unverified on any Trivium page at 36 days / 7 passes; draft safe because it asserts no title), `gabino-roche` (**recorded 280 ch, actual 286 by `len()` — stale since the 08-10 rewrite, corrected**), `kris-laskarzewski` (staged for 09-02 because that week "was open," then the queue was built without it), `nicolle-brescia` (only s-and-t touch due today; 9 ch margin), `tendai-ndoro` (original hook expired 08-28; the durable rewrite was a closing line living apart from the body — **consolidated into one `⛔ SEND THIS` block**). Six of seven sendable today; send order in the brief, Droussiotis first, Xu moved to 09-03 so instructor lands before chair (both by 09-08; `les-00007` collision noted and mitigated by order and different questions).
+
+**New mechanical sweep, single grep over `next_touch:`:** **15 pre-existing contacts fall overdue 2026-09-03..09-09** if sends stay at zero (09-03: merino, fai-nur, chizmar, reddy · 09-04: milano, stout · 09-05: gormally · 09-08: berg, saluzzi, mackintosh, liberatore, schlindwein · 09-09: reid-cahn, saul, ryder); 17 including the two new files staged inside the window.
+
+**Files written:** `contacts/andres-falcon-gimenez.md`, `contacts/kevin-beneventine.md`, `contacts/ryuta-makino.md`, `contacts/michael-burgio.md`, `contacts/matthew-burns.md` (new); `contacts/chris-droussiotis.md`, `gabino-roche.md`, `tendai-ndoro.md`, `dorothy-lee.md`, `emily-wood.md` (edited, changelog line each); `JARVIS/wiki/raw/agents/extro/2026-09-02-daily-networking-pass.md` (brief, new — `raw/` immutable, 09-01 file untouched); this file. Nothing sent, queued, scheduled or automated on any channel; no LinkedIn action; no address guessed. `compass.md`, `memory.md`, `decisions/` untouched.
 
 ## ⛔ READ FIRST (28) — the `sends_ever: 0` headline itself had never been swept whole; it now has, mechanically, across all 149 files at once. 2026-09-02 (3rd pass).
 

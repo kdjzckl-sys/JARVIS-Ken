@@ -2,6 +2,8 @@
 
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
+- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-02.md — overnight fleet rollup
+
 ## For your task tool
 
 - [P0] **Stanton Company REALTORS** — 48 days at proposal, ACV null, no next touch. Chairman final escalation (2026-08-18, 12th and last flag). Price it (give a number + a close date) or mark close-lost today. Phone: 917-536-8257 / office: 973-746-1313. Brief: `JARVIS/wiki/raw/agents/chairman/2026-08-07-executive-brief.md`
@@ -190,3 +192,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-02T13:36:36] [P1] chairman escalation — auctus: BMW 09-01 same-day signals decaying: North Star (732-589-7250 x101), Mega Title (732-242-9835), Title Protection Group (732-576-3120), CB Title (973-921-0990 x240)  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-02-executive-brief.md
 [2026-09-02T13:36:36] [P1] chairman escalation — auctus: Aston failed-AI/shelfware Angle 1 ready to post — no prereqs, paste at brief §Angle1, post before 1pm EFK meeting  Brief: JARVIS/wiki/raw/agents/aston/2026-09-01-failed-ai-shelfware-nj-re-ib.md
 [2026-09-02T13:36:36] [P1] chairman escalation — auctus: BHS Woodhold 13d stale — Richard Woodhold 551-655-4130, first named-pain candidate in 10+ weeks, call today or lead goes cold  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-02-executive-brief.md
+[2026-09-02 13:37] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-09-02-executive-brief.md (turns=16, cost=$1.1853)
+[2026-09-02 13:40] vision SKIPPED — daily budget $30 hit (today: $60.42804175)
+[2026-09-02 14:05] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-09-02-njny-accounting.md (turns=8, cost=$14.1082)

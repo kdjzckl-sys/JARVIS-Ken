@@ -359,6 +359,12 @@ unsent since 2026-07-29.
 **Follow-up DM — unchanged, send 14 days after acceptance if quiet.** Verbatim as written in
 Draft 3's follow-up block; it contains no absolute date and no self-description.
 
+## Touchpoint — 2026-09-02
+
+- ⚠ **Overdue by one day against `next_touch: 2026-09-01`, and never in the 09-01 send queue** — an auctus file the 09-01 brief's enumeration did not reach (READ FIRST 27). Draft 4 re-counted with `len()` today: **260, matches.** Sendable as written.
+- ⚠ **COO seat still not confirmed first-party — 36 days, seventh pass.** One more search surfaced a third trade-press confirmation (`nyrej.com/print/58279`, New York Real Estate Journal) alongside Bisnow and ROI-NJ — **surfaced, not retrieved, and not first-party either way.** No Trivium page naming her has ever been found. Send is unaffected: the note asserts no title. Keep it that way.
+- No contact made.
+
 ## Touchpoint — 2026-08-30
 
 - ⛔ **REWRITE REQUIRED — and the decayed fact is Kenneth's, not hers.** Draft 3 opens

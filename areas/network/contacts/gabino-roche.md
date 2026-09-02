@@ -81,11 +81,12 @@ not what the person does.
 
 ## Touchpoints
 
+- 2026-09-02 — **Due today (`next_touch: 2026-09-02`), sendable, and the recorded character count was wrong.** Re-counted the literal note with `len()`: **286, not 280** — the stored figure predates the 08-10 rewrite that led on the 2023 Hall of Fame induction instead of the expired board seat. Still under 300; body unchanged; count corrected in the Draft section. Hook remains NONE. Reminder from the file itself: confirm the first name on the profile — his twin and co-founder Stephen Roche shares surname and firm. No contact made.
 - 2026-07-30 — Sourced by extro from Seton Hall's advisory-board announcement (class year, board seat, firm) cross-confirmed against Saphyre's own newsroom (title verbatim, product description, 2023 SHU Entrepreneur Hall of Fame induction). No contact yet.
 
 ## Draft — first touch (LinkedIn connection note, send 2026-09-02)
 
-**Channel:** LinkedIn connection request with note. **280 characters** (limit 300).
+**Channel:** LinkedIn connection request with note. **286 characters** (limit 300) — **re-derived with `len()` against the literal string on 2026-09-02; the file had carried 280, a stale figure never recomputed after the 08-10 body rewrite (`les-00004` class).** 14 characters of margin; cut before adding.
 
 **Hook expiry: NONE — durable.** The hook is his board seat plus the biographical question of whether the capital-markets knowledge preceded Saphyre or came out of it. No dated event, no counting number, no window. Board membership is a seat claim (C2 territory), not a decaying hook.
 

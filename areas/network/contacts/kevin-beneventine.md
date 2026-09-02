@@ -1,0 +1,65 @@
+---
+name: Kevin Beneventine
+network: s-and-t
+entry: sourced
+role: Assistant Portfolio Manager — Belle Haven Investments (taxable strategies)
+firm: Belle Haven Investments, L.P. (Rye Brook, NY)
+how_kenneth_knows: ""
+how_met: cold
+status: cold
+sourced: 2026-09-02
+first_touch: ""
+planned_first_touch: ""
+last_touch: ""
+next_touch: ""
+priority: medium
+pirate_overlap: false
+blocked_by: andres-falcon-gimenez.md
+source_urls:
+  - https://bellehaven.com/team
+  - https://www.bellehaven.com/contact
+---
+
+# Kevin Beneventine
+
+> **STAGED — NO DRAFT.** `blocked_by: andres-falcon-gimenez.md`. **One door per
+> house.** Belle Haven's door this cycle is Falcon Gimenez; this file exists so the
+> second seat is on record with its gate fields verified and is not re-sourced from
+> scratch. Unblock condition: the Falcon Gimenez thread resolves (reply, decline,
+> or parked after the 6-week no-accept window). Then write the draft, set
+> `planned_first_touch`/`next_touch`, and clear `blocked_by`.
+
+## Gate fields — all five PASS
+
+| Field | Value |
+|---|---|
+| Full name | Kevin Beneventine |
+| Current firm | Belle Haven Investments, L.P. — 800 Westchester Ave Suite N607, Rye Brook, NY 10573 (contact page, retrieved 2026-09-02) |
+| Current seat | **"Assistant Portfolio Manager"** — verbatim from the firm's team page, retrieved 2026-09-02; *"a role he stepped into in 2026. He focuses on the firm's taxable strategies and is responsible for supporting portfolio management, investment research, risk oversight, and client communications."* |
+| Why-them | Joined 2021 (per the page's index), promoted to APM in 2026 — five years in, the top of the 2–5-year band, and the seat is one step from running money. The right second door at Belle Haven once the first is open. |
+| Source URL | `bellehaven.com/team` (retrieved 2026-09-02) + `bellehaven.com/contact` (retrieved 2026-09-02) |
+
+## Why this person matters
+
+The APM seat at a fixed-income SMA manager is where research becomes a book.
+Kenneth's question for him, when the door opens, is the hand-off: what a PM
+actually delegates to an APM in year one. Not written yet — deliberately.
+
+## Cadence
+
+`s-and-t` — 4–8 weeks once opened. No `next_touch` while blocked; the standing
+rule is that a blocked file never appears in the overdue queue.
+
+## Channel
+
+LinkedIn connection note when unblocked. No email published; **do not construct
+one.** Firm switchboard (914) 816-4633.
+
+## Touchpoints
+
+- 2026-09-02 — Sourced by extro from Belle Haven's own team page and contact page. All five gate fields pass. **Not drafted, not staged — `blocked_by: andres-falcon-gimenez.md` (one door per house).** No contact made.
+
+## Notes
+
+- Same page, same house as `andres-falcon-gimenez.md`. Re-verify both against `bellehaven.com/team` in one retrieval.
+- Nothing from any aggregator was used.

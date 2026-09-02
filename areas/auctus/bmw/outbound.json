@@ -1,18 +1,18 @@
 {
-  "updated": "2026-09-01T19:54:56.031Z",
+  "updated": "2026-09-02T18:01:21.783Z",
   "window": {
     "stages": [
       "sourced",
       "contacted"
     ],
-    "leads_in_window": 1031
+    "leads_in_window": 1036
   },
-  "verified": 304,
-  "blocked": 727,
+  "verified": 307,
+  "blocked": 729,
   "handed_to_lambo": 0,
   "routed": {
     "cruise": {
-      "count": 241,
+      "count": 244,
       "leads": [
         "bond-new-york",
         "core-real-estate",
@@ -63,11 +63,13 @@
         "block-financial-resources-llc",
         "hqm-loans-high-quality-mortgage",
         "rvn-management-llc",
-        "russo-real-estate"
+        "russo-real-estate",
+        "north-star-title-agency-llc",
+        "mega-title-llc"
       ]
     },
     "apex": {
-      "count": 131,
+      "count": 134,
       "leads": [
         "core-real-estate",
         "the-modlin-group",
@@ -16274,14 +16276,98 @@
       "channels": [],
       "followup": false,
       "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "bst-co-cpas-llp-now-bst-gallagher-flynn",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise",
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "nisivoccia-llp",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "wilkinguttenplan-wilkin-guttenplan-pc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "lumsden-mccormick-lumsden-mccormick-llp",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
+    },
+    {
+      "lead_id": "dannible-mckee-llp",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
     }
   ],
   "_engine": {
     "mode": "heuristic-local",
     "blocked_reasons": {
-      "icp": 411,
-      "unreachable": 316
+      "icp": 413,
+      "unreachable": 316,
+      "no-cold-channel": 23
     },
-    "note": "Heuristic gate from deal channels/qual/notes — no live deliverability/identity/consent verification (needs enrichment). Nothing was sent."
+    "note": "Heuristic gate from deal channels/qual/notes — no live deliverability/identity/consent verification (needs enrichment). Nothing was sent.",
+    "_dyno_amendment_2026-09-02": "25 bmw:2026-09-01-nj-title-settlement-targets leads deferred from 09-01 budget cut, routed today. 2 cleared cruise (north-star-title-agency-llc via verified email dave@northstartitle.com on NJLTA primary source; mega-title-llc via verified email samah@megatitle.com on firm site). 23 blocked no-cold-channel: 11 LinkedIn handles in deals.json not bosch-sidecar-verified (apex gate requires bosch confidence:verified); 1 pattern-matched email (coretitle ddannheim@coretitle.com); 12 phone-only. Referral paths blank on all 25 (paddock blocked). sms_consent blank on all 25 (spark blocked). ICP passes all 25. Bosch enrichment needed on this batch: 11 LinkedIn handles for apex eligibility, remaining 23 emails."
   }
 }

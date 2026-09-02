@@ -1,6 +1,6 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-09-01",
+  "updated": "2026-09-02",
   "deals": [
     {
       "id": "bond-new-york",
@@ -323,7 +323,7 @@
       },
       "channels": {
         "email": "firstname@bohemiarealtygroup.com",
-        "phone": "917-496-5154",
+        "phone": "(212) 663-6215",
         "linkedin": "linkedin.com/in/sarahsaltzberg",
         "phone_verified": true
       },
@@ -357,7 +357,7 @@
       },
       "channels": {
         "email": "firstname@levelgroup.com",
-        "phone": "917-604-6034",
+        "phone": "212-994-9965",
         "linkedin": "linkedin.com/in/linklarry",
         "phone_verified": true
       },
@@ -424,7 +424,7 @@
       },
       "channels": {
         "email": "firstname@miradorny.com",
-        "phone": "347-657-3416",
+        "phone": "(212) 248-3333",
         "phone_verified": true
       },
       "notes": "Office 212-248-3333, Saladino mobile 347-657-3416, karla@miradorny.com. Owner/developer rep + PM = ops-heavy. Multi-source confirmed. · Signal: FARE Act + owner/developer-rep + property-management mix = compliance and transaction-coordination across rentals, sales, and managed units · src: rebny.com FARE Act + miradorrealestate.com · BMW fit 5 / signal 3 / reach 5 · New York, NY",
@@ -491,7 +491,7 @@
       },
       "channels": {
         "email": "firstname@exrny.com",
-        "phone": "603-787-5205",
+        "phone": "212-991-8983",
         "linkedin": "linkedin.com/in/mario-faggiano-a2b5b11a",
         "phone_verified": true
       },
@@ -525,7 +525,7 @@
       },
       "channels": {
         "email": "firstname@colemanrealestate.com",
-        "phone": "917-494-7209",
+        "phone": "212-677-4040",
         "phone_verified": true
       },
       "notes": "Office 212-677-4040, Coleman mobile 917-494-7209. Owner-broker = DM. Luxury boutique. · Signal: Highest median sale price (~$7M) among top-25 NYC firms, median +400% YoY (2025 TRD) â€” luxury micro-shop scaling deal value · src: therealdeal.com/data/new-york/2026 independent-brokerages · BMW fit 5 / signal 3 / reach 5 · New York, NY",
@@ -953,7 +953,7 @@
       },
       "channels": {
         "email": "firstinitiallastname@ontrackrealty.com",
-        "phone": "732-261-7650",
+        "phone": "(732) 549-9000",
         "linkedin": "https://www.linkedin.com/in/sanjeevaneja",
         "phone_verified": true
       },
@@ -1052,7 +1052,7 @@
       },
       "channels": {
         "email": "firstinitiallastname@defelicerealtygroup.com",
-        "phone": "732-400-4821",
+        "phone": "(732) 920-0900",
         "linkedin": "https://www.linkedin.com/in/carol-defelice-1563a412/",
         "phone_verified": true
       },
@@ -1153,7 +1153,7 @@
       },
       "channels": {
         "email": "firstinitiallastname@coastaltitleagency.com",
-        "phone": "908-216-7885",
+        "phone": "(732) 431-1099",
         "linkedin": "https://www.linkedin.com/in/robert-agel-9013b64b/",
         "phone_verified": true
       },
@@ -1550,7 +1550,7 @@
       },
       "channels": {
         "email": "firstinitiallastname@bondstreetmtg.com",
-        "phone": "201-523-0026",
+        "phone": "(201) 740-6363",
         "linkedin": "https://www.linkedin.com/in/jamesmdipiazza/",
         "phone_verified": true
       },
@@ -1947,7 +1947,7 @@
       },
       "channels": {
         "email": "info@haussdwell.com",
-        "phone": "551-372-0078",
+        "phone": "201-877-5815",
         "phone_verified": true
       },
       "notes": "50 Harrison St Ste 205 Hoboken 07030. Tech-forward + active recruiting double-signal. Strongest warm-buyer profile on the list. · Signal: TIER-1: Live JOB TODAY posting (Mar 2026) actively hiring buy-side + list-side agents; job copy self-describes \"blends modern technology and AI-driven lead generation\" = self-qualified AI buyer + headcount growth = back-office break window (2026-03) · src: https://jobtoday.com/us/job/real-estate-agent-rgzKKl · BMW fit 5 / signal 5 / reach 5 · Hoboken, NJ",
@@ -1980,7 +1980,7 @@
       },
       "channels": {
         "email": "hiring@hudsondigsrealty.com",
-        "phone": "201-749-2056",
+        "phone": "703-217-1659",
         "linkedin": "https://www.linkedin.com/in/michaeldibi/",
         "phone_verified": true
       },
@@ -2174,7 +2174,7 @@
         "reason": ""
       },
       "channels": {
-        "phone": "201-602-7222",
+        "phone": "201-991-5719",
         "phone_verified": true
       },
       "notes": "572 Kearny Ave Kearny 07032. Phone 201-991-5719. 50+ agents independent = Broker Back Office sweet spot; owner=BoR=budget; actively recruiting. · Signal: TIER-1: Live careers page (midrealty.com/careers) + \"recently hired new employees\" + \"expanding\" + open confidential-interview invite for active agents = headcount growth at a 50+ agent independent (2026-Q1) · src: https://midrealty.com/careers/ · BMW fit 5 / signal 4 / reach 5 · Kearny, NJ",
@@ -6856,7 +6856,7 @@
       },
       "channels": {
         "email": "jill.biggs@cbrealty.com",
-        "phone": "973-495-6038",
+        "phone": "201-798-3300",
         "phone_verified": true
       },
       "notes": "331 Washington St Hoboken HQ. Direct via Jill Biggs Group public site (jillbiggs.com). OVERLAP: 2026-05-20 entity-level - this is the named DM. · Signal: RealTrends Top 30 Mega Team US 2025 + #1 CB team NJ; $3B+ lifetime $/6000+ closed transactions; Markets Hoboken JC Union City Weehawken Bayonne WNY North Bergen · src: https://www.thejillbiggsgroup.com/ · BMW fit 5 / signal 5 / reach 5 · Hoboken, NJ",
@@ -8460,7 +8460,7 @@
         "reason": ""
       },
       "channels": {
-        "phone": "917-355-1329",
+        "phone": "201-431-7677",
         "phone_verified": true
       },
       "notes": "Mark direct cell 917-355-1329 if office unanswered | phone_source: company website + Hoboken Girl · Signal: SERHANT transition = back-office rebuild · src: https://www.trompeterrealestate.com/contactus/ · Jersey City NJ 07302, NJ | email: mark@trompeterrealestate.com (serhant.com agent profile, verified 2026-08-02) | linkedin: linkedin.com/in/mark-trompeter-5b731b95 (personal profile, verified 2026-08-02)\n\n[merged 1 duplicate row(s) sharing phone 9173551329] SERHANT profile direct | phone_source: SERHANT profile · Signal: SERHANT transition · src: https://serhant.com/agents/mark-trompeter · Jersey City NJ 07302, NJ",
@@ -8587,7 +8587,7 @@
         "reason": ""
       },
       "channels": {
-        "phone": "201-888-6632",
+        "phone": "201-332-6300",
         "linkedin": "https://www.linkedin.com/in/carla-von-byrden-852b179/",
         "phone_verified": true
       },
@@ -9057,7 +9057,7 @@
         "reason": ""
       },
       "channels": {
-        "phone": "800-531-2885",
+        "phone": "732-264-9511",
         "phone_verified": true
       },
       "notes": "Yelp + NJMLS; Larry direct 800-531-2885 | phone_source: Yelp + NJMLS · Signal: Independent owner-broker · src: https://vrihomes.com/ · Bayonne NJ 07002, NJ\n\n[merged 1 duplicate row(s) sharing phone 8005312885] Direct W2 buyer · Signal: Independent owner-broker · src: https://vrihomes.com/ · Bayonne NJ, NJ",
@@ -9249,7 +9249,7 @@
         "reason": ""
       },
       "channels": {
-        "phone": "973-715-4254",
+        "phone": "973-268-4000",
         "phone_verified": true
       },
       "notes": "Al Silva cell 973-715-4254; office main listed | phone_source: Yelp + RealEst-US · Signal: Harrison TOD residential · src: https://www.eliterealtyharrison.com/ · Harrison NJ 07029, NJ",
@@ -14624,7 +14624,7 @@
       },
       "channels": {
         "email": "independenceabst@aol.com",
-        "phone": "732-299-2787",
+        "phone": "732-431-1223",
         "phone_verified": true
       },
       "notes": "All-21-county searcher, 24-48hr SLA = deep examiner desk for Gap 6. Careers page is generic/evergreen (no enumerable dated opening). Operating email independenceabst@aol.com (VERIFIED, real) - an aol.com address is itself the no-IT-team tell. DOBI contact 732-299-2787 (Perveev direct) fallback; main 732-431-1223. Liveness CONFIRMED. Open: 'Saw you're recruiting searchers - on a 24-48hr all-21-county SLA, examiner desk-time is the constraint; worth seeing what assist tooling does to that SLA before you add a head.' · Signal: FS-undated: live evergreen careers page recruiting searchers + firm operating email is an aol.com address (independenceabst@aol.com) = genuine no-modern-IT tell on a 24-48hr all-21-county SLA shop = examiner desk-time is the constraint · BMW fit 5 / signal 3 / reach 4 · Freehold, NJ",
@@ -14752,7 +14752,7 @@
         "reason": ""
       },
       "channels": {
-        "phone": "856-812-3942",
+        "phone": "856-514-2263",
         "phone_verified": true
       },
       "notes": "Founded 1997, Salem Co, residential+commercial. CORROBORATED firm liveness: uniontitlegroup.com + Instagram(active @uniontitle) + FB + LinkedIn co page. DM single-source (DOBI registrant Michael Dineen); alt Meghan Dineen (family shop). The Discover Pennsville Feature Friday is Dec-2024 = stale, demoted to context not signal. Phone 856-514-2263 (cell 856-812-3942 alt). Open: 'A residential+commercial family shop carries two workflows on one desk - the concierge keeps both sides' clients in the loop without adding a coordinator.' · Signal: FS-undated: family shop since 1997 (Michael + Meghan Dineen) residential+commercial = two workflows on one desk; site stale (last Wayback capture 2024-12-19) but active Instagram @uniontitle = social-active/web-stale split. NOTE: Discover Pennsville 'Feature Friday' spotlight is dated 2024-12-13 (stale - NOT a current trigger) · BMW fit 4 / signal 2 / reach 3 · Pennsville, NJ",
@@ -16738,7 +16738,7 @@
       },
       "channels": {
         "email": "aramos@qmgllc.com",
-        "phone": "862-213-5084",
+        "phone": "(914) 368-7122",
         "phone_verified": true
       },
       "notes": "NET-NEW. 777 Passaic Ave Ste 360, Clifton. Company NMLS #979266 / branch NMLS #2510227. LO bench: Claudia Gutierrez + Waldry Marte Sr LOs, Elthon Gonzalez, Nicole Nunez Baez, Walaa Youssef. 914 area code = branch main line not Ramos direct; verify NJ direct. Entry: Gap 8 · Signal: Fully-staffed 6-LO independent branch still running individual LO intake = the per-LO leak Gap 8 closes · src: https://qmgllc.com/location/clifton/ · BMW fit 4 / signal 2 / reach 3 · Clifton, NJ \n\nWent to voicemail, dialed twice",
@@ -31836,6 +31836,167 @@
       "notes": "Founded 1971 (~55 yrs, three generations). 6 named staff - at the band floor, so lead with the $750 diagnostic. ALTA profile 1070095, member 2010-2026. No production software named anywhere on the site. Newman: 35 years' tenure, BBA Temple, NJ Insurance Producer's License. No /in/ profile found. · Signal: Two hires inside three years (Tina Kennedy, Processor, 1 yr; Beth Guido, Settlement Officer, 3 yrs) sitting against a 46-year-tenure examiner (Kathleen Allee). A knowledge-transfer shop, not a growth shop - four decades of undocumented institutional process with no system behind it, and a third-generation handover underway (founded 1971 by Lorraine Newman, Scott's mother; his son Samuel is now a Title Processor). (2026-09-01) · src: https://americantitleabstract.net/about/ · BMW fit 3 / signal 2 / reach 3 · Turnersville, NJ",
       "created": "2026-09-01",
       "updated": "2026-09-01"
+    },
+    {
+      "id": "bst-co-cpas-llp-now-bst-gallagher-flynn",
+      "title": "BST & Co. CPAs, LLP (now BST Gallagher Flynn)",
+      "subtitle": "Ronald L. Guzior · Managing Partner, BST & Co. (pre-merger); BST senior executive post-merger",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-02-njny-accounting",
+      "priority": null,
+      "qual": {
+        "fit": 42,
+        "intent": 0,
+        "score": 42,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "rguzior@bstco.com",
+        "phone": "518-459-6700",
+        "linkedin": "https://www.linkedin.com/in/ronald-l-guzior-1a135811/"
+      },
+      "notes": "Dual HQ: Latham NY (BST, 50th anniversary 2026) + South Burlington VT (Gallagher Flynn). Combined-firm Managing Partner is Jason Hamilton (VT side); Guzior is the NY-side principal with a published direct email (bio page bstco.com/experts/ronald-l-guzior). Phone is the Latham office main line; no direct dial published. Aprio Alliance member = alliance not ownership; no PE. Offers outsourced cybersecurity via westpointsecurity.solutions - qualify whether that team owns internal systems before pitching. · Signal: Merger with Gallagher Flynn & Co. (South Burlington VT) closed effective 2026-08-05; combined 230+ professionals, 4 offices (NY, VT, NH, India); leadership told Albany Business Review that integration 'along with technology upgrades needed, will take a year or more, maybe two' (2026-08-19) · BMW fit 4 / signal 5 / reach 4 · Latham, NY",
+      "created": "2026-09-02",
+      "updated": "2026-09-02"
+    },
+    {
+      "id": "nisivoccia-llp",
+      "title": "Nisivoccia LLP",
+      "subtitle": "Dominick J. \"Nick\" Sarinelli, CPA, CFE · Managing Partner (effective 2026-01-01)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-02-njny-accounting",
+      "priority": null,
+      "qual": {
+        "fit": 44,
+        "intent": 0,
+        "score": 44,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(973) 298-8500",
+        "linkedin": "https://www.linkedin.com/in/dominick-nick-sarinelli-10a5419/"
+      },
+      "notes": "55-year-old firm, 3 NJ offices (Mount Arlington HQ 200 Valley Rd, Newton, Bridgewater). 18 partners + 5 principals on team page; heavy governmental/municipal audit and nonprofit practice (RMA/PSA credentials across the partner group) = document-heavy compliance workflows. No COO / firm administrator published; no direct dials on team page; no email pattern confirmed (ships blank for bosch). No PE. · Signal: New managing partner effective 2026-01-01, announced 2026-01-08 (succeeds Bud Jones, MP since 2020); two new partners (Brian Ko, Vicki Kosuda) admitted the same day - a leadership reset 8 months old (2026-01-09) · BMW fit 5 / signal 4 / reach 3 · Mount Arlington, NJ",
+      "created": "2026-09-02",
+      "updated": "2026-09-02"
+    },
+    {
+      "id": "wilkinguttenplan-wilkin-guttenplan-pc",
+      "title": "WilkinGuttenplan (Wilkin & Guttenplan, P.C.)",
+      "subtitle": "Deborah \"Deb\" Norwicke, CPA, CGMA · Shareholder & Chief Operating Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-02-njny-accounting",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "732-846-3000",
+        "linkedin": "https://www.linkedin.com/in/debnorwicke/"
+      },
+      "notes": "Norwicke is the ops buyer (COO since joining 1988; 'analyzes firm metrics, oversees operations enhancement'); Daniel Fiorentino, Managing Shareholder, is the secondary DM. Firm lists Tom Hasard as 'IT Shareholder' - an in-house IT lead, not an AI team; qualify his remit on the first call. NYC office 499 Seventh Ave. Real-estate / hospitality / medical-practice client base. No PE. Weakest signal on the sheet (promotions, not a merger) - ranked accordingly. · Signal: Two partner promotions effective 2026-01-01 (Stephanie Dominguez, Valerie Thorpe) - leadership-bench expansion in year two under Managing Shareholder Daniel Fiorentino (since 2024-01-01) (2026-01-05) · BMW fit 4 / signal 2 / reach 4 · East Brunswick, NJ",
+      "created": "2026-09-02",
+      "updated": "2026-09-02"
+    },
+    {
+      "id": "lumsden-mccormick-lumsden-mccormick-llp",
+      "title": "Lumsden McCormick (Lumsden & McCormick, LLP)",
+      "subtitle": "2026-01-07) · Stephanie L. Wilkinson, SHRM-CP, SPHR, PAFM",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-02-njny-accounting",
+      "priority": null,
+      "qual": {
+        "fit": 14,
+        "intent": 0,
+        "score": 14,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "Partner & Chief Operating Officer (owns administration, HR, marketing, technology)",
+        "twitter": "https://www.linkedin.com/in/wilkinsonstephanie/"
+      },
+      "notes": "5 · signal Managing Partner is Sara Dayton (secondary DM). Buffalo's largest locally owned independent CPA firm (founded 1952, 75th anniversary 2027); subsidiaries Brisbane Consulting + Lifetime Wealth Management. BDO Alliance USA member = alliance not ownership; no PE. Direct email published on her bio page; phone is the Cyclorama Building main line (369 Franklin St). · BMW fit 0 / signal 4 / reach 3 · Buffalo, NY",
+      "created": "2026-09-02",
+      "updated": "2026-09-02"
+    },
+    {
+      "id": "dannible-mckee-llp",
+      "title": "Dannible & McKee, LLP",
+      "subtitle": "2026-06-17) · Victor W. Vaccaro, Jr., CPA/ABV, CFF",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-02-njny-accounting",
+      "priority": null,
+      "qual": {
+        "fit": 16,
+        "intent": 0,
+        "score": 16,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "Managing Partner (effective 2026-07-01)",
+        "twitter": "https://www.linkedin.com/in/victor-w-vaccaro-jr-cpa-abv-cff-cda-27b4344/"
+      },
+      "notes": "5 · signal HQ DM Financial Plaza, 221 South Warren St, Syracuse NY 13202; offices Auburn, Binghamton, Schenectady NY + Tampa FL. Direct extension x220 published on his firm bio (dmcpas.com 403s WebFetch, serves to curl). FAR overhead audits / A&E / construction / government-contractor niche = ops-heavy compliance workpaper volume. No PE; no COO or firm administrator published. · BMW fit 0 / signal 4 / reach 4 · Syracuse, NY",
+      "created": "2026-09-02",
+      "updated": "2026-09-02"
     }
   ]
 }

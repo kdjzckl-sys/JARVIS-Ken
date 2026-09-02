@@ -69,10 +69,44 @@ programming gets set in late August, so the useful window is now through mid
 September, and it reopens in December for the spring.
 
 ## Touchpoints
+
+- 2026-09-02 — **Due today; consolidated into one sendable block.** The original hook expired 2026-08-28 and only the 08-27 durable rewrite is sendable — but that rewrite was a closing *line*, not a message, and the expired line still sat inside the body Kenneth would copy. Added a single `⛔ SEND THIS` block above the superseded draft carrying the full assembled email (unchanged body + the relative closing line). No text changed; only assembled. Seat not re-checked this pass (last first-party check 2026-08-26, held). No contact made.
 - 2026-08-27 — **DURABLE REWRITE. The 08-26 re-date is superseded.** That repair swapped *"the week of Aug 24"* for *"the week of September 21"* and booked a fresh hook expiry of 2026-09-25 — **the same defect with a later fuse.** The closing line is now *"in the next two weeks"* and carries no absolute date, so it cannot expire again. Also caught: *"fall calendar"* was a second, slower expiry inside the same sentence and is replaced by *"programming calendar"*. Seat not re-checked this pass (last first-party check 2026-08-26, held). `next_touch` moved 2026-08-13 → 2026-09-02. No contact made.
 - 2026-08-26 — **CLASSIFIED `DEAD HOOK` in the event-decay sweep, and this one is entirely self-inflicted.** ✅ **Seat re-verified first-party**, `rnsbdc.com/about-us/` retrieved 2026-08-26: **"Regional Director, America's SBDC at Rutgers Newark"** — unchanged. ⚠ One hedge worth recording: the page describes her as *"currently contracted"* in the role, which is softer than a staff listing; noted, not acted on. ⛔ **The draft's ask is dead.** It closes *"open to 20 minutes the week of Aug 24 to see whether it fits your fall calendar?"* — **that week is now.** This file's own practical send-by was **2026-08-21**, five days gone. Sending as written offers same-week notice to a regional director, which reads worse than not writing. ⛔ **Nothing new replaces it** — no fall 2026 event calendar is published on the page, and none was retrieved. **The free-working-session offer is durable; only the window needs moving. Draft 5 below re-dates it to the week of Sept 21 and changes nothing else.** No contact made.
 
 - 2026-07-30 — Sourced by extro from the centre's own About page, which states her title verbatim, its client metrics, its service areas, and the Seton Hall satellite office. No contact yet.
+
+## ⛔ SEND THIS — consolidated 2026-09-02 (body + durable closing line, nothing to splice)
+
+**Why this block exists:** as of 09-02 the sendable message lived in two places —
+the body under the superseded 08-13 section (with an EXPIRED closing line in it)
+and a replacement closing line at the bottom of the file. Kenneth had to assemble
+it by hand, and the expired line sat inside the copy-paste path. This is the
+assembled message. It is the only block in this file to send from.
+
+**Channel:** `rnsbdc@business.rutgers.edu` (published on the centre's about page,
+retrieved 2026-08-02), addressed to Dr. Ndoro. Send from Kenneth's Seton Hall
+address. **Prerequisites: NONE. Hook expiry: NONE** (derived — no month, week,
+year, or term word in the string). **Suggested send: on sight.**
+
+**Subject:** Free AI-operations working session for your clients — Seton Hall undergrad, Auctus
+
+> Dr. Ndoro —
+>
+> I'm an undergraduate at Seton Hall in South Orange — the campus your centre runs its satellite office from — and I run an AI operations consultancy, Auctus Systems & Ops. We build AI into the day-to-day operations of small and mid-sized businesses across New Jersey and New York.
+>
+> Your service list already names AI integration solutions, next to cybersecurity and digital marketing. The thing owners actually ask about is narrower: they have one person retyping the same data between two systems every day, and no idea whether that is automatable or what it would cost to find out.
+>
+> An offer, not an ask. I'll run a free 45-minute working session for your clients — no slides and no pitch. Owners bring one repetitive workflow and leave knowing whether it's worth automating and roughly what it would take. If it's useful, you keep running it. If it isn't, you've spent 45 minutes of a room you already had.
+>
+> Open to 20 minutes in the next two weeks to see whether it fits your programming calendar?
+>
+> Kenneth Lionel
+> Founder, Auctus Systems & Ops · Seton Hall '29
+
+**Follow-up:** no reply 21 days after sending → resend once to the same inbox,
+subject unchanged, first two sentences only. Then stop. Do not route around her
+to another NJSBDC centre.
 
 ## Draft — first touch (email) — ⛔ SUPERSEDED 2026-08-27, closing line only
 

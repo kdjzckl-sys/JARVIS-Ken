@@ -242,8 +242,14 @@ date* **— and it was applied to draft bodies and never to the `## Follow-up tr
 sections.** See READ FIRST (6) in `areas/network/state.md`. Both triggers are now
 relative to the moment of sending, which is the only anchor Kenneth actually controls.
 
-**If no reply by 2026-09-04** — three days, not the usual fourteen, because the
-2026-09-08 cap makes a two-week chase window meaningless here — send once:
+**If no reply three days after the send** — not the usual fourteen, because the
+2026-09-08 cap makes a two-week chase window meaningless here — **and never later
+than Monday 2026-09-07** (the last business day before the cap) — send once:
+
+*(Rewritten 2026-09-02: the line read "if no reply by 2026-09-04", an absolute
+date computed off the planned 09-01 send. Sent on 09-02 or later, that would have
+fired a chase inside 48 hours of the first email. The window is now relative to
+the send moment; only the external cap keeps an absolute date, which is legitimate.)*
 
 > Professor — following up once, and only because add/drop shuts Tuesday. If
 > the answer is just a course number, that's all I need. If none of them are the
@@ -264,6 +270,13 @@ chase that lands after it asks a question Kenneth can no longer act on, which is
 than silence.
 
 - 2026-08-23 — **SEAT RE-VERIFIED first-party, HELD.** `shu.edu/finance/faculty.html`, retrieved 2026-08-23: **"Instructor of Finance"** — unchanged, third consecutive clean re-check (07-28, 08-19, 08-22, 08-23). ⚠ **The page prints his name as "Christakis Droussiotis," not "Chris."** Not material to the draft, which addresses him informally, but recorded because it is a first-party naming fact. **His send date has now passed (2026-08-22) and the hard 2026-09-08 add/drop cap is 16 days out** — this draft has the nearest real expiry on the board. No contact.
+
+## Touchpoint — 2026-09-02
+
+- ⚠ **Overdue by one day against `next_touch: 2026-09-01`, and this file was never in the 09-01 seven-message send queue** — Xu (#1 in that queue) sits on the identical 2026-09-08 add/drop fuse and this file, on the same fuse with a harder-to-get seat, was left out. Not a draft defect: the body is clean, `Prerequisites: NONE`, and it is sendable today. **Six usable days remain (09-02 through 09-08).**
+- **Follow-up trigger fixed:** "if no reply by 2026-09-04" → relative (three days after send, capped at 09-07). See the rewritten trigger below.
+- ⚠ **Sequencing note (`les-00007`):** this email and Xu's go to the same department in the same week, both about course selection before add/drop. Spacing them is impossible — both must land by 09-08 — so the mitigation is order and framing: **send this one first (instructor, one specific course), Xu second (chair, elective sequence)**, and keep the two questions different, as they already are.
+- No contact made.
 
 ## Touchpoint — 2026-08-31
 

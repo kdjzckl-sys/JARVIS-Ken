@@ -1,0 +1,118 @@
+---
+name: Andres Falcon Gimenez
+network: s-and-t
+entry: sourced
+role: Associate Analyst, Credit Research — Belle Haven Investments
+firm: Belle Haven Investments, L.P. (Rye Brook, NY)
+how_kenneth_knows: ""
+how_met: cold
+status: cold
+sourced: 2026-09-02
+first_touch: ""
+planned_first_touch: 2026-09-04
+last_touch: ""
+next_touch: 2026-09-04
+priority: high
+pirate_overlap: false
+source_urls:
+  - https://bellehaven.com/team
+  - https://www.bellehaven.com/contact
+---
+
+# Andres Falcon Gimenez
+
+## Gate fields — all five PASS
+
+| Field | Value |
+|---|---|
+| Full name | Andres Falcon Gimenez |
+| Current firm | Belle Haven Investments, L.P. — 800 Westchester Ave Suite N607, Rye Brook, NY 10573 (contact page, retrieved 2026-09-02) |
+| Current seat | **"Associate Analyst, Credit Research"** — verbatim from the firm's own team page, retrieved 2026-09-02 |
+| Why-them | The one path in this CRM that starts where Kenneth is standing: **intern at Belle Haven → Trading Operations → Credit Research associate, joined 2023.** Three years in, junior enough to remember how each step happened, on a fixed-income buy-side desk 40 minutes from campus. Fills the category gap `will-gildea.md` named — the 2–5-year band that actually replies. |
+| Source URL | `bellehaven.com/team` (retrieved 2026-09-02; bio printed inline on the page — names do not link to separate bio URLs) |
+
+## Why this person matters
+
+The s-and-t lane is 75 deep and almost all of it is senior. This file is the
+opposite end: a credit-research associate whose own bio reads *"joined Belle Haven
+in 2023 and is currently an Associate Analyst on the Credit Research team. Prior
+to transitioning into his current role, Andres served on the Trading Operations
+team and previously interned at Belle Haven, supporting both the sales and
+investment teams."* Belle Haven is a municipal and taxable fixed-income SMA
+manager — the asset-management half of Kenneth's target, and the credit thread
+that `chris-droussiotis.md` opens on campus.
+
+The trade: Kenneth asks one question a three-years-in associate can answer in a
+sentence and probably enjoys answering; nobody at that level gets asked. He gives
+specific attention to a path few people notice. No meeting, no referral, no resume.
+
+## Cadence
+
+`s-and-t` — 4–8 weeks, never faster. One follow-up maximum. If he replies,
+convert to coffee — Rye Brook is reachable.
+
+## Channel
+
+**LinkedIn connection note.** No email is published on the team page and **none
+may be constructed** — do not build a `@bellehaven.com` pattern. Firm switchboard,
+first-party: (914) 816-4633. Destination test: "Andres Falcon Gimenez" + Belle
+Haven resolves from name + firm on LinkedIn search; confirm the firm on the
+profile before sending.
+
+## Draft — first touch (LinkedIn connection note, send 2026-09-04)
+
+**255 characters** (limit 300) — derived with `len()` against the literal string
+below on 2026-09-02, before this number was written.
+
+**Hook expiry: NONE.** Derived from the string: no month, no week, no dated event,
+no counting number that decays. "Three years" is computed from a 2023 join date
+printed on the page and stays true through 2026.
+
+**Prerequisites to send: NONE.** Channel resolved, nothing to look up.
+
+**Evidence:**
+
+- role — "Associate Analyst, Credit Research" on the firm's team page — https://bellehaven.com/team (retrieved 2026-09-02)
+- work — Joined 2023; previously Trading Operations; previously an intern supporting the sales and investment teams — https://bellehaven.com/team (retrieved 2026-09-02)
+- firm — Office at 800 Westchester Ave Suite N607, Rye Brook, NY 10573 — https://www.bellehaven.com/contact (retrieved 2026-09-02)
+
+> Andres — cold note, no mutual. Stillman '29, Math Finance, NJ, aiming at a fixed income seat. Belle Haven's page has you intern → trading ops → credit research in three years. One question: what did the ops seat teach you that research now uses every day?
+
+**Why 2026-09-04:** the week of term start, clear of the two s-and-t sends staged
+for 09-03 (`michael-chizmar`, `vina-reddy`) and the one on 09-05
+(`michael-gormally`). No other cold s-and-t touch shares the day.
+
+**Trade check:** one question, answerable in a line, about his own path rather
+than about Kenneth's. No ask for time. Fair, and cheap for him.
+
+**Honesty check:** claims no mutual, no event, no prior contact, no title beyond
+what the page prints. "Fixed income seat" is Kenneth's stated aim, not a claim
+about Belle Haven hiring.
+
+## Follow-up trigger
+
+**If the connection is accepted and no reply 14 days after the note goes out**,
+one DM (≤100 words), then stop:
+
+> Andres — following up once, then I'll leave it. Narrower, so it's answerable in
+> a line: when you moved from ops to research, was there one thing you had already
+> done that made the case, or did the seat just open? Either answer is useful.
+
+**If not accepted 6 weeks after the note goes out** — do not re-request. Park.
+Re-open only on a real trigger (a Belle Haven hire announcement, a published
+piece with his name on it).
+
+**If he replies:** 24-hour rule — thank-you inside a day referencing one specific
+thing he said; then a six-week update on what Kenneth did with it. Coffee in Rye
+Brook is the conversion, not another question.
+
+## Touchpoints
+
+- 2026-09-02 — Sourced by extro from Belle Haven's own team page (bio inline; seat verbatim) and contact page (address). All five gate fields pass. LinkedIn note written, 255 characters by `len()`, staged 2026-09-04, `Prerequisites: NONE`, `Hook expiry: NONE`. No contact made.
+
+## Notes
+
+- ⛔ **One door per house — Belle Haven Investments.** `kevin-beneventine.md` (Assistant Portfolio Manager, joined 2021) was sourced from the same page and is **`blocked_by` this file** until this thread resolves. Do not open both. Others on the roster, recorded not entered: Anthony Nogueira (Portfolio Analyst, 2023; MBA Montclair State), Gage Benoit (Portfolio Manager, 2026; intern 2017), Michael Altobelli / Ian Spencer / Reed Thompson / Chris Chafizadeh (Associate, Trading Operations, all 2025).
+- The team page prints bios inline; there are no per-person URLs, so the single page is the source for every field. Re-verify against the same page.
+- Do not describe Belle Haven's AUM or strategy performance — nothing was retrieved first-party.
+- Nothing from any aggregator was used; ZoomInfo/fintrx surfaced in search and were discarded.
