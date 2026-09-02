@@ -3,10 +3,10 @@ title: Containment Verification
 type: concept
 created: 2026-07-01
 last_updated: 2026-08-24
-sources: [2026-07-01-containment-verification-ai-safety-guarantees-independent-of, 2026-08-04-labguard-grounding-natural-language-laboratory-rules-into-ru, 2026-08-19-efficient-dynamic-shielding-for-parametric-safety-specificat, 2026-08-24-aid-guard-stateful-authorization-for-delegated-agent-effects, 2026-08-28-persona-execution-separation-an-architecture-pattern-for-evo]
+sources: [2026-07-01-containment-verification-ai-safety-guarantees-independent-of, 2026-08-04-labguard-grounding-natural-language-laboratory-rules-into-ru, 2026-08-19-efficient-dynamic-shielding-for-parametric-safety-specificat, 2026-08-24-aid-guard-stateful-authorization-for-delegated-agent-effects, 2026-08-28-persona-execution-separation-an-architecture-pattern-for-evo, 2026-09-01-mnemosyne-agentic-transaction-processing-for-validating-and]
 tags: [ai-safety, formal-verification, agentic-frameworks]
 status: stub
-last_updated: 2026-08-28
+last_updated: 2026-09-01
 ---
 
 # Containment Verification
@@ -56,10 +56,32 @@ AID-Guard closes this by extending authorization to the commit step (revalidate 
 
 **Immediate Auctus relevance**: the Auctus client portal's Stripe checkout has a documented redirect-loss → retry failure mode (memory: "Stripe Checkout (redirect NEVER marks paid)"; Ultron hasn't audited payments). AID-Guard's Stripe protocol evaluation directly addresses this surface. Auctus delivery checklist surface #23.
 
+## Execution-layer admission: Agentic Transaction Processing (sixth source)
+
+[[agentic-transaction-processing]] (Mnemosyne, arXiv:2607.00269v3, paper #119 in the JARVIS cluster) adds a sixth layer that sits *between* model output and the framework boundary — the admission gate layer.
+
+Prior five sources in this concept page assume that once the safety specification is in place, it is faithfully enforced: formal action-boundary proof (#18), NL rule compilation to runtime monitors (#57), dynamic shielding for specification evolution (#87), effect-lifecycle binding to prevent duplicate commits (AID-Guard, #92), and trust-domain isolation via persona-execution separation (#108). None address the moment the LLM generates a proposal that is technically within the action space but stale, infeasible, conflicting, or destructive given current world state.
+
+ATP closes this gap: all LLM-generated actions are treated as **untrusted proposals** until a deterministic admission layer tests them against an executable constraint set C. Proposals that fail are discarded. Disruptions trigger bounded reactive repair (editing nearly an order of magnitude fewer operations than global recompute). Zero invalid commits across nine safety benchmarks, a Temporal SDK comparison, a 12-scenario interruption stress test, and two bounded pilots with four heterogeneous LLMs.
+
+**Position in the safety stack**:
+
+| Layer | Concept | Failure mode addressed |
+|---|---|---|
+| Framework boundary proof | [[containment-verification]] (paper #18) | Model acts outside the typed action boundary |
+| NL specification input | [[nl-runtime-safety-compilation]] (paper #57) | Safety rules never formalized from natural language |
+| Specification evolution | [[dynamic-safety-shielding]] (paper #87) | Safety spec becomes stale at runtime |
+| Delivery idempotency | [[stateful-authorization-effects]] (paper #92) | Retry produces duplicate real-world effects |
+| Trust-domain isolation | [[persona-execution-separation]] (paper #108) | Instructions leak across trust domains |
+| Admission gating | [[agentic-transaction-processing]] (paper #119) | LLM proposal is well-formed but stale/infeasible/conflicting |
+
+Auctus delivery checklist surface #45: any multi-agent Auctus deliverable that executes real-world actions should gate LLM-generated steps through an ATP-style admission layer before execution reaches the framework boundary.
+
 ## Connections
 
-- [[jarvis]] — direct application: JARVIS dispatch layer and action-boundary enforcement; MCP tool calls with retry logic are in scope for effect-lifecycle binding
-- [[auctus-systems-and-ops]] — tenth surface on Auctus multi-agent delivery checklist (formal proof); surface #23 (effect-lifecycle binding for Stripe/Resend provider calls)
+- [[jarvis]] — direct application: JARVIS dispatch layer and action-boundary enforcement; MCP tool calls with retry logic are in scope for effect-lifecycle binding; ATP admission pattern applies to all JARVIS agent-generated actions
+- [[auctus-systems-and-ops]] — tenth surface on Auctus multi-agent delivery checklist (formal proof); surface #23 (effect-lifecycle binding for Stripe/Resend provider calls); surface #45 (ATP admission gating for real-world action execution)
 - [[pocketflow]] — the minimalist agentic LLM framework instantiated and verified in the founding source
 - [[nl-runtime-safety-compilation]] — the upstream NL specification input layer that feeds this verification paradigm
 - [[stateful-authorization-effects]] — the concept page for the effect-lifecycle binding layer added by AID-Guard
+- [[agentic-transaction-processing]] — the execution-layer admission paradigm; composable with containment verification

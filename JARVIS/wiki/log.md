@@ -4,6 +4,17 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-09-01] ingest | Mnemosyne: Agentic Transaction Processing for Validating and Repairing AI-generated Workflows (arXiv:2607.00269)
+
+- New source page: `pages/sources/2026-09-01-mnemosyne-agentic-transaction-processing-for-validating-and.md`
+- New concept page: `pages/concepts/agentic-transaction-processing.md` — ATP paradigm; deterministic admission gate over LLM-generated proposals; Mnemosyne reference implementation; 4 safety properties proved; 5.2–6.6% throughput cost; local repair ~10× cheaper than global recompute; zero invalid commits across 9 safety benchmarks + 2 bounded pilots (4 heterogeneous LLMs, 80 proposals); D54; Auctus delivery surface #45; paper #119
+- Updated: `pages/concepts/agentic-evaluation.md` — D54 section appended (ATP runtime admission gating; two-sided principle; 4 safety guarantees; Mnemosyne benchmarks; full 6-layer safety evaluation stack table); source added to frontmatter
+- Updated: `pages/concepts/containment-verification.md` — sixth source added; new "Execution-layer admission" section (ATP closes the stale/infeasible/conflicting proposal gap); 6-layer safety stack table; Auctus surface #45; [[agentic-transaction-processing]] added to Connections
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; delivery surface #45 comment prepended
+- Updated: `pages/entities/jarvis.md` — source added to frontmatter
+- Updated: `index.md` — new source row (Sources); new concept row for [[agentic-transaction-processing]] (Concepts)
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity); agentic-transaction-processing → [[jarvis]] + [[auctus-systems-and-ops]] ✓; containment-verification → [[jarvis]] + [[auctus-systems-and-ops]] ✓; reverse links on entity pages ✓; no orphans
+
 ## [2026-09-01] ingest | MESSIER: A High-Resolution Corpus for Cross-Benchmark Agent Evaluation (arXiv:2607.25891)
 
 - New source page: `pages/sources/2026-09-01-messier-a-high-resolution-corpus-for-cross-benchmark-agent-e.md`

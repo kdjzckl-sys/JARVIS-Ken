@@ -2,7 +2,7 @@
 source_id: 2026-09-01-messier-a-high-resolution-corpus-for-cross-benchmark-agent-e
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-09-01-messier-a-high-resolution-corpus-for-cross-benchmark-agent-e.md
 queued: 2026-09-01 20:26:09
-status: pending
+status: ingested
 ---
 
 # Brief: Messier – Unified Agent Evaluation Corpus
