@@ -4,6 +4,16 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-09-01] ingest | Instruction-Tuned Language Models Cannot Sample from Distributions They Can Describe (arXiv:2607.25292)
+
+- New source page: `pages/sources/2026-09-01-instruction-tuned-language-models-cannot-sample-from-distrib.md`
+- New concept stub: `pages/concepts/knows-does-split.md` — KNOWS/DOES split; post-training probability collapse; silicon sampling broken; D52 in agentic-evaluation; sixteenth eval-safety-gap instance; Auctus delivery surface #43; paper #117
+- Updated: `pages/concepts/agentic-evaluation.md` — D52 appended (distribution-sampling collapse; instruction-tuned worse than base at sampling; KNOWS survives; PPA fix); source added to frontmatter
+- Updated: `pages/concepts/eval-safety-gap.md` — sixteenth source added; new connection entries for [[knows-does-split]] and founding source
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; delivery surface #43 comment prepended; duplicate `last_updated` field consolidated
+- Updated: `index.md` — new source row (Sources); new concept row for [[knows-does-split]] (Concepts)
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity); knows-does-split → [[auctus-systems-and-ops]] ✓; reverse link in auctus-systems-and-ops ✓; no orphans
+
 ## [2026-09-01] ingest | Can Agentic Trading Systems Pay for Their Own Intelligence? (arXiv:2607.10286)
 
 - New source page: `pages/sources/2026-09-01-can-agentic-trading-systems-pay-for-their-own-intelligence.md`

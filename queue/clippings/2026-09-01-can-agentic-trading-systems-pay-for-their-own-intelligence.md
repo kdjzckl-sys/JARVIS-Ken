@@ -2,7 +2,7 @@
 source_id: 2026-09-01-can-agentic-trading-systems-pay-for-their-own-intelligence
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-09-01-can-agentic-trading-systems-pay-for-their-own-intelligence.md
 queued: 2026-09-01 20:02:38
-status: pending
+status: ingested
 ---
 
 # Brief: Can Agentic Trading Systems Pay for Their Own Intelligence?
