@@ -197,3 +197,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-02 14:05] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-09-02-njny-accounting.md (turns=8, cost=$14.1082)
 [2026-09-02 14:05] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-02.md (turns=13, cost=$0.8156)
 [2026-09-02 14:06] inbox-processor SKIPPED — daily budget $30 hit (today: $63.71251725)
+[2026-09-02 14:08] extro ran — JARVIS/wiki/raw/agents/extro/2026-09-02-daily-networking-pass.md (turns=30, cost=$16.896)
