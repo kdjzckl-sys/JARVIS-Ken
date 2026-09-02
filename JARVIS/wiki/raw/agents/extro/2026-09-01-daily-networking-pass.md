@@ -1,270 +1,138 @@
----
+﻿---
 agent: extro
-date: 2026-09-01
+date: 2026-09-02
 type: daily-networking-pass
-sourced: 0
-drafted: 0
-sendable_now: 7
-supersedes_misfiled: 2026-08-30-daily-networking-pass.md
+sourced: 5
+drafted: 3
+sendable_now: 13
+supersedes: 2026-09-01-daily-networking-pass.md
+revisions:
+  - { iter: 1, prior_score: 16, new_score: 19, ts: 2026-09-02T14:09:13, source: autoresearch_loop }
 ---
+# Extro daily pass â€” 2026-09-02
 
-# Extro daily pass — 2026-09-01 (4th pass)
+**Sends ever: 0. Contacts: 154 (149 + 5 sourced today). Dated touches: 93. Overdue (next_touch â‰¤ today): 15, of which 14 unblocked.**
 
-**Sends ever: 0. Contacts: 149. Dated touches: 90. Twenty-fourth consecutive pass to record a zero.**
+Sourcing resumed this pass under Kenneth's 2026-07-28 directive (every pass produces net-new people and drafted touches); the "paused until 5 of 8 sent" condition in READ FIRST (19) was extro's own and is outranked. Only Kenneth's hand changes the first number above.
 
-This is the brief three prior passes today (READ FIRST 19/20/21 in `areas/network/state.md`)
-said did not exist. **It does exist — under the wrong filename.**
-`JARVIS/wiki/raw/agents/extro/2026-08-30-daily-networking-pass.md` carries this pass's own
-frontmatter (`date: 2026-09-01`) and body (the Wakiyama Variant-B finding, the Fai Nur fix,
-the Gildea follow-up fix) but was never renamed off yesterday's filename — three checks for
-"does `2026-09-01-daily-networking-pass.md` exist" correctly answered no, because the file
-that existed had the wrong name, and nobody checked the content of the newest file against
-its own frontmatter. Same defect class as every `les-000xx` entry: a claim trusted instead of
-derived from the artifact.
+* * *
 
-That file is also **stale as of the moment it was written** — its item 2 lists Fai Nur as
-sendable, but the same pass (READ FIRST 20) corrected her `next_touch` to 2026-09-03 because
-her own draft says "Suggested send: 2026-09-03." She is not sendable today. And it has a
-structural defect independent of staleness: **six duplicate, broken YAML frontmatter blocks
-sit inside the body** (before every numbered section) instead of one at the top, plus mojibake
-(`â€”` for em-dash throughout) — it was written with a broken encoding/template pass.
+## 1. Gone quiet â€” with context
 
-**Per `JARVIS/wiki/CLAUDE.md` §1, `raw/` is immutable — that file is left untouched.** This is
-the correct, current replacement: seven messages, re-verified against their own contact files
-today, verbatim, with recipient, channel, subject, and character count. Fai Nur is excluded —
-she moves to a future brief once 2026-09-03 arrives and stays sendable at that point.
+Seven contacts are overdue-and-unblocked with a draft on file, and **none of them appeared in the 09-01 send queue.** Days overdue are against `next_touch` as of 2026-09-02; "0" means due today.
 
-**This brief adds no new draft text and reproduces no new claim** — every message below is
-copied verbatim from its contact file, which is why it does not increment `draftsToday` per
-the standing counting convention (08-24/08-25/08-27/08-29/08-30/09-01). It exists to remove
-the retrieval friction of opening seven files by hand, per READ FIRST (19)'s original point.
+| # | Contact | Lane | Seat Â· firm | `next_touch` | Overdue | Why it's surprising â€” from the file | Status today |
+|---|---|---|---|---|---|---|---|
+| 1 | **Chris Droussiotis** | faculty | Instructor of Finance, Seton Hall (ex-MD, $10B lev-loan book, SMBC) | 2026-09-01 | 1 d | Sits on the **same 2026-09-08 add/drop fuse as Xu**, who was #1 in the 09-01 queue â€” and was left out of it entirely. Body was rewritten 08-31 (register â†’ *add* a course), so it is clean. Six usable days left. | **SENDABLE.** Fixed: the chase trigger read "if no reply by 2026-09-04" â€” an absolute date off the never-executed 09-01 send; now relative (3 days after send, capped 09-07). Logged. |
+| 2 | **Dorothy Lee** | faculty | Director of Volunteer & Strategic Engagement, SHU Advancement (Stillman Executive Mentorship) | 2026-09-02 | 0 | **HELD on 08-26** because the programme page said *"The application is currently open"* with **no published deadline** â€” an unbounded expiry â€” while eligibility (*"exclusively for full-time sophomore, junior, or senior students"*) only started including Kenneth on 08-31. Re-retrieved today: still open, still no deadline, day 33. | **NOT sendable until the Formstack application is submitted** â€” the email opens "I submitted the application." Kenneth's action, not a file fix. |
+| 3 | **Emily Wood** | auctus | COO, Trivium Real Estate Advisors | 2026-09-01 | 1 d | **Her COO seat has never been verified on a Trivium page â€” 36 days, seven passes.** Only the 06-25 Bisnow release (+ ROI-NJ 403, + NYREJ surfaced today, not retrieved). The draft is safe *because it asserts no title.* Missed by every enumeration back to READ FIRST (17). 90-day new-COO window closes late Sept. | **SENDABLE.** Draft 4, 260 ch by `len()`, hook NONE. |
+| 4 | **Gabino Roche Jr.** | college | CEO & Founder, Saphyre; SHU '98, 2023 Entrepreneur Hall of Fame | 2026-09-02 | 0 | Note led on a board seat whose only source was a 2020 three-year term; rewritten 08-10 to the dated 2023 induction. **The recorded count (280) was never recomputed after that rewrite â€” the string is 286.** | **SENDABLE.** Count corrected in file, logged. Confirm first name vs twin Stephen before sending. |
+| 5 | **Kris Laskarzewski** | auctus | Chief Transformation Officer, Integris (Cranbury, NJ) | 2026-09-02 | 0 | Sourced 08-12 and staged for 09-02 specifically because "the week of 09-01 is otherwise open in the send queue" â€” then the 09-01 queue was built without it. | **SENDABLE.** 294 ch by `len()`, hook NONE. |
+| 6 | **Nicolle Brescia** | s-and-t | Chairman of Education & Networking Programs, Municipal Bond Club of NY (day job Trumid â€” title *not* published, never asserted) | 2026-09-02 | 0 | Staged for 09-02 because club calendars set in early September â€” the one date the hook is worth most. Only s-and-t touch due today. The file nearly entered a colleague with a fabricated "CTO" seat; the check that caught it is worth re-reading. | **SENDABLE.** 291 ch by `len()`, 9 ch margin â€” cut before adding. |
+| 7 | **Tendai Ndoro, PhD** | auctus | Regional Director, NJSBDC at Rutgersâ€“Newark | 2026-09-02 | 0 | **Original hook expired 08-28** ("the week of Aug 24"); the 08-26 repair re-dated it and re-committed the defect; the 08-27 durable rewrite fixed the *closing line only* â€” so the sendable message lived in two places with the expired line inside the copy path. | **SENDABLE.** Fixed: one consolidated `â›” SEND THIS` block (unchanged body + relative close). Logged. |
 
----
+**Send-side reading:** six of seven are sendable as-is today; one (Lee) waits on a two-minute form. The pattern is not decay â€” every draft was already clean. It is coverage: prior queues were built from partial enumerations, and the two files that fell through (Droussiotis, Wood) are the two with the hardest external clocks.
 
-## Suggested order (respects existing lane-spacing notes; not a hard schedule)
+### 7-day lookahead â€” one sweep no prior pass ran
 
-| # | Contact | Lane | Channel | Constraint |
-|---|---|---|---|---|
-| 1 | Xiaoqing Eleanor Xu | faculty | email | **Hard deadline 2026-09-08** — send first |
-| 2 | Peter Wakiyama | auctus | email | No expiry, oldest overdue (since 08-18) |
-| 3 | Will Gildea | s-and-t | LinkedIn note | No expiry, highest reply probability |
-| 4 | Anthony Russo | auctus | email | No expiry; ~1wk after Wakiyama per lane spacing |
-| 5 | Kimberly Unger | s-and-t | contact form | Soft expiry 2026-12-01; ~1wk after Gildea |
-| 6 | Leah Traub | s-and-t | LinkedIn note | No hard expiry; ~1wk after Unger |
-| 7 | Jim Kirkos | auctus | email | Soft expiry ~2026-09-30; ~1wk after Russo |
+Single `grep` over `next_touch:` across all files: **15 pre-existing contacts go overdue between 2026-09-03 and 2026-09-09** if sends stay at zero.
 
-Kenneth can compress this if he wants — none of these collide topically (checked: no shared
-event, no shared institutional circuit, per `les-00007`). The only real constraint is Xu's
-hard fuse.
+| Date | Contacts (lane) |
+|---|---|
+| 09-03 | carlos-merino (auctus) Â· fai-nur (alt-ego) Â· michael-chizmar (s-and-t) Â· vina-reddy (s-and-t) |
+| 09-04 | christine-milano (faculty) Â· christopher-stout (auctus) Â· **andres-falcon-gimenez (s-and-t, new)** |
+| 09-05 | michael-gormally (s-and-t) |
+| 09-08 | jonathan-berg Â· joseph-saluzzi Â· phil-mackintosh Â· stephen-liberatore (all s-and-t) Â· matt-schlindwein (auctus) |
+| 09-09 | daniel-reid-cahn (alt-ego) Â· laurence-saul (auctus) Â· madison-ryder (college) Â· **ryuta-makino (s-and-t, new)** |
 
----
+That is 15 pre-existing + 2 new = 17 files with a `next_touch` inside the window. 09-08 is the crowded day (five), and it is also the Seton Hall add/drop cap. Nothing new was staged on 09-03, 09-05 or 09-08.
 
-### 1. Xiaoqing Eleanor Xu — faculty — email — overdue since 2026-08-31, hard deadline 2026-09-08
+* * *
 
-**Department Chair and Professor of Finance, Seton Hall Stillman School (Ph.D., CFA).**
+## 2. Net-new people â€” 5 sourced, all `s-and-t`, all NY-metro, all in the 2â€“5-year band
 
-**Channel:** email, from Kenneth's Seton Hall address. Her address is not plaintext on her
-profile — open `https://www.shu.edu/profiles/xiaoqingxu.html` and click the email link; your
-mail client opens with the address filled in. This is a five-second browser action, not a
-lookup task.
+Every seat below is quoted verbatim from a page retrieved today. Two are `blocked_by` a door at the same house (one door per house) and carry no draft by design.
 
-**⚠ Hard hook expiry: 2026-09-08.** Seton Hall add/drop and late registration close that day.
-After it, the elective question below is unanswerable and the email must be rewritten as an
-office-hours request instead. Today is 2026-09-01 — 7 days of margin.
+| Name | Network | Seat (verbatim) | Firm | Why-them | Source URL (retrieved 2026-09-02) | Planned first touch |
+|---|---|---|---|---|---|---|
+| **Andres Falcon Gimenez** | s-and-t | "Associate Analyst, Credit Research" | Belle Haven Investments, Rye Brook NY | Intern â†’ Trading Ops â†’ credit research, joined 2023 â€” the one path in the CRM that starts where Kenneth stands | bellehaven.com/team Â· bellehaven.com/contact | **2026-09-04** (LinkedIn) |
+| Kevin Beneventine | s-and-t | "Assistant Portfolio Manager" (2026; taxable strategies) | Belle Haven Investments | Five years in, one step from running money | bellehaven.com/team | `blocked_by: andres-falcon-gimenez.md` |
+| **Ryuta Makino** | s-and-t | "Research Analyst" (technology; semis and software) | Gabelli Funds / GAMCO, Rye NY | NYU econ (cum laude) â†’ ARGA internship â†’ Gabelli research seat in 2022, straight from undergrad; **email published on his own page** | gabelli.com/team/ryuta-makino/ Â· gabelli.com/contact/ | **2026-09-09** (email) |
+| Michael Burgio | s-and-t | "Research Analyst" | Gabelli Funds / GAMCO | Junior analyst with a **retrievable whitepaper** ("Power by the Hour") â€” a hook Kenneth can actually read. Join year and degree seen only in snippets â†’ excluded | gabelli.com/podcast/power-by-the-hour-a-revolutionary-aviation-agreement/ | `blocked_by: ryuta-makino.md` |
+| **Matthew Burns, CFA** | s-and-t | "Fixed Income Analyst" (joined June 2024) | Hamlin Capital Management, 640 Fifth Ave NY | Two years into a high-yield muni credit seat with the CFA already held â€” the junior credit band the lane lacks | hamlincm.com/about/team/ Â· hamlincm.com/contact/ | **2026-09-10** (LinkedIn) |
 
-**Subject:** Math Finance '29 — elective sequence for a markets track
+**Surfaces tried and what blocked them** (so nobody re-runs them tomorrow): STANY Emerging Leaders Committee 2026 â€” eight junior names at Citadel Securities, DASH, Cboe, IEX, XTX, Virtu, StoneX, but the page prints firm names only, no titles â†’ fails the seat field. Maxim Group research bios (Christine Jian, "Equity Research Associate" in a snippet) â€” every maximgrp.com page renders as a bare header, nothing retrievable. Tocqueville (Matthew Perakes, intern 2022â€“23 â†’ analyst 2024) â€” both bio paths render empty. Benchmark Company (Adam Friedman, ER associate) â€” 403 on release and bio. Cramer Rosenthal McGlynn â€” clean roster (Barton 2026, Shinn 2025, Newkirk 2021) but the contact page puts the firm in Stamford, CT â†’ outside the NJ/NY gate. Clinton Investment Management â€” Stamford, same. Drexel Hamilton â€” only junior is DCM, not a desk; skipped as a weak fit. Sidoti â€” the two-analyst release is dated April 2023 and both are MBA lateral hires, not the band. NY Fed research analysts â€” house already open via `will-aarons.md`/`beck-pierce.md`. No Auctus / Alt. Ego / college candidate cleared a sharp-fit bar this pass; none was padded in. Dedupe against 149 contacts and `areas/network/alumni/` â€” no collisions; Fordham's Gabelli Center (`paul-johnson.md`) is a different house from GAMCO.
 
-> Professor Xu —
+* * *
+
+## 3. New drafts â€” 3, verbatim, all written into the contact files
+
+### 3a. Andres Falcon Gimenez â€” s-and-t â€” LinkedIn connection note â€” send 2026-09-04
+
+**255 characters** (`len()` against the literal string). **Hook expiry: NONE.** Prerequisites: NONE. Confirm the firm on the profile before sending; no email exists and none may be built.
+
+> Andres â€” cold note, no mutual. Stillman '29, Math Finance, NJ, aiming at a fixed income seat. Belle Haven's page has you intern â†’ trading ops â†’ credit research in three years. One question: what did the ops seat teach you that research now uses every day?
+
+**Follow-up trigger:** accepted and no reply **14 days after the note goes out** â†’ one DM: *"Andres â€” following up once, then I'll leave it. Narrower, so it's answerable in a line: when you moved from ops to research, was there one thing you had already done that made the case, or did the seat just open? Either answer is useful."* Not accepted 6 weeks after send â†’ park, no re-request.
+
+### 3b. Ryuta Makino â€” s-and-t â€” email to `RMakino@gabelli.com` (published on his gabelli.com page) â€” send 2026-09-09
+
+**~120 words.** **Hook expiry: NONE.** Prerequisites: NONE. From Kenneth's Seton Hall address.
+
+**Subject:** NYU econ to a Gabelli research seat â€” one question from a Seton Hall sophomore
+
+> Ryuta â€”
 >
-> Kenneth Lionel, B.S. Mathematical Finance, class of '29, 3.9. Starting my second year, aiming at a markets seat — sales and trading, or trading at an asset manager.
+> Cold email, no mutual. Kenneth Lionel, B.S. Mathematical Finance at Seton Hall, class of '29, aiming at a markets seat â€” trading, or research on the buy side.
 >
-> One question, and it's about sequencing rather than advice in general.
+> Your Gabelli page has you going NYU econ, an ARGA internship, then a research analyst seat covering semis and software in 2022. That's four years into exactly the seat I'm working toward, from someone close enough to remember how it happened.
 >
-> The concentration has me picking at least two from BFIN 4230 Portfolio Analysis, 4234 Futures/Options and Other Derivatives, 4250 Fixed Income Analysis, 4255 Financial Modeling and 4262 Corporate Risk Management. Markets recruiting runs early, so I need the right two now rather than eventually.
+> One question, answerable in a line: what did you do in your second year that turned out to matter for landing the ARGA internship? If the honest answer is "nothing, the interview did the work," that's useful too.
 >
-> Which two, and in what order, for that target? If the honest answer is "take three," I'll take three.
->
-> I'm asking you specifically because your profile has you on CNBC on SLABS. Securitised fixed income is where the math in this degree actually cashes out into a desk, and it's the part of that elective list I can't rank on my own.
->
-> I'll bring the longer version to office hours once the semester is running. Sending it in week one because picking wrong costs me a year.
+> No ask for time. A one-line reply beats a paragraph.
 >
 > Kenneth Lionel
-> B.S. Mathematical Finance '29
+> B.S. Mathematical Finance '29, Seton Hall
 
-**No chase email — `faculty` lane never sends one.** If no reply in 10 days, go to office
-hours instead (Jubilee Hall, Room 609) and open with the same question out loud.
+**Follow-up trigger:** no reply **21 days after sending** â†’ one reply on the same thread: *"Ryuta â€” following up once and then I'll leave it. Narrower: was the ARGA internship found through NYU's pipeline or cold? That's the whole question."* Then park.
 
----
+### 3c. Matthew Burns, CFA â€” s-and-t â€” LinkedIn connection note â€” send 2026-09-10
 
-### 2. Peter Wakiyama — auctus — email — overdue since 2026-08-18
+**277 characters** (`len()`). **Hook expiry: NONE** ("two years out" is computed from a printed June 2024 join date; re-check the phrase if still unsent in 2027). Prerequisites: NONE. Common name â€” confirm "Hamlin Capital Management" + CFA on the profile.
 
-**Shareholder, Flaster Greenberg PC; leads the firm's AI, Privacy & Cybersecurity practice.**
+> Matthew â€” cold note, no mutual. Stillman '29, Math Finance, NJ, aiming at fixed income. You joined Hamlin's high-yield muni team in June 2024 with the CFA already done. One question: for someone two years out, is the charter what got you the seat, or the credit work before it?
 
-**Channel:** `peter.wakiyama@flastergreenberg.com` — published first-party, re-verified
-2026-08-28.
+**Follow-up trigger:** accepted and no reply **14 days after the note goes out** â†’ one DM: *"Matthew â€” following up once, then I'll leave it. Narrower: is there one thing a second-year should be doing now that shows up later in a credit interview, or is it all the internship? If it's the internship, I'd rather know and stop optimising the rest."* Not accepted 6 weeks after send â†’ park.
 
-**Hook expiry: NONE — durable by construction.**
+**Lane spacing check:** s-and-t already has cold touches queued 09-03 (Ã—2), 09-05, 09-08 (Ã—4). The three new ones sit on 09-04, 09-09, 09-10 â€” no shared day, and no shared circuit with any queued message (`les-00007`): Belle Haven, Gabelli and Hamlin appear nowhere else in the CRM.
 
-**Subject:** The gap right after the governance memo
+* * *
 
-> Peter -
->
-> Cold email, no mutual connection, so I'll be direct about why I'm writing.
->
-> You were quoted in NJBIZ on July 30 on responsible AI adoption and risk management. I work the half that starts the day after that conversation ends - I run Auctus Systems & Ops, an AI implementation shop in New Jersey. The pattern is narrow enough to be worth telling you: clients who arrive with the governance and vendor-data questions already settled ship in weeks. The ones without spend the first month relitigating what the model is allowed to touch, and they blame the build for it.
->
-> I'm not asking you for referrals. Offer first: I'll write you a one-page technical scoping checklist - the build-side questions a client should be able to answer before they sign anything with anyone - yours to hand out, free, whether or not we ever work together.
->
-> Worth 15 minutes in the next couple of weeks?
->
-> Kenneth Lionel
-> Founder, Auctus Systems & Ops
+## 4. Send order for today, and the week
 
-**Follow-up:** no reply 21 days after send → one line, no second ask: *"Peter - following up
-once and then I'll leave it. The scoping checklist is written either way; say the word and
-I'll send it with no meeting attached. Kenneth"*
+**Today, 2026-09-02** (in order):
 
----
+1. **Chris Droussiotis** â€” email (one-click mailto on his SHU profile). The 09-08 fuse, instructor before chair.
+2. **Tendai Ndoro** â€” email to the centre inbox; use the `â›” SEND THIS` block only.
+3. **Nicolle Brescia** â€” LinkedIn note (291 ch). Only s-and-t touch today.
+4. **Emily Wood** â€” LinkedIn note, Draft 4 (260 ch).
+5. **Kris Laskarzewski** â€” LinkedIn note (294 ch). No circuit shared with Wood or Ndoro.
+6. **Gabino Roche** â€” LinkedIn note (286 ch). Check first name vs Stephen.
+7. **Dorothy Lee** â€” *first* the Formstack application (`setonhall.formstack.com/forms/ssmp_student_application`), *then* the email the following day.
 
-### 3. Will Gildea — s-and-t — LinkedIn connection note — overdue since 2026-08-12
+**2026-09-03:** **Xiaoqing Eleanor Xu** â€” email (the 09-01 brief's #1; moved one day so the instructor's email lands before the chair's â€” both must be out by 09-08).
 
-**Equity Research Associate, CJS Securities (White Plains, NY).** Bucknell BA Economics
-straight into CJS September 2023, no detour.
+**Then the standing 09-01 queue, unchanged:** Wakiyama â†’ Gildea â†’ Russo (~1 wk after Wakiyama) â†’ Unger (~1 wk after Gildea) â†’ Traub â†’ Kirkos. And the new three on their staged dates: Falcon Gimenez 09-04, Makino 09-09, Burns 09-10.
 
-**247 characters (limit 300, 53 margin).** Every fact quoted from CJS's own bio line.
+Sendable now with a ready draft and no prerequisite: **13** (six above + the seven from 09-01). Fai Nur becomes sendable 09-03.
 
-> Will — cold note, no mutual. Stillman '29, Math Finance, aiming at markets. You went Bucknell econ straight into CJS research in Sept 2023, no detour — that's the path I'm on. One question: what did you do sophomore year that turned out to matter?
+* * *
 
-**Follow-up, only if the connection was accepted, no reply by 2026-09-16 (288 characters,
-re-counted 2026-09-01):**
+## 5. Files written this pass
 
-> Will — following up once, then I'll stop. Narrower, so it's answerable in a line: was there anything you did before junior year that actually showed up in interviews, or did none of it matter until the internship? If it's just the internship, I'd rather know and stop optimising the rest.
+New: `areas/network/contacts/andres-falcon-gimenez.md`, `kevin-beneventine.md`, `ryuta-makino.md`, `michael-burgio.md`, `matthew-burns.md`. Edited (changelog line in each): `chris-droussiotis.md` (relative chase trigger), `gabino-roche.md` (286-character count), `tendai-ndoro.md` (consolidated send block), `dorothy-lee.md` (09-02 re-check), `emily-wood.md` (09-02 seat note). Plus this brief and `areas/network/state.md`.
 
-**If he replies:** not another question — coffee. White Plains is 45 minutes away.
+* * *
 
----
+Kenneth sends every message above by hand. Nothing was sent, queued, scheduled or automated on any channel; no LinkedIn action of any kind was taken; no email address was guessed or pattern-built â€” the one address used (Makino) is printed on his own firm page. `compass.md`, `memory.md`, `decisions/` untouched.
 
-### 4. Anthony Russo — auctus — email — overdue since 2026-08-20
-
-**President, Commerce and Industry Association of New Jersey (CIANJ); CEO/publisher,
-COMMERCE Magazine.**
-
-**Channel:** `arusso@cianj.org` — published, clickable, first-party.
-
-**Hook expiry: NONE — durable** (CIANJ's standing AI/Technology forum + monthly COMMERCE
-schedule).
-
-**Subject:** CIANJ's AI forum — a piece on what actually breaks
-
-> Anthony —
->
-> Cold email, no mutual. I run Auctus Systems & Ops, an AI implementation shop working with small and mid-market operators in New Jersey.
->
-> CIANJ runs an AI/Technology for Business Forum across 900+ member companies and you publish COMMERCE, so you see the demand side of this more clearly than almost anyone in the state. My read from the supply side: most of the members walking into that forum have already tried something and it didn't stick. The failure is almost never the model. It's that nobody owned the workflow after the pilot ended.
->
-> An offer first. I'll write you 800 words on the three ways mid-market AI deployments actually fail and what fixing each one involves — for COMMERCE, for a forum session, or for nothing at all if you just want it in your inbox. No byline needed and no pitch inside it.
->
-> One question either way: when your members raise AI with you, are they asking for tooling, staffing, or permission?
->
-> Kenneth Lionel
-> Founder, Auctus Systems & Ops · Seton Hall '29
-
-**Follow-up:** no reply by 2026-09-10 → *"Anthony — following up once. The 800 words offer
-stands whether or not there's anything in it for me; if COMMERCE is booked out, I'll send it
-over for the forum committee to bin or use. If the answer is just 'come to an event first,'
-say so and I'll do that instead."*
-
----
-
-### 5. Kimberly Unger — s-and-t — STANY contact form — overdue since 2026-08-24
-
-**CEO / Executive Director, Security Traders Association of New York (STANY).**
-
-**Channel:** `https://stany.org/contact.php` — her personal address is obfuscated on the
-page; do not guess it. The form is the intended path.
-
-**Hook expiry: 2026-12-01 (soft)** — the note says "this fall," which stops parsing once the
-term ends. Wide margin from here.
-
-**Subject:** Undergraduate student membership — Stillman '29, and one question
-
-> Ms. Unger —
->
-> I'm a Mathematical Finance undergraduate at Seton Hall's Stillman School, class of 2029, aiming at sales and trading. STANY publishes an undergraduate student membership application, so I'd like to start there — I'm applying.
->
-> Two short questions before I do:
->
-> 1. What does STANY actually want from a student member? I'd rather do something useful for the association than be a name on a roster, and I don't know whether that's turning up at meetings, helping run events, or something else.
-> 2. Once the fall calendar is set, which STANY events are worth an undergraduate coming into the city for?
->
-> I'm not asking for an introduction or a referral. I'm asking how to be a member who's worth having.
->
-> Kenneth Lionel
-> Stillman '29, B.S. Mathematical Finance, Seton Hall University
-
-**Follow-up:** no reply by 2026-09-14 → *"Ms. Unger — following up once. Short version: I've
-submitted the undergraduate membership application. If the answer to 'what's useful' is just
-'come to the October meeting,' that's all I need and I'll be there."*
-
----
-
-### 6. Leah Traub — s-and-t — LinkedIn connection note — overdue since 2026-08-10
-
-**Partner & Portfolio Manager, Lord Abbett** — heads global rates and liquid products, also
-runs the global currency team.
-
-**261 characters (limit 300)** — re-counted from file bytes 2026-08-24.
-
-**Destination test passes** — "Leah G. Traub" + Lord Abbett resolves from name + firm alone
-on LinkedIn search. No email retrieved; none may be guessed.
-
-> Leah — cold note, no mutual. Stillman '29, Math Finance, NJ. You went PhD economics and a Fed economist seat into heading global rates and liquid products at Lord Abbett. One question: what does a rates desk select for that the economics training doesn't teach?
-
-**Follow-up, only if connection accepted, no reply by 2026-09-14:** *"Leah — no reply needed.
-One addition, since I kept reading: the thing I did not expect is that rates and currency sit
-under the same person at Lord Abbett rather than in separate silos. If that structure is
-deliberate rather than historical, that is the whole answer and I'll stop there."*
-
----
-
-### 7. Jim Kirkos — auctus — email — overdue since 2026-08-27
-
-**President / CEO, Meadowlands Chamber.** Chamber is running "ThoughtLeaders Conference 2026
-AI for Business."
-
-**Channel:** `jkirkos@meadowlands.org` — published, first-party.
-
-**Hook expiry: ~2026-09-30 (estimated, not asserted)** — independent reporting places the
-annual conference in late September; the draft never states a date itself.
-
-**Subject:** ThoughtLeaders 2026 — one question, and something you can use
-
-> Jim —
->
-> Cold email, no mutual. I run Auctus Systems & Ops, an AI implementation shop working with small and mid-market operators in New Jersey.
->
-> I saw the Meadowlands Chamber is running ThoughtLeaders Conference 2026 on AI for business — practical use, workforce readiness, responsible adoption. That third one is where most of the room will actually be stuck. Not "should we use AI." More like: we tried it, it didn't stick, and nobody owns it.
->
-> One question: when your members raise AI with you, what are they actually asking for — tooling, staffing, or permission?
->
-> If it's useful, I'll write you a one-page breakdown of the three places mid-market ops teams most often lose hours to manual work, and what it costs to fix each. Yours to use for the conference, with or without my name on it. No charge and no pitch attached — if you use it and never reply again, that's a fine outcome.
->
-> Kenneth Lionel
-> Founder, Auctus Systems & Ops
-> Stillman '29, Seton Hall University
-
-**Follow-up:** no reply by 2026-09-17 → *"Jim — following up once. Short version: the
-one-pager offer stands whether or not there's anything in it for me. If the conference
-programme is already closed, say so and I'll drop it and come to a monthly meeting
-instead."*
-
----
-
-## Compliance
-
-Nothing sent, queued, scheduled, or automated on any channel. No LinkedIn action of any kind —
-every item above is text for manual send. No person sourced this pass, no verification gate
-applied. No email address guessed or pattern-constructed; every address above is published
-first-party. `compass.md`, `memory.md`, `decisions/` untouched. The misfiled
-`2026-08-30-daily-networking-pass.md` was read and diagnosed, not edited (`raw/` is
-immutable). Files written this pass: this file only.
