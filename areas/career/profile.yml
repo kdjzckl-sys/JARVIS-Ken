@@ -80,17 +80,17 @@ preferences:
 
 resume:
   directory: C:\Users\lionelke\Downloads\resume-2026-08
-  # Pick by lane. Regenerate with bin/resume/make_all.py — never hand-edit a .docx.
+  # Pick by lane. Regenerate with bin/resume/fit.py (make_all.py alone skips the size fit) — never hand-edit a .docx.
   variants:
     default: Lionel, Kenneth Resume - MASTER.pdf
-    s-and-t: Lionel, Kenneth Resume - MARKETS S&T.pdf
-    corp-dev: Lionel, Kenneth Resume - IB M&A.pdf
-    pe-vc: Lionel, Kenneth Resume - IB M&A.pdf
+    s-and-t: Lionel, Kenneth Resume - FINANCE.pdf
+    corp-dev: Lionel, Kenneth Resume - FINANCE.pdf
+    pe-vc: Lionel, Kenneth Resume - FINANCE.pdf
     ai: Lionel, Kenneth Resume - AI FOUNDER.pdf
     founder-edge: Lionel, Kenneth Resume - AI FOUNDER.pdf
-    sales: Lionel, Kenneth Resume - MASTER.pdf
+    sales: Lionel, Kenneth Resume - SALES.pdf
   # Gate before any attach: bin/resume/ats_check.py must exit 0.
-  ats_verified: 2026-08-28
+  ats_verified: 2026-09-02
 
 # Reusable free-text. Every claim traces to the resume or the hunter profile table.
 # Role-specific answers ("why us", "why this role") are NOT here — hunter writes those

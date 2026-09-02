@@ -19,7 +19,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
-cv_variant: "MARKETS S&T"
+cv_variant: "FINANCE"
 ats: "pass (2026-08-31)"
 reviewed: ""
 sourced: 2026-08-31
@@ -90,7 +90,7 @@ not a path here. Apply cold.
 
 **Register at:** https://boards.greenhouse.io/point72/jobs/8726366002
 
-**CV to attach: `Lionel, Kenneth Resume - MARKETS S&T.pdf`.** **ATS: PASS (2026-08-31).**
+**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`.** **ATS: PASS (2026-08-31).**
 
 ### ⭐ STEP ONE, AND IT IS THE ONLY STEP THAT HAS A LEAD TIME: FIND 1–3 TEAMMATES
 

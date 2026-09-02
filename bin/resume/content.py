@@ -1,6 +1,13 @@
 # -*- coding: utf-8 -*-
 """Content blocks. Every number traces to a file in the JARVIS repo or to
-Kenneth's prior resume. Nothing invented."""
+Kenneth's prior resume. Nothing invented.
+# Pipeline floors re-counted 2026-09-02: deals.json 972 bmw-lane verified / 214 past `sourced`
+# (67 `enterprise:` rows excluded); wow-brand/leads.csv 1,109. The page shows floors
+# (970+ / 210+ / 1,100+). Re-count before every regeneration; these drift weekly.
+# STANTON: deals.json flipped stanton-company-realtors won -> lost on 2026-09-01 ("via /pipeline
+# board", not the rename bug -- lost was never a prior stage). The "closed the first paying client"
+# line on every AUCTUS_B list rests on Kenneth's 08-24 won confirmation; the portal shows no card
+# ever charged. Kenneth's call whether the line stands, softens to "signed", or comes off."""
 
 NAME = "Kenneth Lionel"
 CONTACT = "Hoboken, NJ  |  917-703-1115  |  lionelke@shu.edu  |  linkedin.com/in/kenneth-lionel73"
@@ -16,21 +23,21 @@ AUCTUS = dict(left="Auctus Systems & Ops  |  Hoboken, NJ", right="Jan 2026 – P
 AUCTUS_B = {
  "full": [
   "Founded an AI implementation consultancy for NJ/NY small and mid-market businesses, sold on a fixed build fee plus a monthly retainer; closed the first paying client out of a pipeline built entirely in-house.",
-  "Built the outbound engine end to end — sourcing, decision-maker verification, and multi-channel outreach — producing 940+ verified NJ/NY targets and advancing 200+ into active outreach.",
+  "Built the outbound engine end to end — sourcing, decision-maker verification, and multi-channel outreach — producing 970+ verified NJ/NY targets and advancing 210+ into active outreach.",
   "Design LLM-assisted workflows that structure unstructured operating data and shorten decision cycles, layering onto the systems clients already run rather than replacing them.",
  ],
  "short": [
-  "Founded an AI implementation consultancy for NJ/NY small and mid-market businesses; closed the first paying client from a self-built pipeline of 940+ verified targets.",
+  "Founded an AI implementation consultancy for NJ/NY small and mid-market businesses; closed the first paying client from a self-built pipeline of 970+ verified targets.",
   "Design LLM-assisted workflows that structure unstructured operating data and shorten client decision cycles.",
  ],
  "sales": [
   "Founded an AI implementation consultancy for NJ/NY small and mid-market businesses, sold on a fixed build fee plus a monthly retainer; carried the first engagement from self-sourced lead to signed client.",
-  "Built the outbound engine end to end — sourcing, decision-maker verification, and multi-channel outreach — producing 940+ verified NJ/NY targets and advancing 200+ into active outreach.",
+  "Built the outbound engine end to end — sourcing, decision-maker verification, and multi-channel outreach — producing 970+ verified NJ/NY targets and advancing 210+ into active outreach.",
   "Own positioning, pricing, and the outreach copy behind the pipeline: cold email sequences and call scripts built off researched detail about the business, not a template.",
  ],
  "tech": [
   "Founded an AI implementation consultancy for NJ/NY small and mid-market businesses, sold on a fixed build fee plus a monthly retainer; closed the first paying client out of a pipeline built entirely in-house.",
-  "Architected and shipped the outbound system on Next.js, Node, and Postgres — a multi-agent sourcing, verification, and routing pipeline that has produced 940+ verified targets and moved 200+ into active outreach.",
+  "Architected and shipped the outbound system on Next.js, Node, and Postgres — a multi-agent sourcing, verification, and routing pipeline that has produced 970+ verified targets and moved 210+ into active outreach.",
   "Built a deterministic evidence gate that scores and filters every lead before it can be contacted, plus an intent layer that ranks the pipeline on observed buying signals rather than static firmographics.",
   "Design LLM-assisted workflows that structure unstructured operating data and shorten decision cycles, layering onto the systems clients already run.",
  ],
@@ -58,11 +65,11 @@ WOW = dict(left="WOW Brand  |  New York, NY", right="Jul 2026 – Present",
            sub="Business Development Intern — Outbound")
 WOW_B = {
  "full": [
-  "Rebuilt guest acquisition from manual prospecting into a systematic sourcing process, growing the verified pool of NY small-business owners from 61 to 1,070+ — every record carrying a named owner, a direct phone line, and a sourced hook.",
-  "Built the packaging process behind 1,070+ individually researched outreach packets — invite email plus call script, each grounded in a specific detail about that owner's business — replacing the generic-template motion the team ran by hand.",
+  "Rebuilt guest acquisition from manual prospecting into a systematic sourcing process, growing the verified pool of NY small-business owners from 61 to 1,100+ — every record carrying a named owner, a direct phone line, and a sourced hook.",
+  "Built the packaging process behind 1,100+ individually researched outreach packets — invite email plus call script, each grounded in a specific detail about that owner's business — replacing the generic-template motion the team ran by hand.",
  ],
  "short": [
-  "Rebuilt guest acquisition from manual prospecting into a systematic process, growing the verified NY owner pool from 61 to 1,070+, each with an individually researched outreach packet.",
+  "Rebuilt guest acquisition from manual prospecting into a systematic process, growing the verified NY owner pool from 61 to 1,100+, each with an individually researched outreach packet.",
  ],
 }
 
@@ -218,8 +225,11 @@ PROJ = {
  "crowe": ("Crowe National Case Competition (Oct 2025): ", "Developed and presented AuraFlow in a four-person team — full business model, go-to-market strategy, and a $1.1M budget plan."),
 }
 
-SKILLS_TECHNICAL = ("Technical: ", "Financial statement analysis; valuation (DCF, comps, precedent transactions); three-statement modeling; equity research; M&A accretion/dilution; accounts payable (Banner Finance, Unimarket); Excel; AI prompt engineering and LLM workflow design.")
-SKILLS_BUILD = ("Technical: ", "Next.js, React, TypeScript, Node, Postgres/Supabase; multi-agent LLM system design; prompt engineering; API integration; Excel; financial statement analysis and valuation (DCF, comps).")
+SKILLS_TECHNICAL = ("Technical: ", "Financial statement analysis; valuation (DCF, comps, precedent transactions); three-statement modeling; equity research; M&A accretion/dilution; accounts payable (Banner Finance, Unimarket); Excel; Python; AI prompt engineering and LLM workflow design.")
+# Python added 2026-09-02: 140 commits touching .py authored by Kenneth in this repo (the evidence
+# gate, the intent layer, the resume generator itself). Hunter flagged it MISSING against Quadrillion,
+# whose first requirement names it; the claim traces to git history, so it is not padding.
+SKILLS_BUILD = ("Technical: ", "Next.js, React, TypeScript, Node, Python, Postgres/Supabase; multi-agent LLM system design; prompt engineering; API integration; Excel; financial statement analysis and valuation (DCF, comps).")
 SKILLS_SALES = ("Sales: ", "Outbound prospecting and list building; decision-maker research and verification; cold email sequencing and call scripts; discovery and qualification; pipeline management and CRM hygiene; positioning, pricing, and proposal writing.")
 SKILLS_SALES_TECH = ("Technical: ", "Excel; CRM and pipeline systems; AI prompt engineering and LLM workflow design; financial statement analysis; Next.js, Node, and Postgres.")
 CERTS = ("Certifications & Training: ", "Strategy Consulting (BCG); Markets & Securities Services (Citi); Envestnet on Campus; Forage virtual programs — Bank of America Global Markets S&T, Citi Markets Quantitative Analysis, J.P. Morgan Risk Management, CBRE Commercial Real Estate.")

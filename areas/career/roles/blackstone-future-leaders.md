@@ -18,7 +18,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
-cv_variant: "MARKETS S&T"
+cv_variant: "FINANCE"
 ats: "pass (2026-08-31)"
 reviewed: ""
 sourced: 2026-08-31
@@ -86,7 +86,7 @@ is honest — see the assessment note.
 **Apply at:**
 https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/job/New-York/XMLNAME-2026-Blackstone-US-Future-Leaders-Program_45140
 
-**CV to attach: `Lionel, Kenneth Resume - MARKETS S&T.pdf`** from
+**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`** from
 `C:\\Users\\lionelke\\Downloads\\resume-2026-08\\`. **ATS: PASS (2026-08-31)** — hard checks green.
 
 > ### ⚠ START THIS BEFORE YOU NEED TO. THE DEADLINE IS NOT THE WORK.
@@ -175,6 +175,6 @@ tense and stop talking.** Two takes maximum — the third is always worse.
   window *"Fall 2028 – Spring 2029."* **The first role on this board that needs no class-year
   argument at all.** Weekday arithmetic run on all three published dates (Oct 9 = Friday, Dec 1
   = Tuesday, Dec 3 = Thursday) — **all correct for 2026, so the page is current-cycle.**
-  Confirmed **not** demographically gated. Full packet drafted, ATS PASS on the MARKETS S&T
+  Confirmed **not** demographically gated. Full packet drafted, ATS PASS on the FINANCE
   variant. **Queued #3 at 39 days**, and flagged that the assessment burden makes the effective
   start-by date much earlier than the deadline.

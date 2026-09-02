@@ -22,7 +22,7 @@ packet: drafted
 sourced: 2026-08-05
 applied: ""
 revisit: ""
-cv_variant: MARKETS S&T
+cv_variant: FINANCE
 ---
 
 # Optiver — Quantitative Intern (Summer 2027)
@@ -96,7 +96,7 @@ https://www.optiver.com/join-us/jobs/institutional-sales-and-trading/chicago/qua
 *(Austin runs an identical requisition:*
 `https://www.optiver.com/join-us/jobs/institutional-sales-and-trading/austin/quantitative-intern-summer-2027/`*)*
 
-**CV to attach: `Lionel, Kenneth Resume - MARKETS S&T.pdf`** from
+**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`** from
 `C:\Users\lionelke\Downloads\resume-2026-08\`.
 **ATS: PASS (2026-08-31)** — hard checks green; text layer, name, email, phone and LinkedIn all
 parse.

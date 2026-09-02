@@ -133,8 +133,8 @@ Four one-page variants are generated from `bin/resume/content.py` and live in
 | Variant | Attach it for |
 |---|---|
 | `MASTER` | General applications, anything that doesn't fit below |
-| `MARKETS S&T` | S&T, asset management, equity research, markets programmes |
-| `IB M&A` | Banking, PE/VC ops, corp dev |
+| `FINANCE` | S&T, asset management, equity research, banking, PE/VC ops, corp dev — MARKETS S&T and IB M&A were merged into this one on 2026-09-01 (superseded files sit in `resume-2026-08/archive/`; never attach them) |
+| `SALES` | SDR / BD / AE-track roles, general sales |
 | `AI FOUNDER` | VC fellowships, startups, anything with a builder gate |
 
 **Never hand-edit a `.docx`** — edit `content.py` and regenerate, or the four variants fork
@@ -257,7 +257,7 @@ source_urls:                       # first-party, retrieved. REQUIRED unless unv
 lead_urls: []                      # aggregators that surfaced it — never a source
 crm_link: ""                       # areas/network/contacts/<file>.md if a referral path exists
 packet: none | drafted             # drafted = complete packet in-file and in the queue
-cv_variant: ""                     # MASTER | MARKETS S&T | IB M&A | AI FOUNDER
+cv_variant: ""                     # MASTER | FINANCE | SALES | AI FOUNDER
 ats: ""                            # pass | fail (YYYY-MM-DD) — bin/resume/ats_check.py
 reviewed: ""                       # YYYY-MM-DD — reviewer pass. No date, not queue-eligible.
 sourced: YYYY-MM-DD

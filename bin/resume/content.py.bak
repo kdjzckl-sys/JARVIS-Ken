@@ -1,0 +1,228 @@
+# -*- coding: utf-8 -*-
+"""Content blocks. Every number traces to a file in the JARVIS repo or to
+Kenneth's prior resume. Nothing invented."""
+
+NAME = "Kenneth Lionel"
+CONTACT = "Hoboken, NJ  |  917-703-1115  |  lionelke@shu.edu  |  linkedin.com/in/kenneth-lionel73"
+
+EDU = dict(
+    left="Seton Hall University, Stillman School of Business  |  South Orange, NJ",
+    right="Expected May 2029",
+    sub="Bachelor of Science in Mathematical Finance  |  GPA: 3.9 / 4.0",
+    honors="Business and Service Leadership Scholarship; 2x High School Chess Champion",
+)
+
+AUCTUS = dict(left="Auctus Systems & Ops  |  Hoboken, NJ", right="Jan 2026 – Present", sub="Founder")
+AUCTUS_B = {
+ "full": [
+  "Founded an AI implementation consultancy for NJ/NY small and mid-market businesses, sold on a fixed build fee plus a monthly retainer; closed the first paying client out of a pipeline built entirely in-house.",
+  "Built the outbound engine end to end — sourcing, decision-maker verification, and multi-channel outreach — producing 940+ verified NJ/NY targets and advancing 200+ into active outreach.",
+  "Design LLM-assisted workflows that structure unstructured operating data and shorten decision cycles, layering onto the systems clients already run rather than replacing them.",
+ ],
+ "short": [
+  "Founded an AI implementation consultancy for NJ/NY small and mid-market businesses; closed the first paying client from a self-built pipeline of 940+ verified targets.",
+  "Design LLM-assisted workflows that structure unstructured operating data and shorten client decision cycles.",
+ ],
+ "sales": [
+  "Founded an AI implementation consultancy for NJ/NY small and mid-market businesses, sold on a fixed build fee plus a monthly retainer; carried the first engagement from self-sourced lead to signed client.",
+  "Built the outbound engine end to end — sourcing, decision-maker verification, and multi-channel outreach — producing 940+ verified NJ/NY targets and advancing 200+ into active outreach.",
+  "Own positioning, pricing, and the outreach copy behind the pipeline: cold email sequences and call scripts built off researched detail about the business, not a template.",
+ ],
+ "tech": [
+  "Founded an AI implementation consultancy for NJ/NY small and mid-market businesses, sold on a fixed build fee plus a monthly retainer; closed the first paying client out of a pipeline built entirely in-house.",
+  "Architected and shipped the outbound system on Next.js, Node, and Postgres — a multi-agent sourcing, verification, and routing pipeline that has produced 940+ verified targets and moved 200+ into active outreach.",
+  "Built a deterministic evidence gate that scores and filters every lead before it can be contacted, plus an intent layer that ranks the pipeline on observed buying signals rather than static firmographics.",
+  "Design LLM-assisted workflows that structure unstructured operating data and shorten decision cycles, layering onto the systems clients already run.",
+ ],
+}
+
+ACQ = dict(left="Acquisition Network  |  Hoboken, NJ", right="Oct 2025 – Mar 2026",
+           sub="Investment Banking Intern — Deal Sourcing")
+# Role ENDED Mar 2026 (confirmed by Kenneth 2026-08-27) — every bullet is past tense.
+ACQ_B = {
+ "full": [
+  "Screened 150+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials, working through CIMs, P&Ls, and full financial statements to assess business quality, earnings durability, and acquisition fit.",
+  "Advanced 70+ opportunities to the pre-LOI stage by synthesizing diligence findings, weighing downside and upside drivers, and prioritizing the pipeline against mandate criteria.",
+ ],
+ "deep": [
+  "Screened 150+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials, working through CIMs, P&Ls, and full financial statements to assess business quality, earnings durability, customer concentration, and acquisition fit.",
+  "Advanced 70+ opportunities to the pre-LOI stage by synthesizing diligence findings, weighing downside and upside drivers, and prioritizing the pipeline against mandate criteria.",
+  "Held the sector-level view behind sourcing decisions — where fragmentation, succession risk, and multiple spreads made a vertical worth working — and translated it into the week's target list.",
+ ],
+ "short": [
+  "Screened 150+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials via CIMs, P&Ls, and full financial statements; advanced 70+ to the pre-LOI stage.",
+ ],
+}
+
+WOW = dict(left="WOW Brand  |  New York, NY", right="Jul 2026 – Present",
+           sub="Business Development Intern — Outbound")
+WOW_B = {
+ "full": [
+  "Rebuilt guest acquisition from manual prospecting into a systematic sourcing process, growing the verified pool of NY small-business owners from 61 to 1,070+ — every record carrying a named owner, a direct phone line, and a sourced hook.",
+  "Built the packaging process behind 1,070+ individually researched outreach packets — invite email plus call script, each grounded in a specific detail about that owner's business — replacing the generic-template motion the team ran by hand.",
+ ],
+ "short": [
+  "Rebuilt guest acquisition from manual prospecting into a systematic process, growing the verified NY owner pool from 61 to 1,070+, each with an individually researched outreach packet.",
+ ],
+}
+
+UNITY = dict(left="Unity Management Co. / Trendsetters Foundation  |  Fayetteville, AR (Remote)",
+             right="Sep 2026 – Present",
+             sub="Executive Assistant; Founding Father, Unity at Seton Hall")
+# Written from EXACTLY what Kenneth stated (2026-09-01), verbatim: "All I'm doing is just
+# optimize what tasks to worry about, what we can push off for later etc so we can expand to
+# chartered clubs for university the first being Seton Hall university." Same discipline as
+# SHU_FIN: his account is the only source. NOT claimed, because he has not said so: headcount
+# supported, number of clubs, budget, calendar/travel ownership, any outcome of the expansion
+# (it has not happened yet), or a city — he has not given a location, so the entry
+# carries no city/state rather than an invented one.
+# THE CLUB IS NOT CHARTERED YET. Kenneth 2026-09-01: "a club I'm trying to get chartered on
+# campus." "Founding Father" is his real title and is accurate for a chapter in formation, but
+# the bullet must stay in-progress ("carrying it through the university's chartering process")
+# and must never read as an existing recognized organization. Do not upgrade it to "chartered",
+# "founded", or "established" until Seton Hall actually grants the charter -- that is a
+# checkable claim about a specific university, which makes it the worst kind to get wrong.
+# Both organizations are UNVERIFIED in the wiki ([[unity-brands-management]],
+# [[trendsetters-foundation]]) — no open source identifies them. Do not enrich these
+# bullets from a same-named org's website; that is fabrication with extra steps.
+UNITY_B = {
+ "full": [
+  "Triage the executive task list into what the team acts on now and what defers, concentrating leadership attention on the work gating the organization's expansion into university chartered clubs.",
+  "Founding Father of the Seton Hall chapter, the program's first, and carrying it through the university's chartering process.",
+ ],
+ "short": [
+  "Triage the executive task list into immediate versus deferred work, concentrating leadership attention on the expansion into university chartered clubs; Founding Father of the Seton Hall chapter, the program's first.",
+ ],
+}
+
+SHU_FIN = dict(left="Seton Hall University, Accounts Payable  |  South Orange, NJ",
+               right="Oct 2025 – Apr 2026",
+               sub="Student Intern Worker, Finance Office")
+SHU_FIN_B = {
+ # Written from EXACTLY two things Kenneth stated (2026-08-27): (1) paperwork filing and
+ # printing, (2) managed all vendor invoices going in and out. The public posting for this
+ # role lists only "filing, sorting, collating documents, maintaining records, light office
+ # duties, running errands" — the invoice ownership is his, not the posting's, so it leads.
+ # NOT claimed, because he has not said so: Unimarket/Banner Finance system names, W-9/1099
+ # handling, reconciliations, journal entries, budget reporting, or any volume figure.
+ # Systems + department confirmed by Kenneth 2026-08-27: worked in Accounts Payable, used
+ # both Banner Finance and Unimarket. Still NOT claimed: W-9/1099 handling, reconciliations,
+ # journal entries, budget reporting, or any volume figure — he has not given those.
+ # Volume (70–100 invoices/day) stated by Kenneth 2026-08-27.
+ "full": [
+  "Processed 70–100 vendor invoices per day through Accounts Payable, inbound and outbound, working in Unimarket and Banner Finance.",
+  "Ran document control for the invoice cycle — filing, printing, and collating the paperwork supporting each payment.",
+ ],
+ "short": [
+  "Processed 70–100 vendor invoices per day through Accounts Payable, inbound and outbound, in Unimarket and Banner Finance; ran the document control — filing, printing, collating — behind each payment.",
+ ],
+}
+
+PRIM = dict(left="Primerica  |  Hoboken, NJ", right="Aug 2026 – Present",
+            sub="Financial Services Representative — Life Insurance Pre-Licensing")
+# TITLE IS DELIBERATE. Kenneth is STUDYING for the state life insurance license (stated
+# 2026-09-01); he is not licensed. "Financial Advisor" / "Financial Analyst" is not
+# Primerica's term for a pre-licensed representative, and using it is a misrepresentation
+# with a regulator attached, not a resume exaggeration. Do not "upgrade" this title until
+# he says the license is issued -- then it becomes Representative, and only after Series 6
+# does anything advisory apply.
+# Numbers are HIS, stated 2026-09-01: 10-15 appointments/week in his warm market presenting
+# financial education, 100+ outbound messages/week. NOT claimed: client count (his "one to
+# clients" was ambiguous and a 1-2 client figure is weak on paper anyway), recruits (2-3 --
+# deliberately omitted, see below), commissions, or assets touched.
+# RECRUITS ARE OMITTED ON PURPOSE. Primerica pays override income on recruits' production,
+# which is the exact feature that makes recruiters read the firm as MLM-adjacent. Putting
+# "recruited 2-3" on a finance resume volunteers that read. The appointment and outbound
+# numbers are the strong, non-loaded half of the same work. See [[primerica]].
+PRIM_B = {
+ "full": [
+  "Present personal finance and financial-literacy education to households across a self-sourced warm market, running 10–15 appointments per week.",
+  "Generate that appointment flow personally at 100+ outbound contacts per week, while completing state life insurance pre-licensing.",
+ ],
+ "short": [
+  "Present personal finance and financial-literacy education across a self-sourced warm market — 10–15 appointments per week off 100+ outbound contacts per week; completing state life insurance pre-licensing.",
+ ],
+}
+
+ALTEGO = dict(left="Alt. Ego  |  Hoboken, NJ", right="Jan 2026 – Present", sub="Founder")
+ALTEGO_B = {
+ "full": [
+  "Building a consumer identity-intelligence platform organized into three product worlds — self-assessment, structured development, and community — targeting a 2026 beta.",
+  "Own product strategy, AI workflow design, and go-to-market; architected the Node and Postgres stack and shipped a V1 web app whose LLM mentor runs a tool-calling layer that schedules focus blocks and regenerates a user's weekly plan.",
+ ],
+ "short": [
+  "Building a consumer identity-intelligence platform (self-assessment, structured development, community) toward a 2026 beta; own product strategy, AI workflow design, and go-to-market.",
+ ],
+}
+
+# Co-Vice President as of 2026-09-01 (Kenneth). It leads the title line: on every one of these
+# pages it is the most senior thing he holds, and an elected officer seat in a student-managed
+# fund is the single strongest line a sophomore can put in front of a markets reader.
+# The title line is the officer seat ALONE (Kenneth, 2026-09-01). "Freshman Ambassador" went
+# first -- he is a sophomore, and a freshman title beside a VP title downgrades the read -- then
+# the analyst and PM seats followed: a three-role title line dilutes the one that matters, and
+# the research and PM work is still fully described in the bullets, where the Merck evidence is.
+# The org date range is unchanged on purpose: the promotion's effective date is not known, and
+# inventing one to show progression would be a fabricated fact under areas/career/ROLE-SPEC.md.
+# Officer scope stated by Kenneth 2026-09-01, verbatim: helps the Presidents with interviews for
+# the analyst positions; oversees the pitches; chooses what to do for general meetings; organizes
+# speaker events, office visits, networking events; oversees the fund along with other members.
+# It LEADS every bullet list now -- an officer title with only IC bullets under it is the gap an
+# interviewer walks straight into, and this closes it.
+# Two words are load-bearing and must not drift up: "alongside the Presidents" (he assists on
+# analyst interviews, he does not own hiring) and the Co- in the title (he governs WITH other
+# members). "Runs recruiting" or "leads the fund" would both overstate what he said.
+# NOT claimed, because he has not said so: capital or AUM figure, analyst headcount, number of
+# events run, allocation/veto authority over positions.
+HSF = dict(left="Hall Street Fund (Student-Managed Investment Fund)  |  South Orange, NJ",
+           right="Aug 2025 – Present",
+           sub="Co-Vice President")
+HSF_B = {
+ # The old "support portfolio management and drive improvements to the fund's research and pitch
+ # process" bullet came out of every list: overseeing the pitch process is now stated outright in
+ # the officer bullet, so keeping it read as the same claim twice, once weakly.
+ # Holding the bullet COUNT flat did NOT hold the size -- the officer line wraps to three lines
+ # where the line it replaced wrapped to two, and the fitter measures wrapped LINES, not bullets.
+ # It cost MASTER and FINANCE a step each. There are two officer lines below for that reason:
+ # MASTER runs the short one because it is the page with no headroom.
+ "full": [
+  "Oversee the fund's pitch process and general-meeting programming, interview incoming analysts alongside the Presidents, and run its speaker events, office visits, and networking nights.",
+  "Produce healthcare-sector equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.",
+  "Develop sector views from company filings, sell-side estimates, and macro data, and defend them against committee challenge.",
+ ],
+ "markets": [
+  "Oversee the fund's pitch process and set the agenda for general meetings; interview incoming analysts alongside the Presidents; and run its external programming — speaker events, office visits, and networking nights.",
+  "Produce healthcare-sector equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.",
+  "Develop sector views from company filings, sell-side estimates, and macro data, and defend them against committee challenge.",
+ ],
+ "short": [
+  "Oversee the fund's pitch process and general-meeting programming, interview incoming analysts alongside the Presidents, and run its speaker events, office visits, and networking nights.",
+ ],
+}
+
+STILLMAN = dict(left="Stillman Exchange  |  South Orange, NJ", right="Aug 2025 – Present",
+                sub="Staff Writer")
+STILLMAN_B = {
+ "full": ["Publish equity and macro research on market-moving events, translating corporate and economic developments into concise, thesis-driven analysis."],
+ "markets": ["Publish equity and macro research on market-moving events — rate decisions, earnings, and policy — translating them into concise, thesis-driven analysis on a weekly deadline."],
+}
+
+CYC = dict(left="Consult Your Community  |  South Orange, NJ", right="Aug 2025 – Present",
+           sub="Business Analyst, ex-IMPACT team")
+CYC_B = {
+ "full": ["Structure client analysis and recommendations for the Cramer Connect engagement, turning qualitative findings into clear strategic frameworks and data-informed decisions."],
+}
+
+PROJ = {
+ "p72": ("Point72 Case Study (Oct 2025): ", "Built a three-statement model, DCF, and comparable company analysis on Li Auto Inc. in a four-person team; delivered a Buy-rated pitch grounded in valuation, sensitivity, and risk/reward analysis."),
+ "crowe": ("Crowe National Case Competition (Oct 2025): ", "Developed and presented AuraFlow in a four-person team — full business model, go-to-market strategy, and a $1.1M budget plan."),
+}
+
+SKILLS_TECHNICAL = ("Technical: ", "Financial statement analysis; valuation (DCF, comps, precedent transactions); three-statement modeling; equity research; M&A accretion/dilution; accounts payable (Banner Finance, Unimarket); Excel; AI prompt engineering and LLM workflow design.")
+SKILLS_BUILD = ("Technical: ", "Next.js, React, TypeScript, Node, Postgres/Supabase; multi-agent LLM system design; prompt engineering; API integration; Excel; financial statement analysis and valuation (DCF, comps).")
+SKILLS_SALES = ("Sales: ", "Outbound prospecting and list building; decision-maker research and verification; cold email sequencing and call scripts; discovery and qualification; pipeline management and CRM hygiene; positioning, pricing, and proposal writing.")
+SKILLS_SALES_TECH = ("Technical: ", "Excel; CRM and pipeline systems; AI prompt engineering and LLM workflow design; financial statement analysis; Next.js, Node, and Postgres.")
+CERTS = ("Certifications & Training: ", "Strategy Consulting (BCG); Markets & Securities Services (Citi); Envestnet on Campus; Forage virtual programs — Bank of America Global Markets S&T, Citi Markets Quantitative Analysis, J.P. Morgan Risk Management, CBRE Commercial Real Estate.")
+LANGS = ("Languages: ", "English (fluent), Tamil (fluent), Spanish (elementary).")
+# "2x high school champion" was dropped here — it already appears under Honors & Awards.
+INTERESTS = ("Interests: ", "Basketball, strength training, competitive chess, trumpet, reading in psychology and philosophy, Indian classical dance and music.")

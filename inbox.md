@@ -203,3 +203,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-02 14:15] pirate SKIPPED — daily budget $30 hit (today: $85.2157772)
 [2026-09-02 16:28] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-02-markets-close.md (turns=3, cost=$1.3225)
 [2026-09-02 17:52] kenny FAILED — no brief filed (cost $1.24, turns=3, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-02T17-31-00.log)
+[2026-09-02 18:58] kenny FAILED — no brief filed (cost $0.71, turns=11, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-02T18-19-35.log)

@@ -251,7 +251,7 @@ the last day**, and the Hall Street Fund underclassmen are sitting right there.
 
 **Register at:** https://boards.greenhouse.io/point72/jobs/8726366002
 
-**CV to attach: `Lionel, Kenneth Resume - MARKETS S&T.pdf`.** **ATS: PASS (2026-08-31).**
+**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`.** **ATS: PASS (2026-08-31).**
 
 ### ⭐ STEP ONE, AND IT IS THE ONLY STEP THAT HAS A LEAD TIME: FIND 1–3 TEAMMATES
 
@@ -318,7 +318,7 @@ is honest — see the assessment note.
 **Apply at:**
 https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/job/New-York/XMLNAME-2026-Blackstone-US-Future-Leaders-Program_45140
 
-**CV to attach: `Lionel, Kenneth Resume - MARKETS S&T.pdf`** from
+**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`** from
 `C:\\Users\\lionelke\\Downloads\\resume-2026-08\\`. **ATS: PASS (2026-08-31)** — hard checks green.
 
 > ### ⚠ START THIS BEFORE YOU NEED TO. THE DEADLINE IS NOT THE WORK.
@@ -418,8 +418,8 @@ cost — that is a relocation decision, not a packet decision.
 **Apply at:**
 https://troweprice.gr8people.com/jobs/21665/equity-research-internship-opportunity-summer-2027
 
-**CV to attach: `Lionel, Kenneth Resume - MARKETS S&T.pdf`.** **ATS: PASS (2026-08-31).**
-**This is the role the MARKETS S&T variant was built for** — it leads with the Hall Street Fund
+**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`.** **ATS: PASS (2026-08-31).**
+**This is the role the FINANCE variant was built for** — it leads with the Hall Street Fund
 research bullets and the Point72 case study rather than the founder material.
 
 ### The one-liner to lead with

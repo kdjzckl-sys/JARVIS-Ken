@@ -29,12 +29,24 @@ every content change had to land twice. The superseded files moved to
 ## Rules
 
 - **No fabrication** (`areas/career/ROLE-SPEC.md`). Every number traces to a repo file:
-  - `areas/auctus/lambo/deals.json` → 942 bmw-lane verified / 203 past `sourced` / 1 won
-    (1,009 rows total, but 67 carry the `enterprise:` source prefix and are a
-    separate pipeline — do not roll them into the outbound number)
-  - `areas/internships/wow-brand/leads.csv` → 1,073 leads, 1,073 outreach packets
+  - `areas/auctus/lambo/deals.json` → 972 bmw-lane verified / 214 past `sourced`
+    (1,039 rows total, but 67 carry the `enterprise:` source prefix and are a
+    separate pipeline — do not roll them into the outbound number). Counted 2026-09-02;
+    the page shows floors: 970+ / 210+.
+  - `areas/internships/wow-brand/leads.csv` → 1,109 leads, 1,109 outreach packets (page: 1,100+)
   - **These drift.** Re-count them before every regeneration; as of 2026-08-31 the
-    shipped resumes said 860/169/960+, which were the 2026-08-27 figures.
+    shipped resumes said 860/169/960+, which were the 2026-08-27 figures, and on
+    2026-09-02 they said 940+/200+/1,070+ against 972/214/1,109.
+  - **The "closed the first paying client" line is contested.** Stanton Company REALTORS
+    was `won` on Kenneth's 2026-08-24 confirmation (ACV $3,000) and flipped to `lost` on
+    2026-09-01 "via /pipeline board" — a deliberate board action, not the write-rename bug,
+    which only ever flipped won↔proposal. The client portal shows no card ever charged.
+    Every AUCTUS_B list carries the claim. Until Kenneth rules, it ships as-is; if the deal
+    is genuinely lost the honest line is "signed the first client" (if a signature exists)
+    or the claim comes off entirely, and SALES loses its only close.
+  - **Python is on the skills lines** (2026-09-02): 140 commits touching `.py` authored by
+    Kenneth in this repo — the evidence gate, the intent layer, this generator. Traces to
+    `git log --author=Kenneth -- '*.py'`, so it is a repo fact, not a keyword chase.
   - Acquisition Network 150+/70+ carried verbatim from Kenneth's own prior resume
 - **The no-activity rule is about the SOURCE, not the word.** For WOW and Auctus, SALES may
   claim pipeline built and a client closed but never activity: `areas/internships/lambo/log.csv`

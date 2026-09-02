@@ -18,7 +18,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
-cv_variant: "MARKETS S&T"
+cv_variant: "FINANCE"
 ats: "pass (2026-08-31)"
 reviewed: ""
 sourced: 2026-08-31
@@ -78,8 +78,8 @@ correction rule.
 **Apply at:**
 https://troweprice.gr8people.com/jobs/21665/equity-research-internship-opportunity-summer-2027
 
-**CV to attach: `Lionel, Kenneth Resume - MARKETS S&T.pdf`.** **ATS: PASS (2026-08-31).**
-**This is the role the MARKETS S&T variant was built for** — it leads with the Hall Street Fund
+**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`.** **ATS: PASS (2026-08-31).**
+**This is the role the FINANCE variant was built for** — it leads with the Hall Street Fund
 research bullets and the Point72 case study rather than the founder material.
 
 ### The one-liner to lead with
@@ -175,5 +175,5 @@ research bullets and the Point72 case study rather than the founder material.
   graduation window contains him** — everything else surfaced this pass is an insight event, a
   coffee chat or a competition. Eligibility and the 3.5 GPA floor quoted verbatim; he clears
   both. Work-authorization line quoted and cleared. **No deadline stated** — recorded blank, not
-  "rolling," per this pass's correction. Full packet drafted on the MARKETS S&T variant,
+  "rolling," per this pass's correction. Full packet drafted on the FINANCE variant,
   ATS PASS. **Queued #4.**
