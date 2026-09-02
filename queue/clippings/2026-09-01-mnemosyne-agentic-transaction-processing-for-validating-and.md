@@ -2,7 +2,7 @@
 source_id: 2026-09-01-mnemosyne-agentic-transaction-processing-for-validating-and
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-09-01-mnemosyne-agentic-transaction-processing-for-validating-and.md
 queued: 2026-09-01 20:36:27
-status: pending
+status: ingested
 ---
 
 # Brief: Agentic Transaction Processing (ATP)

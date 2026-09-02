@@ -170,3 +170,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-09-01 20:02] clipping ingested (auto): **Can Agentic Trading Systems Pay for Their Own Intelligence?**
 - [2026-09-01 20:14] clipping ingested (auto): **Instruction-Tuned Language Models Cannot Sample from Distributions They Can Describe**
 - [2026-09-01 20:26] clipping ingested (auto): **Messier: A High-Resolution Corpus for Cross-Benchmark Agent Evaluation**
+- [2026-09-01 20:36] clipping ingested (auto): **Mnemosyne: Agentic Transaction Processing for Validating and Repairing AI-generated Workflows**
+- [2026-09-01 20:47] [CLIP-REVIEW] **WorldCupArena: Fine-Grained Evaluation of Language Models and Deep-Research Agents on Football Forecasting** -- auto-ingest errored, run `/ingest 2026-09-01-worldcuparena-fine-grained-evaluation-of-language-models-and` manually
