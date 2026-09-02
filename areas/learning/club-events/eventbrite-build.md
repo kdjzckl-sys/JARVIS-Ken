@@ -32,7 +32,7 @@ is how "how did you hear" gets measured passively per eboard member.
 
 ## Whose account
 
-If Unity / John Gaiters already runs an Eventbrite for the whole 50-person room, the
+If Unity / John Gaiters already runs an Eventbrite for the whole 60-person room, the
 Seton Hall allocation is **one hidden ticket class on their event** — ask for a
 collaborator role (Eventbrite has roles/permissions) rather than building a second
 event. Two Eventbrites for one room means two guest lists for Soho House to reconcile.
@@ -53,7 +53,7 @@ If they don't, build it on the club's account and hand them the export.
   > **9:00 AM to 2:30 PM** on the Monday of week 3. You applied knowing that; this is
   > the seat.
   >
-  > There are **20 Seton Hall seats** in a room of 50. If you claim one and don't show,
+  > There are **30 Seton Hall seats** in a room of 60. If you claim one and don't show,
   > it goes empty — nobody can take it after Thursday.
   >
   > 10:30 doors & breakfast · 11:00 welcome, John Gaiters · 11:20 you're paired with a
@@ -80,13 +80,13 @@ If they don't, build it on the club's account and hand them the export.
   the frame that lost.
 - **Free.** No Eventbrite fees on free tickets.
 - **Hidden.** Revealed only by access code.
-- **Quantity: 24.** SHU has 20 seats. `journey-instruments.md` says accept 26 (1.3× on the
-  ~28% free-event no-show median, `ce-0030`). Two corrections: that number is single-vendor,
-  and it's the no-show rate *without* the commitment stack you're running (plan prompt,
+- **Quantity: 36.** SHU has 30 seats. A straight 1.3× on the ~28% free-event no-show
+  median (`ce-0030`) would say 39. Two corrections: that number is single-vendor, and
+  it's the no-show rate *without* the commitment stack you're running (plan prompt,
   self-claimed seat, specific cost, two SMS) — which the evidence puts at roughly a
-  quarter to a third fewer no-shows. 24 accepted is a 20% overbook. The room is a hard
-  50, so the 4 extra bodies are John Gaiters's risk to accept, not yours to assume —
-  **get his yes before setting 24, otherwise 20 and lean on alternates.**
+  quarter to a third fewer no-shows. 36 accepted is a 20% overbook. The room is a hard
+  60, so the 6 extra bodies if everyone shows are John Gaiters's risk to accept, not
+  yours to assume — **get his yes before setting 36, otherwise 30 and lean on alternates.**
 - **Min 1 / max 1 per order.** Non-negotiable. A group-chat link with max 4 per order is
   how one student claims four seats for friends who never applied.
 - **Sales start Mon 09-08 9:00 AM · sales end Thu 09-10 11:59 PM.** That end date is what
@@ -94,12 +94,12 @@ If they don't, build it on the club's account and hand them the export.
 
 **Access code**
 
-- One code, e.g. `HALL20`, **usage limit 24**, tied to the hidden ticket. Use Eventbrite's
+- One code, e.g. `HALL30`, **usage limit 36**, tied to the hidden ticket. Use Eventbrite's
   "Share code URL" so the acceptance message carries a single link that auto-applies it.
-- The leak case: an accepted student forwards the link. Capacity caps it at 24 anyway,
+- The leak case: an accepted student forwards the link. Capacity caps it at 36 anyway,
   and you check every order name against the accepted list Wed night and cancel any that
-  aren't on it. Per-person single-use codes are the tight version; 24 of them is 20
-  minutes of clicking and worth it only if you don't trust the name check.
+  aren't on it. Per-person single-use codes are the tight version; 36 of them is half an
+  hour of clicking and worth it only if you don't trust the name check.
 
 **Order form**
 
@@ -166,10 +166,10 @@ which is what tests `ce-0001`.
 **Check-in**
 
 Eventbrite Organizer app on one eboard phone at the door, name search (nobody will have
-the QR ready). **The checked-in count over 24 is the attendance rate** — the number
+the QR ready). **The checked-in count over 36 is the attendance rate** — the number
 `ce-0027`'s strongest version (−31.7% no-shows when a real prior rate is posted) needs
 and the club doesn't have because this is the first event. Write it into `state.md` the
-same day. It is also the denominator the exit survey's "12 of 20" target is measured
+same day. It is also the denominator the exit survey's "14 of 30" target is measured
 against.
 
 **Export**
@@ -182,9 +182,9 @@ Wed 09-09 night: export the attendee CSV. That file is (a) the Soho House guest 
 
 | Day | What happens | Surface |
 |---|---|---|
-| **Wed 09-02** | Build the Tally application (Instrument 1) and this Eventbrite; leave the ticket hidden, sales not open. Confirm 24 vs 20 with John Gaiters. Get the guest roster or the pairing questions are collecting effort to discard (`ce-0023`). | Tally, Eventbrite |
+| **Wed 09-02** | Build the Tally application (Instrument 1) and this Eventbrite; leave the ticket hidden, sales not open. Confirm 36 vs 30 with John Gaiters. Get the guest roster or the pairing questions are collecting effort to discard (`ce-0023`). | Tally, Eventbrite |
 | Wed 09-02 → **Sun 09-07 11:59 PM** | Applications open. Distribution is the forwardable block in group chats, one `?src=` per eboard member — not the feed post (`ce-0001`). | Tally |
-| **Mon 09-08 AM** | Pair against the roster, rank, pick 20 + 4 + alternates. Send acceptances by text *and* email with the claim link. Send rejections the **same day** with the criterion, the re-invite, and no judgment: *"We had 20 seats and [M] applications. We prioritized students who could commit to the full 9:00–2:30 window. You're first in line for the next one — no reapplication."* | Sheet, phone |
+| **Mon 09-08 AM** | Pair against the roster, rank, pick 30 + 6 + alternates. Send acceptances by text *and* email with the claim link. Send rejections the **same day** with the criterion, the re-invite, and no judgment: *"We had 30 seats and [M] applications. We prioritized students who could commit to the full 9:00–2:30 window. You're first in line for the next one — no reapplication."* | Sheet, phone |
 | Mon 09-08 → **Wed 09-09 11:59 PM** | 48-hour claim window. Wed night: name-check every order against the accepted list; cancel strays. | Eventbrite |
 | **Thu 09-10 AM** | Unclaimed seats → next alternates, 12h to claim. | Phone |
 | **Thu 09-10 evening** | **SMS #1**, from a named eboard member's phone, not a club number: *"Your seat at The Journey is reserved for you. Monday the 14th, 139 Ludlow St, doors 10:30."* | Phone |
@@ -199,10 +199,10 @@ is 09-10; the three-day gap to Sunday is the spec, so Thursday is right.
 
 ## What this build does not solve
 
-- **The student/guest split inside the 50** is still unstated. It sets the pairing ratio
+- **The student/guest split inside the 60** is still unstated. It sets the pairing ratio
   and it's the number that decides whether "intimate conversations" describes the room.
 - **The guest roster.** Without it, application questions 9–10 are effort you'll discard.
-- **24 vs 20** is John Gaiters's call. Don't set 24 quietly.
+- **36 vs 30** is John Gaiters's call. Don't set 36 quietly.
 - Whether in-room *digital* survey collection captures the paper-in-class premium is
   the experiment you're running by accident on the 14th (`ce-0042`). Log the count.
 

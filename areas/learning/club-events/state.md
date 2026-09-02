@@ -171,3 +171,13 @@ Claiming the seat and typing an arrival time is the self-written commitment step
 the extra bodies are the host's risk to accept. Date fix: SMS #1 is Thu 09-10, not
 "Thu 09-11" (a Friday). Check-in count ÷ 24 on the day is the attendance norm the
 second Journey needs.
+## 2026-09-02 — Seat integer revised: 60 in the room, 30 Seton Hall.
+
+Kenneth revised the morning's 50/20 to **60/30** the same day. Everything keyed to the
+SHU allocation moved: accept **36** (1.2x), access-code limit 36, specific-cost line
+"only 30 Seton Hall seats", rejection copy "we had 30 seats", exit-survey target
+**~14 of 30** (Dillman liberal, derived from the parameters that reproduce Nulty's
+12-of-20 and 18-of-60 — verify against Table 3 before quoting). Updated
+`run-of-show.md`, `journey-instruments.md`, `eventbrite-build.md`, the print HTML and
+its PDF. Also fixed SMS #1 to Thu 09-10 (09-11 is a Friday). Still open: student/guest
+split inside the 60, the guest roster, and the 36-vs-30 sign-off from Gaiters.

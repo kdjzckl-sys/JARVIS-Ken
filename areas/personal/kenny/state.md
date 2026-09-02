@@ -223,3 +223,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-09-01 18:15 | podcast read: regulatory/structural plumbing repricing faster than assets — policy risk not beta; Spotify index 57 days stale (same 5 eps through 2026-07-06, fifth consecutive stale pull) | slug: markets-podcast
 
 - 2026-09-02 10:02 | open read: oil reversal off $97 Brent driving constructive open vs hawkish pre-market setup; Dell AI backlog +$25B confirms capex; NFP Friday is detonator | slug: markets-open
+- 2026-09-02 13:17 | midday read: constructive open was a head-fake — oil re-bid (WTI $91.85) sent 10Y to 4.80% YTD high, all-four-indices-red (SPX -0.66%), AVGO earnings AC tonight is the 6hr binary | slug: markets-midday

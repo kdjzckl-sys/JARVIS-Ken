@@ -5,11 +5,12 @@
 > Mojibake in the original decode: `Î` = en dash, `Ï` = em dash, `ŗ` = arrow,
 > `Ʊ` = bullet. Corrected below.
 
-**Monday, September 14, 2026 · Ludlow House, Lower East Side, NYC · ~~60~~ 50 guests**
+**Monday, September 14, 2026 · Ludlow House, Lower East Side, NYC · 60 guests**
 
-> Kenneth confirmed 2026-09-02: the room caps at **50 total**, 20 of them Seton Hall.
-> The PDF's "Approximately 60 Guests" is stale. The student/guest split inside the 50
-> is still unstated, and it is what sets the pairing ratio.
+> Kenneth confirmed 2026-09-02 (second revision, same day): the room is **60 total,
+> 30 of them Seton Hall.** An earlier 09-02 figure of 50/20 was superseded within hours.
+> The student/guest split inside the 60 is still unstated, and it is what sets the
+> pairing ratio.
 Doors 10:30 AM · Program 11:00 AM – 1:00 PM
 
 ## Introduction (verbatim)

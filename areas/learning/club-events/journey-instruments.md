@@ -14,14 +14,14 @@ There are two instruments, not one, and they are joined by email address:
 
 ## Why this isn't a satisfaction survey
 
-**Seat counts confirmed 2026-09-02: the room caps at 50 total, 20 of them Seton Hall.**
-(The program PDF still says "Approximately 60 Guests" — stale, fix it.)
+**Seat counts confirmed 2026-09-02 (revised the same day): the room is 60 total, 30 of them Seton Hall.**
+(An earlier 50/20 figure was superseded within hours; the program PDF's "Approximately 60 Guests" turned out to be right.)
 
-Dillman's formula puts a ±3%/95% estimate on a population of 20 at **19 of 20 responses** (`ce-0031`). You will not get that, so the mean is decorative.
+Dillman's stringent condition (±3%/95%) on a population of 30 needs nearly everyone (`ce-0031` — it's 19 of 20 at n = 20 and 55 of 60 at n = 60). You will not get that, so the mean is decorative.
 
-**The threshold you can actually hit is 12 of 20** — Dillman's liberal condition for a population of 20, and enough to say something directional about Seton Hall students, the cohort Kenneth is accountable for. Everything below is built to clear it. Note how thin the margin is at this size: 15% of 20 is three responses, and three responses is an anecdote.
+**The threshold you can actually hit is ~14 of 30** — Dillman's liberal condition, derived with the parameters that reproduce Nulty's published 12-of-20 and 18-of-60; verify against his Table 3 before quoting it as his number. Enough to say something directional about Seton Hall students, the cohort Kenneth is accountable for. Everything below is built to clear it. Note how thin the margin is at this size: 15% of 30 is four or five responses, and that is an anecdote.
 
-**Plan against the 20, not the room.** The other 30 chairs hold other-school students, the guests themselves, and staff — a mix Kenneth doesn't control and mostly won't survey. Survey every student present (the other schools' answers are free and widen the base), but the number to chase is 12 of 20.
+**Plan against the 30, not the room.** The other 30 chairs hold other-school students, the guests themselves, and staff — a mix Kenneth doesn't control and mostly won't survey. Survey every student present (the other schools' answers are free and widen the base), but the number to chase is 14 of 30.
 
 Worse, the mean is pre-broken. Across 25,000+ course surveys, **72% of students pick a 4 or 5** on a 1–5 scale (`ce-0044`). This room stacks three more inflators on top of that base rate: **selection** (they applied and were chosen, so they are pre-committed to valuing it), **gratitude** (free breakfast at Ludlow House, given not sold), and **in-group loyalty** (their own club threw it). Non-response bias runs the same way — the students who skip the survey are disproportionately the ones who got nothing.
 
@@ -132,7 +132,7 @@ FERPA governs records held by the *institution* and doesn't bind a student org's
 
 ## What happens after the form (this is where the attendance is won)
 
-**Overbook.** Free events no-show at ~28% median vs ~17% paid, across 860+ events with linked registration and check-in data (`ce-0030`). **SHU's allocation is 20, so accept 26.** Cheapest single intervention available, costs nothing.
+**Overbook.** Free events no-show at ~28% median vs ~17% paid, across 860+ events with linked registration and check-in data (`ce-0030`). **SHU's allocation is 30, so accept 36** (1.2× — see `eventbrite-build.md` for why 1.2 rather than 1.3: the 28% median is measured *without* the commitment stack below, and the extra bodies are the host's risk to accept). Cheapest single intervention available, costs nothing.
 
 > ⚠ Single-vendor number. No peer-reviewed free-vs-paid event benchmark exists — I looked. Treat 28% as a working estimate, not a fact.
 
@@ -145,7 +145,7 @@ Not "your seat is confirmed, doors at 10:30." Make them type the time.
 
 **Two SMS, three days apart, from a human.** This is the best-evidenced item in the entire sweep — ~743,000 participants across a Cochrane meta-analysis and two pre-registered megastudies (`ce-0028`). SMS vs nothing: **67.8% → 78.6%** attendance. The winning frame in both megastudies was **two messages, spaced, saying the thing is reserved for you**.
 
-- **Thu 09-11** — *"Your seat at The Journey is reserved for you. Monday the 14th, 139 Ludlow St, doors 10:30."*
+- **Thu 09-10** — *"Your seat at The Journey is reserved for you. Monday the 14th, 139 Ludlow St, doors 10:30."*
 - **Sun 09-13** — *"Tomorrow. Your seat is held at 139 Ludlow. You said you'd leave campus at [their time]."*
 
 Two hard rules, both counterintuitive: **do not make it clever, casual, or interactive** — both megastudies found novelty and interactivity actively *hurt*, and forecasters failed to predict this. And **send it from a named eboard member's phone, inside the group chat, not from a club broadcast number** (`ce-0029`): the text-nudge literature works at small scale with a known human sender who can reply, and failed at scale precisely when campaigns went generic and impersonal.
@@ -295,7 +295,7 @@ Identical wording to the application. This is the only item in either instrument
 > Your school `[select]`
 > Class year `[select]`
 
-Demographics go at the end (`ce-0038`). **School is here because the room is 50 students from several schools and only 20 are Seton Hall's** — without it you cannot separate the cohort that has a reachable response threshold. Email is the join key to the application record and the addressee for the 30-day audit; saying *why* you want it is what makes people give it.
+Demographics go at the end (`ce-0038`). **School is here because the room is 60 from several schools and only 30 are Seton Hall's** — without it you cannot separate the cohort that has a reachable response threshold. Email is the join key to the application record and the addressee for the 30-day audit; saying *why* you want it is what makes people give it.
 
 ---
 
@@ -327,12 +327,12 @@ One question, sent Wednesday 2026-10-14, to everyone who answered Q4:
 
 # What's blocking
 
-**1. RESOLVED 2026-09-02 — the seat integer is 50 students, 20 Seton Hall.** `ce-0008` closed. Both levers it gated are now live:
+**1. RESOLVED 2026-09-02 — the seat integer is 60 in the room, 30 Seton Hall** (revised from 50/20 the same day). `ce-0008` closed. Both levers it gated are now live:
 
-- `ce-0026` — write the specific version: *"There are only 20 Seton Hall seats. If you don't show, that seat goes empty."* Do not soften it to the general form, which measured 9.9% against 8.4%.
-- `ce-0030` — accept **26** for 20 seats.
+- `ce-0026` — write the specific version: *"There are only 30 Seton Hall seats. If you don't show, that seat goes empty."* Do not soften it to the general form, which measured 9.9% against 8.4%.
+- `ce-0030` — accept **36** for 30 seats.
 
-**1b. NEW, and now the live question: how the 50 splits between students and guests.** Nobody has stated it. That one number sets the pairing ratio, and the pairing is 45 minutes of a two-hour program. It does not change Q3 — airtime is the failure mode at any ratio — but it sets the seating plan and decides whether "intimate conversations" is a description or a hope.
+**1b. NEW, and now the live question: how the 60 splits between students and guests.** Nobody has stated it. That one number sets the pairing ratio, and the pairing is 45 minutes of a two-hour program. It does not change Q3 — airtime is the failure mode at any ratio — but it sets the seating plan and decides whether "intimate conversations" is a description or a hope.
 
 **2. The guest roster.** The pairing questions (9–10) are only worth asking if someone maps the answers onto actual confirmed guests. Confirmed so far: John Gaiters opening. If the roster isn't set before applications close, the pairing data gets collected and then discarded — which is the worst outcome, because it costs applicants effort for nothing (`ce-0023`).
 
