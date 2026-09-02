@@ -221,3 +221,5 @@ One line per autonomous run. Newest at bottom.
 - 2026-09-01 12:32 | midday read: ISM bid reversed — Hormuz supertanker strikes send WTI $89.67 (+4.56%)/Brent $92.50 above $90 CPI fuse; 10Y 4.76% 15-month high; S&P 7,636 (-0.65%)/Nasdaq -0.87% all-four-indices-red; gold -1.70% confirms rate repricing not safe-haven; 66% Sep hike priced | slug: markets-midday
 - 2026-09-01 15:28 | preclose read: 10Y 4.77% 15-month high/30Y 5.26%, Hormuz supertanker strikes send WTI intraday $89.67 settling $86.57, gold near 2-week lows confirms rate event not fear trade, PANW AH + AVGO Sep 2 AC are next catalysts; Kharg Island strike is the single flip | slug: markets-preclose
 - 2026-09-01 18:15 | podcast read: regulatory/structural plumbing repricing faster than assets — policy risk not beta; Spotify index 57 days stale (same 5 eps through 2026-07-06, fifth consecutive stale pull) | slug: markets-podcast
+
+- 2026-09-02 10:02 | open read: oil reversal off $97 Brent driving constructive open vs hawkish pre-market setup; Dell AI backlog +$25B confirms capex; NFP Friday is detonator | slug: markets-open
