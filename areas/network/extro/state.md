@@ -509,3 +509,7 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
   5. Nothing sent, queued, scheduled, or automated. No LinkedIn action of any kind. `compass.md`, `memory.md`, `decisions/` untouched. Brief: `JARVIS/wiki/raw/agents/extro/2026-09-01-daily-networking-pass.md`
   - 2026-09-01 10:00 | sourced 0 / drafted 2 | slug: extro-daily
 <!-- draft-count: 2 -->
+
+- **2026-09-02 14:07 — sourcing RESUMED under the 07-28 directive; 5 sourced (Belle Haven ×2, Gabelli ×2, Hamlin), 3 new drafts, 7 gone-quiet surfaced with context, 7-day lookahead = 15. Brief: `JARVIS/wiki/raw/agents/extro/2026-09-02-daily-networking-pass.md`**
+- 2026-09-02 14:07 | sourced 5 / drafted 3 | slug: extro-daily
+<!-- draft-count: 3 -->
