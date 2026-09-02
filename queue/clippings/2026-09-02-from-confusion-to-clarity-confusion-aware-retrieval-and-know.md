@@ -2,7 +2,7 @@
 source_id: 2026-09-02-from-confusion-to-clarity-confusion-aware-retrieval-and-know
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-09-02-from-confusion-to-clarity-confusion-aware-retrieval-and-know.md
 queued: 2026-09-02 08:09:45
-status: pending
+status: ingested
 ---
 
 # Brief: Confusion-Aware Retrieval for Large-Label-Space Classification
