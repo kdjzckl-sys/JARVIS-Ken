@@ -2,7 +2,7 @@
 source_id: 2026-09-02-retrieved-but-not-ranked-surface-form-bias-in-structural-ret
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-09-02-retrieved-but-not-ranked-surface-form-bias-in-structural-ret.md
 queued: 2026-09-02 08:25:41
-status: pending
+status: ingested
 ---
 
 # Brief: Surface-form bias in embedding retrieval
