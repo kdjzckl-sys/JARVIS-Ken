@@ -70,3 +70,92 @@ recruiting asset for the next Journey has to be shot on the day or it will
 not exist. Assign it before 2026-09-14.
 
 <!-- runs appended below -->
+## 2026-09-02 — Measurement layer. 27 patterns from two sweeps; both instruments built.
+
+Trigger: Kenneth asked for a survey for events like The Journey, then for it to
+be applied to the questionnaire. Two `ford` sweeps ran in parallel — post-event
+survey design science, and application/screening form + RSVP-to-attendance
+mechanics. Patterns `ce-0018`-`ce-0044` appended. Briefs in
+`JARVIS/wiki/raw/agents/ford/2026-09-02-*`. Instruments in `journey-instruments.md`.
+Full run of show recovered from the program PDF into `run-of-show.md`.
+
+**Two structural facts recovered from the program that reshaped the design:**
+
+1. **There is a pairing step.** 11:20-12:05 pairs each student with a specific
+   guest — 45 minutes of a 2-hour program. Pairing quality is therefore the
+   biggest controllable driver of whether the event works, and it is decided
+   in advance from application data. **The application is a matching instrument
+   first and a screen second**, and the version on the flyer captures no
+   matching data at all.
+2. **The program declares its own outcome variable.** 12:25-12:45 asks every
+   student to name a tangible next step. That is the success metric, stated by
+   the host. The measurement job is to capture it in the room and check at
+   +30 days whether it happened — which is now instrument 3.
+
+**Four findings that changed the design more than any question wording:**
+
+1. **A 60-person room cannot produce a satisfaction number.** Dillman's formula
+   needs 55 of 60 responses for +/-3% at 95% (`ce-0031`). The mean is decorative.
+   The instrument's job is behavioral capture — names, counts, commitments.
+   Corollary: do NOT import the `ce-0002` Instagram benchmark logic here. The
+   two surfaces need different measurement regimes, and the lane now says so.
+2. **Administer in the room, not by email.** +23 percentage points across eight
+   institutional comparisons, 33% vs 56% (`ce-0042`). This is the single
+   highest-leverage decision in the build and it costs 90 seconds of program
+   time. In-room plausibly reaches 40+/60; email-only reaches ~15-18.
+3. **Friction is a volume lever, not a quality lever** (`ce-0023`). A 400-village
+   RCT found raising application difficulty screens out wanted and unwanted
+   applicants in equal proportion. This kills the instinct to add an essay
+   "so only serious people apply" — a generic essay is near-zero-cost for a
+   bored applicant with an LLM open and high-cost for a busy high performer,
+   so it filters backwards. The differential filter is the honest time cost in
+   the copy. That is the operative fix for `ce-0017`, which had no fix before.
+4. **The best-evidenced item in either sweep is the reminder design** — ~743,000
+   participants across a Cochrane meta-analysis and two pre-registered
+   megastudies (`ce-0028`). Two SMS, ~3 days apart, "your seat is reserved for
+   you", NOT clever or interactive, sent from a named human's phone. Both
+   megastudies report expert and lay forecasters failed to predict the winner,
+   so intuition about reminder copy should be overridden by the evidence.
+
+**One question replaced the whole follow-up section.** "How likely are you to
+follow up? 1-7" is a satisfaction item inflated by gratitude, capturing an
+intention that decays to about half strength in behavior (d=.66 -> d=.36).
+"Name one person you'll contact, and the day you'll do it" instead (a) produces
+a verifiable outcome, (b) demands the specificity that makes implementation
+intentions work (d=.65 across 94 tests), and (c) raises the follow-up rate by
+the act of asking (d=.24 across 116 tests). `ce-0043`.
+
+**Deliberately skipped: NPS** (`ce-0037`). Failed replication in the *Journal of
+Marketing* across 21 firms, correlates with plain satisfaction up to r=.97, and
+its entire evidentiary case is predicting firm revenue growth — which a student
+breakfast does not have. Using it here imports a metric stripped of its only
+validation.
+
+**Confidence honesty:** of the 27 new patterns, 11 high, 15 medium, 1 blocked.
+Both sweeps independently found that most published material on event surveys
+and form design is content marketing. Two specific vendor claims are now
+logged as things to actively discard: the "-4.1% conversion per form field"
+curve (`ce-0019`, contradicted by instrumented data) and "waitlisted people are
+more likely to attend" (`ce-0030`, zero supporting evidence found — folklore).
+Three papers are cited via secondary summary because the publishers blocked
+access; magnitudes flagged, directions safe.
+
+**A genuine disagreement left unresolved:** optimal scale-point count is
+contested between 4 and 7 (`ce-0034`) — Krosnick's experimental tradition vs
+Alwin's meta-analyses, and Krosnick is an interested party. Full verbal
+labeling is uncontested by every camp, so the design takes 5 labeled points and
+spends the argument elsewhere.
+
+**Untested experiment we're about to run by accident:** whether in-room
+*digital* collection captures the paper-in-class premium. Nulty flagged it as
+open in 2008 and neither sweep found anyone who filled it. Log the 09-14
+response rate — it is a genuinely novel data point.
+
+**Blocking, and now worse than it was.** The student seat integer (`ce-0008`,
+open since 08-30) is no longer just a copy problem. It gates `ce-0026` — the
+specific-cost no-show message that beat the vague version 8.4% vs 9.9% DNA
+across two RCTs — and `ce-0030`'s overbooking math (accept 1.3x seats).
+Applications close 2026-09-07. Also unresolved: the guest roster, without which
+the new pairing questions collect effort and discard it, which is the one thing
+`ce-0023` says never to do.
+

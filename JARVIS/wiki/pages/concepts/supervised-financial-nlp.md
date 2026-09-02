@@ -3,10 +3,10 @@ title: Supervised Financial NLP
 type: concept
 created: 2026-07-15
 last_updated: 2026-07-15
-sources: [2026-07-15-measurement-risk-in-supervised-financial-nlp-rubric-and-metr, 2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro, 2026-08-27-when-do-supervised-uq-ensembles-improve-llm-hallucination-de, 2026-08-29-from-accuracy-to-auditability-a-survey-of-determinism-in-fin]
+sources: [2026-07-15-measurement-risk-in-supervised-financial-nlp-rubric-and-metr, 2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro, 2026-08-27-when-do-supervised-uq-ensembles-improve-llm-hallucination-de, 2026-08-29-from-accuracy-to-auditability-a-survey-of-determinism-in-fin, 2026-09-02-from-confusion-to-clarity-confusion-aware-retrieval-and-know]
 tags: [financial-nlp, benchmarks, evaluation, llm, adversarial-robustness, determinism, reproducibility]
 status: stub
-last_updated: 2026-08-29
+last_updated: 2026-09-02
 ---
 
 # Supervised Financial NLP
@@ -74,6 +74,20 @@ See [[financial-ai-auditability]] for the full concept entry and [[2026-08-29-fr
 - [[eval-safety-gap]] — evaluation protocol sensitivity is a concrete instance of proxy-target divergence: the protocol defines the proxy; true adversarial robustness is the target; explanation rank instability is a second instance in the financial domain
 - [[hallucination-detection-uq]] — sibling supervised evaluation methodology; UQ ensemble sample efficiency (100 labels) generalizes to domain-specific supervised NLP tasks; founding source arXiv:2608.24492 (D41)
 - [[financial-ai-auditability]] — concept hub for the determinism/reproducibility axis in regulated financial AI
+
+## Label-space disambiguation discipline (arXiv:2609.01564)
+
+Fifth axis on supervised financial evaluation discipline. Where arXiv:2604.27374 established **metric identifiability**, arXiv:2608.24551 established **evaluation protocol**, arXiv:2608.24492 established **sample efficiency**, and arXiv:2605.23955 established **algorithmic determinism**, arXiv:2609.01564 establishes **candidate-set disambiguation quality** as a fifth orthogonal variable.
+
+Applied to the LEDGAR benchmark (legal contract provision classification), the paper shows that top-K embedding retrieval is a structurally insufficient evaluation baseline: when two semantically similar provisions both appear in the candidate set, the model's per-provision accuracy is governed by its ability to distinguish them — not by retrieval recall alone.
+
+**The two axes are independent:** a retrieval system with high recall (all correct labels in the top-K) can still produce poor classification if similar labels appear together without a disambiguation signal. Evaluation protocols that report only top-K recall or aggregate F1 conflate these two orthogonal failure modes.
+
+**Design implication**: supervised financial NLP benchmarks involving taxonomies with many similar provisions, disclosure categories, or risk labels (LEDGAR, financial regulation tagging, earnings-call topic classification) must separately assess retrieval quality and disambiguation quality. Confusion-pair profiling (which label pairs does the model confuse?) belongs in the evaluation protocol alongside metric choice, adversarial protocol, and annotation-count thresholds. See [[confusion-aware-retrieval]] for the concept entry.
+
+Abstract only — treat as preliminary until full paper reviewed.
+
+See [[2026-09-02-from-confusion-to-clarity-confusion-aware-retrieval-and-know]] for the source page.
 
 ## TODO: source needed
 

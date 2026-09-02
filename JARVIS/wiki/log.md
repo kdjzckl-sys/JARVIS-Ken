@@ -4,6 +4,16 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-09-02] ingest | From Confusion to Clarity: Confusion-Aware Retrieval and Knowledge Injection for Text Classification (arXiv:2609.01564)
+
+- New source page: `pages/sources/2026-09-02-from-confusion-to-clarity-confusion-aware-retrieval-and-know.md`
+- New concept page: `pages/concepts/confusion-aware-retrieval.md` — three-step framework (confusion-pair identification → candidate expansion → targeted rule generation); no fine-tuning; cross-model transfer (2B–20B); +10.0pp Macro F1 on WOS/Flipkart/LEDGAR; +11.5pp via transfer; Auctus delivery surface #46; paper #120 in JARVIS cluster
+- Updated: `pages/concepts/supervised-financial-nlp.md` — fifth axis added (label-space disambiguation discipline; LEDGAR benchmark; candidate-set disambiguation quality is orthogonal to metric identifiability/evaluation protocol/sample efficiency/algorithmic determinism); source added to frontmatter; last_updated 2026-09-02
+- Updated: `pages/concepts/explanation-augmented-prompting.md` — second source added (confusion-targeted rule generation as domain-specific NLE variant; cross-model transfer; three distinguishing properties vs general NLE-augmented prompting); source added to frontmatter; last_updated 2026-09-02
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; delivery surface #46 comment prepended
+- Updated: `index.md` — new source row (Sources); new concept row [[confusion-aware-retrieval]] (Concepts); updated [[explanation-augmented-prompting]] row (2 sources)
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity), [[jarvis]] ✓ (entity); [[confusion-aware-retrieval]] → [[auctus-systems-and-ops]] ✓ + [[jarvis]] ✓; reverse link on [[auctus-systems-and-ops]] ✓; no orphans
+
 ## [2026-09-01] ingest | Mnemosyne: Agentic Transaction Processing for Validating and Repairing AI-generated Workflows (arXiv:2607.00269)
 
 - New source page: `pages/sources/2026-09-01-mnemosyne-agentic-transaction-processing-for-validating-and.md`
