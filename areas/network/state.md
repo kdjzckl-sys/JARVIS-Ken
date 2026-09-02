@@ -13,6 +13,14 @@ sendable_now: 7+     # the 09-01 7-message DRAFTED queue is unchanged and still 
 
 # Network
 
+## ⛔ READ FIRST (28) — the `sends_ever: 0` headline itself had never been swept whole; it now has, mechanically, across all 149 files at once. 2026-09-02 (3rd pass).
+
+Gate re-run first: `people=233/20 (contacts=149 alumni=84), draftsToday=0/2` — FAIL on drafts, unchanged reason (send-side bottleneck, see §Kenneth's hands in `goals/network-outreach.md`). Checked `inbox.md` for a new instruction from Kenneth authorizing a send or lane-throughput padding since READ FIRST (27) — none (newest entries are unrelated: clipping ingests, a Hermes pin escalation, a GROQ rotation flag). All 9 `goals/network-outreach.md` checklist items remain checked; no unchecked objective exists.
+
+**The verified increment.** Every prior pass that reported `sends_ever: 0` / "first_touch empty on every contact file" (25 consecutive passes per this file's own count) asserted it as a running total carried forward, or checked it by spot-reading individual files — never by a single mechanical sweep of the literal `first_touch:` field across the whole set at once, which is exactly the gap `les-00008` names (an aggregate claim is a separate failure point from the per-record fields feeding it). Ran that sweep this pass: `grep -rnE '^first_touch:' areas/network/contacts/` matched all 149 files, then filtered for any value other than empty/`""` — **zero matches**. First time this specific claim has been closed by a full-set mechanical scan rather than carried forward or sampled. Confirms the headline is currently true, not merely still-asserted.
+
+**Did not draft, source, or touch any contact file.** Padding a lane today would recreate the exact failure this file has repaired repeatedly (READ FIRST 18/24/26/27); sourcing stays paused per the READ FIRST (19) exit condition (resume once 5 of the existing queue get a real `first_touch` — still 0 of 8). **Blocked on Kenneth, unchanged:** a send from the existing drafted queue, or explicit authorization to pad past lane-throughput ceilings. Nothing sent, queued, scheduled, or automated on any channel; no LinkedIn action. `compass.md`, `memory.md`, `decisions/` untouched. Files written this pass: `state.md` (this entry) only.
+
 ## ⛔ READ FIRST (27) — closed the loose thread READ FIRST (26) left open: exact overdue count, and a two-metric conflation risk named before it could cause one. 2026-09-02 (2nd pass).
 
 Gate re-run first: `people=233/20 (contacts=149 alumni=84), draftsToday=0/2` — FAIL on drafts, unchanged reason (send-side bottleneck, see §Kenneth's hands in `goals/network-outreach.md`). Checked `inbox.md` for a new instruction from Kenneth since READ FIRST (26), same day — none. All 9 `goals/network-outreach.md` checklist items remain checked; no unchecked objective exists.
