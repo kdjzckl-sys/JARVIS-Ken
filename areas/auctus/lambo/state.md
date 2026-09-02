@@ -600,3 +600,33 @@ Carried-forward unactioned signals from prior sweeps:
 1. **Brown Harris Stevens NJ - Hoboken** (note 2026-08-20) — fragment: "Good convo. Uses chatgpt, digital staging for sale rentals and property analysis etc. Wants lead gen because that's something they struggle with." 12d elapsed with no proposal delivered.
 2. **Tompkins Excavating Corp.** (note 2026-08-28) — fragment: "jessica@tompkinsexacavating.com, send email AI implementation." No log confirming email sent.
 3. **Aliano Real Estate** (note 2026-08-27) — fragment: "naliano1@yahoo.com to newsletter." No log confirming newsletter sent.
+
+---
+## 2026-09-02 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 10 explicit `next_touch` dates now set and past. Ranked by stage value × days overdue:
+
+1. **EFK Group** — stage: meeting (highest stage), 2d overdue (next_touch 2026-08-31). MEETING TODAY: notes read "Meeting Wednesday 1pm with Randy (Head of AI)" — Wednesday is 2026-09-02. Phone 609-393-5838. Email hello@efkgroup.com.
+2. **Blue Wolf Capital Partners LLC** — stage: contacted, 5d overdue. Notes 8/28: "Dialed twice, no one picked up, left voicemail." Phone (212) 488-1340. No email on file.
+3. **Stone-Goff Partners** — stage: contacted, 5d overdue. Notes 8/28: "Dialed, was busy, left voicemail." Phone 215-805-7634. Email dave@stonegoff.com.
+4. **Atlantic Westchester, Inc.** — stage: contacted, 5d overdue. Notes 8/28: "Dialed, gk, Bud isn't there with them anymore, left info used student opener." DM change: Bud is gone. Phone (914) 666-2268. Email info@atlanticwestchester.com.
+5. **The Agency Rutherford** — stage: contacted, 3d overdue. Notes: "Spoke to Maria gk email them: justinassociates@theagencyre.com, call back later today." Email contact now known. Phone (201) 939-7500.
+6. **O'Neill Logistics** — stage: contacted, 2d overdue. Notes: "No direct number." Main line 732-340-1200. Email sreilly@oneilllogistics.com.
+7. **MidCap Advisors, LLC** — stage: contacted, 2d overdue. Notes 8/28: "Dialed, busy, call later." Phone 212-722-6547. Email douglas.hendrickson@midcapadvisors.com.
+8. **CSG Partners, LLC** — stage: contacted, 1d overdue. Notes 8/28: "Dialed, busy, call back later today." Phone (646) 867-2783. Email pfallon@csgpartners.com.
+9. **Levitt-Fuirst Associates, Ltd.** — stage: contacted, 1d overdue. Notes 8/28: "Dialed, left Pat (Ken's assistant), voicemail. Try later today." Phone 914-457-4200. No email on file.
+10. **Thalle Industries, Inc.** — stage: contacted, 1d overdue. Notes 8/28: "Dialed twice, call back later today." Phone (845) 896-5156. No email on file.
+
+**Stale deals** — thresholds applied: Meeting >3d = stale; Contacted >7d = stale; Sourced >14d = stale.
+
+- **Meeting (0 stale):** EFK Group is 2d past next_touch but meeting is booked for today — not stale in the pipeline sense.
+- **Contacted (177+ stale):** 10 have explicit overdue next_touch (above). Remaining contacted deals with no next_touch: Ed Ryan Real Estate Group (14d, hot fit 44/intent 45), All Island Property Options (14d, hot fit 44/intent 32), Blue Island Homes (14d, warm), Mission Realty (14d, warm), and 157 more ranging 14–64d stale. The 64d cohort (e.g. Platinum Forbes Global Properties, Coldwell Banker Realty - Hoboken, CORE Real Estate) was the 2026-06-30 contact wave with zero follow-up since.
+
+**Signal changes (5):**
+
+1. **EFK Group** — stage advanced from proposal → meeting on 2026-09-01. Fragment from notes: "Meeting Wednesday 1pm with Randy (Head of AI)." Wednesday = today 2026-09-02. Deal is live and active.
+2. **Stanton Company REALTORS** — stage moved won → lost on 2026-09-01, ACV $3,000. Deal fell through. Now the single `lost` deal in the pipeline. No further action needed; close out cleanly.
+3. **ATL Partners** — fragment 9/1: "email her ldibartolomeo@atlpartners.com, she on pto; will be in the office after labor day." Labor Day 2026 = September 7. She returns September 8. Schedule follow-up email for 2026-09-08.
+4. **The Agency Rutherford** — fragment: "Spoke to Maria gk email them: justinassociates@theagencyre.com, call back later today." Gatekeeper provided email and requested callback — warmer than a cold voicemail.
+5. **Atlantic Westchester, Inc.** — fragment 8/28: "Bud isn't there with them anymore." Decision-maker has changed. Do not ask for Bud; reintroduce from scratch.
+

@@ -1,37 +1,39 @@
 [auctus · board mode]
 
-_Generated 2026-09-01 by `bin/lambo-board.py` from deals.json (updated 2026-09-01, 1009 tracked leads). Deterministic projection — edit deals.json, not this file._
+_Generated 2026-09-02 by `bin/lambo-board.py` from deals.json (updated 2026-09-01, 1034 tracked leads). Deterministic projection — edit deals.json, not this file._
 
 ## Funnel
-* **sourced**: 795
+* **sourced**: 820
 * **contacted**: 211
-* **proposal**: 1
 * **lost**: 1
-* **meeting**: 1
+* **meeting**: 2
 
-Active (workable): **213** · Sourced backlog (not yet contacted): **795**
+Active (workable): **213** · Sourced backlog (not yet contacted): **820**
 
 ## ⚠ Needs Action
-* **Blue Wolf Capital Partners LLC** — *contacted*, next_touch 2026-08-28 is **4d overdue**. Work / contact
-* **Stone-Goff Partners** — *contacted*, next_touch 2026-08-28 is **4d overdue**. Work / contact
-* **Atlantic Westchester, Inc.** — *contacted*, next_touch 2026-08-28 is **4d overdue**. Work / contact
-* **The Agency Rutherford** — *contacted*, next_touch 2026-08-30 is **2d overdue**. Work / contact
-* **EFK Group** — *proposal*, next_touch 2026-08-31 is **1d overdue**. Work / contact
-* **O'Neill Logistics** — *contacted*, next_touch 2026-08-31 is **1d overdue**. Work / contact
-* **MidCap Advisors, LLC** — *contacted*, next_touch 2026-08-31 is **1d overdue**. Work / contact
-* **Ed Ryan Real Estate Group** — *contacted*, hot (fit 44 / intent 45), **13 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
-* **All Island Property Options** — *contacted*, hot (fit 44 / intent 32), **13 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
-* **Blue Island Homes** — *contacted*, warm (fit 50 / intent 16 via expansion), **13 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
-* **Mission Realty** — *contacted*, warm (fit 40 / intent 20), **13 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
-* **Platinum Forbes Global Properties** — *contacted*, warm (fit 46 / intent 11 via expansion), **63 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Hauss & Dwell Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **63 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Coldwell Banker Realty - Hoboken** — *contacted*, warm (fit 50 / intent 7 via inbound_reply), **63 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **MIG Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **63 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **RHO Residential** — *contacted*, warm (fit 48 / intent 8 via news_mention), **63 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **CORE Real Estate** — *contacted*, warm (fit 44 / intent 11 via news_mention), **63 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* _…and **157** more stale active deals (up to 63d), ranked below. None has a next_touch booked._
+* **Blue Wolf Capital Partners LLC** — *contacted*, next_touch 2026-08-28 is **5d overdue**. Work / contact
+* **Stone-Goff Partners** — *contacted*, next_touch 2026-08-28 is **5d overdue**. Work / contact
+* **Atlantic Westchester, Inc.** — *contacted*, next_touch 2026-08-28 is **5d overdue**. Work / contact
+* **The Agency Rutherford** — *contacted*, next_touch 2026-08-30 is **3d overdue**. Work / contact
+* **EFK Group** — *meeting*, next_touch 2026-08-31 is **2d overdue**. Work / contact
+* **O'Neill Logistics** — *contacted*, next_touch 2026-08-31 is **2d overdue**. Work / contact
+* **MidCap Advisors, LLC** — *contacted*, next_touch 2026-08-31 is **2d overdue**. Work / contact
+* **CSG Partners, LLC** — *contacted*, next_touch 2026-09-01 is **1d overdue**. Work / contact
+* **Levitt-Fuirst Associates, Ltd.** — *contacted*, next_touch 2026-09-01 is **1d overdue**. Work / contact
+* **Thalle Industries, Inc.** — *contacted*, next_touch 2026-09-01 is **1d overdue**. Work / contact
+* **Ed Ryan Real Estate Group** — *contacted*, hot (fit 44 / intent 45), **14 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
+* **All Island Property Options** — *contacted*, hot (fit 44 / intent 32), **14 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
+* **Blue Island Homes** — *contacted*, warm (fit 50 / intent 16 via expansion), **14 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
+* **Mission Realty** — *contacted*, warm (fit 40 / intent 20), **14 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
+* **Platinum Forbes Global Properties** — *contacted*, warm (fit 46 / intent 11 via expansion), **64 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Hauss & Dwell Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **64 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Coldwell Banker Realty - Hoboken** — *contacted*, warm (fit 50 / intent 7 via inbound_reply), **64 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **MIG Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **64 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **RHO Residential** — *contacted*, warm (fit 48 / intent 8 via news_mention), **64 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **CORE Real Estate** — *contacted*, warm (fit 44 / intent 11 via news_mention), **64 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* _…and **157** more stale active deals (up to 64d), ranked below. None has a next_touch booked._
 
-## Sourced backlog (795)
+## Sourced backlog (820)
 Not individually listed — BMW-sourced leads awaiting a first touch (they move to Contacted on outreach). Full detail in deals.json; ranked call order in cold-call-queue.csv.
 
 ## Contacted (211)
@@ -247,17 +249,15 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Tverdov Housing** — cold (fit 0 / intent 12) · phone (732) 344-0701
 * **Carolinas Dynamic Realty** — cold (fit 0 / intent 12)
 
-## Proposal (1)
-* **EFK Group** — hot (fit 48 / intent 35) · email hello@efkgroup.com · phone 609-393-5838
-  * 80 Hamilton Ave Suite 100, Trenton NJ 08611 (also a DC office). Strongest signal in this batch: a named owner-operator who has already spent on AI, measured a return, and is publicly extending it into client delivery - budget precedent exists, and the owner IS the decision seat. Angle: she is productizing her internal win for clients by hand; Auctus sells that build-out layer. · Signal: Bought and deployed a customized AI platform holding the agency's knowledge base, workflows, financials and performance data; publicly reported a 20-22% productivity gain and said she is now extending AI-built video, content and social capabilities to clients. Called AI 'the biggest business revolution we have ever seen' on the NJBIZ AI panel. (2026-08-10) · BMW fit 5 / signal 5 / reach 4 · Trenton, 
-
-Meeting Wednesday 1pm with Randy ( Head of AI)
-
 ## Lost (1)
 * **Stanton Company REALTORS** — hot (fit 44 / intent 50) · email info@stantonrealtors.com · phone (917) 536-8257
   * CLOSED 2026-08-24. ACV $3,000. First Auctus close. Board write-rename bug logged stage=proposal on 2026-08-28; restored to won by lambo:correction 2026-08-29. Independent since 1922. Office 973-746-1313; cell 917-536-8257=direct. Multi-source. Essex=master-light. NAME-ONLY (no firm-specific dated trigger). Net-new vs master. · Signal: name-only (no signal) - NAR/CPEA buyer-rep mandate (NJ eff Aug-2024) segment tailwind only · src: stantonrealtors.com + njmls.com + Yelp · BMW fit 5 / signal 2 / reach 5 · Montclair, NJ
 
-## Meeting (1)
+## Meeting (2)
+* **EFK Group** — hot (fit 48 / intent 35) · email hello@efkgroup.com · phone 609-393-5838
+  * 80 Hamilton Ave Suite 100, Trenton NJ 08611 (also a DC office). Strongest signal in this batch: a named owner-operator who has already spent on AI, measured a return, and is publicly extending it into client delivery - budget precedent exists, and the owner IS the decision seat. Angle: she is productizing her internal win for clients by hand; Auctus sells that build-out layer. · Signal: Bought and deployed a customized AI platform holding the agency's knowledge base, workflows, financials and performance data; publicly reported a 20-22% productivity gain and said she is now extending AI-built video, content and social capabilities to clients. Called AI 'the biggest business revolution we have ever seen' on the NJBIZ AI panel. (2026-08-10) · BMW fit 5 / signal 5 / reach 4 · Trenton, 
+
+Meeting Wednesday 1pm with Randy ( Head of AI)
 * **Brown Harris Stevens NJ - Hoboken** — cold (fit 7 / intent 4) · email maria.oblow@bhsusa.com · phone 201-478-6700
   * Hoboken office; reach via main 201-478-6700. Email pattern needs Hunter verification. · Signal: 2020 NJ REALTORS Circle of Excellence Bronze recipient · BMW fit 4 / signal 4 / reach 4 · Hoboken, NJ 
 
