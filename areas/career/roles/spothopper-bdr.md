@@ -39,7 +39,7 @@ He already has the credential this would produce. `WOW` — direct field sales, 
 quota carried in person — is a *stronger* line than a remote restaurant-tech BDR seat, because
 D2D is rarer and harder to fake. Adding a second, weaker version of a credential he already
 holds costs him the scarcest input he has: hours, against a full sophomore courseload, two
-operating companies and a live client pipeline.
+operating companies and a live prospect pipeline.
 
 Career vector scores **6/20** and that is the whole story. It does not move the compass toward
 S&T, and it is not a founder-edge play.

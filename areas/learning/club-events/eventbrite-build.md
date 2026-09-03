@@ -242,6 +242,48 @@ Why this shape:
 - "30 Seton Hall seats" is true whether the ticket quantity ends up 30 or 36. It does
   not need to change when Gaiters answers.
 
+## "Good to know" — highlights and FAQs
+
+Highlights are the chips under the description: Eventbrite's preset ones (age, door
+time, parking) plus a few custom ones of a handful of words each. They get skimmed
+before the description does, so each one should either lower a no-show or answer a
+text you'd otherwise get. Nothing decorative.
+
+**Preset**
+
+- Age: **All ages.** Every applicant is a college student; don't set 18+ or 21+, it
+  reads as a bar event.
+- Door time: **leave it off.** The event start *is* doors (10:30), so "doors open 30 min
+  before" would put doors at 10:00 and contradict the description.
+- Parking: **No parking.** Ludlow St, Lower East Side. This is the chip that saves the
+  one student who was going to drive.
+
+**Custom** (short, in this order)
+
+1. `Free · breakfast included`
+2. `45 min one-on-one with a guest`
+3. `30 Seton Hall seats`
+4. `Name on the door list — claim under your real name`
+5. `Text [eboard first name] if plans change`
+
+Not as highlights: dress code (unknown — ask Gaiters, and if there is one it goes in
+the FAQ, not a chip), the Unity mission, "networking," anything with an exclamation
+point.
+
+**FAQs** (three, no more)
+
+- **What if I can't make it anymore?** Text [first name] at [number] before Thursday
+  Sep 10 and the seat goes to the next student. Please don't just not show — the seat
+  can't be re-filled after Thursday.
+- **What should I bring?** Yourself and your phone. You'll be paired with one guest for
+  45 minutes; the application already told us who. There's a 60-second survey at 12:45,
+  on your phone.
+- **How do I get there?** 139 Ludlow St, Lower East Side. From campus plan 9:00 AM
+  departure; F train to Delancey St or J/M/Z to Essex St, both a 4-minute walk. No
+  parking.
+
+Dress code is a fourth FAQ only once Gaiters answers it.
+
 ## The week, day by day
 
 | Day | What happens | Surface |

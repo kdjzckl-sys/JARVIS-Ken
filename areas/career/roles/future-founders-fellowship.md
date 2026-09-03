@@ -43,7 +43,7 @@ full-time sophomore.
 
 **And the entry requirement is the one he genuinely clears:** applicants must be *"a founder and
 equity holder"*, typically in a *"CEO or C-level position"*, and *"a decision maker in the
-startup."* **Auctus Systems & Ops is a real operating company with live clients and revenue** —
+startup."* **Auctus Systems & Ops is a real operating company with a self-built 970+ target pipeline, eight shipped systems, and no revenue yet** —
 which is a materially stronger entry vehicle than the pre-idea student ventures most applicants
 to founder programmes bring.
 

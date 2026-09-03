@@ -253,13 +253,16 @@ STILLMAN_B = {
 
 CYC = dict(left="Consult Your Community  |  South Orange, NJ", right="Aug 2025 – Present",
            sub="Business Analyst, ex-IMPACT team")
-# 2026-09-02, Kenneth: "Put CYC as experience that caused me to start Auctus." The engagement is
-# the origin story, so the bullet says so and MASTER files it under Professional Experience next
-# to Auctus rather than under Leadership. Not claimed: WHAT the engagement exposed -- he has not
-# said -- so the line states the causal fact and nothing about the client's gaps.
+# 2026-09-02, Kenneth: "Put CYC as experience that caused me to start Auctus." Then, asked what
+# the engagement showed him: "the thought process of having to do things in the best interest
+# of the clients even if they don't agree with you at first; I understood the importance of
+# branding most of all." The BRANDING word is on the page -- it says what the recommendations
+# were about. The client's-interest-over-agreement lesson is NOT a resume claim (it is an
+# interview answer; it lives in areas/career/profile.yml under blurbs.auctus_origin). Not
+# claimed: that the client adopted the recommendation -- he has not said so.
 CYC_B = {
- "full": ["Structure client analysis and recommendations for the Cramer Connect engagement, turning qualitative findings into strategic frameworks and data-informed decisions — the consulting work that led directly to founding Auctus."],
- "short": ["Structure client analysis and recommendations for the Cramer Connect engagement — the consulting work that led directly to founding Auctus."],
+ "full": ["Structure client analysis and brand-strategy recommendations for the Cramer Connect engagement, turning qualitative findings into frameworks and data-informed decisions — the consulting work that led directly to founding Auctus."],
+ "short": ["Structure client analysis and brand-strategy recommendations for Cramer Connect — the consulting work that led directly to founding Auctus."],
 }
 
 PROJ = {

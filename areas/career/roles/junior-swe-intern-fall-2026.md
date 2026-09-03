@@ -142,8 +142,8 @@ both sides of what they sell.
 
 **You're not a CS major — why should we take you over one?**
 > You probably shouldn't, on coursework. On evidence of shipping, I'd back myself: I've
-> architected and written a full-stack product alone and I run an AI consulting practice with
-> live clients, which means I've had to make AI systems work for people who don't care how
+> architected and written a full-stack product alone and I run an AI consulting practice whose
+> pipeline I built myself, which means I've had to make AI systems work for people who don't care how
 > they work. And I bring the domain — I do investment research as a job. A CS major would ramp
 > on your product's problem space; I'm already in it.
 

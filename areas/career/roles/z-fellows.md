@@ -34,7 +34,7 @@ college students, and people with full-time jobs." No team required, no existing
 required.
 
 Kenneth is the profile, not an approximation of it. Two companies, production software he
-wrote, live clients. Among applicants, "rising sophomore" is neutral here rather than a
+wrote, a live pipeline (no client closed yet). Among applicants, "rising sophomore" is neutral here rather than a
 handicap, which is true in almost none of the S&T lane.
 
 ## ⚠ Read the financial structure before applying

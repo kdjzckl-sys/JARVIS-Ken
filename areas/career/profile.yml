@@ -98,20 +98,32 @@ resume:
 blurbs:
   one_liner: >-
     Rising sophomore at Seton Hall in Mathematical Finance (3.9) who runs an AI consulting
-    practice with live clients and has shipped production software end to end.
+    practice and has shipped eight working software systems end to end.
 
   short_pitch: >-
     Rising sophomore at Seton Hall in Mathematical Finance (3.9). I run Auctus Systems & Ops,
-    an AI consulting practice with live clients, and I've architected and shipped a full-stack
-    AI platform end to end. I also sourced M&A deals as an investment banking intern at
+    an AI consulting practice with a 970+ target pipeline I built myself, and I've shipped
+    eight working software systems end to end. I also sourced M&A deals as an investment banking intern at
     Acquisition Network.
 
   # Submitted verbatim to Jane Street Bridge 2026-08-28 with a closing line about the
   # Strategy and Product track. Swap the last sentence per employer.
   builder_angle: >-
     I build production software rather than talk about it — a multi-agent sourcing and
-    verification pipeline on Next.js, Node and Postgres that has produced 860+ verified
-    targets, plus an identity-intelligence platform in beta.
+    verification pipeline on Next.js, Node and Postgres that has produced 970+ verified
+    targets, plus an identity-intelligence platform heading for a 2026 beta.
+
+  # Kenneth, 2026-09-02, on what the Consult Your Community engagement (Cramer Connect) showed
+  # him and why it led to Auctus. Verbatim source; an interview answer, not a resume claim.
+  # "It showed me the thought process of having to do things in the best interest of the
+  # clients even if they don't agree with you at first, I understood the importance of
+  # branding most of all." Do NOT claim the client adopted the recommendation — not stated.
+  auctus_origin: >-
+    Auctus came out of a student consulting engagement with Consult Your Community, where I
+    structured client analysis and brand-strategy recommendations for a small business. Two
+    things stuck: you have to work in the client's best interest even when they don't agree
+    with you at first, and branding matters more than most operators think. I started Auctus
+    to do that work with software behind it.
 
   markets_angle: >-
     I want to understand how markets actually clear before the internship cycle opens for

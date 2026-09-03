@@ -43,7 +43,7 @@ preferably in Computer Science, Mathematics, Software Engineering, Physics, or D
 than it sounds and removes the "is this a related field" joint that weakens Junior, Melius and
 Scale. And *"hands-on experience applying AI (whether through coursework, personal projects,
 internships, or relevant extracurricular activities)"* is his resume verbatim — Alt. Ego's
-LLM and retrieval layer plus Auctus's live client deployments.
+LLM and retrieval layer plus the eight systems shipped under Auctus.
 
 NYC onsite, ~35 minutes from South Orange. **$5,900 – $10,500 per month**, first-party.
 
