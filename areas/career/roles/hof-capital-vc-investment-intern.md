@@ -50,7 +50,7 @@ deciding quickly which are worth someone's time.
    is competing head-on with juniors and seniors on the same requisition. Contrast Quadrillion,
    which actively *prefers* his class.
 3. **It is a fall term** — *"3 to 12 months"* — landing on a full sophomore courseload plus
-   Auctus client work plus Alt. Ego's beta. The posting lists **"New York / Remote"**, which is
+   Auctus build work plus Alt. Ego's beta. The posting lists **"New York / Remote"**, which is
    what makes it survivable at all; a 5-day on-site requirement would have killed it outright
    the way it caps Auctor.
 
@@ -147,7 +147,7 @@ and retrieval layer"* and *"Built the agent and retrieval layers myself"* (no re
 - **Investment Banking Intern — Deal Sourcing, Acquisition Network** — **screened 300+ lower
   middle-market targets** via CIMs, P&Ls and full financial statements; **advanced 100+ to
   pre-LOI.**
-- **Equity Research Analyst & Portfolio Manager, Hall Street Fund** — healthcare equity research
+- **Co-Vice President, Hall Street Fund** — healthcare equity research
   pitched to the investment committee; authored the thesis behind a 200-share allocation to
   Merck & Co.
 - **BS Mathematical Finance, Seton Hall University**, GPA **3.9/4.0**, expected May 2029.
@@ -164,8 +164,8 @@ and retrieval layer"* and *"Built the agent and retrieval layers myself"* (no re
 > output that was wrong at a rate I couldn't catch by reading it. That experience is most of
 > what I'd bring to a technical diligence conversation — I know which demos are load-bearing.
 >
-> On investing: at Acquisition Network I screened over 150 lower middle-market targets through
-> CIMs, P&Ls and full financials and moved 70-plus to pre-LOI. At the Hall Street Fund I cover
+> On investing: at Acquisition Network I screened over 300 lower middle-market targets through
+> CIMs, P&Ls and full financials and moved 100-plus to pre-LOI. At the Hall Street Fund I cover
 > healthcare and pitch to the investment committee; I wrote the thesis behind our Merck
 > position. Different asset class, same muscle.
 >
@@ -198,7 +198,7 @@ and retrieval layer"* and *"Built the agent and retrieval layers myself"* (no re
 > perfectly and was wrong often enough to be dangerous, and I spent too long trying to fix it
 > with better instructions. What worked was structural: a deterministic gate where nothing gets
 > contacted unless a specific, checkable piece of evidence exists for it. The pipeline went from
-> unusable to 860 verified targets. I count that as an accomplishment because the lesson
+> unusable to 970-plus verified targets. I count that as an accomplishment because the lesson
 > generalizes — when a probabilistic system is confidently wrong, the fix is usually a
 > constraint, not a better model.
 
@@ -212,7 +212,7 @@ and retrieval layer"* and *"Built the agent and retrieval layers myself"* (no re
 
 **Hours per week / location** ⚠ **YOURS — answer honestly.**
 > The posting is New York / Remote and the term is "3 to 12 months." **Pick a number you can
-> actually hold against a full sophomore courseload, Auctus client work, Alt. Ego's beta and the
+> actually hold against a full sophomore courseload, Auctus build work, Alt. Ego's beta and the
 > Hall Street Fund, then subtract.** Overcommitting here is the failure mode — a 3-to-12-month
 > internship you drop out of in October is worse than one you never started.
 

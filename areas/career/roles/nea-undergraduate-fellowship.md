@@ -51,7 +51,7 @@ design."* He is both halves of that "or", which is unusual.
 Remote, one day a week, flexible. Compare Dorm Room Fund at **10–15 hours per week** in-person-
 adjacent, or Susa at biweekly in-person meetings in San Francisco (killed this pass on exactly
 that ground). **NEA is the only venture seat on this board that plausibly coexists with a full
-sophomore courseload plus Auctus client work plus Alt. Ego's beta without a real tradeoff.**
+sophomore courseload plus Auctus build work plus Alt. Ego's beta without a real tradeoff.**
 That is worth a great deal and it is why this scores 82 despite being closed today.
 
 Compensation is stated only as *"NEA will provide each Fellow with a stipend"* — no amount

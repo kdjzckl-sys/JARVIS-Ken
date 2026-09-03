@@ -125,7 +125,7 @@ parse.
 
 ### Resume bullets — use as-is
 
-- **Equity Research Analyst & Portfolio Manager, Hall Street Fund** (student-managed investment
+- **Co-Vice President, Hall Street Fund** (student-managed investment
   fund) — produce healthcare-sector equity research and pitch ideas to the investment committee;
   **authored the thesis behind a 200-share allocation to Merck & Co.**
 - **Point72 Case Study (Oct 2025)** — built a **three-statement model, DCF and comparable
