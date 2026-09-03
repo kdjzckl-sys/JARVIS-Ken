@@ -3,7 +3,7 @@ title: Corrigibility (AI Safety)
 type: concept
 created: 2026-08-06
 last_updated: 2026-08-06
-sources: [2026-08-06-corrigibility-transformation-constructing-goals-that-accept]
+sources: [2026-08-06-corrigibility-transformation-constructing-goals-that-accept, 2026-09-02-mechanism-design-for-alignment-and-control]
 tags: [ai-safety, corrigibility, goal-construction, agentic-systems]
 status: stub
 ---
@@ -38,6 +38,10 @@ Corrigibility and containment verification close different failure paths: a corr
 - **JARVIS**: subagents with corrigibility-transformed goals accept correction, shutdown, and goal updates without instrumental resistance — relevant to any agent that is partially trained on Kenneth-specific tasks.
 - **Auctus client builds**: long-running agents partially trained on client-specific data face the resistant-goal problem on redeployment or correction; corrigibility transformation is the goal-level design fix.
 
+## Relation to mechanism-design alignment (second source: arXiv:2609.01595)
+
+The mechanism-design framework for alignment (2026-09-02-mechanism-design-for-alignment-and-control) adds a fourth layer: **incentive design** that elicits honest alignment and capability reports before the goal-level and framework-level layers activate. Corrigibility assumes the agent's goal structure is the lever; mechanism design assumes the agent's *reporting* is the lever. Neither subsumes the other — both are needed because an agent with honest reporting can still resist correction if its goals are not corrigible.
+
 ## Related
 
 - [[jarvis]] — entity where corrigibility matters for agent fleet governance
@@ -45,3 +49,4 @@ Corrigibility and containment verification close different failure paths: a corr
 - [[containment-verification]] — complementary framework-layer safety
 - [[conformal-policy-control]] — complementary deployment-time probabilistic safety
 - [[llm-reward-hacking]] — downstream failure mode that corrigible goal construction reduces
+- [[mechanism-design-alignment]] — upstream incentive layer; complements corrigibility at the reporting/elicitation level

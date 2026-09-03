@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your groomer finished the appointment. Billing didn't close.",
+  "stat": {
+    "value": "Finished ≠ Closed",
+    "label": "Grooming tickets and invoices matched from the front desk",
+    "imagePrompt": "dark cinematic pet grooming salon front desk at closing, leash hooks and appointment tablet, moody low light, no faces, minimal"
+  },
+  "outro": "Comment the last grooming appointment that closed without an invoice. I'll send the match rule, the closeout trigger, and the agent that runs it. (//groomgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a missed-charge problem. They had a closeout seam.\nThe groomer marks the appointment complete at the chair. The invoice closes back at the front desk, in a nightly batch — not when the leash goes back on the hook.\n→ @auctussystemsandops (//groomgap)",
+  "hashtags": [
+    "#petgrooming",
+    "#petcare",
+    "#opsautomation",
+    "#agenticAI",
+    "#smallbusiness"
+  ]
+}

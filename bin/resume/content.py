@@ -224,6 +224,28 @@ HSF_B = {
  ],
 }
 
+# High Finance Club (Kenneth, 2026-09-02): "I was a mentee (my mentor taught me to network, how to
+# build models, etc) & M&A Analyst for Oil (did the M&A analysis of ExxonMobil & Pioneer for 59.5
+# billion dollars (65 billion including debt))." Deal figures are PUBLIC and checkable, so the
+# page carries the record's numbers, not the recollection: $59.5B all-stock equity value,
+# $64.5B enterprise value including net debt (announced 2023-10-11, closed 2024-05-03).
+# NOT claimed, because he has not said so: what the analysis contained (synergies, premium,
+# accretion), whether it was presented, who the mentor is, or any selection process.
+# DATE: the only repo evidence is the 2025-12-12 ChatGPT memory export listing "High Finance"
+# among his clubs, so membership predates Dec 2025 -> "Fall 2025". Replace with a month when
+# Kenneth gives one; do not invent one.
+HFC = dict(left="High Finance Club  |  South Orange, NJ", right="Fall 2025 – Present",
+           sub="M&A Analyst, Oil & Gas; Mentorship Program Mentee")
+HFC_B = {
+ "full": [
+  "Produced the M&A analysis of ExxonMobil's $59.5 billion all-stock acquisition of Pioneer Natural Resources ($64.5 billion enterprise value) as the club's oil & gas analyst.",
+  "Mentee in the club's mentorship program, coached by an assigned mentor on building financial models and networking.",
+ ],
+ "short": [
+  "Produced the M&A analysis of ExxonMobil's $59.5 billion all-stock acquisition of Pioneer Natural Resources ($64.5 billion enterprise value); coached as a mentee on financial modeling and networking.",
+ ],
+}
+
 STILLMAN = dict(left="Stillman Exchange  |  South Orange, NJ", right="Aug 2025 – Present",
                 sub="Staff Writer")
 STILLMAN_B = {

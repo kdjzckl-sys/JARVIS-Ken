@@ -38,7 +38,7 @@ def skills(r, technical, include_interests=True, extra=()):
 
 
 # ---------------------------------------------------------------- MASTER
-def master(pt=FIT_DEFAULT):
+def master(pt=FIT_DEFAULT, drop=()):
     # MASTER is the densest variant — it sets the floor on type size for the set,
     # and as of 2026-09-01 it IS the floor: adding Primerica took it 9.25pt -> 8.75pt.
     # It holds one page there and fills it (0.40" slack), so this is dense, not
@@ -64,6 +64,10 @@ def master(pt=FIT_DEFAULT):
     role(r, C.ALTEGO, C.ALTEGO_B["short"])
     r.section("Leadership")
     role(r, C.HSF, C.HSF_B["full"])
+    # High Finance Club added 2026-09-02 (Kenneth). MASTER runs the one-line version because it
+    # is the page with no headroom; the fitter decides whether it costs a step.
+    if "hfc" not in drop:
+        role(r, C.HFC, C.HFC_B["short"])
     # Stillman Exchange came OFF MASTER 2026-09-01, and it was a forced choice, not a preference:
     # with the Co-VP officer bullet added, MASTER holds Stillman OR that bullet, never both, at
     # any size down to the floor (measured three ways -- long officer line, short officer line,
@@ -71,15 +75,19 @@ def master(pt=FIT_DEFAULT):
     # senior fact, and Stillman still ships on FINANCE, where markets writing is what reads.
     # Dropping it alone left 0.72" of white at the floor -- the pushed-block signature -- so the
     # space went straight back into HSF's third bullet rather than being left as dead page.
-    role(r, C.CYC, C.CYC_B["full"])
-    r.section("Projects")
-    r.bullets_lead([C.PROJ["p72"], C.PROJ["crowe"]])
+    if "cyc" not in drop:
+        role(r, C.CYC, C.CYC_B["full"])
+    if "projects" not in drop:
+        r.section("Projects")
+        r.bullets_lead([C.PROJ["p72"], C.PROJ["crowe"]])
+    if "unity2" in drop:
+        pass
     skills(r, C.SKILLS_TECHNICAL)
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - MASTER.docx"))
 
 
 # ------------------------------------------------- FINANCE (MARKETS + IB/M&A)
-def finance(pt=FIT_DEFAULT):
+def finance(pt=FIT_DEFAULT, hfc="full"):
     """MARKETS S&T and IB M&A merged (2026-09-01, Kenneth's call). One finance
     resume, not two: the buy-side/sell-side split he was cutting for lives below
     the level a sophomore gets read at, and keeping two forks meant every content
@@ -109,6 +117,9 @@ def finance(pt=FIT_DEFAULT):
     r.section("Finance & Investment Experience")
     role(r, C.ACQ, C.ACQ_B["deep"])
     role(r, C.HSF, C.HSF_B["markets"])
+    # High Finance Club (2026-09-02): a real-deal M&A analysis sits between the fund seat and the
+    # writing seat on relevance -- it is the only named-transaction work on the page.
+    role(r, C.HFC, C.HFC_B[hfc])
     role(r, C.STILLMAN, C.STILLMAN_B["markets"])
     r.entry("Point72 Equity Research Case Study  |  Seton Hall University", "Oct 2025",
             "Team of Four — Li Auto Inc. (NASDAQ: LI)")
