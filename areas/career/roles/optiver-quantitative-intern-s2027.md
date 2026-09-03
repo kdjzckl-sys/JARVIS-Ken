@@ -131,8 +131,8 @@ parse.
 - **Point72 Case Study (Oct 2025)** — built a **three-statement model, DCF and comparable
   company analysis** on Li Auto Inc. in a four-person team; delivered a Buy-rated pitch grounded
   in valuation, sensitivity and risk/reward analysis.
-- **Investment Banking Intern — Deal Sourcing, Acquisition Network** — **screened 150+ lower
-  middle-market targets** via CIMs, P&Ls and full financial statements; **advanced 70+ to
+- **Investment Banking Intern — Deal Sourcing, Acquisition Network** — **screened 300+ lower
+  middle-market targets** via CIMs, P&Ls and full financial statements; **advanced 108 to
   pre-LOI.**
 - **Founder, Auctus Systems & Ops** — architected and shipped a multi-agent sourcing,
   verification and routing pipeline on Next.js, Node and Postgres; **970+ verified targets, 169

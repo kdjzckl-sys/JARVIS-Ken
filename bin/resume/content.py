@@ -63,18 +63,22 @@ AUCTUS_B = {
 ACQ = dict(left="Acquisition Network  |  Hoboken, NJ", right="Oct 2025 – Mar 2026",
            sub="Investment Banking Intern — Deal Sourcing")
 # Role ENDED Mar 2026 (confirmed by Kenneth 2026-08-27) — every bullet is past tense.
+# NUMBERS: 300+ screened / 108 to pre-LOI, stated by Kenneth 2026-09-02 ("increase the ib intern
+# numbers ... to 300+ & 70+ to 108"). They replace the 150+/70+ carried from his prior resume;
+# same provenance class (his statement), no repo file behind either. 108 is exact because he
+# gave it exact.
 ACQ_B = {
  "full": [
-  "Screened 150+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials, working through CIMs, P&Ls, and full financial statements to assess business quality, earnings durability, and acquisition fit.",
-  "Advanced 70+ opportunities to the pre-LOI stage by synthesizing diligence findings, weighing downside and upside drivers, and prioritizing the pipeline against mandate criteria.",
+  "Screened 300+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials, working through CIMs, P&Ls, and full financial statements to assess business quality, earnings durability, and acquisition fit.",
+  "Advanced 108 opportunities to the pre-LOI stage by synthesizing diligence findings, weighing downside and upside drivers, and prioritizing the pipeline against mandate criteria.",
  ],
  "deep": [
-  "Screened 150+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials, working through CIMs, P&Ls, and full financial statements to assess business quality, earnings durability, customer concentration, and acquisition fit.",
-  "Advanced 70+ opportunities to the pre-LOI stage by synthesizing diligence findings, weighing downside and upside drivers, and prioritizing the pipeline against mandate criteria.",
+  "Screened 300+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials, working through CIMs, P&Ls, and full financial statements to assess business quality, earnings durability, customer concentration, and acquisition fit.",
+  "Advanced 108 opportunities to the pre-LOI stage by synthesizing diligence findings, weighing downside and upside drivers, and prioritizing the pipeline against mandate criteria.",
   "Held the sector-level view behind sourcing decisions — where fragmentation, succession risk, and multiple spreads made a vertical worth working — and translated it into the week's target list.",
  ],
  "short": [
-  "Screened 150+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials via CIMs, P&Ls, and full financial statements; advanced 70+ to the pre-LOI stage.",
+  "Screened 300+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials via CIMs, P&Ls, and full financial statements; advanced 108 to the pre-LOI stage.",
  ],
 }
 

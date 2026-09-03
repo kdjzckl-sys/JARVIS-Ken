@@ -37,7 +37,7 @@ materially better than the first.**
 The posting's own description of the work is, almost line for line, what he already does:
 *"You'll build the target list, draft the outreach, and work email and LinkedIn to schedule
 meetings… you'll start running those meetings yourself."* **He built an 860-target verified
-pipeline for Auctus and screened 150+ companies at Acquisition Network.** The stated bar is not
+pipeline for Auctus and screened 300+ companies at Acquisition Network.** The stated bar is not
 a credential at all — *"You've done some version of sales, fundraising, or persuasive outreach
 before… You know what 'no' feels like and you keep going"* — which is a description of the WOW
 Brand and D2D experience.

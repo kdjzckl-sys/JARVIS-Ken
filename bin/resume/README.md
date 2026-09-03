@@ -52,7 +52,8 @@ every content change had to land twice. The superseded files moved to
   - **Python is on the skills lines** (2026-09-02): 140 commits touching `.py` authored by
     Kenneth in this repo — the evidence gate, the intent layer, this generator. Traces to
     `git log --author=Kenneth -- '*.py'`, so it is a repo fact, not a keyword chase.
-  - Acquisition Network 150+/70+ carried verbatim from Kenneth's own prior resume
+  - Acquisition Network 300+ screened / 108 to pre-LOI — stated by Kenneth 2026-09-02 (replacing
+    the 150+/70+ carried from his prior resume; same provenance, his statement)
 - **The no-activity rule is about the SOURCE, not the word.** For WOW and Auctus, SALES may
   claim pipeline built and a client closed but never activity: `areas/internships/lambo/log.csv`
   (the D2D funnel) is empty and the speed-dial console has one logged call in its life, so dials,

@@ -108,16 +108,16 @@ supports. All three are gone. **Read the version below, not any earlier one.**
 
 ### The one-liner to lead with
 
-> Sophomore at Seton Hall who screened 150+ M&A targets professionally, pitches equity research
+> Sophomore at Seton Hall who screened 300+ M&A targets professionally, pitches equity research
 > to an investment committee, and runs an AI consultancy that does portfolio-support work for a
 > living.
 
 ### Resume bullets — use as-is
 
 - **Investment Banking Intern — Deal Sourcing, Acquisition Network** (Oct 2025–Mar 2026) —
-  **screened 150+ lower middle-market targets** across manufacturing, automotive,
+  **screened 300+ lower middle-market targets** across manufacturing, automotive,
   transportation and legacy industrials via CIMs, P&Ls and full financial statements;
-  **advanced 70+ to the pre-LOI stage.**
+  **advanced 108 to the pre-LOI stage.**
 - **Equity Research Analyst & Portfolio Manager, Hall Street Fund** (Seton Hall's
   student-managed investment fund) — produce healthcare-sector equity research and **pitch
   ideas to the investment committee**; authored the thesis behind a **200-share allocation to
