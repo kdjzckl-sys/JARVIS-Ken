@@ -435,3 +435,20 @@ Rendered queue entries (all status: rendered):
 Industries mix: propane delivery, private/country club, valet/hotel parking, septic/field service, tree service — all fresh verticals, no repeats across the full 08-04 through 08-30 history. Format: all 5 stat (agent-session safe, per les-00002). All 5 hooks use the second-person mechanism-claim pattern (HARD CONSTRAINT #1 fallback) — zero fabricated dollar/hour figures. Each carries a unique CTA keyword present in both outro and caption (HARD CONSTRAINT #2 / les-00009), an itemized deliverable list in the outro (les-00008), and les-00010's event-time-vs-batch-time reframe in the caption's second line. Every stat card carries an `imagePrompt` (HARD CONSTRAINT #3). Hook lengths checked by hand: all ≤8 words; stat value+label combined ≤9 words (HARD CONSTRAINT #4). Toolchain prerequisites applied before every render: `REMOTION_CHROME_EXECUTABLE_PATH` set, port 3002 cleared before each render (per les-00001). Deleted the tmp-spec files after successful enqueue.
 
 Checklist re-verified against this batch, no changes needed — all 6 boxes were already checked and this run's 5 reels comply with every one of them (gate ≥5, mined-consistent voice, on-brand dark/cinematic, format/hook variety, interactive CTA, prior review-pane feedback incorporated via the hard-constraint discipline).
+
+## 2026-09-02
+
+Gate at start of run: `content-drop[auctus]: 0 reels (<= 1d) / min 5 [SHORT]` — FAIL, window rolled, nothing queued 09-02 yet.
+
+Gate result (verified 2026-09-02): `content-drop[auctus]: 5 reels (<= 1d) / min 5 [OK]`
+
+Rendered queue entries (all status: rendered, first-attempt success on all 5, no retries):
+- `auctus-your-fuel-ticket-logged-billing-never-96b088` — FBO (fixed-base operator) aviation, fuel-ticket-to-invoice reconciliation (//fuelticket)
+- `auctus-your-unit-got-serviced-the-invoice-adbedb` — Portable sanitation rental, service-stop-to-invoice reconciliation (//stoplog)
+- `auctus-your-courier-delivered-the-specimen-the-62b52c` — Medical courier/lab specimen transport, delivery-scan-to-claim reconciliation (//custodygap)
+- `auctus-your-billboard-flight-ran-the-invoice-aa33be` — Outdoor advertising/billboard operator, flight-verification-to-invoice reconciliation (//adflight)
+- `auctus-your-groomer-finished-the-appointment-billing-256226` — Pet grooming/boarding chain, appointment-close-to-invoice reconciliation (//groomgap)
+
+Industries mix: FBO/general aviation, portable sanitation, medical courier/lab logistics, outdoor advertising, pet grooming — all fresh verticals, no repeats across the full 08-04 through 09-01 history (cross-checked against every prior queue-entry slug). Format: all 5 stat (agent-session safe, per les-00002). All 5 hooks use the second-person mechanism-claim pattern (HARD CONSTRAINT #1 fallback) — zero fabricated dollar/hour figures, none had a citable `stat.source`. Each carries a unique CTA keyword present in both outro and caption (HARD CONSTRAINT #2 / les-00009, all distinct from every keyword used in prior batches), an itemized deliverable list in the outro (les-00008), and les-00010's event-time-vs-batch-time reframe in the caption's second line. Every stat card carries an `imagePrompt` (HARD CONSTRAINT #3); reel A's Pollinations call failed and fell back to gradient (accepted outcome per 08-30 precedent, not a constraint violation) — B-E succeeded or failed silently within enqueue with no separate error surfaced. Hook lengths checked by hand: all ≤9 words; stat value+label combined ≤12 words (HARD CONSTRAINT #4, budget ≤13/≤9-per-card). Toolchain prerequisites applied before every render: `REMOTION_CHROME_EXECUTABLE_PATH` set, port 3002 cleared before each of the 5 (per les-00001). Deleted the tmp-spec files after successful enqueue.
+
+Checklist re-verified against this batch, no changes needed — all 6 boxes already checked and this run's 5 reels comply with every one of them.

@@ -255,8 +255,13 @@ STILLMAN_B = {
 
 CYC = dict(left="Consult Your Community  |  South Orange, NJ", right="Aug 2025 – Present",
            sub="Business Analyst, ex-IMPACT team")
+# 2026-09-02, Kenneth: "Put CYC as experience that caused me to start Auctus." The engagement is
+# the origin story, so the bullet says so and MASTER files it under Professional Experience next
+# to Auctus rather than under Leadership. Not claimed: WHAT the engagement exposed -- he has not
+# said -- so the line states the causal fact and nothing about the client's gaps.
 CYC_B = {
- "full": ["Structure client analysis and recommendations for the Cramer Connect engagement, turning qualitative findings into clear strategic frameworks and data-informed decisions."],
+ "full": ["Structure client analysis and recommendations for the Cramer Connect engagement, turning qualitative findings into strategic frameworks and data-informed decisions — the consulting work that led directly to founding Auctus."],
+ "short": ["Structure client analysis and recommendations for the Cramer Connect engagement — the consulting work that led directly to founding Auctus."],
 }
 
 PROJ = {

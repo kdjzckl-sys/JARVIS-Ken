@@ -83,7 +83,7 @@ largest size that still holds one page, per variant.
 
 | Variant | Size | Bottom slack |
 |---|---|---|
-| MASTER | 8.75pt | 0.58" |
+| MASTER | 8.75pt | 0.40" |
 | FINANCE | 9.25pt | 0.47" |
 | SALES | 9.25pt | 0.36" |
 | AI FOUNDER | 9.75pt | 0.44" |
@@ -122,6 +122,16 @@ one generic bullet, still on SALES and AI FOUNDER — because Projects carries P
 took the one-line version: two bullets cost a step (9.00pt) for no new fact. Date reads
 "Fall 2025 – Present" because the only evidence is a 2025-12-12 memory export listing the club;
 swap in a month when Kenneth gives one.
+
+**CYC is the Auctus origin story, not a club line (2026-09-02, Kenneth):** "Put CYC as experience
+that caused me to start Auctus, keep Projects." On MASTER it now sits under Professional Experience
+after Alt. Ego, and its bullet ends "the consulting work that led directly to founding Auctus"
+(that bullet ships on SALES and AI FOUNDER too, still under Leadership there). Getting it back onto
+MASTER with HFC in and Projects kept needed three lines out; every one- or two-trim combination
+overflowed at the floor. The fit is CYC one line + Unity one line (still names Founding Father) +
+HSF two bullets — 8.75pt, 0.40". The measured alternative, folding the origin into the Auctus
+founding bullet with no CYC entry, fit at 8.75pt / 0.58" with nothing else trimmed; rejected
+because Kenneth asked for CYC *as an experience entry*, and a clause is not an entry.
 
 Four things the fitter taught us, all worth not re-deriving:
 

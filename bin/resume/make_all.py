@@ -38,7 +38,15 @@ def skills(r, technical, include_interests=True, extra=()):
 
 
 # ---------------------------------------------------------------- MASTER
-def master(pt=FIT_DEFAULT, drop=("cyc",)):
+def master(pt=FIT_DEFAULT, drop=(), cyc="short", unity="short", hsf="two", auctus="full"):
+    # 2026-09-02 (Kenneth): "Put CYC as experience that caused me to start Auctus, keep Projects."
+    # With HFC in, MASTER at the floor holds CYC ONLY if three lines come out elsewhere -- measured
+    # through Word, every combination of one or two trims overflowed; the only fit is all three:
+    #   CYC short (one line) + Unity short (one line, still names Founding Father) + HSF two
+    #   bullets (the "Develop sector views" line goes; it is the weakest of the three)
+    #   -> 8.75pt, 0.40" slack.
+    # Folding the origin into the Auctus founding bullet instead (no CYC entry) was measured too;
+    # see the session note in README. The defaults below ARE the shipped MASTER.
     # 2026-09-02: High Finance Club added (Kenneth). MASTER was already at the 8.75pt floor, and
     # with HFC in it OVERFLOWS the page. Measured through Word, every option:
     #   drop CYC            -> 8.75pt, 0.58" slack  (HFC replaces CYC one-for-one; footprint unchanged)
@@ -62,16 +70,20 @@ def master(pt=FIT_DEFAULT, drop=("cyc",)):
     r.header(C.NAME, C.CONTACT)
     education(r)
     r.section("Internships & Part-Time Experience")
-    role(r, C.UNITY, C.UNITY_B["full"])
+    role(r, C.UNITY, C.UNITY_B[unity])
     role(r, C.PRIM, C.PRIM_B["short"])
     role(r, C.WOW, C.WOW_B["short"])
     role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
     role(r, C.ACQ, C.ACQ_B["short"])
     r.section("Professional Experience")
-    role(r, C.AUCTUS, C.AUCTUS_B["full"])
+    role(r, C.AUCTUS, C.AUCTUS_B[auctus])
     role(r, C.ALTEGO, C.ALTEGO_B["short"])
+    if "cyc" not in drop:
+        # CYC sits here, not under Leadership: it is the engagement Auctus came out of (Kenneth,
+        # 2026-09-02). Reverse-chronological within the section puts it after Alt. Ego.
+        role(r, C.CYC, C.CYC_B[cyc])
     r.section("Leadership")
-    role(r, C.HSF, C.HSF_B["full"])
+    role(r, C.HSF, C.HSF_B["full"][:2] if hsf == "two" else C.HSF_B["full"])
     # High Finance Club added 2026-09-02 (Kenneth). MASTER runs the one-line version because it
     # is the page with no headroom; the fitter decides whether it costs a step.
     if "hfc" not in drop:
@@ -83,8 +95,6 @@ def master(pt=FIT_DEFAULT, drop=("cyc",)):
     # senior fact, and Stillman still ships on FINANCE, where markets writing is what reads.
     # Dropping it alone left 0.72" of white at the floor -- the pushed-block signature -- so the
     # space went straight back into HSF's third bullet rather than being left as dead page.
-    if "cyc" not in drop:
-        role(r, C.CYC, C.CYC_B["full"])
     if "projects" not in drop:
         r.section("Projects")
         r.bullets_lead([C.PROJ["p72"], C.PROJ["crowe"]])
