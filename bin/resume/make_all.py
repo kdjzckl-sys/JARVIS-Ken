@@ -38,7 +38,13 @@ def skills(r, technical, include_interests=True, extra=()):
 
 
 # ---------------------------------------------------------------- MASTER
-def master(pt=FIT_DEFAULT, drop=(), cyc="short", unity="short", hsf="two", auctus="full"):
+def master(pt=FIT_DEFAULT, drop=("prim",), cyc="short", unity="short", hsf="two", auctus="full"):
+    # 2026-09-02 (Kenneth): "master resume looks good, I would like to remove Primerica from there."
+    # Primerica is OFF MASTER (still on FINANCE and SALES). Measured through Word what the freed
+    # block buys: approved content as-is -> 9.25pt / 0.44"; + HSF third bullet -> 9.00pt; + Unity
+    # full -> back to the 8.75pt floor at 0.72" (the pushed-block signature). The room went to
+    # type size: two steps off the floor for the content he had just approved beats one weak
+    # bullet. MASTER is no longer AT the floor, but it has one block of headroom, not two.
     # 2026-09-02 (Kenneth): "Put CYC as experience that caused me to start Auctus, keep Projects."
     # With HFC in, MASTER at the floor holds CYC ONLY if three lines come out elsewhere -- measured
     # through Word, every combination of one or two trims overflowed; the only fit is all three:
@@ -71,7 +77,8 @@ def master(pt=FIT_DEFAULT, drop=(), cyc="short", unity="short", hsf="two", auctu
     education(r)
     r.section("Internships & Part-Time Experience")
     role(r, C.UNITY, C.UNITY_B[unity])
-    role(r, C.PRIM, C.PRIM_B["short"])
+    if "prim" not in drop:
+        role(r, C.PRIM, C.PRIM_B["short"])
     role(r, C.WOW, C.WOW_B["short"])
     role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
     role(r, C.ACQ, C.ACQ_B["short"])

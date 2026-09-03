@@ -83,7 +83,7 @@ largest size that still holds one page, per variant.
 
 | Variant | Size | Bottom slack |
 |---|---|---|
-| MASTER | 8.75pt | 0.40" |
+| MASTER | 9.25pt | 0.44" |
 | FINANCE | 9.25pt | 0.47" |
 | SALES | 9.25pt | 0.36" |
 | AI FOUNDER | 9.75pt | 0.44" |
@@ -131,6 +131,11 @@ overflowed at the floor. The fit is CYC one line + Unity one line (still names F
 HSF two bullets — 8.75pt, 0.40". The measured alternative, folding the origin into the Auctus
 founding bullet with no CYC entry, fit at 8.75pt / 0.58" with nothing else trimmed; rejected
 because Kenneth asked for CYC *as an experience entry*, and a clause is not an entry.
+
+**Primerica is off MASTER (2026-09-02, Kenneth), still on FINANCE and SALES.** The freed block was
+measured three ways: approved content as-is → 9.25pt / 0.44"; restore HSF's third bullet → 9.00pt;
+restore Unity's second bullet too → back to the 8.75pt floor with 0.72" of white. The room went to
+type size. MASTER now has exactly one block of headroom.
 
 Four things the fitter taught us, all worth not re-deriving:
 
