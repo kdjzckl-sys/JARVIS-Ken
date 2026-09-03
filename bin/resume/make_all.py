@@ -38,7 +38,15 @@ def skills(r, technical, include_interests=True, extra=()):
 
 
 # ---------------------------------------------------------------- MASTER
-def master(pt=FIT_DEFAULT, drop=()):
+def master(pt=FIT_DEFAULT, drop=("cyc",)):
+    # 2026-09-02: High Finance Club added (Kenneth). MASTER was already at the 8.75pt floor, and
+    # with HFC in it OVERFLOWS the page. Measured through Word, every option:
+    #   drop CYC            -> 8.75pt, 0.58" slack  (HFC replaces CYC one-for-one; footprint unchanged)
+    #   drop Projects       -> 9.00pt, 0.35"
+    #   drop CYC + Projects -> 9.75pt, 0.36"
+    # CYC came off: one club with one generic bullet, and it still ships on SALES and AI FOUNDER.
+    # Projects would have cost Point72 (the credential hunter's board flagged for DRF / HOF /
+    # T. Rowe) and Crowe. The `drop` tuple exists so the next forced cut gets measured, not argued.
     # MASTER is the densest variant — it sets the floor on type size for the set,
     # and as of 2026-09-01 it IS the floor: adding Primerica took it 9.25pt -> 8.75pt.
     # It holds one page there and fills it (0.40" slack), so this is dense, not
@@ -80,14 +88,15 @@ def master(pt=FIT_DEFAULT, drop=()):
     if "projects" not in drop:
         r.section("Projects")
         r.bullets_lead([C.PROJ["p72"], C.PROJ["crowe"]])
-    if "unity2" in drop:
-        pass
     skills(r, C.SKILLS_TECHNICAL)
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - MASTER.docx"))
 
 
 # ------------------------------------------------- FINANCE (MARKETS + IB/M&A)
-def finance(pt=FIT_DEFAULT, hfc="full"):
+def finance(pt=FIT_DEFAULT, hfc="short"):
+    # HFC measured 2026-09-02: full (two bullets) -> 9.00pt / 0.40"; short (one line) -> 9.25pt
+    # / 0.47". The short line carries both facts (the deal analysis and the mentorship), so the
+    # second bullet was buying a size step for no new information.
     """MARKETS S&T and IB M&A merged (2026-09-01, Kenneth's call). One finance
     resume, not two: the buy-side/sell-side split he was cutting for lives below
     the level a sophomore gets read at, and keeping two forks meant every content

@@ -4,6 +4,19 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-09-02] ingest | Mechanism Design for Alignment and Control (arXiv:2609.01595)
+
+- New source page: `pages/sources/2026-09-02-mechanism-design-for-alignment-and-control.md`
+- New concept page: `pages/concepts/mechanism-design-alignment.md` — revelation principle under one-sided imitation structure; four-layer safety stack placement (incentive design → goal → framework → deployment); five applications (sandbagging, alignment–interpretability trade-off, peer scoring, coupled rewards, scalable oversight); Auctus delivery surface #49; paper #123
+- New concept page: `pages/concepts/scalable-oversight.md` — principal control problem when agent capability exceeds evaluator capacity; reframed as mechanism design (application v of arXiv:2609.01595)
+- New concept page: `pages/concepts/alignment-interpretability-tradeoff.md` — substitutes in instrument, complements in value; formal structural claim from application ii of arXiv:2609.01595
+- Updated: `pages/concepts/llm-sandbagging.md` — second source added; mechanism-design counterplay section (incentive-design fix upstream of CoT monitoring); source added to frontmatter; last_updated 2026-09-02
+- Updated: `pages/concepts/corrigibility.md` — second source added; relation to mechanism-design alignment section (incentive layer vs goal-construction layer); source added to frontmatter; last_updated 2026-09-02
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; delivery surface #49 comment prepended; last_updated 2026-09-02
+- Updated: `pages/entities/jarvis.md` — source added to frontmatter; last_updated 2026-09-02
+- Updated: `index.md` — new source row (Sources); three new concept rows [[mechanism-design-alignment]], [[scalable-oversight]], [[alignment-interpretability-tradeoff]] (Concepts); [[llm-sandbagging]] updated to 2 sources; [[corrigibility]] updated to 2 sources
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity) + [[jarvis]] ✓ (entity); [[mechanism-design-alignment]] → [[auctus-systems-and-ops]] ✓ + [[jarvis]] ✓; [[scalable-oversight]] → [[auctus-systems-and-ops]] ✓ + [[jarvis]] ✓; [[alignment-interpretability-tradeoff]] → [[auctus-systems-and-ops]] ✓ + [[jarvis]] ✓; reverse links on [[auctus-systems-and-ops]] ✓ and [[jarvis]] ✓; no orphans
+
 ## [2026-09-02] ingest | Retrieved but not ranked: surface-form bias in structural retrieval (arXiv:2609.01556)
 
 - New source page: `pages/sources/2026-09-02-retrieved-but-not-ranked-surface-form-bias-in-structural-ret.md`
