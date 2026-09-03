@@ -84,7 +84,7 @@ largest size that still holds one page, per variant.
 | Variant | Size | Bottom slack |
 |---|---|---|
 | MASTER | 8.75pt | 0.58" |
-| FINANCE | 9.75pt | 0.56" |
+| FINANCE | 9.25pt | 0.47" |
 | SALES | 9.25pt | 0.36" |
 | AI FOUNDER | 9.75pt | 0.44" |
 
@@ -112,6 +112,16 @@ The two measured for that day: dropping Stillman Exchange from Leadership buys 9
 the Projects block buys 9.25pt. Both were rejected because MASTER's job is being the complete
 page. FINANCE got back to 9.00pt by dropping WOW Brand — one entry, no heading, two size steps.
 
+
+**High Finance Club (2026-09-02)** — M&A Analyst, Oil & Gas + mentorship-program mentee; the
+ExxonMobil / Pioneer analysis ($59.5B all-stock, $64.5B enterprise value — the public record's
+figures, not the recollected "65B"). Ships on MASTER (one line) and FINANCE (one line). MASTER
+was at the floor and overflowed with it; measured through Word, dropping CYC held 8.75pt at the
+same 0.58" slack, dropping Projects bought 9.00pt, both bought 9.75pt. **CYC came off MASTER** —
+one generic bullet, still on SALES and AI FOUNDER — because Projects carries Point72. FINANCE
+took the one-line version: two bullets cost a step (9.00pt) for no new fact. Date reads
+"Fall 2025 – Present" because the only evidence is a 2025-12-12 memory export listing the club;
+swap in a month when Kenneth gives one.
 
 Four things the fitter taught us, all worth not re-deriving:
 

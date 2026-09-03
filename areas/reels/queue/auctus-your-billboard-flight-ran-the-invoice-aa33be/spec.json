@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your billboard flight ran. The invoice didn't verify it.",
+  "stat": {
+    "value": "Ran ≠ Verified",
+    "label": "Flight photos and invoices matched from the field log",
+    "imagePrompt": "dark cinematic billboard structure at dusk beside a highway, install crew lift truck below, moody low light, no faces, minimal"
+  },
+  "outro": "Comment the last billboard flight that didn't get verified before invoicing. I'll send the match rule, the photo-to-invoice trigger, and the agent that runs it. (//adflight)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a billing-dispute problem. They had a verification seam.\nThe flight photo gets taken at the highway. The invoice closes back at the office, in a monthly batch — not when the crew confirms the post.\n→ @auctussystemsandops (//adflight)",
+  "hashtags": [
+    "#outdooradvertising",
+    "#billboards",
+    "#opsautomation",
+    "#agenticAI",
+    "#adops"
+  ]
+}

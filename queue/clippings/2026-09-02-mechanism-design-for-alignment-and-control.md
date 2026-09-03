@@ -2,7 +2,7 @@
 source_id: 2026-09-02-mechanism-design-for-alignment-and-control
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-09-02-mechanism-design-for-alignment-and-control.md
 queued: 2026-09-02 20:18:58
-status: pending
+status: ingested
 ---
 
 # Brief: Mechanism Design for Alignment and Control
