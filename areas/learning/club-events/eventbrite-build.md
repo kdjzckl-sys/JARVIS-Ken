@@ -178,6 +178,70 @@ Wed 09-09 night: export the attendee CSV. That file is (a) the Soho House guest 
 (b) the SMS list with each person's stated arrival time for the Sunday text, and
 (c) the email join key for the exit survey and the +30-day audit.
 
+## Overview section, paste-ready (added 2026-09-02, second pass)
+
+Eventbrite's editor opens on **Overview**: title, a 140-character summary, and the
+description. The summary is what shows under the title, in the confirmation email
+preview, and on any share card. The description is the only body copy on the page.
+Everyone who ever sees this page has already been accepted, so it is a seat notice,
+not a pitch.
+
+**Title**
+
+> The Journey — Seton Hall
+
+**Summary** (119 characters)
+
+> Your Seton Hall seat at The Journey. Mon Sep 14, Ludlow House, doors 10:30. Claim by Thu Sep 10 or the seat goes empty.
+
+**Description**
+
+> **You applied. This is the seat.**
+>
+> Monday, September 14 · Ludlow House, 139 Ludlow St, Lower East Side
+> Doors and breakfast 10:30 AM · Program 11:00 AM–1:00 PM
+>
+> Door-to-door from campus this is roughly **9:00 AM to 2:30 PM** on the Monday of
+> week 3. You applied knowing that. Claiming a seat means you'll be in the room at
+> 10:30.
+>
+> **There are 30 Seton Hall seats in a room of 60.** If you claim one and don't show,
+> it goes empty — nobody can take it after Thursday, September 10.
+>
+> **The morning**
+> 10:30 doors & breakfast
+> 11:00 welcome — John Gaiters, Unity
+> 11:20 you're paired with one guest for 45 minutes: how they started, the
+> opportunities that mattered, the people who opened doors, what they'd tell you now
+> 12:05 group reflection
+> 12:25 you name your next step — a mentor, an intro, an internship, a skill
+> 12:55 group photo
+>
+> **At the door.** Your name is on the Ludlow House list under the name on this
+> order. Building access is by that list, so claim under your real name.
+>
+> **Plans change?** Text [eboard first name] at [number] before Thursday so the seat
+> can go to the next student. Two short texts from [first name] before Monday, that's
+> it.
+
+Why this shape:
+
+- No Unity mission paragraph, no "exciting opportunity." The accepted student read the
+  program on the application; repeating it here is the checkout-page friction `ce-0020`
+  warns about. The pairing line is expanded because it's the one thing that makes the
+  45 minutes concrete.
+- The cost sentence and the seat-goes-empty sentence are the specific versions
+  (`ce-0026`). "Seats are limited" is the version that lost.
+- "You'll be in the room at 10:30" plus the arrival-time dropdown on the order form is
+  the self-written commitment (`ce-0027`).
+- "Claim under your real name" is what makes the Wed-night name check work and what the
+  Ludlow House guest list needs; it also foreshadows the T&C checkbox.
+- The last block pre-announces the two SMS and names the human sender (`ce-0029`,
+  `ce-0041`), same as the confirmation-email custom message. Fill in the eboard name and
+  number before publishing.
+- "30 Seton Hall seats" is true whether the ticket quantity ends up 30 or 36. It does
+  not need to change when Gaiters answers.
+
 ## The week, day by day
 
 | Day | What happens | Surface |
