@@ -145,7 +145,7 @@ and retrieval layer"* and *"Built the agent and retrieval layers myself"* (no re
   architecture on a **Next.js and Postgres stack with an LLM-driven personalization layer**,
   targeting a 2026 beta.
 - **Investment Banking Intern — Deal Sourcing, Acquisition Network** — **screened 300+ lower
-  middle-market targets** via CIMs, P&Ls and full financial statements; **advanced 108 to
+  middle-market targets** via CIMs, P&Ls and full financial statements; **advanced 100+ to
   pre-LOI.**
 - **Equity Research Analyst & Portfolio Manager, Hall Street Fund** — healthcare equity research
   pitched to the investment committee; authored the thesis behind a 200-share allocation to

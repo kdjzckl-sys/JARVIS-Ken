@@ -2,7 +2,7 @@
 """Render Kenneth Lionel's resume variants to .docx, matching the original's look:
 Garamond, letter, 0.2" top/bottom + 0.5" side margins, small-caps bold section
 headers with a bottom rule, right-tabbed dates, hanging bullets."""
-import copy, os
+import copy, os, re
 from docx import Document
 from docx.shared import Pt, Inches, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
@@ -28,6 +28,37 @@ def _set_font(run, size, bold=False, italic=False, smallcaps=False):
             el.set(qn(attr), FONT)
     if smallcaps:
         sc = OxmlElement("w:smallCaps"); rPr.append(sc)
+
+
+# Bold every number on the page (Kenneth, 2026-09-02: "bold all numbers across resumes").
+# A metric token is a digit-led figure with its own unit glued on: 300+, 100+, 1,100+, 10–15,
+# 70–100, $59.5 billion, $64.5 billion, $1.1M, 3.9, 4.0, 2x, 200 (in "200-share"), 61, 8.
+# NOT bolded: four-digit years (2025/2026 inside a bullet are dates, not metrics), digits
+# attached to letters (Point72, V1, LI), and the header contact line (phone). Dates in the
+# right column and section leads are already bold by their own rule.
+_NUM = re.compile(
+    r"(?<![A-Za-z\d])"                       # not glued to a letter/digit on the left
+    r"\$?\d[\d,]*(?:\.\d+)?"                # $59.5  1,100  3.9  300
+    r"(?:\+|x|%|[MBK])?"                     # 300+  2x  $1.1M
+    r"(?:\s(?:billion|million))?"            # $59.5 billion
+    r"(?:\s?[–-]\s?\$?\d[\d,]*(?:\.\d+)?\+?)?"  # 10–15  70–100
+    r"(?![A-Za-z\d])")
+_YEAR = re.compile(r"^(?:19|20)\d\d$")
+
+
+def _runs(p, text, size, italic=False):
+    """Emit `text` as runs, bolding every metric token."""
+    pos = 0
+    for mt in _NUM.finditer(text):
+        tok = mt.group(0)
+        if _YEAR.match(tok):
+            continue
+        if mt.start() > pos:
+            _set_font(p.add_run(text[pos:mt.start()]), size, italic=italic)
+        _set_font(p.add_run(tok), size, bold=True, italic=italic)
+        pos = mt.end()
+    if pos < len(text):
+        _set_font(p.add_run(text[pos:]), size, italic=italic)
 
 
 def _tight(p, before=0, after=0, line=1.0):
@@ -131,13 +162,16 @@ class Resume:
             _set_font(p.add_run("\t" + right), self.body_pt, bold=True)
         if subtitle:
             q = self.doc.add_paragraph(); _tight(q, 0, 0)
-            _set_font(q.add_run(subtitle), self.body_pt, italic=True)
+            _runs(q, subtitle, self.body_pt, italic=True)   # GPA 3.9 / 4.0 goes bold-italic
 
     def line(self, text, bold=False, italic=False, lead=None):
         p = self.doc.add_paragraph(); _tight(p, 0, 0)
         if lead:
             _set_font(p.add_run(lead), self.body_pt, bold=True)
-        _set_font(p.add_run(text), self.body_pt, bold=bold, italic=italic)
+        if bold:
+            _set_font(p.add_run(text), self.body_pt, bold=True, italic=italic)
+        else:
+            _runs(p, text, self.body_pt, italic=italic)
 
     def bullets(self, items):
         for t in items:
@@ -145,7 +179,7 @@ class Resume:
             _bullet(p, self.num_id)
             p.paragraph_format.left_indent = Pt(12.25)
             p.paragraph_format.first_line_indent = Pt(-8.65)
-            _set_font(p.add_run(t), self.body_pt)
+            _runs(p, t, self.body_pt)
 
     def bullets_lead(self, pairs):
         """pairs = [(bold_lead, rest), ...]"""
@@ -155,7 +189,7 @@ class Resume:
             p.paragraph_format.left_indent = Pt(12.25)
             p.paragraph_format.first_line_indent = Pt(-8.65)
             _set_font(p.add_run(lead), self.body_pt, bold=True)
-            _set_font(p.add_run(rest), self.body_pt)
+            _runs(p, rest, self.body_pt)
 
     def save(self, path):
         self.doc.save(path)

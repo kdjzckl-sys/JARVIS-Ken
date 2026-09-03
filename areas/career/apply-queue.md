@@ -92,7 +92,7 @@ supports. All three are gone. **Read the version below, not any earlier one.**
 - **Investment Banking Intern — Deal Sourcing, Acquisition Network** (Oct 2025–Mar 2026) —
   **screened 300+ lower middle-market targets** across manufacturing, automotive,
   transportation and legacy industrials via CIMs, P&Ls and full financial statements;
-  **advanced 108 to the pre-LOI stage.**
+  **advanced 100+ to the pre-LOI stage.**
 - **Equity Research Analyst & Portfolio Manager, Hall Street Fund** (Seton Hall's
   student-managed investment fund) — produce healthcare-sector equity research and **pitch
   ideas to the investment committee**; authored the thesis behind a **200-share allocation to
@@ -334,7 +334,7 @@ https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/job/New-York/
   **authored the thesis behind a 200-share allocation to Merck & Co.**
 - **Investment Banking Intern — Deal Sourcing, Acquisition Network** — **screened 300+ lower
   middle-market targets** across manufacturing, automotive, transportation and legacy
-  industrials via CIMs, P&Ls and full financial statements; **advanced 108 to the pre-LOI
+  industrials via CIMs, P&Ls and full financial statements; **advanced 100+ to the pre-LOI
   stage.**
 - **Point72 Case Study (Oct 2025)** — three-statement model, DCF and comparable company analysis
   on Li Auto Inc. in a four-person team; Buy-rated pitch grounded in valuation, sensitivity and
@@ -441,7 +441,7 @@ research bullets and the Point72 case study rather than the founder material.
   analysis on a weekly deadline.
 - **Investment Banking Intern — Deal Sourcing, Acquisition Network** — **screened 300+ lower
   middle-market targets** via **CIMs, P&Ls and full financial statements**, assessing business
-  quality, earnings durability and customer concentration; **advanced 108 to pre-LOI.**
+  quality, earnings durability and customer concentration; **advanced 100+ to pre-LOI.**
 - **Founder, Auctus Systems & Ops** — AI implementation consultancy; architected and shipped its
   outbound system end to end (970+ verified targets, 210+ into active outreach).
 - **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **GPA

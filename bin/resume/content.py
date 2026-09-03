@@ -41,11 +41,11 @@ AUCTUS_B = {
  "full": [
   "Founded an AI implementation consultancy building custom software, automations, and agent systems for operators across M&A, real estate, capital markets, and consumer products, sold on a build fee plus a monthly retainer.",
   "Built the outbound engine end to end — sourcing, decision-maker verification, and multi-channel outreach — producing 970+ verified NJ/NY targets and advancing 210+ into active outreach.",
-  "Shipped eight working systems — an M&A deal-origination platform, a real-estate distress-scoring engine, a client portal with Stripe billing — on Node and Postgres backends, scoped from gap research across 10+ industries and discovery calls with owner-operators.",
+  "Shipped 8 working systems — an M&A deal-origination platform, a real-estate distress-scoring engine, a client portal with Stripe billing — on Node and Postgres backends, scoped from gap research across 10+ industries and discovery calls with owner-operators.",
  ],
  "short": [
   "Founded an AI implementation consultancy building custom software, automations, and agent systems for operators across M&A, real estate, capital markets, and consumer products; built a 970+ target outbound pipeline in-house.",
-  "Shipped eight working systems — deal origination, distress scoring, a client portal with Stripe billing — on Node and Postgres backends, scoped from gap research across 10+ industries.",
+  "Shipped 8 working systems — deal origination, distress scoring, a client portal with Stripe billing — on Node and Postgres backends, scoped from gap research across 10+ industries.",
  ],
  "sales": [
   "Founded an AI implementation consultancy building custom software, automations, and agent systems for operators across M&A, real estate, capital markets, and consumer products, sold on a fixed build fee plus a monthly retainer.",
@@ -56,29 +56,28 @@ AUCTUS_B = {
   "Founded an AI implementation consultancy building custom software, automations, and agent systems for operators across M&A, real estate, capital markets, and consumer products, sold on a build fee plus a monthly retainer.",
   "Architected and shipped the outbound system on Next.js, Node, and Postgres — a multi-agent sourcing, verification, and routing pipeline that has produced 970+ verified targets and moved 210+ into active outreach.",
   "Built a deterministic evidence gate that scores and filters every lead before it can be contacted, plus an intent layer that ranks the pipeline on observed buying signals rather than static firmographics.",
-  "Shipped eight working systems to date — an M&A deal-origination platform, a real-estate distress-scoring engine, a client portal with Stripe billing, and an agent-orchestration layer with hybrid keyword and embedding retrieval — on Node, Python, and Postgres backends.",
+  "Shipped 8 working systems to date — an M&A deal-origination platform, a real-estate distress-scoring engine, a client portal with Stripe billing, and an agent-orchestration layer with hybrid keyword and embedding retrieval — on Node, Python, and Postgres backends.",
  ],
 }
 
 ACQ = dict(left="Acquisition Network  |  Hoboken, NJ", right="Oct 2025 – Mar 2026",
            sub="Investment Banking Intern — Deal Sourcing")
 # Role ENDED Mar 2026 (confirmed by Kenneth 2026-08-27) — every bullet is past tense.
-# NUMBERS: 300+ screened / 108 to pre-LOI, stated by Kenneth 2026-09-02 ("increase the ib intern
-# numbers ... to 300+ & 70+ to 108"). They replace the 150+/70+ carried from his prior resume;
-# same provenance class (his statement), no repo file behind either. 108 is exact because he
-# gave it exact.
+# NUMBERS: 300+ screened / 100+ to pre-LOI, stated by Kenneth 2026-09-02 ("increase the ib intern
+# numbers ... to 300+ & 70+ to 108", then "make it 100+ instead of 108"). They replace the
+# 150+/70+ carried from his prior resume; same provenance class (his statement), no repo file.
 ACQ_B = {
  "full": [
   "Screened 300+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials, working through CIMs, P&Ls, and full financial statements to assess business quality, earnings durability, and acquisition fit.",
-  "Advanced 108 opportunities to the pre-LOI stage by synthesizing diligence findings, weighing downside and upside drivers, and prioritizing the pipeline against mandate criteria.",
+  "Advanced 100+ opportunities to the pre-LOI stage by synthesizing diligence findings, weighing downside and upside drivers, and prioritizing the pipeline against mandate criteria.",
  ],
  "deep": [
   "Screened 300+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials, working through CIMs, P&Ls, and full financial statements to assess business quality, earnings durability, customer concentration, and acquisition fit.",
-  "Advanced 108 opportunities to the pre-LOI stage by synthesizing diligence findings, weighing downside and upside drivers, and prioritizing the pipeline against mandate criteria.",
+  "Advanced 100+ opportunities to the pre-LOI stage by synthesizing diligence findings, weighing downside and upside drivers, and prioritizing the pipeline against mandate criteria.",
   "Held the sector-level view behind sourcing decisions — where fragmentation, succession risk, and multiple spreads made a vertical worth working — and translated it into the week's target list.",
  ],
  "short": [
-  "Screened 300+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials via CIMs, P&Ls, and full financial statements; advanced 108 to the pre-LOI stage.",
+  "Screened 300+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials via CIMs, P&Ls, and full financial statements; advanced 100+ to the pre-LOI stage.",
  ],
 }
 

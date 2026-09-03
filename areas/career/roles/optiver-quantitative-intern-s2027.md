@@ -132,7 +132,7 @@ parse.
   company analysis** on Li Auto Inc. in a four-person team; delivered a Buy-rated pitch grounded
   in valuation, sensitivity and risk/reward analysis.
 - **Investment Banking Intern — Deal Sourcing, Acquisition Network** — **screened 300+ lower
-  middle-market targets** via CIMs, P&Ls and full financial statements; **advanced 108 to
+  middle-market targets** via CIMs, P&Ls and full financial statements; **advanced 100+ to
   pre-LOI.**
 - **Founder, Auctus Systems & Ops** — architected and shipped a multi-agent sourcing,
   verification and routing pipeline on Next.js, Node and Postgres; **970+ verified targets, 169

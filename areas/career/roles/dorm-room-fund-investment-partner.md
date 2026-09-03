@@ -117,7 +117,7 @@ supports. All three are gone. **Read the version below, not any earlier one.**
 - **Investment Banking Intern — Deal Sourcing, Acquisition Network** (Oct 2025–Mar 2026) —
   **screened 300+ lower middle-market targets** across manufacturing, automotive,
   transportation and legacy industrials via CIMs, P&Ls and full financial statements;
-  **advanced 108 to the pre-LOI stage.**
+  **advanced 100+ to the pre-LOI stage.**
 - **Equity Research Analyst & Portfolio Manager, Hall Street Fund** (Seton Hall's
   student-managed investment fund) — produce healthcare-sector equity research and **pitch
   ideas to the investment committee**; authored the thesis behind a **200-share allocation to

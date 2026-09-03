@@ -40,7 +40,7 @@ every content change had to land twice. The superseded files moved to
   - **No client has ever been signed.** Stanton Company REALTORS flipped `won` → `lost` on
     2026-09-01 and Kenneth confirmed on 09-02: "I didn't sign my first client yet." The
     "closed the first paying client" line is off every variant. What replaced it is the
-    shipped-software portfolio — **eight systems** with a deployed surface or real commit
+    shipped-software portfolio — **8 systems** with a deployed surface or real commit
     history (Alt. Ego, PropSignal, Wall Street OS, the Auctus client portal, Rev Engine, the WOW
     cockpit, JARVIS, the Auctus site; keel and the un-committed OpalEnergy folder do not count).
     "Hybrid keyword and embedding retrieval" is claimed once, on AI FOUNDER, because it exists
@@ -52,7 +52,7 @@ every content change had to land twice. The superseded files moved to
   - **Python is on the skills lines** (2026-09-02): 140 commits touching `.py` authored by
     Kenneth in this repo — the evidence gate, the intent layer, this generator. Traces to
     `git log --author=Kenneth -- '*.py'`, so it is a repo fact, not a keyword chase.
-  - Acquisition Network 300+ screened / 108 to pre-LOI — stated by Kenneth 2026-09-02 (replacing
+  - Acquisition Network 300+ screened / 100+ to pre-LOI — stated by Kenneth 2026-09-02 (replacing
     the 150+/70+ carried from his prior resume; same provenance, his statement)
 - **The no-activity rule is about the SOURCE, not the word.** For WOW and Auctus, SALES may
   claim pipeline built and a client closed but never activity: `areas/internships/lambo/log.csv`

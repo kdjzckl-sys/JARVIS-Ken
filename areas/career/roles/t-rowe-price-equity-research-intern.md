@@ -102,7 +102,7 @@ research bullets and the Point72 case study rather than the founder material.
   analysis on a weekly deadline.
 - **Investment Banking Intern — Deal Sourcing, Acquisition Network** — **screened 300+ lower
   middle-market targets** via **CIMs, P&Ls and full financial statements**, assessing business
-  quality, earnings durability and customer concentration; **advanced 108 to pre-LOI.**
+  quality, earnings durability and customer concentration; **advanced 100+ to pre-LOI.**
 - **Founder, Auctus Systems & Ops** — AI implementation consultancy; architected and shipped its
   outbound system end to end (970+ verified targets, 210+ into active outreach).
 - **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **GPA
