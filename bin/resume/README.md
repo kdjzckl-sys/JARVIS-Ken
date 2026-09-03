@@ -119,9 +119,8 @@ figures, not the recollected "65B"). Ships on MASTER (one line) and FINANCE (one
 was at the floor and overflowed with it; measured through Word, dropping CYC held 8.75pt at the
 same 0.58" slack, dropping Projects bought 9.00pt, both bought 9.75pt. **CYC came off MASTER** —
 one generic bullet, still on SALES and AI FOUNDER — because Projects carries Point72. FINANCE
-took the one-line version: two bullets cost a step (9.00pt) for no new fact. Date reads
-"Fall 2025 – Present" because the only evidence is a 2025-12-12 memory export listing the club;
-swap in a month when Kenneth gives one.
+took the one-line version: two bullets cost a step (9.00pt) for no new fact. Dated Sep 2025 – Present
+(Kenneth, 2026-09-02).
 
 **CYC is the Auctus origin story, not a club line (2026-09-02, Kenneth):** "Put CYC as experience
 that caused me to start Auctus, keep Projects." On MASTER it now sits under Professional Experience

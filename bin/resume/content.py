@@ -231,10 +231,8 @@ HSF_B = {
 # $64.5B enterprise value including net debt (announced 2023-10-11, closed 2024-05-03).
 # NOT claimed, because he has not said so: what the analysis contained (synergies, premium,
 # accretion), whether it was presented, who the mentor is, or any selection process.
-# DATE: the only repo evidence is the 2025-12-12 ChatGPT memory export listing "High Finance"
-# among his clubs, so membership predates Dec 2025 -> "Fall 2025". Replace with a month when
-# Kenneth gives one; do not invent one.
-HFC = dict(left="High Finance Club  |  South Orange, NJ", right="Fall 2025 – Present",
+# DATE: Kenneth, 2026-09-02: "I started to be active with them from Sept 2025 to present."
+HFC = dict(left="High Finance Club  |  South Orange, NJ", right="Sep 2025 – Present",
            sub="M&A Analyst, Oil & Gas; Mentorship Program Mentee")
 HFC_B = {
  "full": [
