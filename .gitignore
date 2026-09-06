@@ -160,6 +160,7 @@ areas/primerica/conversations.jsonl
 areas/primerica/presentations.jsonl
 areas/primerica/paste/
 areas/primerica/*.csv
+areas/primerica/availability.json
 
 # Any .env derivative — a backup inherits none of the original .env protection
 *.env.bak
