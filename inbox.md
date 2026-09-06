@@ -283,3 +283,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-05 14:50] berkshire SKIPPED — daily budget $30 hit (today: $68.7890355)
 [2026-09-05 15:12] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-05-markets-preclose.md (turns=6, cost=$1.5496)
 - [2026-09-05 20:02] feed-puller dropped 3 new clipping(s) into the triage queue
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-06)

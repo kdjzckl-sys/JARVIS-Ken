@@ -59,9 +59,39 @@ Higher-Self sequences your development based on who you are — not what's popul
 
 _on-screen close:_ Send this to the one whose reading list is a graveyard. Save it for your next unfinished book. Waitlist in bio.
 
-### 4. AI does the work. You get weaker.
+### 4. Most people never find their matched peers
 
-- **batch 1** | 27.1s | 2nd-person statement | worlds: astra, higher-self, brotherhood
+- **batch 1** | 25.6s | category negation (enemy) | worlds: astra, brotherhood
+- `areas/reels/queue/altego-most-people-never-find-their-matched-6b5c59/`
+
+```
+Most people never find their matched peers. Networking by proximity is random.
+Brotherhood matches by archetype, trajectory, and mission — then scores the relationship for real growth friction.
+→ Waitlist in bio.
+
+#archetypes #accountability #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one who'd actually get it. Save it for the room where nobody does. Waitlist in bio.
+
+### 5. What if you could see your full potential?
+
+- **batch 1** | 17.0s | future-pace | worlds: higher-self
+- `areas/reels/queue/altego-what-would-your-full-potential-look-d5e1c6/`
+
+```
+You're not behind. You just don't have the map yet.
+Higher-Self tracks six dimensions — career, mind, body, relationships, craft, mission.
+→ Waitlist in bio.
+
+#higherself #selfdevelopment #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one who can't name what they're missing. Save it for the week you want the gap in writing. Waitlist in bio.
+
+### 6. AI does the work. You get weaker.
+
+- **batch 2** | 27.1s | 2nd-person statement | worlds: astra, higher-self, brotherhood
 - `areas/reels/queue/altego-ai-does-the-work-you-get-c2dc1f/`
 
 ```
@@ -74,9 +104,9 @@ Same students, in-person, no tools: 48. Competence didn't transfer.
 
 _on-screen close:_ Send this to the one who outsourced the thinking. Save it for the day you notice the muscle went. Waitlist in bio.
 
-### 5. Books don't build you. A curriculum does.
+### 7. Books don't build you. A curriculum does.
 
-- **batch 1** | 17.9s | 2nd-person negation-reframe | worlds: astra, higher-self
+- **batch 2** | 17.9s | 2nd-person negation-reframe | worlds: astra, higher-self
 - `areas/reels/queue/altego-books-don-t-build-you-a-ebe7d8/`
 
 ```
@@ -88,7 +118,37 @@ The gap between people who read a lot and people who grow is curriculum design.
 
 _on-screen close:_ Send this to the one whose saved folder never gets opened. Save it for your next reading list. Waitlist in bio.
 
-### 6. Brotherhood builds your inner circle by archetype.
+### 8. Self-knowledge isn't journaling. It's computation.
+
+- **batch 2** | 31.1s | category negation (enemy) | worlds: astra, higher-self
+- `areas/reels/queue/altego-self-knowledge-isn-t-journaling-it-bd8b1e/`
+
+```
+Self-knowledge isn't journaling. It's computation. Most apps give you prompts.
+Alt. Ego builds a deterministic identity graph from your signals.
+→ Waitlist in bio.
+
+#archetypes #selfawareness #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one who journals every morning and learns nothing new. Save it for tomorrow's entry. Waitlist in bio.
+
+### 9. Your calendar doesn't know who you are.
+
+- **batch 2** | 23.0s | 2nd-person accusation, no reframe | worlds: astra
+- `areas/reels/queue/altego-your-calendar-doesn-t-know-who-37ce27/`
+
+```
+You optimize your day. Astra aligns it to your archetype.
+Calendar, screen time, networking — filtered through your identity profile.
+→ Waitlist in bio.
+
+#astra #selfawareness #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one whose calendar owns them. Save it for Monday, before you open yours. Waitlist in bio.
+
+### 10. Brotherhood builds your inner circle by archetype.
 
 - **batch 2** | 25.9s | 2nd-person statement | worlds: astra, brotherhood
 - `areas/reels/queue/altego-brotherhood-builds-your-inner-circle-by-5adff7/`
@@ -103,9 +163,127 @@ AI matchmaking scores compatibility on trajectory and mission — then tracks pr
 
 _on-screen close:_ Send this to the one you'd build with. Save it for the night you're doing it alone. Waitlist in bio.
 
-### 7. 40 hours. That's what the research found.
+### 11. The first thing Alt. Ego does: it initiates you.
 
-- **batch 2** | 14.5s | number/stat | worlds: _none_
+- **batch 3** | 22.0s | 2nd-person statement | worlds: astra, higher-self
+- `areas/reels/queue/altego-the-first-thing-alt-ego-does-9558eb/`
+
+```
+Most apps onboard you in 30 seconds. Alt. Ego initiates you — origin extraction, archetype derivation, path reveal.
+It opens, not onboards.
+→ Waitlist in bio.
+
+#archetypes #selfawareness #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one who's taken every quiz and learned nothing. Save it for the day you want the real read. Waitlist in bio.
+
+### 12. Your Brotherhood isn't a group chat. It's a cell.
+
+- **batch 3** | 30.4s | 2nd-person negation-reframe | worlds: brotherhood
+- `areas/reels/queue/altego-your-brotherhood-isn-t-a-group-c99619/`
+
+```
+Brotherhood isn't a group chat.
+It's a social accountability cell — feed, score, network — built on kept commitments, not content.
+→ Waitlist in bio.
+
+#archetypes #accountability #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one who'd hold your standard. Save it for the week you drop it. Waitlist in bio.
+
+### 13. This isn't onboarding. It's an initiation.
+
+- **batch 3** | 27.3s | category negation (enemy) | worlds: astra, higher-self
+- `areas/reels/queue/altego-this-isn-t-onboarding-it-s-e40fe6/`
+
+```
+This isn't onboarding. It's an initiation. Phase 1 extracts origin signals. Phase 2 runs archetype analysis.
+The reveal shows you how the system sees you — not how you described yourself.
+→ Waitlist in bio.
+
+#archetypes #selfawareness #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one who's tired of five-minute quizzes. Save it for the day you want to be uncovered. Waitlist in bio.
+
+### 14. Your calendar doesn't know who you are.
+
+- **batch 3** | 27.3s | 2nd-person accusation, no reframe | worlds: astra
+- `areas/reels/queue/altego-your-calendar-doesn-t-know-who-5d561a/`
+
+```
+Your calendar doesn't know who you are.
+Astra maps your actual attention patterns against your identity — not to optimize your schedule, but to surface the gap between who you are and how you live.
+→ Waitlist in bio.
+
+#astra #selfawareness #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one who audits everything except their own week. Save it for your next calendar review. Waitlist in bio.
+
+### 15. The reveal no personality test can give you.
+
+- **batch 3** | 26.6s | 2nd-person statement | worlds: astra, higher-self
+- `areas/reels/queue/altego-the-reveal-no-personality-test-can-c3a31c/`
+
+```
+Your personality type was assigned. Your identity is computed.
+Alt. Ego extracts origin signals — archetype, pathway, reveal. In that order.
+→ Waitlist in bio.
+
+#archetypes #selfawareness #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one who quotes their MBTI type like a diagnosis. Save it for your next real answer. Waitlist in bio.
+
+### 16. There are people built exactly like you.
+
+- **batch 4** | 20.2s | 2nd-person statement | worlds: astra, brotherhood
+- `areas/reels/queue/altego-there-are-people-built-exactly-like-187ef0/`
+
+```
+Most people build networks by proximity. Alt. Ego builds yours by architecture.
+→ Waitlist in bio.
+
+#archetypes #accountability #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one who's always been the only one in the room. Save it for the next room. Waitlist in bio.
+
+### 17. You don't know yourself. Your calendar does.
+
+- **batch 4** | 18.0s | 2nd-person negation-reframe | worlds: astra
+- `areas/reels/queue/altego-you-don-t-know-yourself-your-31207b/`
+
+```
+Most people think self-knowledge is about reflection. It's about data.
+→ Waitlist in bio.
+
+#astra #selfawareness #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one whose calendar owns them. Save it for Monday, before you open yours. Waitlist in bio.
+
+### 18. This is what your identity reveal shows.
+
+- **batch 4** | 24.9s | 2nd-person statement | worlds: astra, higher-self
+- `areas/reels/queue/altego-this-is-what-your-identity-reveal-414169/`
+
+```
+This is what your identity reveal shows. A deterministic system extracts your origin signals. Scores your archetypes.
+Names your pathway. System computes. LLM explains.
+→ Waitlist in bio.
+
+#archetypes #selfawareness #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one who'd want to see their own. Save it for the night you want yours. Waitlist in bio.
+
+### 19. 40 hours. That's what the research found.
+
+- **batch 4** | 14.5s | number/stat | worlds: _none_
 - `areas/reels/queue/altego-40-hours-that-s-what-the-a5d2dc/`
 
 ```
@@ -118,38 +296,38 @@ A 5-minute journaling app can't honestly make that claim.
 
 _on-screen close:_ Send this to the one who's been working on themselves for a year. Save it for the week you count your hours. Waitlist in bio.
 
-### 8. AI made effort cheap. Development isn't.
+### 20. What you think you are. The data disagrees.
 
-- **batch 2** | 28.8s | category negation (enemy) | worlds: _none_
-- `areas/reels/queue/altego-ai-made-effort-cheap-development-isn-4bb9d5/`
+- **batch 4** | 28.1s | 2nd-person statement | worlds: astra
+- `areas/reels/queue/altego-what-you-think-you-are-what-8bd2c7/`
 
 ```
-AI made effort cheap. Development isn't. A long email used to prove care — it cost hours. Now it costs seconds.
-The signal collapsed. Real growth can't be faked or outsourced.
+Self-knowledge built on behavior, not self-report.
 → Waitlist in bio.
 
-#verticaldev #selfdevelopment #knowyourself #altego
+#astra #selfawareness #knowyourself #altego
 ```
 
-_on-screen close:_ Send this to the one who still does the hard version. Save it for the day the shortcut stops proving anything. Waitlist in bio.
+_on-screen close:_ Send this to the one whose self-image would not survive a screen-time report. Save it for Sunday night. Waitlist in bio.
 
-### 9. ChatGPT can't develop you. Here's the research.
+### 21. Your identity is computed. Not guessed.
 
-- **batch 2** | 30.1s | 2nd-person negation-reframe | worlds: _none_
-- `areas/reels/queue/altego-chatgpt-can-t-develop-you-here-002182/`
+- **batch 5** | 19.6s | 2nd-person statement | worlds: astra, higher-self
+- `areas/reels/queue/altego-your-identity-is-computed-not-guessed-2cd2a6/`
 
 ```
-ChatGPT hits 2 of 4 conditions for real ego-stage growth. Here's what AI alone can't do — and why it matters.
+We don't guess who you are. We derive it from behavioral signals and origin data.
+The result isn't a label — it's an architecture.
 → Waitlist in bio.
 
-#egodevelopment #selfdevelopment #knowyourself #altego
+#archetypes #selfawareness #knowyourself #altego
 ```
 
-_on-screen close:_ Send this to the one who thinks a chatbot is a mentor. Save it for your next three-hour session. Waitlist in bio.
+_on-screen close:_ Send this to the one labeled by every quiz they've ever taken. Save it for the day you want it computed. Waitlist in bio.
 
-### 10. 80% of adults stop developing. The research is clear.
+### 22. 80% of adults stop developing. The research is clear.
 
-- **batch 2** | 32.0s | number/stat | worlds: _none_
+- **batch 5** | 32.0s | number/stat | worlds: _none_
 - `areas/reels/queue/altego-80-of-adults-stop-developing-the-46474a/`
 
 ```
@@ -162,9 +340,231 @@ Loevinger's research confirmed it over 50 years.
 
 _on-screen close:_ Send this to the one who plateaued and called it maturity. Save it for the day you feel flat. Waitlist in bio.
 
-### 11. 4 requirements for real personal growth. Most apps hit 2.
+### 23. AI made effort cheap. Development isn't.
 
-- **batch 3** | 23.7s | unclassified | worlds: _none_
+- **batch 5** | 28.8s | category negation (enemy) | worlds: _none_
+- `areas/reels/queue/altego-ai-made-effort-cheap-development-isn-4bb9d5/`
+
+```
+AI made effort cheap. Development isn't. A long email used to prove care — it cost hours. Now it costs seconds.
+The signal collapsed. Real growth can't be faked or outsourced.
+→ Waitlist in bio.
+
+#verticaldev #selfdevelopment #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one who still does the hard version. Save it for the day the shortcut stops proving anything. Waitlist in bio.
+
+### 24. Three worlds. One brain. Four graphs.
+
+- **batch 5** | 27.3s | unclassified | worlds: astra, higher-self, brotherhood
+- `areas/reels/queue/altego-three-worlds-one-brain-four-graphs-a01a45/`
+
+```
+Three worlds. One brain. Four graphs.
+Astra, Higher-Self, and Brotherhood share one identity substrate — your data flows between them. What you know becomes what you build. What you build becomes what you prove.
+→ Waitlist in bio.
+
+#egodevelopment #selfdevelopment #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one who builds systems, not habits. Save it for the day the pieces need to connect. Waitlist in bio.
+
+### 25. Your reading list has no architecture
+
+- **batch 5** | 26.1s | 2nd-person statement | worlds: astra, higher-self
+- `areas/reels/queue/altego-your-reading-list-has-no-architecture-4aa157/`
+
+```
+Your reading list has no architecture. Consuming is not developing.
+Higher-Self maps your archetype and profile to a tailored curriculum — so what you study is aimed at who you're becoming.
+→ Waitlist in bio.
+
+#higherself #selfdevelopment #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one with forty tabs open and nothing finished. Save it for your next saved article. Waitlist in bio.
+
+### 26. ChatGPT can't develop you. Here's the research.
+
+- **batch 6** | 30.1s | 2nd-person negation-reframe | worlds: _none_
+- `areas/reels/queue/altego-chatgpt-can-t-develop-you-here-002182/`
+
+```
+ChatGPT hits 2 of 4 conditions for real ego-stage growth. Here's what AI alone can't do — and why it matters.
+→ Waitlist in bio.
+
+#egodevelopment #selfdevelopment #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one who thinks a chatbot is a mentor. Save it for your next three-hour session. Waitlist in bio.
+
+### 27. Three worlds. One brain. No app does this.
+
+- **batch 6** | 24.7s | unclassified | worlds: astra, higher-self, brotherhood
+- `areas/reels/queue/altego-three-worlds-one-brain-no-app-53f27a/`
+
+```
+Three worlds. One brain. No app does this.
+Astra, Higher-Self, Brotherhood run on one shared identity model — four graphs, one picture of you. When one world learns something, all three already know.
+→ Waitlist in bio.
+
+#egodevelopment #selfdevelopment #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one who's tried all three separately. Save it for when knowing isn't enough. Waitlist in bio.
+
+### 28. Every self-help app is lying to you.
+
+- **batch 6** | 24.3s | 2nd-person statement | worlds: _none_
+- `areas/reels/queue/altego-every-self-help-app-is-lying-1f1a73/`
+
+```
+Most self-help is optimizing the wrong thing.
+The structure of how you make meaning — that's what actually changes you.
+→ Waitlist in bio.
+
+#verticaldev #selfdevelopment #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one with eleven habit apps. Save it for the next streak you break. Waitlist in bio.
+
+### 29. You can't fake a higher stage of development
+
+- **batch 6** | 25.6s | 2nd-person accusation, no reframe | worlds: _none_
+- `areas/reels/queue/altego-you-can-t-fake-a-higher-51d6db/`
+
+```
+You can't fake a higher stage of development.
+Every sentence you complete exposes the structure of your meaning-making — not the version you want to present. That's the gap Alt. Ego closes.
+→ Waitlist in bio.
+
+#egodevelopment #selfawareness #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one who's good at tests and bad at truth. Save it for your next honest answer. Waitlist in bio.
+
+### 30. Society built you to stop at Stage 4
+
+- **batch 6** | 27.3s | 2nd-person statement | worlds: _none_
+- `areas/reels/queue/altego-society-built-you-to-stop-at-ebb5dd/`
+
+```
+Society built you to stop at Stage 4.
+80% of adults plateau at Achiever — not from lack of effort, but because nothing in their environment was designed to push them further. Alt. Ego is.
+→ Waitlist in bio.
+
+#egodevelopment #selfdevelopment #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one who got the promotion and went quiet. Save it for the year it stops being enough. Waitlist in bio.
+
+### 31. The life you're building is someone else's.
+
+- **batch 7** | 22.5s | 2nd-person statement | worlds: _none_
+- `areas/reels/queue/altego-the-life-you-re-building-is-f80b67/`
+
+```
+The hardest question isn't what do I want — it's where did that wanting come from.
+→ Waitlist in bio.
+
+#mimetictheory #selfawareness #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one whose goals sound exactly like their father's. Save it for the morning it stops fitting. Waitlist in bio.
+
+### 32. Type is stable. Your stage isn't.
+
+- **batch 7** | 29.0s | 2nd-person negation-reframe | worlds: _none_
+- `areas/reels/queue/altego-type-is-stable-your-stage-isn-bdfcc4/`
+
+```
+Type is stable. Your stage isn't. Personality type barely changes. Ego development stage does.
+Most apps conflate them — selling type insights as stage growth. Alt. Ego separates both and tracks what actually moves.
+→ Waitlist in bio.
+
+#egodevelopment #selfawareness #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one who treats their type as a ceiling. Save it for the day you want to move it. Waitlist in bio.
+
+### 33. You can fake dumb. You can't fake developed.
+
+- **batch 7** | 29.4s | 2nd-person negation-reframe | worlds: _none_
+- `areas/reels/queue/altego-you-can-fake-being-dumb-you-a5442c/`
+
+```
+The most interesting property in developmental psychology — and what it tells you about real self-knowledge.
+→ Waitlist in bio.
+
+#egodevelopment #selfawareness #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one who performs depth. Save it for the conversation where it stops working. Waitlist in bio.
+
+### 34. You optimized for someone else's blueprint.
+
+- **batch 7** | 33.0s | 2nd-person statement | worlds: _none_
+- `areas/reels/queue/altego-you-optimized-for-someone-else-s-cd0387/`
+
+```
+You optimized for someone else's blueprint.
+Most self-development is mimetic — copying a version of success you didn't design.
+→ Waitlist in bio.
+
+#mimetictheory #selfawareness #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one running someone else's plan at full speed. Save it for the day it stops feeling like yours. Waitlist in bio.
+
+### 35. Your identity isn't guessed. It's computed.
+
+- **batch 7** | 25.6s | 2nd-person negation-reframe | worlds: _none_
+- `areas/reels/queue/altego-your-identity-isn-t-guessed-it-01e7d3/`
+
+```
+Your identity isn't guessed. It's computed. Every identity app is an AI guessing game.
+Alt. Ego runs a 4-graph deterministic engine — the LLM just narrates what it already found.
+→ Waitlist in bio.
+
+#archetypes #selfawareness #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one who trusts a chatbot's read of them. Save it for the day you want the math. Waitlist in bio.
+
+### 36. Your old self doesn't leave. It nests.
+
+- **batch 8** | 26.9s | 2nd-person negation-reframe | worlds: _none_
+- `areas/reels/queue/altego-your-old-self-doesn-t-leave-e3ba04/`
+
+```
+Your old self doesn't leave. It nests. Every stage transcends and includes the one before. Achiever nests Conformist.
+Postconventional nests both. This is why real growth feels like loss first.
+→ Waitlist in bio.
+
+#egodevelopment #selfawareness #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one still fighting who they used to be. Save it for the next time it surfaces. Waitlist in bio.
+
+### 37. Your personality type is fixed. Your stage isn't.
+
+- **batch 8** | 32.8s | 2nd-person negation-reframe | worlds: _none_
+- `areas/reels/queue/altego-your-personality-type-is-fixed-your-438e31/`
+
+```
+Your personality type is fixed. Your ego-development stage isn't.
+Most apps only give you the first — Alt. Ego is built on both.
+→ Waitlist in bio.
+
+#egodevelopment #selfawareness #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one who's been the same person since 25. Save it for the day that stops being a compliment. Waitlist in bio.
+
+### 38. 4 requirements for real personal growth. Most apps hit 2.
+
+- **batch 8** | 23.7s | unclassified | worlds: _none_
 - `areas/reels/queue/altego-4-requirements-for-real-personal-growth-d3533e/`
 
 ```
@@ -177,9 +577,37 @@ The checklist is empirical — and most people have never seen it.
 
 _on-screen close:_ Send this to the one who's tried four apps this year. Save it for the next one you download. Waitlist in bio.
 
-### 12. Most self-help is horizontal. Growth is vertical.
+### 39. Every identity app made the same mistake.
 
-- **batch 3** | 18.2s | unclassified | worlds: _none_
+- **batch 8** | 27.5s | unclassified | worlds: _none_
+- `areas/reels/queue/altego-every-identity-app-made-the-same-83887b/`
+
+```
+The distinction most 'identity' products never make — and why it matters.
+→ Waitlist in bio.
+
+#mimetictheory #selfawareness #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one you've been quietly copying. Save it for the day you notice whose life you're building. Waitlist in bio.
+
+### 40. Most self-development has no destination.
+
+- **batch 8** | 26.8s | unclassified | worlds: _none_
+- `areas/reels/queue/altego-most-self-development-has-no-destination-98b937/`
+
+```
+The self-development industry never tells you which axis you're on. There are two. One of them has no ceiling.
+→ Waitlist in bio.
+
+#verticaldev #selfdevelopment #knowyourself #altego
+```
+
+_on-screen close:_ Send this to the one moving fast in no direction. Save it for the week the effort stops adding up. Waitlist in bio.
+
+### 41. Most self-help is horizontal. Growth is vertical.
+
+- **batch 9** | 18.2s | unclassified | worlds: _none_
 - `areas/reels/queue/altego-most-self-help-is-horizontal-growth-220fe6/`
 
 ```
@@ -197,9 +625,15 @@ Spec rules, per batch: >=1 send-native (A) hook, <=40% enemy-naming, >=3 distinc
 
 | batch | reels | send-native | enemy | distinct | worlds | verdict |
 |---|---|---|---|---|---|---|
-| 1 | 5 | 4 | 0 | 3 | astra, brotherhood, higher-self | PASS |
-| 2 | 5 | 2 | 1 | 4 | astra, brotherhood | PASS |
-| 3 | 2 | 0 | 0 | 0 | _none_ | partial, still filling |
+| 1 | 5 | 2 | 1 | 5 | astra, brotherhood, higher-self | PASS |
+| 2 | 5 | 3 | 1 | 4 | astra, brotherhood, higher-self | PASS |
+| 3 | 5 | 3 | 1 | 4 | astra, brotherhood, higher-self | PASS |
+| 4 | 5 | 4 | 0 | 3 | astra, brotherhood, higher-self | PASS |
+| 5 | 5 | 2 | 1 | 3 | astra, brotherhood, higher-self | PASS |
+| 6 | 5 | 3 | 0 | 3 | astra, brotherhood, higher-self | PASS |
+| 7 | 5 | 5 | 0 | 2 | _none_ | under 3 distinct archetypes; names no world |
+| 8 | 5 | 2 | 0 | 1 | _none_ | under 3 distinct archetypes; names no world |
+| 9 | 1 | 0 | 0 | 0 | _none_ | partial, still filling |
 
-World coverage across the plan: astra 6/12, higher-self 4/12, brotherhood 4/12
+World coverage across the plan: astra 21/41, higher-self 14/41, brotherhood 9/41
 

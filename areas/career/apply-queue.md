@@ -55,9 +55,18 @@ inside the first 48 hours.
 **Apply at:** Rates → https://job-boards.greenhouse.io/gardacp/jobs/4934006004 ·
 Credit → https://job-boards.greenhouse.io/gardacp/jobs/6163540004
 
-**Form (both):** name · email · phone · **resume (required)** · **cover letter (required)** ·
-LinkedIn · website (leave blank) · "authorized to work in the US?" → **Yes** · "require
-sponsorship now or in future?" → **No**.
+**Form (both) — CORRECTED 2026-09-06 against the live DOM, both requisitions field-by-field:**
+name · email · **phone Country selector** · phone · **Location (City)** · **resume (required)** ·
+**cover letter (required)** · LinkedIn · website (leave blank) · "authorized to work in the US?"
+→ **Yes** · "require sponsorship now or in future?" → **No**.
+
+**Two required fields were missing from the list above until today: `Location (City)` and the
+phone `Country` selector.** Both are typeaheads — `Hoboken, NJ, USA`, picked from the dropdown.
+**Cover Letter is required but takes "Enter manually," a paste box** — no .docx needed. The form
+carries **reCAPTCHA** on submit.
+
+**⭐ Everything for both forms is on one page: `areas/career/garda-fill-sheet.md`** — field table
+in form order plus both letters as plain text. Open it beside the browser.
 
 **CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`** from
 `C:\Users\lionelke\Downloads\resume-2026-08\`. **ATS: PASS (2026-09-03)** — text layer 5,059

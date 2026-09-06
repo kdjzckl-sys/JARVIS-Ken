@@ -2,7 +2,8 @@
 area: career
 owner: hunter
 last_pass: 2026-09-03
-next_pass: 2026-09-04
+last_verified: 2026-09-06
+next_pass: 2026-09-07
 board_status: live
 roles_total: 76
 queue_live: 5
@@ -259,9 +260,32 @@ facts, the draft and the ATS output — **no score, no rationale.** It blocked a
 
 ## Open threads
 
-1. **⚠ THE SCHEDULER STILL CRASHES.** `JARVIS-Agent-Hunter` fires daily and exits `0xC0000142`
-   (DLL-init cluster crash — memory `project_overnight_loops_wake_fix.md`). **This is the direct
-   cause of the 7-day gap and it is infrastructure, not hunter.** Four missed passes.
+1. **⚠ CORRECTED 2026-09-06 — IT IS NOT THE CRASH. HUNTER IS BEING BUDGET-STARVED.**
+   The previous entry blamed `0xC0000142` (DLL-init cluster crash). **`runtime/agent-usage.log`
+   does not support that.** Every line for hunter since 2026-08-25 reads
+   `status=skipped reason=budget` — **eleven of the last twelve days.** The single exception is
+   **2026-08-31**, which ran `status=ok` at `cost_usd=62.17`.
+
+   **The arithmetic is the whole story.** `registry.ps1:631` sets the shared pool at
+   **`$30.00/day`**, and hunter has **no `DailyBudgetUsd` carve-out**, so it draws from that
+   shared pool. **A hunter pass costs ~$62 — more than twice the entire pool it is drawing
+   from.** It fires at 08:00 and the recorded `today_spend` at skip time was $31–$77 on every
+   one of those days. This is not a flaky run to retry. **Under the current numbers hunter can
+   only ever run by accident, and when it does run it exhausts the pool for every other agent.**
+
+   **Consequence for the board:** the 09-03 pass that added seven role files was **Kenneth at
+   the keyboard**, not the scheduled agent — the log shows 09-03 skipped. The board advances
+   manually or not at all.
+
+   **Today, 2026-09-06, is a third failure mode:** the task shows `LastTaskResult 0x800710E0`
+   at 13:43 and wrote **no usage-log line at all**, so it did not even reach the budget check.
+   `MultipleInstances = IgnoreNew`, so a hung prior instance is the first thing to rule out.
+
+   **The fix is a decision, not a retry, and it is Kenneth's:** give hunter a dedicated
+   `DailyBudgetUsd` carve-out sized to a real pass, cut the pass cost to fit $30, drop it to a
+   weekly cadence, or accept that this lane is manual. **Do not re-register the task and call it
+   fixed** — a registry entry is inert until `install-cron` re-runs, and none of the four options
+   above is a scheduler change.
 2. **No public repo or portfolio link.** Now recorded in **four** role files. It is the literal
    screen on both Melius requisitions and the weakest point of the Quadrillion and HOF packets,
    where the entire thesis is "I built this" and there is nothing to point at. **This is now the
